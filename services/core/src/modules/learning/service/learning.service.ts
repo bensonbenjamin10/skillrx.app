@@ -3,7 +3,7 @@ import type { AttemptResponse, PositionResponse, PostAttemptBody, PutPositionBod
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { AnswerKeyService } from '../../content';
-import { grade, marksFor, notAfter } from '../domain/grading';
+import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domain/grading';
 import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
@@ -34,11 +34,7 @@ export class LearningService {
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses] = await Promise.all([
-      this.positions.find(doctorId, slug),
-      this.attempts.counted(doctorId, slug, key.version),
-      this.attempts.misses(doctorId, slug),
-    ]);
+    const [position, counted, misses] = await Promise.all([this.positions.find(doctorId, slug), this.applying(doctorId, slug, key), this.attempts.misses(doctorId, slug)]);
     return {
       slug,
       version: key.version,
@@ -53,15 +49,32 @@ export class LearningService {
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
     const key = await this.key(slug);
     if (!key.blockIds.includes(body.blockId)) throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
-    const saved = await this.positions.save(doctorId, slug, { blockId: body.blockId, topicVersion: key.version, at: notAfter(new Date(body.at), now) }, now);
+    // Last write wins by when the block was seen in server time: each device's clock is corrected by its own skew.
+    const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
+    const saved = await this.positions.save(doctorId, slug, { blockId: body.blockId, topicVersion: key.version, at }, now);
     return { position: positionWire(saved) };
   }
 
   async answer(doctorId: string, slug: string, body: PostAttemptBody, now = new Date()): Promise<AttemptResponse> {
     const key = await this.key(slug);
+    // A replay (a retry after a lost response, a later sync) gets the verdict it was given, graded against the key of
+    // its day, even if the question has since left the note.
+    const stored = (await this.attempts.byId(body.attemptId)) ?? (await this.record(doctorId, slug, key, body, now));
+    // The id is the app's: one already used by someone else, or for a different answer, is never adopted.
+    if (stored.doctorId !== doctorId || stored.topicSlug !== slug || stored.questionId !== body.questionId || stored.phase !== body.phase || stored.chosen !== body.chosen) {
+      log.warn('LEARNING_ATTEMPT_ID_REUSED', 'an attempt id came back with a different answer');
+      throw new AppError('CONFLICT', 'That answer id was already used for another answer.');
+    }
+    const correctOption = stored.correctOption ?? key.questions.find((q) => q.id === stored.questionId)?.correct ?? (stored.correct ? stored.chosen : null);
+    if (!correctOption) throw new AppError('NOT_FOUND', 'This question is no longer in the note.');
+    const [counted, misses] = await Promise.all([this.applying(doctorId, slug, key), this.attempts.misses(doctorId, slug)]);
+    return { attempt: toWire(stored), correctOption, marks: marksFor(key, counted), misses: misses[body.questionId] ?? 0 };
+  }
+
+  private async record(doctorId: string, slug: string, key: AnswerKey, body: PostAttemptBody, now: Date): Promise<StoredAttempt> {
     const g = grade(key, body.questionId, body.phase, body.chosen);
     if (!g.ok) throw new AppError(g.code, g.message);
-    const stored = await this.attempts.record({
+    return this.attempts.record({
       id: body.attemptId,
       doctorId,
       topicSlug: slug,
@@ -71,15 +84,14 @@ export class LearningService {
       chosen: body.chosen,
       confidence: body.confidence,
       correct: g.correct,
+      correctOption: g.correctOption,
       answeredAt: notAfter(body.answeredAt ? new Date(body.answeredAt) : now, now),
     });
-    // The id is the app's: one already used by someone else, or for a different answer, is never adopted.
-    if (stored.doctorId !== doctorId || stored.topicSlug !== slug || stored.questionId !== body.questionId || stored.phase !== body.phase || stored.chosen !== body.chosen) {
-      log.warn('LEARNING_ATTEMPT_ID_REUSED', 'an attempt id came back with a different answer');
-      throw new AppError('CONFLICT', 'That answer id was already used for another answer.');
-    }
-    const [counted, misses] = await Promise.all([this.attempts.counted(doctorId, slug, key.version), this.attempts.misses(doctorId, slug)]);
-    return { attempt: toWire(stored), correctOption: g.correctOption, marks: marksFor(key, counted), misses: misses[body.questionId] ?? 0 };
+  }
+
+  /** The counted answers, any version, whose question is still in the live note with the same answer. */
+  private async applying(doctorId: string, slug: string, key: AnswerKey): Promise<StoredAttempt[]> {
+    return stillApplies(key, await this.attempts.counted(doctorId, slug));
   }
 
   private async key(slug: string): Promise<AnswerKey> {

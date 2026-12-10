@@ -1,5 +1,5 @@
 import { color, font, radius, readerTheme, touchTarget } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderTheme, type ThemePref } from './theme';
 
@@ -11,15 +11,16 @@ const CHOICES = [
 
 /**
  * The Aa menu (board "Reader, night"): Paper, White or Night, kept on this device. Until the doctor picks one, the
- * reader follows the device's dark mode; tapping that line goes back to it.
+ * reader follows the device's dark mode; tapping that line goes back to it. A modal, like the explanation sheet: a
+ * screen reader stays inside it, focus moves into it on the web, and Escape, Back or a tap outside closes it.
  */
-export function ThemePicker({ pref, onPick, onClose }: { pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void }) {
+export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void }) {
   const t = useReaderTheme();
   const { top } = useSafeAreaInsets();
   return (
-    <View style={StyleSheet.absoluteFill}>
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
-      <View accessibilityRole="menu" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
+      <View accessibilityViewIsModal accessibilityRole="menu" accessibilityLabel="Reading theme" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
         <Text style={[styles.label, { color: t.muted }]}>READING THEME</Text>
         <View style={styles.row}>
           {CHOICES.map((c) => {
@@ -44,7 +45,7 @@ export function ThemePicker({ pref, onPick, onClose }: { pref: ThemePref; onPick
           </Text>
         </Pressable>
       </View>
-    </View>
+    </Modal>
   );
 }
 

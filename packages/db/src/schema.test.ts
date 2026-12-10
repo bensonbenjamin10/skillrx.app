@@ -37,6 +37,6 @@ describe('learning schema', () => {
       expect(getTableConfig(t).schema).toBe('learning');
       expect(getTableConfig(t).foreignKeys).toHaveLength(0);
     }
-    expect(getTableConfig(attempts).indexes.find((i) => i.config.name === 'attempts_counted_uq')?.config.unique).toBe(true);
+    expect(getTableConfig(attempts).indexes.find((i) => i.config.name === 'attempts_counted_question_uq')?.config.unique).toBe(true);
   });
 });

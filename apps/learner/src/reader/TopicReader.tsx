@@ -18,8 +18,10 @@ export function TopicReader({ slug }: { slug: string }) {
   const { load, retry } = useTopicData(slug);
   const [pref, setPref] = useThemePref();
   const dark = useColorScheme() === 'dark';
-  const theme = themeFor(pref, dark);
   const onClose = useCallback(() => close(), []);
+  // The doctor's theme is read from the device first (at once on the web): nothing is drawn in the wrong one.
+  if (pref === null) return null;
+  const theme = themeFor(pref, dark);
   return (
     <ReaderThemeContext.Provider value={theme}>
       {load.state === 'ready' ? (

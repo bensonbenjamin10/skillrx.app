@@ -25,10 +25,13 @@ describe('tokens', () => {
 });
 
 describe('reader themes', () => {
+  // Every text colour on every surface it is drawn on, small text included (page refs are 11px muted).
   it.each(Object.entries(readerTheme))('%s: text, marks and labels meet AA on the surfaces they sit on', (_name, t) => {
     for (const [fg, bg] of [
-      [t.body, t.page], [t.muted, t.page], [t.muted, t.panel], [t.ink, t.surface], [t.tealText, t.tealTint],
-      [t.tealText, t.check], [t.amberText, t.amberTint], [t.india, t.indiaTint], [t.ink, t.dangerTint], [t.onAccent, t.teal],
+      [t.body, t.page], [t.muted, t.page], [t.muted, t.panel], [t.muted, t.surface], [t.muted, t.check], [t.muted, t.sheet],
+      [t.ink, t.surface], [t.secondary, t.panel], [t.tealText, t.tealTint], [t.tealText, t.check], [t.tealText, t.panel],
+      [t.tealText, t.surface], [t.tealText, t.page], [t.amberText, t.amberTint], [t.india, t.indiaTint], [t.ink, t.dangerTint],
+      [t.onAccent, t.teal],
     ] as const)
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

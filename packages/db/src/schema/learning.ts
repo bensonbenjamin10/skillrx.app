@@ -27,9 +27,12 @@ export const positions = learning.table(
 
 /**
  * Every answer a doctor gives to a topic's question, in the warm-up or in the note. `correct` is decided by the server
- * from the live, signed-off version, never taken from the app. The first answer per (doctor, topic, version, question,
- * phase) counts (`counted`, at most one by a partial unique index); later ones are practice and are kept for mastery.
- * `id` is made by the app, so a retried or re-synced answer is recorded once.
+ * from the live, signed-off version, never taken from the app, and `correct_option` is the key it was graded against,
+ * so a replay returns the verdict the doctor was given even after the question leaves the note. The first answer per
+ * (doctor, topic, question, phase) counts (`counted`, at most one by a partial unique index), across versions: a kept
+ * question keeps its id and answer (content refuses a changed answer under the same id), so a republish keeps the
+ * doctor's marks. Later answers are practice and are kept for mastery. `id` is made by the app, so a retried or
+ * re-synced answer is recorded once.
  */
 export const attempts = learning.table(
   'attempts',
@@ -45,16 +48,19 @@ export const attempts = learning.table(
     /** 'sure' or 'guess', given before the reveal. */
     confidence: text('confidence').notNull(),
     correct: boolean('correct').notNull(),
+    /** The right option when it was graded. Null only on answers recorded before migration 0007. */
+    correctOption: text('correct_option'),
     counted: boolean('counted').notNull(),
     /** When the doctor answered (the device's clock, never later than the server's: answers can sync later). */
     answeredAt: timestamp('answered_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex('attempts_counted_uq').on(t.doctorId, t.topicSlug, t.topicVersion, t.questionId, t.phase).where(sql`${t.counted}`),
+    uniqueIndex('attempts_counted_question_uq').on(t.doctorId, t.topicSlug, t.questionId, t.phase).where(sql`${t.counted}`),
     index('attempts_doctor_topic_idx').on(t.doctorId, t.topicSlug, t.answeredAt),
     check('attempts_phase_ck', sql`${t.phase} in ('warmup', 'note')`),
     check('attempts_confidence_ck', sql`${t.confidence} in ('sure', 'guess')`),
     check('attempts_chosen_ck', sql`${t.chosen} in ('A', 'B', 'C', 'D', 'E')`),
+    check('attempts_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
   ],
 );

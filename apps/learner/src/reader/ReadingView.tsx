@@ -123,16 +123,16 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
           {panel ? null : <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>{explanation}</ExplanationSheet>}
-          {themeOpen ? <ThemePicker pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} /> : null}
+          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
         </>
       }
     >
-      <View style={styles.top}>
+      <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
         {layout.sectionsWidth > 0 ? null : <TrustLineView trust={topic.trust} />}
         <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />
       </View>
-      <View onLayout={(e) => pos.onBlocksLayout(e.nativeEvent.layout.y)}>
+      <View>
         {blocks.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
@@ -148,7 +148,8 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
 }
 
 const styles = StyleSheet.create({
-  top: { paddingTop: 16, gap: 12, marginBottom: 18 },
+  // Padding, not margin: the column's start is measured as this view's height.
+  top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
   title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
   titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },
   end: { marginTop: 18, paddingTop: 18, borderTopWidth: 1, gap: 12 },

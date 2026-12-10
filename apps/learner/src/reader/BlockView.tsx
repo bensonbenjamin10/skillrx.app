@@ -20,13 +20,14 @@ interface Props {
   section?: number;
   /** Renders one of the topic's questions as a quick check (a question block, a case step). */
   question: (questionId: string) => ReactNode;
-  onLayout: (id: string, y: number) => void;
+  /** The block's height, its spacing included (heights stay current on the web; positions do not). */
+  onLayout: (id: string, height: number) => void;
 }
 
 /** One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here. */
 export function BlockView({ block: b, pageRef, mark, section, question, onLayout }: Props) {
   return (
-    <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.y)}>
+    <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
       <MarginMark mark={mark} />
       {render(b, pageRef, question, section)}
     </View>
@@ -60,4 +61,5 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
   }
 }
 
-const styles = StyleSheet.create({ block: { position: 'relative', marginBottom: 14 } });
+// Padding, not margin, so each block's measured height includes the space after it.
+const styles = StyleSheet.create({ block: { position: 'relative', paddingBottom: 14 } });

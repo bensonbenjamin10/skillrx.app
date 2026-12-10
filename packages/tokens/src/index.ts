@@ -6,7 +6,6 @@ export const color = {
   text: '#1D2939',
   textSecondary: '#344054',
   muted: '#5F677A', // AA on the app frame and the reader page
-  faint: '#8A8F99', // page refs only, never body text
   frame: '#F6F7F9', // neutral app frame
   surface: '#FFFFFF',
   page: '#FBF8F3', // the reader page only
@@ -48,8 +47,7 @@ const paper = {
   ink: '#0F1B2D', // headings, option text
   body: '#1D2939', // note prose
   secondary: '#344054',
-  muted: '#5F677A',
-  faint: '#8A8F99', // page refs only
+  muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick-check card
   bar: '#F1ECE5', // the line under the top bar, panel edges
   track: '#E6DFD6', // progress track, unanswered warm-up dots
   border: '#EBE5DE', // tables, figures, cards on the page
@@ -86,7 +84,6 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     body: '#DDD7CC',
     secondary: '#C9C3B8',
     muted: '#A19B90',
-    faint: '#8F897F',
     bar: '#2E2C29',
     track: '#3A3835',
     border: '#2E2C29',

@@ -11,6 +11,8 @@ export interface StoredAttempt {
   chosen: OptionKey;
   confidence: Confidence;
   correct: boolean;
+  /** The right option when it was graded (null only on answers recorded before it was kept). */
+  correctOption: OptionKey | null;
   counted: boolean;
   answeredAt: Date;
 }

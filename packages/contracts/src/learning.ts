@@ -18,7 +18,7 @@ export type Confidence = z.infer<typeof Confidence>;
 export const BlockMark = z.object({ blockId: ContentId, mark: z.enum(['knew', 'missed']) });
 export type BlockMark = z.infer<typeof BlockMark>;
 
-/** Where the doctor is in a note: the block at the top of their screen, and when a device saw it there. */
+/** Where the doctor is in a note: the block at the top of their screen, and when a device saw it there (server time). */
 export const ReadingPosition = z.object({ blockId: ContentId, version: z.number().int().positive(), at: z.iso.datetime() });
 export type ReadingPosition = z.infer<typeof ReadingPosition>;
 
@@ -35,7 +35,8 @@ export const RecordedAttempt = z.object({
 export type RecordedAttempt = z.infer<typeof RecordedAttempt>;
 
 /**
- * A doctor's state in one topic. `attempts`: the counted answers of the live version, one per question and phase.
+ * A doctor's state in one topic. `attempts`: the counted answers, one per question and phase, of the questions still
+ * in the live version (from any version: a republish keeps them).
  * `misses`: wrong answers per question, counted and practice, every version (feeds "Still confused?" after two).
  */
 export const TopicLearningState = z.object({
@@ -48,8 +49,12 @@ export const TopicLearningState = z.object({
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
-/** Save where the doctor is. `at`: when the device saw this block; an older `at` than the stored one changes nothing. */
-export const PutPositionBody = z.object({ blockId: ContentId, at: z.iso.datetime() }).strict();
+/**
+ * Save where the doctor is. `at`: when the device saw this block; `sentAt`: the device's clock as it sends this save.
+ * The server moves `at` by that device's skew (its now minus `sentAt`), so devices with wrong clocks compare in real
+ * time; an `at` older than the stored one then changes nothing.
+ */
+export const PutPositionBody = z.object({ blockId: ContentId, at: z.iso.datetime(), sentAt: z.iso.datetime() }).strict();
 export type PutPositionBody = z.infer<typeof PutPositionBody>;
 /** The position as stored after the save: the newest any device sent. */
 export const PositionResponse = z.object({ position: ReadingPosition });
@@ -72,7 +77,10 @@ export const PostAttemptBody = z
   .strict();
 export type PostAttemptBody = z.infer<typeof PostAttemptBody>;
 
-/** The server's verdict, the answer, and the marks and misses as they stand after it. */
+/**
+ * The server's verdict, the answer, and the marks and misses as they stand after it. A replayed `attemptId` gets the
+ * verdict and answer it was first graded with, even if its question has since left the note.
+ */
 export const AttemptResponse = z.object({
   attempt: RecordedAttempt,
   correctOption: OptionKey,

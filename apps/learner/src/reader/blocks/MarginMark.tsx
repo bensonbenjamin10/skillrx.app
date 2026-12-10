@@ -11,9 +11,9 @@ export function MarginMark({ mark }: { mark: BlockMark['mark'] | undefined }) {
   const t = useReaderTheme();
   if (!mark) return null;
   return mark === 'knew' ? (
-    <Text accessibilityLabel="You knew this" style={[styles.tick, { color: t.teal }]}>✓</Text>
+    <Text accessible accessibilityLabel="You knew this" style={[styles.tick, { color: t.teal }]}>✓</Text>
   ) : (
-    <View accessibilityLabel="You missed this; it is worth a second look" style={[styles.dot, { backgroundColor: t.amber }]} />
+    <View accessible accessibilityLabel="You missed this; it is worth a second look" style={[styles.dot, { backgroundColor: t.amber }]} />
   );
 }
 

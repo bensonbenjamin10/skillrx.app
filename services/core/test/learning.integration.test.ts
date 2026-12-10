@@ -46,6 +46,22 @@ const signIn = async (p: string): Promise<string> => {
   return (await call('POST', '/v1/auth/verify', { phone: p, code: CODE, termsVersion: TERMS_VERSION }, '')).json.accessToken as string;
 };
 const answer = (b: Json, token = phone) => call('POST', `${L}/attempts`, { attemptId: randomUUID(), ...b }, token);
+/** A position save as the app sends it: `sentAt` is the device's clock now, shifted by `skew` ms for a wrong clock. */
+const put = (blockId: string, at: Date, token = phone, skew = 0) =>
+  call('PUT', `${L}/position`, { blockId, at: at.toISOString(), sentAt: new Date(Date.now() + skew).toISOString() }, token);
+const near = (iso: string, t: number) => Math.abs(new Date(iso).getTime() - t) < 2000;
+/** Publishes the fixture again as a new version, changed by `edit`. */
+const republish = async (edit: (d: Json) => void, extra: Json = {}) => {
+  const d = structuredClone(fixture);
+  d.topic.slug = slug;
+  d.topic.book = book;
+  edit(d);
+  const imported = await call('POST', `${A}/import`, d, admin);
+  expect(imported.status).toBe(200);
+  const published = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Revised.', ...extra }, admin);
+  expect(published.status).toBe(200);
+};
+let wrongDefinition = ''; // the attempt id of the counted, wrong in-note answer to q-definition (step 4)
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -80,7 +96,7 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
 
   it('every learning route needs a signed-in doctor; an unknown or malformed topic is NOT_FOUND', async () => {
     expect((await call('GET', `${L}/state`, undefined, '')).status).toBe(401);
-    expect((await call('PUT', `${L}/position`, { blockId: 'h-what', at: new Date().toISOString() }, '')).status).toBe(401);
+    expect((await put('h-what', new Date(), '')).status).toBe(401);
     expect((await call('POST', `${L}/attempts`, {}, '')).status).toBe(401);
     expect((await call('GET', '/v1/learning/topics/no-such-topic/state')).status).toBe(404);
     expect((await call('GET', '/v1/learning/topics/Not_A_Slug/state')).status).toBe(404);
@@ -108,14 +124,18 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
   });
 
   it('3. reads on: the phone saves where the doctor is', async () => {
-    const at = new Date(Date.now() - 60_000).toISOString();
-    const r = await call('PUT', `${L}/position`, { blockId: 'b-kinds', at });
-    expect(r.json).toEqual({ position: { blockId: 'b-kinds', version: 1, at } });
-    expect((await call('PUT', `${L}/position`, { blockId: 'b-nowhere', at })).json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blockId' }] });
+    const at = Date.now() - 60_000;
+    const r = await put('b-kinds', new Date(at));
+    expect(r.json.position).toMatchObject({ blockId: 'b-kinds', version: 1 });
+    expect(near(r.json.position.at, at)).toBe(true);
+    expect((await put('b-nowhere', new Date(at))).json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blockId' }] });
+    // The device's own clock as it sends is required: without it a skewed device cannot be put on the server's clock.
+    expect((await call('PUT', `${L}/position`, { blockId: 'b-kinds', at: new Date(at).toISOString() })).status).toBe(400);
   });
 
   it('4. answers the in-note question sure and wrong: the verdict is the server\'s, and a retry of the same answer is the same answer', async () => {
     const attemptId = randomUUID();
+    wrongDefinition = attemptId;
     const body = { attemptId, questionId: 'q-definition', phase: 'note', chosen: 'A', confidence: 'sure' };
     const first = await call('POST', `${L}/attempts`, body);
     expect(first.json).toMatchObject({ attempt: { correct: false, counted: true, confidence: 'sure' }, correctOption: 'B', misses: 1 });
@@ -147,15 +167,65 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
     expect(s.position.blockId).toBe('b-kinds');
     expect(s.attempts.map((a: Json) => `${a.phase}:${a.questionId}:${a.correct}`).sort()).toEqual(['note:q-definition:false', 'note:q-order:true', 'warmup:q-order:false']);
     expect(s.misses).toEqual({ 'q-definition': 2, 'q-order': 1 });
-    const newer = new Date().toISOString();
-    expect((await call('PUT', `${L}/position`, { blockId: 'b-summary', at: newer }, tablet)).json.position.blockId).toBe('b-summary');
+    const newer = (await put('b-summary', new Date(), tablet)).json.position;
+    expect(newer.blockId).toBe('b-summary');
     // The phone's slow save from before arrives late: the tablet's newer place stands.
-    const late = await call('PUT', `${L}/position`, { blockId: 'b-trap', at: new Date(Date.now() - 30_000).toISOString() });
-    expect(late.json.position).toMatchObject({ blockId: 'b-summary', at: newer });
-    // A device clock in the future is brought back to the server's, so it cannot pin a place for good.
-    const future = await call('PUT', `${L}/position`, { blockId: 'b-case', at: new Date(Date.now() + 3_600_000).toISOString() });
+    const late = await put('b-trap', new Date(Date.now() - 30_000));
+    expect(late.json.position).toEqual(newer);
+    // A device clock an hour fast is put back on the server's, so it cannot pin a place for good.
+    const hour = 3_600_000;
+    const future = await put('b-case', new Date(Date.now() + hour), phone, hour);
     expect(new Date(future.json.position.at).getTime()).toBeLessThanOrEqual(Date.now());
     expect((await call('GET', `${L}/state`)).json.position.blockId).toBe('b-case');
+  });
+
+  it('7. a tablet whose clock is 20 minutes slow still wins when it saved later in real time', async () => {
+    const slow = -20 * 60_000;
+    const phoneSave = (await put('b-india', new Date())).json.position;
+    expect(phoneSave.blockId).toBe('b-india');
+    await new Promise((r) => setTimeout(r, 20));
+    // The tablet saw b-figure just now, by its clock 20 minutes ago.
+    const tabletSave = await put('b-figure', new Date(Date.now() + slow), tablet, slow);
+    expect(tabletSave.json.position.blockId).toBe('b-figure');
+    expect(new Date(tabletSave.json.position.at).getTime()).toBeGreaterThan(new Date(phoneSave.at).getTime());
+    // And its save from before the phone's, by the same slow clock, still loses.
+    const stale = await put('b-steps', new Date(Date.now() + slow - 60_000), tablet, slow);
+    expect(stale.json.position.blockId).toBe('b-figure');
+    expect((await call('GET', `${L}/state`)).json.position.blockId).toBe('b-figure');
+  });
+
+  it('8. a republish that keeps the questions keeps the answers: marks, the warm-up done and the quick checks answered', async () => {
+    const before = (await call('GET', `${L}/state`)).json;
+    await republish((d) => (d.topic.title = `${d.topic.title} (revised)`));
+    const after = (await call('GET', `${L}/state`)).json;
+    expect(after.version).toBe(2);
+    expect(after.marks).toEqual(before.marks);
+    expect(after.attempts).toEqual(before.attempts);
+    expect(after.attempts.some((a: Json) => a.phase === 'warmup' && a.questionId === 'q-order')).toBe(true);
+    expect(after.position.blockId).toBe('b-figure');
+    // The warm-up question answered in version 1 is practice in version 2: it is not counted twice.
+    const again = await answer({ questionId: 'q-order', phase: 'warmup', chosen: 'A', confidence: 'sure' });
+    expect(again.json).toMatchObject({ attempt: { counted: false, correct: true } });
+    expect(again.json.marks).toEqual(before.marks);
+  });
+
+  it('9. a question that leaves the note takes its marks with it, and replaying an answer to it gets the answer it was given', async () => {
+    await republish(
+      (d) => {
+        d.blocks = d.blocks.filter((b: Json) => b.id !== 'q-definition-check');
+        d.questions = d.questions.filter((q: Json) => q.id !== 'q-definition');
+      },
+      { acceptRemovedBlockIds: ['q-definition-check'] },
+    );
+    const s = (await call('GET', `${L}/state`)).json;
+    expect(s.version).toBe(3);
+    expect(s.attempts.map((a: Json) => `${a.phase}:${a.questionId}`).sort()).toEqual(['note:q-order', 'warmup:q-order']);
+    expect(s.marks).toEqual([{ blockId: 'b-pearl', mark: 'knew' }]);
+    const replay = await call('POST', `${L}/attempts`, { attemptId: wrongDefinition, questionId: 'q-definition', phase: 'note', chosen: 'A', confidence: 'sure' });
+    expect(replay.status).toBe(200);
+    expect(replay.json).toMatchObject({ attempt: { questionId: 'q-definition', correct: false, counted: true }, correctOption: 'B' });
+    // A new answer to it is refused: it is no longer in the note.
+    expect((await answer({ questionId: 'q-definition', phase: 'note', chosen: 'B', confidence: 'sure' })).json.error.code).toBe('NOT_FOUND');
   });
 
   it('another doctor sees none of it; two answers sent at once make exactly one counted answer', async () => {

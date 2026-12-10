@@ -1,7 +1,7 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, touchTarget } from '@skillrx/tokens';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { tabBody, tabsFor, type TabId } from './explanationTabs';
 import { plain } from './model';
@@ -36,9 +36,20 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
   const [tab, setTab] = useState<TabId>(tabs[0]!.id);
   const [deck, setDeck] = useState(false);
   const offerDeck = !correct && misses >= 2 && !!q.stillConfused?.length;
+  const verdict = useRef<ComponentRef<typeof Text>>(null);
+  // Focus goes to the verdict as the explanation opens (after the sheet has slid in), and it is announced politely.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const v = verdict.current;
+      if (!v) return;
+      if (Platform.OS === 'web') (v as unknown as { focus?: () => void }).focus?.();
+      else AccessibilityInfo.sendAccessibilityEvent(v, 'focus');
+    }, 350);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <View style={styles.root}>
-      <Text accessibilityRole="header" style={[styles.verdict, { color: t.ink }]}>{correct ? `Right. It's ${right}.` : `Not quite. It's ${right}.`}</Text>
+      <Text ref={verdict} accessibilityRole="header" accessibilityLiveRegion="polite" {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : null)} style={[styles.verdict, { color: t.ink }]}>{correct ? `Right. It's ${right}.` : `Not quite. It's ${right}.`}</Text>
       <Text style={[styles.sub, { color: t.muted }]} numberOfLines={2}>
         {variant === 'sheet' ? plain(q.stem) : answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}
       </Text>

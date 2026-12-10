@@ -33,3 +33,21 @@ export function marksFor(key: AnswerKey, counted: readonly StoredAttempt[]): Blo
 
 /** A device clock ahead of the server's is brought back to the server's: a time from the future never wins. */
 export const notAfter = (at: Date, now: Date): Date => (at.getTime() > now.getTime() ? now : at);
+
+/**
+ * A device time put on the server's clock. `sentAt` is the device's clock when it sent the request, so the device's
+ * skew is `now - sentAt` (plus the trip, which only makes the save a little newer); `at` moved by it is when the
+ * device saw the block in server time, never after `now`. A tablet 20 minutes slow that saved later in real time
+ * therefore still wins over a phone with a correct clock.
+ */
+export const onServerClock = (at: Date, sentAt: Date, now: Date): Date => notAfter(new Date(at.getTime() + (now.getTime() - sentAt.getTime())), now);
+
+/**
+ * The counted answers that still apply to the live version: their question is still in the note, with the answer
+ * they were graded against (content refuses a changed answer under a kept id; this also holds across a removal and a
+ * re-add). Counting is per question and phase, not per version, so a republish keeps marks and the warm-up done.
+ */
+export function stillApplies(key: AnswerKey, counted: readonly StoredAttempt[]): StoredAttempt[] {
+  const correct = new Map(key.questions.map((q) => [q.id, q.correct] as const));
+  return counted.filter((a) => correct.has(a.questionId) && (a.correctOption === null || a.correctOption === correct.get(a.questionId)));
+}

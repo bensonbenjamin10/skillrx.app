@@ -19,6 +19,7 @@ const toAttempt = (r: Row): StoredAttempt => ({
   chosen: r.chosen as OptionKey,
   confidence: r.confidence as Confidence,
   correct: r.correct,
+  correctOption: r.correctOption as OptionKey | null,
   counted: r.counted,
   answeredAt: r.answeredAt,
 });
@@ -27,15 +28,17 @@ const toAttempt = (r: Row): StoredAttempt => ({
 export class DrizzleAttempts implements Attempts {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
+  async byId(id: string): Promise<StoredAttempt | null> {
+    const [r] = await this.handle.db.select().from(attempts).where(eq(attempts.id, id)).limit(1);
+    return r ? toAttempt(r) : null;
+  }
+
   async record(a: NewAttempt): Promise<StoredAttempt> {
     const db = this.handle.db;
-    const byId = async () => {
-      const [r] = await db.select().from(attempts).where(eq(attempts.id, a.id)).limit(1);
-      return r ? toAttempt(r) : null;
-    };
+    const byId = () => this.byId(a.id);
     const insert = async (counted: boolean) => {
       // Do nothing on any unique conflict: the id (a retry) or, for a counted row, the one counted answer per question
-      // and phase (another answer already counts).
+      // and phase, whatever the version (another answer already counts).
       const [r] = await db.insert(attempts).values({ ...a, counted }).onConflictDoNothing().returning();
       return r ? toAttempt(r) : null;
     };
@@ -44,11 +47,11 @@ export class DrizzleAttempts implements Attempts {
     return (await byId()) ?? (await insert(true)) ?? (await byId()) ?? (await insert(false)) ?? (await byId())!;
   }
 
-  async counted(doctorId: string, topicSlug: string, version: number): Promise<StoredAttempt[]> {
+  async counted(doctorId: string, topicSlug: string): Promise<StoredAttempt[]> {
     const rows = await this.handle.db
       .select()
       .from(attempts)
-      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.topicVersion, version), eq(attempts.counted, true)))
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true)))
       .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
     return rows.map(toAttempt);
   }
