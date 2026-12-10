@@ -77,3 +77,23 @@ Rules every screen and service follows:
 - **Later, foundations now:** night-before sheet (one page from the learner's misses before a mock or exam);
   case with Rx (Rx plays the patient, the learner takes the history and is graded); "on call today" 10-minute
   Today that keeps the streak.
+
+## Pen, saved blocks and search (agreed direction, 10 Dec 2026)
+
+- **Pen.** On a tablet a stylus writes and a finger scrolls; on a phone a pen mode lets one finger draw and two
+  scroll. Tools: pen (3 colours), highlighter, eraser, lasso, undo. Ink is anchored to a **block** (block id,
+  content version, coordinates relative to the block), never to a page position, so it survives text size,
+  theme and device changes. When an editor revises a block, its ink stays and is flagged "written on an earlier
+  version". Web shows ink read-only and allows highlights and typed lines. Ink is private and synced.
+- **Lasso → action.** A lassoed handwriting can be asked of Rx, made into a card, turned into typed text or
+  deleted. Handwriting is recognised so it is searchable; nothing goes to Rx unless the learner asks.
+- **My marks.** Each note lists the learner's marks (questions to self, circles, highlights). When a question to
+  self is answered later in the note, Rx points to that block.
+- **Saved, with labels (as Medico LRN-052/054).** Any block or question can be saved with one of up to four
+  learner-named colour labels and an optional line. Saved lists by label, with smart filters (blocks, questions,
+  my ink, got wrong) and "Practise the saved questions". Rx can turn a label into a night-before sheet.
+- **Search (as Medico SRCH-001/002, CAT-034).** One search screen; scopes All · Notes · Concepts · Questions ·
+  Saved and my marks. A quick keyword pass while typing, then a hybrid keyword + meaning pass after a pause or on
+  submit, never per keystroke. Results open at the exact block. A short Rx answer sits on top, built only from
+  the retrieved blocks, with citations to block and page; it says so when the notes do not answer. On tablet and
+  web, results sit beside a preview. Retrieval is scoped to what the learner may access before ranking.
