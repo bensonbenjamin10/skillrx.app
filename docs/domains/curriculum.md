@@ -1,0 +1,41 @@
+# curriculum
+
+Owns the reference catalogue: stages (segments), specialties and their textbooks, exams and their usual calendars.
+Later (R1-02): book → chapter → topic maps, syllabi and weightings. Spine steps 4–6.
+
+## Tables
+
+None yet. The release-1 catalogue is data in code (`modules/curriculum/domain/catalogue.ts`), served by
+`CatalogueService`, so it is identical on every database, reviewed like code and never edited by hand in a table.
+When the console starts editing curricula (R1-02) it moves behind a repository; the service keeps its shape.
+
+## Catalogue (release 1)
+
+| Stage | Specialty | Exams offered (first is the default) |
+| --- | --- | --- |
+| `mbbs` MBBS student | — | MBBS university exam, NEET PG, USMLE Step 1 |
+| `pg` PG aspirant | — | NEET PG, INI-CET, USMLE Step 1, USMLE Step 2 CK, PLAB 1, AMC MCQ |
+| `resident` Resident (year 1–3) | yes | Exit exam (MD/MS university), NEET SS |
+| `practice` Clinical practice | yes | USMLE Step 3, PLAB 2, AMC clinical, NEET SS |
+
+Specialties (pilot): General Medicine (MD, Harrison's 21e), General Surgery (MS, Bailey & Love 28e), Obstetrics &
+Gynaecology (MS, Williams Obstetrics 26e). Textbook editions are defaults "set by Rx" until licensing confirms them.
+Stages without a specialty learn on the pilot subject, Medicine.
+
+Exam calendars are usual months, never announced dates (D-21 open): MBBS university Jun/Dec; NEET PG Aug; INI-CET
+May/Nov; NEET SS Dec; Exit exam May; PLAB 1 Feb/May/Aug/Nov. USMLE, PLAB 2 and AMC are booked any time (`rolling`,
+6–9 months' lead).
+
+## Endpoints
+
+| Route | Auth | Does |
+| --- | --- | --- |
+| `GET /v1/onboarding/options` | bearer | Stages (with their exams), specialties, exams (`calendar`, `status: usual|announced`, `announcedDate`), daily times `[15, 30, 45, 60]`. |
+
+## Invariants
+
+- **Usual date** (`domain/calendar.ts`), from today's India date: an announced date still ahead wins; a months calendar
+  gives the 15th of the next listed month at least 30 days away; a residency exit exam adds a cycle for a first-year
+  resident (year 1 sits two Mays ahead, years 2 and 3 the next May); a rolling exam is `leadMonths` ahead. Always
+  editable by the doctor.
+- Other contexts read the catalogue only through `CatalogueService` (`modules/curriculum/index.ts`).

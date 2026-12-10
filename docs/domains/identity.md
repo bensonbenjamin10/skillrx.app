@@ -1,6 +1,7 @@
 # identity
 
-Owns the `identity` Postgres schema: doctors, refresh tokens and the code-send log. Spine step 2.
+Owns the `identity` Postgres schema: doctors (and the name Rx calls them), refresh tokens and the code-send log.
+Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` (`path.md`).
 
 ## Tables
 
@@ -20,6 +21,7 @@ Owns the `identity` Postgres schema: doctors, refresh tokens and the code-send l
 | `POST /v1/auth/refresh` `{refreshToken}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. |
 | `POST /v1/auth/sign-out` `{refreshToken}` | none | Revokes the token's family. Unknown tokens are ignored. |
 | `GET /v1/me` | bearer | The signed-in doctor. |
+| `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
 
 Other contexts guard routes with `AuthGuard` and read the doctor with `@CurrentDoctor()`, both from `modules/identity`.
 
