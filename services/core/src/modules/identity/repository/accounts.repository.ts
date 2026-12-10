@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { codeSends, doctors } from '@skillrx/db/schema/identity';
-import { and, eq, gte, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { SendCounts } from '../domain/policy';
-import type { Accounts, DoctorRow } from './accounts';
+import type { Accounts, DoctorRow, Reservation } from './accounts';
 
 const MIN = 60_000;
 const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, termsVersion: doctors.termsVersion };
@@ -28,19 +28,42 @@ export class DrizzleAccounts implements Accounts {
     return r ?? null;
   }
 
-  async recordSend(phone: string, ip: string, channel: string, now: Date): Promise<void> {
-    await this.handle.db.insert(codeSends).values({ phoneE164: phone, ip, channel, createdAt: now });
+  async reserveSend(
+    phone: string,
+    ipKey: string,
+    channel: string,
+    now: Date,
+    decide: (c: SendCounts) => string | null,
+  ): Promise<Reservation> {
+    return this.handle.db.transaction(async (tx) => {
+      // Always phone, then IP: one order, so two reservations cannot deadlock. Held until commit.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'send:phone:' + phone}))`);
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'send:ip:' + ipKey}))`);
+      const t = now.getTime();
+      const since = (ms: number) => new Date(t - ms);
+      const n = sql<number>`count(*)::int`;
+      // One connection inside a transaction: the three counts run in turn.
+      const [a] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(10 * MIN))));
+      const [b] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(24 * 60 * MIN))));
+      const [c] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.ip, ipKey), gte(codeSends.createdAt, since(60 * MIN))));
+      const refusal = decide({ phone10Min: a?.n ?? 0, phoneDay: b?.n ?? 0, ipHour: c?.n ?? 0 });
+      if (refusal) return { ok: false as const, refusal };
+      const [r] = await tx.insert(codeSends).values({ phoneE164: phone, ip: ipKey, channel, createdAt: now }).returning({ id: codeSends.id });
+      return { ok: true as const, id: r!.id };
+    });
   }
 
-  async countSends(phone: string, ip: string, now: Date): Promise<SendCounts> {
-    const t = now.getTime();
-    const count = sql<number>`count(*)::int`;
-    const since = (ms: number) => new Date(t - ms);
-    const [a, b, c] = await Promise.all([
-      this.handle.db.select({ n: count }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(10 * MIN)))),
-      this.handle.db.select({ n: count }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(24 * 60 * MIN)))),
-      this.handle.db.select({ n: count }).from(codeSends).where(and(eq(codeSends.ip, ip), gte(codeSends.createdAt, since(60 * MIN)))),
-    ]);
-    return { phone10Min: a[0]?.n ?? 0, phoneDay: b[0]?.n ?? 0, ipHour: c[0]?.n ?? 0 };
+  async releaseSend(id: string): Promise<void> {
+    await this.handle.db.delete(codeSends).where(eq(codeSends.id, id));
+  }
+
+  async lastChannel(phone: string, since: Date): Promise<string | null> {
+    const [r] = await this.handle.db
+      .select({ channel: codeSends.channel })
+      .from(codeSends)
+      .where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since)))
+      .orderBy(desc(codeSends.createdAt))
+      .limit(1);
+    return r?.channel ?? null;
   }
 }

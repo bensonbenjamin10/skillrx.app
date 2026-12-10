@@ -1,9 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import type { CodeChannel, Me, Session, StartSignInResponse } from '@skillrx/contracts';
+import { TERMS_VERSION, type CodeChannel, type Me, type Session, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { REFRESH_TTL_SECONDS, RESEND_AFTER_SECONDS, REUSE_GRACE_SECONDS, sendRefusal } from '../domain/policy';
+import {
+  ipKey,
+  REFRESH_TTL_SECONDS,
+  RESEND_AFTER_SECONDS,
+  REUSE_GRACE_SECONDS,
+  SMS_AFTER_WHATSAPP_SECONDS,
+  sendRefusal,
+} from '../domain/policy';
 import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
 import { SESSIONS, type Sessions } from '../repository/sessions';
 import { TokenService } from './tokens';
@@ -23,46 +30,60 @@ export class SignInService {
   ) {}
 
   async start(phone: string, wanted: CodeChannel, ip: string, now = new Date()): Promise<StartSignInResponse> {
-    const refusal = sendRefusal(await this.accounts.countSends(phone, ip, now));
-    if (refusal) throw new AppError('RATE_LIMITED', refusal);
-
-    let channel = wanted;
-    let outcome = await this.verification.start(phone, channel);
+    const key = ipKey(ip);
+    // WhatsApp says "sent" even to a number with no WhatsApp. A resend soon after a WhatsApp send goes by SMS.
+    const recent = await this.accounts.lastChannel(phone, new Date(now.getTime() - SMS_AFTER_WHATSAPP_SECONDS * 1000));
+    let channel: CodeChannel = wanted === 'whatsapp' && recent === 'whatsapp' ? 'sms' : wanted;
+    let outcome = await this.send(phone, key, channel, now);
     if (!outcome.ok && outcome.reason === 'channel_unavailable' && channel === 'whatsapp') {
-      log.warn('CODE_WHATSAPP_FALLBACK', `WhatsApp could not reach ${maskPhone(phone)}; sending by SMS`);
+      log.warn('CODE_WHATSAPP_FALLBACK', `WhatsApp is not available for ${maskPhone(phone)}; sending by SMS`);
       channel = 'sms';
-      outcome = await this.verification.start(phone, channel);
+      outcome = await this.send(phone, key, channel, now);
     }
     if (!outcome.ok) throw startError(outcome);
-    await this.accounts.recordSend(phone, ip, channel, now);
     log.info('CODE_SENT', `code sent to ${maskPhone(phone)}`, { channel });
-    return { channel, resendAfterSeconds: RESEND_AFTER_SECONDS };
+    return { channel, resendAfterSeconds: RESEND_AFTER_SECONDS, alternatives: channel === 'whatsapp' ? ['sms'] : [] };
+  }
+
+  /** Reserves the send under the limits, then calls the vendor; a send that certainly failed is un-counted. */
+  private async send(phone: string, key: string, channel: CodeChannel, now: Date): Promise<StartOutcome> {
+    const r = await this.accounts.reserveSend(phone, key, channel, now, sendRefusal);
+    if (!r.ok) throw new AppError('RATE_LIMITED', r.refusal);
+    const outcome = await this.verification.start(phone, channel);
+    if (!outcome.ok && outcome.reason !== 'unknown') await this.accounts.releaseSend(r.id);
+    return outcome;
   }
 
   async verify(phone: string, code: string, termsVersion: string, now = new Date()): Promise<Session> {
+    // Checked before the code, so an app with old terms does not spend one of the code's tries.
+    if (termsVersion !== TERMS_VERSION) throw new AppError('TERMS_OUTDATED', 'The terms have changed. Read the new terms to continue.');
     const result = await this.verification.check(phone, code);
     if (result === 'wrong') throw new AppError('CODE_INVALID', 'That code is not right. Check the message and try again.');
     if (result === 'expired') throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
     if (result === 'unavailable') throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not check the code just now. Try again.');
     const doctor = await this.accounts.signIn(phone, termsVersion, now);
     log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`);
-    return this.issue(doctor, doctor.isNew, randomUUID(), now);
+    const refresh = this.newRefresh(now);
+    await this.sessions.issue(doctor.id, randomUUID(), refresh.hash, refresh.expiresAt);
+    return this.session(doctor, doctor.isNew, refresh, now);
   }
 
   async refresh(refreshToken: string, now = new Date()): Promise<Session> {
-    const spent = await this.sessions.spend(this.tokens.hashRefresh(refreshToken), now);
-    if (spent.kind === 'reused') {
-      const raced = now.getTime() - spent.rotatedAt.getTime() < REUSE_GRACE_SECONDS * 1000;
-      if (!raced) {
-        await this.sessions.revokeFamily(spent.familyId, now);
-        log.warn('REFRESH_REUSED', 'a spent refresh token was used again; its family is revoked', { familyId: spent.familyId });
+    const next = this.newRefresh(now);
+    const r = await this.sessions.rotate(this.tokens.hashRefresh(refreshToken), next, now);
+    if (r.kind === 'reused') {
+      if (now.getTime() - r.rotatedAt.getTime() < REUSE_GRACE_SECONDS * 1000) {
+        // The app raced itself. Not a sign-out: it retries with the token the winning request got.
+        throw new AppError('CONFLICT', 'This token was just refreshed. Retry with the newest one.');
       }
+      await this.sessions.revokeFamily(r.familyId, now);
+      log.warn('REFRESH_REUSED', 'a spent refresh token was used again; its family is revoked', { familyId: r.familyId });
       throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
     }
-    if (spent.kind === 'invalid') throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
-    const doctor = await this.accounts.findById(spent.doctorId);
+    if (r.kind === 'invalid') throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
+    const doctor = await this.accounts.findById(r.doctorId);
     if (!doctor) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
-    return this.issue(doctor, false, spent.familyId, now);
+    return this.session(doctor, false, next, now);
   }
 
   async signOut(refreshToken: string, now = new Date()): Promise<void> {
@@ -75,16 +96,21 @@ export class SignInService {
     return { id: d.id, phone: d.phoneE164, displayName: d.displayName, termsVersion: d.termsVersion };
   }
 
-  private async issue(doctor: DoctorRow, isNew: boolean, familyId: string, now: Date): Promise<Session> {
+  terms(): Terms {
+    return { version: TERMS_VERSION };
+  }
+
+  private newRefresh(now: Date): { token: string; hash: string; expiresAt: Date } {
+    return { ...this.tokens.newRefresh(), expiresAt: new Date(now.getTime() + REFRESH_TTL_SECONDS * 1000) };
+  }
+
+  private session(doctor: DoctorRow, isNew: boolean, refresh: { token: string; expiresAt: Date }, now: Date): Session {
     const access = this.tokens.signAccess(doctor.id, now);
-    const refresh = this.tokens.newRefresh();
-    const refreshExpiresAt = new Date(now.getTime() + REFRESH_TTL_SECONDS * 1000);
-    await this.sessions.issue(doctor.id, familyId, refresh.hash, refreshExpiresAt);
     return {
       accessToken: access.token,
       accessExpiresAt: access.expiresAt.toISOString(),
       refreshToken: refresh.token,
-      refreshExpiresAt: refreshExpiresAt.toISOString(),
+      refreshExpiresAt: refresh.expiresAt.toISOString(),
       doctor: { id: doctor.id, displayName: doctor.displayName, isNew },
     };
   }
@@ -98,6 +124,8 @@ function startError(o: Exclude<StartOutcome, { ok: true }>): AppError {
       return new AppError('RATE_LIMITED', 'Too many codes for this number. Try again in 10 minutes.');
     case 'channel_unavailable':
       return new AppError('DEPENDENCY_UNAVAILABLE', 'We could not send a code to this number. Try again later.');
+    case 'unknown':
+      return new AppError('DEPENDENCY_UNAVAILABLE', 'Sending is slow right now. If a code arrives, use it; otherwise try again.');
     default:
       return new AppError('DEPENDENCY_UNAVAILABLE', 'We could not send a code just now. Try again.');
   }

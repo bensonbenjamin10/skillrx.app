@@ -16,7 +16,8 @@ export const REUSE_GRACE_SECONDS = 20;
 export const SEND_LIMITS = {
   perPhone10Min: 3,
   perPhoneDay: 10,
-  perIpHour: 20,
+  /** Generous: Indian mobile carriers put many people behind one IPv4 address. IPv6 counts by /64. */
+  perIpHour: 30,
 } as const;
 
 export interface SendCounts {
@@ -32,3 +33,21 @@ export function sendRefusal(c: SendCounts): string | null {
   if (c.ipHour >= SEND_LIMITS.perIpHour) return 'Too many codes from this network. Try again in an hour.';
   return null;
 }
+
+/**
+ * The key the per-IP limit counts by. IPv4 as is; IPv6 by its /64, since one subscriber holds a whole /64 and could
+ * otherwise rotate through addresses for fresh limits.
+ */
+export function ipKey(ip: string): string {
+  const v4 = /^(?:::ffff:)?(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (v4) return v4[1]!;
+  if (!ip.includes(':')) return ip;
+  const [head = '', tail = ''] = ip.toLowerCase().split('::');
+  const h = head ? head.split(':') : [];
+  const t = tail ? tail.split(':') : [];
+  const groups = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
+/** A resend within this window after a WhatsApp send goes by SMS: WhatsApp cannot tell us it failed to arrive. */
+export const SMS_AFTER_WHATSAPP_SECONDS = 10 * 60;

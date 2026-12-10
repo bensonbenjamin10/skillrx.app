@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  /** Which deployment this is. Production refuses the dev code sender. */
-  APP_ENV: z.enum(['local', 'staging', 'production']).default('local'),
+  /** Which deployment this is. Required, with no default, so a deploy that forgets it fails to boot. */
+  APP_ENV: z.enum(['local', 'staging', 'production']),
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z.string().default(''),
@@ -15,7 +15,7 @@ const Env = z.object({
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
-  /** The one code the dev sender accepts. Local and tests default to 000000; staging must set its own. */
+  /** The one code the dev sender accepts. Only local falls back to 000000; staging must set its own. */
   DEV_VERIFICATION_CODE: z.string().regex(/^\d{6}$/).optional(),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
@@ -29,6 +29,7 @@ function problems(env: Env): string[] {
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
   if (env.APP_ENV === 'production' && !twilio.every(Boolean)) out.push('TWILIO_* (required in production)');
   if (env.APP_ENV === 'production' && env.DEV_VERIFICATION_CODE) out.push('DEV_VERIFICATION_CODE (not allowed in production)');
+  if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
     out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
   return out;

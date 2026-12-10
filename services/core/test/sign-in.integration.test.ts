@@ -59,12 +59,18 @@ describe('a doctor signs up with a code, stays signed in, and signs out', () => 
   it('sends a code by WhatsApp', async () => {
     const r = await call('POST', '/v1/auth/start', { phone });
     expect(r.status).toBe(200);
-    expect(r.json).toEqual({ channel: 'whatsapp', resendAfterSeconds: 30 });
+    expect(r.json).toEqual({ channel: 'whatsapp', resendAfterSeconds: 30, alternatives: ['sms'] });
+  });
+
+  it('serves the current terms version', async () => {
+    expect((await call('GET', '/v1/terms')).json).toEqual({ version: TERMS_VERSION });
   });
 
   it('a wrong code says so, and the terms must be the current ones', async () => {
     expect((await call('POST', '/v1/auth/verify', { phone, code: '000001', termsVersion: TERMS_VERSION })).json.error.code).toBe('CODE_INVALID');
-    expect((await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: '2020-01-01' })).status).toBe(400);
+    const old = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: '2020-01-01' });
+    expect(old.status).toBe(409);
+    expect(old.json.error.code).toBe('TERMS_OUTDATED');
   });
 
   it('the right code creates the doctor, records the terms, and returns a session', async () => {
@@ -86,20 +92,28 @@ describe('a doctor signs up with a code, stays signed in, and signs out', () => 
     expect(r.json).toMatchObject({ phone, termsVersion: TERMS_VERSION });
   });
 
-  it('signing in again on the same phone is the same doctor, not a new one', async () => {
-    await call('POST', '/v1/auth/start', { phone });
+  it('a resend soon after a WhatsApp send goes by SMS; signing in again is the same doctor', async () => {
+    expect((await call('POST', '/v1/auth/start', { phone })).json.channel).toBe('sms');
     const r = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION });
     expect(r.json.doctor.isNew).toBe(false);
     const [n] = await sql`select count(*)::int as n from identity.doctors where phone_e164 = ${phone}`;
     expect(n?.n).toBe(1);
   });
 
-  it('refresh rotates: the new token works, the spent one does not', async () => {
+  it('refresh rotates; the spent token replayed at once is a retryable conflict, not a sign-out', async () => {
     const r = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
     expect(r.status).toBe(200);
     expect(r.json.refreshToken).not.toBe(refresh);
-    expect((await call('POST', '/v1/auth/refresh', { refreshToken: refresh })).status).toBe(401);
+    const raced = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
+    expect(raced.status).toBe(409);
+    expect(raced.json.error.code).toBe('CONFLICT');
     refresh = r.json.refreshToken;
+  });
+
+  it('two concurrent refreshes with one token: exactly one wins', async () => {
+    const both = await Promise.all([1, 2].map(() => call('POST', '/v1/auth/refresh', { refreshToken: refresh })));
+    expect(both.map((b) => b.status).sort()).toEqual([200, 409]);
+    refresh = both.find((b) => b.status === 200)!.json.refreshToken;
   });
 
   it('a spent token replayed after the race window revokes the chain', async () => {
@@ -117,9 +131,10 @@ describe('a doctor signs up with a code, stays signed in, and signs out', () => 
     expect((await call('POST', '/v1/auth/refresh', { refreshToken: s.json.refreshToken })).status).toBe(401);
   });
 
-  it('a fourth code inside 10 minutes is refused', async () => {
-    const r = await call('POST', '/v1/auth/start', { phone });
-    expect(r.status).toBe(429);
-    expect(r.json.error.code).toBe('RATE_LIMITED');
+  it('parallel sends cannot dodge the limit: of ten at once on a fresh number, exactly three go out', async () => {
+    const fresh = `+9197${String(Date.now()).slice(-8)}`;
+    const all = await Promise.all(Array.from({ length: 10 }, () => call('POST', '/v1/auth/start', { phone: fresh, channel: 'sms' })));
+    expect(all.filter((r) => r.status === 200)).toHaveLength(3);
+    expect(all.filter((r) => r.status === 429)).toHaveLength(7);
   });
 });

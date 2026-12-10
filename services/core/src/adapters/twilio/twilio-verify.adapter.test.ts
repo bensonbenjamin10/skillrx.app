@@ -22,6 +22,8 @@ describe('TwilioVerifyAdapter', () => {
     expect(await new TwilioVerifyAdapter(cfg, fake(400, { code: 68008 })).start('+919812345678', 'whatsapp')).toEqual({ ok: false, reason: 'channel_unavailable' });
     expect(await new TwilioVerifyAdapter(cfg, fake(400, { code: 60200 })).start('+1', 'sms')).toEqual({ ok: false, reason: 'invalid_phone' });
     expect(await new TwilioVerifyAdapter(cfg, fake(429, { code: 60203 })).start('+919812345678', 'sms')).toEqual({ ok: false, reason: 'rate_limited' });
+    expect(await new TwilioVerifyAdapter(cfg, fake(400, { code: 60205 })).start('+914422334455', 'sms')).toEqual({ ok: false, reason: 'invalid_phone' });
+    expect(await new TwilioVerifyAdapter(cfg, fake(429, { code: 20429 })).start('+919812345678', 'sms')).toEqual({ ok: false, reason: 'unavailable' });
     expect(await new TwilioVerifyAdapter(cfg, fake(500, {})).start('+919812345678', 'sms')).toEqual({ ok: false, reason: 'unavailable' });
   });
   it('checks a code: approved, wrong, expired', async () => {
@@ -29,6 +31,12 @@ describe('TwilioVerifyAdapter', () => {
     expect(await new TwilioVerifyAdapter(cfg, fake(200, { status: 'pending' })).check('+919812345678', '123456')).toBe('wrong');
     expect(await new TwilioVerifyAdapter(cfg, fake(404, { code: 20404 })).check('+919812345678', '123456')).toBe('expired');
     expect(await new TwilioVerifyAdapter(cfg, fake(429, { code: 60202 })).check('+919812345678', '123456')).toBe('expired');
+    for (const status of ['canceled', 'expired', 'max_attempts_reached', 'failed'])
+      expect(await new TwilioVerifyAdapter(cfg, fake(200, { status })).check('+919812345678', '123456')).toBe('expired');
+  });
+  it('a timeout is unknown (the code may still arrive)', async () => {
+    const slow = (async () => { throw Object.assign(new Error('timed out'), { name: 'TimeoutError' }); }) as unknown as typeof fetch;
+    expect(await new TwilioVerifyAdapter(cfg, slow).start('+919812345678', 'sms')).toEqual({ ok: false, reason: 'unknown' });
   });
   it('reports unavailable when Twilio cannot be reached', async () => {
     const down = (async () => { throw new TypeError('fetch failed'); }) as unknown as typeof fetch;

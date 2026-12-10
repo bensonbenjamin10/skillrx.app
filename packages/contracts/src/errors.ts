@@ -14,6 +14,8 @@ export const ErrorCode = z.enum([
   'CODE_INVALID',
   /** The sign-in code expired or was tried too often. The doctor asks for a new one. */
   'CODE_EXPIRED',
+  /** The app showed older terms than the current ones. It fetches GET /v1/terms, shows them, and retries. */
+  'TERMS_OUTDATED',
   'RATE_LIMITED',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',

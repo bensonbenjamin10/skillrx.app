@@ -9,10 +9,15 @@ import { log } from '../../platform/log';
 const BASE = 'https://verify.twilio.com/v2/Services';
 const TIMEOUT_MS = 8000;
 
-/** The channel cannot reach this number: no WhatsApp on it, WhatsApp not set up on the service, landline for SMS. */
-const CHANNEL_UNAVAILABLE = new Set([60205, 60223, 68008, 63003, 63024]);
-const INVALID_PHONE = new Set([60200, 21211, 21614, 60410, 60605]);
-const RATE_LIMITED = new Set([60203, 60212, 20429]);
+/**
+ * WhatsApp is not set up on the Verify service. These are the only synchronous signs: a number with no WhatsApp
+ * still gets 201 pending, which is why the service sends a quick resend by SMS.
+ */
+const CHANNEL_UNAVAILABLE = new Set([60223, 68008]);
+/** The number cannot get codes: invalid, landline for SMS, blocked prefix, country not enabled. */
+const INVALID_PHONE = new Set([60200, 60205, 21211, 21614, 60410, 60605]);
+/** Verify's own per-number limits. (20429, the account-wide API throttle, is `unavailable`: retry soon.) */
+const RATE_LIMITED = new Set([60203, 60212]);
 
 export interface TwilioVerifyConfig {
   accountSid: string;
@@ -31,7 +36,7 @@ export class TwilioVerifyAdapter implements VerificationPort {
 
   async start(phone: string, channel: CodeChannel): Promise<StartOutcome> {
     const res = await this.post('Verifications', { To: phone, Channel: channel });
-    if (res.kind === 'down') return { ok: false, reason: 'unavailable' };
+    if (res.kind === 'down') return { ok: false, reason: res.timedOut ? 'unknown' : 'unavailable' };
     if (res.status === 200 || res.status === 201) return { ok: true };
     const code = res.body.code ?? 0;
     log.warn('TWILIO_VERIFY_START_FAILED', `verify start failed (${channel})`, { twilioCode: code, status: res.status });
@@ -44,7 +49,11 @@ export class TwilioVerifyAdapter implements VerificationPort {
   async check(phone: string, code: string): Promise<CheckOutcome> {
     const res = await this.post('VerificationCheck', { To: phone, Code: code });
     if (res.kind === 'down') return 'unavailable';
-    if (res.status === 200) return res.body.status === 'approved' ? 'approved' : 'wrong';
+    if (res.status === 200) {
+      if (res.body.status === 'approved') return 'approved';
+      if (res.body.status === 'pending') return 'wrong';
+      return 'expired'; // canceled, expired, max_attempts_reached, failed: this verification is over.
+    }
     // 20404: no pending verification (expired, already used, or locked after too many tries). 60202: too many tries.
     if (res.status === 404 || res.body.code === 20404 || res.body.code === 60202) return 'expired';
     log.warn('TWILIO_VERIFY_CHECK_FAILED', 'verify check failed', { twilioCode: res.body.code ?? 0, status: res.status });
@@ -54,7 +63,7 @@ export class TwilioVerifyAdapter implements VerificationPort {
   private async post(
     path: 'Verifications' | 'VerificationCheck',
     form: Record<string, string>,
-  ): Promise<{ kind: 'ok'; status: number; body: { code?: number; status?: string } } | { kind: 'down' }> {
+  ): Promise<{ kind: 'ok'; status: number; body: { code?: number; status?: string } } | { kind: 'down'; timedOut: boolean }> {
     try {
       const res = await this.fetchImpl(`${BASE}/${encodeURIComponent(this.cfg.serviceSid)}/${path}`, {
         method: 'POST',
@@ -67,7 +76,7 @@ export class TwilioVerifyAdapter implements VerificationPort {
     } catch (e) {
       // Never log the raw error: it can carry the URL. The name is enough (TimeoutError, TypeError).
       log.warn('TWILIO_VERIFY_UNREACHABLE', `verify ${path} unreachable`, { error: e instanceof Error ? e.name : 'unknown' });
-      return { kind: 'down' };
+      return { kind: 'down', timedOut: e instanceof Error && e.name === 'TimeoutError' };
     }
   }
 }

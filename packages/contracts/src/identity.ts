@@ -4,8 +4,14 @@ import { route } from './route';
 /** A phone number in E.164: a plus, a country code, and the number. The app formats it before sending. */
 export const PhoneE164 = z.string().regex(/^\+[1-9]\d{7,14}$/, 'phone must be in E.164, like +919812345678');
 
-/** The terms a doctor accepts when signing in. Bump it when the terms change; the app shows the new text. */
+/**
+ * The terms a doctor accepts when signing in. The server holds the current version and serves it at GET /v1/terms,
+ * so a bump never strands an installed app: an older one gets TERMS_OUTDATED, fetches the new terms and retries.
+ */
 export const TERMS_VERSION = '2026-12-10';
+
+export const Terms = z.object({ version: z.string() });
+export type Terms = z.infer<typeof Terms>;
 
 export const CodeChannel = z.enum(['whatsapp', 'sms']);
 export type CodeChannel = z.infer<typeof CodeChannel>;
@@ -18,6 +24,11 @@ export const StartSignInResponse = z.object({
   channel: CodeChannel,
   /** Seconds before "send again" is offered. */
   resendAfterSeconds: z.number().int().nonnegative(),
+  /**
+   * Channels the app offers as "Didn't get it? Send by …". WhatsApp reports success even when the number has no
+   * WhatsApp, so after a WhatsApp send this is ['sms'], and a resend within 10 minutes goes by SMS on its own.
+   */
+  alternatives: z.array(CodeChannel),
 });
 export type StartSignInResponse = z.infer<typeof StartSignInResponse>;
 
@@ -25,7 +36,8 @@ export type StartSignInResponse = z.infer<typeof StartSignInResponse>;
 export const VerifySignInBody = z.object({
   phone: PhoneE164,
   code: z.string().regex(/^\d{4,8}$/, 'code is 4 to 8 digits'),
-  termsVersion: z.literal(TERMS_VERSION),
+  /** The terms version the app showed. Not the current one: TERMS_OUTDATED. */
+  termsVersion: z.string().min(1),
 });
 export type VerifySignInBody = z.infer<typeof VerifySignInBody>;
 
@@ -69,5 +81,6 @@ export const identityRoutes = {
   verifySignIn: route({ method: 'POST', path: '/v1/auth/verify', body: VerifySignInBody, response: Session }),
   refresh: route({ method: 'POST', path: '/v1/auth/refresh', body: RefreshBody, response: Session }),
   signOut: route({ method: 'POST', path: '/v1/auth/sign-out', body: SignOutBody, response: SignOutResponse }),
+  terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
   me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
 } as const;

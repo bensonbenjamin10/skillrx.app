@@ -16,7 +16,9 @@ export type StartOutcome =
   | { ok: false; reason: 'invalid_phone' }
   /** The vendor's own limit for this number. */
   | { ok: false; reason: 'rate_limited' }
-  | { ok: false; reason: 'unavailable' };
+  | { ok: false; reason: 'unavailable' }
+  /** Timed out: the code may still arrive. The send stays counted. */
+  | { ok: false; reason: 'unknown' };
 
 export type CheckOutcome = 'approved' | 'wrong' | 'expired' | 'unavailable';
 

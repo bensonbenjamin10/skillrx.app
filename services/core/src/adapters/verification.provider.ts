@@ -15,8 +15,11 @@ export function verificationFor(env: Env): VerificationPort {
     });
   }
   if (env.APP_ENV === 'production') throw new Error('Twilio is required in production');
-  log.warn('DEV_CODE_SENDER_ACTIVE', `sign-in codes use the dev sender (${env.APP_ENV})`);
-  return new DevVerificationAdapter(env.DEV_VERIFICATION_CODE ?? '000000');
+  // env.ts makes staging set its own code; only a local run may use the well-known one.
+  const code = env.DEV_VERIFICATION_CODE ?? (env.APP_ENV === 'local' ? '000000' : null);
+  if (!code) throw new Error('DEV_VERIFICATION_CODE is required outside local');
+  log.warn('DEV_CODE_SENDER_ACTIVE', `sign-in codes use the dev sender (${env.APP_ENV}); run one replica`);
+  return new DevVerificationAdapter(code);
 }
 
 export const verificationProvider: Provider = { provide: VERIFICATION, inject: [ENV], useFactory: verificationFor };

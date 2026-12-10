@@ -1,5 +1,5 @@
-import { Body, Controller, HttpCode, Inject, Post, Req } from '@nestjs/common';
-import { routes, type Session, type SignOutResponse, type StartSignInResponse } from '@skillrx/contracts';
+import { Body, Controller, Get, HttpCode, Inject, Post, Req } from '@nestjs/common';
+import { routes, type Session, type SignOutResponse, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import type { FastifyRequest } from 'fastify';
 import { parseBody } from '../../../platform/contract';
 import { SignInService } from '../service/sign-in.service';
@@ -9,6 +9,11 @@ const r = routes.identity;
 @Controller()
 export class AuthController {
   constructor(@Inject(SignInService) private readonly signIn: SignInService) {}
+
+  @Get(r.terms.path)
+  terms(): Terms {
+    return r.terms.response.parse(this.signIn.terms());
+  }
 
   @Post(r.startSignIn.path)
   @HttpCode(200)
