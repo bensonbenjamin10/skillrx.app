@@ -1,0 +1,47 @@
+# 01 — Architecture
+
+## Shape
+
+```
+apps/learner      Expo + RN-Web: iOS, Android (phone and tablet), web
+apps/console      Next.js: content review, curriculum, plans, support
+services/core     NestJS on Fastify: the only API and the only DB client
+packages/db       Drizzle schema and generated migrations (single owner)
+packages/contracts  zod schemas for every /v1 route; the client-server seam
+packages/api-client typed client and hooks generated from contracts
+packages/ui       RN primitives (Screen, layout seam, reader blocks)
+packages/tokens   design tokens (from Figma)
+tools/            architecture lint, size budgets, vendor check, contract check
+```
+
+## Layering inside `services/core`
+
+`modules/<context>/{http,service,repository,domain}` plus `adapters/<vendor>`.
+Controller → service → repository interface → domain. SQL only in `*.repository.ts`. Every route declares a contract
+schema. Database rows never reach the wire.
+
+## Bounded contexts
+
+| Context | Owns |
+| --- | --- |
+| identity | doctors, phones, sessions, devices, profile, segment |
+| curriculum | specialties, textbooks as maps (book → part → chapter → topic), exams, syllabi, weightings, calendars |
+| content | notes, figures, tables, cards, questions per topic; versions, provenance, reviewer sign-off |
+| path | goal, target exam and date, the plan, Today, re-planning |
+| learning | reading sessions and positions, highlights, card reviews, question attempts, progress |
+| engagement | buddy, streaks, reminders, (later) discussions |
+| live | live and recorded sessions (after the spine) |
+| billing | plans, meters, limits, usage, store subscriptions, entitlements |
+| ai | the AI port's use cases: drafting, review, explanation |
+| messaging | WhatsApp, push, email |
+| ops | console auth, audit log, jobs, reports |
+
+## Ports
+
+See ADR-0001 §8. Ports exist only at real provider boundaries.
+
+## Metering
+
+One atomic server call: `consume(doctorId, meterKey, amount, refId) → { allowed, used, limit, remaining }`. Meters and
+per-plan limits are configuration rows (Medico ADR-0008). Unique-content de-duplication: re-opening the same section
+does not count twice.

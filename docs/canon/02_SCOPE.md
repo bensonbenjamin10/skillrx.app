@@ -1,0 +1,17 @@
+# 02 — Scope
+
+## In scope
+
+- Doctors in four segments: MBBS student, PG aspirant, Resident, Clinical practice (switchable).
+- Goal and exam driven paths over licensed textbook curricula. Pilot: Medicine (Harrison's), Surgery, OBGYN residency;
+  NEET SS, USMLE, AMC, PLAB paths.
+- Notes-driven learning: reader, cards (spaced recall), questions, mocks, live and recorded sessions.
+- Metered freemium with store subscriptions.
+
+## Non-goals (Project Y's drift, named so it does not return)
+
+- A clinical decision-support or point-of-care reference tool as the product's centre.
+- A general social network. Discussions hang off a topic.
+- Drug databases and calculators, unless a path step needs them.
+- Video-first lessons. Video may support a note; it never replaces it.
+- Multi-tenancy.
