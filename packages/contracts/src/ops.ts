@@ -22,7 +22,10 @@ export const McpConnectionParams = z.object({ id: z.uuid() }).strict();
 export const McpAuthorizationView = z.object({
   requestId: z.uuid(),
   app: McpApp,
-  /** The name the app registered with ("Claude"); shown beside the app we recognised from its callback. */
+  /**
+   * The name the app registered with. Anyone can register any name, so the page shows it as "it calls itself …
+   * (unverified)"; the app named in the title comes from the callback address, which the server checks.
+   */
   clientName: z.string(),
   /** The full callback address the answer goes to, shown so the person can see where it goes. */
   redirectUri: z.string(),
@@ -30,7 +33,13 @@ export const McpAuthorizationView = z.object({
   abilities: z.array(z.string()),
   /** False while ADMIN_MCP_WRITES_ENABLED is off: the app can read only. */
   writesEnabled: z.boolean(),
+  /** Requests last 2 minutes from when the AI app opened the browser. */
   expiresAt: z.iso.datetime(),
+  startedAt: z.iso.datetime(),
+  /** By the server's clock, so the page does not depend on the device's. */
+  startedSecondsAgo: z.number().int().nonnegative(),
+  /** The browser that started the request: "Chrome on macOS", a masked IP, and whether that is the browser reading this. */
+  startedFrom: z.object({ browser: z.string(), ip: z.string(), sameAsThisBrowser: z.boolean() }),
 });
 export type McpAuthorizationView = z.infer<typeof McpAuthorizationView>;
 

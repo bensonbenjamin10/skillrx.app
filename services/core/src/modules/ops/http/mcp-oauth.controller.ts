@@ -89,7 +89,7 @@ export class McpOAuthController {
     ensureOn(this.config);
     if (this.throttled(req, reply, 'authorize')) return;
     try {
-      const target = await this.oauth.startAuthorization(AuthorizeQuery.parse(req.query ?? {}));
+      const target = await this.oauth.startAuthorization(AuthorizeQuery.parse(req.query ?? {}), { userAgent: req.headers['user-agent'], ip: req.ip });
       return reply.status(302).header('location', target).send();
     } catch (e) {
       return this.fail(reply, e);

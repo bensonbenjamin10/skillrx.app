@@ -1,4 +1,4 @@
-import { DoctorCredentials, type HealthResponse, type Me, type OnboardingOptions } from '@skillrx/contracts';
+import { type AdminDoctor, DoctorCredentials, type HealthResponse, type Me, type OnboardingOptions } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
@@ -90,19 +90,24 @@ const setCredentials = writeTool({
   input: z.object({ doctorId: z.uuid().optional(), credentials: DoctorCredentials.nullable() }),
   async prepare({ api, doctorId: self }, input): Promise<PreparedChange> {
     const id = input.doctorId ?? self;
-    const me = id === self ? await callJson<Me>(api, { method: 'GET', path: '/v1/me' }) : null;
+    // Who, and what they have now, from identity's own admin route: the card names the doctor, never just an id.
+    const doctor = await callJson<AdminDoctor>(api, { method: 'GET', path: `/v1/admin/doctors/${seg(id)}` });
+    const mine = id === self;
+    const name = doctor.displayName ?? 'a doctor with no name yet';
     const next = input.credentials;
     return {
-      headline: `${next ? 'Set' : 'Clear'} credentials for ${me ? 'you' : `doctor ${id}`}`,
+      headline: `${next ? 'Set' : 'Clear'} credentials for ${mine ? 'you' : name}`,
       facts: [
-        { label: 'Credentials', value: next ?? '(none)', before: me ? (me.credentials ?? '(none)') : undefined },
-        ...(me?.displayName ? [{ label: 'Trust line will read', value: next ? `${me.displayName}, ${next}` : me.displayName }] : []),
+        { label: 'Doctor', value: mine ? `${name} (you)` : name },
+        { label: 'Credentials', value: next ?? '(none)', before: doctor.credentials ?? '(none)' },
+        ...(doctor.displayName ? [{ label: 'Trust line will read', value: next ? `${doctor.displayName}, ${next}` : doctor.displayName }] : []),
+        { label: 'Account id', value: doctor.id },
       ],
-      impact: 'Your next sign-offs carry this name. Notes already live keep the name they were signed with.',
-      warnings: me && !me.displayName ? ['You have no name yet; set it in the SkillRx app.'] : [],
-      undo: 'Set the old credentials again.',
+      impact: `${mine ? 'Your' : 'Their'} next sign-offs carry this name. Notes already live keep the name they were signed with.`,
+      warnings: doctor.displayName ? [] : [`${mine ? 'You have' : 'This doctor has'} no name yet; it is set in the SkillRx app.`],
+      undo: doctor.credentials ? `Set “${doctor.credentials}” again.` : 'Clear the credentials again.',
       steps: [{ method: 'PUT', path: `/v1/admin/doctors/${seg(id)}/credentials`, body: { credentials: next }, label: 'Save credentials' }],
-      after: id === self ? { tool: 'who_am_i', args: {} } : undefined,
+      after: mine ? { tool: 'who_am_i', args: {} } : undefined,
     };
   },
 });

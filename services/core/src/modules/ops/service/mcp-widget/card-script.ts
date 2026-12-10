@@ -1,6 +1,7 @@
 /**
  * The card's script (MCP Apps, with ChatGPT's window.openai as a fallback). It draws a CardView from the tool result
- * with textContent only (no HTML from data), and calls `confirm_change` through the host. No network access.
+ * with textContent only (no HTML from data), and calls `confirm_change` through the host, sending the card's key (from
+ * the result's `_meta`, which the model never sees) for a change learners will see. No network access.
  */
 export const CARD_JS = String.raw`(function(){'use strict';
 var openai=typeof window.openai==='object'&&window.openai?window.openai:null,pending={},next=1,app=document.getElementById('app');
@@ -28,14 +29,17 @@ function card(v,meta,nested){
   if(v.after){var a=el('div','after');a.appendChild(card(v.after,null,true));c.appendChild(a)}
   return c}
 function confirmBox(c,v,meta){
-  var code=meta['skillrx/typedCode'],input=null;
+  var code=meta['skillrx/typedCode'],key=meta['skillrx/cardKey'],input=null,live=v.tier==='live';
   if(v.needsCode){var p=el('div','code');if(code){p.appendChild(document.createTextNode('To confirm, type '));p.appendChild(el('b',null,code));p.appendChild(document.createTextNode(' below.'))}else p.textContent='This chat app cannot show the confirmation code here, so this change cannot be confirmed from it.';c.appendChild(p)}
-  var row=el('div','actions'),ok=el('button','primary '+v.tier,v.tier==='live'?'Publish':v.tier==='irreversible'?'Withdraw':'Confirm'),no=el('button',null,'Cancel'),st=el('span','status');
+  if(live&&!key)c.appendChild(el('div','code','This chat app did not give the card its key, so this change cannot be confirmed from it.'));
+  var row=el('div','actions'),ok=el('button','primary '+v.tier,live?'Publish':v.tier==='irreversible'?'Withdraw':'Confirm'),no=el('button',null,'Cancel'),st=el('span','status');
   if(v.needsCode){input=el('input');input.inputMode='numeric';input.maxLength=4;input.setAttribute('aria-label','Confirmation code');row.appendChild(input);ok.disabled=true;input.addEventListener('input',function(){ok.disabled=input.value.trim().length!==4})}
+  if(live&&!key)ok.disabled=true;
   row.appendChild(ok);row.appendChild(no);row.appendChild(st);c.appendChild(row);
-  ok.addEventListener('click',function(){ok.disabled=no.disabled=true;st.textContent='Applying…';var args={confirmationId:v.confirmationId};if(input)args.typedCode=input.value.trim();
+  var fallback=null;if(live&&key&&code){fallback=el('div','undo');fallback.appendChild(document.createTextNode('If Publish does not work in this chat app, type this code to the chat instead: '));fallback.appendChild(el('b',null,code));c.appendChild(fallback)}
+  ok.addEventListener('click',function(){ok.disabled=no.disabled=true;st.textContent='Applying…';var args={confirmationId:v.confirmationId};if(input)args.typedCode=input.value.trim();if(live)args.cardKey=key;
     callTool('confirm_change',args).then(function(r){var sc=r&&r.structuredContent;if(sc&&sc.view){render(sc.view,null)}else st.textContent='Done. Ask the chat to show it.'},function(e){st.textContent=e.message;ok.disabled=no.disabled=false})});
-  no.addEventListener('click',function(){ok.disabled=no.disabled=true;if(input)input.disabled=true;st.textContent='Cancelled. Nothing changed.'})}
+  no.addEventListener('click',function(){ok.disabled=no.disabled=true;if(input)input.disabled=true;if(fallback)fallback.remove();st.textContent='Cancelled. Nothing changed.'})}
 function render(view,meta){app.textContent='';if(view)app.appendChild(card(view,meta,false));resized()}
 function onResult(p){var sc=p&&p.structuredContent;if(sc&&sc.view)render(sc.view,p._meta||null)}
 if(openai){theme(openai.theme);var show=function(){if(openai.toolOutput)onResult({structuredContent:openai.toolOutput,_meta:openai.toolResponseMetadata})};

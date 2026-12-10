@@ -20,13 +20,19 @@ export interface McpSession {
 }
 
 export const CONFIRM_TOOL = 'confirm_change';
-/** The `_meta` key carrying an irreversible change's code to the card only. */
+/** `_meta` keys carrying a change's code and the card's key to the card only: hosts keep `_meta` out of the model's context. */
 export const TYPED_CODE_META = 'skillrx/typedCode';
-const ConfirmInput = z.object({ confirmationId: z.string().min(20).max(100), typedCode: z.string().max(10).optional() });
+export const CARD_KEY_META = 'skillrx/cardKey';
+const ConfirmInput = z.object({
+  confirmationId: z.string().min(20).max(100),
+  typedCode: z.string().max(10).optional(),
+  /** Sent by the card's Confirm button only; the model never has it. */
+  cardKey: z.string().max(100).optional(),
+});
 
 const INSTRUCTIONS = `SkillRx admin runs SkillRx's content work for an admin doctor: books and chapters, topic drafts (import, check, replace, discard), the sign-off that publishes a note to learners, withdrawals, the audit trail, onboarding options and the API's health.
 Every result is shown as a card. Reply in at most two lines and do not redraw the card as a table. Each result also gives you its rows as data with ids, for follow-ups.
-Writes are two steps: a tool returns a PREVIEW card and nothing changes until the admin confirms. Call confirm_change only after they clearly say yes to that preview. A withdrawal needs a code only the card shows; never guess it.
+Writes are two steps: a tool returns a PREVIEW card and nothing changes until the admin confirms. For a draft change, call confirm_change only after they clearly say yes to that preview. A publish (learners will see it) and a withdrawal are confirmed by the admin on the card, or by a code only the card shows that they type to you; never guess a code.
 To import a note, read the topic's JSON file (content/<specialty>/<slug>.json) and pass the whole object as "document" to validate_topic, then import_topic_draft. Before publish_topic, show the draft with get_topic_draft (includeDocument: true to review it) and pass the contentHash the admin reviewed.`;
 
 const json = (s: z.ZodType): Record<string, unknown> => {
@@ -105,7 +111,7 @@ export class McpToolbox {
         name: CONFIRM_TOOL,
         title: 'Confirm a previewed change',
         description:
-          'Commits a change a preview card showed. Call it ONLY after the admin has clearly said to go ahead with that exact preview (or pressed Confirm on the card). For a withdrawal, typedCode is the code the admin types from the card; never make one up.',
+          'Commits a change a preview card showed. Call it ONLY after the admin has clearly said to go ahead with that exact preview. For a publish or a withdrawal, typedCode is the code the admin types from the card; never make one up (the card’s own button confirms those without you).',
         inputSchema: json(ConfirmInput),
         annotations: { title: 'Confirm a previewed change', readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
         _meta: meta('Applying the change…', 'Change applied'),
@@ -165,8 +171,8 @@ export class McpToolbox {
         phase = 'commit';
         if (!visible.some((t) => t.tier !== 'read')) throw new ToolRefusal('MCP_WRITES_OFF', 'Changes through AI apps are switched off.');
         const input = ConfirmInput.parse(args);
-        const out = await this.executor.confirm(session.api, session.doctorId, input);
-        tier = 'live';
+        const out = await this.executor.confirm(session.api, { doctorId: session.doctorId, grantId: session.grantId }, input);
+        tier = out.tier;
         await record(out.status === 'committed' ? 'ok' : 'failed', out.error?.code ?? null);
         return this.outcome(out, session);
       }
@@ -182,7 +188,7 @@ export class McpToolbox {
       phase = 'preview';
       const prepared = await tool.prepare({ api: session.api, doctorId: session.doctorId }, input);
       tier = prepared.tier ?? tool.tier;
-      const { confirmationId, expiresAt, typedCode } = await this.executor.preview({
+      const { confirmationId, expiresAt, typedCode, cardKey } = await this.executor.preview({
         doctorId: session.doctorId,
         grantId: session.grantId,
         tool: tool.name,
@@ -190,12 +196,15 @@ export class McpToolbox {
         prepared,
       });
       await record('ok', null);
-      const ask = typedCode
-        ? ' This cannot be undone, so the admin types a code that only the card shows them; you cannot confirm it for them.'
-        : ` The admin confirms on the card; if they say yes in chat instead, call confirm_change with confirmationId ${confirmationId}.`;
-      const view: CardView = { kind: 'confirm', title: prepared.headline, tier, facts: prepared.facts, impact: prepared.impact, notes: prepared.warnings, undo: prepared.undo, confirmationId, expiresAt, needsCode: !!typedCode };
+      const ask =
+        tier === 'irreversible'
+          ? ' This cannot be undone, so the admin types a code that only the card shows them; you cannot confirm it for them.'
+          : tier === 'live'
+            ? ' Learners will see this, so the admin confirms it with the button on the card; you cannot confirm it for them. If the card’s button does not work here, they type the code the card shows to you, and you pass it as typedCode.'
+            : ` The admin confirms on the card; if they say yes in chat instead, call confirm_change with confirmationId ${confirmationId}.`;
+      const view: CardView = { kind: 'confirm', title: prepared.headline, tier, facts: prepared.facts, impact: prepared.impact, notes: prepared.warnings, undo: prepared.undo, confirmationId, expiresAt, needsCode: tier === 'irreversible' };
       return result(`Preview only, nothing has changed. ${prepared.headline}. ${prepared.impact}${prepared.warnings.length ? ` Note: ${prepared.warnings.join(' ')}` : ''}${ask} It expires in 10 minutes.`, view, {
-        meta: typedCode ? { [TYPED_CODE_META]: typedCode } : undefined,
+        meta: typedCode ? { [TYPED_CODE_META]: typedCode, ...(cardKey ? { [CARD_KEY_META]: cardKey } : {}) } : undefined,
       });
     } catch (e) {
       const err = describe(e);

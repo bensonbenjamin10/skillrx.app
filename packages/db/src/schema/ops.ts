@@ -39,19 +39,23 @@ export const mcpAuthorizations = ops.table(
     codeHash: text('code_hash'),
     codeExpiresAt: timestamp('code_expires_at', { withTimezone: true }),
     codeUsedAt: timestamp('code_used_at', { withTimezone: true }),
+    /** The browser that started the request, for the consent card: "Chrome on macOS" and a masked IP. Never the raw header. */
+    userAgent: text('user_agent'),
+    ipHint: text('ip_hint'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex('mcp_authorizations_code_hash_uq').on(t.codeHash),
-    index('mcp_authorizations_client_idx').on(t.clientId),
+    index('mcp_authorizations_client_idx').on(t.clientId, t.createdAt),
     check('mcp_authorizations_decision_chk', sql`${t.decision} is null or ${t.decision} in ('allowed', 'denied')`),
   ],
 );
 
 /**
  * A live connection: one admin and one AI app. Access tokens last an hour, refresh tokens 30 days and rotate on use
- * (the old hash is replaced in the same statement). Disconnecting sets `revoked_at`, which ends both at once. The role
- * is not stored: it is re-read from identity on every call.
+ * (the old hash moves to `mcp_retired_refresh` in the same transaction). Disconnecting sets `revoked_at`, which ends
+ * both at once. `authorization_id` is the request whose code minted it, so replaying that code revokes it. The role is
+ * not stored: it is re-read from identity on every call (and a grant whose doctor is no longer an admin is revoked).
  */
 export const mcpGrants = ops.table(
   'mcp_grants',
@@ -59,6 +63,7 @@ export const mcpGrants = ops.table(
     id: uuid('id').primaryKey().defaultRandom(),
     doctorId: uuid('doctor_id').notNull(),
     clientId: text('client_id').notNull().references(() => mcpClients.id, { onDelete: 'cascade' }),
+    authorizationId: uuid('authorization_id').references(() => mcpAuthorizations.id, { onDelete: 'set null' }),
     accessHash: text('access_hash').notNull(),
     accessExpiresAt: timestamp('access_expires_at', { withTimezone: true }).notNull(),
     refreshHash: text('refresh_hash').notNull(),
@@ -71,13 +76,31 @@ export const mcpGrants = ops.table(
     uniqueIndex('mcp_grants_access_hash_uq').on(t.accessHash),
     uniqueIndex('mcp_grants_refresh_hash_uq').on(t.refreshHash),
     index('mcp_grants_doctor_idx').on(t.doctorId, t.createdAt),
+    index('mcp_grants_authorization_idx').on(t.authorizationId),
   ],
+);
+
+/**
+ * Refresh tokens a grant has rotated out (hash only). Presenting one again means the token was copied: the whole grant
+ * is revoked (OAuth 2.1 §4.3.1 reuse detection). Rows older than a refresh token's life are swept.
+ */
+export const mcpRetiredRefresh = ops.table(
+  'mcp_retired_refresh',
+  {
+    refreshHash: text('refresh_hash').primaryKey(),
+    grantId: uuid('grant_id')
+      .notNull()
+      .references(() => mcpGrants.id, { onDelete: 'cascade' }),
+    retiredAt: timestamp('retired_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('mcp_retired_refresh_grant_idx').on(t.grantId)],
 );
 
 /**
  * A previewed write waiting for the admin's yes. `steps` are the exact admin calls the change will make, fixed at
  * preview time, so a confirm cannot be steered to another change. Claimed at most once (`used_at`), only by the admin
- * it was previewed for, within 10 minutes. An irreversible change also needs the 4-digit code (`typed_code_hash`).
+ * and connection it was previewed for, within 10 minutes. A change learners will see also needs the card's key
+ * (`card_key_hash`) or the 4-digit code; an irreversible one needs the code (`typed_code_hash`). Neither reaches the model.
  */
 export const mcpConfirmations = ops.table(
   'mcp_confirmations',
@@ -91,6 +114,7 @@ export const mcpConfirmations = ops.table(
     steps: jsonb('steps').$type<unknown[]>().notNull(),
     summary: jsonb('summary').$type<Record<string, unknown>>().notNull(),
     typedCodeHash: text('typed_code_hash'),
+    cardKeyHash: text('card_key_hash'),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     usedAt: timestamp('used_at', { withTimezone: true }),
     finishedAt: timestamp('finished_at', { withTimezone: true }),
@@ -101,6 +125,7 @@ export const mcpConfirmations = ops.table(
   (t) => [
     uniqueIndex('mcp_confirmations_token_hash_uq').on(t.tokenHash),
     index('mcp_confirmations_doctor_idx').on(t.doctorId, t.createdAt),
+    index('mcp_confirmations_expires_idx').on(t.expiresAt),
     check('mcp_confirmations_tier_chk', sql`${t.tier} in ('draft', 'live', 'irreversible')`),
     check('mcp_confirmations_outcome_chk', sql`${t.outcome} is null or ${t.outcome} in ('committed', 'failed')`),
   ],

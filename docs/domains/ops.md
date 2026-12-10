@@ -16,12 +16,12 @@ All return 404 unless `ADMIN_MCP_ENABLED=true`.
 | --- | --- |
 | `GET /.well-known/oauth-protected-resource` (and `/mcp` suffix) | RFC 9728: resource `<PUBLIC_API_URL>/mcp`, authorization server `<PUBLIC_API_URL>`. |
 | `GET /.well-known/oauth-authorization-server` | RFC 8414: endpoints below, `code_challenge_methods_supported: [S256]`, public clients only. |
-| `POST /oauth/register` | Dynamic client registration. Every `redirect_uri` must be on the exact allowlist (`domain/mcp-policy.ts`): `https://claude.ai/api/mcp/auth_callback`, `https://claude.com/api/mcp/auth_callback`, `https://chatgpt.com/connector_platform_oauth_redirect`, `https://chatgpt.com/connector/oauth/{id}`; `http://localhost`/`127.0.0.1` only outside production. |
-| `GET /oauth/authorize` | Checks client, redirect, `S256` challenge, stores a 10-minute request, 302 to `<LEARNER_WEB_URL>/connect-ai?request=<id>`. |
-| `POST /oauth/token` | `authorization_code` (+ `code_verifier`; a code works once, consumed before any check) or `refresh_token` (rotates; bound to the client that got it). Form or JSON. |
+| `POST /oauth/register` | Dynamic client registration. Every `redirect_uri` must be on the exact allowlist (`domain/mcp-policy.ts`): `https://claude.ai/api/mcp/auth_callback`, `https://claude.com/api/mcp/auth_callback`, `https://chatgpt.com/connector_platform_oauth_redirect`, `https://chatgpt.com/connector/oauth/{id}`; `http://localhost`/`127.0.0.1` only when `APP_ENV=local`. |
+| `GET /oauth/authorize` | Checks client, redirect, `S256` challenge, `resource` (if sent, must be `<PUBLIC_API_URL>/mcp`, else `invalid_target`); at most 5 unanswered requests per client (else 429 `temporarily_unavailable`); stores a **2-minute** request with the browser's user-agent summary ("Chrome on macOS") and masked IP; 302 to `<LEARNER_WEB_URL>/connect-ai?request=<id>`. |
+| `POST /oauth/token` | `authorization_code` (+ `code_verifier`; a code works once, consumed before any check; **a used code presented again revokes the grant it minted**) or `refresh_token` (rotates; bound to the client that got it; **a rotated-out refresh token presented again revokes the whole grant**). `resource` checked as above. Form or JSON. |
 | `POST /oauth/revoke` | Revokes the grant a token belongs to. Always 200. |
-| `POST /mcp` | Streamable HTTP, stateless, JSON responses. Bearer access token → grant → the doctor's role re-read every call (not admin → 401 with `WWW-Authenticate: Bearer resource_metadata=…`). 120 calls/min/grant. `GET`/`DELETE /mcp` → 405 (no server stream, no sessions). |
-| `GET /v1/ops/mcp/requests/:id` | Admin. The consent card: app (from the redirect host), client name, full callback URL, abilities, `writesEnabled`. Ended or expired → 404. |
+| `POST /mcp` | Streamable HTTP, stateless, JSON responses. Bearer access token → grant → the doctor's role re-read every call (not admin → **every grant of that doctor revoked**, then 401 with `WWW-Authenticate: Bearer resource_metadata=…`). 120 calls/min/grant. `GET`/`DELETE /mcp` → 405 (no server stream, no sessions). |
+| `GET /v1/ops/mcp/requests/:id` | Admin. The consent card: app (from the redirect host), client name (shown as "it calls itself … (unverified)"), full callback URL, abilities, `writesEnabled`, `startedAt`, `startedSecondsAgo` (server clock), `startedFrom` `{browser, ip, sameAsThisBrowser}` (compared with the browser reading the card; the page warns when it differs). Not found, answered or expired → 404 with words ("requests last 2 minutes"). |
 | `POST /v1/ops/mcp/authorize` | Admin. `{requestId, decision}` → `{redirectTo}` with `code`, `state` and `iss` (or `error=access_denied`). A request is decided once. |
 | `GET /v1/ops/mcp/connections` | Admin. The caller's live grants (app, client, created, last used). |
 | `POST /v1/ops/mcp/connections/:id/disconnect` | Admin. Revokes that grant; its tokens stop at once. |
@@ -31,8 +31,11 @@ OAuth endpoints are limited to 30/min per IP. Limits are per process (one Core i
 ## Tables (`ops` schema, migration 0008)
 
 `mcp_clients` (registered apps and their redirect URIs) · `mcp_authorizations` (consent requests; `code_hash` once
-allowed) · `mcp_grants` (`access_hash`, `refresh_hash`, expiry, revoked) · `mcp_confirmations` (pending changes:
-`token_hash`, the route steps, summary, `typed_code_hash` for irreversible ones, `used_at`, outcome) ·
+allowed; `user_agent` summary and masked `ip_hint` of the browser that started it) · `mcp_grants` (`access_hash`,
+`refresh_hash`, expiry, revoked, `authorization_id` of the request whose code minted it) · `mcp_retired_refresh`
+(rotated-out refresh hashes → grant, for reuse detection; migration 0009) · `mcp_confirmations` (pending changes:
+`token_hash`, `grant_id`, the route steps, summary, `typed_code_hash` for live and irreversible ones, `card_key_hash`
+for live ones, `used_at`, outcome) ·
 `mcp_tool_calls` (one row per tool call: doctor, grant, client, tool, tier, phase read/preview/commit, outcome,
 `args_hash`, error code, duration, trace id). Codes, tokens and confirmation tokens are stored only as SHA-256
 hashes; tool arguments only as a hash. `doctor_id` has no foreign key (identity's table, another context).
@@ -55,18 +58,29 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `list_audit` | read | `GET /v1/admin/content/audit` |
 | `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter |
 | `import_topic_draft`, `replace_topic_draft`, `discard_topic_draft` | draft | draft routes (learners see nothing) |
-| `set_doctor_credentials` | draft | `PUT /v1/admin/doctors/:id/credentials` |
-| `publish_topic` | live | sign-off: reviewer is the connected doctor, by the draft's content hash |
-| `withdraw_topic` | irreversible | withdraw; needs a 4-digit code |
+| `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |
+| `publish_topic` | live | sign-off: reviewer is the connected doctor, by the draft's content hash; confirmed only from the card (its key) or the card's code |
+| `withdraw_topic` | irreversible | withdraw; needs the card's 4-digit code, typed |
 | `confirm_change` | — | runs a previewed change |
 
 With `ADMIN_MCP_WRITES_ENABLED=false` the write tools and `confirm_change` are not listed and are refused if called.
 
 **Preview → confirm.** A write tool never writes. It returns a preview card and a confirmation token (10 minutes,
-single use, stored hashed, bound to the doctor). `confirm_change` with that token runs the stored route calls, so
-what runs is what was previewed, not what the model re-sends. A replayed token returns the stored outcome
-(`replayed: true`) and writes nothing. `withdraw_topic` also shows a 4-digit code in the card (`_meta` only, never in
-text the model reads); the owner types it back; a wrong code cancels the preview.
+single use, stored hashed, bound to the doctor **and the grant**: another connection of the same doctor cannot use
+it). `confirm_change` with that token runs the stored route calls, so what runs is what was previewed, not what the
+model re-sends. A replayed token returns the stored outcome (`replayed: true`) and writes nothing.
+
+What a confirm needs, by tier:
+
+| Tier | Needs | Where the proof lives |
+| --- | --- | --- |
+| draft | the confirmation id | the model may confirm after the admin's "yes" in chat |
+| live (`publish_topic`) | the id **and** `cardKey` or `typedCode` | `_meta['skillrx/cardKey']` (sent by the card's Publish button, no typing) and `_meta['skillrx/typedCode']` (shown on the card as a fallback, for hosts whose card cannot call tools; the admin types it to the chat). Neither is in `content` or `structuredContent`. Model-only confirm → `MCP_CONFIRM_ON_CARD`. |
+| irreversible (`withdraw_topic`) | the id **and** `typedCode` | `_meta['skillrx/typedCode']`, typed by the admin into the card. Missing → `MCP_TYPED_CODE_NEEDED`. |
+
+A wrong key or code cancels the preview for good (`MCP_CARD_KEY_WRONG` / `MCP_TYPED_CODE_WRONG`), so neither can be
+guessed by trying; a missing one is refused without cancelling. Key and code are stored only as
+`SHA-256(token:card:key)` / `SHA-256(token:code)`.
 
 **Card.** One widget, `ui://skillrx-admin/card-v1.html` (`text/html;profile=mcp-app`), inline CSS from
 `@skillrx/tokens`, no network, rendered with `textContent`. It speaks MCP Apps `postMessage` and falls back to
@@ -90,6 +104,22 @@ text the model reads); the owner types it back; a wrong code cancels the preview
    `set_doctor_credentials`.
 5. "Show the audit" (`list_audit`) lists every change with who and when; ops also keeps its own call log.
 
+## Housekeeping
+
+No timer and no cron: dead rows are deleted opportunistically, at most every 10 minutes per process, on the open
+write paths (`register` and `authorize` sweep OAuth state; a write preview sweeps confirmations), never in the
+caller's way (a failed sweep logs `MCP_SWEEP_FAILED`). Deleted: consent requests created more than a day ago,
+confirmations a day past expiry, clients with no grant a day after registering (their requests go with them), and
+retired refresh hashes older than 30 days (a refresh token's life). Grants stay (revoked or expired ones are hidden
+from the connections list); the call log is append-only.
+
+## The consent page must not be framed
+
+`/connect-ai` is served by the learner web's static server (`apps/learner/serve.mjs`). That server **must** send
+`Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY` on every response, so no other site can
+frame the page and trick a signed-in admin into pressing Allow (clickjacking). The API cannot set these for a page it
+does not serve.
+
 ## Ports
 
 `DatabaseProbe` (`repository/database-probe.ts`), implemented by `DrizzleDatabaseProbe`. `McpOAuthStore` and
@@ -104,5 +134,9 @@ text the model reads); the owner types it back; a wrong code cancels the preview
   serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`). Ops will gather them through
   those services, never by reading their tables.
 - Connector: a write happens only through `confirm_change` with an unexpired, unused token issued to the same
-  doctor; the role is re-read on every MCP call and every in-process route call; codes and tokens are never stored in
+  doctor on the same grant; a change learners will see or cannot get back also needs a secret only the card holds;
+  the role is re-read on every MCP call and every in-process route call, and a doctor found not to be an admin loses
+  every grant; a reused refresh token or authorization code revokes its grant; codes and tokens are never stored in
   the clear; every tool call is logged with its trace id.
+- Identity has no "sign out of all sessions" today (sign-out ends one refresh family), so there is no hook to revoke
+  connector grants from; when one is added, it should call ops to revoke the doctor's grants.

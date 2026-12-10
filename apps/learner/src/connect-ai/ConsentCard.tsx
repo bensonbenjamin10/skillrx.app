@@ -12,18 +12,44 @@ interface Props {
   onDeny: () => void;
 }
 
-/** The consent itself: which app, what it can do, where the answer goes, Allow or Deny. */
+/** "12 seconds ago", "1 minute 40 seconds ago": requests last two minutes, so seconds matter. */
+const ago = (s: number): string => {
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  const sec = `${r} second${r === 1 ? '' : 's'}`;
+  return m ? `${m} minute${m === 1 ? '' : 's'}${r ? ` ${sec}` : ''} ago` : `${sec} ago`;
+};
+
+/**
+ * The consent itself: which app (from its checked callback), when and from which browser the request started, what it
+ * can do, where the answer goes, Allow or Deny. The name the app gave itself is shown as unverified: anyone can
+ * register any name.
+ */
 export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
   const app = APP_NAME[view.app];
-  const named = view.clientName && view.clientName !== app ? ` (it calls itself “${view.clientName}”)` : '';
+  const named = view.clientName ? ` It calls itself “${view.clientName}” (unverified).` : '';
+  const from = view.startedFrom;
   return (
     <View>
       <Text style={styles.step}>CONNECT AN AI APP</Text>
       <Text accessibilityRole="header" style={styles.title}>Allow {app} to work in SkillRx admin as you?</Text>
       <Text style={styles.lede}>
-        {app}
-        {named} asked to connect to your SkillRx admin account.
+        {app} asked to connect to your SkillRx admin account.{named}
       </Text>
+      <Text style={styles.label}>Started</Text>
+      <Text style={styles.ability}>
+        {ago(view.startedSecondsAgo)}, from {from.browser} (IP {from.ip})
+      </Text>
+      {from.sameAsThisBrowser ? (
+        <Text style={styles.hint}>That is this browser.</Text>
+      ) : (
+        <View style={styles.warn}>
+          <Text style={styles.warnText}>
+            This request did not start in this browser. If someone sent you this link, Deny: allowing it would hand them your
+            admin account.
+          </Text>
+        </View>
+      )}
       {view.writesEnabled ? null : (
         <View style={styles.readOnly}>
           <Text style={styles.readOnlyText}>Read only for now: changes through AI apps are switched off.</Text>
@@ -42,7 +68,7 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
       <View style={styles.url}>
         <Text selectable style={styles.urlText}>{view.redirectUri}</Text>
       </View>
-      <Text style={styles.hint}>Only allow it if you started this from {app} just now.</Text>
+      <Text style={styles.hint}>Only allow it if you started this from {app} just now. Requests last 2 minutes.</Text>
       {failed ? (
         <Text accessibilityRole="alert" style={styles.error}>{PROBLEM_WORDS[failed].body}</Text>
       ) : null}
@@ -60,6 +86,8 @@ const styles = StyleSheet.create({
   lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: space.sm },
   readOnly: { marginTop: space.lg, padding: space.md, borderRadius: radius.md, backgroundColor: color.tealTint },
   readOnlyText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.tealText },
+  warn: { marginTop: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
+  warnText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.danger },
   label: { fontFamily: font.uiSemibold, fontSize: 14, color: color.ink, marginTop: space.xl },
   list: { gap: space.sm, marginTop: space.sm },
   row: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },

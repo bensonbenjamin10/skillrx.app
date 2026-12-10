@@ -1,5 +1,6 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, Req, UseGuards } from '@nestjs/common';
 import { routes } from '@skillrx/contracts';
+import type { FastifyRequest } from 'fastify';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
 import { AdminGuard, CurrentDoctor } from '../../identity';
@@ -33,9 +34,9 @@ export class McpConsentController {
   }
 
   @Get(r.mcpRequest.path)
-  async request(@Param() params: unknown) {
+  async request(@Param() params: unknown, @Req() req: FastifyRequest) {
     const p = parseParams(r.mcpRequest.params, params);
-    return r.mcpRequest.response.parse(await this.run(() => this.oauth.view(p.id)));
+    return r.mcpRequest.response.parse(await this.run(() => this.oauth.view(p.id, { userAgent: req.headers['user-agent'], ip: req.ip })));
   }
 
   @Post(r.mcpAuthorize.path)

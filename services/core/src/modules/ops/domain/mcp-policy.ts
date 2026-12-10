@@ -21,7 +21,7 @@ export function abilitiesFor(writesEnabled: boolean): string[] {
   return [
     read,
     'Prepare changes to books, chapters and topic drafts, which you confirm before anything is saved',
-    'Prepare a sign-off (publish) or a withdrawal, which you confirm; a withdrawal needs a code only you can see',
+    'Prepare a sign-off (publish) or a withdrawal, which only you can confirm, on the card in the chat: the AI cannot confirm them for you',
   ];
 }
 
@@ -38,7 +38,7 @@ export const CHATGPT_CONNECTOR_REDIRECT = /^https:\/\/chatgpt\.com\/connector\/o
 
 const isLocal = (u: URL): boolean => u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1');
 
-/** Exact callback URLs only, compared on the raw string. Outside production, http://localhost too (MCP Inspector). */
+/** Exact callback URLs only, compared on the raw string. On a local API (APP_ENV=local), http://localhost too (MCP Inspector). */
 export function redirectAllowed(uri: string, allowLocal: boolean): boolean {
   let url: URL;
   try {
@@ -58,8 +58,59 @@ export function appOf(uri: string): McpApp {
   return 'local';
 }
 
-export const AUTHORIZATION_TTL_MS = 10 * 60_000;
+/** A consent request lasts 2 minutes: long enough to sign in and read the card, too short to be phished at leisure. */
+export const AUTHORIZATION_TTL_MS = 2 * 60_000;
+/** Unanswered requests one client may hold at once; more is refused (a registered client cannot fill the table). */
+export const MAX_PENDING_PER_CLIENT = 5;
 export const CODE_TTL_MS = 5 * 60_000;
 export const MCP_ACCESS_TTL_SECONDS = 3_600;
 export const REFRESH_TTL_MS = 30 * 24 * 3_600_000;
 export const CONFIRMATION_TTL_MS = 10 * 60_000;
+
+/**
+ * Housekeeping (run opportunistically, at most every SWEEP_EVERY_MS per process): requests and confirmations a day past
+ * their life, clients that never got a grant a day after registering, retired refresh hashes past a refresh token's life.
+ */
+export const SWEEP_EVERY_MS = 10 * 60_000;
+export const SWEEP_GRACE_MS = 24 * 3_600_000;
+
+/** How the consent card names the browser that started a request: "Chrome on macOS". Never the raw header. */
+export function userAgentSummary(ua: string | undefined): string {
+  if (!ua) return 'an unknown browser';
+  const browser = /Edg\//.test(ua)
+    ? 'Edge'
+    : /OPR\/|Opera/.test(ua)
+      ? 'Opera'
+      : /Firefox\//.test(ua)
+        ? 'Firefox'
+        : /Chrome\/|CriOS\//.test(ua)
+          ? 'Chrome'
+          : /Safari\//.test(ua)
+            ? 'Safari'
+            : /curl|python|node|axios|Go-http|okhttp|java/i.test(ua)
+              ? 'a script'
+              : 'a browser';
+  const os = /iPhone|iPad|iOS/.test(ua)
+    ? 'iOS'
+    : /Android/.test(ua)
+      ? 'Android'
+      : /Mac OS X|Macintosh/.test(ua)
+        ? 'macOS'
+        : /Windows/.test(ua)
+          ? 'Windows'
+          : /CrOS/.test(ua)
+            ? 'ChromeOS'
+            : /Linux/.test(ua)
+              ? 'Linux'
+              : null;
+  return os ? `${browser} on ${os}` : browser;
+}
+
+/** An IP as the consent card shows it: enough to compare, not enough to locate ("203.0.113.x", "2001:db8:85a3::/48"). */
+export function maskIp(ip: string | undefined): string {
+  if (!ip) return 'unknown';
+  const v4 = /^(?:::ffff:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/.exec(ip);
+  if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.x`;
+  if (ip.includes(':')) return `${ip.split(':').slice(0, 3).join(':')}::/48`;
+  return 'unknown';
+}

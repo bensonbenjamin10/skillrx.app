@@ -8,7 +8,7 @@ export interface McpConfig {
   publicApiUrl: string | null;
   /** Where the consent page lives: the learner web app's origin. */
   learnerWebUrl: string;
-  /** Outside production, http://localhost callbacks are allowed so MCP Inspector can connect. */
+  /** Only on a local API (APP_ENV=local) are http://localhost callbacks allowed, so MCP Inspector can connect. Never on staging. */
   allowLocalRedirects: boolean;
   appEnv: Env['APP_ENV'];
 }
@@ -22,6 +22,6 @@ export const mcpConfigFrom = (env: Env): McpConfig => ({
   writesEnabled: env.ADMIN_MCP_WRITES_ENABLED,
   publicApiUrl: origin(env.PUBLIC_API_URL),
   learnerWebUrl: origin(env.LEARNER_WEB_URL) ?? 'http://localhost:8081',
-  allowLocalRedirects: env.APP_ENV !== 'production',
+  allowLocalRedirects: env.APP_ENV === 'local',
   appEnv: env.APP_ENV,
 });

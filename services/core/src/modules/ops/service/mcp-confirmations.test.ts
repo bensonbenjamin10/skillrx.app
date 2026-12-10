@@ -27,6 +27,7 @@ class FakeChanges implements McpChangeStore {
   async record(c: McpToolCallRecord) {
     this.calls.push(c);
   }
+  async sweep() {}
 }
 
 class FakeApi implements ApiCaller {
@@ -39,6 +40,7 @@ class FakeApi implements ApiCaller {
 }
 
 const ME = '00000000-0000-4000-8000-000000000001';
+const S = { doctorId: ME, grantId: null };
 const prepared: PreparedChange = {
   headline: 'Discard the draft',
   facts: [],
@@ -61,8 +63,8 @@ describe('ChangeExecutor', () => {
     const p = await ex.preview({ doctorId: ME, grantId: null, tool: 'discard_topic_draft', tier: 'draft', prepared });
     expect(JSON.stringify(store.rows)).not.toContain(p.confirmationId);
     expect(p.typedCode).toBeNull();
-    expect((await ex.confirm(api, ME, { confirmationId: p.confirmationId })).status).toBe('committed');
-    const again = await ex.confirm(api, ME, { confirmationId: p.confirmationId });
+    expect((await ex.confirm(api, S, { confirmationId: p.confirmationId })).status).toBe('committed');
+    const again = await ex.confirm(api, S, { confirmationId: p.confirmationId });
     expect([again.status, again.replayed]).toEqual(['committed', true]);
     expect(api.seen).toHaveLength(1);
   });
@@ -70,28 +72,55 @@ describe('ChangeExecutor', () => {
   it('another admin’s confirmation reads as unknown; an old one has expired', async () => {
     const { ex, api, tick } = setup();
     const p = await ex.preview({ doctorId: ME, grantId: null, tool: 't', tier: 'draft', prepared });
-    await expect(ex.confirm(api, '00000000-0000-4000-8000-000000000002', { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRMATION_UNKNOWN' });
+    await expect(ex.confirm(api, { doctorId: '00000000-0000-4000-8000-000000000002', grantId: null }, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRMATION_UNKNOWN' });
     tick(10 * 60_000 + 1);
-    await expect(ex.confirm(api, ME, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRMATION_EXPIRED' });
+    await expect(ex.confirm(api, S, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRMATION_EXPIRED' });
     expect(api.seen).toHaveLength(0);
   });
 
-  it('an irreversible change needs its code; a wrong code cancels the preview for good', async () => {
+  it('an irreversible change needs its code; a missing code is refused, a wrong one cancels the preview for good', async () => {
     const { ex, api } = setup();
     const p = await ex.preview({ doctorId: ME, grantId: null, tool: 'withdraw_topic', tier: 'irreversible', prepared });
     expect(p.typedCode).toMatch(/^\d{4}$/);
-    await expect(ex.confirm(api, ME, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_TYPED_CODE_WRONG' });
-    const replay = await ex.confirm(api, ME, { confirmationId: p.confirmationId, typedCode: p.typedCode! });
+    expect(p.cardKey).toBeNull();
+    await expect(ex.confirm(api, S, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_TYPED_CODE_NEEDED' });
+    await expect(ex.confirm(api, S, { confirmationId: p.confirmationId, typedCode: p.typedCode === '1234' ? '4321' : '1234' })).rejects.toMatchObject({ code: 'MCP_TYPED_CODE_WRONG' });
+    const replay = await ex.confirm(api, S, { confirmationId: p.confirmationId, typedCode: p.typedCode! });
     expect([replay.status, replay.replayed]).toEqual(['failed', true]);
     const q = await ex.preview({ doctorId: ME, grantId: null, tool: 'withdraw_topic', tier: 'irreversible', prepared });
-    expect((await ex.confirm(api, ME, { confirmationId: q.confirmationId, typedCode: q.typedCode! })).status).toBe('committed');
+    expect((await ex.confirm(api, S, { confirmationId: q.confirmationId, typedCode: q.typedCode! })).status).toBe('committed');
     expect(api.seen).toHaveLength(1);
+  });
+
+  it('a change learners will see is refused on the model’s word alone; the card’s key or the typed code confirms it', async () => {
+    const { ex, api } = setup();
+    const p = await ex.preview({ doctorId: ME, grantId: null, tool: 'publish_topic', tier: 'live', prepared });
+    expect(p.cardKey).toMatch(/^mcpck_/);
+    expect(p.typedCode).toMatch(/^\d{4}$/);
+    // The model only has the confirmation id: refused, and the preview stays usable for the admin's card.
+    await expect(ex.confirm(api, S, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRM_ON_CARD' });
+    expect(api.seen).toHaveLength(0);
+    expect((await ex.confirm(api, S, { confirmationId: p.confirmationId, cardKey: p.cardKey! })).status).toBe('committed');
+    const q = await ex.preview({ doctorId: ME, grantId: null, tool: 'publish_topic', tier: 'live', prepared });
+    expect((await ex.confirm(api, S, { confirmationId: q.confirmationId, typedCode: q.typedCode! })).status).toBe('committed');
+    const r = await ex.preview({ doctorId: ME, grantId: null, tool: 'publish_topic', tier: 'live', prepared });
+    await expect(ex.confirm(api, S, { confirmationId: r.confirmationId, cardKey: 'mcpck_guess' })).rejects.toMatchObject({ code: 'MCP_CARD_KEY_WRONG' });
+    expect((await ex.confirm(api, S, { confirmationId: r.confirmationId, cardKey: r.cardKey! })).status).toBe('failed'); // cancelled for good
+    expect(api.seen).toHaveLength(2);
+  });
+
+  it('a confirmation works only on the connection that previewed it', async () => {
+    const { ex, api } = setup();
+    const grantId = crypto.randomUUID();
+    const p = await ex.preview({ doctorId: ME, grantId, tool: 't', tier: 'draft', prepared });
+    await expect(ex.confirm(api, { doctorId: ME, grantId: crypto.randomUUID() }, { confirmationId: p.confirmationId })).rejects.toMatchObject({ code: 'MCP_CONFIRMATION_UNKNOWN' });
+    expect((await ex.confirm(api, { doctorId: ME, grantId }, { confirmationId: p.confirmationId })).status).toBe('committed');
   });
 
   it('a route’s refusal fails the change with the route’s own code', async () => {
     const { ex, api } = setup(409);
     const p = await ex.preview({ doctorId: ME, grantId: null, tool: 't', tier: 'draft', prepared });
-    const out = await ex.confirm(api, ME, { confirmationId: p.confirmationId });
+    const out = await ex.confirm(api, S, { confirmationId: p.confirmationId });
     expect([out.status, out.error?.code]).toEqual(['failed', 'CONFLICT']);
   });
 

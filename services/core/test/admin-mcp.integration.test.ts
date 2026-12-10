@@ -21,6 +21,7 @@ const doctorPhone = `+9192${run}`;
 const book = `mcp-book-${run}`;
 const slug = `mcp-topic-${run}`;
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const doc = (): Json => {
   const d = structuredClone(fixture);
@@ -61,20 +62,21 @@ const tool = async (token: string, name: string, args: Json = {}, on = app) => (
 const form = (o: Record<string, string>) => new URLSearchParams(o).toString();
 
 /** Registers a client, gets an admin's allow on the consent route and exchanges the code: the whole OAuth dance. */
-async function connect(on = app): Promise<{ access: string; refresh: string; clientId: string }> {
+async function connect(on = app): Promise<{ access: string; refresh: string; clientId: string; tokenBody: Record<string, string> }> {
   const reg = await inject(on, { method: 'POST', url: '/oauth/register', payload: { client_name: 'Claude', redirect_uris: [CLAUDE] } });
   expect(reg.statusCode).toBe(201);
   const clientId = reg.json().client_id as string;
   const verifier = randomBytes(32).toString('base64url');
   const challenge = createHash('sha256').update(verifier).digest('base64url');
   const q = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri: CLAUDE, code_challenge: challenge, code_challenge_method: 'S256', state: 'st-1' });
-  const auth = await inject(on, { method: 'GET', url: `/oauth/authorize?${q}` });
+  const auth = await inject(on, { method: 'GET', url: `/oauth/authorize?${q}`, headers: { 'user-agent': UA } });
   expect(auth.statusCode).toBe(302);
   const consent = new URL(auth.headers.location as string);
   expect(consent.pathname).toBe('/connect-ai');
   const requestId = consent.searchParams.get('request')!;
-  const view = await api('GET', `/v1/ops/mcp/requests/${requestId}`, undefined, adminJwt, on);
-  expect(view.json).toMatchObject({ app: 'claude', redirectUri: CLAUDE, writesEnabled: true });
+  const view = await inject(on, { method: 'GET', url: `/v1/ops/mcp/requests/${requestId}`, headers: { authorization: `Bearer ${adminJwt}`, 'user-agent': UA } });
+  expect(view.json()).toMatchObject({ app: 'claude', redirectUri: CLAUDE, writesEnabled: true, startedFrom: { browser: 'Chrome on macOS', sameAsThisBrowser: true } });
+  expect(view.json().startedSecondsAgo).toBeLessThan(5);
   const allow = await api('POST', '/v1/ops/mcp/authorize', { requestId, decision: 'allow' }, adminJwt, on);
   expect(allow.status).toBe(200);
   const back = new URL(allow.json.redirectTo as string);
@@ -84,21 +86,20 @@ async function connect(on = app): Promise<{ access: string; refresh: string; cli
   const tokenBody = { grant_type: 'authorization_code', code, redirect_uri: CLAUDE, client_id: clientId, code_verifier: verifier };
   const tok = await inject(on, { method: 'POST', url: '/oauth/token', payload: form(tokenBody), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
   expect(tok.statusCode).toBe(200);
-  // A code works once.
-  const again = await inject(on, { method: 'POST', url: '/oauth/token', payload: form(tokenBody), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
-  expect(again.json().error).toBe('invalid_grant');
-  return { access: tok.json().access_token, refresh: tok.json().refresh_token, clientId };
+  return { access: tok.json().access_token, refresh: tok.json().refresh_token, clientId, tokenBody };
 }
 
-/** Previews a write and confirms it. */
-async function change(token: string, name: string, args: Json, typed?: (meta: Json) => string, on = app) {
+/** Previews a write and confirms it; `proof` adds what the card would send (its key, or the typed code). */
+async function change(token: string, name: string, args: Json, proof?: (meta: Json) => Json, on = app) {
   const preview = await tool(token, name, args, on);
   expect(preview.isError, JSON.stringify(preview.content)).toBeFalsy();
   const view = preview.structuredContent.view as Json;
   expect(view.kind).toBe('confirm');
-  const confirmed = await tool(token, 'confirm_change', { confirmationId: view.confirmationId, ...(typed ? { typedCode: typed(preview._meta) } : {}) }, on);
+  const confirmed = await tool(token, 'confirm_change', { confirmationId: view.confirmationId, ...(proof ? proof(preview._meta) : {}) }, on);
   return { preview, view, confirmed };
 }
+const cardButton = (m: Json) => ({ cardKey: m['skillrx/cardKey'] });
+const typedFromCard = (m: Json) => ({ typedCode: m['skillrx/typedCode'] });
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -115,7 +116,7 @@ afterAll(async () => {
 });
 
 describe('an admin connects Claude and runs content work through it', () => {
-  let conn: { access: string; refresh: string; clientId: string };
+  let conn: { access: string; refresh: string; clientId: string; tokenBody: Record<string, string> };
 
   it('advertises its OAuth server and asks for a token', async () => {
     const meta = await inject(app, { method: 'GET', url: '/.well-known/oauth-authorization-server' });
@@ -180,7 +181,21 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect((await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt)).status).toBe(404);
     const draft = await tool(conn.access, 'get_topic_draft', { slug });
     const hash = draft.structuredContent.view.facts[0].value as string;
-    const pub = await change(conn.access, 'publish_topic', { slug, note: 'Read in full', contentHash: hash });
+    // Learners will see it: the model's confirm alone is refused, and the card's key and code never reach the model.
+    const asked = await tool(conn.access, 'publish_topic', { slug, note: 'Read in full', contentHash: hash });
+    const seenByModel = JSON.stringify(asked.content) + JSON.stringify(asked.structuredContent);
+    expect(asked._meta['skillrx/cardKey']).toMatch(/^mcpck_/);
+    expect(seenByModel).not.toContain(asked._meta['skillrx/cardKey']);
+    expect(seenByModel).not.toContain(asked._meta['skillrx/typedCode']);
+    const modelOnly = await tool(conn.access, 'confirm_change', { confirmationId: asked.structuredContent.view.confirmationId });
+    expect([modelOnly.isError, modelOnly.structuredContent.view.code]).toEqual([true, 'MCP_CONFIRM_ON_CARD']);
+    expect((await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt)).status).toBe(404);
+    const byCode = await tool(conn.access, 'confirm_change', { confirmationId: asked.structuredContent.view.confirmationId, ...typedFromCard(asked._meta) });
+    expect(byCode.structuredContent.view.title).toBe('Done');
+    await change(conn.access, 'withdraw_topic', { slug, reason: 'Re-publish from the card' }, typedFromCard);
+    await change(conn.access, 'import_topic_draft', { document: doc() });
+    const again = (await tool(conn.access, 'get_topic_draft', { slug })).structuredContent.view.facts[0].value as string;
+    const pub = await change(conn.access, 'publish_topic', { slug, note: 'Read in full', contentHash: again }, cardButton);
     expect(pub.view.tier).toBe('live');
     expect(pub.view.facts[0]).toEqual({ label: 'Trust line will read', value: 'Reviewed by Connector Admin' });
     expect(pub.confirmed.structuredContent.view.title).toBe('Done');
@@ -199,29 +214,48 @@ describe('an admin connects Claude and runs content work through it', () => {
     const retry = await tool(conn.access, 'confirm_change', { confirmationId: wrong.structuredContent.view.confirmationId, typedCode: code });
     expect(retry.isError).toBe(true); // cancelled for good
     expect((await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt)).status).toBe(200);
-    const ok = await change(conn.access, 'withdraw_topic', { slug, reason: 'Testing the connector' }, (m) => m['skillrx/typedCode']);
+    const ok = await change(conn.access, 'withdraw_topic', { slug, reason: 'Testing the connector' }, typedFromCard);
     expect(ok.confirmed.structuredContent.view.title).toBe('Done');
     expect((await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt)).status).toBe(404);
   });
 
-  it('rotates the refresh token, bound to its client; the old one stops working', async () => {
+  it('rotates the refresh token, bound to its client; presenting the old one again ends the connection', async () => {
     const refresh = (token: string, clientId?: string) =>
       inject(app, { method: 'POST', url: '/oauth/token', payload: form({ grant_type: 'refresh_token', refresh_token: token, ...(clientId ? { client_id: clientId } : {}) }), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
     expect((await refresh(conn.refresh, 'mcpc_someone_else_entirely')).json().error).toBe('invalid_grant');
     const next = await refresh(conn.refresh, conn.clientId);
     expect(next.statusCode).toBe(200);
-    expect((await refresh(conn.refresh, conn.clientId)).json().error).toBe('invalid_grant');
     expect((await mcp(conn.access, 'tools/list')).status).toBe(401);
-    conn = { ...conn, access: next.json().access_token, refresh: next.json().refresh_token };
-    expect((await mcp(conn.access, 'tools/list')).status).toBe(200);
+    expect((await mcp(next.json().access_token, 'tools/list')).status).toBe(200);
+    // Reuse of a rotated-out token: someone holds a copy, so the whole grant ends, new tokens included.
+    expect((await refresh(conn.refresh, conn.clientId)).json().error).toBe('invalid_grant');
+    expect((await mcp(next.json().access_token, 'tools/list')).status).toBe(401);
+    expect((await refresh(next.json().refresh_token, conn.clientId)).json().error).toBe('invalid_grant');
+    conn = await connect();
   });
 
-  it('a demoted admin’s connection stops on the next call; with writes off, write tools are hidden and refused', async () => {
+  it('a replayed authorization code is refused and ends the connection it minted', async () => {
+    const replay = await inject(app, { method: 'POST', url: '/oauth/token', payload: form(conn.tokenBody), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+    expect(replay.json().error).toBe('invalid_grant');
+    expect((await mcp(conn.access, 'tools/list')).status).toBe(401);
+    conn = await connect();
+  });
+
+  it('the credentials preview names the doctor and shows what they have now', async () => {
+    await api('PATCH', '/v1/me', { displayName: 'Other Doctor' }, doctorJwt);
+    const doctorId = (await api('GET', '/v1/me', undefined, doctorJwt)).json.id as string;
+    const preview = await tool(conn.access, 'set_doctor_credentials', { doctorId, credentials: 'MD' });
+    const facts = preview.structuredContent.view.facts as Json[];
+    expect(preview.structuredContent.view.title).toBe('Set credentials for Other Doctor');
+    expect(facts.find((f) => f.label === 'Credentials')).toMatchObject({ value: 'MD', before: '(none)' });
+    expect(facts.find((f) => f.label === 'Trust line will read')?.value).toBe('Other Doctor, MD');
+  });
+
+  it('with writes off, write tools are hidden and refused; a demoted admin’s connections are revoked on the next call', async () => {
     const demoted = await buildTestApp({ ...base, ADMIN_PHONES: [] });
     const readOnly = await buildTestApp({ ...base, ADMIN_PHONES: [adminPhone], ADMIN_MCP_WRITES_ENABLED: false });
     const off = await buildTestApp({ ...base, ADMIN_PHONES: [adminPhone], ADMIN_MCP_ENABLED: false });
     try {
-      expect((await mcp(conn.access, 'tools/list', {}, demoted)).status).toBe(401);
       const names = ((await mcp(conn.access, 'tools/list', {}, readOnly)).json.result.tools as Json[]).map((t) => t.name);
       expect(names).toContain('list_topics');
       expect(names.filter((n) => /^(upsert|import|replace|discard|publish|withdraw|set_|confirm)/.test(n))).toEqual([]);
@@ -229,12 +263,18 @@ describe('an admin connects Claude and runs content work through it', () => {
       expect(refused.isError).toBe(true);
       expect((await mcp(conn.access, 'tools/list', {}, off)).status).toBe(404);
       expect((await inject(off, { method: 'GET', url: '/.well-known/oauth-authorization-server' })).statusCode).toBe(404);
+      expect((await mcp(conn.access, 'tools/list', {}, demoted)).status).toBe(401);
+      // Revoked, not just refused: restoring the role does not bring the connection back.
+      expect((await mcp(conn.access, 'tools/list')).status).toBe(401);
+      expect((await sql`select count(*)::int as n from ops.mcp_grants where doctor_id = ${adminId} and revoked_at is null`)[0]!.n).toBe(0);
+      conn = await connect();
     } finally {
       await Promise.all([demoted.close(), readOnly.close(), off.close()]);
     }
   });
 
   it('the admin sees and disconnects the connection; its token then stops working', async () => {
+    expect((await mcp(conn.access, 'tools/list')).status).toBe(200);
     const list = await api('GET', '/v1/ops/mcp/connections');
     const mine = (list.json.connections as Json[]).filter((c) => c.app === 'claude');
     expect(mine.length).toBeGreaterThan(0);

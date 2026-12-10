@@ -13,7 +13,7 @@ import { ensureOn, publicOrigin, slowDown, WindowLimiter } from './mcp-http';
 /**
  * `POST /mcp`: the Streamable HTTP endpoint Claude and ChatGPT talk to (ADR-0004). The bearer is the connection's
  * opaque token, never a SkillRx JWT, and the admin's role is RE-READ on every request (AdminGuard semantics): taking a
- * phone off ADMIN_PHONES stops the connection on its next call. Each request then mints a short access token for the
+ * phone off ADMIN_PHONES stops the connection on its next call and revokes all of that doctor's connections. Each request then mints a short access token for the
  * admin and the tools call the /v1 admin routes in process with it.
  */
 @Controller('mcp')
@@ -50,7 +50,12 @@ export class McpController {
     const bearer = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
     if (!bearer) return this.unauthorized(req, reply, false);
     const grant = await this.oauth.authenticate(bearer);
-    if (!grant || (await this.roles.roleOf(grant.doctorId)) !== 'admin') return this.unauthorized(req, reply, true);
+    if (!grant) return this.unauthorized(req, reply, true);
+    if ((await this.roles.roleOf(grant.doctorId)) !== 'admin') {
+      // No longer an admin: end every connection they hold, so a restored role needs a fresh consent.
+      await this.oauth.revokeDoctor(grant.doctorId);
+      return this.unauthorized(req, reply, true);
+    }
     const wait = this.limiter.hit(grant.grantId);
     if (wait) return slowDown(reply, wait);
 

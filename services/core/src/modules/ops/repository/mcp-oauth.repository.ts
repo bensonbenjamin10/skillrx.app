@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { mcpAuthorizations, mcpClients, mcpGrants } from '@skillrx/db/schema/ops';
-import { and, desc, eq, gt, isNull, or } from 'drizzle-orm';
+import { mcpAuthorizations, mcpClients, mcpGrants, mcpRetiredRefresh } from '@skillrx/db/schema/ops';
+import { and, count, desc, eq, gt, inArray, isNotNull, isNull, lt, notExists, or } from 'drizzle-orm';
+import { REFRESH_TTL_MS, SWEEP_GRACE_MS } from '../domain/mcp-policy';
 import { DB } from '../../../platform/database.module';
 import type { IssuedTokens, McpAuthorizationRow, McpClientRow, McpConnectionRow, McpGrantAuth, McpOAuthStore } from './mcp-store';
 
@@ -17,6 +18,9 @@ const authorizationCols = {
   decision: mcpAuthorizations.decision,
   codeExpiresAt: mcpAuthorizations.codeExpiresAt,
   codeUsedAt: mcpAuthorizations.codeUsedAt,
+  userAgent: mcpAuthorizations.userAgent,
+  ipHint: mcpAuthorizations.ipHint,
+  createdAt: mcpAuthorizations.createdAt,
 };
 
 /** Drizzle adapter for the connector's OAuth state (ADR-0004). Hashes in, hashes out: never a secret. */
@@ -55,6 +59,14 @@ export class DrizzleMcpOAuthStore implements McpOAuthStore {
     return { ...row, decision };
   }
 
+  async countPending(clientId: string, now: Date): Promise<number> {
+    const [row] = await this.db
+      .select({ n: count() })
+      .from(mcpAuthorizations)
+      .where(and(eq(mcpAuthorizations.clientId, clientId), isNull(mcpAuthorizations.decision), gt(mcpAuthorizations.expiresAt, now)));
+    return row?.n ?? 0;
+  }
+
   async decide(input: Parameters<McpOAuthStore['decide']>[0]): Promise<boolean> {
     const rows = await this.db
       .update(mcpAuthorizations)
@@ -80,27 +92,51 @@ export class DrizzleMcpOAuthStore implements McpOAuthStore {
     return claimed ? this.findAuthorization(claimed.id) : null;
   }
 
-  async createGrant(input: { doctorId: string; clientId: string } & IssuedTokens): Promise<string> {
+  async revokeForReplayedCode(codeHash: string, now: Date): Promise<number> {
+    const used = this.db
+      .select({ id: mcpAuthorizations.id })
+      .from(mcpAuthorizations)
+      .where(and(eq(mcpAuthorizations.codeHash, codeHash), isNotNull(mcpAuthorizations.codeUsedAt)));
+    const rows = await this.db
+      .update(mcpGrants)
+      .set({ revokedAt: now })
+      .where(and(inArray(mcpGrants.authorizationId, used), isNull(mcpGrants.revokedAt)))
+      .returning({ id: mcpGrants.id });
+    return rows.length;
+  }
+
+  async createGrant(input: { doctorId: string; clientId: string; authorizationId: string | null } & IssuedTokens): Promise<string> {
     const [row] = await this.db.insert(mcpGrants).values(input).returning({ id: mcpGrants.id });
     return row!.id;
   }
 
-  async rotateRefresh(oldRefreshHash: string, next: IssuedTokens, now: Date, clientId: string | null): Promise<McpGrantAuth | null> {
-    const [row] = await this.db
-      .update(mcpGrants)
-      .set({ ...next, lastUsedAt: now })
-      .where(
-        and(
-          eq(mcpGrants.refreshHash, oldRefreshHash),
-          clientId === null ? undefined : eq(mcpGrants.clientId, clientId),
-          isNull(mcpGrants.revokedAt),
-          gt(mcpGrants.refreshExpiresAt, now),
-        ),
-      )
-      .returning({ grantId: mcpGrants.id, doctorId: mcpGrants.doctorId, clientId: mcpGrants.clientId });
-    if (!row) return null;
-    const client = await this.findClient(row.clientId);
-    return { grantId: row.grantId, doctorId: row.doctorId, clientName: client?.clientName ?? 'AI app' };
+  async rotateRefresh(oldRefreshHash: string, next: IssuedTokens, now: Date, clientId: string | null): Promise<McpGrantAuth | 'reused' | null> {
+    const out = await this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .update(mcpGrants)
+        .set({ ...next, lastUsedAt: now })
+        .where(
+          and(
+            eq(mcpGrants.refreshHash, oldRefreshHash),
+            clientId === null ? undefined : eq(mcpGrants.clientId, clientId),
+            isNull(mcpGrants.revokedAt),
+            gt(mcpGrants.refreshExpiresAt, now),
+          ),
+        )
+        .returning({ grantId: mcpGrants.id, doctorId: mcpGrants.doctorId, clientId: mcpGrants.clientId });
+      if (row) {
+        await tx.insert(mcpRetiredRefresh).values({ refreshHash: oldRefreshHash, grantId: row.grantId, retiredAt: now });
+        return row;
+      }
+      // A rotated-out token came back: someone holds a copy. End the whole connection.
+      const [retired] = await tx.select({ grantId: mcpRetiredRefresh.grantId }).from(mcpRetiredRefresh).where(eq(mcpRetiredRefresh.refreshHash, oldRefreshHash));
+      if (!retired) return null;
+      await tx.update(mcpGrants).set({ revokedAt: now }).where(and(eq(mcpGrants.id, retired.grantId), isNull(mcpGrants.revokedAt)));
+      return 'reused' as const;
+    });
+    if (out === null || out === 'reused') return out;
+    const client = await this.findClient(out.clientId);
+    return { grantId: out.grantId, doctorId: out.doctorId, clientName: client?.clientName ?? 'AI app' };
   }
 
   async authenticate(accessHash: string, now: Date): Promise<McpGrantAuth | null> {
@@ -147,5 +183,24 @@ export class DrizzleMcpOAuthStore implements McpOAuthStore {
       .update(mcpGrants)
       .set({ revokedAt: now })
       .where(and(or(eq(mcpGrants.accessHash, tokenHash), eq(mcpGrants.refreshHash, tokenHash)), isNull(mcpGrants.revokedAt)));
+  }
+
+  async revokeDoctor(doctorId: string, now: Date): Promise<number> {
+    const rows = await this.db
+      .update(mcpGrants)
+      .set({ revokedAt: now })
+      .where(and(eq(mcpGrants.doctorId, doctorId), isNull(mcpGrants.revokedAt)))
+      .returning({ id: mcpGrants.id });
+    return rows.length;
+  }
+
+  async sweep(now: Date): Promise<void> {
+    const dayAgo = new Date(now.getTime() - SWEEP_GRACE_MS);
+    await this.db.delete(mcpAuthorizations).where(lt(mcpAuthorizations.createdAt, dayAgo));
+    await this.db.delete(mcpRetiredRefresh).where(lt(mcpRetiredRefresh.retiredAt, new Date(now.getTime() - REFRESH_TTL_MS)));
+    // A client that never got a grant a day after registering was abandoned (or was noise). Its requests go with it.
+    await this.db
+      .delete(mcpClients)
+      .where(and(lt(mcpClients.createdAt, dayAgo), notExists(this.db.select({ id: mcpGrants.id }).from(mcpGrants).where(eq(mcpGrants.clientId, mcpClients.id)))));
   }
 }

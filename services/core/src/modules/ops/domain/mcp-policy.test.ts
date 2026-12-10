@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { abilitiesFor, appOf, capabilitiesFor, redirectAllowed } from './mcp-policy';
+import { abilitiesFor, appOf, capabilitiesFor, maskIp, redirectAllowed, userAgentSummary } from './mcp-policy';
 
 describe('redirect allowlist', () => {
   it('accepts exactly the Claude and ChatGPT callbacks', () => {
@@ -26,7 +26,7 @@ describe('redirect allowlist', () => {
     ])
       expect(redirectAllowed(u, false)).toBe(false);
   });
-  it('allows http://localhost only outside production', () => {
+  it('allows http://localhost only when the caller allows it (APP_ENV=local)', () => {
     expect(redirectAllowed('http://localhost:6274/oauth/callback', false)).toBe(false);
     expect(redirectAllowed('http://localhost:6274/oauth/callback', true)).toBe(true);
     expect(redirectAllowed('https://localhost:6274/oauth/callback', true)).toBe(false);
@@ -47,5 +47,21 @@ describe('capability map', () => {
   it('the consent page says when changes are switched off', () => {
     expect(abilitiesFor(false).join(' ')).toMatch(/switched off/);
     expect(abilitiesFor(true).join(' ')).toMatch(/confirm/);
+  });
+});
+
+describe('who started a request, as the consent card shows it', () => {
+  it('names the browser and system, never the raw header', () => {
+    const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+    expect(userAgentSummary(mac)).toBe('Chrome on macOS');
+    expect(userAgentSummary('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1')).toBe('Safari on iOS');
+    expect(userAgentSummary('curl/8.4.0')).toBe('a script');
+    expect(userAgentSummary(undefined)).toBe('an unknown browser');
+  });
+  it('masks an IP to its network', () => {
+    expect(maskIp('203.0.113.77')).toBe('203.0.113.x');
+    expect(maskIp('::ffff:198.51.100.9')).toBe('198.51.100.x');
+    expect(maskIp('2001:db8:85a3:8d3:1319:8a2e:370:7348')).toBe('2001:db8:85a3::/48');
+    expect(maskIp(undefined)).toBe('unknown');
   });
 });

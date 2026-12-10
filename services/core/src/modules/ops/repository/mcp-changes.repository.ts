@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { mcpConfirmations, mcpToolCalls } from '@skillrx/db/schema/ops';
-import { and, eq, gt, isNull } from 'drizzle-orm';
+import { and, eq, gt, isNull, lt } from 'drizzle-orm';
+import { SWEEP_GRACE_MS } from '../domain/mcp-policy';
 import { DB } from '../../../platform/database.module';
 import type { ChangeStep, McpChangeStore, McpConfirmationRow, McpToolCallRecord } from './mcp-store';
 
@@ -25,11 +26,13 @@ export class DrizzleMcpChangeStore implements McpChangeStore {
     return {
       id: row.id,
       doctorId: row.doctorId,
+      grantId: row.grantId,
       tool: row.tool,
       tier,
       steps: row.steps as ChangeStep[],
       summary: row.summary as McpConfirmationRow['summary'],
       typedCodeHash: row.typedCodeHash,
+      cardKeyHash: row.cardKeyHash,
       expiresAt: row.expiresAt,
       usedAt: row.usedAt,
       finishedAt: row.finishedAt,
@@ -53,5 +56,9 @@ export class DrizzleMcpChangeStore implements McpChangeStore {
 
   async record(call: McpToolCallRecord): Promise<void> {
     await this.db.insert(mcpToolCalls).values(call);
+  }
+
+  async sweep(now: Date): Promise<void> {
+    await this.db.delete(mcpConfirmations).where(lt(mcpConfirmations.expiresAt, new Date(now.getTime() - SWEEP_GRACE_MS)));
   }
 }

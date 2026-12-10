@@ -133,6 +133,8 @@ export const identityRoutes = {
   terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
   me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
   updateMe: route({ method: 'PATCH', path: '/v1/me', body: UpdateMeBody, response: Me, auth: true }),
+  /** Admin: one doctor as the admin sees them (the connector's credentials preview shows who and what they have now). */
+  getDoctor: route({ method: 'GET', path: '/v1/admin/doctors/:id', params: DoctorIdParams, response: AdminDoctor, admin: true }),
   setCredentials: route({
     method: 'PUT',
     path: '/v1/admin/doctors/:id/credentials',
