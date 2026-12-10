@@ -30,3 +30,30 @@ describe('indianMobileToE164', () => {
     expect(formatIndianMobile('+919876543210')).toBe('+91 98765 43210');
   });
 });
+
+describe('onboarding contracts', () => {
+  it('a profile save is partial and strict; daily time is one of the offered values', async () => {
+    const { UpdatePathProfileBody, UpdateMeBody } = await import('./index');
+    expect(UpdatePathProfileBody.safeParse({}).success).toBe(true);
+    expect(UpdatePathProfileBody.safeParse({ dailyMinutes: 30 }).success).toBe(true);
+    expect(UpdatePathProfileBody.safeParse({ dailyMinutes: 20 }).success).toBe(false);
+    expect(UpdatePathProfileBody.safeParse({ targetDate: '2028-02-30' }).success).toBe(false);
+    expect(UpdatePathProfileBody.safeParse({ extra: 1 }).success).toBe(false);
+    expect(UpdateMeBody.parse({ displayName: '  Dr Priya ' }).displayName).toBe('Dr Priya');
+    expect(UpdateMeBody.safeParse({ displayName: ' ' }).success).toBe(false);
+  });
+});
+
+describe('dates (India time)', () => {
+  it('counts days and months, and formats for display', async () => {
+    const d = await import('./index');
+    expect(d.indiaToday(new Date('2026-12-10T19:00:00Z'))).toBe('2026-12-11'); // 00:30 IST
+    expect(d.daysBetween('2026-12-10', '2028-05-15')).toBe(522);
+    expect(d.monthsBetween('2026-12-10', '2028-05-15')).toBe(17);
+    expect(d.monthsBetween('2026-12-20', '2027-01-10')).toBe(0);
+    expect(d.addMonths('2027-01-31', 1, 31)).toBe('2027-02-28');
+    expect(d.weekday('2027-01-03')).toBe(0);
+    expect(d.formatMonthYear('2028-05-15')).toBe('May 2028');
+    expect(d.formatDayMonth('2027-01-03')).toBe('3 Jan');
+  });
+});

@@ -81,6 +81,10 @@ export const Me = z.object({
 });
 export type Me = z.infer<typeof Me>;
 
+/** What a doctor asked Rx to call them (board "Where you stand"). Trimmed; 1 to 60 characters. */
+export const UpdateMeBody = z.object({ displayName: z.string().trim().min(1, 'tell Rx what to call you').max(60) }).strict();
+export type UpdateMeBody = z.input<typeof UpdateMeBody>;
+
 export const identityRoutes = {
   startSignIn: route({ method: 'POST', path: '/v1/auth/start', body: StartSignInBody, response: StartSignInResponse }),
   verifySignIn: route({ method: 'POST', path: '/v1/auth/verify', body: VerifySignInBody, response: Session }),
@@ -88,6 +92,7 @@ export const identityRoutes = {
   signOut: route({ method: 'POST', path: '/v1/auth/sign-out', body: SignOutBody, response: SignOutResponse }),
   terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
   me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
+  updateMe: route({ method: 'PATCH', path: '/v1/me', body: UpdateMeBody, response: Me, auth: true }),
 } as const;
 
 /**

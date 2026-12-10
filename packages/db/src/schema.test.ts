@@ -9,3 +9,13 @@ describe('schema', () => {
     expect(t.columns.find((c) => c.name === 'phone_e164')?.isUnique).toBe(true);
   });
 });
+
+describe('path schema', () => {
+  it('one profile per doctor, in the path schema', async () => {
+    const { profiles } = await import('./schema/index');
+    const t = getTableConfig(profiles);
+    expect(t.schema).toBe('path');
+    expect(t.columns.find((c) => c.name === 'doctor_id')?.primary).toBe(true);
+    expect(t.foreignKeys).toHaveLength(0); // contexts never join: no key into identity
+  });
+});

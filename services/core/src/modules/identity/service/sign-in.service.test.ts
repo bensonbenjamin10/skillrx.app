@@ -29,6 +29,7 @@ function setup(opts: Opts = {}) {
   const accounts: Accounts = {
     signIn: async () => ({ ...doctor, isNew: true }),
     findById: async () => doctor,
+    setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
     reserveSend: async (_p, _ip, c) => {
       if (opts.refusal) return { ok: false, refusal: opts.refusal };
       reserved.push(c);

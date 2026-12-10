@@ -1,0 +1,54 @@
+import { Injectable } from '@nestjs/common';
+import type { OnboardingOptions, SegmentId } from '@skillrx/contracts';
+import { DAILY_MINUTES } from '@skillrx/contracts';
+import { EXAMS, PILOT_SPECIALTY_ID, SEGMENTS, SPECIALTIES, type ExamDef, type SegmentDef, type SpecialtyDef } from '../domain/catalogue';
+import { usualDate } from '../domain/calendar';
+
+/**
+ * The curriculum context's use cases for onboarding: what a doctor can choose, and the usual date of an exam.
+ * Other contexts (path) call this service through modules/curriculum/index.ts; they never hold the catalogue.
+ */
+@Injectable()
+export class CatalogueService {
+  options(): OnboardingOptions {
+    return {
+      segments: SEGMENTS.map((s) => ({ ...s, examIds: [...s.examIds] })),
+      specialties: SPECIALTIES.map((s) => ({ ...s })),
+      exams: EXAMS.map((e) => ({
+        id: e.id,
+        name: e.name,
+        segments: SEGMENTS.filter((s) => s.examIds.includes(e.id)).map((s) => s.id),
+        calendar: e.calendar,
+        status: e.announcedDate ? ('announced' as const) : ('usual' as const),
+        announcedDate: e.announcedDate,
+      })),
+      dailyMinutes: [...DAILY_MINUTES],
+    };
+  }
+
+  segment(id: SegmentId): SegmentDef {
+    return SEGMENTS.find((s) => s.id === id)!;
+  }
+
+  specialty(id: string): SpecialtyDef | null {
+    return SPECIALTIES.find((s) => s.id === id) ?? null;
+  }
+
+  exam(id: string): ExamDef | null {
+    return EXAMS.find((e) => e.id === id) ?? null;
+  }
+
+  /** The textbook Rx sets for a goal: the specialty's, or the pilot subject's for stages without one. */
+  textbook(specialtyId: string | null): string {
+    return (this.specialty(specialtyId ?? PILOT_SPECIALTY_ID) ?? this.specialty(PILOT_SPECIALTY_ID)!).textbook;
+  }
+
+  defaultSpecialtyId(): string {
+    return PILOT_SPECIALTY_ID;
+  }
+
+  usualDate(examId: string, today: string, residencyYear: number | null): string | null {
+    const e = this.exam(examId);
+    return e ? usualDate(e, today, residencyYear) : null;
+  }
+}
