@@ -20,10 +20,20 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. |
 | `POST /v1/auth/refresh` `{refreshToken}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. |
 | `POST /v1/auth/sign-out` `{refreshToken}` | none | Revokes the token's family. Unknown tokens are ignored. |
-| `GET /v1/me` | bearer | The signed-in doctor. |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`). |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
 
-Other contexts guard routes with `AuthGuard` and read the doctor with `@CurrentDoctor()`, both from `modules/identity`.
+Other contexts guard routes with `AuthGuard` (any signed-in doctor) or `AdminGuard` (an admin), and read the doctor
+with `@CurrentDoctor()`, all from `modules/identity`'s index.
+
+## Admins
+
+Identity decides who is an admin. `ADMIN_PHONES` is a comma-separated list of E.164 phones, read and validated at
+boot (a malformed entry stops the boot). A doctor signed in with a listed phone has role `admin`; everyone else is
+`doctor`. The role is never stored or put in the token: `AdminGuard` checks the access token, then looks up the
+doctor's phone on every request (`RolesService`), so taking a phone off the list and redeploying demotes that doctor
+on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a doctor who is not an admin is
+`FORBIDDEN` (403, logged as `ADMIN_REFUSED`). `GET /v1/me` and `PATCH /v1/me` return the role.
 
 ## Invariants
 

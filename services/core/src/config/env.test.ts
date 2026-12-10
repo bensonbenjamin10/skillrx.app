@@ -38,4 +38,9 @@ describe('loadEnv', () => {
     expect(env.TWILIO_ACCOUNT_SID).toBeUndefined();
     expect(env.GEMINI_API_KEY).toBeUndefined();
   });
+  it('reads ADMIN_PHONES as a list of E.164 phones and refuses anything else', () => {
+    expect(loadEnv(base).ADMIN_PHONES).toEqual([]);
+    expect(loadEnv({ ...base, ADMIN_PHONES: ' +15555550101, +15555550102 ,' }).ADMIN_PHONES).toEqual(['+15555550101', '+15555550102']);
+    expect(() => loadEnv({ ...base, ADMIN_PHONES: '9800000001' })).toThrow(/ADMIN_PHONES/);
+  });
 });

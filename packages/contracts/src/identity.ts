@@ -73,11 +73,16 @@ export type SignOutBody = RefreshBody;
 export const SignOutResponse = z.object({ ok: z.literal(true) });
 export type SignOutResponse = z.infer<typeof SignOutResponse>;
 
+/** `admin`: the doctor's phone is in the server's ADMIN_PHONES, checked on every request. Everyone else is `doctor`. */
+export const Role = z.enum(['doctor', 'admin']);
+export type Role = z.infer<typeof Role>;
+
 export const Me = z.object({
   id: z.uuid(),
   phone: PhoneE164,
   displayName: z.string().nullable(),
   termsVersion: z.string().nullable(),
+  role: Role,
 });
 export type Me = z.infer<typeof Me>;
 

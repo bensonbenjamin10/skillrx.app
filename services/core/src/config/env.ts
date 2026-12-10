@@ -22,6 +22,15 @@ const Env = z.object({
   /** Razorpay web checkout (R1-09). */
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),
+  /**
+   * Who is an admin: a comma-separated list of E.164 phones. A doctor signed in with a listed phone gets role
+   * `admin`, checked on every request, so removing a phone (and redeploying) demotes at once. Empty: no admins.
+   */
+  ADMIN_PHONES: z
+    .string()
+    .default('')
+    .transform((s) => s.split(',').map((p) => p.trim()).filter(Boolean))
+    .pipe(z.array(z.string().regex(/^\+[1-9]\d{7,14}$/, 'ADMIN_PHONES lists E.164 phones, like +919812345678'))),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });
