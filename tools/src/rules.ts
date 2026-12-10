@@ -90,12 +90,19 @@ export function vendors(f: SourceFile): Violation[] {
   const out: Violation[] = [];
   for (const spec of importsOf(f.text)) {
     const pkg = pkgOf(spec);
-    if (DB_CLIENTS.includes(pkg) && !(isRepository(f.path) || isAdapter(f.path) || isDbPackage(f.path) || isDbWiring(f.path) || isTest(f.path)))
+    const testMayUseDb = isTest(f.path) && /^(services\/core|packages\/db)\//.test(f.path);
+    if (DB_CLIENTS.includes(pkg) && !(isRepository(f.path) || isAdapter(f.path) || isDbPackage(f.path) || isDbWiring(f.path) || testMayUseDb))
       out.push({ rule: 'vendors', path: f.path, message: `DB client "${pkg}" outside a repository or adapter` });
     if (BANNED.includes(pkg)) out.push({ rule: 'vendors', path: f.path, message: `"${pkg}" is replaced by ADR-0001` });
     // A repository reads only its own context's tables (CLAUDE.md §2).
     const own = /^services\/core\/src\/modules\/([a-z-]+)\//.exec(f.path)?.[1];
+    const target = spec.startsWith('.') ? resolveRel(f.path, spec) : '';
+    const pkgRoot = (p: string) => p.split('/').slice(0, 2).join('/');
+    if (target.startsWith('packages/') && pkgRoot(target) !== pkgRoot(f.path))
+      out.push({ rule: 'vendors', path: f.path, message: `reaches into a package by path (${spec}); import the package` });
     const schemaCtx = /^@skillrx\/db\/schema\/([a-z-]+)$/.exec(spec)?.[1];
+    if (schemaCtx && (isAdapter(f.path) || isDbWiring(f.path)))
+      out.push({ rule: 'cross-context', path: f.path, message: 'adapters and the pool wiring read no context tables' });
     if (schemaCtx && own && schemaCtx !== own)
       out.push({ rule: 'cross-context', path: f.path, message: `reads the ${schemaCtx} context's tables; call its service` });
     if (VENDOR_SDKS.includes(pkg) && !isAdapter(f.path))
@@ -149,6 +156,8 @@ export function layering(f: SourceFile): Violation[] {
   const m = MODULE_RE.exec(f.path);
   if (!m) return [];
   const from = layerOf(m[2]!);
+  // A test sits beside what it tests and may import its test runner and that layer's fakes.
+  if (isTest(f.path)) return [];
   if (!from) {
     // A module's root holds only its public entry and its Nest module.
     const name = m[2]!;
@@ -179,12 +188,21 @@ export function layering(f: SourceFile): Violation[] {
 
 /** Rule 9: device shape is inherited. No Dimensions.get() in screens; the layout seam is the only reader. */
 const SEAM = ['packages/ui/src/layout.ts', 'packages/ui/src/useLayout.ts'];
+const stripComments = (t: string): string => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+
 export function deviceShape(f: SourceFile): Violation[] {
   if (!/^(apps\/(learner|console)|packages\/ui)\//.test(f.path) || isTest(f.path) || SEAM.includes(f.path)) return [];
+  if (f.path.endsWith('.css'))
+    return /@media\b/.test(f.text)
+      ? [{ rule: 'device-shape', path: f.path, message: '@media outside the layout seam; widths come from tokens and the seam' }]
+      : [];
+  const code = stripComments(f.text);
   const reads = [
-    /\bDimensions\b/, /\buseWindowDimensions\b/, /\bwindow\.(innerWidth|innerHeight|outerWidth|matchMedia)\b/, /\bscreen\.(width|height)\b/,
+    /\b(Dimensions|useWindowDimensions|useSafeAreaFrame|initialWindowMetrics|innerWidth|innerHeight|outerWidth|outerHeight|clientWidth|clientHeight|availWidth|availHeight|visualViewport|matchMedia|useMediaQuery)\b/,
+    /addEventListener\(\s*['"`]resize/,
+    /['"]react-responsive['"]/,
   ];
-  return reads.some((r) => r.test(f.text))
+  return reads.some((r) => r.test(code))
     ? [{ rule: 'device-shape', path: f.path, message: 'reads the window size outside the layout seam; use <Screen> or useLayout()' }]
     : [];
 }

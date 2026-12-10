@@ -48,7 +48,7 @@ export class ErrorFilter implements ExceptionFilter {
     else log.warn(code, message);
     const body: ApiError = { error: { code, message, traceId } };
     // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
-    const status = exception instanceof HttpException && exception.getStatus() < 500 ? exception.getStatus() : STATUS[code];
+    const status = exception instanceof HttpException && code !== 'INTERNAL' ? exception.getStatus() : STATUS[code];
     void reply.status(status).send(body);
   }
 }

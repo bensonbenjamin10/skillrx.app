@@ -33,6 +33,7 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
  * Fastify options for main.ts and the tests. Trust exactly the proxy hops in front of us (`true` would let a client
  * spoof its IP through X-Forwarded-For). A hop count is passed as a function because Fastify 5 refuses a bare number:
  * it cannot know every request arrives through the proxy. On Railway it does: the service has no public port of its own.
+ * Trusting a hop also trusts its X-Forwarded-Host/Proto: never build URLs from req.host; use configured origins.
  */
 export function fastifyOptions(env: Pick<Env, 'TRUST_PROXY_HOPS'>): FastifyServerOptions {
   const hops = env.TRUST_PROXY_HOPS;

@@ -145,3 +145,28 @@ describe('review round 1 holes', () => {
     expect(controllerRoutes({ path: 'services/core/src/modules/ops/http/routes.ts', text })).toHaveLength(1);
   });
 });
+
+describe('review round 2', () => {
+  const screen = 'apps/learner/app/x.tsx';
+  it.each([
+    'innerWidth', 'matchMedia("(min-width: 600px)")', 'globalThis.innerWidth', 'self.innerWidth', 'window?.innerWidth',
+    "window['innerWidth']", 'const { innerWidth } = window', 'document.documentElement.clientWidth', 'window.visualViewport',
+    'screen.availWidth', "addEventListener('resize', f)", 'useSafeAreaFrame()', 'initialWindowMetrics', "import { useMediaQuery } from 'react-responsive'",
+  ])('flags %s outside the seam', (text) => {
+    expect(deviceShape({ path: screen, text })).toHaveLength(1);
+  });
+  it('ignores comments and flags @media in console CSS', () => {
+    expect(deviceShape({ path: screen, text: '// Dimensions are inherited from <Screen>\n/* innerWidth */' })).toHaveLength(0);
+    expect(deviceShape({ path: 'apps/console/app/x.css', text: '@media (min-width: 600px) {}' })).toHaveLength(1);
+  });
+  it('lets a test sit in any layer', () => {
+    expect(layering({ path: 'services/core/src/modules/path/domain/plan.test.ts', text: "import { it } from 'vitest';" })).toHaveLength(0);
+    expect(layering({ path: 'services/core/src/modules/ops/ops.test.ts', text: '' })).toHaveLength(0);
+  });
+  it('closes the schema guard side doors', () => {
+    const repo = 'services/core/src/modules/learning/repository/a.repository.ts';
+    expect(vendors({ path: repo, text: "import { doctors } from '../../../../../../packages/db/src/schema/identity';" })).toHaveLength(1);
+    expect(vendors({ path: 'services/core/src/adapters/x/a.ts', text: "import { doctors } from '@skillrx/db/schema/identity';" })).toHaveLength(1);
+    expect(vendors({ path: 'apps/learner/app/a.test.tsx', text: "import postgres from 'postgres';" })).toHaveLength(1);
+  });
+});
