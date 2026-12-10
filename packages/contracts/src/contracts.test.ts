@@ -86,3 +86,22 @@ describe('time zones', () => {
     expect(dateInZone(new Date('2026-12-10T19:00:00Z'), 'Mars/Olympus')).toBe('2026-12-11');
   });
 });
+
+describe('reminders and push devices', () => {
+  it('a reminder is set with a time, zone and channels, or turned off with `{ off: true }`', async () => {
+    const { PutReminderBody } = await import('./index');
+    expect(PutReminderBody.safeParse({ time: '21:00', timezone: 'Asia/Kolkata', push: false, whatsapp: true }).success).toBe(true);
+    expect(PutReminderBody.safeParse({ off: true }).success).toBe(true);
+    expect(PutReminderBody.safeParse({ off: false }).success).toBe(false);
+    expect(PutReminderBody.safeParse({ off: true, time: '21:00' }).success).toBe(false);
+  });
+  it('a push token is an Expo push token', async () => {
+    const { RegisterPushDeviceBody } = await import('./index');
+    const ok = (token: string) => RegisterPushDeviceBody.safeParse({ platform: 'ios', token }).success;
+    expect(ok('ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]')).toBe(true);
+    expect(ok('ExpoPushToken[ab_C-12]')).toBe(true);
+    expect(ok('ExponentPushToken[]')).toBe(false);
+    expect(ok('a-native-fcm-token-1234')).toBe(false);
+    expect(ok('ExponentPushToken[abc] ')).toBe(false);
+  });
+});

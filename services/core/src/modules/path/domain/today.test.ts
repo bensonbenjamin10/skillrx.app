@@ -14,11 +14,11 @@ const input = (p = plan(base), extra = {}) => ({
 });
 
 describe('Today', () => {
-  it('day one: the taster as the one session, planned to the daily time, with the countdown and Rx’s reason', () => {
+  it('day one: the taster as the one session, as long as its reading time, with the countdown and Rx’s reason', () => {
     const t = todayFrom(input());
     expect(t.status).toBe('ready');
     expect(t.exam).toMatchObject({ daysLeft: 522, monthsLeft: 17 });
-    expect(t.session).toMatchObject({ minutes: 30, recall: null, questions: null, topic: { slug: 'fuo', taster: true, minutes: 12, checks: 3 } });
+    expect(t.session).toMatchObject({ minutes: 12, recall: null, questions: null, topic: { slug: 'fuo', taster: true, minutes: 12, checks: 3 } });
     expect(t.session!.reason).toMatch(/taster/);
     expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, percent: 0, week: 1 });
     expect(t.progress.chapters.map((c) => c.number)).toEqual([20, 128, 126]);
@@ -37,7 +37,7 @@ describe('Today', () => {
   });
 
   it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in minutes', () => {
-    const p = plan({ ...base, finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    const p = plan({ ...base, dailyMinutes: 15, finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
     const t = todayFrom(input(p, { firstDay: false }));
     expect(t.status).toBe('doneToday');
     expect(t.session).toBeNull();

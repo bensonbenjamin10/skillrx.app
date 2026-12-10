@@ -45,7 +45,10 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   const questions = useMemo(() => questionIndex(topic), [topic]);
   const { answers, marks, misses, answer, retry } = useAnswers(slug, state);
   const pos = usePosition(slug, ids, state.position);
-  const { finish, onFinish } = useFinish(slug, !!state.completedAt);
+  const lastId = ids[ids.length - 1];
+  const { saveAt } = pos;
+  const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
+  const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
   const [tucked, setTucked] = useState(false);

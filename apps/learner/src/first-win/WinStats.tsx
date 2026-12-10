@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 /** What the doctor did in the note, counted by the server (board "First win"). Cards join when R1-07 makes them. */
 export function WinStats({ summary }: { summary: TopicSummary }) {
   const tiles = [
-    { value: String(summary.blocksRead), label: 'blocks read' },
+    { value: String(summary.blocksRead), label: 'blocks in this topic' },
     summary.checksAnswered
       ? { value: `${summary.checksRight}/${summary.checksAnswered}`, label: summary.checksRight === 1 && summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },

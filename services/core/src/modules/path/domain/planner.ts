@@ -9,8 +9,11 @@ import { daysBetween, type SegmentId } from '@skillrx/contracts';
  *    the doctor's reading pace once they have finished a note at a believable speed.
  * 3. Days: the topics are laid end to end from the day the path started, a day holding the daily time; a topic
  *    longer than what is left of a day starts the next one.
- * 4. Today: the first topic not finished. Once a topic is finished today, today is done and the next is tomorrow's.
- * 5. Pace: on pace when the doctor has finished at least the topics the schedule placed before today.
+ * 4. Today: every topic the schedule placed on or before today is today's work. Today offers the first of them not
+ *    finished; once something was finished today and none of them is left, today is done and the next is tomorrow's.
+ *    With nothing finished today, today stays `ready` with the next topic, even when the doctor is ahead.
+ * 5. Pace: on pace when no topic the schedule placed before today is unfinished. `behind` counts those, so the reason
+ *    Rx gives ("N topics behind") is always a count of topics Today itself will offer.
  */
 
 export interface MapTopic {
@@ -114,8 +117,10 @@ export interface Plan {
   current: (MapTopic & { minutes: number; noteMinutes: number }) | null;
   /** Null on the path's first day. */
   onPace: boolean | null;
-  /** How many topics the schedule placed before today, and how many the doctor finished. */
-  scheduledBeforeToday: number;
+  /** Unfinished topics the schedule placed before today: the gap Today asks the doctor to close. */
+  behind: number;
+  /** Topics still due today or earlier, unfinished (today's work left, including any gap). */
+  dueLeft: number;
   finishedCount: number;
 }
 
@@ -139,19 +144,21 @@ export function plan(i: PlanInput): Plan {
   const { days } = schedule(timed.map((t) => t.minutes), i.dailyMinutes);
   const queue = timed.map((t, n) => ({ ...t, day: days[n]!, done: done.has(t.slug) }));
   const elapsed = Math.max(0, daysBetween(i.start, i.today));
-  const scheduledBeforeToday = queue.filter((t) => t.day < elapsed).length;
+  const behind = queue.filter((t) => !t.done && t.day < elapsed).length;
+  const dueLeft = queue.filter((t) => !t.done && t.day <= elapsed).length;
   const finishedCount = queue.filter((t) => t.done).length;
   const next = queue.find((t) => !t.done) ?? null;
   const finishedToday = i.finished.some((f) => f.date === i.today && bySlug.has(f.slug));
-  const status = !queue.length ? 'noTopics' : !next ? 'pathDone' : finishedToday ? 'doneToday' : 'ready';
+  const status = !queue.length ? 'noTopics' : !next ? 'pathDone' : finishedToday && dueLeft === 0 ? 'doneToday' : 'ready';
   return {
     queue,
     pace,
     passMinutes: queue.reduce((s, t) => s + t.minutes, 0),
     status,
     current: next,
-    onPace: elapsed === 0 || !queue.length ? null : finishedCount >= scheduledBeforeToday,
-    scheduledBeforeToday,
+    onPace: elapsed === 0 || !queue.length ? null : behind === 0,
+    behind,
+    dueLeft,
     finishedCount,
   };
 }

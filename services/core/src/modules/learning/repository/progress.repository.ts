@@ -23,13 +23,14 @@ export class DrizzleProgress implements Progress {
     return r ? toCompletion(r) : null;
   }
 
-  async complete(doctorId: string, c: StoredCompletion): Promise<StoredCompletion> {
+  async complete(doctorId: string, c: StoredCompletion): Promise<{ completion: StoredCompletion; inserted: boolean }> {
     // The first finish wins: two devices finishing at once, or a retry, keep the first row.
-    await this.handle.db
+    const inserted = await this.handle.db
       .insert(completions)
       .values({ doctorId, ...c })
-      .onConflictDoNothing({ target: [completions.doctorId, completions.topicSlug] });
-    return (await this.completion(doctorId, c.topicSlug))!;
+      .onConflictDoNothing({ target: [completions.doctorId, completions.topicSlug] })
+      .returning({ topicSlug: completions.topicSlug });
+    return { completion: (await this.completion(doctorId, c.topicSlug))!, inserted: inserted.length > 0 };
   }
 
   async completions(doctorId: string): Promise<StoredCompletion[]> {

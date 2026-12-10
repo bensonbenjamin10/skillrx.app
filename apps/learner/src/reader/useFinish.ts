@@ -7,11 +7,12 @@ import { useReadingClock } from './useReadingClock';
 export type FinishState = { state: 'idle' } | { state: 'sending' } | { state: 'failed'; offline: boolean };
 
 /**
- * Finish at the end of the note (spine steps 8 → 9 → 10): tells the server the doctor finished, then goes to the first
- * win after the first topic they ever finish, otherwise back to Today. A failed send keeps the doctor on the note with
- * a Try again; nothing is lost (the place is saved as they read).
+ * Finish at the end of the note (spine steps 8 → 9 → 10): saves the doctor's place at the note's end (`saveEnd`; the
+ * server finishes only a note read to its end), then tells the server the doctor finished, then goes to the first win
+ * when the server says this was their first finish, otherwise back to Today. A failed send keeps the doctor on the
+ * note with a Try again; nothing is lost (the place is saved as they read).
  */
-export function useFinish(slug: string, alreadyFinished: boolean) {
+export function useFinish(slug: string, alreadyFinished: boolean, saveEnd: () => Promise<void>) {
   const { client } = useSession();
   const seconds = useReadingClock();
   const [finish, setFinish] = useState<FinishState>({ state: 'idle' });
@@ -19,17 +20,19 @@ export function useFinish(slug: string, alreadyFinished: boolean) {
   const onFinish = useCallback(async () => {
     setFinish({ state: 'sending' });
     try {
+      // In order: the place at the end must be stored before the finish that needs it.
+      if (!alreadyFinished) await saveEnd();
       const r = await client.learning.completeTopic({ slug }, { readingSeconds: seconds() });
       rememberCompletion(slug, r);
       if (router.canDismiss()) router.dismissAll();
-      // The first win follows the finish that made it, never a re-read of the same topic.
-      if (r.firstTopic && !alreadyFinished) router.replace({ pathname: '/first-win', params: { slug } });
+      // The first win follows only the finish that recorded the doctor's first topic, never a repeat or a re-read.
+      if (r.firstFinish) router.replace({ pathname: '/first-win', params: { slug } });
       else router.replace('/today');
     } catch (e) {
       const code = (e as { code?: string }).code;
       setFinish({ state: 'failed', offline: code === 'NETWORK' || code === 'TIMEOUT' });
     }
-  }, [client, slug, seconds, alreadyFinished]);
+  }, [client, slug, seconds, alreadyFinished, saveEnd]);
 
   return { finish, onFinish };
 }

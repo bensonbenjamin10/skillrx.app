@@ -104,8 +104,10 @@ describe('a resident goes from onboarding through the taster and the first win t
   it('onboards: a first-year surgery resident, exit exam, 30 minutes; nothing published yet is an honest empty Today', async () => {
     await call('PATCH', '/v1/me', { displayName: 'Dr Priya' });
     await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'general-surgery' });
-    const done = await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true });
-    expect(done.json.profile).toMatchObject({ step: 'done', reminder: null, preview: { provisional: true } });
+    expect((await call('PUT', '/v1/path/profile', { timezone: 'Mars/Olympus' })).json.error.code).toBe('VALIDATION_FAILED');
+    // The device's zone rides with the finishing save, so days cut in the doctor's zone before any reminder.
+    const done = await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Calcutta' });
+    expect(done.json.profile).toMatchObject({ step: 'done', reminder: null, timezone: 'Asia/Kolkata', preview: { provisional: true } });
     const t = await today();
     expect(t).toMatchObject({ status: 'noTopics', session: null, next: null, firstDay: true, progress: { topicsDone: 0, topicsTotal: 0 } });
     expect(t.exam).toMatchObject({ id: 'exit-exam', name: 'Exit exam', date: done.json.profile.targetDate });
@@ -118,7 +120,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.status).toBe('ready');
     expect(t.date).toBe(indiaToday(new Date()));
     expect(t.session).toMatchObject({
-      minutes: 30,
+      minutes: 12, // the taster's reading time, not the 30-minute day
       recall: null,
       questions: null,
       topic: { slug: 'fever-of-unknown-origin', taster: true, highYield: true, noteMinutes: 12, minutes: 12, checks: 6, chapter: { number: 20 } },
@@ -136,21 +138,36 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(p.preview.roundsByMinutes.find((r: Json) => r.minutes === 30).rounds).toBe(p.preview.rounds);
   });
 
-  it('reads the taster: answers a quick check, finishes it, and gets the first win counted by the server', async () => {
+  it('reads the taster: answers a quick check, cannot finish before reaching the end, then gets the first win', async () => {
     const L = '/v1/learning/topics/fever-of-unknown-origin';
+    const place = (blockId: string) => call('PUT', `${L}/position`, { blockId, at: new Date().toISOString(), sentAt: new Date().toISOString() });
     expect((await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-fuo-widal', phase: 'note', chosen: 'B', confidence: 'sure' })).json.attempt.correct).toBe(true);
     expect((await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-fuo-pet', phase: 'note', chosen: 'B', confidence: 'guess' })).json.attempt.correct).toBe(false);
     expect((await call('GET', `${L}/state`)).json.completedAt).toBeNull();
+    // No place saved, then a place halfway: not read, nothing recorded.
+    const unread = await call('POST', `${L}/complete`, { readingSeconds: 60 });
+    expect(unread.status).toBe(409);
+    expect(unread.json.error.code).toBe('TOPIC_NOT_READ');
+    expect((await place('b-fuo-neutropenic-pearl')).status).toBe(200);
+    expect((await call('POST', `${L}/complete`, {})).json.error.code).toBe('TOPIC_NOT_READ');
+    // The summary is read only: it shows the numbers without finishing anything.
+    const before = await call('GET', `${L}/summary`);
+    expect(before.json).toMatchObject({ completedAt: null, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
+    expect((await call('GET', `${L}/state`)).json.completedAt).toBeNull();
+    // The reader saves its last block, then finishes.
+    expect((await place('b-fuo-summary')).status).toBe(200);
     const first = await call('POST', `${L}/complete`, { readingSeconds: 15 * 60 });
     expect(first.status).toBe(200);
-    expect(first.json).toMatchObject({ firstTopic: true, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
+    expect(first.json).toMatchObject({ firstFinish: true, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
     expect(first.json.summary.blocksRead).toBeGreaterThan(15);
-    // Finishing again (a retry, a second device) keeps the first finish.
+    // Finishing again (a retry, a second device) keeps the first finish, and is not a first win again.
     const again = await call('POST', `${L}/complete`, { readingSeconds: 60 });
-    expect(again.json).toMatchObject({ completedAt: first.json.completedAt, firstTopic: true });
+    expect(again.json).toMatchObject({ completedAt: first.json.completedAt, firstFinish: false });
     expect((await call('GET', `${L}/state`)).json.completedAt).toBe(first.json.completedAt);
+    expect((await call('GET', `${L}/summary`)).json.completedAt).toBe(first.json.completedAt);
     expect((await call('POST', `${L}/complete`, { readingSeconds: 99999 })).status).toBe(400);
     expect((await call('POST', '/v1/learning/topics/not-a-topic/complete', {})).status).toBe(404);
+    expect((await call('GET', '/v1/learning/topics/not-a-topic/summary')).status).toBe(404);
   });
 
   it('sets the reminder time in the doctor’s time zone, and refuses a zone the server does not know', async () => {
@@ -167,6 +184,20 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 30 })).json.profile.reminder.time).toBe('21:00');
   });
 
+  it('changes the reminder, turns it off (keeping the zone), and sets it again', async () => {
+    const later = await call('PUT', '/v1/path/reminder', { time: '06:30', timezone: 'Asia/Kolkata', push: false, whatsapp: true });
+    expect(later.json.reminder).toEqual({ time: '06:30', timezone: 'Asia/Kolkata', push: false, whatsapp: true });
+    expect((await call('PUT', '/v1/path/reminder', { off: false })).status).toBe(400);
+    const off = await call('PUT', '/v1/path/reminder', { off: true });
+    expect(off.json).toEqual({ reminder: null });
+    const p = (await call('GET', '/v1/path/profile')).json.profile;
+    expect(p).toMatchObject({ reminder: null, timezone: 'Asia/Kolkata' });
+    const rows = await sql`select reminder_time, reminder_push, reminder_whatsapp from path.profiles where doctor_id = ${(await call('GET', '/v1/me')).json.id}`;
+    expect(rows[0]).toEqual({ reminder_time: null, reminder_push: false, reminder_whatsapp: false });
+    const again = await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false });
+    expect(again.json.reminder.time).toBe('21:00');
+  });
+
   it('allows push: the device token is kept, refreshed on a repeat, and moves to whoever signs in on that phone', async () => {
     const token = `ExponentPushToken[${run}-abc]`;
     const a = await call('POST', '/v1/messaging/devices', { platform: 'ios', token });
@@ -175,6 +206,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(b.json.device.id).toBe(a.json.device.id);
     expect(b.json.device.lastSeenAt >= a.json.device.lastSeenAt).toBe(true);
     expect((await call('POST', '/v1/messaging/devices', { platform: 'web', token })).status).toBe(400);
+    expect((await call('POST', '/v1/messaging/devices', { platform: 'ios', token: 'not-an-expo-token-at-all' })).status).toBe(400);
     await call('POST', '/v1/messaging/devices', { platform: 'ios', token }, other);
     const rows = await sql`select d.doctor_id::text from messaging.push_devices d where token = ${token}`;
     expect(rows).toHaveLength(1);
@@ -202,8 +234,11 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.onPace).toBe(true);
     expect(t.session.topic).toMatchObject({ slug: 'infective-endocarditis', minutes: 18 });
     expect(t.session.reason).toMatch(/^Because your exam is in \d+ months and Infective endocarditis is high-yield, it comes first\.$/);
-    const done = await call('POST', '/v1/learning/topics/infective-endocarditis/complete', { readingSeconds: 17 * 60 });
-    expect(done.json.firstTopic).toBe(false);
+    const ie = '/v1/learning/topics/infective-endocarditis';
+    expect((await call('POST', `${ie}/complete`, {})).json.error.code).toBe('TOPIC_NOT_READ');
+    await call('PUT', `${ie}/position`, { blockId: 'b-ie-q-prophylaxis', at: new Date().toISOString(), sentAt: new Date().toISOString() });
+    const done = await call('POST', `${ie}/complete`, { readingSeconds: 17 * 60 });
+    expect(done.json.firstFinish).toBe(false); // the second topic: no first win
     const after = await today();
     expect(after.status).toBe('pathDone');
     expect(after.progress).toMatchObject({ topicsDone: 2, topicsTotal: 2, percent: 100 });

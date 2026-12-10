@@ -30,6 +30,8 @@ export interface AnswerKey {
   version: number;
   blockIds: string[];
   blockTypes: string[];
+  /** The blocks that count as the end of the note at some depth (content's `endBlockIds`). */
+  endBlockIds: string[];
   checkIds: string[];
   warmup: string[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;

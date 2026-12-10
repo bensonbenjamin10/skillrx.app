@@ -34,7 +34,7 @@ export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, toda
   if (topic.slug === tasterSlug && firstDay)
     return 'Your taster first: one short topic to show how a day works. It is free and never counts against your time.';
   const when = timeToExam(today, examDate);
-  const behind = p.onPace === false ? p.scheduledBeforeToday - p.finishedCount : 0;
+  const behind = p.onPace === false ? p.behind : 0;
   const tail = behind > 0 ? ` You are ${behind} ${behind === 1 ? 'topic' : 'topics'} behind the plan; this one closes the gap.` : '';
   if (topic.highYield) return `Because your exam is ${when} and ${topic.title} is high-yield, it comes first.${tail}`;
   return `High-yield topics come first; with those done, ${topic.title} is next in ${topic.chapter.title}.${tail}`;
@@ -94,7 +94,9 @@ export function todayFrom(i: TodayInput): Today {
     onPace: p.onPace,
     session: topic
       ? {
-          minutes: i.dailyMinutes,
+          // The session's own length: the topic's reading time (recall and questions add theirs once they exist), never
+          // the daily budget, which may hold several topics.
+          minutes: topic.minutes,
           recall: null,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,

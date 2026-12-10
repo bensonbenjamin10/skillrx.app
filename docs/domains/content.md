@@ -239,4 +239,5 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
 - The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
   null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's
-  summary). It never reads content's tables (`learning.md`).
+  summary), and `endBlockIds`, the blocks that end the note (the last two overall and the last two at each depth),
+  which learning's proof of reading checks before a first Finish. It never reads content's tables (`learning.md`).

@@ -1,6 +1,7 @@
 import { ApiCallError } from '@skillrx/api-client';
 import type { PathProfile, Today } from '@skillrx/contracts';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 
 export type TodayFailure = { kind: 'offline' } | { kind: 'other'; ref: string | null };
@@ -19,7 +20,11 @@ const failureOf = (e: unknown): TodayFailure =>
     ? { kind: 'offline' }
     : { kind: 'other', ref: e instanceof ApiCallError ? (e.traceId?.slice(0, 8) ?? null) : null };
 
-/** Today as the server planned it, with the doctor's name and stage for the header. Reloads on retry and refresh. */
+/**
+ * Today as the server planned it, with the doctor's name and stage for the header. Reloads on retry, on refresh, and
+ * quietly each time the screen comes back into focus (back from the reader, the reminder, another tab), keeping what
+ * it shows until the new plan arrives.
+ */
 export function useToday() {
   const { client } = useSession();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
@@ -36,6 +41,15 @@ export function useToday() {
       live = false;
     };
   }, [client, attempt]);
+
+  const focused = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      // The first focus is the mount, which already loads.
+      if (focused.current) setAttempt((n) => n + 1);
+      focused.current = true;
+    }, []),
+  );
 
   const retry = useCallback(() => {
     setLoad({ state: 'loading' });

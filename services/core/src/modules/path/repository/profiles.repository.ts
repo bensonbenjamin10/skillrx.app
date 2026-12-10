@@ -5,7 +5,7 @@ import { profiles } from '@skillrx/db/schema/path';
 import { and, eq, isNotNull } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
-import type { Profiles, Reminders } from './profiles';
+import type { Profiles, Reminders, ReminderSettings } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -32,22 +32,38 @@ export class DrizzleProfiles implements Profiles, Reminders {
     return r ? toState(r) : null;
   }
 
-  async reminder(doctorId: string): Promise<Reminder | null> {
+  async settings(doctorId: string): Promise<ReminderSettings> {
     const [r] = await this.handle.db
       .select({ time: profiles.reminderTime, timezone: profiles.timezone, push: profiles.reminderPush, whatsapp: profiles.reminderWhatsapp })
       .from(profiles)
       .where(eq(profiles.doctorId, doctorId))
       .limit(1);
-    return r?.time && r.timezone ? { time: r.time, timezone: r.timezone, push: r.push, whatsapp: r.whatsapp } : null;
+    return {
+      reminder: r?.time && r.timezone ? { time: r.time, timezone: r.timezone, push: r.push, whatsapp: r.whatsapp } : null,
+      timezone: r?.timezone ?? null,
+    };
   }
 
   async setReminder(doctorId: string, r: Reminder, now: Date): Promise<boolean> {
-    const set = await this.handle.db
+    return this.onFinished(doctorId, { reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, updatedAt: now });
+  }
+
+  async clearReminder(doctorId: string, now: Date): Promise<boolean> {
+    return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, updatedAt: now });
+  }
+
+  async setTimezone(doctorId: string, timezone: string, now: Date): Promise<void> {
+    await this.handle.db.update(profiles).set({ timezone, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+  }
+
+  /** Writes `set` on a finished profile; false (nothing written) before onboarding is finished. */
+  private async onFinished(doctorId: string, set: Partial<typeof profiles.$inferInsert>): Promise<boolean> {
+    const done = await this.handle.db
       .update(profiles)
-      .set({ reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, updatedAt: now })
+      .set(set)
       .where(and(eq(profiles.doctorId, doctorId), isNotNull(profiles.completedAt)))
       .returning({ doctorId: profiles.doctorId });
-    return set.length > 0;
+    return done.length > 0;
   }
 
   async update<E>(

@@ -30,14 +30,14 @@ export class TodayService {
   ) {}
 
   async today(doctorId: string, now = new Date()): Promise<TodayResponse> {
-    const [stored, reminder] = await Promise.all([this.profiles.find(doctorId), this.reminders.reminder(doctorId)]);
+    const [stored, { reminder, timezone }] = await Promise.all([this.profiles.find(doctorId), this.reminders.settings(doctorId)]);
     if (!stored?.completedAt) return { today: null };
     const s = current(stored, this.profileService.view, indiaToday(now));
     const exam = s.examId ? this.catalogue.exam(s.examId) : null;
     if (!s.segment || !s.dailyMinutes || !s.targetDate || !exam) return { today: null };
 
-    // The doctor's own dates: in the time zone they gave with their reminder, else India's.
-    const tz = reminder?.timezone ?? INDIA_TIME_ZONE;
+    // The doctor's own dates: in their device's time zone (sent when onboarding finished, and with the reminder), else India's.
+    const tz = timezone ?? INDIA_TIME_ZONE;
     const today = dateInZone(now, tz);
     const start = dateInZone(stored.completedAt, tz) < today ? dateInZone(stored.completedAt, tz) : today;
     const [topics, finished, active] = await Promise.all([

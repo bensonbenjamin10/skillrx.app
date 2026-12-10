@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { canonicalTimeZone, indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type Reminder, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
+import { canonicalTimeZone, indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type PutReminderBody, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { previewFor } from '../domain/preview';
 import { applyUpdate, current, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
-import { PROFILES, REMINDERS, type Profiles, type Reminders } from '../repository/profiles';
+import { PROFILES, REMINDERS, type Profiles, type Reminders, type ReminderSettings } from '../repository/profiles';
 import { PlanSources } from './plan-sources.service';
 
 /** The doctor's goal: where they stand, what they aim for, by when, and how long a day. Spine steps 4–7. */
@@ -31,11 +31,13 @@ export class ProfileService {
   async get(doctorId: string, now = new Date()): Promise<PathProfileResponse> {
     // Read as it stands today: a calendar date that has passed moves to the next sitting, an unknown answer is unset.
     // Not written back; the next save writes it under the row lock.
-    const [s, reminder] = await Promise.all([this.profiles.find(doctorId), this.reminders.reminder(doctorId)]);
-    return { profile: s ? await this.toWire(current(s, this.view, indiaToday(now)), reminder, now) : null };
+    const [s, settings] = await Promise.all([this.profiles.find(doctorId), this.reminders.settings(doctorId)]);
+    return { profile: s ? await this.toWire(current(s, this.view, indiaToday(now)), settings, now) : null };
   }
 
-  async update(doctorId: string, body: UpdatePathProfileBody, now = new Date()): Promise<PathProfileResponse> {
+  async update(doctorId: string, given: UpdatePathProfileBody, now = new Date()): Promise<PathProfileResponse> {
+    const { timezone: zone, ...body } = given;
+    const timezone = zone === undefined ? undefined : knownZone(zone);
     const today = indiaToday(now);
     const r = await this.profiles.update(
       doctorId,
@@ -46,20 +48,25 @@ export class ProfileService {
       now,
     );
     if (!r.ok) throw new AppError('VALIDATION_FAILED', r.refusal);
-    return { profile: await this.toWire(r.state, await this.reminders.reminder(doctorId), now) };
+    if (timezone) await this.reminders.setTimezone(doctorId, timezone, now);
+    return { profile: await this.toWire(r.state, await this.reminders.settings(doctorId), now) };
   }
 
-  /** The daily reminder (spine step 9), set after the first win. Needs a finished setup and a time zone we know. */
-  async setReminder(doctorId: string, given: Reminder, now = new Date()): Promise<ReminderResponse> {
-    // Stored under its current name: a browser in India reports "Asia/Calcutta".
-    const body = { ...given, timezone: canonicalTimeZone(given.timezone) };
-    if (!isTimeZone(body.timezone))
-      throw new AppError('VALIDATION_FAILED', 'timezone: not a time zone this server knows', [{ path: 'timezone', message: 'not a known IANA time zone' }]);
+  /**
+   * The daily reminder (spine step 9), set after the first win and changed or turned off from Me. Needs a finished
+   * setup and a time zone we know. Off clears the time and channels and keeps the zone.
+   */
+  async setReminder(doctorId: string, given: PutReminderBody, now = new Date()): Promise<ReminderResponse> {
+    if ('off' in given) {
+      if (!(await this.reminders.clearReminder(doctorId, now))) throw new AppError('VALIDATION_FAILED', 'Finish setting up your path first.');
+      return { reminder: null };
+    }
+    const body = { ...given, timezone: knownZone(given.timezone) };
     if (!(await this.reminders.setReminder(doctorId, body, now))) throw new AppError('VALIDATION_FAILED', 'Finish setting up your path first.');
     return { reminder: body };
   }
 
-  private async toWire(s: ProfileState, reminder: Reminder | null, now: Date): Promise<PathProfile> {
+  private async toWire(s: ProfileState, { reminder, timezone }: ReminderSettings, now: Date): Promise<PathProfile> {
     // The preview's pass is the live notes' minutes at the doctor's depth (the planner's), or the curriculum's plan.
     const pass = s.segment && s.targetDate && s.dailyMinutes ? await this.sources.pass(s.specialtyId, s.segment) : null;
     return {
@@ -75,6 +82,14 @@ export class ProfileService {
       completedAt: s.completedAt?.toISOString() ?? null,
       preview: pass && s.targetDate && s.dailyMinutes ? previewFor(indiaToday(now), s.targetDate, s.dailyMinutes, pass.minutes, pass.provisional) : null,
       reminder,
+      timezone,
     };
   }
+}
+
+/** A device's zone under its current name (a browser in India reports "Asia/Calcutta"), or a refusal if unknown. */
+function knownZone(given: string): string {
+  const tz = canonicalTimeZone(given);
+  if (!isTimeZone(tz)) throw new AppError('VALIDATION_FAILED', 'timezone: not a time zone this server knows', [{ path: 'timezone', message: 'not a known IANA time zone' }]);
+  return tz;
 }

@@ -41,9 +41,12 @@ export const TimeZoneId = z.string().min(1).max(64).regex(/^[A-Za-z0-9_+\-/]+$/,
  */
 export const Reminder = z.object({ time: ReminderTime, timezone: TimeZoneId, push: z.boolean(), whatsapp: z.boolean() });
 export type Reminder = z.infer<typeof Reminder>;
-export const PutReminderBody = Reminder.strict();
+/** Set or change the reminder, or `{ off: true }` to turn it off: no time, no channels (the time zone is kept). */
+export const ReminderOff = z.object({ off: z.literal(true) }).strict();
+export const PutReminderBody = z.union([Reminder.strict(), ReminderOff]);
 export type PutReminderBody = z.infer<typeof PutReminderBody>;
-export const ReminderResponse = z.object({ reminder: Reminder });
+/** `reminder` is null once it is turned off. */
+export const ReminderResponse = z.object({ reminder: Reminder.nullable() });
 export type ReminderResponse = z.infer<typeof ReminderResponse>;
 
 export const PathProfile = z.object({
@@ -61,8 +64,10 @@ export const PathProfile = z.object({
   completedAt: z.iso.datetime().nullable(),
   /** Present once there is an exam date and a daily time. */
   preview: PathPreview.nullable(),
-  /** When Rx reminds the doctor each day; null until they set it after their first win. */
+  /** When Rx reminds the doctor each day; null until they set it after their first win, or once they turn it off. */
   reminder: Reminder.nullable(),
+  /** The doctor's time zone, from their device (onboarding's finishing save, or the reminder); null before either. */
+  timezone: TimeZoneId.nullable(),
 });
 export type PathProfile = z.infer<typeof PathProfile>;
 
@@ -73,7 +78,8 @@ export type PathProfileResponse = z.infer<typeof PathProfileResponse>;
 /**
  * Save some answers. Anything left out keeps its value. The server fills what follows from an answer: a new stage
  * gets its usual exam (and specialty) when the old ones don't apply; a new exam or residency year gets the exam's
- * usual date unless `targetDate` is given. `complete: true` finishes onboarding and needs every answer.
+ * usual date unless `targetDate` is given. `complete: true` finishes onboarding and needs every answer. `timezone`: the
+ * device's IANA zone (the app sends it with `complete`), so Today's days are the doctor's own before any reminder.
  */
 export const UpdatePathProfileBody = z
   .object({
@@ -84,6 +90,7 @@ export const UpdatePathProfileBody = z
     targetDate: z.iso.date(),
     dailyMinutes: DailyMinutes,
     complete: z.literal(true),
+    timezone: TimeZoneId,
   })
   .partial()
   .strict();
@@ -110,20 +117,21 @@ export type TodayTopic = z.infer<typeof TodayTopic>;
  * Today (spine step 10): one ordered session (recall, then the topic, then questions) planned to the daily time, with
  * Rx's one-line reason, the exam countdown and the doctor's progress. Every number is the server's.
  *
- * `status`: `ready` a session to start; `doneToday` today's topic is finished (`next` is tomorrow's, an optional
- * extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
+ * `status`: `ready` a session to start (the first unfinished topic: one the schedule placed on or before today, or the
+ * next ahead when nothing was finished today); `doneToday` something was finished today and nothing due by today is
+ * left (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
  */
 export const Today = z.object({
   status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
-  /** The doctor's date today, in their time zone (India until they set a reminder). */
+  /** The doctor's date today, in their device's time zone (sent with onboarding and the reminder; India before either). */
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative(), monthsLeft: z.number().int().nonnegative() }),
   dailyMinutes: DailyMinutes,
-  /** Topics finished against the plan's schedule to yesterday; null before the plan has a day behind it. */
+  /** False while a topic the schedule placed before today is unfinished; null before the plan has a day behind it. */
   onPace: z.boolean().nullable(),
   session: z
     .object({
-      /** Planned minutes: the daily time. */
+      /** Planned minutes of this session: the topic's reading time at the doctor's pace (plus recall and questions, once they exist). */
       minutes: z.number().int().positive(),
       /** Due cards (R1-07). Null until there are cards to recall. */
       recall: z.object({ cards: z.number().int().positive(), minutes: z.number().int().positive() }).nullable(),

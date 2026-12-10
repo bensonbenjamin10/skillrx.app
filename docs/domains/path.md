@@ -54,14 +54,18 @@ every number:
    their time over the notes' time, rounded to 0.05 and kept within 0.6–1.6.
 3. **Days:** topics are laid end to end from the day the path started (`completed_at`, in the doctor's time zone), a
    day holding the daily time; a topic longer than what is left of a day starts the next one.
-4. **Today:** the first topic not finished. Once a topic is finished today, today is done (`doneToday`) and the next
-   topic is offered as an optional head start.
-5. **Pace line:** on pace when the doctor has finished at least the topics the schedule placed before today; otherwise
-   "catching up" (no alarm colour).
+4. **Today:** every topic the schedule placed on or before today is today's work, so a 60-minute day can hold several
+   12-minute topics. Today offers the first unfinished topic. It is `doneToday` only when something was finished today
+   **and** no unfinished topic is due by today; then the next topic is offered as an optional head start. With nothing
+   finished today it stays `ready` with the next topic, even for a doctor ahead of the plan.
+5. **Pace line:** on pace when no topic the schedule placed before today is unfinished (`behind` = how many are);
+   otherwise "catching up" (no alarm colour), and Rx's reason says "N topics behind", a count of topics Today itself
+   offers next. A doctor who did exactly what Today asked is on pace the next day. (A new pace re-lays the schedule;
+   pace is bounded and rounded to 0.05 so that rarely moves a topic.)
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
-plan) or `pathDone`. `session` is one topic per day: `recall` and `questions` are null until R1-07 (cards) and the
-question bank exist; `reason` is Rx's sentence (taster, high-yield and time to the exam, or book order). `progress`
+plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
+doctor's pace (not the daily budget); `recall` and `questions` are null until R1-07 (cards) and the question bank exist; `reason` is Rx's sentence (taster, high-yield and time to the exam, or book order). `progress`
 counts topics done and the percent of the pass's minutes; `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
@@ -70,7 +74,8 @@ break Today) and the streak; `firstMock` comes from the preview rule below.
 
 `TasterService` names the taster topic (`fever-of-unknown-origin`). It is always first on a new path, free, and never
 metered: R1-08's meter asks `TasterService.isTaster(slug)` and exempts it. Finishing it (learning's
-`POST /v1/learning/topics/:slug/complete`) returns `firstTopic: true`, which the app turns into the First win screen.
+`POST /v1/learning/topics/:slug/complete`, which needs the doctor's place at the note's end) returns
+`firstFinish: true` when that call recorded their first finished topic, which the app turns into the First win screen.
 
 ## Preview
 
@@ -89,7 +94,15 @@ Computed by the server (`domain/preview.ts`) whenever there is a date and a dail
 The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
 15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
 
-## Reminders
+## Reminders and time zone
+
+`PUT /v1/path/reminder` sets `{ time, timezone, push, whatsapp }` (a finished profile only, else `VALIDATION_FAILED`),
+or turns it off with `{ off: true }`: `reminder_time` null and both channels false, the zone kept; the response is
+`{ reminder: null }`. `push` is saved true only when the device allowed notifications and gave a push token (the app
+asks first, then saves). The profile's `timezone` is the doctor's device zone: sent with onboarding's finishing save
+(`PUT /v1/path/profile` `{ complete: true, timezone }`) and with every reminder, stored under its current IANA name
+(`Asia/Calcutta` → `Asia/Kolkata`; an unknown zone is `VALIDATION_FAILED`). Today cuts the doctor's days in it (India
+until one is sent). `GET /v1/path/profile` returns it as `timezone`.
 
 The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled job, the push adapter in
 `messaging`, WhatsApp) is a follow-up recorded in `LEDGER.md`. The push token is messaging's
@@ -101,8 +114,11 @@ The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
 - `/today` is home: header with the countdown, the session card, the week and the path (phone stacked with a bottom
-  bar; tablet a rail and two columns; web a sidebar). Loading, offline, error and retry states; Me holds "Change my
-  goal" and sign out.
-- `/first-win` follows the first finished topic: blocks read and checks, then "When should Rx remind you?" (9 pm to
-  start), saved with `PUT /v1/path/reminder`, then the push permission prompt; a refusal shows the notifications-off
-  state.
+  bar; tablet a rail and two columns; web a sidebar). Loading, offline, error and retry states; it reloads quietly
+  each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
+- `/first-win` follows the finish the server marks `firstFinish`. It is read only: it shows the reader's answer, or
+  after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). Blocks in the topic and
+  checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;
+  the reminder is then saved with `push` as the answer allows; a refusal shows the notifications-off state. The web
+  offers no push and no browser prompt: it says reminders come by WhatsApp.
+- `/reminder` (Me → Reminder) changes the time and channels with the same picker, or turns the reminder off.

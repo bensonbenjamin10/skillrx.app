@@ -40,6 +40,21 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
     if (p) void client.learning.putPosition({ slug }, { ...p, sentAt: new Date().toISOString() }).catch(() => undefined);
   }, [client, slug]);
 
+  /**
+   * Saves `blockId` as the place now, and waits for the server (Finish saves the note's last block first: the server
+   * finishes a topic only for a doctor whose place is at its end). Drops any debounced save of an earlier block.
+   */
+  const saveAt = useCallback(
+    async (blockId: string): Promise<void> => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+      pending.current = null;
+      const now = new Date().toISOString();
+      await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now });
+    },
+    [client, slug],
+  );
+
   /** Puts the saved block back on the reading line, once the column's start and every block above it are measured. */
   const restore = useCallback(() => {
     if (moved.current || !target.current || base.current === null) return;
@@ -118,5 +133,5 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
   }, [blockIds]);
 
-  return { scrollRef, current, onScroll, onBlockLayout, onTopLayout, scrollTo };
+  return { scrollRef, current, onScroll, onBlockLayout, onTopLayout, scrollTo, saveAt };
 }

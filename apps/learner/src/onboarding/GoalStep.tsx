@@ -2,6 +2,7 @@ import type { DailyMinutes } from '@skillrx/contracts';
 import { useLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
+import { deviceTimeZone } from '../first-win/reminder';
 import { GoalChat } from './GoalChat';
 import type { Editing } from './GoalEditor';
 import { GoalPhone } from './GoalPhone';
@@ -39,7 +40,8 @@ export function GoalStep() {
   };
   const onStart = async () => {
     setStarting(true);
-    const done = await save({ ...(tapped ? { dailyMinutes: tapped } : {}), complete: true });
+    // The device's zone rides with the finishing save, so Today's days are the doctor's own from the first day.
+    const done = await save({ ...(tapped ? { dailyMinutes: tapped } : {}), complete: true, timezone: deviceTimeZone() });
     if (!done) return setStarting(false);
     // Spine step 8: straight into the taster when the plan starts with it; otherwise (not published yet) Today says so.
     const taster = await client.path

@@ -92,7 +92,9 @@ export const AttemptResponse = z.object({
 export type AttemptResponse = z.infer<typeof AttemptResponse>;
 
 /**
- * The doctor reached the end of the note and tapped Finish. `readingSeconds`: how long the note was open in front of
+ * The doctor reached the end of the note and tapped Finish. The server finishes a topic only for a doctor whose saved
+ * reading position is at the end of the note (one of its last two blocks, at any depth): the app saves the last block
+ * first. Otherwise 409 TOPIC_NOT_READ. `readingSeconds`: how long the note was open in front of
  * them in this sitting, as the app counted it (capped at 4 hours); it only makes the planner's estimates personal.
  * Finishing again changes nothing and returns the first finish.
  */
@@ -101,7 +103,7 @@ export type CompleteTopicBody = z.infer<typeof CompleteTopicBody>;
 
 /** What the doctor did in the note, for the first win (spine step 9). All counted by the server. */
 export const TopicSummary = z.object({
-  /** Teaching blocks in the note (headings and question slots are not blocks a doctor reads). */
+  /** Teaching blocks in the note (headings and question slots are not blocks a doctor reads). Shown as "blocks in this topic". */
   blocksRead: z.number().int().nonnegative(),
   /** Quick checks in the note, how many the doctor answered (first answers) and how many of those were right. */
   checks: z.number().int().nonnegative(),
@@ -112,11 +114,18 @@ export type TopicSummary = z.infer<typeof TopicSummary>;
 
 export const CompletionResponse = z.object({
   completedAt: z.iso.datetime(),
-  /** True when this is the first topic the doctor ever finished: the app shows the first win. */
-  firstTopic: z.boolean(),
+  /**
+   * True only when this call recorded the finish and it is the first topic the doctor ever finished: the app shows the
+   * first win. A repeat Finish, or a finish after others, is false.
+   */
+  firstFinish: z.boolean(),
   summary: TopicSummary,
 });
 export type CompletionResponse = z.infer<typeof CompletionResponse>;
+
+/** What the doctor did in a topic, for the first win to show without finishing anything. `completedAt` null: not finished. */
+export const TopicSummaryResponse = z.object({ completedAt: z.iso.datetime().nullable(), summary: TopicSummary });
+export type TopicSummaryResponse = z.infer<typeof TopicSummaryResponse>;
 
 const SlugOnly = z.object({ slug: Slug }).strict();
 
@@ -124,5 +133,6 @@ export const learningRoutes = {
   topicState: route({ method: 'GET', path: '/v1/learning/topics/:slug/state', params: SlugOnly, response: TopicLearningState, auth: true }),
   putPosition: route({ method: 'PUT', path: '/v1/learning/topics/:slug/position', params: SlugOnly, body: PutPositionBody, response: PositionResponse, auth: true }),
   postAttempt: route({ method: 'POST', path: '/v1/learning/topics/:slug/attempts', params: SlugOnly, body: PostAttemptBody, response: AttemptResponse, auth: true }),
+  topicSummary: route({ method: 'GET', path: '/v1/learning/topics/:slug/summary', params: SlugOnly, response: TopicSummaryResponse, auth: true }),
   completeTopic: route({ method: 'POST', path: '/v1/learning/topics/:slug/complete', params: SlugOnly, body: CompleteTopicBody, response: CompletionResponse, auth: true }),
 } as const;

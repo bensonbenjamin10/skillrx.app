@@ -14,7 +14,7 @@ delivers; it does not decide what to send or when (`engagement` will, reading pa
 
 | Route | Auth | Does |
 | --- | --- | --- |
-| `POST /v1/messaging/devices` `{platform, token}` | bearer | Registers the device's Expo push token (8–512 characters) for the signed-in doctor (200, `{ device: { id, platform, registeredAt, lastSeenAt } }`). Logged as `MESSAGING_PUSH_DEVICE_REGISTERED`. |
+| `POST /v1/messaging/devices` `{platform, token}` | bearer | Registers the device's Expo push token (`ExponentPushToken[…]` or `ExpoPushToken[…]`, letters, digits, `_` and `-` inside; anything else is `VALIDATION_FAILED`) for the signed-in doctor (200, `{ device: { id, platform, registeredAt, lastSeenAt } }`). Logged as `MESSAGING_PUSH_DEVICE_REGISTERED`. |
 
 ## Invariants
 
@@ -26,11 +26,17 @@ delivers; it does not decide what to send or when (`engagement` will, reading pa
 
 ## Clients
 
-The learner app asks for notification permission only after the doctor picks a reminder time on First win
-(`apps/learner/src/push/`, a client port: `expo-notifications` on iOS and Android, the browser's Notification API on
-the web). On a native device that allows it, the app reads the Expo push token and posts it here. The web asks
-permission (so the doctor sees the right state) but registers no token: web push needs a service worker and a VAPID
-key, a follow-up. A refusal shows the notifications-off state with the WhatsApp alternative.
+The learner app asks for notification permission only when the doctor chooses app notifications for their reminder
+(First win, or Me → Reminder; `apps/learner/src/push/`, a client port over `expo-notifications` on iOS and Android).
+On a device that allows it, the app reads the Expo push token and posts it here. On **every signed-in start**
+(`usePushRegistration`, mounted in the root layout) it registers the current token again if notifications are already
+allowed, so a changed token or a registration that failed offline is caught up; it never prompts there. The web
+offers no push and never shows the browser prompt (web push needs a service worker and a VAPID key, a follow-up):
+it says reminders come by WhatsApp. A refusal shows the notifications-off state with the WhatsApp alternative.
+
+**Owner action: an EAS project id is required for native push.** The Expo push service addresses the app by its EAS
+project: `extra.eas.projectId` in `apps/learner/app.json` (written by `eas init`), or `EXPO_PUBLIC_EAS_PROJECT_ID` in
+the build's environment. Without one the app registers no token, logs `PUSH_NO_PROJECT_ID` once, and carries on.
 
 ## Not here yet
 

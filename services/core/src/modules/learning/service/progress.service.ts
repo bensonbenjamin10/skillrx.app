@@ -1,11 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { CompleteTopicBody, CompletionResponse } from '@skillrx/contracts';
+import type { CompleteTopicBody, CompletionResponse, TopicSummaryResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { AnswerKeyService } from '../../content';
 import { stillApplies } from '../domain/grading';
+import { reachedEnd } from '../domain/reading';
 import type { StoredCompletion } from '../domain/model';
 import { summarize } from '../domain/summary';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
+import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 
 /** A topic the doctor finished, as other contexts see it. */
@@ -21,19 +23,34 @@ export class ProgressService {
     @Inject(AnswerKeyService) private readonly keys: AnswerKeyService,
     @Inject(ATTEMPTS) private readonly attempts: Attempts,
     @Inject(PROGRESS) private readonly progress: Progress,
+    @Inject(POSITIONS) private readonly positions: Positions,
   ) {}
 
-  /** The doctor reached the end of a live note and tapped Finish. The first finish is kept; a repeat returns it. */
+  /**
+   * The doctor reached the end of a live note and tapped Finish. The first finish is kept; a repeat returns it. A first
+   * finish needs proof of reading: the doctor's saved place must be at the end of the note (domain/reading.ts), else
+   * TOPIC_NOT_READ.
+   */
   async complete(doctorId: string, slug: string, body: CompleteTopicBody, now = new Date()): Promise<CompletionResponse> {
     const key = await this.keys.liveKey(slug);
     if (!key) throw new AppError('NOT_FOUND', 'This topic is not available.');
+    if (!(await this.progress.completion(doctorId, slug)) && !reachedEnd(key, await this.positions.find(doctorId, slug)))
+      throw new AppError('TOPIC_NOT_READ', 'Read to the end of the note before you finish it.');
     const stored = await this.progress.complete(doctorId, { topicSlug: slug, topicVersion: key.version, readingSeconds: body.readingSeconds ?? null, completedAt: now });
     const [all, counted] = await Promise.all([this.progress.completions(doctorId), this.attempts.counted(doctorId, slug)]);
     return {
-      completedAt: stored.completedAt.toISOString(),
-      firstTopic: all[0]?.topicSlug === slug,
+      completedAt: stored.completion.completedAt.toISOString(),
+      firstFinish: stored.inserted && all.length === 1 && all[0]?.topicSlug === slug,
       summary: summarize(key, stillApplies(key, counted)),
     };
+  }
+
+  /** What the doctor did in a live topic (the first win's numbers), read only: it never finishes anything. */
+  async summary(doctorId: string, slug: string): Promise<TopicSummaryResponse> {
+    const key = await this.keys.liveKey(slug);
+    if (!key) throw new AppError('NOT_FOUND', 'This topic is not available.');
+    const [finished, counted] = await Promise.all([this.progress.completion(doctorId, slug), this.attempts.counted(doctorId, slug)]);
+    return { completedAt: finished?.completedAt.toISOString() ?? null, summary: summarize(key, stillApplies(key, counted)) };
   }
 
   /** When the doctor finished `slug`, or null. */

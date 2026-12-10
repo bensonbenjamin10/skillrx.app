@@ -6,6 +6,7 @@ const key: AnswerKey = {
   version: 1,
   blockIds: ['h', 't1', 'q1', 't2', 'q2', 'p'],
   blockTypes: ['heading', 'text', 'question', 'table', 'question', 'pearl'],
+  endBlockIds: [],
   checkIds: ['q-a', 'q-b'],
   warmup: ['q-w'],
   questions: [],
