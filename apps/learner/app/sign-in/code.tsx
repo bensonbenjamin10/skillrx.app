@@ -1,71 +1,95 @@
-import { CodeChannel, formatIndianMobile } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { formatIndianMobile, type CodeChannel } from '@skillrx/contracts';
+import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Redirect, router } from 'expo-router';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
 import { isCode, signInError } from '../../src/sign-in/errors';
+import { pendingSignIn, setPendingSignIn } from '../../src/sign-in/pending';
 import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
 import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 
-type Problem = { kind: 'invalid' | 'expired' | 'terms' | 'other'; message: string } | null;
-const channelOf = (v: unknown): CodeChannel => (CodeChannel.safeParse(v).success ? (v as CodeChannel) : 'whatsapp');
-const LABEL: Record<CodeChannel, string> = { whatsapp: 'WhatsApp', sms: 'SMS' };
+type Problem = { kind: 'invalid' | 'expired' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
+const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
+const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
+
+/** Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. */
+function leaveSignIn() {
+  if (router.canDismiss()) router.dismissAll();
+  router.replace('/');
+}
+const changeNumber = () => (router.canGoBack() ? router.back() : router.replace('/sign-in'));
 
 /** Spine step 2b: the code (boards "SignUp", "Sign in (web)", States). Checks itself once all six digits are in. */
 export default function CodeEntry() {
-  const p = useLocalSearchParams<{ phone: string; channel: string; resend: string; alt: string; delayed: string }>();
-  const phone = String(p.phone ?? '');
-  const { client, signedIn } = useSession();
+  const start = useRef(pendingSignIn()).current;
+  const { client, signedIn, status } = useSession();
   const { terms, reload } = useTerms();
   const desktop = useLayout('form', true).layoutClass === 'desktop';
-  const [channel, setChannel] = useState<CodeChannel>(channelOf(p.channel));
-  const [alternatives, setAlternatives] = useState<CodeChannel[]>(
-    String(p.alt ?? '').split(',').filter((a): a is CodeChannel => CodeChannel.safeParse(a).success),
-  );
-  const [left, restart] = useCountdown(Number(p.resend) || 0);
+  const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
+  const [alternatives, setAlternatives] = useState<CodeChannel[]>(start?.alternatives ?? []);
+  const [left, restart] = useCountdown(start?.resendAfterSeconds ?? 0);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<Problem>(
-    p.delayed ? { kind: 'other', message: 'Sending is slow right now. Your code may take a minute to arrive.' } : null,
-  );
+  const [focusKey, setFocusKey] = useState(0);
+  const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
+  const [problem, setProblem] = useState<Problem>(start?.delayed ? { kind: 'other', message: SLOW } : null);
 
-  if (!phone) return <Redirect href="/sign-in" />;
+  // Opened directly (a reload, a deep link) there is no number to check against: start sign-in again.
+  if (!start) return <Redirect href={status === 'signedIn' ? '/' : '/sign-in'} />;
+  if (status === 'signedIn') return <Redirect href="/" />;
+  const phone = start.phone;
 
   const verify = async (digits: string, termsVersion = terms.version) => {
+    if (inflight.current) return;
+    inflight.current = true;
     setBusy(true);
     try {
       const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion });
       await signedIn(session);
-      router.replace('/');
+      setPendingSignIn(null);
+      leaveSignIn();
     } catch (e) {
-      if (isCode(e, 'TERMS_OUTDATED')) {
-        await reload().catch(() => undefined);
-        setProblem({ kind: 'terms', message: 'Our terms changed since this screen opened. Read them, then continue.' });
-      } else if (isCode(e, 'CODE_EXPIRED')) {
+      if (isCode(e, 'TERMS_OUTDATED')) await loadNewTerms();
+      else if (isCode(e, 'CODE_EXPIRED')) {
         setProblem({ kind: 'expired', message: signInError(e) });
         setCode('');
       } else {
         setProblem({ kind: isCode(e, 'CODE_INVALID') ? 'invalid' : 'other', message: signInError(e) });
         setCode('');
+        setFocusKey((k) => k + 1);
       }
     } finally {
+      inflight.current = false;
       setBusy(false);
+    }
+  };
+
+  // The server's terms moved on. Show the new ones and wait for a tap; never accept them for the doctor.
+  const loadNewTerms = async () => {
+    try {
+      await reload();
+      setProblem({ kind: 'terms', message: 'Our terms changed since this screen opened. Read them, then continue.' });
+    } catch {
+      setProblem({ kind: 'termsFailed', message: "We couldn't load the updated terms. Check your connection and try again." });
     }
   };
 
   const onChange = (digits: string) => {
     setCode(digits);
     if (problem?.kind === 'invalid') setProblem(null);
-    if (digits.length === CODE_LENGTH && !busy && problem?.kind !== 'terms') void verify(digits);
+    const waitingOnTerms = problem?.kind === 'terms' || problem?.kind === 'termsFailed';
+    if (digits.length === CODE_LENGTH && !waitingOnTerms) void verify(digits);
   };
 
   const resend = async (to?: CodeChannel) => {
+    if (inflight.current) return;
+    inflight.current = true;
     setBusy(true);
     setProblem(null);
     setCode('');
@@ -75,10 +99,11 @@ export default function CodeEntry() {
       setAlternatives(r.alternatives);
       restart(r.resendAfterSeconds);
     } catch (e) {
-      if (isCode(e, 'CODE_DELAYED')) setProblem({ kind: 'other', message: 'Sending is slow right now. Your code may take a minute.' });
-      else setProblem({ kind: 'other', message: signInError(e) });
+      setProblem({ kind: 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
     } finally {
+      inflight.current = false;
       setBusy(false);
+      setFocusKey((k) => k + 1);
     }
   };
 
@@ -90,23 +115,28 @@ export default function CodeEntry() {
           <Text style={styles.step}>STEP 1 OF 2 · DONE</Text>
           <View style={styles.doneRow}>
             <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Text accessibilityRole="button" style={styles.change} onPress={() => router.back()}>Change</Text>
+            <Pressable accessibilityRole="button" onPress={changeNumber} style={styles.hit}>
+              <Text style={styles.change}>Change</Text>
+            </Pressable>
           </View>
           <Text style={[styles.step, styles.stepTwo]}>STEP 2 OF 2</Text>
         </View>
       ) : null}
-      <Text accessibilityRole="header" style={styles.title}>Enter the code we sent on {LABEL[channel]}</Text>
+      <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
       {desktop ? null : (
-        <Text style={styles.lede}>
-          Sent to {shown}.{' '}
-          <Text accessibilityRole="button" style={styles.change} onPress={() => router.back()}>Change number</Text>
-        </Text>
+        <View style={styles.sentRow}>
+          <Text style={styles.lede}>Sent to {shown}.</Text>
+          <Pressable accessibilityRole="button" onPress={changeNumber} style={styles.hit}>
+            <Text style={styles.change}>Change number</Text>
+          </Pressable>
+        </View>
       )}
-      <CodeCells value={code} onChange={onChange} disabled={busy} invalid={problem?.kind === 'invalid'} />
+      <CodeCells value={code} onChange={onChange} disabled={busy} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
       {problem ? (
         <View accessibilityRole="alert" style={[styles.problem, problem.kind === 'other' && styles.notice]}>
           <Text style={[styles.problemText, problem.kind === 'other' && styles.noticeText]}>{problem.message}</Text>
           {problem.kind === 'expired' ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
+          {problem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
           {problem.kind === 'terms' ? (
             <Button label="Accept and continue" onPress={() => { setProblem(null); void verify(code, terms.version); }} disabled={busy || code.length !== CODE_LENGTH} />
           ) : null}
@@ -119,6 +149,7 @@ export default function CodeEntry() {
         alternatives={alternatives}
         busy={busy}
         onPaste={onChange}
+        onNoCode={() => setProblem({ kind: 'other', message: 'No 6-digit code on the clipboard. Copy it from the message, or type it.' })}
         onResend={(c) => void resend(c)}
       />
       <View style={styles.note}>
@@ -138,9 +169,11 @@ const styles = StyleSheet.create({
   },
   doneText: { flex: 1, fontFamily: font.ui, fontSize: 15, color: color.muted },
   doneNumber: { fontFamily: font.heading, fontSize: 17, color: color.ink },
-  change: { fontFamily: font.uiSemibold, fontSize: 14, color: color.tealText, paddingVertical: space.md },
+  change: { fontFamily: font.uiSemibold, fontSize: 14, color: color.tealText },
+  hit: { minHeight: touchTarget, justifyContent: 'center' },
+  sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
   title: { fontFamily: font.heading, fontSize: 28, lineHeight: 34, color: color.ink, marginTop: space.lg },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: 10 },
+  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
   problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
   problemText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.danger },
   notice: { backgroundColor: color.tealTint },

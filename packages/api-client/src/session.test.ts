@@ -64,4 +64,30 @@ describe('SessionManager', () => {
     await expect(m.getToken()).rejects.toMatchObject({ code: 'NETWORK' });
     expect(store.value?.accessToken).toBe('access-1');
   });
+  it('two managers on one store (two web tabs) never spend the same refresh token', async () => {
+    const store = memStore(session(1, 30_000));
+    const spent: string[] = [];
+    let n = 1;
+    const f = (async (_u: string, init: RequestInit) => {
+      spent.push((JSON.parse(String(init.body)) as { refreshToken: string }).refreshToken);
+      n += 1;
+      return json(200, session(n, 15 * 60_000));
+    }) as unknown as typeof fetch;
+    const a = new SessionManager({ baseUrl: 'http://x', fetch: f }, store, undefined, () => T0);
+    const b = new SessionManager({ baseUrl: 'http://x', fetch: f }, store, undefined, () => T0);
+    await a.stored();
+    await b.stored();
+    expect(await b.getToken()).toBe('access-2');
+    expect(await a.getToken()).toBe('access-2'); // adopts B's fresh session instead of spending token 1 again
+    expect(spent).toEqual([session(1, 0).refreshToken]);
+  });
+  it('signs out when another tab already signed out', async () => {
+    const store = memStore(session(1, 30_000));
+    let signedOut = false;
+    const m = new SessionManager({ baseUrl: 'http://x', fetch: (async () => json(500, {})) as unknown as typeof fetch }, store, () => { signedOut = true; }, () => T0);
+    await m.stored();
+    store.value = null;
+    expect(await m.getToken()).toBeNull();
+    expect(signedOut).toBe(true);
+  });
 });

@@ -21,12 +21,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let live = true;
+    // Signed in means a session is stored; an expiring access token is refreshed in the background, and only an
+    // UNAUTHENTICATED answer (onSignedOut) ends it. Being offline at start is not a reason to look signed out.
     manager
-      .current()
+      .stored()
       .then((s) => {
         if (!live) return;
         setDoctor(s?.doctor ?? null);
         setStatus(s ? 'signedIn' : 'signedOut');
+        if (s) manager.current().catch(() => undefined);
       })
       .catch(() => live && setStatus('unreachable'));
     return () => {

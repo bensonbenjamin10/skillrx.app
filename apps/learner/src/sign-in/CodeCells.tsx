@@ -1,6 +1,6 @@
 import { color, font, radius, space } from '@skillrx/tokens';
 import { useLayout } from '@skillrx/ui';
-import { useRef, type ComponentRef } from 'react';
+import { useEffect, useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export const CODE_LENGTH = 6;
@@ -8,29 +8,42 @@ export const CODE_LENGTH = 6;
 interface Props {
   value: string;
   onChange: (digits: string) => void;
+  /** Dims the boxes while checking. The field stays editable so the keyboard never closes. */
   disabled?: boolean;
   invalid?: boolean;
+  /** Bump to put the cursor back after a wrong code. */
+  focusKey?: number;
 }
+
+const GAP = 10;
 
 /**
  * Six boxes over one real text field (board "SignUp"): typing, pasting and the OS one-time-code autofill all land
  * in the same input, so there is no per-box focus juggling. Filled boxes are teal, the next one ink.
  */
-export function CodeCells({ value, onChange, disabled, invalid }: Props) {
+export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Props) {
   const input = useRef<ComponentRef<typeof TextInput>>(null);
-  const wide = useLayout('form').layoutClass !== 'phone';
-  const cell = wide ? styles.cellWide : styles.cellPhone;
+  useEffect(() => {
+    if (focusKey) input.current?.focus();
+  }, [focusKey]);
+  const { layoutClass, contentWidth } = useLayout('form');
+  const wide = layoutClass !== 'phone';
+  // Six boxes must fit the narrowest phone column (a 320-wide phone leaves 280): shrink below the drawn size.
+  const w = Math.min(wide ? 52 : 46, Math.floor((contentWidth - GAP * (CODE_LENGTH - 1)) / CODE_LENGTH));
+  const cell = { width: w, height: Math.round(w * 1.2) };
   return (
-    <Pressable onPress={() => input.current?.focus()} accessible={false} style={styles.row}>
+    <Pressable onPress={() => input.current?.focus()} accessible={false} style={[styles.row, disabled && styles.dim]}>
       {Array.from({ length: CODE_LENGTH }, (_, i) => {
         const filled = i < value.length;
         const next = i === value.length;
         return (
           <View
             key={i}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
             style={[styles.cell, cell, filled && styles.filled, next && !disabled && styles.next, invalid && styles.invalid]}
           >
-            <Text style={[styles.digit, wide && styles.digitWide]}>{value[i] ?? ''}</Text>
+            <Text maxFontSizeMultiplier={1.2} style={[styles.digit, wide && styles.digitWide]}>{value[i] ?? ''}</Text>
           </View>
         );
       })}
@@ -38,7 +51,6 @@ export function CodeCells({ value, onChange, disabled, invalid }: Props) {
         ref={input}
         accessibilityLabel="6-digit code"
         value={value}
-        editable={!disabled}
         onChangeText={(t) => onChange(t.replace(/\D/g, '').slice(0, CODE_LENGTH))}
         keyboardType="number-pad"
         textContentType="oneTimeCode"
@@ -53,7 +65,8 @@ export function CodeCells({ value, onChange, disabled, invalid }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 10, marginTop: space.xxl, alignSelf: 'flex-start' },
+  dim: { opacity: 0.6 },
+  row: { flexDirection: 'row', gap: GAP, marginTop: space.xxl, alignSelf: 'flex-start' },
   cell: {
     borderWidth: 1,
     borderColor: color.control,
@@ -62,8 +75,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cellPhone: { width: 46, height: 56 },
-  cellWide: { width: 52, height: 60 },
   filled: { borderWidth: 1.5, borderColor: color.teal },
   next: { borderWidth: 1.5, borderColor: color.ink },
   invalid: { borderWidth: 1.5, borderColor: color.danger },

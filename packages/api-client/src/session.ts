@@ -42,6 +42,11 @@ export class SessionManager {
     return this.refresh();
   }
 
+  /** The stored session as it is, without refreshing: is a doctor signed in on this device at all? */
+  async stored(): Promise<Session | null> {
+    return this.loadOnce();
+  }
+
   async signedIn(session: Session): Promise<void> {
     this.session = session;
     this.loaded = true;
@@ -61,8 +66,21 @@ export class SessionManager {
   }
 
   private async doRefresh(): Promise<Session | null> {
-    const s = await this.loadOnce();
-    if (!s) return null;
+    const mine = await this.loadOnce();
+    if (!mine) return null;
+    // Another tab or process may have rotated already. Spending our older token would look like theft to the
+    // server and revoke the whole family, so always start from what is stored.
+    const stored = await this.store.load();
+    if (!stored) {
+      await this.forget();
+      this.onSignedOut();
+      return null;
+    }
+    const s = stored;
+    if (stored.refreshToken !== mine.refreshToken) {
+      this.session = stored;
+      if (Date.parse(stored.accessExpiresAt) - this.now() > EARLY_MS) return stored;
+    }
     try {
       const next = await call(this.opts, routes.identity.refresh, { refreshToken: s.refreshToken });
       await this.signedIn(next);
