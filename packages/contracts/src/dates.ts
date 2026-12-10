@@ -68,6 +68,25 @@ export function isTimeZone(tz: string): boolean {
   }
 }
 
+/**
+ * Old IANA names that ICU still reports as canonical (a browser in India says "Asia/Calcutta") but that a database
+ * built without tzdata's backward links does not know. We store the current name.
+ */
+const LEGACY_ZONES: Readonly<Record<string, string>> = {
+  'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Katmandu': 'Asia/Kathmandu',
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+  'Asia/Rangoon': 'Asia/Yangon',
+  'Asia/Dacca': 'Asia/Dhaka',
+  'Asia/Thimbu': 'Asia/Thimphu',
+  'Europe/Kiev': 'Europe/Kyiv',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
+  'Pacific/Truk': 'Pacific/Chuuk',
+};
+
+/** The current IANA name for `tz` (legacy aliases mapped forward; anything else unchanged). */
+export const canonicalTimeZone = (tz: string): string => LEGACY_ZONES[tz] ?? tz;
+
 /** The calendar date at `now` in time zone `tz` (India when `tz` is unknown). */
 export function dateInZone(now: Date, tz: string): string {
   if (!isTimeZone(tz)) return indiaToday(now);

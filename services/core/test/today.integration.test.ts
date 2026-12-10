@@ -156,6 +156,10 @@ describe('a resident goes from onboarding through the taster and the first win t
   it('sets the reminder time in the doctor’s time zone, and refuses a zone the server does not know', async () => {
     expect((await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Mars/Olympus', push: true, whatsapp: false })).json.error.code).toBe('VALIDATION_FAILED');
     expect((await call('PUT', '/v1/path/reminder', { time: '9pm', timezone: 'Asia/Kolkata', push: true, whatsapp: false })).status).toBe(400);
+    // A browser in India reports the legacy name; it is stored under the current one, and Today still answers.
+    const legacy = await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Asia/Calcutta', push: true, whatsapp: false });
+    expect(legacy.json.reminder.timezone).toBe('Asia/Kolkata');
+    expect((await call('GET', '/v1/today')).status).toBe(200);
     const r = await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false });
     expect(r.json).toEqual({ reminder: { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false } });
     expect((await call('GET', '/v1/path/profile')).json.profile.reminder).toEqual(r.json.reminder);

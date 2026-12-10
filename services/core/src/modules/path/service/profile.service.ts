@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type Reminder, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
+import { canonicalTimeZone, indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type Reminder, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { previewFor } from '../domain/preview';
@@ -50,7 +50,9 @@ export class ProfileService {
   }
 
   /** The daily reminder (spine step 9), set after the first win. Needs a finished setup and a time zone we know. */
-  async setReminder(doctorId: string, body: Reminder, now = new Date()): Promise<ReminderResponse> {
+  async setReminder(doctorId: string, given: Reminder, now = new Date()): Promise<ReminderResponse> {
+    // Stored under its current name: a browser in India reports "Asia/Calcutta".
+    const body = { ...given, timezone: canonicalTimeZone(given.timezone) };
     if (!isTimeZone(body.timezone))
       throw new AppError('VALIDATION_FAILED', 'timezone: not a time zone this server knows', [{ path: 'timezone', message: 'not a known IANA time zone' }]);
     if (!(await this.reminders.setReminder(doctorId, body, now))) throw new AppError('VALIDATION_FAILED', 'Finish setting up your path first.');

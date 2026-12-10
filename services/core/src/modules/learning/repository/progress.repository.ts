@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { addDays, dateInZone } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts, completions, positions } from '@skillrx/db/schema/learning';
 import { and, asc, eq, sql } from 'drizzle-orm';
@@ -41,14 +42,22 @@ export class DrizzleProgress implements Progress {
   }
 
   async activeDates(doctorId: string, tz: string, from: string, to: string): Promise<string[]> {
-    const day = (col: typeof attempts.answeredAt | typeof positions.updatedAt | typeof completions.completedAt) =>
-      sql<string>`to_char(${col} at time zone ${tz}, 'YYYY-MM-DD')`;
-    const rows = await this.handle.db.execute<{ d: string }>(sql`
-      select distinct d from (
-        select ${day(attempts.answeredAt)} as d from ${attempts} where ${attempts.doctorId} = ${doctorId}
-        union all select ${day(positions.updatedAt)} from ${positions} where ${positions.doctorId} = ${doctorId}
-        union all select ${day(completions.completedAt)} from ${completions} where ${completions.doctorId} = ${doctorId}
-      ) as days where d between ${from} and ${to} order by d`);
-    return [...rows].map((r) => r.d);
+    // Days are cut in JS, not with SQL `at time zone`, so a zone name the database lacks cannot break Today. Every
+    // real UTC offset is a multiple of 15 minutes, so 15-minute buckets give the exact local date. A day either side
+    // of the window covers any offset.
+    const lo = `${addDays(from, -1)}T00:00:00Z`;
+    const hi = `${addDays(to, 2)}T00:00:00Z`;
+    const bucket = (col: typeof attempts.answeredAt | typeof positions.updatedAt | typeof completions.completedAt) =>
+      sql`date_bin('15 minutes', ${col}, timestamptz '2000-01-01T00:00:00Z')`;
+    const within = (col: typeof attempts.answeredAt | typeof positions.updatedAt | typeof completions.completedAt) =>
+      sql`${col} >= ${lo}::timestamptz and ${col} < ${hi}::timestamptz`;
+    const rows = await this.handle.db.execute<{ b: string | Date }>(sql`
+      select distinct b from (
+        select ${bucket(attempts.answeredAt)} as b from ${attempts} where ${attempts.doctorId} = ${doctorId} and ${within(attempts.answeredAt)}
+        union all select ${bucket(positions.updatedAt)} from ${positions} where ${positions.doctorId} = ${doctorId} and ${within(positions.updatedAt)}
+        union all select ${bucket(completions.completedAt)} from ${completions} where ${completions.doctorId} = ${doctorId} and ${within(completions.completedAt)}
+      ) as buckets`);
+    const days = new Set([...rows].map((r) => dateInZone(new Date(r.b), tz)));
+    return [...days].filter((d) => d >= from && d <= to).sort();
   }
 }

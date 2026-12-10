@@ -75,3 +75,14 @@ describe('dates (India time)', () => {
     expect(d.formatDayMonth('2027-01-03')).toBe('3 Jan');
   });
 });
+
+describe('time zones', () => {
+  it('maps legacy names forward and leaves current ones alone', async () => {
+    const { canonicalTimeZone, dateInZone, isTimeZone } = await import('./index');
+    expect(canonicalTimeZone('Asia/Calcutta')).toBe('Asia/Kolkata');
+    expect(canonicalTimeZone('Europe/London')).toBe('Europe/London');
+    expect(isTimeZone('Mars/Olympus')).toBe(false);
+    expect(dateInZone(new Date('2026-12-10T19:00:00Z'), 'Asia/Kolkata')).toBe('2026-12-11');
+    expect(dateInZone(new Date('2026-12-10T19:00:00Z'), 'Mars/Olympus')).toBe('2026-12-11');
+  });
+});
