@@ -16,7 +16,8 @@
     "test:integration": "turbo run test:integration --concurrency=1",
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "verify": "pnpm rules && turbo run typecheck lint test && pnpm test:integration && pnpm --filter @skillrx/console build && EXPO_OFFLINE=${EXPO_OFFLINE:-} pnpm --filter @skillrx/learner build"
+    "verify": "pnpm rules && pnpm content:validate && turbo run typecheck lint test && pnpm test:integration && pnpm --filter @skillrx/console build && EXPO_OFFLINE=${EXPO_OFFLINE:-} pnpm --filter @skillrx/learner build",
+    "content:validate": "pnpm --filter @skillrx/tools content:validate"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

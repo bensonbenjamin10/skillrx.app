@@ -9,6 +9,8 @@ describe('size budgets', () => {
   it('fails a file over 400 lines and passes one at 400', () => {
     expect(fileSize({ path: 'x.ts', text: lines(401) })).toHaveLength(1);
     expect(fileSize({ path: 'x.ts', text: lines(400) })).toHaveLength(0);
+    expect(fileSize({ path: 'content/medicine/x.json', text: lines(900) })).toHaveLength(0); // data, ADR-0003
+    expect(fileSize({ path: 'content/validate.ts', text: lines(401) })).toHaveLength(1);
   });
   it('fails a component file over 300 lines', () => {
     expect(componentBudget({ path: 'apps/learner/app/a.tsx', text: lines(301) })).toHaveLength(1);

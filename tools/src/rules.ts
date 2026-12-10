@@ -24,6 +24,8 @@ const lineCount = (text: string): number => text.split('\n').length - (text.ends
 
 /** Rule 4: any file ≤ 400 lines. */
 export function fileSize(f: SourceFile): Violation[] {
+  // Content packs are data checked against the import contract, not code (ADR-0003).
+  if (/^content\/.+\.json$/.test(f.path)) return [];
   const n = lineCount(f.text);
   return n > 400 ? [{ rule: 'size', path: f.path, message: `${n} lines (max 400)` }] : [];
 }

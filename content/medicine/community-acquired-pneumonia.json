@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "topic": {
+    "slug": "community-acquired-pneumonia",
+    "title": "Community-acquired pneumonia",
+    "book": "harrisons-21e",
+    "chapter": 126,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 13
+      },
+      {
+        "segment": "pg",
+        "minutes": 11
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1008,
+      "to": 1020
+    },
+    "guidelines": [
+      "ATS/IDSA 2019 adult CAP guideline",
+      "ICS/NCCP(I) 2012 pneumonia guidelines",
+      "SCCM 2024 corticosteroid guideline update"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-10T12:00:00Z"
+  },
+  "warmup": [
+    "q-cap-curb",
+    "q-cap-duration"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cap-what",
+      "level": 1,
+      "text": "What it is, and what causes it",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-cap-definition",
+      "content": [
+        {
+          "text": "Community-acquired pneumonia (CAP) is an acute infection of the lung parenchyma acquired outside hospital: "
+        },
+        {
+          "text": "symptoms of lower respiratory infection plus a new infiltrate on imaging",
+          "bold": true
+        },
+        {
+          "text": ". Cough, fever, pleuritic pain, breathlessness and crackles or bronchial breathing suggest it; the X-ray confirms it. Older patients may present only with confusion, falls or a fast respiratory rate."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-organisms",
+      "content": [
+        {
+          "text": "Streptococcus pneumoniae",
+          "bold": true
+        },
+        {
+          "text": " is the commonest bacterial cause identified. Respiratory viruses (influenza, RSV, SARS-CoV-2 and others) are found as often as bacteria when they are looked for. The 'atypicals' are Mycoplasma pneumoniae, Chlamydia pneumoniae and Legionella. Haemophilus influenzae and Moraxella matter in COPD; S. aureus after influenza; Klebsiella and other gram-negative bacilli in alcohol use and comorbidity. In most patients, no organism is ever found, which is why initial therapy is empirical."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cap-legionella-pearl",
+      "content": [
+        {
+          "text": "Pneumonia with "
+        },
+        {
+          "text": "hyponatraemia, diarrhoea, confusion and raised liver enzymes",
+          "bold": true
+        },
+        {
+          "text": " (often after hotels, air-conditioning cooling towers or travel): think Legionella, and send the urinary antigen."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-severity",
+      "level": 1,
+      "text": "How sick: severity and site of care",
+      "minutes": 3
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cap-curb",
+      "mnemonic": "CURB-65",
+      "expansion": "Confusion (new); Urea above 7 mmol/L (BUN above 19 mg/dL); Respiratory rate 30/min or more; Blood pressure systolic below 90 or diastolic 60 mmHg or less; age 65 or more. One point each. 0 to 1: usually home; 2: consider admission; 3 or more: severe, consider ICU."
+    },
+    {
+      "type": "text",
+      "id": "b-cap-psi",
+      "content": [
+        {
+          "text": "ATS/IDSA 2019 prefers the "
+        },
+        {
+          "text": "Pneumonia Severity Index (PSI)",
+          "bold": true
+        },
+        {
+          "text": " over CURB-65 for deciding outpatient versus inpatient care, because it identifies more low-risk patients safely. Either score is an aid, not a verdict: low oxygen saturation, inability to take oral drugs, unstable comorbidity and no one at home all override a low score. CRB-65 (no urea) works in a clinic without a lab."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-severe",
+      "caption": "Severe CAP (ATS/IDSA): 1 major or 3 or more minor criteria. Consider ICU or high-dependency care.",
+      "columns": [
+        "Major criteria",
+        "Minor criteria"
+      ],
+      "rows": [
+        [
+          "Septic shock needing vasopressors",
+          "Respiratory rate 30/min or more; PaO2/FiO2 250 or less; multilobar infiltrates; confusion or disorientation"
+        ],
+        [
+          "Respiratory failure needing mechanical ventilation",
+          "Uraemia (BUN 20 mg/dL or more); leucopenia (WBC below 4,000/µL); thrombocytopenia (platelets below 100,000/µL); hypothermia (below 36 °C); hypotension needing aggressive fluid resuscitation"
+        ]
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cap-urea-india",
+      "content": [
+        {
+          "text": "Indian labs usually report "
+        },
+        {
+          "text": "blood urea in mg/dL, not BUN",
+          "bold": true
+        },
+        {
+          "text": ". Urea is about 2.14 times BUN, so the CURB-65 cut-off of 7 mmol/L is a blood urea of about 42 mg/dL (a BUN of about 19 to 20 mg/dL). Reading a urea of 30 mg/dL against the BUN cut-off of 19 scores a point that is not there (it is only about 14 mg/dL of BUN). The same applies to the severe-CAP minor criterion, which is written as BUN 20 mg/dL or more (a urea of about 43 mg/dL). The ICS/NCCP guidance recommends CRB-65 for clinics where urea is not available."
+        }
+      ],
+      "sources": [
+        "ICS/NCCP(I) 2012 pneumonia guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-severe",
+      "questionId": "q-cap-severe"
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-curb",
+      "questionId": "q-cap-curb"
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-tests",
+      "level": 1,
+      "text": "Tests that change management",
+      "minutes": 2
+    },
+    {
+      "type": "list",
+      "id": "b-cap-tests",
+      "style": "bullet",
+      "items": [
+        "Outpatients: no routine sputum or blood cultures.",
+        "Inpatients, non-severe: cultures are not routine; send them if you start MRSA or Pseudomonas cover, or if the patient had either organism before, or was in hospital with IV antibiotics in the last 90 days.",
+        "Severe CAP: blood cultures and sputum Gram stain and culture before antibiotics; pneumococcal and Legionella urinary antigens.",
+        "Test for influenza (and SARS-CoV-2) when they are circulating; treat influenza in inpatients with oseltamivir whatever the duration of illness.",
+        "Procalcitonin: do not use it to decide whether to start antibiotics in radiological CAP.",
+        "Follow-up chest X-ray: ATS/IDSA advise against it routinely when symptoms resolve within 5 to 7 days. British (BTS) guidance suggests one at about 6 weeks for persisting symptoms or signs, or a higher risk of lung cancer (smokers, over 50). In India, a shadow that has not cleared also needs TB excluded."
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cap-pct-trap",
+      "title": "Where people go wrong: the low procalcitonin",
+      "content": "A low procalcitonin feels like permission to withhold antibiotics in a patient with a new infiltrate. ATS/IDSA 2019 says no: in clinically and radiologically confirmed CAP, start empirical antibiotics whatever the procalcitonin. Its role is in deciding when to stop, not whether to start."
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-treat",
+      "level": 1,
+      "text": "Empirical treatment (ATS/IDSA 2019)",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-cap-regimens",
+      "caption": "Empirical regimens for adults (normal renal function)",
+      "columns": [
+        "Setting",
+        "Regimen"
+      ],
+      "rows": [
+        [
+          "Outpatient, no comorbidity",
+          "Amoxicillin 1 g three times daily, or doxycycline 100 mg twice daily, or a macrolide (azithromycin 500 mg day 1 then 250 mg daily, or clarithromycin 500 mg twice daily) only where pneumococcal macrolide resistance is below 25%"
+        ],
+        [
+          "Outpatient with comorbidity (chronic heart, lung, liver or kidney disease, diabetes, alcohol use disorder, cancer, asplenia)",
+          "Amoxicillin-clavulanate (e.g., 875/125 mg twice daily) or cefpodoxime or cefuroxime, PLUS a macrolide or doxycycline; OR a respiratory fluoroquinolone alone (levofloxacin 750 mg daily or moxifloxacin 400 mg daily)"
+        ],
+        [
+          "Inpatient, non-severe",
+          "A beta-lactam (ceftriaxone 1 to 2 g daily, cefotaxime, ampicillin-sulbactam or ceftaroline) PLUS a macrolide (azithromycin 500 mg daily); OR a respiratory fluoroquinolone alone"
+        ],
+        [
+          "Inpatient, severe",
+          "A beta-lactam PLUS a macrolide, or a beta-lactam PLUS a respiratory fluoroquinolone"
+        ],
+        [
+          "Prior respiratory MRSA or Pseudomonas, or (severe CAP) recent hospitalisation with IV antibiotics plus local risk factors",
+          "Add MRSA cover (vancomycin or linezolid) and/or antipseudomonal cover (piperacillin-tazobactam, cefepime, ceftazidime, meropenem); culture and de-escalate at 48 hours if negative"
+        ]
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cap-hcap-trap",
+      "title": "Where people go wrong: 'healthcare-associated pneumonia'",
+      "content": "Nursing-home residence or dialysis used to label a patient 'HCAP' and trigger vancomycin plus piperacillin-tazobactam. ATS/IDSA 2019 abandoned that category: it led to broad-spectrum overuse without better outcomes. Cover MRSA or Pseudomonas only for a previous respiratory isolate of that organism, or (in severe CAP) recent hospitalisation with IV antibiotics and locally validated risk factors. Routine anaerobic cover for 'aspiration' is also out, unless there is a lung abscess or empyema."
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cap-algorithm",
+      "title": "CAP: where and what",
+      "nodes": [
+        {
+          "id": "n-severe",
+          "text": "CAP confirmed. Severe (1 major or 3 or more minor criteria)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-severe-risk"
+            },
+            {
+              "label": "No",
+              "to": "n-home"
+            }
+          ]
+        },
+        {
+          "id": "n-home",
+          "text": "Low risk on PSI or CURB-65, oxygen saturation adequate, can take oral drugs, support at home?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-comorbid"
+            },
+            {
+              "label": "No",
+              "to": "n-ward-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-comorbid",
+          "text": "Comorbidity (heart, lung, liver, kidney disease, diabetes, alcohol use disorder, cancer, asplenia)?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Amoxicillin 1 g three times daily (or doxycycline 100 mg twice daily). Review at 48 to 72 hours."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Amoxicillin-clavulanate or a cephalosporin plus a macrolide or doxycycline. In India, hold fluoroquinolones back until TB is considered."
+            }
+          ]
+        },
+        {
+          "id": "n-ward-risk",
+          "text": "Admit to the ward. Previous respiratory MRSA or Pseudomonas isolate?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Beta-lactam plus macrolide, plus cover for that organism; cultures (and MRSA nasal PCR); de-escalate at 48 hours if negative."
+            },
+            {
+              "label": "No",
+              "outcome": "Ceftriaxone 1 to 2 g daily plus azithromycin 500 mg daily. Cultures only if hospitalised with IV antibiotics in the last 90 days."
+            }
+          ]
+        },
+        {
+          "id": "n-severe-risk",
+          "text": "ICU or HDU. Previous MRSA or Pseudomonas isolate, or recent hospitalisation with IV antibiotics plus local risk factors?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Beta-lactam plus macrolide, plus MRSA and/or antipseudomonal cover as indicated. Blood and sputum cultures, MRSA nasal PCR; de-escalate."
+            },
+            {
+              "label": "No",
+              "outcome": "Beta-lactam plus macrolide (or plus a respiratory fluoroquinolone). Blood and sputum cultures, pneumococcal and Legionella urinary antigens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-outpatient",
+      "questionId": "q-cap-outpatient"
+    },
+    {
+      "type": "text",
+      "id": "b-cap-duration",
+      "content": [
+        {
+          "text": "Give antibiotics for "
+        },
+        {
+          "text": "at least 5 days, and until the patient is clinically stable",
+          "bold": true
+        },
+        {
+          "text": ": temperature, heart rate, respiratory rate, blood pressure and oxygen saturation back to normal, normal mentation and eating. Most patients need no more than 5 to 7 days. Longer courses are for complications (empyema, abscess, meningitis, endocarditis) or specific organisms (MRSA, Pseudomonas: usually 7 days). Switch IV to oral once stable and able to swallow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-steroids",
+      "segments": [
+        "resident",
+        "pg"
+      ],
+      "content": "Corticosteroids: not for non-severe CAP, and not for influenza pneumonia. ATS/IDSA 2019 suggested against routine use in severe CAP too. Since then, one large trial (CAPE COD, 2023) found lower 28-day mortality with hydrocortisone in severe CAP admitted to ICU: 200 mg/day IV started within 24 hours, for 4 or 8 days and then tapered (8 or 14 days in all). Other trials have been neutral, but the SCCM 2024 guideline update now suggests (a conditional recommendation) corticosteroids for adults admitted with severe bacterial CAP. Patients with influenza and those already in septic shock were excluded from CAPE COD, so it does not settle their case; watch glucose and secondary infection."
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-mrsa",
+      "questionId": "q-cap-mrsa"
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-duration",
+      "questionId": "q-cap-duration"
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-india",
+      "level": 1,
+      "text": "India vs the textbook",
+      "minutes": 2
+    },
+    {
+      "type": "india",
+      "id": "b-cap-india-fq",
+      "content": [
+        {
+          "text": "Indian chest-society guidance (ICS/NCCP 2012) advises "
+        },
+        {
+          "text": "against fluoroquinolones as empirical first-line treatment for CAP",
+          "bold": true
+        },
+        {
+          "text": ", although ATS/IDSA allows them. The reason is TB: fluoroquinolones are active against M. tuberculosis, so they partly treat pulmonary TB mislabelled as pneumonia, improve it for a while, delay the diagnosis and select fluoroquinolone-resistant TB, which costs the patient a key second-line drug. Prefer a beta-lactam with a macrolide or doxycycline. A pneumonia that does not resolve, is upper-lobe or cavitating, or came on over weeks needs sputum for TB NAAT."
+        }
+      ],
+      "sources": [
+        "ICS/NCCP(I) 2012 pneumonia guidelines",
+        "NTEP (MoHFW) TB diagnostic guidance"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cap-india-tropical",
+      "content": [
+        {
+          "text": "Tropical mimics and causes the textbook barely mentions: "
+        },
+        {
+          "text": "melioidosis",
+          "bold": true
+        },
+        {
+          "text": " (diabetes, farmers, the monsoon, coastal and southern India; severe pneumonia or abscesses; treat with ceftazidime or meropenem, which standard CAP regimens miss), "
+        },
+        {
+          "text": "scrub typhus",
+          "bold": true
+        },
+        {
+          "text": " (pneumonitis or ARDS with an eschar; doxycycline), "
+        },
+        {
+          "text": "leptospirosis",
+          "bold": true
+        },
+        {
+          "text": " (pulmonary haemorrhage with jaundice and kidney injury), and seasonal "
+        },
+        {
+          "text": "influenza A H1N1",
+          "bold": true
+        },
+        {
+          "text": " outbreaks (start oseltamivir early in severe or high-risk patients without waiting for the test)."
+        }
+      ],
+      "sources": [
+        "ICS/NCCP(I) 2012 pneumonia guidelines",
+        "MoHFW seasonal influenza (H1N1) guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cap-q-fq",
+      "questionId": "q-cap-fq"
+    },
+    {
+      "type": "summary",
+      "id": "b-cap-summary",
+      "points": [
+        "CAP = lower respiratory symptoms + a new infiltrate. Pneumococcus is the commonest bacterial cause; viruses are as common; most cases never get an organism.",
+        "CURB-65 or PSI (ATS/IDSA prefer PSI) guide the site of care; judgement overrides the score.",
+        "Severe CAP: vasopressors or ventilation (major), or 3 or more minor criteria.",
+        "Healthy outpatient: amoxicillin or doxycycline. Inpatient: beta-lactam plus macrolide.",
+        "MRSA or Pseudomonas cover only for a previous isolate or validated risk; HCAP is gone.",
+        "At least 5 days, until clinically stable.",
+        "India: report urea, not BUN (cut-off about 42 mg/dL); avoid empirical fluoroquinolones because of TB; think melioidosis, scrub typhus, leptospirosis and H1N1."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cap-curb",
+      "stem": "A 68-year-old with CAP is oriented. RR 32/min, BP 104/58 mmHg, blood urea 54 mg/dL (about 9 mmol/L). CURB-65 score?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The systolic is above 90, so blood pressure looks normal, and age and RR are the obvious points. But a diastolic of 60 or less scores, and the urea is above 7 mmol/L.",
+          "B": "You probably counted urea, RR and age, and missed the diastolic of 58: the 'B' scores for systolic below 90 or diastolic 60 or less.",
+          "D": "Five needs confusion, and this patient is oriented."
+        },
+        "whyRight": "Urea 9 mmol/L (above 7): 1. RR 32: 1. Diastolic 58 (60 or less): 1. Age 68: 1. Confusion: 0. Total 4: severe pneumonia; consider ICU or HDU.",
+        "memoryCues": [
+          "The B in CURB has two ways in: systolic below 90 OR diastolic 60 or less.",
+          "Urea 7 mmol/L = about 42 mg/dL."
+        ],
+        "allOptions": {
+          "A": "Misses the diastolic and the urea.",
+          "B": "Misses the diastolic.",
+          "C": "Correct: U, R, B (diastolic), 65.",
+          "D": "No confusion."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Pneumonia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pneumonia",
+        "severity"
+      ],
+      "teaches": [
+        "b-cap-curb",
+        "b-cap-urea-india"
+      ]
+    },
+    {
+      "id": "q-cap-severe",
+      "stem": "Which is a MAJOR ATS/IDSA criterion for severe CAP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Respiratory rate of 30/min or more"
+        },
+        {
+          "key": "B",
+          "text": "Septic shock needing vasopressors"
+        },
+        {
+          "key": "C",
+          "text": "Multilobar infiltrates"
+        },
+        {
+          "key": "D",
+          "text": "PaO2/FiO2 of 250 or less"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A fast RR is in CURB-65 and feels like a red flag. It is a minor criterion here.",
+          "C": "Multilobar disease looks severe on the film, but it is a minor criterion.",
+          "D": "Hypoxaemia feels major, but only respiratory failure needing mechanical ventilation is major; a P/F of 250 or less is minor."
+        },
+        "whyRight": "There are only two major criteria: septic shock needing vasopressors, and respiratory failure needing mechanical ventilation. Either alone means severe CAP and ICU care.",
+        "memoryCues": [
+          "Major = the two ICU machines: vasopressor pump and ventilator."
+        ],
+        "allOptions": {
+          "A": "Minor criterion.",
+          "B": "Correct: major criterion.",
+          "C": "Minor criterion.",
+          "D": "Minor criterion."
+        },
+        "references": [
+          {
+            "source": "Metlay JP et al. ATS/IDSA adult CAP guideline. Am J Respir Crit Care Med 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pneumonia",
+        "severity"
+      ],
+      "teaches": [
+        "b-cap-severe"
+      ]
+    },
+    {
+      "id": "q-cap-outpatient",
+      "stem": "A previously healthy 30-year-old has CAP and is well enough to go home. Best empirical choice under ATS/IDSA 2019 (and acceptable in India)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amoxicillin 1 g three times daily"
+        },
+        {
+          "key": "B",
+          "text": "Levofloxacin 750 mg daily"
+        },
+        {
+          "key": "C",
+          "text": "Amoxicillin-clavulanate plus azithromycin"
+        },
+        {
+          "key": "D",
+          "text": "Azithromycin alone, whatever the local resistance"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Levofloxacin covers everything with one daily tablet, which feels efficient. ATS/IDSA keep it for patients with comorbidity, and in India it risks partly treating TB.",
+          "C": "Covering typical and atypical organisms feels thorough, but the combination is for patients with comorbidity. It adds cost and side effects without benefit here.",
+          "D": "Azithromycin is familiar and convenient, but ATS/IDSA allow macrolide monotherapy only where pneumococcal macrolide resistance is below 25%."
+        },
+        "whyRight": "For a healthy outpatient, ATS/IDSA 2019 recommend high-dose amoxicillin (1 g three times daily) or doxycycline. Amoxicillin covers the pneumococcus, the organism that kills.",
+        "memoryCues": [
+          "Healthy and home: amoxicillin (or doxy).",
+          "Macrolide alone only below 25% resistance."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For comorbidity; avoid empirically in India (TB).",
+          "C": "For comorbidity.",
+          "D": "Only where macrolide resistance is below 25%."
+        },
+        "references": [
+          {
+            "source": "Metlay JP et al. ATS/IDSA adult CAP guideline. Am J Respir Crit Care Med 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pneumonia",
+        "treatment"
+      ],
+      "teaches": [
+        "b-cap-regimens"
+      ]
+    },
+    {
+      "id": "q-cap-mrsa",
+      "stem": "A 74-year-old nursing-home resident with diabetes is admitted to the ward with non-severe CAP. No previous MRSA or Pseudomonas, no hospital stay or IV antibiotics in the last 90 days. Best empirical regimen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone plus azithromycin"
+        },
+        {
+          "key": "B",
+          "text": "Vancomycin plus piperacillin-tazobactam"
+        },
+        {
+          "key": "C",
+          "text": "Meropenem alone"
+        },
+        {
+          "key": "D",
+          "text": "Levofloxacin plus vancomycin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Nursing home plus diabetes used to mean 'HCAP', and this was the HCAP regimen. ATS/IDSA 2019 dropped the category: it caused overuse without benefit.",
+          "C": "A carbapenem feels like the safest 'cover everything' choice for an elderly diabetic, but it misses atypicals and drives resistance.",
+          "D": "Covers MRSA and atypicals, but there is no MRSA risk, and in India the fluoroquinolone can mask TB."
+        },
+        "whyRight": "Standard inpatient non-severe CAP: a beta-lactam plus a macrolide. MRSA or Pseudomonas cover needs a previous respiratory isolate, or (for severe CAP) recent hospitalisation with IV antibiotics and local risk factors. This patient has neither.",
+        "memoryCues": [
+          "The place you live is not a pathogen: HCAP is dead.",
+          "Broaden for a previous isolate, not a postcode."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The abandoned HCAP regimen; no indication.",
+          "C": "Too broad, misses atypicals.",
+          "D": "No MRSA risk; fluoroquinolone masks TB."
+        },
+        "references": [
+          {
+            "source": "Metlay JP et al. ATS/IDSA adult CAP guideline. Am J Respir Crit Care Med 2019"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why not cover everything?",
+          "body": "Broad cover feels safe, but in CAP without MRSA or Pseudomonas risk it did not improve survival, and it adds kidney injury, C. difficile and resistance."
+        },
+        {
+          "kind": "concept",
+          "title": "What earns MRSA or Pseudomonas cover",
+          "body": "A previous respiratory isolate of that organism. In severe CAP, also recent hospitalisation with IV antibiotics plus locally validated risk factors."
+        },
+        {
+          "kind": "case",
+          "title": "Same patient, one change",
+          "body": "If she had grown MRSA from sputum last year, you would add vancomycin or linezolid, send cultures and an MRSA nasal PCR, and stop it at 48 hours if negative."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Non-severe inpatient CAP with no prior isolate: ceftriaxone plus azithromycin."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "pneumonia",
+        "treatment",
+        "stewardship"
+      ],
+      "teaches": [
+        "b-cap-hcap-trap",
+        "b-cap-regimens"
+      ]
+    },
+    {
+      "id": "q-cap-duration",
+      "stem": "A patient admitted with non-severe CAP on ceftriaxone plus azithromycin has been afebrile with normal vital signs and eating normally since day 3. Total antibiotic duration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 days"
+        },
+        {
+          "key": "B",
+          "text": "10 to 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Until the chest X-ray clears"
+        },
+        {
+          "key": "D",
+          "text": "Until CRP is normal"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ten to fourteen days is the course many of us were taught, and it feels thorough. Trials show shorter courses are as effective in patients who stabilise.",
+          "C": "Treating until the film is clear feels logical, but radiological resolution lags clinical cure by weeks, especially in older patients.",
+          "D": "CRP tracks inflammation and falls with recovery, but there is no evidence that waiting for normal CRP improves outcomes."
+        },
+        "whyRight": "ATS/IDSA 2019: treat for at least 5 days and until clinical stability. A patient stable by day 3 needs 5 days in total.",
+        "memoryCues": [
+          "Five and stable.",
+          "The X-ray is the last to know."
+        ],
+        "allOptions": {
+          "A": "Correct: minimum 5 days once stable.",
+          "B": "Longer than needed for uncomplicated CAP.",
+          "C": "Radiology lags weeks behind clinical cure.",
+          "D": "Not a validated stopping rule."
+        },
+        "references": [
+          {
+            "source": "Metlay JP et al. ATS/IDSA adult CAP guideline. Am J Respir Crit Care Med 2019"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pneumonia",
+        "stewardship"
+      ],
+      "teaches": [
+        "b-cap-duration"
+      ]
+    },
+    {
+      "id": "q-cap-fq",
+      "stem": "What is the specific reason Indian chest-society guidance discourages empirical fluoroquinolones for CAP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They have poor activity against Streptococcus pneumoniae"
+        },
+        {
+          "key": "B",
+          "text": "They partly treat tuberculosis, delaying its diagnosis and selecting fluoroquinolone resistance"
+        },
+        {
+          "key": "C",
+          "text": "They cause tendinopathy and QT prolongation"
+        },
+        {
+          "key": "D",
+          "text": "They are more expensive than beta-lactams"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ciprofloxacin is indeed weak against the pneumococcus, and that memory carries over. The respiratory fluoroquinolones (levofloxacin, moxifloxacin) are active against it.",
+          "C": "These are real harms and good reasons for caution anywhere, but they are not the India-specific reason the guidance gives.",
+          "D": "Cost matters in India, but generic fluoroquinolones are cheap; cost is not the argument."
+        },
+        "whyRight": "Pulmonary TB is common and often looks like pneumonia. Fluoroquinolones are anti-TB drugs: a course improves TB transiently, delays sputum testing, and selects resistance to a drug needed for drug-resistant TB regimens.",
+        "memoryCues": [
+          "In TB country, a fluoroquinolone is a TB drug: don't spend it on a guess."
+        ],
+        "allOptions": {
+          "A": "True only of ciprofloxacin, not respiratory fluoroquinolones.",
+          "B": "Correct: masks TB and breeds resistance.",
+          "C": "Real but general harms, not the India-specific reason.",
+          "D": "Generics are cheap; not the reason."
+        },
+        "references": [
+          {
+            "source": "Gupta D et al. ICS/NCCP(I) guidelines for pneumonia in adults. Lung India 2012"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pneumonia",
+        "india",
+        "tb"
+      ],
+      "teaches": [
+        "b-cap-india-fq"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cap-curb",
+      "front": "CURB-65: the five points?",
+      "back": "New confusion; urea above 7 mmol/L; RR 30 or more; SBP below 90 or DBP 60 or less; age 65 or more.",
+      "sourceBlockId": "b-cap-curb",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cap-urea",
+      "front": "CURB-65 urea cut-off as Indian labs report it (mg/dL urea)?",
+      "back": "About 42 mg/dL urea (7 mmol/L; BUN about 19 to 20 mg/dL).",
+      "sourceBlockId": "b-cap-urea-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-major",
+      "front": "Severe CAP: the two major criteria?",
+      "back": "Septic shock needing vasopressors; respiratory failure needing mechanical ventilation.",
+      "sourceBlockId": "b-cap-severe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-legionella",
+      "front": "Pneumonia + hyponatraemia + diarrhoea + confusion?",
+      "back": "Think Legionella: urinary antigen.",
+      "sourceBlockId": "b-cap-legionella-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cap-outpatient",
+      "front": "Healthy outpatient CAP: first choice?",
+      "back": "Amoxicillin 1 g three times daily (or doxycycline 100 mg twice daily).",
+      "sourceBlockId": "b-cap-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-inpatient",
+      "front": "Non-severe inpatient CAP: empirical regimen?",
+      "back": "Beta-lactam (e.g., ceftriaxone 1 to 2 g daily) plus macrolide (azithromycin 500 mg daily).",
+      "sourceBlockId": "b-cap-regimens",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-hcap",
+      "front": "Does nursing-home residence alone justify MRSA/Pseudomonas cover?",
+      "back": "No. HCAP was abandoned in 2019; cover only for a previous isolate or validated risk.",
+      "sourceBlockId": "b-cap-hcap-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-duration",
+      "front": "CAP antibiotic duration?",
+      "back": "At least 5 days and until clinically stable.",
+      "sourceBlockId": "b-cap-duration",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-fq",
+      "front": "Why avoid empirical fluoroquinolones for CAP in India?",
+      "back": "They partly treat TB, delay its diagnosis and select fluoroquinolone-resistant TB.",
+      "sourceBlockId": "b-cap-india-fq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-melioid",
+      "front": "Severe CAP in a diabetic farmer in the monsoon: what might standard regimens miss?",
+      "back": "Melioidosis: ceftazidime or meropenem.",
+      "sourceBlockId": "b-cap-india-tropical",
+      "kind": "manual"
+    }
+  ]
+}

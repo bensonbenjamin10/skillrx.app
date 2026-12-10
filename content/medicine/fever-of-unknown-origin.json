@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "topic": {
+    "slug": "fever-of-unknown-origin",
+    "title": "Fever of unknown origin",
+    "book": "harrisons-21e",
+    "chapter": 20,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 12
+      },
+      {
+        "segment": "pg",
+        "minutes": 10
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 8
+      }
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 134,
+      "to": 140
+    },
+    "guidelines": [
+      "NTEP (MoHFW) TB diagnostic guidance",
+      "NCVBDC national malaria guidelines",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-10T12:00:00Z"
+  },
+  "warmup": [
+    "q-fuo-duration",
+    "q-fuo-stills",
+    "q-fuo-next-step"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fuo-definition",
+      "level": 1,
+      "text": "What counts as FUO",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-definition",
+      "content": [
+        {
+          "text": "Classic FUO is "
+        },
+        {
+          "text": "fever above 38.3 °C on at least two occasions, an illness lasting 3 weeks or more",
+          "bold": true
+        },
+        {
+          "text": ", in a patient who is not known to be immunocompromised, with no diagnosis after a careful history, examination and a fixed set of first-line tests. The modern definition counts the "
+        },
+        {
+          "text": "quality",
+          "italic": true
+        },
+        {
+          "text": " of the work-up, not the days spent in hospital: the old rule of 'one week in hospital' is gone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fuo-categories",
+      "caption": "The four kinds of FUO (Durack and Street). Each has its own causes and its own urgency.",
+      "columns": [
+        "Kind",
+        "Who",
+        "Undiagnosed after",
+        "Think first of"
+      ],
+      "rows": [
+        [
+          "Classic",
+          "Any patient, not immunocompromised",
+          "3 weeks of illness and a complete first-line work-up",
+          "Infection (TB, abscess, endocarditis), lymphoma, Still's, GCA"
+        ],
+        [
+          "Nosocomial (healthcare-associated)",
+          "In hospital, with no infection present or incubating on admission",
+          "3 days of investigation, including at least 2 days of culture incubation",
+          "Line infection, C. difficile, drug fever, DVT/PE, sinusitis with nasal tubes, acalculous cholecystitis"
+        ],
+        [
+          "Neutropenic",
+          "Neutrophils below 500/µL, or expected to fall below it",
+          "3 days of investigation, including at least 2 days of culture incubation",
+          "Bacteraemia, invasive fungal infection (Candida, Aspergillus), perianal infection"
+        ],
+        [
+          "HIV-associated",
+          "Confirmed HIV infection",
+          "4 weeks as an outpatient or 3 days in hospital, including 2 days of culture incubation",
+          "TB and non-tuberculous mycobacteria, cryptococcus, histoplasmosis, CMV, lymphoma"
+        ]
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fuo-neutropenic-pearl",
+      "content": [
+        {
+          "text": "Only classic FUO allows time to investigate. "
+        },
+        {
+          "text": "Neutropenic fever is an emergency:",
+          "bold": true
+        },
+        {
+          "text": " cultures, then broad-spectrum antibiotics within the hour. Do not wait three weeks for a label."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-duration",
+      "questionId": "q-fuo-duration"
+    },
+    {
+      "type": "heading",
+      "id": "h-fuo-causes",
+      "level": 1,
+      "text": "The four causes",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-causes",
+      "content": [
+        {
+          "text": "Classic FUO falls into four groups: "
+        },
+        {
+          "text": "infection, cancer, non-infectious inflammatory disease, and everything else",
+          "bold": true
+        },
+        {
+          "text": ". In Western series, inflammatory disease has grown as infection has shrunk, and a large share stay undiagnosed; in India, "
+        },
+        {
+          "text": "infection still leads, and tuberculosis is the single commonest cause",
+          "bold": true
+        },
+        {
+          "text": ". Most FUO is an uncommon presentation of a common disease, not a rare disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fuo-cause-table",
+      "caption": "Common causes of classic FUO, with the clue that points to each",
+      "columns": [
+        "Group",
+        "Causes",
+        "Clue to look for"
+      ],
+      "rows": [
+        [
+          "Infection",
+          "Extrapulmonary or miliary TB; abdominal, pelvic or dental abscess; culture-negative endocarditis; enteric fever; brucellosis; CMV or EBV",
+          "Weight loss, night sweats, choroid tubercles; new murmur; recent abdominal surgery; raw milk or livestock contact"
+        ],
+        [
+          "Cancer",
+          "Lymphoma (above all), renal cell carcinoma, hepatocellular carcinoma, leukaemia and myelodysplasia, atrial myxoma",
+          "Nodes, splenomegaly, raised LDH, haematuria, a tumour plop or embolic signs"
+        ],
+        [
+          "Inflammatory",
+          "Adult-onset Still's disease, giant cell arteritis and polymyalgia rheumatica, SLE, polyarteritis nodosa, sarcoidosis, inflammatory bowel disease",
+          "Young: rash, arthritis, sore throat, very high ferritin. Over 50: headache, jaw claudication, very high ESR"
+        ],
+        [
+          "Other",
+          "Drug fever, factitious fever, DVT and PE, subacute thyroiditis, haematoma, periodic fever syndromes",
+          "A new drug; a well patient with a high reading and a normal pulse; a tender thyroid"
+        ]
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fuo-stills-pearl",
+      "content": [
+        {
+          "text": "Fever spikes + salmon rash + ferritin in the thousands: think "
+        },
+        {
+          "text": "adult Still's",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-stills-detail",
+      "content": [
+        {
+          "text": "In adult-onset Still's disease the fever spikes once or twice a day to 39 °C or more and falls back to normal between spikes. The "
+        },
+        {
+          "text": "evanescent salmon-pink rash",
+          "bold": true
+        },
+        {
+          "text": " on the trunk and limbs comes with the fever and fades as it falls, so it is easy to miss on a morning round. Add arthralgia or arthritis, sore throat and a neutrophil leucocytosis. Ferritin is often in the thousands, and a low glycosylated ferritin fraction (below 20%) makes it more specific."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fuo-stills-trap",
+      "title": "Still's is a diagnosis of exclusion",
+      "content": "Very high ferritin is not unique to Still's: lymphoma, disseminated TB and haemophagocytic lymphohistiocytosis (HLH) do it too. Exclude infection and lymphoma (nodes, LDH, imaging, a biopsy if anything is enlarged) before glucocorticoids, because steroids can melt a lymphoma into a non-diagnostic biopsy and let TB spread. A Still's patient who becomes cytopenic with rising ferritin and falling ESR may be developing macrophage activation syndrome."
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-stills",
+      "questionId": "q-fuo-stills"
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-gca",
+      "content": [
+        {
+          "text": "Over the age of 50, put "
+        },
+        {
+          "text": "giant cell arteritis",
+          "bold": true
+        },
+        {
+          "text": " near the top. It can present as fever alone, with a very high ESR and CRP and a normochromic anaemia. Ask about new headache, scalp tenderness, jaw claudication and visual symptoms; feel the temporal arteries. Temporal artery ultrasound or biopsy confirms it; a biopsy usually stays diagnostic for at least 1 to 2 weeks after steroids start, but do it promptly."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fuo-india",
+      "level": 1,
+      "text": "India vs the textbook",
+      "minutes": 2
+    },
+    {
+      "type": "india",
+      "id": "b-fuo-india-tropical",
+      "content": [
+        {
+          "text": "Before the textbook's list, rule out the tropical causes that a Western work-up does not reach for. "
+        },
+        {
+          "text": "Malaria",
+          "bold": true
+        },
+        {
+          "text": ": smear or RDT, repeated if the first is negative and suspicion stays. "
+        },
+        {
+          "text": "Enteric fever",
+          "bold": true
+        },
+        {
+          "text": ": blood culture, ideally before antibiotics; bone marrow culture has the highest yield and stays positive after antibiotics have been started. "
+        },
+        {
+          "text": "Scrub typhus",
+          "bold": true
+        },
+        {
+          "text": ": search for the eschar where it hides (axilla, groin, under the breasts, the waistline, behind the ears); IgM ELISA; doxycycline. "
+        },
+        {
+          "text": "Leptospirosis",
+          "bold": true
+        },
+        {
+          "text": ": rain, floods, paddy fields or animal contact; conjunctival suffusion, calf tenderness, jaundice with kidney injury. "
+        },
+        {
+          "text": "Brucellosis",
+          "bold": true
+        },
+        {
+          "text": ": raw milk, livestock work; ask the lab to hold blood cultures longer and send serology. "
+        },
+        {
+          "text": "Melioidosis",
+          "bold": true
+        },
+        {
+          "text": ": diabetes, farming, the monsoon; abscesses in spleen, liver or prostate; warn the lab, because the organism can be dismissed as a contaminant. "
+        },
+        {
+          "text": "Visceral leishmaniasis",
+          "bold": true
+        },
+        {
+          "text": ": endemic districts of Bihar, Jharkhand, West Bengal and eastern UP; big spleen, pancytopenia; rK39 test."
+        }
+      ],
+      "sources": [
+        "NCVBDC national malaria guidelines",
+        "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes 2019",
+        "NCVBDC kala-azar elimination programme"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fuo-widal-trap",
+      "title": "Where people go wrong: the single Widal",
+      "content": "A single Widal titre does not diagnose enteric fever in India. Many healthy people carry baseline titres from past exposure or vaccination, other infections cross-react, and early disease or prior antibiotics can give a false negative. Only a fourfold rise in paired sera means much, and by then you should have a culture. A febrile patient labelled 'typhoid' on one Widal, treated, and still febrile is a common way an FUO is created rather than solved."
+    },
+    {
+      "type": "india",
+      "id": "b-fuo-india-tb",
+      "content": [
+        {
+          "text": "TB leads the infections here, and it is usually extrapulmonary or disseminated. "
+        },
+        {
+          "text": "Get tissue or fluid for a NAAT (CBNAAT or Truenat, which also report rifampicin resistance) and culture before PET-CT, and before any trial of anti-TB treatment:",
+          "bold": true
+        },
+        {
+          "text": " sputum (induced if needed), urine, node aspirate, pleural, ascitic or CSF fluid, and bone marrow. An empirical 'ATT trial' started without samples loses the diagnosis, misses drug resistance, and a response to it can be coincidental."
+        }
+      ],
+      "sources": [
+        "NTEP (MoHFW) TB diagnostic guidance"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-widal",
+      "questionId": "q-fuo-widal"
+    },
+    {
+      "type": "heading",
+      "id": "h-fuo-workup",
+      "level": 1,
+      "text": "The work-up, step by step",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-repeat-history",
+      "content": [
+        {
+          "text": "Most FUO diagnoses come from a "
+        },
+        {
+          "text": "clue that was missed the first time",
+          "bold": true
+        },
+        {
+          "text": ", so start again: travel, animals and raw milk, occupation, sexual history, dental problems, every drug including over-the-counter and traditional remedies, and the family history. Re-examine the whole patient: skin and eschar, every node group, the fundi, temporal arteries, teeth, heart murmurs, spleen, joints, and in men the testes and prostate. Each finding that points somewhere is a "
+        },
+        {
+          "text": "potentially diagnostic clue",
+          "italic": true
+        },
+        {
+          "text": ", and the work-up follows the clues."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fuo-first-line",
+      "style": "bullet",
+      "items": [
+        "Blood: complete count with differential and platelets, ESR and CRP, electrolytes, creatinine, total protein and electrophoresis, liver enzymes, LDH, CK, ferritin",
+        "Immunology: ANA and rheumatoid factor",
+        "Microbiology: three sets of blood cultures, urinalysis and urine culture, HIV test",
+        "TB: tuberculin skin test or IGRA (in India a positive result shows only infection, which is common, not active disease: send samples for NAAT and culture)",
+        "Imaging: chest X-ray and abdominal ultrasound"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fuo-pet-pearl",
+      "content": [
+        {
+          "text": "FDG-PET/CT is the imaging of choice in classic FUO with no clue, but "
+        },
+        {
+          "text": "it earns its place when ESR or CRP is raised",
+          "bold": true
+        },
+        {
+          "text": ". Its job is to find a site to biopsy. With normal inflammatory markers its yield is low: think of factitious fever or exaggerated normal temperature variation instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-after-pet",
+      "content": "If PET-CT finds a focus, biopsy the most accessible abnormal site. If it finds nothing: in a patient with cytopenias, a bone marrow aspirate and biopsy (with cultures, including for TB); over 50 with a high ESR, temporal artery ultrasound or biopsy. Blind liver biopsy and repeated untargeted CT scans add little. PET-CT has largely replaced gallium and labelled-leucocyte scans."
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fuo-algorithm",
+      "title": "Classic FUO: what to do next",
+      "nodes": [
+        {
+          "id": "n-criteria",
+          "text": "Fever above 38.3 °C on two or more occasions, illness of 3 weeks or more, not immunocompromised?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-first-line"
+            },
+            {
+              "label": "No",
+              "outcome": "Not classic FUO. If neutropenic, HIV-positive or in hospital, follow that category's pathway (neutropenic fever is an emergency)."
+            }
+          ]
+        },
+        {
+          "id": "n-first-line",
+          "text": "First-line tests complete (including 3 blood cultures, chest X-ray, abdominal ultrasound, a TB test) and still no diagnosis?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-clue"
+            },
+            {
+              "label": "No",
+              "outcome": "Finish the first-line set and treat what it finds."
+            }
+          ]
+        },
+        {
+          "id": "n-clue",
+          "text": "After a repeat history and examination, is there a potentially diagnostic clue?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Chase the clue with targeted tests and biopsy. No shotgun panels."
+            },
+            {
+              "label": "No",
+              "to": "n-stable"
+            }
+          ]
+        },
+        {
+          "id": "n-stable",
+          "text": "Is the patient stable?",
+          "branches": [
+            {
+              "label": "Stable",
+              "to": "n-markers"
+            },
+            {
+              "label": "Deteriorating",
+              "to": "n-empirical"
+            }
+          ]
+        },
+        {
+          "id": "n-markers",
+          "text": "Off antibiotics and steroids (stop them if possible and re-culture), still no clue. ESR or CRP raised?",
+          "branches": [
+            {
+              "label": "Raised",
+              "to": "n-pet"
+            },
+            {
+              "label": "Normal",
+              "outcome": "PET-CT yield is low. Consider factitious fever or normal temperature variation; observe and re-evaluate."
+            }
+          ]
+        },
+        {
+          "id": "n-pet",
+          "text": "FDG-PET/CT: an abnormal focus?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Biopsy the most accessible abnormal site."
+            },
+            {
+              "label": "No",
+              "outcome": "Bone marrow biopsy if cytopenias; temporal artery biopsy if over 50 with high ESR. Otherwise watchful waiting with regular review: undiagnosed FUO usually has a good prognosis."
+            }
+          ]
+        },
+        {
+          "id": "n-empirical",
+          "text": "Which picture is it?",
+          "branches": [
+            {
+              "label": "Suspected miliary or disseminated TB",
+              "outcome": "Send samples for NAAT and culture, then start anti-TB treatment."
+            },
+            {
+              "label": "Suspected culture-negative endocarditis",
+              "outcome": "Repeat cultures, then empirical endocarditis treatment."
+            },
+            {
+              "label": "Over 50, suspected GCA with visual symptoms",
+              "outcome": "Start glucocorticoids now to save sight; biopsy within days."
+            },
+            {
+              "label": "None of these",
+              "outcome": "Avoid blind antibiotics and steroids; hasten PET-CT and tissue diagnosis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fuo-antibiotic-trap",
+      "title": "Where people go wrong: antibiotics in a stable patient",
+      "content": "Starting empirical antibiotics in a stable patient with FUO feels like doing something. It sterilises the cultures you have not yet taken, part-treats an abscess or endocarditis so it smoulders, and leaves you with no diagnosis and no end point. The stable patient needs time and tissue, not a drug."
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-pet",
+      "questionId": "q-fuo-pet"
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-next-step",
+      "questionId": "q-fuo-next-step"
+    },
+    {
+      "type": "heading",
+      "id": "h-fuo-treat",
+      "level": 1,
+      "text": "When to treat blind",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-fuo-empirical",
+      "content": [
+        {
+          "text": "In classic FUO the rule is "
+        },
+        {
+          "text": "diagnose first, treat second",
+          "bold": true
+        },
+        {
+          "text": ". Empirical treatment is justified only when waiting would harm the patient:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fuo-empirical-list",
+      "style": "bullet",
+      "items": [
+        "Neutropenic fever, or a patient in septic shock: broad-spectrum antibiotics after cultures",
+        "Suspected culture-negative endocarditis: empirical endocarditis treatment after repeated cultures",
+        "Suspected miliary or disseminated TB in a deteriorating patient: anti-TB treatment after samples are sent",
+        "Suspected giant cell arteritis with visual symptoms: glucocorticoids at once, because blindness is the risk; the biopsy stays diagnostic for at least 1 to 2 weeks"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fuo-steroid-trap",
+      "title": "Where people go wrong: a steroid trial",
+      "content": "A dramatic response to prednisolone is not a diagnosis. Lymphoma, TB and many infections also defervesce on steroids for a while, and the trial can ruin the biopsy that would have told you which. Except for suspected GCA with visual symptoms, do not give steroids until infection and lymphoma are reasonably excluded."
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-fuo-empirical-mnemonic",
+      "mnemonic": "N-E-T-G",
+      "expansion": "The only four reasons to treat FUO blind: Neutropenia (or shock), Endocarditis (culture-negative), TB (miliary, deteriorating), GCA (eyes at risk)."
+    },
+    {
+      "type": "question",
+      "id": "b-fuo-q-empirical",
+      "questionId": "q-fuo-empirical"
+    },
+    {
+      "type": "summary",
+      "id": "b-fuo-summary",
+      "points": [
+        "Classic FUO: above 38.3 °C on two or more occasions, 3 weeks or more, not immunocompromised, no diagnosis after a defined first-line work-up.",
+        "Four causes: infection, cancer, inflammatory disease, other. In India, infection leads and TB is the commonest single cause.",
+        "Fever spikes + salmon rash + ferritin in the thousands: adult Still's, but only after lymphoma and infection are excluded.",
+        "Repeat the history and examination; follow clues, not panels.",
+        "Rule out malaria, enteric fever, scrub typhus, leptospirosis, brucellosis and melioidosis early. A single Widal diagnoses nothing.",
+        "PET-CT when there is no clue and ESR or CRP is raised; its job is to find a site to biopsy.",
+        "Treat blind only for neutropenia or shock, culture-negative endocarditis, deteriorating miliary TB, or GCA threatening sight."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fuo-duration",
+      "stem": "How long must a fever last before it counts as classic FUO?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 week"
+        },
+        {
+          "key": "B",
+          "text": "2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "3 weeks"
+        },
+        {
+          "key": "D",
+          "text": "6 weeks"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One week is from the old definition, but it was one week of investigation in hospital, not one week of fever.",
+          "B": "Two weeks feels long enough for most viral fevers to settle, and many common fevers do resolve by then, which is exactly why the bar is set higher.",
+          "D": "Six weeks sounds like the 'prolonged' of HIV-associated FUO, but that category uses 4 weeks as an outpatient, and classic FUO uses 3."
+        },
+        "whyRight": "Classic FUO needs an illness of 3 weeks or more, with fever above 38.3 °C on at least two occasions and no diagnosis after a defined first-line work-up. Three weeks lets self-limiting viral illnesses declare themselves.",
+        "memoryCues": [
+          "38.3 for 3: three weeks, 38.3 degrees."
+        ],
+        "allOptions": {
+          "A": "Too short; one week was the old in-hospital investigation period.",
+          "B": "Too short; many self-limiting fevers still run this long.",
+          "C": "Correct: 3 weeks or more.",
+          "D": "Too long; no FUO category uses 6 weeks."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fuo",
+        "definition"
+      ],
+      "teaches": [
+        "b-fuo-definition"
+      ]
+    },
+    {
+      "id": "q-fuo-stills",
+      "stem": "A 30-year-old has had 4 weeks of fever, a salmon rash that comes with the fever spikes, sore throat and a ferritin of 8,000 ng/mL. Most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lymphoma"
+        },
+        {
+          "key": "B",
+          "text": "Adult Still's disease"
+        },
+        {
+          "key": "C",
+          "text": "Miliary TB"
+        },
+        {
+          "key": "D",
+          "text": "Drug fever"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Long fever and a very high ferritin do fit lymphoma, and you must exclude it before treating. The tell here is the salmon rash that comes and goes with the fever spikes: that points to Still's.",
+          "C": "In India, TB is the commonest single cause of FUO, so it is the right reflex. But miliary TB does not give an evanescent salmon rash or a sore throat.",
+          "D": "Drug fever belongs on every FUO list and can come with a rash, but a drug rash does not come and go with each spike, and there is no new drug in this story."
+        },
+        "whyRight": "Quotidian fever spikes, an evanescent salmon-pink rash with the spikes, sore throat, and a ferritin in the thousands are the classic picture of adult-onset Still's disease. It remains a diagnosis of exclusion: rule out lymphoma and infection before steroids.",
+        "memoryCues": [
+          "Spikes + salmon + sore throat + sky-high ferritin = Still's.",
+          "The rash comes and goes with the fever: examine during a spike."
+        ],
+        "allOptions": {
+          "A": "The key alternative and must be excluded, but it does not explain the evanescent rash.",
+          "B": "Correct: the full classic picture of adult Still's.",
+          "C": "Common in India, but no salmon rash or sore throat.",
+          "D": "No new drug; drug-fever rashes persist rather than coming with the spikes."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two diseases, one ferritin",
+          "body": "Still's and lymphoma can both give months of fever and a ferritin in the thousands. The ferritin alone cannot separate them."
+        },
+        {
+          "kind": "concept",
+          "title": "The rash is the tell",
+          "body": "Still's rash is salmon-pink, faint, on the trunk and limbs, and appears with each fever spike, then fades. Examine the patient during a spike."
+        },
+        {
+          "kind": "compare",
+          "title": "Still's vs lymphoma",
+          "body": "Still's: young, sore throat, arthritis, neutrophilia, evanescent rash. Lymphoma: nodes, splenomegaly, raised LDH, night sweats, weight loss, no evanescent rash."
+        },
+        {
+          "kind": "pearl",
+          "title": "Exclude, then treat",
+          "body": "Still's is a diagnosis of exclusion: image and biopsy anything enlarged before giving steroids."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Fever spikes + salmon rash + ferritin in the thousands: think adult Still's, after lymphoma and infection are excluded."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "fuo",
+        "stills",
+        "taster"
+      ],
+      "teaches": [
+        "b-fuo-stills-pearl",
+        "b-fuo-stills-detail"
+      ]
+    },
+    {
+      "id": "q-fuo-widal",
+      "stem": "A 24-year-old from Lucknow has had fever for 3 weeks. A single Widal shows TO 1:160 and TH 1:160. He has taken 3 days of an oral antibiotic from a pharmacy. Best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diagnose enteric fever and treat for 14 days"
+        },
+        {
+          "key": "B",
+          "text": "Send blood cultures and consider a bone marrow culture before labelling it enteric fever"
+        },
+        {
+          "key": "C",
+          "text": "Start ciprofloxacin as the first-line drug"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the Widal tomorrow"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "1:160 looks like a high titre and enteric fever is common in north India. But a single Widal is unreliable here: baseline titres, cross-reaction and past vaccination all raise it.",
+          "C": "Ciprofloxacin was once first-line, so it feels like the standard. Fluoroquinolone resistance in Indian Salmonella Typhi is now widespread, and treating before a culture loses the diagnosis.",
+          "D": "Paired sera do help, but a rise needs days, not one day, and a culture answers the question directly."
+        },
+        "whyRight": "Culture is the diagnosis. Blood culture is best early and before antibiotics; bone marrow culture has the highest yield and stays positive after antibiotics have started, which matters in a patient already self-treating.",
+        "memoryCues": [
+          "Widal whispers, culture tells.",
+          "Marrow remembers the bug after the pharmacy pills."
+        ],
+        "allOptions": {
+          "A": "Treats a test with poor specificity in endemic areas; risks a mislabel and a persisting FUO.",
+          "B": "Correct: confirm by culture; marrow if antibiotics already taken.",
+          "C": "Fluoroquinolone resistance is common in India; culture first, then choose (e.g., ceftriaxone or azithromycin as susceptibility allows).",
+          "D": "A rise in titre needs paired sera days apart and is still less reliable than culture."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          },
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fuo",
+        "india",
+        "enteric-fever"
+      ],
+      "teaches": [
+        "b-fuo-widal-trap",
+        "b-fuo-india-tropical"
+      ]
+    },
+    {
+      "id": "q-fuo-pet",
+      "stem": "In classic FUO with no diagnostic clue after first-line tests, which finding most raises the chance that FDG-PET/CT will be useful?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A raised CRP or ESR"
+        },
+        {
+          "key": "B",
+          "text": "A relapsing fever pattern"
+        },
+        {
+          "key": "C",
+          "text": "Normal inflammatory markers"
+        },
+        {
+          "key": "D",
+          "text": "Age under 30"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fever patterns feel diagnostic (Pel-Ebstein, tertian), but they rarely help in FUO and do not predict PET yield.",
+          "C": "It feels as if a blank work-up is exactly when you need PET, but normal inflammatory markers make an inflammatory, infectious or malignant focus less likely, so PET is usually unrewarding.",
+          "D": "Younger patients do have more infections and Still's, but age does not predict whether PET will find a focus."
+        },
+        "whyRight": "PET-CT images inflammation. When CRP or ESR is raised there is usually something inflamed to find; when they are normal, the yield is low and factitious fever or normal variation becomes more likely.",
+        "memoryCues": [
+          "PET needs a fire: no CRP, no smoke, no fire."
+        ],
+        "allOptions": {
+          "A": "Correct: raised inflammatory markers predict a useful PET-CT.",
+          "B": "Fever pattern does not predict PET yield.",
+          "C": "Predicts a low yield.",
+          "D": "Age does not predict PET yield."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fuo",
+        "imaging"
+      ],
+      "teaches": [
+        "b-fuo-pet-pearl"
+      ]
+    },
+    {
+      "id": "q-fuo-next-step",
+      "stem": "A stable 45-year-old with classic FUO has been on ceftriaxone for 5 days without a diagnosis or improvement. Cultures were sent after the antibiotic started and are negative. Best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Order a PET-CT today"
+        },
+        {
+          "key": "B",
+          "text": "Stop the antibiotic, re-culture after a washout, and repeat the history and examination"
+        },
+        {
+          "key": "C",
+          "text": "Add vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Start prednisolone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "PET-CT is the right imaging step, but only after first-line tests are complete and clean. Here the antibiotic may be hiding the organism you need to find first.",
+          "C": "No response feels like 'not broad enough'. Escalating in a stable patient just sterilises more cultures and widens the trail you have to retrace.",
+          "D": "A steroid may bring the fever down, which feels like progress, but it masks lymphoma and TB and can make the eventual biopsy non-diagnostic."
+        },
+        "whyRight": "The patient is stable, so there is time. Stopping the antibiotic lets cultures become meaningful again, and a fresh history and examination finds the clue in most diagnosed cases. PET-CT comes after that if there is still no clue.",
+        "memoryCues": [
+          "Stable FUO: stop, wait, re-culture, re-examine.",
+          "Antibiotics hide the bug you need to find."
+        ],
+        "allOptions": {
+          "A": "Right test, wrong time: finish a clean first-line work-up first.",
+          "B": "Correct: wash out, re-culture, re-examine.",
+          "C": "Escalation without a target; worsens the culture problem.",
+          "D": "Masks lymphoma and TB; not for a stable undiagnosed FUO."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why doing less is right",
+          "body": "In a stable FUO, the enemy is not time; it is losing the diagnosis. Every unneeded drug erases evidence."
+        },
+        {
+          "kind": "concept",
+          "title": "Cultures need a washout",
+          "body": "Blood cultures taken on antibiotics are often falsely negative. Stopping the drug for a few days and re-culturing restores their value."
+        },
+        {
+          "kind": "case",
+          "title": "The trail goes cold",
+          "body": "A patient with dental-source endocarditis gets ceftriaxone for 'fever'. Cultures are negative, the fever settles, then returns weeks later with a destroyed valve."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Stable patient on antibiotics with no diagnosis: stop, wait, re-culture, re-examine; PET-CT if still no clue and markers are raised."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "fuo",
+        "workup"
+      ],
+      "teaches": [
+        "b-fuo-antibiotic-trap",
+        "b-fuo-repeat-history"
+      ]
+    },
+    {
+      "id": "q-fuo-empirical",
+      "stem": "Which of these patients with an undiagnosed prolonged fever should get empirical treatment now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stable 35-year-old with 4 weeks of fever, a normal examination and a raised CRP"
+        },
+        {
+          "key": "B",
+          "text": "A 72-year-old with 5 weeks of fever, ESR 100 mm/h, new headache, jaw claudication and episodes of blurred vision"
+        },
+        {
+          "key": "C",
+          "text": "A stable 40-year-old with spiking fevers whose blood cultures are pending"
+        },
+        {
+          "key": "D",
+          "text": "A 25-year-old with fever, salmon rash and ferritin of 6,000 ng/mL, before lymphoma is excluded"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A raised CRP shows something real is going on, which tempts action. But the patient is stable: the next step is PET-CT and tissue, not a drug.",
+          "C": "Spiking fevers look septic, and pending cultures make it feel safe to 'cover'. In a stable patient you wait for the cultures you have just taken.",
+          "D": "This is the textbook Still's picture, and steroids are its treatment. But steroids before lymphoma is excluded can ruin the biopsy."
+        },
+        "whyRight": "Giant cell arteritis with visual symptoms threatens permanent blindness. Glucocorticoids are started at once; the temporal artery biopsy usually stays diagnostic for at least 1 to 2 weeks after starting, so it is not lost by treating.",
+        "memoryCues": [
+          "Eyes can't wait: GCA with visual symptoms gets steroids today.",
+          "N-E-T-G: Neutropenia, Endocarditis, TB, GCA."
+        ],
+        "allOptions": {
+          "A": "Stable: investigate (PET-CT, biopsy) before treating.",
+          "B": "Correct: suspected GCA with visual symptoms needs steroids now.",
+          "C": "Stable: wait for the cultures.",
+          "D": "Exclude lymphoma and infection first; steroids can wait days."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Ch. 20 Fever of Unknown Origin"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "fuo",
+        "empirical-treatment",
+        "gca"
+      ],
+      "teaches": [
+        "b-fuo-empirical-list",
+        "b-fuo-gca"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fuo-definition",
+      "front": "Classic FUO: temperature, duration and work-up?",
+      "back": "Above 38.3 °C on two or more occasions; illness of 3 weeks or more; not immunocompromised; no diagnosis after a defined first-line work-up.",
+      "sourceBlockId": "b-fuo-definition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-categories",
+      "front": "The four FUO categories?",
+      "back": "Classic, nosocomial, neutropenic, HIV-associated.",
+      "sourceBlockId": "b-fuo-categories",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-neutropenic",
+      "front": "Neutropenic fever: investigate for 3 weeks?",
+      "back": "No. It is an emergency: cultures, then broad-spectrum antibiotics within the hour.",
+      "sourceBlockId": "b-fuo-neutropenic-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-fuo-stills",
+      "front": "Fever spikes + salmon rash + ferritin in the thousands?",
+      "back": "Think adult-onset Still's disease, after excluding lymphoma and infection.",
+      "sourceBlockId": "b-fuo-stills-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-fuo-stills-exclusion",
+      "front": "Before steroids for suspected adult Still's, exclude?",
+      "back": "Lymphoma and infection (especially TB); watch for macrophage activation syndrome.",
+      "sourceBlockId": "b-fuo-stills-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-widal",
+      "front": "Does a single Widal titre diagnose enteric fever in India?",
+      "back": "No. Baseline titres, cross-reaction and vaccination confound it. Diagnose by blood culture (bone marrow culture if antibiotics already taken).",
+      "sourceBlockId": "b-fuo-widal-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-eschar",
+      "front": "Where does the scrub typhus eschar hide?",
+      "back": "Axilla, groin, under the breasts, the waistline, behind the ears.",
+      "sourceBlockId": "b-fuo-india-tropical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-tb-first",
+      "front": "FUO in India: what before PET-CT or an ATT trial?",
+      "back": "Samples for TB NAAT (CBNAAT/Truenat) and culture: sputum, urine, node aspirate, fluids, bone marrow.",
+      "sourceBlockId": "b-fuo-india-tb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fuo-pet",
+      "front": "When is PET-CT most useful in classic FUO?",
+      "back": "No clue after first-line tests, and ESR or CRP raised. Its job is to find a site to biopsy.",
+      "sourceBlockId": "b-fuo-pet-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-fuo-empirical",
+      "front": "N-E-T-G: when to treat FUO blind?",
+      "back": "Neutropenia or shock; culture-negative Endocarditis; deteriorating miliary TB; GCA with visual symptoms.",
+      "sourceBlockId": "b-fuo-empirical-mnemonic",
+      "kind": "auto"
+    }
+  ]
+}
