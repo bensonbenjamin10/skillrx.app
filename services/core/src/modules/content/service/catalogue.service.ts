@@ -1,0 +1,29 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { AppError } from '../../../platform/errors';
+import { CatalogueService } from '../../curriculum';
+import { CATALOGUE, type Catalogue } from '../repository/catalogue';
+import type { Actor } from '../repository/topics';
+
+/** Admin: the books and chapters topics hang off. PUT semantics: create or update, and the same body again changes nothing. */
+@Injectable()
+export class BooksService {
+  constructor(
+    @Inject(CATALOGUE) private readonly catalogue: Catalogue,
+    @Inject(CatalogueService) private readonly curriculum: CatalogueService,
+  ) {}
+
+  async upsertBook(slug: string, body: UpsertBookBody, actor: Actor, now = new Date()) {
+    if (!this.curriculum.specialty(body.specialtyId))
+      throw new AppError('VALIDATION_FAILED', `specialtyId: unknown specialty "${body.specialtyId}"`, [{ path: 'specialtyId', message: 'not a specialty in the curriculum catalogue' }]);
+    const { book } = await this.catalogue.upsertBook(slug, body, actor, now);
+    return { slug: book.slug, title: book.title, edition: book.edition, specialtyId: book.specialtyId, updatedAt: book.updatedAt.toISOString() };
+  }
+
+  async upsertChapter(bookSlug: string, number: number, body: UpsertChapterBody, actor: Actor, now = new Date()) {
+    const r = await this.catalogue.upsertChapter(bookSlug, number, { title: body.title, pageFrom: body.pages.from, pageTo: body.pages.to ?? null }, actor, now);
+    if (!r) throw new AppError('NOT_FOUND', `No book "${bookSlug}". PUT it first.`);
+    const c = r.chapter;
+    return { book: bookSlug, number: c.number, title: c.title, pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) }, updatedAt: c.updatedAt.toISOString() };
+  }
+}

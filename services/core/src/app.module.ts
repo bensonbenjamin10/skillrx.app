@@ -1,6 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
+import { ContentModule } from './modules/content';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
 import { OpsModule } from './modules/ops';
@@ -14,7 +15,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule],
+      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule],
       providers: [{ provide: ENV, useValue: env }, verificationProvider],
       exports: [ENV, verificationProvider],
     };

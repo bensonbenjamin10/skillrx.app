@@ -19,3 +19,13 @@ describe('path schema', () => {
     expect(t.foreignKeys).toHaveLength(0); // contexts never join: no key into identity
   });
 });
+
+describe('content schema', () => {
+  it('topics and versions live in the content schema; at most one draft per topic; no key into identity', async () => {
+    const { topics, topicVersions, audit } = await import('./schema/index');
+    for (const t of [topics, topicVersions, audit]) expect(getTableConfig(t).schema).toBe('content');
+    const v = getTableConfig(topicVersions);
+    expect(v.indexes.find((i) => i.config.name === 'topic_versions_one_draft_uq')?.config.unique).toBe(true);
+    expect(v.foreignKeys.map((f) => f.reference().foreignTable)).toEqual([topics]);
+  });
+});
