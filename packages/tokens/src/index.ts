@@ -13,6 +13,7 @@ export const color = {
   page: '#FBF8F3', // the reader page only
   pageWarm: '#F5F1EA', // reader side panels
   border: '#EAECF0',
+  line: '#E4E7EC', // choice cards, Rx bubbles and the step bar's track (boards "Where you stand", "Goal")
   control: '#D0D5DD', // input and option outlines
   onAccent: '#FFFFFF', // text on teal or ink
   pageBorder: '#EBE5DE',
@@ -28,6 +29,7 @@ export const color = {
   danger: '#B42318',
   dangerStrong: '#D92D20',
   dangerTint: '#FEF3F2',
+  skeleton: '#EEF0F3', // loading shapes (board "States")
   // The dark side panel on wide screens (sign-in on web): text and step marks on ink.
   asideText: '#B6BFCC',
   asideMuted: '#8C97A8',

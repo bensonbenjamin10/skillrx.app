@@ -3,7 +3,7 @@ import { Screen, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { SignInAside } from './SignInAside';
+import { SetupAside } from '../onboarding/SetupAside';
 
 /**
  * The frame both sign-in steps share (boards "Your WhatsApp number", "Sign in (tablet)", "Sign in (web)"):
@@ -13,7 +13,7 @@ export function SignInFrame({ children }: { children: ReactNode }) {
   const { layoutClass } = useLayout('form', true);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
-    <Screen kind="form" card aside={<SignInAside />}>
+    <Screen kind="form" card aside={<SetupAside current={0} />}>
       {layoutClass === 'tablet' ? (
         <View style={styles.bar}>
           <View style={styles.brand}>

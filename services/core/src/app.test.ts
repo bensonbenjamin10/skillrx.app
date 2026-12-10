@@ -47,3 +47,17 @@ describe('trace ids and typed errors', () => {
   });
 });
 
+
+describe('CORS', () => {
+  it('lets an allowed web origin send every method the contracts declare (PUT and PATCH included)', async () => {
+    app = await buildTestApp({ DATABASE_URL: 'postgres://unused/x', CORS_ORIGINS: 'http://localhost:8082' });
+    for (const method of ['PUT', 'PATCH']) {
+      const res = await app.getHttpAdapter().getInstance().inject({
+        method: 'OPTIONS',
+        url: '/v1/path/profile',
+        headers: { origin: 'http://localhost:8082', 'access-control-request-method': method },
+      });
+      expect(res.headers['access-control-allow-methods']).toContain(method);
+    }
+  });
+});

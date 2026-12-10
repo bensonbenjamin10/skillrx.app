@@ -5,7 +5,7 @@
 export type LayoutClass = 'phone' | 'tablet' | 'desktop';
 
 /** What a screen's main column holds; each kind has one width per layout class. */
-export type ContentKind = 'feed' | 'form' | 'reader';
+export type ContentKind = 'feed' | 'form' | 'chat' | 'reader';
 
 export const BREAKPOINTS = { tablet: 600, desktop: 1200 } as const;
 
@@ -21,6 +21,8 @@ const GUTTER: Record<LayoutClass, number> = { phone: 20, tablet: 32, desktop: 40
 const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   feed: { phone: null, tablet: 760, desktop: 1160 },
   form: { phone: null, tablet: 520, desktop: 520 },
+  /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
+  chat: { phone: null, tablet: 520, desktop: 620 },
   reader: { phone: null, tablet: 680, desktop: 620 },
 };
 
