@@ -31,7 +31,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setStatus(s ? 'signedIn' : 'signedOut');
         if (s) manager.current().catch(() => undefined);
       })
-      .catch(() => live && setStatus('unreachable'));
+      // Storage that can't be read at start (locked keychain, blocked web storage): ask to sign in, delete nothing.
+      .catch(() => live && setStatus('signedOut'));
     return () => {
       live = false;
     };

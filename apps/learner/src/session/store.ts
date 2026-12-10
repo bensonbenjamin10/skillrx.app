@@ -23,19 +23,14 @@ function parse(raw: string | null): Session | null {
 export const sessionStore: SessionStore =
   Platform.OS === 'web'
     ? {
-        load: async () => {
-          try {
-            return parse(globalThis.localStorage?.getItem(KEY) ?? null);
-          } catch {
-            return null; // storage blocked (private mode, policy)
-          }
-        },
+        load: async () => parse(globalThis.localStorage?.getItem(KEY) ?? null),
         save: async (s) => globalThis.localStorage?.setItem(KEY, JSON.stringify(s)),
         clear: async () => globalThis.localStorage?.removeItem(KEY),
       }
     : {
-        // A keystore that can't be read (it happens on Android after a restore) counts as signed out, not as an error.
-        load: async () => parse(await SecureStore.getItemAsync(KEY).catch(() => null)),
+        // A read error throws: during a refresh it must not look like "signed out" (that would delete the session).
+        // The provider treats a failed read at start as signed out, without clearing anything.
+        load: async () => parse(await SecureStore.getItemAsync(KEY)),
         save: (s) => SecureStore.setItemAsync(KEY, JSON.stringify(s)),
         clear: () => SecureStore.deleteItemAsync(KEY),
       };

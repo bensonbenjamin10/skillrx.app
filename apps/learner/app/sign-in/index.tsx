@@ -2,7 +2,7 @@ import { indianMobileToE164, type CodeChannel } from '@skillrx/contracts';
 import { color, font, space } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { isCode, signInError } from '../../src/sign-in/errors';
@@ -20,6 +20,7 @@ export default function PhoneEntry() {
   const [number, setNumber] = useState('');
   const [busy, setBusy] = useState<CodeChannel | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => setPendingSignIn(null), []); // a fresh start: an old, unfinished code screen can't be reopened
 
   if (status === 'signedIn') return <Redirect href="/" />;
 
@@ -40,7 +41,7 @@ export default function PhoneEntry() {
     } catch (e) {
       // The send timed out at the provider; the code may still arrive, so the code screen waits for it.
       if (isCode(e, 'CODE_DELAYED')) {
-        setPendingSignIn({ phone, channel: channel ?? 'whatsapp', resendAfterSeconds: 0, alternatives: ['sms'], delayed: true });
+        setPendingSignIn({ phone, channel: channel ?? 'whatsapp', resendAfterSeconds: 0, alternatives: channel === 'sms' ? [] : ['sms'], delayed: true });
         router.push('/sign-in/code');
       } else setError(signInError(e));
     } finally {

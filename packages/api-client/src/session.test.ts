@@ -90,4 +90,14 @@ describe('SessionManager', () => {
     expect(await m.getToken()).toBeNull();
     expect(signedOut).toBe(true);
   });
+  it('keeps the session when the store cannot be read during a refresh', async () => {
+    const store = memStore(session(1, 30_000));
+    let signedOut = false;
+    const m = new SessionManager({ baseUrl: 'http://x', fetch: (async () => json(500, {})) as unknown as typeof fetch }, store, () => { signedOut = true; }, () => T0);
+    await m.stored();
+    store.load = async () => { throw new Error('keychain locked'); };
+    await expect(m.getToken()).rejects.toThrow('keychain locked');
+    expect(signedOut).toBe(false);
+    expect(store.value?.accessToken).toBe('access-1');
+  });
 });

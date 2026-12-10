@@ -48,9 +48,9 @@ export class SessionManager {
   }
 
   async signedIn(session: Session): Promise<void> {
+    await this.store.save(session); // store first, so memory never holds a token the store doesn't know
     this.session = session;
     this.loaded = true;
-    await this.store.save(session);
   }
 
   async signOut(): Promise<void> {
@@ -69,7 +69,8 @@ export class SessionManager {
     const mine = await this.loadOnce();
     if (!mine) return null;
     // Another tab or process may have rotated already. Spending our older token would look like theft to the
-    // server and revoke the whole family, so always start from what is stored.
+    // server and revoke the whole family, so always start from what is stored. A failed read throws here and the
+    // session is kept, like a network failure; only a store that is really empty means another tab signed out.
     const stored = await this.store.load();
     if (!stored) {
       await this.forget();
