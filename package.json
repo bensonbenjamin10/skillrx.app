@@ -1,0 +1,36 @@
+{
+  "name": "skillrx",
+  "private": true,
+  "version": "0.0.0",
+  "description": "SkillRx: a learning companion for doctors. Modular monolith (NestJS on Fastify), Expo + RN-Web learner app, Next.js console.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "pnpm run rules && turbo run typecheck lint test",
+    "rules": "tsx tools/src/check-rules.ts",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration --concurrency=1",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "ci": "pnpm rules && turbo run typecheck lint test && pnpm test:integration && pnpm --filter @skillrx/console build && pnpm --filter @skillrx/learner build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.14",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

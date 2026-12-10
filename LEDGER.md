@@ -8,15 +8,39 @@ CLAUDE.md §5 is met, including review by a different agent.
 
 | ID | Item | Spine step | Depends | Status | Owner | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| R0-001 | Monorepo (pnpm + Turborepo), TypeScript base, lint, test runner | scaffolding for all | — | todo | | |
-| R0-002 | CI gates: size budgets, layering, cross-context, vendors, contract drift, migration checksum | scaffolding for all | R0-001 | todo | | |
-| R0-003 | `services/core` NestJS on Fastify skeleton, health, trace ids, typed errors | scaffolding for 2–14 | R0-001 | todo | | |
-| R0-004 | `packages/db` Drizzle + Neon branch for CI integration tests | scaffolding for 2–14 | R0-001 | todo | | |
+| R0-001 | Monorepo (pnpm + Turborepo), TypeScript base, lint, test runner | scaffolding for all | — | in-review | claude | pnpm 10 + Turborepo; TS 5.9 strict base; ESLint 9 flat config; vitest. `pnpm ci` green in a cloud session. |
+| R0-002 | CI gates: size budgets, layering, cross-context, vendors, contract drift, migration checksum | scaffolding for all | R0-001 | in-review | claude | `tools/src/rules.ts` (layering, cross-context, vendors, size and component budgets, controller routes, device shape, migrations journal), 14 fixture tests; `.github/workflows/ci.yml` adds migration drift (`drizzle-kit check` + generate + diff), real-Postgres integration, `next build`, `expo export`. Contract drift: the client is built from `@skillrx/contracts` routes, so drift fails typecheck. |
+| R0-003 | `services/core` NestJS on Fastify skeleton, health, trace ids, typed errors | scaffolding for 2–14 | R0-001 | in-review | claude | `GET /v1/health` (ops: controller → service → `DatabaseProbe` port → Drizzle repository); trace id on every request and response; typed `ApiError` filter; JSON logs with code + trace id. 5 unit tests (configured app, fake probe) + 3 integration (real DB up; unreachable DB → degraded in < 3 s). |
+| R0-004 | `packages/db` Drizzle + Neon branch for CI integration tests | scaffolding for 2–14 | R0-001 | in-review | claude | Drizzle schema per context, `identity.doctors`, generated `0000_init`; `runMigrations` idempotent; integration on local Postgres 16 (CI: postgres:16 service). A Neon branch for CI follows once the Neon project exists. |
 | R0-005 | Identity: phone sign-up and sign-in via `VerificationPort` (Twilio Verify WhatsApp), JWT + rotating refresh | 2 | R0-003, R0-004 | todo | | |
-| R0-006 | `apps/learner` Expo + RN-Web shell, `Screen` primitive and layout seam (phone, tablet, web) | 1 | R0-001, Figma | todo | | |
-| R0-007 | `apps/console` Next.js shell with console sign-in | scaffolding for content | R0-003 | todo | | |
+| R0-006 | `apps/learner` Expo + RN-Web shell, `Screen` primitive and layout seam (phone, tablet, web) | 1 | R0-001, design gate | in-review | claude | Shell: Expo SDK 58 + expo-router + RN-Web; `@skillrx/ui` layout seam (`layoutFor`, `useLayout`, `Screen`, `Button`) with tests; fonts from tokens; Welcome (step 1) per the approved board; `expo export` web + iOS + Android green; rendered at 390, 1194 and 1440. Actions disabled until R0-005. |
+| R0-007 | `apps/console` Next.js shell with console sign-in | scaffolding for content | R0-003 | in-review | claude | Shell: Next 16 app router, API status with retry via `@skillrx/api-client`; `next build` green. Console sign-in waits for identity (R0-005). |
 | R0-008 | Railway staging for core, console, learner web | exit walk | R0-003 | todo | | |
 
 ## Release 1 — The spine (Medicine pilot)
 
-Rows are added after the Figma frames for steps 1–14 are approved.
+Designs approved by Benson on 10 Dec 2026, 23:19 IST: Claude Design canvas "SkillRx — Spine: onboarding to first
+read" (https://claude.ai/artifact/MYw3tur5m28DDdN2Fzz6Kq; board names below). Spine items first, in this order.
+Breadth items (below the line) start only when the spine is walkable end to end.
+
+| ID | Item | Spine step | Boards | Depends | Status | Owner | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1-01 | Onboarding: name, segment, goal, target exam and date, daily time; profile saved; Welcome actions live | 1, 3–7 | Main, Stage, Goal, OnboardWeb | R0-005 | todo | | |
+| R1-02 | Curriculum and content model: book → chapter → topic map, exams and dates; typed note blocks, questions with the 5-tab explanation, cards; versions, provenance, reviewer sign-off; console import | scaffolding for 8, 10, 11 | — | R0-004 | todo | | |
+| R1-03 | First content: the taster topic and the first Medicine topics, built per the notes SOP (D-23) and reviewed | 8, 11 | — | R1-02 | todo | | |
+| R1-04 | Reader: typed blocks, in-note questions with Sure/Guess, explanation sheet (phone) and panel (tablet, web), traps, India blocks, margin marks, page refs, trust line, position synced | 8, 11 | Warmup, Taster, Explain, ReaderTablet, ReaderNight, ReaderWeb | R1-02 | todo | | |
+| R1-05 | Taster (free, unmetered) → first win → reminder time; push permission only after it | 8–9 | Taster, FirstWin | R1-04 | todo | | |
+| R1-06 | Path and Today: plan from goal, date and daily time; one ordered session (recall → topic → questions) with Rx's reason | 10 | Today, TodayTablet, TodayWeb | R1-01, R1-02 | todo | | |
+| R1-07 | Cards and daily recall: auto cards from blocks and misses, spaced recall | 10, 11 | Today, ReaderTablet | R1-04 | todo | | |
+| R1-08 | Meter and limit: server `consume`, last-5-minutes state, stop only at a block boundary, free due-cards option, plans sheet | 12 | Meter5, Limit, PlansWeb | R1-04 | todo | | |
+| R1-09 | Subscribe: RevenueCat store purchase; the entitlement opens access without a restart; web checkout per D-20 | 13 | Limit, Subscribed, PlansWeb | R1-08, D-20 | todo | | |
+| R1-10 | Switch segment or goal; the path re-plans, history kept | 14 | Switch | R1-06 | todo | | |
+| R1-11 | States on every screen: loading, empty, error + retry, offline, UPI pending, payment failed, notifications off | all | States | per screen | todo | | |
+| R1-12 | Exit walk: a real person walks 1–14 on staging on a phone, a tablet and the web | exit | all | R0-008, R1-01..11 | todo | | |
+| — | *Breadth, after the spine holds* | | | | | | |
+| R1-20 | Concept links: concept graph from the pipeline, peek card, backlinks, weak-concept underline | 11 | Peek | R1-04 | todo | | |
+| R1-21 | Ask about this: grounded answers with block and page citations, through `AiPort` | 11 | AskRx | R1-04 | todo | | |
+| R1-22 | Saved with up to 4 learner labels, smart filters, practise saved questions | 11 | Bookmark, Saved | R1-04 | todo | | |
+| R1-23 | Search: quick keyword pass + hybrid meaning pass, scopes, short cited Rx answer, preview on tablet and web | 11 | SearchPhone, SearchWeb | R1-03 | todo | | |
+| R1-24 | Pen: ink anchored to blocks, tools, lasso to Rx / card / text, my marks | 11 | PenTablet, PenPhone | R1-04 | todo | | |
+| R1-25 | Listen mode with spoken checks | 11 | Listen | R1-04 | todo | | |
