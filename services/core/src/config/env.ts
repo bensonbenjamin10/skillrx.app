@@ -17,6 +17,11 @@ const Env = z.object({
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
   /** The one code the dev sender accepts. Only local falls back to 000000; staging must set its own. */
   DEV_VERIFICATION_CODE: z.string().regex(/^\d{6}$/).optional(),
+  /** Gemini (content drafting, Ask about this). Read only by the AI adapter. */
+  GEMINI_API_KEY: z.string().optional(),
+  /** Razorpay web checkout (R1-09). */
+  RAZORPAY_KEY_ID: z.string().optional(),
+  RAZORPAY_KEY_SECRET: z.string().optional(),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });
@@ -36,8 +41,15 @@ function problems(env: Env): string[] {
 }
 
 /** Reads and validates the environment once, at boot. A missing key stops the process with its name. */
+/**
+ * A value that still starts with this is a placeholder waiting for the real key (set in Railway so the owner only has
+ * to paste the value). It counts as not set, so a placeholder can never switch a vendor on.
+ */
+export const PLACEHOLDER = 'REPLACE_ME';
+
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const parsed = Env.safeParse(source);
+  const real = Object.fromEntries(Object.entries(source).filter(([, v]) => !v?.startsWith(PLACEHOLDER)));
+  const parsed = Env.safeParse(real);
   if (!parsed.success) {
     const keys = parsed.error.issues.map((i) => i.path.join('.')).join(', ');
     throw new Error(`Invalid environment: ${keys}`);

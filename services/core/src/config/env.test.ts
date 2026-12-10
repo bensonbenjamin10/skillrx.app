@@ -25,4 +25,17 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...base, APP_ENV: 'staging' })).toThrow(/DEV_VERIFICATION_CODE/);
     expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159' }).DEV_VERIFICATION_CODE).toBe('314159');
   });
+  it('treats REPLACE_ME placeholders as not set, so they never switch Twilio on', () => {
+    const env = loadEnv({
+      ...base,
+      APP_ENV: 'staging',
+      DEV_VERIFICATION_CODE: '123456',
+      TWILIO_ACCOUNT_SID: 'REPLACE_ME',
+      TWILIO_AUTH_TOKEN: 'REPLACE_ME',
+      TWILIO_VERIFY_SERVICE_SID: 'REPLACE_ME',
+      GEMINI_API_KEY: 'REPLACE_ME_from_medico_core',
+    });
+    expect(env.TWILIO_ACCOUNT_SID).toBeUndefined();
+    expect(env.GEMINI_API_KEY).toBeUndefined();
+  });
 });
