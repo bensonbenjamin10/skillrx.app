@@ -60,3 +60,20 @@ Rules every screen and service follows:
 | **"India vs the textbook" blocks**: where Indian practice differs (TB, NTEP regimens, drug cost, ICMR) | Agreed | A block type in the content schema and pipeline from day one |
 | **Explain it back**: one-line summary, typed or spoken, graded by Rx | Agreed | Free-text answer type in the learning context; grading through the AI port |
 | **Earn minutes by recalling** | **Not agreed as proposed; needs iteration with Benson** | Only the shape: the meter is configured as data with a credit ledger, so any future rule that adjusts allowance is a config change, not a rewrite. Do not build or design the feature. |
+
+## Concept links and AI features (agreed direction, 10 Dec 2026)
+
+- **Concept links.** Key concepts in a note are linked through a concept graph built by the content pipeline from
+  the curriculum map and checked in review; never generated live. Tap → peek card (one-line definition, the
+  learner's mastery, "appears in N notes", save as card, open its note); opening a note keeps a return point.
+  Every note lists its backlinks. Concepts the learner is weak on get a stronger underline. Links are sparse:
+  a paragraph links only what is worth a detour.
+- **Ask about this.** On any selection: explain simpler, compare with…, give me a case, why exams ask this.
+  Answers are grounded only in SkillRx notes and the licensed books, cite block and page, and say so when they
+  cannot answer. Through the AI port; every answer can be reported.
+- **Explanations that remember you.** The explanation adds a line from the learner's own history (repeat
+  confusions, confident misses) and links to a comparison.
+- **Listen mode.** A note read aloud with spoken quick checks; answers count the same as taps.
+- **Later, foundations now:** night-before sheet (one page from the learner's misses before a mock or exam);
+  case with Rx (Rx plays the patient, the learner takes the history and is graded); "on call today" 10-minute
+  Today that keeps the streak.
