@@ -10,7 +10,7 @@ packages/db       Drizzle schema and generated migrations (single owner)
 packages/contracts  zod schemas for every /v1 route; the client-server seam
 packages/api-client typed client and hooks generated from contracts
 packages/ui       RN primitives (Screen, layout seam, reader blocks)
-packages/tokens   design tokens (from Figma)
+packages/tokens   design tokens (from the approved designs)
 tools/            architecture lint, size budgets, vendor check, contract check
 ```
 

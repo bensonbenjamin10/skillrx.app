@@ -1,0 +1,54 @@
+import { type ArgumentsHost, Catch, type ExceptionFilter, HttpException } from '@nestjs/common';
+import type { ApiError, ErrorCode } from '@skillrx/contracts';
+import type { FastifyReply } from 'fastify';
+import { log } from './log';
+import { currentTraceId } from './trace';
+
+const STATUS: Record<ErrorCode, number> = {
+  VALIDATION_FAILED: 400,
+  UNAUTHENTICATED: 401,
+  FORBIDDEN: 403,
+  CONFLICT: 409,
+  NOT_FOUND: 404,
+  RATE_LIMITED: 429,
+  DEPENDENCY_UNAVAILABLE: 503,
+  INTERNAL: 500,
+};
+
+/** The one error type services throw. The code is the contract; the message is for humans. */
+export class AppError extends Error {
+  constructor(readonly code: ErrorCode, message: string) {
+    super(message);
+    this.name = 'AppError';
+  }
+}
+
+const fromHttp = (e: HttpException): ErrorCode => {
+  const s = e.getStatus();
+  if (s === 404) return 'NOT_FOUND';
+  if (s === 401) return 'UNAUTHENTICATED';
+  if (s === 403) return 'FORBIDDEN';
+  if (s === 409) return 'CONFLICT';
+  if (s === 429) return 'RATE_LIMITED';
+  if (s >= 400 && s < 500) return 'VALIDATION_FAILED';
+  if (s === 502 || s === 503 || s === 504) return 'DEPENDENCY_UNAVAILABLE';
+  return 'INTERNAL';
+};
+
+/** Every failure leaves the API as an ApiError with a typed code and the trace id, and is logged with both. */
+@Catch()
+export class ErrorFilter implements ExceptionFilter {
+  catch(exception: unknown, host: ArgumentsHost): void {
+    const reply = host.switchToHttp().getResponse<FastifyReply>();
+    const code: ErrorCode =
+      exception instanceof AppError ? exception.code : exception instanceof HttpException ? fromHttp(exception) : 'INTERNAL';
+    const message = code === 'INTERNAL' ? 'Something went wrong' : exception instanceof Error ? exception.message : 'Error';
+    const traceId = currentTraceId();
+    if (code === 'INTERNAL') log.error(code, exception instanceof Error ? exception.message : String(exception), { stack: exception instanceof Error ? exception.stack : undefined });
+    else log.warn(code, message);
+    const body: ApiError = { error: { code, message, traceId } };
+    // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
+    const status = exception instanceof HttpException && code !== 'INTERNAL' ? exception.getStatus() : STATUS[code];
+    void reply.status(status).send(body);
+  }
+}

@@ -9,10 +9,12 @@ Actor: a first-year MD Medicine resident in India. Full spec: Drive, 03 Product 
 5. Goal (specialty, exam)
 6. Target session and date (pre-filled from the exam calendar)
 7. Daily time
-8. Taster read in the real reader (free, not metered) with guided tips
+8. Taster topic in the real note reader (free, not metered): blocks, one in-note question with the full
+   explanation, guided tips
 9. First win, reminder time (push permission only after it)
-10. Today: countdown, today's read, due cards, three questions, progress
-11. Read a chapter: notes, figures, inline cards and questions; position synced across devices
+10. Today: countdown, 2-minute recall, today's topic with a personal time estimate, due cards, progress
+11. Learn a topic: optional warm-up, a note of typed blocks with in-note questions and Medico explanations,
+    trap blocks, auto cards; position synced across devices (see 07_LEARNING_MODEL)
 12. Meter and limit (server-decided), guided plans sheet
 13. Subscribe through RevenueCat; access opens without a restart
 14. Switch segment or goal; the path re-plans, history kept
