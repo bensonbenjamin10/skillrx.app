@@ -16,7 +16,7 @@
   "drafting": { "model": "fixture-writer", "draftedAt": "2026-12-10T09:00:00.000Z", "reviewModel": "fixture-reviewer" },
   "warmup": ["q-order"],
   "blocks": [
-    { "type": "heading", "id": "h-what", "level": 1, "text": "1 · What a fixture is", "page": { "from": 10 } },
+    { "type": "heading", "id": "h-what", "level": 1, "text": "1 · What a fixture is", "minutes": 4, "page": { "from": 10 } },
     {
       "type": "text",
       "id": "b-definition",
@@ -47,7 +47,8 @@
       "type": "figure",
       "id": "b-figure",
       "kind": "algorithm",
-      "url": "https://example.org/fixture-flow.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sample-fixture-flow.png",
+      "sha256": "4d343a859f9cf84e615b49eb29cebcc36bb367c36b00699fa90825c44a7e76f9",
       "alt": "Three boxes in a row: write, read, check",
       "caption": "Write, then read, then check.",
       "credit": "Drawn for this fixture"
@@ -61,7 +62,16 @@
       "presentation": "A test opens the sample file.",
       "steps": [{ "prompt": "What does it read first?", "questionId": "q-order", "reveal": "The first block." }]
     },
-    { "type": "summary", "id": "b-summary", "points": ["A fixture is sample data.", "It is never real content."], "page": { "from": 12 } }
+    { "type": "summary", "id": "b-summary", "points": ["A fixture is sample data.", "It is never real content."], "page": { "from": 12 } },
+    {
+      "type": "algorithm",
+      "id": "b-algorithm",
+      "title": "Is it a fixture?",
+      "nodes": [
+        { "id": "n-sample", "text": "Is it sample data?", "branches": [{ "label": "Yes", "to": "n-fixed" }, { "label": "No", "outcome": "Not a fixture: real content." }] },
+        { "id": "n-fixed", "text": "Is it fixed?", "branches": [{ "label": "Yes", "outcome": "A fixture." }, { "label": "No", "outcome": "Generated data, not a fixture." }] }
+      ]
+    }
   ],
   "questions": [
     {

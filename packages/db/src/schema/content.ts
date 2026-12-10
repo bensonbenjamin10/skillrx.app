@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { type AnyPgColumn, check, index, integer, jsonb, pgSchema, smallint, text, timestamp, unique, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, check, foreignKey, index, integer, jsonb, pgSchema, smallint, text, timestamp, unique, uniqueIndex, uuid, type PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
 
 /** The content context owns this schema. No other context reads these tables (CLAUDE.md §2). */
 export const content = pgSchema('content');
@@ -13,6 +13,8 @@ export const books = content.table('books', {
   slug: text('slug').notNull().unique(),
   title: text('title').notNull(),
   edition: text('edition').notNull(),
+  /** How page refs name the book ("H21" in "H21 p.134"). */
+  shortLabel: text('short_label').notNull(),
   specialtyId: text('specialty_id').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -39,7 +41,8 @@ export const chapters = content.table(
 /**
  * A topic: one note. Its slug is its identity for good. Placement (chapter, order) is the live version's, copied on
  * publish; before the first publish it is the first draft's. `live_version_id` null: learners get NOT_FOUND
- * (never published, or withdrawn: `withdrawn_at` set).
+ * (never published, or withdrawn: `withdrawn_at` set). The live version is always one of this topic's own versions
+ * (a composite key on (id, live_version_id)).
  */
 export const topics = content.table(
   'topics',
@@ -48,12 +51,15 @@ export const topics = content.table(
     slug: text('slug').notNull().unique(),
     chapterId: uuid('chapter_id').notNull().references(() => chapters.id),
     sortOrder: integer('sort_order').notNull(),
-    liveVersionId: uuid('live_version_id').references((): AnyPgColumn => topicVersions.id),
+    liveVersionId: uuid('live_version_id'),
     withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('topics_chapter_idx').on(t.chapterId, t.sortOrder)],
+  (t): PgTableExtraConfigValue[] => [
+    index('topics_chapter_idx').on(t.chapterId, t.sortOrder),
+    foreignKey({ name: 'topics_live_version_fk', columns: [t.id, t.liveVersionId], foreignColumns: [topicVersions.topicId, topicVersions.id] }),
+  ],
 );
 
 /**
@@ -67,16 +73,19 @@ export const topicVersions = content.table(
   'topic_versions',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    topicId: uuid('topic_id').notNull().references(() => topics.id),
+    topicId: uuid('topic_id').notNull().references((): AnyPgColumn => topics.id),
     version: integer('version').notNull(),
     status: text('status').notNull(),
     schemaVersion: smallint('schema_version').notNull(),
     document: jsonb('document').notNull(),
     contentHash: text('content_hash').notNull(),
-    /** Provenance, captured at import: the source book as it was then, the pages, and how it was drafted. */
+    /** Provenance, captured at import: the source book and chapter as they were then, the pages, how it was drafted. */
     sourceBookSlug: text('source_book_slug').notNull(),
     sourceBookTitle: text('source_book_title').notNull(),
     sourceEdition: text('source_edition').notNull(),
+    sourceBookShortLabel: text('source_book_short_label').notNull(),
+    sourceChapterNumber: integer('source_chapter_number').notNull(),
+    sourceChapterTitle: text('source_chapter_title').notNull(),
     sourcePageFrom: integer('source_page_from').notNull(),
     sourcePageTo: integer('source_page_to'),
     draftingModel: text('drafting_model').notNull(),
@@ -84,11 +93,16 @@ export const topicVersions = content.table(
     reviewModel: text('review_model'),
     /** The admin who last wrote the draft. */
     editedBy: uuid('edited_by').notNull(),
-    /** Sign-off (D-19): the signing doctor (identity's doctor id, the caller), the name on the trust line, a note. */
+    /**
+     * Sign-off (D-19): the signing doctor (identity's doctor id, the caller), the name on the trust line (from
+     * identity's public name at sign-off, never typed), a note.
+     */
     signedOffBy: uuid('signed_off_by'),
     reviewerDisplay: text('reviewer_display'),
     signOffNote: text('sign_off_note'),
     signedOffAt: timestamp('signed_off_at', { withTimezone: true }),
+    /** The signer also last edited the draft. Allowed (one admin may both edit and review), and recorded. */
+    selfReviewed: boolean('self_reviewed'),
     withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
     withdrawReason: text('withdraw_reason'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -96,11 +110,12 @@ export const topicVersions = content.table(
   },
   (t) => [
     unique('topic_versions_topic_version_uq').on(t.topicId, t.version),
+    unique('topic_versions_topic_id_uq').on(t.topicId, t.id),
     uniqueIndex('topic_versions_one_draft_uq').on(t.topicId).where(sql`${t.status} = 'draft'`),
     check('topic_versions_status_ck', sql`${t.status} in ('draft', 'published', 'discarded')`),
     check(
       'topic_versions_signed_off_ck',
-      sql`${t.status} <> 'published' or (${t.signedOffBy} is not null and ${t.reviewerDisplay} is not null and ${t.signedOffAt} is not null)`,
+      sql`${t.status} <> 'published' or (${t.signedOffBy} is not null and ${t.reviewerDisplay} is not null and ${t.signedOffAt} is not null and ${t.selfReviewed} is not null)`,
     ),
   ],
 );

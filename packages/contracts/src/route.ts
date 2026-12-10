@@ -20,6 +20,8 @@ export interface Route<
   auth?: boolean;
   /** True when the route needs an admin (identity decides who is one). Implies `auth`. */
   admin?: boolean;
+  /** The largest request body in bytes, when it is not the server's default (1 MiB). */
+  bodyLimit?: number;
 }
 
 export const route = <Res extends z.ZodType, Body extends z.ZodType | undefined = undefined, Params extends z.ZodType | undefined = undefined>(

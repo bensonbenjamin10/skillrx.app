@@ -31,6 +31,15 @@ const Env = z.object({
     .default('')
     .transform((s) => s.split(',').map((p) => p.trim()).filter(Boolean))
     .pipe(z.array(z.string().regex(/^\+[1-9]\d{7,14}$/, 'ADMIN_PHONES lists E.164 phones, like +919812345678'))),
+  /**
+   * Hosts a note's figure may load from: comma-separated hostnames, matched exactly. Empty: upload.wikimedia.org only
+   * (the images SOP sources real images from Wikimedia Commons first); add our own asset host when it exists.
+   */
+  CONTENT_ASSET_HOSTS: z
+    .string()
+    .default('')
+    .transform((s) => s.split(',').map((h) => h.trim().toLowerCase()).filter(Boolean))
+    .pipe(z.array(z.string().regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/, 'CONTENT_ASSET_HOSTS lists hostnames, like upload.wikimedia.org'))),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });

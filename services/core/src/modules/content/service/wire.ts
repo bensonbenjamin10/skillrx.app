@@ -24,13 +24,16 @@ const toVersion = (v: VersionRecord, liveId: string | null): AdminTopicDetail['v
   live: v.id === liveId,
   contentHash: v.contentHash,
   provenance: {
-    book: { slug: v.provenance.bookSlug, title: v.provenance.bookTitle, edition: v.provenance.edition },
+    book: { slug: v.provenance.bookSlug, title: v.provenance.bookTitle, edition: v.provenance.edition, shortLabel: v.provenance.bookShortLabel },
+    chapter: { number: v.provenance.chapterNumber, title: v.provenance.chapterTitle },
     pages: { from: v.provenance.pageFrom, ...(v.provenance.pageTo !== null ? { to: v.provenance.pageTo } : {}) },
     draftingModel: v.provenance.draftingModel,
     draftedAt: v.provenance.draftedAt.toISOString(),
     reviewModel: v.provenance.reviewModel,
   },
-  signOff: v.signOff ? { by: v.signOff.by, reviewer: v.signOff.reviewer, note: v.signOff.note, at: v.signOff.at.toISOString() } : null,
+  signOff: v.signOff
+    ? { by: v.signOff.by, reviewer: v.signOff.reviewer, note: v.signOff.note, at: v.signOff.at.toISOString(), selfReviewed: v.signOff.selfReviewed }
+    : null,
   withdrawn: v.withdrawn ? { at: v.withdrawn.at.toISOString(), reason: v.withdrawn.reason } : null,
   createdAt: v.createdAt.toISOString(),
   updatedAt: v.updatedAt.toISOString(),

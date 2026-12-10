@@ -1,15 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { TopicDocument, type AdminDraft, type AdminTopicDetail, type ValidateResponse } from '@skillrx/contracts';
+import type { AdminDraft, AdminTopicDetail, TopicDocument, ValidateResponse } from '@skillrx/contracts';
 import { issuesOf } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { blockIdChanges } from '../domain/document';
+import { blockIdChanges, keptIdIssues } from '../domain/document';
 import { decideDiscard, decideImport, decideReplace } from '../domain/lifecycle';
-import { draftOf, liveOf, type TopicState } from '../domain/model';
+import { draftOf, lastPublishedOf, type TopicState } from '../domain/model';
 import { CATALOGUE, type Catalogue } from '../repository/catalogue';
 import { TOPICS, type Actor, type MutateResult, type Topics } from '../repository/topics';
+import { MAX_ISSUES, validationFailed as failed } from './issues';
 import { resolveDocument } from './placement';
+import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
 import { toDetail, toSummary } from './wire';
+
 
 /** Admin: drafts of topic notes. Import, check, replace and discard; nothing here reaches a learner. */
 @Injectable()
@@ -17,16 +20,20 @@ export class DraftsService {
   constructor(
     @Inject(TOPICS) private readonly topics: Topics,
     @Inject(CATALOGUE) private readonly catalogue: Catalogue,
+    /** The document schema with this deployment's rules; controllers parse import bodies with it. */
+    @Inject(DOCUMENT_SCHEMA) readonly schema: DocumentSchema,
   ) {}
 
-  /** A dry run: every problem with its path, or what the import would write. Writes nothing. */
+  /** A dry run: up to 50 problems with their paths, or what the import would write. Writes nothing. */
   async validate(body: unknown): Promise<ValidateResponse> {
-    const parsed = TopicDocument.safeParse(body);
-    if (!parsed.success) return { valid: false, issues: issuesOf(parsed.error), summary: null };
+    const parsed = this.schema.safeParse(body);
+    if (!parsed.success) return { valid: false, issues: issuesOf(parsed.error).slice(0, MAX_ISSUES), summary: null };
     const doc = parsed.data;
     const r = await resolveDocument(this.catalogue, doc);
     if (!r.ok) return { valid: false, issues: r.issues, summary: null };
-    const live = await this.liveDocument(await this.topics.find(doc.topic.slug));
+    const published = await this.publishedDocument(await this.topics.find(doc.topic.slug));
+    const kept = keptIdIssues(doc, published);
+    if (kept.length) return { valid: false, issues: kept.slice(0, MAX_ISSUES), summary: null };
     return {
       valid: true,
       issues: [],
@@ -36,7 +43,7 @@ export class DraftsService {
         blocks: doc.blocks.length,
         questions: doc.questions.length,
         cards: doc.cards.length,
-        changes: blockIdChanges(doc, live),
+        changes: blockIdChanges(doc, published),
       },
     };
   }
@@ -50,8 +57,7 @@ export class DraftsService {
 
   /** PUT draft: replaces the topic's draft with this document. */
   async replaceDraft(slug: string, doc: TopicDocument, actor: Actor, now = new Date()): Promise<AdminDraft> {
-    if (doc.topic.slug !== slug)
-      throw new AppError('VALIDATION_FAILED', `topic.slug: "${doc.topic.slug}" does not match "${slug}"`, [{ path: 'topic.slug', message: `must be "${slug}"` }]);
+    if (doc.topic.slug !== slug) throw failed([{ path: 'topic.slug', message: `must be "${slug}"` }]);
     const r = await this.resolve(doc);
     const res = await this.topics.mutate(slug, (s) => decideReplace(s, r.draft, r.placement), actor, now);
     return this.draftView(this.ok(res, 'CONTENT_DRAFT_REPLACED', slug));
@@ -69,9 +75,15 @@ export class DraftsService {
     return toDetail(this.ok(res, 'CONTENT_DRAFT_DISCARDED', slug));
   }
 
+  /**
+   * Placement and provenance, and the id rules against the last published version: a kept block keeps its type, a
+   * kept question its answer and options. Publish checks these again under the review; here they fail early.
+   */
   private async resolve(doc: TopicDocument) {
     const r = await resolveDocument(this.catalogue, doc);
-    if (!r.ok) throw new AppError('VALIDATION_FAILED', r.issues.map((i) => `${i.path}: ${i.message}`).join('; '), r.issues);
+    if (!r.ok) throw failed(r.issues);
+    const kept = keptIdIssues(doc, await this.publishedDocument(await this.topics.find(doc.topic.slug)));
+    if (kept.length) throw failed(kept);
     return r;
   }
 
@@ -81,9 +93,9 @@ export class DraftsService {
     return res.state;
   }
 
-  private async liveDocument(s: TopicState | null) {
-    const live = liveOf(s);
-    return live ? this.topics.document(live.id) : null;
+  private async publishedDocument(s: TopicState | null) {
+    const p = lastPublishedOf(s);
+    return p ? this.topics.document(p.id) : null;
   }
 
   private async draftView(s: TopicState): Promise<AdminDraft> {
@@ -94,7 +106,7 @@ export class DraftsService {
     return {
       topic: toSummary(s),
       draft: { version: d.version, contentHash: d.contentHash, updatedAt: d.updatedAt.toISOString(), document },
-      changes: blockIdChanges(document, await this.liveDocument(s)),
+      changes: blockIdChanges(document, await this.publishedDocument(s)),
     };
   }
 }

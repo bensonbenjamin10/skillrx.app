@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ENV, type Env } from '../../config/env';
 import { CurriculumModule } from '../curriculum';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
@@ -11,6 +12,7 @@ import { BooksService } from './service/catalogue.service';
 import { DraftsService } from './service/drafts.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
+import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards. */
 @Module({
@@ -23,6 +25,7 @@ import { ReaderService } from './service/reader.service';
     BooksService,
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
+    { provide: DOCUMENT_SCHEMA, useFactory: (env: Env) => documentSchemaFor(env), inject: [ENV] },
   ],
 })
 export class ContentModule {}

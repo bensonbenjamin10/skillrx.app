@@ -8,7 +8,15 @@ import { writeAudit } from './audit.repository';
 import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
 
-const bookCols = { id: books.id, slug: books.slug, title: books.title, edition: books.edition, specialtyId: books.specialtyId, updatedAt: books.updatedAt };
+const bookCols = {
+  id: books.id,
+  slug: books.slug,
+  title: books.title,
+  edition: books.edition,
+  shortLabel: books.shortLabel,
+  specialtyId: books.specialtyId,
+  updatedAt: books.updatedAt,
+};
 const chapterCols = {
   id: chapters.id,
   bookId: chapters.bookId,
@@ -38,16 +46,16 @@ export class DrizzleCatalogue implements Catalogue {
     return r ?? null;
   }
 
-  async upsertBook(slug: string, b: { title: string; edition: string; specialtyId: string }, actor: Actor, now: Date) {
+  async upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date) {
     return this.handle.db.transaction(async (tx) => {
       // Insert-or-nothing, then lock: two first PUTs on one slug make one book, and the later one updates it.
       const ins = await tx.insert(books).values({ slug, ...b, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: books.slug }).returning({ id: books.id });
       const created = ins.length > 0;
       const [cur] = await tx.select(bookCols).from(books).where(eq(books.slug, slug)).for('update').limit(1);
-      const same = cur!.title === b.title && cur!.edition === b.edition && cur!.specialtyId === b.specialtyId;
+      const same = cur!.title === b.title && cur!.edition === b.edition && cur!.shortLabel === b.shortLabel && cur!.specialtyId === b.specialtyId;
       if (same && !created) return { book: cur!, changed: false };
       const [book] = same ? [cur!] : await tx.update(books).set({ ...b, updatedAt: now }).where(eq(books.id, cur!.id)).returning(bookCols);
-      const before = created ? null : { title: cur!.title, edition: cur!.edition, specialtyId: cur!.specialtyId };
+      const before = created ? null : { title: cur!.title, edition: cur!.edition, shortLabel: cur!.shortLabel, specialtyId: cur!.specialtyId };
       await writeAudit(tx, actor, { action: created ? 'content.book.create' : 'content.book.update', target: `book:${slug}`, version: null, detail: { before, after: b } }, now);
       return { book: book!, changed: true };
     });

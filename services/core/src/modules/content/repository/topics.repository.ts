@@ -35,6 +35,9 @@ const toVersion = (r: VersionRow): VersionRecord => ({
     bookSlug: r.sourceBookSlug,
     bookTitle: r.sourceBookTitle,
     edition: r.sourceEdition,
+    bookShortLabel: r.sourceBookShortLabel,
+    chapterNumber: r.sourceChapterNumber,
+    chapterTitle: r.sourceChapterTitle,
     pageFrom: r.sourcePageFrom,
     pageTo: r.sourcePageTo,
     draftingModel: r.draftingModel,
@@ -43,7 +46,9 @@ const toVersion = (r: VersionRow): VersionRecord => ({
   },
   editedBy: r.editedBy,
   signOff:
-    r.signedOffBy && r.reviewerDisplay && r.signedOffAt ? { by: r.signedOffBy, reviewer: r.reviewerDisplay, note: r.signOffNote ?? '', at: r.signedOffAt } : null,
+    r.signedOffBy && r.reviewerDisplay && r.signedOffAt
+      ? { by: r.signedOffBy, reviewer: r.reviewerDisplay, note: r.signOffNote ?? '', at: r.signedOffAt, selfReviewed: r.selfReviewed ?? false }
+      : null,
   withdrawn: r.withdrawnAt ? { at: r.withdrawnAt, reason: r.withdrawReason ?? '' } : null,
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
@@ -57,6 +62,9 @@ const draftValues = (d: Extract<Decision, { kind: 'createDraft' }>['draft'], act
   sourceBookSlug: d.provenance.bookSlug,
   sourceBookTitle: d.provenance.bookTitle,
   sourceEdition: d.provenance.edition,
+  sourceBookShortLabel: d.provenance.bookShortLabel,
+  sourceChapterNumber: d.provenance.chapterNumber,
+  sourceChapterTitle: d.provenance.chapterTitle,
   sourcePageFrom: d.provenance.pageFrom,
   sourcePageTo: d.provenance.pageTo,
   draftingModel: d.provenance.draftingModel,
@@ -100,25 +108,26 @@ export class DrizzleTopics implements Topics {
 
   async live(slug: string): Promise<LiveTopic | null> {
     const [r] = await this.handle.db
-      .select({
-        slug: topics.slug,
-        version: versionCols,
-        document: topicVersions.document,
-        chapter: { id: chapters.id, bookId: chapters.bookId, number: chapters.number, title: chapters.title, pageFrom: chapters.pageFrom, pageTo: chapters.pageTo, updatedAt: chapters.updatedAt },
-        book: { id: books.id, slug: books.slug, title: books.title, edition: books.edition, specialtyId: books.specialtyId, updatedAt: books.updatedAt },
-      })
+      .select({ slug: topics.slug, version: versionCols, document: topicVersions.document })
       .from(topics)
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
-      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
-      .innerJoin(books, eq(books.id, chapters.bookId))
       .where(eq(topics.slug, slug))
       .limit(1);
-    return r ? { slug: r.slug, version: toVersion(r.version), document: r.document as TopicDocument, chapter: r.chapter, book: r.book } : null;
+    return r ? { slug: r.slug, version: toVersion(r.version), document: r.document as TopicDocument } : null;
   }
 
   async document(versionId: string): Promise<TopicDocument | null> {
     const [r] = await this.handle.db.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
     return (r?.d as TopicDocument | undefined) ?? null;
+  }
+
+  async stored(versionId: string): Promise<{ document: unknown; contentHash: string } | null> {
+    const [r] = await this.handle.db
+      .select({ document: topicVersions.document, contentHash: topicVersions.contentHash })
+      .from(topicVersions)
+      .where(eq(topicVersions.id, versionId))
+      .limit(1);
+    return r ?? null;
   }
 
   mutate(slug: string, decide: (state: TopicState | null) => Decision, actor: Actor, now: Date): Promise<MutateResult> {
@@ -167,7 +176,15 @@ export class DrizzleTopics implements Topics {
       case 'publish':
         await tx
           .update(topicVersions)
-          .set({ status: 'published', signedOffBy: actor.doctorId, reviewerDisplay: d.signOff.reviewer, signOffNote: d.signOff.note, signedOffAt: now, updatedAt: now })
+          .set({
+            status: 'published',
+            signedOffBy: actor.doctorId,
+            reviewerDisplay: d.signOff.reviewer,
+            signOffNote: d.signOff.note,
+            selfReviewed: d.signOff.selfReviewed,
+            signedOffAt: now,
+            updatedAt: now,
+          })
           .where(eq(topicVersions.id, draft!.id));
         await setTopic({ liveVersionId: draft!.id, withdrawnAt: null, chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
         break;

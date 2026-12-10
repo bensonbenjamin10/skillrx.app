@@ -26,7 +26,7 @@ export class AdminTopicsController {
   @Post(r.importDraft.path)
   @HttpCode(200)
   async importDraft(@CurrentDoctor() doctorId: string, @Body() body: unknown) {
-    return r.importDraft.response.parse(await this.drafts.importDraft(parseBody(r.importDraft.body, body), actorOf(doctorId)));
+    return r.importDraft.response.parse(await this.drafts.importDraft(parseBody(this.drafts.schema, body), actorOf(doctorId)));
   }
 
   @Get(r.getTopic.path)
@@ -42,7 +42,7 @@ export class AdminTopicsController {
   @Put(r.replaceDraft.path)
   async replaceDraft(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
     const p = parseParams(r.replaceDraft.params, params);
-    return r.replaceDraft.response.parse(await this.drafts.replaceDraft(p.slug, parseBody(r.replaceDraft.body, body), actorOf(doctorId)));
+    return r.replaceDraft.response.parse(await this.drafts.replaceDraft(p.slug, parseBody(this.drafts.schema, body), actorOf(doctorId)));
   }
 
   @Delete(r.discardDraft.path)

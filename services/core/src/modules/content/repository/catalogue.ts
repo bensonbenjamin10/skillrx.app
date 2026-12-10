@@ -27,7 +27,7 @@ export interface Catalogue {
   book(slug: string): Promise<BookRecord | null>;
   chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null>;
   /** Creates or updates a book by slug, with an audit row when anything changed. */
-  upsertBook(slug: string, b: { title: string; edition: string; specialtyId: string }, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
+  upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
   /** Creates or updates a chapter of an existing book; null when the book does not exist. */
   upsertChapter(
     bookSlug: string,

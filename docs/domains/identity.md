@@ -7,7 +7,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `terms_version`, `terms_accepted_at`, `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. |
+| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. |
 | `identity.refresh_tokens` | `id`, `doctor_id` → doctors (cascade), `family_id`, `token_hash` unique, `expires_at`, `rotated_at`, `revoked_at`, `created_at` | Only the SHA-256 of a token is stored. One family per sign-in. |
 | `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. |
 
@@ -20,11 +20,22 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. |
 | `POST /v1/auth/refresh` `{refreshToken}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. |
 | `POST /v1/auth/sign-out` `{refreshToken}` | none | Revokes the token's family. Unknown tokens are ignored. |
-| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`). |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`) and `credentials`. |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
+| `PUT /v1/admin/doctors/:id/credentials` `{credentials}` | admin | Sets a doctor's credentials ("MD", one line, 1–60), or clears them with `null`. Returns `{id, displayName, credentials, publicName}`. No such doctor (or a malformed id): `NOT_FOUND`. Logged as `IDENTITY_CREDENTIALS_SET`. |
 
 Other contexts guard routes with `AuthGuard` (any signed-in doctor) or `AdminGuard` (an admin), and read the doctor
 with `@CurrentDoctor()`, all from `modules/identity`'s index.
+
+## Public name
+
+Where Rx names a doctor to others (a note's trust line, `content.md`), it uses `DirectoryService.publicName(id)` from
+identity's index, never identity's tables: the display name the doctor chose, then `, ` and the credentials, if any
+("A. Rao, MD"); `null` until they have a display name. Credentials are set **only by an admin**, through the admin
+route above, so a doctor cannot give themselves a degree on a trust line; a doctor can still change their own display
+name (the content context snapshots the public name at sign-off, so a later rename does not rewrite a signed note).
+A separate admin route was chosen over an admin-only field on `PATCH /v1/me` because it lets an admin set another
+doctor's credentials and keeps `PATCH /v1/me` the same for everyone.
 
 ## Admins
 

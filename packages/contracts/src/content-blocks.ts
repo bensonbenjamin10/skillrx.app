@@ -55,8 +55,15 @@ const base = {
 const block = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) =>
   z.object({ type: z.literal(type), ...base, ...shape }).strict();
 
-/** A section heading. Level 1 starts a numbered section ("1 · What counts as FUO"); level 2 is a sub-heading. */
-export const HeadingBlock = block('heading', { level: z.union([z.literal(1), z.literal(2)]), text: z.string().min(1).max(200) });
+/**
+ * A section heading. Level 1 starts a numbered section ("1 · What counts as FUO"); level 2 is a sub-heading.
+ * `minutes`: the section's estimated reading time, on level 1 only.
+ */
+export const HeadingBlock = block('heading', {
+  level: z.union([z.literal(1), z.literal(2)]),
+  text: z.string().min(1).max(200),
+  minutes: z.number().int().min(1).max(120).optional(),
+});
 /** Teaching prose (a concept). */
 export const TextBlock = block('text', { content: RichText });
 /** A high-yield pearl. Pearls become cards automatically (canon 07 part 7). */
@@ -71,13 +78,19 @@ export const TableBlock = block('table', {
   columns: z.array(z.string().min(1).max(120)).min(1).max(8),
   rows: z.array(z.array(RichText).min(1).max(8)).min(1).max(60),
 });
+/** SHA-256 (hex, lowercase) of some bytes. */
+export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/, 'a sha256 is 64 lowercase hex characters');
+
 /**
  * A picture: a photograph or scan (`image`), a redrawn schematic (`diagram`) or a flowchart (`algorithm`). `credit`
- * names the source and licence ("Redrawn from Harrison's Fig. 20-1"); real images first (canon 04 step 4).
+ * names the source and licence ("Redrawn from Harrison's Fig. 20-1"); real images first (canon 04 step 4). The url's
+ * host must be an allowed asset host (CONTENT_ASSET_HOSTS) and `sha256` is the image file's hash, so the picture a
+ * reviewer signed off cannot be swapped behind the same url.
  */
 export const FigureBlock = block('figure', {
   kind: z.enum(['image', 'diagram', 'algorithm']),
   url: z.url({ protocol: /^https$/, error: 'a figure url is https' }),
+  sha256: Sha256,
   alt: z.string().min(1).max(500),
   caption: RichText.optional(),
   credit: z.string().min(1).max(300),
@@ -99,6 +112,25 @@ export const CaseBlock = block('case', {
 });
 /** An in-note question: shows one of the topic's questions here. It must sit one or two blocks after what it tests. */
 export const QuestionBlock = block('question', { questionId: ContentId });
+/**
+ * A small decision tree drawn as an interactive algorithm (canon 07). The reader starts at the first node; each
+ * branch either goes to another node (`to`) or ends in an `outcome`. No cycles; every node is reachable.
+ */
+export const AlgorithmNode = z
+  .object({
+    id: ContentId,
+    text: z.string().min(1).max(300),
+    branches: z
+      .array(
+        z
+          .object({ label: z.string().min(1).max(120), to: ContentId.optional(), outcome: z.string().min(1).max(500).optional() })
+          .strict(),
+      )
+      .min(1)
+      .max(6),
+  })
+  .strict();
+export const AlgorithmBlock = block('algorithm', { title: z.string().min(1).max(200).optional(), nodes: z.array(AlgorithmNode).min(1).max(30) });
 /** The topic's summary points. */
 export const SummaryBlock = block('summary', { points: z.array(RichText).min(1).max(20) });
 
@@ -115,6 +147,7 @@ export const Block = z.discriminatedUnion('type', [
   CaseBlock,
   QuestionBlock,
   SummaryBlock,
+  AlgorithmBlock,
 ]);
 export type Block = z.infer<typeof Block>;
 export type BlockInput = z.input<typeof Block>;

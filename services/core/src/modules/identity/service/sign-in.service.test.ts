@@ -7,7 +7,7 @@ import { TokenService } from './tokens';
 import type { CheckOutcome, StartOutcome, VerificationPort } from './verification';
 
 const phone = '+919812345678';
-const doctor: DoctorRow = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phoneE164: phone, displayName: null, termsVersion: 'v' };
+const doctor: DoctorRow = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phoneE164: phone, displayName: null, credentials: null, termsVersion: 'v' };
 
 interface Opts {
   start?: (c: CodeChannel) => StartOutcome;
@@ -30,6 +30,7 @@ function setup(opts: Opts = {}) {
     signIn: async () => ({ ...doctor, isNew: true }),
     findById: async () => doctor,
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
+    setCredentials: async (_id, credentials) => ({ ...doctor, credentials }),
     reserveSend: async (_p, _ip, c) => {
       if (opts.refusal) return { ok: false, refusal: opts.refusal };
       reserved.push(c);

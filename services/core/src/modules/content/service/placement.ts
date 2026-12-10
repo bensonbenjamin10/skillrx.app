@@ -8,7 +8,8 @@ export type Resolved = { ok: true; placement: Placement; draft: DraftWrite } | {
 
 /**
  * Finds where a document goes (its book and chapter must exist: PUT them first) and builds the draft to write, with
- * provenance captured now: the book's title and edition as they are at import, the pages, the drafting model.
+ * provenance captured now: the book (title, edition, short label) and chapter title as they are at import, the pages,
+ * the drafting model.
  */
 export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument): Promise<Resolved> {
   const found = await catalogue.chapter(doc.topic.book, doc.topic.chapter);
@@ -32,6 +33,9 @@ export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument):
         bookSlug: book.slug,
         bookTitle: book.title,
         edition: book.edition,
+        bookShortLabel: book.shortLabel,
+        chapterNumber: chapter.number,
+        chapterTitle: chapter.title,
         pageFrom: p.from,
         pageTo: p.to ?? null,
         draftingModel: doc.drafting.model,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCK_TYPES, documentIssues, TopicDocument, TopicDocumentShape, type TopicDocumentInput } from './index';
+import { BLOCK_TYPES, documentIssues, TopicDocument, topicDocument, TopicDocumentShape, type TopicDocumentInput } from './index';
 
 type Edit = (d: TopicDocumentInput & Record<string, unknown>) => void;
 
@@ -46,7 +46,7 @@ describe('topic document', () => {
   });
 
   it('defines every block type canon 07 needs', () => {
-    expect([...BLOCK_TYPES].sort()).toEqual(['case', 'figure', 'heading', 'india', 'list', 'mnemonic', 'pearl', 'question', 'summary', 'table', 'text', 'trap']);
+    expect([...BLOCK_TYPES].sort()).toEqual(['algorithm', 'case', 'figure', 'heading', 'india', 'list', 'mnemonic', 'pearl', 'question', 'summary', 'table', 'text', 'trap']);
   });
 
   it('refuses an unknown block type, a newer schema version and unknown fields', () => {
@@ -86,9 +86,38 @@ describe('topic document', () => {
   it('a table row has one cell per column; a figure is https with alt and credit; pages run forwards', () => {
     const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [['1', '2'], ['3']] };
     expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1']);
-    const fig = { type: 'figure' as const, id: 'f', kind: 'image' as const, url: 'http://x.org/a.png', alt: 'a', credit: 'c' };
+    const fig = { type: 'figure' as const, id: 'f', kind: 'image' as const, url: 'http://x.org/a.png', alt: 'a', credit: 'c', sha256: 'a'.repeat(64) };
     expect(paths(doc((d) => d.blocks.push(fig)))).toEqual(['blocks.3.url']);
+    expect(paths(doc((d) => d.blocks.push({ ...fig, url: 'https://upload.wikimedia.org/a.png', sha256: 'nope' })))).toEqual(['blocks.3.sha256']);
     expect(paths(doc((d) => (d.blocks[0]!.page = { from: 5, to: 4 })))).toEqual(['blocks.0.page.to']);
+  });
+
+  it('a figure loads only from an allowed asset host (Wikimedia by default), over https, without a port', () => {
+    const fig = (url: string) => ({ type: 'figure' as const, id: 'f', kind: 'image' as const, url, alt: 'a', credit: 'c', sha256: 'a'.repeat(64) });
+    expect(issues(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org/x/a.png'))))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.push(fig('https://example.org/a.png'))))).toEqual(['blocks.3.url']);
+    expect(paths(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org:8443/a.png'))))).toEqual(['blocks.3.url']);
+    const parsed = TopicDocumentShape.parse(doc((d) => d.blocks.push(fig('https://assets.example.org/a.png'))));
+    expect(documentIssues(parsed, { assetHosts: ['assets.example.org'] })).toEqual([]);
+    expect(topicDocument({ assetHosts: ['assets.example.org'] }).safeParse(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org/a.png')))).success).toBe(false);
+  });
+
+  it('only a level-1 heading has minutes', () => {
+    expect(issues(doc((d) => d.blocks.unshift({ type: 'heading', id: 'h', level: 1, text: 'One', minutes: 4 })))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.unshift({ type: 'heading', id: 'h', level: 2, text: 'One', minutes: 4 })))).toEqual(['blocks.0.minutes']);
+  });
+
+  it('an algorithm is a tree: branches go to a node or end in an outcome, no loops, every node reachable', () => {
+    const algo = (nodes: unknown[]) => ({ type: 'algorithm' as const, id: 'al', title: 'Work-up', nodes } as never);
+    const ok = [
+      { id: 'n1', text: 'Fever over 3 weeks?', branches: [{ label: 'Yes', to: 'n2' }, { label: 'No', outcome: 'Not FUO' }] },
+      { id: 'n2', text: 'Workup negative?', branches: [{ label: 'Yes', outcome: 'FUO' }, { label: 'No', outcome: 'Treat the cause' }] },
+    ];
+    expect(issues(doc((d) => d.blocks.push(algo(ok))))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.push(algo([{ ...ok[0], branches: [{ label: 'x', to: 'nope' }] }]))))).toEqual(['blocks.3.nodes.0.branches.0.to']);
+    expect(paths(doc((d) => d.blocks.push(algo([{ ...ok[0], branches: [{ label: 'x', to: 'n1', outcome: 'y' }] }]))))).toContain('blocks.3.nodes.0.branches.0');
+    expect(paths(doc((d) => d.blocks.push(algo([ok[0], { ...ok[1], branches: [{ label: 'back', to: 'n1' }] }]))))).toEqual(['blocks.3.nodes']);
+    expect(paths(doc((d) => d.blocks.push(algo([{ ...ok[0], branches: [{ label: 'No', outcome: 'x' }] }, ok[1]]))))).toEqual(['blocks.3.nodes.1']);
   });
 
   it("a block's depths are among the topic's segments", () => {

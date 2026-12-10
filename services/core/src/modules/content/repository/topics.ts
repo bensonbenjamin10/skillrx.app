@@ -1,18 +1,16 @@
 import type { Decision } from '../domain/lifecycle';
 import type { TopicDocument } from '@skillrx/contracts';
-import type { Actor, BookRecord, ChapterRecord, TopicState, VersionRecord } from '../domain/model';
+import type { Actor, TopicState, VersionRecord } from '../domain/model';
 
 export type { Actor };
 
 export type MutateResult = { ok: true; state: TopicState; changed: boolean } | { ok: false; refusal: Extract<Decision, { kind: 'refuse' }>['refusal'] };
 
-/** The live version of a topic with what the reader's trust line needs. */
+/** The live version of a topic. The trust line comes from the version's provenance alone. */
 export interface LiveTopic {
   slug: string;
   version: VersionRecord;
   document: TopicDocument;
-  chapter: ChapterRecord;
-  book: BookRecord;
 }
 
 /** Port: topics and their versions. Implemented by topics.repository.ts. */
@@ -24,6 +22,8 @@ export interface Topics {
   live(slug: string): Promise<LiveTopic | null>;
   /** A version's document. */
   document(versionId: string): Promise<TopicDocument | null>;
+  /** A version's stored document with the hash recorded beside it, read together (one row, one read). */
+  stored(versionId: string): Promise<{ document: unknown; contentHash: string } | null>;
   /**
    * Reads the topic under its row lock, asks `decide` what to do, and does it with its audit row, in one transaction.
    * A refusal or a no-op writes nothing. A topic created by the first import is inserted here; two first imports racing

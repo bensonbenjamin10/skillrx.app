@@ -9,7 +9,7 @@ import type { Accounts, DoctorRow, Reservation } from './accounts';
 const MIN = 60_000;
 /** Advisory-lock namespaces (first key of the two-key form), so each purpose has its own key space. */
 const LOCK_NS = { sendPhone: 1001, sendIp: 1002 } as const;
-const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, termsVersion: doctors.termsVersion };
+const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, credentials: doctors.credentials, termsVersion: doctors.termsVersion };
 
 @Injectable()
 export class DrizzleAccounts implements Accounts {
@@ -32,6 +32,11 @@ export class DrizzleAccounts implements Accounts {
 
   async setDisplayName(id: string, displayName: string): Promise<DoctorRow | null> {
     const [r] = await this.handle.db.update(doctors).set({ displayName }).where(eq(doctors.id, id)).returning(row);
+    return r ?? null;
+  }
+
+  async setCredentials(id: string, credentials: string | null): Promise<DoctorRow | null> {
+    const [r] = await this.handle.db.update(doctors).set({ credentials }).where(eq(doctors.id, id)).returning(row);
     return r ?? null;
   }
 

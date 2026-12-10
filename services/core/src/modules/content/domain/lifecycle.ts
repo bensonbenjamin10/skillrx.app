@@ -1,5 +1,5 @@
 import type { TopicDocument } from '@skillrx/contracts';
-import { draftOf, liveOf, type Provenance, type TopicState } from './model';
+import { draftOf, lastPublishedOf, liveOf, type Provenance, type TopicState } from './model';
 
 /**
  * The topic lifecycle as pure decisions. The service hands one of these to the repository, which reads the topic's
@@ -37,7 +37,7 @@ export type Decision =
   | { kind: 'createDraft'; version: number; draft: DraftWrite; placement: Placement | null; audit: AuditNote }
   | { kind: 'replaceDraft'; draft: DraftWrite; placement: Placement | null; audit: AuditNote }
   | { kind: 'discardDraft'; audit: AuditNote }
-  | { kind: 'publish'; signOff: { reviewer: string; note: string }; placement: Placement; audit: AuditNote }
+  | { kind: 'publish'; signOff: { reviewer: string; note: string; selfReviewed: boolean }; placement: Placement; audit: AuditNote }
   | { kind: 'withdraw'; reason: string; audit: AuditNote };
 
 const refuse = (code: Refusal['code'], message: string): Decision => ({ kind: 'refuse', refusal: { code, message } });
@@ -72,6 +72,9 @@ export function decideReplace(s: TopicState | null, draft: DraftWrite, placement
   const existing = draftOf(s);
   if (!s || !existing) return refuse('NOT_FOUND', `"${draft.document.topic.slug}" has no draft to replace. Import one first.`);
   if (existing.contentHash === draft.contentHash) return { kind: 'noop' };
+  const live = liveOf(s);
+  if (live?.contentHash === draft.contentHash)
+    return refuse('CONFLICT', `This is the same as the live version ${live.version}; there is nothing new to review. Discard the draft instead.`);
   return {
     kind: 'replaceDraft',
     draft,
@@ -88,16 +91,28 @@ export function decideDiscard(s: TopicState | null, slug: string): Decision {
   return { kind: 'discardDraft', audit: { action: 'content.draft.discard', version: d.version, detail: { contentHash: d.contentHash } } };
 }
 
+/** What the service checked before taking the lock: where the draft goes, and the published version it was compared with. */
+export interface PublishCheck {
+  placement: Placement;
+  baseVersionId: string | null;
+}
+
+/** A sign-off: the hash reviewed, the note, the signer and the name the trust line shows for them. */
+export interface SignOffRequest {
+  contentHash: string;
+  note: string;
+  signerId: string;
+  reviewer: string;
+  acceptedRemoved: readonly string[];
+}
+
 /**
  * Sign-off and publish (D-19). The doctor signs off the hash they reviewed: a draft that changed since is refused,
  * so nothing reaches a learner that its reviewer did not read. Publishing the hash that is already live is a retry.
+ * The signer may be the draft's last editor (one admin can both edit and review); that is recorded as `selfReviewed`.
+ * `check` is what the service validated before the lock; if the state moved since, this refuses rather than trust it.
  */
-export function decidePublish(
-  s: TopicState | null,
-  slug: string,
-  body: { contentHash: string; reviewer: string; note: string },
-  placement: Placement | null,
-): Decision {
+export function decidePublish(s: TopicState | null, slug: string, body: SignOffRequest, check: PublishCheck | null): Decision {
   if (!s) return refuse('NOT_FOUND', `No topic "${slug}".`);
   const d = draftOf(s);
   if (!d) {
@@ -106,13 +121,19 @@ export function decidePublish(
   }
   if (d.contentHash !== body.contentHash)
     return refuse('CONFLICT', `The draft (version ${d.version}) changed after this review. Review it again and sign off its current hash.`);
-  if (!placement) return refuse('CONFLICT', `The draft's book or chapter no longer exists. Create it, then publish.`);
+  if (!check || (lastPublishedOf(s)?.id ?? null) !== check.baseVersionId)
+    return refuse('CONFLICT', `"${slug}" changed while this sign-off was being checked. Try again.`);
   const prev = liveOf(s);
+  const selfReviewed = d.editedBy === body.signerId;
   return {
     kind: 'publish',
-    signOff: { reviewer: body.reviewer, note: body.note },
-    placement,
-    audit: { action: 'content.publish', version: d.version, detail: { contentHash: d.contentHash, reviewer: body.reviewer, supersedes: prev?.version ?? null } },
+    signOff: { reviewer: body.reviewer, note: body.note, selfReviewed },
+    placement: check.placement,
+    audit: {
+      action: 'content.publish',
+      version: d.version,
+      detail: { contentHash: d.contentHash, reviewer: body.reviewer, selfReviewed, removedBlockIds: body.acceptedRemoved, supersedes: prev?.version ?? null },
+    },
   };
 }
 

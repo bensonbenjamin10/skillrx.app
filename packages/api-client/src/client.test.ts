@@ -50,11 +50,11 @@ describe('path parameters', () => {
     const seen: Array<{ url: string; body: unknown }> = [];
     const f = (async (u: string, init: RequestInit) => {
       seen.push({ url: u, body: init.body ? JSON.parse(String(init.body)) : undefined });
-      return new Response(JSON.stringify({ slug: 'harrisons', title: 'H', edition: '21e', specialtyId: 'general-medicine', updatedAt: '2026-12-10T00:00:00.000Z' }), { status: 200 });
+      return new Response(JSON.stringify({ slug: 'harrisons', title: 'H', edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine', updatedAt: '2026-12-10T00:00:00.000Z' }), { status: 200 });
     }) as unknown as typeof fetch;
     const c = createClient({ baseUrl: 'http://x/', fetch: f });
-    await c.content.upsertBook({ slug: 'harrisons' }, { title: 'H', edition: '21e', specialtyId: 'general-medicine' });
-    expect(seen[0]).toEqual({ url: 'http://x/v1/admin/content/books/harrisons', body: { title: 'H', edition: '21e', specialtyId: 'general-medicine' } });
+    await c.content.upsertBook({ slug: 'harrisons' }, { title: 'H', edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine' });
+    expect(seen[0]).toEqual({ url: 'http://x/v1/admin/content/books/harrisons', body: { title: 'H', edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine' } });
   });
   it('carries the issues of a refused import', async () => {
     const c = createClient({

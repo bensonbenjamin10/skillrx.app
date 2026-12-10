@@ -17,7 +17,7 @@ export class BooksService {
     if (!this.curriculum.specialty(body.specialtyId))
       throw new AppError('VALIDATION_FAILED', `specialtyId: unknown specialty "${body.specialtyId}"`, [{ path: 'specialtyId', message: 'not a specialty in the curriculum catalogue' }]);
     const { book } = await this.catalogue.upsertBook(slug, body, actor, now);
-    return { slug: book.slug, title: book.title, edition: book.edition, specialtyId: book.specialtyId, updatedAt: book.updatedAt.toISOString() };
+    return { slug: book.slug, title: book.title, edition: book.edition, shortLabel: book.shortLabel, specialtyId: book.specialtyId, updatedAt: book.updatedAt.toISOString() };
   }
 
   async upsertChapter(bookSlug: string, number: number, body: UpsertChapterBody, actor: Actor, now = new Date()) {

@@ -109,7 +109,7 @@ export class SignInService {
 
   private toMe(d: DoctorRow | null): Omit<Me, 'role'> {
     if (!d) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
-    return { id: d.id, phone: d.phoneE164, displayName: d.displayName, termsVersion: d.termsVersion };
+    return { id: d.id, phone: d.phoneE164, displayName: d.displayName, credentials: d.credentials, termsVersion: d.termsVersion };
   }
 
   terms(): Terms {

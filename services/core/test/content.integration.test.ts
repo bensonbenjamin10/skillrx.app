@@ -17,6 +17,7 @@ const CODE = '424242';
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+9196${run}`;
 const doctorPhone = `+9195${run}`;
+const admin2Phone = `+9197${run}`;
 const book = `sample-book-${run}`;
 const slug = `sample-topic-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
@@ -33,7 +34,10 @@ const doc = (edit: (d: Json) => void = () => undefined, topicSlug = slug): Json 
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
 let admin = '';
+let admin2 = '';
 let doctor = '';
+let adminId = '';
+let admin2Id = '';
 
 const call = async (method: Method, path: string, body?: unknown, token = admin, on = app) => {
   const res = await on.getHttpAdapter().getInstance().inject({
@@ -55,9 +59,12 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone, admin2Phone] });
   admin = await signIn(adminPhone);
+  admin2 = await signIn(admin2Phone);
   doctor = await signIn(doctorPhone);
+  adminId = (await call('PATCH', '/v1/me', { displayName: 'Fixture Admin' })).json.id;
+  admin2Id = (await call('GET', '/v1/me', undefined, admin2)).json.id;
 });
 afterAll(async () => {
   await app?.close();
@@ -82,15 +89,25 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     expect(await auditCount()).toBe(0);
   });
 
+  it('only an admin sets credentials; the public name is the display name, then the credentials', async () => {
+    const path = `/v1/admin/doctors/${adminId}/credentials`;
+    expect((await call('PUT', path, { credentials: 'MD' }, doctor)).status).toBe(403);
+    expect((await call('PUT', '/v1/admin/doctors/00000000-0000-4000-8000-000000000000/credentials', { credentials: 'MD' })).status).toBe(404);
+    expect((await call('PUT', '/v1/admin/doctors/not-a-uuid/credentials', { credentials: 'MD' })).status).toBe(404);
+    expect((await call('PUT', path, { credentials: 'MD\nPhD' })).status).toBe(400);
+    expect((await call('PUT', path, { credentials: 'MD' })).json).toEqual({ id: adminId, displayName: 'Fixture Admin', credentials: 'MD', publicName: 'Fixture Admin, MD' });
+    expect((await call('GET', '/v1/me')).json.credentials).toBe('MD');
+  });
+
   it('creates the book and chapter; the same PUT again changes nothing; an unknown specialty is refused', async () => {
-    const bad = await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook', edition: '1e', specialtyId: 'astrology' });
+    const bad = await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook', edition: '1e', shortLabel: 'SF1', specialtyId: 'astrology' });
     expect(bad.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'specialtyId' }] });
     expect((await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } })).status).toBe(404);
-    const b = await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook of Fixtures', edition: '1e', specialtyId: 'general-medicine' });
-    expect(b.json).toMatchObject({ slug: book, edition: '1e' });
+    const b = await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook of Fixtures', edition: '1e', shortLabel: 'SF1', specialtyId: 'general-medicine' });
+    expect(b.json).toMatchObject({ slug: book, edition: '1e', shortLabel: 'SF1' });
     const c = await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } });
     expect(c.json).toMatchObject({ book, number: 1, pages: { from: 1, to: 50 } });
-    await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook of Fixtures', edition: '1e', specialtyId: 'general-medicine' });
+    await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook of Fixtures', edition: '1e', shortLabel: 'SF1', specialtyId: 'general-medicine' });
     await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } });
     expect(await auditCount()).toBe(2);
   });
@@ -109,10 +126,10 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
       expect.arrayContaining(['blocks.3.id', 'blocks.2', 'questions.0.explanation.whyYourPickFeltRight.C', 'questions.0.explanation.whyYourPickFeltRight.D', 'cards.0.sourceBlockId']),
     );
     const unknownType = await call('POST', `${A}/validate`, doc((d) => d.blocks.push({ type: 'video', id: 'b-video' })));
-    expect(unknownType.json.issues[0].path).toMatch(/^blocks\.12/);
+    expect(unknownType.json.issues[0].path).toMatch(/^blocks\.13/);
     expect((await call('POST', `${A}/validate`, { schemaVersion: 2 })).json.valid).toBe(false);
     const ok = await call('POST', `${A}/validate`, doc());
-    expect(ok.json).toMatchObject({ valid: true, summary: { slug, blocks: 12, questions: 2, cards: 2, changes: { removed: [] } } });
+    expect(ok.json).toMatchObject({ valid: true, summary: { slug, blocks: 13, questions: 2, cards: 2, changes: { removed: [] } } });
     expect((await sql`select 1 from content.topics where slug = ${slug}`).length).toBe(0);
   });
 
@@ -150,7 +167,7 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     expect(replaced.json.draft.version).toBe(1);
     const newHash = replaced.json.draft.contentHash;
     expect(newHash).not.toBe(v1Hash);
-    const stale = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, reviewer: 'Dr Fixture Reviewer, MD', note: 'Read it all.' });
+    const stale = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, note: 'Read it all.' });
     expect([stale.status, stale.json.error.code]).toEqual([409, 'CONFLICT']);
     const mismatch = await call('PUT', `${A}/topics/${slug}/draft`, doc(undefined, 'another-slug'));
     expect(mismatch.json.error.issues).toEqual([{ path: 'topic.slug', message: `must be "${slug}"` }]);
@@ -158,20 +175,27 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
   });
 
   it('a doctor signs off and publishes; the reader gets blocks, questions, cards and the trust line', async () => {
-    const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, reviewer: 'Dr Fixture Reviewer, MD', note: 'Read it all.' });
+    const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, note: 'Read it all.' });
     expect(p.status).toBe(200);
-    expect(p.json.topic).toMatchObject({ learnerState: 'live', draft: null, live: { version: 1, reviewedBy: 'Dr Fixture Reviewer, MD' } });
-    expect(p.json.versions[0]).toMatchObject({ version: 1, status: 'published', live: true, signOff: { note: 'Read it all.' }, provenance: { draftingModel: 'fixture-writer', reviewModel: 'fixture-reviewer', pages: { from: 10, to: 12 } } });
-    const retry = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, reviewer: 'Dr Fixture Reviewer, MD', note: 'Read it all.' });
+    expect(p.json.topic).toMatchObject({ learnerState: 'live', draft: null, live: { version: 1, reviewedBy: 'Fixture Admin, MD' } });
+    expect(p.json.versions[0]).toMatchObject({ version: 1, status: 'published', live: true, signOff: { note: 'Read it all.', by: adminId, selfReviewed: true }, provenance: { draftingModel: 'fixture-writer', reviewModel: 'fixture-reviewer', pages: { from: 10, to: 12 } } });
+    const retry = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v1Hash, note: 'Read it all.' });
     expect(retry.status).toBe(200);
     const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
     expect(read.status).toBe(200);
     expect(read.json.version.number).toBe(1);
-    expect(read.json.blocks.map((b: Json) => b.type)).toEqual(['heading', 'text', 'table', 'question', 'pearl', 'trap', 'india', 'figure', 'list', 'mnemonic', 'case', 'summary']);
+    expect(read.json.blocks.map((b: Json) => b.type)).toEqual(['heading', 'text', 'table', 'question', 'pearl', 'trap', 'india', 'figure', 'list', 'mnemonic', 'case', 'summary', 'algorithm']);
     expect(read.json.questions).toHaveLength(2);
     expect(read.json.cards).toHaveLength(2);
     expect(read.json.warmup).toEqual(['q-order']);
-    expect(read.json.trust).toMatchObject({ book: { slug: book, edition: '1e' }, chapter: { number: 1, title: 'Fixtures' }, guidelines: ['Sample Guideline 2026'], reviewedBy: 'Dr Fixture Reviewer, MD' });
+    expect(read.json.trust).toMatchObject({
+      book: { slug: book, edition: '1e', shortLabel: 'SF1' },
+      chapter: { number: 1, title: 'Fixtures' },
+      pages: { from: 10, to: 12 },
+      guidelines: ['Sample Guideline 2026'],
+      reviewedBy: 'Fixture Admin, MD',
+    });
+    expect(read.json.blocks[0]).toMatchObject({ type: 'heading', minutes: 4 });
     const toc = await call('GET', `/v1/books/${book}/toc`, undefined, doctor);
     expect(toc.json.chapters[0].topics[0]).toMatchObject({ slug, version: 1, highYield: true });
     expect((await call('GET', '/v1/books', undefined, doctor)).json.books.find((b: Json) => b.slug === book)).toMatchObject({ liveTopics: 1 });
@@ -187,12 +211,18 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     expect(r.json.draft.version).toBe(2);
     expect(r.json.changes.added).toEqual(['b-added']);
     expect(r.json.changes.removed).toEqual([]);
-    expect(r.json.changes.kept).toHaveLength(12);
+    expect(r.json.changes.kept).toHaveLength(13);
     expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).json.version.number).toBe(1);
-    await call('POST', `${A}/topics/${slug}/publish`, { contentHash: r.json.draft.contentHash, reviewer: 'Dr Second Reviewer, MD', note: 'Pearl revised.' });
+    // A second admin reviews: they must have a name first, because the trust line names them.
+    const body = { contentHash: r.json.draft.contentHash, note: 'Pearl revised.' };
+    const unnamed = await call('POST', `${A}/topics/${slug}/publish`, body, admin2);
+    expect(unnamed.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'reviewer' }] });
+    await call('PATCH', '/v1/me', { displayName: 'Second Admin' }, admin2);
+    const p = await call('POST', `${A}/topics/${slug}/publish`, body, admin2);
+    expect(p.json.versions[0].signOff).toMatchObject({ by: admin2Id, reviewer: 'Second Admin', selfReviewed: false });
     const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
     expect(read.json.version.number).toBe(2);
-    expect(read.json.trust.reviewedBy).toBe('Dr Second Reviewer, MD');
+    expect(read.json.trust.reviewedBy).toBe('Second Admin');
     const pearl = read.json.blocks.find((b: Json) => b.id === 'b-pearl');
     expect(pearl.content[0].text).toMatch(/^Revised pearl/);
     const detail = await call('GET', `${A}/topics/${slug}`);
@@ -217,7 +247,10 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     expect((await call('GET', `/v1/books/${book}/toc`, undefined, doctor)).json.chapters).toEqual([]);
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'again, as a retry' })).status).toBe(200);
     const d = await call('POST', `${A}/import`, doc((x) => (x.blocks[4].content = 'Corrected pearl.')));
-    await call('POST', `${A}/topics/${slug}/publish`, { contentHash: d.json.draft.contentHash, reviewer: 'Dr Fixture Reviewer, MD', note: 'Fixed.' });
+    // Version 4 drops the block version 2 added: the sign-off confirms exactly that.
+    expect(d.json.changes.removed).toEqual(['b-added']);
+    const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: d.json.draft.contentHash, note: 'Fixed.', acceptRemovedBlockIds: ['b-added'] });
+    expect(p.status).toBe(200);
     expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).json.version.number).toBe(4);
   });
 
@@ -235,7 +268,7 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     expect(new Set(mine.map((e: Json) => e.action))).toEqual(
       new Set(['content.book.create', 'content.chapter.create', 'content.draft.import', 'content.draft.replace', 'content.publish', 'content.draft.discard', 'content.withdraw']),
     );
-    expect(mine.every((e: Json) => e.traceId && e.actorId === mine[0].actorId)).toBe(true);
+    expect(mine.every((e: Json) => e.traceId && [adminId, admin2Id].includes(e.actorId))).toBe(true);
   });
 
   it('a phone taken off ADMIN_PHONES is refused at once, with the same token', async () => {
