@@ -44,3 +44,23 @@ describe('client shape', () => {
     await expect(createClient({ baseUrl: 'http://x', fetch: slow, timeoutMs: 20 }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
   });
 });
+
+describe('path parameters', () => {
+  it('fills and encodes them, and passes the body after them', async () => {
+    const seen: Array<{ url: string; body: unknown }> = [];
+    const f = (async (u: string, init: RequestInit) => {
+      seen.push({ url: u, body: init.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify({ slug: 'harrisons', title: 'H', edition: '21e', specialtyId: 'general-medicine', updatedAt: '2026-12-10T00:00:00.000Z' }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = createClient({ baseUrl: 'http://x/', fetch: f });
+    await c.content.upsertBook({ slug: 'harrisons' }, { title: 'H', edition: '21e', specialtyId: 'general-medicine' });
+    expect(seen[0]).toEqual({ url: 'http://x/v1/admin/content/books/harrisons', body: { title: 'H', edition: '21e', specialtyId: 'general-medicine' } });
+  });
+  it('carries the issues of a refused import', async () => {
+    const c = createClient({
+      baseUrl: 'http://x',
+      fetch: fakeFetch(400, { error: { code: 'VALIDATION_FAILED', message: 'bad', traceId: 't', issues: [{ path: 'blocks.0.id', message: 'dup' }] } }),
+    });
+    await expect(c.content.books()).rejects.toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blocks.0.id', message: 'dup' }] });
+  });
+});
