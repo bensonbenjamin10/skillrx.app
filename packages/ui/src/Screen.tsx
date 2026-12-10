@@ -14,30 +14,62 @@ export interface ScreenProps {
   scroll?: boolean;
   /** Pinned below the content (primary actions), inside the safe area. */
   footer?: ReactNode;
+  /** A side panel beside the column, shown on desktop only (width from the layout seam). */
+  aside?: ReactNode;
+  /** Put the column on a white card on tablet; phones stay edge to edge, desktop sits beside its side panel. */
+  card?: boolean;
 }
 
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
-export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer }: ScreenProps) {
-  const { gutter, contentWidth } = useLayout(kind);
+export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card }: ScreenProps) {
+  const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
+  const carded = !!card && layoutClass === 'tablet';
   const column = { width: contentWidth, alignSelf: 'center' as const };
   const bg = { backgroundColor: surface === 'page' ? color.page : color.frame };
-  const body = <View style={[styles.column, column]}>{children}</View>;
-  return (
-    <SafeAreaView style={[styles.root, bg]} edges={['top', 'bottom', 'left', 'right']}>
+  const body = <View style={[styles.column, column, carded && styles.card]}>{children}</View>;
+  const main = (
+    <View style={styles.fill}>
       {scroll ? (
-        <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: gutter }]}>{body}</ScrollView>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[styles.scroll, carded && styles.centered, { paddingHorizontal: gutter }]}
+        >
+          {body}
+        </ScrollView>
       ) : (
         <View style={[styles.scroll, styles.fill, { paddingHorizontal: gutter }]}>{body}</View>
       )}
       {footer ? <View style={[column, styles.footer]}>{footer}</View> : null}
+    </View>
+  );
+  return (
+    <SafeAreaView style={[styles.root, bg]} edges={['top', 'bottom', 'left', 'right']}>
+      {asideWidth > 0 ? (
+        <View style={styles.row}>
+          <View style={{ width: asideWidth }}>{aside}</View>
+          {main}
+        </View>
+      ) : (
+        main
+      )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  row: { flex: 1, flexDirection: 'row' },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingTop: 24, paddingBottom: 24 },
+  centered: { justifyContent: 'center' },
   column: { flexGrow: 1 },
+  card: {
+    flexGrow: 0,
+    backgroundColor: color.surface,
+    borderColor: color.border,
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 32,
+  },
   footer: { paddingBottom: 16, paddingTop: 8 },
 });

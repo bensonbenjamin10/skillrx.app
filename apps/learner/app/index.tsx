@@ -1,25 +1,39 @@
 import { color, font, radius, space } from '@skillrx/tokens';
 import { Button, Screen } from '@skillrx/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { useSession } from '../src/session/context';
+import { SignedInNote } from '../src/SignedInNote';
 import { WelcomeDemo } from '../src/WelcomeDemo';
 
+/** The actions under Welcome: sign in when signed out; a retry when the server can't be reached. */
+function footerFor(status: ReturnType<typeof useSession>['status'], retry: () => void) {
+  if (status === 'loading') return <ActivityIndicator color={color.teal} accessibilityLabel="Loading" />;
+  if (status === 'signedIn') return <SignedInNote />;
+  if (status === 'unreachable')
+    return (
+      <View style={styles.actions}>
+        <Text style={styles.small}>We couldn't reach SkillRx. Check your connection.</Text>
+        <Button label="Try again" onPress={retry} />
+      </View>
+    );
+  return (
+    <View style={styles.actions}>
+      <Button label="Get started" onPress={() => router.push('/sign-in')} />
+      <Button label="I already have an account" variant="link" onPress={() => router.push('/sign-in')} />
+      <Text style={styles.small}>Free to start · no card needed · for students, residents and practising doctors</Text>
+    </View>
+  );
+}
+
 /**
- * Spine step 1, Welcome (Claude Design board "1 Welcome", approved 10 Dec 2026).
- * Sign-up (step 2) is LEDGER R0-005; until it lands, the actions are shown but disabled rather than pointing nowhere.
+ * Spine step 1, Welcome (Claude Design board "1 Welcome", approved 10 Dec 2026). Both actions lead to sign-in: the
+ * WhatsApp code signs in an existing doctor or creates a new one, so there is one door.
  */
 export default function Welcome() {
-  const signUpReady = false; // R0-005
+  const { status, retry } = useSession();
   return (
-    <Screen
-      kind="form"
-      footer={
-        <View style={styles.actions}>
-          <Button label="Get started" onPress={() => undefined} disabled={!signUpReady} />
-          <Button label="I already have an account" variant="link" onPress={() => undefined} disabled={!signUpReady} />
-          <Text style={styles.small}>Free to start · no card needed · for students, residents and practising doctors</Text>
-        </View>
-      }
-    >
+    <Screen kind="form" footer={footerFor(status, retry)}>
       <View style={styles.brand}>
         <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
         <Text style={styles.name}>SkillRx</Text>

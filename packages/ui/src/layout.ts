@@ -24,17 +24,23 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   reader: { phone: null, tablet: 680, desktop: 620 },
 };
 
+/** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
+export const ASIDE_WIDTH = 480;
+
 export interface Layout {
   layoutClass: LayoutClass;
   gutter: number;
   /** The width the content column actually gets, after gutters and the cap. */
   contentWidth: number;
+  /** Width of the side panel; 0 unless the screen asked for one and the window is desktop. */
+  asideWidth: number;
 }
 
-export function layoutFor(width: number, kind: ContentKind): Layout {
+export function layoutFor(width: number, kind: ContentKind, aside = false): Layout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
-  const available = Math.max(0, width - gutter * 2);
+  const asideWidth = aside && layoutClass === 'desktop' ? ASIDE_WIDTH : 0;
+  const available = Math.max(0, width - asideWidth - gutter * 2);
   const cap = MAX_WIDTH[kind][layoutClass];
-  return { layoutClass, gutter, contentWidth: cap === null ? available : Math.min(cap, available) };
+  return { layoutClass, gutter, asideWidth, contentWidth: cap === null ? available : Math.min(cap, available) };
 }

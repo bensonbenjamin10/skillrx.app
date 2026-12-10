@@ -89,3 +89,21 @@ export const identityRoutes = {
   terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
   me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
 } as const;
+
+/**
+ * What a doctor types in the number field, as E.164, or null if it is not a mobile number. Release 1 is India only:
+ * 10 digits starting 6–9, with an optional leading 0, 91 or +91, and any spaces or dashes.
+ */
+export function indianMobileToE164(typed: string): string | null {
+  let d = typed.replace(/[\s\-().]/g, '');
+  if (d.startsWith('+91')) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : null;
+}
+
+/** +919876543210 → "+91 98765 43210", for showing a number back to the doctor. */
+export function formatIndianMobile(e164: string): string {
+  const m = /^\+91(\d{5})(\d{5})$/.exec(e164);
+  return m ? `+91 ${m[1]} ${m[2]}` : e164;
+}
