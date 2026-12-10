@@ -40,4 +40,7 @@ May/Nov; NEET SS Dec; Exit exam May; PLAB 1 Feb/May/Aug/Nov. USMLE, PLAB 2 and A
   gives the 15th of the next listed month at least 30 days away; a residency exit exam adds a cycle for a first-year
   resident (year 1 sits two Mays ahead, years 2 and 3 the next May); a rolling exam is `leadMonths` ahead. Always
   editable by the doctor.
+- Each specialty carries `plannedPassMinutes` (5100 today): the minutes one pass of its curriculum is planned to take.
+  Path uses it for the preview while the live notes' minutes fall short of it (`provisional`). It is not sent to the
+  app. `learningSpecialtyId()` names the specialty a stage without one learns on (Medicine).
 - Other contexts read the catalogue only through `CatalogueService` (`modules/curriculum/index.ts`).

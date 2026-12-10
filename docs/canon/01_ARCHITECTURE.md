@@ -27,13 +27,13 @@ schema. Database rows never reach the wire.
 | identity | doctors, phones, sessions, devices, the doctor's name |
 | curriculum | stages, specialties and their textbooks, exams, syllabi, weightings, calendars |
 | content | the book → chapter → topic map and each topic's note: blocks, figures, tables, cards, questions; versions, provenance, reviewer sign-off |
-| path | stage (segment), goal, target exam and date, daily time, the plan, Today, re-planning |
+| path | stage (segment), goal, target exam and date, daily time and the reminder time chosen with it, the plan, Today, re-planning |
 | learning | reading sessions and positions, highlights, card reviews, question attempts, progress |
-| engagement | buddy, streaks, reminders, (later) discussions |
+| engagement | buddy, streaks, reminder sending and nudges, (later) discussions |
 | live | live and recorded sessions (after the spine) |
 | billing | plans, meters, limits, usage, store subscriptions, entitlements |
 | ai | the AI port's use cases: drafting, review, explanation |
-| messaging | WhatsApp, push, email |
+| messaging | WhatsApp, push (the doctor's push devices and tokens), email |
 | ops | console auth, audit log, jobs, reports |
 
 ## Ports

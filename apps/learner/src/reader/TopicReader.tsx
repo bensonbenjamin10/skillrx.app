@@ -8,7 +8,7 @@ import { useThemePref } from './useThemePref';
 import { useTopicData } from './useTopicData';
 
 /** Leaving keeps the place (it is saved as the doctor reads), so no exit prompt is needed (board "States"). */
-const close = () => (router.canGoBack() ? router.back() : router.replace('/home'));
+const close = () => (router.canGoBack() ? router.back() : router.replace('/today'));
 
 /**
  * Spine steps 8 and 11: a topic's note, in the reading theme the doctor picked. Loads the note and the doctor's place

@@ -78,3 +78,38 @@ export function readerLayoutFor(width: number): ReaderLayout {
   const cap = MAX_WIDTH.reader[layoutClass]!;
   return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth: Math.min(cap, available) };
 }
+
+/**
+ * The signed-in app's frame (boards "Today", "Today, tablet", "Today, web"): its navigation is a tab bar under the
+ * screen on phones, a rail on tablets and a sidebar on the web; the main column runs beside it, in one column, or two
+ * side by side when there is room for both at a readable width.
+ */
+export type AppNav = 'bar' | 'rail' | 'sidebar';
+
+export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 240 };
+const APP_GUTTER: Record<LayoutClass, number> = { phone: 16, tablet: 40, desktop: 40 };
+const APP_MAX_WIDTH = 1160;
+/** Below this main-column width the cards stack in one column. */
+export const APP_TWO_COLUMNS_FROM = 720;
+
+export interface AppLayout extends Layout {
+  nav: AppNav;
+  navWidth: number;
+  columns: 1 | 2;
+}
+
+export function appLayoutFor(width: number): AppLayout {
+  const layoutClass = layoutClassFor(width);
+  const navWidth = APP_NAV_WIDTH[layoutClass];
+  const gutter = APP_GUTTER[layoutClass];
+  const contentWidth = Math.min(APP_MAX_WIDTH, Math.max(0, width - navWidth - gutter * 2));
+  return {
+    layoutClass,
+    gutter,
+    asideWidth: 0,
+    navWidth,
+    contentWidth,
+    nav: layoutClass === 'phone' ? 'bar' : layoutClass === 'tablet' ? 'rail' : 'sidebar',
+    columns: layoutClass !== 'phone' && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
+  };
+}

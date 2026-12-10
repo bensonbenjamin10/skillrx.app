@@ -1,0 +1,72 @@
+import { space } from '@skillrx/tokens';
+import { AppScreen, useAppLayout } from '@skillrx/ui';
+import { Redirect, router } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppNav } from './AppNav';
+import { DayNote } from './DayNote';
+import { SEGMENT_LABEL } from './labels';
+import { MeMenu } from './MeMenu';
+import { PathCard } from './PathCard';
+import { SessionCard } from './SessionCard';
+import { TodayHeader } from './TodayHeader';
+import { TodayStates } from './TodayStates';
+import { useToday } from './useToday';
+import { WeekCard } from './WeekCard';
+
+const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
+
+/**
+ * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
+ * the server with Rx's reason and one Start, this week and the path. Phone stacks the cards over a tab bar; tablet
+ * and web put the session beside the path when the window has room for two columns.
+ */
+export function TodayScreen() {
+  const { load, retry, refresh, refreshing } = useToday();
+  const layout = useAppLayout();
+  const [me, setMe] = useState(false);
+  const name = load.state === 'ready' ? load.data.name : null;
+  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
+
+  if (load.state === 'ready' && !load.data.today) return <Redirect href="/onboarding/goal" />;
+  if (load.state !== 'ready' || !load.data.today)
+    return (
+      <AppScreen nav={nav}>
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} />
+        <MeMenu open={me} name={name} onClose={() => setMe(false)} />
+      </AppScreen>
+    );
+
+  const { today, segment } = load.data;
+  const lc = layout.layoutClass;
+  const main = today.session ? (
+    <SessionCard session={today.session} firstDay={today.firstDay} layoutClass={lc} onStart={() => open(today.session!.topic.slug)} />
+  ) : (
+    <DayNote today={today} layoutClass={lc} onOpen={open} onRefresh={refresh} />
+  );
+  const two = layout.columns === 2;
+  return (
+    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refresh}>
+      <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
+        <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} />
+        <View style={two ? styles.row : styles.stack}>
+          <View style={two ? styles.main : undefined}>{main}</View>
+          <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
+            {lc === 'desktop' ? <PathCard today={today} web /> : <WeekCard today={today} layoutClass={lc} />}
+            {lc === 'tablet' ? <PathCard today={today} web={false} /> : null}
+          </View>
+        </View>
+        {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}
+      </View>
+      <MeMenu open={me} name={name} onClose={() => setMe(false)} />
+    </AppScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: { gap: space.xxl },
+  stackPhone: { gap: 14 },
+  row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
+  main: { flex: 3 },
+  side: { flex: 2 },
+});

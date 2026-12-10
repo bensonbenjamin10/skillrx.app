@@ -1,12 +1,12 @@
 # path
 
-Owns the doctor's goal and, from R1-06, the plan, Today and re-planning. Spine steps 4–7 and 10, 14.
+Owns the doctor's goal, the daily reminder time, the plan and Today (re-planning on a switch is R1-10). Spine steps 4–7, 9, 10 and 14.
 
 ## Tables
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums. |
+| `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
 
 ## Endpoints
 
@@ -14,6 +14,8 @@ Owns the doctor's goal and, from R1-06, the plan, Today and re-planning. Spine s
 | --- | --- | --- |
 | `GET /v1/path/profile` | bearer | `{ profile }`, null before the first save. The profile carries `textbook` (set by Rx), `step` (`stage`, `goal`, `done`: where the app resumes) and `preview`. |
 | `PUT /v1/path/profile` | bearer | Saves any subset of `segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`, and `complete: true`. Returns the profile as saved. A refusal is `VALIDATION_FAILED` with a message written for the doctor. |
+| `PUT /v1/path/reminder` | bearer | `{ time: "HH:MM", timezone, push, whatsapp }` → `{ reminder }`. Needs a finished profile ("Finish setting up your path first."). The time zone is stored under its current IANA name (`canonicalTimeZone`: a browser in India says `Asia/Calcutta`, stored `Asia/Kolkata`); one the server's runtime does not know is `VALIDATION_FAILED` at `timezone`. The profile carries it as `reminder` (null until set). |
+| `GET /v1/today` | bearer | `{ today }`: null until the profile is finished (the app sends the doctor to the goal step). Shape in `packages/contracts/src/path.ts` (`Today`). |
 
 ## Invariants
 
@@ -38,24 +40,69 @@ Owns the doctor's goal and, from R1-06, the plan, Today and re-planning. Spine s
 - `complete: true` needs every answer; it sets `completed_at` once. Later saves (R1-10's switch screen) keep it, so a
   finished doctor goes home on every app start; an unfinished one resumes at `step`.
 
-## Preview (PROVISIONAL until the planner, R1-06)
+## The planner (`domain/planner.ts`, pure)
+
+Its input is content's live topic map for the doctor's specialty (`TopicMapService.liveMap`: the book of that
+specialty with the most live topics, its TOC with each note's minutes per depth, high-yield flag, sections and number
+of checks) and learning's finished topics (`ProgressService.finished`). It is deliberately simple, so Rx can explain
+every number:
+
+1. **Order:** the taster (`TASTER_TOPIC_SLUG`, FUO) first when it is live, then high-yield topics in book order, then
+   the rest in book order.
+2. **Minutes:** each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
+   the doctor's **pace** once they have finished a note in one believable sitting (30%–400% of its minutes). Pace is
+   their time over the notes' time, rounded to 0.05 and kept within 0.6–1.6.
+3. **Days:** topics are laid end to end from the day the path started (`completed_at`, in the doctor's time zone), a
+   day holding the daily time; a topic longer than what is left of a day starts the next one.
+4. **Today:** the first topic not finished. Once a topic is finished today, today is done (`doneToday`) and the next
+   topic is offered as an optional head start.
+5. **Pace line:** on pace when the doctor has finished at least the topics the schedule placed before today; otherwise
+   "catching up" (no alarm colour).
+
+`status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
+plan) or `pathDone`. `session` is one topic per day: `recall` and `questions` are null until R1-07 (cards) and the
+question bank exist; `reason` is Rx's sentence (taster, high-yield and time to the exam, or book order). `progress`
+counts topics done and the percent of the pass's minutes; `week` marks the days (Mon–Sun, doctor's time zone) with
+any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
+break Today) and the streak; `firstMock` comes from the preview rule below.
+
+## The taster (spine step 8)
+
+`TasterService` names the taster topic (`fever-of-unknown-origin`). It is always first on a new path, free, and never
+metered: R1-08's meter asks `TasterService.isTaster(slug)` and exempts it. Finishing it (learning's
+`POST /v1/learning/topics/:slug/complete`) returns `firstTopic: true`, which the app turns into the First win screen.
+
+## Preview
 
 Computed by the server (`domain/preview.ts`) whenever there is a date and a daily time; the app never computes it.
 
-- One pass through the path takes `PASS_MINUTES = 5100` minutes of reading and questions.
+- One pass takes the planner's minutes: the live topic map's minutes at the doctor's depth. While those fall short of
+  the curriculum's planned pass (`plannedPassMinutes`, 5100 for each specialty today, because only a few notes are
+  live), the planned pass is used and `preview.provisional` is `true`.
 - The last 20% of the days to the exam (at most 90) are kept for mocks and final revision:
   `planDays = daysLeft − min(90, ⌊0.2 · daysLeft⌋)`.
-- `rounds = ⌊planDays · dailyMinutes / PASS_MINUTES⌋`; `roundsByMinutes` gives it for every daily time.
-- `pathDoneBy = today + ⌈rounds · PASS_MINUTES / dailyMinutes⌉` days (0 rounds: one pass, which ends after the exam).
-- `firstMock` = the first Sunday at least 21 days from today, or half-way to the exam when that comes first.
+- `rounds = ⌊planDays · dailyMinutes / pass⌋`; `roundsByMinutes` gives it for every daily time.
+- `pathDoneBy = today + ⌈rounds · pass / dailyMinutes⌉` days (0 rounds: one pass, which ends after the exam).
+- `firstMock` = the first Sunday at least 21 days from the path's start, or half-way to the exam when that comes first.
 - `monthsLeft` counts whole months ("That's 17 months").
 
-`PASS_MINUTES` is set so the approved Goal board's example holds (a first-year resident on 10 Dec 2026, exit exam
-May 2028: 15 min → 1 round, 30 → 2, 45 → 3; done by Nov 2027; first mock 3 Jan). The planner replaces the constant
-with the topic map's real minutes.
+The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
+15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
+
+## Reminders
+
+The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled job, the push adapter in
+`messaging`, WhatsApp) is a follow-up recorded in `LEDGER.md`. The push token is messaging's
+(`docs/domains/messaging.md`).
 
 ## Clients
 
 - The learner app's Welcome reads `GET /v1/path/profile` for a signed-in doctor and goes to `/onboarding/stage`,
-  `/onboarding/goal` or `/home` by `step`. Every answer is saved when given; saves run one after another.
-- `/home` is scaffolding until the taster (R1-05) and Today (R1-06).
+  `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
+- "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
+- `/today` is home: header with the countdown, the session card, the week and the path (phone stacked with a bottom
+  bar; tablet a rail and two columns; web a sidebar). Loading, offline, error and retry states; Me holds "Change my
+  goal" and sign out.
+- `/first-win` follows the first finished topic: blocks read and checks, then "When should Rx remind you?" (9 pm to
+  start), saved with `PUT /v1/path/reminder`, then the push permission prompt; a refusal shows the notifications-off
+  state.

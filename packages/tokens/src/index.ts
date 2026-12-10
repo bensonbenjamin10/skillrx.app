@@ -33,6 +33,12 @@ export const color = {
   asideMuted: '#8C97A8',
   asideLine: '#4C5B72',
   asideActive: '#7FD4C6',
+  // Today's session card (boards "Today", "Today, tablet", "Today, web"): an ink card with these on it.
+  sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line
+  sessionChip: '#1C2A3F', // "In today's note" section chips
+  sessionReason: '#D0D5DD', // Rx's reason
+  onAccentSoft: '#CFEDE8', // the quiet part of a label on teal ("· 3 min")
+  scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
 } as const;
 
 /**
