@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "topic": {
+    "slug": "acute-kidney-injury",
+    "title": "Acute kidney injury",
+    "book": "harrisons-21e",
+    "chapter": 310,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 12
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 9
+      }
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2297,
+      "to": 2310
+    },
+    "guidelines": [
+      "KDIGO 2012 Clinical Practice Guideline for AKI",
+      "MoHFW snakebite management protocol",
+      "Pradhan Mantri National Dialysis Programme"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-10T12:00:00Z"
+  },
+  "warmup": [
+    "q-aki-define",
+    "q-aki-hyperk"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-aki-define",
+      "level": 1,
+      "text": "Definition and staging (KDIGO)",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-aki-definition",
+      "content": [
+        {
+          "text": "AKI is a rapid fall in kidney function, recognised by a rise in creatinine or a fall in urine output. KDIGO defines it as "
+        },
+        {
+          "text": "any one of",
+          "bold": true
+        },
+        {
+          "text": ": a rise in serum creatinine of "
+        },
+        {
+          "text": "0.3 mg/dL (26.5 µmol/L) or more within 48 hours",
+          "bold": true
+        },
+        {
+          "text": "; a rise to "
+        },
+        {
+          "text": "1.5 times baseline or more",
+          "bold": true
+        },
+        {
+          "text": ", known or presumed to have happened within the previous 7 days; or "
+        },
+        {
+          "text": "urine output below 0.5 mL/kg/h for 6 hours",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aki-staging",
+      "caption": "KDIGO staging: use the highest stage met by either creatinine or urine output",
+      "columns": [
+        "Stage",
+        "Serum creatinine",
+        "Urine output"
+      ],
+      "rows": [
+        [
+          "1",
+          "1.5 to 1.9 times baseline, or a rise of 0.3 mg/dL or more",
+          "Below 0.5 mL/kg/h for 6 to 12 hours"
+        ],
+        [
+          "2",
+          "2.0 to 2.9 times baseline",
+          "Below 0.5 mL/kg/h for 12 hours or more"
+        ],
+        [
+          "3",
+          "3.0 times baseline or more, OR a rise to 4.0 mg/dL (353.6 µmol/L) or more, OR starting dialysis",
+          "Below 0.3 mL/kg/h for 24 hours or more, or anuria for 12 hours or more"
+        ]
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aki-creatinine-lag",
+      "content": [
+        {
+          "text": "Creatinine "
+        },
+        {
+          "text": "lags behind the injury",
+          "bold": true
+        },
+        {
+          "text": ": after a sudden loss of GFR it takes a day or more to rise, and it is not in a steady state. eGFR equations assume a steady state, so they mean little in AKI. Track the trend and the urine output."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aki-jaffe-trap",
+      "title": "Where people go wrong: a creatinine that is not creatinine",
+      "content": "The Jaffe (alkaline picrate) method, still common in Indian labs, reads some other substances as creatinine: acetoacetate in DKA and certain cephalosporins (such as cefoxitin) can raise the result falsely, while a very high bilirubin can lower it. Trimethoprim and cimetidine raise true creatinine by blocking its tubular secretion without any change in GFR. A creatinine rise that does not fit the story deserves a second look (an enzymatic assay, cystatin C) before it earns an AKI label."
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-define",
+      "questionId": "q-aki-define"
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-stage",
+      "questionId": "q-aki-stage"
+    },
+    {
+      "type": "heading",
+      "id": "h-aki-causes",
+      "level": 1,
+      "text": "Where is the problem: before, in or after the kidney",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-aki-causes",
+      "caption": "The three places AKI comes from",
+      "columns": [
+        "Where",
+        "Causes",
+        "Clues"
+      ],
+      "rows": [
+        [
+          "Prerenal (low perfusion)",
+          "Volume loss (diarrhoea, vomiting, bleeding, burns), heart failure, cirrhosis, sepsis, NSAIDs, ACE inhibitors or ARBs in a dry patient",
+          "Thirst, postural drop, concentrated urine, bland sediment; recovers within 24 to 72 hours of restoring perfusion"
+        ],
+        [
+          "Intrinsic (in the kidney)",
+          "Acute tubular necrosis (ischaemic, septic, nephrotoxic: aminoglycosides, contrast, myoglobin, haemoglobin); acute interstitial nephritis; glomerulonephritis; vascular (malignant hypertension, TMA, atheroemboli)",
+          "Muddy-brown granular casts (ATN); white cell casts, rash, new drug (AIN); red cell casts, haematuria, proteinuria (GN)"
+        ],
+        [
+          "Postrenal (obstruction)",
+          "Prostate, stones in a single kidney or both ureters, pelvic or bladder cancer, a blocked catheter, retroperitoneal fibrosis",
+          "Retention, a palpable bladder, hydronephrosis on ultrasound; fluctuating or absent urine output"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aki-indices",
+      "caption": "Urine indices: prerenal vs ATN",
+      "columns": [
+        "Test",
+        "Prerenal",
+        "ATN"
+      ],
+      "rows": [
+        [
+          "Fractional excretion of sodium (FENa)",
+          "Below 1%",
+          "Above 2%"
+        ],
+        [
+          "Fractional excretion of urea (FEUrea), reliable on diuretics",
+          "Below 35%",
+          "Above 50%"
+        ],
+        [
+          "Urine sodium",
+          "Below 20 mmol/L",
+          "Above 40 mmol/L"
+        ],
+        [
+          "Urine osmolality",
+          "Above 500 mOsm/kg",
+          "Below 350 mOsm/kg"
+        ],
+        [
+          "Sediment",
+          "Bland or hyaline casts",
+          "Muddy-brown granular casts, tubular epithelial cells"
+        ]
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aki-fena-trap",
+      "title": "Where people go wrong: the FENa",
+      "content": "Diuretics make the kidney waste sodium, so a patient on furosemide can be prerenal with a FENa above 1%: use FEUrea instead (below 35% suggests prerenal; above 50%, ATN). FEUrea has its own blind spots: sepsis, old age, osmotic diuresis (glucose, mannitol) and acetazolamide can blur it, so treat its grey zone of 35 to 50% as unhelpful. And a low FENa is not only prerenal: contrast nephropathy, rhabdomyolysis, early obstruction, glomerulonephritis and the cardiorenal and hepatorenal states can all have a FENa below 1%. FENa supports a story; it does not replace one."
+    },
+    {
+      "type": "pearl",
+      "id": "b-aki-ultrasound-pearl",
+      "content": [
+        {
+          "text": "In every new AKI without an obvious cause, "
+        },
+        {
+          "text": "exclude obstruction early",
+          "bold": true
+        },
+        {
+          "text": " with a bladder scan and kidney ultrasound. It is the most reversible cause, and the easiest to miss in an older man or a patient with a catheter."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-fena",
+      "questionId": "q-aki-fena"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-aki-algorithm",
+      "title": "New AKI: finding the cause",
+      "nodes": [
+        {
+          "id": "n-obstruction",
+          "text": "Bladder scan and kidney ultrasound: retention or hydronephrosis?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Postrenal: catheterise or relieve the obstruction (urology); watch for a post-obstructive diuresis."
+            },
+            {
+              "label": "No",
+              "to": "n-volume"
+            }
+          ]
+        },
+        {
+          "id": "n-volume",
+          "text": "Hypovolaemia or low effective circulating volume (history, examination, FEUrea below 35% or FENa below 1%)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Prerenal: isotonic crystalloid (balanced preferred) and treat the cause. Creatinine should improve in 24 to 72 hours; if not, think again."
+            },
+            {
+              "label": "No",
+              "to": "n-sediment"
+            }
+          ]
+        },
+        {
+          "id": "n-sediment",
+          "text": "Urine dipstick and microscopy?",
+          "branches": [
+            {
+              "label": "Muddy-brown granular casts",
+              "outcome": "ATN (ischaemic, septic or toxic): supportive care, stop nephrotoxins, dose drugs to the GFR."
+            },
+            {
+              "label": "Red cell casts or dysmorphic red cells, proteinuria",
+              "outcome": "Glomerulonephritis: urgent nephrology; ANCA, anti-GBM, complement, ANA; consider biopsy."
+            },
+            {
+              "label": "White cells or white cell casts, rash, a new drug",
+              "outcome": "Acute interstitial nephritis: stop the culprit (PPIs, NSAIDs, beta-lactams); nephrology for steroids."
+            },
+            {
+              "label": "Dipstick positive for blood, no red cells",
+              "outcome": "Pigment: rhabdomyolysis (check CK) or haemolysis. Generous fluids; watch potassium."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-aki-manage",
+      "level": 1,
+      "text": "Management",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-aki-bundle",
+      "style": "bullet",
+      "items": [
+        "Stop or avoid nephrotoxins: NSAIDs, aminoglycosides, IV contrast unless essential. Hold ACE inhibitors, ARBs, SGLT2 inhibitors, metformin and diuretics while unstable or dry.",
+        "Restore perfusion: isotonic crystalloids rather than colloids (KDIGO); balanced crystalloids are reasonable in critically ill patients. Add vasopressors in vasodilatory shock.",
+        "Do not use diuretics to prevent or treat AKI; use them only for fluid overload. Low-dose dopamine and fenoldopam have no role.",
+        "Re-dose every drug to the current kidney function and check levels (vancomycin, aminoglycosides).",
+        "Monitor urine output, daily weight, fluid balance, potassium, bicarbonate and creatinine.",
+        "Nutrition: 20 to 30 kcal/kg/day; protein 0.8 to 1.0 g/kg/day without dialysis, more on dialysis. Do not restrict protein to delay dialysis."
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aki-hyperk",
+      "content": [
+        {
+          "text": "Hyperkalaemia with ECG changes",
+          "bold": true
+        },
+        {
+          "text": " (peaked T waves, wide QRS, loss of P waves, a sine-wave pattern) is an emergency, treated in three steps. "
+        },
+        {
+          "text": "Protect the heart:",
+          "bold": true
+        },
+        {
+          "text": " calcium gluconate 10%, 10 mL IV over 5 to 10 minutes (UK guidance uses 30 mL, or 10 mL of 10% calcium chloride through a central line), repeated if the ECG does not improve; it does not lower potassium. "
+        },
+        {
+          "text": "Shift potassium into cells:",
+          "bold": true
+        },
+        {
+          "text": " 10 units of regular insulin with 25 g of glucose IV (check glucose hourly), and nebulised salbutamol 10 to 20 mg. "
+        },
+        {
+          "text": "Remove it:",
+          "bold": true
+        },
+        {
+          "text": " loop diuretics if the patient passes urine, potassium binders, and dialysis if it cannot be controlled. Sodium bicarbonate only helps if there is metabolic acidosis."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-aki-aeiou",
+      "mnemonic": "A-E-I-O-U",
+      "expansion": "Urgent dialysis for what medical treatment cannot control: Acidosis (severe metabolic); Electrolytes (hyperkalaemia); Intoxication (dialysable toxins: methanol, ethylene glycol, lithium, salicylates); Overload (pulmonary oedema not responding to diuretics); Uraemia (pericarditis, encephalopathy, bleeding)."
+    },
+    {
+      "type": "pearl",
+      "id": "b-aki-timing-pearl",
+      "content": [
+        {
+          "text": "A number alone does not start dialysis. Trials of 'early' versus 'standard' timing in critically ill patients (AKIKI, STARRT-AKI) found "
+        },
+        {
+          "text": "no survival benefit from starting before an urgent indication",
+          "bold": true
+        },
+        {
+          "text": ", and many patients in the standard arms recovered without ever needing it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-hyperk",
+      "questionId": "q-aki-hyperk"
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-rrt",
+      "questionId": "q-aki-rrt"
+    },
+    {
+      "type": "text",
+      "id": "b-aki-contrast",
+      "segments": [
+        "resident",
+        "pg"
+      ],
+      "content": "Contrast-associated AKI: the risk is real mainly in patients with an eGFR below about 30 mL/min/1.73 m², diabetes or volume depletion. Do not withhold an essential scan. For high-risk patients, give isotonic IV fluid before and after, use the lowest dose of low- or iso-osmolar contrast, and hold nephrotoxins. In the PRESERVE trial, N-acetylcysteine and sodium bicarbonate gave no benefit over saline."
+    },
+    {
+      "type": "text",
+      "id": "b-aki-followup",
+      "content": "AKI is not over at discharge. It raises the risk of chronic kidney disease, recurrent AKI and death. Review kidney function about 3 months after the episode (KDIGO), restart ACE inhibitors or ARBs and SGLT2 inhibitors deliberately once stable, and tell the patient and the next doctor about it."
+    },
+    {
+      "type": "heading",
+      "id": "h-aki-india",
+      "level": 1,
+      "text": "India vs the textbook",
+      "minutes": 2
+    },
+    {
+      "type": "india",
+      "id": "b-aki-india-causes",
+      "content": [
+        {
+          "text": "The textbook's AKI is mostly hospital-acquired: sepsis, surgery, contrast and drugs in older patients. In India, "
+        },
+        {
+          "text": "community-acquired AKI in young, previously healthy people",
+          "bold": true
+        },
+        {
+          "text": " is a large share: diarrhoeal illness, tropical infections (falciparum and vivax malaria, leptospirosis, scrub typhus, dengue), "
+        },
+        {
+          "text": "snakebite",
+          "bold": true
+        },
+        {
+          "text": " (Russell's viper above all), wasp and hornet stings, obstetric causes (septic abortion, postpartum haemorrhage, pre-eclampsia), poisoning (hair dye containing paraphenylenediamine, copper sulphate), and traditional or herbal remedies. These are often preventable, and patients reach care late. Baseline creatinine is usually unknown: use the lowest value during the admission, and judge by the trend."
+        }
+      ],
+      "sources": [
+        "ISN 0by25 initiative",
+        "Indian Society of Nephrology"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-aki-india-snake",
+      "content": [
+        {
+          "text": "Viper envenomation: the "
+        },
+        {
+          "text": "20-minute whole blood clotting test (20WBCT)",
+          "bold": true
+        },
+        {
+          "text": " at the bedside shows the coagulopathy. Give polyvalent anti-snake venom (ASV) early as the national protocol directs, watch urine output and potassium, and arrange dialysis when needed. The Pradhan Mantri National Dialysis Programme (under the National Health Mission) runs dialysis units in district hospitals, free for patients below the poverty line; it was built for chronic kidney failure, so whether it takes acute cases varies by state and unit. Acute peritoneal dialysis is a valid option where haemodialysis is not available."
+        }
+      ],
+      "sources": [
+        "MoHFW snakebite management protocol",
+        "Pradhan Mantri National Dialysis Programme"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-aki-snake-trap",
+      "title": "Where people go wrong: waiting for the snake",
+      "content": "Families often bring the dead snake, or none, and teams wait for an identification or for bleeding to appear. Indian polyvalent ASV covers the four commonest medically important species (cobra, common krait, Russell's viper, saw-scaled viper). A bite with an unclotted 20WBCT or other signs of systemic envenomation is treated now; a normal first test is repeated, because coagulopathy can appear hours later. One exception to know: the hump-nosed pit viper of the Western Ghats (Kerala, Tamil Nadu, Karnataka) can cause coagulopathy and AKI, and polyvalent ASV does not cover it."
+    },
+    {
+      "type": "question",
+      "id": "b-aki-q-snake",
+      "questionId": "q-aki-snake"
+    },
+    {
+      "type": "summary",
+      "id": "b-aki-summary",
+      "points": [
+        "KDIGO AKI: creatinine up by 0.3 mg/dL or more in 48 h, or 1.5 times baseline within 7 days, or urine output below 0.5 mL/kg/h for 6 h.",
+        "Stage by the worst of creatinine or urine output; a creatinine of 4.0 mg/dL or more is stage 3.",
+        "Creatinine lags; eGFR is meaningless outside a steady state; Jaffe assays can mislead.",
+        "Exclude obstruction early; FEUrea below 35% on diuretics means prerenal.",
+        "Stop nephrotoxins, restore perfusion with crystalloid, re-dose drugs; diuretics only for overload.",
+        "Hyperkalaemia with ECG changes: calcium gluconate, then insulin-glucose and salbutamol, then removal.",
+        "Dialyse for AEIOU that medicine cannot control, not for a number.",
+        "India: young, community-acquired AKI from diarrhoea, tropical infections, snakebite, obstetric causes and poisons. ASV for viper bites; free dialysis under PMNDP."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-aki-define",
+      "stem": "Which of these meets the KDIGO definition of AKI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Creatinine 1.0 to 1.3 mg/dL over 36 hours"
+        },
+        {
+          "key": "B",
+          "text": "Creatinine rising steadily from 1.0 to 1.4 mg/dL over 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Urine output 0.4 mL/kg/h for 4 hours"
+        },
+        {
+          "key": "D",
+          "text": "Blood urea rising from 40 to 70 mg/dL with a stable creatinine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A 40% rise feels bigger than a 0.3 mg/dL rise. But it is below 1.5 times baseline, and rising steadily over 10 days it never gains 0.3 mg/dL within any 48 hours.",
+          "C": "Oliguria is part of the definition, but it needs to last 6 hours, not 4.",
+          "D": "Urea rises in AKI, but also with dehydration, GI bleeding, steroids and high protein intake. KDIGO uses creatinine and urine output only."
+        },
+        "whyRight": "A rise of 0.3 mg/dL or more within 48 hours is AKI, even though 1.3 is still 'within the normal range'. Small, fast rises matter.",
+        "memoryCues": [
+          "Point three in forty-eight; one-and-a-half in seven days; half a mL for six hours."
+        ],
+        "allOptions": {
+          "A": "Correct: 0.3 mg/dL within 48 h.",
+          "B": "Below 1.5 times baseline, and too slow for the 0.3-in-48-hours rule.",
+          "C": "Too short; needs 6 hours.",
+          "D": "Urea is not a KDIGO criterion."
+        },
+        "references": [
+          {
+            "source": "KDIGO Clinical Practice Guideline for Acute Kidney Injury, 2012"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aki",
+        "definition"
+      ],
+      "teaches": [
+        "b-aki-definition"
+      ]
+    },
+    {
+      "id": "q-aki-stage",
+      "stem": "Baseline creatinine 1.5 mg/dL. Three days after sepsis it is 4.2 mg/dL (2.8 times baseline). Urine output has been 0.4 mL/kg/h for 8 hours. KDIGO stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage 1"
+        },
+        {
+          "key": "B",
+          "text": "Stage 2"
+        },
+        {
+          "key": "C",
+          "text": "Stage 3"
+        },
+        {
+          "key": "D",
+          "text": "Cannot stage without a 48-hour value"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The urine output (below 0.5 for 6 to 12 hours) fits stage 1, but you take the highest stage met by either criterion.",
+          "B": "2.8 times baseline is in the stage 2 band, and that is the calculation most people stop at. But a creatinine of 4.0 mg/dL or more is stage 3 on its own.",
+          "D": "The 48-hour window defines the 0.3 mg/dL rule; staging by ratio or absolute value does not need it."
+        },
+        "whyRight": "KDIGO stage 3 includes a rise to 4.0 mg/dL or more, whatever the ratio. Use the worst stage from creatinine or urine output: stage 3.",
+        "memoryCues": [
+          "Four is the floor of stage 3.",
+          "Stage by the worst signal."
+        ],
+        "allOptions": {
+          "A": "Only the urine-output criterion; take the highest.",
+          "B": "Ratio band only; misses the 4.0 rule.",
+          "C": "Correct.",
+          "D": "Staging does not need a 48-hour value."
+        },
+        "references": [
+          {
+            "source": "KDIGO Clinical Practice Guideline for Acute Kidney Injury, 2012"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Three ways into stage 3",
+          "body": "Creatinine three times baseline, creatinine 4.0 mg/dL or more, or starting dialysis. Any one is enough."
+        },
+        {
+          "kind": "concept",
+          "title": "Highest wins",
+          "body": "Stage by creatinine and by urine output separately, then take the worse of the two."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "1.5 to 4.2 is 2.8 times (stage 2 band), but 4.2 is above 4.0: stage 3."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "aki",
+        "staging"
+      ],
+      "teaches": [
+        "b-aki-staging"
+      ]
+    },
+    {
+      "id": "q-aki-fena",
+      "stem": "A patient with heart failure on furosemide develops AKI. FENa is 2.4% and FEUrea is 28%. Most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acute tubular necrosis"
+        },
+        {
+          "key": "B",
+          "text": "Prerenal AKI"
+        },
+        {
+          "key": "C",
+          "text": "Postrenal AKI"
+        },
+        {
+          "key": "D",
+          "text": "Acute interstitial nephritis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A FENa above 2% is the textbook ATN value. But furosemide makes the kidney excrete sodium, so FENa is unreliable here.",
+          "C": "Fractional excretions are often uninterpretable in obstruction, so it is a reasonable thought, but nothing here suggests obstruction, and FEUrea is clearly prerenal.",
+          "D": "Furosemide (a sulphonamide) is a recognised cause of AIN, which makes this tempting, but there is no rash, eosinophilia or white cell casts, and the FEUrea points to low perfusion."
+        },
+        "whyRight": "Urea handling is less affected by loop diuretics. A FEUrea below 35% indicates prerenal AKI even when FENa is raised by diuretics; here, low effective volume from heart failure and diuresis.",
+        "memoryCues": [
+          "On diuretics, ask urea, not sodium.",
+          "FEUrea below 35 = prerenal."
+        ],
+        "allOptions": {
+          "A": "FENa misleads on diuretics.",
+          "B": "Correct.",
+          "C": "No evidence of obstruction.",
+          "D": "No features of AIN."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Kidney Injury"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aki",
+        "urine-indices"
+      ],
+      "teaches": [
+        "b-aki-fena-trap",
+        "b-aki-indices"
+      ]
+    },
+    {
+      "id": "q-aki-hyperk",
+      "stem": "A patient with AKI has potassium 7.1 mmol/L and a broad QRS. First drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Calcium gluconate 10%, 10 mL IV over 5 to 10 minutes"
+        },
+        {
+          "key": "B",
+          "text": "Insulin 10 units with 25 g glucose IV"
+        },
+        {
+          "key": "C",
+          "text": "Nebulised salbutamol"
+        },
+        {
+          "key": "D",
+          "text": "Sodium bicarbonate IV"
+        },
+        {
+          "key": "E",
+          "text": "An oral potassium binder"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Insulin-glucose is the most effective way to lower potassium quickly, so it feels like the priority. It takes 15 to 30 minutes; the heart needs protecting now.",
+          "C": "Salbutamol also shifts potassium, but it is an add-on to insulin and does nothing for the membrane.",
+          "D": "Bicarbonate is part of the old hyperkalaemia list, but it helps only with metabolic acidosis and is slow.",
+          "E": "Binders remove potassium from the body, but over hours; they do not treat an ECG emergency."
+        },
+        "whyRight": "With ECG changes, the first step is membrane stabilisation: IV calcium works within minutes and protects against arrhythmia. It does not lower potassium, so shifting and removal follow at once.",
+        "memoryCues": [
+          "Calcium for the Cardiac membrane first; then Shift; then Remove."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Second step: shifts potassium.",
+          "C": "Second step, as an add-on.",
+          "D": "Only with acidosis.",
+          "E": "Third step: removal."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Acute Kidney Injury"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aki",
+        "hyperkalaemia"
+      ],
+      "teaches": [
+        "b-aki-hyperk"
+      ]
+    },
+    {
+      "id": "q-aki-rrt",
+      "stem": "Which patient with AKI needs urgent dialysis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Creatinine 6.2 mg/dL, alert, potassium 5.0, bicarbonate 20, not overloaded"
+        },
+        {
+          "key": "B",
+          "text": "Potassium 7.0 mmol/L with ECG changes persisting despite calcium, insulin-glucose and salbutamol, and little urine"
+        },
+        {
+          "key": "C",
+          "text": "Blood urea 150 mg/dL with no symptoms"
+        },
+        {
+          "key": "D",
+          "text": "Oliguria for 12 hours, euvolaemic, normal potassium and bicarbonate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A creatinine above 6 looks like 'kidneys have failed'. But no urgent complication is present, and starting early for a number did not improve survival in trials.",
+          "C": "A very high urea feels dangerous, but without uraemic complications (pericarditis, encephalopathy, bleeding) it is not an urgent indication.",
+          "D": "Oliguria is worrying, but with normal volume, potassium and acid-base status there is time to wait for recovery."
+        },
+        "whyRight": "Hyperkalaemia with ECG changes that medical treatment cannot control, in a patient who cannot excrete potassium, is an urgent indication (the E of AEIOU).",
+        "memoryCues": [
+          "Dialyse the complication, not the creatinine.",
+          "AEIOU: what medicine cannot fix."
+        ],
+        "allOptions": {
+          "A": "A number without a complication.",
+          "B": "Correct: refractory hyperkalaemia.",
+          "C": "No uraemic complication.",
+          "D": "No urgent indication."
+        },
+        "references": [
+          {
+            "source": "KDIGO Clinical Practice Guideline for Acute Kidney Injury, 2012"
+          },
+          {
+            "source": "STARRT-AKI Investigators. N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aki",
+        "dialysis"
+      ],
+      "teaches": [
+        "b-aki-aeiou",
+        "b-aki-timing-pearl"
+      ]
+    },
+    {
+      "id": "q-aki-snake",
+      "stem": "A farmer from rural Maharashtra is brought 10 hours after a snakebite on the foot. Local swelling, gum bleeding, blood unclotted at 20 minutes (20WBCT), urine output falling. Best management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Polyvalent anti-snake venom now, with supportive care and dialysis if needed"
+        },
+        {
+          "key": "B",
+          "text": "Fresh frozen plasma alone, and observe"
+        },
+        {
+          "key": "C",
+          "text": "Glucocorticoids and antihistamines"
+        },
+        {
+          "key": "D",
+          "text": "Wait for the snake to be identified before giving antivenom"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The bleeding looks like a clotting-factor problem, so plasma feels logical. Without neutralising the venom, the factors are consumed again.",
+          "C": "Steroids and antihistamines are part of managing antivenom reactions, which is why they come to mind, but they do not treat envenomation.",
+          "D": "Identifying the snake sounds rigorous, but Indian polyvalent ASV covers the big four, and the clinical syndrome plus an abnormal 20WBCT is enough to treat."
+        },
+        "whyRight": "An unclotted 20WBCT with bleeding is systemic envenomation, typical of Russell's viper, which also causes AKI. Polyvalent ASV is indicated now, with monitoring of urine output, potassium and creatinine, and dialysis if AKI progresses.",
+        "memoryCues": [
+          "Unclotted at 20 minutes = give ASV.",
+          "Viper: blood that won't clot and kidneys that stop."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Does not neutralise venom.",
+          "C": "For reactions, not envenomation.",
+          "D": "Delays life-saving treatment; ASV is polyvalent."
+        },
+        "references": [
+          {
+            "source": "MoHFW snakebite management protocol"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "aki",
+        "india",
+        "snakebite"
+      ],
+      "teaches": [
+        "b-aki-india-snake",
+        "b-aki-india-causes"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-aki-definition",
+      "front": "KDIGO AKI definition?",
+      "back": "Creatinine up 0.3 mg/dL or more in 48 h, OR 1.5 times baseline within 7 days, OR urine below 0.5 mL/kg/h for 6 h.",
+      "sourceBlockId": "b-aki-definition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aki-stage3",
+      "front": "KDIGO stage 3 by creatinine?",
+      "back": "3 times baseline, OR 4.0 mg/dL or more, OR starting dialysis.",
+      "sourceBlockId": "b-aki-staging",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aki-lag",
+      "front": "Why is eGFR unreliable in AKI?",
+      "back": "Creatinine lags and is not in a steady state; equations assume one.",
+      "sourceBlockId": "b-aki-creatinine-lag",
+      "kind": "auto"
+    },
+    {
+      "id": "c-aki-jaffe",
+      "front": "What can falsely raise a Jaffe creatinine?",
+      "back": "Acetoacetate (DKA) and some cephalosporins (e.g., cefoxitin).",
+      "sourceBlockId": "b-aki-jaffe-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aki-feurea",
+      "front": "Prerenal AKI in a patient on diuretics: which index?",
+      "back": "FEUrea below 35%.",
+      "sourceBlockId": "b-aki-fena-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aki-obstruction",
+      "front": "New unexplained AKI: first imaging?",
+      "back": "Bladder scan and kidney ultrasound to exclude obstruction.",
+      "sourceBlockId": "b-aki-ultrasound-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-aki-calcium",
+      "front": "Hyperkalaemia with ECG changes: first drug and dose?",
+      "back": "Calcium gluconate 10%, 10 mL IV over 5 to 10 min (repeat if needed).",
+      "sourceBlockId": "b-aki-hyperk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-aki-aeiou",
+      "front": "AEIOU indications for urgent dialysis?",
+      "back": "Acidosis, Electrolytes (K), Intoxication, Overload, Uraemic complications: when medicine cannot control them.",
+      "sourceBlockId": "b-aki-aeiou",
+      "kind": "auto"
+    },
+    {
+      "id": "c-aki-timing",
+      "front": "Does starting dialysis early (before an urgent indication) help survival?",
+      "back": "No (AKIKI, STARRT-AKI).",
+      "sourceBlockId": "b-aki-timing-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-aki-20wbct",
+      "front": "Snakebite, blood unclotted at 20 minutes: what next?",
+      "back": "Polyvalent anti-snake venom; monitor for AKI.",
+      "sourceBlockId": "b-aki-india-snake",
+      "kind": "manual"
+    }
+  ]
+}
