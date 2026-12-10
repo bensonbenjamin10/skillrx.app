@@ -4,6 +4,7 @@ import { ENV, type Env } from './config/env';
 import { ContentModule } from './modules/content';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
+import { LearningModule } from './modules/learning';
 import { OpsModule } from './modules/ops';
 import { PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
@@ -15,7 +16,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule],
+      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule],
       providers: [{ provide: ENV, useValue: env }, verificationProvider],
       exports: [ENV, verificationProvider],
     };

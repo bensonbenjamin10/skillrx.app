@@ -2,3 +2,4 @@
 export * from './identity';
 export * from './path';
 export * from './content';
+export * from './learning';

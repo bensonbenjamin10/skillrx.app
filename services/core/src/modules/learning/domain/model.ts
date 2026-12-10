@@ -1,0 +1,32 @@
+import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
+
+/** An answer as stored. `correct` was decided by the server when it was recorded. */
+export interface StoredAttempt {
+  id: string;
+  doctorId: string;
+  topicSlug: string;
+  topicVersion: number;
+  questionId: string;
+  phase: AttemptPhase;
+  chosen: OptionKey;
+  confidence: Confidence;
+  correct: boolean;
+  counted: boolean;
+  answeredAt: Date;
+}
+
+export type NewAttempt = Omit<StoredAttempt, 'counted'>;
+
+export interface StoredPosition {
+  blockId: string;
+  topicVersion: number;
+  at: Date;
+}
+
+/** The part of a live topic's answer key learning needs (content's `LiveAnswerKey`, by shape). */
+export interface AnswerKey {
+  version: number;
+  blockIds: string[];
+  warmup: string[];
+  questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
+}

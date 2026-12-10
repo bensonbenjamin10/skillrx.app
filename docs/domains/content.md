@@ -235,3 +235,6 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
   arrive with `correct` and the explanation so the reader works offline; attempts, Sure/Guess, results and the meter
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
 - The planner (R1-06) reads `GET /v1/books/:slug/toc`.
+- The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
+  the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
+  null when the topic is not live. It never reads content's tables (`learning.md`).
