@@ -1,14 +1,14 @@
 import { formatIndianMobile, type CodeChannel } from '@skillrx/contracts';
 import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
-import { Redirect, router } from 'expo-router';
+import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
 import { isCode, signInError } from '../../src/sign-in/errors';
-import { pendingSignIn, setPendingSignIn } from '../../src/sign-in/pending';
+import { pendingSignIn, setPendingSignIn, takeAfterSignIn } from '../../src/sign-in/pending';
 import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
 import { useCountdown } from '../../src/sign-in/useCountdown';
@@ -18,10 +18,13 @@ type Problem = { kind: 'invalid' | 'expired' | 'terms' | 'termsFailed' | 'other'
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
 const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
 
-/** Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. */
+/**
+ * Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. A page
+ * that sent the doctor here (the /connect-ai consent page) gets them back instead.
+ */
 function leaveSignIn() {
   if (router.canDismiss()) router.dismissAll();
-  router.replace('/');
+  router.replace((takeAfterSignIn() ?? '/') as Href);
 }
 const changeNumber = () => (router.canGoBack() ? router.back() : router.replace('/sign-in'));
 

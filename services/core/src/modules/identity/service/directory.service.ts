@@ -19,6 +19,13 @@ export class DirectoryService {
     return d ? publicNameOf(d.displayName, d.credentials) : null;
   }
 
+  /** Admin: a doctor's name and credentials. No such doctor: NOT_FOUND. */
+  async adminView(doctorId: string): Promise<AdminDoctor> {
+    const d = await this.accounts.findById(doctorId);
+    if (!d) throw new AppError('NOT_FOUND', 'No such doctor.');
+    return toAdminDoctor(d);
+  }
+
   /** Admin: sets or clears a doctor's credentials. No such doctor: NOT_FOUND. */
   async setCredentials(doctorId: string, credentials: string | null, adminId: string): Promise<AdminDoctor> {
     const d = await this.accounts.setCredentials(doctorId, credentials);

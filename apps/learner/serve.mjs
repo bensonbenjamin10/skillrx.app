@@ -1,0 +1,51 @@
+/* global process, URL */
+// The learner web app on Railway: serves the static `expo export` (dist-web) as a single-page app.
+// No dependencies: Node's http module only. Security headers per docs/domains/ops.md (the consent page must not be
+// framed). Hashed bundles are cached for a year; index.html never, so a deploy is picked up on the next load.
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(fileURLToPath(new URL('.', import.meta.url)), 'dist-web');
+const port = Number(process.env.PORT ?? 8080);
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.map': 'application/json',
+};
+const SECURITY = {
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, SECURITY).end();
+    return;
+  }
+  if (req.url === '/healthz') {
+    res.writeHead(200, { ...SECURITY, 'Content-Type': 'text/plain' }).end('ok');
+    return;
+  }
+  let path;
+  try {
+    path = normalize(decodeURIComponent((req.url ?? '/').split('?')[0]));
+  } catch {
+    res.writeHead(400, SECURITY).end();
+    return;
+  }
+  let file = join(root, path);
+  const isAsset = file.startsWith(root) && existsSync(file) && statSync(file).isFile();
+  if (!isAsset) file = join(root, 'index.html'); // client-side routes
+  const hashed = isAsset && /\/_expo\/|\/assets\//.test(path);
+  res.writeHead(200, {
+    ...SECURITY,
+    'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
+    'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
+  });
+  if (req.method === 'HEAD') res.end();
+  else createReadStream(file).pipe(res);
+}).listen(port, () => process.stdout.write(`learner web on :${port}\n`));

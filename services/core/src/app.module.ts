@@ -1,4 +1,5 @@
 import { type DynamicModule, Module } from '@nestjs/common';
+import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
 import { ContentModule } from './modules/content';
@@ -17,8 +18,8 @@ export class AppModule {
       module: AppModule,
       global: true,
       imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule],
-      providers: [{ provide: ENV, useValue: env }, verificationProvider],
-      exports: [ENV, verificationProvider],
+      providers: [{ provide: ENV, useValue: env }, verificationProvider, mcpEndpointProvider],
+      exports: [ENV, verificationProvider, mcpEndpointProvider],
     };
   }
 }

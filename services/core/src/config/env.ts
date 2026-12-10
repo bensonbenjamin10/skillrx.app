@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+/** An on/off switch: exactly "true" or "false"; unset is off. */
+const flag = z.enum(['true', 'false']).default('false').transform((v) => v === 'true');
+
 const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   /** Which deployment this is. Required, with no default, so a deploy that forgets it fails to boot. */
@@ -40,6 +43,16 @@ const Env = z.object({
     .default('')
     .transform((s) => s.split(',').map((h) => h.trim().toLowerCase()).filter(Boolean))
     .pipe(z.array(z.string().regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/, 'CONTENT_ASSET_HOSTS lists hostnames, like upload.wikimedia.org'))),
+  /**
+   * The admin connector for Claude and ChatGPT (ADR-0004). Off: /mcp, /oauth/* and the discovery documents are 404.
+   * Writes is a second switch: off, the connector reads only (write tools are neither listed nor callable).
+   */
+  ADMIN_MCP_ENABLED: flag,
+  ADMIN_MCP_WRITES_ENABLED: flag,
+  /** This API's public origin (https://api.skillrx.app): the OAuth issuer. Required outside local when the connector is on. */
+  PUBLIC_API_URL: z.url().optional(),
+  /** The learner web app's origin; its /connect-ai page is where an admin allows an AI app. Required outside local when the connector is on. */
+  LEARNER_WEB_URL: z.url().optional(),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });
@@ -55,6 +68,10 @@ function problems(env: Env): string[] {
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
     out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
+  if (env.ADMIN_MCP_ENABLED && env.APP_ENV !== 'local') {
+    if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');
+    if (!env.LEARNER_WEB_URL) out.push('LEARNER_WEB_URL (required when ADMIN_MCP_ENABLED is on outside local)');
+  }
   return out;
 }
 

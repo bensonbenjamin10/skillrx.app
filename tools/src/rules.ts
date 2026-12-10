@@ -65,6 +65,8 @@ const VENDOR_SDKS = [
   'twilio', '@google/genai', '@google/generative-ai', 'react-native-purchases', '@revenuecat/purchases-js',
   '@aws-sdk/client-s3', 'expo-server-sdk', '@cloudflare/realtimekit', '@cloudflare/realtimekit-react-native',
   'razorpay', 'firebase', 'firebase-admin', 'openai', '@anthropic-ai/sdk', 'livekit-server-sdk',
+  // The MCP protocol SDK (ADR-0004): only services/core/src/adapters/mcp speaks the protocol.
+  '@modelcontextprotocol/sdk',
 ];
 /** Banned outright: the stack ADR-0001 replaced. */
 const BANNED = ['@supabase/supabase-js', '@supabase/ssr', 'supabase'];

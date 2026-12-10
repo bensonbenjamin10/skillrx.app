@@ -18,6 +18,8 @@ export async function buildTestApp(
     JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
     ADMIN_PHONES: [],
     CONTENT_ASSET_HOSTS: [],
+    ADMIN_MCP_ENABLED: false,
+    ADMIN_MCP_WRITES_ENABLED: false,
     ...env,
   };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });

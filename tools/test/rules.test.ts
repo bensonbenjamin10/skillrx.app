@@ -40,6 +40,11 @@ describe('vendors', () => {
     expect(vendors({ path: 'apps/learner/app/a.tsx', text: "import Purchases from 'react-native-purchases';" })).toHaveLength(1);
     expect(vendors({ path: 'services/core/src/adapters/twilio/verify.adapter.ts', text: "import twilio from 'twilio';" })).toHaveLength(0);
   });
+  it('keeps the MCP SDK in its adapter (ADR-0004)', () => {
+    const text = "import { Server } from '@modelcontextprotocol/sdk/server/index.js';";
+    expect(vendors({ path: 'services/core/src/modules/ops/http/mcp.controller.ts', text })).toHaveLength(1);
+    expect(vendors({ path: 'services/core/src/adapters/mcp/sdk-endpoint.adapter.ts', text })).toHaveLength(0);
+  });
   it('fails a vendor URL outside an adapter', () => {
     expect(vendors({ path: 'services/core/src/x.ts', text: "fetch('https://verify.twilio.com/v2')" })).toHaveLength(1);
   });
