@@ -1,0 +1,237 @@
+# content
+
+Owns the `content` Postgres schema: the books notes are built from, their chapters, topics, every version of a
+topic's note (typed blocks, questions with Medico's explanation, cards) with its provenance and the doctor's
+sign-off, and an audit row for every admin write. Scaffolding for spine steps 8, 10 and 11: the reader (R1-04), the
+taster (R1-05) and the planner (R1-06) read from here. Real notes are R1-03, written against this spec.
+
+The canonical shapes live once in `@skillrx/contracts` (`content-blocks.ts`, `content-document.ts`, `content.ts`).
+This page is the authoring guide; where it and the contract disagree, the contract wins and this page is the bug.
+
+## Tables
+
+| Table | Holds | Notes |
+| --- | --- | --- |
+| `content.books` | `slug` (unique), `title`, `edition`, `short_label`, `specialty_id` | `specialty_id` is a curriculum catalogue id, checked by the service (no cross-context key). `short_label` is how page refs name the book ("H21" in "H21 p.134"). |
+| `content.chapters` | `book_id`, `number` (unique per book), `title`, `page_from`, `page_to` | |
+| `content.topics` | `slug` (unique, for good), `chapter_id`, `sort_order`, `live_version_id`, `withdrawn_at` | Placement is the live version's, copied on publish (before the first publish, the draft's). `(id, live_version_id)` references `topic_versions (topic_id, id)`, so the live version is always one of the topic's own. |
+| `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason` | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
+| `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
+
+Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
+key; a separate migration because the generator orders a foreign key before the unique key it needs), all generated.
+
+## Endpoints
+
+Learner routes need a signed-in doctor (`AuthGuard`). Admin routes need an admin (`AdminGuard` from identity:
+a phone in `ADMIN_PHONES`, checked on every request; no token is 401, a doctor is 403). Phase 1 has no console UI:
+the admin routes are what the ops connector (next item) calls in process, so each is complete on its own.
+
+| Route | Who | Does |
+| --- | --- | --- |
+| `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards. Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
+| `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
+| `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version). Empty chapters left out. For the planner. |
+| `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
+| `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. |
+| `GET /v1/admin/content/topics` | admin | Every topic: title, book, chapter, order, `learnerState` (`live` · `withdrawn` · `unpublished`), live version and reviewer, draft version and hash. |
+| `GET /v1/admin/content/audit` | admin | The newest 100 audit rows. |
+| `POST /v1/admin/content/validate` (any body) | admin | Dry run of an import. Always 200: `{valid, issues:[{path, message}] (up to 50), summary}`; the summary has the hash and the block ids kept, added and removed against the last published version. Writes nothing. |
+| `POST /v1/admin/content/import` (a document) | admin | Creates the topic's draft (and the topic, the first time). |
+| `GET /v1/admin/content/topics/:slug` | admin | The topic and every version: status, live, hash, provenance, sign-off, withdrawal. |
+| `GET /v1/admin/content/topics/:slug/draft` | admin | The draft with its document (as stored, not re-cross-checked, so a draft a since-tightened rule refuses is still shown) and block-id changes. No draft: `NOT_FOUND`. |
+| `PUT /v1/admin/content/topics/:slug/draft` (a document) | admin | Replaces the draft. The document's `topic.slug` must be `:slug`. No draft: `NOT_FOUND`. |
+| `DELETE /v1/admin/content/topics/:slug/draft` | admin | Discards the draft (kept as `discarded`). The live version is untouched. |
+| `POST /v1/admin/content/topics/:slug/publish` `{contentHash, note, acceptRemovedBlockIds?}` | admin | The sign-off: the calling admin signs off the draft whose hash they reviewed; it becomes the live version. The trust line names them from identity. |
+| `POST /v1/admin/content/topics/:slug/withdraw` `{reason}` | admin | Takes the topic away from learners. |
+
+## Lifecycle and invariants
+
+```
+import ─► draft ──sign-off──► published (live) ──withdraw──► nothing for learners
+            │  ▲ replace              ▲ the next version's sign-off supersedes it
+            └─► discarded
+```
+
+- **Nothing reaches a learner unsigned (D-19).** Only `published` versions are served, and a published row cannot
+  exist without its signer, the name on the trust line and the time. The signer is always the calling admin
+  (`signed_off_by`), so a sign-off cannot be attributed to someone else.
+- **The trust line's name comes from identity, not from the request.** At sign-off the service asks identity for the
+  signer's public name (`DirectoryService.publicName`: their display name, then the credentials an admin set, as
+  "A. Rao, MD"; see `identity.md`) and stores it as `reviewer_display`, so a later rename does not rewrite a signed
+  note. A signer with no display name is refused (`VALIDATION_FAILED` at `reviewer`): set it with `PATCH /v1/me`.
+- **Self-review is allowed, and recorded.** The product owner is today the only admin and the named reviewer, so the
+  admin who last edited a draft may sign it off. The version records it (`self_reviewed`, `signOff.selfReviewed` on
+  the admin routes, `selfReviewed` in the publish audit row), so a note signed off by its own editor can always be
+  found. Requiring a second reviewer later is a rule on this flag, not a schema change.
+- **The reviewer signs off a hash.** `contentHash` is the SHA-256 of the document's canonical JSON (keys sorted, no
+  whitespace). Publishing needs the draft's current hash: a draft replaced after the review is `CONFLICT`, so it
+  has to be reviewed again. Before publishing, the stored document is hashed again and must match the hash recorded
+  for it (`CONFLICT`, and `CONTENT_HASH_MISMATCH` logged, otherwise: the bytes changed outside the API); it is
+  validated again under the rules in force (a tightened rule refuses it with paths); and its book and chapter must
+  still exist. If the topic's published version changed while this was checked, the sign-off is `CONFLICT`.
+- **Anchors survive a new version.** Ink, saves, progress and attempts anchor to block and question ids, so against
+  the last published version (the live one, or the one withdrawn): a kept block id keeps its `type`, and a kept
+  question id keeps its `correct` answer and its option keys (`VALIDATION_FAILED` at `blocks.N.type`,
+  `questions.N.correct`, `questions.N.options`: give the changed thing a new id). Import, replace and validate refuse
+  these early; publish checks them again. A version that **removes** block ids can be imported (the response lists
+  them in `changes.removed`), but publish is refused (`VALIDATION_FAILED` at `acceptRemovedBlockIds`) until the
+  sign-off lists exactly those ids in `acceptRemovedBlockIds`: the reviewer confirms what learners lose.
+- **Versions are immutable.** A change to a published note is a new version: import a new draft, sign it off. The
+  previous version stays in the history (`published`, not live).
+- **Withdraw = `NOT_FOUND`, never a fall-back.** A topic is withdrawn because something in it is wrong, and the
+  version before may carry the same error, so learners get nothing until a new version is signed off. To restore an
+  older version, import its document as a new draft and sign it off. Withdrawal is recorded on the version
+  (`withdrawn_at`, `withdraw_reason`) and on the topic.
+- **Every admin write is audited** in the same transaction (`content.book.create|update`,
+  `content.chapter.create|update`, `content.draft.import|replace|discard`, `content.publish`, `content.withdraw`), with
+  the admin's id and the request's trace id. A request that changes nothing writes no audit row.
+- **Retries are answered, not repeated.** The same import or replace again (same hash) returns the draft; the same
+  sign-off again returns the topic; discarding when there is no draft and withdrawing a withdrawn topic return 200.
+  A *different* import while a draft exists is `CONFLICT` (replace it on purpose, or discard it). Importing, or
+  replacing the draft with, a document identical to the live version is `CONFLICT` (nothing to review).
+- **One writer at a time per topic.** Every topic write reads the topic under its row lock and decides from that state
+  (`domain/lifecycle.ts`), so two admins act one after the other. Two first imports of one slug make one topic and one
+  draft.
+- **Errors.** A malformed document is `VALIDATION_FAILED` (400) with `error.issues: [{path, message}]` (up to 50), paths
+  dotted from the document root (`blocks.3.content`). A missing book or chapter is `VALIDATION_FAILED` at `topic.book`
+  or `topic.chapter`. A malformed path parameter (slug, chapter number) is `NOT_FOUND`. Request bodies are limited to
+  2 MiB on the three routes that take a whole document (validate, import, replace draft: the route's `bodyLimit` in
+  the contract) and to 1 MiB everywhere else; a larger body is 413.
+- **The reader never fails on what was signed off.** `GET /v1/topics/:slug` and `GET …/draft` serve the stored document
+  in its field-by-field shape, without re-running the cross-checks, so a rule tightened after sign-off (an asset host
+  removed, say) does not turn a live note into a 500. Publish is where the current rules are enforced.
+
+## The import format (authoring spec)
+
+One JSON document per topic version, `schemaVersion: 1`. The pipeline writes it; an editor replaces it; the doctor
+signs off its hash; the reader is served it. Check a document with `POST /v1/admin/content/validate` before importing.
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "topic": {
+    "slug": "fever-of-unknown-origin",          // the topic's id for good: lowercase, digits, dashes
+    "title": "Fever of unknown origin",
+    "book": "harrisons-21e",                    // a book slug (PUT the book first)
+    "chapter": 20,                              // a chapter number in that book (PUT it first)
+    "order": 1,                                 // position in the chapter
+    "highYield": true,
+    "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }]
+  },
+  "source": { "pages": { "from": 134, "to": 140 }, "guidelines": ["ICMR 2024", "NTEP 2025"] },
+  "drafting": { "model": "gemini-2.5-pro", "draftedAt": "2026-12-10T09:00:00Z", "reviewModel": "gemini-2.5-pro" },
+  "warmup": ["q-fuo-duration"],                 // up to 3 question ids
+  "blocks": [ /* typed blocks, in reading order */ ],
+  "questions": [ /* see Questions */ ],
+  "cards": [ /* see Cards */ ]
+}
+```
+
+A complete, valid example using every block type (fictional, not medical content) is
+`services/core/test/fixtures/sample-topic.json`.
+
+### Rich text
+
+Wherever a block says *rich*, give either a plain string or a list of spans:
+`[{ "text": "Fever above " }, { "text": "38.3 °C", "bold": true }, { "text": "adult Still's", "concept": "adult-onset-stills", "italic": true }]`.
+`bold` and `italic` are `true` or left out. `concept` is a concept slug from the curriculum map (the peek card,
+R1-20); link sparingly, only what is worth a detour. No HTML or Markdown.
+
+### Blocks
+
+Every block has `type`, an `id` and optionally `page` (`{ "from": 134 }` or `{ "from": 134, "to": 135 }`: shown as
+"H21 p.134", the book's `shortLabel` from the trust line) and `segments` (the depths that show it; left out, every
+segment the topic serves). These are the 13 block types; `schemaVersion` stays 1 (nothing real is published yet).
+
+| `type` | Fields | Use |
+| --- | --- | --- |
+| `heading` | `level` 1 or 2, `text`, `minutes`? (1–120, level 1 only) | Level 1 starts a numbered section ("1 · What counts as FUO") and may carry its reading time; level 2 is a sub-heading. |
+| `text` | `content` (rich) | Teaching prose: a concept. |
+| `pearl` | `content` (rich) | A high-yield pearl. Becomes a card. |
+| `trap` | `title`?, `content` (rich) | "Where people go wrong": why the wrong answer felt right. |
+| `india` | `content` (rich), `sources` (1–10) | "India vs the textbook": where Indian practice differs (NTEP, ICMR, cost). |
+| `table` | `caption`?, `columns` (1–8), `rows` (each a list of rich cells, one per column) | |
+| `figure` | `kind` (`image` · `diagram` · `algorithm`), `url` (https, an allowed asset host), `sha256` (of the image file, 64 lowercase hex), `alt`, `caption`? (rich), `credit` | Real images first; a redraw says so in `credit` ("Redrawn from Harrison's Fig. 20-1"). The hash pins the picture the reviewer saw. |
+| `list` | `style` (`bullet` · `number`), `items` (rich, 1–40) | |
+| `mnemonic` | `mnemonic`, `expansion` (rich) | Becomes a card. |
+| `case` | `title`?, `presentation` (rich), `steps` (1–12: `prompt` rich, `questionId`?, `reveal` rich) | A case walked as a patient (case mode). |
+| `question` | `questionId` | An in-note question: shows that question here. |
+| `summary` | `points` (rich, 1–20) | |
+| `algorithm` | `title`?, `nodes` (1–30: `id`, `text`, `branches` 1–6 of `{label, to}` or `{label, outcome}`) | A small decision tree the reader steps through, starting at the first node. |
+
+An `algorithm` block, for example (fictional):
+
+```jsonc
+{
+  "type": "algorithm", "id": "b-fuo-workup", "title": "First steps",
+  "nodes": [
+    { "id": "n-duration", "text": "Fever above 38.3 °C for 3 weeks or more?",
+      "branches": [{ "label": "Yes", "to": "n-workup" }, { "label": "No", "outcome": "Not FUO: look for the usual causes." }] },
+    { "id": "n-workup", "text": "Cause found after the first work-up?",
+      "branches": [{ "label": "Yes", "outcome": "Treat the cause." }, { "label": "No", "outcome": "Classic FUO: go on to the next tier." }] }
+  ]
+}
+```
+
+Node ids are unique within the block; a branch has exactly one of `to` (a node of the same block) or `outcome` (the
+end of that path); the tree has no loops and every node can be reached from the first.
+
+### Questions
+
+```jsonc
+{
+  "id": "q-fuo-duration",
+  "stem": "How long must a fever last before it counts as FUO?",          // rich
+  "options": [{ "key": "A", "text": "1 week" }, { "key": "B", "text": "3 weeks" }],   // 2–5, keys A–E
+  "correct": "B",
+  "explanation": {
+    "whyYourPickFeltRight": { "A": "…" },   // one per WRONG option, and only those
+    "whyRight": "…",
+    "memoryCues": ["…"],                      // 1–5
+    "allOptions": { "A": "…", "B": "…" },     // one per option
+    "references": [{ "source": "Harrison's 21e, Ch. 20", "page": 134 }]
+  },
+  "stillConfused": [{ "kind": "opener", "title": "…", "body": "…" }],  // optional, 2–8 cards; kinds: opener, concept, compare, case, pearl, recap
+  "difficulty": "easy",                       // easy · medium · hard
+  "tags": ["fuo"],
+  "teaches": ["b-fuo-definition"]             // the block(s) that teach it; a wrong pick links back to the first
+}
+```
+
+### Cards
+
+`{ "id": "c-…", "front": rich, "back": rich, "sourceBlockId": "b-…", "kind": "auto" | "manual" }`. `auto`: made by the
+pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by an editor.
+
+### Rules the importer enforces
+
+1. Ids (`topic.slug`, block, question, card ids) are 1–64 lowercase letters, digits or dashes, unique within their
+   kind in the topic.
+2. **Keep block ids across versions.** Ink, saves and progress anchor to block ids. When you revise a block, keep its
+   id; give a new block a new id. The validate and import responses list ids kept, added and removed against the last
+   published version: a removed id orphans whatever learners anchored to it, so publish needs it listed in
+   `acceptRemovedBlockIds`. A kept block id keeps its type; a kept question id keeps its answer and option keys.
+3. Every `question` block, `case` step `questionId` and `warmup` id names a question in the document; every `teaches`
+   and card `sourceBlockId` names a block.
+4. **Retention, not recognition:** an in-note question sits after the block that teaches it, and never directly
+   under it (aim for one or two blocks later).
+5. Every wrong option has a *why it felt right*; every option has an *all options* line; `correct` is an option.
+6. A table row has exactly one cell per column. A figure URL is https on an allowed asset host, with no port; it has
+   `sha256`, `alt` and `credit`. Allowed hosts are the server's `CONTENT_ASSET_HOSTS` (comma-separated hostnames,
+   matched exactly); unset, `upload.wikimedia.org` only, because the images SOP sources real images from Wikimedia
+   Commons first. Our own asset host is added there when it exists.
+7. Only a level-1 heading has `minutes`. An algorithm is a tree (see above).
+8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
+9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
+
+## Clients
+
+- The reader (R1-04) renders `blocks` in order, shows a `question` block's question from `questions`, keeps the
+  explanation tabs in `explanation`, and shows `trust` as the trust line (book, edition, `shortLabel`, chapter, pages,
+  guidelines, reviewer, date: all from the version's provenance, one source). A block's `page` shows as
+  `${trust.book.shortLabel} p.${page.from}`.
+- **The topic payload carries answers for offline reading; grading, attempts and access stay server-side.** Questions
+  arrive with `correct` and the explanation so the reader works offline; attempts, Sure/Guess, results and the meter
+  are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
+- The planner (R1-06) reads `GET /v1/books/:slug/toc`.

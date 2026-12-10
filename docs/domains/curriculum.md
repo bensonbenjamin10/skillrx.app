@@ -1,7 +1,9 @@
 # curriculum
 
 Owns the reference catalogue: stages (segments), specialties and their textbooks, exams and their usual calendars.
-Later (R1-02): book → chapter → topic maps, syllabi and weightings. Spine steps 4–6.
+Later: syllabi and exam weightings. Spine steps 4–6. The book → chapter → topic map lives with the notes in
+`content` (R1-02, `content.md`): a topic exists because a note is built for it, and its placement is versioned and
+signed off with that note.
 
 ## Tables
 

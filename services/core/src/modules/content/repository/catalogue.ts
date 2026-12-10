@@ -1,0 +1,46 @@
+import type { SegmentId } from '@skillrx/contracts';
+import type { BookRecord, ChapterRecord } from '../domain/model';
+import type { Actor } from './topics';
+
+/** A live topic as the table of contents lists it (from the live version's document). */
+export interface TocTopic {
+  slug: string;
+  title: string;
+  order: number;
+  highYield: boolean;
+  segments: Array<{ segment: SegmentId; minutes: number }>;
+  version: number;
+}
+
+export interface AuditRecord {
+  at: Date;
+  actorId: string;
+  action: string;
+  target: string;
+  version: number | null;
+  detail: Record<string, unknown>;
+  traceId: string;
+}
+
+/** Port: books, chapters, the table of contents and the audit trail. Implemented by catalogue.repository.ts. */
+export interface Catalogue {
+  book(slug: string): Promise<BookRecord | null>;
+  chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null>;
+  /** Creates or updates a book by slug, with an audit row when anything changed. */
+  upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
+  /** Creates or updates a chapter of an existing book; null when the book does not exist. */
+  upsertChapter(
+    bookSlug: string,
+    number: number,
+    c: { title: string; pageFrom: number; pageTo: number | null },
+    actor: Actor,
+    now: Date,
+  ): Promise<{ chapter: ChapterRecord; changed: boolean } | null>;
+  /** Every book, with how many of its topics are live. */
+  books(): Promise<Array<BookRecord & { liveTopics: number }>>;
+  /** A book's chapters, each with its live topics in order; null when there is no such book. */
+  toc(bookSlug: string): Promise<{ book: BookRecord; chapters: Array<ChapterRecord & { topics: TocTopic[] }> } | null>;
+  /** The newest audit rows first. */
+  audit(limit: number): Promise<AuditRecord[]>;
+}
+export const CATALOGUE = Symbol('CATALOGUE');

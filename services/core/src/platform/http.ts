@@ -12,6 +12,16 @@ import { runWithTrace, traceIdFrom } from './trace';
  */
 export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CORS_ORIGINS'>): void {
   const fastify = app.getHttpAdapter().getInstance();
+  // A route that declares `bodyLimit` (the content import routes: 2 MiB) gets it; every other route keeps 1 MiB.
+  // Registered before app.init(), which is when Nest adds its routes.
+  const limits = bodyLimits();
+  fastify.addHook('onRoute', (opts) => {
+    const methods = Array.isArray(opts.method) ? opts.method : [opts.method];
+    for (const m of methods) {
+      const limit = limits.get(`${m} ${opts.url}`);
+      if (limit) opts.bodyLimit = limit;
+    }
+  });
   fastify.addHook('onRequest', (req, reply, done) => {
     const traceId = traceIdFrom(req.headers[TRACE_HEADER]);
     void reply.header(TRACE_HEADER, traceId);
@@ -39,6 +49,12 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
 export function fastifyOptions(env: Pick<Env, 'TRUST_PROXY_HOPS'>): FastifyServerOptions {
   const hops = env.TRUST_PROXY_HOPS;
   return { trustProxy: hops > 0 ? (_addr: string, i: number) => i < hops : false };
+}
+
+/** `METHOD path` → bytes, for every declared route with its own body limit. */
+export function bodyLimits(): Map<string, number> {
+  const all = Object.values(routes).flatMap((g) => Object.values(g) as Array<{ method: string; path: string; bodyLimit?: number }>);
+  return new Map(all.filter((r) => r.bodyLimit).map((r) => [`${r.method} ${r.path}`, r.bodyLimit!]));
 }
 
 /** The methods the browser may send: those of the declared routes, and HEAD. */

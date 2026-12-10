@@ -73,11 +73,18 @@ export type SignOutBody = RefreshBody;
 export const SignOutResponse = z.object({ ok: z.literal(true) });
 export type SignOutResponse = z.infer<typeof SignOutResponse>;
 
+/** `admin`: the doctor's phone is in the server's ADMIN_PHONES, checked on every request. Everyone else is `doctor`. */
+export const Role = z.enum(['doctor', 'admin']);
+export type Role = z.infer<typeof Role>;
+
 export const Me = z.object({
   id: z.uuid(),
   phone: PhoneE164,
   displayName: z.string().nullable(),
+  /** Professional credentials an admin recorded ("MD"), shown after the name where Rx names a reviewer. */
+  credentials: z.string().nullable(),
   termsVersion: z.string().nullable(),
+  role: Role,
 });
 export type Me = z.infer<typeof Me>;
 
@@ -100,6 +107,22 @@ export const UpdateMeBody = z
   .strict();
 export type UpdateMeBody = z.input<typeof UpdateMeBody>;
 
+/** Credentials as the trust line shows them after a reviewer's name ("MD", "MD, DNB"): one line, up to 60. */
+export const DoctorCredentials = z
+  .string()
+  .trim()
+  .min(1)
+  .max(60)
+  .regex(/^[^\p{C}]+$/u, 'credentials are one line of plain text');
+
+/** Admin: set (or clear, with null) a doctor's credentials. Only an admin can; a doctor cannot set their own. */
+export const SetCredentialsBody = z.object({ credentials: DoctorCredentials.nullable() }).strict();
+export type SetCredentialsBody = z.infer<typeof SetCredentialsBody>;
+export const DoctorIdParams = z.object({ id: z.uuid() }).strict();
+/** A doctor as an admin sees them. `publicName`: how Rx names them on a trust line; null until they have a display name. */
+export const AdminDoctor = z.object({ id: z.uuid(), displayName: z.string().nullable(), credentials: z.string().nullable(), publicName: z.string().nullable() });
+export type AdminDoctor = z.infer<typeof AdminDoctor>;
+
 export const identityRoutes = {
   startSignIn: route({ method: 'POST', path: '/v1/auth/start', body: StartSignInBody, response: StartSignInResponse }),
   verifySignIn: route({ method: 'POST', path: '/v1/auth/verify', body: VerifySignInBody, response: Session }),
@@ -108,6 +131,14 @@ export const identityRoutes = {
   terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
   me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
   updateMe: route({ method: 'PATCH', path: '/v1/me', body: UpdateMeBody, response: Me, auth: true }),
+  setCredentials: route({
+    method: 'PUT',
+    path: '/v1/admin/doctors/:id/credentials',
+    params: DoctorIdParams,
+    body: SetCredentialsBody,
+    response: AdminDoctor,
+    admin: true,
+  }),
 } as const;
 
 /**

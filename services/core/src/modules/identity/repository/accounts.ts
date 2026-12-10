@@ -4,6 +4,7 @@ export interface DoctorRow {
   id: string;
   phoneE164: string;
   displayName: string | null;
+  credentials: string | null;
   termsVersion: string | null;
 }
 
@@ -16,6 +17,8 @@ export interface Accounts {
   findById(id: string): Promise<DoctorRow | null>;
   /** Sets what the doctor asked to be called; null if there is no such doctor. */
   setDisplayName(id: string, displayName: string): Promise<DoctorRow | null>;
+  /** Sets or clears the doctor's credentials; null if there is no such doctor. */
+  setCredentials(id: string, credentials: string | null): Promise<DoctorRow | null>;
   /**
    * Counts recent sends and, if `decide` allows, records this one, atomically per phone and per IP key, so parallel
    * requests cannot all pass the same count. The send is recorded before the vendor is called.

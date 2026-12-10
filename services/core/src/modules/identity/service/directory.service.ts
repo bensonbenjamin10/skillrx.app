@@ -1,0 +1,36 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { AdminDoctor } from '@skillrx/contracts';
+import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
+import { publicNameOf } from '../domain/public-name';
+import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
+
+/**
+ * Who a doctor is in public. Other contexts ask here (never identity's tables): content names a note's reviewer from
+ * it. Credentials are set by an admin only, so a doctor cannot give themselves a degree on a trust line.
+ */
+@Injectable()
+export class DirectoryService {
+  constructor(@Inject(ACCOUNTS) private readonly accounts: Accounts) {}
+
+  /** The doctor's public name ("A. Rao, MD"); null when there is no such doctor or they have no display name yet. */
+  async publicName(doctorId: string): Promise<string | null> {
+    const d = await this.accounts.findById(doctorId);
+    return d ? publicNameOf(d.displayName, d.credentials) : null;
+  }
+
+  /** Admin: sets or clears a doctor's credentials. No such doctor: NOT_FOUND. */
+  async setCredentials(doctorId: string, credentials: string | null, adminId: string): Promise<AdminDoctor> {
+    const d = await this.accounts.setCredentials(doctorId, credentials);
+    if (!d) throw new AppError('NOT_FOUND', 'No such doctor.');
+    log.info('IDENTITY_CREDENTIALS_SET', 'an admin set a doctor\'s credentials', { doctorId, adminId, cleared: credentials === null });
+    return toAdminDoctor(d);
+  }
+}
+
+const toAdminDoctor = (d: DoctorRow): AdminDoctor => ({
+  id: d.id,
+  displayName: d.displayName,
+  credentials: d.credentials,
+  publicName: publicNameOf(d.displayName, d.credentials),
+});

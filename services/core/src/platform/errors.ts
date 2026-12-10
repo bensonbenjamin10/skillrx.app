@@ -19,9 +19,18 @@ const STATUS: Record<ErrorCode, number> = {
   INTERNAL: 500,
 };
 
-/** The one error type services throw. The code is the contract; the message is for humans. */
+export interface Issue {
+  path: string;
+  message: string;
+}
+
+/** The one error type services throw. The code is the contract; the message is for humans; `issues` name each problem's path. */
 export class AppError extends Error {
-  constructor(readonly code: ErrorCode, message: string) {
+  constructor(
+    readonly code: ErrorCode,
+    message: string,
+    readonly issues?: Issue[],
+  ) {
     super(message);
     this.name = 'AppError';
   }
@@ -50,7 +59,8 @@ export class ErrorFilter implements ExceptionFilter {
     const traceId = currentTraceId();
     if (code === 'INTERNAL') log.error(code, exception instanceof Error ? exception.message : String(exception), { stack: exception instanceof Error ? exception.stack : undefined });
     else log.warn(code, message);
-    const body: ApiError = { error: { code, message, traceId } };
+    const issues = exception instanceof AppError && exception.issues?.length ? exception.issues : undefined;
+    const body: ApiError = { error: { code, message, traceId, ...(issues ? { issues } : {}) } };
     // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
     const status = exception instanceof HttpException && code !== 'INTERNAL' ? exception.getStatus() : STATUS[code];
     void reply.status(status).send(body);

@@ -1,4 +1,4 @@
-import { ApiError, TRACE_HEADER, routes, type ErrorCode, type Route } from '@skillrx/contracts';
+import { ApiError, TRACE_HEADER, fillPath, routes, type ErrorCode, type Route } from '@skillrx/contracts';
 import type { z } from 'zod';
 
 /** A failed call, with the server's typed code and the trace id to quote in a support message. */
@@ -8,6 +8,8 @@ export class ApiCallError extends Error {
     message: string,
     readonly status: number,
     readonly traceId: string | null,
+    /** VALIDATION_FAILED on a structured body (a content import): each problem with its path. */
+    readonly issues: ReadonlyArray<{ path: string; message: string }> = [],
   ) {
     super(message);
     this.name = 'ApiCallError';
@@ -23,20 +25,23 @@ export interface ClientOptions {
   timeoutMs?: number;
 }
 
-type BodyOf<R> = R extends Route<z.ZodType, infer B> ? (B extends z.ZodType ? z.input<B> : undefined) : never;
-type ResOf<R> = R extends Route<infer Res, z.ZodType | undefined> ? z.infer<Res> : never;
+type AnyRoute = Route<z.ZodType, z.ZodType | undefined, z.ZodType | undefined>;
+type BodyOf<R> = R extends Route<z.ZodType, infer B, z.ZodType | undefined> ? (B extends z.ZodType ? z.input<B> : undefined) : never;
+type ParamsOf<R> = R extends Route<z.ZodType, z.ZodType | undefined, infer P> ? (P extends z.ZodType ? z.input<P> : undefined) : never;
+type ResOf<R> = R extends Route<infer Res, z.ZodType | undefined, z.ZodType | undefined> ? z.infer<Res> : never;
 
 /** Calls one declared route and validates the response against its contract. Nothing untyped crosses the seam. */
-export async function call<R extends Route<z.ZodType, z.ZodType | undefined>>(
+export async function call<R extends AnyRoute>(
   opts: ClientOptions,
   r: R,
   body?: BodyOf<R>,
+  params?: ParamsOf<R>,
 ): Promise<ResOf<R>> {
   const f = opts.fetch ?? fetch;
   const token = (await opts.getToken?.()) ?? null;
   let res: Response;
   try {
-    res = await f(opts.baseUrl.replace(/\/$/, '') + r.path, {
+    res = await f(opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined), {
       method: r.method,
       headers: {
         accept: 'application/json',
@@ -54,7 +59,7 @@ export async function call<R extends Route<z.ZodType, z.ZodType | undefined>>(
   const json: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = ApiError.safeParse(json);
-    if (err.success) throw new ApiCallError(err.data.error.code, err.data.error.message, res.status, err.data.error.traceId);
+    if (err.success) throw new ApiCallError(err.data.error.code, err.data.error.message, res.status, err.data.error.traceId, err.data.error.issues ?? []);
     throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId);
   }
   const parsed = r.response.safeParse(json);
@@ -63,16 +68,25 @@ export async function call<R extends Route<z.ZodType, z.ZodType | undefined>>(
 }
 
 type Routes = typeof routes;
-type Method<R> = BodyOf<R> extends undefined ? () => Promise<ResOf<R>> : (body: BodyOf<R>) => Promise<ResOf<R>>;
+/** A route without path parameters takes its body (if any); one with them takes the parameters first. */
+type Method<R> = ParamsOf<R> extends undefined
+  ? BodyOf<R> extends undefined
+    ? () => Promise<ResOf<R>>
+    : (body: BodyOf<R>) => Promise<ResOf<R>>
+  : BodyOf<R> extends undefined
+    ? (params: ParamsOf<R>) => Promise<ResOf<R>>
+    : (params: ParamsOf<R>, body: BodyOf<R>) => Promise<ResOf<R>>;
 export type SkillRxClient = { [C in keyof Routes]: { [N in keyof Routes[C]]: Method<Routes[C][N]> } };
 
 /** The typed client: one method per declared route, built from the contracts, so a new route cannot be missing. */
 export function createClient(opts: ClientOptions): SkillRxClient {
-  const out: Record<string, Record<string, (body?: unknown) => Promise<unknown>>> = {};
+  const out: Record<string, Record<string, (a?: unknown, b?: unknown) => Promise<unknown>>> = {};
   for (const [ctx, group] of Object.entries(routes)) {
     out[ctx] = {};
-    for (const [name, r] of Object.entries(group as Record<string, Route<z.ZodType, z.ZodType | undefined>>))
-      out[ctx][name] = (body?: unknown) => call(opts, r, body as never);
+    for (const [name, r] of Object.entries(group as Record<string, AnyRoute>))
+      out[ctx][name] = r.params
+        ? (params?: unknown, body?: unknown) => call(opts, r, body as never, params as never)
+        : (body?: unknown) => call(opts, r, body as never);
   }
   return out as unknown as SkillRxClient;
 }

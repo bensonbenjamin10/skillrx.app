@@ -1,0 +1,126 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { DbHandle } from '@skillrx/db';
+import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
+import { and, asc, count, desc, eq, isNotNull, sql } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import type { BookRecord, ChapterRecord } from '../domain/model';
+import { writeAudit } from './audit.repository';
+import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
+import type { Actor } from './topics';
+
+const bookCols = {
+  id: books.id,
+  slug: books.slug,
+  title: books.title,
+  edition: books.edition,
+  shortLabel: books.shortLabel,
+  specialtyId: books.specialtyId,
+  updatedAt: books.updatedAt,
+};
+const chapterCols = {
+  id: chapters.id,
+  bookId: chapters.bookId,
+  number: chapters.number,
+  title: chapters.title,
+  pageFrom: chapters.pageFrom,
+  pageTo: chapters.pageTo,
+  updatedAt: chapters.updatedAt,
+};
+
+@Injectable()
+export class DrizzleCatalogue implements Catalogue {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  async book(slug: string): Promise<BookRecord | null> {
+    const [r] = await this.handle.db.select(bookCols).from(books).where(eq(books.slug, slug)).limit(1);
+    return r ?? null;
+  }
+
+  async chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null> {
+    const [r] = await this.handle.db
+      .select({ book: bookCols, chapter: chapterCols })
+      .from(chapters)
+      .innerJoin(books, eq(books.id, chapters.bookId))
+      .where(and(eq(books.slug, bookSlug), eq(chapters.number, number)))
+      .limit(1);
+    return r ?? null;
+  }
+
+  async upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date) {
+    return this.handle.db.transaction(async (tx) => {
+      // Insert-or-nothing, then lock: two first PUTs on one slug make one book, and the later one updates it.
+      const ins = await tx.insert(books).values({ slug, ...b, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: books.slug }).returning({ id: books.id });
+      const created = ins.length > 0;
+      const [cur] = await tx.select(bookCols).from(books).where(eq(books.slug, slug)).for('update').limit(1);
+      const same = cur!.title === b.title && cur!.edition === b.edition && cur!.shortLabel === b.shortLabel && cur!.specialtyId === b.specialtyId;
+      if (same && !created) return { book: cur!, changed: false };
+      const [book] = same ? [cur!] : await tx.update(books).set({ ...b, updatedAt: now }).where(eq(books.id, cur!.id)).returning(bookCols);
+      const before = created ? null : { title: cur!.title, edition: cur!.edition, shortLabel: cur!.shortLabel, specialtyId: cur!.specialtyId };
+      await writeAudit(tx, actor, { action: created ? 'content.book.create' : 'content.book.update', target: `book:${slug}`, version: null, detail: { before, after: b } }, now);
+      return { book: book!, changed: true };
+    });
+  }
+
+  async upsertChapter(bookSlug: string, number: number, c: { title: string; pageFrom: number; pageTo: number | null }, actor: Actor, now: Date) {
+    return this.handle.db.transaction(async (tx) => {
+      const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).limit(1);
+      if (!book) return null;
+      const ins = await tx
+        .insert(chapters)
+        .values({ bookId: book.id, number, ...c, createdAt: now, updatedAt: now })
+        .onConflictDoNothing({ target: [chapters.bookId, chapters.number] })
+        .returning({ id: chapters.id });
+      const created = ins.length > 0;
+      const [cur] = await tx.select(chapterCols).from(chapters).where(and(eq(chapters.bookId, book.id), eq(chapters.number, number))).for('update').limit(1);
+      const same = cur!.title === c.title && cur!.pageFrom === c.pageFrom && cur!.pageTo === c.pageTo;
+      if (same && !created) return { chapter: cur!, changed: false };
+      const [chapter] = same ? [cur!] : await tx.update(chapters).set({ ...c, updatedAt: now }).where(eq(chapters.id, cur!.id)).returning(chapterCols);
+      const before = created ? null : { title: cur!.title, pageFrom: cur!.pageFrom, pageTo: cur!.pageTo };
+      await writeAudit(tx, actor, { action: created ? 'content.chapter.create' : 'content.chapter.update', target: `book:${bookSlug}/chapter:${number}`, version: null, detail: { before, after: c } }, now);
+      return { chapter: chapter!, changed: true };
+    });
+  }
+
+  async books(): Promise<Array<BookRecord & { liveTopics: number }>> {
+    const live = this.handle.db
+      .select({ bookId: chapters.bookId, n: count().as('n') })
+      .from(topics)
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .where(isNotNull(topics.liveVersionId))
+      .groupBy(chapters.bookId)
+      .as('live');
+    const rows = await this.handle.db
+      .select({ ...bookCols, liveTopics: sql<number>`coalesce(${live.n}, 0)::int` })
+      .from(books)
+      .leftJoin(live, eq(live.bookId, books.id))
+      .orderBy(asc(books.title));
+    return rows;
+  }
+
+  async toc(bookSlug: string) {
+    const book = await this.book(bookSlug);
+    if (!book) return null;
+    const chs = await this.handle.db.select(chapterCols).from(chapters).where(eq(chapters.bookId, book.id)).orderBy(asc(chapters.number));
+    // Only the topic's metadata is read out of the live document, never the whole note.
+    const meta = sql<{ title: string; highYield: boolean; segments: TocTopic['segments'] }>`${topicVersions.document}->'topic'`;
+    const rows = await this.handle.db
+      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta })
+      .from(topics)
+      .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .where(eq(chapters.bookId, book.id))
+      .orderBy(asc(topics.sortOrder), asc(topics.slug));
+    const chaptersOut = chs.map((c) => ({
+      ...c,
+      topics: rows
+        .filter((r) => r.chapterId === c.id)
+        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version })),
+    }));
+    return { book, chapters: chaptersOut };
+  }
+
+  async audit(limit: number): Promise<AuditRecord[]> {
+    const rows = await this.handle.db.select().from(audit).orderBy(desc(audit.at), desc(audit.id)).limit(limit);
+    return rows.map((r) => ({ at: r.at, actorId: r.actorId, action: r.action, target: r.target, version: r.version, detail: r.detail as Record<string, unknown>, traceId: r.traceId }));
+  }
+}

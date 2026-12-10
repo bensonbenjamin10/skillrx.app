@@ -1,0 +1,247 @@
+import { z } from 'zod';
+import { Block, CONTENT_SCHEMA_VERSION, ContentId, PageRef, RichText, Slug } from './content-blocks';
+import { SegmentId } from './curriculum';
+
+/** Option keys, in the order shown. */
+export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
+export type OptionKey = z.infer<typeof OptionKey>;
+
+/** A citation on the References tab. */
+export const Reference = z.object({ source: z.string().min(1).max(300), page: z.number().int().positive().optional() }).strict();
+
+/** One card of the "Still confused?" micro-deck (canon 07 part 5): a short lesson, then back to the same place. */
+export const MicroCard = z
+  .object({
+    kind: z.enum(['opener', 'concept', 'compare', 'case', 'pearl', 'recap']),
+    title: z.string().min(1).max(120),
+    body: RichText,
+  })
+  .strict();
+
+/**
+ * A question with Medico's tabbed explanation (canon 07 part 2). Tabs: why your pick felt right (one per WRONG
+ * option), why the answer is right, memory cues, all options (one per option), references.
+ */
+export const Question = z
+  .object({
+    id: ContentId,
+    stem: RichText,
+    options: z.array(z.object({ key: OptionKey, text: RichText }).strict()).min(2).max(5),
+    correct: OptionKey,
+    explanation: z
+      .object({
+        whyYourPickFeltRight: z.partialRecord(OptionKey, RichText),
+        whyRight: RichText,
+        memoryCues: z.array(RichText).min(1).max(5),
+        allOptions: z.partialRecord(OptionKey, RichText),
+        references: z.array(Reference).max(10).default([]),
+      })
+      .strict(),
+    /** Up to 8 cards, offered after two misses on this concept. */
+    stillConfused: z.array(MicroCard).min(2).max(8).optional(),
+    difficulty: z.enum(['easy', 'medium', 'hard']),
+    tags: z.array(z.string().min(1).max(60)).max(20).default([]),
+    /** The blocks that teach this. A wrong pick links back to the first. */
+    teaches: z.array(ContentId).min(1).max(10),
+  })
+  .strict();
+export type Question = z.infer<typeof Question>;
+
+/** A card for spaced recall. `auto`: made by the pipeline from a pearl, mnemonic or missed block; `manual`: written by an editor. */
+export const Card = z
+  .object({ id: ContentId, front: RichText, back: RichText, sourceBlockId: ContentId, kind: z.enum(['auto', 'manual']) })
+  .strict();
+export type Card = z.infer<typeof Card>;
+
+/** Each segment the topic serves, with its estimated reading time at that depth (canon 07 part 8). */
+export const TopicSegment = z.object({ segment: SegmentId, minutes: z.number().int().min(1).max(240) }).strict();
+
+/**
+ * The canonical import format: one JSON document per topic version. It is what the pipeline writes, what an
+ * editor replaces, what the reviewing doctor signs off (by its hash) and what the reader is served.
+ */
+export const TopicDocumentShape = z
+  .object({
+    schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+    topic: z
+      .object({
+        slug: Slug,
+        title: z.string().min(1).max(200),
+        /** The book (by slug) and chapter number it belongs to. Both must exist (PUT them first). */
+        book: Slug,
+        chapter: z.number().int().positive(),
+        /** Position within the chapter; ties are broken by slug. */
+        order: z.number().int().min(0).max(10_000),
+        highYield: z.boolean(),
+        segments: z.array(TopicSegment).min(1).max(4),
+      })
+      .strict(),
+    source: z
+      .object({
+        pages: PageRef,
+        /** Guideline sources named on the trust line ("ICMR 2024", "NTEP 2025"). */
+        guidelines: z.array(z.string().min(1).max(120)).max(10).default([]),
+      })
+      .strict(),
+    drafting: z
+      .object({
+        /** The model that drafted it ("gemini-2.5-pro"), or "editor" when written by hand. */
+        model: z.string().min(1).max(100),
+        draftedAt: z.iso.datetime({ offset: true }),
+        /** The stronger model that reviewed the draft (canon 04 step 3), if any. */
+        reviewModel: z.string().min(1).max(100).optional(),
+      })
+      .strict(),
+    /** Up to 3 warm-up questions (canon 07 part 4), by id. */
+    warmup: z.array(ContentId).max(3).default([]),
+    blocks: z.array(Block).min(1).max(300),
+    questions: z.array(Question).max(100).default([]),
+    cards: z.array(Card).max(200).default([]),
+  })
+  .strict();
+
+type Doc = z.infer<typeof TopicDocumentShape>;
+type Issue = { path: (string | number)[]; message: string };
+
+/**
+ * Hosts a figure url may point at when the server sets none (CONTENT_ASSET_HOSTS). Wikimedia Commons first, because
+ * the images SOP sources real images from Commons and PMC; our own asset host is added by env when it exists.
+ */
+export const DEFAULT_CONTENT_ASSET_HOSTS: readonly string[] = ['upload.wikimedia.org'];
+
+/** Deployment-dependent rules: which hosts figures may load from. */
+export interface ContentRules {
+  assetHosts?: readonly string[];
+}
+
+/** Why a figure url is not allowed, or null. https is the block schema's check, so it is not reported twice. */
+const figureUrlProblem = (url: string, hosts: readonly string[]): string | null => {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return 'not a url';
+  }
+  if (u.protocol !== 'https:') return null;
+  if (u.port || u.username || u.password) return 'a figure url has no port or credentials';
+  return hosts.includes(u.hostname.toLowerCase()) ? null : `host "${u.hostname}" is not an allowed asset host (${hosts.join(', ')})`;
+};
+
+type AlgorithmBlockT = Extract<Doc['blocks'][number], { type: 'algorithm' }>;
+
+/** An algorithm is a tree: unique node ids, each branch goes to a node or ends in an outcome, no cycles, all reachable. */
+function algorithmIssues(b: AlgorithmBlockT, at: (string | number)[], add: (path: Issue['path'], m: string) => void): void {
+  const ids = new Map(b.nodes.map((n, i) => [n.id, i] as const));
+  const bad = dupes(b.nodes.map((n) => n.id));
+  b.nodes.forEach((n, i) => {
+    if (bad.has(n.id)) add([...at, 'nodes', i, 'id'], `node id "${n.id}" is used more than once`);
+    n.branches.forEach((br, j) => {
+      const p = [...at, 'nodes', i, 'branches', j];
+      if ((br.to === undefined) === (br.outcome === undefined)) add(p, 'a branch has either `to` (a node) or `outcome`, not both or neither');
+      else if (br.to !== undefined && !ids.has(br.to)) add([...p, 'to'], `no node "${br.to}" in this algorithm`);
+    });
+  });
+  if (bad.size) return;
+  // Walk from the first node: a node seen again on the current path is a cycle; a node never seen is unreachable.
+  const state = new Map<string, 'open' | 'done'>();
+  let cycle = false;
+  const visit = (id: string): void => {
+    state.set(id, 'open');
+    for (const br of b.nodes[ids.get(id)!]!.branches) {
+      if (br.to === undefined || !ids.has(br.to)) continue;
+      const s = state.get(br.to);
+      if (s === 'open') cycle = true;
+      else if (!s) visit(br.to);
+    }
+    state.set(id, 'done');
+  };
+  visit(b.nodes[0]!.id);
+  if (cycle) add([...at, 'nodes'], 'the algorithm loops back on itself; it must be a tree');
+  b.nodes.forEach((n, i) => !state.has(n.id) && add([...at, 'nodes', i], `node "${n.id}" cannot be reached from the first node`));
+}
+
+const dupes = (ids: string[]): Set<string> => {
+  const seen = new Set<string>();
+  const out = new Set<string>();
+  for (const id of ids) (seen.has(id) ? out : seen).add(id);
+  return out;
+};
+
+/**
+ * The cross-reference rules a per-field schema cannot say, and the deployment's asset hosts. Pure; exported for
+ * tests. Paths point at the field to fix.
+ */
+export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
+  const hosts = rules.assetHosts ?? DEFAULT_CONTENT_ASSET_HOSTS;
+  const out: Issue[] = [];
+  const add = (path: Issue['path'], message: string) => out.push({ path, message });
+  const blockIdx = new Map(d.blocks.map((b, i) => [b.id, i] as const));
+  const qIds = new Set(d.questions.map((q) => q.id));
+  const segs = new Set(d.topic.segments.map((s) => s.segment));
+
+  const dupeCheck = (ids: string[], at: 'blocks' | 'questions' | 'cards', what: string) => {
+    const bad = dupes(ids);
+    ids.forEach((id, i) => bad.has(id) && add([at, i, 'id'], `${what} id "${id}" is used more than once`));
+  };
+  dupeCheck(d.blocks.map((b) => b.id), 'blocks', 'block');
+  dupeCheck(d.questions.map((q) => q.id), 'questions', 'question');
+  dupeCheck(d.cards.map((c) => c.id), 'cards', 'card');
+  if (dupes(d.topic.segments.map((s) => s.segment)).size) add(['topic', 'segments'], 'a segment is listed more than once');
+  if (d.source.pages.from < 1) add(['source', 'pages'], 'pages start at 1');
+
+  d.blocks.forEach((b, i) => {
+    b.segments?.forEach((s, j) => !segs.has(s) && add(['blocks', i, 'segments', j], `"${s}" is not one of the topic's segments`));
+    if (b.type === 'table')
+      b.rows.forEach((r, j) => r.length !== b.columns.length && add(['blocks', i, 'rows', j], `a row has ${r.length} cells; the table has ${b.columns.length} columns`));
+    if (b.type === 'heading' && b.level !== 1 && b.minutes !== undefined) add(['blocks', i, 'minutes'], 'only a level-1 heading has minutes');
+    if (b.type === 'figure') {
+      const problem = figureUrlProblem(b.url, hosts);
+      if (problem) add(['blocks', i, 'url'], problem);
+    }
+    if (b.type === 'algorithm') algorithmIssues(b, ['blocks', i], add);
+    if (b.type === 'case')
+      b.steps.forEach((s, j) => s.questionId && !qIds.has(s.questionId) && add(['blocks', i, 'steps', j, 'questionId'], `no question "${s.questionId}" in this topic`));
+    if (b.type !== 'question') return;
+    const q = d.questions.find((x) => x.id === b.questionId);
+    if (!q) {
+      add(['blocks', i, 'questionId'], `no question "${b.questionId}" in this topic`);
+      return;
+    }
+    // Retention, not recognition: never directly under the block that teaches it, and after it.
+    const prev = d.blocks[i - 1];
+    if (prev && q.teaches.includes(prev.id))
+      add(['blocks', i], `question "${q.id}" sits directly under "${prev.id}", which teaches it; move it one or two blocks later`);
+    const taught = q.teaches.map((t) => blockIdx.get(t)).filter((x): x is number => x !== undefined);
+    if (taught.length && Math.min(...taught) > i) add(['blocks', i], `question "${q.id}" comes before the block that teaches it`);
+  });
+
+  d.questions.forEach((q, i) => {
+    const keys = q.options.map((o) => o.key);
+    if (dupes(keys).size) add(['questions', i, 'options'], 'option keys must be different');
+    if (!keys.includes(q.correct)) add(['questions', i, 'correct'], `"${q.correct}" is not one of the options`);
+    const wrong = keys.filter((k) => k !== q.correct);
+    const why = q.explanation.whyYourPickFeltRight;
+    wrong.forEach((k) => !why[k] && add(['questions', i, 'explanation', 'whyYourPickFeltRight', k], `explain why ${k} felt right`));
+    Object.keys(why).forEach((k) => !wrong.includes(k as never) && add(['questions', i, 'explanation', 'whyYourPickFeltRight', k], `${k} is not a wrong option`));
+    const all = q.explanation.allOptions;
+    keys.forEach((k) => !all[k] && add(['questions', i, 'explanation', 'allOptions', k], `say something about option ${k}`));
+    Object.keys(all).forEach((k) => !keys.includes(k as never) && add(['questions', i, 'explanation', 'allOptions', k], `${k} is not an option`));
+    q.teaches.forEach((t, j) => !blockIdx.has(t) && add(['questions', i, 'teaches', j], `no block "${t}" in this topic`));
+  });
+
+  d.warmup.forEach((id, i) => !qIds.has(id) && add(['warmup', i], `no question "${id}" in this topic`));
+  if (dupes(d.warmup).size) add(['warmup'], 'a warm-up question is listed more than once');
+  d.cards.forEach((c, i) => !blockIdx.has(c.sourceBlockId) && add(['cards', i, 'sourceBlockId'], `no block "${c.sourceBlockId}" in this topic`));
+  return out;
+}
+
+/** A topic document, field by field and cross-checked against these rules. The server builds it from its env. */
+export const topicDocument = (rules: ContentRules = {}) =>
+  TopicDocumentShape.superRefine((d, ctx) => {
+    for (const i of documentIssues(d, rules)) ctx.addIssue({ code: 'custom', path: i.path, message: i.message });
+  });
+
+/** A topic document with the default asset hosts. This is the import contract; the server runs topicDocument(env rules). */
+export const TopicDocument = topicDocument();
+export type TopicDocument = z.infer<typeof TopicDocument>;
+export type TopicDocumentInput = z.input<typeof TopicDocument>;

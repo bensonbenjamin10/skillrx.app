@@ -16,6 +16,8 @@ export async function buildTestApp(
     CORS_ORIGINS: '',
     TRUST_PROXY_HOPS: 1,
     JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
+    ADMIN_PHONES: [],
+    CONTENT_ASSET_HOSTS: [],
     ...env,
   };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });

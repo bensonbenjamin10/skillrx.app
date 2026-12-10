@@ -38,4 +38,15 @@ describe('loadEnv', () => {
     expect(env.TWILIO_ACCOUNT_SID).toBeUndefined();
     expect(env.GEMINI_API_KEY).toBeUndefined();
   });
+  it('reads ADMIN_PHONES as a list of E.164 phones and refuses anything else', () => {
+    expect(loadEnv(base).ADMIN_PHONES).toEqual([]);
+    expect(loadEnv({ ...base, ADMIN_PHONES: ' +15555550101, +15555550102 ,' }).ADMIN_PHONES).toEqual(['+15555550101', '+15555550102']);
+    expect(() => loadEnv({ ...base, ADMIN_PHONES: '9800000001' })).toThrow(/ADMIN_PHONES/);
+  });
+
+  it('reads CONTENT_ASSET_HOSTS as lowercase hostnames; empty means the default list', () => {
+    expect(loadEnv(base).CONTENT_ASSET_HOSTS).toEqual([]);
+    expect(loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'Upload.Wikimedia.org, assets.example.org,' }).CONTENT_ASSET_HOSTS).toEqual(['upload.wikimedia.org', 'assets.example.org']);
+    expect(() => loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'https://x.org' })).toThrow(/CONTENT_ASSET_HOSTS/);
+  });
 });

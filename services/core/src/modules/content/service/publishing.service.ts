@@ -1,0 +1,100 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { AdminTopicDetail, AuditList, PublishBody, TopicDocument } from '@skillrx/contracts';
+import type { z } from 'zod';
+import { issuesOf } from '../../../platform/contract';
+import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
+import { DirectoryService } from '../../identity';
+import { blockIdChanges, keptIdIssues, removedIdIssues } from '../domain/document';
+import { decidePublish, decideWithdraw, type PublishCheck } from '../domain/lifecycle';
+import { draftOf, lastPublishedOf } from '../domain/model';
+import { CATALOGUE, type Catalogue } from '../repository/catalogue';
+import { TOPICS, type Actor, type Topics } from '../repository/topics';
+import { hashDocument } from './hash';
+import { validationFailed } from './issues';
+import { resolveDocument } from './placement';
+import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
+import { toDetail, toSummary } from './wire';
+
+/** Admin: the doctor's sign-off that publishes a draft (D-19), withdrawal, and the views around them. */
+@Injectable()
+export class PublishingService {
+  constructor(
+    @Inject(TOPICS) private readonly topics: Topics,
+    @Inject(CATALOGUE) private readonly catalogue: Catalogue,
+    @Inject(DirectoryService) private readonly directory: DirectoryService,
+    @Inject(DOCUMENT_SCHEMA) private readonly schema: DocumentSchema,
+  ) {}
+
+  async list() {
+    return { topics: (await this.topics.list()).map(toSummary) };
+  }
+
+  async detail(slug: string): Promise<AdminTopicDetail> {
+    const s = await this.topics.find(slug);
+    if (!s) throw new AppError('NOT_FOUND', `No topic "${slug}".`);
+    return toDetail(s);
+  }
+
+  /**
+   * Signs off the draft whose hash the reviewer read, as the calling admin, and makes it the live version. The trust
+   * line names the signer from identity (display name and credentials), never from the request. The draft is checked
+   * again first (its stored hash, the content rules, placement, id stability), so nothing goes live that its reviewer
+   * did not read or that a rule since tightened refuses.
+   */
+  async publish(slug: string, body: PublishBody, actor: Actor, now = new Date()): Promise<AdminTopicDetail> {
+    const reviewer = await this.directory.publicName(actor.doctorId);
+    if (!reviewer) throw validationFailed([{ path: 'reviewer', message: 'the trust line names you: set your name (PATCH /v1/me) before signing off' }]);
+    const check = await this.check(slug, body);
+    const sign = { contentHash: body.contentHash, note: body.note, signerId: actor.doctorId, reviewer, acceptedRemoved: body.acceptRemovedBlockIds ?? [] };
+    const res = await this.topics.mutate(slug, (s) => decidePublish(s, slug, sign, check), actor, now);
+    if (!res.ok) throw new AppError(res.refusal.code, res.refusal.message);
+    if (res.changed) log.info('CONTENT_PUBLISHED', `topic ${slug}`, { reviewer, signerId: actor.doctorId });
+    return toDetail(res.state);
+  }
+
+  /** Takes the topic away from learners (NOT_FOUND) until a new version is signed off. See decideWithdraw. */
+  async withdraw(slug: string, reason: string, actor: Actor, now = new Date()): Promise<AdminTopicDetail> {
+    const res = await this.topics.mutate(slug, (s) => decideWithdraw(s, slug, reason), actor, now);
+    if (!res.ok) throw new AppError(res.refusal.code, res.refusal.message);
+    if (res.changed) log.warn('CONTENT_WITHDRAWN', `topic ${slug}`, { reason });
+    return toDetail(res.state);
+  }
+
+  async audit(limit = 100): Promise<z.infer<typeof AuditList>> {
+    const rows = await this.catalogue.audit(limit);
+    return { entries: rows.map((r) => ({ ...r, at: r.at.toISOString() })) };
+  }
+
+  /**
+   * Checks the draft being signed off, before the lock. Only the draft with the reviewed hash is looked at: any other
+   * state is left to the decision under the lock (a retry, a changed draft, no draft), so this returns null there.
+   * The decision refuses if the published version compared against here is no longer the newest one.
+   */
+  private async check(slug: string, body: PublishBody): Promise<PublishCheck | null> {
+    const s = await this.topics.find(slug);
+    const d = draftOf(s);
+    if (!d || d.contentHash !== body.contentHash) return null;
+    const row = await this.topics.stored(d.id);
+    // Replaced since the state was read: leave it to the decision under the lock, which refuses the stale hash.
+    if (!row || row.contentHash !== body.contentHash) return null;
+    const stored = row.document as TopicDocument;
+    // The hash is what the reviewer signed; the stored document must still be exactly what it was computed from.
+    if (hashDocument(stored) !== row.contentHash) {
+      log.error('CONTENT_HASH_MISMATCH', `topic ${slug} draft ${d.version}: the stored document does not match its hash`);
+      throw new AppError('CONFLICT', `The stored draft (version ${d.version}) no longer matches the hash it was reviewed under. Replace it and review again.`);
+    }
+    const parsed = this.schema.safeParse(stored);
+    if (!parsed.success) throw validationFailed(issuesOf(parsed.error));
+    const r = await resolveDocument(this.catalogue, parsed.data);
+    if (!r.ok) throw validationFailed(r.issues);
+    const base = lastPublishedOf(s);
+    const published = base ? await this.topics.document(base.id) : null;
+    const issues = [
+      ...keptIdIssues(parsed.data, published),
+      ...removedIdIssues(blockIdChanges(parsed.data, published).removed, body.acceptRemovedBlockIds),
+    ];
+    if (issues.length) throw validationFailed(issues);
+    return { placement: r.placement, baseVersionId: base?.id ?? null };
+  }
+}

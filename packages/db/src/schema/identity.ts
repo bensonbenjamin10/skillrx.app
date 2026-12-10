@@ -8,6 +8,8 @@ export const doctors = identity.table('doctors', {
   id: uuid('id').primaryKey().defaultRandom(),
   phoneE164: text('phone_e164').notNull().unique(),
   displayName: text('display_name'),
+  /** Professional credentials ("MD"), set only by an admin; shown after the name where Rx names a reviewer. */
+  credentials: text('credentials'),
   /** The terms version the doctor last accepted, and when. Set at every sign-in. */
   termsVersion: text('terms_version'),
   termsAcceptedAt: timestamp('terms_accepted_at', { withTimezone: true }),

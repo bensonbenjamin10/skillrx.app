@@ -29,6 +29,8 @@ export const ApiError = z.object({
     code: ErrorCode,
     message: z.string(),
     traceId: z.string(),
+    /** VALIDATION_FAILED on a structured body (a content import): one entry per problem, with the path to fix. */
+    issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
   }),
 });
 export type ApiError = z.infer<typeof ApiError>;

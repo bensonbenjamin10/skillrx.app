@@ -1,0 +1,198 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { TopicDocument } from '@skillrx/contracts';
+import type { DbHandle } from '@skillrx/db';
+import { books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
+import { and, asc, desc, eq, getTableColumns, inArray, sql } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import type { Decision } from '../domain/lifecycle';
+import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
+import { writeAudit, type Tx } from './audit.repository';
+import type { Actor, LiveTopic, MutateResult, Topics } from './topics';
+
+type Q = DbHandle['db'] | Tx;
+type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document'> & { title: string };
+
+const topicCols = {
+  id: topics.id,
+  slug: topics.slug,
+  chapterId: topics.chapterId,
+  bookSlug: books.slug,
+  chapterNumber: chapters.number,
+  sortOrder: topics.sortOrder,
+  liveVersionId: topics.liveVersionId,
+  withdrawnAt: topics.withdrawnAt,
+};
+const { document: _document, ...versionTable } = getTableColumns(topicVersions);
+const versionCols = { ...versionTable, title: sql<string>`${topicVersions.document}->'topic'->>'title'` };
+
+const toVersion = (r: VersionRow): VersionRecord => ({
+  id: r.id,
+  version: r.version,
+  status: r.status as VersionStatus,
+  title: r.title,
+  contentHash: r.contentHash,
+  provenance: {
+    bookSlug: r.sourceBookSlug,
+    bookTitle: r.sourceBookTitle,
+    edition: r.sourceEdition,
+    bookShortLabel: r.sourceBookShortLabel,
+    chapterNumber: r.sourceChapterNumber,
+    chapterTitle: r.sourceChapterTitle,
+    pageFrom: r.sourcePageFrom,
+    pageTo: r.sourcePageTo,
+    draftingModel: r.draftingModel,
+    draftedAt: r.draftedAt,
+    reviewModel: r.reviewModel,
+  },
+  editedBy: r.editedBy,
+  signOff:
+    r.signedOffBy && r.reviewerDisplay && r.signedOffAt
+      ? { by: r.signedOffBy, reviewer: r.reviewerDisplay, note: r.signOffNote ?? '', at: r.signedOffAt, selfReviewed: r.selfReviewed ?? false }
+      : null,
+  withdrawn: r.withdrawnAt ? { at: r.withdrawnAt, reason: r.withdrawReason ?? '' } : null,
+  createdAt: r.createdAt,
+  updatedAt: r.updatedAt,
+});
+
+const draftValues = (d: Extract<Decision, { kind: 'createDraft' }>['draft'], actor: Actor, now: Date) => ({
+  status: 'draft',
+  schemaVersion: d.document.schemaVersion,
+  document: d.document,
+  contentHash: d.contentHash,
+  sourceBookSlug: d.provenance.bookSlug,
+  sourceBookTitle: d.provenance.bookTitle,
+  sourceEdition: d.provenance.edition,
+  sourceBookShortLabel: d.provenance.bookShortLabel,
+  sourceChapterNumber: d.provenance.chapterNumber,
+  sourceChapterTitle: d.provenance.chapterTitle,
+  sourcePageFrom: d.provenance.pageFrom,
+  sourcePageTo: d.provenance.pageTo,
+  draftingModel: d.provenance.draftingModel,
+  draftedAt: d.provenance.draftedAt,
+  reviewModel: d.provenance.reviewModel,
+  editedBy: actor.doctorId,
+  updatedAt: now,
+});
+
+@Injectable()
+export class DrizzleTopics implements Topics {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  private topicQuery(q: Q) {
+    return q.select(topicCols).from(topics).innerJoin(chapters, eq(chapters.id, topics.chapterId)).innerJoin(books, eq(books.id, chapters.bookId));
+  }
+
+  private async versionsOf(q: Q, topicIds: string[]): Promise<Map<string, VersionRecord[]>> {
+    const out = new Map<string, VersionRecord[]>(topicIds.map((id) => [id, []]));
+    if (!topicIds.length) return out;
+    const rows = await q.select(versionCols).from(topicVersions).where(inArray(topicVersions.topicId, topicIds)).orderBy(desc(topicVersions.version));
+    for (const r of rows) out.get(r.topicId)?.push(toVersion(r));
+    return out;
+  }
+
+  private async stateOf(q: Q, topic: TopicRecord | undefined): Promise<TopicState | null> {
+    if (!topic) return null;
+    return { topic, versions: (await this.versionsOf(q, [topic.id])).get(topic.id) ?? [] };
+  }
+
+  async find(slug: string): Promise<TopicState | null> {
+    const [t] = await this.topicQuery(this.handle.db).where(eq(topics.slug, slug)).limit(1);
+    return this.stateOf(this.handle.db, t);
+  }
+
+  async list(): Promise<TopicState[]> {
+    const ts = await this.topicQuery(this.handle.db).orderBy(asc(books.slug), asc(chapters.number), asc(topics.sortOrder), asc(topics.slug));
+    const vs = await this.versionsOf(this.handle.db, ts.map((t) => t.id));
+    return ts.map((topic) => ({ topic, versions: vs.get(topic.id) ?? [] }));
+  }
+
+  async live(slug: string): Promise<LiveTopic | null> {
+    const [r] = await this.handle.db
+      .select({ slug: topics.slug, version: versionCols, document: topicVersions.document })
+      .from(topics)
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
+      .where(eq(topics.slug, slug))
+      .limit(1);
+    return r ? { slug: r.slug, version: toVersion(r.version), document: r.document as TopicDocument } : null;
+  }
+
+  async document(versionId: string): Promise<TopicDocument | null> {
+    const [r] = await this.handle.db.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
+    return (r?.d as TopicDocument | undefined) ?? null;
+  }
+
+  async stored(versionId: string): Promise<{ document: unknown; contentHash: string } | null> {
+    const [r] = await this.handle.db
+      .select({ document: topicVersions.document, contentHash: topicVersions.contentHash })
+      .from(topicVersions)
+      .where(eq(topicVersions.id, versionId))
+      .limit(1);
+    return r ?? null;
+  }
+
+  mutate(slug: string, decide: (state: TopicState | null) => Decision, actor: Actor, now: Date): Promise<MutateResult> {
+    return this.handle.db.transaction(async (tx) => {
+      // Lock the topic row only (not its chapter or book), so work on other topics is never queued behind this one.
+      const lock = async () => {
+        await tx.select({ id: topics.id }).from(topics).where(eq(topics.slug, slug)).for('update');
+        return this.stateOf(tx, (await this.topicQuery(tx).where(eq(topics.slug, slug)).limit(1))[0]);
+      };
+      let state = await lock();
+      let d = decide(state);
+      if (d.kind === 'createDraft' && !state) {
+        const inserted = await tx
+          .insert(topics)
+          .values({ slug, chapterId: d.placement!.chapterId, sortOrder: d.placement!.sortOrder, createdAt: now, updatedAt: now })
+          .onConflictDoNothing({ target: topics.slug })
+          .returning({ id: topics.id });
+        // Lost a race with another first import: decide again on the winner's topic, under its lock.
+        state = await lock();
+        if (!inserted.length) d = decide(state);
+      }
+      if (d.kind === 'refuse') return { ok: false as const, refusal: d.refusal };
+      if (!state) throw new Error(`content: decision ${d.kind} on a topic that does not exist`);
+      if (d.kind === 'noop') return { ok: true as const, state, changed: false };
+      await this.apply(tx, state, d, actor, now);
+      return { ok: true as const, state: (await lock())!, changed: true };
+    });
+  }
+
+  private async apply(tx: Tx, s: TopicState, d: Exclude<Decision, { kind: 'refuse' | 'noop' }>, actor: Actor, now: Date): Promise<void> {
+    const t = s.topic;
+    const draft = s.versions.find((v) => v.status === 'draft');
+    const setTopic = (v: Partial<typeof topics.$inferInsert>) => tx.update(topics).set({ ...v, updatedAt: now }).where(eq(topics.id, t.id));
+    switch (d.kind) {
+      case 'createDraft':
+        await tx.insert(topicVersions).values({ topicId: t.id, version: d.version, ...draftValues(d.draft, actor, now), createdAt: now });
+        if (d.placement) await setTopic({ chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
+        break;
+      case 'replaceDraft':
+        await tx.update(topicVersions).set(draftValues(d.draft, actor, now)).where(eq(topicVersions.id, draft!.id));
+        if (d.placement) await setTopic({ chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
+        break;
+      case 'discardDraft':
+        await tx.update(topicVersions).set({ status: 'discarded', updatedAt: now }).where(eq(topicVersions.id, draft!.id));
+        break;
+      case 'publish':
+        await tx
+          .update(topicVersions)
+          .set({
+            status: 'published',
+            signedOffBy: actor.doctorId,
+            reviewerDisplay: d.signOff.reviewer,
+            signOffNote: d.signOff.note,
+            selfReviewed: d.signOff.selfReviewed,
+            signedOffAt: now,
+            updatedAt: now,
+          })
+          .where(eq(topicVersions.id, draft!.id));
+        await setTopic({ liveVersionId: draft!.id, withdrawnAt: null, chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
+        break;
+      case 'withdraw':
+        await tx.update(topicVersions).set({ withdrawnAt: now, withdrawReason: d.reason, updatedAt: now }).where(eq(topicVersions.id, t.liveVersionId!));
+        await setTopic({ liveVersionId: null, withdrawnAt: now });
+        break;
+    }
+    await writeAudit(tx, actor, { action: d.audit.action, target: `topic:${t.slug}`, version: d.audit.version, detail: d.audit.detail }, now);
+  }
+}
