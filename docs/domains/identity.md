@@ -51,3 +51,15 @@ Other contexts guard routes with `AuthGuard` and read the doctor with `@CurrentD
 - The dev sender (no Twilio keys) accepts one configured code. `APP_ENV` is required with no default; production
   refuses the dev sender, `NODE_ENV=production` cannot run as `local`, and staging must set its own
   `DEV_VERIFICATION_CODE`. The dev sender keeps pending codes in memory, so staging on it runs one replica.
+
+## Clients
+
+- The learner app signs in at `/sign-in` (number) and `/sign-in/code` (code). India only in release 1: the app
+  turns what was typed into E.164 with `indianMobileToE164` from `@skillrx/contracts` before sending.
+- The code screen checks itself once six digits are in. It offers a resend only after `resendAfterSeconds`, and the
+  channels in `alternatives` as "Get it by SMS instead". `CODE_DELAYED` still opens the code screen.
+- On `TERMS_OUTDATED` the app refetches `GET /v1/terms`, shows the change and its link, and retries only when the
+  doctor taps "Accept and continue". It never accepts newer terms on the doctor's behalf.
+- One `SessionManager` per app (`@skillrx/api-client`) holds the session: SecureStore on phone and tablet,
+  `localStorage` on web until R0-010 moves the web refresh token to an httpOnly cookie. Refresh is single flight;
+  `CONFLICT` reloads the stored session; `UNAUTHENTICATED` signs out; a network failure keeps the session.

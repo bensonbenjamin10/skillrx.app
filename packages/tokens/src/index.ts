@@ -28,6 +28,11 @@ export const color = {
   danger: '#B42318',
   dangerStrong: '#D92D20',
   dangerTint: '#FEF3F2',
+  // The dark side panel on wide screens (sign-in on web): text and step marks on ink.
+  asideText: '#B6BFCC',
+  asideMuted: '#8C97A8',
+  asideLine: '#4C5B72',
+  asideActive: '#7FD4C6',
 } as const;
 
 export const night = {

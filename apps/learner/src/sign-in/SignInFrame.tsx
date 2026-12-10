@@ -1,0 +1,50 @@
+import { color, font, space, touchTarget } from '@skillrx/tokens';
+import { Screen, useLayout } from '@skillrx/ui';
+import { router } from 'expo-router';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SignInAside } from './SignInAside';
+
+/**
+ * The frame both sign-in steps share (boards "Your WhatsApp number", "Sign in (tablet)", "Sign in (web)"):
+ * phone edge to edge with a back arrow; tablet a white card under a brand bar; web the dark side panel beside it.
+ */
+export function SignInFrame({ children }: { children: ReactNode }) {
+  const { layoutClass } = useLayout('form', true);
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  return (
+    <Screen kind="form" card aside={<SignInAside />}>
+      {layoutClass === 'tablet' ? (
+        <View style={styles.bar}>
+          <View style={styles.brand}>
+            <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+            <Text style={styles.name}>SkillRx</Text>
+          </View>
+          <Pressable accessibilityRole="button" onPress={back} style={styles.hit}>
+            <Text style={styles.backText}>Back</Text>
+          </Pressable>
+        </View>
+      ) : null}
+      {layoutClass === 'phone' ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={back} style={[styles.hit, styles.arrow]}>
+          <Text style={styles.arrowText}>←</Text>
+        </Pressable>
+      ) : null}
+      {layoutClass === 'desktop' ? <View style={styles.desktopTop} /> : null}
+      {children}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  desktopTop: { height: 72 },
+  bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xxl },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  mark: { width: 30, height: 30, borderRadius: 9, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 11 },
+  name: { color: color.ink, fontFamily: font.headingBold, fontSize: 17 },
+  hit: { minHeight: touchTarget, minWidth: touchTarget, justifyContent: 'center' },
+  backText: { color: color.tealText, fontFamily: font.uiSemibold, fontSize: 15 },
+  arrow: { marginLeft: -10, alignSelf: 'flex-start', alignItems: 'center' },
+  arrowText: { color: color.ink, fontSize: 24 },
+});

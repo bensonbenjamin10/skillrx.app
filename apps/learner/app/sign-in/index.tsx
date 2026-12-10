@@ -1,0 +1,86 @@
+import { indianMobileToE164, type CodeChannel } from '@skillrx/contracts';
+import { color, font, space } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { Redirect, router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useSession } from '../../src/session/context';
+import { isCode, signInError } from '../../src/sign-in/errors';
+import { setPendingSignIn } from '../../src/sign-in/pending';
+import { PhoneField } from '../../src/sign-in/PhoneField';
+import { SignInFrame } from '../../src/sign-in/SignInFrame';
+import { TermsNote } from '../../src/sign-in/TermsNote';
+import { useTerms } from '../../src/sign-in/useTerms';
+
+/** Spine step 2a: the WhatsApp number (boards "Your WhatsApp number", "Sign in (tablet)", "Sign in (web)"). */
+export default function PhoneEntry() {
+  const { client, status } = useSession();
+  const inflight = useRef(false); // a double tap or Enter plus a tap must not spend two of the three sends
+  const { terms } = useTerms();
+  const [number, setNumber] = useState('');
+  const [busy, setBusy] = useState<CodeChannel | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => setPendingSignIn(null), []); // a fresh start: an old, unfinished code screen can't be reopened
+
+  if (status === 'signedIn') return <Redirect href="/" />;
+
+  const send = async (channel?: CodeChannel) => {
+    if (inflight.current) return;
+    const phone = indianMobileToE164(number);
+    if (!phone) {
+      setError('Enter your 10-digit mobile number, like 98765 43210.');
+      return;
+    }
+    inflight.current = true;
+    setError(null);
+    setBusy(channel ?? 'whatsapp');
+    try {
+      const r = await client.identity.startSignIn({ phone, channel });
+      setPendingSignIn({ phone, channel: r.channel, resendAfterSeconds: r.resendAfterSeconds, alternatives: r.alternatives, delayed: false });
+      router.push('/sign-in/code');
+    } catch (e) {
+      // The send timed out at the provider; the code may still arrive, so the code screen waits for it.
+      if (isCode(e, 'CODE_DELAYED')) {
+        setPendingSignIn({ phone, channel: channel ?? 'whatsapp', resendAfterSeconds: 0, alternatives: channel === 'sms' ? [] : ['sms'], delayed: true });
+        router.push('/sign-in/code');
+      } else setError(signInError(e));
+    } finally {
+      inflight.current = false;
+      setBusy(null);
+    }
+  };
+
+  return (
+    <SignInFrame>
+      <Text accessibilityRole="header" style={styles.title}>Your WhatsApp number</Text>
+      <Text style={styles.lede}>We'll send a 6-digit code. No password to remember.</Text>
+      <View style={styles.field}>
+        <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} invalid={!!error} />
+        {error ? (
+          <Text accessibilityRole="alert" style={styles.error}>{error}</Text>
+        ) : (
+          <Text style={styles.hint}>Use the number you have WhatsApp on. No WhatsApp? We'll send an SMS.</Text>
+        )}
+      </View>
+      <View style={styles.actions}>
+        <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} disabled={!!busy} />
+        <Button
+          label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'}
+          variant="link"
+          onPress={() => void send('sms')}
+          disabled={!!busy}
+        />
+      </View>
+      <TermsNote termsUrl={terms.url} />
+    </SignInFrame>
+  );
+}
+
+const styles = StyleSheet.create({
+  title: { fontFamily: font.heading, fontSize: 28, lineHeight: 34, color: color.ink, marginTop: space.lg },
+  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: 10 },
+  field: { marginTop: 28, gap: space.sm },
+  hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger },
+  actions: { marginTop: space.xxl, marginBottom: space.lg, gap: space.xs },
+});

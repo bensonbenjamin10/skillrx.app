@@ -76,3 +76,4 @@ export function createClient(opts: ClientOptions): SkillRxClient {
   }
   return out as unknown as SkillRxClient;
 }
+export { SessionManager, type SessionStore } from './session';
