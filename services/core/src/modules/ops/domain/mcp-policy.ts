@@ -59,7 +59,7 @@ export function appOf(uri: string): McpApp {
 }
 
 /** A consent request lasts 2 minutes: long enough to sign in and read the card, too short to be phished at leisure. */
-export const AUTHORIZATION_TTL_MS = 2 * 60_000;
+export const AUTHORIZATION_TTL_MS = 5 * 60_000; // room for a WhatsApp sign-in; short enough that a forwarded link goes stale
 /** Unanswered requests one client may hold at once; more is refused (a registered client cannot fill the table). */
 export const MAX_PENDING_PER_CLIENT = 5;
 export const CODE_TTL_MS = 5 * 60_000;

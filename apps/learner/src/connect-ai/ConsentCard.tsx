@@ -12,7 +12,7 @@ interface Props {
   onDeny: () => void;
 }
 
-/** "12 seconds ago", "1 minute 40 seconds ago": requests last two minutes, so seconds matter. */
+/** "12 seconds ago", "1 minute 40 seconds ago": requests last five minutes, so seconds matter. */
 const ago = (s: number): string => {
   const m = Math.floor(s / 60);
   const r = s % 60;
@@ -68,7 +68,7 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
       <View style={styles.url}>
         <Text selectable style={styles.urlText}>{view.redirectUri}</Text>
       </View>
-      <Text style={styles.hint}>Only allow it if you started this from {app} just now. Requests last 2 minutes.</Text>
+      <Text style={styles.hint}>Only allow it if you started this from {app} just now. Requests last 5 minutes.</Text>
       {failed ? (
         <Text accessibilityRole="alert" style={styles.error}>{PROBLEM_WORDS[failed].body}</Text>
       ) : null}

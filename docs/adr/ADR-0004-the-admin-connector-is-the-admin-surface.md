@@ -36,7 +36,7 @@ must need something the model never sees.
    the exact callbacks of Claude (`https://claude.ai|claude.com/api/mcp/auth_callback`) or ChatGPT
    (`https://chatgpt.com/connector_platform_oauth_redirect`, `https://chatgpt.com/connector/oauth/{id}`); `http://localhost`
    only when `APP_ENV=local`. A `resource` (RFC 8707), when sent, must be `<PUBLIC_API_URL>/mcp`. A consent request
-   lasts 2 minutes and a client may hold at most 5 unanswered. Codes last 5 minutes; a code presented a second time is
+   lasts 5 minutes and a client may hold at most 5 unanswered. Codes last 5 minutes; a code presented a second time is
    refused and revokes the grant it minted. Access tokens last 1 hour, refresh tokens 30 days and rotate, bound to
    their client; rotated-out refresh hashes are kept, and presenting one again revokes the whole grant (reuse
    detection). Every secret is opaque and stored only as its SHA-256.

@@ -22,7 +22,7 @@ export const PROBLEM_WORDS: Record<ConsentProblem, { title: string; body: string
   },
   expired: {
     title: 'This request has ended',
-    body: 'Requests last 2 minutes, and each is answered once. Start again from Claude or ChatGPT: open its connector settings and connect SkillRx admin.',
+    body: 'Requests last 5 minutes, and each is answered once. Start again from Claude or ChatGPT: open its connector settings and connect SkillRx admin.',
   },
   offline: { title: 'You’re offline', body: 'Check your connection and try again. Nothing was shared.' },
   other: { title: 'Something went wrong', body: 'Try again in a moment. Nothing was shared.' },

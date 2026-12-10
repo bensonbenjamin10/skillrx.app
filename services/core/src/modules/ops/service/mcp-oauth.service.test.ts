@@ -4,6 +4,7 @@ import type { IssuedTokens, McpAuthorizationRow, McpClientRow, McpOAuthStore } f
 import type { Env } from '../../../config/env';
 import { type McpConfig, mcpConfigFrom } from './mcp-config';
 import { McpOAuthService } from './mcp-oauth.service';
+import { AUTHORIZATION_TTL_MS } from '../domain/mcp-policy';
 
 /** An in-memory store with the same compare-and-set rules as the Drizzle one. */
 class FakeStore implements McpOAuthStore {
@@ -36,7 +37,7 @@ class FakeStore implements McpOAuthStore {
       codeHash: null,
       userAgent: i.userAgent,
       ipHint: i.ipHint,
-      createdAt: new Date(i.expiresAt.getTime() - 2 * 60_000),
+      createdAt: new Date(i.expiresAt.getTime() - AUTHORIZATION_TTL_MS),
     });
     return id;
   }
@@ -179,7 +180,7 @@ describe('McpOAuthService', () => {
       svc.token({ grant_type: 'authorization_code', code: back.searchParams.get('code')!, redirect_uri: CLAUDE, client_id, code_verifier: verifier }),
     ).rejects.toMatchObject({ error: 'invalid_grant' });
     const consent = new URL(await svc.startAuthorization(authorize(client_id), FROM));
-    tick(2 * 60_000 + 1);
+    tick(AUTHORIZATION_TTL_MS + 1);
     await expect(svc.view(consent.searchParams.get('request')!, FROM)).rejects.toMatchObject({ status: 404, description: expect.stringMatching(/expired: requests last 2 minutes/) });
     await expect(svc.decide({ id: consent.searchParams.get('request')!, doctorId: DOCTOR, decision: 'allow' })).rejects.toMatchObject({ status: 404 });
   });
@@ -224,7 +225,7 @@ describe('McpOAuthService', () => {
     await svc.startAuthorization(authorize(client_id, { resource: 'https://api.example.test/mcp' }), FROM);
     for (let i = 0; i < 4; i++) await svc.startAuthorization(authorize(client_id), FROM);
     await expect(svc.startAuthorization(authorize(client_id), FROM)).rejects.toMatchObject({ error: 'temporarily_unavailable', status: 429 });
-    tick(2 * 60_000 + 1);
+    tick(AUTHORIZATION_TTL_MS + 1);
     await svc.startAuthorization(authorize(client_id), FROM);
     expect(store.sweeps).toBe(1); // at most every 10 minutes
     tick(10 * 60_000);
