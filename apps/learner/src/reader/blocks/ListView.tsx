@@ -1,0 +1,42 @@
+import type { Block } from '@skillrx/contracts';
+import { font, radius, type as typeScale } from '@skillrx/tokens';
+import { useReaderLayout } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
+import { useReaderTheme } from '../theme';
+import { PageRef } from './PageRef';
+import { Rich } from './Rich';
+
+type ListLike = Extract<Block, { type: 'list' | 'summary' }>;
+
+/** A bulleted or numbered list in the note face; a summary is the same list on a quiet card under its label. */
+export function ListView({ block, pageRef }: { block: ListLike; pageRef: string | null }) {
+  const t = useReaderTheme();
+  const { layoutClass } = useReaderLayout();
+  const summary = block.type === 'summary';
+  const items = summary ? block.points : block.items;
+  const numbered = block.type === 'list' && block.style === 'number';
+  const size = summary ? { size: 16, line: 23 } : layoutClass === 'phone' ? typeScale.note : typeScale.noteLarge;
+  const text = { fontFamily: summary ? font.ui : font.note, fontSize: size.size, lineHeight: size.line, color: t.body };
+  return (
+    <View style={[styles.list, summary && [styles.card, { backgroundColor: t.surface, borderColor: t.border }]]}>
+      {summary ? <Text style={[styles.label, { color: t.muted }]}>SUMMARY<PageRef label={pageRef} /></Text> : null}
+      {items.map((item, i) => (
+        <View key={i} style={styles.item}>
+          <Text style={[text, styles.marker, { color: t.muted }]}>{numbered ? `${i + 1}.` : '•'}</Text>
+          <Rich serif={!summary} spans={item} style={[text, styles.flex]}>
+            {!summary && i === items.length - 1 ? <PageRef label={pageRef} /> : null}
+          </Rich>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { gap: 6 },
+  card: { borderWidth: 1, borderRadius: radius.md, padding: 14 },
+  label: { fontFamily: font.uiSemibold, fontSize: 12, lineHeight: 16, letterSpacing: 0.5, marginBottom: 2 },
+  item: { flexDirection: 'row', gap: 8 },
+  marker: { minWidth: 18 },
+  flex: { flex: 1 },
+});

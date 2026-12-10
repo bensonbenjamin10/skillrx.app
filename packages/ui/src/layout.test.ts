@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutClassFor, layoutFor } from './layout';
+import { layoutClassFor, layoutFor, readerLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -26,5 +26,21 @@ describe('layout seam', () => {
   it('gives the onboarding conversation a wider column on web only', () => {
     expect(layoutFor(1440, 'chat', true).contentWidth).toBe(620);
     expect(layoutFor(1194, 'chat', true).contentWidth).toBe(520);
+  });
+});
+
+describe('reader frame', () => {
+  it('phone: the whole width, with a lane for margin marks; no side panels', () => {
+    expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, markLane: 14, contentWidth: 336, sectionsWidth: 0, panelWidth: 0 });
+  });
+  it('tablet landscape: sections and the explanation panel beside the column (board "Reader, tablet")', () => {
+    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 580 });
+  });
+  it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
+    expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
+    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 680 });
+  });
+  it('web: wider panels and the 620 measure (board "Reader, web")', () => {
+    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
   });
 });

@@ -1,6 +1,5 @@
 /**
  * Design tokens from the approved Claude Design canvas (10 Dec 2026). Screens use these names, never raw values.
- * Night values are the reader's Night theme; the app frame stays light in release 1.
  */
 export const color = {
   ink: '#0F1B2D',
@@ -37,13 +36,79 @@ export const color = {
   asideActive: '#7FD4C6',
 } as const;
 
-export const night = {
-  page: '#1C1C1E',
-  text: '#E6E1DA',
-  muted: '#A8A29A',
-  teal: '#4FC3AE',
-  border: '#33302C',
+/**
+ * The reader's three themes (boards "Reader, tablet" for Paper and "Reader, night" for the picker and Night). The note
+ * page, its panels and everything drawn on them take their colours from the theme the doctor picked; the app frame
+ * stays light in release 1. Amber still means traps and misses only, in every theme.
+ */
+const paper = {
+  page: '#FBF8F3',
+  surface: '#FFFFFF',
+  panel: '#F5F1EA', // side panels: sections, explanation
+  ink: '#0F1B2D', // headings, option text
+  body: '#1D2939', // note prose
+  secondary: '#344054',
+  muted: '#5F677A',
+  faint: '#8A8F99', // page refs only
+  bar: '#F1ECE5', // the line under the top bar, panel edges
+  track: '#E6DFD6', // progress track, unanswered warm-up dots
+  border: '#EBE5DE', // tables, figures, cards on the page
+  control: '#D0D5DD', // option outlines
+  teal: '#0B7A6B',
+  tealText: '#075E52',
+  tealTint: '#E7F3F1', // a chosen option, the current section
+  tealLine: '#9FD3CA', // concept underline, the quick-check outline
+  check: '#F3FAF8', // the quick-check card
+  amber: '#B45309',
+  amberText: '#9A4508',
+  amberTint: '#FFF7ED',
+  india: '#3B4A9E',
+  indiaTint: '#EEF1FB',
+  danger: '#D92D20',
+  dangerTint: '#FEF3F2',
+  onAccent: '#FFFFFF',
+  sheet: '#FFFFFF', // the explanation sheet and the theme picker
+  sheetBorder: '#EAECF0',
+  scrim: 'rgba(15,27,45,0.32)',
 } as const;
+
+export type ReaderTheme = { readonly [K in keyof typeof paper]: string };
+export type ReaderThemeName = 'paper' | 'white' | 'night';
+
+export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
+  paper,
+  white: { ...paper, page: '#FFFFFF', panel: '#F6F7F9', bar: '#EAECF0', track: '#EAECF0', border: '#EAECF0' },
+  night: {
+    page: '#1B1A18',
+    surface: '#2A2826',
+    panel: '#222120',
+    ink: '#EDE8DF',
+    body: '#DDD7CC',
+    secondary: '#C9C3B8',
+    muted: '#A19B90',
+    faint: '#8F897F',
+    bar: '#2E2C29',
+    track: '#3A3835',
+    border: '#2E2C29',
+    control: '#3A3835',
+    teal: '#3FA595',
+    tealText: '#7FD4C6',
+    tealTint: '#18302C',
+    tealLine: '#2F5A53',
+    check: '#1A2725',
+    amber: '#E3A55E',
+    amberText: '#E3A55E',
+    amberTint: '#2E2418',
+    india: '#B3BCF2',
+    indiaTint: '#24273A',
+    danger: '#F08A7E',
+    dangerTint: '#3A2220',
+    onAccent: '#0E1B19',
+    sheet: '#2A2826',
+    sheetBorder: '#3A3835',
+    scrim: 'rgba(0,0,0,0.5)',
+  },
+};
 
 /**
  * Font families, one per weight: React Native picks a font file by family name, not by fontWeight, so screens

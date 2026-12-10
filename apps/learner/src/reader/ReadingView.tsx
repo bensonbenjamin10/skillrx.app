@@ -1,0 +1,159 @@
+import type { Confidence, OptionKey } from '@skillrx/contracts';
+import { font, radius, readerTheme, touchTarget } from '@skillrx/tokens';
+import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { BlockView } from './BlockView';
+import { Explanation } from './Explanation';
+import { ExplanationPanel } from './ExplanationPanel';
+import { ExplanationSheet } from './ExplanationSheet';
+import { blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { QuestionCard } from './QuestionCard';
+import { ReaderTopBar } from './ReaderTopBar';
+import { SectionList } from './SectionList';
+import { ThemePicker } from './ThemePicker';
+import { useReaderTheme, type ThemePref } from './theme';
+import { TrustLineView } from './TrustLineView';
+import { answerKey, useAnswers, type Answer } from './useAnswers';
+import { usePosition } from './usePosition';
+import type { TopicData } from './useTopicData';
+import { WarmupStrip } from './WarmupStrip';
+
+interface Props {
+  slug: string;
+  data: TopicData;
+  pref: ThemePref;
+  onPref: (p: ThemePref) => void;
+  onClose: () => void;
+}
+
+/**
+ * The note (canon 07): title and trust line, the optional warm-up, then every block in order at the doctor's depth,
+ * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
+ * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
+ */
+export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
+  const { topic, state, segment } = data;
+  const t = useReaderTheme();
+  const layout = useReaderLayout();
+  const blocks = useMemo(() => visibleBlocks(topic, segment), [topic, segment]);
+  const ids = useMemo(() => blocks.map((b) => b.id), [blocks]);
+  const sections = useMemo(() => sectionsOf(blocks), [blocks]);
+  const questions = useMemo(() => questionIndex(topic), [topic]);
+  const { answers, marks, misses, answer, retry } = useAnswers(slug, state);
+  const pos = usePosition(slug, ids, state.position);
+  const [explaining, setExplaining] = useState<string | null>(null);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
+  const lastY = useRef(0);
+
+  const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
+  const at = Math.max(0, ids.indexOf(pos.current ?? ''));
+  const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
+  const left = minutesLeft(sections, at, topicMinutes(topic, segment), progress);
+  const sectionAt = sectionIndexAt(sections, at);
+  const sectionNo = new Map(sections.map((s, i) => [s.blockId, i + 1] as const));
+  const sectionMarks = sections.map((s, i) => {
+    const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
+    return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
+  });
+  const panel = layout.panelWidth > 0;
+
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    pos.onScroll(e);
+    const y = e.nativeEvent.contentOffset.y;
+    if (layout.layoutClass === 'phone' && Math.abs(y - lastY.current) > 8) {
+      setTucked(y > 120 && y > lastY.current);
+      lastY.current = y;
+    }
+  };
+
+  const answerInNote = useCallback(
+    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && setExplaining(qid)),
+    [answer],
+  );
+  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && setExplaining(qid)), [retry]);
+
+  const question = (qid: string) => {
+    const q = questions.get(qid);
+    if (!q) return null;
+    const warm = answers[answerKey('warmup', qid)];
+    return (
+      <QuestionCard
+        question={q}
+        answer={answers[answerKey('note', qid)]}
+        backFromWarmup={warm?.status === 'done' && warm.correct === false}
+        onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
+        onRetry={() => retryInNote(qid)}
+        onExplain={() => setExplaining(qid)}
+      />
+    );
+  };
+
+  const explained = explaining ? questions.get(explaining) : undefined;
+  const explainedAnswer = explaining ? answers[answerKey('note', explaining)] : undefined;
+  const teaches = explained?.teaches.find((id) => ids.includes(id));
+  const explanation =
+    explained && explainedAnswer?.status === 'done' ? (
+      <Explanation
+        key={explained.id}
+        question={explained}
+        answer={explainedAnswer as Answer & { status: 'done' }}
+        misses={misses[explained.id] ?? 0}
+        variant={panel ? 'panel' : 'sheet'}
+        showBlock={teaches ? { noun: blockNoun(blocks.find((b) => b.id === teaches)), go: () => { if (!panel) setExplaining(null); pos.scrollTo(teaches); } } : undefined}
+        onClose={() => setExplaining(null)}
+      />
+    ) : null;
+
+  const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
+  const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
+
+  return (
+    <ReaderScreen
+      background={t.page}
+      edge={t.bar}
+      scrollRef={pos.scrollRef}
+      onScroll={onScroll}
+      header={<ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />}
+      sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
+      panel={<ExplanationPanel>{panel ? explanation : null}</ExplanationPanel>}
+      overlay={
+        <>
+          <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
+          {panel ? null : <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>{explanation}</ExplanationSheet>}
+          {themeOpen ? <ThemePicker pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} /> : null}
+        </>
+      }
+    >
+      <View style={styles.top}>
+        <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
+        {layout.sectionsWidth > 0 ? null : <TrustLineView trust={topic.trust} />}
+        <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />
+      </View>
+      <View onLayout={(e) => pos.onBlocksLayout(e.nativeEvent.layout.y)}>
+        {blocks.map((b) => (
+          <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
+        ))}
+      </View>
+      <View style={[styles.end, { borderTopColor: t.border }]}>
+        <Text style={[styles.endText, { color: t.muted }]}>That's the note. Your place and answers are saved on every device you use.</Text>
+        <Pressable accessibilityRole="button" onPress={onClose} style={({ pressed }) => [styles.done, { backgroundColor: t.teal }, pressed && styles.dim]}>
+          <Text style={[styles.doneText, { color: t.onAccent }]}>Done</Text>
+        </Pressable>
+      </View>
+    </ReaderScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: { paddingTop: 16, gap: 12, marginBottom: 18 },
+  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
+  titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },
+  end: { marginTop: 18, paddingTop: 18, borderTopWidth: 1, gap: 12 },
+  endText: { fontFamily: font.ui, fontSize: 14, lineHeight: 20 },
+  done: { alignSelf: 'flex-start', minHeight: touchTarget + 4, paddingHorizontal: 22, borderRadius: radius.lg, justifyContent: 'center' },
+  doneText: { fontFamily: font.uiSemibold, fontSize: 16 },
+  dim: { opacity: 0.85 },
+});

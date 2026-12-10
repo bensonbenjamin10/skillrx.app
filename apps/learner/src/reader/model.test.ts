@@ -1,0 +1,56 @@
+import type { Question, TopicRead } from '@skillrx/contracts';
+import { describe, expect, it } from 'vitest';
+import { tabBody, tabsFor } from './explanationTabs';
+import { minutesLeft, newAttemptId, pageLabel, sectionsOf, visibleBlocks } from './model';
+import { optionState } from './options';
+
+const topic = {
+  topic: { slug: 't', title: 'T', highYield: true, segments: [{ segment: 'resident', minutes: 12 }, { segment: 'pg', minutes: 8 }] },
+  blocks: [
+    { type: 'heading', id: 'h1', level: 1, text: 'One', minutes: 4 },
+    { type: 'text', id: 'b1', content: [{ text: 'all' }] },
+    { type: 'mnemonic', id: 'b2', mnemonic: 'M', expansion: [{ text: 'pg only' }], segments: ['pg'] },
+    { type: 'heading', id: 'h2', level: 1, text: '2 · Two', minutes: 3 },
+  ],
+} as unknown as TopicRead;
+
+const q = {
+  id: 'q', stem: [{ text: 'S' }], correct: 'B', difficulty: 'easy', tags: [], teaches: ['b1'],
+  options: [{ key: 'A', text: [{ text: 'a' }] }, { key: 'B', text: [{ text: 'b' }] }],
+  explanation: { whyYourPickFeltRight: { A: [{ text: 'felt' }] }, whyRight: [{ text: 'why' }], memoryCues: [[{ text: 'cue' }]], allOptions: {}, references: [] },
+} as unknown as Question;
+
+describe('the reader model', () => {
+  it('reads at the doctor’s depth; a doctor the topic has no lens for reads every block', () => {
+    expect(visibleBlocks(topic, 'resident').map((b) => b.id)).toEqual(['h1', 'b1', 'h2']);
+    expect(visibleBlocks(topic, 'pg').map((b) => b.id)).toEqual(['h1', 'b1', 'b2', 'h2']);
+    expect(visibleBlocks(topic, 'mbbs')).toHaveLength(4);
+    expect(visibleBlocks(topic, null)).toHaveLength(4);
+  });
+  it('sections are the level-1 headings; minutes left counts the sections from here on', () => {
+    const s = sectionsOf(topic.blocks);
+    expect(s.map((x) => x.title)).toEqual(['One', 'Two']);
+    expect(minutesLeft(s, 0, 12, 0)).toBe(7);
+    expect(minutesLeft(s, 3, 12, 1)).toBe(3);
+    expect(minutesLeft([], 0, 12, 0.5)).toBe(6);
+  });
+  it('page refs read "H21 p.134" and "H21 p.134–135"', () => {
+    expect(pageLabel('H21', { from: 134 })).toBe('H21 p.134');
+    expect(pageLabel('H21', { from: 134, to: 135 })).toBe('H21 p.134–135');
+    expect(pageLabel('H21', undefined)).toBeNull();
+  });
+  it('options show only the pick until the server answers, then its verdict', () => {
+    expect(optionState('A', undefined, 'A', 'B')).toBe('picked');
+    expect(optionState('A', { attemptId: 'x', chosen: 'A', confidence: 'sure', status: 'sending' }, null, 'B')).toBe('picked');
+    const wrong = { attemptId: 'x', chosen: 'A', confidence: 'sure', status: 'done', correct: false, correctOption: 'B' } as const;
+    expect([optionState('A', wrong, null, 'B'), optionState('B', wrong, null, 'B')]).toEqual(['wrongPick', 'answer']);
+  });
+  it('the explanation leads with why the pick felt right, only after a wrong pick', () => {
+    expect(tabsFor(q, 'A', false, true).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Cue', 'Options']);
+    expect(tabsFor(q, 'B', true, false).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
+    expect(tabBody(q, 'pick', 'A')).toEqual([[{ text: 'felt' }]]);
+  });
+  it('answer ids are uuids', () => {
+    expect(newAttemptId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  });
+});

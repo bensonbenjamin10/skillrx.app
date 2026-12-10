@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { color } from './index';
+import { color, readerTheme } from './index';
 
 // WCAG relative luminance contrast, to keep text tokens AA on the surfaces they sit on.
 const lum = (hex: string) => {
@@ -21,5 +21,15 @@ describe('tokens', () => {
     ['india on tint', color.india, color.indiaTint],
   ])('%s meets AA 4.5:1', (_n, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('reader themes', () => {
+  it.each(Object.entries(readerTheme))('%s: text, marks and labels meet AA on the surfaces they sit on', (_name, t) => {
+    for (const [fg, bg] of [
+      [t.body, t.page], [t.muted, t.page], [t.muted, t.panel], [t.ink, t.surface], [t.tealText, t.tealTint],
+      [t.tealText, t.check], [t.amberText, t.amberTint], [t.india, t.indiaTint], [t.ink, t.dangerTint], [t.onAccent, t.teal],
+    ] as const)
+      expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });

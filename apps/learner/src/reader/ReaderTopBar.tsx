@@ -1,0 +1,66 @@
+import { font, touchTarget } from '@skillrx/tokens';
+import { useReaderLayout } from '@skillrx/ui';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useReaderTheme } from './theme';
+
+interface Props {
+  title: string;
+  minutesLeft: number;
+  /** 0–1: how far through the note's blocks. */
+  progress: number;
+  /** Phones tuck the bar away while reading down (board "Taster"); it comes back on the way up. */
+  tucked: boolean;
+  onClose: () => void;
+  onTheme: () => void;
+}
+
+/** The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"): close, where you are, time left, Aa. */
+export function ReaderTopBar({ title, minutesLeft, progress, tucked, onClose, onTheme }: Props) {
+  const t = useReaderTheme();
+  const { layoutClass } = useReaderLayout();
+  const phone = layoutClass === 'phone';
+  const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
+  if (phone && tucked)
+    return (
+      <View style={[styles.tucked, { backgroundColor: t.page }]} accessibilityLabel={`${title}, about ${minutesLeft} minutes left`}>
+        <View style={styles.tuckedRow}>
+          <Text numberOfLines={1} style={[styles.tuckedTitle, { color: t.secondary }]}>{title}</Text>
+          <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
+        </View>
+        <View style={[styles.line, { backgroundColor: t.track }]}><View style={[styles.line, fill]} /></View>
+      </View>
+    );
+  return (
+    <View style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
+        <Text style={[styles.x, { color: t.ink }]}>✕</Text>
+      </Pressable>
+      <View style={[styles.where, !phone && styles.whereWide]}>
+        <Text numberOfLines={1} style={[styles.meta, { color: t.muted }]}>{phone ? `About ${minutesLeft} min` : `${title} · about ${minutesLeft} min left`}</Text>
+        <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
+      </View>
+      {phone ? null : <View style={styles.flex} />}
+      <Pressable accessibilityRole="button" accessibilityLabel="Reading theme" onPress={onTheme} style={styles.icon}>
+        <Text style={[styles.aa, { color: t.ink }]}>Aa</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1 },
+  barPhone: { paddingTop: 4, paddingBottom: 8, paddingHorizontal: 12 },
+  barWide: { height: 64, paddingHorizontal: 20, gap: 12 },
+  icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
+  x: { fontFamily: font.ui, fontSize: 18 },
+  aa: { fontFamily: font.heading, fontSize: 16 },
+  where: { flex: 1, gap: 6 },
+  whereWide: { maxWidth: 560 },
+  flex: { flex: 1 },
+  meta: { fontFamily: font.ui, fontSize: 13, lineHeight: 17 },
+  track: { height: 3, borderRadius: 2 },
+  tucked: { paddingTop: 6 },
+  tuckedRow: { height: 28, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20 },
+  tuckedTitle: { flex: 1, fontFamily: font.uiSemibold, fontSize: 13 },
+  line: { height: 2 },
+});
