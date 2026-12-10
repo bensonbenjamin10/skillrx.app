@@ -42,6 +42,24 @@ describe('onboarding contracts', () => {
     expect(UpdateMeBody.parse({ displayName: '  Dr Priya ' }).displayName).toBe('Dr Priya');
     expect(UpdateMeBody.safeParse({ displayName: ' ' }).success).toBe(false);
   });
+  it('a display name is one trimmed line of printable text, at most 60 characters', async () => {
+    const { UpdateMeBody } = await import('./index');
+    const ok = (n: string) => UpdateMeBody.safeParse({ displayName: n }).success;
+    expect(ok('Dr Priya Ñúñez-Rao')).toBe(true);
+    expect(ok('डॉ. प्रिया')).toBe(true);
+    expect(UpdateMeBody.parse({ displayName: 'Dr Priya\n' }).displayName).toBe('Dr Priya');
+    expect(ok('Dr\nPriya')).toBe(false);
+    expect(ok('Dr\tPriya')).toBe(false);
+    expect(ok('Dr\u0000Priya')).toBe(false);
+    expect(ok('Dr\u202EPriya')).toBe(false);
+    expect(ok('a'.repeat(60))).toBe(true);
+    expect(ok('a'.repeat(61))).toBe(false);
+  });
+  it('an exam date may be up to six years ahead', async () => {
+    const { latestExamDate, MAX_EXAM_YEARS_AHEAD } = await import('./index');
+    expect(MAX_EXAM_YEARS_AHEAD).toBe(6);
+    expect(latestExamDate('2026-12-10')).toBe('2032-12-14');
+  });
 });
 
 describe('dates (India time)', () => {

@@ -3,7 +3,7 @@ import { indiaToday, type PathProfile, type PathProfileResponse, type UpdatePath
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { previewFor } from '../domain/preview';
-import { applyUpdate, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
+import { applyUpdate, current, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
 import { PROFILES, type Profiles } from '../repository/profiles';
 
 /** The doctor's goal: where they stand, what they aim for, by when, and how long a day. Spine steps 4–7. */
@@ -20,14 +20,16 @@ export class ProfileService {
       segment: (id) => c.segment(id),
       specialtyExists: (id) => c.specialty(id) !== null,
       examName: (id) => c.exam(id)?.name ?? null,
-      usualDate: (examId, today, year) => c.usualDate(examId, today, year)!,
+      usualDate: (examId, today, year) => c.usualDate(examId, today, year),
       defaultSpecialtyId: c.defaultSpecialtyId(),
     };
   }
 
   async get(doctorId: string, now = new Date()): Promise<PathProfileResponse> {
+    // Read as it stands today: a calendar date that has passed moves to the next sitting, an unknown answer is unset.
+    // Not written back; the next save writes it under the row lock.
     const s = await this.profiles.find(doctorId);
-    return { profile: s ? this.toWire(s, now) : null };
+    return { profile: s ? this.toWire(current(s, this.view, indiaToday(now)), now) : null };
   }
 
   async update(doctorId: string, body: UpdatePathProfileBody, now = new Date()): Promise<PathProfileResponse> {

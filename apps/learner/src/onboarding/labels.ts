@@ -38,11 +38,22 @@ export function timeQuestion(p: PathPreview | null): string {
   return `That's ${span}. ${ask}`;
 }
 
+/** Rounds at `minutes`, from the server's table, so the rounds shown always match the minutes shown. */
+export const roundsAt = (p: PathPreview, minutes: number): number => p.roundsByMinutes.find((r) => r.minutes === minutes)?.rounds ?? p.rounds;
+
+/**
+ * "Nov 2027", or "Not before the exam" when not even one round fits (the server's done-by date is then after the
+ * exam). While a save is on its way from a time that fitted no round, the date is not known yet: "…".
+ */
+export function doneByLabel(p: PathPreview, rounds: number): string {
+  if (rounds === 0) return 'Not before the exam';
+  return p.rounds === 0 ? '…' : formatMonthYear(p.pathDoneBy);
+}
+
 /** "15 min gives one round · 45 min gives three." from the server's rounds for each daily time. */
 export function roundsLine(p: PathPreview): string {
-  const at = (m: number) => p.roundsByMinutes.find((r) => r.minutes === m)?.rounds ?? 0;
-  const low = at(15);
-  const high = at(45);
+  const low = roundsAt(p, 15);
+  const high = roundsAt(p, 45);
   const first = low === 0 ? "15 min isn't enough for a full round" : `15 min gives ${word(low)} round${low === 1 ? '' : 's'}`;
   return `${first} · 45 min gives ${word(high)}.`;
 }

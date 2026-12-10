@@ -1,4 +1,4 @@
-import { indiaToday, type OnboardingOptions, type PathProfile } from '@skillrx/contracts';
+import { indiaToday, latestExamDate, type OnboardingOptions, type PathProfile } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
 import { StyleSheet, View } from 'react-native';
 import { ChoiceCard } from './ChoiceCard';
@@ -43,7 +43,7 @@ export function GoalEditor({ editing, options, profile, onSpecialty, onExam, onD
           ))
         : null}
       {(editing === 'exam' || editing === 'date') && profile.targetDate ? (
-        <DateStepper value={profile.targetDate} min={today} onChange={onDate} />
+        <DateStepper value={profile.targetDate} min={today} max={latestExamDate(today)} onChange={onDate} />
       ) : null}
     </View>
   );

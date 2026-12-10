@@ -1,22 +1,25 @@
-import { formatDayMonth, formatMonthYear, type PathPreview } from '@skillrx/contracts';
+import { formatDayMonth, type PathPreview } from '@skillrx/contracts';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
-import { minutesLabel } from './labels';
+import { doneByLabel, minutesLabel, roundsAt } from './labels';
 
 /**
  * What the chosen daily time buys, as the server computed it (board "Goal": Revision rounds · Path done by · First
- * mock; web board: "At 30 min a day · 2 revision rounds"). `dim` while a new answer is being saved.
+ * mock; web board: "At 30 min a day · 2 revision rounds"). `dim` while a new answer is being saved: the rounds still
+ * follow the minutes shown (the server sends rounds for every daily time); the done-by date waits for the save.
  */
 export function PreviewStrip({ preview, minutes, wide, dim }: { preview: PathPreview; minutes: number; wide?: boolean; dim?: boolean }) {
+  const rounds = roundsAt(preview, minutes);
+  const doneBy = doneByLabel(preview, rounds);
   const cells = wide
     ? [
-        [`At ${minutesLabel(minutes)} a day`, `${preview.rounds} revision round${preview.rounds === 1 ? '' : 's'}`],
-        ['Path done by', formatMonthYear(preview.pathDoneBy)],
+        [`At ${minutesLabel(minutes)} a day`, `${rounds} revision round${rounds === 1 ? '' : 's'}`],
+        ['Path done by', doneBy],
         ['First mock', formatDayMonth(preview.firstMock)],
       ]
     : [
-        ['Revision rounds', String(preview.rounds)],
-        ['Path done by', formatMonthYear(preview.pathDoneBy)],
+        ['Revision rounds', String(rounds)],
+        ['Path done by', doneBy],
         ['First mock', formatDayMonth(preview.firstMock)],
       ];
   return (

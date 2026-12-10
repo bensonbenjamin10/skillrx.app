@@ -6,6 +6,8 @@ interface Props {
   value: string;
   /** The earliest month that may be chosen (the server refuses a date that is not in the future). */
   min: string;
+  /** The latest date that may be chosen: today + MAX_EXAM_YEARS_AHEAD, the bound the server enforces. */
+  max: string;
   onChange: (iso: string) => void;
 }
 
@@ -13,10 +15,11 @@ interface Props {
  * Moves the exam date a month at a time ("Change it if yours differs"). Exam calendars are known by month, so the
  * date is the month's 15th, as the server's usual dates are.
  */
-export function DateStepper({ value, min, onChange }: Props) {
+export function DateStepper({ value, min, max, onChange }: Props) {
   const prev = addMonths(value, -1, 15);
   const next = addMonths(value, 1, 15);
   const canPrev = prev > min;
+  const canNext = next <= max;
   return (
     <View style={styles.row}>
       <Text style={styles.label}>Exam date</Text>
@@ -30,7 +33,13 @@ export function DateStepper({ value, min, onChange }: Props) {
         <Text style={styles.arrow}>‹</Text>
       </Pressable>
       <Text style={styles.value} accessibilityLiveRegion="polite">{formatMonthYear(value)}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Later: ${formatMonthYear(next)}`} onPress={() => onChange(next)} style={styles.step}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Later: ${formatMonthYear(next)}`}
+        disabled={!canNext}
+        onPress={() => onChange(next)}
+        style={[styles.step, !canNext && styles.off]}
+      >
         <Text style={styles.arrow}>›</Text>
       </Pressable>
     </View>

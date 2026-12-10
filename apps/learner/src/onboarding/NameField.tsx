@@ -1,3 +1,4 @@
+import { DISPLAY_NAME_MAX } from '@skillrx/contracts';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
@@ -10,14 +11,13 @@ export function NameField({ value, onChange, invalid }: { value: string; onChang
   const [focused, setFocused] = useState(false);
   return (
     <View style={styles.wrap}>
-      <Text style={styles.label} nativeID="name-label">What should Rx call you?</Text>
+      <Text style={styles.label}>What should Rx call you?</Text>
       <TextInput
         accessibilityLabel="What should Rx call you?"
-        aria-labelledby="name-label"
         placeholder="e.g. Dr Priya"
         placeholderTextColor={color.muted}
         value={value}
-        onChangeText={(t) => onChange(t.slice(0, 60))}
+        onChangeText={(t) => onChange(t.slice(0, DISPLAY_NAME_MAX))}
         autoComplete="name"
         textContentType="name"
         autoCapitalize="words"

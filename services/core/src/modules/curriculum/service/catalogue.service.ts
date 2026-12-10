@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { OnboardingOptions, SegmentId } from '@skillrx/contracts';
+import type { OnboardingOptions } from '@skillrx/contracts';
 import { DAILY_MINUTES } from '@skillrx/contracts';
 import { EXAMS, PILOT_SPECIALTY_ID, SEGMENTS, SPECIALTIES, type ExamDef, type SegmentDef, type SpecialtyDef } from '../domain/catalogue';
 import { usualDate } from '../domain/calendar';
@@ -26,8 +26,9 @@ export class CatalogueService {
     };
   }
 
-  segment(id: SegmentId): SegmentDef {
-    return SEGMENTS.find((s) => s.id === id)!;
+  /** null: a stage the catalogue does not have (a stored answer from an older catalogue). */
+  segment(id: string): SegmentDef | null {
+    return SEGMENTS.find((s) => s.id === id) ?? null;
   }
 
   specialty(id: string): SpecialtyDef | null {

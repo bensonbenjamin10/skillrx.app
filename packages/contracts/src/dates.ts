@@ -48,3 +48,9 @@ export function formatDayMonth(iso: string, withYear = false): string {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
   return `${d} ${MONTHS[m - 1]}${withYear ? ` ${y}` : ''}`;
 }
+
+/** An exam date further out than this is a typo, not a plan. The server refuses it; the app's stepper stops there. */
+export const MAX_EXAM_YEARS_AHEAD = 6;
+
+/** The latest exam date accepted on India date `today`. */
+export const latestExamDate = (today: string): string => addDays(today, MAX_EXAM_YEARS_AHEAD * 366);

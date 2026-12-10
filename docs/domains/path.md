@@ -18,7 +18,8 @@ Owns the doctor's goal and, from R1-06, the plan, Today and re-planning. Spine s
 ## Invariants
 
 - **A save is applied under the row's lock** (`select … for update` in one transaction), so two devices saving
-  different answers at once both land.
+  different answers at once both land. Two *first* saves race on the insert: it is `on conflict do nothing`, and the
+  loser re-runs its change on the winner's row under the lock, so it merges instead of overwriting.
 - **The stage comes first.** Nothing else can be saved before a `segment`. A resident must have a `residencyYear`;
   other stages never do. A specialty applies only to residents and practising doctors, who always have one.
 - **The server fills what follows from an answer.** A new stage drops what no longer applies, gets the default
@@ -26,7 +27,14 @@ Owns the doctor's goal and, from R1-06, the plan, Today and re-planning. Spine s
   time starts at Rx's suggestion, 30 minutes. A new exam or residency year resets the date to the exam's usual date
   (`target_date_set_by = calendar`), unless the doctor set the date themselves (`doctor`). An exam change always
   takes the new exam's usual date unless `targetDate` comes with it.
-- `examId` must be offered to the stage; `targetDate` must be after today (India date) and within 6 years.
+- `examId` must be offered to the stage; `targetDate` must be after today (India date) and within 6 years
+  (`MAX_EXAM_YEARS_AHEAD` / `latestExamDate` in contracts, shared with the app's month stepper).
+- **A date never goes stale silently.** On every read and save, a date Rx set (`calendar`) that is no longer after
+  today is re-derived from the exam's calendar (the next sitting). A date the doctor set is kept, and `complete`
+  refuses it with `VALIDATION_FAILED` "Your exam date has passed; choose a new one."
+- **A stored id the catalogue no longer has is unset, never an error.** An unknown stage clears the answers that hang
+  off it (the doctor resumes at the stage step); an unknown exam or specialty reads as unanswered (and an unknown
+  exam's Rx-set date with it).
 - `complete: true` needs every answer; it sets `completed_at` once. Later saves (R1-10's switch screen) keep it, so a
   finished doctor goes home on every app start; an unfinished one resumes at `step`.
 

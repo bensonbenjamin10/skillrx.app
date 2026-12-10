@@ -1,6 +1,7 @@
 import type { Me, OnboardingOptions, PathProfile, UpdatePathProfileBody } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
+import { forgetOnSignOut } from '../session/signedOut';
 import { onboardingError } from './errors';
 
 export interface OnboardingData {
@@ -10,16 +11,20 @@ export interface OnboardingData {
 }
 
 /**
- * The last answers this device saw, per doctor, so moving between onboarding steps doesn't flash a loader. The
- * server stays the authority: every save returns the profile as the server holds it, and that replaces this.
+ * The last answers this device saw, for the signed-in doctor, so moving between onboarding steps doesn't flash a
+ * loader. The server stays the authority: every save returns the profile as the server holds it, and that replaces
+ * this. Forgotten on every sign-out and sign-in.
  */
 let cache: { doctorId: string; data: OnboardingData } | null = null;
+forgetOnSignOut(() => {
+  cache = null;
+});
 
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: OnboardingData };
 
 /** Loads what onboarding needs (options, profile, name) and saves answers one at a time, in order. */
 export function useOnboarding() {
-  const { client, doctor } = useSession();
+  const { client, doctor, signOut } = useSession();
   const doctorId = doctor?.id ?? '';
   const cached = cache?.doctorId === doctorId ? cache.data : null;
   const [load, setLoad] = useState<Load>(cached ? { state: 'ready', data: cached } : { state: 'loading' });
@@ -33,6 +38,13 @@ export function useOnboarding() {
     let live = true;
     Promise.all([client.curriculum.onboardingOptions(), client.path.getProfile(), client.identity.me()])
       .then(([options, { profile }, me]) => {
+        // The answers belong to someone other than the doctor this device thinks is signed in (a stale session
+        // after another doctor signed in elsewhere in the app): show nothing of them, and sign in again.
+        if (me.id !== doctorId) {
+          cache = null;
+          if (live) void signOut().catch(() => undefined);
+          return;
+        }
         const data = { options, profile, me };
         cache = { doctorId, data };
         if (live) setLoad({ state: 'ready', data });
@@ -41,7 +53,7 @@ export function useOnboarding() {
     return () => {
       live = false;
     };
-  }, [client, doctorId, attempt]);
+  }, [client, doctorId, attempt, signOut]);
 
   const put = useCallback((data: Partial<OnboardingData>) => {
     setLoad((l) => {

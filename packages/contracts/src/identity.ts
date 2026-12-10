@@ -81,8 +81,23 @@ export const Me = z.object({
 });
 export type Me = z.infer<typeof Me>;
 
-/** What a doctor asked Rx to call them (board "Where you stand"). Trimmed; 1 to 60 characters. */
-export const UpdateMeBody = z.object({ displayName: z.string().trim().min(1, 'tell Rx what to call you').max(60) }).strict();
+/** The longest name Rx keeps; the app's name field stops here too. */
+export const DISPLAY_NAME_MAX = 60;
+
+/**
+ * What a doctor asked Rx to call them (board "Where you stand"). Trimmed; 1 to 60 characters; one line of printable
+ * text (no control, format or private-use characters: no newlines, tabs or invisible marks).
+ */
+export const UpdateMeBody = z
+  .object({
+    displayName: z
+      .string()
+      .trim()
+      .min(1, { message: 'tell Rx what to call you', abort: true })
+      .max(DISPLAY_NAME_MAX)
+      .regex(/^[^\p{C}]+$/u, 'a name is one line of plain text'),
+  })
+  .strict();
 export type UpdateMeBody = z.input<typeof UpdateMeBody>;
 
 export const identityRoutes = {

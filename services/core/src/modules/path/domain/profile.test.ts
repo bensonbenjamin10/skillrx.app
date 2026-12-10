@@ -1,6 +1,6 @@
 import type { SegmentId } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { applyUpdate, stepOf, type CatalogueView, type ProfileState } from './profile';
+import { applyUpdate, current, EMPTY_PROFILE, EXAM_DATE_PASSED, stepOf, type CatalogueView, type ProfileState } from './profile';
 
 const SEGS = {
   mbbs: { title: 'MBBS student', hasSpecialty: false, hasResidencyYear: false, examIds: ['mbbs-prof', 'neet-pg'] },
@@ -10,11 +10,11 @@ const SEGS = {
 };
 const NAMES: Record<string, string> = { 'mbbs-prof': 'MBBS university exam', 'neet-pg': 'NEET PG', 'ini-cet': 'INI-CET', 'exit-exam': 'Exit exam', 'neet-ss': 'NEET SS', plab2: 'PLAB 2' };
 const cat: CatalogueView = {
-  segment: (id: SegmentId) => SEGS[id],
+  segment: (id: SegmentId) => SEGS[id] ?? null,
   specialtyExists: (id) => ['general-medicine', 'general-surgery'].includes(id),
   examName: (id) => NAMES[id] ?? null,
   // A fake calendar that shows its inputs: exam and year.
-  usualDate: (examId, _today, year) => (examId === 'exit-exam' ? `2028-05-1${year ?? 0}` : '2027-08-15'),
+  usualDate: (examId, _today, year) => (!NAMES[examId] ? null : examId === 'exit-exam' ? `2028-05-1${year ?? 0}` : '2027-08-15'),
   defaultSpecialtyId: 'general-medicine',
 };
 const TODAY = '2026-12-10';
@@ -77,5 +77,44 @@ describe('applyUpdate', () => {
   it('a specialty stage cannot clear its specialty', () => {
     const s = ok(apply(null, { segment: 'practice' }));
     expect(apply(s, { specialtyId: null })).toEqual({ ok: false, message: 'Choose your specialty.' });
+  });
+});
+
+describe('an exam date that has passed', () => {
+  const pg: ProfileState = { ...EMPTY_PROFILE, segment: 'pg', examId: 'neet-pg', dailyMinutes: 30, targetDate: '2026-12-01' };
+  it("Rx's calendar date moves to the next sitting, on read and on save", () => {
+    const stale = { ...pg, targetDateSetBy: 'calendar' as const };
+    expect(current(stale, cat, TODAY)).toMatchObject({ targetDate: '2027-08-15', targetDateSetBy: 'calendar' });
+    const done = ok(apply(stale, { complete: true }));
+    expect(done).toMatchObject({ targetDate: '2027-08-15', targetDateSetBy: 'calendar', completedAt: NOW });
+  });
+  it("Rx's date on the day itself has passed too; one still ahead is kept", () => {
+    expect(current({ ...pg, targetDate: TODAY, targetDateSetBy: 'calendar' }, cat, TODAY).targetDate).toBe('2027-08-15');
+    expect(current({ ...pg, targetDate: '2026-12-11', targetDateSetBy: 'calendar' }, cat, TODAY).targetDate).toBe('2026-12-11');
+  });
+  it("the doctor's own date is kept, and complete refuses it until they choose a new one", () => {
+    const mine = { ...pg, targetDateSetBy: 'doctor' as const };
+    expect(current(mine, cat, TODAY).targetDate).toBe('2026-12-01');
+    expect(apply(mine, { complete: true })).toEqual({ ok: false, message: EXAM_DATE_PASSED });
+    expect(EXAM_DATE_PASSED).toBe('Your exam date has passed; choose a new one.');
+    expect(ok(apply(mine, { dailyMinutes: 45 })).targetDate).toBe('2026-12-01');
+    expect(ok(apply(mine, { targetDate: '2027-06-15', complete: true })).completedAt).toEqual(NOW);
+  });
+});
+
+describe('a stored answer the catalogue no longer knows', () => {
+  it('an unknown stage counts as no stage, and a save that names a stage starts again', () => {
+    const old = { ...EMPTY_PROFILE, segment: 'intern' as SegmentId, examId: 'neet-pg', targetDate: '2027-08-15', targetDateSetBy: 'calendar' as const, dailyMinutes: 45 as const };
+    const s = current(old, cat, TODAY);
+    expect(s).toMatchObject({ segment: null, examId: null, targetDate: null, dailyMinutes: 45 });
+    expect(stepOf(s)).toBe('stage');
+    expect(apply(old, { dailyMinutes: 15 })).toEqual({ ok: false, message: 'Choose where you stand first.' });
+    expect(ok(apply(old, { segment: 'pg' }))).toMatchObject({ segment: 'pg', examId: 'neet-pg', targetDate: '2027-08-15' });
+  });
+  it('an unknown exam or specialty is unset, and complete asks for it', () => {
+    const old: ProfileState = { ...EMPTY_PROFILE, segment: 'practice', specialtyId: 'retired', examId: 'gone', targetDate: '2027-01-15', targetDateSetBy: 'calendar', dailyMinutes: 30 };
+    expect(current(old, cat, TODAY)).toMatchObject({ specialtyId: null, examId: null, targetDate: null, targetDateSetBy: null });
+    expect(apply(old, { complete: true })).toEqual({ ok: false, message: 'Finish your goal and daily time first.' });
+    expect(ok(apply(old, { examId: 'plab2', specialtyId: 'general-surgery' }))).toMatchObject({ examId: 'plab2', targetDate: '2027-08-15', specialtyId: 'general-surgery' });
   });
 });

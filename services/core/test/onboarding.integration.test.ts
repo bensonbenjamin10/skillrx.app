@@ -124,3 +124,18 @@ describe('a new doctor sets up their path: name, stage, goal, daily time, start'
     expect((await call('GET', '/v1/path/profile')).json.profile.step).toBe('done');
   });
 });
+
+describe('two first saves from two devices at once', () => {
+  it('both answers survive: the second merges into the first instead of overwriting it', async () => {
+    const other = `+9196${String(Date.now()).slice(-8)}`;
+    await call('POST', '/v1/auth/start', { phone: other }, '');
+    const s = await call('POST', '/v1/auth/verify', { phone: other, code: CODE, termsVersion: TERMS_VERSION }, '');
+    const token = s.json.accessToken as string;
+    const [a, b] = await Promise.all([
+      call('PUT', '/v1/path/profile', { segment: 'pg', dailyMinutes: 45 }, token),
+      call('PUT', '/v1/path/profile', { segment: 'pg', examId: 'ini-cet' }, token),
+    ]);
+    expect([a.status, b.status]).toEqual([200, 200]);
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile).toMatchObject({ segment: 'pg', dailyMinutes: 45, examId: 'ini-cet' });
+  });
+});
