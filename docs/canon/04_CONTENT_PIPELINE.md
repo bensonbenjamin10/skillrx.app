@@ -4,7 +4,9 @@ Books and images are licensed by Benson's legal team (D-13). The pipeline follow
 
 1. **Map:** the reference textbook becomes a curriculum map (book → part → chapter → topic, with objectives); each
    exam's syllabus is weighted onto it.
-2. **Draft:** a batch job drafts notes, cards and questions per topic through the AI port. Per-run caps and cost logs.
+2. **Draft:** a batch job turns each topic's source pages into a note of typed blocks (07_LEARNING_MODEL), plus
+   cards, in-note questions with per-option analysis, and trap blocks, through the AI port. Learners never see
+   book pages. Per-run caps and cost logs.
 3. **Review:** a stronger model reviews every note; errors go back once with the reason.
 4. **Pictures:** real images first (open sources with licence recorded); wrong or missing diagrams redrawn as
    Decode-style schematics; decorative pictures removed; every picture checked on a contact sheet.

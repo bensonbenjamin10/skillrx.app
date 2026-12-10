@@ -2,7 +2,7 @@
 
 SkillRx is a learning companion for doctors: MBBS students, PG aspirants, residents and practising doctors. A doctor
 says where they stand and what they are aiming for; SkillRx lays a path over a licensed textbook curriculum and walks it
-with them every day. Learning is **notes-driven** (a full-width reader with cards, questions and sessions), on
+with them every day. Learning is **notes-driven**: textbooks are turned into notes, and Medico-style questions and explanations live inside the reading, on
 **phone, tablet and web**.
 
 SkillRx replaces Project Y, which failed because it built a list of features with no journey a doctor could finish, and
@@ -15,7 +15,7 @@ follow it or change it with an ADR. Silent exceptions are how Project Y rotted.*
 
 1. Read this file.
 2. Read `docs/adr/ADR-0001-foundational-decisions.md` and any ADR for your area.
-3. Read `docs/canon/` in order (01 → 06). It is short by design.
+3. Read `docs/canon/` in order (01 → 07). It is short by design.
 4. Open `LEDGER.md`, claim your item, read its spec in `docs/ledger/<id>.md` if present.
 5. Read the owning `docs/domains/<context>.md` for the context you touch.
 6. Product context lives in the **SkillRx Google Drive folder** (00 START HERE → Master Plan → Decision Log). For code,
@@ -70,7 +70,7 @@ Contexts: `identity` · `curriculum` · `content` · `path` · `learning` · `en
 9. **Device shape is inherited.** Safe area, gutters, content width and layout class come from the `Screen` primitive
    and the one layout seam in `packages/ui`. Phone, tablet and web are first-class on every screen; the reader uses the
    full viewport with a comfortable measure. Never `Dimensions.get()` in a screen; never a fresh magic width.
-10. **Figma first.** No screen is coded before Benson approves its phone, tablet and web frames in Figma.
+10. **Design first.** No screen is coded before Benson approves its phone, tablet and web frames in Claude Design.
 11. **Secrets via env only.** `.env.example` documents keys; values live in Railway, Neon and CI settings.
 
 ---
@@ -89,7 +89,7 @@ case", no speculative abstraction. Extract on the third real repetition. The cle
       local Postgres). A fake is not integration coverage; an unreachable DB is a RED run, never a skip.
 - [ ] **The app still builds**: `expo export` for the learner app (native and web), `next build` for the console.
 - [ ] **Reviewed by a different agent**, including an end-to-end trace of the flow.
-- [ ] Learner screens match the approved Figma on phone, tablet and web, with loading, empty, error and retry states.
+- [ ] Learner screens match the approved designs on phone, tablet and web, with loading, empty, error and retry states.
 - [ ] The owning `docs/domains/<context>.md` is updated if behaviour changed.
 - [ ] The `LEDGER.md` row moves to `done` with its review recorded.
 
