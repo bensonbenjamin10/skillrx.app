@@ -99,7 +99,15 @@ export class SignInService {
   }
 
   async me(doctorId: string): Promise<Me> {
-    const d = await this.accounts.findById(doctorId);
+    return this.toMe(await this.accounts.findById(doctorId));
+  }
+
+  /** What Rx calls the doctor (onboarding's first question; changeable later). */
+  async rename(doctorId: string, displayName: string): Promise<Me> {
+    return this.toMe(await this.accounts.setDisplayName(doctorId, displayName));
+  }
+
+  private toMe(d: DoctorRow | null): Me {
     if (!d) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
     return { id: d.id, phone: d.phoneE164, displayName: d.displayName, termsVersion: d.termsVersion };
   }

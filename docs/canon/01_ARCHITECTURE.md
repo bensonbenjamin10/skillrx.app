@@ -24,10 +24,10 @@ schema. Database rows never reach the wire.
 
 | Context | Owns |
 | --- | --- |
-| identity | doctors, phones, sessions, devices, profile, segment |
+| identity | doctors, phones, sessions, devices, the doctor's name |
 | curriculum | specialties, textbooks as maps (book → part → chapter → topic), exams, syllabi, weightings, calendars |
 | content | notes, figures, tables, cards, questions per topic; versions, provenance, reviewer sign-off |
-| path | goal, target exam and date, the plan, Today, re-planning |
+| path | stage (segment), goal, target exam and date, daily time, the plan, Today, re-planning |
 | learning | reading sessions and positions, highlights, card reviews, question attempts, progress |
 | engagement | buddy, streaks, reminders, (later) discussions |
 | live | live and recorded sessions (after the spine) |

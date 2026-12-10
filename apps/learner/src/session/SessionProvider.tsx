@@ -3,6 +3,7 @@ import type { DoctorSummary, Session } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
+import { forgetSignedOutDoctor } from './signedOut';
 import { sessionStore } from './store';
 
 /** Holds the one client and session manager for the app, and whether the doctor is signed in. */
@@ -13,6 +14,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const { manager, client } = useMemo(() => {
     const m = new SessionManager({ baseUrl: API_URL }, sessionStore, () => {
+      forgetSignedOutDoctor();
       setDoctor(null);
       setStatus('signedOut');
     });
@@ -41,6 +43,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signedIn = useCallback(
     async (s: Session) => {
       await manager.signedIn(s);
+      forgetSignedOutDoctor();
       setDoctor(s.doctor);
       setStatus('signedIn');
     },
@@ -48,6 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
   const signOut = useCallback(async () => {
     await manager.signOut();
+    forgetSignedOutDoctor();
     setDoctor(null);
     setStatus('signedOut');
   }, [manager]);

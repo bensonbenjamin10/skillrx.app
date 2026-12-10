@@ -23,4 +23,8 @@ describe('layout seam', () => {
     expect(layoutFor(1440, 'form', true)).toMatchObject({ asideWidth: 480, contentWidth: 520 });
     expect(layoutFor(1200, 'feed', true).contentWidth).toBe(1200 - 480 - 80);
   });
+  it('gives the onboarding conversation a wider column on web only', () => {
+    expect(layoutFor(1440, 'chat', true).contentWidth).toBe(620);
+    expect(layoutFor(1194, 'chat', true).contentWidth).toBe(520);
+  });
 });

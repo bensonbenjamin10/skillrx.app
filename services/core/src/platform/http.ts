@@ -1,4 +1,4 @@
-import { TRACE_HEADER } from '@skillrx/contracts';
+import { routes, TRACE_HEADER } from '@skillrx/contracts';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import type { FastifyServerOptions } from 'fastify';
 import type { Env } from '../config/env';
@@ -26,7 +26,8 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
   });
   app.useGlobalFilters(new ErrorFilter());
   const origins = env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
-  app.enableCors({ origin: origins, exposedHeaders: [TRACE_HEADER] });
+  // Every method a declared route uses (the CORS default is GET, HEAD and POST only, which would block PUT and PATCH).
+  app.enableCors({ origin: origins, methods: corsMethods(), exposedHeaders: [TRACE_HEADER] });
 }
 
 /**
@@ -38,4 +39,10 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
 export function fastifyOptions(env: Pick<Env, 'TRUST_PROXY_HOPS'>): FastifyServerOptions {
   const hops = env.TRUST_PROXY_HOPS;
   return { trustProxy: hops > 0 ? (_addr: string, i: number) => i < hops : false };
+}
+
+/** The methods the browser may send: those of the declared routes, and HEAD. */
+export function corsMethods(): string[] {
+  const used = Object.values(routes).flatMap((g) => Object.values(g).map((r) => r.method));
+  return [...new Set(['HEAD', ...used])].sort();
 }

@@ -1,0 +1,70 @@
+import type { ExamCalendar, SegmentId } from '@skillrx/contracts';
+
+/**
+ * The release-1 reference catalogue: stages, specialties and exams with their usual calendars. Data in code, so it is
+ * the same on every database, reviewed like code, and changed by a commit, never by hand in a table. When the console
+ * edits curricula (R1-02) this moves behind a repository; the service's shape stays.
+ */
+
+export interface SegmentDef {
+  id: SegmentId;
+  title: string;
+  subtitle: string;
+  hasSpecialty: boolean;
+  hasResidencyYear: boolean;
+  /** Most usual first; the first is the default goal. */
+  examIds: readonly string[];
+}
+
+export interface SpecialtyDef {
+  id: string;
+  name: string;
+  degree: 'MD' | 'MS';
+  textbook: string;
+}
+
+export interface ExamDef {
+  id: string;
+  name: string;
+  calendar: ExamCalendar;
+  /** Set when the exam body announces a date (D-21 is open: none are announced yet). */
+  announcedDate: string | null;
+  /**
+   * A residency exit exam: a resident sits it in the final year, so year 1 aims one cycle later than year 2 or 3.
+   * MD/MS run three years; the exam's usual month is the end of the batch's course.
+   */
+  residencyBatch?: boolean;
+}
+
+export const SEGMENTS: readonly SegmentDef[] = [
+  { id: 'mbbs', title: 'MBBS student', subtitle: 'University exams and a strong base for PG', hasSpecialty: false, hasResidencyYear: false, examIds: ['mbbs-prof', 'neet-pg', 'usmle-step1'] },
+  { id: 'pg', title: 'PG aspirant', subtitle: 'NEET PG, INI-CET, USMLE, PLAB or AMC', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg', 'ini-cet', 'usmle-step1', 'usmle-step2ck', 'plab1', 'amc-mcq'] },
+  { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty, exit exam, NEET SS', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam', 'neet-ss'] },
+  { id: 'practice', title: 'Clinical practice', subtitle: 'Stay current, Step 3, PLAB 2, AMC', hasSpecialty: true, hasResidencyYear: false, examIds: ['usmle-step3', 'plab2', 'amc-clinical', 'neet-ss'] },
+];
+
+/** The release-1 pilot specialties (ADR-0001 §2). Textbooks are reasonable defaults, set by Rx, until licensing confirms editions. */
+export const SPECIALTIES: readonly SpecialtyDef[] = [
+  { id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e" },
+  { id: 'general-surgery', name: 'General Surgery', degree: 'MS', textbook: 'Bailey & Love 28e' },
+  { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', textbook: 'Williams Obstetrics 26e' },
+];
+
+/** Stages without a specialty learn on the pilot subject: Medicine. */
+export const PILOT_SPECIALTY_ID = 'general-medicine';
+
+/** Usual months, not announced dates (D-21 open). Rolling exams are booked any time. */
+export const EXAMS: readonly ExamDef[] = [
+  { id: 'mbbs-prof', name: 'MBBS university exam', calendar: { kind: 'months', months: [6, 12] }, announcedDate: null },
+  { id: 'neet-pg', name: 'NEET PG', calendar: { kind: 'months', months: [8] }, announcedDate: null },
+  { id: 'ini-cet', name: 'INI-CET', calendar: { kind: 'months', months: [5, 11] }, announcedDate: null },
+  { id: 'neet-ss', name: 'NEET SS', calendar: { kind: 'months', months: [12] }, announcedDate: null },
+  { id: 'exit-exam', name: 'Exit exam', calendar: { kind: 'months', months: [5] }, announcedDate: null, residencyBatch: true },
+  { id: 'usmle-step1', name: 'USMLE Step 1', calendar: { kind: 'rolling', leadMonths: 9 }, announcedDate: null },
+  { id: 'usmle-step2ck', name: 'USMLE Step 2 CK', calendar: { kind: 'rolling', leadMonths: 9 }, announcedDate: null },
+  { id: 'usmle-step3', name: 'USMLE Step 3', calendar: { kind: 'rolling', leadMonths: 6 }, announcedDate: null },
+  { id: 'plab1', name: 'PLAB 1', calendar: { kind: 'months', months: [2, 5, 8, 11] }, announcedDate: null },
+  { id: 'plab2', name: 'PLAB 2', calendar: { kind: 'rolling', leadMonths: 6 }, announcedDate: null },
+  { id: 'amc-mcq', name: 'AMC MCQ', calendar: { kind: 'rolling', leadMonths: 6 }, announcedDate: null },
+  { id: 'amc-clinical', name: 'AMC clinical', calendar: { kind: 'rolling', leadMonths: 9 }, announcedDate: null },
+];

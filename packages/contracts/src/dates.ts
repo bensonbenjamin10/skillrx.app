@@ -1,0 +1,56 @@
+/**
+ * Calendar dates as ISO strings (YYYY-MM-DD), in India time. Shared by the server (exam calendars, the path preview)
+ * and the app (showing them), so both count days the same way. Pure: no clock is read here.
+ */
+const DAY_MS = 86_400_000;
+const IST_OFFSET_MS = 330 * 60_000;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const toUtc = (iso: string): number => Date.parse(`${iso}T00:00:00Z`);
+const fromUtc = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
+
+/** Today's date in India at `now`. */
+export const indiaToday = (now: Date): string => fromUtc(now.getTime() + IST_OFFSET_MS);
+
+export const addDays = (iso: string, days: number): string => fromUtc(toUtc(iso) + days * DAY_MS);
+
+/** Whole days from `a` to `b` (negative when `b` is earlier). */
+export const daysBetween = (a: string, b: string): number => Math.round((toUtc(b) - toUtc(a)) / DAY_MS);
+
+/** The given day of the month `months` after `iso`'s month (day clamped to that month's length). */
+export function addMonths(iso: string, months: number, day: number): string {
+  const d = new Date(toUtc(iso));
+  const first = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, 1);
+  const f = new Date(first);
+  const last = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate();
+  return fromUtc(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), Math.min(day, last)));
+}
+
+/** Whole calendar months from `a` to `b`, counting a month only once its day is reached. Never negative. */
+export function monthsBetween(a: string, b: string): number {
+  const [ay, am, ad] = a.split('-').map(Number) as [number, number, number];
+  const [by, bm, bd] = b.split('-').map(Number) as [number, number, number];
+  const m = (by - ay) * 12 + (bm - am) - (bd < ad ? 1 : 0);
+  return Math.max(0, m);
+}
+
+/** 0 = Sunday … 6 = Saturday. */
+export const weekday = (iso: string): number => new Date(toUtc(iso)).getUTCDay();
+
+/** "May 2028". */
+export function formatMonthYear(iso: string): string {
+  const [y, m] = iso.split('-').map(Number) as [number, number];
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+/** "3 Jan", or "3 Jan 2028" when `withYear`. */
+export function formatDayMonth(iso: string, withYear = false): string {
+  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+  return `${d} ${MONTHS[m - 1]}${withYear ? ` ${y}` : ''}`;
+}
+
+/** An exam date further out than this is a typo, not a plan. The server refuses it; the app's stepper stops there. */
+export const MAX_EXAM_YEARS_AHEAD = 6;
+
+/** The latest exam date accepted on India date `today`. */
+export const latestExamDate = (today: string): string => addDays(today, MAX_EXAM_YEARS_AHEAD * 366);

@@ -1,2 +1,3 @@
 // One file per context. Each context owns its Postgres schema.
 export * from './identity';
+export * from './path';

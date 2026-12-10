@@ -30,6 +30,11 @@ export class DrizzleAccounts implements Accounts {
     return r ?? null;
   }
 
+  async setDisplayName(id: string, displayName: string): Promise<DoctorRow | null> {
+    const [r] = await this.handle.db.update(doctors).set({ displayName }).where(eq(doctors.id, id)).returning(row);
+    return r ?? null;
+  }
+
   async reserveSend(
     phone: string,
     ipKey: string,
