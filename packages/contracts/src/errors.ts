@@ -16,6 +16,8 @@ export const ErrorCode = z.enum([
   'CODE_EXPIRED',
   /** The app showed older terms than the current ones. It fetches GET /v1/terms, shows them, and retries. */
   'TERMS_OUTDATED',
+  /** Sending timed out; the code may still arrive. The app goes to the code screen and offers a resend. */
+  'CODE_DELAYED',
   'RATE_LIMITED',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',

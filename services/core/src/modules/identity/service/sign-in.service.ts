@@ -29,11 +29,15 @@ export class SignInService {
     @Inject(TokenService) private readonly tokens: TokenService,
   ) {}
 
-  async start(phone: string, wanted: CodeChannel, ip: string, now = new Date()): Promise<StartSignInResponse> {
+  async start(phone: string, wanted: CodeChannel | undefined, ip: string, now = new Date()): Promise<StartSignInResponse> {
     const key = ipKey(ip);
-    // WhatsApp says "sent" even to a number with no WhatsApp. A resend soon after a WhatsApp send goes by SMS.
-    const recent = await this.accounts.lastChannel(phone, new Date(now.getTime() - SMS_AFTER_WHATSAPP_SECONDS * 1000));
-    let channel: CodeChannel = wanted === 'whatsapp' && recent === 'whatsapp' ? 'sms' : wanted;
+    // WhatsApp says "sent" even to a number with no WhatsApp. With no channel asked for, a resend soon after an
+    // unused WhatsApp code goes by SMS. An explicit choice is always honoured.
+    let channel: CodeChannel = wanted ?? 'whatsapp';
+    if (!wanted) {
+      const since = new Date(now.getTime() - SMS_AFTER_WHATSAPP_SECONDS * 1000);
+      if ((await this.accounts.lastUnusedChannel(phone, since)) === 'whatsapp') channel = 'sms';
+    }
     let outcome = await this.send(phone, key, channel, now);
     if (!outcome.ok && outcome.reason === 'channel_unavailable' && channel === 'whatsapp') {
       log.warn('CODE_WHATSAPP_FALLBACK', `WhatsApp is not available for ${maskPhone(phone)}; sending by SMS`);
@@ -69,11 +73,15 @@ export class SignInService {
   }
 
   async refresh(refreshToken: string, now = new Date()): Promise<Session> {
-    const next = this.newRefresh(now);
+    const successor = this.tokens.successorOf(refreshToken);
+    const next = { ...successor, expiresAt: new Date(now.getTime() + REFRESH_TTL_SECONDS * 1000) };
     const r = await this.sessions.rotate(this.tokens.hashRefresh(refreshToken), next, now);
     if (r.kind === 'reused') {
       if (now.getTime() - r.rotatedAt.getTime() < REUSE_GRACE_SECONDS * 1000) {
-        // The app raced itself. Not a sign-out: it retries with the token the winning request got.
+        // A lost response retried, or the app racing itself: answer with the same successor while it is unspent.
+        const live = await this.sessions.liveSuccessor(successor.hash, now);
+        const doctor = live && (await this.accounts.findById(live.doctorId));
+        if (live && doctor) return this.session(doctor, false, { token: successor.token, expiresAt: live.expiresAt }, now);
         throw new AppError('CONFLICT', 'This token was just refreshed. Retry with the newest one.');
       }
       await this.sessions.revokeFamily(r.familyId, now);
@@ -97,7 +105,7 @@ export class SignInService {
   }
 
   terms(): Terms {
-    return { version: TERMS_VERSION };
+    return { version: TERMS_VERSION, url: `https://skillrx.app/terms/${TERMS_VERSION}` };
   }
 
   private newRefresh(now: Date): { token: string; hash: string; expiresAt: Date } {
@@ -125,7 +133,7 @@ function startError(o: Exclude<StartOutcome, { ok: true }>): AppError {
     case 'channel_unavailable':
       return new AppError('DEPENDENCY_UNAVAILABLE', 'We could not send a code to this number. Try again later.');
     case 'unknown':
-      return new AppError('DEPENDENCY_UNAVAILABLE', 'Sending is slow right now. If a code arrives, use it; otherwise try again.');
+      return new AppError('CODE_DELAYED', 'Sending is slow right now. If a code arrives, use it; otherwise ask for a new one.');
     default:
       return new AppError('DEPENDENCY_UNAVAILABLE', 'We could not send a code just now. Try again.');
   }

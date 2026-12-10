@@ -63,7 +63,7 @@ describe('a doctor signs up with a code, stays signed in, and signs out', () => 
   });
 
   it('serves the current terms version', async () => {
-    expect((await call('GET', '/v1/terms')).json).toEqual({ version: TERMS_VERSION });
+    expect((await call('GET', '/v1/terms')).json).toEqual({ version: TERMS_VERSION, url: `https://skillrx.app/terms/${TERMS_VERSION}` });
   });
 
   it('a wrong code says so, and the terms must be the current ones', async () => {
@@ -92,28 +92,43 @@ describe('a doctor signs up with a code, stays signed in, and signs out', () => 
     expect(r.json).toMatchObject({ phone, termsVersion: TERMS_VERSION });
   });
 
-  it('a resend soon after a WhatsApp send goes by SMS; signing in again is the same doctor', async () => {
-    expect((await call('POST', '/v1/auth/start', { phone })).json.channel).toBe('sms');
+  it('a resend soon after an unused WhatsApp code goes by SMS', async () => {
+    const other = `+9196${String(Date.now()).slice(-8)}`;
+    expect((await call('POST', '/v1/auth/start', { phone: other })).json.channel).toBe('whatsapp');
+    expect((await call('POST', '/v1/auth/start', { phone: other })).json).toMatchObject({ channel: 'sms', alternatives: [] });
+  });
+
+  it('after a WhatsApp code was used, the next one goes by WhatsApp again; same doctor, not a new one', async () => {
+    expect((await call('POST', '/v1/auth/start', { phone })).json.channel).toBe('whatsapp');
     const r = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION });
     expect(r.json.doctor.isNew).toBe(false);
     const [n] = await sql`select count(*)::int as n from identity.doctors where phone_e164 = ${phone}`;
     expect(n?.n).toBe(1);
   });
 
-  it('refresh rotates; the spent token replayed at once is a retryable conflict, not a sign-out', async () => {
+  it('refresh rotates; a retry after a lost response gets the same successor, not a sign-out', async () => {
     const r = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
     expect(r.status).toBe(200);
     expect(r.json.refreshToken).not.toBe(refresh);
-    const raced = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
-    expect(raced.status).toBe(409);
-    expect(raced.json.error.code).toBe('CONFLICT');
+    const retry = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
+    expect(retry.status).toBe(200);
+    expect(retry.json.refreshToken).toBe(r.json.refreshToken);
+    const [n] = await sql`select count(*)::int as n from identity.refresh_tokens t join identity.doctors d on d.id = t.doctor_id
+      where d.phone_e164 = ${phone} and t.revoked_at is not null`;
+    expect(n?.n).toBe(0);
     refresh = r.json.refreshToken;
   });
 
-  it('two concurrent refreshes with one token: exactly one wins', async () => {
+  it('two concurrent refreshes with one token both get the same next session', async () => {
     const both = await Promise.all([1, 2].map(() => call('POST', '/v1/auth/refresh', { refreshToken: refresh })));
-    expect(both.map((b) => b.status).sort()).toEqual([200, 409]);
-    refresh = both.find((b) => b.status === 200)!.json.refreshToken;
+    expect(both.map((b) => b.status)).toEqual([200, 200]);
+    expect(both[0]!.json.refreshToken).toBe(both[1]!.json.refreshToken);
+    const spent = refresh;
+    refresh = both[0]!.json.refreshToken;
+    // Once that successor is itself spent, the old token can no longer be answered: retryable conflict.
+    const third = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
+    expect((await call('POST', '/v1/auth/refresh', { refreshToken: spent })).json.error.code).toBe('CONFLICT');
+    refresh = third.json.refreshToken;
   });
 
   it('a spent token replayed after the race window revokes the chain', async () => {

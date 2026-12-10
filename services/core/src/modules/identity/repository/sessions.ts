@@ -7,6 +7,8 @@ export interface Sessions {
    * concurrent revocation either happens first (and nothing is issued) or after (and catches the new token).
    */
   rotate(tokenHash: string, next: { hash: string; expiresAt: Date }, now: Date): Promise<RotateResult>;
+  /** The token that replaced a spent one, if it is still unspent and its family is live (a lost response's retry). */
+  liveSuccessor(successorHash: string, now: Date): Promise<{ doctorId: string; expiresAt: Date } | null>;
   /** Revokes a family, under the same family lock. */
   revokeFamily(familyId: string, now: Date): Promise<void>;
   /** Sign-out: revokes the family this token belongs to. Unknown tokens are ignored. */

@@ -10,14 +10,19 @@ export const PhoneE164 = z.string().regex(/^\+[1-9]\d{7,14}$/, 'phone must be in
  */
 export const TERMS_VERSION = '2026-12-10';
 
-export const Terms = z.object({ version: z.string() });
+export const Terms = z.object({
+  version: z.string(),
+  /** The hosted text of exactly this version. The app shows it before the doctor accepts. */
+  url: z.url(),
+});
 export type Terms = z.infer<typeof Terms>;
 
 export const CodeChannel = z.enum(['whatsapp', 'sms']);
 export type CodeChannel = z.infer<typeof CodeChannel>;
 
 /** Spine step 2: send a code. WhatsApp first; SMS when asked for, or when WhatsApp cannot deliver. */
-export const StartSignInBody = z.object({ phone: PhoneE164, channel: CodeChannel.default('whatsapp') });
+/** `channel` left out: WhatsApp, or SMS when a recent WhatsApp code was never used. Given: exactly that channel. */
+export const StartSignInBody = z.object({ phone: PhoneE164, channel: CodeChannel.optional() });
 export type StartSignInBody = z.input<typeof StartSignInBody>;
 export const StartSignInResponse = z.object({
   /** The channel the code actually went out on. */

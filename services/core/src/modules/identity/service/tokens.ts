@@ -44,8 +44,18 @@ export class TokenService {
     return claims.sub;
   }
 
+  /** The first refresh token of a sign-in: random. */
   newRefresh(): { token: string; hash: string } {
     const token = randomBytes(32).toString('base64url');
+    return { token, hash: this.hashRefresh(token) };
+  }
+
+  /**
+   * The token that replaces `previous`: derived, not random, so a retry after a lost response can be answered with
+   * the same successor. Only the holder of `previous` can derive it, and it needs the server's key.
+   */
+  successorOf(previous: string): { token: string; hash: string } {
+    const token = createHmac('sha256', this.key).update(`refresh:${previous}`).digest('base64url');
     return { token, hash: this.hashRefresh(token) };
   }
 

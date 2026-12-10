@@ -35,13 +35,14 @@ function setup(opts: Opts = {}) {
       return { ok: true, id: `r${reserved.length}` };
     },
     releaseSend: async (id) => { released.push(id); },
-    lastChannel: async () => opts.last ?? null,
+    lastUnusedChannel: async () => opts.last ?? null,
   };
   const sessions: Sessions = {
     issue: async () => undefined,
     rotate: async () => opts.rotate ?? { kind: 'invalid' },
     revokeFamily: async (f) => { revoked.push(f); },
     revokeFamilyOf: async () => undefined,
+    liveSuccessor: async () => null,
   };
   const svc = new SignInService(verification, accounts, sessions, new TokenService({ JWT_SECRET: 'k'.repeat(32) }));
   return { svc, started, revoked, reserved, released, checks: () => checks };
@@ -54,8 +55,12 @@ describe('SignInService.start', () => {
   });
   it('a resend soon after a WhatsApp send goes by SMS, since WhatsApp cannot report non-delivery', async () => {
     const s = setup({ last: 'whatsapp' });
-    expect((await s.svc.start(phone, 'whatsapp', '1.2.3.4')).channel).toBe('sms');
+    expect((await s.svc.start(phone, undefined, '1.2.3.4')).channel).toBe('sms');
     expect(s.started).toEqual(['sms']);
+  });
+  it('an explicit WhatsApp request is honoured even after an unused WhatsApp code', async () => {
+    const s = setup({ last: 'whatsapp' });
+    expect((await s.svc.start(phone, 'whatsapp', '1.2.3.4')).channel).toBe('whatsapp');
   });
   it('falls back to SMS when WhatsApp is not set up, counting both sends and un-counting the failed one', async () => {
     const s = setup({ start: (c) => (c === 'whatsapp' ? { ok: false, reason: 'channel_unavailable' } : { ok: true }) });
@@ -73,7 +78,7 @@ describe('SignInService.start', () => {
     await expect(failed.svc.start(phone, 'sms', '1.2.3.4')).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
     expect(failed.released).toEqual(['r1']);
     const slow = setup({ start: () => ({ ok: false, reason: 'unknown' }) });
-    await expect(slow.svc.start(phone, 'sms', '1.2.3.4')).rejects.toThrow(/If a code arrives/);
+    await expect(slow.svc.start(phone, 'sms', '1.2.3.4')).rejects.toMatchObject({ code: 'CODE_DELAYED' });
     expect(slow.released).toEqual([]);
   });
 });
@@ -88,7 +93,7 @@ describe('SignInService.verify and refresh', () => {
     await expect(s.svc.verify(phone, '111111', '2020-01-01')).rejects.toMatchObject({ code: 'TERMS_OUTDATED' });
     expect(s.checks()).toBe(0);
   });
-  it('a reuse inside the race window is a retryable CONFLICT and revokes nothing', async () => {
+  it('a reuse inside the race window whose successor is gone is a retryable CONFLICT and revokes nothing', async () => {
     const s = setup({ rotate: { kind: 'reused', familyId: 'f1', rotatedAt: new Date('2026-12-10T10:00:00Z') } });
     await expect(s.svc.refresh('x'.repeat(43), new Date('2026-12-10T10:00:10Z'))).rejects.toMatchObject({ code: 'CONFLICT' });
     expect(s.revoked).toEqual([]);

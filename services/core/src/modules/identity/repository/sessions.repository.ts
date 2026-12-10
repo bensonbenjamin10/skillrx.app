@@ -6,7 +6,9 @@ import { DB } from '../../../platform/database.module';
 import type { RotateResult, Sessions } from './sessions';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
-const lockFamily = (tx: Tx, familyId: string) => tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'family:' + familyId}))`);
+/** Advisory-lock namespace for refresh families (identity's send locks use 1001 and 1002). */
+const FAMILY_LOCK = 1003;
+const lockFamily = (tx: Tx, familyId: string) => tx.execute(sql`select pg_advisory_xact_lock(${FAMILY_LOCK}, hashtext(${familyId}))`);
 
 @Injectable()
 export class DrizzleSessions implements Sessions {
@@ -44,6 +46,21 @@ export class DrizzleSessions implements Sessions {
       await tx.insert(refreshTokens).values({ doctorId: spent.doctorId, familyId: spent.familyId, tokenHash: next.hash, expiresAt: next.expiresAt });
       return { kind: 'rotated', ...spent };
     });
+  }
+
+  async liveSuccessor(successorHash: string, now: Date): Promise<{ doctorId: string; expiresAt: Date } | null> {
+    const [r] = await this.handle.db
+      .select({ doctorId: refreshTokens.doctorId, familyId: refreshTokens.familyId, expiresAt: refreshTokens.expiresAt })
+      .from(refreshTokens)
+      .where(and(eq(refreshTokens.tokenHash, successorHash), isNull(refreshTokens.rotatedAt), isNull(refreshTokens.revokedAt), gt(refreshTokens.expiresAt, now)))
+      .limit(1);
+    if (!r) return null;
+    const [revoked] = await this.handle.db
+      .select({ id: refreshTokens.id })
+      .from(refreshTokens)
+      .where(and(eq(refreshTokens.familyId, r.familyId), isNotNull(refreshTokens.revokedAt)))
+      .limit(1);
+    return revoked ? null : { doctorId: r.doctorId, expiresAt: r.expiresAt };
   }
 
   async revokeFamily(familyId: string, now: Date): Promise<void> {

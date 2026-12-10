@@ -7,6 +7,8 @@ import type { SendCounts } from '../domain/policy';
 import type { Accounts, DoctorRow, Reservation } from './accounts';
 
 const MIN = 60_000;
+/** Advisory-lock namespaces (first key of the two-key form), so each purpose has its own key space. */
+const LOCK_NS = { sendPhone: 1001, sendIp: 1002 } as const;
 const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, termsVersion: doctors.termsVersion };
 
 @Injectable()
@@ -37,8 +39,10 @@ export class DrizzleAccounts implements Accounts {
   ): Promise<Reservation> {
     return this.handle.db.transaction(async (tx) => {
       // Always phone, then IP: one order, so two reservations cannot deadlock. Held until commit.
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'send:phone:' + phone}))`);
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${'send:ip:' + ipKey}))`);
+      // A burst for one phone or IP must not park the whole pool on one lock: give up after 2 s.
+      await tx.execute(sql`set local lock_timeout = '2s'`);
+      await tx.execute(sql`select pg_advisory_xact_lock(${LOCK_NS.sendPhone}, hashtext(${phone}))`);
+      await tx.execute(sql`select pg_advisory_xact_lock(${LOCK_NS.sendIp}, hashtext(${ipKey}))`);
       const t = now.getTime();
       const since = (ms: number) => new Date(t - ms);
       const n = sql<number>`count(*)::int`;
@@ -57,11 +61,19 @@ export class DrizzleAccounts implements Accounts {
     await this.handle.db.delete(codeSends).where(eq(codeSends.id, id));
   }
 
-  async lastChannel(phone: string, since: Date): Promise<string | null> {
+  async lastUnusedChannel(phone: string, since: Date): Promise<string | null> {
+    // A send before the doctor's latest sign-in (terms_accepted_at is set at each one) was used, so it worked.
+    const signedIn = this.handle.db.select({ at: doctors.termsAcceptedAt }).from(doctors).where(eq(doctors.phoneE164, phone));
     const [r] = await this.handle.db
       .select({ channel: codeSends.channel })
       .from(codeSends)
-      .where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since)))
+      .where(
+        and(
+          eq(codeSends.phoneE164, phone),
+          gte(codeSends.createdAt, since),
+          sql`${codeSends.createdAt} > coalesce((${signedIn}), '-infinity'::timestamptz)`,
+        ),
+      )
       .orderBy(desc(codeSends.createdAt))
       .limit(1);
     return r?.channel ?? null;

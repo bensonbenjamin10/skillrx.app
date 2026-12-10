@@ -21,7 +21,7 @@ export interface Accounts {
   reserveSend(phone: string, ipKey: string, channel: string, now: Date, decide: (c: SendCounts) => string | null): Promise<Reservation>;
   /** Un-records a reservation whose send certainly failed. */
   releaseSend(id: string): Promise<void>;
-  /** The channel of this phone's latest send since `since`, if any. */
-  lastChannel(phone: string, since: Date): Promise<string | null>;
+  /** The channel of this phone's latest send since `since` that no sign-in has used yet, if any. */
+  lastUnusedChannel(phone: string, since: Date): Promise<string | null>;
 }
 export const ACCOUNTS = Symbol('ACCOUNTS');
