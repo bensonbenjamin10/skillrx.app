@@ -1,0 +1,125 @@
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { TERMS_VERSION } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildTestApp } from '../src/test-app';
+
+// Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+const CODE = '424242';
+// A fresh number per run, so reruns against the same database start clean.
+const phone = `+9198${String(Date.now()).slice(-8)}`;
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+
+/** The fields these tests read, from whichever response came back. */
+interface Json {
+  error: { code: string; message: string };
+  doctor: { isNew: boolean };
+  accessToken: string;
+  refreshToken: string;
+  [k: string]: unknown;
+}
+const call = async (method: 'GET' | 'POST', path: string, body?: unknown, token?: string) => {
+  const res = await app.getHttpAdapter().getInstance().inject({
+    method,
+    url: path,
+    payload: body as object | undefined,
+    headers: token ? { authorization: `Bearer ${token}` } : {},
+  });
+  return { status: res.statusCode, json: res.json() as Json };
+};
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  // Every injected request comes from 127.0.0.1; clear its send log so reruns stay under the per-IP limit.
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE });
+});
+afterAll(async () => {
+  await app?.close();
+  await sql?.end();
+});
+
+describe('a doctor signs up with a code, stays signed in, and signs out', () => {
+  let refresh = '';
+  let access = '';
+
+  it('refuses a malformed phone with the field named', async () => {
+    const r = await call('POST', '/v1/auth/start', { phone: '98123' });
+    expect(r.status).toBe(400);
+    expect(r.json.error.code).toBe('VALIDATION_FAILED');
+    expect(r.json.error.message).toMatch(/phone/);
+  });
+
+  it('sends a code by WhatsApp', async () => {
+    const r = await call('POST', '/v1/auth/start', { phone });
+    expect(r.status).toBe(200);
+    expect(r.json).toEqual({ channel: 'whatsapp', resendAfterSeconds: 30 });
+  });
+
+  it('a wrong code says so, and the terms must be the current ones', async () => {
+    expect((await call('POST', '/v1/auth/verify', { phone, code: '000001', termsVersion: TERMS_VERSION })).json.error.code).toBe('CODE_INVALID');
+    expect((await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: '2020-01-01' })).status).toBe(400);
+  });
+
+  it('the right code creates the doctor, records the terms, and returns a session', async () => {
+    const r = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION });
+    expect(r.status).toBe(200);
+    expect(r.json.doctor.isNew).toBe(true);
+    access = r.json.accessToken;
+    refresh = r.json.refreshToken;
+    const [row] = await sql`select terms_version, terms_accepted_at from identity.doctors where phone_e164 = ${phone}`;
+    expect(row?.terms_version).toBe(TERMS_VERSION);
+    expect(row?.terms_accepted_at).toBeTruthy();
+    const [stored] = await sql`select count(*)::int as n from identity.refresh_tokens where token_hash = ${refresh}`;
+    expect(stored?.n).toBe(0);
+  });
+
+  it('/v1/me needs the access token and returns the doctor', async () => {
+    expect((await call('GET', '/v1/me')).status).toBe(401);
+    const r = await call('GET', '/v1/me', undefined, access);
+    expect(r.json).toMatchObject({ phone, termsVersion: TERMS_VERSION });
+  });
+
+  it('signing in again on the same phone is the same doctor, not a new one', async () => {
+    await call('POST', '/v1/auth/start', { phone });
+    const r = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION });
+    expect(r.json.doctor.isNew).toBe(false);
+    const [n] = await sql`select count(*)::int as n from identity.doctors where phone_e164 = ${phone}`;
+    expect(n?.n).toBe(1);
+  });
+
+  it('refresh rotates: the new token works, the spent one does not', async () => {
+    const r = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
+    expect(r.status).toBe(200);
+    expect(r.json.refreshToken).not.toBe(refresh);
+    expect((await call('POST', '/v1/auth/refresh', { refreshToken: refresh })).status).toBe(401);
+    refresh = r.json.refreshToken;
+  });
+
+  it('a spent token replayed after the race window revokes the chain', async () => {
+    const next = await call('POST', '/v1/auth/refresh', { refreshToken: refresh });
+    // Age the spent token past the 20 s race window, as a thief replaying it later would.
+    await sql`update identity.refresh_tokens set rotated_at = now() - interval '1 minute' where rotated_at is not null and revoked_at is null`;
+    expect((await call('POST', '/v1/auth/refresh', { refreshToken: refresh })).status).toBe(401);
+    expect((await call('POST', '/v1/auth/refresh', { refreshToken: next.json.refreshToken })).status).toBe(401);
+  });
+
+  it('sign-out ends the session', async () => {
+    await call('POST', '/v1/auth/start', { phone });
+    const s = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION });
+    expect((await call('POST', '/v1/auth/sign-out', { refreshToken: s.json.refreshToken })).json).toEqual({ ok: true });
+    expect((await call('POST', '/v1/auth/refresh', { refreshToken: s.json.refreshToken })).status).toBe(401);
+  });
+
+  it('a fourth code inside 10 minutes is refused', async () => {
+    const r = await call('POST', '/v1/auth/start', { phone });
+    expect(r.status).toBe(429);
+    expect(r.json.error.code).toBe('RATE_LIMITED');
+  });
+});

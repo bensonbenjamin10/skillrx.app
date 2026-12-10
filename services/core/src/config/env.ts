@@ -2,15 +2,37 @@ import { z } from 'zod';
 
 const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  /** Which deployment this is. Production refuses the dev code sender. */
+  APP_ENV: z.enum(['local', 'staging', 'production']).default('local'),
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z.string().default(''),
   /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
+  /** Signs access tokens (HS256). At least 32 random characters; rotate by redeploying with a new value. */
+  JWT_SECRET: z.string().min(32),
+  /** Twilio Verify. All three set: codes go out by WhatsApp and SMS. None set: the dev sender (never in production). */
+  TWILIO_ACCOUNT_SID: z.string().optional(),
+  TWILIO_AUTH_TOKEN: z.string().optional(),
+  TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
+  /** The one code the dev sender accepts. Local and tests default to 000000; staging must set its own. */
+  DEV_VERIFICATION_CODE: z.string().regex(/^\d{6}$/).optional(),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });
 export type Env = z.infer<typeof Env>;
+
+/** Cross-field rules a schema cannot say alone. Lists what is wrong, by key. */
+function problems(env: Env): string[] {
+  const twilio = [env.TWILIO_ACCOUNT_SID, env.TWILIO_AUTH_TOKEN, env.TWILIO_VERIFY_SERVICE_SID];
+  const out: string[] = [];
+  if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
+  if (env.APP_ENV === 'production' && !twilio.every(Boolean)) out.push('TWILIO_* (required in production)');
+  if (env.APP_ENV === 'production' && env.DEV_VERIFICATION_CODE) out.push('DEV_VERIFICATION_CODE (not allowed in production)');
+  if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
+    out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
+  return out;
+}
 
 /** Reads and validates the environment once, at boot. A missing key stops the process with its name. */
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
@@ -19,6 +41,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     const keys = parsed.error.issues.map((i) => i.path.join('.')).join(', ');
     throw new Error(`Invalid environment: ${keys}`);
   }
+  const bad = problems(parsed.data);
+  if (bad.length) throw new Error(`Invalid environment: ${bad.join(', ')}`);
   return parsed.data;
 }
 

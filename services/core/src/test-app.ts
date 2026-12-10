@@ -9,7 +9,15 @@ export async function buildTestApp(
   env: Partial<Env> & Pick<Env, 'DATABASE_URL'>,
   overrides: Array<{ token: symbol | (new (...a: never[]) => unknown); value: unknown }> = [],
 ): Promise<NestFastifyApplication> {
-  const full: Env = { NODE_ENV: 'test', PORT: 0, CORS_ORIGINS: '', TRUST_PROXY_HOPS: 1, ...env };
+  const full: Env = {
+    NODE_ENV: 'test',
+    APP_ENV: 'local',
+    PORT: 0,
+    CORS_ORIGINS: '',
+    TRUST_PROXY_HOPS: 1,
+    JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
+    ...env,
+  };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });
   for (const o of overrides) builder = builder.overrideProvider(o.token).useValue(o.value);
   const app = (await builder.compile()).createNestApplication<NestFastifyApplication>(new FastifyAdapter(fastifyOptions(full)));
