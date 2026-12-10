@@ -5,7 +5,7 @@
 | Need | Command |
 | --- | --- |
 | Install | `pnpm install` (pnpm 10, hoisted node_modules: one React 19 for Expo and Next) |
-| Everything CI runs | `pnpm ci` (needs `TEST_DATABASE_URL`) |
+| Everything CI runs | `pnpm verify` (needs `TEST_DATABASE_URL`) |
 | Rules only | `pnpm rules` |
 | API locally | `DATABASE_URL=… pnpm --filter @skillrx/core dev` |
 | Learner app | `pnpm --filter @skillrx/learner dev` |

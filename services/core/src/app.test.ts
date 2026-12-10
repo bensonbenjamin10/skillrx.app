@@ -46,3 +46,4 @@ describe('trace ids and typed errors', () => {
     expect(body.error.traceId).toBe(res.headers[TRACE_HEADER]);
   });
 });
+

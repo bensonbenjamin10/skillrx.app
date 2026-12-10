@@ -13,6 +13,8 @@ export const color = {
   page: '#FBF8F3', // the reader page only
   pageWarm: '#F5F1EA', // reader side panels
   border: '#EAECF0',
+  control: '#D0D5DD', // input and option outlines
+  onAccent: '#FFFFFF', // text on teal or ink
   pageBorder: '#EBE5DE',
   teal: '#0B7A6B', // Rx, primary actions
   tealText: '#075E52',

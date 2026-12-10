@@ -30,3 +30,17 @@ describe('api client', () => {
     expect(auth).toBe('Bearer tok');
   });
 });
+
+describe('client shape', () => {
+  it('has a method for every contract route', async () => {
+    const { routes } = await import('@skillrx/contracts');
+    const c = createClient({ baseUrl: 'http://x' }) as unknown as Record<string, Record<string, unknown>>;
+    for (const [ctx, group] of Object.entries(routes))
+      for (const name of Object.keys(group)) expect(typeof c[ctx]?.[name]).toBe('function');
+  });
+  it('reports a timeout as TIMEOUT', async () => {
+    const slow = ((_u: string, init: RequestInit) =>
+      new Promise((_r, rej) => init.signal?.addEventListener('abort', () => rej(init.signal?.reason)))) as unknown as typeof fetch;
+    await expect(createClient({ baseUrl: 'http://x', fetch: slow, timeoutMs: 20 }).ops.health()).rejects.toMatchObject({ code: 'TIMEOUT' });
+  });
+});

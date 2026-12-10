@@ -5,7 +5,7 @@ import { checkAll, type SourceFile } from './rules.ts';
 // Tracked and new (not ignored) files: the same set CI sees.
 const listed = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
   .split('\n')
-  .filter((p) => /\.(ts|tsx|mts|cts|js|jsx|sql|json)$/.test(p))
+  .filter((p) => /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|sql|json)$/.test(p))
   .filter((p) => !/(^|\/)(node_modules|dist|\.next|\.expo)\//.test(p) && !p.endsWith('pnpm-lock.yaml'));
 
 const files: SourceFile[] = [];

@@ -5,6 +5,8 @@ const Env = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z.string().default(''),
+  /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });

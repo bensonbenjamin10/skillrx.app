@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, fileSize, layering, migrationsJournal, vendors,
+  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, fileSize, layering, migrationsJournal, sha256, vendors,
 } from '../src/rules.ts';
 
 const lines = (n: number) => Array.from({ length: n }, (_, i) => `const a${i} = ${i};`).join('\n') + '\n';
@@ -19,7 +19,7 @@ describe('size budgets', () => {
     expect(componentBudget({ path: 'packages/ui/src/a.tsx', text })[0]?.rule).toBe('one-component');
   });
   it('fails a controller with 11 routes', () => {
-    const text = Array.from({ length: 11 }, () => '@Get()\nx() {}').join('\n');
+    const text = '@Controller()\n' + Array.from({ length: 11 }, () => '@Get()\nx() {}').join('\n');
     expect(controllerRoutes({ path: 'services/core/src/modules/ops/http/a.controller.ts', text })).toHaveLength(1);
   });
 });
@@ -77,12 +77,71 @@ describe('migrations', () => {
       { path: 'packages/db/drizzle/0000_a.sql', text: '' },
       { path: 'packages/db/drizzle/0001_hand.sql', text: '' },
     ];
-    expect(migrationsJournal(files).map((v) => v.path)).toEqual(['packages/db/drizzle/0001_hand.sql']);
+    expect(migrationsJournal(files).filter((v) => v.message.includes('journal')).map((v) => v.path)).toEqual(['packages/db/drizzle/0001_hand.sql']);
   });
 });
 
 describe('checkAll', () => {
   it('returns nothing for a clean file', () => {
     expect(checkAll([{ path: 'packages/contracts/src/a.ts', text: "import { z } from 'zod';\n" }])).toEqual([]);
+  });
+});
+
+describe('review round 1 holes', () => {
+  const svc = 'services/core/src/modules/billing/service/meter.service.ts';
+  it('treats @skillrx/db as a DB client outside repositories and the pool wiring', () => {
+    expect(vendors({ path: svc, text: "import { createDb } from '@skillrx/db';" })).toHaveLength(1);
+    expect(vendors({ path: 'apps/learner/app/a.tsx', text: "import { createDb } from '@skillrx/db';" })).toHaveLength(1);
+    expect(vendors({ path: 'services/core/src/platform/database.module.ts', text: "import { createDb } from '@skillrx/db';" })).toHaveLength(0);
+  });
+  it('lets a repository read only its own context tables', () => {
+    const repo = 'services/core/src/modules/billing/repository/meter.repository.ts';
+    expect(vendors({ path: repo, text: "import { doctors } from '@skillrx/db/schema/identity';" })[0]?.rule).toBe('cross-context');
+    expect(vendors({ path: repo, text: "import { meters } from '@skillrx/db/schema/billing';" })).toHaveLength(0);
+  });
+  it('does not accept a *.repository.ts outside a repository folder', () => {
+    expect(vendors({ path: 'services/core/src/modules/ops/http/x.repository.ts', text: "import { sql } from 'drizzle-orm';" })).toHaveLength(1);
+  });
+  it('bans Supabase and catches template-literal imports', () => {
+    expect(vendors({ path: 'packages/ui/src/a.ts', text: "import { createClient } from '@supabase/supabase-js';" })).toHaveLength(1);
+    expect(vendors({ path: svc, text: 'await import(`pg`);' })).toHaveLength(1);
+  });
+  it('catches every way of reading the window outside the seam', () => {
+    for (const text of ['useWindowDimensions()', "import { Dimensions as D } from 'react-native'; D.get('window')", "Dimensions['get']('window')"])
+      expect(deviceShape({ path: 'apps/learner/app/x.tsx', text })).toHaveLength(1);
+    expect(deviceShape({ path: 'apps/console/app/x.tsx', text: 'window.innerWidth' })).toHaveLength(1);
+    expect(deviceShape({ path: 'packages/ui/src/useLayout.ts', text: 'useWindowDimensions()' })).toHaveLength(0);
+  });
+  it('domain imports only its own domain', () => {
+    const p = 'services/core/src/modules/path/domain/plan.ts';
+    expect(layering({ path: p, text: "import { log } from '../../../platform/log';" })).toHaveLength(1);
+    expect(layering({ path: p, text: "import { X } from '../../identity';" })).toHaveLength(1);
+    expect(layering({ path: p, text: "import { Week } from './week';" })).toHaveLength(0);
+  });
+  it('a module root holds only index.ts and the Nest module', () => {
+    expect(layering({ path: 'services/core/src/modules/ops/helpers.ts', text: '' })).toHaveLength(1);
+    expect(layering({ path: 'services/core/src/modules/ops/ops.module.ts', text: '' })).toHaveLength(0);
+  });
+  it('checks cross-context imports from platform code too', () => {
+    expect(crossContext({ path: 'services/core/src/platform/x.ts', text: "import { R } from '../modules/ops/repository/database-probe';" })).toHaveLength(1);
+    expect(crossContext({ path: 'services/core/src/app.module.ts', text: "import { OpsModule } from './modules/ops';" })).toHaveLength(0);
+  });
+  it('fails a hand-edited migration by checksum', () => {
+    const files = [
+      { path: 'packages/db/drizzle/meta/_journal.json', text: JSON.stringify({ entries: [{ tag: '0000_a' }] }) },
+      { path: 'packages/db/drizzle/0000_a.sql', text: 'create table a();' },
+      { path: 'packages/db/drizzle/checksums.json', text: JSON.stringify({ '0000_a.sql': sha256('create table a ();') }) },
+    ];
+    expect(migrationsJournal(files)).toHaveLength(1);
+    files[2]!.text = JSON.stringify({ '0000_a.sql': sha256('create table a();') });
+    expect(migrationsJournal(files)).toHaveLength(0);
+  });
+  it('counts components, not constants', () => {
+    expect(componentBudget({ path: 'packages/ui/src/a.tsx', text: 'export function A() {}\nexport const MAX = 3;\n' })).toHaveLength(0);
+    expect(componentBudget({ path: 'packages/ui/src/a.tsx', text: 'export function A() {}\nexport const B = memo(() => null);\n' })).toHaveLength(1);
+  });
+  it('finds controllers by decorator, not filename', () => {
+    const text = '@Controller()\nclass X {' + Array.from({ length: 11 }, () => '@Get() a() {}').join('\n') + '}';
+    expect(controllerRoutes({ path: 'services/core/src/modules/ops/http/routes.ts', text })).toHaveLength(1);
   });
 });

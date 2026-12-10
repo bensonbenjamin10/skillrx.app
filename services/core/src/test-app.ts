@@ -2,17 +2,17 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import { Test } from '@nestjs/testing';
 import { AppModule } from './app.module';
 import type { Env } from './config/env';
-import { configureHttpApp } from './platform/http';
+import { configureHttpApp, fastifyOptions } from './platform/http';
 
 /** Builds the real configured app for tests. Pass overrides to swap a port for a fake (unit tests only). */
 export async function buildTestApp(
   env: Partial<Env> & Pick<Env, 'DATABASE_URL'>,
   overrides: Array<{ token: symbol | (new (...a: never[]) => unknown); value: unknown }> = [],
 ): Promise<NestFastifyApplication> {
-  const full: Env = { NODE_ENV: 'test', PORT: 0, CORS_ORIGINS: '', ...env };
+  const full: Env = { NODE_ENV: 'test', PORT: 0, CORS_ORIGINS: '', TRUST_PROXY_HOPS: 1, ...env };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });
   for (const o of overrides) builder = builder.overrideProvider(o.token).useValue(o.value);
-  const app = (await builder.compile()).createNestApplication<NestFastifyApplication>(new FastifyAdapter());
+  const app = (await builder.compile()).createNestApplication<NestFastifyApplication>(new FastifyAdapter(fastifyOptions(full)));
   configureHttpApp(app, full);
   await app.init();
   await app.getHttpAdapter().getInstance().ready();

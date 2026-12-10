@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
   label: { fontFamily: font.uiSemibold, fontSize: 17 },
-  primaryLabel: { color: '#FFFFFF' },
+  primaryLabel: { color: color.onAccent },
   linkLabel: { color: color.tealText, textDecorationLine: 'underline' },
 });

@@ -5,19 +5,17 @@ import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
 const url = process.env.TEST_DATABASE_URL;
+// Fail the file before anything can connect: without a URL, postgres.js would fall back to PG* env vars or localhost.
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
 let app: NestFastifyApplication | undefined;
 
 beforeAll(async () => {
-  if (!url) return;
   await runMigrations(url);
   app = await buildTestApp({ DATABASE_URL: url });
 });
 afterAll(async () => { await app?.close(); });
 
 describe('health against a real database', () => {
-  it('has a disposable database to run against', () => {
-    expect(url, 'TEST_DATABASE_URL must point at a disposable Postgres').toBeTruthy();
-  });
   it('reports the database up through the real repository', async () => {
     const res = await app!.getHttpAdapter().getInstance().inject({ method: 'GET', url: '/v1/health' });
     expect(res.json()).toMatchObject({ status: 'ok', database: 'up' });

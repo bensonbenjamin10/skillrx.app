@@ -45,9 +45,10 @@ jobs:
       # Schema is code: the checked-in migrations must match the schema exactly.
       - name: Migrations match the schema
         working-directory: packages/db
+        timeout-minutes: 3 # drizzle-kit asks interactively on an ambiguous rename; fail rather than hang
         run: |
           pnpm exec drizzle-kit check
-          pnpm exec drizzle-kit generate
+          pnpm run db:generate
           git diff --exit-code -- drizzle || (echo "::error::schema changed without a generated migration" && exit 1)
           test -z "$(git status --porcelain -- drizzle)" || (echo "::error::untracked migration generated" && exit 1)
 

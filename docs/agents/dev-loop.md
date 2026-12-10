@@ -11,7 +11,7 @@ Builder ≠ reviewer, always.
    `docs/ledger/<id>.md`, and the approved boards on the design canvas for every screen it touches.
 4. **Build to the Definition of Done** (`CLAUDE.md` §5): the actor's flow works end to end, unit and integration tests
    (real Postgres), the apps build, screens match the boards on phone, tablet and web with loading, empty, error and
-   retry states, domain spec updated. Run `pnpm ci` locally.
+   retry states, domain spec updated. Run `pnpm verify` locally.
 5. **Open a PR** that names the item, the actor's flow, what ran (which database), and what could not run.
 6. **Independent review** by a different agent, given the diff and the item, not the builder's conclusions:
    bugs, edge cases, security, concurrency, and an end-to-end trace of the flow against the code. Findings are

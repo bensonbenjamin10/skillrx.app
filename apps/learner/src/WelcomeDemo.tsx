@@ -31,6 +31,6 @@ const styles = StyleSheet.create({
   check: { backgroundColor: color.surface, borderRadius: radius.md, borderColor: color.border, borderWidth: 1, padding: space.md, gap: space.sm },
   checkStem: { fontFamily: font.ui, fontSize: 15, lineHeight: 21, color: color.ink },
   options: { flexDirection: 'row', gap: space.sm },
-  option: { flex: 1, fontFamily: font.ui, fontSize: 15, color: color.ink, borderColor: '#D0D5DD', borderWidth: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, overflow: 'hidden' },
+  option: { flex: 1, fontFamily: font.ui, fontSize: 15, color: color.ink, borderColor: color.control, borderWidth: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, overflow: 'hidden' },
   hint: { fontFamily: font.ui, fontSize: 13, color: color.muted },
 });

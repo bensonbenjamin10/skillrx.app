@@ -37,7 +37,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.xxl, marginBottom: space.xxxl },
   mark: { width: 36, height: 36, borderRadius: 10, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: '#FFFFFF', fontFamily: font.headingBold, fontSize: 13 },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
   name: { fontFamily: font.headingBold, fontSize: 20, color: color.ink },
   headline: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, color: color.ink, marginBottom: space.md },
   lede: { fontFamily: font.ui, fontSize: 16, lineHeight: 24, color: color.textSecondary, marginBottom: space.xxl },

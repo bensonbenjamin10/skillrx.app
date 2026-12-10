@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 /**
  * The CI-enforced rules of CLAUDE.md §3, as pure functions over (path, text) so they can be tested with fixtures.
  * A rule that blocks you is changed by an ADR, never by an exception here. The allowlist below is shrink-only.
@@ -35,7 +37,12 @@ export function componentBudget(f: SourceFile): Violation[] {
   const out: Violation[] = [];
   const n = lineCount(f.text);
   if (n > 300) out.push({ rule: 'component-size', path: f.path, message: `${n} lines (max 300 for a component file)` });
-  const exported = f.text.match(/^export\s+(default\s+)?(function|const)\s+[A-Z][A-Za-z0-9]*/gm) ?? [];
+  const exported = [
+    ...(f.text.match(/^export\s+(default\s+)?function\s+[A-Z]\w*/gm) ?? []),
+    ...(f.text.match(/^export\s+const\s+[A-Z]\w*\s*(:[^=]+)?=\s*(\(|async\s*\(|memo\(|forwardRef|React\.)/gm) ?? []),
+    ...(f.text.match(/^export\s+(default\s+)?class\s+[A-Z]\w*\s+extends\s+(React\.)?(Pure)?Component/gm) ?? []),
+    ...(f.text.match(/^export\s+default\s+(memo|forwardRef)\(/gm) ?? []),
+  ];
   if (exported.length > 1)
     out.push({ rule: 'one-component', path: f.path, message: `${exported.length} exported components (max 1)` });
   return out;
@@ -43,7 +50,7 @@ export function componentBudget(f: SourceFile): Violation[] {
 
 /** Rule 4: a controller has at most 10 routes. */
 export function controllerRoutes(f: SourceFile): Violation[] {
-  if (!f.path.endsWith('.controller.ts')) return [];
+  if (!/@Controller\(/.test(f.text)) return [];
   const routes = f.text.match(/@(Get|Post|Put|Patch|Delete|Head|Options|All)\(/g) ?? [];
   return routes.length > 10
     ? [{ rule: 'controller-routes', path: f.path, message: `${routes.length} routes (max 10)` }]
@@ -51,26 +58,31 @@ export function controllerRoutes(f: SourceFile): Violation[] {
 }
 
 /** Packages that are database clients or vendor SDKs. */
-const DB_CLIENTS = ['drizzle-orm', 'postgres', 'pg', '@neondatabase/serverless'];
+const DB_CLIENTS = ['drizzle-orm', 'postgres', 'pg', '@neondatabase/serverless', '@skillrx/db'];
 const VENDOR_SDKS = [
   'twilio', '@google/genai', '@google/generative-ai', 'react-native-purchases', '@revenuecat/purchases-js',
   '@aws-sdk/client-s3', 'expo-server-sdk', '@cloudflare/realtimekit', '@cloudflare/realtimekit-react-native',
+  'razorpay', 'firebase', 'firebase-admin', 'openai', '@anthropic-ai/sdk', 'livekit-server-sdk',
 ];
+/** Banned outright: the stack ADR-0001 replaced. */
+const BANNED = ['@supabase/supabase-js', '@supabase/ssr', 'supabase'];
 /** Vendor hostnames that must not appear in code outside an adapter. */
 const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'r2.cloudflarestorage.com', 'exp.host'];
 
 const importsOf = (text: string): string[] => {
   const out: string[] = [];
-  const re = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|require\(\s*['"]([^'"]+)['"]\s*\)|^import\s*['"]([^'"]+)['"]/gm;
+  const re = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"`]([^'"`]+)['"`]\s*\)|require\(\s*['"]([^'"]+)['"]\s*\)|^import\s*['"]([^'"]+)['"]/gm;
   for (const m of text.matchAll(re)) out.push((m[1] ?? m[2] ?? m[3] ?? m[4])!);
   return out;
 };
 const pkgOf = (spec: string): string => (spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]!);
 
 const isAdapter = (p: string): boolean => /^services\/core\/src\/adapters\//.test(p);
-const isRepository = (p: string): boolean => /\.repository\.ts$/.test(p) && p.startsWith('services/core/src/');
+const isRepository = (p: string): boolean => /^services\/core\/src\/modules\/[a-z-]+\/repository\/[^/]+\.repository\.ts$/.test(p);
+/** The one place that opens the pool. */
+const isDbWiring = (p: string): boolean => p === 'services/core/src/platform/database.module.ts';
 const isDbPackage = (p: string): boolean => p.startsWith('packages/db/');
-const isTest = (p: string): boolean => /\.(test|spec|integration\.test)\.tsx?$/.test(p) || /\/test\//.test(p);
+const isTest = (p: string): boolean => /\.(test|spec)\.tsx?$/.test(p);
 
 /** Rule 2: no DB client or vendor SDK outside a repository, adapter, or packages/db. */
 export function vendors(f: SourceFile): Violation[] {
@@ -78,8 +90,14 @@ export function vendors(f: SourceFile): Violation[] {
   const out: Violation[] = [];
   for (const spec of importsOf(f.text)) {
     const pkg = pkgOf(spec);
-    if (DB_CLIENTS.includes(pkg) && !(isRepository(f.path) || isAdapter(f.path) || isDbPackage(f.path) || isTest(f.path)))
+    if (DB_CLIENTS.includes(pkg) && !(isRepository(f.path) || isAdapter(f.path) || isDbPackage(f.path) || isDbWiring(f.path) || isTest(f.path)))
       out.push({ rule: 'vendors', path: f.path, message: `DB client "${pkg}" outside a repository or adapter` });
+    if (BANNED.includes(pkg)) out.push({ rule: 'vendors', path: f.path, message: `"${pkg}" is replaced by ADR-0001` });
+    // A repository reads only its own context's tables (CLAUDE.md §2).
+    const own = /^services\/core\/src\/modules\/([a-z-]+)\//.exec(f.path)?.[1];
+    const schemaCtx = /^@skillrx\/db\/schema\/([a-z-]+)$/.exec(spec)?.[1];
+    if (schemaCtx && own && schemaCtx !== own)
+      out.push({ rule: 'cross-context', path: f.path, message: `reads the ${schemaCtx} context's tables; call its service` });
     if (VENDOR_SDKS.includes(pkg) && !isAdapter(f.path))
       out.push({ rule: 'vendors', path: f.path, message: `vendor SDK "${pkg}" outside services/core/src/adapters/<vendor>` });
   }
@@ -96,9 +114,9 @@ const MODULE_RE = /^services\/core\/src\/modules\/([a-z-]+)\/(.*)$/;
  * `modules/<other>/index.ts`, which exports the service and contract types.
  */
 export function crossContext(f: SourceFile): Violation[] {
-  const m = MODULE_RE.exec(f.path);
-  if (!m) return [];
-  const own = m[1]!;
+  // Tests may reach internals to swap a port for a fake.
+  if (!f.path.startsWith('services/core/src/') || isTest(f.path)) return [];
+  const own = MODULE_RE.exec(f.path)?.[1] ?? null;
   const out: Violation[] = [];
   for (const spec of importsOf(f.text)) {
     if (!spec.startsWith('.')) continue;
@@ -106,7 +124,7 @@ export function crossContext(f: SourceFile): Violation[] {
     const t = MODULE_RE.exec(resolved);
     if (!t || t[1] === own) continue;
     const rest = t[2]!.replace(/\.(ts|js)$/, '');
-    if (rest !== 'index' && rest !== '')
+    if (rest !== 'index' && rest !== '' && !(f.path === 'services/core/src/app.module.ts' && /^[a-z-]+\.module$/.test(rest)))
       out.push({ rule: 'cross-context', path: f.path, message: `imports ${t[1]} internals (${spec}); use modules/${t[1]}/index.ts` });
   }
   return out;
@@ -131,11 +149,21 @@ export function layering(f: SourceFile): Violation[] {
   const m = MODULE_RE.exec(f.path);
   if (!m) return [];
   const from = layerOf(m[2]!);
-  if (!from) return [];
+  if (!from) {
+    // A module's root holds only its public entry and its Nest module.
+    const name = m[2]!;
+    return /^(index|[a-z-]+\.module)\.ts$/.test(name)
+      ? []
+      : [{ rule: 'layering', path: f.path, message: 'a module root holds only index.ts and <context>.module.ts; put this in a layer' }];
+  }
   const out: Violation[] = [];
   for (const spec of importsOf(f.text)) {
-    if (from === 'domain' && !spec.startsWith('.') && !spec.startsWith('@skillrx/contracts'))
-      out.push({ rule: 'layering', path: f.path, message: `domain imports "${spec}"; domain imports nothing outward` });
+    if (from === 'domain') {
+      const inDomain = spec.startsWith('.') && resolveRel(f.path, spec).startsWith(`services/core/src/modules/${m[1]}/domain/`);
+      if (!inDomain && spec !== '@skillrx/contracts')
+        out.push({ rule: 'layering', path: f.path, message: `domain imports "${spec}"; domain imports only its own domain and contracts` });
+      continue;
+    }
     if (!spec.startsWith('.')) continue;
     const resolved = resolveRel(f.path, spec);
     if (resolved.startsWith('services/core/src/adapters/'))
@@ -150,11 +178,14 @@ export function layering(f: SourceFile): Violation[] {
 }
 
 /** Rule 9: device shape is inherited. No Dimensions.get() in screens; the layout seam is the only reader. */
+const SEAM = ['packages/ui/src/layout.ts', 'packages/ui/src/useLayout.ts'];
 export function deviceShape(f: SourceFile): Violation[] {
-  if (!/^(apps\/learner|packages\/ui)\//.test(f.path) || isTest(f.path)) return [];
-  if (f.path === 'packages/ui/src/layout.ts') return [];
-  return /Dimensions\.get\(/.test(f.text)
-    ? [{ rule: 'device-shape', path: f.path, message: 'Dimensions.get() outside the layout seam (packages/ui/src/layout.ts)' }]
+  if (!/^(apps\/(learner|console)|packages\/ui)\//.test(f.path) || isTest(f.path) || SEAM.includes(f.path)) return [];
+  const reads = [
+    /\bDimensions\b/, /\buseWindowDimensions\b/, /\bwindow\.(innerWidth|innerHeight|outerWidth|matchMedia)\b/, /\bscreen\.(width|height)\b/,
+  ];
+  return reads.some((r) => r.test(f.text))
+    ? [{ rule: 'device-shape', path: f.path, message: 'reads the window size outside the layout seam; use <Screen> or useLayout()' }]
     : [];
 }
 
@@ -164,10 +195,21 @@ export function migrationsJournal(files: SourceFile[]): Violation[] {
   const sql = files.filter((f) => /^packages\/db\/drizzle\/[^/]+\.sql$/.test(f.path));
   if (!journal) return sql.length ? [{ rule: 'migrations', path: 'packages/db/drizzle', message: 'SQL without a drizzle journal' }] : [];
   const tags = new Set((JSON.parse(journal.text) as { entries: { tag: string }[] }).entries.map((e) => e.tag));
-  return sql
+  const out = sql
     .filter((f) => !tags.has(f.path.replace(/^.*\//, '').replace(/\.sql$/, '')))
     .map((f) => ({ rule: 'migrations', path: f.path, message: 'migration not in the drizzle journal (hand-written?)' }));
+  // Checksums are written by `db:generate` right after drizzle-kit; an edited SQL file no longer matches.
+  const sums = files.find((f) => f.path === 'packages/db/drizzle/checksums.json');
+  const recorded = sums ? (JSON.parse(sums.text) as Record<string, string>) : {};
+  for (const f of sql) {
+    const name = f.path.replace(/^.*\//, '');
+    if (recorded[name] !== sha256(f.text))
+      out.push({ rule: 'migrations', path: f.path, message: 'SQL does not match its generated checksum (edited by hand?)' });
+  }
+  return out;
 }
+
+export const sha256 = (text: string): string => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
 
 export function resolveRel(fromPath: string, spec: string): string {
   const parts = fromPath.split('/').slice(0, -1);

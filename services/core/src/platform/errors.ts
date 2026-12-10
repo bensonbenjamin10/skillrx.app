@@ -8,6 +8,7 @@ const STATUS: Record<ErrorCode, number> = {
   VALIDATION_FAILED: 400,
   UNAUTHENTICATED: 401,
   FORBIDDEN: 403,
+  CONFLICT: 409,
   NOT_FOUND: 404,
   RATE_LIMITED: 429,
   DEPENDENCY_UNAVAILABLE: 503,
@@ -27,8 +28,10 @@ const fromHttp = (e: HttpException): ErrorCode => {
   if (s === 404) return 'NOT_FOUND';
   if (s === 401) return 'UNAUTHENTICATED';
   if (s === 403) return 'FORBIDDEN';
+  if (s === 409) return 'CONFLICT';
   if (s === 429) return 'RATE_LIMITED';
   if (s >= 400 && s < 500) return 'VALIDATION_FAILED';
+  if (s === 502 || s === 503 || s === 504) return 'DEPENDENCY_UNAVAILABLE';
   return 'INTERNAL';
 };
 
@@ -44,6 +47,8 @@ export class ErrorFilter implements ExceptionFilter {
     if (code === 'INTERNAL') log.error(code, exception instanceof Error ? exception.message : String(exception), { stack: exception instanceof Error ? exception.stack : undefined });
     else log.warn(code, message);
     const body: ApiError = { error: { code, message, traceId } };
-    void reply.status(STATUS[code]).send(body);
+    // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
+    const status = exception instanceof HttpException && exception.getStatus() < 500 ? exception.getStatus() : STATUS[code];
+    void reply.status(status).send(body);
   }
 }

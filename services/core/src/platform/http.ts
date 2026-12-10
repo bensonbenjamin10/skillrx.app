@@ -1,5 +1,6 @@
 import { TRACE_HEADER } from '@skillrx/contracts';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import type { FastifyServerOptions } from 'fastify';
 import type { Env } from '../config/env';
 import { ErrorFilter } from './errors';
 import { log } from './log';
@@ -26,4 +27,14 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
   app.useGlobalFilters(new ErrorFilter());
   const origins = env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
   app.enableCors({ origin: origins, exposedHeaders: [TRACE_HEADER] });
+}
+
+/**
+ * Fastify options for main.ts and the tests. Trust exactly the proxy hops in front of us (`true` would let a client
+ * spoof its IP through X-Forwarded-For). A hop count is passed as a function because Fastify 5 refuses a bare number:
+ * it cannot know every request arrives through the proxy. On Railway it does: the service has no public port of its own.
+ */
+export function fastifyOptions(env: Pick<Env, 'TRUST_PROXY_HOPS'>): FastifyServerOptions {
+  const hops = env.TRUST_PROXY_HOPS;
+  return { trustProxy: hops > 0 ? (_addr: string, i: number) => i < hops : false };
 }
