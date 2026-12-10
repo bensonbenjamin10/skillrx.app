@@ -83,6 +83,8 @@ export const Me = z.object({
   displayName: z.string().nullable(),
   /** Professional credentials an admin recorded ("MD"), shown after the name where Rx names a reviewer. */
   credentials: z.string().nullable(),
+  /** How Rx names this doctor on a trust line they sign ("A. Rao, MD"); null until they have a display name. */
+  publicName: z.string().nullable(),
   termsVersion: z.string().nullable(),
   role: Role,
 });

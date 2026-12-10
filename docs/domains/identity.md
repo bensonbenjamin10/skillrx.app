@@ -20,7 +20,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. |
 | `POST /v1/auth/refresh` `{refreshToken}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. |
 | `POST /v1/auth/sign-out` `{refreshToken}` | none | Revokes the token's family. Unknown tokens are ignored. |
-| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`) and `credentials`. |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name). |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
 | `PUT /v1/admin/doctors/:id/credentials` `{credentials}` | admin | Sets a doctor's credentials ("MD", one line, 1–60), or clears them with `null`. Returns `{id, displayName, credentials, publicName}`. No such doctor (or a malformed id): `NOT_FOUND`. Logged as `IDENTITY_CREDENTIALS_SET`. |
 

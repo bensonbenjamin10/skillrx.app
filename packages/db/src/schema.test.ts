@@ -40,3 +40,17 @@ describe('learning schema', () => {
     expect(getTableConfig(attempts).indexes.find((i) => i.config.name === 'attempts_counted_question_uq')?.config.unique).toBe(true);
   });
 });
+
+describe('ops schema', () => {
+  it('the admin connector tables live in the ops schema, keep only hashes, and key only into ops', async () => {
+    const { mcpClients, mcpAuthorizations, mcpGrants, mcpConfirmations, mcpToolCalls } = await import('./schema/index');
+    const ops = [mcpClients, mcpAuthorizations, mcpGrants, mcpConfirmations, mcpToolCalls];
+    for (const t of ops) {
+      const c = getTableConfig(t);
+      expect(c.schema).toBe('ops');
+      for (const f of c.foreignKeys) expect(ops).toContain(f.reference().foreignTable);
+      // Secrets are stored as hashes only: no column is named like a raw token.
+      expect(c.columns.map((x) => x.name).filter((n) => n !== 'error_code' && /(token|code|secret)$/.test(n))).toEqual([]);
+    }
+  });
+});

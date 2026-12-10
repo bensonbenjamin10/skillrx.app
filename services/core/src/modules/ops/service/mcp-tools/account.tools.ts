@@ -1,0 +1,110 @@
+import { DoctorCredentials, type HealthResponse, type Me, type OnboardingOptions } from '@skillrx/contracts';
+import { z } from 'zod';
+import { callJson, seg } from '../mcp-api';
+import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
+
+/** A phone as the card shows it: the country code and the last four digits. */
+export const maskPhone = (p: string): string => `${p.slice(0, 3)} ••••• •${p.slice(-4)}`;
+
+const whoAmI = readTool({
+  name: 'who_am_i',
+  title: 'Who am I connected as',
+  description: 'Shows the SkillRx account this connection acts as: name, the name a sign-off puts on the trust line, credentials and role.',
+  capability: 'ops.read',
+  tier: 'read',
+  input: z.object({}),
+  async run({ api }) {
+    const me = await callJson<Me>(api, { method: 'GET', path: '/v1/me' });
+    return {
+      summary: `Connected as ${me.displayName ?? 'an unnamed account'} (${me.role}).`,
+      view: {
+        kind: 'card',
+        title: me.displayName ?? 'No name yet',
+        subtitle: 'Your SkillRx account',
+        badges: [me.role === 'admin' ? 'Admin' : 'Doctor'],
+        facts: [
+          { label: 'Trust line name', value: me.publicName ?? 'None: set your name in the SkillRx app before signing off' },
+          { label: 'Credentials', value: me.credentials ?? '—' },
+          { label: 'Phone', value: maskPhone(me.phone) },
+          { label: 'Account id', value: me.id },
+        ],
+      },
+      data: { id: me.id, displayName: me.displayName, publicName: me.publicName, credentials: me.credentials, role: me.role },
+    };
+  },
+});
+
+const onboardingOptions = readTool({
+  name: 'list_onboarding_options',
+  title: 'Show onboarding options',
+  description: 'What onboarding offers doctors: stages, specialties (with their spine textbook), target exams with their usual calendar, and daily times.',
+  capability: 'ops.read',
+  tier: 'read',
+  input: z.object({}),
+  async run({ api }) {
+    const o = await callJson<OnboardingOptions>(api, { method: 'GET', path: '/v1/onboarding/options' });
+    const cal = (e: OnboardingOptions['exams'][number]) =>
+      e.status === 'announced' ? `announced ${e.announcedDate}` : e.calendar.kind === 'months' ? `usually month ${e.calendar.months.join(', ')}` : `rolling, ~${e.calendar.leadMonths} months`;
+    return {
+      summary: `${o.segments.length} stages, ${o.specialties.length} specialties, ${o.exams.length} exams.`,
+      view: {
+        kind: 'card',
+        title: 'Onboarding options',
+        facts: [
+          { label: 'Stages', value: o.segments.map((s) => s.title).join(' · ') },
+          { label: 'Specialties', value: o.specialties.map((s) => `${s.name} (${s.textbook})`).join(' · ') },
+          { label: 'Daily time', value: o.dailyMinutes.map((m) => `${m} min`).join(' · ') },
+        ],
+        table: { columns: ['Exam', 'Stages', 'Date'], rows: o.exams.map((e) => [e.name, e.segments.join(', '), cal(e)]) },
+      },
+      data: o,
+    };
+  },
+});
+
+const health = readTool({
+  name: 'check_health',
+  title: 'Check the API’s health',
+  description: 'Whether this SkillRx API (the environment the connector is on, e.g. staging) is up and can reach its database, and which build it runs.',
+  capability: 'ops.read',
+  tier: 'read',
+  input: z.object({}),
+  async run({ api }) {
+    const h = await callJson<HealthResponse>(api, { method: 'GET', path: '/v1/health' });
+    const ok = h.status === 'ok';
+    return {
+      summary: ok ? `Healthy: database up, build ${h.version}.` : `Degraded: database ${h.database}, build ${h.version}.`,
+      view: { kind: 'card', title: ok ? 'All good' : 'Something is wrong', tone: ok ? 'good' : 'danger', facts: [{ label: 'Database', value: h.database }, { label: 'Build', value: h.version }] },
+      data: h,
+    };
+  },
+});
+
+const setCredentials = writeTool({
+  name: 'set_doctor_credentials',
+  title: 'Set a doctor’s credentials',
+  description:
+    'Sets (or clears, with null) the credentials shown after a doctor’s name on trust lines they sign ("MD", "MD, DNB"). Leave doctorId out to set your own. Notes already live keep the name they were signed with.',
+  capability: 'doctors.write',
+  tier: 'draft',
+  input: z.object({ doctorId: z.uuid().optional(), credentials: DoctorCredentials.nullable() }),
+  async prepare({ api, doctorId: self }, input): Promise<PreparedChange> {
+    const id = input.doctorId ?? self;
+    const me = id === self ? await callJson<Me>(api, { method: 'GET', path: '/v1/me' }) : null;
+    const next = input.credentials;
+    return {
+      headline: `${next ? 'Set' : 'Clear'} credentials for ${me ? 'you' : `doctor ${id}`}`,
+      facts: [
+        { label: 'Credentials', value: next ?? '(none)', before: me ? (me.credentials ?? '(none)') : undefined },
+        ...(me?.displayName ? [{ label: 'Trust line will read', value: next ? `${me.displayName}, ${next}` : me.displayName }] : []),
+      ],
+      impact: 'Your next sign-offs carry this name. Notes already live keep the name they were signed with.',
+      warnings: me && !me.displayName ? ['You have no name yet; set it in the SkillRx app.'] : [],
+      undo: 'Set the old credentials again.',
+      steps: [{ method: 'PUT', path: `/v1/admin/doctors/${seg(id)}/credentials`, body: { credentials: next }, label: 'Save credentials' }],
+      after: id === self ? { tool: 'who_am_i', args: {} } : undefined,
+    };
+  },
+});
+
+export const ACCOUNT_TOOLS: AdminTool[] = [whoAmI, onboardingOptions, health, setCredentials];

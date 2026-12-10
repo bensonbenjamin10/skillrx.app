@@ -1,0 +1,7 @@
+import type { AdminTool } from '../mcp-tool-types';
+import { ACCOUNT_TOOLS } from './account.tools';
+import { CONTENT_READ_TOOLS } from './content-read.tools';
+import { CONTENT_WRITE_TOOLS } from './content-write.tools';
+
+/** Every connector tool. Reads first, then writes; `confirm_change` is added by the toolbox. */
+export const ADMIN_TOOLS: readonly AdminTool[] = [...ACCOUNT_TOOLS.filter((t) => t.tier === 'read'), ...CONTENT_READ_TOOLS, ...CONTENT_WRITE_TOOLS, ...ACCOUNT_TOOLS.filter((t) => t.tier !== 'read')];

@@ -49,4 +49,14 @@ describe('loadEnv', () => {
     expect(loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'Upload.Wikimedia.org, assets.example.org,' }).CONTENT_ASSET_HOSTS).toEqual(['upload.wikimedia.org', 'assets.example.org']);
     expect(() => loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'https://x.org' })).toThrow(/CONTENT_ASSET_HOSTS/);
   });
+  it('keeps the admin connector off unless switched on, and needs public URLs to switch it on outside local', () => {
+    const off = loadEnv(base);
+    expect([off.ADMIN_MCP_ENABLED, off.ADMIN_MCP_WRITES_ENABLED]).toEqual([false, false]);
+    expect(loadEnv({ ...base, ADMIN_MCP_ENABLED: 'true' }).ADMIN_MCP_ENABLED).toBe(true);
+    expect(() => loadEnv({ ...base, ADMIN_MCP_ENABLED: 'yes' })).toThrow(/ADMIN_MCP_ENABLED/);
+    const staging = { ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', ADMIN_MCP_ENABLED: 'true' };
+    expect(() => loadEnv(staging)).toThrow(/PUBLIC_API_URL.*LEARNER_WEB_URL/);
+    const urls = { PUBLIC_API_URL: 'https://api.example.test', LEARNER_WEB_URL: 'https://app.example.test' };
+    expect(loadEnv({ ...staging, ...urls }).PUBLIC_API_URL).toBe('https://api.example.test');
+  });
 });
