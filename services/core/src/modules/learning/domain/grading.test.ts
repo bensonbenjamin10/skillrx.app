@@ -5,6 +5,8 @@ import type { AnswerKey, StoredAttempt } from './model';
 const key: AnswerKey = {
   version: 2,
   blockIds: ['b-1', 'b-2', 'b-3'],
+  blockTypes: ['heading', 'text', 'text'],
+  checkIds: [],
   warmup: ['q-1'],
   questions: [
     { id: 'q-1', options: ['A', 'B', 'C'], correct: 'B', teaches: ['b-2'] },

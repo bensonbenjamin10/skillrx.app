@@ -1,0 +1,218 @@
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { indiaToday, TERMS_VERSION } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildTestApp } from '../src/test-app';
+
+// Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
+
+const CODE = '424242';
+const run = String(Date.now()).slice(-8);
+const adminPhone = `+9188${run}`;
+const doctorPhone = `+9187${run}`;
+const otherPhone = `+9186${run}`;
+// The narrative plans over General Surgery, so other suites' Medicine fixtures in the same database don't join its map.
+const book = `today-book-${run}`;
+const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
+const A = '/v1/admin/content';
+
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+let admin = '';
+let doctor = '';
+let other = '';
+
+const call = async (method: Method, path: string, body?: unknown, token = doctor) => {
+  const res = await app.getHttpAdapter().getInstance().inject({
+    method,
+    url: path,
+    payload: body as object | undefined,
+    headers: token ? { authorization: `Bearer ${token}` } : {},
+  });
+  return { status: res.statusCode, json: res.json() as Json };
+};
+const signIn = async (p: string): Promise<string> => {
+  await call('POST', '/v1/auth/start', { phone: p }, '');
+  return (await call('POST', '/v1/auth/verify', { phone: p, code: CODE, termsVersion: TERMS_VERSION }, '')).json.accessToken as string;
+};
+/** Imports a real content pack topic into this run's book and signs it off. */
+const publish = async (name: string) => {
+  const d = pack(name);
+  d.topic.book = book;
+  d.drafting.draftedAt = new Date().toISOString(); // a new document each run, so a re-import is never "identical to live"
+  const imported = await call('POST', `${A}/import`, d, admin);
+  expect(imported.status, JSON.stringify(imported.json)).toBe(200);
+  const published = await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin);
+  expect(published.status, JSON.stringify(published.json)).toBe(200);
+};
+const today = async (token = doctor) => {
+  const r = await call('GET', '/v1/today', undefined, token);
+  expect(r.status, JSON.stringify(r.json)).toBe(200);
+  return r.json.today as Json;
+};
+/** Moves this doctor's finishes and path start back by `days`, as if they happened earlier (the clock is the server's). */
+const back = async (days: number) => {
+  const me = (await call('GET', '/v1/me')).json.id as string;
+  await sql`update learning.completions set completed_at = completed_at - make_interval(days => ${days}) where doctor_id = ${me}`;
+  await sql`update path.profiles set completed_at = completed_at - make_interval(days => ${days}) where doctor_id = ${me}`;
+};
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  // Earlier runs' surgery topics, and the taster topic, start this run withdrawn (a disposable database).
+  await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where slug in ('fever-of-unknown-origin', 'infective-endocarditis')
+       or chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'general-surgery')`;
+  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
+  admin = await signIn(adminPhone);
+  doctor = await signIn(doctorPhone);
+  other = await signIn(otherPhone);
+  await call('PATCH', '/v1/me', { displayName: 'Today Admin' }, admin);
+  await call('PUT', `${A}/books/${book}`, { title: 'Surgery fixture book', edition: '1e', shortLabel: 'SX1', specialtyId: 'general-surgery' }, admin);
+  for (const [n, title, from, to] of [[20, 'Fever of Unknown Origin', 134, 140], [128, 'Infective Endocarditis', 1027, 1040]] as const)
+    await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from, to } }, admin);
+});
+afterAll(async () => {
+  await app?.close();
+  await sql?.end();
+});
+
+describe('a resident goes from onboarding through the taster and the first win to Today, and Today moves on', () => {
+  it('every route needs a signed-in doctor', async () => {
+    expect((await call('GET', '/v1/today', undefined, '')).status).toBe(401);
+    expect((await call('PUT', '/v1/path/reminder', {}, '')).status).toBe(401);
+    expect((await call('POST', '/v1/messaging/devices', {}, '')).status).toBe(401);
+    expect((await call('POST', '/v1/learning/topics/fever-of-unknown-origin/complete', {}, '')).status).toBe(401);
+  });
+
+  it('has no Today, and cannot set a reminder, before onboarding is finished', async () => {
+    expect(await today()).toBeNull();
+    const r = await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false });
+    expect(r.json.error).toMatchObject({ code: 'VALIDATION_FAILED', message: 'Finish setting up your path first.' });
+  });
+
+  it('onboards: a first-year surgery resident, exit exam, 30 minutes; nothing published yet is an honest empty Today', async () => {
+    await call('PATCH', '/v1/me', { displayName: 'Dr Priya' });
+    await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'general-surgery' });
+    const done = await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true });
+    expect(done.json.profile).toMatchObject({ step: 'done', reminder: null, preview: { provisional: true } });
+    const t = await today();
+    expect(t).toMatchObject({ status: 'noTopics', session: null, next: null, firstDay: true, progress: { topicsDone: 0, topicsTotal: 0 } });
+    expect(t.exam).toMatchObject({ id: 'exit-exam', name: 'Exit exam', date: done.json.profile.targetDate });
+  });
+
+  it('once doctors sign off notes, Today opens with the taster as the one session, with its reason and the countdown', async () => {
+    await publish('infective-endocarditis');
+    await publish('fever-of-unknown-origin');
+    const t = await today();
+    expect(t.status).toBe('ready');
+    expect(t.date).toBe(indiaToday(new Date()));
+    expect(t.session).toMatchObject({
+      minutes: 30,
+      recall: null,
+      questions: null,
+      topic: { slug: 'fever-of-unknown-origin', taster: true, highYield: true, noteMinutes: 12, minutes: 12, checks: 6, chapter: { number: 20 } },
+    });
+    expect(t.session.topic.sections).toEqual(['What counts as FUO', 'The four causes', 'India vs the textbook', 'The work-up, step by step', 'When to treat blind']);
+    expect(t.session.reason).toMatch(/^Your taster first/);
+    expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 2, percent: 0, week: 1 });
+    expect(t.onPace).toBeNull();
+    expect(t.exam.daysLeft).toBeGreaterThan(300);
+  });
+
+  it('the preview still uses the planned pass while the published notes are short of it', async () => {
+    const p = (await call('GET', '/v1/path/profile')).json.profile;
+    expect(p.preview.provisional).toBe(true);
+    expect(p.preview.roundsByMinutes.find((r: Json) => r.minutes === 30).rounds).toBe(p.preview.rounds);
+  });
+
+  it('reads the taster: answers a quick check, finishes it, and gets the first win counted by the server', async () => {
+    const L = '/v1/learning/topics/fever-of-unknown-origin';
+    expect((await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-fuo-widal', phase: 'note', chosen: 'B', confidence: 'sure' })).json.attempt.correct).toBe(true);
+    expect((await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-fuo-pet', phase: 'note', chosen: 'B', confidence: 'guess' })).json.attempt.correct).toBe(false);
+    expect((await call('GET', `${L}/state`)).json.completedAt).toBeNull();
+    const first = await call('POST', `${L}/complete`, { readingSeconds: 15 * 60 });
+    expect(first.status).toBe(200);
+    expect(first.json).toMatchObject({ firstTopic: true, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
+    expect(first.json.summary.blocksRead).toBeGreaterThan(15);
+    // Finishing again (a retry, a second device) keeps the first finish.
+    const again = await call('POST', `${L}/complete`, { readingSeconds: 60 });
+    expect(again.json).toMatchObject({ completedAt: first.json.completedAt, firstTopic: true });
+    expect((await call('GET', `${L}/state`)).json.completedAt).toBe(first.json.completedAt);
+    expect((await call('POST', `${L}/complete`, { readingSeconds: 99999 })).status).toBe(400);
+    expect((await call('POST', '/v1/learning/topics/not-a-topic/complete', {})).status).toBe(404);
+  });
+
+  it('sets the reminder time in the doctor’s time zone, and refuses a zone the server does not know', async () => {
+    expect((await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Mars/Olympus', push: true, whatsapp: false })).json.error.code).toBe('VALIDATION_FAILED');
+    expect((await call('PUT', '/v1/path/reminder', { time: '9pm', timezone: 'Asia/Kolkata', push: true, whatsapp: false })).status).toBe(400);
+    const r = await call('PUT', '/v1/path/reminder', { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false });
+    expect(r.json).toEqual({ reminder: { time: '21:00', timezone: 'Asia/Kolkata', push: true, whatsapp: false } });
+    expect((await call('GET', '/v1/path/profile')).json.profile.reminder).toEqual(r.json.reminder);
+    // A later goal save keeps the reminder.
+    expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 30 })).json.profile.reminder.time).toBe('21:00');
+  });
+
+  it('allows push: the device token is kept, refreshed on a repeat, and moves to whoever signs in on that phone', async () => {
+    const token = `ExponentPushToken[${run}-abc]`;
+    const a = await call('POST', '/v1/messaging/devices', { platform: 'ios', token });
+    expect(a.status).toBe(200);
+    const b = await call('POST', '/v1/messaging/devices', { platform: 'ios', token });
+    expect(b.json.device.id).toBe(a.json.device.id);
+    expect(b.json.device.lastSeenAt >= a.json.device.lastSeenAt).toBe(true);
+    expect((await call('POST', '/v1/messaging/devices', { platform: 'web', token })).status).toBe(400);
+    await call('POST', '/v1/messaging/devices', { platform: 'ios', token }, other);
+    const rows = await sql`select d.doctor_id::text from messaging.push_devices d where token = ${token}`;
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.doctor_id).toBe((await call('GET', '/v1/me', undefined, other)).json.id);
+  });
+
+  it('back on Today: done for today, tomorrow’s topic offered, progress and this week counted', async () => {
+    const t = await today();
+    expect(t.status).toBe('doneToday');
+    expect(t.session).toBeNull();
+    expect(t.next).toMatchObject({ slug: 'infective-endocarditis', taster: false, noteMinutes: 14 });
+    expect(t.next.minutes).toBe(18); // 15 minutes on a 12-minute note: a 1.25 pace
+    expect(t.firstDay).toBe(false);
+    expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 2 });
+    expect(t.progress.chapters.map((c: Json) => [c.number, c.done, c.total])).toEqual([[20, 1, 1], [128, 0, 1]]);
+    expect(t.week.days.find((d: Json) => d.date === t.date).active).toBe(true);
+    expect(t.week.streak).toBe(1);
+    expect(t.reminder).toMatchObject({ time: '21:00' });
+  });
+
+  it('the next day, Today is the next topic, on pace, with Rx’s reason; finishing it moves Today on', async () => {
+    await back(1);
+    const t = await today();
+    expect(t.status).toBe('ready');
+    expect(t.onPace).toBe(true);
+    expect(t.session.topic).toMatchObject({ slug: 'infective-endocarditis', minutes: 18 });
+    expect(t.session.reason).toMatch(/^Because your exam is in \d+ months and Infective endocarditis is high-yield, it comes first\.$/);
+    const done = await call('POST', '/v1/learning/topics/infective-endocarditis/complete', { readingSeconds: 17 * 60 });
+    expect(done.json.firstTopic).toBe(false);
+    const after = await today();
+    expect(after.status).toBe('pathDone');
+    expect(after.progress).toMatchObject({ topicsDone: 2, topicsTotal: 2, percent: 100 });
+  });
+
+  it('a topic withdrawn after it was planned leaves the map; Today never offers what learners cannot read', async () => {
+    await call('POST', `${A}/topics/infective-endocarditis/withdraw`, { reason: 'Checking a dose.' }, admin);
+    const t = await today();
+    expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 1 });
+    expect(t.status).toBe('pathDone');
+  });
+
+  it('another doctor’s Today is their own', async () => {
+    expect(await today(other)).toBeNull();
+  });
+});

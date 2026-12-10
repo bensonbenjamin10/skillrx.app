@@ -8,6 +8,10 @@ export interface LiveAnswerKey {
   version: number;
   /** Every block id of the live version, in reading order. */
   blockIds: string[];
+  /** Every block's type, in the same order (the first win counts teaching blocks). */
+  blockTypes: string[];
+  /** The quick checks: the questions the note's question blocks show, in reading order. */
+  checkIds: string[];
   /** The warm-up questions, by id. */
   warmup: string[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
@@ -29,6 +33,8 @@ export class AnswerKeyService {
       slug: live.slug,
       version: live.version.version,
       blockIds: d.blocks.map((b) => b.id),
+      blockTypes: d.blocks.map((b) => b.type),
+      checkIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.questionId] : [])),
       warmup: d.warmup,
       questions: d.questions.map((q) => ({ id: q.id, options: q.options.map((o) => o.key), correct: q.correct, teaches: q.teaches })),
     };

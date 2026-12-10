@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import type { AnswerKey, StoredAttempt } from './model';
+import { summarize } from './summary';
+
+const key: AnswerKey = {
+  version: 1,
+  blockIds: ['h', 't1', 'q1', 't2', 'q2', 'p'],
+  blockTypes: ['heading', 'text', 'question', 'table', 'question', 'pearl'],
+  checkIds: ['q-a', 'q-b'],
+  warmup: ['q-w'],
+  questions: [],
+};
+const a = (questionId: string, phase: 'note' | 'warmup', correct: boolean): StoredAttempt => ({
+  id: questionId + phase, doctorId: 'd', topicSlug: 's', topicVersion: 1, questionId, phase, chosen: 'A', confidence: 'sure', correct, correctOption: 'A', counted: true, answeredAt: new Date(0),
+});
+
+describe('the first win summary', () => {
+  it('counts teaching blocks (not headings or question slots) and first answers to the quick checks only', () => {
+    expect(summarize(key, [a('q-a', 'note', true), a('q-b', 'note', false), a('q-w', 'warmup', true), a('q-a', 'warmup', false)])).toEqual({
+      blocksRead: 3,
+      checks: 2,
+      checksAnswered: 2,
+      checksRight: 1,
+    });
+  });
+  it('a note read without answering anything still counts its blocks', () => {
+    expect(summarize(key, [])).toEqual({ blocksRead: 3, checks: 2, checksAnswered: 0, checksRight: 0 });
+  });
+});

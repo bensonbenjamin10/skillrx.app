@@ -1,0 +1,45 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { SegmentId } from '@skillrx/contracts';
+import { CatalogueService } from '../../curriculum';
+import { TopicMapService } from '../../content';
+import { orderTopics, noteMinutes, type MapTopic } from '../domain/planner';
+
+/**
+ * The planner's inputs from other contexts: the live topic map of the doctor's textbook (content, through its
+ * exported service) and the curriculum's planned pass. Never another context's tables.
+ */
+@Injectable()
+export class PlanSources {
+  constructor(
+    @Inject(TopicMapService) private readonly maps: TopicMapService,
+    @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+  ) {}
+
+  /** The live topics of the textbook the goal learns on, with their chapters. Empty when none is published. */
+  async topics(specialtyId: string | null): Promise<MapTopic[]> {
+    const map = await this.maps.liveMap(this.catalogue.learningSpecialtyId(specialtyId));
+    if (!map) return [];
+    return map.chapters.flatMap((c) =>
+      c.topics.map((t) => ({
+        slug: t.slug,
+        title: t.title,
+        chapter: { number: c.number, title: c.title },
+        order: t.order,
+        highYield: t.highYield,
+        segments: t.segments,
+        sections: t.sections,
+        checks: t.checks,
+      })),
+    );
+  }
+
+  /**
+   * The length of one pass for the preview: the live notes' minutes at the doctor's depth, or the curriculum's planned
+   * pass while the published notes add up to less (then `provisional`).
+   */
+  async pass(specialtyId: string | null, segment: SegmentId): Promise<{ minutes: number; provisional: boolean }> {
+    const live = orderTopics(await this.topics(specialtyId), null).reduce((s, t) => s + noteMinutes(t, segment), 0);
+    const planned = this.catalogue.plannedPassMinutes(specialtyId);
+    return live >= planned ? { minutes: live, provisional: false } : { minutes: planned, provisional: true };
+  }
+}

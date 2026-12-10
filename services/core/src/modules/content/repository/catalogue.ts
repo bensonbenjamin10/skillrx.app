@@ -10,6 +10,10 @@ export interface TocTopic {
   highYield: boolean;
   segments: Array<{ segment: SegmentId; minutes: number }>;
   version: number;
+  /** The level-1 headings, in order. */
+  sections: string[];
+  /** The number of in-note question blocks. */
+  checks: number;
 }
 
 export interface AuditRecord {

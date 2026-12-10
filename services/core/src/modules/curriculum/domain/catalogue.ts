@@ -21,6 +21,11 @@ export interface SpecialtyDef {
   name: string;
   degree: 'MD' | 'MS';
   textbook: string;
+  /**
+   * The minutes one pass through the specialty's notes is planned at, before its notes are published: the planner
+   * uses the real notes' minutes once they add up to at least this (docs/domains/path.md).
+   */
+  plannedPassMinutes: number;
 }
 
 export interface ExamDef {
@@ -45,9 +50,9 @@ export const SEGMENTS: readonly SegmentDef[] = [
 
 /** The release-1 pilot specialties (ADR-0001 §2). Textbooks are reasonable defaults, set by Rx, until licensing confirms editions. */
 export const SPECIALTIES: readonly SpecialtyDef[] = [
-  { id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e" },
-  { id: 'general-surgery', name: 'General Surgery', degree: 'MS', textbook: 'Bailey & Love 28e' },
-  { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', textbook: 'Williams Obstetrics 26e' },
+  { id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e", plannedPassMinutes: 5100 },
+  { id: 'general-surgery', name: 'General Surgery', degree: 'MS', textbook: 'Bailey & Love 28e', plannedPassMinutes: 5100 },
+  { id: 'obgyn', name: 'Obstetrics & Gynaecology', degree: 'MS', textbook: 'Williams Obstetrics 26e', plannedPassMinutes: 5100 },
 ];
 
 /** Stages without a specialty learn on the pilot subject: Medicine. */

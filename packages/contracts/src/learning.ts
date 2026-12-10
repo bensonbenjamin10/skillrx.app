@@ -46,6 +46,8 @@ export const TopicLearningState = z.object({
   attempts: z.array(RecordedAttempt),
   marks: z.array(BlockMark),
   misses: z.record(z.string(), z.number().int().positive()),
+  /** When the doctor finished this topic (Finish at the end of the note); null until then. */
+  completedAt: z.iso.datetime().nullable(),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
@@ -89,10 +91,38 @@ export const AttemptResponse = z.object({
 });
 export type AttemptResponse = z.infer<typeof AttemptResponse>;
 
+/**
+ * The doctor reached the end of the note and tapped Finish. `readingSeconds`: how long the note was open in front of
+ * them in this sitting, as the app counted it (capped at 4 hours); it only makes the planner's estimates personal.
+ * Finishing again changes nothing and returns the first finish.
+ */
+export const CompleteTopicBody = z.object({ readingSeconds: z.number().int().min(0).max(14_400).optional() }).strict();
+export type CompleteTopicBody = z.infer<typeof CompleteTopicBody>;
+
+/** What the doctor did in the note, for the first win (spine step 9). All counted by the server. */
+export const TopicSummary = z.object({
+  /** Teaching blocks in the note (headings and question slots are not blocks a doctor reads). */
+  blocksRead: z.number().int().nonnegative(),
+  /** Quick checks in the note, how many the doctor answered (first answers) and how many of those were right. */
+  checks: z.number().int().nonnegative(),
+  checksAnswered: z.number().int().nonnegative(),
+  checksRight: z.number().int().nonnegative(),
+});
+export type TopicSummary = z.infer<typeof TopicSummary>;
+
+export const CompletionResponse = z.object({
+  completedAt: z.iso.datetime(),
+  /** True when this is the first topic the doctor ever finished: the app shows the first win. */
+  firstTopic: z.boolean(),
+  summary: TopicSummary,
+});
+export type CompletionResponse = z.infer<typeof CompletionResponse>;
+
 const SlugOnly = z.object({ slug: Slug }).strict();
 
 export const learningRoutes = {
   topicState: route({ method: 'GET', path: '/v1/learning/topics/:slug/state', params: SlugOnly, response: TopicLearningState, auth: true }),
   putPosition: route({ method: 'PUT', path: '/v1/learning/topics/:slug/position', params: SlugOnly, body: PutPositionBody, response: PositionResponse, auth: true }),
   postAttempt: route({ method: 'POST', path: '/v1/learning/topics/:slug/attempts', params: SlugOnly, body: PostAttemptBody, response: AttemptResponse, auth: true }),
+  completeTopic: route({ method: 'POST', path: '/v1/learning/topics/:slug/complete', params: SlugOnly, body: CompleteTopicBody, response: CompletionResponse, auth: true }),
 } as const;

@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DailyMinutes, SegmentId } from '@skillrx/contracts';
+import type { DailyMinutes, Reminder, SegmentId } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { profiles } from '@skillrx/db/schema/path';
-import { eq } from 'drizzle-orm';
+import { and, eq, isNotNull } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
-import type { Profiles } from './profiles';
+import type { Profiles, Reminders } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -24,12 +24,30 @@ const toState = (r: Row): ProfileState => ({
 });
 
 @Injectable()
-export class DrizzleProfiles implements Profiles {
+export class DrizzleProfiles implements Profiles, Reminders {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
   async find(doctorId: string): Promise<ProfileState | null> {
     const [r] = await this.handle.db.select().from(profiles).where(eq(profiles.doctorId, doctorId)).limit(1);
     return r ? toState(r) : null;
+  }
+
+  async reminder(doctorId: string): Promise<Reminder | null> {
+    const [r] = await this.handle.db
+      .select({ time: profiles.reminderTime, timezone: profiles.timezone, push: profiles.reminderPush, whatsapp: profiles.reminderWhatsapp })
+      .from(profiles)
+      .where(eq(profiles.doctorId, doctorId))
+      .limit(1);
+    return r?.time && r.timezone ? { time: r.time, timezone: r.timezone, push: r.push, whatsapp: r.whatsapp } : null;
+  }
+
+  async setReminder(doctorId: string, r: Reminder, now: Date): Promise<boolean> {
+    const set = await this.handle.db
+      .update(profiles)
+      .set({ reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, updatedAt: now })
+      .where(and(eq(profiles.doctorId, doctorId), isNotNull(profiles.completedAt)))
+      .returning({ doctorId: profiles.doctorId });
+    return set.length > 0;
   }
 
   async update<E>(

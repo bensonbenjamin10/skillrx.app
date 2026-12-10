@@ -103,8 +103,11 @@ export class DrizzleCatalogue implements Catalogue {
     const chs = await this.handle.db.select(chapterCols).from(chapters).where(eq(chapters.bookId, book.id)).orderBy(asc(chapters.number));
     // Only the topic's metadata is read out of the live document, never the whole note.
     const meta = sql<{ title: string; highYield: boolean; segments: TocTopic['segments'] }>`${topicVersions.document}->'topic'`;
+    // The numbered sections (level-1 headings) and the number of quick checks, for Today; computed in the database.
+    const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
+    const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
     const rows = await this.handle.db
-      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta })
+      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
@@ -114,7 +117,7 @@ export class DrizzleCatalogue implements Catalogue {
       ...c,
       topics: rows
         .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version })),
+        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks) })),
     }));
     return { book, chapters: chaptersOut };
   }

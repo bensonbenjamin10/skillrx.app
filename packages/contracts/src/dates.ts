@@ -54,3 +54,23 @@ export const MAX_EXAM_YEARS_AHEAD = 6;
 
 /** The latest exam date accepted on India date `today`. */
 export const latestExamDate = (today: string): string => addDays(today, MAX_EXAM_YEARS_AHEAD * 366);
+
+/** The India time zone: the default for a doctor who has not told us theirs. */
+export const INDIA_TIME_ZONE = 'Asia/Kolkata';
+
+/** True when `tz` is an IANA time zone this runtime knows. */
+export function isTimeZone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The calendar date at `now` in time zone `tz` (India when `tz` is unknown). */
+export function dateInZone(now: Date, tz: string): string {
+  if (!isTimeZone(tz)) return indiaToday(now);
+  // en-CA formats as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}

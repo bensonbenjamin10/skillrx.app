@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { plan, type MapTopic } from './planner';
+import { reasonFor, timeToExam, todayFrom, weekOf } from './today';
+
+const topic = (slug: string, chapter: number, highYield: boolean): MapTopic => ({
+  slug, title: slug === 'fuo' ? 'Fever of unknown origin' : `Topic ${slug}`, chapter: { number: chapter, title: `Chapter ${chapter}` }, order: 1, highYield,
+  segments: [{ segment: 'resident', minutes: 12 }], sections: ['What counts as FUO'], checks: 3,
+});
+const topics = [topic('fuo', 20, true), topic('ie', 128, true), topic('cap', 126, false)];
+const base = { topics, tasterSlug: 'fuo', segment: 'resident' as const, dailyMinutes: 30, start: '2026-12-10', today: '2026-12-10', finished: [] };
+const input = (p = plan(base), extra = {}) => ({
+  plan: p, tasterSlug: 'fuo', today: '2026-12-10', start: '2026-12-10', exam: { id: 'exit-exam', name: 'Exit exam', date: '2028-05-15' },
+  dailyMinutes: 30 as const, activeDates: new Set<string>(), reminder: null, firstDay: true, ...extra,
+});
+
+describe('Today', () => {
+  it('day one: the taster as the one session, planned to the daily time, with the countdown and Rx’s reason', () => {
+    const t = todayFrom(input());
+    expect(t.status).toBe('ready');
+    expect(t.exam).toMatchObject({ daysLeft: 522, monthsLeft: 17 });
+    expect(t.session).toMatchObject({ minutes: 30, recall: null, questions: null, topic: { slug: 'fuo', taster: true, minutes: 12, checks: 3 } });
+    expect(t.session!.reason).toMatch(/taster/);
+    expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, percent: 0, week: 1 });
+    expect(t.progress.chapters.map((c) => c.number)).toEqual([20, 128, 126]);
+    expect(t.firstMock).toBe('2027-01-03');
+  });
+
+  it('the reason names the exam and high yield, or the chapter for the rest, and a gap behind the plan', () => {
+    const p = plan({ ...base, today: '2026-12-12', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    expect(reasonFor(p, p.current!, 'fuo', '2026-12-12', '2028-05-15', false)).toBe(
+      'Because your exam is in 17 months and Topic ie is high-yield, it comes first. You are 2 topics behind the plan; this one closes the gap.',
+    );
+    const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
+    expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', '2026-12-12', '2028-05-15', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
+    expect(timeToExam('2026-12-10', '2026-12-30')).toBe('in 2 weeks');
+    expect(timeToExam('2026-12-10', '2026-12-11')).toBe('tomorrow');
+  });
+
+  it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in minutes', () => {
+    const p = plan({ ...base, finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    const t = todayFrom(input(p, { firstDay: false }));
+    expect(t.status).toBe('doneToday');
+    expect(t.session).toBeNull();
+    expect(t.next?.slug).toBe('ie');
+    expect(t.progress).toMatchObject({ topicsDone: 1, percent: 33 });
+    expect(t.progress.chapters[0]).toEqual({ number: 20, title: 'Chapter 20', done: 1, total: 1 });
+  });
+
+  it('the week runs Monday to Sunday; the streak counts back from today, or from yesterday before today counts', () => {
+    // 10 Dec 2026 is a Thursday.
+    const w = weekOf('2026-12-10', new Set(['2026-12-07', '2026-12-08', '2026-12-09']));
+    expect(w.days.map((d) => d.date)).toEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13']);
+    expect(w.days.map((d) => d.active)).toEqual([true, true, true, false, false, false, false]);
+    expect(w.streak).toBe(3);
+    expect(weekOf('2026-12-10', new Set(['2026-12-10', '2026-12-09'])).streak).toBe(2);
+    expect(weekOf('2026-12-10', new Set(['2026-12-08'])).streak).toBe(0);
+  });
+});
