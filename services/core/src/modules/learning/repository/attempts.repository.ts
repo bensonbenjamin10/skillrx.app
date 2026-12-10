@@ -1,0 +1,67 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
+import type { DbHandle } from '@skillrx/db';
+import { attempts } from '@skillrx/db/schema/learning';
+import { and, asc, count, eq } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import type { NewAttempt, StoredAttempt } from '../domain/model';
+import type { Attempts } from './attempts';
+
+type Row = typeof attempts.$inferSelect;
+/** Phase, confidence and option were checked by the service (and by check constraints) before they were written. */
+const toAttempt = (r: Row): StoredAttempt => ({
+  id: r.id,
+  doctorId: r.doctorId,
+  topicSlug: r.topicSlug,
+  topicVersion: r.topicVersion,
+  questionId: r.questionId,
+  phase: r.phase as AttemptPhase,
+  chosen: r.chosen as OptionKey,
+  confidence: r.confidence as Confidence,
+  correct: r.correct,
+  correctOption: r.correctOption as OptionKey | null,
+  counted: r.counted,
+  answeredAt: r.answeredAt,
+});
+
+@Injectable()
+export class DrizzleAttempts implements Attempts {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  async byId(id: string): Promise<StoredAttempt | null> {
+    const [r] = await this.handle.db.select().from(attempts).where(eq(attempts.id, id)).limit(1);
+    return r ? toAttempt(r) : null;
+  }
+
+  async record(a: NewAttempt): Promise<StoredAttempt> {
+    const db = this.handle.db;
+    const byId = () => this.byId(a.id);
+    const insert = async (counted: boolean) => {
+      // Do nothing on any unique conflict: the id (a retry) or, for a counted row, the one counted answer per question
+      // and phase, whatever the version (another answer already counts).
+      const [r] = await db.insert(attempts).values({ ...a, counted }).onConflictDoNothing().returning();
+      return r ? toAttempt(r) : null;
+    };
+    // Each step is one atomic statement; a race between two answers ends with one counted and one practice row, and a
+    // race between two sends of the same answer ends with one row that both get back.
+    return (await byId()) ?? (await insert(true)) ?? (await byId()) ?? (await insert(false)) ?? (await byId())!;
+  }
+
+  async counted(doctorId: string, topicSlug: string): Promise<StoredAttempt[]> {
+    const rows = await this.handle.db
+      .select()
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true)))
+      .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
+    return rows.map(toAttempt);
+  }
+
+  async misses(doctorId: string, topicSlug: string): Promise<Record<string, number>> {
+    const rows = await this.handle.db
+      .select({ questionId: attempts.questionId, n: count() })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.correct, false)))
+      .groupBy(attempts.questionId);
+    return Object.fromEntries(rows.map((r) => [r.questionId, Number(r.n)]));
+  }
+}

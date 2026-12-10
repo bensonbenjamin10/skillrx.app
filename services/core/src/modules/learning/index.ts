@@ -1,0 +1,2 @@
+// The learning context's public entry. Other contexts import only from here.
+export { LearningModule } from './learning.module';

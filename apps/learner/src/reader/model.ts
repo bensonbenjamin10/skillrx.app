@@ -1,0 +1,73 @@
+import type { Block, Question, Span, TopicRead } from '@skillrx/contracts';
+
+/**
+ * The doctor's depth (canon 07 part 8): a block that names segments shows only for those. A doctor whose segment the
+ * topic does not serve reads every block: the reader never hides teaching it has no lens for.
+ */
+export function visibleBlocks(topic: TopicRead, segment: string | null): Block[] {
+  const serves = !!segment && topic.topic.segments.some((s) => s.segment === segment);
+  if (!serves) return topic.blocks;
+  return topic.blocks.filter((b) => !b.segments || b.segments.includes(segment as never));
+}
+
+/** Minutes for this doctor's depth: their segment's estimate, or the first one the topic gives. */
+export function topicMinutes(topic: TopicRead, segment: string | null): number {
+  return (topic.topic.segments.find((s) => s.segment === segment) ?? topic.topic.segments[0])?.minutes ?? 0;
+}
+
+export interface Section {
+  blockId: string;
+  title: string;
+  minutes: number | null;
+  /** Index in the visible blocks where the section starts. */
+  start: number;
+}
+
+/** The note's sections: its level-1 headings, in order. */
+export function sectionsOf(blocks: readonly Block[]): Section[] {
+  return blocks.flatMap((b, i) => (b.type === 'heading' && b.level === 1 ? [{ blockId: b.id, title: b.text.replace(/^\d+\s*·\s*/, ''), minutes: b.minutes ?? null, start: i }] : []));
+}
+
+/** The index of the section a block belongs to (-1 before the first). */
+export const sectionIndexAt = (sections: readonly Section[], blockIndex: number): number => {
+  let at = -1;
+  sections.forEach((s, i) => s.start <= blockIndex && (at = i));
+  return at;
+};
+
+/** "About N min left": the sections from here on when they carry minutes, else the topic's minutes by progress. */
+export function minutesLeft(sections: readonly Section[], blockIndex: number, total: number, progress: number): number {
+  const here = Math.max(0, sectionIndexAt(sections, blockIndex));
+  const timed = sections.length > 0 && sections.every((s) => s.minutes !== null);
+  if (timed) return sections.slice(here).reduce((n, s) => n + (s.minutes ?? 0), 0);
+  return Math.max(1, Math.round(total * (1 - progress)));
+}
+
+/** A rich text's words, for places that show it plain (a subtitle, an accessibility label). */
+export const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('');
+
+/** "H21 p.134", "H21 p.134–135". */
+export const pageLabel = (shortLabel: string, page: { from: number; to?: number } | undefined): string | null =>
+  page ? `${shortLabel} p.${page.from}${page.to && page.to !== page.from ? `–${page.to}` : ''}` : null;
+
+export const questionIndex = (topic: TopicRead): Map<string, Question> => new Map(topic.questions.map((q) => [q.id, q]));
+
+/** What a "Show me the …" link back to the teaching block calls it. */
+export function blockNoun(b: Block | undefined): string {
+  if (!b) return 'the note';
+  if (b.type === 'pearl' || b.type === 'trap' || b.type === 'table' || b.type === 'algorithm' || b.type === 'summary' || b.type === 'mnemonic') return `the ${b.type}`;
+  if (b.type === 'figure') return 'the figure';
+  if (b.type === 'india') return 'the India note';
+  return 'where it’s taught';
+}
+
+/** A fresh id for an answer, so a retry or a later sync is recorded once (the server refuses one reused for anything else). */
+export function newAttemptId(): string {
+  const c = globalThis.crypto as Crypto | undefined;
+  if (c?.randomUUID) return c.randomUUID();
+  const hex = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16));
+  hex[12] = '4';
+  hex[16] = ((parseInt(hex[16]!, 16) & 0x3) | 0x8).toString(16);
+  const h = hex.join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}

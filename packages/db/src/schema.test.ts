@@ -29,3 +29,14 @@ describe('content schema', () => {
     expect(v.foreignKeys.map((f) => f.reference().foreignTable)).toEqual([topics]);
   });
 });
+
+describe('learning schema', () => {
+  it('positions and attempts live in the learning schema; one counted attempt per question and phase; no keys into other contexts', async () => {
+    const { positions, attempts } = await import('./schema/index');
+    for (const t of [positions, attempts]) {
+      expect(getTableConfig(t).schema).toBe('learning');
+      expect(getTableConfig(t).foreignKeys).toHaveLength(0);
+    }
+    expect(getTableConfig(attempts).indexes.find((i) => i.config.name === 'attempts_counted_question_uq')?.config.unique).toBe(true);
+  });
+});

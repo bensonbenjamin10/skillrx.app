@@ -46,3 +46,35 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
   const cap = MAX_WIDTH[kind][layoutClass];
   return { layoutClass, gutter, asideWidth, contentWidth: cap === null ? available : Math.min(cap, available) };
 }
+
+/**
+ * The note reader's frame (boards "Reader, tablet" and "Reader, web"): a section list on the left and the explanation
+ * panel on the right when the window has room for them beside a comfortable column; on phones and narrow tablets the
+ * note takes the whole width and explanations open as a bottom sheet. `markLane` is room left of the column for the
+ * margin marks on phones (on wider windows the gutter holds them).
+ */
+export interface ReaderLayout extends Layout {
+  sectionsWidth: number;
+  panelWidth: number;
+  markLane: number;
+}
+
+export const READER_ASIDES = {
+  tablet: { sections: 220, panel: 330 },
+  desktop: { sections: 280, panel: 380 },
+  /** Narrower than these, the tablet drops the section list, then the panel (the column keeps its measure). */
+  minWidthForSections: 1000,
+  minWidthForPanel: 900,
+} as const;
+
+export function readerLayoutFor(width: number): ReaderLayout {
+  const layoutClass = layoutClassFor(width);
+  const gutter = GUTTER[layoutClass];
+  if (layoutClass === 'phone') return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth: Math.max(0, width - gutter * 2 - 14) };
+  const sizes = READER_ASIDES[layoutClass];
+  const sectionsWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections ? sizes.sections : 0;
+  const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
+  const available = Math.max(0, width - sectionsWidth - panelWidth - gutter * 2);
+  const cap = MAX_WIDTH.reader[layoutClass]!;
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth: Math.min(cap, available) };
+}

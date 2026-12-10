@@ -1,0 +1,61 @@
+import { color, font, radius, readerTheme, touchTarget } from '@skillrx/tokens';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useReaderTheme, type ThemePref } from './theme';
+
+const CHOICES = [
+  { id: 'paper', label: 'Paper' },
+  { id: 'white', label: 'White' },
+  { id: 'night', label: 'Night' },
+] as const;
+
+/**
+ * The Aa menu (board "Reader, night"): Paper, White or Night, kept on this device. Until the doctor picks one, the
+ * reader follows the device's dark mode; tapping that line goes back to it. A modal, like the explanation sheet: a
+ * screen reader stays inside it, focus moves into it on the web, and Escape, Back or a tap outside closes it.
+ */
+export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void }) {
+  const t = useReaderTheme();
+  const { top } = useSafeAreaInsets();
+  return (
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
+      <View accessibilityViewIsModal accessibilityRole="menu" accessibilityLabel="Reading theme" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
+        <Text style={[styles.label, { color: t.muted }]}>READING THEME</Text>
+        <View style={styles.row}>
+          {CHOICES.map((c) => {
+            const swatch = readerTheme[c.id];
+            const on = pref === c.id;
+            return (
+              <Pressable
+                key={c.id}
+                accessibilityRole="menuitem"
+                accessibilityState={{ selected: on }}
+                onPress={() => onPick(c.id)}
+                style={[styles.chip, { backgroundColor: swatch.page, borderColor: on ? t.teal : t.sheetBorder, borderWidth: on ? 2 : 1 }]}
+              >
+                <Text style={[styles.chipText, { color: swatch.ink }, on && styles.on]}>{c.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Pressable accessibilityRole="menuitem" accessibilityState={{ selected: pref === 'auto' }} onPress={() => onPick('auto')} style={styles.auto}>
+          <Text style={[styles.autoText, { color: pref === 'auto' ? t.tealText : t.muted }]}>
+            {pref === 'auto' ? '✓ ' : ''}Auto: follows your device's dark mode
+          </Text>
+        </Pressable>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  menu: { position: 'absolute', right: 16, width: 240, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
+  label: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.5 },
+  row: { flexDirection: 'row', gap: 6 },
+  chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  chipText: { fontFamily: font.ui, fontSize: 13 },
+  on: { fontFamily: font.uiSemibold },
+  auto: { minHeight: touchTarget, justifyContent: 'center' },
+  autoText: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
+});

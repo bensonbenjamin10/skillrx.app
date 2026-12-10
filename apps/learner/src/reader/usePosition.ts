@@ -1,0 +1,122 @@
+import type { ReadingPosition } from '@skillrx/contracts';
+import type { Scroller } from '@skillrx/ui';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { useSession } from '../session/context';
+import { blockAtLine, blockTop, isDoctorsScroll, restoreOffset } from './position';
+
+const SAVE_AFTER_MS = 1500;
+
+/**
+ * Where the doctor is in the note. On open it scrolls back to the place the server holds (which may have been saved on
+ * another device), putting that block on the same reading line that later decides where the doctor is, and puts it
+ * back again as fonts and the blocks above it settle, until the doctor scrolls. From the doctor's first scroll it
+ * tracks the block on that line and saves it (debounced, and at once when the reader closes or the app or tab goes
+ * to the background). Opening a note never saves anything: only the doctor moving does.
+ */
+export function usePosition(slug: string, blockIds: readonly string[], saved: ReadingPosition | null) {
+  const { client } = useSession();
+  const scrollRef = useRef<Scroller | null>(null);
+  const heights = useRef(new Map<string, number>());
+  /** Where the column of blocks starts in the scroll content (the title, trust line and warm-up above it). */
+  const base = useRef<number | null>(null);
+  const target = useRef(saved && blockIds.includes(saved.blockId) ? saved.blockId : null);
+  /** The doctor has scrolled or jumped since the note opened: the restore stops and saving starts. */
+  const moved = useRef(false);
+  /** The offset the reader itself last scrolled to; a scroll event anywhere else is the doctor's. */
+  const expected = useRef(0);
+  const frame = useRef<number | null>(null);
+  const pending = useRef<{ blockId: string; at: string } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
+
+  const flush = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const p = pending.current;
+    pending.current = null;
+    // `sentAt` lets the server put this device's clock on its own. A failed save is dropped: the next scroll saves
+    // again, and the server keeps the newest place any device sent.
+    if (p) void client.learning.putPosition({ slug }, { ...p, sentAt: new Date().toISOString() }).catch(() => undefined);
+  }, [client, slug]);
+
+  /** Puts the saved block back on the reading line, once the column's start and every block above it are measured. */
+  const restore = useCallback(() => {
+    if (moved.current || !target.current || base.current === null) return;
+    if (blockTop(blockIds, heights.current, target.current) === undefined) return;
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    // On the next frame, with whatever layout has settled by then.
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      const top = target.current ? blockTop(blockIds, heights.current, target.current) : undefined;
+      if (moved.current || base.current === null || top === undefined) return;
+      expected.current = restoreOffset(base.current, top);
+      scrollRef.current?.scrollTo({ y: expected.current, animated: false });
+    });
+  }, [blockIds]);
+
+  // Leaving saves at once: closing the reader, hiding or leaving the tab, sending the app to the background.
+  useEffect(() => {
+    if (Platform.OS === 'web' && typeof document !== 'undefined') {
+      const onHidden = () => document.visibilityState === 'hidden' && flush();
+      window.addEventListener('pagehide', flush);
+      document.addEventListener('visibilitychange', onHidden);
+      return () => {
+        window.removeEventListener('pagehide', flush);
+        document.removeEventListener('visibilitychange', onHidden);
+      };
+    }
+    const sub = AppState.addEventListener('change', (s) => s !== 'active' && flush());
+    return () => sub.remove();
+  }, [flush]);
+  useEffect(() => () => flush(), [flush]);
+  useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
+
+  // Web fonts can land after the first layout and reflow every block; put the place back once they have.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined' || !document.fonts) return;
+    let live = true;
+    void document.fonts.ready.then(() => live && restore());
+    return () => {
+      live = false;
+    };
+  }, [restore]);
+
+  /** The height of everything above the column of blocks. */
+  const onTopLayout = useCallback((height: number) => {
+    base.current = height;
+    restore();
+  }, [restore]);
+
+  const onBlockLayout = useCallback((id: string, height: number) => {
+    heights.current.set(id, height);
+    restore();
+  }, [restore]);
+
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+      if (!moved.current) {
+        if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
+        moved.current = true;
+      }
+      const at = blockAtLine(blockIds, heights.current, base.current ?? 0, contentOffset.y);
+      if (!at || at === current) return;
+      setCurrent(at);
+      pending.current = { blockId: at, at: new Date().toISOString() };
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(flush, SAVE_AFTER_MS);
+    },
+    [blockIds, current, flush],
+  );
+
+  /** Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops. */
+  const scrollTo = useCallback((id: string) => {
+    const top = blockTop(blockIds, heights.current, id);
+    if (top === undefined || base.current === null) return;
+    moved.current = true;
+    scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
+  }, [blockIds]);
+
+  return { scrollRef, current, onScroll, onBlockLayout, onTopLayout, scrollTo };
+}

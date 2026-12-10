@@ -1,2 +1,3 @@
 // The content context's public entry. Other contexts import only from here.
 export { ContentModule } from './content.module';
+export { AnswerKeyService, type LiveAnswerKey } from './service/answer-key.service';

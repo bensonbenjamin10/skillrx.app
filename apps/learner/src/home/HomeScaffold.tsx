@@ -50,8 +50,8 @@ export function HomeScaffold() {
       <View style={styles.next}>
         <RxSays>Your path is set. Your taster topic is next: a short note with a question inside, free and not counted against your time.</RxSays>
       </View>
-      <Text style={styles.soon}>The taster opens here in the next update.</Text>
       <View style={styles.actions}>
+        <Button label="Read the taster" onPress={() => router.push('/topic/fever-of-unknown-origin')} />
         <Button label="Change my goal" variant="link" onPress={() => router.push('/onboarding/goal')} />
         <Button label="Sign out" variant="link" onPress={() => void signOut()} />
       </View>
@@ -71,6 +71,5 @@ const styles = StyleSheet.create({
   label: { width: 88, fontFamily: font.ui, fontSize: 13, color: color.muted },
   value: { flex: 1, fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
   next: { marginTop: space.xxl },
-  soon: { marginTop: space.md, marginLeft: 42, fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
   actions: { marginTop: space.xxl, gap: space.xs },
 });

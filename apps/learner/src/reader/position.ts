@@ -1,0 +1,47 @@
+/**
+ * Where in the note the doctor is, from block heights alone. Heights, not positions: on the web a view reports its
+ * layout only when its size changes (a ResizeObserver), so a block pushed down by a font or a warm-up above it keeps
+ * a stale `y`, while every height stays current.
+ */
+
+/** A block is "where the doctor is" once its top passes this far below the top of the scroll view. */
+export const READ_LINE = 96;
+
+/** The top of a block inside the column of blocks, or undefined while a block before it has not been measured. */
+export function blockTop(ids: readonly string[], heights: ReadonlyMap<string, number>, id: string): number | undefined {
+  let y = 0;
+  for (const b of ids) {
+    if (b === id) return y;
+    const h = heights.get(b);
+    if (h === undefined) return undefined;
+    y += h;
+  }
+  return undefined;
+}
+
+/** The block on the reading line at scroll offset `scrollY`; `base` is where the column starts in the scroll content. */
+export function blockAtLine(ids: readonly string[], heights: ReadonlyMap<string, number>, base: number, scrollY: number): string | undefined {
+  const line = scrollY + READ_LINE - base;
+  let y = 0;
+  let at = ids[0];
+  for (const id of ids) {
+    if (y > line) break;
+    at = id;
+    const h = heights.get(id);
+    if (h === undefined) break;
+    y += h;
+  }
+  return at;
+}
+
+/** The offset that puts a block's top just above the reading line, so the block read there is the block restored. */
+export const restoreOffset = (base: number, top: number): number => Math.max(0, base + top - READ_LINE + 1);
+
+/**
+ * Whether a scroll event is the doctor's rather than the reader's own restore: its offset is not where the reader last
+ * put it (allowing for the browser clamping that to the end of a short note).
+ */
+export function isDoctorsScroll(y: number, expected: number, contentHeight: number, viewHeight: number): boolean {
+  const reachable = Math.min(expected, Math.max(0, contentHeight - viewHeight));
+  return Math.abs(y - reachable) > 2;
+}
