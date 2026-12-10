@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { loadEnv } from './env';
+
+const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
+const twilio = { TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 't', TWILIO_VERIFY_SERVICE_SID: 'VA1' };
+
+describe('loadEnv', () => {
+  it('needs a JWT secret of at least 32 characters', () => {
+    expect(() => loadEnv({ ...base, JWT_SECRET: 'short' })).toThrow(/JWT_SECRET/);
+  });
+  it('fails closed: no APP_ENV does not boot, and NODE_ENV=production cannot run as local', () => {
+    const { APP_ENV: _, ...noAppEnv } = base;
+    expect(() => loadEnv({ ...noAppEnv, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
+    expect(() => loadEnv({ ...base, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
+  });
+  it('requires Twilio in production and refuses a dev code there', () => {
+    expect(() => loadEnv({ ...base, APP_ENV: 'production' })).toThrow(/required in production/);
+    expect(() => loadEnv({ ...base, ...twilio, APP_ENV: 'production', DEV_VERIFICATION_CODE: '123456' })).toThrow(/DEV_VERIFICATION_CODE/);
+    expect(loadEnv({ ...base, ...twilio, APP_ENV: 'production' }).APP_ENV).toBe('production');
+  });
+  it('requires all three Twilio keys or none', () => {
+    expect(() => loadEnv({ ...base, TWILIO_ACCOUNT_SID: 'AC1' })).toThrow(/all three/);
+  });
+  it('requires staging without Twilio to set its own dev code', () => {
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging' })).toThrow(/DEV_VERIFICATION_CODE/);
+    expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159' }).DEV_VERIFICATION_CODE).toBe('314159');
+  });
+});

@@ -9,6 +9,8 @@ export interface Route<Res extends z.ZodType = z.ZodType, Body extends z.ZodType
   path: `/v1/${string}`;
   response: Res;
   body?: Body;
+  /** True when the route needs a signed-in doctor (a bearer access token). */
+  auth?: boolean;
 }
 
 export const route = <Res extends z.ZodType, Body extends z.ZodType | undefined = undefined>(

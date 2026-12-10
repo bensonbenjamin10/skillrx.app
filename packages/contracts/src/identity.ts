@@ -1,0 +1,91 @@
+import { z } from 'zod';
+import { route } from './route';
+
+/** A phone number in E.164: a plus, a country code, and the number. The app formats it before sending. */
+export const PhoneE164 = z.string().regex(/^\+[1-9]\d{7,14}$/, 'phone must be in E.164, like +919812345678');
+
+/**
+ * The terms a doctor accepts when signing in. The server holds the current version and serves it at GET /v1/terms,
+ * so a bump never strands an installed app: an older one gets TERMS_OUTDATED, fetches the new terms and retries.
+ */
+export const TERMS_VERSION = '2026-12-10';
+
+export const Terms = z.object({
+  version: z.string(),
+  /** The hosted text of exactly this version. The app shows it before the doctor accepts. */
+  url: z.url(),
+});
+export type Terms = z.infer<typeof Terms>;
+
+export const CodeChannel = z.enum(['whatsapp', 'sms']);
+export type CodeChannel = z.infer<typeof CodeChannel>;
+
+/** Spine step 2: send a code. WhatsApp first; SMS when asked for, or when WhatsApp cannot deliver. */
+/** `channel` left out: WhatsApp, or SMS when a recent WhatsApp code was never used. Given: exactly that channel. */
+export const StartSignInBody = z.object({ phone: PhoneE164, channel: CodeChannel.optional() });
+export type StartSignInBody = z.input<typeof StartSignInBody>;
+export const StartSignInResponse = z.object({
+  /** The channel the code actually went out on. */
+  channel: CodeChannel,
+  /** Seconds before "send again" is offered. */
+  resendAfterSeconds: z.number().int().nonnegative(),
+  /**
+   * Channels the app offers as "Didn't get it? Send by …". WhatsApp reports success even when the number has no
+   * WhatsApp, so after a WhatsApp send this is ['sms'], and a resend within 10 minutes goes by SMS on its own.
+   */
+  alternatives: z.array(CodeChannel),
+});
+export type StartSignInResponse = z.infer<typeof StartSignInResponse>;
+
+/** Check the code. Signs in an existing doctor, or creates one. The terms shown on the screen are accepted here. */
+export const VerifySignInBody = z.object({
+  phone: PhoneE164,
+  code: z.string().regex(/^\d{4,8}$/, 'code is 4 to 8 digits'),
+  /** The terms version the app showed. Not the current one: TERMS_OUTDATED. */
+  termsVersion: z.string().min(1),
+});
+export type VerifySignInBody = z.infer<typeof VerifySignInBody>;
+
+export const DoctorSummary = z.object({
+  id: z.uuid(),
+  displayName: z.string().nullable(),
+  /** True the first time this phone signs in: the app goes to onboarding. */
+  isNew: z.boolean(),
+});
+export type DoctorSummary = z.infer<typeof DoctorSummary>;
+
+/** A signed-in session: a short access token and a rotating refresh token. */
+export const Session = z.object({
+  accessToken: z.string(),
+  accessExpiresAt: z.iso.datetime(),
+  refreshToken: z.string(),
+  refreshExpiresAt: z.iso.datetime(),
+  doctor: DoctorSummary,
+});
+export type Session = z.infer<typeof Session>;
+
+/** Each refresh token works once. Using a spent one again signs out every device in that chain. */
+export const RefreshBody = z.object({ refreshToken: z.string().min(20) });
+export type RefreshBody = z.infer<typeof RefreshBody>;
+
+export const SignOutBody = RefreshBody;
+export type SignOutBody = RefreshBody;
+export const SignOutResponse = z.object({ ok: z.literal(true) });
+export type SignOutResponse = z.infer<typeof SignOutResponse>;
+
+export const Me = z.object({
+  id: z.uuid(),
+  phone: PhoneE164,
+  displayName: z.string().nullable(),
+  termsVersion: z.string().nullable(),
+});
+export type Me = z.infer<typeof Me>;
+
+export const identityRoutes = {
+  startSignIn: route({ method: 'POST', path: '/v1/auth/start', body: StartSignInBody, response: StartSignInResponse }),
+  verifySignIn: route({ method: 'POST', path: '/v1/auth/verify', body: VerifySignInBody, response: Session }),
+  refresh: route({ method: 'POST', path: '/v1/auth/refresh', body: RefreshBody, response: Session }),
+  signOut: route({ method: 'POST', path: '/v1/auth/sign-out', body: SignOutBody, response: SignOutResponse }),
+  terms: route({ method: 'GET', path: '/v1/terms', response: Terms }),
+  me: route({ method: 'GET', path: '/v1/me', response: Me, auth: true }),
+} as const;

@@ -23,7 +23,7 @@ export interface ClientOptions {
   timeoutMs?: number;
 }
 
-type BodyOf<R> = R extends Route<z.ZodType, infer B> ? (B extends z.ZodType ? z.infer<B> : undefined) : never;
+type BodyOf<R> = R extends Route<z.ZodType, infer B> ? (B extends z.ZodType ? z.input<B> : undefined) : never;
 type ResOf<R> = R extends Route<infer Res, z.ZodType | undefined> ? z.infer<Res> : never;
 
 /** Calls one declared route and validates the response against its contract. Nothing untyped crosses the seam. */

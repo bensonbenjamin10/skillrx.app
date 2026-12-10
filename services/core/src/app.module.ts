@@ -1,5 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
+import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
+import { IdentityModule } from './modules/identity';
 import { OpsModule } from './modules/ops';
 import { DatabaseModule } from './platform/database.module';
 
@@ -10,9 +12,9 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, OpsModule],
-      providers: [{ provide: ENV, useValue: env }],
-      exports: [ENV],
+      imports: [DatabaseModule, OpsModule, IdentityModule],
+      providers: [{ provide: ENV, useValue: env }, verificationProvider],
+      exports: [ENV, verificationProvider],
     };
   }
 }
