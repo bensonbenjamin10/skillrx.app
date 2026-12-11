@@ -25,6 +25,11 @@ describe('Today', () => {
     expect(t.firstMock).toBe('2027-01-03');
   });
 
+  it('recall leads the session when there are cards to recall: its minutes are added to the topic’s', () => {
+    const t = todayFrom(input(undefined, { recall: { cards: 8, minutes: 3 } }));
+    expect(t.session).toMatchObject({ minutes: 15, recall: { cards: 8, minutes: 3 }, topic: { minutes: 12 } });
+  });
+
   it('the reason names the exam and high yield, or the chapter for the rest, and a gap behind the plan', () => {
     const p = plan({ ...base, today: '2026-12-12', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
     expect(reasonFor(p, p.current!, 'fuo', '2026-12-12', '2028-05-15', false)).toBe(

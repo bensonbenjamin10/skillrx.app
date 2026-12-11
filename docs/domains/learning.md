@@ -2,7 +2,7 @@
 
 Owns the `learning` Postgres schema: where each doctor is in each topic's note, and every answer they give to its
 questions, in the warm-up or in the note. Spine steps 8 and 11 (the taster and reading a topic). From R1-07 it also
-owns cards and daily recall, and later block mastery (canon 07 part 9).
+owns cards and daily recall (server side), and later block mastery (canon 07 part 9).
 
 ## Tables
 
@@ -10,10 +10,13 @@ owns cards and daily recall, and later block mastery (canon 07 part 9).
 | --- | --- | --- |
 | `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `furthest_block_id`, `furthest_at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. `furthest_block_id` is the furthest block reached and `furthest_at` its clock (below); both null on rows saved before 0012, where the saved block stands in. |
 | `learning.completions` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `reading_seconds` (0–14400), `completed_at` | A finished topic. The first finish wins (`on conflict do nothing`): a retry or a second device keeps the first row. |
+| `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question`), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `picked` (A–E), `sure`, `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `created_at`, `updated_at` | A recall card (R1-07). Unique per (doctor, topic, source kind, source id). |
+| `learning.recall_sessions` | `id`, `doctor_id`, `local_date`, `queue` (jsonb card ids), `created_at` | One per (doctor, reading day). |
+| `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `answered_at` | Every rating, with the schedule it produced. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions) and `0012` (furthest reached), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached) and `0014` (cards, recall sessions and answers), generated.
 
 ## Endpoints
 
@@ -22,7 +25,7 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId }`: `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
+| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId, warmupReturns }`: `warmupReturns` is rule L9 (below); `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
 | `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns `{ position, furthestBlockId }`: the position as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
 | `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct` and `counted`), the right option it was graded against, the marks after it, and the misses on this question. |
 
@@ -83,7 +86,80 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
   The counted first answer is never limited. Practice feeds only "Still confused?" (misses); margin marks, the first
   win's numbers and Today read counted answers only, and block mastery (canon 07 part 9, later) must weigh counted
   answers only.
-- **Not here yet:** cards from misses and confidently wrong answers (R1-07); peer % by cohort; block mastery.
+- **A missed warm-up question comes back after the block that teaches it** (canon 07 part 4, rule L9 from the R1-04
+  review; `domain/warmup.ts`). The state lists, in warm-up order, each warm-up question whose counted warm-up answer
+  was wrong and that has no counted answer in the note yet: `{ questionId, returnAfterBlockId, inNoteBlockId }`, where
+  `returnAfterBlockId` is the last of the blocks it `teaches` in the live version's reading order and `inNoteBlockId`
+  the question block that asks it in the note (null when only a case step asks it). The content pack validator
+  (`pnpm content:validate`, `tools/src/content-rules.ts`) requires every warm-up question to be asked in the note, by a
+  question block or a case step, after the block it teaches, so the return always has a place. The reader does not use
+  the list yet (no screen change in R1-07).
+- **Not here yet:** peer % by cohort; block mastery.
+
+## Cards and recall (R1-07, canon 07 part 7)
+
+Server side only: the Recall, RecallDone and RecallWeb boards await Benson's approval, so no learner screen uses these
+routes yet, and Today's recall step is behind `RECALL_IN_TODAY` (off by default; `path.md`).
+
+| Route | Does |
+| --- | --- |
+| `GET /v1/recall/today` | Today's recall: `{ sessionId, date, cards, total, answered, minutes }`. The first call of a reading day opens the day's session (when anything is due) and every later call, from any channel, returns the same one. `cards` are the turns still to rate, in order, each `{ id, topicSlug, topicTitle, origin, source: {kind, id}, blockType, front, back, youPicked }`. Nothing due: `sessionId` null and nothing is stored. |
+| `POST /v1/recall/answers` `{sessionId, cardId, rating, answerId, channel}` | Rates a card waiting in the session (200): `{ answer, dueOn, again, remaining }`. |
+| `GET /v1/cards/count` | `{ total, dueToday }`. |
+
+`RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes }` or null, read only.
+
+**Cards are made by the server** (`domain/cards.ts`, `service/cards.service.ts`), one per (doctor, topic, source), never
+twice (a retry, a replay or a second finish changes nothing):
+
+- **From a counted answer, at once.** A counted warm-up or in-note answer that was wrong, or right on a guess, makes a
+  card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess), `guessed` (right
+  on a guess); right and Sure makes none, and practice answers make none. A stronger reason later (a confident miss in
+  the note after a guessed miss in the warm-up) raises the same card's priority, takes the new pick, keeps the earlier
+  due day and puts it back on the first rung. Made on every replay of the answer too, so a crash between the two writes
+  repairs itself.
+- **From a finished topic.** Every finish call makes the note's written cards (the document's `cards`, `source_kind`
+  `card`), then a card for each `pearl`, `mnemonic` and `trap` block that no written card already covers by
+  `sourceBlockId` (`source_kind` `block`). Other block types never become cards on their own.
+- **Faces** (rich text): pearl "Pearl · *section*" → the pearl; mnemonic "*letters* · what does it stand for?" → the
+  expansion; trap "Where people go wrong · *title, else section*" → the trap; a written card its own front and back;
+  a question its stem → "*key*. *right option* · *why it is right*", with `youPicked` (the option, its text, Sure or not).
+  *Section* is the nearest heading above the block, else the topic's title.
+- **Due first on the next reading day** (recall is of yesterday's blocks). A reading day starts at **6 am in the
+  doctor's zone**, the meter's day (`billing.md`), so recall and the free minutes turn over together. The zone comes
+  from path's `DoctorZoneService` through the `DOCTOR_ZONES` port (`platform/zones.ts`, bound in `app.module.ts`):
+  learning never imports path, which plans from learning.
+
+**The schedule** (`domain/recall.ts`, Leitner-style). Rungs: 1, 3, 7, 16, 35 days; a new card is on the first.
+`forgot` → first rung, due today, and appended once more to the end of today's session (at most twice per session;
+a late rating of an earlier day's session, such as a WhatsApp reply the next morning, is just due today); `hard` →
+same rung, due tomorrow; `gotIt` → next rung (3, 7, 16, 35, then stays at 35), due that many days on.
+
+**The session.** One per doctor and reading day (unique), opened by the first `GET /v1/recall/today` that finds cards
+due: up to `RECALL_CARDS_PER_DAY` (default 8, about 3 minutes at 20 s a card) due on or before today, ordered by
+priority (confident misses, misses, right guesses, then the note's cards), then the longest overdue, then the oldest.
+Cards made today join tomorrow's, so the day's session never changes under the doctor, except for forgotten cards
+coming back at its end.
+
+**Invariants.**
+- **Ownership:** a session or card of another doctor is `NOT_FOUND`, the same as none.
+- **One rating, one row:** `answerId` is the client's uuid; a replay returns the first record (`dueOn`, `again`) and
+  changes nothing; the same id with another session, card or rating is `CONFLICT` (logged `RECALL_ANSWER_ID_REUSED`).
+  A card that is not waiting in the session (already rated, and not queued again) is `CONFLICT`. Each rating runs in
+  one transaction under the session's row lock, so two ratings at once cannot both take one turn.
+- **Any channel:** a rating carries `channel` (`app` · `whatsapp`); the session is the server's, so the WhatsApp
+  recall (canon 07, agreed idea) delivers the same cards through the messaging port later without a new model.
+- **Recall is free.** Nothing in recall asks the meter or the reading gate; it is never metered or limited.
+- **Republished and withdrawn topics.** A card keeps its source's id (content keeps block, card and question ids across
+  versions), so a republish keeps every card; while the source is in the live version the card shows the live text (a
+  correction reaches the card), else the faces pinned when it was made. A withdrawn topic's cards are held back (not
+  picked, not shown) until a new version is live, because a topic is withdrawn when something in it is wrong; they are
+  never deleted, and a rating already on its way is still accepted.
+
+**Not built (later items):** the Recall screens (boards Recall, RecallDone, RecallWeb, awaiting approval); the "cards
+made" tile on the first win; the WhatsApp recall message (messaging port's interactive messages); the limit sheet's
+"Do your due cards now"; cards in block mastery; an "edit or delete a card" route (cards are made by the server and
+need no owner action to finish: rating is the doctor's whole interaction).
 
 ## Clients
 

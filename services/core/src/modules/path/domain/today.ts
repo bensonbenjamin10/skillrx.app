@@ -75,9 +75,11 @@ export interface TodayInput {
   reminder: Reminder | null;
   /** True until the doctor has finished any topic. */
   firstDay: boolean;
+  /** Today's recall step (learning's cards, R1-07), or null: none due, or Today's recall is switched off (RECALL_IN_TODAY). */
+  recall?: { cards: number; minutes: number } | null;
 }
 
-/** Assembles Today (spine step 10) from the plan. Recall (R1-07) and a question set are not built yet: both null. */
+/** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
 export function todayFrom(i: TodayInput): Today {
   const p = i.plan;
   const totalMinutes = p.queue.reduce((s, t) => s + t.noteMinutes, 0);
@@ -94,10 +96,10 @@ export function todayFrom(i: TodayInput): Today {
     onPace: p.onPace,
     session: topic
       ? {
-          // The session's own length: the topic's reading time (recall and questions add theirs once they exist), never
-          // the daily budget, which may hold several topics.
-          minutes: topic.minutes,
-          recall: null,
+          // The session's own length: recall's minutes plus the topic's reading time (questions add theirs once they
+          // exist), never the daily budget, which may hold several topics.
+          minutes: topic.minutes + (i.recall?.minutes ?? 0),
+          recall: i.recall ?? null,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,
           reason: reasonFor(p, topic, i.tasterSlug, i.today, i.exam.date, i.firstDay),

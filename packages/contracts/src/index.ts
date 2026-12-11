@@ -6,6 +6,7 @@ export * from './curriculum';
 export * from './path';
 export * from './content';
 export * from './learning';
+export * from './recall';
 export * from './messaging';
 export * from './billing';
 export * from './dates';
@@ -16,8 +17,9 @@ import { opsRoutes } from './ops';
 import { pathRoutes } from './path';
 import { contentRoutes } from './content';
 import { learningRoutes } from './learning';
+import { recallRoutes } from './recall';
 import { messagingRoutes } from './messaging';
 import { billingRoutes } from './billing';
 
 /** Every /v1 route, by context. services/core's routes test asserts each is served; the client maps over this. */
-export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, learning: learningRoutes, messaging: messagingRoutes, billing: billingRoutes } as const;
+export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, learning: learningRoutes, recall: recallRoutes, messaging: messagingRoutes, billing: billingRoutes } as const;

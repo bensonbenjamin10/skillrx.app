@@ -1,4 +1,4 @@
-import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
+import type { AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 
 /** An answer as stored. `correct` was decided by the server when it was recorded. */
 export interface StoredAttempt {
@@ -48,4 +48,44 @@ export interface StoredCompletion {
   topicVersion: number;
   readingSeconds: number | null;
   completedAt: Date;
+}
+
+/** A doctor's recall card as stored (R1-07). `front`/`back` are pinned as made; `dueOn` is a reading day. */
+export interface StoredCard {
+  id: string;
+  doctorId: string;
+  topicSlug: string;
+  topicVersion: number;
+  sourceKind: 'block' | 'card' | 'question';
+  sourceId: string;
+  priority: number;
+  front: Span[];
+  back: Span[];
+  picked: OptionKey | null;
+  sure: boolean | null;
+  step: number;
+  dueOn: string;
+  createdAt: Date;
+}
+export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt'>;
+
+/** One day's recall session: the card ids in the order they are asked (a forgotten card appended again). */
+export interface StoredSession {
+  id: string;
+  doctorId: string;
+  localDate: string;
+  queue: string[];
+}
+
+/** A rating as stored, with the schedule it produced. */
+export interface StoredRecallAnswer {
+  id: string;
+  doctorId: string;
+  sessionId: string;
+  cardId: string;
+  rating: RecallRating;
+  channel: RecallChannel;
+  dueOn: string;
+  again: boolean;
+  answeredAt: Date;
 }

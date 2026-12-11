@@ -55,6 +55,13 @@ const Env = z.object({
   LEARNER_WEB_URL: z.url().optional(),
   /** Free reading minutes per day (billing's meter). Unset: the billing configuration's 15. Applies from each doctor's next day. */
   FREE_READING_MINUTES: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(1440).optional()),
+  /** Cards in a doctor's daily recall (learning, R1-07). Unset: 8 (about 3 minutes). */
+  RECALL_CARDS_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(1).max(30).optional()),
+  /**
+   * Today shows the recall step (`session.recall`) when on. Off by default until the Recall screens are approved and
+   * built: the app's Start would otherwise lead to a recall screen that does not exist yet.
+   */
+  RECALL_IN_TODAY: flag,
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });

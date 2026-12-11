@@ -54,6 +54,12 @@ export const TopicLearningState = z.object({
    * rule the server applies to saves and answers.
    */
   furthestBlockId: ContentId.nullable(),
+  /**
+   * A missed warm-up question always comes back after the block that teaches it (canon 07 part 4, rule L9): each
+   * warm-up question the doctor missed and has not yet answered in the note, with the block it returns after (the last
+   * of the blocks it teaches, in reading order) and the in-note question block that already shows it there, if any.
+   */
+  warmupReturns: z.array(z.object({ questionId: ContentId, returnAfterBlockId: ContentId, inNoteBlockId: ContentId.nullable() })),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 

@@ -2,7 +2,8 @@
  * Validates the content pack without a database: every topic JSON against the import contract
  * (TopicDocumentShape + documentIssues, i.e. TopicDocument with the default asset hosts), and book.json against
  * the admin book/chapter bodies. Also checks each topic's chapter exists in book.json and its source pages lie
- * within that chapter's pages (rule 9, which the server checks at import against the stored chapter).
+ * within that chapter's pages (rule 9, which the server checks at import against the stored chapter), and that every
+ * warm-up question comes back in the note after its teaching block (rule L9, `warmupReturnIssues`).
  *
  *   pnpm content:validate
  */
@@ -10,6 +11,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TopicDocument, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { warmupReturnIssues } from './content-rules';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -46,6 +48,7 @@ function checkSubject(dir: string, subject: string): number {
       const p = d.source.pages;
       if (p.from < ch.pages.from || (p.to ?? p.from) > to) fail(`${subject}/${f}`, `source.pages ${p.from}-${p.to ?? p.from} outside chapter pages ${ch.pages.from}-${to}`);
     }
+    for (const issue of warmupReturnIssues(d)) fail(`${subject}/${f}`, issue);
     const words = JSON.stringify(d.blocks).split(/\s+/).length;
     process.stdout.write(
       `✓ ${f}: ${d.blocks.length} blocks, ${d.questions.length} questions, ${d.cards.length} cards, ` +

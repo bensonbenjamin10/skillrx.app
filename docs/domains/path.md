@@ -98,7 +98,7 @@ every number:
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
-doctor's pace (not the daily budget); `recall` and `questions` are null until R1-07 (cards) and the question bank exist; `reason` is Rx's sentence (taster, high-yield and time to the exam, or book order). `progress`
+doctor's pace (not the daily budget); `recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are due; **it is always null while `RECALL_IN_TODAY` is off (the default)**, because the app's Start leads into recall once it is set and the Recall screens await approval (R1-07); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield and time to the exam, or book order). `progress`
 counts topics done and the percent of the pass's minutes; `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.

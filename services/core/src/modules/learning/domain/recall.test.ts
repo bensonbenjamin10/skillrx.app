@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { LADDER, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
+
+describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
+  it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
+    expect(readingDate(new Date('2026-12-11T00:29:59Z'), 'Asia/Kolkata')).toBe('2026-12-10');
+    expect(readingDate(new Date('2026-12-11T00:30:00Z'), 'Asia/Kolkata')).toBe('2026-12-11');
+    expect(readingDate(new Date('2026-12-11T18:29:00Z'), 'Asia/Kolkata')).toBe('2026-12-11'); // 23:59 IST
+  });
+  it('follows the zone, and an unknown zone is India', () => {
+    expect(readingDate(new Date('2026-12-11T10:30:00Z'), 'America/New_York')).toBe('2026-12-10'); // 05:30 EST, before 6 am
+    expect(readingDate(new Date('2026-12-11T12:00:00Z'), 'America/New_York')).toBe('2026-12-11');
+    expect(readingDate(new Date('2026-12-11T00:30:00Z'), 'Mars/Olympus')).toBe('2026-12-11');
+  });
+});
+
+describe('recall: the schedule', () => {
+  const today = '2026-12-11';
+  it('forgot: back to the first rung, due today, and again at the end of this session (at most twice)', () => {
+    expect(schedule(3, 'forgot', today)).toEqual({ step: 0, dueOn: today, again: true });
+    expect(schedule(0, 'forgot', today, 3)).toEqual({ step: 0, dueOn: today, again: false });
+    expect(schedule(0, 'forgot', today, 1, false)).toEqual({ step: 0, dueOn: today, again: false }); // a late reply to yesterday's session
+  });
+  it('hard: tomorrow, same rung', () => {
+    expect(schedule(2, 'hard', today)).toEqual({ step: 2, dueOn: '2026-12-12', again: false });
+  });
+  it('gotIt: the interval grows 3 → 7 → 16 → 35 days and stays there', () => {
+    expect(LADDER).toEqual([1, 3, 7, 16, 35]);
+    expect(schedule(0, 'gotIt', today).dueOn).toBe('2026-12-14');
+    expect(schedule(1, 'gotIt', today).dueOn).toBe('2026-12-18');
+    expect(schedule(2, 'gotIt', today).dueOn).toBe('2026-12-27');
+    expect(schedule(3, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
+    expect(schedule(4, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
+  });
+});
+
+describe('recall: the order and the turns', () => {
+  const c = (id: string, priority: number, dueOn: string, made = 0) => ({ id, priority, dueOn, createdAt: new Date(made) });
+  it('confident misses first, then misses, then guesses, then the note’s cards; within one, the longest overdue, then the oldest', () => {
+    const ordered = recallOrder([c('note', 3, '2026-12-01'), c('guess', 2, '2026-12-10'), c('sure2', 0, '2026-12-10', 2), c('miss', 1, '2026-12-09'), c('sure1', 0, '2026-12-10', 1), c('sure0', 0, '2026-12-08')]);
+    expect(ordered.map((x) => x.id)).toEqual(['sure0', 'sure1', 'sure2', 'miss', 'guess', 'note']);
+  });
+  it('a forgotten card queued again keeps its later turn after one rating', () => {
+    expect(pendingTurns(['a', 'b', 'c', 'a'], new Map([['a', 1], ['b', 1]]))).toEqual(['c', 'a']);
+    expect(pendingTurns(['a', 'b'], new Map())).toEqual(['a', 'b']);
+  });
+  it('about 20 seconds a card', () => {
+    expect([recallMinutes(0), recallMinutes(1), recallMinutes(8), recallMinutes(12)]).toEqual([0, 1, 3, 4]);
+  });
+});

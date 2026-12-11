@@ -9,9 +9,10 @@ import { IdentityModule } from './modules/identity';
 import { LearningModule, ReadingPlaceService } from './modules/learning';
 import { MessagingModule } from './modules/messaging';
 import { OpsModule } from './modules/ops';
-import { PathModule } from './modules/path';
+import { DoctorZoneService, PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
 import { READING_GATE, READING_PLACES } from './platform/reading';
+import { DOCTOR_ZONES } from './platform/zones';
 
 /** The composition root: every context module, and the env every provider reads. */
 @Module({})
@@ -29,8 +30,10 @@ export class AppModule {
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
         { provide: READING_GATE, useExisting: ReadingAccessService },
         { provide: READING_PLACES, useExisting: ReadingPlaceService },
+        // Learning's recall cuts reading days in the doctor's zone, which path keeps (platform/zones.ts).
+        { provide: DOCTOR_ZONES, useExisting: DoctorZoneService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, READING_GATE, READING_PLACES],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES],
     };
   }
 }

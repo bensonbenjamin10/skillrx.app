@@ -1,0 +1,117 @@
+import type { Block, Card, CardOrigin, Confidence, OptionKey, Question, Span } from '@skillrx/contracts';
+
+/**
+ * Cards without effort (canon 07 part 7, R1-07): what a card is made from and what it shows. Pure.
+ *
+ * A card has one source in a topic, and a doctor has at most one card per source:
+ * - `card`: a card written into the note (the document's `cards`, by the pipeline or an editor): its own front and back.
+ * - `block`: a pearl, mnemonic or trap block that no written card already covers (`CARD_BLOCK_TYPES`).
+ * - `question`: a question the doctor answered wrong, or right on a guess (its counted answer, warm-up or note).
+ *
+ * The faces, per source (rich text; see docs/domains/learning.md "Cards and recall"):
+ * - pearl:    front "Pearl · <section>"                                   back the pearl
+ * - mnemonic: front "<mnemonic> · what does it stand for?"               back the expansion
+ * - trap:     front "Where people go wrong · <trap title, else section>" back the trap
+ * - written:  the card's own front and back
+ * - question: front the stem; back "<key>. <right option> · <why it is right>"; plus what the doctor picked
+ * `<section>` is the nearest heading above the block, else the topic's title.
+ */
+
+/** The part of a live topic a card is made from (content's `CardMaterial`, by shape). */
+export interface CardMaterial {
+  version: number;
+  title: string;
+  blocks: Block[];
+  questions: Question[];
+  cards: Card[];
+}
+
+export type SourceKind = 'block' | 'card' | 'question';
+export interface CardSource {
+  kind: SourceKind;
+  id: string;
+}
+
+export interface CardFace {
+  front: Span[];
+  back: Span[];
+  /** The block type a block or written card comes from; null for a question card. */
+  blockType: string | null;
+  youPicked: { option: OptionKey; text: Span[]; sure: boolean } | null;
+}
+
+/** The block types that become cards when a topic is finished. */
+export const CARD_BLOCK_TYPES: readonly string[] = ['pearl', 'mnemonic', 'trap'];
+
+/** Priority by origin, 0 first: a confident miss outranks a guessed miss, a right guess, and the note's own cards. */
+export const PRIORITY: Readonly<Record<CardOrigin, number>> = { sureWrong: 0, missed: 1, guessed: 2, note: 3 };
+export const ORIGINS: readonly CardOrigin[] = ['sureWrong', 'missed', 'guessed', 'note'];
+
+/** Why a counted answer makes a card, or null when it does not (right and sure). */
+export function originOfAnswer(correct: boolean, confidence: Confidence): CardOrigin | null {
+  if (!correct) return confidence === 'sure' ? 'sureWrong' : 'missed';
+  return confidence === 'guess' ? 'guessed' : null;
+}
+
+const plain = (text: string, bold = false): Span => (bold ? { text, bold: true } : { text });
+
+/** The nearest heading above block `i`, else null. */
+function sectionOf(blocks: readonly Block[], i: number): string | null {
+  for (let j = i - 1; j >= 0; j--) {
+    const b = blocks[j]!;
+    if (b.type === 'heading') return b.text;
+  }
+  return null;
+}
+
+function blockFace(m: CardMaterial, i: number): CardFace | null {
+  const b = m.blocks[i]!;
+  const where = sectionOf(m.blocks, i) ?? m.title;
+  const face = (front: Span[], back: Span[]): CardFace => ({ front, back, blockType: b.type, youPicked: null });
+  if (b.type === 'pearl') return face([plain('Pearl · '), plain(where, true)], b.content);
+  if (b.type === 'mnemonic') return face([plain(b.mnemonic, true), plain(' · what does it stand for?')], b.expansion);
+  if (b.type === 'trap') return face([plain('Where people go wrong · '), plain(b.title ?? where, true)], b.content);
+  return null;
+}
+
+function questionFace(q: Question, picked: OptionKey | null, sure: boolean): CardFace {
+  const right = q.options.find((o) => o.key === q.correct)!;
+  const mine = picked ? q.options.find((o) => o.key === picked) : undefined;
+  return {
+    front: q.stem,
+    back: [plain(`${q.correct}. `, true), ...right.text, plain(' · '), ...q.explanation.whyRight],
+    blockType: null,
+    youPicked: mine ? { option: mine.key, text: mine.text, sure } : null,
+  };
+}
+
+/** What a source shows in this version of the note, or null when the source is not in it (any more). */
+export function faceOf(m: CardMaterial, source: CardSource, picked: OptionKey | null = null, sure = false): CardFace | null {
+  if (source.kind === 'question') {
+    const q = m.questions.find((x) => x.id === source.id);
+    return q ? questionFace(q, picked, sure) : null;
+  }
+  if (source.kind === 'card') {
+    const c = m.cards.find((x) => x.id === source.id);
+    if (!c) return null;
+    const type = m.blocks.find((b) => b.id === c.sourceBlockId)?.type ?? null;
+    return { front: c.front, back: c.back, blockType: type, youPicked: null };
+  }
+  const i = m.blocks.findIndex((b) => b.id === source.id);
+  return i < 0 || !CARD_BLOCK_TYPES.includes(m.blocks[i]!.type) ? null : blockFace(m, i);
+}
+
+/**
+ * The cards a finished topic makes: every card written into the note, then every pearl, mnemonic and trap block that
+ * no written card already covers (by `sourceBlockId`), in reading order.
+ */
+export function topicCards(m: CardMaterial): Array<{ source: CardSource; face: CardFace }> {
+  const written = m.cards.map((c) => ({ source: { kind: 'card' as const, id: c.id }, face: faceOf(m, { kind: 'card', id: c.id })! }));
+  const covered = new Set(m.cards.map((c) => c.sourceBlockId));
+  const blocks = m.blocks.flatMap((b, i) => {
+    if (covered.has(b.id)) return [];
+    const face = blockFace(m, i);
+    return face ? [{ source: { kind: 'block' as const, id: b.id }, face }] : [];
+  });
+  return [...written, ...blocks];
+}

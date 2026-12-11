@@ -9,6 +9,7 @@ import { summarize } from '../domain/summary';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
+import { CardsService } from './cards.service';
 
 /** A topic the doctor finished, as other contexts see it. */
 export type FinishedTopic = StoredCompletion;
@@ -24,6 +25,7 @@ export class ProgressService {
     @Inject(ATTEMPTS) private readonly attempts: Attempts,
     @Inject(PROGRESS) private readonly progress: Progress,
     @Inject(POSITIONS) private readonly positions: Positions,
+    @Inject(CardsService) private readonly cards: CardsService,
   ) {}
 
   /**
@@ -37,6 +39,9 @@ export class ProgressService {
     if (!(await this.progress.completion(doctorId, slug)) && !reachedEnd(key, await this.positions.find(doctorId, slug)))
       throw new AppError('TOPIC_NOT_READ', 'Read to the end of the note before you finish it.');
     const stored = await this.progress.complete(doctorId, { topicSlug: slug, topicVersion: key.version, readingSeconds: body.readingSeconds ?? null, completedAt: now });
+    // The finished topic's cards (pearls, mnemonics, traps, written cards). Made on every finish call, once each, so a
+    // retry after a lost response still makes them.
+    await this.cards.fromTopic(doctorId, slug, now);
     const [all, counted] = await Promise.all([this.progress.completions(doctorId), this.attempts.counted(doctorId, slug)]);
     return {
       completedAt: stored.completion.completedAt.toISOString(),

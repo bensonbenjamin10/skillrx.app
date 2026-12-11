@@ -105,7 +105,7 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
   it('1. opens the topic: the note, and a fresh state with no place, no answers and no marks', async () => {
     const topic = await call('GET', `/v1/topics/${slug}`);
     expect(topic.json.warmup).toEqual(['q-order']);
-    expect((await call('GET', `${L}/state`)).json).toEqual({ slug, version: 1, position: null, attempts: [], marks: [], misses: {}, completedAt: null, furthestBlockId: null });
+    expect((await call('GET', `${L}/state`)).json).toEqual({ slug, version: 1, position: null, attempts: [], marks: [], misses: {}, completedAt: null, furthestBlockId: null, warmupReturns: [] });
   });
 
   it('2. warm-up: a guess that misses leaves only an amber dot beside the block that teaches it', async () => {

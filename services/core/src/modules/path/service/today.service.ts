@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { addDays, dateInZone, indiaToday, INDIA_TIME_ZONE, type Today, type TodayResponse } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
-import { ProgressService } from '../../learning';
+import { ENV, type Env } from '../../../config/env';
+import { ProgressService, RecallService } from '../../learning';
 import { plan } from '../domain/planner';
 import { current, type ProfileState } from '../domain/profile';
 import { planStart } from '../domain/switch';
@@ -28,6 +29,8 @@ export class TodayService {
     @Inject(PlanSources) private readonly sources: PlanSources,
     @Inject(ProgressService) private readonly progress: ProgressService,
     @Inject(TasterService) private readonly taster: TasterService,
+    @Inject(RecallService) private readonly recall: RecallService,
+    @Inject(ENV) private readonly env: Env,
   ) {}
 
   async today(doctorId: string, now = new Date()): Promise<TodayResponse> {
@@ -49,10 +52,13 @@ export class TodayService {
     const tz = timezone ?? INDIA_TIME_ZONE;
     const today = dateInZone(now, tz);
     const start = dateInZone(planStartedAt, tz) < today ? dateInZone(planStartedAt, tz) : today;
-    const [topics, finished, active] = await Promise.all([
+    const [topics, finished, active, recall] = await Promise.all([
       this.sources.topics(s.specialtyId),
       this.progress.finished(doctorId),
       this.progress.activeDates(doctorId, tz, addDays(today, -STREAK_DAYS), today),
+      // Recall leads Today's session only when switched on (RECALL_IN_TODAY): until the Recall screens are built, the
+      // app's Start would lead nowhere. Read only: Today never opens the day's recall session.
+      this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
     const p = plan({
       topics,
@@ -73,6 +79,7 @@ export class TodayService {
       activeDates: new Set(active),
       reminder,
       firstDay: finished.length === 0,
+      recall,
     });
   }
 }
