@@ -32,7 +32,7 @@ export interface AiUsage {
 }
 
 /**
- * Typed failures. NOT_CONFIGURED: no key. TIMEOUT: no answer within the call's time. UNAVAILABLE: network, timeout or a vendor 5xx (worth a later retry).
+ * Typed failures. NOT_CONFIGURED: no key. TIMEOUT: no answer within the call's time. UNAVAILABLE: network or a vendor 5xx (worth a later retry).
  * RATE_LIMITED: the vendor's quota. REFUSED: the vendor blocked the prompt or the reply (safety, recitation).
  * BAD_OUTPUT: cut off, empty, not JSON, or not the schema. REJECTED: the vendor refused our request (key, model, body).
  */
