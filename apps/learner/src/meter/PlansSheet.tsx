@@ -19,7 +19,7 @@ interface Props {
   reason: 'limit' | 'browse';
   meter: Meter | null;
   onClose: () => void;
-  /** "Come back tomorrow": leave the reader for Today. */
+  /** At the limit, "Back to Today": leave the reader. "Not now" only ever closes the sheet. */
   onLeave?: () => void;
   /** Buying a plan (R1-09), owned by the screen so a pending payment outlives the sheet. */
   subscribe: Subscribe;
@@ -103,7 +103,8 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
-          <Button variant="link" label={reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Not now') : 'Not now'} onPress={reason === 'limit' && onLeave ? onLeave : onClose} />
+          <Button variant="link" label="Not now" onPress={onClose} />
+          {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : null}
         </View>
       </ScrollView>
     </View>
@@ -168,5 +169,5 @@ const styles = StyleSheet.create({
   tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
   benefit: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
-  links: { flexDirection: 'row', justifyContent: 'center' },
+  links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: space.lg },
 });
