@@ -17,10 +17,15 @@ export function useButtonRowStacks(): boolean {
 /** Whether the reader's explanation panel is open: set by `ReaderScreen` for everything inside it. */
 export const ReaderPanelOpen = createContext(false);
 
-/** The note reader's frame for the current window (and, inside `ReaderScreen`, whether its panel is open). */
-export function useReaderLayout(): ReaderLayout {
+/**
+ * The note reader's frame for the current window and whether its panel is open: inside `ReaderScreen`, as it says;
+ * outside it (the screen that renders `ReaderScreen`), pass `panelOpen` as that screen is about to render it, or the
+ * frame is the closed one while the panel is open (review M3).
+ */
+export function useReaderLayout(panelOpen?: boolean): ReaderLayout {
   const { width } = useWindowDimensions();
-  return readerLayoutFor(width, useContext(ReaderPanelOpen));
+  const inside = useContext(ReaderPanelOpen);
+  return readerLayoutFor(width, panelOpen ?? inside);
 }
 
 /** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */
