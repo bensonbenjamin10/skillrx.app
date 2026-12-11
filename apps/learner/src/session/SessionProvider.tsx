@@ -2,6 +2,7 @@ import { ApiCallError, createClient, SessionManager } from '@skillrx/api-client'
 import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
+import { store } from '../checkout/store/store';
 import { network } from '../network/status';
 import { push } from '../push/device';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
@@ -87,6 +88,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setStatus('loading');
     setAttempt((n) => n + 1);
   }, []);
+
+  // The store learns who is signed in at once, so purchases finished outside the app reach this doctor (ADR-0007).
+  useEffect(() => void store.identify(doctor?.id ?? null), [doctor?.id]);
 
   const value = useMemo<SessionValue>(
     () => ({ status, doctor, client, manager, signedIn, signOut, retry }),

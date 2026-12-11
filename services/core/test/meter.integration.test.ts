@@ -109,7 +109,7 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
     expect((await call('GET', '/v1/meter')).json.meter).toMatchObject({ state: 'free', allowanceSeconds: 900, usedSeconds: 0, remainingSeconds: 900, timezone: 'Asia/Kolkata' });
     const plans = (await call('GET', '/v1/plans')).json;
     expect(plans.plans.map((p: Json) => [p.id, p.priceInr])).toEqual([['yearly', 3999], ['monthly', 499]]);
-    expect(plans).toMatchObject({ checkoutAvailable: false, freeMinutesPerDay: 15 });
+    expect(plans).toMatchObject({ checkoutAvailable: false, storeAvailable: false, freeMinutesPerDay: 15 });
   });
 
   it('reads the taster for 20 minutes: unmetered', async () => {

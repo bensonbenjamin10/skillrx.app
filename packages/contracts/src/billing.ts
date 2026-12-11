@@ -87,6 +87,11 @@ export const PlansResponse = z.object({
    */
   checkoutAvailable: z.boolean(),
   /**
+   * True when the server can hear of store purchases (RevenueCat's webhook secret is set). False: the app does not
+   * offer the store, so no doctor pays for a plan the server could never open (ADR-0007).
+   */
+  storeAvailable: z.boolean(),
+  /**
    * Today's free reading, in minutes, for "That's today's 15 free minutes". 0 when the server is configured with no free
    * reading (FREE_READING_MINUTES=0, which the billing config allows): the app then words it without a number.
    */

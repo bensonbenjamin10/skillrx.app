@@ -3,7 +3,7 @@ import type { StoreEvent } from '../domain/subscription';
 import type { Entitlements, RecordedEvent } from '../repository/entitlements';
 import { billingConfig } from './config';
 import type { StoreEntitlementsPort } from './payments';
-import { WebhooksService } from './webhooks.service';
+import { planForProduct, WebhooksService } from './webhooks.service';
 
 const DOCTOR = '6f1c2b3a-1111-4222-8333-444455556666';
 const OTHER = '7a2d3c4b-2222-4333-8444-555566667777';
@@ -67,5 +67,15 @@ describe('store webhook routing', () => {
     const u = service('production', event({ productId: 'mystery' }));
     await u.run();
     expect(u.calls).toEqual([`apply:${DOCTOR}:null`]);
+  });
+});
+
+describe('planForProduct', () => {
+  const plans = billingConfig(undefined).plans;
+  it('matches App Store ids and Google Play <product>:<base plan> ids', () => {
+    expect(planForProduct(plans, 'skillrx_yearly')).toBe('yearly');
+    expect(planForProduct(plans, 'skillrx_monthly:monthly-autorenew')).toBe('monthly');
+    expect(planForProduct(plans, 'other:skillrx_yearly')).toBeNull();
+    expect(planForProduct(plans, null)).toBeNull();
   });
 });

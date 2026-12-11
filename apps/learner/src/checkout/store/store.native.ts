@@ -17,26 +17,42 @@ const KEY = Platform.select({
 
 const PACKAGE_FOR: Record<PlanPeriod, PACKAGE_TYPE> = { year: PACKAGE_TYPE.ANNUAL, month: PACKAGE_TYPE.MONTHLY };
 
-let configuredFor: string | null = null;
+let configured = false;
+let current: string | null = null;
 
-/** Configured once per app run; a different doctor signing in on the same device switches the store's user. */
-async function as(doctorId: string): Promise<void> {
-  if (configuredFor === doctorId) return;
-  if (configuredFor === null) Purchases.configure({ apiKey: KEY as string, appUserID: doctorId });
-  else await Purchases.logIn(doctorId);
-  configuredFor = doctorId;
+/**
+ * Configured once per app run, as the signed-in doctor, as soon as one is known (so the SDK finishes purchases left
+ * pending on an earlier launch); a different doctor switches the store's user, sign-out returns it to anonymous.
+ */
+async function as(doctorId: string | null): Promise<void> {
+  if (!KEY || current === doctorId) return;
+  if (!configured) {
+    if (!doctorId) return;
+    Purchases.configure({ apiKey: KEY, appUserID: doctorId });
+    configured = true;
+  } else if (doctorId) await Purchases.logIn(doctorId);
+  else await Purchases.logOut();
+  current = doctorId;
 }
 
 function outcomeOf(e: unknown): StoreOutcome {
   const code = (e as { code?: string } | null)?.code;
   if (code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return 'cancelled';
   if (code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) return 'pending';
+  if (code === PURCHASES_ERROR_CODE.RECEIPT_ALREADY_IN_USE_ERROR) return 'otherAccount';
   console.warn('STORE_PURCHASE_FAILED', code ?? 'unknown');
   return 'failed';
 }
 
 export const store: StorePurchases = {
   supported: !!KEY,
+  async identify(doctorId) {
+    try {
+      await as(doctorId);
+    } catch (e) {
+      console.warn('STORE_IDENTIFY_FAILED', (e as { code?: string } | null)?.code ?? 'unknown');
+    }
+  },
   async purchase(period, doctorId) {
     try {
       await as(doctorId);

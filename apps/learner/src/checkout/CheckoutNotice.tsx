@@ -23,6 +23,7 @@ export function CheckoutNotice({ phase, onRetry }: { phase: SubscribePhase; onRe
     return <StatePanel framed={false} announce="status" {...NOTICE_COPY.pending} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
   if (kind === 'storePending')
     return <StatePanel framed={false} announce="status" {...NOTICE_COPY.storePending} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
+  if (kind === 'otherAccount') return <StatePanel framed={false} announce="alert" {...NOTICE_COPY.otherAccount} />;
   if (kind === 'storeActive') return <StatePanel framed={false} announce="status" {...NOTICE_COPY.storeActive} />;
   if (kind === 'failed')
     return (

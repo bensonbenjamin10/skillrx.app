@@ -5,9 +5,14 @@ import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
 import { store } from './store/store';
 
-/** How often a pending payment is checked, and for how long before the app stops asking (the server keeps listening). */
+/**
+ * How often a pending payment is checked, and for how long before the app stops asking (the server keeps listening).
+ * A store purchase has no order to read back, and Ask to Buy can take days: it is checked every 30 s after that
+ * instead of stopping, for as long as the screen is open.
+ */
 const POLL_MS = 3_000;
 const POLL_FOR_MS = 15 * 60_000;
+const SLOW_POLL_MS = 30_000;
 
 export type SubscribePhase =
   | { kind: 'idle' }
@@ -21,6 +26,8 @@ export type SubscribePhase =
   | { kind: 'failed' }
   /** The doctor's App Store or Google Play plan already renews: no web purchase on top of it. */
   | { kind: 'storeActive' }
+  /** This store account's subscription belongs to another SkillRx doctor (RevenueCat: receipt already in use). */
+  | { kind: 'otherAccount' }
   | { kind: 'done'; entitlement: Entitlement };
 
 export interface Subscribe {
@@ -94,6 +101,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
         if (!live.current) return;
         if (outcome === 'cancelled') return setPhase({ kind: 'idle' });
         if (outcome === 'failed') return setPhase({ kind: 'failed' });
+        if (outcome === 'otherAccount') return setPhase({ kind: 'otherAccount' });
         if ((await checkStore()) === 'paid') return;
         if (live.current) setPhase({ kind: 'pending', since: Date.now(), via: 'store' });
       })();
@@ -146,9 +154,15 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     if (pendingSince === null) return;
     if (pendingVia === 'web' && !order.current) return;
     const orderId = order.current;
+    let last = 0;
     const timer = setInterval(() => {
-      if (Date.now() - pendingSince > POLL_FOR_MS) return clearInterval(timer);
-      if (pendingVia === 'store') return void checkStore();
+      const late = Date.now() - pendingSince > POLL_FOR_MS;
+      if (pendingVia === 'store') {
+        if (late && Date.now() - last < SLOW_POLL_MS) return;
+        last = Date.now();
+        return void checkStore();
+      }
+      if (late) return clearInterval(timer);
       void check(orderId as string).then((s) => {
         if (s === 'failed' && live.current) setPhase({ kind: 'failed' });
       });
