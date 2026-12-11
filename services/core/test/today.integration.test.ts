@@ -221,7 +221,9 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.next).toMatchObject({ slug: 'infective-endocarditis', taster: false, noteMinutes: 14 });
     expect(t.next.minutes).toBe(18); // 15 minutes on a 12-minute note: a 1.25 pace
     expect(t.firstDay).toBe(false);
-    expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 2 });
+    expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 2, percent: 50 });
+    // The finished topic stays on the path list by its note title (A36).
+    expect(t.progress.topics.map((x: Json) => x.state)).toEqual(['done', 'now']);
     expect(t.progress.chapters.map((c: Json) => [c.number, c.done, c.total])).toEqual([[20, 1, 1], [128, 0, 1]]);
     expect(t.week.days.find((d: Json) => d.date === t.date).active).toBe(true);
     expect(t.week.streak).toBe(1);
@@ -234,7 +236,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.status).toBe('ready');
     expect(t.onPace).toBe(true);
     expect(t.session.topic).toMatchObject({ slug: 'infective-endocarditis', minutes: 18 });
-    expect(t.session.reason).toMatch(/^Because your exam is in \d+ months and Infective endocarditis is high-yield, it comes first\.$/);
+    expect(t.session.reason).toMatch(/^High-yield for your [a-zA-Z ]+, so it comes first\.$/);
     const ie = '/v1/learning/topics/infective-endocarditis';
     expect((await call('POST', `${ie}/complete`, {})).json.error.code).toBe('TOPIC_NOT_READ');
     await call('PUT', `${ie}/position`, { blockId: 'b-ie-rhd-india', at: new Date().toISOString(), sentAt: new Date().toISOString() });

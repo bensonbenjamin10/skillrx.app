@@ -22,6 +22,7 @@ describe('Today', () => {
     expect(t.session!.reason).toMatch(/taster/);
     expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, percent: 0, week: 1 });
     expect(t.progress.chapters.map((c) => c.number)).toEqual([20, 128, 126]);
+    expect(t.progress.topics).toEqual([{ title: 'Fever of unknown origin', state: 'now' }, { title: 'Topic ie', state: 'next' }]);
     expect(t.firstMock).toBe('2027-01-03');
   });
 
@@ -47,16 +48,16 @@ describe('Today', () => {
 
   it('the reason names the exam and high yield, or the chapter for the rest, and a gap behind the plan', () => {
     const p = plan({ ...base, today: '2026-12-12', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
-    expect(reasonFor(p, p.current!, 'fuo', '2026-12-12', '2028-05-15', false)).toBe(
-      'Because your exam is in 17 months and Topic ie is high-yield, it comes first. You are 2 topics behind the plan; this one closes the gap.',
+    expect(reasonFor(p, p.current!, 'fuo', 'Exit exam', false)).toBe(
+      'High-yield for your exit exam, so it comes first. You are 2 topics behind the plan; this one closes the gap.',
     );
     const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
-    expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', '2026-12-12', '2028-05-15', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
+    expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
     expect(timeToExam('2026-12-10', '2026-12-30')).toBe('in 2 weeks');
     expect(timeToExam('2026-12-10', '2026-12-11')).toBe('tomorrow');
   });
 
-  it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in minutes', () => {
+  it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in topics (the bar and the count agree)', () => {
     const p = plan({ ...base, dailyMinutes: 15, finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
     const t = todayFrom(input(p, { firstDay: false }));
     expect(t.status).toBe('doneToday');
@@ -64,6 +65,19 @@ describe('Today', () => {
     expect(t.next?.slug).toBe('ie');
     expect(t.progress).toMatchObject({ topicsDone: 1, percent: 33 });
     expect(t.progress.chapters[0]).toEqual({ number: 20, title: 'Chapter 20', done: 1, total: 1 });
+    // The finished topic stays listed, by its note title.
+    expect(t.progress.topics).toEqual([
+      { title: 'Fever of unknown origin', state: 'done' },
+      { title: 'Topic ie', state: 'now' },
+      { title: 'Topic cap', state: 'next' },
+    ]);
+  });
+
+  it('the path list keeps the latest two finished topics; a finished path lists them alone', () => {
+    const finished = ['fuo', 'ie', 'cap'].map((slug) => ({ slug, date: '2026-12-10', readingSeconds: null }));
+    const t = todayFrom(input(plan({ ...base, finished }), { firstDay: false }));
+    expect(t.progress).toMatchObject({ topicsDone: 3, topicsTotal: 3, percent: 100 });
+    expect(t.progress.topics).toEqual([{ title: 'Topic ie', state: 'done' }, { title: 'Topic cap', state: 'done' }]);
   });
 
   it('the week runs Monday to Sunday; the streak counts back from today, or from yesterday before today counts', () => {

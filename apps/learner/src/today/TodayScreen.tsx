@@ -107,12 +107,12 @@ export function TodayScreen() {
         <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />
         <View style={two ? styles.row : styles.stack}>
           <View style={two ? styles.main : undefined}>{main}</View>
+          {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
-            {lc === 'desktop' ? <PathCard today={today} web /> : <WeekCard today={today} layoutClass={lc} />}
-            {lc !== 'desktop' ? <PathCard today={today} web={false} /> : null}
+            <WeekCard today={today} layoutClass={lc} />
+            <PathCard today={today} />
           </View>
         </View>
-        {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />

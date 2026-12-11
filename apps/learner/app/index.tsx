@@ -29,7 +29,7 @@ export default function Welcome() {
   // No answer from SkillRx: whether this doctor is signed in is not known yet, so the offline state, never Welcome.
   if (status === 'unreachable') return <Unreachable />;
   return (
-    <Screen kind="form" footer={footerFor(status)}>
+    <Screen kind="form" card footer={footerFor(status)}>
       <View style={styles.brand}>
         <RxMark size={32} />
         <Text style={styles.name}>SkillRx</Text>

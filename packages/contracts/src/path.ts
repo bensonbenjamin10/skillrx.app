@@ -155,12 +155,20 @@ export const Today = z.object({
   progress: z.object({
     topicsDone: z.number().int().nonnegative(),
     topicsTotal: z.number().int().nonnegative(),
-    /** Whole percent of the live path's minutes finished. */
+    /**
+     * Whole percent of the path's topics finished: `topicsDone` of `topicsTotal`, so the bar and the count always agree
+     * (fit-and-finish round 2, A36).
+     */
     percent: z.number().int().min(0).max(100),
     week: z.number().int().positive(),
     weeks: z.number().int().positive(),
     /** The path's chapters in plan order with how much of each is done. */
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
+    /**
+     * The path around today, by note title in plan order: the latest finished topics (up to two), the topic now, and
+     * the one after it. Finished topics stay listed.
+     */
+    topics: z.array(z.object({ title: z.string(), state: z.enum(['done', 'now', 'next']) })),
   }),
   /** Monday to Sunday of this week: whether the doctor read or answered anything that day. */
   week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean() })).length(7), streak: z.number().int().nonnegative() }),

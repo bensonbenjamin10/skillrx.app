@@ -16,6 +16,9 @@ export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
   taster: t.slug === tasterSlug,
 });
 
+/** An exam's name as a doctor says it mid-sentence: "Exit exam" reads "exit exam"; "NEET PG" stays as it is. */
+const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name);
+
 /** "in 17 months", "in 3 weeks", "in 5 days", "today". */
 export function timeToExam(today: string, examDate: string): string {
   const days = Math.max(0, daysBetween(today, examDate));
@@ -30,13 +33,13 @@ export function timeToExam(today: string, examDate: string): string {
  * Rx's one line under the session: why this topic, today. Built from what the planner decided, so it is never more
  * than the plan knows.
  */
-export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, today: string, examDate: string, firstDay: boolean): string {
+export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, examName: string, firstDay: boolean): string {
   if (topic.slug === tasterSlug && firstDay)
     return 'Your taster first: one short topic to show how a day works. It is free and never counts against your time.';
-  const when = timeToExam(today, examDate);
   const behind = p.onPace === false ? p.behind : 0;
   const tail = behind > 0 ? ` You are ${behind} ${behind === 1 ? 'topic' : 'topics'} behind the plan; this one closes the gap.` : '';
-  if (topic.highYield) return `Because your exam is ${when} and ${topic.title} is high-yield, it comes first.${tail}`;
+  // Short, and about the exam the doctor named (round 2, A41): "High-yield for your exit exam, so it comes first."
+  if (topic.highYield) return `High-yield for your ${examWord(examName)}, so it comes first.${tail}`;
   return `High-yield topics come first; with those done, ${topic.title} is next in ${topic.chapter.title}.${tail}`;
 }
 
@@ -48,6 +51,22 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
     if (!c) out.push((c = { number: t.chapter.number, title: t.chapter.title, done: 0, total: 0 }));
     c.total += 1;
     if (t.done) c.done += 1;
+  }
+  return out;
+}
+
+/** How many finished topics the path list keeps above the topic now (A36). */
+const RECENT_DONE = 2;
+
+/** The path around today by note title: the latest finished topics, the first unfinished one (now) and the one after it. */
+export function topicsAround(p: Plan): Today['progress']['topics'] {
+  const at = p.queue.findIndex((t) => !t.done);
+  const before = (at < 0 ? p.queue : p.queue.slice(0, at)).filter((t) => t.done).slice(-RECENT_DONE);
+  const out: Today['progress']['topics'] = before.map((t) => ({ title: t.title, state: 'done' as const }));
+  if (at >= 0) {
+    out.push({ title: p.queue[at]!.title, state: 'now' });
+    const after = p.queue.slice(at + 1).find((t) => !t.done);
+    if (after) out.push({ title: after.title, state: 'next' });
   }
   return out;
 }
@@ -85,8 +104,6 @@ export interface TodayInput {
 /** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
 export function todayFrom(i: TodayInput): Today {
   const p = i.plan;
-  const totalMinutes = p.queue.reduce((s, t) => s + t.noteMinutes, 0);
-  const doneMinutes = p.queue.filter((t) => t.done).reduce((s, t) => s + t.noteMinutes, 0);
   const elapsed = Math.max(0, daysBetween(i.start, i.today));
   const week = Math.floor(elapsed / 7) + 1;
   const mock = firstMockFrom(i.start, i.exam.date);
@@ -107,7 +124,7 @@ export function todayFrom(i: TodayInput): Today {
           recall: toRate,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,
-          reason: reasonFor(p, topic, i.tasterSlug, i.today, i.exam.date, i.firstDay),
+          reason: reasonFor(p, topic, i.tasterSlug, i.exam.name, i.firstDay),
         }
       : null,
     recall: i.recall && (i.recall.cards > 0 || i.recall.answered > 0) ? i.recall : null,
@@ -116,10 +133,12 @@ export function todayFrom(i: TodayInput): Today {
     progress: {
       topicsDone: p.finishedCount,
       topicsTotal: p.queue.length,
-      percent: totalMinutes ? Math.floor((doneMinutes / totalMinutes) * 100) : 0,
+      // One source for the bar and the count (A36): finished topics of the path's topics.
+      percent: p.queue.length ? Math.floor((p.finishedCount / p.queue.length) * 100) : 0,
       week,
       weeks: Math.max(week, Math.ceil(Math.max(1, daysBetween(i.start, i.exam.date)) / 7)),
       chapters: chaptersOf(p),
+      topics: topicsAround(p),
     },
     week: weekOf(i.today, i.activeDates),
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,
