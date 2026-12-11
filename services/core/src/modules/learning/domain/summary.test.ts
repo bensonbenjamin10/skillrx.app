@@ -4,8 +4,9 @@ import { summarize } from './summary';
 
 const key: AnswerKey = {
   version: 1,
-  blockIds: ['h', 't1', 'q1', 't2', 'q2', 'p'],
-  blockTypes: ['heading', 'text', 'question', 'table', 'question', 'pearl'],
+  blockIds: ['h', 't1', 'q1', 't2', 'q2', 'h2', 'p'],
+  blockTypes: ['heading', 'text', 'question', 'table', 'question', 'heading', 'pearl'],
+  sectionIds: ['h', 'h2'],
   endBlockIds: [],
   checkIds: ['q-a', 'q-b'],
   checkBlockIds: ['b-qa', 'b-qb'],
@@ -18,15 +19,15 @@ const a = (questionId: string, phase: 'note' | 'warmup', correct: boolean): Stor
 });
 
 describe('the first win summary', () => {
-  it('counts teaching blocks (not headings or question slots) and first answers to the quick checks only', () => {
+  it('counts the note\'s sections (its "In this note" list, never blocks) and first answers to the quick checks only', () => {
     expect(summarize(key, [a('q-a', 'note', true), a('q-b', 'note', false), a('q-w', 'warmup', true), a('q-a', 'warmup', false)])).toEqual({
-      blocksRead: 3,
+      sections: 2,
       checks: 2,
       checksAnswered: 2,
       checksRight: 1,
     });
   });
-  it('a note read without answering anything still counts its blocks', () => {
-    expect(summarize(key, [])).toEqual({ blocksRead: 3, checks: 2, checksAnswered: 0, checksRight: 0 });
+  it('a note read without answering anything still counts its sections', () => {
+    expect(summarize(key, [])).toEqual({ sections: 2, checks: 2, checksAnswered: 0, checksRight: 0 });
   });
 });

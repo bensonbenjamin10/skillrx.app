@@ -17,13 +17,20 @@ function PathRow({ mark, text }: { mark: Mark; text: string }) {
 }
 
 /**
- * Your path (boards "Today, tablet" and "Today, web"): the week of the plan and the pace, the topics around today by
- * their note titles (finished ones stay listed), the first mock, and how much of the path is done. Every number is the
- * server's, and the bar and the count come from the same one (round 2, A36).
+ * Your path (boards "Today, tablet" and "Today, web"): the week of the plan and the pace, this week's topics by their
+ * note titles (finished ones stay listed), and this week's progress, counted from that same list so the count and the
+ * list always agree (round 3, A36). The path as a whole is named as such ("Path: 1 of 12 topics published so far")
+ * only where it differs from the week; the first mock is a date under it, never a topic row. Every number is the
+ * server's.
  */
 export function PathCard({ today }: { today: Today }) {
   const p = today.progress;
   const pace = today.onPace === null ? '' : today.onPace ? ' · on pace' : ' · catching up';
+  const topics = p.topics ?? [];
+  // An older core sends no week count: count the list it sent.
+  const week = p.thisWeek ?? { done: topics.filter((t) => t.state === 'done').length, total: topics.length };
+  const percent = week.total ? Math.floor((week.done / week.total) * 100) : 0;
+  const path = p.topicsTotal !== week.total || p.topicsDone !== week.done ? `Path: ${p.topicsDone} of ${p.topicsTotal} topics published so far` : null;
   return (
     <View style={styles.card}>
       <View style={styles.head}>
@@ -31,13 +38,15 @@ export function PathCard({ today }: { today: Today }) {
         <Text style={styles.meta}>{`Week ${p.week} of ${p.weeks}${pace}`}</Text>
       </View>
       {/* An older core sends no topic list (the client does not parse the wire): the card reads without it. */}
-      {(p.topics ?? []).map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
-      {today.firstMock ? <PathRow mark="next" text={`First mock · ${formatDayMonth(today.firstMock)}`} /> : null}
+      {topics.length ? <Text style={styles.label}>This week</Text> : null}
+      {topics.map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
       <View style={styles.bottom}>
-        <View style={styles.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: p.percent }}>
-          <View style={[styles.bar, { width: `${p.percent}%` }]} />
+        <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel="This week" accessibilityValue={{ min: 0, max: 100, now: percent }}>
+          <View style={[styles.bar, { width: `${percent}%` }]} />
         </View>
-        <Text style={styles.small}>{`${p.topicsDone} of ${p.topicsTotal} topics · ${p.percent}% of your path`}</Text>
+        <Text style={styles.small}>{`This week: ${week.done} of ${week.total} ${week.total === 1 ? 'topic' : 'topics'}`}</Text>
+        {path ? <Text style={styles.small}>{path}</Text> : null}
+        {today.firstMock ? <Text style={styles.small}>{`First mock · ${formatDayMonth(today.firstMock)}`}</Text> : null}
       </View>
     </View>
   );
@@ -48,6 +57,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   meta: { flexShrink: 1, textAlign: 'right', fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  label: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   pathRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   markBox: { width: 12, height: type.label.line, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5 },

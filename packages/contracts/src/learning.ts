@@ -116,8 +116,8 @@ export type CompleteTopicBody = z.infer<typeof CompleteTopicBody>;
 
 /** What the doctor did in the note, for the first win (spine step 9). All counted by the server. */
 export const TopicSummary = z.object({
-  /** Teaching blocks in the note (headings and question slots are not blocks a doctor reads). Shown as "blocks in this topic". */
-  blocksRead: z.number().int().nonnegative(),
+  /** The note's sections: its top-level headings, the same list the reader shows as "In this note" ("5 sections read"). */
+  sections: z.number().int().nonnegative(),
   /** Quick checks in the note, how many the doctor answered (first answers) and how many of those were right. */
   checks: z.number().int().nonnegative(),
   checksAnswered: z.number().int().nonnegative(),

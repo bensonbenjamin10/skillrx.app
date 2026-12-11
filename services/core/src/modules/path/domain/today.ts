@@ -45,24 +45,20 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
   return out;
 }
 
-/** How many finished topics the path list keeps above the topic now (A36). */
-const RECENT_DONE = 2;
-
 /**
- * The path around today by note title: the latest finished topics, the first unfinished one and the one after it. The
- * first unfinished topic is `now` only while it is today's session (`ready`); on a done-for-today day it is tomorrow's,
- * so it is `next`.
+ * This week's topics by note title, in plan order (round 3, A36): every topic the schedule placed in the plan's week
+ * `week` (finished ones stay listed), any unfinished one it placed in an earlier week, and the first unfinished topic
+ * wherever it sits (the doctor's next read, even when it is ahead of the plan). The first unfinished topic is `now` only
+ * while it is today's session (`ready`); on a done-for-today day it is tomorrow's, so it is `next`. The card's count is
+ * this list's, so the count and the list always agree.
  */
-export function topicsAround(p: Plan): Today['progress']['topics'] {
-  const at = p.queue.findIndex((t) => !t.done);
-  const before = (at < 0 ? p.queue : p.queue.slice(0, at)).filter((t) => t.done).slice(-RECENT_DONE);
-  const out: Today['progress']['topics'] = before.map((t) => ({ title: t.title, state: 'done' as const }));
-  if (at >= 0) {
-    out.push({ title: p.queue[at]!.title, state: p.status === 'ready' ? 'now' : 'next' });
-    const after = p.queue.slice(at + 1).find((t) => !t.done);
-    if (after) out.push({ title: after.title, state: 'next' });
-  }
-  return out;
+export function topicsAround(p: Plan, week: number): Today['progress']['topics'] {
+  const from = (week - 1) * 7;
+  const to = from + 6;
+  const first = p.queue.find((t) => !t.done);
+  return p.queue
+    .filter((t) => (t.day >= from && t.day <= to) || (!t.done && t.day < from) || t === first)
+    .map((t) => ({ title: t.title, state: t.done ? ('done' as const) : t === first && p.status === 'ready' ? ('now' as const) : ('next' as const) }));
 }
 
 /** Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts). */
@@ -104,6 +100,7 @@ export function todayFrom(i: TodayInput): Today {
   const topic = p.status === 'ready' && p.current ? p.current : null;
   // The session's recall step: only while cards are still to rate. Today's `recall` also says when it is done.
   const toRate = i.recall && i.recall.cards > 0 ? { cards: i.recall.cards, minutes: i.recall.minutes } : null;
+  const thisWeek = topicsAround(p, week);
   return {
     status: p.status,
     date: i.today,
@@ -132,7 +129,8 @@ export function todayFrom(i: TodayInput): Today {
       week,
       weeks: Math.max(week, Math.ceil(Math.max(1, daysBetween(i.start, i.exam.date)) / 7)),
       chapters: chaptersOf(p),
-      topics: topicsAround(p),
+      topics: thisWeek,
+      thisWeek: { done: thisWeek.filter((t) => t.state === 'done').length, total: thisWeek.length },
     },
     week: weekOf(i.today, i.activeDates),
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,

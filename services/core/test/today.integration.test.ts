@@ -160,7 +160,8 @@ describe('a resident goes from onboarding through the taster and the first win t
     const first = await call('POST', `${L}/complete`, { readingSeconds: 15 * 60 });
     expect(first.status).toBe(200);
     expect(first.json).toMatchObject({ firstFinish: true, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
-    expect(first.json.summary.blocksRead).toBeGreaterThan(15);
+    // Sections, as the reader's "In this note" lists them (the note's top-level headings), never its blocks (A3-03).
+    expect(first.json.summary.sections).toBe(5);
     // Finishing again (a retry, a second device) keeps the first finish, and is not a first win again.
     const again = await call('POST', `${L}/complete`, { readingSeconds: 60 });
     expect(again.json).toMatchObject({ completedAt: first.json.completedAt, firstFinish: false });

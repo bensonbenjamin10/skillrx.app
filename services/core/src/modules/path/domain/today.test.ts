@@ -22,7 +22,8 @@ describe('Today', () => {
     expect(t.session!.reason).toMatch(/taster/);
     expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, percent: 0, week: 1 });
     expect(t.progress.chapters.map((c) => c.number)).toEqual([20, 128, 126]);
-    expect(t.progress.topics).toEqual([{ title: 'Fever of unknown origin', state: 'now' }, { title: 'Topic ie', state: 'next' }]);
+    expect(t.progress.topics).toEqual([{ title: 'Fever of unknown origin', state: 'now' }, { title: 'Topic ie', state: 'next' }, { title: 'Topic cap', state: 'next' }]);
+    expect(t.progress.thisWeek).toEqual({ done: 0, total: 3 });
     expect(t.firstMock).toBe('2027-01-03');
   });
 
@@ -75,18 +76,34 @@ describe('Today', () => {
     const finished = [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }];
     const done = plan({ ...base, dailyMinutes: 15, finished });
     expect(done.status).toBe('doneToday');
-    expect(topicsAround(done).find((x) => x.title === 'Topic ie')?.state).toBe('next');
-    expect(topicsAround(done).some((x) => x.state === 'now')).toBe(false);
+    expect(topicsAround(done, 1).find((x) => x.title === 'Topic ie')?.state).toBe('next');
+    expect(topicsAround(done, 1).some((x) => x.state === 'now')).toBe(false);
     const ready = plan({ ...base, today: '2026-12-11', finished });
     expect(ready.status).toBe('ready');
-    expect(topicsAround(ready).find((x) => x.title === 'Topic ie')?.state).toBe('now');
+    expect(topicsAround(ready, 1).find((x) => x.title === 'Topic ie')?.state).toBe('now');
   });
 
-  it('the path list keeps the latest two finished topics; a finished path lists them alone', () => {
+  it('a finished week keeps its finished topics listed, and its count says so', () => {
     const finished = ['fuo', 'ie', 'cap'].map((slug) => ({ slug, date: '2026-12-10', readingSeconds: null }));
     const t = todayFrom(input(plan({ ...base, finished }), { firstDay: false }));
-    expect(t.progress).toMatchObject({ topicsDone: 3, topicsTotal: 3, percent: 100 });
-    expect(t.progress.topics).toEqual([{ title: 'Topic ie', state: 'done' }, { title: 'Topic cap', state: 'done' }]);
+    expect(t.progress).toMatchObject({ topicsDone: 3, topicsTotal: 3, percent: 100, thisWeek: { done: 3, total: 3 } });
+    expect(t.progress.topics.map((x) => x.state)).toEqual(['done', 'done', 'done']);
+  });
+
+  it('lists this week’s topics (and only those), with any left over from an earlier week: the count is the list’s (A36)', () => {
+    const many = Array.from({ length: 10 }, (_, n) => topic(`t${n}`, 1, false));
+    const p0 = { ...base, topics: many, tasterSlug: null, dailyMinutes: 15 as const };
+    // One 12-minute topic a day at 15 minutes: week 1 holds the first seven.
+    const w1 = todayFrom(input(plan(p0), { tasterSlug: null }));
+    expect(w1.progress.topics.map((x) => x.title)).toEqual(many.slice(0, 7).map((x) => x.title));
+    expect(w1.progress.thisWeek).toEqual({ done: 0, total: 7 });
+    // Day 9 (week 2) with three read: the four left from week 1 stay listed, then week 2's three; the path is 3 of 10.
+    const finished = ['t0', 't1', 't2'].map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }));
+    const w2 = todayFrom(input(plan({ ...p0, today: '2026-12-19', finished }), { tasterSlug: null, today: '2026-12-19', firstDay: false }));
+    expect(w2.progress.week).toBe(2);
+    expect(w2.progress.topics.map((x) => x.title)).toEqual(many.slice(3, 10).map((x) => x.title));
+    expect(w2.progress.topics[0]!.state).toBe('now');
+    expect(w2.progress).toMatchObject({ thisWeek: { done: 0, total: 7 }, topicsDone: 3, topicsTotal: 10, percent: 30 });
   });
 
   it('the week runs Monday to Sunday; the streak counts back from today, or from yesterday before today counts', () => {
