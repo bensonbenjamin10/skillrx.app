@@ -28,7 +28,7 @@ export function SessionCard({ session, firstDay, layoutClass, onStart }: { sessi
     <View style={[styles.card, large && styles.cardLarge]}>
       <View style={styles.head}>
         <Text style={[styles.kicker, large && styles.kickerLarge]}>Today's session</Text>
-        <Text style={[styles.minutes, large && styles.minutesLarge]}>{layoutClass === 'tablet' ? `${session.minutes} min` : `${session.minutes} min · your daily time`}</Text>
+        <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text>
       </View>
       <View>
         {firstDay && !session.recall ? <Text style={styles.noRecall}>No recall yet. Cards start after your first topic.</Text> : null}
