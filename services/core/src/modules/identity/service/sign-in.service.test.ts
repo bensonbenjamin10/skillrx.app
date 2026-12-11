@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TERMS_VERSION, type CodeChannel } from '@skillrx/contracts';
-import type { Accounts, DoctorRow } from '../repository/accounts';
+import { ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
 import type { RotateResult, Sessions } from '../repository/sessions';
 import { SignInService } from './sign-in.service';
 import { TokenService } from './tokens';
@@ -19,6 +19,12 @@ interface Opts {
   rotate?: RotateResult;
   /** Wrong tries already counted at this phone's code, and from this source. */
   tries?: { phone: number; source: number };
+  /** No code was sent to the phone in the window. */
+  noCode?: boolean;
+  /** The reservation's lock timed out. */
+  busy?: boolean;
+  /** Recording the vendor's verdict fails. */
+  settleFails?: boolean;
 }
 function setup(opts: Opts = {}) {
   const started: CodeChannel[] = [];
@@ -39,6 +45,7 @@ function setup(opts: Opts = {}) {
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
     setCredentials: async (_id, credentials) => ({ ...doctor, credentials }),
     reserveSend: async (_p, _ip, c) => {
+      if (opts.busy) throw new ReservationBusy();
       if (opts.refusal) return { ok: false, refusal: opts.refusal };
       reserved.push(c);
       return { ok: true, id: `r${reserved.length}` };
@@ -46,13 +53,18 @@ function setup(opts: Opts = {}) {
     releaseSend: async (id) => { released.push(id); },
     lastUnusedChannel: async () => opts.last ?? null,
     reserveCheck: async (_p, _ip, _now, _w, decide) => {
+      if (opts.busy) throw new ReservationBusy();
+      if (opts.noCode) return { ok: false, noCode: true };
       const t = opts.tries ?? { phone: 0, source: 0 };
       const at = new Date('2026-12-11T09:58:00Z');
       const counts = { phone: { n: t.phone, oldest: t.phone ? at : null }, source: { n: t.source, oldest: t.source ? at : null }, ipHour: { n: 0, oldest: null } };
       const refusal = decide(counts);
       return refusal ? { ok: false, refusal } : { ok: true, id: 'c1', counts };
     },
-    settleCheck: async (id, outcome) => { settled.push(`${id}:${outcome}`); },
+    settleCheck: async (id, outcome) => {
+      if (opts.settleFails) throw new Error('connection reset');
+      settled.push(`${id}:${outcome}`);
+    },
     releaseCheck: async (id) => { checkReleased.push(id); },
     purgeCodeLog: async (before) => { purgedBefore = before; return 3; },
   };
@@ -132,6 +144,24 @@ describe('SignInService.verify and refresh', () => {
     const ok = setup();
     await ok.svc.verify(phone, '111111', TERMS_VERSION, ip);
     expect(ok.settled).toEqual(['c1:approved']);
+  });
+  it('with no code sent to the phone, a check is CODE_EXPIRED without asking the vendor', async () => {
+    const s = setup({ noCode: true });
+    await expect(s.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+    expect(s.checks()).toBe(0);
+  });
+  it('an approved code signs in even when recording the approval fails', async () => {
+    const s = setup({ settleFails: true });
+    expect((await s.svc.verify(phone, '111111', TERMS_VERSION, ip)).doctor.id).toBe(doctor.id);
+    await expect(setup({ settleFails: true, check: 'expired' }).svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+  });
+  it('a lock timeout on a reservation is RATE_LIMITED, not INTERNAL, and asks no vendor', async () => {
+    const s = setup({ busy: true });
+    await expect(s.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'RATE_LIMITED', details: undefined });
+    expect(s.checks()).toBe(0);
+    const send = setup({ busy: true });
+    await expect(send.svc.start(phone, 'sms', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    expect(send.started).toEqual([]);
   });
   it('refuses a landline or an invalid number on start and verify, before any count or vendor call', async () => {
     const s = setup();

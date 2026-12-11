@@ -17,7 +17,7 @@ import {
   SMS_AFTER_WHATSAPP_SECONDS,
   sendRefusal,
 } from '../domain/policy';
-import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
+import { ACCOUNTS, ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
 import { normalisePhone } from './phone';
 import { SESSIONS, type Sessions } from '../repository/sessions';
 import { TokenService } from './tokens';
@@ -61,7 +61,7 @@ export class SignInService {
 
   /** Reserves the send under the limits, then calls the vendor; a send that certainly failed is un-counted. */
   private async send(phone: string, key: string, channel: CodeChannel, now: Date): Promise<StartOutcome> {
-    const r = await this.accounts.reserveSend(phone, key, channel, now, sendRefusal);
+    const r = await this.accounts.reserveSend(phone, key, channel, now, sendRefusal).catch(busy);
     if (!r.ok) throw new AppError('RATE_LIMITED', r.refusal);
     const outcome = await this.verification.start(phone, channel);
     if (!outcome.ok && outcome.reason !== 'unknown') await this.accounts.releaseSend(r.id);
@@ -74,7 +74,9 @@ export class SignInService {
     const phone = mobileOrRefuse(typed);
     const windowStart = new Date(now.getTime() - CODE_WINDOW_SECONDS * 1000);
     // Counted (as wrong, until the vendor says otherwise) before the vendor is asked, so parallel guesses share one count.
-    const r = await this.accounts.reserveCheck(phone, ipKey(ip), now, windowStart, (c) => checkRefusal(c, now));
+    const r = await this.accounts.reserveCheck(phone, ipKey(ip), now, windowStart, (c) => checkRefusal(c, now)).catch(busy);
+    // No code sent in the window: nothing to check. Refused without a row or a vendor call, so junk costs no tries.
+    if (!r.ok && 'noCode' in r) throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
     if (!r.ok) {
       log.warn('CODE_CHECK_LOCKED', `checks refused for ${maskPhone(phone)}`, { retryAfterSeconds: r.refusal.retryAfterSeconds });
       throw new AppError('RATE_LIMITED', r.refusal.message, undefined, { retryAfterSeconds: r.refusal.retryAfterSeconds });
@@ -89,7 +91,11 @@ export class SignInService {
       const left = after.triesLeft === 0 ? `No tries left. Try again in ${minutesText(after.retryAfterSeconds!)}.` : `${after.triesLeft} ${after.triesLeft === 1 ? 'try' : 'tries'} left.`;
       throw new AppError('CODE_INVALID', `That code is not right. ${left}`, undefined, after);
     }
-    await this.accounts.settleCheck(r.id, result);
+    // The vendor's verdict wins: a failure to record it must not refuse a doctor whose code was right (the vendor has
+    // spent the code, so a retry could only fail). The row stays "wrong" (one wrong try counted); the failure is logged.
+    await this.accounts.settleCheck(r.id, result).catch((e: unknown) => {
+      log.error('CODE_CHECK_SETTLE_FAILED', e instanceof Error ? e.message : String(e), { outcome: result });
+    });
     if (result === 'expired') throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
     const doctor = await this.accounts.signIn(phone, termsVersion, now);
     log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`);
@@ -172,6 +178,13 @@ export class SignInService {
       doctor: { id: doctor.id, displayName: doctor.displayName, isNew },
     };
   }
+}
+
+/** A reservation that waited past its lock timeout (a burst on this phone or network) is a rate limit, not a 500. */
+function busy(e: unknown): never {
+  if (!(e instanceof ReservationBusy)) throw e;
+  log.warn('CODE_RESERVATION_BUSY', e.message);
+  throw new AppError('RATE_LIMITED', 'Too many requests for this number at once. Try again in a moment.');
 }
 
 /** The phone as canonical E.164, or VALIDATION_FAILED for a number that cannot sign in (a landline, an invalid one). */

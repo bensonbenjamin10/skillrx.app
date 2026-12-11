@@ -16,6 +16,7 @@ export async function buildTestApp(
     CORS_ORIGINS: '',
     AUTH_COOKIE_SAMESITE: 'none',
     TRUST_PROXY_HOPS: 1,
+    AUTH_LOG_FORWARDED: false,
     JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
     ADMIN_PHONES: [],
     CONTENT_ASSET_HOSTS: [],

@@ -9,7 +9,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | --- | --- | --- |
 | `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. |
 | `identity.refresh_tokens` | `id`, `doctor_id` → doctors (cascade), `family_id`, `token_hash` unique, `expires_at`, `rotated_at`, `revoked_at`, `created_at` | Only the SHA-256 of a token is stored. One family per sign-in. |
-| `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. `ip` is the source key (IPv4 address, IPv6 /64). Purged after 30 days. |
+| `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. `ip` is the source key (IPv4 address, IPv6 /48). Purged after 30 days. |
 | `identity.code_checks` | `id`, `phone_e164`, `ip`, `outcome` (`wrong` until settled, `approved`, `expired`), `created_at` | One row per check of a code; feeds the try limits. Purged after 30 days. |
 
 ## Endpoints
@@ -61,24 +61,51 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   sent. So `+91 0 98…` and `+91 98…` are one doctor. The app's `indianMobileToE164` checks only the shape (10 digits
   from 6 to 9); a shape-valid number outside India's mobile ranges is refused here and the app shows the message.
   Refusals log `PHONE_REFUSED`: a real mobile refused at launch means the metadata is behind (update the package).
-- A **source** is the client's network: `ipKey(req.ip)`, the IPv4 address or the IPv6 /64. `req.ip` is what the
-  trusted proxy hop (Railway's edge, `TRUST_PROXY_HOPS`) put in `X-Forwarded-For`; a client cannot choose it.
+- A **source** is the client's network: `ipKey(req.ip)`, the IPv4 address or the IPv6 **/48** (a subscriber or site
+  may hold many /64s and could rotate through them; one key for the per-phone shares and the per-network caps alike).
+- **Where `req.ip` comes from.** Fastify trusts exactly `TRUST_PROXY_HOPS` hops of `X-Forwarded-For` (default 1:
+  Railway's edge appends the address it saw, and the service has no public port of its own). A client cannot choose
+  it **only if that is how the deployed service really behaves**, so it must be confirmed once per deployment with the
+  probe: set `AUTH_LOG_FORWARDED=true`, sign in from a phone on mobile data, read the `AUTH_FORWARDED` log line (raw
+  `X-Forwarded-For`, derived `ip`, `sourceKey`; no phone, no code) and check `ip` is the phone's public address, not a
+  Railway or private address; then set it back to `false`. If `ip` is Railway's own address, hops is too low; if a
+  forged `X-Forwarded-For: 1.2.3.4` sent by curl shows up as `ip`, hops is too high. **If Cloudflare (or any other
+  proxy) is put in front of Railway, `TRUST_PROXY_HOPS` must become 2**, and the probe run again; until it is, every
+  client would share Cloudflare's address as one source.
 - Send limits, per phone: 5 per 10 minutes and 15 per day; **from one source at most 3 per 10 minutes and 10 per day**
-  (its share), so a stranger hammering one network cannot spend the owner's sends. Per source overall: 60 per hour.
+  (its share), so a stranger hammering **one** network cannot spend the owner's sends. Residual risk, stated plainly:
+  the protection holds against a single source, not against a determined attacker with several networks. Two sources
+  (3 + 3) exhaust a phone's 5 sends per 10 minutes, and five can exhaust its 15 a day; the owner then waits out the
+  window. The phone-wide caps bound the cost (Twilio spend) of such an attack; they cannot prevent the denial of
+  service. Accepted for launch; if it is seen, the answer is per-phone CAPTCHA or app attestation, not tighter numbers. Per source overall: 60 per hour.
   Decision for launch traffic: IPv4 is counted by the address, not by /24, because Indian carriers put many
   subscribers behind one CGNAT address and a /24 would pool even more of them; the per-source number is generous for
   the same reason. Watch `RATE_LIMITED` at launch. A send is reserved under advisory locks on the phone and the IP
   (2 s lock timeout, so a burst cannot park the pool) before the vendor is called, so parallel requests cannot pass
   one count. A send that certainly failed is un-counted; one that timed out stays counted, since it may arrive.
   Twilio Verify adds its own limits.
-- Tries at a code: a phone gets 5 wrong tries in the code's 10-minute window (since its latest sign-in), and **one
-  source at most 3 of them**, so a stranger can spend at most 3 and the owner keeps the rest. Each check is recorded
+- **No code, no check.** A verify for a phone with no code sent in the last 10 minutes (since its latest sign-in) is
+  `CODE_EXPIRED` at once: nothing is recorded and the vendor is not asked, so strangers posting junk codes for a number
+  cannot spend its tries before a code exists. (It tells a caller whether a code is pending for a number; accepted.)
+- Tries at a code: a phone gets 5 wrong tries **counted from its latest send** (a fresh code brings fresh phone-wide
+  tries, so strangers who spent a code's 5 cannot stop the owner's next code), and **one source at most 3** in the
+  code's 10-minute window since the latest sign-in (not reset by a new send, so one source cannot loop send-and-guess).
+  Twilio Verify also stops a code after its own 5 checks, which bounds guesses at one code whatever we count. Each check is recorded
   as wrong before the vendor is asked (under phone and IP locks), then settled; a check the vendor could not judge is
   un-counted. A wrong code is `CODE_INVALID` with `triesLeft` (for this source); the last one has `triesLeft: 0` and
   `retryAfterSeconds`. A check while locked is `RATE_LIMITED` with `retryAfterSeconds` (until the oldest counted try
   leaves the window), without asking the vendor. Per source, 120 checks an hour of any outcome, so one network
-  cannot spray guesses across many numbers. Known limit: someone rotating through networks can still spend a phone's
-  whole budget (5 tries, 5 sends in 10 minutes); the phone-wide caps bound the cost.
+  cannot spray guesses across many numbers. Known limit: someone with several networks can still spend a phone's whole
+  send budget (above); tries recover with each new code.
+- A send or check reservation that cannot take its phone or IP lock within the 2 s lock timeout (a burst on one
+  phone or network) is `RATE_LIMITED` (429, "Too many requests for this number at once. Try again in a moment.", no
+  `retryAfterSeconds`, so the code screen shows the message without a lockout countdown), logged
+  `CODE_RESERVATION_BUSY`; never a 500. Chosen over 503 because the cause is the caller's own burst.
+- The vendor's verdict wins: if recording it fails after Twilio approved, the doctor is still signed in, and
+  `CODE_CHECK_SETTLE_FAILED` is logged (the row stays "wrong": one wrong try counted).
+- **Watch after launch:** `RATE_LIMITED` by source (`CODE_CHECK_LOCKED`, `CODE_RESERVATION_BUSY` and the send
+  refusals, grouped by `ip` in `code_sends`/`code_checks`). Many from one carrier's CGNAT address means the per-source
+  numbers are too tight for real traffic; many spread over few phones means someone is attacking those numbers.
 - Retention: `code_sends` and `code_checks` rows older than 30 days are deleted on the start path, at most once an
   hour per process (no scheduler; a failure logs `CODE_LOG_PURGE_FAILED` and never blocks a sign-in). The limits read
   24 hours at most; the rest is kept for abuse investigation.
@@ -105,8 +132,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   List, so each is its own site and the cookie is third-party (hence `SameSite=None`). Browsers that block
   third-party cookies (Safari, Firefox strict, Chrome with the setting) drop it. The app then falls back to a
   memory-only session: the token stays in the page's memory, refresh works, and a reload means signing in again.
-  **Owner action for production:** serve the API and the web app on one site (for example `api.skillrx.app` and
-  `skillrx.app`), add the web origin to `CORS_ORIGINS`, and set `AUTH_COOKIE_SAMESITE=lax`.
+  **BLOCKING the web launch (not a note):** the learner web app does not launch until the API and the web app are
+  served on one site (for example `api.skillrx.app` and
+  `skillrx.app`), the web origin is in `CORS_ORIGINS`, and `AUTH_COOKIE_SAMESITE=lax`. Without it, Safari and
+  Firefox-strict doctors are signed out on every reload.
 - Sign-out and revocation end refresh at once; an access token already issued keeps working until it expires (at most
   15 minutes).
 - The dev sender (no Twilio keys) accepts one configured code. `APP_ENV` is required with no default; production
@@ -125,6 +154,8 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   page memory plus the httpOnly cookie (`webCookie`), so a reload restores the session with a cookie refresh (offline
   at that moment is "unreachable" with Try again, not signed out). Sessions an older build left in `localStorage`
   are deleted. Refresh is single flight, and so is the first load; `CONFLICT` reloads the stored session (web: tries
-  the shared cookie once more); `UNAUTHENTICATED` signs out; a network failure keeps the session.
+  the shared cookie once more, on a refresh and on the reload's restore alike). The web always refreshes by the cookie
+  first and uses a token held in memory only if the cookie refresh is `UNAUTHENTICATED` (the browser refused the
+  cookie), so a tab never spends a token another tab already rotated through the shared cookie; `UNAUTHENTICATED` signs out; a network failure keeps the session.
 - The code screen says "That code didn't match. 2 tries left." from `triesLeft`; at a lockout it disables the boxes
   and counts down "Too many wrong codes. Try again in 7:59." from `retryAfterSeconds`.

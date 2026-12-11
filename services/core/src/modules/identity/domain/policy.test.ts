@@ -50,9 +50,11 @@ describe('ipKey', () => {
     expect(ipKey('49.36.10.5')).toBe('49.36.10.5');
     expect(ipKey('::ffff:49.36.10.5')).toBe('49.36.10.5');
   });
-  it('counts IPv6 by its /64, however it is written', () => {
-    expect(ipKey('2401:4900:1c2a:7f3e:1:2:3:4')).toBe('2401:4900:1c2a:7f3e::/64');
-    expect(ipKey('2401:4900:1c2a:7f3e::9')).toBe('2401:4900:1c2a:7f3e::/64');
-    expect(ipKey('2401:4900::1')).toBe('2401:4900:0:0::/64');
+  it('counts IPv6 by its /48, however it is written, so rotating /64s inside one site is one source', () => {
+    expect(ipKey('2401:4900:1c2a:7f3e:1:2:3:4')).toBe('2401:4900:1c2a::/48');
+    expect(ipKey('2401:4900:1c2a:7f3e::9')).toBe('2401:4900:1c2a::/48');
+    expect(ipKey('2401:4900:1c2a:ffff::1')).toBe('2401:4900:1c2a::/48');
+    expect(ipKey('2401:4900::1')).toBe('2401:4900:0::/48');
+    expect(ipKey('2401:4900:1c2b::1')).not.toBe(ipKey('2401:4900:1c2a::1'));
   });
 });

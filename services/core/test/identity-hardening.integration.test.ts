@@ -17,6 +17,8 @@ const run = String(Date.now()).slice(-8);
 const A = '203.0.113.10';
 const B = '198.51.100.20';
 const C = '192.0.2.30';
+const D = '203.0.113.40';
+const E = '198.51.100.50';
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
 
@@ -44,7 +46,7 @@ const jar = (setCookie: string | null) => setCookie!.split(';')[0]!;
 beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
-  for (const ip of [A, B, C]) {
+  for (const ip of [A, B, C, D, E]) {
     await sql`delete from identity.code_sends where ip = ${ip}`;
     await sql`delete from identity.code_checks where ip = ${ip}`;
   }
@@ -106,12 +108,53 @@ describe('a stranger who knows a number cannot lock its owner out', () => {
   });
 
   it('one network checking codes for many numbers is stopped per network', async () => {
+    await start(`+9194${run}`, C);
     await sql`insert into identity.code_checks (phone_e164, ip, outcome) select '+919400000000', ${C}, 'wrong' from generate_series(1, 120)`;
     const r = await verify(`+9194${run}`, '000001', { ip: C });
     expect(r.status).toBe(429);
     expect(r.json.error.message).toMatch(/network/);
     await sql`delete from identity.code_checks where ip = ${C}`;
   });
+});
+
+describe('junk checks cannot lock an owner out (review round 1, H1)', () => {
+  it('with no code sent, junk from two networks is CODE_EXPIRED, unrecorded; the owner then signs in', async () => {
+    const phone = `+9195${run}`;
+    for (const ip of [D, E]) for (let i = 0; i < 4; i++) {
+      const r = await verify(phone, '000001', { ip });
+      expect([r.status, r.json.error.code]).toEqual([410, 'CODE_EXPIRED']);
+    }
+    const [row] = await sql`select count(*)::int as n from identity.code_checks where phone_e164 = ${phone}`;
+    expect(row?.n).toBe(0);
+    await start(phone, C);
+    expect((await verify(phone, '000001', { ip: C })).json.error).toMatchObject({ code: 'CODE_INVALID', triesLeft: 2 });
+    expect((await verify(phone, CODE, { ip: C })).status).toBe(200);
+  });
+
+  it("strangers who spend a code's tries from two networks do not stop the owner's fresh code", async () => {
+    const phone = `+9196${run}`;
+    await start(phone, D);
+    for (let i = 0; i < 3; i++) await verify(phone, '000001', { ip: D });
+    for (let i = 0; i < 2; i++) await verify(phone, '000001', { ip: E });
+    expect((await verify(phone, CODE, { ip: C })).json.error.code).toBe('RATE_LIMITED'); // the phone's 5 are spent
+    await start(phone, C); // the owner asks for a new code: phone-wide tries count from it
+    expect((await verify(phone, CODE, { ip: C })).status).toBe(200);
+  });
+
+  it('a check that cannot get its lock in time is RATE_LIMITED (429), not a 500', async () => {
+    const phone = `+9197${run}`;
+    await start(phone, C);
+    const holder = postgres(url!, { max: 1, onnotice: () => undefined });
+    try {
+      await holder`select pg_advisory_lock(1003, hashtext(${phone}))`;
+      const r = await verify(phone, CODE, { ip: C });
+      expect([r.status, r.json.error.code]).toEqual([429, 'RATE_LIMITED']);
+      expect(r.json.error.retryAfterSeconds).toBeUndefined();
+    } finally {
+      await holder.end();
+    }
+    expect((await verify(phone, CODE, { ip: C })).status).toBe(200);
+  }, 15_000);
 });
 
 describe('the code log is kept 30 days', () => {

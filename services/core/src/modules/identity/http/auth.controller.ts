@@ -5,6 +5,7 @@ import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { parseBody } from '../../../platform/contract';
 import { SignInService } from '../service/sign-in.service';
+import { logForwarded } from './forwarded-probe';
 import { WebSession, webBody } from './web-session';
 
 const r = routes.identity;
@@ -17,11 +18,13 @@ const ENDED = 'This session has ended. Sign in again.';
 @Controller()
 export class AuthController {
   private readonly web: WebSession;
+  private readonly logForwarded: boolean;
   constructor(
     @Inject(SignInService) private readonly signIn: SignInService,
-    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE'>,
+    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'AUTH_LOG_FORWARDED'>,
   ) {
     this.web = new WebSession(env);
+    this.logForwarded = env.AUTH_LOG_FORWARDED;
   }
 
   @Get(r.terms.path)
@@ -32,6 +35,7 @@ export class AuthController {
   @Post(r.startSignIn.path)
   @HttpCode(200)
   async start(@Body() body: unknown, @Req() req: FastifyRequest): Promise<StartSignInResponse> {
+    logForwarded(this.logForwarded, 'start', req);
     const b = parseBody(r.startSignIn.body, body);
     return r.startSignIn.response.parse(await this.signIn.start(b.phone, b.channel, req.ip));
   }
@@ -39,6 +43,7 @@ export class AuthController {
   @Post(r.verifySignIn.path)
   @HttpCode(200)
   async verify(@Body() body: unknown, @Req() req: FastifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<Session> {
+    logForwarded(this.logForwarded, 'verify', req);
     const b = parseBody(r.verifySignIn.body, body);
     const web = this.web.wants(req);
     const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip);

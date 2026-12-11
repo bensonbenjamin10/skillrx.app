@@ -123,26 +123,38 @@ export class SessionManager {
   }
 
   /**
-   * Web: refresh by the cookie, or by the token in memory when the browser refused the cookie. Tabs share the cookie,
-   * so on CONFLICT (another tab rotated a moment ago) the cookie already holds the newer token: try once more.
+   * Web: refresh by the cookie first, always. Tabs share the cookie, so it holds the family's newest token; a token in
+   * memory (kept only when the cookie probe after verify failed) may be one another tab has since spent through the
+   * cookie, and spending it would look like theft and revoke the family. The memory token is used only when the
+   * cookie refresh is UNAUTHENTICATED (the browser refused or dropped the cookie). On CONFLICT (another tab rotated a
+   * moment ago) the cookie already holds the newer token: try once more.
    */
   private async doWebRefresh(): Promise<Session | null> {
     const mine = await this.loadOnce();
     if (!mine) return null;
-    const body = mine.refreshToken ? { refreshToken: mine.refreshToken } : {};
     try {
       let next: Session;
       try {
-        next = await call(this.opts, routes.identity.refresh, body);
+        next = await this.cookieRefresh();
       } catch (e) {
-        if (e instanceof ApiCallError && e.code === 'CONFLICT' && !mine.refreshToken) next = await call(this.opts, routes.identity.refresh, {});
-        else throw e;
+        if (!(e instanceof ApiCallError && e.code === 'UNAUTHENTICATED' && mine.refreshToken)) throw e;
+        next = await call(this.opts, routes.identity.refresh, { refreshToken: mine.refreshToken });
       }
       await this.store.save(next);
       this.session = next;
       return next;
     } catch (e) {
       if (e instanceof ApiCallError && e.code === 'UNAUTHENTICATED') return this.ended();
+      throw e;
+    }
+  }
+
+  /** A refresh by the shared cookie, tried once more on CONFLICT (another tab rotated it a moment ago). */
+  private async cookieRefresh(): Promise<Session> {
+    try {
+      return await call(this.opts, routes.identity.refresh, {});
+    } catch (e) {
+      if (e instanceof ApiCallError && e.code === 'CONFLICT') return call(this.opts, routes.identity.refresh, {});
       throw e;
     }
   }
@@ -161,10 +173,13 @@ export class SessionManager {
     return this.loading;
   }
 
-  /** Web, after a reload: the cookie (if the browser kept one) gives a fresh session. A network failure throws. */
+  /**
+   * Web, after a reload: the cookie (if the browser kept one) gives a fresh session, retried once on CONFLICT like a
+   * refresh (two tabs reloading together). A network failure throws.
+   */
   private async restoreFromCookie(): Promise<Session | null> {
     try {
-      const s = await call(this.opts, routes.identity.refresh, {});
+      const s = await this.cookieRefresh();
       await this.store.save(s);
       return s;
     } catch (e) {

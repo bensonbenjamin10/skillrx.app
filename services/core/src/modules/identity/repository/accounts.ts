@@ -9,7 +9,19 @@ export interface DoctorRow {
 }
 
 export type Reservation = { ok: true; id: string } | { ok: false; refusal: string };
-export type CheckReservation<R> = { ok: true; id: string; counts: CheckCounts } | { ok: false; refusal: R };
+/** `noCode`: no code was sent to the phone in the window (since its latest sign-in), so there is nothing to check. */
+export type CheckReservation<R> = { ok: true; id: string; counts: CheckCounts } | { ok: false; refusal: R } | { ok: false; noCode: true };
+
+/**
+ * Thrown by a reservation that could not take its phone or IP lock within the lock timeout: a burst on one phone or
+ * network. The service answers RATE_LIMITED; it is never an INTERNAL.
+ */
+export class ReservationBusy extends Error {
+  constructor() {
+    super('a send or check reservation timed out waiting for its lock');
+    this.name = 'ReservationBusy';
+  }
+}
 export type CheckOutcomeRow = 'approved' | 'expired';
 
 /** Port: doctors and the code-send log. Implemented by accounts.repository.ts. */
@@ -29,8 +41,10 @@ export interface Accounts {
   /** Un-records a reservation whose send certainly failed. */
   releaseSend(id: string): Promise<void>;
   /**
-   * Counts this phone's tries at its code (since its latest sign-in, inside `windowStart`), this source's share of them,
-   * and this IP's checks in the last hour; if `decide` allows, records this try as wrong, atomically per phone and IP.
+   * Refuses with `noCode`, recording nothing, when no code was sent to the phone since `windowStart` and its latest
+   * sign-in. Otherwise counts this phone's tries since its latest send, this source's tries in the window (since the
+   * latest sign-in), and this IP's checks in the last hour; if `decide` allows, records this try as wrong, atomically
+   * per phone and IP. Throws `ReservationBusy` when a lock is not had within the lock timeout (as does `reserveSend`).
    */
   reserveCheck<R>(
     phone: string,

@@ -15,9 +15,11 @@ export const REUSE_GRACE_SECONDS = 20;
 /**
  * The server's own send limits, on top of Twilio Verify's. They protect cost and stop number-pumping.
  *
- * A "source" is the client's network (its ipKey). A phone's limits are shared out per source: one source may spend at
- * most `perSource*` of them, so a stranger hammering one network cannot use up the budget of the real owner, who asks
- * from another. The phone-wide caps still bound cost when someone rotates networks.
+ * A "source" is the client's network (its ipKey: the IPv4 address, or the IPv6 /48). A phone's limits are shared out
+ * per source: one source may spend at most `perSource*` of them, so a stranger on one network cannot use up the
+ * budget of the real owner, who asks from another. That protection holds against one network, not against a
+ * determined attacker with several: two sources together can spend a phone's whole 10-minute send budget (3 + 3 > 5),
+ * and the owner then waits out the window. The phone-wide caps bound the cost of that; they cannot stop it.
  */
 export const SEND_LIMITS = {
   perPhone10Min: 5,
@@ -26,7 +28,8 @@ export const SEND_LIMITS = {
   perSourceDay: 10,
   /**
    * Per network. IPv4 counts by the address, not its /24: Indian carriers put many subscribers behind one CGNAT
-   * address, and a /24 would pool even more of them. IPv6 counts by /64 (one subscriber's prefix). Generous for launch.
+   * address, and a /24 would pool even more of them. IPv6 counts by /48 (a site's allocation: a subscriber may hold
+   * many /64s and rotate through them). Generous for launch.
    */
   perIpHour: 60,
 } as const;
@@ -53,9 +56,12 @@ export function sendRefusal(c: SendCounts): string | null {
 export const CODE_WINDOW_SECONDS = 10 * 60;
 
 /**
- * Tries at a code. A phone gets `perPhone` wrong tries in the code's window (since its latest sign-in), and one source
- * at most `perSource` of them, so a stranger can never spend the owner's last tries. Per network, `perIpHour` checks
- * of any outcome, so one network cannot spray guesses across many numbers.
+ * Tries at a code. A check needs a code: with no send to the phone in the code's window (since its latest sign-in) it
+ * is refused as expired, unrecorded, so strangers cannot spend tries on a code that does not exist. A phone gets
+ * `perPhone` wrong tries counted from its latest send (a fresh code brings fresh phone-wide tries), and one source at
+ * most `perSource` in the code's window (not reset by a new send, so a source cannot loop send-and-guess). Per network,
+ * `perIpHour` checks of any outcome, so one network cannot spray guesses across many numbers. Twilio Verify also
+ * stops a code after its own 5 checks.
  */
 export const CHECK_LIMITS = { perPhone: 5, perSource: 3, perIpHour: 120 } as const;
 
@@ -116,8 +122,9 @@ export const CODE_LOG_RETENTION_DAYS = 30;
 export const CODE_LOG_PURGE_EVERY_MS = 60 * 60 * 1000;
 
 /**
- * The key the per-IP limit counts by. IPv4 as is; IPv6 by its /64, since one subscriber holds a whole /64 and could
- * otherwise rotate through addresses for fresh limits.
+ * The source key the limits count by. IPv4 as is; IPv6 by its /48, since a subscriber or site may be given a /56 or
+ * a /48 and could otherwise rotate through /64s for fresh limits. One key for the per-phone shares and the per-network
+ * caps alike. Trade-off: everyone behind one /48 shares a share, generous numbers absorb that.
  */
 export function ipKey(ip: string): string {
   const v4 = /^(?:::ffff:)?(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
@@ -127,7 +134,7 @@ export function ipKey(ip: string): string {
   const h = head ? head.split(':') : [];
   const t = tail ? tail.split(':') : [];
   const groups = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
-  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+  return `${groups.slice(0, 3).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/48`;
 }
 
 /** A resend within this window after a WhatsApp send goes by SMS: WhatsApp cannot tell us it failed to arrive. */

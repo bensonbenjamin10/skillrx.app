@@ -18,6 +18,11 @@ const Env = z.object({
   AUTH_COOKIE_SAMESITE: z.enum(['none', 'lax', 'strict']).default('none'),
   /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
+  /**
+   * A probe for TRUST_PROXY_HOPS: on, each sign-in request logs `AUTH_FORWARDED` with the raw X-Forwarded-For, the
+   * derived `req.ip` and its source key (no phone, no code). Turn on briefly after a deploy or a proxy change, then off.
+   */
+  AUTH_LOG_FORWARDED: flag,
   /** Signs access tokens (HS256). At least 32 random characters; rotate by redeploying with a new value. */
   JWT_SECRET: z.string().min(32),
   /** Twilio Verify. All three set: codes go out by WhatsApp and SMS. None set: the dev sender (never in production). */
