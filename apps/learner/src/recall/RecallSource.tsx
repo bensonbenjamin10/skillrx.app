@@ -38,7 +38,7 @@ export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote 
     <View style={styles.box}>
       <Text accessibilityRole="header" style={styles.heading}>From your note</Text>
       <View style={styles.page}>
-        {side.kind === 'loading' ? <Skeleton bones={BONES} label="Loading the block from your note" tint={color.pageBorder} /> : null}
+        {side.kind === 'loading' ? <Skeleton bones={BONES} label="Loading this part of your note" tint={color.pageBorder} /> : null}
         {side.kind === 'block' ? (
           <>
             <Text style={styles.label}>

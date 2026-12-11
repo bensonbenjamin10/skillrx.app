@@ -11,7 +11,7 @@ export function WelcomeDemo() {
         <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still's.</Text>
       </View>
       <View style={styles.check}>
-        <Text style={styles.checkStem}>Quick check, a few blocks later: salmon rash, ferritin 8,000?</Text>
+        <Text style={styles.checkStem}>Quick check, later in the note: salmon rash, ferritin 8,000?</Text>
         <View style={styles.options}>
           <Text style={styles.option}>A. Lymphoma</Text>
           <Text style={styles.option}>B. Adult Still's</Text>

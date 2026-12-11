@@ -232,6 +232,26 @@ export function typeScale(f: SourceFile): Violation[] {
   return n ? [{ rule: 'type-scale', path: f.path, message: `${n} raw fontSize value(s); use type.<step>.size from @skillrx/tokens` }] : [];
 }
 
+/**
+ * The copy lint (fit-and-finish round 3, A3-09, B25): words the doctor reads in the learner app. "Block" is a retired
+ * word (a note has sections), and an ellipsis is one character ("…", never "..."). Checked in prose: JSX text, and
+ * string literals with a space in them (so code like `'block'` or `...spread` is never prose).
+ */
+const RETIRED = [{ re: /\bblocks?\b/i, say: '"block" is retired in copy; say section, part or note' }, { re: /\w\.\.\./, say: 'three dots; use the ellipsis "…"' }];
+
+export function copyWords(f: SourceFile): Violation[] {
+  if (!/^apps\/learner\/.+\.tsx?$/.test(f.path) || isTest(f.path)) return [];
+  const code = stripComments(f.text);
+  const prose = [...code.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)].map((m) => m[2]!.replace(/\$\{[^}]*\}/g, '')).filter((t) => / /.test(t));
+  prose.push(...[...code.matchAll(/>([^<>{}=;]*[A-Za-z][^<>{}=;]*)</g)].map((m) => m[1]!));
+  const out: Violation[] = [];
+  for (const r of RETIRED) {
+    const hit = prose.find((t) => r.re.test(t));
+    if (hit) out.push({ rule: 'copy', path: f.path, message: `${r.say}: "${hit.trim().slice(0, 60)}"` });
+  }
+  return out;
+}
+
 /** Rule 6: migrations are generated, never hand-edited — every SQL file must be listed in the drizzle journal. */
 export function migrationsJournal(files: SourceFile[]): Violation[] {
   const journal = files.find((f) => f.path === 'packages/db/drizzle/meta/_journal.json');
@@ -264,7 +284,7 @@ export function resolveRel(fromPath: string, spec: string): string {
   return parts.join('/');
 }
 
-export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale];
+export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
   const all = [...files.flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];

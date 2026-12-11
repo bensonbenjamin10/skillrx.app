@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, typeScale, fileSize, layering, migrationsJournal, sha256, vendors,
+  checkAll, componentBudget, controllerRoutes, copyWords, crossContext, deviceShape, typeScale, fileSize, layering, migrationsJournal, sha256, vendors,
 } from '../src/rules.ts';
 
 const lines = (n: number) => Array.from({ length: n }, (_, i) => `const a${i} = ${i};`).join('\n') + '\n';
@@ -196,5 +196,18 @@ describe('type scale', () => {
     expect(typeScale({ path: 'apps/learner/src/x.tsx', text: 'fontSize: type.body.size' })).toHaveLength(0);
     expect(typeScale({ path: 'apps/learner/src/x.test.tsx', text: 'fontSize: 14' })).toHaveLength(0);
     expect(typeScale({ path: 'apps/console/app/x.tsx', text: 'fontSize: 14' })).toHaveLength(0);
+  });
+});
+
+describe('copy words (round 3, A3-09)', () => {
+  it('flags the retired "block" and three-dot ellipses in prose the doctor reads', () => {
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: '<Text>Quick check, a few blocks later: salmon rash?</Text>' })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Loading the block from your note';" })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Searching your notes...';" })).toHaveLength(1);
+  });
+  it('leaves code alone: type names, imports, spreads, template expressions and comments', () => {
+    const code = "import { Rich } from './blocks/Rich';\nif (b.type === 'block') x = { ...s, k: 1 };\nconst t = `Case · ${block.title}`;\n// a block comment";
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: code })).toEqual([]);
+    expect(copyWords({ path: 'services/core/src/x.ts', text: "const a = 'a few blocks later';" })).toEqual([]);
   });
 });
