@@ -160,8 +160,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
           ) : null}
         </>
       }
-      sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
-      panel={<ExplanationPanel>{panel ? explanation : null}</ExplanationPanel>}
+      sections={<SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
+      panel={panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />

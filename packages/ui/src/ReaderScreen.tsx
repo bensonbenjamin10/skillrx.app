@@ -17,7 +17,10 @@ export interface ReaderScreenProps {
   header?: ReactNode;
   /** The section list, left of the column where the window has room (width from the seam). */
   sections?: ReactNode;
-  /** The explanation panel, right of the column where the window has room (width from the seam). */
+  /**
+   * The explanation panel, right of the column where the window has room (width from the seam). Null until there is
+   * something in it: the space stays open page, with no placeholder.
+   */
   panel?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
@@ -51,7 +54,8 @@ export function ReaderScreen({ children, background, header, sections, panel, ov
         >
           <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
         </ScrollView>
-        {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
+        {/* No panel yet (nothing to explain): its width stays as open page, so the column never moves when one opens. */}
+        {panelWidth > 0 ? panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : <View style={{ width: panelWidth }} /> : null}
       </View>
       {overlay}
     </SafeAreaView>

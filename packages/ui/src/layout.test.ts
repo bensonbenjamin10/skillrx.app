@@ -55,9 +55,9 @@ describe('app frame (Today)', () => {
     expect(appLayoutFor(1194)).toMatchObject({ nav: 'rail', navWidth: 96, contentWidth: 1018, columns: 2 });
     expect(appLayoutFor(834)).toMatchObject({ nav: 'rail', columns: 1 });
   });
-  it('web: a 240-pt sidebar and a main column capped at 1160 (board "Today, web")', async () => {
+  it('web: a 200-pt sidebar (two items need no more) and a main column capped at 1160 (board "Today, web")', async () => {
     const { appLayoutFor } = await import('./layout');
-    expect(appLayoutFor(1440)).toMatchObject({ nav: 'sidebar', navWidth: 240, contentWidth: 1120, columns: 2 });
+    expect(appLayoutFor(1440)).toMatchObject({ nav: 'sidebar', navWidth: 200, contentWidth: 1160, columns: 2 });
     expect(appLayoutFor(2560).contentWidth).toBe(1160);
   });
 });

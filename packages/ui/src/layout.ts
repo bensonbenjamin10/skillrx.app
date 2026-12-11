@@ -101,7 +101,7 @@ export function readerLayoutFor(width: number): ReaderLayout {
  */
 export type AppNav = 'bar' | 'rail' | 'sidebar';
 
-export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 240 };
+export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 200 };
 const APP_GUTTER: Record<LayoutClass, number> = { phone: 16, tablet: 40, desktop: 40 };
 const APP_MAX_WIDTH = 1160;
 /** Below this main-column width the cards stack in one column. */
