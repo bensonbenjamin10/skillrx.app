@@ -93,3 +93,17 @@ export function dateInZone(now: Date, tz: string): string {
   // en-CA formats as YYYY-MM-DD.
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
+
+/** A reading day starts at 6 am in the doctor's zone: the meter's day and recall's (billing.md, learning.md). */
+export const DAY_START_HOUR = 6;
+
+/**
+ * The doctor's reading day at `now`: the local date in `tz`, where the day turns at `startHour` (India when `tz` is
+ * unknown). Shared so the app can tell, as the server does, whether a recall session is still today's.
+ */
+export function readingDate(now: Date, tz: string, startHour = DAY_START_HOUR): string {
+  const zone = isTimeZone(tz) ? tz : INDIA_TIME_ZONE;
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
+  const date = dateInZone(now, zone);
+  return hour < startHour ? addDays(date, -1) : date;
+}

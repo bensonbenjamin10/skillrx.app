@@ -71,3 +71,19 @@ export function newAttemptId(): string {
   const h = hex.join('');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
+
+/**
+ * The block to open a note at for a recall card's source (R1-07 "Open in note"): a block card's own block; a written
+ * card's source block; for a question, the first block that teaches it (where a wrong pick is sent back to), else where
+ * the note asks it. Null when none of those is among `shown` (another depth, a later version): the saved place then.
+ */
+export function blockFor(topic: TopicRead, sourceId: string, shown: readonly string[]): string | null {
+  const q = topic.questions.find((x) => x.id === sourceId);
+  const candidates = [
+    sourceId,
+    topic.cards.find((c) => c.id === sourceId)?.sourceBlockId,
+    ...(q?.teaches ?? []),
+    ...topic.blocks.filter((b) => (b.type === 'question' && b.questionId === sourceId) || (b.type === 'case' && b.steps.some((s) => s.questionId === sourceId))).map((b) => b.id),
+  ];
+  return candidates.find((id): id is string => !!id && shown.includes(id)) ?? null;
+}

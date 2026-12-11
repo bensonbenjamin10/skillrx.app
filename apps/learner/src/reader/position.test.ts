@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockAtLine, blockTop, isDoctorsScroll, READ_LINE, restoreOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -37,5 +37,12 @@ describe('reading position', () => {
     expect(isDoctorsScroll(4100, 4600, 5000, 900)).toBe(false);
     expect(isDoctorsScroll(830, 800, 5000, 900)).toBe(true);
     expect(isDoctorsScroll(40, 0, 5000, 900)).toBe(true);
+  });
+
+  it('opened at a recall card, the doctor’s own place is the later of where they were and the furthest they reached', () => {
+    expect(laterOf(ids, 'b', 'd')).toBe('d');
+    expect(laterOf(ids, 'c', null)).toBe('c');
+    expect(laterOf(ids, null, 'zz')).toBeNull();
+    expect(laterOf(ids, null, null)).toBeNull();
   });
 });

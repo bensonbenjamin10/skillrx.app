@@ -86,8 +86,11 @@ export const PlansResponse = z.object({
    * the app shows the plans and says checkout opens soon, honestly.
    */
   checkoutAvailable: z.boolean(),
-  /** Today's free reading, in minutes, for "That's today's 15 free minutes". */
-  freeMinutesPerDay: z.number().int().positive(),
+  /**
+   * Today's free reading, in minutes, for "That's today's 15 free minutes". 0 when the server is configured with no free
+   * reading (FREE_READING_MINUTES=0, which the billing config allows): the app then words it without a number.
+   */
+  freeMinutesPerDay: z.number().int().nonnegative(),
 });
 export type PlansResponse = z.infer<typeof PlansResponse>;
 

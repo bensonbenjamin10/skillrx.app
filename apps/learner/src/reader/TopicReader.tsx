@@ -12,9 +12,9 @@ const close = () => (router.canGoBack() ? router.back() : router.replace('/today
 
 /**
  * Spine steps 8 and 11: a topic's note, in the reading theme the doctor picked. Loads the note and the doctor's place
- * and answers together, then hands them to the reading view.
+ * and answers together, then hands them to the reading view (opened at `at`, a recall card's source, when given).
  */
-export function TopicReader({ slug }: { slug: string }) {
+export function TopicReader({ slug, at }: { slug: string; at?: string }) {
   const { load, retry } = useTopicData(slug);
   const [pref, setPref] = useThemePref();
   const dark = useColorScheme() === 'dark';
@@ -25,7 +25,7 @@ export function TopicReader({ slug }: { slug: string }) {
   return (
     <ReaderThemeContext.Provider value={theme}>
       {load.state === 'ready' ? (
-        <ReadingView key={slug} slug={slug} data={load.data} pref={pref} onPref={setPref} onClose={onClose} />
+        <ReadingView key={slug} slug={slug} openAt={at} data={load.data} pref={pref} onPref={setPref} onClose={onClose} />
       ) : (
         <ReaderStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onClose={onClose} />
       )}

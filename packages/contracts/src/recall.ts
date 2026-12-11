@@ -44,6 +44,8 @@ export const RecallCard = z.object({
   back: z.array(Span),
   /** A question card: the option the doctor picked, its text, and whether they were sure. Null otherwise. */
   youPicked: z.object({ option: OptionKey, text: z.array(Span), sure: z.boolean() }).nullable(),
+  /** Days until the card comes back if the doctor rates it `gotIt` now (the next rung: 3, 7, 16 or 35), for "Got it · in 3 days". */
+  gotItInDays: z.number().int().positive(),
 });
 export type RecallCard = z.infer<typeof RecallCard>;
 
@@ -52,14 +54,20 @@ export type RecallCard = z.infer<typeof RecallCard>;
  * `sessionId` is stable for the day (null when nothing is due); `cards` are the ones still to rate, in order (a card
  * rated `forgot` is appended to the end again, at most twice per session). Only cards that can be asked count: a card
  * of a withdrawn topic, a suspended card and a retired card are held back (not in `cards`, `total` or `minutes`).
- * `answered` counts the ratings given in the session; `total` is `answered` plus the cards still to rate.
+ * `answered` counts the ratings given in the session; `total` is `answered` plus the cards still to rate. `rated` lists
+ * those ratings, oldest first, so a screen opened mid-session (a reload, another device) can count the whole session.
  */
+export const RecallRated = z.object({ answerId: z.uuid(), cardId: z.uuid(), rating: RecallRating });
+export type RecallRated = z.infer<typeof RecallRated>;
+
 export const RecallToday = z.object({
   sessionId: z.uuid().nullable(),
   date: z.iso.date(),
   cards: z.array(RecallCard),
   total: z.number().int().nonnegative(),
   answered: z.number().int().nonnegative(),
+  /** The ratings recorded in this session, oldest first (`answered` of them). */
+  rated: z.array(RecallRated),
   /** Minutes for the cards still to rate (about 20 seconds a card). */
   minutes: z.number().int().nonnegative(),
 });

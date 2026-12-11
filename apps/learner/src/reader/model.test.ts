@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { minutesLeft, newAttemptId, pageLabel, sectionsOf, visibleBlocks } from './model';
+import { blockFor, minutesLeft, newAttemptId, pageLabel, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -62,5 +62,25 @@ describe('reader states', () => {
     expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
     expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
     expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null }).body).toBe("We couldn't reach SkillRx just now. Try again.");
+  });
+});
+
+describe('opening a note at a recall card (R1-07 "Open in note")', () => {
+  const t = {
+    ...topic,
+    blocks: [...topic.blocks, { type: 'question', id: 'bq', questionId: 'q' }, { type: 'case', id: 'bc', presentation: [{ text: 'p' }], steps: [{ prompt: [{ text: 'x' }], questionId: 'q2', reveal: [{ text: 'r' }] }] }],
+    questions: [q, { ...q, id: 'q2', teaches: ['gone'] }],
+    cards: [{ id: 'c1', front: [{ text: 'f' }], back: [{ text: 'b' }], sourceBlockId: 'b2', kind: 'auto' }],
+  } as unknown as TopicRead;
+  const shown = ['h1', 'b1', 'b2', 'h2', 'bq', 'bc'];
+  it('a block card at its block; a written card at its source block; a question where it is taught, else where it is asked', () => {
+    expect(blockFor(t, 'b1', shown)).toBe('b1');
+    expect(blockFor(t, 'c1', shown)).toBe('b2');
+    expect(blockFor(t, 'q', shown)).toBe('b1');
+    expect(blockFor(t, 'q2', shown)).toBe('bc');
+  });
+  it('nothing shown at the doctor’s depth, or an unknown source: null (the saved place)', () => {
+    expect(blockFor(t, 'c1', ['h1', 'b1'])).toBeNull();
+    expect(blockFor(t, 'nope', shown)).toBeNull();
   });
 });

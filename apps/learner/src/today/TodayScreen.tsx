@@ -18,12 +18,13 @@ import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
+import { useStartRecall } from '../recall/useStartRecall';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
- * the server with Rx's reason and one Start, this week and the path. Phone stacks the cards over a tab bar; tablet
+ * the server with Rx's reason and one Start (recall first while cards are due, R1-07), this week and the path. Phone stacks the cards over a tab bar; tablet
  * and web put the session beside the path when the window has room for two columns. The stage chip and Me → "Change
  * my goal" open the switch (spine step 14); a saved switch reloads Today. A finished doctor whose goal can no longer be
  * planned is sent to the switch, not back into onboarding.
@@ -34,6 +35,7 @@ export function TodayScreen() {
   const layout = useAppLayout();
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
+  const recall = useStartRecall();
   const name = load.state === 'ready' ? load.data.name : null;
   const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
 
@@ -57,9 +59,17 @@ export function TodayScreen() {
   const { today, segment } = load.data;
   const lc = layout.layoutClass;
   const main = today.session ? (
-    <SessionCard session={today.session} firstDay={today.firstDay} layoutClass={lc} onStart={() => open(today.session!.topic.slug)} />
+    <SessionCard
+      session={today.session}
+      recall={today.recall}
+      firstDay={today.firstDay}
+      layoutClass={lc}
+      onStart={() => open(today.session!.topic.slug)}
+      onStartRecall={recall.start}
+      startingRecall={recall.starting}
+    />
   ) : (
-    <DayNote today={today} layoutClass={lc} onOpen={open} onRefresh={refresh} />
+    <DayNote today={today} layoutClass={lc} onOpen={open} onRefresh={refresh} onStartRecall={recall.start} startingRecall={recall.starting} />
   );
   const two = layout.columns === 2;
   return (

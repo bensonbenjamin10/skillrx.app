@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { whenBack } from './model';
 import { PlanOption } from './PlanOption';
 import { usePlans } from './usePlans';
+import { DueCardsButton } from '../recall/DueCardsButton';
 
 interface Props {
   open: boolean;
@@ -28,7 +29,8 @@ interface Props {
  * centred dialog on wider screens, from the layout seam. Plans and prices come from the server. "Continue with Yearly"
  * opens web checkout (R1-09) where the server has it configured and this app can take a payment (the web); otherwise
  * the main button says "Checkout opens soon" and does nothing, and the sheet says so plainly (native, until store
- * purchase exists). A payment in progress or failed shows its state here (board "States").
+ * purchase exists). A payment in progress or failed shows its state here (board "States"). At the limit, cards due
+ * today are one tap away ("Do your N due cards now · free", R1-07): recall is never metered.
  */
 export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
   const d = useDialogLayout();
@@ -46,7 +48,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const body =
     reason === 'limit'
       ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
-      : `Free reading is ${minutes ?? 15} minutes a day. A plan opens everything, on every device.`;
+      : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
   const canBuy = !!data?.checkoutAvailable && subscribe.supported;
   const { phase } = subscribe;
@@ -99,6 +101,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
             </Text>
           </>
         ) : null}
+        {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
           <Pressable accessibilityRole="button" onPress={reason === 'limit' && onLeave ? onLeave : onClose} style={styles.link}>
             <Text style={styles.linkText}>{reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'}</Text>

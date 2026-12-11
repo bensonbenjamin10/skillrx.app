@@ -47,7 +47,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
     <Screen kind="form" card footer={footer}>
       <Text accessibilityRole="header" style={styles.h1}>{load.name ? `First topic done, ${load.name}.` : 'First topic done.'}</Text>
       <Text style={styles.lede}>That's how every day works: a short recall, one topic, a few questions.</Text>
-      <WinStats summary={load.summary} />
+      <WinStats summary={load.summary} cards={load.cards} />
       {saving.state === 'notificationsOff' ? (
         <NotificationsOff onSettings={openSettings} onContinue={toToday} />
       ) : (

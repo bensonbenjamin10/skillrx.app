@@ -13,9 +13,19 @@ const SAVE_AFTER_MS = 1500;
  * another device), putting that block on the same reading line that later decides where the doctor is, and puts it
  * back again as fonts and the blocks above it settle, until the doctor scrolls. From the doctor's first scroll it
  * tracks the block on that line and saves it (debounced, and at once when the reader closes or the app or tab goes
- * to the background). Opening a note never saves anything: only the doctor moving does.
+ * to the background). Opening a note never saves anything: only the doctor moving does. `saved` may instead be the
+ * block a recall card opened the note at ("Open in note"): then `holdUntilPast` is the doctor's own stored place, and
+ * nothing is saved while they read at or before it (looking up a card must not move their reading place back); once
+ * they scroll past it, saving goes on as usual. Finishing the note still saves its end.
  */
-export function usePosition(slug: string, blockIds: readonly string[], saved: ReadingPosition | null, savedFurthest: string | null, onLimit: () => void) {
+export function usePosition(
+  slug: string,
+  blockIds: readonly string[],
+  saved: Pick<ReadingPosition, 'blockId'> | null,
+  savedFurthest: string | null,
+  onLimit: () => void,
+  holdUntilPast: string | null = null,
+) {
   const { client } = useSession();
   /** The furthest block the server holds as reached (never moves back): the meter's limit opens reading up to it. */
   const [furthest, setFurthest] = useState(savedFurthest);
@@ -34,6 +44,15 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
+  /** Opened at a recall card: blocks up to this index are not saved (the doctor's stored place is further on). */
+  const hold = useRef(holdUntilPast ? blockIds.indexOf(holdUntilPast) : -1);
+  /** Whether `blockId` may be saved as the place now: past any hold, which then ends. */
+  const savable = useCallback((blockId: string) => {
+    if (hold.current < 0) return true;
+    if (blockIds.indexOf(blockId) <= hold.current) return false;
+    hold.current = -1;
+    return true;
+  }, [blockIds]);
 
   const flush = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
@@ -69,9 +88,9 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
   const here = useRef<string | null>(null);
   /** Saves the block on the reading line now and waits (before the limit applies, so the server holds it). */
   const saveHere = useCallback(async () => {
-    if (!moved.current || !here.current) return;
+    if (!moved.current || !here.current || !savable(here.current)) return;
     await saveAt(here.current).catch(() => undefined);
-  }, [saveAt]);
+  }, [saveAt, savable]);
 
   /** Puts the saved block back on the reading line, once the column's start and every block above it are measured. */
   const restore = useCallback(() => {
@@ -136,11 +155,12 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
       const at = blockAtLine(blockIds, heights.current, base.current ?? 0, contentOffset.y);
       if (!at || at === current) return;
       setCurrent(at);
+      if (!savable(at)) return;
       pending.current = { blockId: at, at: new Date().toISOString() };
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(flush, SAVE_AFTER_MS);
     },
-    [blockIds, current, flush],
+    [blockIds, current, flush, savable],
   );
 
   /** Scrolls to a block (a section in the list, "Show me the pearl"): the doctor moving, so the restore stops. */

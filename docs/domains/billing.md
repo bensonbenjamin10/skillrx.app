@@ -10,7 +10,7 @@ meter and on access: the app shows what it is told.
 
 | Key | Value | Notes |
 | --- | --- | --- |
-| `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. |
+| `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. 0 is allowed (no free reading: the meter is at its limit from the first beat), and `GET /v1/plans` says 0; the app then words the limit and the plans without a number. |
 | `meter.lastMinutes` | 5 | `lastFive` starts at this many minutes left (canon 07: the meter shows in the reader only then). |
 | `meter.dayStartsAtHour` | 6 | A reading day runs 6 am to 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at 6 am"). |
 | `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices (Benson, R1-09). Web checkout charges exactly this. Each plan lists its `storeProductIds` (placeholders `skillrx_yearly`, `skillrx_monthly`): a store event names one. |
@@ -148,13 +148,14 @@ for your UPI app to confirm" with "Checking · 0:42", checked every 3 s while th
 from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On native the checkout
 port has no purchase yet (`gateway.native.ts`): the main button reads "Checkout opens soon" and is disabled, with a line
 saying plans can't be bought in the app yet. Today shows "Free reading today · N of 15 min left ·
-Plans" (board "Today"), hidden with a plan.
+Plans" (board "Today"), hidden with a plan. At the limit the sheet also offers "Do your N due cards now · free" (board
+"Limit", R1-07: `src/recall/DueCardsButton.tsx`) when Today's `recall` has cards still to rate; it closes the sheet and
+opens recall, which never asks the meter.
 
 ## Not here yet
 
 Native store purchase and "Restore purchase" (RevenueCat's native SDK in the app: a dev build, a `check:vendors` rule
 change by ADR, and the store products; the server's webhook is ready); a Me line with the plan and its renewal date (no
-board shows it); UPI AutoPay renewals (ADR-0005); the "Do
-your due cards now · free" action on the limit sheet (cards and recall exist since R1-07, server side, and are never metered: `/v1/recall/*` never asks the meter; the action waits for the Recall screens); the "You read N topics and answered N
+board shows it); UPI AutoPay renewals (ADR-0005); the "You read N topics and answered N
 questions today" line; earning minutes (canon 07: not agreed; only the credit ledger's shape exists); an admin route to
 change the configuration.

@@ -7,7 +7,7 @@ import { DOCTOR_ZONES, type DoctorZones } from '../../../platform/zones';
 import { CardMaterialService } from '../../content';
 import { type CardMaterial, cardView, ORIGINS } from '../domain/cards';
 import type { StoredCard, StoredRecallAnswer } from '../domain/model';
-import { composeSession, DEFAULT_CARDS_PER_DAY, pendingTurns, readingDate, recallMinutes, schedule } from '../domain/recall';
+import { composeSession, DEFAULT_CARDS_PER_DAY, gotItInDays, pendingTurns, ratedCounts, readingDate, recallMinutes, schedule } from '../domain/recall';
 import { CARDS, type Cards } from '../repository/cards';
 
 /** Question cards read per card wanted, so a card a corrected key retires can be passed over. */
@@ -45,13 +45,14 @@ export class RecallService {
     let session = await this.cards.session(doctorId, date);
     if (!session) {
       const picked = await this.pick(doctorId, date, materials, now);
-      if (!picked.length) return { sessionId: null, date, cards: [], total: 0, answered: 0, minutes: 0 };
+      if (!picked.length) return { sessionId: null, date, cards: [], total: 0, answered: 0, rated: [], minutes: 0 };
       session = await this.cards.openSession(doctorId, date, picked.map((c) => c.id));
     }
-    const rated = await this.cards.rated(session.id);
-    const shown = await this.shown(doctorId, pendingTurns(session.queue, rated), materials, now);
-    const answered = [...rated.values()].reduce((s, n) => s + n, 0);
-    return { sessionId: session.id, date, cards: shown, total: answered + shown.length, answered, minutes: recallMinutes(shown.length) };
+    // Every rating of the session, so a screen opened mid-session counts the whole session on its done screen.
+    const rated = await this.cards.ratings(session.id);
+    const shown = await this.shown(doctorId, pendingTurns(session.queue, ratedCounts(rated)), materials, now);
+    const answered = rated.length;
+    return { sessionId: session.id, date, cards: shown, total: answered + shown.length, answered, rated, minutes: recallMinutes(shown.length) };
   }
 
   async answer(doctorId: string, body: RecallAnswerInput, now = new Date()): Promise<RecallAnswerResponse> {
@@ -95,16 +96,19 @@ export class RecallService {
 
   /**
    * Today's recall step for the planner (path's Today), read only: the askable cards still to rate in today's session,
-   * or, before it is opened, the cards that would be in it. Null when there is nothing to recall.
+   * or, before it is opened, the cards that would be in it, and the ratings already given in today's session (so Today
+   * can show recall done). Null when there is nothing to recall and nothing was rated today.
    */
-  async forToday(doctorId: string, now = new Date()): Promise<{ cards: number; minutes: number } | null> {
+  async forToday(doctorId: string, now = new Date()): Promise<{ cards: number; minutes: number; answered: number } | null> {
     const date = await this.dateOf(doctorId, now);
     const session = await this.cards.session(doctorId, date);
     const materials: Materials = new Map();
+    const rated = session ? await this.cards.rated(session.id) : new Map<string, number>();
     const n = session
-      ? (await this.shown(doctorId, pendingTurns(session.queue, await this.cards.rated(session.id)), materials, null)).length
+      ? (await this.shown(doctorId, pendingTurns(session.queue, rated), materials, null)).length
       : (await this.pick(doctorId, date, materials, null)).length;
-    return n ? { cards: n, minutes: recallMinutes(n) } : null;
+    const answered = [...rated.values()].reduce((s, k) => s + k, 0);
+    return n || answered ? { cards: n, minutes: recallMinutes(n), answered } : null;
   }
 
   /**
@@ -164,7 +168,7 @@ export class RecallService {
   private wire(c: StoredCard, m: CardMaterial): RecallCard {
     const v = cardView(m, c);
     const face = v.kind === 'show' ? v.face : { front: c.front, back: c.back, blockType: null, youPicked: null };
-    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, source: { kind: c.sourceKind, id: c.sourceId }, ...face };
+    return { id: c.id, topicSlug: c.topicSlug, topicTitle: m.title, origin: ORIGINS[c.priority]!, source: { kind: c.sourceKind, id: c.sourceId }, ...face, gotItInDays: gotItInDays(c.step) };
   }
 
   private async liveSlugs(doctorId: string): Promise<string[]> {

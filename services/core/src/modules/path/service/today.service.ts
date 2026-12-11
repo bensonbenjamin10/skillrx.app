@@ -56,8 +56,8 @@ export class TodayService {
       this.sources.topics(s.specialtyId),
       this.progress.finished(doctorId),
       this.progress.activeDates(doctorId, tz, addDays(today, -STREAK_DAYS), today),
-      // Recall leads Today's session only when switched on (RECALL_IN_TODAY): until the Recall screens are built, the
-      // app's Start would lead nowhere. Read only: Today never opens the day's recall session.
+      // Recall leads Today's session while RECALL_IN_TODAY is on (the default; false takes it off Today). Read only:
+      // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
     const p = plan({

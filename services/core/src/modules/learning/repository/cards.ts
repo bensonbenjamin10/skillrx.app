@@ -71,6 +71,8 @@ export interface Cards {
   openSession(doctorId: string, date: string, queue: readonly string[]): Promise<StoredSession>;
   /** Ratings given per card in a session. */
   rated(sessionId: string): Promise<Map<string, number>>;
+  /** The ratings recorded in a session, oldest first. */
+  ratings(sessionId: string): Promise<Array<{ answerId: string; cardId: string; rating: RecallRating }>>;
   /** A rating by its id, whoever gave it. */
   answerById(id: string): Promise<StoredRecallAnswer | null>;
   /**

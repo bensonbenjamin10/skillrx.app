@@ -99,18 +99,20 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
 
 ## Cards and recall (R1-07, canon 07 part 7)
 
-Server side only: the Recall, RecallDone and RecallWeb boards await Benson's approval, so no learner screen uses these
-routes yet, and Today's recall step is behind `RECALL_IN_TODAY` (off by default; `path.md`).
+Boards Recall, RecallDone and RecallWeb (approved by Benson, 11 Dec 2026); the screens are in the learner app
+(Clients, below). Today's recall step is behind `RECALL_IN_TODAY`, on by default now that the screens exist and kept so
+recall can be taken off Today (`path.md`).
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/recall/today` | Today's recall: `{ sessionId, date, cards, total, answered, minutes }`. The first call of a reading day opens the day's session (when anything is due) and every later call, from any channel, returns the same one. `cards` are the turns still to rate, in order, each `{ id, topicSlug, topicTitle, origin, source: {kind, id}, blockType, front, back, youPicked }`. Nothing due: `sessionId` null and nothing is stored. |
+| `GET /v1/recall/today` | Today's recall: `{ sessionId, date, cards, total, answered, rated, minutes }`; `rated` is the session's ratings so far, oldest first (`{ answerId, cardId, rating }`), so a screen opened mid-session counts the whole session. The first call of a reading day opens the day's session (when anything is due) and every later call, from any channel, returns the same one. `cards` are the turns still to rate, in order, each `{ id, topicSlug, topicTitle, origin, source: {kind, id}, blockType, front, back, youPicked, gotItInDays }` (`gotItInDays`: when the card comes back if rated got it now, from its rung: 3, 7, 16 or 35). Nothing due: `sessionId` null and nothing is stored. |
 | `POST /v1/recall/answers` `{sessionId, cardId, rating, answerId, channel?}` | Rates a card waiting in the session (200): `{ answer, dueOn, again, remaining, recorded }`. The app's route records channel `app`: `whatsapp` from a client is 400 (the WhatsApp adapter will call the service with its own channel). A held-back card is 409 `CARD_HELD_BACK`. |
 | `GET /v1/cards/count` | `{ total, dueToday }`: `total` every card but retired ones (held-back ones included: none is lost); `dueToday` the askable cards of live topics due by today. |
 | `POST /v1/cards/:id/suspend` · `POST /v1/cards/:id/unsuspend` | The owner sets a card aside or takes it back (200): `{ id, suspended, dueOn }`. Another doctor's card, or a malformed id, is 404. Idempotent. A suspended card is never picked, shown, counted, planned or rated; unsuspended, it is asked again from its due day. |
 
-`RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes }` or null, read only, counting
-askable cards of live topics only.
+`RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes, answered }` or null (nothing
+due and nothing rated today), read only, counting askable cards of live topics only; `answered` lets Today show
+recall done.
 
 **Two days, on purpose.** Today's date (path) is the planner's calendar day in the doctor's zone, turning at midnight,
 because a plan is a calendar ("study X on the 12th"). Recall's day is the **reading day**, turning at 6 am in the
@@ -185,10 +187,9 @@ coming back at its end.
   drops an answer whose key changed: never asked again, not counted; a stronger new reason from a later answer clears
   it. Any other change shows the pinned faces, with the pick's pinned text.
 
-**Not built (later items):** the Recall screens (boards Recall, RecallDone, RecallWeb, awaiting approval); the "cards
-made" tile on the first win; the WhatsApp recall message (messaging port's interactive messages); the limit sheet's
-"Do your due cards now"; cards in block mastery; editing a card (cards are made by the server; the owner can suspend
-and unsuspend one, which is how a card is cancelled).
+**Not built (later items):** the WhatsApp recall message (messaging port's interactive messages); cards in block
+mastery; editing a card (cards are made by the server; the owner can suspend and unsuspend one through the API, which
+is how a card is cancelled; no board offers it in the app yet); a list of all cards.
 
 ## Clients
 
@@ -198,3 +199,36 @@ which stay current on the web), again as fonts and layout settle, until the doct
 doctor has scrolled; then saves it (debounced, and at once on close, tab hidden or app backgrounded) as the doctor scrolls; posts each answer with a fresh `attemptId` and keeps the pick
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
+
+**Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
+Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place
+("Starting…") and opens `/recall` with the first card already there → one card at a time: why it is here (amber chip
+for a miss or a trap), the prompt, a tap (or Space on the web) shows the answer (a question card: the right answer over
+why, and what the doctor picked) → Forgot (again today; "tomorrow" once the card came back twice; "next recall" in a
+session whose reading day has turned, from the same rule the queue uses, `forgotNext`) / Hard (tomorrow) / Got it (in
+`gotItInDays`), keys 1–3 on the web (Space and Enter on a focused link or button are left to it) → each rating moves on at once and goes to `POST /v1/recall/answers` with a client `answerId`; a forgotten card is
+put back at the end as the server will (at most twice), and the server's `again` corrects that guess → "Recall done."
+(for the whole session: the server's `rated` from before the screen opened plus the ratings on it, so a reload or
+another device counts right; what came back the first time, what was asked again, every card from `GET /v1/cards/count`,
+Rx's line for a card that moved a week or more) → "Next: <today's topic> · N min" (the note, in recall's place, or back
+to it when recall was opened over that note) or Back to Today, where the step shows a tick ("Done for today", from
+Today's `recall.answered`). While `GET /v1/meter` is at `limit`, Next is left out (the topic would open used up; the
+taster excepted) and Back to Today is the main button. Focus: as the answer opens it moves to "How did it go?", after a
+rating to the next card's prompt (read as "Card N of M", the top bar's count is a polite live region and the bar a
+progress bar), and on the done screen to its title. "Open in note ›" opens the note at the card's source
+(`/topic/:slug?at=<source id>`: the block, a written card's block, a question's first teaching block). There the
+doctor's own place (the later of their saved place and the furthest they reached) is never moved back: nothing is saved
+while they read at or before it; once they scroll past it, saving goes on as usual. Ratings are sent one after another in the order given (`ratingQueue`); each is kept on
+the device for the doctor first (`skillrx.recall.v1`: web localStorage, native the keychain store, ≤ 20 / 1.9 KB) and let
+go once the server answers, so ratings made offline show "N ratings waiting to sync" and are sent with their own ids when
+the device is back or recall opens again (a reopened recall leaves out cards whose rating still waits). A refusal sending
+again cannot fix (409, 404) is dropped; so is one the server keeps failing (5 tries with an answer that is not "offline"
+or "signed out": `RECALL_RATING_GAVE_UP`), one that cannot be sent at all (`RECALL_RATING_UNSENDABLE`) and the oldest
+past the device's cap (`RECALL_RATING_OVER_CAP`), each logged with its code, so one bad rating never blocks the rest.
+Sign-out stops the line: a rating answering afterwards writes nothing back to the device. States: loading shapes, nothing due ("Nothing to recall today." + Back to Today),
+offline and error with Try again (loads again by itself when back), reopening a finished recall (done, with the
+session's counts). Start waits for the session (up to 2.5 s) and then opens recall only if its screen is still in front.
+Phones pin the buttons under the screen; tablet and web centre a 680 card with the buttons under it, and the web adds the
+keys and "Today's recall" beside the card (`recallLayoutFor` in the layout seam). With no topic left today, Today's
+card offers "Do your N due cards"; the limit sheet offers "Do your N due cards now · free" (recall is never metered). The
+first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.

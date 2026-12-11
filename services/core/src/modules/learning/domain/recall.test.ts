@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composeSession, LADDER, noteShare, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
+import { composeSession, gotItInDays, LADDER, noteShare, pendingTurns, ratedCounts, readingDate, recallMinutes, recallOrder, schedule } from './recall';
 
 describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
   it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
@@ -32,6 +32,10 @@ describe('recall: the schedule', () => {
     expect(schedule(3, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
     expect(schedule(4, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
   });
+  it('"Got it · in N days" names the same interval the schedule gives', () => {
+    expect([0, 1, 2, 3, 4].map(gotItInDays)).toEqual([3, 7, 16, 35, 35]);
+    for (const step of [0, 1, 2, 3, 4]) expect(schedule(step, 'gotIt', today).dueOn).toBe(new Date(Date.UTC(2026, 11, 11 + gotItInDays(step))).toISOString().slice(0, 10));
+  });
 });
 
 describe('recall: the order and the turns', () => {
@@ -43,6 +47,7 @@ describe('recall: the order and the turns', () => {
   it('a forgotten card queued again keeps its later turn after one rating', () => {
     expect(pendingTurns(['a', 'b', 'c', 'a'], new Map([['a', 1], ['b', 1]]))).toEqual(['c', 'a']);
     expect(pendingTurns(['a', 'b'], new Map())).toEqual(['a', 'b']);
+    expect(ratedCounts([{ cardId: 'a' }, { cardId: 'b' }, { cardId: 'a' }])).toEqual(new Map([['a', 2], ['b', 1]]));
   });
   it('about 20 seconds a card', () => {
     expect([recallMinutes(0), recallMinutes(1), recallMinutes(8), recallMinutes(12)]).toEqual([0, 1, 3, 4]);

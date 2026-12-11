@@ -5,7 +5,7 @@
 export type LayoutClass = 'phone' | 'tablet' | 'desktop';
 
 /** What a screen's main column holds; each kind has one width per layout class. */
-export type ContentKind = 'feed' | 'form' | 'chat' | 'reader';
+export type ContentKind = 'feed' | 'form' | 'chat' | 'reader' | 'recall';
 
 export const BREAKPOINTS = { tablet: 600, desktop: 1200 } as const;
 
@@ -24,6 +24,8 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
   chat: { phone: null, tablet: 520, desktop: 620 },
   reader: { phone: null, tablet: 680, desktop: 620 },
+  /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
+  recall: { phone: null, tablet: 680, desktop: 680 },
 };
 
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
@@ -132,4 +134,26 @@ export function dialogLayoutFor(width: number): DialogLayout {
   if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, gutter: 20 };
   const gutter = GUTTER[layoutClass];
   return { layoutClass, kind: 'dialog', width: Math.min(DIALOG_MAX_WIDTH, Math.max(0, width - gutter * 2)), gutter: 32 };
+}
+
+/**
+ * Daily recall's frame (boards "Recall" on phones, "Recall, web" for tablet and web): one card at a time in the centred
+ * `recall` column (the full width between gutters on phones, at most 680 on tablet and web). Phones pin the rating
+ * buttons under the screen; wider windows put them right under the card, and the web adds a quiet note beside the card
+ * ("Today's recall") when the window has room for it.
+ */
+export const RECALL_NOTE = { width: 300, gap: 32, minWidth: 180 } as const;
+
+export interface RecallLayout extends Layout {
+  /** The note beside the card on the web (0: none), {@link RECALL_NOTE}.gap to the card's right. */
+  noteWidth: number;
+  /** Phones pin the rating buttons under the screen; wider windows put them right under the card. */
+  pinnedActions: boolean;
+}
+
+export function recallLayoutFor(width: number): RecallLayout {
+  const l = layoutFor(width, 'recall');
+  const side = (width - l.gutter * 2 - l.contentWidth) / 2 - RECALL_NOTE.gap;
+  const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
+  return { ...l, noteWidth, pinnedActions: l.layoutClass === 'phone' };
 }
