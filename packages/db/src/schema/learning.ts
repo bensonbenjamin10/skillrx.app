@@ -225,3 +225,70 @@ export const cardReports = learning.table(
     check('card_reports_reason_ck', sql`char_length(${t.reason}) <= 500`),
   ],
 );
+
+/**
+ * Rx's check of a typed recall answer (R1-26, board "Recall, revision 2"). `id` is made by the client, so a retry is
+ * checked once. Rx's verdict and suggested rating are kept for learning analytics; the doctor's own rating is the
+ * recall answer. `failure` is the typed AI code when Rx could not check (then the verdict is null and the answer just
+ * shows). `answer` is the doctor's words (≤ 300 characters): earlier wrong answers feed "why it slips".
+ */
+export const recallChecks = learning.table(
+  'recall_checks',
+  {
+    id: uuid('id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    cardId: uuid('card_id').notNull(),
+    sessionId: uuid('session_id').notNull(),
+    answer: text('answer').notNull(),
+    /** True when the doctor answered the card's new angle. */
+    angle: boolean('angle').notNull().default(false),
+    verdict: text('verdict'),
+    suggested: text('suggested'),
+    line: text('line'),
+    whySlips: text('why_slips'),
+    failure: text('failure'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('recall_checks_card_idx').on(t.cardId, t.createdAt),
+    index('recall_checks_doctor_time_idx').on(t.doctorId, t.createdAt),
+    index('recall_checks_session_idx').on(t.sessionId),
+    check('recall_checks_verdict_ck', sql`${t.verdict} in ('right', 'close', 'notYet')`),
+    check('recall_checks_suggested_ck', sql`${t.suggested} in ('forgot', 'hard', 'gotIt')`),
+    check('recall_checks_answer_ck', sql`char_length(${t.answer}) between 1 and 300`),
+  ],
+);
+
+/**
+ * A card's new angle (R1-26): Rx's rewritten question from the same source block, made once per card and topic version
+ * and kept, so the doctor sees the same angle again and a reviewer can trace a report. The answer stays the card's own.
+ */
+export const cardAngles = learning.table(
+  'card_angles',
+  {
+    cardId: uuid('card_id').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    doctorId: uuid('doctor_id').notNull(),
+    stem: text('stem').notNull(),
+    page: text('page'),
+    model: text('model').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.cardId, t.topicVersion] })],
+);
+
+/**
+ * Rx's read of a session's slips (R1-26, the done screen): one sentence, kept per session and number of slips, so the
+ * done screen shows the same line on a reload and a later slip writes a new one.
+ */
+export const recallSessionNotes = learning.table(
+  'recall_session_notes',
+  {
+    sessionId: uuid('session_id').notNull(),
+    slips: integer('slips').notNull(),
+    doctorId: uuid('doctor_id').notNull(),
+    line: text('line').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.slips] })],
+);

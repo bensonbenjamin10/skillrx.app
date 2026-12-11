@@ -194,8 +194,29 @@ coming back at its end.
 mastery; editing a card (cards are made by the server; the owner sets one aside from recall's ⋯ menu, which is how a
 card is cancelled, and can undo it there; there is no list of set-aside cards to take one back later: it needs a list
 route and a board); a list of all cards; a console page for card reports (the admin route and the connector's
-`list_card_reports` read them today); Rx in recall (boards RecallAsk,
-RecallChecked, RecallAngle: a later item).
+`list_card_reports` read them today); the Rx in recall screens (R1-26 part 2).
+
+## Rx in recall (R1-26, board "Recall, revision 2")
+
+Rx only suggests: the rating the doctor taps is the one recorded (`POST /v1/recall/answers`), untouched by Rx. Free like
+recall. Every model failure is "no Rx" (null), never an error page. Model calls go through the ai context's `AiService`.
+
+| Table | Notes |
+| --- | --- |
+| `learning.recall_checks` | `id` (made by the app, so a retry answers the same), `doctor_id`, `card_id`, `session_id`, `answer` (1–300 chars), `angle`, `verdict` (`right` · `close` · `notYet`, null when Rx could not check), `suggested`, `line`, `why_slips`, `failure` (the AI code), `created_at`. |
+| `learning.card_angles` | pk (`card_id`, `topic_version`): the first new angle made for a card on a live version, kept and reused. `stem`, `page`, `model`. |
+| `learning.recall_session_notes` | pk (`session_id`, `slips`): the done screen's sentence, kept per session and number of slips. |
+
+Migration `0024`, generated.
+
+| Route | Does |
+| --- | --- |
+| `POST /v1/cards/:id/check` `{checkId, sessionId, answer, angle?}` | Rx checks a typed answer against the card's answer and its source block only: `{checkId, check: {verdict, line, suggested, whySlips, page} \| null}`. `whySlips` only when the doctor has earlier misses on the card (the pick that made it, close or not-yet checks; at most 3) and the verdict is not right. 3.5 s for the model. 404 not their card or session; 409 `CARD_HELD_BACK`, or `CONFLICT` (card not in the session, check id reused); 429 after 200 checks in 24 h. |
+| `POST /v1/cards/:id/angle` `{sessionId}` | A new question from the same block for a card that came back after Forgot in this session, or a confident miss (priority 0) shown before: `{angle: {stem, page} \| null}`. Made once per card and live version; the answer is the card's own. |
+| `GET /v1/recall/sessions/:id/rx` | The done screen: `{line, reread}`. Slips are the session's cards rated Forgot or Hard and those checked close or not yet; `reread` is their source blocks (at most 3, ours); `line` is Rx's one sentence, kept per session and slip count. |
+
+Logged: `RECALL_CHECKED` (verdict, angle, whether why-slips was given; never the answer), `RECALL_ANGLE_MADE`,
+`RECALL_CHECK_RATE_LIMITED`, `RECALL_CHECK_ID_REUSED`; each model call is `AI_CALL` with latency and tokens.
 
 ## Clients
 

@@ -38,6 +38,7 @@ const toCard = (r: CardRow): StoredCard => ({
   retiredAt: r.retiredAt,
   createdAt: r.createdAt,
   seq: r.seq,
+  reviews: r.reviews,
 });
 /** A card that may be asked: not set aside by the doctor, not retired by the server. */
 const askable = and(isNull(cards.suspendedAt), isNull(cards.retiredAt));

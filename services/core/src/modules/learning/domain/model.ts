@@ -77,6 +77,8 @@ export interface StoredCard {
   retiredAt: Date | null;
   createdAt: Date;
   seq: number;
+  /** Ratings given over the card's life (left out by fakes that do not need it). */
+  reviews?: number;
 }
 export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt' | 'seq' | 'suspendedAt' | 'retiredAt'>;
 
