@@ -60,6 +60,7 @@ export class TodayService {
       // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
+    const done = finished.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, tz), readingSeconds: f.readingSeconds }));
     const p = plan({
       topics,
       tasterSlug: this.taster.slug(),
@@ -67,7 +68,7 @@ export class TodayService {
       dailyMinutes: s.dailyMinutes,
       start,
       today,
-      finished: finished.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, tz), readingSeconds: f.readingSeconds })),
+      finished: done,
     });
     return todayFrom({
       plan: p,
@@ -79,6 +80,7 @@ export class TodayService {
       activeDates: new Set(active),
       reminder,
       firstDay: finished.length === 0,
+      finishedOn: new Map(done.map((f) => [f.slug, f.date] as const)),
       recall,
     });
   }

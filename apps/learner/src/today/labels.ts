@@ -37,3 +37,11 @@ export function longDate(iso: string): string {
 
 /** The segment's short name for the chip ("Resident"). */
 export const SEGMENT_LABEL: Record<string, string> = { mbbs: 'MBBS', pg: 'PG aspirant', resident: 'Resident', practice: 'Clinical practice' };
+
+/** The line under the bar: this plan-week counted, or the whole path once it is finished (never "0 of 0"). */
+export function weekLine(status: Today['status'], week: number, count: { done: number; total: number }, path: { done: number; total: number }): string {
+  const topics = (n: number) => (n === 1 ? 'topic' : 'topics');
+  if (status === 'pathDone') return `Path complete: ${path.done} of ${path.total} ${topics(path.total)}`;
+  // The plan's week, not the calendar's (the "This week" card is Monday to Sunday): said as such (review, LOW).
+  return `Week ${week} of your plan: ${count.done} of ${count.total} ${topics(count.total)}`;
+}

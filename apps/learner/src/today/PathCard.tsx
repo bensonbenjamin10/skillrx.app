@@ -1,6 +1,7 @@
 import { formatDayMonth, type Today } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
+import { weekLine } from './labels';
 
 type Mark = 'done' | 'now' | 'next';
 
@@ -16,10 +17,21 @@ function PathRow({ mark, text }: { mark: Mark; text: string }) {
   );
 }
 
+/** A counted row under the topics ("+12 from earlier weeks"): no marker, the rows' indent. */
+function CountRow({ text }: { text: string }) {
+  return (
+    <View style={styles.pathRow}>
+      <View style={styles.markBox} />
+      <Text style={styles.next}>{text}</Text>
+    </View>
+  );
+}
+
 /**
- * Your path (boards "Today, tablet" and "Today, web"): the week of the plan and the pace, this week's topics by their
- * note titles (finished ones stay listed), and this week's progress, counted from that same list so the count and the
- * list always agree (round 3, A36). The path as a whole is named as such ("Path: 1 of 12 topics published so far")
+ * Your path (boards "Today, tablet" and "Today, web"): the week of the plan and the pace, this plan-week's topics by
+ * their note titles (finished ones stay listed; at most six rows, the rest counted: "+12 from earlier weeks", "+3 more
+ * this week"), and the plan-week's progress, counted by the server over the whole week (round 3, A36; review M1). On a
+ * finished path the line says so ("Path complete: 12 of 12 topics"), never "0 of 0". The path as a whole is named as such ("Path: 1 of 12 topics published so far")
  * only where it differs from the week; the first mock is a date under it, never a topic row. Every number is the
  * server's.
  */
@@ -29,8 +41,13 @@ export function PathCard({ today }: { today: Today }) {
   const topics = p.topics ?? [];
   // An older core sends no week count: count the list it sent.
   const week = p.thisWeek ?? { done: topics.filter((t) => t.state === 'done').length, total: topics.length };
-  const percent = week.total ? Math.floor((week.done / week.total) * 100) : 0;
-  const path = p.topicsTotal !== week.total || p.topicsDone !== week.done ? `Path: ${p.topicsDone} of ${p.topicsTotal} topics published so far` : null;
+  const finished = today.status === 'pathDone';
+  const percent = finished ? p.percent : week.total ? Math.floor((week.done / week.total) * 100) : 0;
+  const path =
+    !finished && (p.topicsTotal !== week.total || p.topicsDone !== week.done) ? `Path: ${p.topicsDone} of ${p.topicsTotal} topics published so far` : null;
+  // An older core sends neither count: its list is the whole week.
+  const earlier = p.earlier ?? 0;
+  const more = p.more ?? 0;
   return (
     <View style={styles.card}>
       <View style={styles.head}>
@@ -38,12 +55,14 @@ export function PathCard({ today }: { today: Today }) {
         <Text style={styles.meta}>{`Week ${p.week} of ${p.weeks}${pace}`}</Text>
       </View>
       {/* An older core sends no topic list (the client does not parse the wire): the card reads without it. */}
+      {earlier ? <CountRow text={`+${earlier} from earlier ${earlier === 1 ? 'week' : 'weeks'}`} /> : null}
       {topics.map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
+      {more ? <CountRow text={`+${more} more this week`} /> : null}
       <View style={styles.bottom}>
-        <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel="This week" accessibilityValue={{ min: 0, max: 100, now: percent }}>
+        <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel={finished ? 'Your path' : `Week ${p.week} of your plan`} accessibilityValue={{ min: 0, max: 100, now: percent }}>
           <View style={[styles.bar, { width: `${percent}%` }]} />
         </View>
-        <Text style={styles.small}>{`This week: ${week.done} of ${week.total} ${week.total === 1 ? 'topic' : 'topics'}`}</Text>
+        <Text style={styles.small}>{weekLine(today.status, p.week, week, { done: p.topicsDone, total: p.topicsTotal })}</Text>
         {path ? <Text style={styles.small}>{path}</Text> : null}
         {today.firstMock ? <Text style={styles.small}>{`First mock · ${formatDayMonth(today.firstMock)}`}</Text> : null}
       </View>

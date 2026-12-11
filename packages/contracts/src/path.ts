@@ -165,14 +165,20 @@ export const Today = z.object({
     /** The path's chapters in plan order with how much of each is done. */
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
     /**
-     * This week of the plan, by note title in plan order: the topics the schedule placed in week `week` (finished ones
-     * stay listed), any unfinished one from an earlier week, and the first unfinished topic wherever it sits (`now`
-     * while it is today's session; `next` on a `doneToday` day, when it is tomorrow's). Never the mock.
+     * This week of the plan, by note title in plan order, at most six rows (review M1). The week holds the topics the
+     * schedule placed in week `week` and those the doctor finished during it (finished ones stay listed), any unfinished
+     * one left from an earlier week, and the first unfinished topic wherever it sits (`now` while it is today's session;
+     * `next` on a `doneToday` day, when it is tomorrow's). Never the mock. Leftovers other than the next read are
+     * counted in `earlier`, not listed; when the week alone is longer than the card, the rest is counted in `more`.
      */
     topics: z.array(z.object({ title: z.string(), state: z.enum(['done', 'now', 'next']) })),
+    /** Unfinished topics left from earlier weeks that are not listed in `topics` ("+12 from earlier weeks"). */
+    earlier: z.number().int().nonnegative(),
+    /** Topics of this week not listed in `topics`, because the card shows six rows at most ("+3 more this week"). */
+    more: z.number().int().nonnegative(),
     /**
-     * `topics` counted: how many are done of how many are listed ("This week: 1 of 5 topics"), so the card's count is
-     * always its list's (round 3, A36). `percent` is the path's (every published topic), never this week's.
+     * The whole week counted (`topics` plus `earlier` plus `more`): how many are done of how many it holds ("Week 2 of
+     * your plan: 1 of 5 topics", round 3, A36). `percent` is the path's (every published topic), never this week's.
      */
     thisWeek: z.object({ done: z.number().int().nonnegative(), total: z.number().int().nonnegative() }),
   }),

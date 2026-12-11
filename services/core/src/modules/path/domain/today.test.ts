@@ -10,7 +10,7 @@ const topics = [topic('fuo', 20, true), topic('ie', 128, true), topic('cap', 126
 const base = { topics, tasterSlug: 'fuo', segment: 'resident' as const, dailyMinutes: 30, start: '2026-12-10', today: '2026-12-10', finished: [] };
 const input = (p = plan(base), extra = {}) => ({
   plan: p, tasterSlug: 'fuo', today: '2026-12-10', start: '2026-12-10', exam: { id: 'exit-exam', name: 'Exit exam', date: '2028-05-15' },
-  dailyMinutes: 30 as const, activeDates: new Set<string>(), reminder: null, firstDay: true, ...extra,
+  dailyMinutes: 30 as const, activeDates: new Set<string>(), reminder: null, firstDay: true, finishedOn: new Map<string, string>(), ...extra,
 });
 
 describe('Today', () => {
@@ -76,11 +76,12 @@ describe('Today', () => {
     const finished = [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }];
     const done = plan({ ...base, dailyMinutes: 15, finished });
     expect(done.status).toBe('doneToday');
-    expect(topicsAround(done, 1).find((x) => x.title === 'Topic ie')?.state).toBe('next');
-    expect(topicsAround(done, 1).some((x) => x.state === 'now')).toBe(false);
+    const on = new Map(finished.map((f) => [f.slug, f.date] as const));
+    expect(topicsAround(done, 1, '2026-12-10', on).topics.find((x) => x.title === 'Topic ie')?.state).toBe('next');
+    expect(topicsAround(done, 1, '2026-12-10', on).topics.some((x) => x.state === 'now')).toBe(false);
     const ready = plan({ ...base, today: '2026-12-11', finished });
     expect(ready.status).toBe('ready');
-    expect(topicsAround(ready, 1).find((x) => x.title === 'Topic ie')?.state).toBe('now');
+    expect(topicsAround(ready, 1, '2026-12-10', on).topics.find((x) => x.title === 'Topic ie')?.state).toBe('now');
   });
 
   it('a finished week keeps its finished topics listed, and its count says so', () => {
@@ -95,15 +96,48 @@ describe('Today', () => {
     const p0 = { ...base, topics: many, tasterSlug: null, dailyMinutes: 15 as const };
     // One 12-minute topic a day at 15 minutes: week 1 holds the first seven.
     const w1 = todayFrom(input(plan(p0), { tasterSlug: null }));
-    expect(w1.progress.topics.map((x) => x.title)).toEqual(many.slice(0, 7).map((x) => x.title));
-    expect(w1.progress.thisWeek).toEqual({ done: 0, total: 7 });
+    // Seven this week, six rows: the seventh is counted, never dropped from the week (M1).
+    expect(w1.progress.topics.map((x) => x.title)).toEqual(many.slice(0, 6).map((x) => x.title));
+    expect(w1.progress).toMatchObject({ earlier: 0, more: 1, thisWeek: { done: 0, total: 7 } });
     // Day 9 (week 2) with three read: the four left from week 1 stay listed, then week 2's three; the path is 3 of 10.
     const finished = ['t0', 't1', 't2'].map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }));
     const w2 = todayFrom(input(plan({ ...p0, today: '2026-12-19', finished }), { tasterSlug: null, today: '2026-12-19', firstDay: false }));
     expect(w2.progress.week).toBe(2);
-    expect(w2.progress.topics.map((x) => x.title)).toEqual(many.slice(3, 10).map((x) => x.title));
+    // The next read (t3, left from week 1) is a row; the other three leftovers are one count, never three rows (M1).
+    expect(w2.progress.topics.map((x) => x.title)).toEqual(['t3', 't7', 't8', 't9'].map((s) => `Topic ${s}`));
     expect(w2.progress.topics[0]!.state).toBe('now');
-    expect(w2.progress).toMatchObject({ thisWeek: { done: 0, total: 7 }, topicsDone: 3, topicsTotal: 10, percent: 30 });
+    expect(w2.progress).toMatchObject({ earlier: 3, more: 0, thisWeek: { done: 0, total: 7 }, topicsDone: 3, topicsTotal: 10, percent: 30 });
+  });
+
+  it('caps the rows at six: leftovers collapse into one count, a long week is a window around the next read; the count is the whole week (M1)', () => {
+    const many = Array.from({ length: 40 }, (_, n) => topic(`t${String(n).padStart(2, '0')}`, 1, false));
+    // 60 minutes a day of 12-minute topics: five a day, 35 a week.
+    const p0 = { ...base, topics: many, tasterSlug: null, dailyMinutes: 60 as const };
+    const w1 = todayFrom(input(plan(p0), { tasterSlug: null, dailyMinutes: 60 }));
+    expect(w1.progress.topics).toHaveLength(6);
+    expect(w1.progress.topics[0]).toEqual({ title: 'Topic t00', state: 'now' });
+    expect(w1.progress).toMatchObject({ earlier: 0, more: 29, thisWeek: { done: 0, total: 35 } });
+    // Week 2 with nothing read: 35 left from week 1 (t00 is the next read, a row; 34 collapse), then week 2's five, of
+    // which four fit beside the earlier-weeks row.
+    const w2 = todayFrom(input(plan({ ...p0, today: '2026-12-17' }), { tasterSlug: null, dailyMinutes: 60, today: '2026-12-17', firstDay: false }));
+    expect(w2.progress.topics.map((x) => x.title)).toEqual(['t00', 't35', 't36', 't37', 't38'].map((s) => `Topic ${s}`));
+    expect(w2.progress).toMatchObject({ earlier: 34, more: 1, thisWeek: { done: 0, total: 40 } });
+    expect(w2.progress.topics.length + (w2.progress.earlier ? 1 : 0)).toBeLessThanOrEqual(6);
+  });
+
+  it('finishing a leftover during the week keeps it in the week: done rises by one, the total stays (M2)', () => {
+    const many = Array.from({ length: 10 }, (_, n) => topic(`t${n}`, 1, false));
+    const p0 = { ...base, topics: many, tasterSlug: null, dailyMinutes: 15 as const, today: '2026-12-19' };
+    const before = [['t0', '2026-12-11'], ['t1', '2026-12-11'], ['t2', '2026-12-11']] as const;
+    const w = (fin: ReadonlyArray<readonly [string, string]>) =>
+      todayFrom(input(plan({ ...p0, finished: fin.map(([slug, date]) => ({ slug, date, readingSeconds: null })) }), {
+        tasterSlug: null, today: '2026-12-19', firstDay: false, finishedOn: new Map(fin),
+      })).progress;
+    const a = w(before);
+    // t3, a week-1 leftover, finished on 19 Dec: week 2 (17 to 23 Dec) of a plan that started 10 Dec.
+    const b = w([...before, ['t3', '2026-12-19']]);
+    expect(b.thisWeek).toEqual({ done: a.thisWeek.done + 1, total: a.thisWeek.total });
+    expect(b.topics[0]).toEqual({ title: 'Topic t3', state: 'done' });
   });
 
   it('the week runs Monday to Sunday; the streak counts back from today, or from yesterday before today counts', () => {
