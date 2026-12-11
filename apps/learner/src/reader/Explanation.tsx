@@ -1,14 +1,15 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
-import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import { Button, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { tabBody, tabsFor, type TabId } from './explanationTabs';
 import { plain } from './model';
 import { ChoiceList } from './ChoiceList';
 import { optionState } from './options';
 import { StillConfused } from './StillConfused';
+import { TabBar } from './TabBar';
 import { readerButtons, useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
 
@@ -68,16 +69,7 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
         <StillConfused cards={q.stillConfused} onDone={() => setDeck(false)} />
       ) : (
         <>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.tabs, { borderBottomColor: t.border }]} contentContainerStyle={styles.tabRow}>
-            {tabs.map((x) => {
-              const on = x.id === tab;
-              return (
-                <Pressable key={x.id} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => setTab(x.id)} style={[styles.tab, on && { borderBottomColor: correct ? t.teal : t.amber }]}>
-                  <Text style={[styles.tabText, { color: on ? t.ink : t.muted }, on && styles.tabOn]}>{x.label}</Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
+          <TabBar tabs={tabs} value={tab} onChange={setTab} surface={variant === 'panel' ? t.panel : t.sheet} accent={correct ? t.teal : t.amber} />
           <View style={[styles.body, variant === 'panel' && { backgroundColor: t.surface, borderRadius: radius.md, padding: 14 }]}>
             {tabBody(q, tab, answer.chosen).map((p, i) => (
               <Rich key={i} serif spans={p} style={[styles.para, { color: t.body }]} />
@@ -104,11 +96,6 @@ const styles = StyleSheet.create({
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, marginTop: -6 },
   options: { marginTop: 4 },
   pick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
-  tabs: { borderBottomWidth: 1, flexGrow: 0 },
-  tabRow: { gap: 18 },
-  tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
-  tabText: { fontFamily: font.ui, fontSize: type.label.size },
-  tabOn: { fontFamily: font.uiSemibold },
   body: { gap: 8 },
   para: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
