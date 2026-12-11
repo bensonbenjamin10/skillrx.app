@@ -10,9 +10,12 @@ export function SessionStep({ n, title, line, now, done = false, last, large }: 
   return (
     <View style={[styles.step, large && styles.stepLarge]} accessibilityLabel={`${n ? `Step ${n}: ` : ''}${title}. ${line}${done ? '. Done.' : ''}`}>
       {last ? null : <View style={[styles.rail, large && styles.railLarge]} />}
-      <View style={[styles.dot, large && styles.dotLarge, done ? styles.dotDone : now ? styles.dotNow : styles.dotNext]}>
-        <Text style={[styles.n, !now && !done && styles.nNext, done && styles.nDone]}>{done ? '✓' : (n ?? '')}</Text>
-      </View>
+      {/* A lone step has no number, so no marker either: an empty teal circle meant nothing (A3-14). */}
+      {n === null && !done ? null : (
+        <View style={[styles.dot, large && styles.dotLarge, done ? styles.dotDone : now ? styles.dotNow : styles.dotNext]}>
+          <Text style={[styles.n, !now && !done && styles.nNext, done && styles.nDone]}>{done ? '✓' : n}</Text>
+        </View>
+      )}
       <View style={styles.text}>
         <Text style={[styles.title, large && styles.titleLarge]}>{title}</Text>
         <Text style={[styles.line, large && styles.lineLarge]}>{line}</Text>

@@ -43,7 +43,7 @@ describe('the reader and the meter', () => {
   });
   it("Today's line: minutes left, used up, nothing with a plan", () => {
     const now = new Date(2026, 11, 11, 21, 0);
-    expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('Free reading today · 3 of 15 min left');
+    expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('3 min free today');
     expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe('Free reading is back tomorrow at 6\u00a0am');
     // Before 6 am the same reset is today's.
     expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe('Free reading is back today at 6\u00a0am');

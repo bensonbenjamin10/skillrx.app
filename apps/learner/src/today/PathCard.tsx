@@ -38,7 +38,6 @@ export function PathCard({ today }: { today: Today }) {
         <Text style={styles.meta}>{`Week ${p.week} of ${p.weeks}${pace}`}</Text>
       </View>
       {/* An older core sends no topic list (the client does not parse the wire): the card reads without it. */}
-      {topics.length ? <Text style={styles.label}>This week</Text> : null}
       {topics.map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
       <View style={styles.bottom}>
         <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel="This week" accessibilityValue={{ min: 0, max: 100, now: percent }}>
@@ -57,7 +56,6 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   meta: { flexShrink: 1, textAlign: 'right', fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  label: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   pathRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   markBox: { width: 12, height: type.label.line, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5 },

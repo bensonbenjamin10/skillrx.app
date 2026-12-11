@@ -65,12 +65,14 @@ export function rupees(n: number): string {
   return `₹${rest ? `${rest},${last3}` : last3}`;
 }
 
-/** Today's line under the session (board "Today"): free reading left, or that it is used up. Null with a plan. */
+/**
+ * Today's line under the session (board "Today"): free reading left ("14 min free today", one line beside "See plans ›"
+ * on a phone: round 3, A3-13), or when it is back once used up. Null with a plan.
+ */
 export function todayLine(m: Meter | null, now: Date): string | null {
   if (!m || m.state === 'unlimited' || m.state === 'exempt') return null;
-  const total = Math.round(m.allowanceSeconds / 60);
   if (m.state === 'limit') return freeResetLabel(m.resetsAt, now);
-  return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
+  return `${minutesLeftOf(m.remainingSeconds)} min free today`;
 }
 
 /**
