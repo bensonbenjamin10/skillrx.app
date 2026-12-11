@@ -2,6 +2,7 @@ import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Skeleton } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RichLine } from './RichLine';
+import { RX_COPY } from './rx';
 import { sourceSide, type CardSource } from './source';
 
 interface Props {
@@ -48,6 +49,7 @@ export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote 
         {side.kind === 'topic' ? <Text style={styles.label}>{topicTitle.toUpperCase()}</Text> : null}
         {open}
       </View>
+      <Text style={styles.foot}>{RX_COPY.sourceFoot}</Text>
     </View>
   );
 }
@@ -61,5 +63,6 @@ const styles = StyleSheet.create({
   text: { fontFamily: font.note, fontSize: 17, lineHeight: 26, color: color.text },
   open: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6 },
   openText: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
+  foot: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted },
   openAfter: { fontFamily: font.ui, fontSize: 14, color: color.muted },
 });

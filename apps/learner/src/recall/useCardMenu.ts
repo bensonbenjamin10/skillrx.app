@@ -50,10 +50,13 @@ export function useCardMenu(setAside: (id: string) => void, takeBack: (id: strin
   );
 
   const report = useCallback(
-    (card: RecallCard) => {
+    (card: RecallCard, check?: { reason: string; onDone: () => void }) => {
       client.recall
-        .reportCard({ id: card.id }, {})
-        .then(() => setToast({ text: CARD_MENU.reported }))
+        .reportCard({ id: card.id }, check ? { reason: check.reason.slice(0, 500) } : {})
+        .then(() => {
+          check?.onDone();
+          setToast({ text: check ? CARD_MENU.reportedCheck : CARD_MENU.reported });
+        })
         .catch((e: unknown) => setToast({ text: e instanceof ApiCallError && e.code === 'RATE_LIMITED' ? CARD_MENU.reportLimited : CARD_MENU.reportFailed }));
     },
     [client],

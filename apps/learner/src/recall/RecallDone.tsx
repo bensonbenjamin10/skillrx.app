@@ -1,4 +1,4 @@
-import type { ComponentRef } from 'react';
+import type { ComponentRef, ReactNode } from 'react';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { StatePanel } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
@@ -17,6 +17,8 @@ interface Props {
   focus: boolean;
   /** Sends the waiting ratings now. */
   onResend: () => void;
+  /** Rx's line on today's slips and what to re-read (board RecallDone2), under the tiles once it has come. */
+  slips?: ReactNode;
 }
 
 /**
@@ -25,7 +27,7 @@ interface Props {
  * card that moved furthest, and that recall is free. The way on (today's topic, or
  * back to Today) is `RecallDoneActions`.
  */
-export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend }: Props) {
+export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, slips = null }: Props) {
   const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
   // Nothing rated in today's session (every card held back): only the cards in all.
   const tiles = [
@@ -53,6 +55,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend }:
           <Text style={styles.rxText}>{done.rx}</Text>
         </View>
       ) : null}
+      {slips}
       {waiting > 0 ? (
         <StatePanel announce="status" title={waitingRatings(waiting)} body="They're kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
       ) : null}

@@ -183,12 +183,12 @@ describe('recall done', () => {
     expect(isDone(r)).toBe(true);
     expect(summary(r)).toEqual({ cards: 6, firstTry: 5, secondTry: 1, line: "All 6 came back. Colonoscopy took a second try, so it's back tomorrow.", rx: null });
     // Got it on the second try: from the first rung, in 3 days.
-    expect(summary(rated([card(1), card(2)], 'forgot', 'gotIt', 'gotIt')).line).toBe("All 2 came back. Duke criteria 1 took a second try, so it's back in 3 days.");
+    expect(summary(rated([card(1), card(2)], 'forgot', 'gotIt', 'gotIt')).line).toBe("Both came back. Duke criteria 1 took a second try, so it's back in 3 days.");
   });
   it('a card forgotten every time did not come back; several second tries are counted', () => {
     const r = rated([card(1, { gotItInDays: 7 }), card(2), card(3)], 'gotIt', 'forgot', 'forgot', 'forgot', 'forgot', 'forgot', 'gotIt');
     expect(summary(r)).toEqual({ cards: 3, firstTry: 1, secondTry: 1, line: "2 of 3 came back. Duke criteria 3 took a second try, so it's back in 3 days. The one that didn't is back tomorrow.", rx: 'Duke criteria 1 came back again. It moves to a week from now.' });
-    expect(summary(rated([card(1), card(2)], 'forgot', 'forgot', 'hard', 'gotIt')).line).toBe("All 2 came back. 2 took a second try, so they're back within 3 days.");
+    expect(summary(rated([card(1), card(2)], 'forgot', 'forgot', 'hard', 'gotIt')).line).toBe("Both came back. 2 took a second try, so they're back within 3 days.");
   });
   it('reopened mid-session (a reload, another device): the done screen counts the whole session from the server’s ratings', () => {
     const earlier = [
@@ -202,12 +202,12 @@ describe('recall done', () => {
     expect(isDone(r)).toBe(true);
     expect(summary(r)).toMatchObject({ cards: 3, firstTry: 2, secondTry: 1, line: "All 3 came back. Duke criteria 1 took a second try, so it's back in 3 days." });
     // Opened after every card was rated: the counts are still the session's (the card's name is not on the wire then).
-    expect(summary(startRun(today([], [...earlier, { answerId: id(82), cardId: id(1), rating: 'hard' }])))).toMatchObject({ cards: 2, firstTry: 1, secondTry: 1, line: "All 2 came back. One card took a second try, so it's back tomorrow." });
+    expect(summary(startRun(today([], [...earlier, { answerId: id(82), cardId: id(1), rating: 'hard' }])))).toMatchObject({ cards: 2, firstTry: 1, secondTry: 1, line: "Both came back. One card took a second try, so it's back tomorrow." });
     // A rating kept on the device that the server had already recorded is counted once.
     const kept = applyKept(startRun(today([card(3)], earlier)), [{ sessionId: id(99), cardId: id(3), rating: 'gotIt', answerId: id(82) }]);
     expect(summary({ ...kept, earlier: [...earlier, { answerId: id(82), cardId: id(3), rating: 'gotIt' }] }).cards).toBe(3);
   });
   it('all remembered, nothing moved a week: no Rx line', () => {
-    expect(summary(rated([card(1), card(2)], 'gotIt', 'hard'))).toMatchObject({ line: 'All 2 came back.', firstTry: 2, secondTry: 0, rx: null });
+    expect(summary(rated([card(1), card(2)], 'gotIt', 'hard'))).toMatchObject({ line: 'Both came back.', firstTry: 2, secondTry: 0, rx: null });
   });
 });

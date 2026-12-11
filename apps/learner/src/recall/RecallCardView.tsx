@@ -1,10 +1,11 @@
-import type { ComponentRef } from 'react';
+import type { ComponentRef, ReactNode } from 'react';
 import type { RecallCard } from '@skillrx/contracts';
 import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusWhen } from './focus';
 import { chipOf, plain, splitBack } from './model';
 import { RichLine } from './RichLine';
+import { type Angle, RX_COPY } from './rx';
 
 interface Props {
   card: RecallCard;
@@ -19,6 +20,14 @@ interface Props {
   onOpenNote: () => void;
   /** The topic and "Open in note" under the card; off on a wide tablet, where the source block beside it has them. */
   withSource?: boolean;
+  /** Rx's new angle on a card that came back (board RecallAngle): its stem replaces the card's front; the answer stays. */
+  angle?: Angle | null;
+  /** Under the question, before the answer: "Your answer · optional" (board RecallAsk). Outside the tap target. */
+  field?: ReactNode;
+  /** Above the answer once Rx has checked: what the doctor wrote and Rx's line (board RecallChecked). The stem shrinks. */
+  checked?: ReactNode;
+  /** Under the answer: why it slips for this doctor, and reporting the check. */
+  verdict?: ReactNode;
 }
 
 /**
@@ -26,9 +35,10 @@ interface Props {
  * a miss, and the prompt), then, after a tap on the card or "Show answer", the answer, what the doctor picked when it
  * was a quick check, and where it comes from with "Open in note" (which keeps recall's place).
  */
-export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote, withSource = true }: Props) {
+export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote, withSource = true, angle = null, field = null, checked = null, verdict = null }: Props) {
   const prompt = useFocusWhen<ComponentRef<typeof View>>(focus);
-  const chip = chipOf(card);
+  const chip = angle ? { label: RX_COPY.angleChip, kind: RX_COPY.angleKind, tone: 'miss' as const } : chipOf(card);
+  const front = angle ? [{ text: angle.stem }] : card.front;
   const { answer, why } = splitBack(card);
   const miss = chip.tone === 'miss';
   const body = (
@@ -37,21 +47,25 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
         <Text style={[styles.chip, miss ? styles.chipMiss : styles.chipNote]}>{chip.label}</Text>
         {chip.kind ? <Text style={styles.kind}>{chip.kind}</Text> : null}
       </View>
-      <RichLine serif spans={card.front} style={[styles.front, wide && styles.frontWide]} />
+      <RichLine serif spans={front} style={[styles.front, wide && styles.frontWide, revealed && checked ? styles.frontSmall : null]} />
+      {angle ? <Text style={styles.angle}>{RX_COPY.angleLine(angle.page)}</Text> : null}
       {revealed ? (
         <View style={styles.answer}>
+          {checked}
           <Text style={styles.answerLabel}>ANSWER</Text>
           <RichLine serif spans={answer} style={[why ? styles.answerText : styles.back, wide && (why ? styles.answerWide : styles.backWide)]} />
           {why ? <RichLine spans={why} style={[styles.why, wide && styles.whyWide]} /> : null}
-          {card.youPicked ? (
+          {/* What they picked belongs to the card's own wording, and repeats what "You wrote" already says. */}
+          {card.youPicked && !angle && !checked ? (
             <Text style={styles.picked}>
               {`You picked ${card.youPicked.option}. `}
               {card.youPicked.text.map((s) => s.text).join('')}
               {card.youPicked.sure ? ' · you were sure' : ''}
             </Text>
           ) : null}
+          {verdict}
         </View>
-      ) : (
+      ) : field ? null : (
         <View style={styles.hidden}>
           <Text style={styles.hint}>Think of the answer, then tap the card to see it.</Text>
         </View>
@@ -66,7 +80,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
         <Pressable
           ref={prompt}
           accessibilityRole="button"
-          accessibilityLabel={`${position}. ${chip.label}. ${plain(card.front)}`}
+          accessibilityLabel={`${position}. ${chip.label}. ${plain(front)}`}
           accessibilityHint="Shows the answer"
           onPress={onReveal}
           style={styles.inner}
@@ -74,6 +88,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
           {body}
         </Pressable>
       )}
+      {!revealed && field ? <View style={styles.field}>{field}</View> : null}
       {withSource ? (
         <View style={styles.source}>
           <Text numberOfLines={1} style={styles.topic}>{card.topicTitle}</Text>
@@ -99,6 +114,7 @@ const styles = StyleSheet.create({
   kind: { fontFamily: font.ui, fontSize: 12, color: color.muted },
   front: { fontFamily: font.note, fontSize: 19, lineHeight: 28, color: color.ink },
   frontWide: { fontSize: 21, lineHeight: 31 },
+  frontSmall: { fontSize: 16, lineHeight: 23, color: color.textSecondary },
   answer: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, gap: space.sm },
   answerLabel: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.4, color: color.teal },
   back: { fontFamily: font.note, fontSize: 17, lineHeight: 26, color: color.ink },
@@ -108,6 +124,8 @@ const styles = StyleSheet.create({
   why: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
   whyWide: { fontSize: 16, lineHeight: 24 },
   picked: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
+  angle: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.textSecondary },
+  field: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, marginTop: 14 },
   hidden: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, paddingBottom: space.xs },
   hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
   source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, marginTop: space.xs },

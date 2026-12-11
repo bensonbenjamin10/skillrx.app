@@ -218,6 +218,16 @@ Migration `0024`, generated.
 Logged: `RECALL_CHECKED` (verdict, angle, whether why-slips was given; never the answer), `RECALL_ANGLE_MADE`,
 `RECALL_ANGLE_UNUSABLE`, `RECALL_CHECK_RATE_LIMITED`, `RECALL_CHECK_ID_REUSED`; each model call is `AI_CALL` with latency and tokens.
 
+
+### On the doctor's screen (part 2)
+Typing is optional: an empty field leaves Show answer as before; text turns the pair into Show answer + Check my answer
+(Enter checks on desktop web). The app waits at most 3 s, then shows the answer with "Rx couldn't check this one" and
+Check again. Show answer during a check drops the late result. Once checked the card reads: stem (smaller), You wrote,
+Rx's line with the page (opens the note), the answer, why it slips, Report this check (a card report with the check as
+reason). Rx's suggested rating is the filled button; ratings ignore taps for 400 ms after the answer opens. A new angle is
+fetched while the card waits one place back and is used only if it arrived before the card came up. The done screen adds
+Rx's slips line and blocks to re-read under the tiles.
+
 ## Clients
 
 The reader (`apps/learner/app/topic/[slug].tsx`, R1-04) loads the topic (`content`) and this state together; restores
