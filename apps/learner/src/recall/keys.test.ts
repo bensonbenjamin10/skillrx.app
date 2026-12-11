@@ -9,6 +9,10 @@ describe('recall keys on the web (board "Recall, web")', () => {
     expect(keyAction('2', true, true)).toEqual({ kind: 'rate', rating: 'hard' });
     expect(keyAction('3', true, true)).toEqual({ kind: 'rate', rating: 'gotIt' });
   });
+  it('Space and Enter after the answer opens rate nothing: no filled default is assumed (Rx could not check: none is)', () => {
+    expect(keyAction('Enter', true, true)).toBeNull();
+    expect(keyAction(' ', true, true)).toBeNull();
+  });
   it('never while typing or with a modifier, and nothing for other keys', () => {
     expect(keyAction('1', true, false)).toBeNull();
     expect(keyAction('x', true, true)).toBeNull();
