@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { PushPlatform } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { pushDevices } from '@skillrx/db/schema/messaging';
-import { inArray } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { PushDeviceRecord } from '../domain/model';
 import type { PushDevices } from './devices';
@@ -29,5 +29,13 @@ export class DrizzlePushDevices implements PushDevices {
     if (!tokens.length) return 0;
     const gone = await this.handle.db.delete(pushDevices).where(inArray(pushDevices.token, [...tokens])).returning({ id: pushDevices.id });
     return gone.length;
+  }
+
+  async removeOf(doctorId: string, token: string): Promise<boolean> {
+    const gone = await this.handle.db
+      .delete(pushDevices)
+      .where(and(eq(pushDevices.token, token), eq(pushDevices.doctorId, doctorId)))
+      .returning({ id: pushDevices.id });
+    return gone.length > 0;
   }
 }

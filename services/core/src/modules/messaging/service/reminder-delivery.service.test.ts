@@ -12,6 +12,7 @@ const devices = (rows: Array<{ doctorId: string; token: string }>) => {
       removed.push(...tokens);
       return Promise.resolve(tokens.length);
     },
+    removeOf: () => Promise.reject(new Error('unused')),
   };
   return { port, removed };
 };

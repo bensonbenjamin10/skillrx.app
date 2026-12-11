@@ -13,8 +13,12 @@ const TIMEOUT_MS = 8000;
 
 /** The number is not one Twilio can message: invalid, not a mobile, not a valid WhatsApp recipient. */
 const INVALID_NUMBER = new Set([21211, 21614, 63024]);
-/** The recipient replied STOP (or blocked the sender). */
-const OPTED_OUT = new Set([21610, 63030]);
+/**
+ * The doctor cannot be sent this message: they replied STOP (21610), or Meta withheld it as marketing the recipient
+ * gets no more of (63049) or as part of its per-user marketing limits (63050). If the reminder template was ever
+ * re-categorised from Utility to Marketing, these are how it shows (messaging.md).
+ */
+const OPTED_OUT = new Set([21610, 63049, 63050]);
 /** Throttled: the account's API limit, WhatsApp's rate limit, or the sender's per-recipient limit. */
 const RATE_LIMITED = new Set([20429, 63018, 14107, 63038]);
 
@@ -59,7 +63,8 @@ export class TwilioWhatsAppAdapter implements WhatsAppPort {
       if (OPTED_OUT.has(code)) return { ok: false, code: 'WHATSAPP_OPTED_OUT' };
       if (RATE_LIMITED.has(code) || res.status === 429) return { ok: false, code: 'WHATSAPP_RATE_LIMITED' };
       if (res.status >= 500) return { ok: false, code: 'WHATSAPP_UNAVAILABLE' };
-      // Bad credentials, an unknown sender or template, variables the template does not take: our setup.
+      // Bad credentials, an unknown sender or template, variables the template does not take (63030: a parameter the
+      // channel does not support): our setup.
       return { ok: false, code: 'WHATSAPP_REFUSED' };
     } catch (e) {
       log.warn('TWILIO_WHATSAPP_UNREACHABLE', 'twilio messages unreachable', { error: e instanceof Error ? e.name : 'unknown' });

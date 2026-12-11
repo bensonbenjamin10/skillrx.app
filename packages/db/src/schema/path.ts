@@ -38,6 +38,12 @@ export const profiles = path.table(
     /** The channels the doctor chose for the reminder; engagement's scheduler sends on them (R1-13). */
     reminderPush: boolean('reminder_push').notNull().default(false),
     reminderWhatsapp: boolean('reminder_whatsapp').notNull().default(false),
+    /**
+     * When the reminder's time (or the zone it is read in) was last set. A reminder whose time today came before this
+     * is not sent today: setting 9 pm at 9:05 pm starts tomorrow, it never fires within the minute (R1-13). Null: set
+     * before this column existed, no limit.
+     */
+    reminderSetAt: timestamp('reminder_set_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

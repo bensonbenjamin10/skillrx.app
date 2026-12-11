@@ -24,6 +24,11 @@ describe('the reminder’s words', () => {
     expect(pushText(salutation(null), workOf(today({}))!).body).toBe('Today: Infective endocarditis · 18 min');
     expect(salutation('Dr.')).toBeNull();
   });
+  it('a title typed into the name is not doubled: "Dr.Asha" and "Doctor Asha" are Dr Asha; "Drew" stays Drew', () => {
+    expect(salutation('Dr.Asha')).toBe('Dr Asha');
+    expect(salutation('Doctor Asha')).toBe('Dr Asha');
+    expect(salutation('Drew')).toBe('Dr Drew');
+  });
   it('fills the WhatsApp template’s variables, with "Doctor" when there is no name', () => {
     expect(whatsappVariables(null, workOf(today({}))!, 'https://skillrx.app/today')).toEqual({ '1': 'Doctor', '2': 'Infective endocarditis · 18 min', '3': 'https://skillrx.app/today' });
   });

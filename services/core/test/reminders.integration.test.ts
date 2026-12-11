@@ -5,8 +5,10 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { RemindersService } from '../src/modules/engagement';
+import { dueTimes, windowTimes } from '../src/modules/engagement/domain/schedule';
 import { REMINDER_LOG, type ReminderLog } from '../src/modules/engagement/repository/reminders';
 import { PUSH, WHATSAPP, type PushMessage, type PushPort, type WhatsAppPort } from '../src/modules/messaging';
+import { ReminderAudienceService } from '../src/modules/path';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -18,7 +20,7 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const CODE = '424242';
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+9197${n}${run.slice(1)}`;
+const phone = (n: number) => `+919${n < 10 ? `7${n}` : n}${run.slice(1)}`;
 const book = `reminder-book-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const MIN = 60_000;
@@ -126,6 +128,13 @@ beforeAll(async () => {
   await make('toolate', 7, 'Toolate', { time: hhmm(at(-130), calm), timezone: calm, push: true, whatsapp: false }, [token('toolate')]);
   await make('race', 8, 'Race', { time: hhmm(at(70), calm), timezone: calm, push: true, whatsapp: true }, [token('race')]);
   await make('cara', 9, 'Cara', { time: hhmm(at(80), calm), timezone: calm, push: false, whatsapp: true });
+  await make('dst', 10, 'Dst', { time: '02:30', timezone: 'America/New_York', push: true, whatsapp: false });
+  await make('justset', 11, 'Justset', { time: hhmm(at(-1), calm), timezone: calm, push: true, whatsapp: false }, [token('justset')]);
+  await make('crash', 12, 'Dr Crash Rao', { time: hhmm(at(30), calm), timezone: calm, push: true, whatsapp: false }, [token('crash')]);
+  await make('midsend', 13, 'Midsend', { time: hhmm(at(30), calm), timezone: calm, push: true, whatsapp: false }, [token('midsend')]);
+  await make('fresh', 14, 'Fresh', { time: hhmm(at(30), calm), timezone: calm, push: true, whatsapp: false }, [token('fresh')]);
+  // The late doctors set their reminder yesterday (a time set after it passed today would wait for tomorrow).
+  for (const k of ['late', 'toolate']) await sql`update path.profiles set reminder_set_at = now() - interval '1 day' where doctor_id = ${doctors[k]!.id}`;
 
   // The done doctor finishes today's topic: Today has nothing left (a 15-minute day holds one 12-minute topic).
   const done = doctors.done!;
@@ -159,6 +168,11 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     expect(await rowOf(doctors.toolate!)).toBeUndefined();
   });
 
+  it('2b. a time set after it had passed today does not fire within the minute: it starts tomorrow', async () => {
+    expect(pushesTo(token('justset'))).toEqual([]);
+    expect(await rowOf(doctors.justset!)).toBeUndefined();
+  });
+
   it('3. at the time, in India and behind UTC: push and WhatsApp from the doctor’s real Today, linking to Today', async () => {
     await tick(at(10));
     const asha = doctors.asha!;
@@ -173,6 +187,31 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     expect(await rowOf(doctors.ben!)).toMatchObject({ status: 'sent', push_outcome: null, whatsapp_outcome: 'SENT' });
     const laDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(at(10).getTime() - 6 * 60 * MIN));
     expect((await rowOf(doctors.ben!))!.reading_day).toBe(laDay);
+  });
+
+  it('3b. a claim that never reached a vendor (the process died) is claimed again once stale; one mid-send is never retried', async () => {
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: calm }).format(new Date(at(30).getTime() - 6 * 60 * MIN));
+    const row = (d: Doc, status: string, claimedAt: Date) =>
+      sql`insert into engagement.reminders (doctor_id, reading_day, due_at, claimed_at, status) values (${d.id}, ${day}, ${at(30)}, ${claimedAt}, ${status})`;
+    await row(doctors.crash!, 'claimed', at(24)); // six minutes before the tick: stale
+    await row(doctors.midsend!, 'sending', at(24)); // a vendor may have it
+    await row(doctors.fresh!, 'claimed', at(28)); // two minutes: maybe still being sent by a live process
+    await tick(at(30));
+    expect(pushesTo(token('crash'))).toHaveLength(1);
+    expect(pushesTo(token('crash'))[0]!.body).toMatch(/^Dr Crash, today: /);
+    expect(await rowOf(doctors.crash!)).toMatchObject({ status: 'sent', push_outcome: 'SENT' });
+    expect(pushesTo(token('midsend'))).toEqual([]);
+    expect(await rowOf(doctors.midsend!)).toMatchObject({ status: 'sending' });
+    expect(pushesTo(token('fresh'))).toEqual([]);
+    expect(await rowOf(doctors.fresh!)).toMatchObject({ status: 'claimed' });
+  });
+
+  it('3c. the audience lookup on a spring-forward night finds a 02:30 reminder the clocks skipped', async () => {
+    const now = new Date('2026-03-08T07:30:00Z'); // 03:30 EDT, an hour after 02:30 would have been
+    const listed = await app.get(ReminderAudienceService).at('America/New_York', windowTimes(now, 'America/New_York'));
+    const dst = listed.find((x) => x.doctorId === doctors.dst!.id);
+    expect(dst).toMatchObject({ time: '02:30' });
+    expect(dueTimes(now, 'America/New_York', [dst!.time]).get('02:30')).toEqual({ readingDay: '2026-03-07', dueAt: now });
   });
 
   it('4. a token Expo reports dead is removed; the reminder still counts as sent by the live device', async () => {
@@ -206,8 +245,9 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     expect(pushesTo(token('race'))).toHaveLength(1);
     expect(whatsappsTo(doctors.race!)).toHaveLength(1);
     const store = app.get<ReminderLog>(REMINDER_LOG);
-    const ids = await Promise.all([store.claim(doctors.race!.id, '2001-01-01', at(0), at(0)), store.claim(doctors.race!.id, '2001-01-01', at(0), at(0))]);
-    expect(ids.filter(Boolean)).toHaveLength(1);
+    const one = [{ doctorId: doctors.race!.id, readingDay: '2001-01-01', dueAt: at(0) }];
+    const ids = await Promise.all([store.claim(one, at(0), at(-5)), store.claim(one, at(0), at(-5))]);
+    expect(ids.filter((m) => m.size).length).toBe(1);
   });
 
   it('8. WhatsApp not configured: skipped with a typed code, never a failure', async () => {
@@ -216,7 +256,11 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     expect(await rowOf(doctors.cara!)).toMatchObject({ status: 'skipped', code: 'NO_CHANNEL', whatsapp_outcome: 'WHATSAPP_NOT_CONFIGURED' });
   });
 
-  it('9. signing out with the install’s push token stops its reminders', async () => {
+  it('9. signing out with the install’s push token stops its reminders; only the signed-out doctor’s own token goes', async () => {
+    // Another doctor's session, or none, cannot unregister someone else's device.
+    expect((await call('POST', '/v1/auth/sign-out', { refreshToken: doctors.ben!.refresh, pushToken: token('race') }, '')).status).toBe(200);
+    await call('POST', '/v1/auth/sign-out', { pushToken: token('race') }, '');
+    expect(await sql`select 1 from messaging.push_devices where token = ${token('race')}`).toHaveLength(1);
     const asha = doctors.asha!;
     expect((await call('POST', '/v1/auth/sign-out', { refreshToken: asha.refresh, pushToken: token('asha') }, '')).status).toBe(200);
     expect(await sql`select 1 from messaging.push_devices where token = ${token('asha')}`).toHaveLength(0);

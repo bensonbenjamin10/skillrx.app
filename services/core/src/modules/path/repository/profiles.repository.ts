@@ -51,11 +51,11 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory, Remind
   }
 
   async setReminder(doctorId: string, r: Reminder, now: Date): Promise<boolean> {
-    return this.onFinished(doctorId, { reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, updatedAt: now });
+    return this.onFinished(doctorId, { reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, reminderSetAt: now, updatedAt: now });
   }
 
   async clearReminder(doctorId: string, now: Date): Promise<boolean> {
-    return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, updatedAt: now });
+    return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, reminderSetAt: null, updatedAt: now });
   }
 
   /** A finished doctor with a reminder time and a channel on. */
@@ -69,14 +69,25 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory, Remind
   async remindersAt(zone: string, times: readonly string[]): Promise<ReminderSubscriber[]> {
     if (!times.length) return [];
     const rows = await this.handle.db
-      .select({ doctorId: profiles.doctorId, time: profiles.reminderTime, timezone: profiles.timezone, push: profiles.reminderPush, whatsapp: profiles.reminderWhatsapp })
+      .select({
+        doctorId: profiles.doctorId,
+        time: profiles.reminderTime,
+        timezone: profiles.timezone,
+        push: profiles.reminderPush,
+        whatsapp: profiles.reminderWhatsapp,
+        setAt: profiles.reminderSetAt,
+      })
       .from(profiles)
       .where(and(this.subscribed, eq(profiles.timezone, zone), inArray(profiles.reminderTime, [...times])));
-    return rows.map((r) => ({ doctorId: r.doctorId, time: r.time!, timezone: r.timezone!, push: r.push, whatsapp: r.whatsapp }));
+    return rows.map((r) => ({ doctorId: r.doctorId, time: r.time!, timezone: r.timezone!, push: r.push, whatsapp: r.whatsapp, setAt: r.setAt }));
   }
 
   async setTimezone(doctorId: string, timezone: string, now: Date): Promise<void> {
-    await this.handle.db.update(profiles).set({ timezone, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+    // A new zone moves the reminder's instant: it counts as setting the reminder again (no instant send on a trip).
+    await this.handle.db
+      .update(profiles)
+      .set({ timezone, reminderSetAt: sql`case when ${profiles.timezone} is distinct from ${timezone} then ${now.toISOString()}::timestamptz else ${profiles.reminderSetAt} end`, updatedAt: now })
+      .where(eq(profiles.doctorId, doctorId));
   }
 
   /** Writes `set` on a finished profile; false (nothing written) before onboarding is finished. */

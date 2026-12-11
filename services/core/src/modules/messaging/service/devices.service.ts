@@ -18,7 +18,7 @@ export class PushDevicesService implements DeviceSignOut {
     return { device: { id: d.id, platform: d.platform, registeredAt: d.createdAt.toISOString(), lastSeenAt: d.lastSeenAt.toISOString() } };
   }
 
-  async forgetPushToken(token: string): Promise<void> {
-    if (await this.devices.remove([token])) log.info('MESSAGING_PUSH_DEVICE_SIGNED_OUT', 'a push device was forgotten on sign-out');
+  async forgetPushToken(token: string, doctorId: string): Promise<void> {
+    if (await this.devices.removeOf(doctorId, token)) log.info('MESSAGING_PUSH_DEVICE_SIGNED_OUT', 'a push device was forgotten on sign-out');
   }
 }

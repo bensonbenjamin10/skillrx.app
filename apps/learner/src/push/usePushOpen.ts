@@ -11,6 +11,7 @@ export function usePushOpen(): void {
   const { status } = useSession();
   useEffect(() => {
     if (status !== 'signedIn') return;
-    return push.onOpen((url) => router.push(url as never));
+    // navigate, not push: a doctor already on Today (or with Today under them) goes back to it, not to a second copy.
+    return push.onOpen((url) => router.navigate(url as never));
   }, [status]);
 }

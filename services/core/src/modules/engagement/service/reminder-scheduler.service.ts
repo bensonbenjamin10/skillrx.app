@@ -15,8 +15,11 @@ const FIRST_TICK_MS = 5_000;
  */
 @Injectable()
 export class ReminderScheduler implements OnApplicationBootstrap, OnApplicationShutdown {
+  private first: NodeJS.Timeout | null = null;
   private timer: NodeJS.Timeout | null = null;
   private running: Promise<unknown> | null = null;
+  /** Aborted on shutdown: a running tick finishes its chunk and starts no other. */
+  private readonly stop = new AbortController();
 
   constructor(
     @Inject(RemindersService) private readonly reminders: RemindersService,
@@ -29,23 +32,34 @@ export class ReminderScheduler implements OnApplicationBootstrap, OnApplicationS
       return;
     }
     runWithTrace('boot', () => log.info('REMINDERS_ON', 'daily reminders are on: checking every minute'));
-    const first = setTimeout(() => this.fire(), FIRST_TICK_MS);
-    first.unref();
+    this.first = setTimeout(() => {
+      this.first = null;
+      this.fire();
+    }, FIRST_TICK_MS);
+    this.first.unref();
     this.timer = setInterval(() => this.fire(), TICK_MS);
     this.timer.unref();
   }
 
   private fire(): void {
-    if (this.running) return;
+    if (this.running || this.stop.signal.aborted) return;
     this.running = this.reminders
-      .tick()
+      .tick(new Date(), this.stop.signal)
       .catch((e: unknown) => runWithTrace('reminders', () => log.error('REMINDER_TICK_FAILED', e instanceof Error ? e.message : String(e))))
       .finally(() => {
         this.running = null;
       });
   }
 
+  /**
+   * Stops the clock and lets a running tick end after its current chunk, so a deploy's drain (Railway sends SIGTERM,
+   * then waits RAILWAY_DEPLOYMENT_DRAINING_SECONDS) usually sees the tick finish. A tick cut off anyway leaves rows
+   * `claimed` (claimed again later) or `sending` (never retried): ADR-0006.
+   */
   async onApplicationShutdown(): Promise<void> {
+    this.stop.abort();
+    if (this.first) clearTimeout(this.first);
+    this.first = null;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
     await this.running;

@@ -9,15 +9,27 @@ import { type DeliveryOutcome, ReminderDeliveryService } from '../../messaging';
 import { ReminderAudienceService, type ReminderSubscriber, TodayService } from '../../path';
 import { type DayWork, pushText, salutation, whatsappVariables, workOf } from '../domain/message';
 import { NOTHING_TO_DO, settle, type Settlement } from '../domain/outcome';
-import { dueReminder, windowTimes } from '../domain/schedule';
+import { planDue, windowTimes } from '../domain/schedule';
 import { pairKey, REMINDER_LOG, type ReminderLog } from '../repository/reminders';
 
-/** At most this many reminders per tick; the rest wait for the next minute (the late window is two hours). */
-export const MAX_PER_TICK = 1000;
-/** Reminders claimed and sent together: one push batch, then the WhatsApp sends. */
+/**
+ * At most this many reminders per tick; the rest wait for the next minute (the late window is two hours). Sized for the
+ * cluster at the picker's quick picks (most doctors choose 9 pm in India): a chunk of 100 is one claim statement, about
+ * 25 rounds of 4 Today reads and one push batch, around a second or two without WhatsApp, so 3000 fits the tick's time
+ * budget on push. WhatsApp's per-message calls are slower; the budget, not this cap, then ends the tick early.
+ */
+export const MAX_PER_TICK = 3000;
+/** Reminders claimed (one statement) and sent together: one push batch, then the WhatsApp sends. */
 const CHUNK = 100;
 /** Doctors whose Today is read, or WhatsApp messages sent, at once (small: the pool also serves requests). */
 const PARALLEL = 4;
+/** No new chunk starts after this long into a tick, so a tick ends inside its minute and the lock's idle limit. */
+export const TICK_BUDGET_MS = 45_000;
+/**
+ * A row still `claimed` (never `sending`) this long after its claim belongs to a process that died before any vendor:
+ * a later tick claims it again, inside the late window (ADR-0006). Far above any chunk's claim-to-send time.
+ */
+export const STALE_CLAIM_MS = 5 * 60_000;
 
 interface Due {
   sub: ReminderSubscriber;
@@ -78,46 +90,69 @@ export class RemindersService {
     return `${(this.env.LEARNER_WEB_URL ?? 'http://localhost:8081').replace(/\/+$/, '')}/today`;
   }
 
-  /** One tick at `now`, under the scheduler's lock and its own trace id. */
-  tick(now = new Date()): Promise<TickReport> {
+  /**
+   * One tick at `now`, under the scheduler's lock and its own trace id. `stop` (shutdown) ends it between chunks: what
+   * was claimed is sent, nothing new starts.
+   */
+  tick(now = new Date(), stop?: AbortSignal): Promise<TickReport> {
     return runWithTrace(`reminders-${randomUUID()}`, async () => {
       const report: TickReport = { locked: false, due: 0, claimed: 0, sent: 0, failed: 0, skipped: 0 };
-      const ran = await this.store.withTickLock(() => this.run(now, report));
+      const ran = await this.store.withTickLock(() => this.run(now, report, stop));
       if (!ran) report.locked = true;
       else if (report.claimed) log.info('REMINDER_TICK', 'reminders sent this minute', { ...report });
       return report;
     });
   }
 
-  private async run(now: Date, report: TickReport): Promise<void> {
+  private async run(now: Date, report: TickReport, stop?: AbortSignal): Promise<void> {
+    const started = Date.now();
+    const staleBefore = new Date(now.getTime() - STALE_CLAIM_MS);
     const due = await this.findDue(now);
-    const handled = await this.store.handled(due.map((d) => ({ doctorId: d.sub.doctorId, readingDay: d.readingDay })));
+    const handled = await this.store.handled(due.map((d) => ({ doctorId: d.sub.doctorId, readingDay: d.readingDay })), staleBefore);
     const todo = due.filter((d) => !handled.has(pairKey(d.sub.doctorId, d.readingDay))).sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime());
     report.due = todo.length;
-    if (todo.length > MAX_PER_TICK) log.warn('REMINDER_BACKLOG', 'more reminders are due than one tick sends', { due: todo.length, max: MAX_PER_TICK });
     const batch = todo.slice(0, MAX_PER_TICK);
-    for (let i = 0; i < batch.length; i += CHUNK) await this.sendChunk(batch.slice(i, i + CHUNK), now, report);
+    let done = 0;
+    for (; done < batch.length; done += CHUNK) {
+      if (stop?.aborted || Date.now() - started > TICK_BUDGET_MS) break;
+      await this.sendChunk(batch.slice(done, done + CHUNK), now, staleBefore, report);
+    }
+    const left = todo.length - Math.min(done, batch.length);
+    // Error level: a backlog means doctors get their reminder late (up to two hours), the signal to add a worker.
+    if (left > 0)
+      log.error('REMINDER_BACKLOG', 'more reminders are due than this tick sent; the rest wait for the next minute', {
+        due: todo.length,
+        attempted: Math.min(done, batch.length),
+        left,
+        max: MAX_PER_TICK,
+        elapsedMs: Date.now() - started,
+        stopped: stop?.aborted ?? false,
+      });
   }
 
-  /** Every doctor whose reminder is due at `now`, by zone: the zone's recent wall-clock times, then the exact rule. */
+  /**
+   * Every doctor whose reminder is due at `now`, by zone: the zone's wall-clock times over the window (with any it
+   * skipped), then the exact rule once per distinct time (`planDue`), not per doctor.
+   */
   private async findDue(now: Date): Promise<Due[]> {
     const out: Due[] = [];
     for (const zone of await this.audience.zones()) {
       if (!isTimeZone(zone)) continue;
-      for (const sub of await this.audience.at(zone, windowTimes(now, zone))) {
-        const d = dueReminder(now, sub.time, sub.timezone);
-        if (d) out.push({ sub, ...d });
-      }
+      out.push(...planDue(now, zone, await this.audience.at(zone, windowTimes(now, zone))));
     }
     return out;
   }
 
-  private async sendChunk(chunk: readonly Due[], now: Date, report: TickReport): Promise<void> {
-    const claimed: Array<Due & { id: string }> = [];
-    for (const d of chunk) {
-      const id = await this.store.claim(d.sub.doctorId, d.readingDay, d.dueAt, now);
-      if (id) claimed.push({ ...d, id });
-    }
+  private async sendChunk(chunk: readonly Due[], now: Date, staleBefore: Date, report: TickReport): Promise<void> {
+    const ids = await this.store.claim(
+      chunk.map((d) => ({ doctorId: d.sub.doctorId, readingDay: d.readingDay, dueAt: d.dueAt })),
+      now,
+      staleBefore,
+    );
+    const claimed = chunk.flatMap((d) => {
+      const id = ids.get(pairKey(d.sub.doctorId, d.readingDay));
+      return id ? [{ ...d, id }] : [];
+    });
     report.claimed += claimed.length;
     const settled = (s: Settlement) => {
       report[s.status] += 1;
@@ -140,7 +175,13 @@ export class RemindersService {
         return null;
       }
     });
-    const ready = prepared.filter((r): r is Ready => r !== null);
+    // `sending` just before the first vendor call: from here a crash leaves the row unretried (a vendor may have it).
+    // A row a later tick claimed again meanwhile (this one was stale) is no longer ours and is not sent.
+    const sending = await this.store.markSending(
+      prepared.flatMap((r) => (r ? [r.id] : [])),
+      now,
+    );
+    const ready = prepared.filter((r): r is Ready => r !== null && sending.has(r.id));
     const pushed = await this.push(ready.filter((r) => r.sub.push));
     const whatsapp = await mapLimit(ready, PARALLEL, (r) => this.whatsapp(r));
     const outcomes = ready.map((r, n) => ({ r, s: settle(r.sub.push ? (pushed.get(r.sub.doctorId) ?? 'PUSH_UNAVAILABLE') : null, whatsapp[n] ?? null) }));

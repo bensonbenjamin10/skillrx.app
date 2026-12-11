@@ -50,6 +50,8 @@ export interface ReminderSubscriber {
   timezone: string;
   push: boolean;
   whatsapp: boolean;
+  /** When the time or zone was last set: a reminder due before this is not sent (set 9 pm at 9:05 pm: tomorrow). */
+  setAt: Date | null;
 }
 
 /** Port: who has a daily reminder, looked up by zone and wall-clock time. Implemented by profiles.repository.ts. */

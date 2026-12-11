@@ -4,7 +4,7 @@
  * so identity never imports messaging (which guards its routes with identity's AuthGuard).
  */
 export interface DeviceSignOut {
-  /** Forgets this push token, whoever it was registered to. Never throws for an unknown token. */
-  forgetPushToken(token: string): Promise<void>;
+  /** Forgets this push token if it is registered to this doctor. Never throws for an unknown token. */
+  forgetPushToken(token: string, doctorId: string): Promise<void>;
 }
 export const DEVICE_SIGN_OUT = Symbol('DEVICE_SIGN_OUT');

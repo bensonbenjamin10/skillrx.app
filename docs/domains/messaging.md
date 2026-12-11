@@ -16,7 +16,7 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 | Route | Auth | Does |
 | --- | --- | --- |
 | `POST /v1/messaging/devices` `{platform, token}` | bearer | Registers the device's Expo push token (`ExponentPushToken[…]` or `ExpoPushToken[…]`, letters, digits, `_` and `-` inside; anything else is `VALIDATION_FAILED`) for the signed-in doctor (200, `{ device: { id, platform, registeredAt, lastSeenAt } }`). Logged as `MESSAGING_PUSH_DEVICE_REGISTERED`. |
-| `POST /v1/auth/sign-out` `{…, pushToken?}` | (identity) | Identity's route; with `pushToken` the install's token is deleted (`MESSAGING_PUSH_DEVICE_SIGNED_OUT`), through the `DeviceSignOut` port (`platform/devices.ts`, bound at the composition root to `PushDevicesService`), so identity never imports messaging. |
+| `POST /v1/auth/sign-out` `{…, pushToken?}` | (identity) | Identity's route; with `pushToken` the install's token is deleted if it is registered to the doctor whose refresh token was sent (`MESSAGING_PUSH_DEVICE_SIGNED_OUT`), through the `DeviceSignOut` port (`platform/devices.ts`, bound at the composition root to `PushDevicesService`), so identity never imports messaging. |
 
 ## Invariants
 
@@ -30,7 +30,12 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 - **A dead token is deleted.** A ticket `DeviceNotRegistered` (the app was uninstalled, or the token rotated) deletes
   that token at once (`MESSAGING_PUSH_TOKEN_REMOVED`). Other failures keep it.
 - **Signing out stops an install's reminders.** The app sends its push token with sign-out (it reads it without asking,
-  waiting at most 3 s); the token is deleted whoever held it (a token is readable only on its install).
+  waiting at most 3 s); the token is deleted only while it is registered to the doctor the sign-out's refresh token
+  belongs to (also when that session had already ended), so nobody can unregister another doctor's device. A sign-out
+  the server never got (offline) is kept on the device (`session/owedSignOut.ts`) and sent again on the next start
+  until the server answers. Not done: refusing a push registration from a session that was signed out meanwhile. The
+  access token carries no session id, so it would take a session claim and a lookup per call; an access token lives
+  15 minutes and the app forgets it at sign-out, so the gap is small.
 
 ## Delivery (R1-13)
 
@@ -44,8 +49,9 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 
 Outcome codes (`domain/delivery.ts`): `SENT`, `NO_DEVICE`, `DEVICE_NOT_REGISTERED`, `PUSH_RATE_LIMITED`, `PUSH_REFUSED`,
 `PUSH_UNAVAILABLE`, `WHATSAPP_NOT_CONFIGURED`, `WHATSAPP_INVALID_NUMBER` (Twilio 21211, 21614, 63024),
-`WHATSAPP_OPTED_OUT` (21610, 63030), `WHATSAPP_RATE_LIMITED` (20429, 63018, 14107, 63038, any 429),
-`WHATSAPP_REFUSED` (other 4xx: credentials, sender, template or variables), `WHATSAPP_UNAVAILABLE` (5xx, timeout,
+`WHATSAPP_OPTED_OUT` (21610 STOP; 63049 and 63050, Meta withholding a message it treats as marketing),
+`WHATSAPP_RATE_LIMITED` (20429, 63018, 14107, 63038, any 429), `WHATSAPP_REFUSED` (other 4xx: credentials, sender,
+template or variables, including 63030, a parameter the channel does not support), `WHATSAPP_UNAVAILABLE` (5xx, timeout,
 unreachable). `SENT` means the provider accepted it: Expo receipts and Twilio status callbacks (where a number with no
 WhatsApp shows up, 63003) are not read in release 1.
 
@@ -70,6 +76,9 @@ console (Messaging → Content Template Builder), submits it for WhatsApp approv
 
 - **Name:** `skillrx_daily_reminder` · **Language:** English · **Category:** Utility (the doctor asked for this reminder
   at a time they chose) · **Type:** `twilio/text`
+- **Benson to confirm it stays Utility.** Meta may re-categorise an approved template to Marketing on its own review;
+  marketing messages are then withheld from many recipients (they show as `WHATSAPP_OPTED_OUT`, Twilio 63049/63050)
+  and priced higher. Check the category in the Twilio console after approval and after any edit.
 - **Body:** `Hi {{1}}, your SkillRx plan for today: {{2}}. Open it here: {{3}}`
 - **Sample values** (Meta needs them to review): `{{1}}` = `Dr Asha`, `{{2}}` = `6 cards (2 min) and Infective
   endocarditis · 18 min`, `{{3}}` = `https://skillrx.app/today`
@@ -88,7 +97,9 @@ offers no push and never shows the browser prompt (web push needs a service work
 it says reminders come by WhatsApp. A refusal shows the notifications-off state with the WhatsApp alternative.
 
 A tapped reminder opens the route in its `data.url` (Today) once the doctor is signed in (`usePushOpen`, root layout;
-only app routes, each notification once, including the tap that launched the app).
+only app routes, each notification once, including the tap that launched the app). The handled tap is cleared from the
+platform (`clearLastNotificationResponse`) so it is never replayed, and the app navigates (`router.navigate`) rather
+than pushes, so a doctor already on Today does not get a second Today stacked on it.
 
 **Owner action: an EAS project id is required for native push.** The Expo push service addresses the app by its EAS
 project: `extra.eas.projectId` in `apps/learner/app.json` (written by `eas init`), or `EXPO_PUBLIC_EAS_PROJECT_ID` in
@@ -96,5 +107,6 @@ the build's environment. Without one the app registers no token, logs `PUSH_NO_P
 
 ## Not here yet
 
-Web push; reading Expo push receipts (a token that dies after the ticket is caught on the next day's send) and Twilio
+Web push; the WhatsApp link opening the app for a doctor on a phone with it installed (for now it opens the
+learner web's Today: a universal link / app link for `<LEARNER_WEB_URL>/today` is a follow-up); reading Expo push receipts (a token that dies after the ticket is caught on the next day's send) and Twilio
 status callbacks; WhatsApp replies (recall by WhatsApp: `RecallService` already takes a `whatsapp` channel); email.

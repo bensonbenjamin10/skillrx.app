@@ -78,10 +78,13 @@ export class AuthController {
     const b = parseBody(r.signOut.body, body);
     const web = this.web.wants(req);
     const token = this.web.tokenOf(req, b, web);
-    if (token) await this.signIn.signOut(token);
-    // The install stops getting reminders. A failure here never keeps anyone signed in: the session is already ended.
-    if (b.pushToken)
-      await this.devices.forgetPushToken(b.pushToken).catch((e: unknown) => log.warn('SIGN_OUT_PUSH_FORGET_FAILED', e instanceof Error ? e.message : String(e)));
+    const doctorId = token ? await this.signIn.signOut(token) : null;
+    // The install stops getting this doctor's reminders: only the doctor whose session the refresh token proves, so a
+    // stranger holding someone's push token cannot unregister it. A failure here never keeps anyone signed in.
+    if (b.pushToken && doctorId)
+      await this.devices
+        .forgetPushToken(b.pushToken, doctorId)
+        .catch((e: unknown) => log.warn('SIGN_OUT_PUSH_FORGET_FAILED', e instanceof Error ? e.message : String(e)));
     if (web) this.web.clear(reply);
     return { ok: true };
   }

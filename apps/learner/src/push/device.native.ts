@@ -59,6 +59,12 @@ export const push: PushAccess = {
     const go = (r: Notifications.NotificationResponse | null) => {
       if (!r || opened.has(r.notification.request.identifier)) return;
       opened.add(r.notification.request.identifier);
+      // Handled: the platform forgets it too, so a later launch or a remount never replays this tap.
+      try {
+        Notifications.clearLastNotificationResponse();
+      } catch {
+        // Nothing to clear on this platform: the set above still hands it over once.
+      }
       const url = (r.notification.request.content.data as { url?: unknown } | undefined)?.url;
       // Only an app route: a notification never sends the app to an outside address.
       if (typeof url === 'string' && /^\/[a-z0-9/-]*$/.test(url)) open(url);

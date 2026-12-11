@@ -34,6 +34,9 @@ describe('TwilioWhatsAppAdapter', () => {
     const send = (status: number, code?: number) => new TwilioWhatsAppAdapter(cfg, fake(status, code ? { code } : {})).sendReminder('+919812345678', vars);
     expect(await send(400, 21211)).toEqual({ ok: false, code: 'WHATSAPP_INVALID_NUMBER' });
     expect(await send(400, 21610)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
+    expect(await send(400, 63049)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
+    expect(await send(400, 63050)).toEqual({ ok: false, code: 'WHATSAPP_OPTED_OUT' });
+    expect(await send(400, 63030)).toEqual({ ok: false, code: 'WHATSAPP_REFUSED' });
     expect(await send(429, 20429)).toEqual({ ok: false, code: 'WHATSAPP_RATE_LIMITED' });
     expect(await send(400, 63018)).toEqual({ ok: false, code: 'WHATSAPP_RATE_LIMITED' });
     expect(await send(401, 20003)).toEqual({ ok: false, code: 'WHATSAPP_REFUSED' });

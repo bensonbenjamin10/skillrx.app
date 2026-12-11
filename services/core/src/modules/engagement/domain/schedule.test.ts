@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dueReminder, LATE_MS, reminderInstant, wallClockInstant, windowTimes } from './schedule';
+import { dueReminder, dueTimes, LATE_MS, planDue, reminderInstant, wallClockInstant, windowTimes } from './schedule';
 
 const at = (iso: string) => new Date(iso);
 const MIN = 60_000;
@@ -60,5 +60,48 @@ describe('windowTimes', () => {
     expect(times).toContain('19:01');
     expect(times).not.toContain('21:01');
     expect(times.length).toBeGreaterThanOrEqual(120);
+  });
+});
+
+describe('the spring-forward night (New York, 8 March 2026: 02:00 EST jumps to 03:00 EDT)', () => {
+  const now = at('2026-03-08T07:30:00Z'); // 03:30 EDT
+  it('the window asks for the skipped wall times too, so a 02:30 reminder is found at all', () => {
+    const times = windowTimes(now, 'America/New_York');
+    expect(times).toContain('02:30');
+    expect(times).toContain('02:00');
+    expect(times).toContain('01:59');
+    expect(times).toContain('03:30');
+  });
+  it('a skipped 02:30 fires at 03:30 EDT, on the reading day that began the evening before', () => {
+    expect(dueReminder(now, '02:30', 'America/New_York')).toEqual({ readingDay: '2026-03-07', dueAt: at('2026-03-08T07:30:00Z') });
+  });
+  it('a normal day lists no extra times', () => {
+    expect(windowTimes(at('2026-03-10T07:30:00Z'), 'America/New_York')).toHaveLength(122);
+  });
+});
+
+describe('planDue', () => {
+  const now = at('2026-12-11T15:35:00Z'); // 21:05 in India
+  const sub = (doctorId: string, time: string, setAt: Date | null = null) => ({ doctorId, time, setAt });
+  it('picks the doctors whose time is due, with their reading day and instant', () => {
+    const due = planDue(now, 'Asia/Kolkata', [sub('a', '21:00'), sub('b', '21:10'), sub('c', '19:30')]);
+    expect(due.map((d) => [d.sub.doctorId, d.readingDay, d.dueAt.toISOString()])).toEqual([
+      ['a', '2026-12-11', '2026-12-11T15:30:00.000Z'],
+      ['c', '2026-12-11', '2026-12-11T14:00:00.000Z'],
+    ]);
+  });
+  it('a time set after it had already passed today does not fire now; set before it, it does', () => {
+    expect(planDue(now, 'Asia/Kolkata', [sub('late-set', '21:00', at('2026-12-11T15:34:00Z'))])).toEqual([]);
+    expect(planDue(now, 'Asia/Kolkata', [sub('set-earlier', '21:00', at('2026-12-11T09:00:00Z'))])).toHaveLength(1);
+    // Tomorrow the same doctor is due as usual.
+    expect(planDue(at('2026-12-12T15:35:00Z'), 'Asia/Kolkata', [sub('late-set', '21:00', at('2026-12-11T15:34:00Z'))])).toHaveLength(1);
+  });
+  it('reads the zone once per distinct time, not per doctor: 60,000 doctors at 9 pm plan in well under a second', () => {
+    const subs = Array.from({ length: 60_000 }, (_, i) => sub(`d${i}`, i % 3 === 0 ? '21:00' : i % 3 === 1 ? '20:30' : '21:30'));
+    const t = performance.now();
+    const due = planDue(now, 'Asia/Kolkata', subs);
+    expect(performance.now() - t).toBeLessThan(1000);
+    expect(due).toHaveLength(40_000);
+    expect(dueTimes(now, 'Asia/Kolkata', subs.map((s) => s.time)).size).toBe(2);
   });
 });

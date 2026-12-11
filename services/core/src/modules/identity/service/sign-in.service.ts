@@ -126,8 +126,9 @@ export class SignInService {
     return this.session(doctor, false, next, now);
   }
 
-  async signOut(refreshToken: string, now = new Date()): Promise<void> {
-    await this.sessions.revokeFamilyOf(this.tokens.hashRefresh(refreshToken), now);
+  /** Ends the session this refresh token belongs to; its doctor, or null for a token this server never issued. */
+  async signOut(refreshToken: string, now = new Date()): Promise<string | null> {
+    return this.sessions.revokeFamilyOf(this.tokens.hashRefresh(refreshToken), now);
   }
 
   /**

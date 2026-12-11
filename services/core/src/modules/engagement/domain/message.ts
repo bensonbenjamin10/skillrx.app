@@ -21,9 +21,12 @@ export function workOf(today: Today | null): DayWork | null {
   return { cards, cardMinutes: cards ? Math.max(1, today.recall?.minutes ?? 1) : 0, topic };
 }
 
-/** "Dr Asha" from a first name ("Dr." typed into the name is not doubled); null without one. */
+/** A leading title the doctor typed into their name: "Dr", "Dr.", "Doctor" (not "Drew" or "Doctorow"). */
+const TITLE = /^(?:doctor|dr)(?:\.\s*|\s+|$)/i;
+
+/** "Dr Asha" from a first name, never "Dr Dr Asha" ("Dr.Asha", "Doctor Asha" lose their title); null without one. */
 export function salutation(firstName: string | null): string | null {
-  const name = firstName?.trim().replace(/^dr\.?$/i, '');
+  const name = firstName?.trim().replace(TITLE, '').split(/\s+/)[0];
   return name ? `Dr ${name}` : null;
 }
 

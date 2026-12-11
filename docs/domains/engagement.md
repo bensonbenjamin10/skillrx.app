@@ -8,7 +8,7 @@ to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at` | One row per doctor and reading day on which the reminder came due; unique `(doctor_id, reading_day)`. `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`). |
+| `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at` | One row per doctor and reading day on which the reminder came due; unique `(doctor_id, reading_day)`. `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`. |
 
 No endpoints: the doctor sets the reminder through path (`PUT /v1/path/reminder`).
 
@@ -26,17 +26,30 @@ replica that does not get it skips the minute. With its own trace id (`reminders
 
 1. **Who is due** (`domain/schedule.ts`, pure). Path's `ReminderAudienceService` lists the zones of finished doctors
    with a reminder time and at least one channel on, then the doctors in each zone whose time is one of the zone's
-   wall-clock minutes over the last two hours. For each, `dueReminder(now, time, zone)`: the doctor's reading day at
-   `now` (contracts `readingDate`, the day turns at 6 am), the reminder's instant that day (a time before 6 am falls
-   on the next calendar date: it belongs to the night that ends the reading day; across daylight saving a time the
-   clocks skip fires just after the jump, a doubled time the first time), and due when that instant passed less than
-   **2 hours** ago. So a missed minute (server down, deploy) is sent late, at most 2 hours, and never after the reading
-   day ends.
-2. **Not twice.** Doctors whose reading day already has a row are dropped; the rest, earliest first, at most 1000 a
-   tick (`REMINDER_BACKLOG` when more), in chunks of 100.
-3. **Claim before any vendor.** `insert … on conflict (doctor_id, reading_day) do nothing returning id`: only the call
-   that made the row goes on. Two replicas, two ticks or a restart cannot send twice. A row left `claimed` (the process
-   died mid-send) is never retried.
+   wall-clock minutes over the last two hours, plus any minutes the clocks jumped over in that window (the
+   spring-forward hour, so a 02:30 reminder on that night is found at all). The rule (`dueTimes` / `planDue`) runs
+   once per zone and distinct time, never per doctor (thousands share 21:00; Intl formatters are made once per zone):
+   the zone's reading day at `now` (contracts `readingDate`, the day turns at 6 am), the reminder's instant that day
+   (a time before 6 am falls on the next calendar date: it belongs to the night that ends the reading day; across
+   daylight saving a time the clocks skip is read on the old offset, so New York's 02:30 on the spring-forward night
+   fires at 03:30 EDT, and a doubled time fires the first time), and due when that instant passed less than **2
+   hours** ago. So a missed minute (server down, deploy) is sent late, at most 2 hours, and never after the reading day
+   ends. **A time set after it had passed today waits for tomorrow:** a due instant earlier than path's
+   `reminder_set_at` (written when the time is set, or the zone changes) is not sent, so setting 9 pm at 9:05 pm never
+   fires within the minute.
+2. **Not twice.** Doctors whose reading day already has a row are dropped (looked up per reading day in chunks of 5000
+   ids, under any bind-parameter limit); the rest, earliest first, at most **3000 a tick**, in chunks of 100. No chunk
+   starts after 45 s into the tick (`TICK_BUDGET_MS`) or once the process is shutting down. Anything left is logged as
+   `REMINDER_BACKLOG` at **error** level with the counts (`due`, `attempted`, `left`, `elapsedMs`) and waits for the next
+   minute, inside the 2-hour window. Expect a cluster at the picker's quick picks (most doctors at 21:00 India): see
+   ADR-0006 for the throughput reasoning.
+3. **Claim before any vendor.** One statement per chunk: `insert … on conflict (doctor_id, reading_day) do update set
+   claimed_at = now where status = 'claimed' and claimed_at < now − 5 min returning id`. Only the rows it made (or took
+   over) go on. Two replicas, two ticks or a restart cannot send twice. Just before the first vendor call the chunk's
+   rows move to **`sending`** (`where status = 'claimed' and claimed_at = <this tick's claim>`, the claim's fence; a row
+   another tick took over is not sent). So a crash leaves either `claimed` (never reached a vendor: a later tick inside
+   the late window claims it again once it is 5 minutes stale) or `sending` (a vendor may have it: never retried, a
+   missed reminder beats a doubled one).
 4. **Something to do?** The doctor's real Today (path's `TodayService.today(doctorId, now)`): its topic when `status`
    is `ready`, and recall cards still to rate (`recall.cards`). Neither: `skipped NOTHING_TO_DO`, nothing sent.
 5. **Send on the chosen channels.** Push only when the doctor chose it (and messaging finds a device); WhatsApp only
@@ -45,6 +58,23 @@ replica that does not get it skips the minute. With its own trace id (`reminders
 6. **Record the outcome** (`domain/outcome.ts`): `sent REMINDER_SENT` when any channel took it; `skipped NO_CHANNEL` when
    no chosen channel could be tried (`NO_DEVICE`, `WHATSAPP_NOT_CONFIGURED`, `NO_PHONE`); else `failed REMINDER_FAILED`;
    each channel's own code beside it. Logged per doctor with that code and the tick's trace id.
+
+### The lock and deploys
+
+The tick's lock transaction sets `statement_timeout = 20s` and `idle_in_transaction_session_timeout = 300s` (`SET
+LOCAL`): its connection is idle while the tick works on other pool connections, so the idle limit sits above the
+longest tick, and a process that hangs holding the lock loses it to Postgres within five minutes. On shutdown the
+scheduler clears its timers, tells a running tick to start no new chunk, and waits for it. **Owner / deploy setting:**
+Railway's `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` (about 30) gives that tick time to finish before the old container is
+killed; it is not set from code.
+
+### Reading day versus Today's day
+
+Reminders and recall count days by the **reading day**, which turns at **6 am** in the doctor's zone (contracts
+`readingDate`): a 23:30 reminder and the recall cards still due at 1 am belong to the evening before. Today's topic
+(path's planner) turns at **calendar midnight**. So between midnight and 6 am a reminder can still be "today's" while
+Today already offers the next topic; the reminder reads Today at that moment, so its words always match what Today
+shows. No behaviour change in R1-13; aligning the two is a product decision.
 
 ## The words (`domain/message.ts`, the one place)
 
@@ -57,7 +87,8 @@ Short, kind, no guilt, only what Today holds:
 
 ## Invariants
 
-- One reminder per doctor per reading day, whatever the number of processes (unique claim).
+- One reminder per doctor per reading day, whatever the number of processes (unique claim; `sending` is never
+  retried, a stale `claimed` row is taken over only before any vendor call).
 - Nothing is sent to a doctor with nothing left today, with the reminder off, or on a channel they did not choose.
 - Never more than 2 hours late, never into the next reading day.
 - Engagement reads no other context's tables: path (audience, Today), identity (name, phone) and messaging (delivery)

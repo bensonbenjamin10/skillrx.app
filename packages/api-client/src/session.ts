@@ -1,4 +1,4 @@
-import { routes, type Session } from '@skillrx/contracts';
+import { routes, type Session, type SignOutBody } from '@skillrx/contracts';
 import { ApiCallError, call, type ClientOptions } from './index';
 
 /** Where the app keeps the session: secure storage on a device; memory on the web (the cookie is the persistence). */
@@ -71,14 +71,35 @@ export class SessionManager {
     this.loaded = true;
   }
 
-  /** Signs out. `pushToken`: this install's push token, so the server stops sending it the doctor's reminders. */
-  async signOut(pushToken?: string | null): Promise<void> {
+  /**
+   * Signs out. `pushToken`: this install's push token, so the server stops sending it the doctor's reminders. Returns
+   * the sign-out the server never got (offline, or a server error) when it carried a push token, so the app can keep
+   * it and send it again on a later start (`retrySignOut`): otherwise the install would still get reminders. Null when
+   * the server answered or there is nothing worth sending again.
+   */
+  async signOut(pushToken?: string | null): Promise<SignOutBody | null> {
     const s = await this.loadOnce().catch(() => this.session);
     await this.forget();
     const device = pushToken ? { pushToken } : {};
+    const body: SignOutBody = s?.refreshToken ? { refreshToken: s.refreshToken, ...device } : device;
     // On the web, sign out by the cookie even with nothing in memory, so the server clears it.
-    if (s?.refreshToken) await call(this.opts, routes.identity.signOut, { refreshToken: s.refreshToken, ...device }).catch(() => undefined);
-    else if (s || this.opts.webCookie || pushToken) await call(this.opts, routes.identity.signOut, device).catch(() => undefined);
+    if (!s?.refreshToken && !s && !this.opts.webCookie && !pushToken) return null;
+    const delivered = await this.sendSignOut(body);
+    return delivered || !pushToken ? null : body;
+  }
+
+  /** Sends a sign-out the server never got. True once the server answered (any answer: it has nothing more to do). */
+  retrySignOut(body: SignOutBody): Promise<boolean> {
+    return this.sendSignOut(body);
+  }
+
+  private async sendSignOut(body: SignOutBody): Promise<boolean> {
+    try {
+      await call(this.opts, routes.identity.signOut, body);
+      return true;
+    } catch (e) {
+      return e instanceof ApiCallError && e.status > 0 && e.status < 500;
+    }
   }
 
   /** Single flight: every caller during a refresh waits on the same one. */
