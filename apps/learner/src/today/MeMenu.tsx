@@ -1,19 +1,32 @@
 import { color, font, radius, space } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRef } from 'react';
+import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch screen, R1-10, replaces it), the daily reminder, and
- * sign out. A small card
+ * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, and sign out. A small card
  * over the screen; tapping outside or Close dismisses it.
  */
-export function MeMenu({ open, name, onClose }: { open: boolean; name: string | null; onClose: () => void }) {
+export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void }) {
   const { signOut } = useSession();
   const { contentWidth } = useLayout('form');
+  // iOS drops a modal presented while another is still dismissing: open the switch once Me has gone (onDismiss, iOS
+  // only). Android and web present it straight after closing.
+  const afterDismiss = useRef<(() => void) | null>(null);
+  const closeThen = (next: () => void) => {
+    if (Platform.OS === 'ios') afterDismiss.current = next;
+    onClose();
+    if (Platform.OS !== 'ios') next();
+  };
+  const dismissed = () => {
+    const next = afterDismiss.current;
+    afterDismiss.current = null;
+    next?.();
+  };
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} onDismiss={dismissed}>
       <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel="Close">
         <Pressable style={[styles.card, { width: contentWidth }]} accessibilityViewIsModal onPress={() => undefined}>
           <Text accessibilityRole="header" style={styles.title}>{name ?? 'Your account'}</Text>
@@ -22,10 +35,7 @@ export function MeMenu({ open, name, onClose }: { open: boolean; name: string | 
             <Button
               label="Change my goal"
               variant="link"
-              onPress={() => {
-                onClose();
-                router.push('/onboarding/goal');
-              }}
+              onPress={() => closeThen(onChangeGoal)}
             />
             <Button
               label="Reminder"

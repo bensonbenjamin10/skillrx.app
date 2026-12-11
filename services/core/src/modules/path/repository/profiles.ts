@@ -1,15 +1,30 @@
-import type { Reminder } from '@skillrx/contracts';
+import type { GoalChange, Reminder } from '@skillrx/contracts';
 import type { ProfileState } from '../domain/profile';
+import type { GoalChangeRecord } from '../domain/switch';
+
+/**
+ * A save's outcome as `change` decides it: the next state, or a refusal. With `change` (a switch), the repository
+ * also starts the plan again (`planStartedAt`) and records the switch, both at one moment of the database's clock.
+ */
+export type ProfileChange<E> = { ok: true; state: ProfileState; change?: GoalChangeRecord | null } | { ok: false; refusal: E };
 
 /** Port: the doctor's learning profile. Implemented by profiles.repository.ts. */
 export interface Profiles {
   find(doctorId: string): Promise<ProfileState | null>;
   /**
-   * Reads the profile under its row lock, lets `change` decide the next state, and writes it, in one transaction, so
-   * two saves from two devices apply one after the other instead of one overwriting the other. `change` returning
-   * a refusal writes nothing. Creates the row on the first save.
+   * Reads the profile under its row lock, lets `change` decide the next state (it may read other contexts while the
+   * lock is held), and writes it, in one transaction, so two saves from two devices apply one after the other instead
+   * of one overwriting the other. `change` returning a refusal writes nothing. Creates the row on the first save. A
+   * switch is written with `plan_started_at` and the history's `changed_at` both read from the database's clock after
+   * the lock, so two switches at once chain: the second's `from` is the first's `to`. Returns the state as written.
    */
-  update<E>(doctorId: string, change: (current: ProfileState | null) => { ok: true; state: ProfileState } | { ok: false; refusal: E }, now: Date): Promise<{ ok: true; state: ProfileState } | { ok: false; refusal: E }>;
+  update<E>(doctorId: string, change: (current: ProfileState | null) => Promise<ProfileChange<E>>, now: Date): Promise<ProfileChange<E>>;
+}
+
+/** Port: the doctor's switches of stage or goal (R1-10), written by `Profiles.update`. */
+export interface GoalHistory {
+  /** Newest first. */
+  history(doctorId: string, limit: number): Promise<GoalChange[]>;
 }
 /** The doctor's reminder (null: none set, or turned off) and their device's time zone (null: never sent). */
 export interface ReminderSettings {
@@ -29,3 +44,4 @@ export interface Reminders {
 }
 export const PROFILES = Symbol('PROFILES');
 export const REMINDERS = Symbol('REMINDERS');
+export const GOAL_HISTORY = Symbol('GOAL_HISTORY');

@@ -18,6 +18,13 @@ describe('path schema', () => {
     expect(t.columns.find((c) => c.name === 'doctor_id')?.primary).toBe(true);
     expect(t.foreignKeys).toHaveLength(0); // contexts never join: no key into identity
   });
+  it('switches of stage or goal are kept in the path schema, by doctor and time, with no key into identity', async () => {
+    const { goalChanges } = await import('./schema/index');
+    const t = getTableConfig(goalChanges);
+    expect(t.schema).toBe('path');
+    expect(t.foreignKeys).toHaveLength(0);
+    expect(t.indexes.find((i) => i.config.name === 'goal_changes_doctor_idx')).toBeDefined();
+  });
 });
 
 describe('content schema', () => {

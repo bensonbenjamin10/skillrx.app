@@ -3,12 +3,14 @@ import { ContentModule } from '../content';
 import { CurriculumModule } from '../curriculum';
 import { LearningModule } from '../learning';
 import { ProfileController } from './http/profile.controller';
+import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
-import { PROFILES, REMINDERS } from './repository/profiles';
+import { GOAL_HISTORY, PROFILES, REMINDERS } from './repository/profiles';
 import { DrizzleProfiles } from './repository/profiles.repository';
 import { DoctorZoneService } from './service/doctor-zone.service';
 import { PlanSources } from './service/plan-sources.service';
 import { ProfileService } from './service/profile.service';
+import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
 
@@ -18,8 +20,8 @@ import { TodayService } from './service/today.service';
  * taster) without importing the planner, which reads learning, which asks billing before it records progress.
  */
 @Module({
-  providers: [TasterService, DoctorZoneService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }],
-  exports: [TasterService, DoctorZoneService, PROFILES, REMINDERS],
+  providers: [TasterService, DoctorZoneService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }],
+  exports: [TasterService, DoctorZoneService, PROFILES, REMINDERS, GOAL_HISTORY],
 })
 export class PathCoreModule {}
 
@@ -29,8 +31,8 @@ export class PathCoreModule {}
  */
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
-  controllers: [ProfileController, TodayController],
-  providers: [ProfileService, TodayService, PlanSources],
+  controllers: [ProfileController, TodayController, SwitchController],
+  providers: [ProfileService, TodayService, PlanSources, SwitchService],
   exports: [PathCoreModule],
 })
 export class PathModule {}

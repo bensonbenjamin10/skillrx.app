@@ -5,9 +5,18 @@ import type { TodayFailure } from './useToday';
 
 /**
  * Today before the plan is in (board "States"): the shapes of the header and the session card while loading, never a
- * spinner; offline or a failure with Try again.
+ * spinner; offline or a failure with Try again; and a finished doctor whose goal can no longer be planned (a stage or
+ * exam the catalogue retired), who changes it through the switch.
  */
-export function TodayStates({ failure, onRetry }: { failure: TodayFailure | null; onRetry: () => void }) {
+export function TodayStates({ failure, onRetry, onUpdateGoal }: { failure: TodayFailure | null; onRetry: () => void; onUpdateGoal?: () => void }) {
+  if (onUpdateGoal)
+    return (
+      <View style={styles.box} accessibilityRole="alert">
+        <Text style={styles.title}>Your goal needs an update.</Text>
+        <Text style={styles.body}>Part of your goal is no longer offered. Choose again and Rx re-plans your path; your reading and cards stay.</Text>
+        <Button label="Update my goal" onPress={onUpdateGoal} />
+      </View>
+    );
   if (!failure)
     return (
       <View style={styles.bones} accessibilityRole="progressbar" accessibilityLabel="Loading today's plan">

@@ -42,6 +42,12 @@ describe('onboarding contracts', () => {
     expect(UpdateMeBody.parse({ displayName: '  Dr Priya ' }).displayName).toBe('Dr Priya');
     expect(UpdateMeBody.safeParse({ displayName: ' ' }).success).toBe(false);
   });
+  it('a switch preview takes the goal answers only: no complete, no time zone, nothing unknown', async () => {
+    const { SwitchBody } = await import('./index');
+    expect(SwitchBody.safeParse({}).success).toBe(true);
+    expect(SwitchBody.safeParse({ segment: 'pg', examId: 'neet-pg', targetDate: '2027-08-18', dailyMinutes: 45 }).success).toBe(true);
+    for (const bad of [{ complete: true }, { timezone: 'Asia/Kolkata' }, { extra: 1 }, { dailyMinutes: 20 }]) expect(SwitchBody.safeParse(bad).success).toBe(false);
+  });
   it('a display name is one trimmed line of printable text, at most 60 characters', async () => {
     const { UpdateMeBody } = await import('./index');
     const ok = (n: string) => UpdateMeBody.safeParse({ displayName: n }).success;

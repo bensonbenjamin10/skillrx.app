@@ -1,7 +1,7 @@
 import type { Today } from '@skillrx/contracts';
 import { color, font, space } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { countdown, examPhrase, greeting, longDate } from './labels';
 
 interface Props {
@@ -9,6 +9,8 @@ interface Props {
   name: string | null;
   segment: string | null;
   layoutClass: LayoutClass;
+  /** Opens the switch (spine step 14). */
+  onSwitch: () => void;
 }
 
 /** The pace word beside the countdown: the server's verdict, said quietly either way (amber means misses only). */
@@ -16,15 +18,15 @@ const paceWord = (onPace: boolean | null) => (onPace === null ? null : onPace ? 
 
 /**
  * Today's header (spine step 10): the greeting, the exam countdown and the pace, and the stage the path is planned for.
- * The stage chip becomes the switch (R1-10); until then it only names the stage.
+ * The stage chip ("Resident ▾") opens the switch of stage or goal (R1-10).
  */
-export function TodayHeader({ today, name, segment, layoutClass }: Props) {
+export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Props) {
   const hello = greeting(new Date().getHours(), name);
   const pace = paceWord(today.onPace);
   const chip = segment ? (
-    <View style={styles.chip} accessibilityLabel={`Planned for: ${segment}`}>
-      <Text style={styles.chipText}>{segment}</Text>
-    </View>
+    <Pressable accessibilityRole="button" accessibilityLabel={`Switch stage or goal. Planned for: ${segment}`} onPress={onSwitch} style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
+      <Text style={styles.chipText}>{`${segment} ▾`}</Text>
+    </Pressable>
   ) : null;
 
   if (layoutClass === 'desktop')
@@ -80,6 +82,7 @@ const styles = StyleSheet.create({
   helloRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.xs },
   hello: { fontFamily: font.ui, fontSize: 15, color: color.textSecondary },
   chip: { minHeight: 44, paddingHorizontal: space.md, borderRadius: 22, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface, justifyContent: 'center' },
+  pressed: { opacity: 0.8 },
   chipText: { fontFamily: font.ui, fontSize: 13, color: color.ink },
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },

@@ -11,6 +11,8 @@ export interface TodayData {
   today: Today | null;
   name: string | null;
   segment: PathProfile['segment'];
+  /** The doctor finished onboarding: a null Today then means their goal needs a change (the switch), not onboarding. */
+  finished: boolean;
 }
 
 type Load = { state: 'loading' } | { state: 'failed'; failure: TodayFailure } | { state: 'ready'; data: TodayData };
@@ -34,7 +36,7 @@ export function useToday() {
   useEffect(() => {
     let live = true;
     Promise.all([client.path.today(), client.identity.me(), client.path.getProfile()])
-      .then(([{ today }, me, { profile }]) => live && setLoad({ state: 'ready', data: { today, name: me.displayName, segment: profile?.segment ?? null } }))
+      .then(([{ today }, me, { profile }]) => live && setLoad({ state: 'ready', data: { today, name: me.displayName, segment: profile?.segment ?? null, finished: !!profile?.completedAt } }))
       .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? l : { state: 'failed', failure: failureOf(e) })))
       .finally(() => live && setRefreshing(false));
     return () => {

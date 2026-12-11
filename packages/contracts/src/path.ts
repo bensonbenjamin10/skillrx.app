@@ -166,9 +166,54 @@ export type Today = z.infer<typeof Today>;
 export const TodayResponse = z.object({ today: Today.nullable() });
 export type TodayResponse = z.infer<typeof TodayResponse>;
 
+/**
+ * A switch of stage or goal (spine step 14, R1-10), as a change to the saved goal: any subset of the goal's answers,
+ * filled and checked by the same rules as onboarding. Confirmed with `PUT /v1/path/profile` (`complete: true`);
+ * previewed, without saving anything, with `POST /v1/path/switch/preview`.
+ */
+export const SwitchBody = UpdatePathProfileBody.omit({ complete: true, timezone: true }).strict();
+export type SwitchBody = z.input<typeof SwitchBody>;
+
+/**
+ * What a change would do, before the doctor confirms (nothing is saved): the goal as the server would keep it (with
+ * its preview), whether it differs from the saved one, whether it is a switch that starts the plan again today
+ * (`restarts`: stage, year, specialty, exam or date changed; false for a change of daily time alone, which re-lays the
+ * same plan from its own start), Today as it would be planned, and the finished topics: those on the new goal's path
+ * (`topicsKept`) and those that stay finished in the doctor's history but are not on it (`topicsElsewhere`).
+ */
+export const SwitchPreviewResponse = z.object({
+  profile: PathProfile,
+  changed: z.boolean(),
+  restarts: z.boolean(),
+  today: Today.nullable(),
+  topicsKept: z.number().int().nonnegative(),
+  topicsElsewhere: z.number().int().nonnegative(),
+});
+export type SwitchPreviewResponse = z.infer<typeof SwitchPreviewResponse>;
+
+/** A goal as the history keeps it. */
+export const GoalSnapshot = z.object({
+  segment: SegmentId.nullable(),
+  residencyYear: z.number().int().nullable(),
+  specialtyId: z.string().nullable(),
+  examId: z.string().nullable(),
+  targetDate: z.iso.date().nullable(),
+  dailyMinutes: z.number().int().nullable(),
+});
+export type GoalSnapshot = z.infer<typeof GoalSnapshot>;
+
+/** One switch: the goal before and after, when, and the topics finished on the earlier plan. */
+export const GoalChange = z.object({ changedAt: z.iso.datetime(), from: GoalSnapshot, to: GoalSnapshot, topicsFinished: z.number().int().nonnegative() });
+export type GoalChange = z.infer<typeof GoalChange>;
+/** The doctor's switches, newest first (at most 20). */
+export const GoalHistoryResponse = z.object({ changes: z.array(GoalChange) });
+export type GoalHistoryResponse = z.infer<typeof GoalHistoryResponse>;
+
 export const pathRoutes = {
   getProfile: route({ method: 'GET', path: '/v1/path/profile', response: PathProfileResponse, auth: true }),
   updateProfile: route({ method: 'PUT', path: '/v1/path/profile', body: UpdatePathProfileBody, response: PathProfileResponse, auth: true }),
   putReminder: route({ method: 'PUT', path: '/v1/path/reminder', body: PutReminderBody, response: ReminderResponse, auth: true }),
   today: route({ method: 'GET', path: '/v1/today', response: TodayResponse, auth: true }),
+  previewSwitch: route({ method: 'POST', path: '/v1/path/switch/preview', body: SwitchBody, response: SwitchPreviewResponse, auth: true }),
+  goalHistory: route({ method: 'GET', path: '/v1/path/history', response: GoalHistoryResponse, auth: true }),
 } as const;

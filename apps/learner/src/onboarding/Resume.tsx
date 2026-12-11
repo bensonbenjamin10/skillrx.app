@@ -13,7 +13,9 @@ import { useOnboarding } from './useOnboarding';
 export function Resume() {
   const { signOut } = useSession();
   const { load, retry } = useOnboarding();
-  if (load.state === 'ready') return <Redirect href={hrefFor(load.data.profile?.step ?? 'stage')} />;
+  // A finished doctor always lands home, even when a retired stage reads as no stage: Today sends them to the switch.
+  const p = load.state === 'ready' ? load.data.profile : null;
+  if (load.state === 'ready') return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
   if (load.state === 'loading') return <ActivityIndicator color={color.teal} accessibilityLabel="Loading your path" />;
   return (
     <View style={styles.box} accessibilityRole="alert">
