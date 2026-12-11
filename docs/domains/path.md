@@ -6,7 +6,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
+| `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `reminder_set_at` (when the time or zone was last set: a reminder due before it is not sent, so a time set after it passed today starts tomorrow; migration 0021), `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
 | `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read once from the database's clock after the lock (`clock_timestamp()`) and used for `plan_started_at` too, so concurrent switches are ordered as applied and chain, and the plan starts exactly when the history says it changed. Index `(doctor_id, changed_at)`. Generated migration 0013. |
 
 ## Endpoints
@@ -142,9 +142,10 @@ meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (
 store), which has no dependency on another context, so billing can import it without importing the planner (which
 reads learning, which asks billing's meter before it records progress).
 
-The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled job, the push adapter in
-`messaging`, WhatsApp) is a follow-up recorded in `LEDGER.md`. The push token is messaging's
-(`docs/domains/messaging.md`).
+The reminder time is stored here and **sent by engagement** (R1-13, `docs/domains/engagement.md`): its scheduler asks
+`ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
+(index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
+(exported). The push token is messaging's (`docs/domains/messaging.md`).
 
 ## Clients
 

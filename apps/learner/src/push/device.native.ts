@@ -12,6 +12,8 @@ const projectId = (): string | undefined =>
   (Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId || process.env.EXPO_PUBLIC_EAS_PROJECT_ID || undefined;
 
 let warned = false;
+/** Notifications already handed to the app, so the launch tap is not replayed on every mount. */
+const opened = new Set<string>();
 
 /** This install's Expo push token, once notifications are allowed. Null, with one typed warning, when there is none. */
 async function token(): Promise<PushAnswer['device']> {
@@ -52,6 +54,24 @@ export const push: PushAccess = {
       return null;
     }
     return token();
+  },
+  onOpen(open) {
+    const go = (r: Notifications.NotificationResponse | null) => {
+      if (!r || opened.has(r.notification.request.identifier)) return;
+      opened.add(r.notification.request.identifier);
+      // Handled: the platform forgets it too, so a later launch or a remount never replays this tap.
+      try {
+        Notifications.clearLastNotificationResponse();
+      } catch {
+        // Nothing to clear on this platform: the set above still hands it over once.
+      }
+      const url = (r.notification.request.content.data as { url?: unknown } | undefined)?.url;
+      // Only an app route: a notification never sends the app to an outside address.
+      if (typeof url === 'string' && /^\/[a-z0-9/-]*$/.test(url)) open(url);
+    };
+    void Notifications.getLastNotificationResponseAsync().then(go).catch(() => undefined);
+    const sub = Notifications.addNotificationResponseReceivedListener(go);
+    return () => sub.remove();
   },
   openSettings: () => void Linking.openSettings(),
 };

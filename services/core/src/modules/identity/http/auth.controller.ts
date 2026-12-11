@@ -2,7 +2,9 @@ import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs
 import { routes, type Session, type SignOutResponse, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { ENV, type Env } from '../../../config/env';
+import { DEVICE_SIGN_OUT, type DeviceSignOut } from '../../../platform/devices';
 import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
 import { parseBody } from '../../../platform/contract';
 import { SignInService } from '../service/sign-in.service';
 import { logForwarded } from './forwarded-probe';
@@ -21,6 +23,7 @@ export class AuthController {
   private readonly logForwarded: boolean;
   constructor(
     @Inject(SignInService) private readonly signIn: SignInService,
+    @Inject(DEVICE_SIGN_OUT) private readonly devices: DeviceSignOut,
     @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'AUTH_LOG_FORWARDED'>,
   ) {
     this.web = new WebSession(env);
@@ -75,7 +78,13 @@ export class AuthController {
     const b = parseBody(r.signOut.body, body);
     const web = this.web.wants(req);
     const token = this.web.tokenOf(req, b, web);
-    if (token) await this.signIn.signOut(token);
+    const doctorId = token ? await this.signIn.signOut(token) : null;
+    // The install stops getting this doctor's reminders: only the doctor whose session the refresh token proves, so a
+    // stranger holding someone's push token cannot unregister it. A failure here never keeps anyone signed in.
+    if (b.pushToken && doctorId)
+      await this.devices
+        .forgetPushToken(b.pushToken, doctorId)
+        .catch((e: unknown) => log.warn('SIGN_OUT_PUSH_FORGET_FAILED', e instanceof Error ? e.message : String(e)));
     if (web) this.web.clear(reply);
     return { ok: true };
   }

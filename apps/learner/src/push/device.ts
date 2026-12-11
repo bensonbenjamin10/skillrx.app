@@ -8,5 +8,6 @@ export const push: PushAccess = {
   supported: false,
   ask: () => Promise.resolve({ status: 'unavailable', device: null }),
   current: () => Promise.resolve(null),
+  onOpen: () => () => undefined,
   openSettings: null,
 };

@@ -20,7 +20,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/start` `{phone, channel?}` | none | Sends a code. Returns the channel used and `alternatives` (after WhatsApp: `['sms']`). `CODE_DELAYED` means sending timed out and the code may still arrive. A number that is not a mobile is `VALIDATION_FAILED`. |
 | `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
 | `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
-| `POST /v1/auth/sign-out` `{refreshToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. |
+| `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
 | `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name). |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
 | `GET /v1/admin/doctors/:id` | admin | One doctor as an admin sees them: `{id, displayName, credentials, publicName}`. No such doctor: `NOT_FOUND`. (The admin connector's credentials preview reads it, ADR-0004.) |
@@ -30,6 +30,9 @@ Other contexts guard routes with `AuthGuard` (any signed-in doctor) or `AdminGua
 with `@CurrentDoctor()`, all from `modules/identity`'s index.
 
 ## Public name
+
+Rx's daily reminder (engagement, R1-13) addresses and reaches a doctor through `DirectoryService.contactOf(id)`: their
+E.164 phone (for WhatsApp) and the first word of their display name (null before they gave one).
 
 Where Rx names a doctor to others (a note's trust line, `content.md`), it uses `DirectoryService.publicName(id)` from
 identity's index, never identity's tables: the display name the doctor chose, then `, ` and the credentials, if any

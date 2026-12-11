@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { route } from './route';
+import { ExpoPushToken } from './messaging';
 
 /** A phone number in E.164: a plus, a country code, and the number. The app formats it before sending. */
 export const PhoneE164 = z.string().regex(/^\+[1-9]\d{7,14}$/, 'phone must be in E.164, like +919812345678');
@@ -83,8 +84,12 @@ export type Session = z.infer<typeof Session>;
 export const RefreshBody = z.object({ refreshToken: z.string().min(20).optional() });
 export type RefreshBody = z.infer<typeof RefreshBody>;
 
-export const SignOutBody = RefreshBody;
-export type SignOutBody = RefreshBody;
+/**
+ * Sign-out: the refresh token (or the web cookie), and this install's push token when it has one, so the device stops
+ * getting the doctor's reminders (messaging forgets the token).
+ */
+export const SignOutBody = RefreshBody.extend({ pushToken: ExpoPushToken.optional() });
+export type SignOutBody = z.infer<typeof SignOutBody>;
 export const SignOutResponse = z.object({ ok: z.literal(true) });
 export type SignOutResponse = z.infer<typeof SignOutResponse>;
 

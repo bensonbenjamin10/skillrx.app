@@ -72,7 +72,7 @@ function setup(opts: Opts = {}) {
     issue: async () => undefined,
     rotate: async () => opts.rotate ?? { kind: 'invalid' },
     revokeFamily: async (f) => { revoked.push(f); },
-    revokeFamilyOf: async () => undefined,
+    revokeFamilyOf: async () => null,
     liveSuccessor: async () => null,
   };
   const svc = new SignInService(verification, accounts, sessions, new TokenService({ JWT_SECRET: 'k'.repeat(32) }));

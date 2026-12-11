@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AdminDoctor } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { publicNameOf } from '../domain/public-name';
+import { firstNameOf, publicNameOf } from '../domain/public-name';
 import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
 
 /**
@@ -17,6 +17,17 @@ export class DirectoryService {
   async publicName(doctorId: string): Promise<string | null> {
     const d = await this.accounts.findById(doctorId);
     return d ? publicNameOf(d.displayName, d.credentials) : null;
+  }
+
+  /**
+   * How Rx addresses and reaches a doctor (engagement's reminder, R1-13): their phone and the first word of their
+   * display name after any title they typed ("Dr Asha Rao" → "Asha"; null before they gave one, or a title alone).
+   * Null when there is no such doctor.
+   */
+  async contactOf(doctorId: string): Promise<{ phone: string; firstName: string | null } | null> {
+    const d = await this.accounts.findById(doctorId);
+    if (!d) return null;
+    return { phone: d.phoneE164, firstName: firstNameOf(d.displayName) };
   }
 
   /** Admin: a doctor's name and credentials. No such doctor: NOT_FOUND. */

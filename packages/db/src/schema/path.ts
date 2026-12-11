@@ -35,9 +35,15 @@ export const profiles = path.table(
     reminderTime: text('reminder_time'),
     /** The IANA time zone the reminder time is in ("Asia/Kolkata"), from the doctor's device. */
     timezone: text('timezone'),
-    /** The channels the doctor chose for the reminder. Sending them is a later item; the choice is kept now. */
+    /** The channels the doctor chose for the reminder; engagement's scheduler sends on them (R1-13). */
     reminderPush: boolean('reminder_push').notNull().default(false),
     reminderWhatsapp: boolean('reminder_whatsapp').notNull().default(false),
+    /**
+     * When the reminder's time (or the zone it is read in) was last set. A reminder whose time today came before this
+     * is not sent today: setting 9 pm at 9:05 pm starts tomorrow, it never fires within the minute (R1-13). Null: set
+     * before this column existed, no limit.
+     */
+    reminderSetAt: timestamp('reminder_set_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -47,6 +53,8 @@ export const profiles = path.table(
     check('profiles_reminder_time_ck', sql`${t.reminderTime} is null or ${t.reminderTime} ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'`),
     check('profiles_reminder_has_zone_ck', sql`${t.reminderTime} is null or ${t.timezone} is not null`),
     check('profiles_target_date_set_by_ck', sql`${t.targetDateSetBy} is null or ${t.targetDateSetBy} in ('calendar', 'doctor')`),
+    /** The reminder scheduler's lookup: doctors in a zone whose reminder time is in the window (engagement, R1-13). */
+    index('profiles_reminder_idx').on(t.timezone, t.reminderTime),
   ],
 );
 

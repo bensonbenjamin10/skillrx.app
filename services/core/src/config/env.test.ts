@@ -74,4 +74,13 @@ describe('loadEnv', () => {
     expect(loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_live_1', RAZORPAY_KEY_SECRET: 's' }).RAZORPAY_KEY_ID).toBe('rzp_live_1');
     expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }).APP_ENV).toBe('staging');
   });
+  it('reminders are off by default; on outside local they need the learner web URL; WhatsApp keys never block boot', () => {
+    expect(loadEnv(base).REMINDERS_ENABLED).toBe(false);
+    const staging = { ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', REMINDERS_ENABLED: 'true' };
+    expect(() => loadEnv(staging)).toThrow(/LEARNER_WEB_URL/);
+    const on = loadEnv({ ...staging, LEARNER_WEB_URL: 'https://app.example.test', TWILIO_WHATSAPP_FROM: 'whatsapp:+14155238886' });
+    expect([on.REMINDERS_ENABLED, on.TWILIO_REMINDER_CONTENT_SID]).toEqual([true, undefined]);
+    expect(() => loadEnv({ ...base, TWILIO_REMINDER_CONTENT_SID: 'nope' })).toThrow(/TWILIO_REMINDER_CONTENT_SID/);
+    expect(loadEnv({ ...base, TWILIO_REMINDER_CONTENT_SID: 'REPLACE_ME' }).TWILIO_REMINDER_CONTENT_SID).toBeUndefined();
+  });
 });

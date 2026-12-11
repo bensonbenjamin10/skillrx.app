@@ -11,8 +11,11 @@ export interface Sessions {
   liveSuccessor(successorHash: string, now: Date): Promise<{ doctorId: string; expiresAt: Date } | null>;
   /** Revokes a family, under the same family lock. */
   revokeFamily(familyId: string, now: Date): Promise<void>;
-  /** Sign-out: revokes the family this token belongs to. Unknown tokens are ignored. */
-  revokeFamilyOf(tokenHash: string, now: Date): Promise<void>;
+  /**
+   * Sign-out: revokes the family this token belongs to, and returns its doctor (also when the family was already
+   * revoked or expired: holding the token proves whose it was). Unknown tokens are ignored: null.
+   */
+  revokeFamilyOf(tokenHash: string, now: Date): Promise<string | null>;
 }
 export type RotateResult =
   | { kind: 'rotated'; doctorId: string; familyId: string }

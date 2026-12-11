@@ -73,12 +73,14 @@ export class DrizzleSessions implements Sessions {
     });
   }
 
-  async revokeFamilyOf(tokenHash: string, now: Date): Promise<void> {
+  async revokeFamilyOf(tokenHash: string, now: Date): Promise<string | null> {
     const [row] = await this.handle.db
-      .select({ familyId: refreshTokens.familyId })
+      .select({ familyId: refreshTokens.familyId, doctorId: refreshTokens.doctorId })
       .from(refreshTokens)
       .where(eq(refreshTokens.tokenHash, tokenHash))
       .limit(1);
-    if (row) await this.revokeFamily(row.familyId, now);
+    if (!row) return null;
+    await this.revokeFamily(row.familyId, now);
+    return row.doctorId;
   }
 }

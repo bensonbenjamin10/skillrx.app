@@ -3,7 +3,9 @@ import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@sk
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { network } from '../network/status';
+import { push } from '../push/device';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
+import { owedSignOut } from './owedSignOut';
 import { forgetSignedOutDoctor } from './signedOut';
 import { isWeb, sessionStore } from './store';
 
@@ -29,6 +31,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     network.setProbe(() => c.ops.health());
     return { manager: m, client: c };
   }, []);
+
+  // A sign-out made offline earlier is sent now; it ends once the server answers (any answer).
+  useEffect(() => {
+    void owedSignOut
+      .load()
+      .then(async (owed) => owed && (await manager.retrySignOut(owed)) && owedSignOut.clear())
+      .catch(() => undefined);
+  }, [manager]);
 
   useEffect(() => {
     let live = true;
@@ -64,7 +74,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [manager],
   );
   const signOut = useCallback(async () => {
-    await manager.signOut();
+    // This install's push token (never asks), so the server stops sending it this doctor's reminders. Waits at most
+    // 3 s: signing out never hangs on the push service.
+    const token = await Promise.race([push.current().then((d) => d?.token ?? null), new Promise<null>((r) => setTimeout(() => r(null), 3000))]).catch(() => null);
+    const owed = await manager.signOut(token);
+    if (owed) await owedSignOut.save(owed);
     forgetSignedOutDoctor();
     setDoctor(null);
     setStatus('signedOut');

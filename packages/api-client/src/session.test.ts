@@ -207,5 +207,21 @@ describe('SessionManager on the web (httpOnly refresh cookie)', () => {
     expect(r.urls.at(-1)).toBe('http://x/v1/auth/sign-out');
     expect(r.bodies.at(-1)).toEqual({});
   });
+  it('sign-out carries the install’s push token, so its reminders stop', async () => {
+    const r = recorder([() => err(401, 'UNAUTHENTICATED'), () => json(200, { ok: true })]);
+    const m = new SessionManager({ ...web, fetch: r.f }, memStore(null), undefined, () => T0);
+    expect(await m.signOut('ExponentPushToken[abc]')).toBeNull();
+    expect(r.bodies.at(-1)).toEqual({ pushToken: 'ExponentPushToken[abc]' });
+  });
+  it('a sign-out the server never got (offline) is handed back to send again on a later start; any answer ends it', async () => {
+    const offline = (() => Promise.reject(new TypeError('Network request failed'))) as unknown as typeof fetch;
+    const m = new SessionManager({ ...web, fetch: offline }, memStore(null), undefined, () => T0);
+    const owed = await m.signOut('ExponentPushToken[abc]');
+    expect(owed).toEqual({ pushToken: 'ExponentPushToken[abc]' });
+    expect(await m.retrySignOut(owed!)).toBe(false);
+    const r = recorder([() => err(401, 'UNAUTHENTICATED')]);
+    const later = new SessionManager({ ...web, fetch: r.f }, memStore(null), undefined, () => T0);
+    expect(await later.retrySignOut(owed!)).toBe(true);
+    expect(r.bodies.at(-1)).toEqual({ pushToken: 'ExponentPushToken[abc]' });
+  });
 });
-

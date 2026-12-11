@@ -7,6 +7,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { usePushOpen } from '../src/push/usePushOpen';
 import { usePushRegistration } from '../src/push/usePushRegistration';
 import { SessionProvider } from '../src/session/SessionProvider';
 
@@ -17,9 +18,10 @@ const FONTS = {
   SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold,
 };
 
-/** Registers this install's push token on every signed-in start, when notifications are already allowed. */
+/** Registers this install's push token on every signed-in start, when notifications are already allowed; a tapped reminder opens Today. */
 function PushOnStart() {
   usePushRegistration();
+  usePushOpen();
   return null;
 }
 
