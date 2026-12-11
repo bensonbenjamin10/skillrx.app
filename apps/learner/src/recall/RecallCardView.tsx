@@ -17,13 +17,16 @@ interface Props {
   onReveal: () => void;
   /** Opens the note at the block the card came from. */
   onOpenNote: () => void;
+  /** The topic and "Open in note" under the card; off on a wide tablet, where the source block beside it has them. */
+  withSource?: boolean;
 }
 
 /**
- * One recall card (boards "Recall", "Recall, web"): why it is here (amber for a miss), the prompt, then, after one tap,
- * the answer, what the doctor picked when it was a quick check, and where it comes from with "Open in note".
+ * One recall card (boards "Recall", "Recall, tablet", "Recall, web"): the question side first (why it is here, amber for
+ * a miss, and the prompt), then, after a tap on the card or "Show answer", the answer, what the doctor picked when it
+ * was a quick check, and where it comes from with "Open in note" (which keeps recall's place).
  */
-export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote }: Props) {
+export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote, withSource = true }: Props) {
   const prompt = useFocusWhen<ComponentRef<typeof View>>(focus);
   const chip = chipOf(card);
   const { answer, why } = splitBack(card);
@@ -71,12 +74,16 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
           {body}
         </Pressable>
       )}
-      <View style={styles.source}>
-        <Text numberOfLines={1} style={styles.topic}>{card.topicTitle}</Text>
-        <Pressable accessibilityRole="link" accessibilityLabel={`Open in note: ${card.topicTitle}`} onPress={onOpenNote} style={styles.open}>
-          <Text style={styles.openText}>Open in note ›</Text>
-        </Pressable>
-      </View>
+      {withSource ? (
+        <View style={styles.source}>
+          <Text numberOfLines={1} style={styles.topic}>{card.topicTitle}</Text>
+          <Pressable accessibilityRole="link" accessibilityLabel={`Open in note: ${card.topicTitle}. Recall keeps your place.`} onPress={onOpenNote} style={styles.open}>
+            <Text style={styles.openText}>Open in note ›</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <View style={styles.end} />
+      )}
     </View>
   );
 }
@@ -105,6 +112,7 @@ const styles = StyleSheet.create({
   hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
   source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, marginTop: space.xs },
   topic: { flex: 1, fontFamily: font.ui, fontSize: 13, color: color.muted },
+  end: { height: space.md },
   open: { minHeight: touchTarget, justifyContent: 'center' },
   openText: { fontFamily: font.uiSemibold, fontSize: 13, color: color.teal },
 });

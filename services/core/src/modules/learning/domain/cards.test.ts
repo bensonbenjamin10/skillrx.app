@@ -1,6 +1,6 @@
 import type { Block, Card, Question } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { type CardMaterial, cardView, faceOf, originOfAnswer, PRIORITY, type ShownCard, topicCards } from './cards';
+import { type CardMaterial, cardView, faceOf, shownFaces, originOfAnswer, PRIORITY, type ShownCard, topicCards } from './cards';
 
 const t = (text: string) => [{ text }];
 const blocks = [
@@ -93,5 +93,11 @@ describe('cards: a question card pins its answer key (review M3)', () => {
   });
   it('a right guess is not retired by a key that still agrees with it', () => {
     expect(cardView(m, { ...pinned, picked: 'B', correctOption: 'B' }).kind).toBe('show');
+  });
+  it('which faces a report says the doctor saw: live while the live note shows, else pinned (review of revision 2, M3)', () => {
+    expect(shownFaces(m, pinned)).toBe('live');
+    expect(shownFaces(withKey('B', ['A', 'B', 'C']), pinned)).toBe('pinned');
+    expect(shownFaces({ ...m, questions: [] }, pinned)).toBe('pinned');
+    expect(shownFaces(null, pinned)).toBe('pinned');
   });
 });

@@ -77,15 +77,24 @@ describe('cards over the screen (plans)', () => {
 
 describe('recall frame', () => {
   it('phone: the card the full width between gutters, rating buttons pinned under the screen (board "Recall")', () => {
-    expect(recallLayoutFor(390)).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0, noteWidth: 0, pinnedActions: true });
+    expect(recallLayoutFor(390)).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0, noteWidth: 0, sourceWidth: 0, screenKind: 'recall', pinnedActions: true, bar: { height: 48, inset: 8 }, menu: { top: 52, right: 8, width: 260 } });
   });
-  it('tablet: the same centred card as the web, buttons under it, no note beside it (board "Recall, web")', () => {
-    expect(recallLayoutFor(1194)).toEqual({ layoutClass: 'tablet', gutter: 32, contentWidth: 680, asideWidth: 0, noteWidth: 0, pinnedActions: false });
+  it('wide tablet: the card column beside the source block, 640 + 24 + 420 (board "Recall, tablet")', () => {
+    expect(recallLayoutFor(1194)).toEqual({ layoutClass: 'tablet', gutter: 32, contentWidth: 640, asideWidth: 0, noteWidth: 0, sourceWidth: 420, screenKind: 'recallSplit', pinnedActions: false, bar: { height: 64, inset: 24 }, menu: { top: 68, right: 24, width: 260 } });
+    // The ⋯ menu never runs off a very narrow window.
+    expect(recallLayoutFor(240).menu.width).toBe(240 - 16);
+    expect(layoutFor(1194, 'recallSplit').contentWidth).toBe(640 + 24 + 420);
+    // Narrower, the card gives way first, down to 440; the source block keeps its width.
+    expect(recallLayoutFor(950)).toMatchObject({ contentWidth: 950 - 64 - 24 - 420, sourceWidth: 420 });
+  });
+  it('narrow tablet: the same centred card as the web, buttons under it, the source inside the card', () => {
+    expect(recallLayoutFor(834)).toMatchObject({ layoutClass: 'tablet', contentWidth: 680, sourceWidth: 0, screenKind: 'recall' });
     expect(recallLayoutFor(744).contentWidth).toBe(744 - 64);
   });
   it('web: a 680 card with the note beside it when there is room, never wider than the side', () => {
     expect(recallLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', contentWidth: 680, noteWidth: 300 });
     expect(recallLayoutFor(1200)).toMatchObject({ contentWidth: 680, noteWidth: Math.floor((1200 - 80 - 680) / 2 - 32) });
     expect(recallLayoutFor(1194).noteWidth).toBe(0);
+    expect(recallLayoutFor(1440)).toMatchObject({ sourceWidth: 0, screenKind: 'recall' });
   });
 });

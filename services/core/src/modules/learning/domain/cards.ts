@@ -142,6 +142,22 @@ const sameKeys = (a: readonly string[], b: readonly string[]): boolean => a.leng
  * answer whose key changed; any other change shows the pinned faces, the pick with its pinned text.
  */
 export function cardView(m: CardMaterial, c: ShownCard): CardView {
+  const v = viewOf(m, c);
+  return v.kind === 'retire' ? v : { kind: 'show', face: v.face };
+}
+
+/**
+ * Which faces the doctor is shown for this card now: the live note's (`live`) or those pinned when it was made
+ * (`pinned`: the source left the note, the key changed, or the topic is not live). A report records it (review of
+ * revision 2, M3), so a reviewer reads what the doctor read.
+ */
+export function shownFaces(m: CardMaterial | null, c: ShownCard): 'live' | 'pinned' {
+  if (!m) return 'pinned';
+  const v = viewOf(m, c);
+  return v.kind === 'show' && v.live ? 'live' : 'pinned';
+}
+
+function viewOf(m: CardMaterial, c: ShownCard): { kind: 'show'; face: CardFace; live: boolean } | { kind: 'retire' } {
   const sure = c.sure ?? false;
   const pinned: CardFace = {
     front: c.front,
@@ -152,8 +168,8 @@ export function cardView(m: CardMaterial, c: ShownCard): CardView {
   if (c.sourceKind === 'question' && c.correctOption) {
     const q = m.questions.find((x) => x.id === c.sourceId);
     if (q && c.picked && q.correct === c.picked && c.correctOption !== c.picked) return { kind: 'retire' };
-    if (q && (q.correct !== c.correctOption || !sameKeys(q.options.map((o) => o.key), c.optionKeys ?? []))) return { kind: 'show', face: pinned };
+    if (q && (q.correct !== c.correctOption || !sameKeys(q.options.map((o) => o.key), c.optionKeys ?? []))) return { kind: 'show', face: pinned, live: false };
   }
   const live = faceOf(m, { kind: c.sourceKind, id: c.sourceId }, c.picked, sure);
-  return { kind: 'show', face: live ?? pinned };
+  return live ? { kind: 'show', face: live, live: true } : { kind: 'show', face: pinned, live: false };
 }

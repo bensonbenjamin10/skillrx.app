@@ -121,4 +121,21 @@ describe('recall contracts', () => {
     expect(PostRecallAnswerBody.safeParse({ ...ok, channel: 'sms' }).success).toBe(false);
     expect(PostRecallAnswerBody.safeParse({ ...ok, dueOn: '2026-12-12' }).success).toBe(false);
   });
+  it('a card report carries at most an optional reason of up to 500 characters, nothing else', async () => {
+    const { CardReportBody, routes } = await import('./index');
+    expect(CardReportBody.safeParse({}).success).toBe(true);
+    expect(CardReportBody.safeParse({ reason: 'The pearl contradicts the table.' }).success).toBe(true);
+    expect(CardReportBody.safeParse({ reason: '   ' }).success).toBe(false);
+    expect(CardReportBody.safeParse({ reason: 'x'.repeat(501) }).success).toBe(false);
+    expect(CardReportBody.safeParse({ verdict: 'wrong' }).success).toBe(false);
+    expect(routes.recall.reportCard).toMatchObject({ method: 'POST', path: '/v1/cards/:id/report', auth: true });
+  });
+  it('card reports for reviewers: admin only, a bounded limit, and nothing that names a doctor', async () => {
+    const { CardReportGroup, CardReportsQuery, routes } = await import('./index');
+    expect(routes.recall.cardReports).toMatchObject({ method: 'GET', path: '/v1/admin/card-reports', admin: true });
+    expect(CardReportsQuery.parse({ limit: '10' })).toEqual({ limit: 10 });
+    expect(CardReportsQuery.safeParse({ limit: '0' }).success).toBe(false);
+    expect(CardReportsQuery.safeParse({ limit: '201' }).success).toBe(false);
+    expect(Object.keys(CardReportGroup.shape).filter((k) => /doctorId|phone/i.test(k))).toEqual([]);
+  });
 });

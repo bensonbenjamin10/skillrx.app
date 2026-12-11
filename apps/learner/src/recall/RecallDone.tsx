@@ -20,16 +20,17 @@ interface Props {
 }
 
 /**
- * Recall done (board "Recall done"): what came back, the cards asked again at the end of the session, every card the
- * doctor has, Rx's line about the card that moved furthest, and where cards come from. The way on (today's topic, or
+ * Recall done (board "Recall done", revision 2): what came back over the whole session ("All 6 came back. Colonoscopy
+ * took a second try, so it's back tomorrow."), first try / second try / every card the doctor has, Rx's line about the
+ * card that moved furthest, and that recall is free. The way on (today's topic, or
  * back to Today) is `RecallDoneActions`.
  */
 export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend }: Props) {
   const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
   // Nothing rated in today's session (every card held back): only the cards in all.
   const tiles = [
-    done.cards ? { value: String(done.remembered), label: 'remembered' } : null,
-    done.cards ? { value: String(done.forgot), label: 'asked again' } : null,
+    done.cards ? { value: String(done.firstTry), label: 'first try' } : null,
+    done.cards ? { value: String(done.secondTry), label: 'second try' } : null,
     { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'cards in all' },
   ].filter((t) => t !== null);
   return (
@@ -55,9 +56,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend }:
       {waiting > 0 ? (
         <StatePanel announce="status" title={waitingRatings(waiting)} body="They're kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
       ) : null}
-      <Text style={styles.where}>
-        Where cards come from: pearls, mnemonics and traps in each note you finish, and every quick check you missed or guessed. Nothing to make by hand.
-      </Text>
+      <Text style={styles.where}>Recall never uses your reading minutes.</Text>
     </View>
   );
 }

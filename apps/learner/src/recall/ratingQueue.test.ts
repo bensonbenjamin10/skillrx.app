@@ -95,6 +95,35 @@ describe('the line of recall ratings', () => {
     expect(h.q.waiting()).toBe(0);
   });
 
+  it('SkillRx answering 503 (or 502, 504, 429) for good: the rating is kept however often it is resent, and goes once it is answered', async () => {
+    let down = true;
+    const h = harness(async () => {
+      if (down) throw err('DEPENDENCY_UNAVAILABLE', 503);
+      return ok();
+    });
+    await h.q.add(k(1));
+    await h.q.add(k(2));
+    // Every timer resend of a long outage (far more than MAX_TRIES of them): nothing is let go.
+    for (let i = 0; i < MAX_TRIES * 20; i++) await h.q.pump();
+    for (const s of [502, 504, 429, 408]) {
+      down = false;
+      const once = harness(async () => {
+        throw err('X', s);
+      });
+      await once.q.add(k(9));
+      for (let i = 0; i < MAX_TRIES * 3; i++) await once.q.pump();
+      expect([s, once.q.waiting(), once.drops]).toEqual([s, 1, []]);
+      down = true;
+    }
+    expect(h.q.waiting()).toBe(2);
+    expect(h.drops).toEqual([]);
+    expect(h.outcomes.every(([, o]) => o === 'waiting')).toBe(true);
+    down = false;
+    await h.q.pump();
+    expect(h.q.waiting()).toBe(0);
+    expect(h.outcomes.filter(([, o]) => o === 'done').map(([a]) => a)).toEqual([id(501), id(502)]);
+  });
+
   it('a rating that cannot be sent at all (not a call failure) is let go at once and the line moves on', async () => {
     const h = harness(async (x) => {
       if (x.answerId === id(501)) throw new TypeError('bad');

@@ -56,6 +56,7 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `get_topic_draft`, `get_topic_live` | read | draft / live document, with its content hash |
 | `validate_topic` | read | dry-run validation (`issues` with paths) |
 | `list_audit` | read | `GET /v1/admin/content/audit` |
+| `list_card_reports` | read | `GET /v1/admin/card-reports` (reported recall cards grouped by topic, live version and source; names no doctor) |
 | `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter |
 | `import_topic_draft`, `replace_topic_draft`, `discard_topic_draft` | draft | draft routes (learners see nothing) |
 | `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |

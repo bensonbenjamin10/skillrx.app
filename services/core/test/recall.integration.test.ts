@@ -59,6 +59,8 @@ const recall = async (token = doctor) => (await call('GET', '/v1/recall/today', 
 const rate = (body: Json, token = doctor) => call('POST', '/v1/recall/answers', { answerId: randomUUID(), channel: 'app', ...body }, token);
 const sources = (cards: Json[]) => cards.map((c) => `${c.source.kind}:${c.source.id}`);
 const today = () => readingDate(new Date(), 'Asia/Kolkata');
+const reportsMade = (n: number) => // reports of other cards made today, written directly
+  Promise.all(Array.from({ length: n }, (_, i) => sql`insert into learning.card_reports (doctor_id, card_id, topic_slug, topic_version, source_kind, source_id) values (${doctorId}, ${randomUUID()}, ${slug}, 1, 'block', ${`b-${i}`})`));
 let session = '';
 let cardOf: Record<string, string> = {}; // "kind:id" → card id
 let forgotId = '';
@@ -313,5 +315,86 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect((await rate({ sessionId: twoDaysAgo, cardId: trap!.id, rating: 'gotIt' })).json).toMatchObject({ recorded: false, dueOn: today() });
     const [n] = await sql`select count(*)::int as n from learning.recall_answers where session_id in (${yesterday}, ${twoDaysAgo})`;
     expect(n!.n).toBe(1);
+  });
+
+  it('16. a card set aside leaves the session and its numbers, ratings included; taken back, it and its ratings return', async () => {
+    const before = await recall();
+    const first = before.cards[0];
+    const forgot = await rate({ sessionId: before.sessionId, cardId: first.id, rating: 'forgot' });
+    expect(forgot.json).toMatchObject({ again: true });
+    const rated = await recall();
+    expect(rated).toMatchObject({ total: before.total + 1, answered: before.answered + 1 });
+    expect((await call('POST', `/v1/cards/${first.id}/suspend`)).status).toBe(200);
+    const aside = await recall();
+    expect(aside.cards.map((c: Json) => c.id)).not.toContain(first.id);
+    expect(aside.rated.map((a: Json) => a.cardId)).not.toContain(first.id);
+    expect(aside).toMatchObject({ answered: before.answered, total: before.total - 1 });
+    expect((await call('POST', `/v1/cards/${first.id}/unsuspend`)).status).toBe(200);
+    expect(await recall()).toMatchObject({ answered: rated.answered, total: rated.total, rated: rated.rated });
+  });
+
+  it('17. the doctor reports a card: recorded once with its source, only their own, the reason bounded, at most 20 new a day', async () => {
+    const id = cardOf['card:c-pearl']!;
+    const first = await call('POST', `/v1/cards/${id}/report`, { reason: 'The pearl says the opposite of the table.' });
+    expect([first.status, first.json.cardId, first.json.created]).toEqual([200, id, true]);
+    expect((await call('POST', `/v1/cards/${id}/report`, {})).json).toMatchObject({ id: first.json.id, created: false });
+    const rows = await sql`select topic_slug, topic_version, shown, source_kind, source_id, reason from learning.card_reports where doctor_id = ${doctorId}`;
+    // The LIVE version the doctor was shown (the topic was republished since the card was made), not the card's own.
+    const [live] = await sql`select v.version from content.topics t join content.topic_versions v on v.id = t.live_version_id where t.slug = ${slug}`;
+    const [made] = await sql`select topic_version from learning.cards where id = ${id}`;
+    expect(live!.version).toBeGreaterThan(made!.topic_version as number);
+    expect(rows.map((r) => [r.topic_slug, r.topic_version, r.shown, r.source_kind, r.source_id, r.reason])).toEqual([[slug, live!.version, 'live', 'card', 'c-pearl', 'The pearl says the opposite of the table.']]);
+    expect((await call('POST', `/v1/cards/${id}/report`, {}, other)).status).toBe(404);
+    expect((await call('POST', '/v1/cards/not-a-card/report', {})).status).toBe(404);
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, { reason: 'x'.repeat(501) })).status).toBe(400);
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, { verdict: 'wrong' })).status).toBe(400);
+    expect((await call('POST', `/v1/cards/${id}/report`, {}, '')).status).toBe(401);
+    // Nineteen more today (made directly): the 21st new report is refused; a repeat of one already made is not.
+    await reportsMade(19);
+    const limited = await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, {});
+    expect([limited.status, limited.json.error.code]).toEqual([429, 'RATE_LIMITED']);
+    expect((await call('POST', `/v1/cards/${id}/report`, {})).json).toMatchObject({ id: first.json.id, created: false });
+    // Reporting changes nothing about the card.
+    const [c] = await sql`select suspended_at, retired_at from learning.cards where id = ${id}`;
+    expect(c).toMatchObject({ suspended_at: null, retired_at: null });
+  });
+
+  it('18. reports made at once never pass the daily limit together (one per-doctor lock)', async () => {
+    await sql`delete from learning.card_reports where doctor_id = ${doctorId}`;
+    await reportsMade(18);
+    // Two left today; five cards reported at once: exactly two are recorded.
+    const ids = (await sql`select id from learning.cards where doctor_id = ${doctorId} limit 5`).map((r) => r.id as string);
+    const out = await Promise.all(ids.map((cardId) => call('POST', `/v1/cards/${cardId}/report`, {})));
+    const [n] = await sql`select count(*)::int as n from learning.card_reports where doctor_id = ${doctorId}`;
+    expect([out.filter((r) => r.status === 200).length, out.filter((r) => r.status === 429).length, n!.n]).toEqual([2, ids.length - 2, 20]);
+  });
+
+  it('19. after a republish the doctor can report the same card again; a reviewer reads reports grouped by source, naming no doctor', async () => {
+    await sql`delete from learning.card_reports where doctor_id = ${doctorId}`;
+    const [{ id }] = (await sql`select id from learning.cards where doctor_id = ${doctorId} and topic_slug = ${second} and source_id = 'c-pearl'`) as unknown as [{ id: string }];
+    const made = [await call('POST', `/v1/cards/${id}/report`, { reason: 'Wrong number.' }), await call('POST', `/v1/cards/${id}/report`, {})];
+    expect(made.map((m) => m.json.created)).toEqual([true, false]);
+    await publish(second, (d) => ((d.topic.order = 2), (d.cards[0].back = 'Republished.')));
+    expect((await call('POST', `/v1/cards/${id}/report`, { reason: 'Still wrong.' })).json).toMatchObject({ created: true });
+    const list = await call('GET', '/v1/admin/card-reports?limit=10', undefined, admin);
+    const mine = (list.json.groups as Json[]).filter((g) => g.topicSlug === second && g.sourceId === 'c-pearl');
+    expect(mine.map((g) => [g.reports, g.doctors, g.reasons, g.shown])).toEqual([[1, 1, ['Still wrong.'], ['live']], [1, 1, ['Wrong number.'], ['live']]]);
+    expect(mine[0]!.topicVersion).toBe(mine[1]!.topicVersion + 1);
+    expect([JSON.stringify(list.json).includes(doctorId), JSON.stringify(list.json).includes(doctorPhone)]).toEqual([false, false]);
+    const [one, zero] = [await call('GET', '/v1/admin/card-reports?limit=1', undefined, admin), await call('GET', '/v1/admin/card-reports?limit=0', undefined, admin)];
+    expect([one.json.groups.length, zero.status]).toEqual([1, 400]);
+    const refused = await call('GET', '/v1/admin/card-reports', undefined, doctor);
+    expect([refused.status, refused.json.error.code, (await call('GET', '/v1/admin/card-reports', undefined, '')).status]).toEqual([403, 'FORBIDDEN', 401]);
+  });
+
+  it('20. Today\'s recall step leaves out the ratings of a card set aside, as recall does', async () => {
+    const r = await recall();
+    const step = async () => (await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.recall.answered as number;
+    const before = await step();
+    const ratedCard = (r.rated as Json[])[0]!.cardId as string;
+    expect([before, (await call('POST', `/v1/cards/${ratedCard}/suspend`)).status]).toEqual([r.answered, 200]);
+    const after = await step();
+    expect([after, after < before]).toEqual([(await recall()).answered, true]);
+    expect((await call('POST', `/v1/cards/${ratedCard}/unsuspend`)).status).toBe(200);
   });
 });
