@@ -49,7 +49,7 @@ export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefr
       ) : null}
       {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min.${headStart ? ' Want a head start?' : ''}`} /> : null}
       {next && headStart ? (
-        <Button variant="secondary" label="Read tomorrow’s topic now" onPress={() => onOpen(next.slug)} colors={ON_INK} />
+        <Button variant="secondary" label="Read tomorrow’s topic" onPress={() => onOpen(next.slug)} colors={ON_INK} />
       ) : next || status === 'doneToday' ? null : (
         <Button variant="secondary" label="Check again" onPress={onRefresh} colors={ON_INK} />
       )}

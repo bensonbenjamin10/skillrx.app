@@ -197,13 +197,16 @@ export function inDays(n: number): string {
   return `in ${n} days`;
 }
 
-const FORGOT_HINT: Record<ForgotNext, string> = { again: 'again today', tomorrow: 'tomorrow', next: 'next recall' };
+const FORGOT_HINT: Record<ForgotNext, string> = { again: 'today', tomorrow: 'tomorrow', next: 'next recall' };
 
-/** The line under each rating button (board "Recall"); `forgot` from the same rule as the queue (`forgotNext`). */
+/**
+ * The line under each rating button (board "Recall"), short enough for a third of a 320 phone on one line ("today",
+ * "tomorrow", "3 days": round 3, A3-08); `forgot` from the same rule as the queue (`forgotNext`).
+ */
 export function ratingHint(rating: RecallRating, card: RecallCard, forgot: ForgotNext = 'again'): string {
   if (rating === 'forgot') return FORGOT_HINT[forgot];
   if (rating === 'hard') return 'tomorrow';
-  return inDays(card.gotItInDays);
+  return inDays(card.gotItInDays).replace(/^in /, '');
 }
 
 /** Why the card is here, on its chip: amber for a miss (amber means misses and traps), quiet for the note's cards. */

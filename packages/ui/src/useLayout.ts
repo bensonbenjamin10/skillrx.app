@@ -1,10 +1,16 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
+import { appLayoutFor, buttonRowStacksAt, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
   const { width } = useWindowDimensions();
   return layoutFor(width, kind, aside);
+}
+
+/** Whether a row of buttons stacks in the current window (below 360 wide; see {@link buttonRowStacksAt}). */
+export function useButtonRowStacks(): boolean {
+  const { width } = useWindowDimensions();
+  return buttonRowStacksAt(width);
 }
 
 /** The note reader's frame for the current window: column, section list and explanation panel. */

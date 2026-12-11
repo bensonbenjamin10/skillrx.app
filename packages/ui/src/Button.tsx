@@ -20,6 +20,8 @@ export interface ButtonProps {
   icon?: ReactNode;
   /** The reader theme's colours, or another surface's. */
   colors?: Partial<ButtonColors>;
+  /** Narrow side padding (8), for three buttons sharing a phone's row (recall's ratings), so their words keep one line. */
+  compact?: boolean;
   /** Placement only: `flex: 1` in a row, a margin. Never a size or colour (those are the variant's). */
   style?: StyleProp<ViewStyle>;
   /** A link that ends a list: red text, for "Sign out". */
@@ -35,7 +37,7 @@ export interface ButtonProps {
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : (size ?? defaultSize(variant))];
   // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
@@ -45,7 +47,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
   const box: ViewStyle =
     variant === 'link'
       ? { minHeight: touchTarget, paddingHorizontal: space.sm }
-      : { minHeight: s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: variant === 'chip' ? CHIP_PADDING : s.padding };
+      : { minHeight: s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: variant === 'chip' || compact ? CHIP_PADDING : s.padding };
   const fill: ViewStyle = off?.fill
     ? { backgroundColor: off.fill, borderWidth: variant === 'secondary' ? 1.5 : 0, borderColor: off.fill }
     : variant === 'primary' || variant === 'onDark'

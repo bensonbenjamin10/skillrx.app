@@ -133,3 +133,13 @@ describe('equal chips in a row', () => {
     expect(chipsPerRowFor(100, 2)).toBe(2);
   });
 });
+
+describe('a row of buttons (A3-08)', () => {
+  it('stacks below 360 wide, never at a phone of 360 or more', async () => {
+    const { buttonRowStacksAt } = await import('./layout');
+    expect(buttonRowStacksAt(320)).toBe(true);
+    expect(buttonRowStacksAt(359)).toBe(true);
+    expect(buttonRowStacksAt(360)).toBe(false);
+    expect(buttonRowStacksAt(390)).toBe(false);
+  });
+});

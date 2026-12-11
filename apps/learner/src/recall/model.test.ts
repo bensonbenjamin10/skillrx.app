@@ -153,10 +153,10 @@ describe('recall words', () => {
   });
 
   it('the hint under each button names when the card comes back', () => {
-    expect(ratingHint('forgot', card(1))).toBe('again today');
+    expect(ratingHint('forgot', card(1))).toBe('today');
     expect(ratingHint('hard', card(1))).toBe('tomorrow');
-    expect(ratingHint('gotIt', card(1))).toBe('in 3 days');
-    expect(ratingHint('gotIt', card(1, { gotItInDays: 7 }))).toBe('in a week');
+    expect(ratingHint('gotIt', card(1))).toBe('3 days');
+    expect(ratingHint('gotIt', card(1, { gotItInDays: 7 }))).toBe('a week');
     expect(inDays(16)).toBe('in 16 days');
   });
 

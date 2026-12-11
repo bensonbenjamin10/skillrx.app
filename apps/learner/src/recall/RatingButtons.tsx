@@ -1,7 +1,7 @@
 import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
 import { color, font, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, ButtonRow } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { useLayoutEffect, useRef } from 'react';
 import { KeyCap } from './KeyCap';
@@ -67,6 +67,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
                 hint={ratingHint(r.rating, card, forgot)}
                 variant={main ? 'primary' : 'secondary'}
                 icon={cap(r.key, main)}
+                compact
                 onPress={() => onRateNow(r.rating)}
                 style={styles.one}
               />
@@ -74,10 +75,11 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
           })}
         </View>
       ) : pair ? (
-        <View style={styles.row}>
-          <Button label={rx.both ? RX_COPY.justShow : RX_COPY.show} variant="secondary" icon={cap('Space', false)} onPress={show} style={styles.one} />
-          <Button label={rx.checking ? RX_COPY.checking : RX_COPY.check} busy={rx.checking} disabled={!rx.draft} onPress={rx.onCheck} style={styles.one} />
-        </View>
+        // Side by side, or stacked full width below 360 so neither label wraps (A3-08).
+        <ButtonRow>
+          <Button label={rx.both ? RX_COPY.justShow : RX_COPY.show} variant="secondary" icon={cap('Space', false)} onPress={show} />
+          <Button label={rx.checking ? RX_COPY.checking : RX_COPY.check} busy={rx.checking} disabled={!rx.draft} onPress={rx.onCheck} />
+        </ButtonRow>
       ) : (
         <Button label="Show answer" icon={cap('Space', true)} onPress={show} />
       )}
