@@ -15,6 +15,7 @@ import { RatingButtons } from './RatingButtons';
 import { RecallCardView } from './RecallCardView';
 import { RecallDone } from './RecallDone';
 import { RecallDoneActions } from './RecallDoneActions';
+import { RecallEmpty } from './RecallEmpty';
 import { RecallSource } from './RecallSource';
 import { RecallStates } from './RecallStates';
 import { RecallTopBar } from './RecallTopBar';
@@ -105,10 +106,21 @@ export function RecallScreen() {
 
   // Nothing due, or today's session already finished before this visit: a real empty state, not the done screen again.
   const revisit = !!run && done && run.given.length === 0;
-  if (!run || (!card && !done) || revisit)
+  if (run && ((!card && !done) || revisit)) {
+    const back = <RecallDoneActions next={null} onNext={onNext} onToday={toToday} />;
+    return (
+      <Screen kind="recall" header={<RecallTopBar at={null} done={false} noBar layoutClass={layout.layoutClass} bar={layout.bar} keys={false} onClose={onClose} onMenu={null} />} footer={layout.pinnedActions ? back : undefined}>
+        <View style={lower}>
+          <RecallEmpty ratedToday={revisit ? rated : 0} wide={wide} />
+          {layout.pinnedActions ? null : <View style={styles.actionsWide}>{back}</View>}
+        </View>
+      </Screen>
+    );
+  }
+  if (!run || (!card && !done))
     return (
       <Screen kind="recall" header={<RecallTopBar at={null} done={false} noBar layoutClass={layout.layoutClass} bar={layout.bar} keys={false} onClose={onClose} onMenu={null} />}>
-        <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} ratedToday={revisit ? rated : 0} onRetry={retry} onToday={toToday} />
+        <RecallStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onToday={toToday} />
       </Screen>
     );
 
