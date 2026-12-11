@@ -88,13 +88,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
           {body}
         </Pressable>
       )}
-      {!revealed && field ? (
-        <View style={styles.field}>
-          {field}
-          {/* While Rx checks a first answer: "You wrote …" and the verdict's loading shape under the field (A50). */}
-          {checked}
-        </View>
-      ) : null}
+      {!revealed && field ? <View style={styles.field}>{field}</View> : null}
       {withSource ? (
         <View style={styles.source}>
           <Text numberOfLines={1} style={styles.topic}>{card.topicTitle}</Text>
@@ -131,7 +125,7 @@ const styles = StyleSheet.create({
   whyWide: { fontSize: type.body.size, lineHeight: type.body.line },
   picked: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   angle: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
-  field: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, marginTop: 14, gap: space.sm },
+  field: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, marginTop: 14 },
   hidden: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, paddingBottom: space.xs },
   hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, marginTop: space.xs },

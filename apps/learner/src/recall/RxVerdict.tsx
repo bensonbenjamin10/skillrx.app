@@ -5,10 +5,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn, verdictTone } from './rx';
 
 /**
- * Rx's check has something to show: the doctor sent an answer and Rx is checking it (the verdict's loading shape, so
- * checking never looks like checked: round 3, A50), answered, or gave way.
+ * Rx's check has something to show: the doctor sent an answer and Rx answered or gave way (a first check's loading
+ * shape is the answer field's own, under the field).
  */
-export const hasVerdict = (t: RxTurn): boolean => (t.phase === 'checked' || t.phase === 'unchecked' || t.phase === 'checking') && !!t.sent;
+export const hasVerdict = (t: RxTurn): boolean => (t.phase === 'checked' || t.phase === 'unchecked' || (t.phase === 'checking' && t.again)) && !!t.sent;
 
 /**
  * Above the answer (board RecallChecked): what the doctor wrote and Rx's one line (amber for close and not yet), with
@@ -24,7 +24,7 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
         <Text style={styles.sent}>{`“${turn.sent}”`}</Text>
       </Text>
       {turn.phase === 'checking' ? (
-        // Checking (first time or again): the shape of the verdict that is coming, never the "couldn't check" line (A50).
+        // Checking again: the shape of the verdict that is coming, never the "couldn't check" line (round 2, A50).
         <Skeleton bones={[{ h: 14, w: '70%' }]} label="Rx is checking your answer" />
       ) : c ? (
         <View style={styles.row}>
