@@ -21,6 +21,7 @@ export async function buildTestApp(
     ADMIN_MCP_ENABLED: false,
     ADMIN_MCP_WRITES_ENABLED: false,
     RECALL_IN_TODAY: false,
+    DEV_CHECKOUT: false,
     ...env,
   };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });

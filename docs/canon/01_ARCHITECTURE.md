@@ -38,7 +38,8 @@ schema. Database rows never reach the wire.
 
 ## Ports
 
-See ADR-0001 §8. Ports exist only at real provider boundaries.
+See ADR-0001 §8. Ports exist only at real provider boundaries. Web checkout (`PaymentsPort`, Razorpay) and store
+subscriptions (`StoreEntitlementsPort`, RevenueCat's webhook) are billing's: ADR-0005.
 
 ## Metering
 

@@ -31,6 +31,13 @@ export const ErrorCode = z.enum([
    * corrected answer key retired it. The app drops the card from the session and moves on.
    */
   'CARD_HELD_BACK',
+  /**
+   * A payment's signature did not match (a forged or altered checkout result, or a webhook not from the gateway).
+   * Nothing was granted. The app shows the payment as failed.
+   */
+  'PAYMENT_INVALID',
+  /** Checkout is not configured on this server (no gateway keys). The app shows "Checkout opens soon". */
+  'CHECKOUT_UNAVAILABLE',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

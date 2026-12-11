@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { billingConfig } from './config';
+import type { PaymentsPort } from './payments';
 import { PlansService, spread } from './plans.service';
 
 describe('plans', () => {
-  it('are configured placeholders: ₹3,999 a year (recommended) and ₹499 a month; checkout not open yet', () => {
-    const r = new PlansService(billingConfig(undefined)).plans();
+  it('are configured placeholders: ₹3,999 a year (recommended) and ₹499 a month; checkout not open without a gateway', () => {
+    const r = new PlansService(billingConfig(undefined), null).plans();
     expect(r.plans.map((p) => [p.id, p.priceInr, p.recommended])).toEqual([['yearly', 3999, true], ['monthly', 499, false]]);
     expect(r).toMatchObject({ checkoutAvailable: false, freeMinutesPerDay: 15 });
+    expect(r.plans[0]).not.toHaveProperty('storeProductIds');
+  });
+  it('checkout is open when a gateway is configured', () => {
+    const gateway = {} as PaymentsPort;
+    expect(new PlansService(billingConfig(undefined), gateway).plans().checkoutAvailable).toBe(true);
   });
   it('spread the price per month and per day', () => {
     expect(spread(3999, 'year')).toEqual({ perMonthInr: 333, perDayInr: 11 });

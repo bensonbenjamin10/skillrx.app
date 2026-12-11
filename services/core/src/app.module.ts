@@ -1,5 +1,6 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
+import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments.provider';
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
 import { BillingModule, ReadingAccessService } from './modules/billing';
@@ -26,6 +27,9 @@ export class AppModule {
         { provide: ENV, useValue: env },
         verificationProvider,
         mcpEndpointProvider,
+        // Web checkout and the store's webhook (billing, R1-09): null when not configured.
+        paymentsProvider,
+        storeEntitlementsProvider,
         // Ports across contexts bind here: learning asks billing's meter before it records progress; the meter asks
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
         { provide: READING_GATE, useExisting: ReadingAccessService },
@@ -33,7 +37,7 @@ export class AppModule {
         // Learning's recall cuts reading days in the doctor's zone, which path keeps (platform/zones.ts).
         { provide: DOCTOR_ZONES, useExisting: DoctorZoneService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES],
     };
   }
 }

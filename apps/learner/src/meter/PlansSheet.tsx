@@ -3,6 +3,8 @@ import { color, font, radius, touchTarget } from '@skillrx/tokens';
 import { useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { CheckoutNotice } from '../checkout/CheckoutNotice';
+import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { whenBack } from './model';
 import { PlanOption } from './PlanOption';
@@ -16,14 +18,18 @@ interface Props {
   onClose: () => void;
   /** "Come back tomorrow": leave the reader for Today. */
   onLeave?: () => void;
+  /** Buying a plan (R1-09), owned by the screen so a pending payment outlives the sheet. */
+  subscribe: Subscribe;
 }
 
 /**
  * The plans (boards "Limit" on phones, "Plans, web" on tablet and web): a bottom sheet over the note on phones, a
- * centred dialog on wider screens, from the layout seam. Plans and prices come from the server. Checkout is R1-09:
- * until it exists the main button says "Checkout opens soon" and does nothing, and the sheet says so plainly.
+ * centred dialog on wider screens, from the layout seam. Plans and prices come from the server. "Continue with Yearly"
+ * opens web checkout (R1-09) where the server has it configured and this app can take a payment (the web); otherwise
+ * the main button says "Checkout opens soon" and does nothing, and the sheet says so plainly (native, until store
+ * purchase exists). A payment in progress or failed shows its state here (board "States").
  */
-export function PlansSheet({ open, reason, meter, onClose, onLeave }: Props) {
+export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
   const d = useDialogLayout();
   const { bottom } = useSafeAreaInsets();
   const { load, retry } = usePlans(open);
@@ -41,6 +47,9 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave }: Props) {
       ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
       : `Free reading is ${minutes ?? 15} minutes a day. A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
+  const canBuy = !!data?.checkoutAvailable && subscribe.supported;
+  const { phase } = subscribe;
+  const busy = phase.kind === 'busy';
 
   const card = (
     <View
@@ -71,11 +80,21 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave }: Props) {
                 <Text style={styles.benefit}>{`✓ ${data.benefits.join(' · ')}`}</Text>
               )}
             </View>
-            <View accessibilityRole="button" accessibilityState={{ disabled: !data.checkoutAvailable }} style={[styles.primary, !data.checkoutAvailable && styles.primaryOff]}>
-              <Text style={data.checkoutAvailable ? styles.primaryText : styles.primaryOffText}>{data.checkoutAvailable && plan ? `Continue with ${plan.name}` : 'Checkout opens soon'}</Text>
-            </View>
+            {phase.kind === 'pending' || phase.kind === 'failed' ? (
+              <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !canBuy || busy, busy }}
+                disabled={!canBuy || busy || !plan}
+                onPress={() => plan && subscribe.start(plan.id)}
+                style={({ pressed }) => [styles.primary, !canBuy && styles.primaryOff, (pressed || busy) && canBuy && styles.dim]}
+              >
+                <Text style={canBuy ? styles.primaryText : styles.primaryOffText}>{!canBuy ? 'Checkout opens soon' : busy ? 'Opening checkout…' : `Continue with ${plan?.name ?? 'a plan'}`}</Text>
+              </Pressable>
+            )}
             <Text style={styles.small}>
-              {data.checkoutAvailable ? 'Renews automatically; cancel any time.' : "Plans can't be bought in the app yet. Your free reading carries on every day until then."}
+              {canBuy ? 'Secure web checkout · UPI or card · the same plan works in the app' : "Plans can't be bought in the app yet. Your free reading carries on every day until then."}
             </Text>
           </>
         ) : null}
@@ -150,6 +169,7 @@ const styles = StyleSheet.create({
   primaryOff: { backgroundColor: color.meterTint },
   primaryOffText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.textSecondary },
   primaryText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  dim: { opacity: 0.85 },
   small: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center' },
   link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 12 },

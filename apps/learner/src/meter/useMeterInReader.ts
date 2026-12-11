@@ -1,5 +1,6 @@
-import type { TopicMeter } from '@skillrx/contracts';
+import type { Entitlement, TopicMeter } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSubscribe } from '../checkout/useSubscribe';
 import { readableIndex, showsMeter } from './model';
 import { useReadingMeter } from './useReadingMeter';
 
@@ -9,6 +10,8 @@ import { useReadingMeter } from './useReadingMeter';
  * the server's own rule) and the plans, opened once when the doctor reaches that block or at once if nothing here is
  * open. Crossing into the limit, the place on the reading line is saved first (`saveHere`). A refusal from the server
  * (402 METER_LIMIT on a save or an answer) is the limit too: `reachedLimit` reads the meter again and opens the plans.
+ * Subscribing from the plans (R1-09) closes them, reads the meter again (now unlimited, so the whole note opens without
+ * a restart) and keeps the plan for the Subscribed banner (`subscribed`, cleared by `seenSubscribed`).
  */
 export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: readonly string[], current: string | null, furthest: string | null, saveHere: () => Promise<void>) {
   const at = useRef(current);
@@ -26,6 +29,18 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
       setPlansOpen(true);
     }
   }, [readable, here]);
+  const [subscribed, setSubscribed] = useState<Entitlement | null>(null);
+  const subscribe = useSubscribe(
+    useCallback(
+      (e: Entitlement) => {
+        setPlansOpen(false);
+        setSubscribed(e);
+        void refresh();
+      },
+      [refresh],
+    ),
+  );
+  const seenSubscribed = useCallback(() => setSubscribed(null), []);
   const openPlans = useCallback(() => setPlansOpen(true), []);
   const closePlans = useCallback(() => setPlansOpen(false), []);
   const reachedLimit = useCallback(() => {
@@ -33,5 +48,5 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
     shown.current = true;
     setPlansOpen(true);
   }, [refresh]);
-  return { meter, moved, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit };
+  return { meter, moved, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
 }

@@ -1,0 +1,70 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import type { PaymentEvent, PaymentEventKind } from '../../modules/billing';
+
+/**
+ * Razorpay's signatures (docs: "Payment verification" and "Validate webhooks"), both HMAC-SHA256 in lowercase hex:
+ * - the checkout's result: HMAC(key secret, `${order_id}|${razorpay_payment_id}`), sent as razorpay_signature;
+ * - a webhook: HMAC(webhook secret, the raw request body), sent in the X-Razorpay-Signature header.
+ * Shared by the Razorpay adapter and the local dev gateway, which speaks the same protocol with a dev secret.
+ */
+export const hmacHex = (secret: string, data: string | Buffer): string => createHmac('sha256', secret).update(data).digest('hex');
+
+/** Constant-time comparison of two hex signatures; false for anything malformed. */
+export function sameSignature(expected: string, given: string): boolean {
+  if (!/^[0-9a-f]+$/i.test(given) || given.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(given.toLowerCase(), 'hex'));
+}
+
+export const signPayment = (secret: string, orderId: string, paymentId: string): string => hmacHex(secret, `${orderId}|${paymentId}`);
+
+export const paymentSignatureValid = (secret: string, p: { orderId: string; paymentId: string; signature: string }): boolean =>
+  sameSignature(signPayment(secret, p.orderId, p.paymentId), p.signature);
+
+const header = (h: Record<string, string | string[] | undefined>, name: string): string | undefined => {
+  const v = h[name] ?? h[name.toLowerCase()];
+  return Array.isArray(v) ? v[0] : v;
+};
+
+/** Gateway event types and what they mean to us. A dispute (chargeback) ends the plan like a refund. */
+const KINDS: Record<string, PaymentEventKind> = {
+  'payment.captured': 'paid',
+  'order.paid': 'paid',
+  'payment.failed': 'failed',
+  'refund.created': 'refunded',
+  'refund.processed': 'refunded',
+  'payment.dispute.created': 'refunded',
+  'payment.dispute.lost': 'refunded',
+};
+
+type Obj = Record<string, unknown>;
+const obj = (v: unknown): Obj => (v && typeof v === 'object' ? (v as Obj) : {});
+const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
+
+/**
+ * A webhook as our PaymentEvent, when its signature over the raw body is right; else null. The event id is the
+ * X-Razorpay-Event-Id header (the same on every redelivery), or the body's hash if a delivery lacks it.
+ */
+export function parsePaymentWebhook(secret: string, rawBody: Buffer, headers: Record<string, string | string[] | undefined>): PaymentEvent | null {
+  const given = header(headers, 'x-razorpay-signature');
+  if (!given || !sameSignature(hmacHex(secret, rawBody), given)) return null;
+  let body: Obj;
+  try {
+    body = obj(JSON.parse(rawBody.toString('utf8')));
+  } catch {
+    return null;
+  }
+  const type = str(body.event) ?? 'unknown';
+  const p = obj(body.payload);
+  const payment = obj(obj(p.payment).entity);
+  const order = obj(obj(p.order).entity);
+  const refund = obj(obj(p.refund).entity);
+  const dispute = obj(obj(p.dispute).entity);
+  const paymentId = str(payment.id) ?? str(refund.payment_id) ?? str(dispute.payment_id);
+  return {
+    eventId: header(headers, 'x-razorpay-event-id') ?? `body:${hmacHex('event-id', rawBody)}`,
+    type,
+    kind: KINDS[type] ?? 'ignored',
+    orderId: str(payment.order_id) ?? str(order.id),
+    paymentId,
+  };
+}

@@ -25,6 +25,7 @@ import { WarmupStrip } from './WarmupStrip';
 import { LimitEnd } from '../meter/LimitEnd';
 import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
+import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
 
 interface Props {
@@ -146,6 +147,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
+          {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
       sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
@@ -159,7 +161,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
             </ExplanationSheet>
           )}
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
-          <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} />
+          <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >

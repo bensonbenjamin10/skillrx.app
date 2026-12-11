@@ -59,4 +59,13 @@ describe('loadEnv', () => {
     const urls = { PUBLIC_API_URL: 'https://api.example.test', LEARNER_WEB_URL: 'https://app.example.test' };
     expect(loadEnv({ ...staging, ...urls }).PUBLIC_API_URL).toBe('https://api.example.test');
   });
+  it('web checkout: Razorpay keys together or not at all; placeholders are unset; the dev gateway only locally', async () => {
+    const { paymentsFor } = await import('../adapters/payments.provider');
+    expect(() => loadEnv({ ...base, RAZORPAY_KEY_ID: 'rzp_test_1' })).toThrow(/RAZORPAY_KEY_ID/);
+    const placeholders = loadEnv({ ...base, RAZORPAY_KEY_ID: 'REPLACE_ME', RAZORPAY_KEY_SECRET: 'REPLACE_ME' });
+    expect(paymentsFor(placeholders)).toBeNull();
+    expect(paymentsFor(loadEnv({ ...base, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }))?.constructor.name).toBe('RazorpayPaymentsAdapter');
+    expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
+  });
 });

@@ -22,6 +22,8 @@ export interface Route<
   admin?: boolean;
   /** The largest request body in bytes, when it is not the server's default (1 MiB). */
   bodyLimit?: number;
+  /** True when the server must keep the exact request bytes (a webhook whose signature covers the raw body). */
+  rawBody?: boolean;
 }
 
 export const route = <Res extends z.ZodType, Body extends z.ZodType | undefined = undefined, Params extends z.ZodType | undefined = undefined>(

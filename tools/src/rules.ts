@@ -71,7 +71,7 @@ const VENDOR_SDKS = [
 /** Banned outright: the stack ADR-0001 replaced. */
 const BANNED = ['@supabase/supabase-js', '@supabase/ssr', 'supabase'];
 /** Vendor hostnames that must not appear in code outside an adapter. */
-const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'r2.cloudflarestorage.com', 'exp.host'];
+const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host'];
 
 const importsOf = (text: string): string[] => {
   const out: string[] = [];

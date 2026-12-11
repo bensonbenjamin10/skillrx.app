@@ -23,23 +23,25 @@ export const BillingConfig = z.object({
         priceInr: z.number().int().positive(),
         recommended: z.boolean(),
         note: z.string(),
+        /** The store products (App Store, Google Play) that are this plan; a store event names one. Placeholders until the products exist. */
+        storeProductIds: z.array(z.string().min(1)),
       }),
     )
     .min(1),
   benefits: z.array(z.string().min(1)),
-  /** False until store checkout exists (R1-09). */
-  checkoutAvailable: z.boolean(),
+  /** The name and line the web checkout shows. */
+  checkout: z.object({ name: z.string().min(1), description: z.string().min(1) }),
 });
 export type BillingConfig = z.infer<typeof BillingConfig>;
 
 export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
   meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: 6 },
   plans: [
-    { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value' },
-    { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time' },
+    { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value', storeProductIds: ['skillrx_yearly'] },
+    { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time', storeProductIds: ['skillrx_monthly'] },
   ],
   benefits: ['Unlimited notes and questions', 'Every explanation', 'Mocks and live sessions', 'Phone, tablet and web'],
-  checkoutAvailable: false,
+  checkout: { name: 'SkillRx', description: 'Unlimited reading on phone, tablet and web' },
 });
 
 /** The configuration with the env's free minutes, when set. */

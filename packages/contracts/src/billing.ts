@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
+import { checkoutRoutes } from './checkout';
 import { route } from './route';
 
 /**
@@ -80,7 +81,10 @@ export const PlansResponse = z.object({
   plans: z.array(Plan),
   /** What every plan opens, one line each. */
   benefits: z.array(z.string()),
-  /** False until store checkout is built (R1-09): the app shows the plans and says checkout opens soon. */
+  /**
+   * True when web checkout is configured on the server (R1-09: real gateway keys, or the local dev gateway). False:
+   * the app shows the plans and says checkout opens soon, honestly.
+   */
   checkoutAvailable: z.boolean(),
   /** Today's free reading, in minutes, for "That's today's 15 free minutes". */
   freeMinutesPerDay: z.number().int().positive(),
@@ -94,4 +98,5 @@ export const billingRoutes = {
   topicMeter: route({ method: 'GET', path: '/v1/meter/topics/:slug', params: SlugOnly, response: TopicMeterResponse, auth: true }),
   beat: route({ method: 'POST', path: '/v1/meter/consume', body: MeterBeatBody, response: TopicMeterResponse, auth: true }),
   plans: route({ method: 'GET', path: '/v1/plans', response: PlansResponse, auth: true }),
+  ...checkoutRoutes,
 } as const;

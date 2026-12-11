@@ -22,9 +22,21 @@ const Env = z.object({
   DEV_VERIFICATION_CODE: z.string().regex(/^\d{6}$/).optional(),
   /** Gemini (content drafting, Ask about this). Read only by the AI adapter. */
   GEMINI_API_KEY: z.string().optional(),
-  /** Razorpay web checkout (R1-09). */
+  /**
+   * Razorpay web checkout (R1-09, ADR-0005). Key id and secret together switch web checkout on; neither: checkout is
+   * honestly unavailable. The webhook secret (set in Razorpay's dashboard) checks the webhook's signature; without it the
+   * webhook refuses everything and payments are granted by the checkout's own signed result only.
+   */
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
+  /** RevenueCat's webhook Authorization header value (set the same string in RevenueCat). Unset: the store webhook refuses everything. */
+  REVENUECAT_WEBHOOK_SECRET: z.string().optional(),
+  /**
+   * A local-only checkout gateway for development and the integration tests: it settles a payment at once with a real
+   * signature over a dev secret. Refused outside APP_ENV=local, and ignored when Razorpay keys are set.
+   */
+  DEV_CHECKOUT: flag,
   /**
    * Who is an admin: a comma-separated list of E.164 phones. A doctor signed in with a listed phone gets role
    * `admin`, checked on every request, so removing a phone (and redeploying) demotes at once. Empty: no admins.
@@ -77,6 +89,8 @@ function problems(env: Env): string[] {
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
     out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
+  if (!!env.RAZORPAY_KEY_ID !== !!env.RAZORPAY_KEY_SECRET) out.push('RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (set both or neither)');
+  if (env.DEV_CHECKOUT && env.APP_ENV !== 'local') out.push('DEV_CHECKOUT (allowed only with APP_ENV=local)');
   if (env.ADMIN_MCP_ENABLED && env.APP_ENV !== 'local') {
     if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');
     if (!env.LEARNER_WEB_URL) out.push('LEARNER_WEB_URL (required when ADMIN_MCP_ENABLED is on outside local)');

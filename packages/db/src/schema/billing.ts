@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, date, index, integer, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 /**
  * The billing context owns this schema: the reading meter, its allowance credits, and entitlements (plans). No other
@@ -107,8 +107,10 @@ export const meterStops = billing.table(
 );
 
 /**
- * A doctor's plan. R1-09 (store purchase through the store port) writes these; until then nothing in the product
- * grants one. Unlimited reading while `status` is 'active' and `period_end` is in the future.
+ * A doctor's plan (R1-09). Unlimited reading while `status` is 'active' or 'cancelled' (cancelled: it will not renew,
+ * and stays open to its period's end) and `period_end` is in the future. One row per purchase the store or the gateway
+ * names (`source`, `external_ref`): a web order, or a store subscription's original transaction, which its renewals
+ * extend. `last_event_at` is the time of the last store event applied, so an older event arriving late changes nothing.
  */
 export const entitlements = billing.table(
   'entitlements',
@@ -118,15 +120,68 @@ export const entitlements = billing.table(
     /** A configured plan id ('monthly', 'yearly'). */
     plan: text('plan').notNull(),
     status: text('status').notNull(),
+    periodStart: timestamp('period_start', { withTimezone: true }).notNull().defaultNow(),
     periodEnd: timestamp('period_end', { withTimezone: true }).notNull(),
     /** Who granted it: 'store' (App Store / Google Play via the store port), 'web' (web checkout), 'grant' (support). */
     source: text('source').notNull(),
+    /** The purchase it stands for: the web order id, or the store's original transaction id. */
+    externalRef: text('external_ref'),
+    willRenew: boolean('will_renew').notNull().default(false),
+    lastEventAt: timestamp('last_event_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index('entitlements_doctor_idx').on(t.doctorId, t.periodEnd),
+    uniqueIndex('entitlements_source_ref_uq').on(t.source, t.externalRef),
     check('entitlements_status_ck', sql`${t.status} in ('active', 'cancelled', 'expired', 'refunded')`),
     check('entitlements_source_ck', sql`${t.source} in ('store', 'web', 'grant')`),
   ],
+);
+
+/**
+ * A web checkout: the gateway order the server created for one doctor and one plan, at the plan's price. Granted once:
+ * the first signed proof of payment (the checkout's result or the gateway's webhook) moves it to 'paid' and writes the
+ * entitlement in the same transaction; any later proof finds it paid and changes nothing.
+ */
+export const checkouts = billing.table(
+  'checkouts',
+  {
+    orderId: text('order_id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    plan: text('plan').notNull(),
+    amountPaise: integer('amount_paise').notNull(),
+    currency: text('currency').notNull(),
+    provider: text('provider').notNull(),
+    status: text('status').notNull().default('open'),
+    paymentId: text('payment_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('checkouts_doctor_idx').on(t.doctorId, t.createdAt),
+    uniqueIndex('checkouts_payment_uq').on(t.paymentId),
+    check('checkouts_status_ck', sql`${t.status} in ('open', 'pending', 'paid', 'failed', 'refunded')`),
+    check('checkouts_amount_ck', sql`${t.amountPaise} > 0`),
+  ],
+);
+
+/**
+ * Every webhook event received from the payment gateway or the store, once per (provider, event id): a redelivery is
+ * recorded once and applied once. `outcome` says what it did ('granted', 'extended', 'ignored', ...).
+ */
+export const paymentEvents = billing.table(
+  'payment_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    provider: text('provider').notNull(),
+    eventId: text('event_id').notNull(),
+    type: text('type').notNull(),
+    doctorId: uuid('doctor_id'),
+    ref: text('ref'),
+    outcome: text('outcome').notNull(),
+    payload: jsonb('payload').notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('payment_events_provider_event_uq').on(t.provider, t.eventId), index('payment_events_ref_idx').on(t.ref)],
 );
