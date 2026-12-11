@@ -21,11 +21,13 @@ export function OptionRow({ k, text, state, onPress, half }: { k: OptionKey; tex
     : state === 'rightPick' || state === 'answer' ? { borderColor: t.teal, borderWidth: 2, backgroundColor: t.tealTint }
     : { borderColor: answered ? t.border : t.control, borderWidth: 1, backgroundColor: t.surface };
   const strong = state === 'rightPick' || state === 'answer' || state === 'picked';
+  // The doctor's pick stays the checked radio after the verdict, so a screen reader still says which one they chose.
+  const checked = state === 'picked' || state === 'wrongPick' || state === 'rightPick';
   const suffix = state === 'wrongPick' ? ' · your pick' : state === 'rightPick' ? ' · your pick ✓' : state === 'answer' ? ' ✓' : '';
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: state === 'picked', disabled: answered || !onPress }}
+      accessibilityState={{ checked, disabled: answered || !onPress }}
       disabled={answered || !onPress}
       onPress={onPress}
       style={({ pressed }) => [styles.row, half && styles.half, box, pressed && styles.pressed]}
