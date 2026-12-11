@@ -72,13 +72,21 @@ export function StageStep() {
             title={s.title}
             subtitle={s.subtitle}
             selected={seg === s.id}
-            onPress={() => { setSegment(s.id); clear('stage'); }}
+            onPress={() => {
+              setSegment(s.id);
+              // A new stage asks its own question (or none): the year's problem belonged to the old one.
+              setProblems((p) => ({ ...p, stage: undefined, year: undefined }));
+            }}
           />
         ))}
       </View>
       {errorAt('stage')}
-      {segDef?.hasResidencyYear ? <YearPicker value={yr} onChange={(y) => { setYear(y); clear('year'); }} /> : null}
-      {errorAt('year')}
+      {segDef?.hasResidencyYear ? (
+        <>
+          <YearPicker value={yr} onChange={(y) => { setYear(y); clear('year'); }} />
+          {errorAt('year')}
+        </>
+      ) : null}
       <View style={styles.name}>
         <NameField value={nameValue} onChange={(v) => { setName(v); clear('name'); }} invalid={!!problems.name} focusKey={focusName} />
         {errorAt('name')}
