@@ -15,6 +15,8 @@ interface Props {
   answer: Answer | undefined;
   /** The doctor missed this in the warm-up: it comes back here, after the block that teaches it (canon 07 part 4). */
   backFromWarmup: boolean;
+  /** The doctor answered this in the warm-up (right or wrong): the repeat says so, so it never reads as a duplicate (A3-20). */
+  seenInWarmup?: boolean;
   onAnswer: (chosen: OptionKey, confidence: Confidence) => void;
   onRetry: () => void;
   onExplain: () => void;
@@ -24,7 +26,7 @@ interface Props {
  * A quick check inside the note (boards "Taster", "Reader, tablet"): pick an option, say Sure or Guessing, and the
  * server's verdict colours the options and opens the explanation.
  */
-export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, onRetry, onExplain }: Props) {
+export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain }: Props) {
   const t = useReaderTheme();
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const done = answer?.status === 'done';
@@ -32,7 +34,7 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
   return (
     <View style={[styles.card, { borderColor: t.tealLine, backgroundColor: t.check }]}>
       <View style={styles.head}>
-        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : 'Quick check'}</Text>
+        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : seenInWarmup ? 'Warm-up again · see if it stuck' : 'Quick check'}</Text>
         {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}</Text> : null}
       </View>
       <Rich spans={q.stem} style={[styles.stem, { color: t.ink }]} />

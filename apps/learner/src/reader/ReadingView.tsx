@@ -115,6 +115,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         question={q}
         answer={answers[answerKey('note', qid)]}
         backFromWarmup={warm?.status === 'done' && warm.correct === false}
+        seenInWarmup={warm?.status === 'done'}
         onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
         onRetry={() => retryInNote(qid)}
         onExplain={() => setExplaining(qid)}
