@@ -12,7 +12,10 @@ boards are checked.
   changes one adapter.
 - Gemini adapter `adapters/gemini/gemini.adapter.ts`: REST `POST /v1beta/models/{model}:generateContent` by fetch (no
   SDK), key in the `x-goog-api-key` header (never the URL), `responseMimeType: application/json` + `responseJsonSchema`,
-  25 s timeout, thought parts dropped. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
+  25 s timeout, thought parts dropped, temperature sent only when a caller sets one (Gemini 3 advises its default),
+  `maxOutputTokens` 4096 by default because thinking counts against it; thinking tokens logged as `thoughtTokens`.
+  Withheld finish reasons (safety, recitation, `OTHER`, …) are `AI_REFUSED`; an unknown one is logged
+  `GEMINI_UNKNOWN_FINISH`. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
   `GEMINI_API_KEY` is set, else none. Model from `GEMINI_MODEL` (default `gemini-3.8-flash`; a model code only).
 
 ## Services
@@ -22,7 +25,9 @@ boards are checked.
   latency, tokens) or the failure code; never the prompt or the reply. No retry: the caller decides.
 - `GroundedAnswerService.answer(question, passages)`: answers from passages the caller chose (the note's live blocks;
   the caller owns what the doctor may read). Passages carry `blockId`, text and page. Question 1–500 characters;
-  passages in order up to 60k characters. Kept only: citations of passages actually given (once each, at most 12),
+  the caller orders passages by priority (the block being read and its neighbours first); they are kept in that order
+  up to 60k characters and the result says how many were `omitted`. The question goes first as a JSON string and the
+  passages follow in `<passage id>` tags, so a question cannot close a fence or pose as a passage. Kept only: citations of passages actually given (once each, at most 12),
   and an answer only when the model says it is answerable, the text is not blank and at least one real passage is
   cited; otherwise `notInNote`. Answers are capped at 1,200 characters.
 
@@ -35,4 +40,6 @@ answers, checked before any call). Vendor detail is logged as `GEMINI_*` codes.
 
 ## Not built
 
-Routes, a per-doctor AI meter, caching, streaming, the screens. These come with R1-21 and Rx in recall, from their boards.
+Routes, a per-doctor AI meter, caching, streaming, the screens. A check that numbers and doses in an answer appear in
+the cited passages (citations are checked, the text is not). A live smoke call against Gemini (the key is in Railway;
+the first route that uses this context makes the first live call and must confirm `responseJsonSchema` and the model id). These come with R1-21 and Rx in recall, from their boards.

@@ -10,12 +10,14 @@ import { log } from '../../platform/log';
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 25_000;
 /** Finish reasons that mean the vendor withheld the reply. */
-const WITHHELD = new Set(['SAFETY', 'RECITATION', 'LANGUAGE', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII']);
+const WITHHELD = new Set(['SAFETY', 'RECITATION', 'LANGUAGE', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'IMAGE_SAFETY', 'IMAGE_PROHIBITED_CONTENT', 'OTHER']);
+/** Finish reasons we know; any other is logged so a new one is noticed (the enum keeps growing). */
+const KNOWN = new Set([...WITHHELD, 'STOP', 'MAX_TOKENS', 'FINISH_REASON_UNSPECIFIED', 'MALFORMED_RESPONSE']);
 
 interface GeminiResponse {
   promptFeedback?: { blockReason?: string };
   candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[];
-  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
+  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
   modelVersion?: string;
 }
 
@@ -38,7 +40,7 @@ export class GeminiAdapter implements AiPort {
         responseMimeType: 'application/json',
         responseJsonSchema: req.jsonSchema,
         maxOutputTokens: req.maxOutputTokens,
-        temperature: req.temperature,
+        ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
       },
     };
     let res: Response;
@@ -68,6 +70,7 @@ export class GeminiAdapter implements AiPort {
     }
     const candidate = data.candidates?.[0];
     const finish = candidate?.finishReason ?? 'STOP';
+    if (!KNOWN.has(finish)) log.warn('GEMINI_UNKNOWN_FINISH', 'gemini finished for a reason we do not know', { purpose: req.purpose, reason: finish });
     if (WITHHELD.has(finish)) {
       log.warn('GEMINI_REPLY_WITHHELD', 'gemini withheld the reply', { purpose: req.purpose, reason: finish });
       return { ok: false, code: 'AI_REFUSED' };
@@ -77,7 +80,8 @@ export class GeminiAdapter implements AiPort {
       log.warn('GEMINI_REPLY_INCOMPLETE', 'gemini reply cut off or empty', { purpose: req.purpose, reason: finish });
       return { ok: false, code: 'AI_BAD_OUTPUT' };
     }
-    const usage = { inputTokens: data.usageMetadata?.promptTokenCount ?? 0, outputTokens: data.usageMetadata?.candidatesTokenCount ?? 0 };
+    const u = data.usageMetadata;
+    const usage = { inputTokens: u?.promptTokenCount ?? 0, outputTokens: u?.candidatesTokenCount ?? 0, thoughtTokens: u?.thoughtsTokenCount ?? 0 };
     return { ok: true, text, model: data.modelVersion ?? this.cfg.model, usage };
   }
 }

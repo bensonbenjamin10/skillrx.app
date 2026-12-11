@@ -14,13 +14,17 @@ export interface AiRequest {
   prompt: string;
   /** A JSON Schema the reply must follow. */
   jsonSchema: Record<string, unknown>;
+  /** Includes the model's thinking on thinking models, so leave room (4096 by default). */
   maxOutputTokens: number;
-  temperature: number;
+  /** Unset: the vendor's default (Gemini 3 advises its default of 1.0; lower values can loop). */
+  temperature?: number;
 }
 
 export interface AiUsage {
   inputTokens: number;
   outputTokens: number;
+  /** Thinking tokens, billed like output. */
+  thoughtTokens: number;
 }
 
 /**

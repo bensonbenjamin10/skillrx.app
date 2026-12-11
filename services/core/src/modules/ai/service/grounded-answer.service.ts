@@ -11,11 +11,13 @@ const GroundedReplySchema: z.ZodType<GroundedReply> = z.object({
   citations: z.array(z.string()).describe('the ids of the passages the answer uses, most important first'),
 });
 
-export type GroundedResult = Grounded | { kind: 'failed'; code: AiFailureCode | 'AI_NO_PASSAGES' | 'AI_QUESTION_INVALID' };
+/** `omitted`: passages left out (blank, or past the budget): a not-in-note answer with omissions may be in the note after all. */
+export type GroundedResult = (Grounded & { omitted: number }) | { kind: 'failed'; code: AiFailureCode | 'AI_NO_PASSAGES' | 'AI_QUESTION_INVALID' };
 
 /**
  * Answers a doctor's question from passages the caller chose (the note's live blocks: the caller owns what the doctor
- * may read; this service never reads content). Scaffolding for Ask Rx (R1-21) and Rx in recall until their boards land.
+ * may read; this service never reads content). The caller orders them by priority (the block being read and its
+ * neighbours first): past the budget the later ones are left out. Scaffolding for Ask Rx (R1-21) and Rx in recall until their boards land.
  */
 @Injectable()
 export class GroundedAnswerService {
@@ -31,10 +33,8 @@ export class GroundedAnswerService {
       system: GROUNDED_SYSTEM,
       prompt: groundedPrompt(q, fitted),
       schema: GroundedReplySchema,
-      maxOutputTokens: 1024,
-      temperature: 0.1,
     });
     if (!reply.ok) return { kind: 'failed', code: reply.code };
-    return keepGrounded(reply.value, fitted);
+    return { ...keepGrounded(reply.value, fitted), omitted: passages.length - fitted.length };
   }
 }

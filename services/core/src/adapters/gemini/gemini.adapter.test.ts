@@ -13,14 +13,14 @@ const adapter = (res: Response | Error) => {
 };
 const answer = (parts: unknown[], finishReason = 'STOP') => ({
   candidates: [{ finishReason, content: { parts } }],
-  usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5 },
+  usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5, thoughtsTokenCount: 7 },
   modelVersion: 'gemini-3.8-flash-001',
 });
 
 describe('GeminiAdapter', () => {
   it('posts the instruction, prompt and JSON schema with the key in a header', async () => {
     const { f, a } = adapter(reply(200, answer([{ text: '{"a":1}' }])));
-    expect(await a.generate(req)).toEqual({ ok: true, text: '{"a":1}', model: 'gemini-3.8-flash-001', usage: { inputTokens: 10, outputTokens: 5 } });
+    expect(await a.generate(req)).toEqual({ ok: true, text: '{"a":1}', model: 'gemini-3.8-flash-001', usage: { inputTokens: 10, outputTokens: 5, thoughtTokens: 7 } });
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent');
     expect(init.headers).toMatchObject({ 'x-goog-api-key': 'k' });
@@ -45,6 +45,14 @@ describe('GeminiAdapter', () => {
   it('is AI_REFUSED for a blocked prompt or a withheld reply', async () => {
     expect(await adapter(reply(200, { promptFeedback: { blockReason: 'SAFETY' } })).a.generate(req)).toEqual({ ok: false, code: 'AI_REFUSED' });
     expect(await adapter(reply(200, answer([], 'RECITATION'))).a.generate(req)).toEqual({ ok: false, code: 'AI_REFUSED' });
+  });
+  it('omits temperature when unset and treats OTHER as withheld', async () => {
+    const { f, a } = adapter(reply(200, answer([{ text: '{}' }])));
+    const { temperature: _t, ...noTemp } = req;
+    await a.generate(noTemp);
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).generationConfig).not.toHaveProperty('temperature');
+    expect(await adapter(reply(200, answer([{ text: '{}' }], 'OTHER'))).a.generate(req)).toEqual({ ok: false, code: 'AI_REFUSED' });
+    expect(await adapter(reply(200, answer([{ text: '{}' }], 'SOMETHING_NEW'))).a.generate(req)).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
   });
   it('is AI_BAD_OUTPUT for a cut-off, empty or unreadable reply', async () => {
     expect(await adapter(reply(200, answer([{ text: '{"a":' }], 'MAX_TOKENS'))).a.generate(req)).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });

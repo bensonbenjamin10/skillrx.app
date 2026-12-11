@@ -35,14 +35,21 @@ export class AiService {
 
   async structured<T>(ask: StructuredAsk<T>): Promise<Structured<T>> {
     if (!this.port) return this.fail(ask.purpose, 'AI_NOT_CONFIGURED', 0);
+    let jsonSchema: Record<string, unknown>;
+    try {
+      jsonSchema = jsonSchemaOf(ask.schema);
+    } catch {
+      // A schema JSON Schema cannot express (a transform): our bug, never the vendor's.
+      return this.fail(ask.purpose, 'AI_REJECTED', 0, 'schema not expressible');
+    }
     const started = performance.now();
     const reply = await this.port.generate({
       purpose: ask.purpose,
       system: ask.system,
       prompt: ask.prompt,
-      jsonSchema: jsonSchemaOf(ask.schema),
-      maxOutputTokens: ask.maxOutputTokens ?? 1024,
-      temperature: ask.temperature ?? 0.2,
+      jsonSchema,
+      maxOutputTokens: ask.maxOutputTokens ?? 4096,
+      ...(ask.temperature !== undefined ? { temperature: ask.temperature } : {}),
     });
     const latencyMs = Math.round(performance.now() - started);
     if (!reply.ok) return this.fail(ask.purpose, reply.code, latencyMs);
