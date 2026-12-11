@@ -1,3 +1,4 @@
+import { hasFinePointer } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { isHardwareKey } from './hardwareKey';
@@ -6,10 +7,8 @@ import { isHardwareKey } from './hardwareKey';
 let seen = false;
 const listeners = new Set<(v: boolean) => void>();
 
-const finePointer = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
-
 function onKey(e: KeyboardEvent) {
-  if (seen || !isHardwareKey(e, finePointer())) return;
+  if (seen || !isHardwareKey(e, hasFinePointer())) return;
   seen = true;
   for (const l of listeners) l(true);
 }
