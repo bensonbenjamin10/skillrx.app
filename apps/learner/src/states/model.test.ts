@@ -44,6 +44,11 @@ describe('offline words', () => {
     expect(OFFLINE_COPY).toEqual({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", action: 'Try again' });
     expect(offlineCopyFor(false)).toBe(UNREACHABLE_COPY);
   });
+  it("Today's status line says offline only where the device reports it", async () => {
+    const { offlineTodayFor } = await import('./copy');
+    expect(offlineTodayFor(true).line).toBe('Offline · showing your last plan');
+    expect(offlineTodayFor(false).line).toBe("Can't reach SkillRx · showing your last plan");
+  });
   it('onboarding words follow the same split', async () => {
     const { onboardingError, OFFLINE, UNREACHABLE } = await import('../onboarding/errors');
     expect(onboardingError(err('NETWORK'), false)).toBe(OFFLINE);

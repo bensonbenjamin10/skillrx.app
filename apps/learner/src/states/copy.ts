@@ -41,8 +41,16 @@ export const OFFLINE_READING = {
   body: "This note stays open. Your answers sync when you're back; explanations need a connection.",
 } as const;
 
-/** Offline on Today with a plan already on screen: one status line over it, not a card (round 2, A54). */
-export const OFFLINE_TODAY = { line: 'Offline · showing your last plan', action: 'Try again' } as const;
+/**
+ * Offline on Today with a plan already on screen: one status line over it, not a card (round 2, A54). "Offline" only
+ * where the device reports it (web); where it is inferred (phone and tablet), it names what failed.
+ */
+export const offlineTodayFor = (deviceReports: boolean) =>
+  ({
+    line: deviceReports ? 'Offline · showing your last plan' : "Can't reach SkillRx · showing your last plan",
+    action: 'Try again',
+  }) as const;
+export const OFFLINE_TODAY = offlineTodayFor(DEVICE_REPORTS_NETWORK);
 
 /** "3 answers waiting to sync" (board "States", Offline · reading). */
 export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to sync`;
