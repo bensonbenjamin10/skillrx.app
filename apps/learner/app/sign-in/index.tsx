@@ -53,7 +53,7 @@ export default function PhoneEntry() {
   return (
     <SignInFrame>
       <Text accessibilityRole="header" style={styles.title}>Your WhatsApp number</Text>
-      <Text style={styles.lede}>We'll send a 6-digit code. No password to remember.</Text>
+      <Text style={styles.lede}>We’ll send a 6-digit code. No password to remember.</Text>
       <View style={styles.field}>
         <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} />
         <View style={styles.hintBox}>{error ? <FieldError message={error} /> : <Text style={styles.hint}>Use the number you have WhatsApp on.</Text>}</View>

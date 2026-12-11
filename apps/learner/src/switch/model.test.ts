@@ -7,7 +7,7 @@ const options: OnboardingOptions = {
     { id: 'pg', title: 'PG aspirant', subtitle: 'NEET PG', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
     { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam'] },
   ],
-  specialties: [{ id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e" }],
+  specialties: [{ id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison’s 21e" }],
   exams: [
     { id: 'neet-pg', name: 'NEET PG', segments: ['pg'], calendar: { kind: 'months', months: [8] }, status: 'usual', announcedDate: null },
     { id: 'exit-exam', name: 'Exit exam', segments: ['resident'], calendar: { kind: 'months', months: [5] }, status: 'usual', announcedDate: null },
@@ -17,7 +17,7 @@ const options: OnboardingOptions = {
 const preview = (daysLeft: number) => ({ monthsLeft: 1, daysLeft, rounds: 1, pathDoneBy: '2027-04-01', firstMock: '2027-01-03', roundsByMinutes: [], provisional: true });
 const saved = {
   segment: 'resident', residencyYear: 1, specialtyId: 'general-medicine', examId: 'exit-exam', targetDate: '2028-05-15', targetDateSetBy: 'calendar',
-  dailyMinutes: 30, textbook: "Harrison's 21e", step: 'done', completedAt: '2026-12-01T00:00:00.000Z', preview: preview(521), reminder: null, timezone: 'Asia/Kolkata',
+  dailyMinutes: 30, textbook: "Harrison’s 21e", step: 'done', completedAt: '2026-12-01T00:00:00.000Z', preview: preview(521), reminder: null, timezone: 'Asia/Kolkata',
 } as PathProfile;
 
 describe('the switch sheet', () => {

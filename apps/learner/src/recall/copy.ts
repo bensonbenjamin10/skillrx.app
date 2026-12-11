@@ -11,12 +11,12 @@ export const NOTHING_DUE = {
 
 /** Recall opened again after today's session was finished: an empty state, not the done screen a second time. */
 export const RECALL_ALREADY_DONE = (rated: number) => ({
-  title: "Today's recall is done",
+  title: "Today’s recall is done",
   body: `You rated ${rated} ${rated === 1 ? 'card' : 'cards'} today. The next ones come back on their day.`,
 });
 
 /** Offline while rating: ratings are kept on the device. */
-export const OFFLINE_RATING = "Your ratings are kept on this device and sent by themselves when you're back.";
+export const OFFLINE_RATING = "Your ratings are kept on this device and sent by themselves when you’re back.";
 
 /**
  * The toast on Today after recall is closed mid-session (board "Recall" revision 2, fix 7): nothing is lost. `rated` is
@@ -26,11 +26,11 @@ export const closedLine = (rated: number): string => `${rated} rated. The rest w
 
 /** The ⋯ menu's answers (fix 5). */
 export const CARD_MENU = {
-  aside: "Set aside. It won't come back in recall.",
-  asideFailed: "Couldn't set the card aside. Try again.",
-  backFailed: "Couldn't take the card back. It stays set aside.",
-  reported: "Reported. Thanks: we'll check this card.",
-  reportedCheck: "Reported. Thanks: we'll look at Rx's check.",
-  reportFailed: "Couldn't send the report. Try again.",
-  reportLimited: "You've reported a lot today. Try again tomorrow.",
+  aside: "Set aside. It won’t come back in recall.",
+  asideFailed: "Couldn’t set the card aside. Try again.",
+  backFailed: "Couldn’t take the card back. It stays set aside.",
+  reported: "Reported. Thanks: we’ll check this card.",
+  reportedCheck: "Reported. Thanks: we’ll look at Rx’s check.",
+  reportFailed: "Couldn’t send the report. Try again.",
+  reportLimited: "You’ve reported a lot today. Try again tomorrow.",
 } as const;

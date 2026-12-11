@@ -21,7 +21,7 @@ export function RxWhy({ turn, onReport }: { turn: RxTurn; onReport: () => void }
         <Button
           variant="link"
           label={turn.reported ? RX_COPY.reported : RX_COPY.reportCheck}
-          accessibilityLabel={turn.reported ? 'Check reported' : "Report this check: something in Rx's check looks wrong"}
+          accessibilityLabel={turn.reported ? 'Check reported' : "Report this check: something in Rx’s check looks wrong"}
           disabled={turn.reported}
           onPress={onReport}
         />

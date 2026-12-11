@@ -61,13 +61,13 @@ export const RX_COPY = {
   checkAgain: 'Check again',
   reported: 'Reported',
   youWrote: 'You wrote',
-  couldNot: "Rx couldn't check this one.",
+  couldNot: "Rx couldn’t check this one.",
   whySlips: 'Why it slips for you',
   reportCheck: 'Report this check',
   angleChip: 'Came back · new angle',
   angleKind: 'Same fact, asked differently',
   suggests: (r: RecallRating) => `Rx suggests ${RATING_NAME[r]}. You decide.`,
-  angleLine: (page: string | null) => `Rx rewrote the question from your note${page ? ` (${page})` : ''} so you recall the fact, not the wording. The answer is the card's own.`,
+  angleLine: (page: string | null) => `Rx rewrote the question from your note${page ? ` (${page})` : ''} so you recall the fact, not the wording. The answer is the card’s own.`,
   sourceFoot: 'Rx checks only against this section and the card’s answer. It suggests; your tap sets when the card returns.',
 } as const;
 

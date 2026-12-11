@@ -42,7 +42,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   }, [data, chosen]);
   const wide = d.kind === 'dialog';
   const minutes = data?.freeMinutesPerDay ?? (meter ? Math.round(meter.allowanceSeconds / 60) : null);
-  const title = reason === 'limit' ? (minutes ? `That's today's ${minutes} free minutes` : "That's today's free time") : 'Plans';
+  const title = reason === 'limit' ? (minutes ? `That’s today’s ${minutes} free minutes` : "That’s today’s free time") : 'Plans';
   const body =
     reason === 'limit'
       ? `Your place is saved. ${freeResetLabel(meter?.resetsAt ?? null, new Date())}.`
@@ -107,7 +107,7 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
       <StatePanel
         framed={false}
         announce={load.offline ? 'status' : 'alert'}
-        title={load.offline ? OFFLINE_COPY.title : "Couldn't load the plans."}
+        title={load.offline ? OFFLINE_COPY.title : "Couldn’t load the plans"}
         body={load.offline ? OFFLINE_COPY.body : 'Your place is saved. Try again.'}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />

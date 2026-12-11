@@ -54,7 +54,7 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
   }, []);
   return (
     <View style={styles.root}>
-      <Text ref={verdict} accessibilityRole="header" accessibilityLiveRegion="polite" {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : null)} style={[styles.verdict, { color: t.ink }]}>{correct ? `Right. It's ${right}.` : `Not quite. It's ${right}.`}</Text>
+      <Text ref={verdict} accessibilityRole="header" accessibilityLiveRegion="polite" {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : null)} style={[styles.verdict, { color: t.ink }]}>{correct ? `Right. It’s ${right}.` : `Not quite. It’s ${right}.`}</Text>
       <Text style={[styles.sub, { color: t.muted }]} numberOfLines={2}>
         {variant === 'sheet' ? plain(q.stem) : answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}
       </Text>

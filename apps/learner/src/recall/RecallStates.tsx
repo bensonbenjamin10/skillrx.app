@@ -16,7 +16,7 @@ export function RecallStates({ failure, empty, ratedToday = 0, onRetry, onToday 
     const c = ratedToday > 0 ? RECALL_ALREADY_DONE(ratedToday) : NOTHING_DUE;
     state = <StatePanel announce="status" title={c.title} body={c.body} actions={[{ label: 'Back to Today', onPress: onToday }]} />;
   }
-  else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.recall} label="Loading today's recall" /></View>;
+  else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.recall} label="Loading today’s recall" /></View>;
   else if (none) {
     state = (
       <StatePanel
@@ -30,7 +30,7 @@ export function RecallStates({ failure, empty, ratedToday = 0, onRetry, onToday 
   else
     state = (
       <StatePanel
-        title="Couldn't load today's recall."
+        title="Couldn’t load today’s recall"
         body={errorBody(failure.kind === 'other' ? failure : { cause: 'server', ref: null })}
         actions={[{ label: 'Try again', onPress: onRetry }, { label: 'Back to Today', onPress: onToday, kind: 'quiet' }]}
       />

@@ -41,7 +41,7 @@ describe('the reader and the meter', () => {
     expect(rupees(3999)).toBe('₹3,999');
     expect(rupees(123456)).toBe('₹1,23,456');
   });
-  it("Today's line: minutes left, used up, nothing with a plan", () => {
+  it("Today’s line: minutes left, used up, nothing with a plan", () => {
     const now = new Date(2026, 11, 11, 21, 0);
     expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('3 min free today');
     expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe('Free reading is back tomorrow at 6\u00a0am');
@@ -51,7 +51,7 @@ describe('the reader and the meter', () => {
   });
 });
 
-describe("Today's meter", () => {
+describe("Today’s meter", () => {
   const free = { ...meter, state: 'free' as const, usedSeconds: 0, remainingSeconds: 900 };
   it('is the answer when read, unknown (null) when the read fails, never a stale value', async () => {
     const set: Array<unknown> = [];

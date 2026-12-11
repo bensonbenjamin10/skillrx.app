@@ -33,7 +33,7 @@ export function deviceTimeZone(): string {
  */
 export function notificationsOffCopy(hasSettings: boolean): { title: string; body: string } {
   return {
-    title: "Notifications are off, so reminders can't reach you.",
+    title: "Notifications are off, so reminders can’t reach you",
     body: hasSettings
       ? 'Turn them on in Settings, or get your daily recall on WhatsApp instead.'
       : 'Allow them for this site in your browser settings, or get your daily recall on WhatsApp instead.',

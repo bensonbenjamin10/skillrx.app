@@ -23,6 +23,6 @@ export interface GoalProps {
 export const dateNote = (p: PathProfile): string =>
   p.targetDateSetBy === 'doctor'
     ? 'You set this exam date. Change it any time.'
-    : "We've used the usual exam month. Change it if yours differs.";
+    : "We’ve used the usual exam month. Change it if yours differs.";
 
 export const toggle = (current: Editing, next: Exclude<Editing, null>): Editing => (current === next ? null : next);

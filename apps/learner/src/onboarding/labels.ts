@@ -38,7 +38,7 @@ export function timeQuestion(p: PathPreview | null): string {
   const ask = 'How much time can you give me on a usual day?';
   if (!p) return ask;
   const span = p.monthsLeft >= 2 ? `${p.monthsLeft} months` : p.daysLeft >= 14 ? `${Math.round(p.daysLeft / 7)} weeks` : `${p.daysLeft} days`;
-  return `That's ${span}. ${ask}`;
+  return `That’s ${span}. ${ask}`;
 }
 
 /** Rounds at `minutes`, from the server's table, so the rounds shown always match the minutes shown. */
@@ -60,7 +60,7 @@ export function doneByLabel(p: PathPreview, rounds: number): string {
 export function minutesLine(p: PathPreview, minutes: number, examDate: string | null): string {
   const rounds = roundsAt(p, minutes);
   const before = examDate ? ` before ${formatMonthYear(examDate)}` : '';
-  const buys = rounds === 0 ? `isn't enough for a full revision round${before}` : `${word(rounds)} revision round${rounds === 1 ? '' : 's'}${before}`;
+  const buys = rounds === 0 ? `isn’t enough for a full revision round${before}` : `${word(rounds)} revision round${rounds === 1 ? '' : 's'}${before}`;
   return `${minutesLabel(minutes)} a day: ${buys}. ${HEAVY_DAY}`;
 }
 

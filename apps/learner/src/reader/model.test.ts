@@ -64,11 +64,11 @@ describe('the reader model', () => {
 
 describe('reader states', () => {
   it('says why a note did not open, and offers the way on', () => {
-    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", retry: true });
-    expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
-    expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
+    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You’re offline", body: "Check your connection. Nothing you’ve done is lost.", retry: true });
+    expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn’t available", retry: false });
+    expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn’t open this topic", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
     // SkillRx not answering while the device has a network is not "offline" (review round 2).
-    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can't reach SkillRx right now", body: "Nothing you've done is lost.", retry: true });
+    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can’t reach SkillRx right now", body: "Nothing you’ve done is lost.", retry: true });
   });
 });
 

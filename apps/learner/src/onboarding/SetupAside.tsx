@@ -21,7 +21,7 @@ export function SetupAside({ current }: { current: number | null }) {
         <Text style={styles.name}>SkillRx</Text>
       </View>
       <View style={styles.intro}>
-        <Text accessibilityRole="header" style={styles.title}>Let's set up your path.</Text>
+        <Text accessibilityRole="header" style={styles.title}>Let’s set up your path.</Text>
         <Text style={styles.lede}>Two minutes, then your first topic. You can change any answer later.</Text>
       </View>
       <View style={styles.steps}>
@@ -42,7 +42,7 @@ export function SetupAside({ current }: { current: number | null }) {
             <Text style={styles.sampleLabel}>What your notes look like</Text>
             <View style={styles.pearl}>
               <Text style={styles.pearlLabel}>Pearl</Text>
-              <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still's.</Text>
+              <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still’s.</Text>
             </View>
           </View>
         </>

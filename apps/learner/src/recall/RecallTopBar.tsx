@@ -49,7 +49,7 @@ export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu
         </Text>
         <View
           role="progressbar"
-          aria-label="Today's recall"
+          aria-label="Today’s recall"
           aria-valuemin={0}
           aria-valuemax={value.max}
           aria-valuenow={value.now}

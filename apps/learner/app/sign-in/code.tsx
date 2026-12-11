@@ -104,7 +104,7 @@ export default function CodeEntry() {
       await reload();
       setProblem({ kind: 'terms', message: 'Our terms changed since this screen opened. Read them, then continue.' });
     } catch {
-      setProblem({ kind: 'termsFailed', message: "We couldn't load the updated terms. Check your connection and try again." });
+      setProblem({ kind: 'termsFailed', message: "We couldn’t load the updated terms. Check your connection and try again." });
     }
   };
 

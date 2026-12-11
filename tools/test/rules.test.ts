@@ -204,6 +204,8 @@ describe('copy words (round 3, A3-09)', () => {
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: '<Text>Quick check, a few blocks later: salmon rash?</Text>' })).toHaveLength(1);
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Loading the block from your note';" })).toHaveLength(1);
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Searching your notes...';" })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you\'ve done is lost";' })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you’ve done is lost";' })).toEqual([]);
   });
   it('leaves code alone: type names, imports, spreads, template expressions and comments', () => {
     const code = "import { Rich } from './blocks/Rich';\nif (b.type === 'block') x = { ...s, k: 1 };\nconst t = `Case · ${block.title}`;\n// a block comment";

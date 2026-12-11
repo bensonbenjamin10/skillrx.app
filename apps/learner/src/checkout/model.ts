@@ -15,7 +15,7 @@ export function dateLabel(iso: string): string {
  * paid until rather than promising a renewal; a cancelled store plan says when it ends.
  */
 export function subscribedLines(e: Entitlement): { title: string; detail: string } {
-  const title = `You're on ${e.planName ?? 'a plan'}. Everything is open.`;
+  const title = `You’re on ${e.planName ?? 'a plan'}. Everything is open.`;
   if (!e.periodEnd) return { title, detail: 'Same on your tablet and the web' };
   const when = dateLabel(e.periodEnd);
   const end = e.willRenew ? `renews ${when}` : e.source === 'web' ? `paid until ${when}` : `open until ${when}`;
@@ -61,15 +61,15 @@ export function noticeFor(phase: { kind: string; via?: 'web' | 'store' }): Notic
 
 /** The line under the plans' button: how this device pays (R1-09; the store line awaits Benson's copy approval). */
 export function payLine(canBuy: boolean, via: 'web' | 'store', os: string): string {
-  if (!canBuy) return "Plans can't be bought in the app yet. Your free reading carries on every day until then.";
+  if (!canBuy) return "Plans can’t be bought in the app yet. Your free reading carries on every day until then.";
   if (via === 'web') return 'Secure web checkout · UPI or card · the same plan works in the app';
   return `Paid through ${os === 'ios' ? 'the App Store' : 'Google Play'} · the same plan works on the web`;
 }
 
 export const NOTICE_COPY = {
-  pending: { title: 'Waiting for your UPI app to confirm.', body: "Keep reading meanwhile. We'll open everything the moment it clears; no restart." },
-  failed: { title: "The payment didn't go through. You weren't charged." },
-  storePending: { title: 'Your store is confirming the purchase.', body: "Keep reading meanwhile. Everything opens the moment it's confirmed; no restart." },
-  otherAccount: { title: "This store account's plan belongs to another SkillRx account.", body: 'Sign in with that number, or buy with a different store account.' },
-  storeActive: { title: 'Your plan from the App Store or Google Play already renews. Everything is open.', body: "Manage it in your store's subscriptions." },
+  pending: { title: 'Waiting for your UPI app to confirm', body: "Keep reading meanwhile. We’ll open everything the moment it clears; no restart." },
+  failed: { title: "The payment didn’t go through. You weren’t charged." },
+  storePending: { title: 'Your store is confirming the purchase', body: "Keep reading meanwhile. Everything opens the moment it’s confirmed; no restart." },
+  otherAccount: { title: "This store account’s plan belongs to another SkillRx account", body: 'Sign in with that number, or buy with a different store account.' },
+  storeActive: { title: 'Your plan from the App Store or Google Play already renews. Everything is open.', body: "Manage it in your store’s subscriptions." },
 } as const;

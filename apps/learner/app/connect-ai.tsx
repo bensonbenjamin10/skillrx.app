@@ -27,7 +27,7 @@ export default function ConnectAi() {
   const [problem, setProblem] = useState<ConsentProblem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const hideToast = useCallback(() => setToast(null), []);
-  const copied = useCallback((ok: boolean) => setToast(ok ? 'Copied' : "Couldn't copy. Select the address instead."), []);
+  const copied = useCallback((ok: boolean) => setToast(ok ? 'Copied' : "Couldn’t copy. Select the address instead."), []);
 
   const signIn = () => {
     setAfterSignIn(requestId ? `/connect-ai?request=${requestId}` : '/connect-ai');

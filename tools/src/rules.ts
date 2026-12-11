@@ -234,10 +234,14 @@ export function typeScale(f: SourceFile): Violation[] {
 
 /**
  * The copy lint (fit-and-finish round 3, A3-09, B25): words the doctor reads in the learner app. "Block" is a retired
- * word (a note has sections), and an ellipsis is one character ("…", never "..."). Checked in prose: JSX text, and
+ * word (a note has sections), an ellipsis is one character ("…", never "...") and an apostrophe is curly ("can’t"). Checked in prose: JSX text, and
  * string literals with a space in them (so code like `'block'` or `...spread` is never prose).
  */
-const RETIRED = [{ re: /\bblocks?\b/i, say: '"block" is retired in copy; say section, part or note' }, { re: /\w\.\.\./, say: 'three dots; use the ellipsis "…"' }];
+const RETIRED = [
+  { re: /\bblocks?\b/i, say: '"block" is retired in copy; say section, part or note' },
+  { re: /\w\.\.\./, say: 'three dots; use the ellipsis "…"' },
+  { re: /[A-Za-z]'[A-Za-z]/, say: 'a straight apostrophe; use the curly one "’" (A3-15)' },
+];
 
 export function copyWords(f: SourceFile): Violation[] {
   if (!/^apps\/learner\/.+\.tsx?$/.test(f.path) || isTest(f.path)) return [];

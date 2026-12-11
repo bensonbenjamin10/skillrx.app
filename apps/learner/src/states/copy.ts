@@ -9,15 +9,15 @@ import { DEVICE_REPORTS_NETWORK } from '../network/reported';
  * and says the one thing the doctor worries about.
  */
 export const UNREACHABLE_COPY = {
-  title: "Can't reach SkillRx right now",
-  body: "Nothing you've done is lost.",
+  title: "Can’t reach SkillRx right now",
+  body: "Nothing you’ve done is lost.",
   action: 'Try again',
 } as const;
 
 /** The device itself says it has no network (the web's browser): "You're offline" is then a fact. */
 const DEVICE_OFFLINE_COPY = {
-  title: "You're offline",
-  body: "Check your connection. Nothing you've done is lost.",
+  title: "You’re offline",
+  body: "Check your connection. Nothing you’ve done is lost.",
   action: 'Try again',
 } as const;
 
@@ -38,7 +38,7 @@ export const OFFLINE_TITLE = OFFLINE_COPY.title;
  */
 export const OFFLINE_READING = {
   title: OFFLINE_TITLE,
-  body: "This note stays open. Your answers sync when you're back; explanations need a connection.",
+  body: "This note stays open. Your answers sync when you’re back; explanations need a connection.",
 } as const;
 
 /**
@@ -47,7 +47,7 @@ export const OFFLINE_READING = {
  */
 export const offlineTodayFor = (deviceReports: boolean) =>
   ({
-    line: deviceReports ? 'Offline · showing your last plan' : "Can't reach SkillRx · showing your last plan",
+    line: deviceReports ? 'Offline · last plan' : 'Can’t reach SkillRx · last plan',
     action: 'Try again',
   }) as const;
 export const OFFLINE_TODAY = offlineTodayFor(DEVICE_REPORTS_NETWORK);

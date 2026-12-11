@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { inTextField, isHardwareKey } from './hardwareKey';
 
-describe("recall's key hints", () => {
+describe("recall’s key hints", () => {
   const body = { tagName: 'BODY' };
   it('show for a key pressed outside a field with a fine pointer', () => {
     expect(isHardwareKey({ key: '1', target: body }, true)).toBe(true);

@@ -58,7 +58,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, s
       ) : null}
       {slips}
       {waiting > 0 ? (
-        <StatePanel announce="status" title={waitingRatings(waiting)} body="They're kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
+        <StatePanel announce="status" title={waitingRatings(waiting)} body="They’re kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
       ) : null}
       <Text style={styles.where}>Recall never uses your reading minutes.</Text>
     </View>

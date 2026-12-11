@@ -42,7 +42,7 @@ export function StageStep() {
   };
   const leaveBox = (
     <View style={styles.leave} accessibilityRole="alert">
-      <Text style={styles.leaveText}>Sign out and use another number? Answers you've saved are kept.</Text>
+      <Text style={styles.leaveText}>Sign out and use another number? Answers you’ve saved are kept.</Text>
       <View style={styles.leaveRow}>
         <Button size="md" variant="secondary" label="Stay" disabled={signingOut} onPress={() => setLeaving(false)} style={styles.half} />
         <Button size="md" label={signingOut ? 'Signing out…' : 'Sign out'} busy={signingOut} disabled={signingOut} onPress={leave} style={styles.half} />

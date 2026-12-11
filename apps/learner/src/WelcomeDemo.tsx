@@ -4,17 +4,17 @@ import { StyleSheet, Text, View } from 'react-native';
 /** The Welcome board's sample: a pearl from a note and the quick check placed after it (approved 10 Dec 2026). */
 export function WelcomeDemo() {
   return (
-    <View style={styles.card} accessibilityLabel="Sample from a Harrison's note">
-      <Text style={styles.source}>From a Harrison's note · Fever of unknown origin</Text>
+    <View style={styles.card} accessibilityLabel="Sample from a Harrison’s note">
+      <Text style={styles.source}>From a Harrison’s note · Fever of unknown origin</Text>
       <View style={styles.pearl}>
         <Text style={styles.pearlLabel}>Pearl</Text>
-        <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still's.</Text>
+        <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still’s.</Text>
       </View>
       <View style={styles.check}>
         <Text style={styles.checkStem}>Quick check, later in the note: salmon rash, ferritin 8,000?</Text>
         <View style={styles.options}>
           <Text style={styles.option}>A. Lymphoma</Text>
-          <Text style={styles.option}>B. Adult Still's</Text>
+          <Text style={styles.option}>B. Adult Still’s</Text>
         </View>
         <Text style={styles.hint}>Answer, then see why your pick felt right</Text>
       </View>

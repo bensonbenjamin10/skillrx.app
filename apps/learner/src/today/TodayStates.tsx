@@ -16,19 +16,19 @@ export function TodayStates({ failure, onRetry, onUpdateGoal }: { failure: Today
   if (onUpdateGoal)
     state = (
       <StatePanel
-        title="Your goal needs an update."
+        title="Your goal needs an update"
         body="Part of your goal is no longer offered. Choose again and Rx re-plans your path; your reading and cards stay."
         actions={[{ label: 'Update my goal', onPress: onUpdateGoal }]}
       />
     );
-  else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.today} label="Loading today's plan" /></View>;
+  else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.today} label="Loading today’s plan" /></View>;
   else if (none) {
     state = <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: onRetry }]} />;
   }
   else
     state = (
       <StatePanel
-        title="Couldn't load today's plan."
+        title="Couldn’t load today’s plan"
         body={errorBody(failure.kind === 'other' ? failure : { cause: 'server', ref: null })}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
