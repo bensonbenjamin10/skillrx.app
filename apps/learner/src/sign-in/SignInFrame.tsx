@@ -9,9 +9,14 @@ import { SetupAside } from '../onboarding/SetupAside';
  * The frame both sign-in steps share (boards "Your WhatsApp number", "Sign in (tablet)", "Sign in (web)"):
  * phone edge to edge with a back arrow; tablet a white card under a brand bar; web the dark side panel beside it.
  */
-export function SignInFrame({ children }: { children: ReactNode }) {
+export function SignInFrame({ children, holdBack = false }: { children: ReactNode; holdBack?: boolean }) {
   const { layoutClass } = useLayout('form', true);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  // While a code is being checked (and the doctor's step loaded), Back would land a signed-in doctor on Welcome.
+  const back = () => {
+    if (holdBack) return;
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
   return (
     <Screen kind="form" card aside={<SetupAside current={0} />}>
       {layoutClass === 'tablet' ? (
@@ -20,13 +25,13 @@ export function SignInFrame({ children }: { children: ReactNode }) {
             <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
             <Text style={styles.name}>SkillRx</Text>
           </View>
-          <Pressable accessibilityRole="button" onPress={back} style={styles.hit}>
+          <Pressable accessibilityRole="button" onPress={back} disabled={holdBack} style={styles.hit}>
             <Text style={styles.backText}>Back</Text>
           </Pressable>
         </View>
       ) : null}
       {layoutClass === 'phone' ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={back} style={[styles.hit, styles.arrow]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={back} disabled={holdBack} style={[styles.hit, styles.arrow]}>
           <Text style={styles.arrowText}>←</Text>
         </Pressable>
       ) : null}

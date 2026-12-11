@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { color } from '@skillrx/tokens';
 import { describe, expect, it } from 'vitest';
 
 // Expo SDK 58 splits each web route into its own file by default. The first visit to a screen then waits for its file
@@ -12,5 +13,12 @@ describe('app.json', () => {
     };
     const router = app.expo.plugins.find((p) => (Array.isArray(p) ? p[0] : p) === 'expo-router');
     expect(Array.isArray(router) ? router[1].asyncRoutes : undefined).toBe(false);
+  });
+});
+
+describe('public/index.html', () => {
+  it('paints the app frame colour before the app starts, so a first load or reload is never white', () => {
+    const html = readFileSync(join(__dirname, '..', 'public', 'index.html'), 'utf8').toLowerCase();
+    expect(html).toContain(`background-color: ${color.frame.toLowerCase()};`);
   });
 });

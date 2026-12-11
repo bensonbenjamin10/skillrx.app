@@ -2,8 +2,10 @@ import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-goog
 import { SourceSerif4_400Regular, SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4';
 import { SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
 import { useFonts } from 'expo-font';
+import { color } from '@skillrx/tokens';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { usePushRegistration } from '../src/push/usePushRegistration';
 import { SessionProvider } from '../src/session/SessionProvider';
@@ -23,8 +25,8 @@ function PushOnStart() {
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(FONTS);
-  // Render with system fonts if a font file fails, rather than a blank app.
-  if (!loaded && !error) return null;
+  // Render with system fonts if a font file fails, rather than a blank app. Until the fonts arrive, the app frame colour.
+  if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: color.frame }} />;
   return (
     <SafeAreaProvider>
       <SessionProvider>

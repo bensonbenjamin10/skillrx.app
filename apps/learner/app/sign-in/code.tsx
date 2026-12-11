@@ -1,4 +1,4 @@
-import { formatIndianMobile, type CodeChannel } from '@skillrx/contracts';
+import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
 import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
@@ -24,9 +24,16 @@ const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.'
  * Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. A page
  * that sent the doctor here (the /connect-ai consent page) gets them back instead.
  */
-function leaveSignIn(home: Href) {
+function leaveSignIn(to: Href) {
   if (router.canDismiss()) router.dismissAll();
-  router.replace((takeAfterSignIn() ?? home) as Href);
+  router.replace(to);
+}
+/** The doctor's step, loaded into the onboarding cache; Welcome works it out instead if this is slow or fails. */
+const PRIME_WAIT_MS = 3000;
+async function stepHref(prime: Promise<OnboardingStep | null>): Promise<Href> {
+  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), PRIME_WAIT_MS));
+  const step = await Promise.race([prime.catch(() => null), timeout]);
+  return step ? hrefFor(step) : '/';
 }
 const changeNumber = () => (router.canGoBack() ? router.back() : router.replace('/sign-in'));
 
@@ -64,10 +71,10 @@ export default function CodeEntry() {
       leaving.current = true;
       await signedIn(session);
       setPendingSignIn(null);
-      // Go straight to where the doctor belongs, with that screen's data already loaded. If that load fails, Welcome
-      // works it out (and shows its own retry).
-      const step = await primeOnboarding(client, session.doctor.id).catch(() => null);
-      leaveSignIn(step ? hrefFor(step) : '/');
+      // A page that sent the doctor here (the /connect-ai consent page) gets them back. Otherwise go straight to their
+      // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
+      const back = takeAfterSignIn();
+      leaveSignIn(back ? (back as Href) : await stepHref(primeOnboarding(client, session.doctor.id)));
     } catch (e) {
       leaving.current = false;
       const lock = lockoutSeconds(e);
@@ -132,13 +139,13 @@ export default function CodeEntry() {
   const shownProblem = problem?.kind === 'locked' ? { ...problem, message: lockoutMessage(lockLeft) } : problem;
   const help = codeProblemHelp(shownProblem?.kind ?? '', left);
   return (
-    <SignInFrame>
+    <SignInFrame holdBack={busy}>
       {desktop ? (
         <View style={styles.doneBox}>
           <Text style={styles.step}>STEP 1 OF 2 · DONE</Text>
           <View style={styles.doneRow}>
             <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Pressable accessibilityRole="button" onPress={changeNumber} style={styles.hit}>
+            <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
               <Text style={styles.change}>Change</Text>
             </Pressable>
           </View>
@@ -149,7 +156,7 @@ export default function CodeEntry() {
       {desktop ? null : (
         <View style={styles.sentRow}>
           <Text style={styles.lede}>Sent to {shown}.</Text>
-          <Pressable accessibilityRole="button" onPress={changeNumber} style={styles.hit}>
+          <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
             <Text style={styles.change}>Change number</Text>
           </Pressable>
         </View>
