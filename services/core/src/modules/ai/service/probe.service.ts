@@ -1,7 +1,9 @@
 import { Inject, Injectable, type OnApplicationBootstrap } from '@nestjs/common';
 import type { AiProbeResponse } from '@skillrx/contracts';
 import { z } from 'zod';
+import { randomUUID } from 'node:crypto';
 import { log } from '../../../platform/log';
+import { runWithTrace } from '../../../platform/trace';
 import { AiService } from './ai.service';
 
 /** A success is kept a minute; a failure 10 s, so a fixed key or model shows soon. */
@@ -22,10 +24,13 @@ export class AiProbeService implements OnApplicationBootstrap {
 
   onApplicationBootstrap(): void {
     if (!this.ai.available) return;
-    void this.probe().then(
-      (r) => (r.ok ? log.info('AI_PROBE_OK', 'rx model answered at boot', { model: r.model, latencyMs: r.latencyMs }) : log.warn('AI_PROBE_FAILED', 'rx model did not answer at boot', { code: r.code })),
-      () => log.warn('AI_PROBE_FAILED', 'rx model probe threw at boot', { code: 'unknown' }),
-    );
+    // A job of its own, so its log lines carry a trace id.
+    runWithTrace(randomUUID(), () => {
+      void this.probe().then(
+        (r) => (r.ok ? log.info('AI_PROBE_OK', 'rx model answered at boot', { model: r.model, latencyMs: r.latencyMs }) : log.warn('AI_PROBE_FAILED', 'rx model did not answer at boot', { code: r.code })),
+        (e: unknown) => log.warn('AI_PROBE_FAILED', 'rx model probe threw at boot', { code: 'unknown', detail: e instanceof Error ? e.name : 'unknown' }),
+      );
+    });
   }
 
   probe(now = Date.now()): Promise<AiProbeResponse> {
