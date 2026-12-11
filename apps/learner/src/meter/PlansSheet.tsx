@@ -4,7 +4,7 @@ import { StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
-import { payLine } from '../checkout/model';
+import { noticeFor, payLine } from '../checkout/model';
 import { OFFLINE_TITLE } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -84,7 +84,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
                 <Text style={styles.benefit}>{`✓ ${data.benefits.join(' · ')}`}</Text>
               )}
             </View>
-            {phase.kind === 'pending' || phase.kind === 'failed' ? (
+            {noticeFor(phase) ? (
               <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
             ) : (
               <Pressable

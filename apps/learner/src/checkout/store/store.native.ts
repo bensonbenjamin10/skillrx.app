@@ -24,7 +24,7 @@ let current: string | null = null;
  * Configured once per app run, as the signed-in doctor, as soon as one is known (so the SDK finishes purchases left
  * pending on an earlier launch); a different doctor switches the store's user, sign-out returns it to anonymous.
  */
-async function as(doctorId: string | null): Promise<void> {
+async function switchTo(doctorId: string | null): Promise<void> {
   if (!KEY || current === doctorId) return;
   if (!configured) {
     if (!doctorId) return;
@@ -33,6 +33,14 @@ async function as(doctorId: string | null): Promise<void> {
   } else if (doctorId) await Purchases.logIn(doctorId);
   else await Purchases.logOut();
   current = doctorId;
+}
+
+/** One store identity change at a time, in order: a quick sign-out then sign-in never ends anonymous. */
+let queue: Promise<void> = Promise.resolve();
+function as(doctorId: string | null): Promise<void> {
+  const next = queue.then(() => switchTo(doctorId));
+  queue = next.catch(() => undefined);
+  return next;
 }
 
 function outcomeOf(e: unknown): StoreOutcome {
