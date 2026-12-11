@@ -35,12 +35,29 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
-/** "About N min left": the sections from here on when they carry minutes, else the topic's minutes by progress. */
-export function minutesLeft(sections: readonly Section[], blockIndex: number, total: number, progress: number): number {
-  const here = Math.max(0, sectionIndexAt(sections, blockIndex));
+/**
+ * "About N min left", one number wherever the reader shows it: the topic's minutes for this doctor (the same estimate
+ * Today shows) times the share of the note still ahead. The share is weighted by the sections' own minutes when every
+ * section carries them (part of the current section counts as read, by block), else it is the blocks still ahead. It
+ * only ever goes down as the doctor reads on (it once summed the sections alone, so the bar said 7 min at one place and
+ * 11 at another).
+ */
+export function minutesLeft(sections: readonly Section[], blockIndex: number, blockCount: number, total: number): number {
+  const progress = blockCount > 1 ? Math.min(1, blockIndex / (blockCount - 1)) : 0;
   const timed = sections.length > 0 && sections.every((s) => s.minutes !== null);
-  if (timed) return sections.slice(here).reduce((n, s) => n + (s.minutes ?? 0), 0);
-  return Math.max(1, Math.round(total * (1 - progress)));
+  let ahead = 1 - progress;
+  if (timed) {
+    const all = sections.reduce((n, s) => n + (s.minutes ?? 0), 0);
+    const here = sectionIndexAt(sections, blockIndex);
+    if (all > 0 && here >= 0) {
+      const s = sections[here]!;
+      const end = sections[here + 1]?.start ?? blockCount;
+      const through = end > s.start + 1 ? (blockIndex - s.start) / (end - 1 - s.start) : 1;
+      const later = sections.slice(here + 1).reduce((n, x) => n + (x.minutes ?? 0), 0);
+      ahead = (later + (s.minutes ?? 0) * (1 - Math.min(1, through))) / all;
+    } else if (all > 0) ahead = 1;
+  }
+  return Math.max(1, Math.round(total * ahead));
 }
 
 /** A rich text's words, for places that show it plain (a subtitle, an accessibility label). */

@@ -4,10 +4,14 @@ import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { ConfidenceButtons } from './ConfidenceButtons';
+import { plain } from './model';
 import { OptionRow } from './OptionRow';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
+
+/** An option longer than this (characters) does not fit half the column on a phone. */
+const LONG_OPTION = 24;
 
 interface Props {
   questions: Question[];
@@ -37,6 +41,8 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
       </View>
     );
   const q = questions[at]!;
+  // Two tiles a row only while every option is short; one long option puts them all one to a row (no ragged wraps).
+  const oneColumn = q.options.some((o) => plain(o.text).length > LONG_OPTION);
   const a = answers[q.id];
   const choose = (c: Confidence) => {
     if (!picked) return;
@@ -61,6 +67,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
           <OptionRow
             key={o.key}
             tile
+            full={oneColumn}
             k={o.key}
             text={o.text}
             state={(a?.chosen ?? picked) === o.key ? 'picked' : 'idle'}

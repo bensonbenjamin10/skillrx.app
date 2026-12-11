@@ -83,13 +83,11 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
-  const [tucked, setTucked] = useState(false);
-  const lastY = useRef(0);
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
-  const left = minutesLeft(sections, at, topicMinutes(topic, segment), progress);
+  const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
   const sectionNo = new Map(sections.map((s, i) => [s.blockId, i + 1] as const));
   const sectionMarks = sections.map((s, i) => {
@@ -101,11 +99,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    const y = e.nativeEvent.contentOffset.y;
-    if (layout.layoutClass === 'phone' && Math.abs(y - lastY.current) > 8) {
-      setTucked(y > 120 && y > lastY.current);
-      lastY.current = y;
-    }
   };
 
   const answerInNote = useCallback(
@@ -157,7 +150,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       onScroll={onScroll}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
           {offline ? (

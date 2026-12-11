@@ -12,7 +12,7 @@ describe('layout seam', () => {
     expect(layoutFor(390, 'reader')).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0 });
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
-    expect(layoutFor(1194, 'reader').contentWidth).toBe(680);
+    expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
     expect(layoutFor(1440, 'reader').contentWidth).toBe(620);
   });
   it('never exceeds the window in a narrow split view', () => {
@@ -38,7 +38,7 @@ describe('reader frame', () => {
   });
   it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
-    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 680 });
+    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
   it('web: wider panels and the 620 measure (board "Reader, web")', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });

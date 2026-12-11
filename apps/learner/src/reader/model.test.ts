@@ -28,12 +28,18 @@ describe('the reader model', () => {
     expect(visibleBlocks(topic, 'mbbs')).toHaveLength(4);
     expect(visibleBlocks(topic, null)).toHaveLength(4);
   });
-  it('sections are the level-1 headings; minutes left counts the sections from here on', () => {
+  it('sections are the level-1 headings; minutes left is the topic estimate times the share still ahead', () => {
     const s = sectionsOf(topic.blocks);
     expect(s.map((x) => x.title)).toEqual(['One', 'Two']);
-    expect(minutesLeft(s, 0, 12, 0)).toBe(7);
-    expect(minutesLeft(s, 3, 12, 1)).toBe(3);
-    expect(minutesLeft([], 0, 12, 0.5)).toBe(6);
+    // At the top it is the topic's own estimate (what Today said), never the sections' sum (7).
+    expect(minutesLeft(s, 0, 4, 12)).toBe(12);
+    // Half through section One (4 of 7 weighted minutes): 2 + 3 of 7 still ahead.
+    expect(minutesLeft(s, 1, 4, 12)).toBe(9);
+    expect(minutesLeft(s, 3, 4, 12)).toBe(1);
+    expect(minutesLeft([], 2, 5, 12)).toBe(6);
+    // Only ever down as the doctor reads on.
+    const seq = [0, 1, 2, 3].map((i) => minutesLeft(s, i, 4, 12));
+    expect([...seq].sort((a, b) => b - a)).toEqual(seq);
   });
   it('page refs read "H21 p.134" and "H21 p.134–135"', () => {
     expect(pageLabel('H21', { from: 134 })).toBe('H21 p.134');

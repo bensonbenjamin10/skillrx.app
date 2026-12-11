@@ -23,7 +23,7 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   form: { phone: null, tablet: 520, desktop: 520 },
   /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
   chat: { phone: null, tablet: 520, desktop: 620 },
-  reader: { phone: null, tablet: 680, desktop: 620 },
+  reader: { phone: null, tablet: 600, desktop: 620 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
