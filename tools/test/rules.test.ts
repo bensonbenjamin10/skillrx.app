@@ -38,6 +38,10 @@ describe('vendors', () => {
   it('fails a vendor SDK anywhere but its adapter', () => {
     expect(vendors({ path: 'services/core/src/modules/identity/service/a.ts', text: "import twilio from 'twilio';" })).toHaveLength(1);
     expect(vendors({ path: 'apps/learner/app/a.tsx', text: "import Purchases from 'react-native-purchases';" })).toHaveLength(1);
+    // ADR-0007: the store SDK in its one app adapter only, and only that SDK there.
+    expect(vendors({ path: 'apps/learner/src/checkout/store/store.native.ts', text: "import Purchases from 'react-native-purchases';" })).toHaveLength(0);
+    expect(vendors({ path: 'apps/learner/src/checkout/store/store.native.ts', text: "import twilio from 'twilio';" })).toHaveLength(1);
+    expect(vendors({ path: 'apps/learner/src/checkout/store/store.ts', text: "import Purchases from 'react-native-purchases';" })).toHaveLength(1);
     expect(vendors({ path: 'services/core/src/adapters/twilio/verify.adapter.ts', text: "import twilio from 'twilio';" })).toHaveLength(0);
   });
   it('keeps the MCP SDK in its adapter (ADR-0004)', () => {

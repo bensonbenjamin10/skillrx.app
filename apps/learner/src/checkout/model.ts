@@ -53,13 +53,23 @@ export function isCheckoutScript(src: string): boolean {
 }
 
 /** What the plans show for a payment's phase (board "States"); null: nothing (a closed checkout is not an error). */
-export type NoticeKind = 'pending' | 'failed' | 'storeActive';
-export function noticeFor(phase: { kind: string }): NoticeKind | null {
-  return phase.kind === 'pending' || phase.kind === 'failed' || phase.kind === 'storeActive' ? phase.kind : null;
+export type NoticeKind = 'pending' | 'storePending' | 'failed' | 'storeActive' | 'otherAccount';
+export function noticeFor(phase: { kind: string; via?: 'web' | 'store' }): NoticeKind | null {
+  if (phase.kind === 'pending') return phase.via === 'store' ? 'storePending' : 'pending';
+  return phase.kind === 'failed' || phase.kind === 'storeActive' || phase.kind === 'otherAccount' ? phase.kind : null;
+}
+
+/** The line under the plans' button: how this device pays (R1-09; the store line awaits Benson's copy approval). */
+export function payLine(canBuy: boolean, via: 'web' | 'store', os: string): string {
+  if (!canBuy) return "Plans can't be bought in the app yet. Your free reading carries on every day until then.";
+  if (via === 'web') return 'Secure web checkout · UPI or card · the same plan works in the app';
+  return `Paid through ${os === 'ios' ? 'the App Store' : 'Google Play'} · the same plan works on the web`;
 }
 
 export const NOTICE_COPY = {
   pending: { title: 'Waiting for your UPI app to confirm.', body: "Keep reading meanwhile. We'll open everything the moment it clears; no restart." },
   failed: { title: "The payment didn't go through. You weren't charged." },
+  storePending: { title: 'Your store is confirming the purchase.', body: "Keep reading meanwhile. Everything opens the moment it's confirmed; no restart." },
+  otherAccount: { title: "This store account's plan belongs to another SkillRx account.", body: 'Sign in with that number, or buy with a different store account.' },
   storeActive: { title: 'Your plan from the App Store or Google Play already renews. Everything is open.', body: "Manage it in your store's subscriptions." },
 } as const;

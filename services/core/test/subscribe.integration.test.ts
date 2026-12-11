@@ -124,7 +124,7 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
   });
 
   it('sees checkout open and no plan; checkout and the webhooks need their own credentials', async () => {
-    expect((await call('GET', '/v1/plans')).json.checkoutAvailable).toBe(true);
+    expect((await call('GET', '/v1/plans')).json).toMatchObject({ checkoutAvailable: true, storeAvailable: true });
     expect(await entitlement()).toEqual({ entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false });
     expect((await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, '')).status).toBe(401);
     expect((await call('POST', '/v1/billing/checkout', { planId: 'lifetime' })).status).toBe(404);

@@ -1,29 +1,42 @@
-import type { CheckoutSession, Entitlement } from '@skillrx/contracts';
+import type { CheckoutSession, Entitlement, Plan } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
+import { store } from './store/store';
 
-/** How often a pending payment is checked, and for how long before the app stops asking (the server keeps listening). */
+/**
+ * How often a pending payment is checked, and for how long before the app stops asking (the server keeps listening).
+ * A store purchase has no order to read back, and Ask to Buy can take days: it is checked every 30 s after that
+ * instead of stopping, for as long as the screen is open.
+ */
 const POLL_MS = 3_000;
 const POLL_FOR_MS = 15 * 60_000;
+const SLOW_POLL_MS = 30_000;
 
 export type SubscribePhase =
   | { kind: 'idle' }
   /** Creating the checkout, the checkout open, or the server confirming the payment. */
   | { kind: 'busy' }
-  /** A payment in progress (UPI waiting for the bank): the app checks every few seconds; the doctor may keep reading. */
-  | { kind: 'pending'; since: number }
+  /**
+   * A payment in progress: UPI waiting for the bank (`via: 'web'`), or a store purchase the server has not heard of yet
+   * (`via: 'store'`). The app checks every few seconds; the doctor may keep reading.
+   */
+  | { kind: 'pending'; since: number; via: 'web' | 'store' }
   | { kind: 'failed' }
   /** The doctor's App Store or Google Play plan already renews: no web purchase on top of it. */
   | { kind: 'storeActive' }
+  /** This store account's subscription belongs to another SkillRx doctor (RevenueCat: receipt already in use). */
+  | { kind: 'otherAccount' }
   | { kind: 'done'; entitlement: Entitlement };
 
 export interface Subscribe {
-  /** This app can take a payment here (the web); false on native until store purchase exists. */
+  /** This app can take a payment here: web checkout on the web, the store on a native build with its keys set. */
   supported: boolean;
+  /** `store`: App Store / Google Play (native); `web`: web checkout. */
+  via: 'web' | 'store';
   phase: SubscribePhase;
-  start: (planId: string) => void;
+  start: (plan: Pick<Plan, 'id' | 'period'>) => void;
   /** Try again (or another method) with the last plan. */
   retry: () => void;
 }
@@ -36,9 +49,9 @@ export interface Subscribe {
  * without a restart.
  */
 export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
-  const { client } = useSession();
+  const { client, doctor } = useSession();
   const [phase, setPhase] = useState<SubscribePhase>({ kind: 'idle' });
-  const lastPlan = useRef<string | null>(null);
+  const lastPlan = useRef<Pick<Plan, 'id' | 'period'> | null>(null);
   const order = useRef<string | null>(null);
   const live = useRef(true);
   const done = useRef(onDone);
@@ -65,9 +78,42 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     [client, finish],
   );
 
+  /** The server's word on the doctor's plan, for a store purchase (the webhook grants it). */
+  const checkStore = useCallback(async (): Promise<'paid' | 'unknown'> => {
+    try {
+      const r = await client.billing.entitlement();
+      if (r.entitlement.active) {
+        finish(r.entitlement);
+        return 'paid';
+      }
+    } catch {
+      // keep checking
+    }
+    return 'unknown';
+  }, [client, finish]);
+
+  const startStore = useCallback(
+    (period: Plan['period']) => {
+      if (!doctor) return setPhase({ kind: 'failed' });
+      setPhase({ kind: 'busy' });
+      void (async () => {
+        const outcome = await store.purchase(period, doctor.id);
+        if (!live.current) return;
+        if (outcome === 'cancelled') return setPhase({ kind: 'idle' });
+        if (outcome === 'failed') return setPhase({ kind: 'failed' });
+        if (outcome === 'otherAccount') return setPhase({ kind: 'otherAccount' });
+        if ((await checkStore()) === 'paid') return;
+        if (live.current) setPhase({ kind: 'pending', since: Date.now(), via: 'store' });
+      })();
+    },
+    [checkStore, doctor],
+  );
+
   const start = useCallback(
-    (planId: string) => {
-      lastPlan.current = planId;
+    (plan: Pick<Plan, 'id' | 'period'>) => {
+      lastPlan.current = plan;
+      if (store.supported) return startStore(plan.period);
+      const planId = plan.id;
       setPhase({ kind: 'busy' });
       void (async () => {
         let session: CheckoutSession;
@@ -85,39 +131,48 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
             const r = await client.billing.verifyPayment({ orderId: outcome.orderId, paymentId: outcome.paymentId, signature: outcome.signature });
             if (r.entitlement.active) return finish(r.entitlement);
             // Paid but not yet captured by the server: it finishes on the gateway's word, so keep checking.
-            if (r.pending) return setPhase({ kind: 'pending', since: Date.now() });
+            if (r.pending) return setPhase({ kind: 'pending', since: Date.now(), via: 'web' });
           } catch (e) {
             // Lost on the way back: the payment may be through; ask the server about the order instead.
-            if (isOffline(e)) return setPhase({ kind: 'pending', since: Date.now() });
+            if (isOffline(e)) return setPhase({ kind: 'pending', since: Date.now(), via: 'web' });
           }
           return setPhase({ kind: 'failed' });
         }
         if (outcome.kind === 'failed') return setPhase({ kind: 'failed' });
         const s = await check(session.orderId);
         if (s === 'paid') return;
-        setPhase(s === 'pending' ? { kind: 'pending', since: Date.now() } : s === 'failed' ? { kind: 'failed' } : { kind: 'idle' });
+        setPhase(s === 'pending' ? { kind: 'pending', since: Date.now(), via: 'web' } : s === 'failed' ? { kind: 'failed' } : { kind: 'idle' });
       })();
     },
-    [check, client, finish],
+    [check, client, finish, startStore],
   );
 
   // While pending, check the order every few seconds until it is paid or fails.
   const pendingSince = phase.kind === 'pending' ? phase.since : null;
+  const pendingVia = phase.kind === 'pending' ? phase.via : null;
   useEffect(() => {
-    if (pendingSince === null || !order.current) return;
+    if (pendingSince === null) return;
+    if (pendingVia === 'web' && !order.current) return;
     const orderId = order.current;
+    let last = 0;
     const timer = setInterval(() => {
-      if (Date.now() - pendingSince > POLL_FOR_MS) return clearInterval(timer);
-      void check(orderId).then((s) => {
+      const late = Date.now() - pendingSince > POLL_FOR_MS;
+      if (pendingVia === 'store') {
+        if (late && Date.now() - last < SLOW_POLL_MS) return;
+        last = Date.now();
+        return void checkStore();
+      }
+      if (late) return clearInterval(timer);
+      void check(orderId as string).then((s) => {
         if (s === 'failed' && live.current) setPhase({ kind: 'failed' });
       });
     }, POLL_MS);
     return () => clearInterval(timer);
-  }, [pendingSince, check]);
+  }, [pendingSince, pendingVia, check, checkStore]);
 
   const retry = useCallback(() => {
     if (lastPlan.current) start(lastPlan.current);
   }, [start]);
 
-  return { supported: gateway.supported, phase, start, retry };
+  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry };
 }

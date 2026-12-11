@@ -76,6 +76,11 @@ const BANNED = ['@supabase/supabase-js', '@supabase/ssr', 'supabase'];
  * script's host before loading the URL the server sent (ADR-0005, addendum: review L12); it never calls the host itself.
  */
 const HOST_EXCEPTIONS: Record<string, string[]> = { 'apps/learner/src/checkout/model.ts': ['checkout.razorpay.com'] };
+/**
+ * Client-side vendor SDKs allowed in exactly one app adapter file each, behind a port the app owns (ADR-0007: store
+ * purchase must run on the device through the store's own billing, so it cannot sit on the server).
+ */
+const CLIENT_SDK_ADAPTERS: Record<string, string[]> = { 'apps/learner/src/checkout/store/store.native.ts': ['react-native-purchases'] };
 const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host'];
 
 const importsOf = (text: string): string[] => {
@@ -114,7 +119,7 @@ export function vendors(f: SourceFile): Violation[] {
       out.push({ rule: 'cross-context', path: f.path, message: 'adapters and the pool wiring read no context tables' });
     if (schemaCtx && own && schemaCtx !== own)
       out.push({ rule: 'cross-context', path: f.path, message: `reads the ${schemaCtx} context's tables; call its service` });
-    if (VENDOR_SDKS.includes(pkg) && !isAdapter(f.path))
+    if (VENDOR_SDKS.includes(pkg) && !isAdapter(f.path) && !CLIENT_SDK_ADAPTERS[f.path]?.includes(pkg))
       out.push({ rule: 'vendors', path: f.path, message: `vendor SDK "${pkg}" outside services/core/src/adapters/<vendor>` });
   }
   if (!isAdapter(f.path) && !isTest(f.path))

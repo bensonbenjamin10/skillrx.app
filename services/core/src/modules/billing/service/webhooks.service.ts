@@ -67,11 +67,21 @@ export class WebhooksService {
       outcome = to && from.length ? await this.store.transferStore(from, to, e.at, now, record) : await this.store.record(record, 'no_doctor');
     } else if (!doctorId) outcome = await this.store.record(record, 'no_doctor');
     else {
-      const plan = this.config.plans.find((p) => e.productId && p.storeProductIds.includes(e.productId))?.id ?? null;
+      const plan = planForProduct(this.config.plans, e.productId);
       if (e.productId && !plan) log.warn('STORE_PRODUCT_UNKNOWN', 'store product is not in the plans configuration', { productId: e.productId });
       outcome = await this.store.applyStore({ ...e, doctorId, ref: e.ref ?? `${doctorId}:${e.productId ?? 'unknown'}` }, plan, now, record);
     }
     log.info('STORE_WEBHOOK', `store event ${e.type}`, { kind: e.kind, outcome });
     return outcome;
   }
+}
+
+/**
+ * The plan a store product opens. Google Play subscriptions arrive as `<product>:<base plan>` (RevenueCat), App Store
+ * products as the bare id; either matches the configured product id.
+ */
+export function planForProduct(plans: ReadonlyArray<{ id: string; storeProductIds: string[] }>, productId: string | null): string | null {
+  if (!productId) return null;
+  const bare = productId.split(':')[0]!;
+  return plans.find((p) => p.storeProductIds.includes(productId) || p.storeProductIds.includes(bare))?.id ?? null;
 }
