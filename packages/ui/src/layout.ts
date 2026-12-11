@@ -82,6 +82,13 @@ export const READER_ASIDES = {
   minWidthForPanel: 900,
 } as const;
 
+/**
+ * A note's table: below `minColumn` a column scrolls sideways rather than squeezing its words (wider on a phone, where
+ * words wrap sooner); on a phone a table that runs on keeps its first column (the row names) `stickyColumn` wide and
+ * still while the rest scrolls.
+ */
+export const READER_TABLE = { minColumn: { phone: 168, wide: 120 }, stickyColumn: 116 } as const;
+
 export function readerLayoutFor(width: number): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
