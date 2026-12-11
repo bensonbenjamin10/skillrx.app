@@ -10,6 +10,9 @@ type TableBlock = Extract<Block, { type: 'table' }>;
 /** Drawn, but not read: each card is read whole from {@link tableRowLabel}. */
 const UNREAD = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
+/** Read whole by a screen reader, but never a keyboard tab stop on the web: a card is not a control. */
+const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
+
 /**
  * A table of three or more columns on a phone (fit-and-finish round 2, A15): one card per row, its name as the card's
  * heading and every other column as a "column name: value" line under it, so nothing scrolls sideways and no word is
@@ -24,7 +27,7 @@ export function TableCards({ block }: { block: TableBlock }) {
         const [name, ...cells] = r;
         const label = tableRowLabel(block.columns, r);
         return (
-          <View key={j} accessible accessibilityLabel={label} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+          <View key={j} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
             <View style={styles.body} {...UNREAD}>
               <Rich spans={name ?? []} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (

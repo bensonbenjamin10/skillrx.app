@@ -3,8 +3,8 @@ import type { Span } from '@skillrx/contracts';
 const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('').trim();
 
 /**
- * What a screen reader hears for one row of a table whose halves are drawn apart (a phone's still first column beside
- * the scrolling rest): the row name, then each column's name with its value, in order. "Lung. Pain: dull. Onset: slow."
+ * What a screen reader hears for one row of a table drawn as a card (a phone's table of three or more columns,
+ * TableCards): the row name, then each column's name with its value, in order. "Lung. Pain: dull. Onset: slow."
  */
 export function tableRowLabel(columns: readonly string[], row: ReadonlyArray<readonly Span[]>): string {
   const [name, ...rest] = row;
