@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { dateLabel, elapsedLabel, isCheckoutScript, isOffline, isPaymentInvalid, isStorePlanActive, NOTICE_COPY, noticeFor, subscribedLines } from './model';
+import { dateLabel, elapsedLabel, isCheckoutScript, isOffline, isPaymentInvalid, isStorePlanActive, NOTICE_COPY, noticeFor, payLine, subscribedLines } from './model';
 
 const plan = { active: true, plan: 'yearly', planName: 'Yearly', periodEnd: new Date(2027, 11, 10, 12).toISOString(), source: 'store' as const, willRenew: true };
 
@@ -38,5 +38,19 @@ describe('subscribing', () => {
     for (const kind of ['idle', 'busy', 'done']) expect(noticeFor({ kind })).toBeNull();
     expect(NOTICE_COPY.pending.title).toBe('Waiting for your UPI app to confirm.');
     expect(NOTICE_COPY.failed.title).toBe("The payment didn't go through. You weren't charged.");
+  });
+});
+
+describe('store purchase copy (ADR-0007)', () => {
+  it('tells a store payment in progress from a UPI one', () => {
+    expect(noticeFor({ kind: 'pending', via: 'store' })).toBe('storePending');
+    expect(noticeFor({ kind: 'pending', via: 'web' })).toBe('pending');
+    expect(noticeFor({ kind: 'busy' })).toBeNull();
+  });
+  it('says how this device pays', () => {
+    expect(payLine(true, 'store', 'ios')).toMatch(/App Store/);
+    expect(payLine(true, 'store', 'android')).toMatch(/Google Play/);
+    expect(payLine(true, 'web', 'web')).toMatch(/UPI or card/);
+    expect(payLine(false, 'store', 'ios')).toMatch(/can't be bought in the app yet/);
   });
 });

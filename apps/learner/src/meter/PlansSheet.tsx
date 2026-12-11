@@ -2,8 +2,9 @@ import type { Meter, PlansResponse } from '@skillrx/contracts';
 import { color, font, radius, touchTarget } from '@skillrx/tokens';
 import { StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
+import { payLine } from '../checkout/model';
 import { OFFLINE_TITLE } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -50,7 +51,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
       ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
-  const canBuy = !!data?.checkoutAvailable && subscribe.supported;
+  const canBuy = subscribe.supported && (subscribe.via === 'store' || !!data?.checkoutAvailable);
   const { phase } = subscribe;
   const busy = phase.kind === 'busy';
 
@@ -90,14 +91,14 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canBuy || busy, busy }}
                 disabled={!canBuy || busy || !plan}
-                onPress={() => plan && subscribe.start(plan.id)}
+                onPress={() => plan && subscribe.start(plan)}
                 style={({ pressed }) => [styles.primary, !canBuy && styles.primaryOff, (pressed || busy) && canBuy && styles.dim]}
               >
-                <Text style={canBuy ? styles.primaryText : styles.primaryOffText}>{!canBuy ? 'Checkout opens soon' : busy ? 'Opening checkout…' : `Continue with ${plan?.name ?? 'a plan'}`}</Text>
+                <Text style={canBuy ? styles.primaryText : styles.primaryOffText}>{!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}</Text>
               </Pressable>
             )}
             <Text style={styles.small}>
-              {canBuy ? 'Secure web checkout · UPI or card · the same plan works in the app' : "Plans can't be bought in the app yet. Your free reading carries on every day until then."}
+              {payLine(canBuy, subscribe.via, Platform.OS)}
             </Text>
           </>
         ) : null}
