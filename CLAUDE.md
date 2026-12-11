@@ -90,6 +90,8 @@ case", no speculative abstraction. Extract on the third real repetition. The cle
 - [ ] **The app still builds**: `expo export` for the learner app (native and web), `next build` for the console.
 - [ ] **Reviewed by a different agent**, including an end-to-end trace of the flow.
 - [ ] Learner screens match the approved designs on phone, tablet and web, with loading, empty, error and retry states.
+- [ ] **UX pass** on the built web app at 390, 1194 and 1440 wide (`tools/ux/transition-probe.cjs`): no blank frame,
+      page reload or detour between steps, no layout jumps (`docs/canon/05_DESIGN_GATE.md` items 6 and 7).
 - [ ] The owning `docs/domains/<context>.md` is updated if behaviour changed.
 - [ ] The `LEDGER.md` row moves to `done` with its review recorded.
 

@@ -13,6 +13,8 @@ import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
 import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
+import { hrefFor } from '../../src/onboarding/resume';
+import { primeOnboarding } from '../../src/onboarding/useOnboarding';
 
 type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
@@ -22,9 +24,9 @@ const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.'
  * Leave sign-in for good: nothing behind Welcome, so Back never returns a signed-in doctor to these screens. A page
  * that sent the doctor here (the /connect-ai consent page) gets them back instead.
  */
-function leaveSignIn() {
+function leaveSignIn(home: Href) {
   if (router.canDismiss()) router.dismissAll();
-  router.replace((takeAfterSignIn() ?? '/') as Href);
+  router.replace((takeAfterSignIn() ?? home) as Href);
 }
 const changeNumber = () => (router.canGoBack() ? router.back() : router.replace('/sign-in'));
 
@@ -42,12 +44,14 @@ export default function CodeEntry() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [focusKey, setFocusKey] = useState(0);
+  const leaving = useRef(false);
   const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
   const [problem, setProblem] = useState<Problem>(start?.delayed ? { kind: 'other', message: SLOW } : null);
 
   // Opened directly (a reload, a deep link) there is no number to check against: start sign-in again.
   if (!start) return <Redirect href={status === 'signedIn' ? '/' : '/sign-in'} />;
-  if (status === 'signedIn') return <Redirect href="/" />;
+  // Signed in by this screen: it is already on its way to the doctor's step, so don't bounce through Welcome.
+  if (status === 'signedIn' && !leaving.current) return <Redirect href="/" />;
   const phone = start.phone;
   const locked = problem?.kind === 'locked' && lockLeft > 0;
 
@@ -57,10 +61,15 @@ export default function CodeEntry() {
     setBusy(true);
     try {
       const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion });
+      leaving.current = true;
       await signedIn(session);
       setPendingSignIn(null);
-      leaveSignIn();
+      // Go straight to where the doctor belongs, with that screen's data already loaded. If that load fails, Welcome
+      // works it out (and shows its own retry).
+      const step = await primeOnboarding(client, session.doctor.id).catch(() => null);
+      leaveSignIn(step ? hrefFor(step) : '/');
     } catch (e) {
+      leaving.current = false;
       const lock = lockoutSeconds(e);
       if (isCode(e, 'TERMS_OUTDATED')) await loadNewTerms();
       else if (lock) {
