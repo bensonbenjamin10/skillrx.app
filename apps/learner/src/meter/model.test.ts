@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, headStartOffered, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
+import { clockLabel, headStartOffered, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -67,5 +67,16 @@ describe("Today's meter", () => {
     expect(headStartOffered(null)).toBe(false);
     expect(headStartOffered({ state: 'limit' })).toBe(false);
     for (const s of ['free', 'lastFive', 'unlimited', 'exempt'] as const) expect(headStartOffered({ state: s })).toBe(true);
+  });
+});
+
+describe('where a note stops at the limit', () => {
+  it('says when free reading comes back from the reset, today before 6 am and tomorrow after', () => {
+    const sixToday = new Date(2026, 11, 12, 6, 0).toISOString();
+    const sixTomorrow = new Date(2026, 11, 13, 6, 0).toISOString();
+    expect(limitEndLine(true, sixToday, new Date(2026, 11, 12, 1, 30))).toBe("Today's free reading is used up. This note opens again with free reading today at 6 am.");
+    expect(limitEndLine(true, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe("Today's free reading is used up. This note opens again with free reading tomorrow at 6 am.");
+    expect(limitEndLine(true, null, new Date())).toBe("Today's free reading is used up. This note opens again when free reading comes back.");
+    expect(limitEndLine(false, sixToday, new Date())).toBe('You finished this block. Your free time ends here.');
   });
 });

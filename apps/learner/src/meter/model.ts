@@ -87,3 +87,14 @@ export function readTodayMeter(fetch: () => Promise<{ meter: Meter }>, isCurrent
  * unknown (loading, or it could not be read) the offer waits, so it never appears and then vanishes.
  */
 export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !== null && m.state !== 'limit';
+
+/**
+ * The line where a note stops at the limit. A note with nothing open says when it opens again from the meter's reset
+ * ("…with free reading today at 6 am" between midnight and the reset, "tomorrow at 6 am" after it), never assuming
+ * tomorrow.
+ */
+export function limitEndLine(nothingOpen: boolean, resetsAt: string | null, now: Date): string {
+  if (!nothingOpen) return 'You finished this block. Your free time ends here.';
+  const back = whenBack(resetsAt, now);
+  return `Today's free reading is used up. This note opens again ${back ? `with free reading ${back}` : 'when free reading comes back'}.`;
+}
