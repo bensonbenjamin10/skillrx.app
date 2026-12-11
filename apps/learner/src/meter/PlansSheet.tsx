@@ -1,5 +1,5 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
-import { color, font, radius, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -77,12 +77,14 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         <Plans data={data} load={load} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
         {data ? (
           <>
-            <View style={wide ? styles.grid : undefined}>
-              {wide ? (
-                data.benefits.map((b) => <Text key={b} style={[styles.benefit, styles.cell]}>{`✓  ${b}`}</Text>)
-              ) : (
-                <Text style={styles.benefit}>{`✓ ${data.benefits.join(' · ')}`}</Text>
-              )}
+            {/* What a plan opens, as a two-column checklist on every size (never a run-on line). */}
+            <View style={styles.grid} accessibilityRole="list">
+              {data.benefits.map((b) => (
+                <View key={b} style={styles.cell}>
+                  <Text style={styles.tick}>✓</Text>
+                  <Text style={styles.benefit}>{b}</Text>
+                </View>
+              ))}
             </View>
             {noticeFor(phase) ? (
               <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
@@ -101,7 +103,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
-          <Button variant="link" label={reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'} onPress={reason === 'limit' && onLeave ? onLeave : onClose} />
+          <Button variant="link" label={reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Not now') : 'Not now'} onPress={reason === 'limit' && onLeave ? onLeave : onClose} />
         </View>
       </ScrollView>
     </View>
@@ -162,8 +164,9 @@ const styles = StyleSheet.create({
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
-  cell: { width: '50%' },
-  benefit: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  cell: { width: '50%', flexDirection: 'row', gap: space.sm, paddingRight: space.sm },
+  tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
+  benefit: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center' },
 });

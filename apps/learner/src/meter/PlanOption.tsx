@@ -9,7 +9,8 @@ import { rupees } from './model';
  */
 export function PlanOption({ plan, chosen, wide, onChoose }: { plan: Plan; chosen: boolean; wide: boolean; onChoose: () => void }) {
   const unit = plan.period === 'year' ? '/yr' : '/mo';
-  const detail = plan.period === 'year' ? (wide ? `${rupees(plan.perMonthInr)} a month, billed yearly` : `About ${rupees(plan.perDayInr)} a day`) : plan.note;
+  // One framing of the yearly price on every size: what it comes to a month, and that it is billed once a year.
+  const detail = plan.period === 'year' ? `${rupees(plan.perMonthInr)} a month, billed yearly` : plan.note;
   const label = `${plan.name}, ${rupees(plan.priceInr)} a ${plan.period}. ${detail}`;
   return (
     <Pressable
