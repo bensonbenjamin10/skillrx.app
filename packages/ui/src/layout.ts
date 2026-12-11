@@ -72,6 +72,11 @@ export interface ReaderLayout extends Layout {
   sectionsWidth: number;
   panelWidth: number;
   markLane: number;
+  /**
+   * How wide a wide block (a table) may run, centred on the column: past the reading measure into the room between the
+   * side panels, at most {@link READER_TABLE}.maxWidth. The column's own width on phones.
+   */
+  wideWidth: number;
 }
 
 export const READER_ASIDES = {
@@ -83,22 +88,27 @@ export const READER_ASIDES = {
 } as const;
 
 /**
- * A note's table: below `minColumn` a column scrolls sideways rather than squeezing its words (wider on a phone, where
- * words wrap sooner); on a phone a table that runs on keeps its first column (the row names) `stickyColumn` wide and
- * still while the rest scrolls.
+ * A note's table (fit-and-finish round 2, A15): never narrower per column than `minColumn` (140 of words plus the
+ * cell's padding), so no word is broken mid-word; past that it scrolls sideways and says so. On a phone a table of
+ * `cardsFrom` columns or more is drawn as one card per row instead. On tablet and web a table may run wider than the
+ * reading measure, up to `maxWidth`.
  */
-export const READER_TABLE = { minColumn: { phone: 168, wide: 120 }, stickyColumn: 116 } as const;
+export const READER_TABLE = { minColumn: 164, cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
 export function readerLayoutFor(width: number): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
-  if (layoutClass === 'phone') return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth: Math.max(0, width - gutter * 2 - 14) };
+  if (layoutClass === 'phone') {
+    const contentWidth = Math.max(0, width - gutter * 2 - 14);
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth };
+  }
   const sizes = READER_ASIDES[layoutClass];
   const sectionsWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections ? sizes.sections : 0;
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
   const available = Math.max(0, width - sectionsWidth - panelWidth - gutter * 2);
   const cap = MAX_WIDTH.reader[layoutClass]!;
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth: Math.min(cap, available) };
+  const contentWidth = Math.min(cap, available);
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
 }
 
 /**

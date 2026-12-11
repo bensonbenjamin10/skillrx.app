@@ -43,6 +43,13 @@ describe('reader frame', () => {
   it('web: wider panels and the 620 measure (board "Reader, web")', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
   });
+  it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
+    expect(readerLayoutFor(390).wideWidth).toBe(336);
+    expect(readerLayoutFor(834).wideWidth).toBe(760);
+    expect(readerLayoutFor(1194).wideWidth).toBe(580);
+    expect(readerLayoutFor(1440).wideWidth).toBe(700);
+    expect(readerLayoutFor(1920).wideWidth).toBe(900);
+  });
 });
 
 describe('app frame (Today)', () => {
