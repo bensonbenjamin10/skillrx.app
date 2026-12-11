@@ -13,7 +13,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+9196${run}`;
 const doctorPhone = `+9195${run}`;
@@ -60,7 +60,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone, admin2Phone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone, admin2Phone] });
   admin = await signIn(adminPhone);
   admin2 = await signIn(admin2Phone);
   doctor = await signIn(doctorPhone);
@@ -273,7 +273,7 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
   });
 
   it('a phone taken off ADMIN_PHONES is refused at once, with the same token', async () => {
-    const demoted = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [] });
+    const demoted = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [] });
     try {
       expect((await call('GET', `${A}/topics`, undefined, admin, demoted)).status).toBe(403);
       expect((await call('GET', '/v1/me', undefined, admin, demoted)).json.role).toBe('doctor');

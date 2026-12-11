@@ -5,7 +5,10 @@ import { log } from '../platform/log';
 import { DevVerificationAdapter } from './dev/dev-verification.adapter';
 import { TwilioVerifyAdapter } from './twilio/twilio-verify.adapter';
 
-/** Twilio when configured; otherwise the dev sender. env.ts has already refused the dev sender in production. */
+/** The code the local dev sender accepts. Local runs and the integration tests only. */
+export const LOCAL_DEV_CODE = '000000';
+
+/** Twilio when configured; otherwise the dev sender, local only (env.ts refuses staging and production without Twilio). */
 export function verificationFor(env: Env): VerificationPort {
   if (env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_VERIFY_SERVICE_SID) {
     return new TwilioVerifyAdapter({
@@ -14,12 +17,9 @@ export function verificationFor(env: Env): VerificationPort {
       serviceSid: env.TWILIO_VERIFY_SERVICE_SID,
     });
   }
-  if (env.APP_ENV === 'production') throw new Error('Twilio is required in production');
-  // env.ts makes staging set its own code; only a local run may use the well-known one.
-  const code = env.DEV_VERIFICATION_CODE ?? (env.APP_ENV === 'local' ? '000000' : null);
-  if (!code) throw new Error('DEV_VERIFICATION_CODE is required outside local');
-  log.warn('DEV_CODE_SENDER_ACTIVE', `sign-in codes use the dev sender (${env.APP_ENV}); run one replica`);
-  return new DevVerificationAdapter(code);
+  if (env.APP_ENV !== 'local') throw new Error(`Twilio is required in ${env.APP_ENV}`);
+  log.warn('DEV_CODE_SENDER_ACTIVE', 'sign-in codes use the local dev sender');
+  return new DevVerificationAdapter(LOCAL_DEV_CODE);
 }
 
 export const verificationProvider: Provider = { provide: VERIFICATION, inject: [ENV], useFactory: verificationFor };

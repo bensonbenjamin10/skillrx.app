@@ -10,7 +10,7 @@ import { buildTestApp } from '../src/test-app';
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const WEB = 'https://learner.test';
 const run = String(Date.now()).slice(-8);
 // Each network is its own source; the trusted proxy hop reports it in X-Forwarded-For (platform/http.ts).
@@ -50,7 +50,7 @@ beforeAll(async () => {
     await sql`delete from identity.code_sends where ip = ${ip}`;
     await sql`delete from identity.code_checks where ip = ${ip}`;
   }
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, CORS_ORIGINS: WEB });
+  app = await buildTestApp({ DATABASE_URL: url, CORS_ORIGINS: WEB });
 });
 afterAll(async () => {
   await app?.close();

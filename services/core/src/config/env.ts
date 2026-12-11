@@ -26,12 +26,10 @@ const Env = z.object({
   AUTH_LOG_FORWARDED: flag,
   /** Signs access tokens (HS256). At least 32 random characters; rotate by redeploying with a new value. */
   JWT_SECRET: z.string().min(32),
-  /** Twilio Verify. All three set: codes go out by WhatsApp and SMS. None set: the dev sender (never in production). */
+  /** Twilio Verify. All three set: codes go out by WhatsApp and SMS. None set: the dev sender, allowed only with APP_ENV=local. */
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
-  /** The one code the dev sender accepts. Only local falls back to 000000; staging must set its own. */
-  DEV_VERIFICATION_CODE: z.string().regex(/^\d{6}$/).optional(),
   /** Gemini (content drafting, Ask about this). Read only by the AI adapter. */
   GEMINI_API_KEY: z.string().optional(),
   /**
@@ -107,11 +105,8 @@ function problems(env: Env): string[] {
   const twilio = [env.TWILIO_ACCOUNT_SID, env.TWILIO_AUTH_TOKEN, env.TWILIO_VERIFY_SERVICE_SID];
   const out: string[] = [];
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
-  if (env.APP_ENV === 'production' && !twilio.every(Boolean)) out.push('TWILIO_* (required in production)');
-  if (env.APP_ENV === 'production' && env.DEV_VERIFICATION_CODE) out.push('DEV_VERIFICATION_CODE (not allowed in production)');
+  if (env.APP_ENV !== 'local' && !twilio.every(Boolean)) out.push(`TWILIO_* (required in ${env.APP_ENV}: real WhatsApp codes only)`);
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
-  if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
-    out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
   if (env.CORS_ORIGINS.split(',').some((o) => o.trim() === '*')) out.push('CORS_ORIGINS (list exact origins; * cannot carry the sign-in cookie)');
   if (!!env.RAZORPAY_KEY_ID !== !!env.RAZORPAY_KEY_SECRET) out.push('RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (set both or neither)');
   if (env.APP_ENV === 'production' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) out.push('RAZORPAY_KEY_ID (test keys are not allowed in production)');

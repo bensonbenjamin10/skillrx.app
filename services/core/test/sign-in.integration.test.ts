@@ -9,7 +9,7 @@ import { buildTestApp } from '../src/test-app';
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 // A fresh number per run, so reruns against the same database start clean.
 const phone = `+9198${String(Date.now()).slice(-8)}`;
 let app: NestFastifyApplication;
@@ -39,7 +39,7 @@ beforeAll(async () => {
   // Every injected request comes from 127.0.0.1; clear its send log so reruns stay under the per-IP limit.
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE });
+  app = await buildTestApp({ DATABASE_URL: url });
 });
 afterAll(async () => {
   await app?.close();

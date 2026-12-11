@@ -13,23 +13,22 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...noAppEnv, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
     expect(() => loadEnv({ ...base, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
   });
-  it('requires Twilio in production and refuses a dev code there', () => {
+  it('requires Twilio in production', () => {
     expect(() => loadEnv({ ...base, APP_ENV: 'production' })).toThrow(/required in production/);
-    expect(() => loadEnv({ ...base, ...twilio, APP_ENV: 'production', DEV_VERIFICATION_CODE: '123456' })).toThrow(/DEV_VERIFICATION_CODE/);
     expect(loadEnv({ ...base, ...twilio, APP_ENV: 'production' }).APP_ENV).toBe('production');
   });
   it('requires all three Twilio keys or none', () => {
     expect(() => loadEnv({ ...base, TWILIO_ACCOUNT_SID: 'AC1' })).toThrow(/all three/);
   });
-  it('requires staging without Twilio to set its own dev code', () => {
-    expect(() => loadEnv({ ...base, APP_ENV: 'staging' })).toThrow(/DEV_VERIFICATION_CODE/);
-    expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159' }).DEV_VERIFICATION_CODE).toBe('314159');
+  it('requires Twilio in staging: no dev code outside local', () => {
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging' })).toThrow(/required in staging/);
+    expect(loadEnv({ ...base, ...twilio, APP_ENV: 'staging' }).APP_ENV).toBe('staging');
+    // A stale DEV_VERIFICATION_CODE left in a deploy's settings is not a key any more: it switches nothing on.
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159' })).toThrow(/required in staging/);
   });
   it('treats REPLACE_ME placeholders as not set, so they never switch Twilio on', () => {
     const env = loadEnv({
       ...base,
-      APP_ENV: 'staging',
-      DEV_VERIFICATION_CODE: '123456',
       TWILIO_ACCOUNT_SID: 'REPLACE_ME',
       TWILIO_AUTH_TOKEN: 'REPLACE_ME',
       TWILIO_VERIFY_SERVICE_SID: 'REPLACE_ME',
@@ -37,6 +36,8 @@ describe('loadEnv', () => {
     });
     expect(env.TWILIO_ACCOUNT_SID).toBeUndefined();
     expect(env.GEMINI_API_KEY).toBeUndefined();
+    // Outside local, placeholders are not Twilio, so the deploy refuses to boot rather than run without real codes.
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', TWILIO_ACCOUNT_SID: 'REPLACE_ME', TWILIO_AUTH_TOKEN: 'REPLACE_ME', TWILIO_VERIFY_SERVICE_SID: 'REPLACE_ME' })).toThrow(/required in staging/);
   });
   it('reads ADMIN_PHONES as a list of E.164 phones and refuses anything else', () => {
     expect(loadEnv(base).ADMIN_PHONES).toEqual([]);
@@ -54,7 +55,7 @@ describe('loadEnv', () => {
     expect([off.ADMIN_MCP_ENABLED, off.ADMIN_MCP_WRITES_ENABLED]).toEqual([false, false]);
     expect(loadEnv({ ...base, ADMIN_MCP_ENABLED: 'true' }).ADMIN_MCP_ENABLED).toBe(true);
     expect(() => loadEnv({ ...base, ADMIN_MCP_ENABLED: 'yes' })).toThrow(/ADMIN_MCP_ENABLED/);
-    const staging = { ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', ADMIN_MCP_ENABLED: 'true' };
+    const staging = { ...base, APP_ENV: 'staging', ...twilio, ADMIN_MCP_ENABLED: 'true' };
     expect(() => loadEnv(staging)).toThrow(/PUBLIC_API_URL.*LEARNER_WEB_URL/);
     const urls = { PUBLIC_API_URL: 'https://api.example.test', LEARNER_WEB_URL: 'https://app.example.test' };
     expect(loadEnv({ ...staging, ...urls }).PUBLIC_API_URL).toBe('https://api.example.test');
@@ -66,17 +67,17 @@ describe('loadEnv', () => {
     expect(paymentsFor(placeholders)).toBeNull();
     expect(paymentsFor(loadEnv({ ...base, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }))?.constructor.name).toBe('RazorpayPaymentsAdapter');
     expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
-    expect(() => loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
   });
   it('refuses Razorpay test keys in production; staging may use them', () => {
     const prod = { ...base, ...twilio, APP_ENV: 'production' };
     expect(() => loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' })).toThrow(/test keys are not allowed in production/);
     expect(loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_live_1', RAZORPAY_KEY_SECRET: 's' }).RAZORPAY_KEY_ID).toBe('rzp_live_1');
-    expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }).APP_ENV).toBe('staging');
+    expect(loadEnv({ ...base, APP_ENV: 'staging', ...twilio, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }).APP_ENV).toBe('staging');
   });
   it('reminders are off by default; on outside local they need the learner web URL; WhatsApp keys never block boot', () => {
     expect(loadEnv(base).REMINDERS_ENABLED).toBe(false);
-    const staging = { ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', REMINDERS_ENABLED: 'true' };
+    const staging = { ...base, APP_ENV: 'staging', ...twilio, REMINDERS_ENABLED: 'true' };
     expect(() => loadEnv(staging)).toThrow(/LEARNER_WEB_URL/);
     const on = loadEnv({ ...staging, LEARNER_WEB_URL: 'https://app.example.test', TWILIO_WHATSAPP_FROM: 'whatsapp:+14155238886' });
     expect([on.REMINDERS_ENABLED, on.TWILIO_REMINDER_CONTENT_SID]).toEqual([true, undefined]);

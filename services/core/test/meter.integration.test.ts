@@ -14,7 +14,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+91985${run.slice(1)}`;
 const doctorPhone = `+91984${run.slice(1)}`;
@@ -76,7 +76,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
   paid = await signIn(paidPhone);
@@ -245,7 +245,7 @@ describe('the server charges progress itself: blocking the beats does not stop t
   });
 
   it('with no free reading configured (FREE_READING_MINUTES=0, which the env allows), the plans still load and say 0', async () => {
-    const none = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 0 });
+    const none = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 0 });
     try {
       const res = await none.getHttpAdapter().getInstance().inject({ method: 'GET', url: '/v1/plans', headers: { authorization: `Bearer ${paid}` } });
       expect(res.statusCode, res.body).toBe(200);
