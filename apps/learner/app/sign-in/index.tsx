@@ -1,6 +1,6 @@
 import { indianMobileToE164, type CodeChannel } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, FieldError } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -55,12 +55,8 @@ export default function PhoneEntry() {
       <Text accessibilityRole="header" style={styles.title}>Your WhatsApp number</Text>
       <Text style={styles.lede}>We'll send a 6-digit code. No password to remember.</Text>
       <View style={styles.field}>
-        <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} invalid={!!error} />
-        {error ? (
-          <Text accessibilityRole="alert" style={[styles.hint, styles.error]}>{error}</Text>
-        ) : (
-          <Text style={styles.hint}>Use the number you have WhatsApp on. No WhatsApp? We'll send an SMS.</Text>
-        )}
+        <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} />
+        <View style={styles.hintBox}>{error ? <FieldError message={error} /> : <Text style={styles.hint}>Use the number you have WhatsApp on.</Text>}</View>
       </View>
       <View style={styles.actions}>
         <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} busy={busy === 'whatsapp'} disabled={busy === 'sms'} />
@@ -82,7 +78,7 @@ const styles = StyleSheet.create({
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: 10 },
   field: { marginTop: 28, gap: space.sm },
   // Two lines are kept for the hint or the error that replaces it, so the actions never move when one swaps in.
-  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, minHeight: type.caption.line * 2, color: color.muted },
-  error: { color: color.danger },
+  hintBox: { minHeight: type.label.line * 2 },
+  hint: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   actions: { marginTop: space.xxl, marginBottom: space.lg, gap: space.xs },
 });

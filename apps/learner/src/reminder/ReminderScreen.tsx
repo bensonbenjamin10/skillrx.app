@@ -11,6 +11,7 @@ import { ReminderChannels } from '../first-win/ReminderChannels';
 import { ReminderPicker } from '../first-win/ReminderPicker';
 import { useSaveReminder } from '../first-win/useSaveReminder';
 import { onboardingError } from '../onboarding/errors';
+import { FrameTop } from '../onboarding/FrameTop';
 import { StateView } from '../onboarding/StateView';
 import { useSession } from '../session/context';
 
@@ -83,6 +84,7 @@ export function ReminderScreen() {
     );
   return (
     <Screen kind="form" card footer={footer}>
+      <FrameTop onBack={busy ? undefined : back} />
       <Text accessibilityRole="header" style={styles.h1}>Your daily reminder</Text>
       <Text style={styles.lede}>{on ? `Rx reminds you at ${timeLabel(time)}.` : 'Reminders are off.'}</Text>
       {saving.state === 'notificationsOff' ? (
@@ -102,7 +104,7 @@ export function ReminderScreen() {
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
+  h1: { marginTop: space.lg, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   toggle: { marginTop: space.xl },

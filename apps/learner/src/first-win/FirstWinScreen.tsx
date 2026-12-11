@@ -1,8 +1,9 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button, Screen } from '@skillrx/ui';
+import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { OnboardingFrame } from '../onboarding/OnboardingFrame';
 import { StateView } from '../onboarding/StateView';
 import { NotificationsOff } from './NotificationsOff';
 import { DEFAULT_TIME } from './reminder';
@@ -15,8 +16,8 @@ const toToday = () => router.replace('/today');
 
 /**
  * Spine step 9 (board "First win and reminder"): first topic done, what the doctor did in it, and when Rx should
- * remind them. Notifications are asked for only after this, and only if they chose them. Phone edge to edge; tablet on
- * a card; web in the form column.
+ * remind them. Notifications are asked for only after this, and only if they chose them. The last of the four setup
+ * steps, in their frame (round 2, A08, A35): phone edge to edge; tablet on a card; web beside the steps panel.
  */
 export function FirstWinScreen({ slug }: { slug: string }) {
   const { load, saving, save, retry, pushSupported, openSettings } = useFirstWin(slug);
@@ -27,10 +28,10 @@ export function FirstWinScreen({ slug }: { slug: string }) {
   if (load.state === 'notFinished') return <Redirect href="/today" />;
   if (load.state !== 'ready')
     return (
-      <Screen kind="form" card>
+      <OnboardingFrame step={4}>
         <StateView error={load.state === 'failed' ? load.message : null} onRetry={retry} />
         {load.state === 'failed' ? <Button label="Go to my path" variant="link" onPress={toToday} /> : null}
-      </Screen>
+      </OnboardingFrame>
     );
 
   const busy = saving.state === 'saving';
@@ -44,7 +45,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
       </View>
     );
   return (
-    <Screen kind="form" card footer={footer}>
+    <OnboardingFrame step={4} footer={footer}>
       <Text accessibilityRole="header" style={styles.h1}>{load.name ? `First topic done, ${load.name.replace(/ /g, '\u00a0')}` : 'First topic done'}</Text>
       <Text style={styles.lede}>That's how every day works: a short recall, one topic, a few questions.</Text>
       <WinStats summary={load.summary} cards={load.cards} />
@@ -57,12 +58,12 @@ export function FirstWinScreen({ slug }: { slug: string }) {
           <ReminderChannels whatsapp={whatsapp} onWhatsapp={() => setWhatsapp((w) => !w)} pushOn={pushOn} onPush={() => setPushOn((p) => !p)} pushSupported={pushSupported} />
         </>
       )}
-    </Screen>
+    </OnboardingFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
+  h1: { marginTop: space.xxl, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   footer: { gap: 6 },

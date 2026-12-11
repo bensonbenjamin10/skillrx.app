@@ -31,14 +31,18 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
 };
 
 /**
- * Where a form or a conversation starts on tablet and web: top-aligned, this far below the top of its area (15% of the
- * window's height, at most 120), never centred, so a card that grows (an error, a new chat bubble) grows downward and
- * nothing above it moves. Phones start at the top.
+ * Where a form or a conversation starts on tablet and web: top-aligned, never centred, so a card that grows (an error, a
+ * new row) grows downward and nothing above it moves. Phones start at the top. A tablet in portrait starts `portrait`
+ * below the top of its area (96 with the scroll padding; round 2, A03); a tablet in landscape `landscape` (40 in all,
+ * so a step's main action stays above the fold at 834 tall; A13); the web at 15% of the window's height, at most 120.
  */
-export const FORM_TOP = { share: 0.15, max: 120 } as const;
+export const FORM_TOP = { share: 0.15, max: 120, portrait: 72, landscape: 16 } as const;
 
 export function formTopFor(width: number, height: number): number {
-  return layoutClassFor(width) === 'phone' ? 0 : Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
+  const layoutClass = layoutClassFor(width);
+  if (layoutClass === 'phone') return 0;
+  if (layoutClass === 'tablet') return height >= width ? FORM_TOP.portrait : FORM_TOP.landscape;
+  return Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
 }
 
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */

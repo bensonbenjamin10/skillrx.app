@@ -69,7 +69,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
           onDate={(iso) => s.change(withDate(p, iso))}
           onMinutes={(m) => s.change(withMinutes(p, m))}
         />
-        <ChangeNote saved={saved} preview={s.preview} needsYear={waitingYear} wide={wide} onRetry={s.retry} />
+        <ChangeNote saved={saved} preview={s.preview} needsYear={waitingYear} onRetry={s.retry} />
         {earlier ? <Text style={styles.earlier}>{earlierLine(options, earlier)}</Text> : null}
       </>
     );

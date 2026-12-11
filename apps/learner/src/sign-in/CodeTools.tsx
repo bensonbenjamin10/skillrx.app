@@ -36,7 +36,7 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, resending,
   const waiting = secondsLeft > 0;
   return (
     <View style={styles.row}>
-      <Button variant="chip" disabled={busy} label={`Paste code from ${LABEL[channel]}`} onPress={() => void paste()} />
+      <Button variant="secondary" size="md" disabled={busy} label={`Paste code from ${LABEL[channel]}`} onPress={() => void paste()} />
       <View style={styles.links}>
         {waiting ? (
           <Text style={styles.wait} accessibilityLiveRegion="polite">Resend in {mmss(secondsLeft)}</Text>
@@ -53,7 +53,7 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, resending,
 }
 
 const styles = StyleSheet.create({
-  row: { marginTop: 14, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
+  row: { marginTop: space.lg, gap: space.sm },
   wait: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
-  links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
+  links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: space.md },
 });

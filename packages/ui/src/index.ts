@@ -11,3 +11,5 @@ export { Toast, TOAST_MS, type ToastProps } from './Toast';
 export { StatePanel, type StateAction, type StatePanelProps } from './StatePanel';
 export { APP_PALETTE, BONES, announceProps, paletteWith, type Announce, type Bone, type StatePalette } from './states';
 export { Switch, SWITCH_SIZE, type SwitchProps } from './Switch';
+export { BackButton, BACK_SLOT, type BackButtonProps } from './BackButton';
+export { FieldError, type FieldErrorProps } from './FieldError';

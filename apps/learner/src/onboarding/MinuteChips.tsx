@@ -8,12 +8,10 @@ interface Props {
   options: readonly DailyMinutes[];
   value: DailyMinutes | null;
   onChange: (m: DailyMinutes) => void;
-  /** Web: chips sized to their label, in a row under Rx's question. Phone and tablet: four equal chips. */
-  compact?: boolean;
 }
 
-/** The daily-time chips: 15 min · 30 min · 45 min · 1 hr (board "Goal"), the shared chip. */
-export function MinuteChips({ options, value, onChange, compact }: Props) {
+/** The daily-time chips: 15 min · 30 min · 45 min · 60 min (board "Goal"), four equal shared chips at every size. */
+export function MinuteChips({ options, value, onChange }: Props) {
   return (
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Daily time">
       {options.map((m) => (
@@ -22,9 +20,9 @@ export function MinuteChips({ options, value, onChange, compact }: Props) {
           variant="chip"
           accessibilityRole="radio"
           selected={value === m}
-          label={minutesLabel(m, compact)}
+          label={minutesLabel(m)}
           onPress={() => onChange(m)}
-          style={compact ? undefined : styles.equal}
+          style={styles.equal}
         />
       ))}
     </View>
@@ -32,6 +30,6 @@ export function MinuteChips({ options, value, onChange, compact }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' },
+  row: { flexDirection: 'row', gap: space.sm },
   equal: { flex: 1 },
 });

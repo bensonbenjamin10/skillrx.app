@@ -107,11 +107,13 @@ describe('recall frame', () => {
 });
 
 describe('form top', () => {
-  it('top-aligns forms on tablet and web at min(15% of the height, 120); phones start at the top', async () => {
+  it('top-aligns forms: phones at the top, tablets close under it (portrait 72, landscape 16), web at min(15%, 120)', async () => {
     const { formTopFor } = await import('./layout');
     expect(formTopFor(390, 844)).toBe(0);
-    expect(formTopFor(834, 1194)).toBe(120);
-    expect(formTopFor(1194, 600)).toBe(90);
+    expect(formTopFor(834, 1194)).toBe(72);
+    expect(formTopFor(1194, 834)).toBe(16);
+    expect(formTopFor(1440, 900)).toBe(120);
+    expect(formTopFor(1280, 600)).toBe(90);
   });
 });
 

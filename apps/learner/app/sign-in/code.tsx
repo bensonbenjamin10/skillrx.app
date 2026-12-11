@@ -1,6 +1,6 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button, useLayout } from '@skillrx/ui';
+import { Button, FieldError, useLayout } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -155,15 +155,17 @@ export default function CodeEntry() {
       ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
       {desktop ? null : (
-        <View style={styles.sentRow}>
-          <Text style={styles.lede}>Sent to {shown}.</Text>
-          <Button variant="link" label="Change number" onPress={changeNumber} disabled={busy} />
-        </View>
+        <Text style={[styles.lede, styles.sent]}>
+          Sent to {shown}.{' '}
+          {/* An inline link takes its line's size, at 600 (round 2, A06). */}
+          <Text accessibilityRole="link" onPress={busy ? undefined : changeNumber} style={styles.inlineLink}>Change number</Text>
+        </Text>
       )}
-      <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
+      <CodeCells value={code} onChange={onChange} disabled={busy || locked} focusKey={focusKey} />
+      <Text style={styles.selfCheck}>It checks itself once all 6 digits are in.</Text>
       {shownProblem ? (
-        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
-          <Text style={[styles.problemText, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
+        <View style={styles.problem}>
+          <FieldError message={shownProblem.message} tone={shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked) ? 'info' : 'error'} />
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
           {help.sendNew ? (
             <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />
@@ -186,7 +188,7 @@ export default function CodeEntry() {
         onResend={(c) => void resend(c)}
       />
       <View style={styles.note}>
-        <TermsNote termsUrl={terms.url} lead="It checks itself once all 6 digits are in." />
+        <TermsNote termsUrl={terms.url} />
       </View>
     </SignInFrame>
   );
@@ -202,14 +204,13 @@ const styles = StyleSheet.create({
   },
   doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
-  sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
+  sent: { marginTop: 6 },
+  inlineLink: { fontFamily: font.uiSemibold, color: color.tealText },
+  selfCheck: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
-  problemText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.danger },
+  problem: { marginTop: space.md, gap: space.md },
   helpText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
-  notice: { backgroundColor: color.tealTint },
-  noticeText: { color: color.tealText },
   checking: { marginTop: space.md, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   note: { marginTop: 14 },
 });

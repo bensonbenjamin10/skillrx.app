@@ -1,6 +1,6 @@
 import type { SegmentId } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
-import { Button, useLayout } from '@skillrx/ui';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button, FieldError, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -9,6 +9,7 @@ import { NameField } from './NameField';
 import { OnboardingFrame } from './OnboardingFrame';
 import { StateView } from './StateView';
 import { useOnboarding } from './useOnboarding';
+import { useSession } from '../session/context';
 import { YearPicker } from './YearPicker';
 
 type Field = 'name' | 'stage' | 'year';
@@ -19,6 +20,9 @@ type Field = 'name' | 'stage' | 'year';
  */
 export function StageStep() {
   const { load, save, rename, saveError, retry } = useOnboarding();
+  const { signOut } = useSession();
+  // ← on the first step leaves setup: it signs out, so it asks first (round 2, A09).
+  const [leaving, setLeaving] = useState(false);
   // Phone: Continue sits at the foot of the screen, as on the board. Tablet card and web: right under the answers.
   const phone = useLayout('chat', true).layoutClass === 'phone';
   const [name, setName] = useState<string | null>(null);
@@ -59,13 +63,22 @@ export function StageStep() {
     if (saved) router.push('/onboarding/goal');
   };
 
-  const errorAt = (at: Field) => (problems[at] ? <Text accessibilityRole="alert" style={styles.error}>{problems[at]}</Text> : null);
+  const errorAt = (at: Field) => (problems[at] ? <View style={styles.error}><FieldError message={problems[at]} /></View> : null);
   const clear = (at: Field) => setProblems((p) => ({ ...p, [at]: undefined }));
   return (
-    <OnboardingFrame step={1}>
+    <OnboardingFrame step={1} onBack={busy ? undefined : () => setLeaving(true)}>
+      {leaving ? (
+        <View style={styles.leave} accessibilityRole="alert">
+          <Text style={styles.leaveText}>Sign out and use another number? Your answers so far are kept.</Text>
+          <View style={styles.leaveRow}>
+            <Button size="md" variant="secondary" label="Stay" onPress={() => setLeaving(false)} style={styles.half} />
+            <Button size="md" label="Sign out" onPress={() => void signOut().then(() => router.replace('/sign-in'))} style={styles.half} />
+          </View>
+        </View>
+      ) : null}
       <Text accessibilityRole="header" style={styles.title}>Where do you stand right now?</Text>
       <Text style={styles.lede}>Shapes your path and Today. Switch any time; nothing is lost.</Text>
-      <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel="Where you stand">
+      <View style={[styles.cards, problems.stage ? styles.invalid : null]} accessibilityRole="radiogroup" accessibilityLabel="Where you stand">
         {options.segments.map((s) => (
           <ChoiceCard
             key={s.id}
@@ -92,7 +105,7 @@ export function StageStep() {
         {errorAt('name')}
       </View>
       <View style={phone ? styles.fill : styles.gap} />
-      {saveError ? <Text accessibilityRole="alert" style={styles.error}>{saveError}</Text> : null}
+      {saveError ? <View style={styles.error}><FieldError message={saveError} /></View> : null}
       <View style={styles.actions}>
         <Button label={busy ? 'Saving…' : 'Continue'} onPress={() => void next()} busy={busy} />
       </View>
@@ -104,9 +117,14 @@ const styles = StyleSheet.create({
   name: { marginTop: space.xxl, gap: space.sm },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.xxl, marginBottom: space.xs },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted, marginBottom: space.md },
-  cards: { gap: 10 },
+  cards: { gap: 10, borderWidth: 1, borderColor: 'transparent', borderRadius: radius.lg, margin: -5, padding: 4 },
+  invalid: { borderColor: color.danger },
+  leave: { marginTop: space.lg, gap: space.md, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
+  leaveText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.text },
+  leaveRow: { flexDirection: 'row', gap: space.sm },
+  half: { flex: 1 },
   fill: { flexGrow: 1, minHeight: space.xxl },
   gap: { height: space.xxl },
-  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, marginTop: space.sm, marginBottom: space.sm },
+  error: { marginTop: space.sm, marginBottom: space.sm },
   actions: { marginBottom: space.sm },
 });

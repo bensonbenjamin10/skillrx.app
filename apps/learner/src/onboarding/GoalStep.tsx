@@ -1,11 +1,9 @@
 import type { DailyMinutes } from '@skillrx/contracts';
-import { useLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { deviceTimeZone } from '../first-win/reminder';
-import { GoalChat } from './GoalChat';
 import type { Editing } from './GoalEditor';
-import { GoalPhone } from './GoalPhone';
+import { GoalForm } from './GoalForm';
 import { OnboardingFrame } from './OnboardingFrame';
 import { StateView } from './StateView';
 import { useSession } from '../session/context';
@@ -19,7 +17,6 @@ import { useOnboarding } from './useOnboarding';
 export function GoalStep() {
   const { load, save, saving, saveError, retry } = useOnboarding();
   const { client } = useSession();
-  const desktop = useLayout('chat', true).layoutClass === 'desktop';
   const [editing, setEditing] = useState<Editing>(null);
   const [tapped, setTapped] = useState<DailyMinutes | null>(null);
   const [starting, setStarting] = useState(false);
@@ -72,7 +69,7 @@ export function GoalStep() {
   const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
   return (
     <OnboardingFrame step={2} onBack={starting ? undefined : back}>
-      {desktop ? <GoalChat {...props} /> : <GoalPhone {...props} />}
+      <GoalForm {...props} />
     </OnboardingFrame>
   );
 }

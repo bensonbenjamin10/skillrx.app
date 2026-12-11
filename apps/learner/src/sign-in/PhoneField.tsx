@@ -6,17 +6,16 @@ interface Props {
   value: string;
   onChange: (v: string) => void;
   onSubmit: () => void;
-  invalid?: boolean;
 }
 
 /** The row's teal border shows focus, so the browser's own focus ring is off (RN-Web accepts 'none'; RN types don't). */
 const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
 
 /** +91 and a mobile number (board "Your WhatsApp number"). India only in release 1; the prefix is fixed. */
-export function PhoneField({ value, onChange, onSubmit, invalid }: Props) {
+export function PhoneField({ value, onChange, onSubmit }: Props) {
   const [focused, setFocused] = useState(false);
   return (
-    <View style={[styles.row, focused && styles.focused, invalid && styles.invalid]}>
+    <View style={[styles.row, focused && styles.focused]}>
       <Text style={styles.prefix}>+91</Text>
       <View style={styles.divider} />
       <TextInput
@@ -51,7 +50,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
   },
   focused: { borderColor: color.teal },
-  invalid: { borderColor: color.danger },
   prefix: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   divider: { width: 1, alignSelf: 'stretch', marginVertical: space.md, marginHorizontal: space.md, backgroundColor: color.border },
   input: { flex: 1, fontFamily: font.heading, fontSize: type.lead.size, color: color.ink, paddingVertical: space.md, letterSpacing: 0.5 },

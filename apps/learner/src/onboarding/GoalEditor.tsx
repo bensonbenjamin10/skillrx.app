@@ -1,9 +1,10 @@
 import { indiaToday, latestExamDate, type OnboardingOptions, type PathProfile } from '@skillrx/contracts';
-import { space } from '@skillrx/tokens';
-import { StyleSheet, View } from 'react-native';
+import { color, font, space, type } from '@skillrx/tokens';
+import { StyleSheet, Text, View } from 'react-native';
 import { ChoiceCard } from './ChoiceCard';
 import { DateStepper } from './DateStepper';
-import { examWhen } from './labels';
+import { dateNote } from './goal';
+import { examWhen, specialtyName } from './labels';
 
 export type Editing = 'specialty' | 'exam' | 'date' | null;
 
@@ -28,7 +29,7 @@ export function GoalEditor({ editing, options, profile, onSpecialty, onExam, onD
     <View style={styles.panel}>
       {editing === 'specialty'
         ? options.specialties.map((s) => (
-            <ChoiceCard key={s.id} title={s.name} subtitle={s.textbook} selected={profile.specialtyId === s.id} onPress={() => onSpecialty(s.id)} />
+            <ChoiceCard key={s.id} title={specialtyName(options, profile, s.id) ?? s.name} subtitle={s.textbook} selected={profile.specialtyId === s.id} onPress={() => onSpecialty(s.id)} />
           ))
         : null}
       {editing === 'exam'
@@ -43,10 +44,17 @@ export function GoalEditor({ editing, options, profile, onSpecialty, onExam, onD
           ))
         : null}
       {(editing === 'exam' || editing === 'date') && profile.targetDate ? (
-        <DateStepper value={profile.targetDate} min={today} max={latestExamDate(today)} onChange={onDate} />
+        <>
+          <DateStepper value={profile.targetDate} min={today} max={latestExamDate(today)} onChange={onDate} />
+          {/* Where the date came from belongs to the exam's own choices (round 2, A12). */}
+          <Text style={styles.note}>{dateNote(profile)}</Text>
+        </>
       ) : null}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ panel: { gap: space.sm, marginTop: space.md } });
+const styles = StyleSheet.create({
+  panel: { gap: space.sm, marginTop: space.md },
+  note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+});

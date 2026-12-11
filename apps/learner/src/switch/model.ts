@@ -78,7 +78,7 @@ export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): strin
   const was = saved.preview?.daysLeft;
   if (now !== undefined) out.push(`Weeks left: ${weeks(now)}${was !== undefined && weeks(was) !== weeks(now) ? ` (was ${weeks(was)})` : ''}`);
   const m = p.profile.dailyMinutes;
-  if (m) out.push(`Daily time: ${minutesLabel(m, true)}${saved.dailyMinutes && saved.dailyMinutes !== m ? ` (was ${minutesLabel(saved.dailyMinutes, true)})` : ''}`);
+  if (m) out.push(`Daily time: ${minutesLabel(m)}${saved.dailyMinutes && saved.dailyMinutes !== m ? ` (was ${minutesLabel(saved.dailyMinutes)})` : ''}`);
   const t = p.today;
   const topic = t?.session?.topic ?? t?.next ?? null;
   if (t?.status === 'noTopics') out.push('Today: no notes are published for this goal yet.');
