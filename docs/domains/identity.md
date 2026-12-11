@@ -141,9 +141,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   Firefox-strict doctors are signed out on every reload.
 - Sign-out and revocation end refresh at once; an access token already issued keeps working until it expires (at most
   15 minutes).
-- The dev sender (no Twilio keys) accepts one configured code. `APP_ENV` is required with no default; production
-  refuses the dev sender, `NODE_ENV=production` cannot run as `local`, and staging must set its own
-  `DEV_VERIFICATION_CODE`. The dev sender keeps pending codes in memory, so staging on it runs one replica.
+- The dev sender (no Twilio keys) accepts `000000` and runs only with `APP_ENV=local` (local runs and the integration
+  tests). `APP_ENV` is required with no default; staging and production refuse to boot without all three Twilio keys,
+  and `NODE_ENV=production` cannot run as `local`. There is no configurable test code any more: real WhatsApp sign-in
+  was confirmed on staging on 11 Dec 2026, so `DEV_VERIFICATION_CODE` was removed from the code and the Railway staging variable deleted.
 
 ## Clients
 

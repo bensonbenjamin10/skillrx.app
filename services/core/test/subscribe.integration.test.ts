@@ -17,7 +17,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const RC = 'rc-test-secret';
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+91975${run.slice(1)}`;
@@ -91,7 +91,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   // Two free minutes a day, so the limit comes in a few beats; the dev gateway (local only) and a store webhook secret.
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 2, DEV_CHECKOUT: true, REVENUECAT_WEBHOOK_SECRET: RC });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 2, DEV_CHECKOUT: true, REVENUECAT_WEBHOOK_SECRET: RC });
   gateway = app.get(PAYMENTS);
   const admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);

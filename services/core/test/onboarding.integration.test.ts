@@ -9,7 +9,7 @@ import { buildTestApp } from '../src/test-app';
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const phone = `+9197${String(Date.now()).slice(-8)}`;
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
@@ -32,7 +32,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE });
+  app = await buildTestApp({ DATABASE_URL: url });
   await call('POST', '/v1/auth/start', { phone }, '');
   const s = await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION }, '');
   access = s.json.accessToken;

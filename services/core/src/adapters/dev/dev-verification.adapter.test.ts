@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DevVerificationAdapter } from './dev-verification.adapter';
 
 describe('DevVerificationAdapter', () => {
-  it('accepts the configured code once, only after a start', async () => {
+  it('accepts its one code once, only after a start', async () => {
     const a = new DevVerificationAdapter('424242');
     expect(await a.check('+919812345678', '424242')).toBe('expired');
     await a.start('+919812345678', 'whatsapp');

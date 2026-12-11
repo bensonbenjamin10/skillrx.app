@@ -14,7 +14,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+91988${run.slice(1)}`;
 const doctorPhone = `+91987${run.slice(1)}`;
@@ -74,7 +74,7 @@ beforeAll(async () => {
   await sql`update content.topics set live_version_id = null, withdrawn_at = now()
     where slug in ('fever-of-unknown-origin', 'infective-endocarditis')
        or chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'general-surgery')`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
   other = await signIn(otherPhone);

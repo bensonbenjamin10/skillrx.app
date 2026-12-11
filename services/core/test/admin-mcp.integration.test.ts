@@ -14,7 +14,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const adminPhone = `+9193${run}`;
 const doctorPhone = `+9192${run}`;
@@ -30,7 +30,7 @@ const doc = (): Json => {
   return d;
 };
 
-const base = { DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: true } satisfies Partial<Env> & Pick<Env, 'DATABASE_URL'>;
+const base = { DATABASE_URL: url, ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: true } satisfies Partial<Env> & Pick<Env, 'DATABASE_URL'>;
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
 let adminJwt = '';

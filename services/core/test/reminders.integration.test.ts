@@ -18,7 +18,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-const CODE = '424242';
+const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
 const phone = (n: number) => `+919${n < 10 ? `7${n}` : n}${run.slice(1)}`;
 const book = `reminder-book-${run}`;
@@ -99,7 +99,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  const env = { DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test/' };
+  const env = { DATABASE_URL: url, ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test/' };
   app = await buildTestApp(env, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: fakeWhatsApp }]);
   replica = await buildTestApp(env, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: fakeWhatsApp }]);
   noWhatsApp = await buildTestApp(env, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: null }]);
