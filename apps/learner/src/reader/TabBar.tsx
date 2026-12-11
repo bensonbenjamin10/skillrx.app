@@ -5,6 +5,12 @@ import { useReaderTheme } from './theme';
 
 /** The fade at the right edge of a row that runs on: steps of the surface's colour, strongest at the edge. */
 const FADE = [0.25, 0.5, 0.75, 0.92];
+/**
+ * The tabs share the row up to this width (at least 8 apart), so five fit a 290-wide side panel and in a 640 sheet sit
+ * together at the left rather than strung across it. A floor, never a cap: tabs wider than the row still scroll to
+ * their last one (a cap on the scroll's content made the overflow unreachable: review M5).
+ */
+const ROW_SHARE = 340;
 
 interface Props<T extends string> {
   tabs: ReadonlyArray<{ id: T; label: string }>;
@@ -40,7 +46,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, surface, accen
         onScroll={onScroll}
         scrollEventThrottle={64}
         accessibilityRole="tablist"
-        contentContainerStyle={styles.row}
+        contentContainerStyle={[styles.row, { minWidth: Math.min(view, ROW_SHARE) }]}
       >
         {tabs.map((x) => {
           const on = x.id === value;
@@ -62,9 +68,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, surface, accen
 
 const styles = StyleSheet.create({
   bar: { borderBottomWidth: 1 },
-  // The tabs share the row (at least 8 apart), so five fit a 290-wide side panel; narrower, it scrolls with the fade.
-  // The share stops at 340, so in a 640 sheet they sit together at the left rather than strung across it.
-  row: { flexGrow: 1, maxWidth: 340, justifyContent: 'space-between', columnGap: 8 },
+  row: { justifyContent: 'space-between', columnGap: 8 },
   tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
   text: { fontFamily: font.ui, fontSize: type.label.size },
   on: { fontFamily: font.uiSemibold },
