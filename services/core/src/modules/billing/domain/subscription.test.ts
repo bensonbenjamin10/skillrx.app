@@ -27,6 +27,18 @@ describe('period math', () => {
     expect(third.end).toEqual(d('2027-04-30T10:00:00Z'));
     expect(addPeriod(d('2027-02-28T10:00:00Z'), 'month')).toEqual(d('2027-03-28T10:00:00Z')); // without the anchor, the day drifts
   });
+  it('keeps the anchor only while the tail ends on it; a tail moved off it anchors on its own end (review round 2, M1)', () => {
+    // A plan moved earlier by a refund: 20 Jan–17 Feb with its old anchor 1 would give 17 Feb–1 Mar (12 days).
+    expect(webPeriod(d('2027-01-21T00:00:00Z'), { end: d('2027-02-17T00:00:00Z'), anchorDay: 1 }, 'month')).toEqual({
+      start: d('2027-02-17T00:00:00Z'),
+      end: d('2027-03-17T00:00:00Z'),
+      anchorDay: 17,
+    });
+    // Anchor 1 and a tail ending 28 Feb would otherwise give 28 Feb–1 Apr (two months).
+    expect(webPeriod(d('2027-02-01T00:00:00Z'), { end: d('2027-02-28T00:00:00Z'), anchorDay: 1 }, 'month').end).toEqual(d('2027-03-28T00:00:00Z'));
+    // Clamped: anchor 30 on 28 Feb is on the anchor, and kept.
+    expect(webPeriod(d('2027-02-01T00:00:00Z'), { end: d('2027-02-28T00:00:00Z'), anchorDay: 30 }, 'month')).toMatchObject({ end: d('2027-03-30T00:00:00Z'), anchorDay: 30 });
+  });
 });
 
 const ev = (kind: StoreEvent['kind'], at: string, periodEnd: string | null = null): StoreEvent => ({

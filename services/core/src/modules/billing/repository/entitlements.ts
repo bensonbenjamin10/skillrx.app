@@ -72,7 +72,11 @@ export interface Entitlements {
 
   /** Applies a store event to the subscription it names (domain/subscription.ts `applyStoreEvent`), once. */
   applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent): Promise<Applied<string>>;
-  /** The store moved purchases between app users: the store plans of `from` now belong to `to`, under every lock (review M5). */
-  transferStore(from: string[], to: string, now: Date, record: RecordedEvent): Promise<Applied<'transferred' | 'nothing_to_transfer'>>;
+  /**
+   * The store moved purchases between app users: the store plans of `from` now belong to `to`, under every lock (review
+   * M5), with the transfer's time `at` as their last event, so an older event for `from` is stale. Nothing else moves a
+   * store plan between doctors (review L3).
+   */
+  transferStore(from: string[], to: string, at: Date, now: Date, record: RecordedEvent): Promise<Applied<'transferred' | 'nothing_to_transfer'>>;
 }
 export const ENTITLEMENTS = Symbol('ENTITLEMENTS');

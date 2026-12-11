@@ -64,7 +64,7 @@ export class WebhooksService {
     else if (e.kind === 'transfer') {
       // Ids that are not our doctors (anonymous app users) are ignored; nothing moves without a doctor on each side.
       const from = e.transferredFrom.map(ours).filter((d): d is string => !!d);
-      outcome = to && from.length ? await this.store.transferStore(from, to, now, record) : await this.store.record(record, 'no_doctor');
+      outcome = to && from.length ? await this.store.transferStore(from, to, e.at, now, record) : await this.store.record(record, 'no_doctor');
     } else if (!doctorId) outcome = await this.store.record(record, 'no_doctor');
     else {
       const plan = this.config.plans.find((p) => e.productId && p.storeProductIds.includes(e.productId))?.id ?? null;

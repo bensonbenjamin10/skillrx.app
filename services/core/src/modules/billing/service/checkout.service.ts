@@ -82,6 +82,11 @@ export class CheckoutService {
    * finishes it.
    */
   private async settle(gateway: PaymentsPort, c: StoredCheckout, paymentId: string, held: GatewayPayment | null, now: Date, via: string): Promise<Settled> {
+    // One payment per order: an order already paid (or refunded) never captures a second payment (review round 2, L1).
+    if ((c.status === 'paid' || c.status === 'refunded') && c.paymentId !== paymentId) {
+      log.warn('PAYMENT_ALREADY_SETTLED', 'order was paid by another payment; not captured', { via });
+      return 'already';
+    }
     if (!held || (held.orderId !== null && held.orderId !== c.orderId) || held.amountPaise !== c.amountPaise || held.currency !== c.currency) {
       log.warn('PAYMENT_MISMATCH', 'payment is not this order’s at its price', { via });
       return 'not_paid';

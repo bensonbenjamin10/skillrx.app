@@ -42,7 +42,8 @@ or UPI app).
    `CHECKOUT_UNAVAILABLE`, honestly.
 4. **Entitlements** are one row per purchase (`source`, `external_ref`: the web order or the store's original
    transaction). A plan is open while its status is `active` or `cancelled` and its period has not ended. A refund or a
-   chargeback (`refund.*`, `payment.dispute.created|lost`) ends the web plan it paid for, now.
+   chargeback (`refund.*`, `payment.dispute.created|lost`) ends the web plan it paid for, now. (Narrowed by addendum
+   round 1, §2: only `refund.processed` in full of the paying payment, and `payment.dispute.lost`.)
 
 ## Consequences
 
@@ -53,7 +54,8 @@ or UPI app).
   and which needs a dev build: until a follow-up adds it behind the app's checkout port (with a rule change by ADR), the
   native plans say "Checkout opens soon", and a plan bought on the web opens the app on every device.
 - Owner actions: Razorpay keys and webhook (with the webhook secret, events `payment.captured`, `payment.failed`,
-  `order.paid`, `refund.created`, `refund.processed`, `payment.dispute.created`) and automatic capture on; a RevenueCat
+  `order.paid`, `refund.processed`, `payment.dispute.lost`; `refund.created`, `payment.dispute.created`,
+  `payment.dispute.won` and `payment.dispute.closed` may be subscribed and are recorded only) and automatic capture on; a RevenueCat
   project with the store products named in billing's configuration and its webhook secret.
 
 ## Alternatives considered
@@ -93,3 +95,16 @@ The security review of the first build refined the decision; it does not reverse
    `check:vendors` allows exactly `checkout.razorpay.com` in exactly `apps/learner/src/checkout/model.ts`
    (`HOST_EXCEPTIONS` in `tools/src/rules.ts`, tested). The app still never calls Razorpay itself; every other vendor
    host stays banned there. A second gateway means a second, named exception by addendum.
+
+## Addendum — review round 2 (PR #13), 2026-12-11
+
+1. **One payment per order.** A proof of a payment other than the one that paid an order (already `paid` or `refunded`)
+   is answered as already paid and is never captured.
+2. **Queued web plans after a refund** move earlier only while they follow on from the refunded plan without a gap,
+   never into the period of an open store or support plan, and take the day of their new end as their anchor; a new
+   web plan keeps the tail's anchor day only when the tail ends on it, so every web plan is one whole period.
+3. **Store plans change doctor only by `TRANSFER`,** which records its time as the plan's last event, so an older event
+   for the previous doctor is stale.
+4. **Webhook events (the Owner actions list above now reads the same):** `payment.captured`, `payment.failed`, `order.paid`,
+   `refund.processed`, `payment.dispute.lost` act; `refund.created`, `payment.dispute.created`, `payment.dispute.won`
+   and `payment.dispute.closed` are recorded and change nothing.

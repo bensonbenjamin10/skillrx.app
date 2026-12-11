@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Db, DbHandle } from '@skillrx/db';
 import { checkouts, entitlements, paymentEvents } from '@skillrx/db/schema/billing';
-import { and, count, desc, eq, gt, gte, inArray, lte, ne, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, gte, inArray, lt, lte, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ActiveEntitlement } from '../domain/model';
 import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent } from '../domain/subscription';
@@ -42,6 +42,53 @@ async function tail(c: Conn, doctorId: string, now: Date): Promise<PlanTail | nu
   return r ?? null;
 }
 
+/**
+ * After a web plan is cut from `oldEnd` back to `newEnd`, the web plans queued after it without a gap (each starting
+ * where the one before ended) move earlier by what was cut, and take the day of their new end as their anchor (review
+ * M1, L4). A plan after a gap (another source's plan between them) stays where it is, and the chain never moves into
+ * a store or support plan's period: it starts no earlier than the end of an open one that covers the cut time.
+ */
+async function shiftQueue(tx: Tx, doctorId: string, cutId: string, newEnd: Date, oldEnd: Date, now: Date): Promise<void> {
+  const [cover] = await tx
+    .select({ end: sql<Date>`max(${entitlements.periodEnd})`.mapWith(entitlements.periodEnd) })
+    .from(entitlements)
+    .where(
+      and(
+        eq(entitlements.doctorId, doctorId),
+        ne(entitlements.source, 'web'),
+        inArray(entitlements.status, [...OPEN_STATUSES]),
+        lt(entitlements.periodStart, oldEnd),
+        gt(entitlements.periodEnd, newEnd),
+      ),
+    );
+  const from = cover?.end && cover.end > newEnd ? cover.end : newEnd;
+  const gap = oldEnd.getTime() - from.getTime();
+  if (gap <= 0) return;
+  const queued = await tx
+    .select({ id: entitlements.id, periodStart: entitlements.periodStart, periodEnd: entitlements.periodEnd })
+    .from(entitlements)
+    .where(
+      and(
+        eq(entitlements.doctorId, doctorId),
+        eq(entitlements.source, 'web'),
+        inArray(entitlements.status, [...OPEN_STATUSES]),
+        gte(entitlements.periodStart, oldEnd),
+        ne(entitlements.id, cutId),
+      ),
+    )
+    .orderBy(asc(entitlements.periodStart));
+  let chainEnd = oldEnd.getTime();
+  for (const q of queued) {
+    if (q.periodStart.getTime() !== chainEnd) break;
+    chainEnd = q.periodEnd.getTime();
+    const end = new Date(q.periodEnd.getTime() - gap);
+    await tx
+      .update(entitlements)
+      .set({ periodStart: new Date(q.periodStart.getTime() - gap), periodEnd: end, anchorDay: end.getUTCDate(), updatedAt: now })
+      .where(eq(entitlements.id, q.id));
+  }
+}
+
 const CHECKOUT_COLUMNS = {
   orderId: checkouts.orderId,
   doctorId: checkouts.doctorId,
@@ -54,7 +101,6 @@ const CHECKOUT_COLUMNS = {
   createdAt: checkouts.createdAt,
 };
 const asCheckout = (r: { status: string } & Omit<StoredCheckout, 'status'>): StoredCheckout => ({ ...r, status: r.status as StoredCheckout['status'] });
-const ms = (n: number) => sql`make_interval(secs => ${n / 1000})`;
 
 @Injectable()
 export class DrizzleEntitlements implements Entitlements {
@@ -199,24 +245,14 @@ export class DrizzleEntitlements implements Entitlements {
       await tx.update(checkouts).set({ status: 'refunded', updatedAt: input.now }).where(eq(checkouts.orderId, c.orderId));
       const [e] = await tx.select().from(entitlements).where(and(eq(entitlements.source, 'web'), eq(entitlements.externalRef, c.orderId))).limit(1);
       if (e && (OPEN_STATUSES as readonly string[]).includes(e.status)) {
-        // Ends now; a plan queued to start later ends before it starts. Plans queued after it move up by what was cut.
+        // Ends now; a plan queued to start later ends before it starts. Its anchor day follows its new end (review M1).
         const cut = Math.max(e.periodStart.getTime(), input.now.getTime());
         const newEnd = new Date(Math.min(e.periodEnd.getTime(), cut));
-        await tx.update(entitlements).set({ status: 'refunded', periodEnd: newEnd, willRenew: false, updatedAt: input.now }).where(eq(entitlements.id, e.id));
-        const gap = e.periodEnd.getTime() - newEnd.getTime();
-        if (gap > 0)
-          await tx
-            .update(entitlements)
-            .set({ periodStart: sql`${entitlements.periodStart} - ${ms(gap)}`, periodEnd: sql`${entitlements.periodEnd} - ${ms(gap)}`, updatedAt: input.now })
-            .where(
-              and(
-                eq(entitlements.doctorId, c.doctorId),
-                eq(entitlements.source, 'web'),
-                inArray(entitlements.status, [...OPEN_STATUSES]),
-                gte(entitlements.periodStart, e.periodEnd),
-                ne(entitlements.id, e.id),
-              ),
-            );
+        await tx
+          .update(entitlements)
+          .set({ status: 'refunded', periodEnd: newEnd, willRenew: false, anchorDay: newEnd.getUTCDate(), updatedAt: input.now })
+          .where(eq(entitlements.id, e.id));
+        await shiftQueue(tx, c.doctorId, e.id, newEnd, e.periodEnd, input.now);
       }
       await setOutcome(tx, input.event, 'ended');
       return 'ended';
@@ -232,7 +268,10 @@ export class DrizzleEntitlements implements Entitlements {
     const ref = event.ref!;
     return this.handle.db.transaction(async (tx) => {
       if (!(await firstTime(tx, record, 'received'))) return 'duplicate';
-      await lock(tx, doctorId);
+      const owner = async () =>
+        (await tx.select({ doctorId: entitlements.doctorId }).from(entitlements).where(and(eq(entitlements.source, 'store'), eq(entitlements.externalRef, ref))).limit(1))[0]?.doctorId;
+      // The event's doctor and the plan's owner (a transfer may have moved it), in one order, as `transferStore` does.
+      for (const d of [...new Set([doctorId, (await owner()) ?? doctorId])].sort()) await lock(tx, d);
       const [row] = await tx.select().from(entitlements).where(and(eq(entitlements.source, 'store'), eq(entitlements.externalRef, ref))).limit(1);
       const current = row ? { ...row, status: row.status as EntitlementStatus } : null;
       const r = applyStoreEvent(current, event, plan, now);
@@ -240,15 +279,15 @@ export class DrizzleEntitlements implements Entitlements {
         await setOutcome(tx, record, r.why);
         return r.why;
       }
-      const values = { doctorId, ...r.next, updatedAt: now };
-      if (row) await tx.update(entitlements).set(values).where(eq(entitlements.id, row.id));
-      else await tx.insert(entitlements).values({ ...values, source: 'store', externalRef: ref, createdAt: now });
+      // Only a TRANSFER moves a plan between doctors: an event naming another doctor never takes it back (review L3).
+      if (row) await tx.update(entitlements).set({ ...r.next, updatedAt: now }).where(eq(entitlements.id, row.id));
+      else await tx.insert(entitlements).values({ doctorId, ...r.next, updatedAt: now, source: 'store', externalRef: ref, createdAt: now });
       await setOutcome(tx, record, r.outcome);
       return r.outcome;
     });
   }
 
-  transferStore(from: string[], to: string, now: Date, record: RecordedEvent): Promise<Applied<'transferred' | 'nothing_to_transfer'>> {
+  transferStore(from: string[], to: string, at: Date, now: Date, record: RecordedEvent): Promise<Applied<'transferred' | 'nothing_to_transfer'>> {
     const sources = from.filter((d) => d !== to);
     return this.handle.db.transaction(async (tx) => {
       if (!(await firstTime(tx, record, 'received'))) return 'duplicate';
@@ -257,7 +296,8 @@ export class DrizzleEntitlements implements Entitlements {
       const moved = sources.length
         ? await tx
             .update(entitlements)
-            .set({ doctorId: to, updatedAt: now })
+            // The transfer is the plan's latest event: an older event for the old doctor arriving late is stale (review L3).
+            .set({ doctorId: to, lastEventAt: sql`greatest(${entitlements.lastEventAt}, ${at.toISOString()}::timestamptz)`, updatedAt: now })
             .where(and(eq(entitlements.source, 'store'), inArray(entitlements.doctorId, sources)))
             .returning({ id: entitlements.id })
         : [];

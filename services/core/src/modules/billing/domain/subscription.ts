@@ -34,13 +34,22 @@ export interface PlanTail {
 
 /**
  * A web purchase's period. It starts now, or when the doctor's open plans end if that is later, so paying again
- * before the end queues the plan after them rather than overlapping (a renewal by hand), on the same anchor day.
+ * before the end queues the plan after them rather than overlapping (a renewal by hand), on the same anchor day. The
+ * anchor is kept only while the tail's end falls on it (clamped to its month: anchor 31 ends 28 Feb); a tail that ends
+ * on another day (a plan moved earlier by a refund, or a store plan) anchors on its own end's day, so the new period
+ * is one whole period, never a few days or two months (review round 2, M1).
  */
 export function webPeriod(now: Date, tail: PlanTail | null, period: PlanPeriod): { start: Date; end: Date; anchorDay: number } {
   const queued = !!tail && tail.end > now;
   const start = queued ? tail.end : now;
-  const anchorDay = queued ? (tail.anchorDay ?? tail.end.getUTCDate()) : now.getUTCDate();
+  const anchorDay = queued && tail.anchorDay !== null && onAnchor(tail.end, tail.anchorDay) ? tail.anchorDay : start.getUTCDate();
   return { start, end: addPeriod(start, period, anchorDay), anchorDay };
+}
+
+/** True when `d` falls on `anchorDay` of its month, clamped to the month's last day. */
+function onAnchor(d: Date, anchorDay: number): boolean {
+  const lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  return d.getUTCDate() === Math.min(anchorDay, lastDay);
 }
 
 /** A store event in our words. The store adapter maps the vendor's types to these kinds. */
