@@ -36,7 +36,8 @@ export function StageChoices({ options, shown, saved, segment, year, onStage }: 
           key={s.id}
           plain
           title={s.title}
-          subtitle={s.id === segment && detail ? `${s.subtitle} · ${detail}` : s.subtitle}
+          subtitle={s.subtitle}
+          detail={s.id === segment ? detail : null}
           selected={s.id === segment}
           onPress={() => {
             if (s.id === segment && s.hasResidencyYear) return setYearOpen(true);

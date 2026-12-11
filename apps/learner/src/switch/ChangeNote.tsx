@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * The grey note under the goals (board "Switch"): "No change yet…" until the doctor picks something, then what the
+ * The grey note under the goals (board "Switch"): "Pick a new stage or goal…" until the doctor picks something, then what the
  * server says the switch changes (weeks left, daily time, Today, what stays) and the path at that daily time.
  */
 export function ChangeNote({ saved, preview, needsYear, onRetry }: Props) {

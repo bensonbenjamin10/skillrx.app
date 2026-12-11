@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 interface Props {
   title: string;
   subtitle?: string;
+  /** The doctor's own pick under it, on its own line ("MD General Medicine · Year 1", round 2 A45). */
+  detail?: string | null;
   selected: boolean;
   onPress: () => void;
   disabled?: boolean;
@@ -12,12 +14,12 @@ interface Props {
 }
 
 /** One answer of a single-choice question, as a card with a radio dot (board "Where you stand"). */
-export function ChoiceCard({ title, subtitle, selected, onPress, disabled, plain }: Props) {
+export function ChoiceCard({ title, subtitle, detail, selected, onPress, disabled, plain }: Props) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ selected, checked: selected, disabled: !!disabled }}
-      accessibilityLabel={subtitle ? `${title}. ${subtitle}` : title}
+      accessibilityLabel={[title, subtitle, detail].filter(Boolean).join('. ')}
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => [styles.card, plain && styles.plain, selected && styles.on, selected && plain && styles.tint, pressed && styles.pressed]}
@@ -26,6 +28,7 @@ export function ChoiceCard({ title, subtitle, selected, onPress, disabled, plain
       <View style={styles.text}>
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.sub}>{subtitle}</Text> : null}
+        {detail ? <Text style={styles.detail}>{detail}</Text> : null}
       </View>
     </Pressable>
   );
@@ -53,5 +56,6 @@ const styles = StyleSheet.create({
   dotOff: { borderWidth: 2, borderColor: color.muted },
   text: { flex: 1, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.ink },
+  detail: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.tealText },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });
