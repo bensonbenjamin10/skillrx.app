@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { loadEnv } from '../config/env';
+import { aiFor } from './ai.provider';
+import { GeminiAdapter } from './gemini/gemini.adapter';
+
+const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
+
+describe('aiFor', () => {
+  it('is Gemini on the default model when keyed, and none without a key or with a placeholder', () => {
+    const env = loadEnv({ ...base, GEMINI_API_KEY: 'g' });
+    expect(env.GEMINI_MODEL).toBe('gemini-3.8-flash');
+    expect(aiFor(env)).toBeInstanceOf(GeminiAdapter);
+    expect(aiFor(loadEnv(base))).toBeNull();
+    expect(aiFor(loadEnv({ ...base, GEMINI_API_KEY: 'REPLACE_ME' }))).toBeNull();
+  });
+  it('takes a model code and refuses anything else', () => {
+    expect(loadEnv({ ...base, GEMINI_MODEL: 'gemini-3.6-flash' }).GEMINI_MODEL).toBe('gemini-3.6-flash');
+    expect(() => loadEnv({ ...base, GEMINI_MODEL: '../x?key=1' })).toThrow(/GEMINI_MODEL/);
+  });
+});

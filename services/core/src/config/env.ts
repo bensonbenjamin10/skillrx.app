@@ -30,8 +30,10 @@ const Env = z.object({
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
   TWILIO_VERIFY_SERVICE_SID: z.string().optional(),
-  /** Gemini (content drafting, Ask about this). Read only by the AI adapter. */
+  /** Gemini (content drafting, Ask about this). Read only by the AI adapter. Unset: AI calls answer AI_NOT_CONFIGURED. */
   GEMINI_API_KEY: z.string().optional(),
+  /** The Gemini model (https://ai.google.dev/gemini-api/docs/models). Change it here when Google retires one. */
+  GEMINI_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_MODEL is a model code, like gemini-3.8-flash').default('gemini-3.8-flash'),
   /**
    * Razorpay web checkout (R1-09, ADR-0005). Key id and secret together switch web checkout on; neither: checkout is
    * honestly unavailable. The webhook secret (set in Razorpay's dashboard) checks the webhook's signature; without it the
