@@ -24,6 +24,14 @@ describe('AiProbeService', () => {
     await p.probe(73_000);
     expect(port.generate).toHaveBeenCalledTimes(3);
   });
+  it('probes once at boot when keyed, and not at all without a key', async () => {
+    const port: AiPort & { generate: ReturnType<typeof vi.fn> } = {
+      generate: vi.fn().mockResolvedValue({ ok: true, text: '{"ok":true}', model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } }),
+    };
+    new AiProbeService(new AiService(port)).onApplicationBootstrap();
+    await vi.waitFor(() => expect(port.generate).toHaveBeenCalledTimes(1));
+    new AiProbeService(new AiService(null)).onApplicationBootstrap();
+  });
   it('shares one call between probes that arrive while it runs', async () => {
     let release: (v: AiReply) => void = () => {};
     const port: AiPort & { generate: ReturnType<typeof vi.fn> } = { generate: vi.fn(() => new Promise<AiReply>((r) => (release = r))) };

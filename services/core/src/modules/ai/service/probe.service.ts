@@ -1,6 +1,7 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, type OnApplicationBootstrap } from '@nestjs/common';
 import type { AiProbeResponse } from '@skillrx/contracts';
 import { z } from 'zod';
+import { log } from '../../../platform/log';
 import { AiService } from './ai.service';
 
 /** A success is kept a minute; a failure 10 s, so a fixed key or model shows soon. */
@@ -8,12 +9,24 @@ const OK_TTL_MS = 60_000;
 const FAIL_TTL_MS = 10_000;
 const Pong = z.object({ ok: z.boolean() });
 
-/** One tiny call with a graded check's settings; probes that arrive while it runs share it (admins only reach it). */
+/**
+ * One tiny call with a graded check's settings; probes that arrive while it runs share it (admins only reach it). With
+ * a key set, each boot probes once in the background and logs `AI_PROBE_OK` or `AI_PROBE_FAILED`, so a deploy's logs
+ * say whether Rx's model answers there (a wrong model id or request shape shows at once, not at a doctor's first check).
+ */
 @Injectable()
-export class AiProbeService {
+export class AiProbeService implements OnApplicationBootstrap {
   private last: { at: number; result: AiProbeResponse } | null = null;
   private inflight: Promise<AiProbeResponse> | null = null;
   constructor(@Inject(AiService) private readonly ai: AiService) {}
+
+  onApplicationBootstrap(): void {
+    if (!this.ai.available) return;
+    void this.probe().then(
+      (r) => (r.ok ? log.info('AI_PROBE_OK', 'rx model answered at boot', { model: r.model, latencyMs: r.latencyMs }) : log.warn('AI_PROBE_FAILED', 'rx model did not answer at boot', { code: r.code })),
+      () => log.warn('AI_PROBE_FAILED', 'rx model probe threw at boot', { code: 'unknown' }),
+    );
+  }
 
   probe(now = Date.now()): Promise<AiProbeResponse> {
     if (this.last && now - this.last.at < (this.last.result.ok ? OK_TTL_MS : FAIL_TTL_MS)) return Promise.resolve(this.last.result);
