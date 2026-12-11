@@ -21,9 +21,12 @@ export function GoalStep() {
   const [tapped, setTapped] = useState<DailyMinutes | null>(null);
   const [starting, setStarting] = useState(false);
 
+  // Back to where-you-stand: every answer is saved, so nothing on this step is lost by going back. Loading and error
+  // keep the same way out.
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
   if (load.state !== 'ready')
     return (
-      <OnboardingFrame step={2}>
+      <OnboardingFrame step={2} onBack={back}>
         <StateView error={load.state === 'error' ? load.message : null} onRetry={retry} />
       </OnboardingFrame>
     );
@@ -65,8 +68,6 @@ export function GoalStep() {
     starting,
     error: saveError,
   };
-  // Back to where-you-stand: every answer is saved, so nothing on this step is lost by going back.
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
   return (
     <OnboardingFrame step={2} onBack={starting ? undefined : back}>
       <GoalForm {...props} />

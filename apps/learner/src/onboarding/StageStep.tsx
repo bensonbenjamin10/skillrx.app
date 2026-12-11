@@ -23,6 +23,7 @@ export function StageStep() {
   const { signOut } = useSession();
   // ← on the first step leaves setup: it signs out, so it asks first (round 2, A09).
   const [leaving, setLeaving] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   // Phone: Continue sits at the foot of the screen, as on the board. Tablet card and web: right under the answers.
   const phone = useLayout('chat', true).layoutClass === 'phone';
   const [name, setName] = useState<string | null>(null);
@@ -34,9 +35,25 @@ export function StageStep() {
   const [focusName, setFocusName] = useState(0);
   const [busy, setBusy] = useState(false);
 
+  // One way out: signing out flips the session, and SignedInOnly's redirect takes the doctor to Welcome.
+  const leave = () => {
+    setSigningOut(true);
+    void signOut().catch(() => setSigningOut(false));
+  };
+  const leaveBox = (
+    <View style={styles.leave} accessibilityRole="alert">
+      <Text style={styles.leaveText}>Sign out and use another number? Answers you've saved are kept.</Text>
+      <View style={styles.leaveRow}>
+        <Button size="md" variant="secondary" label="Stay" disabled={signingOut} onPress={() => setLeaving(false)} style={styles.half} />
+        <Button size="md" label={signingOut ? 'Signing out…' : 'Sign out'} busy={signingOut} disabled={signingOut} onPress={leave} style={styles.half} />
+      </View>
+    </View>
+  );
+
   if (load.state !== 'ready')
     return (
-      <OnboardingFrame step={1}>
+      <OnboardingFrame step={1} onBack={signingOut ? undefined : () => setLeaving(true)}>
+        {leaving ? leaveBox : null}
         <StateView error={load.state === 'error' ? load.message : null} onRetry={retry} />
       </OnboardingFrame>
     );
@@ -66,16 +83,8 @@ export function StageStep() {
   const errorAt = (at: Field) => (problems[at] ? <View style={styles.error}><FieldError message={problems[at]} /></View> : null);
   const clear = (at: Field) => setProblems((p) => ({ ...p, [at]: undefined }));
   return (
-    <OnboardingFrame step={1} onBack={busy ? undefined : () => setLeaving(true)}>
-      {leaving ? (
-        <View style={styles.leave} accessibilityRole="alert">
-          <Text style={styles.leaveText}>Sign out and use another number? Your answers so far are kept.</Text>
-          <View style={styles.leaveRow}>
-            <Button size="md" variant="secondary" label="Stay" onPress={() => setLeaving(false)} style={styles.half} />
-            <Button size="md" label="Sign out" onPress={() => void signOut().then(() => router.replace('/sign-in'))} style={styles.half} />
-          </View>
-        </View>
-      ) : null}
+    <OnboardingFrame step={1} onBack={busy || signingOut ? undefined : () => setLeaving(true)}>
+      {leaving ? leaveBox : null}
       <Text accessibilityRole="header" style={styles.title}>Where do you stand right now?</Text>
       <Text style={styles.lede}>Shapes your path and Today. Switch any time; nothing is lost.</Text>
       <View style={[styles.cards, problems.stage ? styles.invalid : null]} accessibilityRole="radiogroup" accessibilityLabel="Where you stand">
