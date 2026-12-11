@@ -2,8 +2,9 @@
 // The learner web app on Railway: serves the static `expo export` (dist-web) as a single-page app.
 // No dependencies: Node's http module only. Security headers per docs/domains/ops.md (the consent page must not be
 // framed). Hashed bundles are cached for a year; index.html never, so a deploy is picked up on the next load.
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +20,15 @@ const SECURITY = {
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+// Text files go gzipped when the browser accepts it (the app bundle is ~2 MB raw, ~0.5 MB gzipped): the first load is
+// the one wait a doctor sees. Files never change while the server runs, so each is compressed once.
+const GZIP = new Set(['.html', '.js', '.css', '.json', '.svg', '.ttf', '.map']);
+const gzipped = new Map();
+const gzipOf = (file) => {
+  if (!gzipped.has(file)) gzipped.set(file, gzipSync(readFileSync(file), { level: 9 }));
+  return gzipped.get(file);
 };
 
 createServer((req, res) => {
@@ -41,11 +51,16 @@ createServer((req, res) => {
   const isAsset = file.startsWith(root) && existsSync(file) && statSync(file).isFile();
   if (!isAsset) file = join(root, 'index.html'); // client-side routes
   const hashed = isAsset && /\/_expo\/|\/assets\//.test(path);
+  const gzip = GZIP.has(extname(file)) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
+  const body = gzip ? gzipOf(file) : null;
   res.writeHead(200, {
     ...SECURITY,
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
+    Vary: 'Accept-Encoding',
+    ...(body ? { 'Content-Encoding': 'gzip', 'Content-Length': body.length } : {}),
   });
   if (req.method === 'HEAD') res.end();
+  else if (body) res.end(body);
   else createReadStream(file).pipe(res);
 }).listen(port, () => process.stdout.write(`learner web on :${port}\n`));

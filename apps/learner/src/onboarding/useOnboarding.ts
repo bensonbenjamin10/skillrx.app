@@ -1,6 +1,6 @@
-import type { Me, OnboardingOptions, PathProfile, UpdatePathProfileBody } from '@skillrx/contracts';
+import type { Me, OnboardingOptions, OnboardingStep, PathProfile, UpdatePathProfileBody } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSession } from '../session/context';
+import { useSession, type SessionValue } from '../session/context';
 import { forgetOnSignOut } from '../session/signedOut';
 import { onboardingError } from './errors';
 
@@ -19,6 +19,21 @@ let cache: { doctorId: string; data: OnboardingData } | null = null;
 forgetOnSignOut(() => {
   cache = null;
 });
+
+/**
+ * Loads a doctor's onboarding data into the device cache and says where they belong, so sign-in can go straight to
+ * that screen, already filled, instead of passing through Welcome and a loader.
+ */
+export async function primeOnboarding(client: SessionValue['client'], doctorId: string): Promise<OnboardingStep | null> {
+  const [options, { profile }, me] = await Promise.all([
+    client.curriculum.onboardingOptions(),
+    client.path.getProfile(),
+    client.identity.me(),
+  ]);
+  if (me.id !== doctorId) return null; // not this doctor's answers: keep nothing, let Welcome sort it out
+  cache = { doctorId, data: { options, profile, me } };
+  return profile?.completedAt ? 'done' : (profile?.step ?? 'stage');
+}
 
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: OnboardingData };
 
@@ -45,9 +60,11 @@ export function useOnboarding() {
           if (live) void signOut().catch(() => undefined);
           return;
         }
+        // A screen that has gone away must not overwrite answers saved since it asked.
+        if (!live) return;
         const data = { options, profile, me };
         cache = { doctorId, data };
-        if (live) setLoad({ state: 'ready', data });
+        setLoad({ state: 'ready', data });
       })
       .catch((e: unknown) => live && setLoad({ state: 'error', message: onboardingError(e) }));
     return () => {

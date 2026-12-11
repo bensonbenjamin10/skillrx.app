@@ -1,0 +1,111 @@
+// UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from Welcome through sign-in,
+// onboarding, the taster, first win and Today, and prints, for each step, every frame where the page showed nothing
+// (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads.
+//
+// Needs a built web app (expo export --platform web) served at WEB, and a local API with APP_ENV=local and the dev code
+// 000000 listing WEB in CORS_ORIGINS. Playwright comes from the cloud image: NODE_PATH=$(npm root -g).
+//   WEB=http://localhost:8093 NODE_PATH=$(npm root -g) node tools/ux/transition-probe.cjs 390 844
+// SLOW=1 throttles the network (150 ms, 4 Mbps) to show what a doctor on a phone network waits through.
+// A pass: no BLANK or WHITE frame anywhere, Welcome only where it was asked for. Frames are saved for a visual look
+// (jumps, layout shift, focus, copy): the probe catches blanks, not taste.
+const { chromium } = require('playwright');
+
+const WEB = process.env.WEB || 'http://localhost:8093';
+const W = Number(process.argv[2] || 390);
+const H = Number(process.argv[3] || 844);
+const OUT = process.env.OUT || '/tmp/ux-pass';
+const phone = '97' + String(Date.now()).slice(-8);
+
+function probe() {
+  window.__ev = [];
+  let last = null;
+  let drawn = false;
+  const t0 = performance.now();
+  const tick = () => {
+    const text = ((document.body && document.body.innerText) || '').trim();
+    const busy = document.querySelector('[aria-busy="true"]');
+    const bg = document.body ? getComputedStyle(document.body).backgroundColor : '';
+    const white = bg === 'rgb(255, 255, 255)' || bg === 'rgba(0, 0, 0, 0)';
+    // Until this page load has drawn anything, an empty page on the frame colour is the app starting: one calm colour,
+    // no flash. Once something has been drawn, an empty page is a BLANK: the doctor saw the screen go away.
+    if (text.length >= 5) drawn = true;
+    const starting = !white && !drawn;
+    const state = text.length < 5 ? (busy ? 'SKELETON' : white ? 'WHITE' : starting ? 'STARTING' : 'BLANK') : text.includes('Your daily prescription') ? 'WELCOME' : 'ok';
+    const key = state + location.pathname;
+    if (key !== last) {
+      window.__ev.push(`${Math.round(performance.now() - t0)}ms ${state} ${location.pathname}`);
+      last = key;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+(async () => {
+  require('node:fs').mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, timezoneId: 'Asia/Kolkata' });
+  await ctx.addInitScript(probe);
+  const p = await ctx.newPage();
+  if (process.env.SLOW) {
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 500000, uploadThroughput: 250000 });
+  }
+  let loads = 0;
+  p.on('load', () => loads++);
+  let n = 0;
+  let failed = false;
+  // welcomeOk: Welcome is the expected screen for this step (the first visit), not a detour.
+  const step = async (name, act, welcomeOk = false) => {
+    // Each step reads only its own frames; a page load starts a fresh list from its first frame.
+    await p.evaluate(() => (window.__ev = [])).catch(() => undefined);
+    try {
+      await act();
+    } catch (e) {
+      console.log(name.padEnd(12), 'COULD NOT ACT:', String(e.message).split('\n')[0]);
+      failed = true;
+      return;
+    }
+    for (let i = 0; i < 3; i++) {
+      await p.screenshot({ path: `${OUT}/${W}-${String(++n).padStart(2, '0')}-${name}-${i}.png` });
+      await p.waitForTimeout(120);
+    }
+    await p.waitForTimeout(1500);
+    const ev = await p.evaluate(() => window.__ev).catch(() => ['(could not read frames)']);
+    if (ev.some((e) => /BLANK|WHITE/.test(e) || (!welcomeOk && e.includes('WELCOME')))) failed = true;
+    console.log(name.padEnd(12), ev.join('  |  ') || '(no change)');
+  };
+  await step('welcome', () => p.goto(WEB + '/'), true);
+  await step('get-started', () => p.getByText('Get started').click());
+  await p.getByLabel('Mobile number').fill(phone);
+  await step('send-code', () => p.getByRole('button', { name: 'Send code on WhatsApp' }).click());
+  await step('enter-code', () => p.getByLabel('6-digit code').fill('000000'));
+  await p.locator('input').first().fill('Dr Asha');
+  await p.getByRole('radio', { name: /^PG aspirant/ }).click();
+  await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
+  await step('goal', () => p.getByRole('button', { name: /Start my taster topic/ }).click());
+  await step('finish', () => p.getByRole('button', { name: 'Finish topic' }).click());
+  await step('first-win', () => p.getByRole('button', { name: 'Not now' }).click());
+  await step('reload-today', () => p.reload());
+  // The same doctor in a new browser: sign in goes straight to Today, never through Welcome after the code.
+  const again = await browser.newContext({ viewport: { width: W, height: H }, timezoneId: 'Asia/Kolkata' });
+  await again.addInitScript(probe);
+  const pp = await again.newPage();
+  await pp.goto(WEB + '/');
+  await pp.getByText('I already have an account').click();
+  await pp.getByLabel('Mobile number').fill(phone);
+  await pp.getByRole('button', { name: 'Send code on WhatsApp' }).click();
+  await pp.waitForTimeout(1500);
+  await pp.evaluate(() => (window.__ev = []));
+  await pp.getByLabel('6-digit code').fill('000000');
+  await pp.waitForTimeout(2500);
+  const evAgain = await pp.evaluate(() => window.__ev);
+  if (evAgain.some((e) => /BLANK|WHITE|WELCOME/.test(e)) || !pp.url().endsWith('/today')) failed = true;
+  console.log('returning'.padEnd(12), evAgain.join('  |  '));
+  // Unchanged from the first walk: one page load, plus the reload step's own.
+  console.log('page loads', loads, '| frames in', OUT);
+  await browser.close();
+  const ok = !failed && loads === 2;
+  console.log(ok ? 'UX PASS: ok' : 'UX PASS: FAIL');
+  process.exit(ok ? 0 : 1);
+})();
