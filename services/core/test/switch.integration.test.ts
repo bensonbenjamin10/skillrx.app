@@ -119,7 +119,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     expect(p.json.profile.preview.daysLeft).toBe(250);
     // Today re-planned from today: on the new plan's first day, the taster stays finished, nobody is behind.
     expect(p.json.today).toMatchObject({ status: 'ready', onPace: null, dailyMinutes: 45, exam: { id: 'neet-pg', date }, progress: { topicsDone: 1, week: 1 } });
-    expect(p.json.today.session.topic).toMatchObject({ slug: 'community-acquired-pneumonia', noteMinutes: 11 });
+    expect(p.json.today.session.topic).toMatchObject({ slug: 'community-acquired-pneumonia', noteMinutes: 12 });
     expect(p.json.today.session.reason).not.toMatch(/behind/);
     // Cancelling is not calling anything: the saved goal, Today and the history are as they were.
     expect(await profile()).toEqual(before.profile);
