@@ -30,7 +30,8 @@ export function PathCard({ today }: { today: Today }) {
         <Text accessibilityRole="header" style={styles.title}>Your path</Text>
         <Text style={styles.meta}>{`Week ${p.week} of ${p.weeks}${pace}`}</Text>
       </View>
-      {p.topics.map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
+      {/* An older core sends no topic list (the client does not parse the wire): the card reads without it. */}
+      {(p.topics ?? []).map((t) => <PathRow key={`${t.state}-${t.title}`} mark={t.state} text={t.title} />)}
       {today.firstMock ? <PathRow mark="next" text={`First mock · ${formatDayMonth(today.firstMock)}`} /> : null}
       <View style={styles.bottom}>
         <View style={styles.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: p.percent }}>
