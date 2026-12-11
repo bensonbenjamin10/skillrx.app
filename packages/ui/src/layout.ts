@@ -167,6 +167,26 @@ export function dialogLayoutFor(width: number): DialogLayout {
 }
 
 /**
+ * A bottom sheet (the explanation under a quick check, round 2 A17): the width of the window on phones; on tablet and
+ * web never edge to edge but centred, at most {@link SHEET_MAX_WIDTH} (the reader's column and a little), so its lines
+ * keep a readable measure.
+ */
+export const SHEET_MAX_WIDTH = 640;
+
+export interface SheetLayout {
+  layoutClass: LayoutClass;
+  width: number;
+  /** False on phones: the sheet runs edge to edge. */
+  centred: boolean;
+}
+
+export function sheetLayoutFor(width: number): SheetLayout {
+  const layoutClass = layoutClassFor(width);
+  if (layoutClass === 'phone') return { layoutClass, width, centred: false };
+  return { layoutClass, width: Math.min(SHEET_MAX_WIDTH, Math.max(0, width - GUTTER[layoutClass] * 2)), centred: true };
+}
+
+/**
  * Daily recall's frame (boards "Recall" on phones, "Recall, tablet", "Recall, web"): one card at a time in the centred
  * `recall` column (the full width between gutters on phones, at most 680 on narrow tablets and the web). Phones pin the
  * rating buttons under the screen; wider windows put them under the card. A tablet with room for both puts the card's

@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, headStartOffered, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
+import { clockLabel, headStartOffered, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, freeResetLabel } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -26,12 +26,15 @@ describe('the reader and the meter', () => {
   it('words: minutes round up, clock times and when free time comes back', () => {
     expect(minutesLeftOf(10)).toBe(1);
     expect(minutesLeftOf(300)).toBe(5);
-    expect(clockLabel(new Date(2026, 11, 12, 6, 0))).toBe('6 am');
-    expect(clockLabel(new Date(2026, 11, 12, 18, 30))).toBe('6:30 pm');
-    expect(clockLabel(new Date(2026, 11, 12, 0, 0))).toBe('12 am');
+    expect(clockLabel(new Date(2026, 11, 12, 6, 0))).toBe('6\u00a0am');
+    expect(clockLabel(new Date(2026, 11, 12, 18, 30))).toBe('6:30\u00a0pm');
+    expect(clockLabel(new Date(2026, 11, 12, 0, 0))).toBe('12\u00a0am');
     const now = new Date(2026, 11, 11, 21, 0);
-    expect(whenBack(new Date(2026, 11, 12, 6, 0).toISOString(), now)).toBe('tomorrow at 6 am');
-    expect(whenBack(new Date(2026, 11, 12, 6, 0).toISOString(), new Date(2026, 11, 12, 2, 0))).toBe('today at 6 am');
+    expect(whenBack(new Date(2026, 11, 12, 6, 0).toISOString(), now)).toBe('tomorrow at 6\u00a0am');
+    expect(whenBack(new Date(2026, 11, 12, 6, 0).toISOString(), new Date(2026, 11, 12, 2, 0))).toBe('today at 6\u00a0am');
+    // One sentence everywhere (A37).
+    expect(freeResetLabel(new Date(2026, 11, 12, 6, 0).toISOString(), now)).toBe('Free reading is back tomorrow at 6\u00a0am');
+    expect(freeResetLabel(null, now)).toBe('Free reading comes back tomorrow');
   });
   it('rupees with Indian grouping', () => {
     expect(rupees(499)).toBe('₹499');
@@ -41,10 +44,9 @@ describe('the reader and the meter', () => {
   it("Today's line: minutes left, used up, nothing with a plan", () => {
     const now = new Date(2026, 11, 11, 21, 0);
     expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('Free reading today · 3 of 15 min left');
-    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe("Today's free reading is used up · back tomorrow, 6 am");
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe('Free reading is back tomorrow at 6\u00a0am');
     // Before 6 am the same reset is today's.
-    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe("Today's free reading is used up · back today, 6 am");
-    expect(whenBackShort(null, now)).toBeNull();
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe('Free reading is back today at 6\u00a0am');
     expect(todayLine({ ...meter, state: 'unlimited' }, now)).toBeNull();
   });
 });
@@ -74,9 +76,9 @@ describe('where a note stops at the limit', () => {
   it('says when free reading comes back from the reset, today before 6 am and tomorrow after', () => {
     const sixToday = new Date(2026, 11, 12, 6, 0).toISOString();
     const sixTomorrow = new Date(2026, 11, 13, 6, 0).toISOString();
-    expect(limitEndLine(true, sixToday, new Date(2026, 11, 12, 1, 30))).toBe("Today's free reading is used up. This note opens again with free reading today at 6 am.");
-    expect(limitEndLine(true, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe("Today's free reading is used up. This note opens again with free reading tomorrow at 6 am.");
-    expect(limitEndLine(true, null, new Date())).toBe("Today's free reading is used up. This note opens again when free reading comes back.");
-    expect(limitEndLine(false, sixToday, new Date())).toBe('You finished this block. Your free time ends here.');
+    expect(limitEndLine(true, sixToday, new Date(2026, 11, 12, 1, 30))).toBe('Free reading is back today at 6\u00a0am. This note opens then.');
+    expect(limitEndLine(true, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('Free reading is back tomorrow at 6\u00a0am. This note opens then.');
+    expect(limitEndLine(true, null, new Date())).toBe('Free reading comes back tomorrow. This note opens then.');
+    expect(limitEndLine(false, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('You finished this section. Free reading is back tomorrow at 6\u00a0am.');
   });
 });

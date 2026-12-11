@@ -8,7 +8,7 @@ import { noticeFor, payLine } from '../checkout/model';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { whenBack } from './model';
+import { freeResetLabel } from './model';
 import { PlanOption } from './PlanOption';
 import { usePlans } from './usePlans';
 import { DueCardsButton } from '../recall/DueCardsButton';
@@ -43,12 +43,11 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
     if (data && !chosen) setChosen((data.plans.find((p) => p.recommended) ?? data.plans[0])?.id ?? null);
   }, [data, chosen]);
   const wide = d.kind === 'dialog';
-  const back = whenBack(meter?.resetsAt ?? null, new Date());
   const minutes = data?.freeMinutesPerDay ?? (meter ? Math.round(meter.allowanceSeconds / 60) : null);
   const title = reason === 'limit' ? (minutes ? `That's today's ${minutes} free minutes` : "That's today's free time") : 'Plans';
   const body =
     reason === 'limit'
-      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free reading resets ${back}.` : ''}`
+      ? `Your place is saved. ${freeResetLabel(meter?.resetsAt ?? null, new Date())}.`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
   const canBuy = subscribe.supported && !!(subscribe.via === 'store' ? data?.storeAvailable : data?.checkoutAvailable);
@@ -62,25 +61,25 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
       accessibilityLabel={title}
       style={[wide ? styles.dialog : styles.sheet, { width: d.width, paddingHorizontal: d.gutter, paddingBottom: (wide ? 32 : 24) + (wide ? 0 : bottom) }]}
     >
-      {wide ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.close}>
-          <Text style={styles.x}>✕</Text>
-        </Pressable>
-      ) : (
+      {wide ? null : (
         <View style={styles.handleRow}>
           <View style={styles.handle} />
         </View>
       )}
+      {/* The ✕ at every size (round 2, A43), and one text action at the foot. */}
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={[styles.close, !wide && styles.closeSheet]}>
+        <Text style={styles.x}>✕</Text>
+      </Pressable>
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
         <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>{title}</Text>
         <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
         <Plans data={data} load={load} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
         {data ? (
           <>
-            {/* What a plan opens, as a two-column checklist on every size (never a run-on line). */}
+            {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
             <View style={styles.grid} accessibilityRole="list">
               {data.benefits.map((b) => (
-                <View key={b} style={styles.cell}>
+                <View key={b} style={[styles.cell, wide && styles.half]}>
                   <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
                   <Text style={styles.benefit}>{b}</Text>
                 </View>
@@ -103,8 +102,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
-          <Button variant="link" label="Not now" onPress={onClose} />
-          {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : null}
+          {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : <Button variant="link" label="Not now" onPress={onClose} />}
         </View>
       </ScrollView>
     </View>
@@ -152,11 +150,12 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '80%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: 32, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
   close: { position: 'absolute', top: 16, right: 16, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
+  x: { fontFamily: font.ui, fontSize: type.lead.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: 12 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: 12 },
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  closeSheet: { top: 4, right: 8 },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   bodyWide: { fontSize: type.body.size, lineHeight: type.body.line },
@@ -165,7 +164,8 @@ const styles = StyleSheet.create({
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
-  cell: { width: '50%', flexDirection: 'row', gap: space.sm, paddingRight: space.sm },
+  cell: { width: '100%', flexDirection: 'row', gap: space.sm, paddingRight: space.sm },
+  half: { width: '50%' },
   tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
   benefit: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },

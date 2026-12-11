@@ -1,5 +1,5 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout } from './layout';
+import { appLayoutFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -23,6 +23,12 @@ export function useAppLayout(): AppLayout {
 export function useDialogLayout(): DialogLayout {
   const { width } = useWindowDimensions();
   return dialogLayoutFor(width);
+}
+
+/** A bottom sheet for the current window: edge to edge on phones, centred and at most 640 wide on tablet and web. */
+export function useSheetLayout(): SheetLayout {
+  const { width } = useWindowDimensions();
+  return sheetLayoutFor(width);
 }
 
 /** Daily recall's frame for the current window: the card's column, the note beside it on the web, where the buttons go. */

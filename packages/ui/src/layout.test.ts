@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor } from './layout';
+import { layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -112,5 +112,14 @@ describe('form top', () => {
     expect(formTopFor(390, 844)).toBe(0);
     expect(formTopFor(834, 1194)).toBe(120);
     expect(formTopFor(1194, 600)).toBe(90);
+  });
+});
+
+describe('bottom sheet (A17)', () => {
+  it('edge to edge on phones, centred and at most 640 wide on tablet and web', () => {
+    expect(sheetLayoutFor(390)).toEqual({ layoutClass: 'phone', width: 390, centred: false });
+    expect(sheetLayoutFor(834)).toEqual({ layoutClass: 'tablet', width: 640, centred: true });
+    expect(sheetLayoutFor(1440)).toEqual({ layoutClass: 'desktop', width: 640, centred: true });
+    expect(sheetLayoutFor(640)).toEqual({ layoutClass: 'tablet', width: 576, centred: true });
   });
 });

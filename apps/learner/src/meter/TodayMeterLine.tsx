@@ -1,5 +1,5 @@
 import type { Meter } from '@skillrx/contracts';
-import { color, font, type } from '@skillrx/tokens';
+import { color, font, radius, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -8,7 +8,7 @@ import { todayLine } from './model';
 import { PlansSheet } from './PlansSheet';
 
 /**
- * Today's quiet meter line (board "Today"): free reading left today, and Plans. The meter is Today's (`useTodayMeter`),
+ * Today's meter row (board "Today"; round 2, A40): free reading left today, and "See plans ›" on the same line, on its own quiet card. The meter is Today's (`useTodayMeter`),
  * read again after subscribing from these Plans. Hidden with a plan, and while it cannot be read (it is a hint; the
  * reader and the server decide).
  */
@@ -26,13 +26,13 @@ export function TodayMeterLine({ meter, reload }: { meter: Meter | null; reload:
   return (
     <View style={styles.row}>
       <Text style={styles.text}>{line}</Text>
-      <Button variant="link" label="Plans" accessibilityLabel="See plans" onPress={() => setOpen(true)} />
+      <Button variant="link" label="See plans ›" accessibilityLabel="See plans" onPress={() => setOpen(true)} />
       <PlansSheet open={open} reason="browse" meter={meter} onClose={() => setOpen(false)} subscribe={subscribe} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 4 },
-  text: { flex: 1, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingLeft: 20, paddingRight: 8, minHeight: 52, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card },
+  text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
 });

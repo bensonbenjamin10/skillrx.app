@@ -26,12 +26,15 @@ export function readableIndex(ids: readonly string[], m: Pick<TopicMeter, 'state
 /** "5 min" of free reading left, rounding up: a doctor with 10 s left still has "1 min". */
 export const minutesLeftOf = (remainingSeconds: number): number => Math.max(0, Math.ceil(remainingSeconds / 60));
 
-/** "6 am", "6:30 am", "12 pm" on this device's clock. */
+/** A space that never breaks a line: "6 am" stays on one line. */
+export const NBSP = '\u00a0';
+
+/** "6 am", "6:30 am", "12 pm" on this device's clock; the number and "am" never split across lines. */
 export function clockLabel(d: Date): string {
   const h = d.getHours();
   const m = d.getMinutes();
   const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${hour12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+  return `${hour12}${m ? `:${String(m).padStart(2, '0')}` : ''}${NBSP}${h < 12 ? 'am' : 'pm'}`;
 }
 
 /** When free time comes back: "tomorrow at 6 am", "today at 6 am", or a date for anything further. */
@@ -45,8 +48,14 @@ export function whenBack(resetsAt: string | null, now: Date): string | null {
   return `on ${at.getDate()}/${at.getMonth() + 1} at ${clockLabel(at)}`;
 }
 
-/** The same moment, said shorter for a line of parts: "tomorrow, 6 am", "today, 6 am". */
-export const whenBackShort = (resetsAt: string | null, now: Date): string | null => whenBack(resetsAt, now)?.replace(' at ', ', ') ?? null;
+/**
+ * The one sentence for when free reading comes back (round 2, A37), the same on Today, in the plans and where a note
+ * stops: "Free reading is back tomorrow at 6 am" ("today at 6 am" only between midnight and the reset).
+ */
+export function freeResetLabel(resetsAt: string | null, now: Date): string {
+  const back = whenBack(resetsAt, now);
+  return back ? `Free reading is back ${back}` : 'Free reading comes back tomorrow';
+}
 
 /** Whole rupees with Indian digit grouping: ₹3,999 and ₹1,23,456. */
 export function rupees(n: number): string {
@@ -60,10 +69,7 @@ export function rupees(n: number): string {
 export function todayLine(m: Meter | null, now: Date): string | null {
   if (!m || m.state === 'unlimited' || m.state === 'exempt') return null;
   const total = Math.round(m.allowanceSeconds / 60);
-  if (m.state === 'limit') {
-    const back = whenBackShort(m.resetsAt, now);
-    return `Today's free reading is used up${back ? ` · back ${back}` : ''}`;
-  }
+  if (m.state === 'limit') return freeResetLabel(m.resetsAt, now);
   return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
 }
 
@@ -94,7 +100,6 @@ export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !
  * tomorrow.
  */
 export function limitEndLine(nothingOpen: boolean, resetsAt: string | null, now: Date): string {
-  if (!nothingOpen) return 'You finished this block. Your free time ends here.';
-  const back = whenBack(resetsAt, now);
-  return `Today's free reading is used up. This note opens again ${back ? `with free reading ${back}` : 'when free reading comes back'}.`;
+  if (!nothingOpen) return `You finished this section. ${freeResetLabel(resetsAt, now)}.`;
+  return `${freeResetLabel(resetsAt, now)}. This note opens then.`;
 }
