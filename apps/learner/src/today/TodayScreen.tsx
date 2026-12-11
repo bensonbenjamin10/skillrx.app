@@ -17,6 +17,7 @@ import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { useTodayMeter } from '../meter/useTodayMeter';
+import { headStartOffered } from '../meter/model';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
@@ -39,6 +40,12 @@ export function TodayScreen() {
   const [switching, setSwitching] = useState(false);
   const recall = useStartRecall();
   const meter = useTodayMeter();
+  // Pull to refresh (and Check again, and a saved switch) reads the plan and the meter together.
+  const reloadMeter = meter.reload;
+  const refreshAll = useCallback(() => {
+    refresh();
+    reloadMeter();
+  }, [refresh, reloadMeter]);
   // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall): taken once.
   const [flash, setFlash] = useState<string | null>(null);
   useFocusEffect(
@@ -85,16 +92,16 @@ export function TodayScreen() {
     <DayNote
       today={today}
       layoutClass={lc}
-      freeUsedUp={meter.meter?.state === 'limit'}
+      headStart={headStartOffered(meter.meter)}
       onOpen={open}
-      onRefresh={refresh}
+      onRefresh={refreshAll}
       onStartRecall={recall.start}
       startingRecall={recall.starting}
     />
   );
   const two = layout.columns === 2;
   return (
-    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refresh} overlay={overlay}>
+    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {view.offline ? <StatePanel announce="status" title={OFFLINE_TODAY.title} body={OFFLINE_TODAY.body} /> : null}
         <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />
@@ -109,7 +116,7 @@ export function TodayScreen() {
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
-      <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={refresh} />
+      <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={refreshAll} />
     </AppScreen>
   );
 }

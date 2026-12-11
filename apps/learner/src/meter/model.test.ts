@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, isMeterLimit, minutesLeftOf, readableIndex, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
+import { clockLabel, headStartOffered, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -46,5 +46,26 @@ describe('the reader and the meter', () => {
     expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe("Today's free reading is used up · back today, 6 am");
     expect(whenBackShort(null, now)).toBeNull();
     expect(todayLine({ ...meter, state: 'unlimited' }, now)).toBeNull();
+  });
+});
+
+describe("Today's meter", () => {
+  const free = { ...meter, state: 'free' as const, usedSeconds: 0, remainingSeconds: 900 };
+  it('is the answer when read, unknown (null) when the read fails, never a stale value', async () => {
+    const set: Array<unknown> = [];
+    await readTodayMeter(async () => ({ meter: free }), () => true, (m) => set.push(m));
+    await readTodayMeter(() => Promise.reject(new Error('down')), () => true, (m) => set.push(m));
+    expect(set).toEqual([free, null]);
+  });
+  it('drops an answer that is no longer the latest read', async () => {
+    const set: Array<unknown> = [];
+    await readTodayMeter(async () => ({ meter: free }), () => false, (m) => set.push(m));
+    await readTodayMeter(() => Promise.reject(new Error('down')), () => false, (m) => set.push(m));
+    expect(set).toEqual([]);
+  });
+  it('offers the head start only once the meter is known and free reading is left', () => {
+    expect(headStartOffered(null)).toBe(false);
+    expect(headStartOffered({ state: 'limit' })).toBe(false);
+    for (const s of ['free', 'lastFive', 'unlimited', 'exempt'] as const) expect(headStartOffered({ state: s })).toBe(true);
   });
 });

@@ -66,3 +66,24 @@ export function todayLine(m: Meter | null, now: Date): string | null {
   }
   return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
 }
+
+/**
+ * Reads Today's meter once: its answer, or null (unknown) when it could not be read, so Today never acts on a stale
+ * meter. An answer that is no longer the latest read (`isCurrent`) is dropped.
+ */
+export function readTodayMeter(fetch: () => Promise<{ meter: Meter }>, isCurrent: () => boolean, set: (m: Meter | null) => void): Promise<void> {
+  return fetch().then(
+    (r) => {
+      if (isCurrent()) set(r.meter);
+    },
+    () => {
+      if (isCurrent()) set(null);
+    },
+  );
+}
+
+/**
+ * Today offers tomorrow's topic as a head start only once the meter is known and free reading is left: while it is
+ * unknown (loading, or it could not be read) the offer waits, so it never appears and then vanishes.
+ */
+export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !== null && m.state !== 'limit';
