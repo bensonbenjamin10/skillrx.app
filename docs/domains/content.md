@@ -221,7 +221,9 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
    `sha256`, `alt` and `credit`. Allowed hosts are the server's `CONTENT_ASSET_HOSTS` (comma-separated hostnames,
    matched exactly); unset, `upload.wikimedia.org` only, because the images SOP sources real images from Wikimedia
    Commons first. Our own asset host is added there when it exists.
-7. Only a level-1 heading has `minutes`. An algorithm is a tree (see above).
+7. Only a level-1 heading has `minutes`, and a level-1 heading (a section) has no `segments`: every doctor sees the
+   same sections, so "In this note" and the first win's "5 sections read" count alike at every depth. An algorithm is a
+   tree (see above).
 8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
 9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
 

@@ -195,6 +195,10 @@ export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
     if (b.type === 'table')
       b.rows.forEach((r, j) => r.length !== b.columns.length && add(['blocks', i, 'rows', j], `a row has ${r.length} cells; the table has ${b.columns.length} columns`));
     if (b.type === 'heading' && b.level !== 1 && b.minutes !== undefined) add(['blocks', i, 'minutes'], 'only a level-1 heading has minutes');
+    // A section is the same for every depth: the reader's "In this note" and the first win's "5 sections read" count
+    // the level-1 headings, so one shown to some segments only would be counted for a doctor who never sees it.
+    if (b.type === 'heading' && b.level === 1 && b.segments !== undefined)
+      add(['blocks', i, 'segments'], 'a level-1 heading (a section) is shown to every segment; put `segments` on the blocks under it');
     if (b.type === 'figure') {
       const problem = figureUrlProblem(b.url, hosts);
       if (problem) add(['blocks', i, 'url'], problem);

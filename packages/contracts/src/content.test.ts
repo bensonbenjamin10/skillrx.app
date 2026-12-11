@@ -133,6 +133,13 @@ describe('topic document', () => {
     expect(issues(doc((d) => (d.blocks[0]!.segments = ['pg'])))).toEqual([]);
   });
 
+  it('a section (a level-1 heading) is shown to every segment, so every doctor counts the same sections', () => {
+    const heading = (extra: object) => ({ type: 'heading', id: 'h1', level: 1, text: 'Workup', ...extra });
+    expect(paths(doc((d) => d.blocks.unshift(heading({ segments: ['pg'] }) as never)))).toEqual(['blocks.0.segments']);
+    expect(issues(doc((d) => d.blocks.unshift(heading({}) as never)))).toEqual([]);
+    expect(issues(doc((d) => d.blocks.unshift(heading({ level: 2, segments: ['pg'] }) as never)))).toEqual([]);
+  });
+
   it('documentIssues is the same check, usable without parsing twice', () => {
     expect(documentIssues(TopicDocumentShape.parse(doc()))).toEqual([]);
   });
