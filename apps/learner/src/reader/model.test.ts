@@ -53,8 +53,8 @@ describe('the reader model', () => {
     expect([optionState('A', wrong, null, 'B'), optionState('B', wrong, null, 'B')]).toEqual(['wrongPick', 'answer']);
   });
   it('the explanation leads with why the pick felt right, only after a wrong pick', () => {
-    expect(tabsFor(q, 'A', false, true).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
-    expect(tabsFor(q, 'B', true, false).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
+    expect(tabsFor(q, false).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
+    expect(tabsFor(q, true).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
     expect(tabBody(q, 'pick', 'A')).toEqual([[{ text: 'felt' }]]);
   });
   it('answer ids are uuids', () => {

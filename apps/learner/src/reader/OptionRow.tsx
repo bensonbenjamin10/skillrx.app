@@ -1,6 +1,6 @@
 import type { OptionKey, Span } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { useReaderTheme } from './theme';
 
@@ -8,11 +8,11 @@ import { useReaderTheme } from './theme';
 export type OptionState = 'idle' | 'picked' | 'wrongPick' | 'rightPick' | 'answer' | 'other';
 
 /**
- * One answer option (boards "Warm-up", "Taster", "Reader, tablet"). A row ("A. Lymphoma") in a note's quick check, a
- * tile with a radio in the warm-up (`full`: one to a row, when any option of the question is long). After the verdict: the doctor's wrong pick in red ("your pick"), the answer in
- * teal (✓), the rest quiet.
+ * One answer option (boards "Warm-up", "Taster", "Reader, tablet"): a lettered row ("A. Lymphoma"), the same in the
+ * warm-up and a note's quick check (round 2, A19); `half` sets two to a row when every option is short. After the
+ * verdict: the doctor's wrong pick in red ("your pick"), the answer in teal (✓), the rest quiet.
  */
-export function OptionRow({ k, text, state, onPress, tile, full }: { k: OptionKey; text: readonly Span[]; state: OptionState; onPress?: () => void; tile?: boolean; full?: boolean }) {
+export function OptionRow({ k, text, state, onPress, half }: { k: OptionKey; text: readonly Span[]; state: OptionState; onPress?: () => void; half?: boolean }) {
   const t = useReaderTheme();
   const answered = state === 'wrongPick' || state === 'rightPick' || state === 'answer' || state === 'other';
   const box =
@@ -28,14 +28,9 @@ export function OptionRow({ k, text, state, onPress, tile, full }: { k: OptionKe
       accessibilityState={{ checked: state === 'picked', disabled: answered || !onPress }}
       disabled={answered || !onPress}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, tile && (full ? styles.tileFull : styles.tile), box, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, half && styles.half, box, pressed && styles.pressed]}
     >
-      {tile ? (
-        <View style={[styles.radio, state === 'picked' ? { backgroundColor: t.teal, borderColor: t.teal } : { borderColor: t.control }]}>
-          {state === 'picked' ? <Text style={[styles.check, { color: t.onAccent }]}>✓</Text> : null}
-        </View>
-      ) : null}
-      <Rich spans={tile ? text : [{ text: `${k}. ` }, ...text]} style={[styles.text, { color: t.ink }, strong && styles.strong]}>
+      <Rich spans={[{ text: `${k}. ` }, ...text]} style={[styles.text, { color: t.ink }, strong && styles.strong]}>
         {suffix ? <Text>{suffix}</Text> : null}
       </Rich>
     </Pressable>
@@ -44,11 +39,8 @@ export function OptionRow({ k, text, state, onPress, tile, full }: { k: OptionKe
 
 const styles = StyleSheet.create({
   row: { minHeight: 48, borderRadius: radius.md, paddingVertical: 11, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  tile: { flexBasis: '47%', flexGrow: 1 },
-  tileFull: { flexBasis: '100%' },
+  half: { flexBasis: '47%', flexGrow: 1 },
   pressed: { opacity: 0.85 },
-  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  check: { fontSize: type.small.size, lineHeight: type.small.line },
   text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   strong: { fontFamily: font.uiSemibold },
 });

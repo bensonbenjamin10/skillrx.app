@@ -1,6 +1,6 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -19,7 +19,7 @@ interface Props {
   misses: number;
   /** The phone sheet repeats the options and uses short tab names; the side panel sits beside the question. */
   variant: 'sheet' | 'panel';
-  /** "↩ Show me the pearl": back to the block that teaches it, after a wrong pick. */
+  /** "Show the pearl": back to the block that teaches it, after a wrong pick. */
   showBlock?: { noun: string; go: () => void };
   onClose: () => void;
 }
@@ -33,7 +33,10 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
   const t = useReaderTheme();
   const correct = !!answer.correct;
   const right: OptionKey = answer.correctOption ?? q.correct;
-  const tabs = tabsFor(q, answer.chosen, correct, variant === 'sheet');
+  const tabs = tabsFor(q, correct);
+  // A phone's sheet repeats the options under the stem; a centred tablet sheet sits over them, so says it in one line.
+  const centred = useSheetLayout().centred;
+  const listOptions = variant === 'sheet' && !centred;
   const [tab, setTab] = useState<TabId>(tabs[0]!.id);
   const [deck, setDeck] = useState(false);
   const offerDeck = !correct && misses >= 2 && !!q.stillConfused?.length;
@@ -54,10 +57,12 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
       <Text style={[styles.sub, { color: t.muted }]} numberOfLines={2}>
         {variant === 'sheet' ? plain(q.stem) : answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}
       </Text>
-      {variant === 'sheet' ? (
+      {listOptions ? (
         <View style={styles.options}>
           {q.options.map((o) => <OptionRow key={o.key} k={o.key} text={o.text} state={optionState(o.key, answer, null, q.correct)} />)}
         </View>
+      ) : variant === 'sheet' ? (
+        <Text style={[styles.pick, { color: t.secondary }]}>{`Your pick: ${answer.chosen} · Answer: ${right}`}</Text>
       ) : null}
       {deck && q.stillConfused ? (
         <StillConfused cards={q.stillConfused} onDone={() => setDeck(false)} />
@@ -80,7 +85,7 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
           </View>
           <View style={styles.links}>
             {!correct && showBlock ? (
-              <Button variant="link" label={`↩ Show me ${showBlock.noun}`} onPress={showBlock.go} colors={readerButtons(t)} />
+              <Button variant="link" label={`Show ${showBlock.noun}`} onPress={showBlock.go} colors={readerButtons(t)} />
             ) : null}
             {offerDeck ? (
               <Button variant="link" label="Still confused?" onPress={() => setDeck(true)} colors={readerButtons(t)} />
@@ -98,6 +103,7 @@ const styles = StyleSheet.create({
   verdict: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, marginTop: -6 },
   options: { gap: 6, marginTop: 4 },
+  pick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   tabs: { borderBottomWidth: 1, flexGrow: 0 },
   tabRow: { gap: 18 },
   tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
