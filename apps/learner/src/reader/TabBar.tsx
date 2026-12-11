@@ -62,7 +62,9 @@ export function TabBar<T extends string>({ tabs, value, onChange, surface, accen
 
 const styles = StyleSheet.create({
   bar: { borderBottomWidth: 1 },
-  row: { gap: 12 },
+  // The tabs share the row (at least 8 apart), so five fit a 290-wide side panel; narrower, it scrolls with the fade.
+  // The share stops at 340, so in a 640 sheet they sit together at the left rather than strung across it.
+  row: { flexGrow: 1, maxWidth: 340, justifyContent: 'space-between', columnGap: 8 },
   tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
   text: { fontFamily: font.ui, fontSize: type.label.size },
   on: { fontFamily: font.uiSemibold },
