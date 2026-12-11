@@ -20,6 +20,14 @@ export const positions = learning.table(
     /** The topic version the block was read in. */
     topicVersion: integer('topic_version').notNull(),
     at: timestamp('at', { withTimezone: true }).notNull(),
+    /**
+     * The furthest block reached in this topic (R1-08 review): never moves back when the doctor scrolls up. For a
+     * metered doctor it moves forward at most one block per 10 s of wall time (learning's domain/reach.ts); the meter's
+     * limit opens reading up to it. Null on rows saved before it existed (the saved block stands in).
+     */
+    furthestBlockId: text('furthest_block_id'),
+    /** The reach clock: when `furthest_block_id` last moved, carried forward like the meter's cursor. */
+    furthestAt: timestamp('furthest_at', { withTimezone: true }),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ name: 'positions_pk', columns: [t.doctorId, t.topicSlug] })],
@@ -31,8 +39,8 @@ export const positions = learning.table(
  * so a replay returns the verdict the doctor was given even after the question leaves the note. The first answer per
  * (doctor, topic, question, phase) counts (`counted`, at most one by a partial unique index), across versions: a kept
  * question keeps its id and answer (content refuses a changed answer under the same id), so a republish keeps the
- * doctor's marks. Later answers are practice and are kept for mastery. `id` is made by the app, so a retried or
- * re-synced answer is recorded once.
+ * doctor's marks. Later answers are practice, kept for "Still confused?" and never weighed in mastery. `id` is made by
+ * the app, so a retried or re-synced answer is recorded once.
  */
 export const attempts = learning.table(
   'attempts',

@@ -5,9 +5,12 @@ import { log } from '../../../platform/log';
 import { AnswerKeyService } from '../../content';
 import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domain/grading';
 import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
+import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
+import { advance, reachIn } from '../domain/reach';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
+import { READING_GATE, type ReadingGate } from '../../../platform/reading';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -19,6 +22,11 @@ const toWire = (a: StoredAttempt): RecordedAttempt => ({
   answeredAt: a.answeredAt.toISOString(),
 });
 const positionWire = (p: StoredPosition) => ({ blockId: p.blockId, version: p.topicVersion, at: p.at.toISOString() });
+/** The furthest block reached, as a block of the live note (null if none). */
+const furthestOf = (key: AnswerKey, p: StoredPosition | null): string | null => {
+  const r = reachIn(key.blockIds, p?.furthestBlockId ?? null, p?.blockId ?? null, null);
+  return r.index < 0 ? null : key.blockIds[r.index]!;
+};
 
 /**
  * A doctor's reading of a topic (spine step 11): where they are, what they answered, and the margin marks that follow.
@@ -32,6 +40,7 @@ export class LearningService {
     @Inject(ATTEMPTS) private readonly attempts: Attempts,
     @Inject(POSITIONS) private readonly positions: Positions,
     @Inject(PROGRESS) private readonly progress: Progress,
+    @Inject(READING_GATE) private readonly access: ReadingGate,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
@@ -51,16 +60,25 @@ export class LearningService {
       marks: marksFor(key, counted),
       misses,
       completedAt: finished?.completedAt.toISOString() ?? null,
+      furthestBlockId: furthestOf(key, position),
     };
   }
 
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
     const key = await this.key(slug);
     if (!key.blockIds.includes(body.blockId)) throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
+    // The meter charges the reading time since its cursor and, at the limit, refuses a place past the later of the
+    // block where free time ran out and the furthest block reached: 402 METER_LIMIT, nothing written.
+    const before = await this.positions.find(doctorId, slug);
+    const verdict = await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId: body.blockId, furthestBlockId: furthestOf(key, before) }, now);
     // Last write wins by when the block was seen in server time: each device's clock is corrected by its own skew.
     const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
     const saved = await this.positions.save(doctorId, slug, { blockId: body.blockId, topicVersion: key.version, at }, now);
-    return { position: positionWire(saved) };
+    // Reach never moves back, and for a metered doctor it cannot jump ahead of the clock (domain/reach.ts).
+    const prev = reachIn(key.blockIds, before?.furthestBlockId ?? null, before?.blockId ?? null, before?.furthestAt ?? null);
+    const next = advance(prev, key.blockIds.indexOf(body.blockId), now, verdict.metered);
+    if (next !== prev && next.at) await this.positions.reach(doctorId, slug, key.blockIds[next.index]!, next.at);
+    return { position: positionWire(saved), furthestBlockId: next.index < 0 ? null : key.blockIds[next.index]! };
   }
 
   async answer(doctorId: string, slug: string, body: PostAttemptBody, now = new Date()): Promise<AttemptResponse> {
@@ -82,6 +100,14 @@ export class LearningService {
   private async record(doctorId: string, slug: string, key: AnswerKey, body: PostAttemptBody, now: Date): Promise<StoredAttempt> {
     const g = grade(key, body.questionId, body.phase, body.chosen);
     if (!g.ok) throw new AppError(g.code, g.message);
+    const saved = await this.positions.find(doctorId, slug);
+    const atBlockId = answerBlock(key, body.phase, body.questionId);
+    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved) }, now);
+    // A practice answer (the question already has its counted one) is bounded per doctor (domain/practice.ts).
+    if ((await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) && !practiceAllowed(await this.attempts.practiceSince(doctorId, practiceWindowStart(now)))) {
+      log.warn('LEARNING_PRACTICE_RATE_LIMITED', 'too many practice answers in a short time');
+      throw new AppError('RATE_LIMITED', 'That is a lot of practice in a few minutes. Take a short break and try again.');
+    }
     return this.attempts.record({
       id: body.attemptId,
       doctorId,

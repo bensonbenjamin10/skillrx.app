@@ -1,5 +1,6 @@
 import type { AttemptPhase, BlockMark, Confidence, OptionKey, TopicLearningState } from '@skillrx/contracts';
 import { useCallback, useRef, useState } from 'react';
+import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
 import { newAttemptId } from './model';
 
@@ -18,10 +19,13 @@ export const answerKey = (phase: AttemptPhase, questionId: string): string => `$
 
 /**
  * The doctor's answers in this topic. A pick is kept on the device until the server has recorded and graded it; a
- * failed send keeps its attempt id, so "Try again" can never record it twice.
+ * failed send keeps its attempt id, so "Try again" can never record it twice. A refusal at the meter's limit is not a
+ * failure: the pick is dropped and `onLimit` shows the limit and the plans.
  */
-export function useAnswers(slug: string, initial: TopicLearningState) {
+export function useAnswers(slug: string, initial: TopicLearningState, onLimit: () => void) {
   const { client } = useSession();
+  const limited = useRef(onLimit);
+  limited.current = onLimit;
   const [answers, setAnswers] = useState<Record<string, Answer>>(() =>
     Object.fromEntries(
       initial.attempts.map((a) => [answerKey(a.phase, a.questionId), { attemptId: '', chosen: a.chosen, confidence: a.confidence, status: 'done' as const, correct: a.correct }]),
@@ -44,8 +48,12 @@ export function useAnswers(slug: string, initial: TopicLearningState) {
         setMarks(r.marks);
         setMisses((m) => ({ ...m, [questionId]: r.misses }));
         return true;
-      } catch {
-        setAnswers((all) => ({ ...all, [k]: { ...a, status: 'failed' } }));
+      } catch (e: unknown) {
+        if (isMeterLimit(e)) {
+          // Today's free time is used up: not a failure to retry. The pick goes back, and the reader shows the limit.
+          setAnswers((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== k)));
+          limited.current();
+        } else setAnswers((all) => ({ ...all, [k]: { ...a, status: 'failed' } }));
         return false;
       } finally {
         inFlight.current.delete(k);

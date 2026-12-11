@@ -1,0 +1,37 @@
+import type { TopicMeter } from '@skillrx/contracts';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { readableIndex, showsMeter } from './model';
+import { useReadingMeter } from './useReadingMeter';
+
+/**
+ * The meter as the reader uses it: beats while the doctor reads, the pill in the last free minutes, and at the limit
+ * the last block to show (the later of where free time ran out and the furthest block the server holds as reached,
+ * the server's own rule) and the plans, opened once when the doctor reaches that block or at once if nothing here is
+ * open. Crossing into the limit, the place on the reading line is saved first (`saveHere`). A refusal from the server
+ * (402 METER_LIMIT on a save or an answer) is the limit too: `reachedLimit` reads the meter again and opens the plans.
+ */
+export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: readonly string[], current: string | null, furthest: string | null, saveHere: () => Promise<void>) {
+  const at = useRef(current);
+  at.current = current;
+  const { meter, moved, refresh } = useReadingMeter(slug, initial, () => at.current, saveHere);
+  const readable = readableIndex(ids, meter, [furthest]);
+  const [plansOpen, setPlansOpen] = useState(false);
+  const shown = useRef(false);
+  const here = ids.indexOf(current ?? '');
+  useEffect(() => {
+    if (readable === null) shown.current = false; // a new reading day: the next limit opens the plans again
+    if (readable === null || shown.current) return;
+    if (readable < 0 || here >= readable) {
+      shown.current = true;
+      setPlansOpen(true);
+    }
+  }, [readable, here]);
+  const openPlans = useCallback(() => setPlansOpen(true), []);
+  const closePlans = useCallback(() => setPlansOpen(false), []);
+  const reachedLimit = useCallback(() => {
+    void refresh();
+    shown.current = true;
+    setPlansOpen(true);
+  }, [refresh]);
+  return { meter, moved, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit };
+}

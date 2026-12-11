@@ -1,0 +1,157 @@
+import type { Meter, PlansResponse } from '@skillrx/contracts';
+import { color, font, radius, touchTarget } from '@skillrx/tokens';
+import { useDialogLayout } from '@skillrx/ui';
+import { useEffect, useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { whenBack } from './model';
+import { PlanOption } from './PlanOption';
+import { usePlans } from './usePlans';
+
+interface Props {
+  open: boolean;
+  /** `limit`: free time ran out in the reader (board "Limit"); `browse`: opened from Today's "Plans". */
+  reason: 'limit' | 'browse';
+  meter: Meter | null;
+  onClose: () => void;
+  /** "Come back tomorrow": leave the reader for Today. */
+  onLeave?: () => void;
+}
+
+/**
+ * The plans (boards "Limit" on phones, "Plans, web" on tablet and web): a bottom sheet over the note on phones, a
+ * centred dialog on wider screens, from the layout seam. Plans and prices come from the server. Checkout is R1-09:
+ * until it exists the main button says "Checkout opens soon" and does nothing, and the sheet says so plainly.
+ */
+export function PlansSheet({ open, reason, meter, onClose, onLeave }: Props) {
+  const d = useDialogLayout();
+  const { bottom } = useSafeAreaInsets();
+  const { load, retry } = usePlans(open);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const data = load.state === 'ready' ? load.data : null;
+  useEffect(() => {
+    if (data && !chosen) setChosen((data.plans.find((p) => p.recommended) ?? data.plans[0])?.id ?? null);
+  }, [data, chosen]);
+  const wide = d.kind === 'dialog';
+  const back = whenBack(meter?.resetsAt ?? null, new Date());
+  const minutes = data?.freeMinutesPerDay ?? (meter ? Math.round(meter.allowanceSeconds / 60) : null);
+  const title = reason === 'limit' ? (minutes ? `That's today's ${minutes} free minutes` : "That's today's free time") : 'Plans';
+  const body =
+    reason === 'limit'
+      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
+      : `Free reading is ${minutes ?? 15} minutes a day. A plan opens everything, on every device.`;
+  const plan = data?.plans.find((p) => p.id === chosen);
+
+  const card = (
+    <View
+      accessibilityViewIsModal
+      accessibilityRole="none"
+      accessibilityLabel={title}
+      style={[wide ? styles.dialog : styles.sheet, { width: d.width, paddingHorizontal: d.gutter, paddingBottom: (wide ? 32 : 24) + (wide ? 0 : bottom) }]}
+    >
+      {wide ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.close}>
+          <Text style={styles.x}>✕</Text>
+        </Pressable>
+      ) : (
+        <View style={styles.handleRow}>
+          <View style={styles.handle} />
+        </View>
+      )}
+      <ScrollView contentContainerStyle={styles.content} bounces={false}>
+        <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>{title}</Text>
+        <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
+        <Plans data={data} load={load} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
+        {data ? (
+          <>
+            <View style={wide ? styles.grid : undefined}>
+              {wide ? (
+                data.benefits.map((b) => <Text key={b} style={[styles.benefit, styles.cell]}>{`✓  ${b}`}</Text>)
+              ) : (
+                <Text style={styles.benefit}>{`✓ ${data.benefits.join(' · ')}`}</Text>
+              )}
+            </View>
+            <View accessibilityRole="button" accessibilityState={{ disabled: !data.checkoutAvailable }} style={[styles.primary, !data.checkoutAvailable && styles.primaryOff]}>
+              <Text style={data.checkoutAvailable ? styles.primaryText : styles.primaryOffText}>{data.checkoutAvailable && plan ? `Continue with ${plan.name}` : 'Checkout opens soon'}</Text>
+            </View>
+            <Text style={styles.small}>
+              {data.checkoutAvailable ? 'Renews automatically; cancel any time.' : "Plans can't be bought in the app yet. Your free reading carries on every day until then."}
+            </Text>
+          </>
+        ) : null}
+        <View style={styles.links}>
+          <Pressable accessibilityRole="button" onPress={reason === 'limit' && onLeave ? onLeave : onClose} style={styles.link}>
+            <Text style={styles.linkText}>{reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'}</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </View>
+  );
+
+  return (
+    <Modal visible={open} transparent animationType={wide ? 'fade' : 'slide'} onRequestClose={onClose}>
+      <View style={[styles.backdrop, wide ? styles.center : styles.bottom]}>
+        <Pressable accessibilityLabel="Close the plans" onPress={onClose} style={StyleSheet.absoluteFill} />
+        {card}
+      </View>
+    </Modal>
+  );
+}
+
+/** The plan choices, or their loading shapes, or why they did not load with Try again. */
+function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansResponse | null; load: ReturnType<typeof usePlans>['load']; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
+  if (load.state === 'loading')
+    return (
+      <View style={wide ? styles.plansWide : styles.plans} accessibilityRole="progressbar" accessibilityLabel="Loading the plans">
+        {[0, 1].map((i) => <View key={i} style={[styles.bone, wide && styles.boneWide]} />)}
+      </View>
+    );
+  if (load.state === 'failed')
+    return (
+      <View style={styles.failed}>
+        <Text style={styles.body}>{load.offline ? "You're offline, so the plans can't load. Your place is saved." : "Couldn't load the plans."}</Text>
+        <Pressable accessibilityRole="button" onPress={onRetry} style={styles.retry}>
+          <Text style={styles.primaryText}>Try again</Text>
+        </Pressable>
+      </View>
+    );
+  return (
+    <View accessibilityRole="radiogroup" style={wide ? styles.plansWide : styles.plans}>
+      {data!.plans.map((p) => <PlanOption key={p.id} plan={p} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  backdrop: { flex: 1, backgroundColor: 'rgba(15,27,45,0.35)' },
+  center: { alignItems: 'center', justifyContent: 'center', padding: 24 },
+  bottom: { justifyContent: 'flex-end' },
+  sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '80%' },
+  dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: 32, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
+  close: { position: 'absolute', top: 16, right: 16, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
+  x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
+  handleRow: { alignItems: 'center', paddingBottom: 12 },
+  handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
+  content: { gap: 12 },
+  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink },
+  titleWide: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, paddingRight: 40 },
+  body: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
+  bodyWide: { fontSize: 16, lineHeight: 24 },
+  plans: { gap: 12, paddingTop: 4 },
+  plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },
+  bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
+  boneWide: { flex: 1, height: 120 },
+  failed: { gap: 10 },
+  retry: { minHeight: touchTarget + 4, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
+  cell: { width: '50%' },
+  benefit: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  primary: { minHeight: 52, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  primaryOff: { backgroundColor: color.meterTint },
+  primaryOffText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.textSecondary },
+  primaryText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  small: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted, textAlign: 'center' },
+  links: { flexDirection: 'row', justifyContent: 'center' },
+  link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 12 },
+  linkText: { fontFamily: font.ui, fontSize: 14, color: color.textSecondary },
+});

@@ -5,3 +5,4 @@ export * from './content';
 export * from './learning';
 export * from './ops';
 export * from './messaging';
+export * from './billing';

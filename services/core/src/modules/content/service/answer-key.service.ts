@@ -17,6 +17,8 @@ export interface LiveAnswerKey {
   endBlockIds: string[];
   /** The quick checks: the questions the note's question blocks show, in reading order. */
   checkIds: string[];
+  /** The block that shows each quick check, in the same order as `checkIds` (the meter places an answer by it). */
+  checkBlockIds: string[];
   /** The warm-up questions, by id. */
   warmup: string[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
@@ -54,6 +56,7 @@ export class AnswerKeyService {
       blockTypes: d.blocks.map((b) => b.type),
       endBlockIds: endBlocksOf(d.blocks),
       checkIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.questionId] : [])),
+      checkBlockIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.id] : [])),
       warmup: d.warmup,
       questions: d.questions.map((q) => ({ id: q.id, options: q.options.map((o) => o.key), correct: q.correct, teaches: q.teaches })),
     };

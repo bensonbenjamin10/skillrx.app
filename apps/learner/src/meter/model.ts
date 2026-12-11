@@ -1,0 +1,65 @@
+import { ApiCallError } from '@skillrx/api-client';
+import type { Meter, TopicMeter } from '@skillrx/contracts';
+
+/**
+ * What the reader does with the meter the server sent (spine step 12). The server decides the state and refuses
+ * progress past the stop; the app only shows it, and never hides what the doctor already reached.
+ */
+
+/** The reader shows the meter only in the last free minutes (canon 07). */
+export const showsMeter = (m: Pick<Meter, 'state'> | null): boolean => m?.state === 'lastFive';
+
+/** The server refused progress because today's free time is used up: a terminal state, never a failure to retry. */
+export const isMeterLimit = (e: unknown): boolean => e instanceof ApiCallError && e.code === 'METER_LIMIT';
+
+/**
+ * At the limit, the last block the reader shows: the later of the block the doctor was in when free time ran out here
+ * (`stopBlockId`) and the furthest block the server holds as reached (`reached`): the same rule the server applies to
+ * saves and answers, so nothing shown is refused. -1: nothing in this note is open (a metered note opened after the
+ * limit). Null: no limit here.
+ */
+export function readableIndex(ids: readonly string[], m: Pick<TopicMeter, 'state' | 'stopBlockId'> | null, reached: ReadonlyArray<string | null>): number | null {
+  if (m?.state !== 'limit') return null;
+  return Math.max(-1, ...[m.stopBlockId, ...reached].map((id) => (id ? ids.indexOf(id) : -1)));
+}
+
+/** "5 min" of free reading left, rounding up: a doctor with 10 s left still has "1 min". */
+export const minutesLeftOf = (remainingSeconds: number): number => Math.max(0, Math.ceil(remainingSeconds / 60));
+
+/** "6 am", "6:30 am", "12 pm" on this device's clock. */
+export function clockLabel(d: Date): string {
+  const h = d.getHours();
+  const m = d.getMinutes();
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** When free time comes back: "tomorrow at 6 am", "today at 6 am", or a date for anything further. */
+export function whenBack(resetsAt: string | null, now: Date): string | null {
+  if (!resetsAt) return null;
+  const at = new Date(resetsAt);
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((day(at) - day(now)) / 86_400_000);
+  if (days <= 0) return `today at ${clockLabel(at)}`;
+  if (days === 1) return `tomorrow at ${clockLabel(at)}`;
+  return `on ${at.getDate()}/${at.getMonth() + 1} at ${clockLabel(at)}`;
+}
+
+/** Whole rupees with Indian digit grouping: ₹3,999 and ₹1,23,456. */
+export function rupees(n: number): string {
+  const s = String(Math.round(Math.abs(n)));
+  const last3 = s.slice(-3);
+  const rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return `₹${rest ? `${rest},${last3}` : last3}`;
+}
+
+/** Today's line under the session (board "Today"): free reading left, or that it is used up. Null with a plan. */
+export function todayLine(m: Meter | null, now: Date): string | null {
+  if (!m || m.state === 'unlimited' || m.state === 'exempt') return null;
+  const total = Math.round(m.allowanceSeconds / 60);
+  if (m.state === 'limit') {
+    const back = whenBack(m.resetsAt, now);
+    return `Free reading today · used up${back ? ` · back ${back}` : ''}`;
+  }
+  return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
+}

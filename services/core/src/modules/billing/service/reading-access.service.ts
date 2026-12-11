@@ -1,0 +1,36 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
+import type { ReadingGate, ReadingStep, ReadingVerdict } from '../../../platform/reading';
+import { mayRecordAt, remaining, stopIndex } from '../domain/meter';
+import { MeterService } from './meter.service';
+
+/**
+ * The server rule that makes the limit hold against a client that ignores the meter (spine step 12). Learning asks
+ * here through the READING_GATE port (bound in app.module.ts) before it records a reading position or a new answer.
+ *
+ * In a metered topic, the step first charges the reading time since the doctor's counting cursor (the beats' cursor
+ * and lock), so blocking the beats does not stop the meter. At the limit the step is refused with 402 METER_LIMIT
+ * unless it is at or before the later of the block where free time ran out in this topic and the furthest block the
+ * doctor had reached. The topic itself still opens: what the doctor already read is never taken away.
+ */
+@Injectable()
+export class ReadingAccessService implements ReadingGate {
+  constructor(@Inject(MeterService) private readonly meter: MeterService) {}
+
+  async record(doctorId: string, step: ReadingStep, now = new Date()): Promise<ReadingVerdict> {
+    if (this.meter.isExempt(step.topicSlug) || (await this.meter.entitled(doctorId, now))) return { metered: false };
+    const indexOf = (id: string | null) => (id === null ? -1 : step.blockIds.indexOf(id));
+    const at = indexOf(step.atBlockId);
+    const furthest = indexOf(step.furthestBlockId);
+    const stopAt = stopIndex(at, furthest);
+    const day = await this.meter.chargeProgress(doctorId, step.topicSlug, { blockId: step.blockIds[stopAt]!, blockIndex: stopAt }, now);
+    if (remaining(day) > 0) return { metered: true };
+    const stop = await this.meter.stopIn(day, step.topicSlug);
+    // A stop block a later version dropped keeps the place it had.
+    const stopHere = stop ? (indexOf(stop.blockId) >= 0 ? indexOf(stop.blockId) : stop.blockIndex) : null;
+    if (mayRecordAt(at, stopHere, furthest >= 0 ? furthest : null)) return { metered: true };
+    log.info('METER_LIMIT', 'refused progress past the block where free reading ran out');
+    throw new AppError('METER_LIMIT', "Today's free reading is used up. Your place is saved.");
+  }
+}

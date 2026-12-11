@@ -8,6 +8,7 @@ const key: AnswerKey = {
   blockTypes: ['heading', 'text', 'question', 'table', 'question', 'pearl'],
   endBlockIds: [],
   checkIds: ['q-a', 'q-b'],
+  checkBlockIds: ['b-qa', 'b-qb'],
   warmup: ['q-w'],
   questions: [],
 };

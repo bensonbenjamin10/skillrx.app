@@ -53,6 +53,8 @@ const Env = z.object({
   PUBLIC_API_URL: z.url().optional(),
   /** The learner web app's origin; its /connect-ai page is where an admin allows an AI app. Required outside local when the connector is on. */
   LEARNER_WEB_URL: z.url().optional(),
+  /** Free reading minutes per day (billing's meter). Unset: the billing configuration's 15. Applies from each doctor's next day. */
+  FREE_READING_MINUTES: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(1440).optional()),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });

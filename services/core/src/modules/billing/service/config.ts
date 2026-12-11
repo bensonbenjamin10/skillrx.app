@@ -1,0 +1,51 @@
+import { z } from 'zod';
+
+/**
+ * The meter and the plans, as data (Benson, 11 Dec 2026): 15 free minutes of reading a day, the meter shown in the
+ * last 5, the reading day starting at 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at
+ * 6 am"), and two plans at placeholder prices. Changed by a commit (reviewed like code) or, for the free minutes, by
+ * the FREE_READING_MINUTES env var; never by a constant inside the logic. Each day's allowance is written to the
+ * credit ledger when the day opens, so a change applies from the next day and never rewrites one already counted.
+ */
+export const BillingConfig = z.object({
+  meter: z.object({
+    freeMinutesPerDay: z.number().int().min(0).max(24 * 60),
+    lastMinutes: z.number().int().min(0).max(60),
+    /** The hour (0–23) in the doctor's zone at which a new reading day starts. */
+    dayStartsAtHour: z.number().int().min(0).max(23),
+  }),
+  plans: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+        name: z.string().min(1),
+        period: z.enum(['month', 'year']),
+        priceInr: z.number().int().positive(),
+        recommended: z.boolean(),
+        note: z.string(),
+      }),
+    )
+    .min(1),
+  benefits: z.array(z.string().min(1)),
+  /** False until store checkout exists (R1-09). */
+  checkoutAvailable: z.boolean(),
+});
+export type BillingConfig = z.infer<typeof BillingConfig>;
+
+export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
+  meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: 6 },
+  plans: [
+    { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value' },
+    { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time' },
+  ],
+  benefits: ['Unlimited notes and questions', 'Every explanation', 'Mocks and live sessions', 'Phone, tablet and web'],
+  checkoutAvailable: false,
+});
+
+/** The configuration with the env's free minutes, when set. */
+export function billingConfig(freeMinutes: number | undefined): BillingConfig {
+  if (freeMinutes === undefined) return DEFAULT_BILLING_CONFIG;
+  return BillingConfig.parse({ ...DEFAULT_BILLING_CONFIG, meter: { ...DEFAULT_BILLING_CONFIG.meter, freeMinutesPerDay: freeMinutes } });
+}
+
+export const BILLING_CONFIG = Symbol('BILLING_CONFIG');

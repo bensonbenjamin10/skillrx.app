@@ -1,0 +1,97 @@
+import { z } from 'zod';
+import { ContentId, Slug } from './content-blocks';
+import { route } from './route';
+
+/**
+ * The reading meter (spine step 12). The server is the only authority: it counts reading time from the reader's beats,
+ * decides the state, and refuses progress past the limit. The app only shows what it is told.
+ *
+ * - `free`: free reading time left, more than the last-minutes threshold. The reader shows no meter.
+ * - `lastFive`: the last few free minutes (canon 07: the meter appears in the reader only then).
+ * - `limit`: today's free time is used up. The doctor finishes the block they are in (`stopBlockId`), then the plans.
+ * - `unlimited`: an active plan; nothing is counted.
+ * - `exempt`: this topic is never metered (the taster); nothing is counted.
+ */
+export const MeterState = z.enum(['free', 'lastFive', 'limit', 'unlimited', 'exempt']);
+export type MeterState = z.infer<typeof MeterState>;
+
+export const Meter = z.object({
+  state: MeterState,
+  /** Today's free reading, in seconds (the sum of today's allowance credits). 0 when unlimited. */
+  allowanceSeconds: z.number().int().nonnegative(),
+  usedSeconds: z.number().int().nonnegative(),
+  remainingSeconds: z.number().int().nonnegative(),
+  /** `lastFive` starts when this many seconds or fewer are left. */
+  lastMinutesSeconds: z.number().int().nonnegative(),
+  /** When free time comes back (the start of the doctor's next reading day, in their zone). Null when unlimited. */
+  resetsAt: z.iso.datetime().nullable(),
+  /** The doctor's zone the day is cut in (path's profile; India when they never sent one). */
+  timezone: z.string(),
+});
+export type Meter = z.infer<typeof Meter>;
+
+/**
+ * The meter for one topic. `stopBlockId`: at the limit, the block the doctor was in when free time ran out in this
+ * topic. While the limit holds, the server accepts a reading position or an answer only up to the later of that block
+ * and the place the doctor had already reached in the topic (learning's saved position); anything further is refused
+ * with 402 METER_LIMIT. Null when free time did not run out in this topic.
+ */
+export const TopicMeter = Meter.extend({ topicSlug: Slug, stopBlockId: ContentId.nullable() });
+export type TopicMeter = z.infer<typeof TopicMeter>;
+
+/** A beat is at most this long: the reader sends one about every 30 s of active reading. */
+export const MAX_BEAT_SECONDS = 60;
+
+/**
+ * Active reading time in a topic, sent by the reader while the note is open, in front of the doctor and recently
+ * scrolled or tapped. `beatId` is made by the app (a uuid): a retried beat is counted once. `blockId`: the block on the
+ * reading line now. The server clamps `seconds` to {@link MAX_BEAT_SECONDS} and to the wall-clock time since the
+ * doctor's previous beat, so two devices or a fast client cannot count faster than real time.
+ */
+export const MeterBeatBody = z
+  .object({ beatId: z.uuid(), topicSlug: Slug, blockId: ContentId, seconds: z.number().int().min(1).max(MAX_BEAT_SECONDS) })
+  .strict();
+export type MeterBeatBody = z.infer<typeof MeterBeatBody>;
+
+export const MeterResponse = z.object({ meter: Meter });
+export type MeterResponse = z.infer<typeof MeterResponse>;
+export const TopicMeterResponse = z.object({ meter: TopicMeter });
+export type TopicMeterResponse = z.infer<typeof TopicMeterResponse>;
+
+export const PlanPeriod = z.enum(['month', 'year']);
+export type PlanPeriod = z.infer<typeof PlanPeriod>;
+
+/** A plan as offered. Prices are whole rupees, configured on the server (placeholders until the store products exist). */
+export const Plan = z.object({
+  id: z.string().min(1).max(40),
+  name: z.string(),
+  period: PlanPeriod,
+  priceInr: z.number().int().positive(),
+  /** The price spread per month and per day (rounded), for "₹333 a month, billed yearly" and "about ₹11 a day". */
+  perMonthInr: z.number().int().positive(),
+  perDayInr: z.number().int().positive(),
+  /** The plan to suggest first (Yearly: "Best value"). */
+  recommended: z.boolean(),
+  note: z.string(),
+});
+export type Plan = z.infer<typeof Plan>;
+
+export const PlansResponse = z.object({
+  plans: z.array(Plan),
+  /** What every plan opens, one line each. */
+  benefits: z.array(z.string()),
+  /** False until store checkout is built (R1-09): the app shows the plans and says checkout opens soon. */
+  checkoutAvailable: z.boolean(),
+  /** Today's free reading, in minutes, for "That's today's 15 free minutes". */
+  freeMinutesPerDay: z.number().int().positive(),
+});
+export type PlansResponse = z.infer<typeof PlansResponse>;
+
+const SlugOnly = z.object({ slug: Slug }).strict();
+
+export const billingRoutes = {
+  meter: route({ method: 'GET', path: '/v1/meter', response: MeterResponse, auth: true }),
+  topicMeter: route({ method: 'GET', path: '/v1/meter/topics/:slug', params: SlugOnly, response: TopicMeterResponse, auth: true }),
+  beat: route({ method: 'POST', path: '/v1/meter/consume', body: MeterBeatBody, response: TopicMeterResponse, auth: true }),
+  plans: route({ method: 'GET', path: '/v1/plans', response: PlansResponse, auth: true }),
+} as const;

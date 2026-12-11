@@ -48,6 +48,12 @@ export const TopicLearningState = z.object({
   misses: z.record(z.string(), z.number().int().positive()),
   /** When the doctor finished this topic (Finish at the end of the note); null until then. */
   completedAt: z.iso.datetime().nullable(),
+  /**
+   * The furthest block the server holds as reached in the live version (never moves back on a scroll up; null if none).
+   * At the meter's limit the reader opens the note up to the later of this and the meter's `stopBlockId`, the same
+   * rule the server applies to saves and answers.
+   */
+  furthestBlockId: ContentId.nullable(),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
@@ -58,8 +64,8 @@ export type TopicLearningState = z.infer<typeof TopicLearningState>;
  */
 export const PutPositionBody = z.object({ blockId: ContentId, at: z.iso.datetime(), sentAt: z.iso.datetime() }).strict();
 export type PutPositionBody = z.infer<typeof PutPositionBody>;
-/** The position as stored after the save: the newest any device sent. */
-export const PositionResponse = z.object({ position: ReadingPosition });
+/** The position as stored after the save (the newest any device sent), and the furthest block reached after it. */
+export const PositionResponse = z.object({ position: ReadingPosition, furthestBlockId: ContentId.nullable() });
 export type PositionResponse = z.infer<typeof PositionResponse>;
 
 /**

@@ -7,7 +7,7 @@ import { ProgressService } from '../service/progress.service';
 
 const r = routes.learning;
 
-/** A signed-in doctor's reading state in a live topic. Access by plan is the meter's job (R1-08). */
+/** A signed-in doctor's reading state in a live topic. At the meter's limit, saves and answers past the stop are refused (billing's ReadingAccessService). */
 @Controller()
 @UseGuards(AuthGuard)
 export class LearningController {

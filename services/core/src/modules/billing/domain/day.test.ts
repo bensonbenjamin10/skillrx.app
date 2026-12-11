@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { dayAt, MIN_DAY_HOURS, nextDay, zonedInstant } from './day';
+
+describe('reading days', () => {
+  it('in India a day runs from 6 am to 6 am IST', () => {
+    const d = dayAt(new Date('2026-12-11T10:00:00Z'), 'Asia/Kolkata', 6); // 15:30 IST
+    expect(d).toMatchObject({ localDate: '2026-12-11', timezone: 'Asia/Kolkata' });
+    expect(d.startsAt.toISOString()).toBe('2026-12-11T00:30:00.000Z');
+    expect(d.endsAt.toISOString()).toBe('2026-12-12T00:30:00.000Z');
+  });
+
+  it('before the start hour it is still yesterday’s day; at the start hour a new one begins', () => {
+    expect(dayAt(new Date('2026-12-11T00:29:59Z'), 'Asia/Kolkata', 6).localDate).toBe('2026-12-10'); // 05:59:59 IST
+    expect(dayAt(new Date('2026-12-11T00:30:00Z'), 'Asia/Kolkata', 6).localDate).toBe('2026-12-11'); // 06:00 IST
+  });
+
+  it('cuts days in the doctor’s own zone, across a DST change', () => {
+    const ny = dayAt(new Date('2026-03-08T15:00:00Z'), 'America/New_York', 6); // the spring-forward day
+    expect(ny.localDate).toBe('2026-03-08');
+    expect(ny.startsAt.toISOString()).toBe('2026-03-08T10:00:00.000Z'); // 6 am EDT
+    expect(ny.endsAt.toISOString()).toBe('2026-03-09T10:00:00.000Z');
+    expect(zonedInstant('2026-01-15', 6, 'America/New_York').toISOString()).toBe('2026-01-15T11:00:00.000Z'); // EST
+  });
+
+  it('an unknown zone counts as India', () => {
+    expect(dayAt(new Date('2026-12-11T10:00:00Z'), 'Mars/Olympus', 6).timezone).toBe('Asia/Kolkata');
+  });
+
+  it('a midnight start hour cuts at local midnight', () => {
+    expect(dayAt(new Date('2026-12-10T18:30:00Z'), 'Asia/Kolkata', 0).startsAt.toISOString()).toBe('2026-12-10T18:30:00.000Z');
+  });
+
+  it('a new day never starts before the last one ended: moving the zone cannot buy a second day', () => {
+    // The doctor's day opened in India; they then switch the profile to a zone 13.5 hours ahead, where it is "tomorrow".
+    const last = dayAt(new Date('2026-12-11T10:00:00Z'), 'Asia/Kolkata', 6);
+    const now = new Date('2026-12-11T20:00:00Z');
+    const moved = nextDay(now, 'Pacific/Kiritimati', 6, last);
+    expect(moved.startsAt.getTime()).toBeGreaterThanOrEqual(last.endsAt.getTime());
+    expect(nextDay(now, 'Asia/Kolkata', 6, null).startsAt.toISOString()).toBe('2026-12-11T00:30:00.000Z');
+  });
+
+  it('every day lasts at least 20 h, so hopping zones earns at most one credit per 20 h', () => {
+    const zones = ['Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Asia/Kolkata', 'America/New_York', 'Pacific/Honolulu', 'Asia/Tokyo'];
+    let last: { startsAt: Date; endsAt: Date } | null = null;
+    const start = new Date('2026-12-01T00:00:00Z').getTime();
+    const hours = 24 * 10;
+    let credits = 0;
+    for (let h = 0; h < hours; h++) {
+      const now = new Date(start + h * 3_600_000);
+      if (last && now < last.endsAt) continue; // the day still runs: no new credit
+      const next: { startsAt: Date; endsAt: Date } = nextDay(now, zones[h % zones.length]!, 6, last);
+      expect(next.startsAt.getTime()).toBeLessThanOrEqual(now.getTime());
+      expect(next.endsAt.getTime()).toBeGreaterThan(now.getTime());
+      expect(next.endsAt.getTime() - next.startsAt.getTime()).toBeGreaterThanOrEqual(MIN_DAY_HOURS * 3_600_000);
+      if (last) expect(next.startsAt.getTime() - last.startsAt.getTime()).toBeGreaterThanOrEqual(MIN_DAY_HOURS * 3_600_000);
+      last = next;
+      credits++;
+    }
+    // Ten days of hopping every hour: no more credits than 20 h days allow, and nowhere near one an hour.
+    expect(credits).toBeLessThanOrEqual(Math.ceil(hours / MIN_DAY_HOURS));
+  });
+
+  it('a zone change an hour before the new zone’s 6 am runs on to the following 6 am', () => {
+    // India's day ended at 00:30Z; the doctor is now in New York (6 am EST = 11:00Z), at 10:00Z.
+    const last = dayAt(new Date('2026-12-10T10:00:00Z'), 'Asia/Kolkata', 6);
+    const d = nextDay(new Date('2026-12-11T10:00:00Z'), 'America/New_York', 6, last);
+    expect(d.startsAt.toISOString()).toBe('2026-12-11T00:30:00.000Z');
+    expect(d.endsAt.toISOString()).toBe('2026-12-12T11:00:00.000Z');
+  });
+
+  it('a traveller from Delhi to New York gets one long day, then New York days', () => {
+    let last: { startsAt: Date; endsAt: Date } = dayAt(new Date('2026-12-10T03:00:00Z'), 'Asia/Kolkata', 6);
+    // Lands in New York at 05:00Z on the 11th (midnight there), after the Delhi day ended at 00:30Z.
+    last = nextDay(new Date('2026-12-11T05:00:00Z'), 'America/New_York', 6, last);
+    expect(last.startsAt.toISOString()).toBe('2026-12-11T00:30:00.000Z');
+    expect(last.endsAt.toISOString()).toBe('2026-12-12T11:00:00.000Z');
+    const after = nextDay(new Date('2026-12-12T12:00:00Z'), 'America/New_York', 6, last);
+    expect(after.startsAt.toISOString()).toBe('2026-12-12T11:00:00.000Z');
+    expect(after.endsAt.toISOString()).toBe('2026-12-13T11:00:00.000Z');
+  });
+});

@@ -19,6 +19,7 @@ describe('tokens', () => {
     ['teal text on tint', color.tealText, color.tealTint],
     ['amber text on tint', color.amberText, color.amberTint],
     ['india on tint', color.india, color.indiaTint],
+    ['secondary on the meter', color.textSecondary, color.meterTint],
   ])('%s meets AA 4.5:1', (_n, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
@@ -31,7 +32,7 @@ describe('reader themes', () => {
       [t.body, t.page], [t.muted, t.page], [t.muted, t.panel], [t.muted, t.surface], [t.muted, t.check], [t.muted, t.sheet],
       [t.ink, t.surface], [t.secondary, t.panel], [t.tealText, t.tealTint], [t.tealText, t.check], [t.tealText, t.panel],
       [t.tealText, t.surface], [t.tealText, t.page], [t.amberText, t.amberTint], [t.india, t.indiaTint], [t.ink, t.dangerTint],
-      [t.onAccent, t.teal],
+      [t.onAccent, t.teal], [t.secondary, t.meter],
     ] as const)
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

@@ -1,5 +1,5 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, layoutFor, readerLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout } from './layout';
+import { appLayoutFor, dialogLayoutFor, layoutFor, readerLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -17,4 +17,10 @@ export function useReaderLayout(): ReaderLayout {
 export function useAppLayout(): AppLayout {
   const { width } = useWindowDimensions();
   return appLayoutFor(width);
+}
+
+/** A card over the screen for the current window: a bottom sheet on phones, a centred dialog on tablet and web. */
+export function useDialogLayout(): DialogLayout {
+  const { width } = useWindowDimensions();
+  return dialogLayoutFor(width);
 }

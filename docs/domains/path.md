@@ -73,7 +73,7 @@ break Today) and the streak; `firstMock` comes from the preview rule below.
 ## The taster (spine step 8)
 
 `TasterService` names the taster topic (`fever-of-unknown-origin`). It is always first on a new path, free, and never
-metered: R1-08's meter asks `TasterService.isTaster(slug)` and exempts it. Finishing it (learning's
+metered: billing's meter (R1-08) asks `TasterService.isTaster(slug)` and exempts it. Finishing it (learning's
 `POST /v1/learning/topics/:slug/complete`, which needs the doctor's place at the note's end) returns
 `firstFinish: true` when that call recorded their first finished topic, which the app turns into the First win screen.
 
@@ -103,6 +103,11 @@ asks first, then saves). The profile's `timezone` is the doctor's device zone: s
 (`PUT /v1/path/profile` `{ complete: true, timezone }`) and with every reminder, stored under its current IANA name
 (`Asia/Calcutta` → `Asia/Kolkata`; an unknown zone is `VALIDATION_FAILED`). Today cuts the doctor's days in it (India
 until one is sent). `GET /v1/path/profile` returns it as `timezone`.
+
+`DoctorZoneService.zoneOf(doctorId)` (exported) gives other contexts that zone, India when none was sent: billing's
+meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (in `path.module.ts`, with the profile
+store), which has no dependency on another context, so billing can import it without importing the planner (which
+reads learning, which asks billing's meter before it records progress).
 
 The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled job, the push adapter in
 `messaging`, WhatsApp) is a follow-up recorded in `LEDGER.md`. The push token is messaging's
