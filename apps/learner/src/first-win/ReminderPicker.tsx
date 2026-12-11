@@ -6,21 +6,20 @@ import { QUICK_TIMES, shiftTime, timeLabel } from './reminder';
 
 /**
  * "When should I remind you?" (board "First win"): three quick times and Other…, which opens a stepper (15-minute
- * steps, an hour at a time with the outer buttons) for any time of day.
+ * steps, an hour at a time with the outer buttons) for any time of day. The four chips share the row equally, like
+ * onboarding's daily time; the stepper under Other… shows the time it holds.
  */
 export function ReminderPicker({ time, onTime }: { time: string; onTime: (t: string) => void }) {
   const quick = (QUICK_TIMES as readonly string[]).includes(time);
   const [other, setOther] = useState(!quick);
   const chip = (key: string, label: string, selected: boolean, onPress: () => void) => (
-    <Button key={key} variant="chip" accessibilityRole="radio" selected={selected} label={label} onPress={onPress} />
+    <Button key={key} variant="chip" accessibilityRole="radio" selected={selected} label={label} onPress={onPress} style={styles.equal} />
   );
-  // Other… names the time it holds once that is not one of the quick times, so two chips never say the same time.
-  const otherLabel = other && !quick ? timeLabel(time) : 'Other…';
   return (
     <View>
       <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Reminder time">
         {QUICK_TIMES.map((t) => chip(t, timeLabel(t), !other && time === t, () => { setOther(false); onTime(t); }))}
-        {chip('other', otherLabel, other, () => setOther(true))}
+        {chip('other', 'Other…', other, () => setOther(true))}
       </View>
       {other ? (
         <View style={styles.stepper}>
@@ -38,7 +37,8 @@ export function ReminderPicker({ time, onTime }: { time: string; onTime: (t: str
 }
 
 const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.md },
+  chips: { flexDirection: 'row', gap: space.sm, marginTop: space.md },
+  equal: { flex: 1 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
   value: { flex: 1, textAlign: 'center', fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
 });

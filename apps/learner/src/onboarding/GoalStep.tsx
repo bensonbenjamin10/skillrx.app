@@ -13,7 +13,7 @@ import { useOnboarding } from './useOnboarding';
 
 /**
  * Spine steps 5–7: goal (specialty, exam), the exam date pre-filled from its usual calendar, and the daily time with
- * the server's preview; "Start my taster topic" finishes onboarding and opens the taster. Every tap saves, so leaving and coming back
+ * the server's preview; "Read my first topic" finishes onboarding and opens the taster. Every tap saves, so leaving and coming back
  * resumes here with the answers kept.
  */
 export function GoalStep() {
@@ -68,5 +68,11 @@ export function GoalStep() {
     starting,
     error: saveError,
   };
-  return <OnboardingFrame step={2}>{desktop ? <GoalChat {...props} /> : <GoalPhone {...props} />}</OnboardingFrame>;
+  // Back to where-you-stand: every answer is saved, so nothing on this step is lost by going back.
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
+  return (
+    <OnboardingFrame step={2} onBack={starting ? undefined : back}>
+      {desktop ? <GoalChat {...props} /> : <GoalPhone {...props} />}
+    </OnboardingFrame>
+  );
 }

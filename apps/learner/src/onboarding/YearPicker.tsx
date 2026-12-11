@@ -1,36 +1,36 @@
-import { color, font, space, touchTarget, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
 
-/** "Year of residency 1 2 3" (board "Where you stand"); shown for residents only. */
+/**
+ * "Year of residency" (board "Where you stand"); shown for residents only. The same equal-width chips as the daily
+ * time, so every choice among a few in onboarding looks and sizes alike.
+ */
 export function YearPicker({ value, onChange }: { value: number | null; onChange: (y: number) => void }) {
   return (
-    <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Year of residency">
+    <View style={styles.wrap}>
       <Text style={styles.label}>Year of residency</Text>
-      {[1, 2, 3].map((y) => {
-        const on = value === y;
-        return (
-          <Pressable
+      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Year of residency">
+        {[1, 2, 3].map((y) => (
+          <Button
             key={y}
+            variant="chip"
             accessibilityRole="radio"
             accessibilityLabel={`Year ${y}`}
-            accessibilityState={{ selected: on, checked: on }}
+            selected={value === y}
+            label={`Year ${y}`}
             onPress={() => onChange(y)}
-            style={[styles.year, on ? styles.on : styles.off]}
-          >
-            <Text style={[styles.num, on && styles.numOn]}>{y}</Text>
-          </Pressable>
-        );
-      })}
+            style={styles.equal}
+          />
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
-  label: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
-  year: { minWidth: touchTarget, minHeight: touchTarget, borderRadius: touchTarget / 2, alignItems: 'center', justifyContent: 'center' },
-  on: { backgroundColor: color.teal },
-  off: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
-  num: { fontFamily: font.ui, fontSize: type.body.size, color: color.ink },
-  numOn: { fontFamily: font.uiSemibold, color: color.onAccent },
+  wrap: { marginTop: space.lg, gap: space.sm },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.textSecondary },
+  row: { flexDirection: 'row', gap: space.sm },
+  equal: { flex: 1 },
 });

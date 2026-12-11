@@ -1,18 +1,31 @@
 import { DISPLAY_NAME_MAX } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 
 /** The field's teal border shows focus, so the browser's own focus ring is off (RN-Web accepts 'none'). */
 const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
 
+interface Props {
+  value: string;
+  onChange: (v: string) => void;
+  invalid?: boolean;
+  /** Bump to put the cursor in the field, which also brings it into view (Continue with no name). */
+  focusKey?: number;
+}
+
 /** "What should Rx call you?" (board "Where you stand"). */
-export function NameField({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
+export function NameField({ value, onChange, invalid, focusKey }: Props) {
   const [focused, setFocused] = useState(false);
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
+  useEffect(() => {
+    if (focusKey) input.current?.focus();
+  }, [focusKey]);
   return (
     <View style={styles.wrap}>
       <Text style={styles.label}>What should Rx call you?</Text>
       <TextInput
+        ref={input}
         accessibilityLabel="What should Rx call you?"
         placeholder="e.g. Dr Priya"
         placeholderTextColor={color.muted}
