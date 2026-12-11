@@ -1,21 +1,14 @@
 import { createHash } from 'node:crypto';
+import { copyWords } from './copy-lint.ts';
+import type { SourceFile, Violation } from './types.ts';
 
 /**
  * The CI-enforced rules of CLAUDE.md §3, as pure functions over (path, text) so they can be tested with fixtures.
  * A rule that blocks you is changed by an ADR, never by an exception here. The allowlist below is shrink-only.
  */
 
-export interface SourceFile {
-  /** repo-relative, forward slashes */
-  path: string;
-  text: string;
-}
-
-export interface Violation {
-  rule: string;
-  path: string;
-  message: string;
-}
+export type { SourceFile, Violation } from './types.ts';
+export { copyWords } from './copy-lint.ts';
 
 /** Shrink-only. Each entry names the rule, the file and the reason. Empty is the goal. */
 export const ALLOWLIST: ReadonlyArray<{ rule: string; path: string; reason: string }> = [];
@@ -230,30 +223,6 @@ export function typeScale(f: SourceFile): Violation[] {
   const code = stripComments(f.text);
   const n = code.match(/\bfontSize:\s*\d/g)?.length ?? 0;
   return n ? [{ rule: 'type-scale', path: f.path, message: `${n} raw fontSize value(s); use type.<step>.size from @skillrx/tokens` }] : [];
-}
-
-/**
- * The copy lint (fit-and-finish round 3, A3-09, B25): words the doctor reads in the learner app. "Block" is a retired
- * word (a note has sections), an ellipsis is one character ("…", never "...") and an apostrophe is curly ("can’t"). Checked in prose: JSX text, and
- * string literals with a space in them (so code like `'block'` or `...spread` is never prose).
- */
-const RETIRED = [
-  { re: /\bblocks?\b/i, say: '"block" is retired in copy; say section, part or note' },
-  { re: /\w\.\.\./, say: 'three dots; use the ellipsis "…"' },
-  { re: /[A-Za-z]'[A-Za-z]/, say: 'a straight apostrophe; use the curly one "’" (A3-15)' },
-];
-
-export function copyWords(f: SourceFile): Violation[] {
-  if (!/^apps\/learner\/.+\.tsx?$/.test(f.path) || isTest(f.path)) return [];
-  const code = stripComments(f.text);
-  const prose = [...code.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)].map((m) => m[2]!.replace(/\$\{[^}]*\}/g, '')).filter((t) => / /.test(t));
-  prose.push(...[...code.matchAll(/>([^<>{}=;]*[A-Za-z][^<>{}=;]*)</g)].map((m) => m[1]!));
-  const out: Violation[] = [];
-  for (const r of RETIRED) {
-    const hit = prose.find((t) => r.re.test(t));
-    if (hit) out.push({ rule: 'copy', path: f.path, message: `${r.say}: "${hit.trim().slice(0, 60)}"` });
-  }
-  return out;
 }
 
 /** Rule 6: migrations are generated, never hand-edited — every SQL file must be listed in the drizzle journal. */
