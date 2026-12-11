@@ -62,7 +62,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, surface, accen
 
 const styles = StyleSheet.create({
   bar: { borderBottomWidth: 1 },
-  row: { gap: 14, paddingRight: 8 },
+  row: { gap: 12 },
   tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
   text: { fontFamily: font.ui, fontSize: type.label.size },
   on: { fontFamily: font.uiSemibold },
