@@ -19,7 +19,7 @@ export interface ScreenProps {
   footer?: ReactNode;
   /** A side panel beside the column, shown on desktop only (width from the layout seam). */
   aside?: ReactNode;
-  /** Put the column on a white card on tablet; phones stay edge to edge, desktop sits beside its side panel. */
+  /** Put the column on a white card on tablet and web; phones stay edge to edge, a web step with a side panel sits beside it. */
   card?: boolean;
   /** A bar across the whole window above the content, inside the safe area (daily recall's close and progress). */
   header?: ReactNode;
@@ -40,7 +40,8 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
   const formTop = useFormTop();
   const form = kind === 'form' || kind === 'chat';
-  const carded = !!card && layoutClass === 'tablet';
+  // The white card from a tablet up; on the web a step beside its dark side panel is framed by the panel instead (A3-17).
+  const carded = !!card && (layoutClass === 'tablet' || (layoutClass === 'desktop' && asideWidth === 0));
   // Tablet and web forms: actions inside the column, under the content; only phones pin them.
   const inlineFooter = !!footer && form && layoutClass !== 'phone';
   const column = { width: contentWidth, alignSelf: 'center' as const };
