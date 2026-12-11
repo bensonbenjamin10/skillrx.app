@@ -135,10 +135,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   List, so each is its own site and the cookie is third-party (hence `SameSite=None`). Browsers that block
   third-party cookies (Safari, Firefox strict, Chrome with the setting) drop it. The app then falls back to a
   memory-only session: the token stays in the page's memory, refresh works, and a reload means signing in again.
-  **BLOCKING the web launch (not a note):** the learner web app does not launch until the API and the web app are
-  served on one site (for example `api.skillrx.app` and
-  `skillrx.app`), the web origin is in `CORS_ORIGINS`, and `AUTH_COOKIE_SAMESITE=lax`. Without it, Safari and
-  Firefox-strict doctors are signed out on every reload.
+  **Resolved on staging 11 Dec 2026 (D-26):** the API is `core.skillrx.app` and the web app `skillrx.app` (one site),
+  `https://skillrx.app` is in `CORS_ORIGINS` and `AUTH_COOKIE_SAMESITE=lax`. `core` must stay DNS-only in Cloudflare
+  (not proxied), or `TRUST_PROXY_HOPS` must become 2 and the Railway hostname be closed, so `req.ip` stays the doctor's.
+  Production needs the same before the web launch.
 - Sign-out and revocation end refresh at once; an access token already issued keeps working until it expires (at most
   15 minutes).
 - The dev sender (no Twilio keys) accepts `000000` and runs only with `APP_ENV=local` (local runs and the integration
