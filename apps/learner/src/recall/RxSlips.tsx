@@ -1,5 +1,6 @@
 import type { RecallSessionRxResponse } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type Reread = RecallSessionRxResponse['reread'][number];
@@ -12,7 +13,7 @@ export function RxSlips({ rx, onOpen }: { rx: RecallSessionRxResponse; onOpen: (
   return (
     <View style={styles.box} accessibilityLiveRegion="polite">
       <View style={styles.head}>
-        <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+        <RxMark size={24} />
         <Text style={styles.line}>{rx.line ?? 'Two minutes on these closes today’s slips:'}</Text>
       </View>
       {rx.reread.map((r) => (
@@ -28,11 +29,9 @@ export function RxSlips({ rx, onOpen }: { rx: RecallSessionRxResponse; onOpen: (
 const styles = StyleSheet.create({
   box: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14, gap: space.sm },
   head: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  mark: { width: 22, height: 22, borderRadius: 7, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { fontFamily: font.headingBold, fontSize: 9, color: color.onAccent },
-  line: { flex: 1, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  line: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, borderTopWidth: 1, borderTopColor: color.border, paddingLeft: 32 },
-  rowText: { flex: 1, fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
-  rowMeta: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  rowText: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
+  rowMeta: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   dim: { opacity: 0.85 },
 });

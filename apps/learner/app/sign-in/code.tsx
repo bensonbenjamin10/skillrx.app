@@ -1,9 +1,9 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
@@ -16,7 +16,7 @@ import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
 
-type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
+type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'sendRefused' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
 const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
 
@@ -49,7 +49,9 @@ export default function CodeEntry() {
   // Too many wrong codes: the server says when this device may try again; the boxes wait until then.
   const [lockLeft, restartLock] = useCountdown(0);
   const [code, setCode] = useState('');
-  const [busy, setBusy] = useState(false);
+  // What is in flight: checking the code, or sending a new one (on a named channel, or whichever the server picks).
+  const [doing, setDoing] = useState<{ kind: 'verify' } | { kind: 'resend'; to: CodeChannel | null } | null>(null);
+  const busy = doing !== null;
   const [focusKey, setFocusKey] = useState(0);
   const leaving = useRef(false);
   const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
@@ -65,7 +67,7 @@ export default function CodeEntry() {
   const verify = async (digits: string, termsVersion = terms.version) => {
     if (inflight.current) return;
     inflight.current = true;
-    setBusy(true);
+    setDoing({ kind: 'verify' });
     try {
       const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion });
       leaving.current = true;
@@ -93,7 +95,7 @@ export default function CodeEntry() {
       }
     } finally {
       inflight.current = false;
-      setBusy(false);
+      setDoing(null);
     }
   };
 
@@ -118,7 +120,7 @@ export default function CodeEntry() {
   const resend = async (to?: CodeChannel) => {
     if (inflight.current) return;
     inflight.current = true;
-    setBusy(true);
+    setDoing({ kind: 'resend', to: to ?? null });
     setProblem(null);
     setCode('');
     try {
@@ -127,10 +129,11 @@ export default function CodeEntry() {
       setAlternatives(r.alternatives);
       restart(r.resendAfterSeconds);
     } catch (e) {
-      setProblem({ kind: 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
+      // A send the limits refused keeps the server's words, with one line on why (codeProblemHelp).
+      setProblem({ kind: isCode(e, 'RATE_LIMITED') ? 'sendRefused' : 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
     } finally {
       inflight.current = false;
-      setBusy(false);
+      setDoing(null);
       setFocusKey((k) => k + 1);
     }
   };
@@ -142,43 +145,42 @@ export default function CodeEntry() {
     <SignInFrame holdBack={busy}>
       {desktop ? (
         <View style={styles.doneBox}>
-          <Text style={styles.step}>STEP 1 OF 2 · DONE</Text>
+          <Text style={styles.step}>Step 1 of 2 · done</Text>
           <View style={styles.doneRow}>
             <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
-              <Text style={styles.change}>Change</Text>
-            </Pressable>
+            <Button variant="link" label="Change" onPress={changeNumber} disabled={busy} />
           </View>
-          <Text style={[styles.step, styles.stepTwo]}>STEP 2 OF 2</Text>
+          <Text style={[styles.step, styles.stepTwo]}>Step 2 of 2</Text>
         </View>
       ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
       {desktop ? null : (
         <View style={styles.sentRow}>
           <Text style={styles.lede}>Sent to {shown}.</Text>
-          <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
-            <Text style={styles.change}>Change number</Text>
-          </Pressable>
+          <Button variant="link" label="Change number" onPress={changeNumber} disabled={busy} />
         </View>
       )}
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
       {shownProblem ? (
-        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
-          <Text style={[styles.problemText, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
+        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
+          <Text style={[styles.problemText, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
-          {help.sendNew ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
+          {help.sendNew ? (
+            <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />
+          ) : null}
           {shownProblem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
           {shownProblem.kind === 'terms' ? (
             <Button label="Accept and continue" onPress={() => { setProblem(null); void verify(code, terms.version); }} disabled={busy || code.length !== CODE_LENGTH} />
           ) : null}
         </View>
       ) : null}
-      {busy ? <Text style={styles.checking}>Checking…</Text> : null}
+      {doing?.kind === 'verify' ? <Text style={styles.checking}>Checking…</Text> : null}
       <CodeTools
         channel={channel}
         secondsLeft={left}
         alternatives={alternatives}
         busy={busy}
+        resending={doing?.kind === 'resend' ? (doing.to ?? 'again') : null}
         onPaste={onChange}
         onNoCode={() => setProblem({ kind: 'other', message: 'No 6-digit code on the clipboard. Copy it from the message, or type it.' })}
         onResend={(c) => void resend(c)}
@@ -192,24 +194,22 @@ export default function CodeEntry() {
 
 const styles = StyleSheet.create({
   doneBox: { gap: space.sm, marginBottom: space.xs },
-  step: { fontFamily: font.uiSemibold, fontSize: 13, letterSpacing: 0.4, color: color.muted },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
   stepTwo: { marginTop: 18 },
   doneRow: {
     flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface,
     borderColor: color.border, borderWidth: 1, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: space.lg,
   },
-  doneText: { flex: 1, fontFamily: font.ui, fontSize: 15, color: color.muted },
-  doneNumber: { fontFamily: font.heading, fontSize: 17, color: color.ink },
-  change: { fontFamily: font.uiSemibold, fontSize: 14, color: color.tealText },
-  hit: { minHeight: touchTarget, justifyContent: 'center' },
+  doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
-  title: { fontFamily: font.heading, fontSize: 28, lineHeight: 34, color: color.ink, marginTop: space.lg },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
-  problemText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.danger },
-  helpText: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.textSecondary },
+  problemText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.danger },
+  helpText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
   notice: { backgroundColor: color.tealTint },
   noticeText: { color: color.tealText },
-  checking: { marginTop: space.md, fontFamily: font.ui, fontSize: 13, color: color.muted },
+  checking: { marginTop: space.md, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   note: { marginTop: 14 },
 });

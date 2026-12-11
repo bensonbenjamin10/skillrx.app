@@ -1,43 +1,36 @@
-import { font, radius, touchTarget } from '@skillrx/tokens';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useReaderTheme } from './theme';
+import { font, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
+import { readerButtons, useReaderTheme } from './theme';
 import type { FinishState } from './useFinish';
 
 /**
  * The end of the note: Finish tells Rx the topic is done (then the first win, or Today). A failed send says so and
- * offers Try again; the doctor's place and answers are already saved.
+ * offers Try again; the doctor's place and answers are already saved. The action is the column's full width.
  */
 export function NoteEnd({ finish, finishedBefore, onFinish }: { finish: FinishState; finishedBefore: boolean; onFinish: () => void }) {
   const t = useReaderTheme();
-  const sending = finish.state === 'sending';
   const failed = finish.state === 'failed';
   return (
     <View style={[styles.end, { borderTopColor: t.border }]}>
       <Text style={[styles.text, { color: t.muted }]}>
         {failed
           ? finish.offline
-            ? "You're offline, so Rx couldn't mark this topic done. Your place and answers are saved."
+            ? "Couldn't reach SkillRx to mark this topic done. Check your connection and try again. Nothing you've done is lost."
             : "Couldn't mark this topic done. Your place and answers are saved."
           : "That's the note. Your place and answers are saved on every device you use."}
       </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ busy: sending, disabled: sending }}
-        disabled={sending}
+      <Button
+        label={failed ? 'Try again' : finishedBefore ? 'Back to Today' : 'Finish topic'}
+        busy={finish.state === 'sending'}
         onPress={onFinish}
-        style={({ pressed }) => [styles.button, { backgroundColor: t.teal }, (pressed || sending) && styles.dim]}
-      >
-        {sending ? <ActivityIndicator color={t.onAccent} accessibilityLabel="Finishing" /> : null}
-        <Text style={[styles.label, { color: t.onAccent }]}>{failed ? 'Try again' : finishedBefore ? 'Back to Today' : 'Finish topic'}</Text>
-      </Pressable>
+        colors={readerButtons(t)}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  end: { marginTop: 18, paddingTop: 18, borderTopWidth: 1, gap: 12 },
-  text: { fontFamily: font.ui, fontSize: 14, lineHeight: 20 },
-  button: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: touchTarget + 4, paddingHorizontal: 22, borderRadius: radius.lg },
-  label: { fontFamily: font.uiSemibold, fontSize: 16 },
-  dim: { opacity: 0.85 },
+  end: { marginTop: space.xl, paddingTop: space.xl, borderTopWidth: 1, gap: space.md },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
 });

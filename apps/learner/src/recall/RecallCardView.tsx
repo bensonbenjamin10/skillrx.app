@@ -1,6 +1,6 @@
 import type { ComponentRef, ReactNode } from 'react';
 import type { RecallCard } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusWhen } from './focus';
 import { chipOf, plain, splitBack } from './model';
@@ -52,7 +52,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
       {revealed ? (
         <View style={styles.answer}>
           {checked}
-          <Text style={styles.answerLabel}>ANSWER</Text>
+          <Text style={styles.answerLabel}>Answer</Text>
           <RichLine serif spans={answer} style={[why ? styles.answerText : styles.back, wide && (why ? styles.answerWide : styles.backWide)]} />
           {why ? <RichLine spans={why} style={[styles.why, wide && styles.whyWide]} /> : null}
           {/* What they picked belongs to the card's own wording, and repeats what "You wrote" already says. */}
@@ -108,29 +108,29 @@ const styles = StyleSheet.create({
   cardWide: { paddingTop: 28, paddingHorizontal: space.xxxl, paddingBottom: space.md },
   inner: { gap: 14 },
   chips: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
-  chip: { fontFamily: font.uiSemibold, fontSize: 12, borderRadius: 10, paddingVertical: 3, paddingHorizontal: space.sm, overflow: 'hidden' },
+  chip: { fontFamily: font.uiSemibold, fontSize: type.small.size, borderRadius: 10, paddingVertical: 3, paddingHorizontal: space.sm, overflow: 'hidden' },
   chipMiss: { color: color.amberText, backgroundColor: color.amberTint },
   chipNote: { color: color.tealText, backgroundColor: color.tealTint },
-  kind: { fontFamily: font.ui, fontSize: 12, color: color.muted },
-  front: { fontFamily: font.note, fontSize: 19, lineHeight: 28, color: color.ink },
-  frontWide: { fontSize: 21, lineHeight: 31 },
-  frontSmall: { fontSize: 16, lineHeight: 23, color: color.textSecondary },
+  kind: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
+  front: { fontFamily: font.note, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line, color: color.ink },
+  frontWide: { fontSize: type.title.size, lineHeight: type.title.line },
+  frontSmall: { fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   answer: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, gap: space.sm },
-  answerLabel: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.4, color: color.teal },
-  back: { fontFamily: font.note, fontSize: 17, lineHeight: 26, color: color.ink },
-  backWide: { fontSize: 19, lineHeight: 29 },
-  answerText: { fontFamily: font.noteSemibold, fontSize: 19, lineHeight: 28, color: color.ink },
-  answerWide: { fontSize: 21, lineHeight: 30 },
-  why: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
-  whyWide: { fontSize: 16, lineHeight: 24 },
-  picked: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
-  angle: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.textSecondary },
+  answerLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.teal },
+  back: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line, color: color.ink },
+  backWide: { fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line },
+  answerText: { fontFamily: font.noteSemibold, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line, color: color.ink },
+  answerWide: { fontSize: type.title.size, lineHeight: type.title.line },
+  why: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  whyWide: { fontSize: type.body.size, lineHeight: type.body.line },
+  picked: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  angle: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
   field: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, marginTop: 14 },
   hidden: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, paddingBottom: space.xs },
-  hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   source: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, marginTop: space.xs },
-  topic: { flex: 1, fontFamily: font.ui, fontSize: 13, color: color.muted },
+  topic: { flex: 1, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   end: { height: space.md },
   open: { minHeight: touchTarget, justifyContent: 'center' },
-  openText: { fontFamily: font.uiSemibold, fontSize: 13, color: color.teal },
+  openText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.teal },
 });

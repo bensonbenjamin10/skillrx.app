@@ -1,4 +1,4 @@
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../reader/theme';
 import { minutesLeftOf } from './model';
@@ -10,7 +10,7 @@ import { minutesLeftOf } from './model';
 export function MeterPill({ remainingSeconds }: { remainingSeconds: number }) {
   const t = useReaderTheme();
   const min = minutesLeftOf(remainingSeconds);
-  const label = `${min} min of free reading left · you'll finish this block`;
+  const label = `${min} min of free reading left · enough to finish this section`;
   return (
     <View style={[styles.wrap, { backgroundColor: t.page }]} pointerEvents="none">
       <View accessibilityRole="text" accessibilityLiveRegion="polite" accessibilityLabel={label} style={[styles.pill, { backgroundColor: t.meter }]}>
@@ -25,5 +25,5 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', paddingTop: 10, paddingBottom: 4, paddingHorizontal: 16 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, maxWidth: '100%' },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  text: { fontFamily: font.ui, fontSize: 13, lineHeight: 17, flexShrink: 1 },
+  text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, flexShrink: 1 },
 });

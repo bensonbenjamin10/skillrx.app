@@ -1,5 +1,5 @@
 import type { Reminder } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button, Screen } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -29,6 +29,8 @@ export function ReminderScreen() {
   const [time, setTime] = useState(DEFAULT_TIME);
   const [whatsapp, setWhatsapp] = useState(false);
   const [pushOn, setPushOn] = useState(false);
+  // Which action is in flight: it shows the spinner; the others wait (disabled) until it answers.
+  const [doing, setDoing] = useState<'save' | 'off'>('save');
 
   useEffect(() => {
     let live = true;
@@ -65,8 +67,27 @@ export function ReminderScreen() {
     saving.state === 'notificationsOff' ? null : (
       <View style={styles.footer}>
         {saving.state === 'failed' ? <Text style={styles.error} accessibilityRole="alert">{saving.message}</Text> : null}
-        <Button label={busy ? 'Saving…' : 'Save reminder'} onPress={() => void save(time, { push: pushOn, whatsapp }).then((ok) => ok && back())} disabled={busy} />
-        {load.reminder ? <Button label="Turn off reminder" variant="link" onPress={() => void turnOff().then((ok) => ok && back())} disabled={busy} /> : null}
+        <Button
+          label={busy && doing === 'save' ? 'Saving…' : 'Save reminder'}
+          onPress={() => {
+            setDoing('save');
+            void save(time, { push: pushOn, whatsapp }).then((ok) => ok && back());
+          }}
+          busy={busy && doing === 'save'}
+          disabled={busy && doing !== 'save'}
+        />
+        {load.reminder ? (
+          <Button
+            label={busy && doing === 'off' ? 'Turning off…' : 'Turn off reminder'}
+            variant="link"
+            onPress={() => {
+              setDoing('off');
+              void turnOff().then((ok) => ok && back());
+            }}
+            busy={busy && doing === 'off'}
+            disabled={busy && doing !== 'off'}
+          />
+        ) : null}
         <Button label="Cancel" variant="link" onPress={back} disabled={busy} />
       </View>
     );
@@ -88,9 +109,9 @@ export function ReminderScreen() {
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.3, color: color.ink },
-  lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: 16, lineHeight: 23, color: color.textSecondary },
-  h2: { marginTop: 26, fontFamily: font.heading, fontSize: 18, color: color.ink },
+  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3, color: color.ink },
+  lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
+  h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   footer: { gap: 6 },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.danger, textAlign: 'center' },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, textAlign: 'center' },
 });

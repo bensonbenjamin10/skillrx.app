@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { BONES, Button, Skeleton } from '@skillrx/ui';
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -28,5 +28,5 @@ export function Resume() {
 
 const styles = StyleSheet.create({
   box: { gap: space.sm },
-  text: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted, textAlign: 'center' },
+  text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textAlign: 'center' },
 });

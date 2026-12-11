@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button, Screen } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
@@ -39,7 +39,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
     saving.state === 'notificationsOff' ? null : (
       <View style={styles.footer}>
         {saving.state === 'failed' ? <Text style={styles.error} accessibilityRole="alert">{saving.message}</Text> : null}
-        <Button label={busy ? 'Saving…' : 'Set reminder and see my path'} onPress={onSet} disabled={busy} />
+        <Button label={busy ? 'Saving…' : 'Set reminder and see my path'} onPress={onSet} busy={busy} />
         <Button label="Not now" variant="link" onPress={toToday} disabled={busy} />
       </View>
     );
@@ -62,9 +62,9 @@ export function FirstWinScreen({ slug }: { slug: string }) {
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.3, color: color.ink },
-  lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: 16, lineHeight: 23, color: color.textSecondary },
-  h2: { marginTop: 26, fontFamily: font.heading, fontSize: 18, color: color.ink },
+  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3, color: color.ink },
+  lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
+  h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   footer: { gap: 6 },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.danger, textAlign: 'center' },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, textAlign: 'center' },
 });

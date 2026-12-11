@@ -1,8 +1,9 @@
 import type { McpConnectionList } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { StateView } from '../onboarding/StateView';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { API_URL } from '../api';
 import { useSession } from '../session/context';
 import { APP_NAME, type ConsentProblem, PROBLEM_WORDS, problemOf } from './words';
@@ -41,7 +42,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
 
   return (
     <View>
-      <Text style={styles.step}>AI APPS</Text>
+      <Text style={styles.step}>AI apps</Text>
       <Text accessibilityRole="header" style={styles.title}>Connect Claude or ChatGPT</Text>
       <Text style={styles.lede}>In Claude: Settings → Connectors → Add custom connector. In ChatGPT: Settings → Apps → Create. Use this address:</Text>
       <View style={styles.url}>
@@ -61,9 +62,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
                   {c.lastUsedAt ? ` · last used ${day(c.lastUsedAt)}` : ''}
                 </Text>
               </View>
-              <Pressable accessibilityRole="button" onPress={() => void disconnect(c.id)} disabled={busy === c.id} style={styles.hit}>
-                <Text style={styles.disconnect}>{busy === c.id ? 'Disconnecting…' : 'Disconnect'}</Text>
-              </Pressable>
+              <Button variant="link" destructive label={busy === c.id ? 'Disconnecting…' : 'Disconnect'} onPress={() => void disconnect(c.id)} busy={busy === c.id} />
             </View>
           ))
         : null}
@@ -72,17 +71,15 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: 13, letterSpacing: 0.4, color: color.muted },
-  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, marginTop: space.sm },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: space.sm },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   url: { marginTop: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: color.border, backgroundColor: color.frame },
-  urlText: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.ink },
-  label: { fontFamily: font.uiSemibold, fontSize: 14, color: color.ink, marginTop: space.xxl },
-  empty: { fontFamily: font.ui, fontSize: 14, color: color.muted, marginTop: space.sm },
+  urlText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink, marginTop: space.xxl },
+  empty: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted, marginTop: space.sm },
   item: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.sm, paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: color.border },
   itemText: { flex: 1, gap: 2 },
-  itemName: { fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
-  itemMeta: { fontFamily: font.ui, fontSize: 13, color: color.muted },
-  hit: { minHeight: touchTarget, justifyContent: 'center' },
-  disconnect: { fontFamily: font.uiSemibold, fontSize: 14, color: color.danger },
+  itemName: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
+  itemMeta: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
 });

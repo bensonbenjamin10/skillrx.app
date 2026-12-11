@@ -1,6 +1,5 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
 import { useSession } from '../session/context';
 import { useStartRecall } from './useStartRecall';
 
@@ -26,22 +25,14 @@ export function DueCardsButton({ open, onLeave }: { open: boolean; onLeave: () =
   }, [client, open]);
   if (!due) return null;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ busy: starting }}
+    <Button
+      variant="secondary"
+      busy={starting}
+      label={starting ? 'Starting…' : `Do your ${due} due ${due === 1 ? 'card' : 'cards'} now · free`}
       onPress={() => {
         onLeave();
         void start();
       }}
-      style={({ pressed }) => [styles.button, pressed && styles.dim]}
-    >
-      <Text style={styles.text}>{starting ? 'Starting…' : `Do your ${due} due ${due === 1 ? 'card' : 'cards'} now · free`}</Text>
-    </Pressable>
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  button: { minHeight: 48, borderRadius: radius.lg, borderWidth: 1.5, borderColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
-  text: { fontFamily: font.uiSemibold, fontSize: 15, color: color.tealText },
-  dim: { opacity: 0.85 },
-});

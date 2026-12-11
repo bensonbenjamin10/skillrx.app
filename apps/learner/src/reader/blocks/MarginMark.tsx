@@ -1,5 +1,5 @@
 import type { BlockMark } from '@skillrx/contracts';
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 
@@ -18,6 +18,6 @@ export function MarginMark({ mark }: { mark: BlockMark['mark'] | undefined }) {
 }
 
 const styles = StyleSheet.create({
-  tick: { position: 'absolute', left: -24, top: 4, fontFamily: font.uiSemibold, fontSize: 14 },
+  tick: { position: 'absolute', left: -24, top: 4, fontFamily: font.uiSemibold, fontSize: type.label.size },
   dot: { position: 'absolute', left: -21, top: 10, width: 9, height: 9, borderRadius: 5 },
 });

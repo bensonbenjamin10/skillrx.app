@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -15,7 +15,7 @@ interface Props {
   focusKey?: number;
 }
 
-const GAP = 10;
+const GAP = 8;
 
 /**
  * Six boxes over one real text field (board "SignUp"): typing, pasting and the OS one-time-code autofill all land
@@ -26,11 +26,9 @@ export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Prop
   useEffect(() => {
     if (focusKey) input.current?.focus();
   }, [focusKey]);
-  const { layoutClass, contentWidth } = useLayout('form');
-  const wide = layoutClass !== 'phone';
-  // Six boxes must fit the narrowest phone column (a 320-wide phone leaves 280): shrink below the drawn size.
-  const w = Math.min(wide ? 52 : 46, Math.floor((contentWidth - GAP * (CODE_LENGTH - 1)) / CODE_LENGTH));
-  const cell = { width: w, height: Math.round(w * 1.2) };
+  const wide = useLayout('form').layoutClass !== 'phone';
+  // The six boxes share the column's width (8 apart), so the row ends on the same edge as the title and the actions.
+  const cell = { height: wide ? 64 : 56 };
   return (
     <Pressable onPress={() => input.current?.focus()} accessible={false} style={[styles.row, disabled && styles.dim]}>
       {Array.from({ length: CODE_LENGTH }, (_, i) => {
@@ -43,7 +41,7 @@ export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Prop
             importantForAccessibility="no-hide-descendants"
             style={[styles.cell, cell, filled && styles.filled, next && !disabled && styles.next, invalid && styles.invalid]}
           >
-            <Text maxFontSizeMultiplier={1.2} style={[styles.digit, wide && styles.digitWide]}>{value[i] ?? ''}</Text>
+            <Text maxFontSizeMultiplier={1.2} style={styles.digit}>{value[i] ?? ''}</Text>
           </View>
         );
       })}
@@ -66,8 +64,9 @@ export function CodeCells({ value, onChange, disabled, invalid, focusKey }: Prop
 
 const styles = StyleSheet.create({
   dim: { opacity: 0.6 },
-  row: { flexDirection: 'row', gap: GAP, marginTop: space.xxl, alignSelf: 'flex-start' },
+  row: { flexDirection: 'row', gap: GAP, marginTop: space.xxl, alignSelf: 'stretch' },
   cell: {
+    flex: 1,
     borderWidth: 1,
     borderColor: color.control,
     borderRadius: radius.md,
@@ -78,8 +77,7 @@ const styles = StyleSheet.create({
   filled: { borderWidth: 1.5, borderColor: color.teal },
   next: { borderWidth: 1.5, borderColor: color.ink },
   invalid: { borderWidth: 1.5, borderColor: color.danger },
-  digit: { fontFamily: font.heading, fontSize: 22, color: color.ink },
-  digitWide: { fontSize: 24 },
+  digit: { fontFamily: font.heading, fontSize: type.title.size, color: color.ink },
   // Covers the boxes so a tap anywhere focuses it, but is invisible: the boxes show the digits.
   hidden: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.011, color: 'transparent' },
 });

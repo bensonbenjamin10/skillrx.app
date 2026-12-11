@@ -1,5 +1,6 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { PencilIcon } from './PencilIcon';
 
 export interface GoalRow {
   key: string;
@@ -10,7 +11,10 @@ export interface GoalRow {
   open?: boolean;
 }
 
-/** "Your goal": Specialty · Exam · Textbook, each with a pencil to change it (board "Goal"). */
+/**
+ * "Your goal": Specialty · Exam · Textbook, each with a pencil to change it (board "Goal"). The 20-point pencil and
+ * "set by Rx" end on the same right edge, the row's padding.
+ */
 export function GoalRows({ rows }: { rows: GoalRow[] }) {
   return (
     <View style={styles.card}>
@@ -24,9 +28,9 @@ export function GoalRows({ rows }: { rows: GoalRow[] }) {
               accessibilityLabel={`Change ${r.label.toLowerCase()}`}
               accessibilityState={{ expanded: !!r.open }}
               onPress={r.onChange}
-              style={[styles.edit, r.open && styles.editOpen]}
+              style={styles.edit}
             >
-              <Text style={styles.pencil}>{r.open ? '✓' : '✎'}</Text>
+              {r.open ? <Text style={styles.done}>✓</Text> : <PencilIcon tint={color.teal} />}
             </Pressable>
           ) : (
             <Text style={styles.byRx}>set by Rx</Text>
@@ -41,10 +45,10 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, overflow: 'hidden' },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: 14 },
   divider: { borderBottomWidth: 1, borderBottomColor: color.border },
-  label: { width: 88, fontFamily: font.ui, fontSize: 13, color: color.muted },
-  value: { flex: 1, fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
-  edit: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
-  editOpen: { backgroundColor: color.tealTint },
-  pencil: { fontSize: 17, color: color.teal },
-  byRx: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  label: { width: 88, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
+  value: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
+  // A full touch target whose icon sits at its right edge, so the pencil lines up with "set by Rx" above or below it.
+  edit: { width: touchTarget, height: touchTarget, alignItems: 'flex-end', justifyContent: 'center' },
+  done: { width: 20, textAlign: 'center', fontFamily: font.uiSemibold, fontSize: type.lead.size, color: color.teal },
+  byRx: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
 });

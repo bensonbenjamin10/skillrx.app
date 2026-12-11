@@ -1,4 +1,4 @@
-import { color, font, radius, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, touchTarget, type } from '@skillrx/tokens';
 import type { LayoutClass, RecallLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -86,12 +86,12 @@ const styles = StyleSheet.create({
   barPhone: { paddingTop: 4 },
   barWide: { gap: 14, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
-  x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
-  dots: { fontFamily: font.uiSemibold, fontSize: 22, lineHeight: 24, color: color.textSecondary },
+  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
+  dots: { fontFamily: font.uiSemibold, fontSize: type.title.size, lineHeight: type.title.line, color: color.textSecondary },
   where: { flex: 1, gap: 6 },
   whereWide: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16 },
-  label: { fontFamily: font.ui, fontSize: 13, lineHeight: 17, color: color.muted },
-  labelWide: { fontSize: 14 },
+  label: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  labelWide: { fontSize: type.label.size },
   back: { color: color.ink },
   track: { height: 4, borderRadius: 2, backgroundColor: color.border },
   trackWide: { width: 280 },
@@ -99,6 +99,6 @@ const styles = StyleSheet.create({
   spacer: { flex: 1 },
   keys: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   keyGroup: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  kbd: { minWidth: 18, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1, borderBottomWidth: 2, borderColor: color.control, borderRadius: 6, backgroundColor: color.surface, fontFamily: font.ui, fontSize: 12, color: color.textSecondary, textAlign: 'center', overflow: 'hidden' },
-  say: { fontFamily: font.ui, fontSize: 13, color: color.muted, marginLeft: 2 },
+  kbd: { minWidth: 18, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1, borderBottomWidth: 2, borderColor: color.control, borderRadius: 6, backgroundColor: color.surface, fontFamily: font.ui, fontSize: type.small.size, color: color.textSecondary, textAlign: 'center', overflow: 'hidden' },
+  say: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, marginLeft: 2 },
 });

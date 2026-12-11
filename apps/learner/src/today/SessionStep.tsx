@@ -1,4 +1,4 @@
-import { color, font } from '@skillrx/tokens';
+import { color, font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
 /**
@@ -30,12 +30,12 @@ const styles = StyleSheet.create({
   dotNow: { backgroundColor: color.teal },
   dotNext: { borderWidth: 1.5, borderColor: color.asideLine },
   dotDone: { backgroundColor: color.sessionChip, borderWidth: 1.5, borderColor: color.asideActive },
-  n: { fontFamily: font.uiSemibold, fontSize: 13, color: color.onAccent },
+  n: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.onAccent },
   nNext: { color: color.asideText },
   nDone: { color: color.asideActive },
   text: { flex: 1, gap: 1, paddingTop: 3 },
-  title: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
-  titleLarge: { fontSize: 18 },
-  line: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.asideText },
-  lineLarge: { fontSize: 14, lineHeight: 20 },
+  title: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
+  titleLarge: { fontSize: type.lead.size },
+  line: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText },
+  lineLarge: { fontSize: type.label.size, lineHeight: type.label.line },
 });

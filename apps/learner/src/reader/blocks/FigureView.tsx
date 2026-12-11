@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font, radius } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 6 },
   image: { width: '100%', aspectRatio: 4 / 3 },
   missing: { minHeight: 96, borderRadius: radius.md, padding: 14, justifyContent: 'center' },
-  alt: { fontFamily: font.ui, fontSize: 14, lineHeight: 20 },
-  caption: { fontFamily: font.ui, fontSize: 14, lineHeight: 21 },
-  credit: { fontFamily: font.ui, fontSize: 12, lineHeight: 17 },
+  alt: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  caption: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  credit: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
 });

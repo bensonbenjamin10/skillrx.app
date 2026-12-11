@@ -1,5 +1,5 @@
 import { indianMobileToE164, type CodeChannel } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -57,18 +57,19 @@ export default function PhoneEntry() {
       <View style={styles.field}>
         <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} invalid={!!error} />
         {error ? (
-          <Text accessibilityRole="alert" style={styles.error}>{error}</Text>
+          <Text accessibilityRole="alert" style={[styles.hint, styles.error]}>{error}</Text>
         ) : (
           <Text style={styles.hint}>Use the number you have WhatsApp on. No WhatsApp? We'll send an SMS.</Text>
         )}
       </View>
       <View style={styles.actions}>
-        <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} disabled={!!busy} />
+        <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} busy={busy === 'whatsapp'} disabled={busy === 'sms'} />
         <Button
           label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'}
           variant="link"
           onPress={() => void send('sms')}
-          disabled={!!busy}
+          busy={busy === 'sms'}
+          disabled={busy === 'whatsapp'}
         />
       </View>
       <TermsNote termsUrl={terms.url} />
@@ -77,10 +78,11 @@ export default function PhoneEntry() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.heading, fontSize: 28, lineHeight: 34, color: color.ink, marginTop: space.lg },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: 10 },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: 10 },
   field: { marginTop: 28, gap: space.sm },
-  hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger },
+  // Two lines are kept for the hint or the error that replaces it, so the actions never move when one swaps in.
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, minHeight: type.caption.line * 2, color: color.muted },
+  error: { color: color.danger },
   actions: { marginTop: space.xxl, marginBottom: space.lg, gap: space.xs },
 });

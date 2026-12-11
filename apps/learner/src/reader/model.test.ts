@@ -28,12 +28,18 @@ describe('the reader model', () => {
     expect(visibleBlocks(topic, 'mbbs')).toHaveLength(4);
     expect(visibleBlocks(topic, null)).toHaveLength(4);
   });
-  it('sections are the level-1 headings; minutes left counts the sections from here on', () => {
+  it('sections are the level-1 headings; minutes left is the topic estimate times the share still ahead', () => {
     const s = sectionsOf(topic.blocks);
     expect(s.map((x) => x.title)).toEqual(['One', 'Two']);
-    expect(minutesLeft(s, 0, 12, 0)).toBe(7);
-    expect(minutesLeft(s, 3, 12, 1)).toBe(3);
-    expect(minutesLeft([], 0, 12, 0.5)).toBe(6);
+    // At the top it is the topic's own estimate (what Today said), never the sections' sum (7).
+    expect(minutesLeft(s, 0, 4, 12)).toBe(12);
+    // Half through section One (4 of 7 weighted minutes): 2 + 3 of 7 still ahead.
+    expect(minutesLeft(s, 1, 4, 12)).toBe(9);
+    expect(minutesLeft(s, 3, 4, 12)).toBe(1);
+    expect(minutesLeft([], 2, 5, 12)).toBe(6);
+    // Only ever down as the doctor reads on.
+    const seq = [0, 1, 2, 3].map((i) => minutesLeft(s, i, 4, 12));
+    expect([...seq].sort((a, b) => b - a)).toEqual(seq);
   });
   it('page refs read "H21 p.134" and "H21 p.134–135"', () => {
     expect(pageLabel('H21', { from: 134 })).toBe('H21 p.134');
@@ -47,7 +53,7 @@ describe('the reader model', () => {
     expect([optionState('A', wrong, null, 'B'), optionState('B', wrong, null, 'B')]).toEqual(['wrongPick', 'answer']);
   });
   it('the explanation leads with why the pick felt right, only after a wrong pick', () => {
-    expect(tabsFor(q, 'A', false, true).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Cue', 'Options']);
+    expect(tabsFor(q, 'A', false, true).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
     expect(tabsFor(q, 'B', true, false).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
     expect(tabBody(q, 'pick', 'A')).toEqual([[{ text: 'felt' }]]);
   });
@@ -58,10 +64,11 @@ describe('the reader model', () => {
 
 describe('reader states', () => {
   it('says why a note did not open, and offers the way on', () => {
-    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline.", retry: true });
+    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", retry: true });
     expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
     expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
-    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null }).body).toBe("We couldn't reach SkillRx just now. Try again.");
+    // SkillRx not answering while the device has a network is not "offline" (review round 2).
+    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can't reach SkillRx", body: 'Check your connection and try again.', retry: true });
   });
 });
 

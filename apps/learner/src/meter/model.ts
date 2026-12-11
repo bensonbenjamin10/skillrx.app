@@ -45,6 +45,9 @@ export function whenBack(resetsAt: string | null, now: Date): string | null {
   return `on ${at.getDate()}/${at.getMonth() + 1} at ${clockLabel(at)}`;
 }
 
+/** The same moment, said shorter for a line of parts: "tomorrow, 6 am", "today, 6 am". */
+export const whenBackShort = (resetsAt: string | null, now: Date): string | null => whenBack(resetsAt, now)?.replace(' at ', ', ') ?? null;
+
 /** Whole rupees with Indian digit grouping: ₹3,999 and ₹1,23,456. */
 export function rupees(n: number): string {
   const s = String(Math.round(Math.abs(n)));
@@ -58,8 +61,40 @@ export function todayLine(m: Meter | null, now: Date): string | null {
   if (!m || m.state === 'unlimited' || m.state === 'exempt') return null;
   const total = Math.round(m.allowanceSeconds / 60);
   if (m.state === 'limit') {
-    const back = whenBack(m.resetsAt, now);
-    return `Free reading today · used up${back ? ` · back ${back}` : ''}`;
+    const back = whenBackShort(m.resetsAt, now);
+    return `Today's free reading is used up${back ? ` · back ${back}` : ''}`;
   }
   return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
+}
+
+/**
+ * Reads Today's meter once: its answer, or null (unknown) when it could not be read, so Today never acts on a stale
+ * meter. An answer that is no longer the latest read (`isCurrent`) is dropped.
+ */
+export function readTodayMeter(fetch: () => Promise<{ meter: Meter }>, isCurrent: () => boolean, set: (m: Meter | null) => void): Promise<void> {
+  return fetch().then(
+    (r) => {
+      if (isCurrent()) set(r.meter);
+    },
+    () => {
+      if (isCurrent()) set(null);
+    },
+  );
+}
+
+/**
+ * Today offers tomorrow's topic as a head start only once the meter is known and free reading is left: while it is
+ * unknown (loading, or it could not be read) the offer waits, so it never appears and then vanishes.
+ */
+export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !== null && m.state !== 'limit';
+
+/**
+ * The line where a note stops at the limit. A note with nothing open says when it opens again from the meter's reset
+ * ("…with free reading today at 6 am" between midnight and the reset, "tomorrow at 6 am" after it), never assuming
+ * tomorrow.
+ */
+export function limitEndLine(nothingOpen: boolean, resetsAt: string | null, now: Date): string {
+  if (!nothingOpen) return 'You finished this block. Your free time ends here.';
+  const back = whenBack(resetsAt, now);
+  return `Today's free reading is used up. This note opens again ${back ? `with free reading ${back}` : 'when free reading comes back'}.`;
 }

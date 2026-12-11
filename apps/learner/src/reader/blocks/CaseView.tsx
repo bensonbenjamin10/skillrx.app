@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -15,10 +15,10 @@ type CaseBlock = Extract<Block, { type: 'case' }>;
 export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageRef: string | null; question: (id: string) => ReactNode }) {
   const t = useReaderTheme();
   const [shown, setShown] = useState<Set<number>>(new Set());
-  const text = { fontFamily: font.note, fontSize: 16, lineHeight: 24, color: t.body };
+  const text = { fontFamily: font.note, fontSize: type.body.size, lineHeight: type.body.line, color: t.body };
   return (
     <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
-      <Text style={[styles.label, { color: t.muted }]}>{block.title ? `CASE · ${block.title.toUpperCase()}` : 'CASE'}<PageRef label={pageRef} /></Text>
+      <Text style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></Text>
       <Rich serif spans={block.presentation} style={text} />
       {block.steps.map((s, i) => (
         <View key={i} style={[styles.step, { borderTopColor: t.border }]}>
@@ -41,10 +41,10 @@ export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageR
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 10 },
-  label: { fontFamily: font.uiSemibold, fontSize: 12, lineHeight: 16, letterSpacing: 0.5 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   step: { borderTopWidth: 1, paddingTop: 10, gap: 8 },
-  prompt: { fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 21 },
+  prompt: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   reveal: { borderRadius: radius.md, padding: 12 },
   link: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: 15 },
+  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
 });

@@ -23,12 +23,23 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   form: { phone: null, tablet: 520, desktop: 520 },
   /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
   chat: { phone: null, tablet: 520, desktop: 620 },
-  reader: { phone: null, tablet: 680, desktop: 620 },
+  reader: { phone: null, tablet: 600, desktop: 620 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
   recallSplit: { phone: null, tablet: 1084, desktop: 680 },
 };
+
+/**
+ * Where a form or a conversation starts on tablet and web: top-aligned, this far below the top of its area (15% of the
+ * window's height, at most 120), never centred, so a card that grows (an error, a new chat bubble) grows downward and
+ * nothing above it moves. Phones start at the top.
+ */
+export const FORM_TOP = { share: 0.15, max: 120 } as const;
+
+export function formTopFor(width: number, height: number): number {
+  return layoutClassFor(width) === 'phone' ? 0 : Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
+}
 
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
 export const ASIDE_WIDTH = 480;
@@ -71,6 +82,13 @@ export const READER_ASIDES = {
   minWidthForPanel: 900,
 } as const;
 
+/**
+ * A note's table: below `minColumn` a column scrolls sideways rather than squeezing its words (wider on a phone, where
+ * words wrap sooner); on a phone a table that runs on keeps its first column (the row names) `stickyColumn` wide and
+ * still while the rest scrolls.
+ */
+export const READER_TABLE = { minColumn: { phone: 168, wide: 120 }, stickyColumn: 116 } as const;
+
 export function readerLayoutFor(width: number): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
@@ -90,7 +108,7 @@ export function readerLayoutFor(width: number): ReaderLayout {
  */
 export type AppNav = 'bar' | 'rail' | 'sidebar';
 
-export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 240 };
+export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 200 };
 const APP_GUTTER: Record<LayoutClass, number> = { phone: 16, tablet: 40, desktop: 40 };
 const APP_MAX_WIDTH = 1160;
 /** Below this main-column width the cards stack in one column. */

@@ -1,5 +1,5 @@
 import type { Confidence, OptionKey } from '@skillrx/contracts';
-import { font, readerTheme } from '@skillrx/tokens';
+import { font, readerTheme, type } from '@skillrx/tokens';
 import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
@@ -83,13 +83,11 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
-  const [tucked, setTucked] = useState(false);
-  const lastY = useRef(0);
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
-  const left = minutesLeft(sections, at, topicMinutes(topic, segment), progress);
+  const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
   const sectionNo = new Map(sections.map((s, i) => [s.blockId, i + 1] as const));
   const sectionMarks = sections.map((s, i) => {
@@ -101,11 +99,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    const y = e.nativeEvent.contentOffset.y;
-    if (layout.layoutClass === 'phone' && Math.abs(y - lastY.current) > 8) {
-      setTucked(y > 120 && y > lastY.current);
-      lastY.current = y;
-    }
   };
 
   const answerInNote = useCallback(
@@ -157,7 +150,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       onScroll={onScroll}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
           {offline ? (
@@ -167,8 +160,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
           ) : null}
         </>
       }
-      sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
-      panel={<ExplanationPanel>{panel ? explanation : null}</ExplanationPanel>}
+      sections={<SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
+      panel={panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -193,7 +186,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </View>
-      {cut ? <LimitEnd nothingOpen={m.readable! < 0} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
+      {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
     </ReaderScreen>
   );
@@ -203,6 +196,6 @@ const styles = StyleSheet.create({
   // Padding, not margin: the column's start is measured as this view's height.
   offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
   top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
-  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
-  titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
+  titleWide: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
 });

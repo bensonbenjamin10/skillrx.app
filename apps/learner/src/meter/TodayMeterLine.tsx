@@ -1,51 +1,32 @@
 import type { Meter } from '@skillrx/contracts';
-import { color, font, touchTarget } from '@skillrx/tokens';
-import { useFocusEffect } from 'expo-router';
+import { color, font, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../checkout/useSubscribe';
-import { useSession } from '../session/context';
 import { todayLine } from './model';
 import { PlansSheet } from './PlansSheet';
 
 /**
- * Today's quiet meter line (board "Today"): free reading left today, and Plans. Read from the server each time Today
- * comes into focus, and after subscribing from its Plans. Hidden with a plan, and while it cannot be read (it is a hint; the reader and the server decide).
+ * Today's quiet meter line (board "Today"): free reading left today, and Plans. The meter is Today's (`useTodayMeter`),
+ * read again after subscribing from these Plans. Hidden with a plan, and while it cannot be read (it is a hint; the
+ * reader and the server decide).
  */
-export function TodayMeterLine() {
-  const { client } = useSession();
-  const [meter, setMeter] = useState<Meter | null>(null);
+export function TodayMeterLine({ meter, reload }: { meter: Meter | null; reload: () => void }) {
   const [open, setOpen] = useState(false);
   // Subscribing from Today's Plans closes the sheet and reads the meter again: with a plan the line goes.
   const subscribe = useSubscribe(
     useCallback(() => {
       setOpen(false);
-      client.billing
-        .meter()
-        .then((r) => setMeter(r.meter))
-        .catch(() => undefined);
-    }, [client]),
-  );
-  useFocusEffect(
-    useCallback(() => {
-      let live = true;
-      client.billing
-        .meter()
-        .then((r) => live && setMeter(r.meter))
-        .catch(() => undefined);
-      return () => {
-        live = false;
-      };
-    }, [client]),
+      reload();
+    }, [reload]),
   );
   const line = todayLine(meter, new Date());
   if (!line) return null;
   return (
     <View style={styles.row}>
       <Text style={styles.text}>{line}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="See plans" onPress={() => setOpen(true)} style={styles.link}>
-        <Text style={styles.plans}>Plans</Text>
-      </Pressable>
+      <Button variant="link" label="Plans" accessibilityLabel="See plans" onPress={() => setOpen(true)} />
       <PlansSheet open={open} reason="browse" meter={meter} onClose={() => setOpen(false)} subscribe={subscribe} />
     </View>
   );
@@ -53,7 +34,5 @@ export function TodayMeterLine() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 4 },
-  text: { flex: 1, fontFamily: font.ui, fontSize: 12, lineHeight: 16, color: color.muted },
-  link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 4 },
-  plans: { fontFamily: font.uiSemibold, fontSize: 12, color: color.teal },
+  text: { flex: 1, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

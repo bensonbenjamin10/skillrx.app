@@ -1,5 +1,5 @@
 import { addMonths, formatMonthYear } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -48,9 +48,9 @@ export function DateStepper({ value, min, max, onChange }: Props) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, paddingVertical: space.xs, paddingHorizontal: 14 },
-  label: { flex: 1, fontFamily: font.ui, fontSize: 13, color: color.muted },
+  label: { flex: 1, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   step: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   off: { opacity: 0.3 },
-  arrow: { fontFamily: font.uiSemibold, fontSize: 22, color: color.tealText },
-  value: { minWidth: 88, textAlign: 'center', fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
+  arrow: { fontFamily: font.uiSemibold, fontSize: type.title.size, color: color.tealText },
+  value: { minWidth: 88, textAlign: 'center', fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
 });

@@ -21,9 +21,11 @@ describe('sign-in errors', () => {
     expect(lockoutMessage(0)).toBe('You can try a code again now.');
   });
   it('offers a new code after a wrong one once the resend wait is over, and at once for an expired one', () => {
-    expect(codeProblemHelp('invalid', 20)).toEqual({ note: "Code expired? We'll send a new one.", sendNew: false });
-    expect(codeProblemHelp('invalid', 0)).toEqual({ note: "Code expired? We'll send a new one.", sendNew: true });
+    expect(codeProblemHelp('invalid', 20)).toEqual({ note: null, sendNew: false });
+    expect(codeProblemHelp('invalid', 0)).toEqual({ note: null, sendNew: true });
     expect(codeProblemHelp('expired', 20)).toEqual({ note: null, sendNew: true });
     for (const k of ['locked', 'terms', 'termsFailed', 'other', '']) expect(codeProblemHelp(k, 0)).toEqual({ note: null, sendNew: false });
+    // Limits are mentioned only when a send was refused.
+    expect(codeProblemHelp('sendRefused', 0)).toEqual({ note: 'New codes are limited for each number, to keep your account safe.', sendNew: false });
   });
 });

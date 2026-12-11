@@ -1,4 +1,5 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 /** The five setup steps, in the order the doctor meets them (boards "Sign in (web)", "Onboarding (web)"). */
@@ -12,7 +13,7 @@ export function SetupAside({ current }: { current: number }) {
   return (
     <View style={styles.panel}>
       <View style={styles.brand}>
-        <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+        <RxMark size={32} />
         <Text style={styles.name}>SkillRx</Text>
       </View>
       <View style={styles.intro}>
@@ -49,26 +50,24 @@ export function SetupAside({ current }: { current: number }) {
 const styles = StyleSheet.create({
   panel: { flex: 1, backgroundColor: color.ink, paddingVertical: 40, paddingHorizontal: 48, gap: 28 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mark: { width: 36, height: 36, borderRadius: 11, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
-  name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 20 },
+  name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.lead.size },
   intro: { gap: space.md, marginTop: space.xxl },
-  title: { color: color.onAccent, fontFamily: font.heading, fontSize: 30, lineHeight: 38 },
-  lede: { color: color.asideText, fontFamily: font.ui, fontSize: 16, lineHeight: 24 },
+  title: { color: color.onAccent, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line },
+  lede: { color: color.asideText, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   steps: { gap: space.lg },
   step: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   dot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   done: { backgroundColor: color.teal },
   active: { borderWidth: 2, borderColor: color.asideActive },
   next: { borderWidth: 1.5, borderColor: color.asideLine },
-  tick: { color: color.onAccent, fontFamily: font.ui, fontSize: 12 },
-  stepText: { fontFamily: font.ui, fontSize: 15, color: color.asideMuted },
+  tick: { color: color.onAccent, fontFamily: font.ui, fontSize: type.small.size },
+  stepText: { fontFamily: font.ui, fontSize: type.label.size, color: color.asideMuted },
   stepActive: { color: color.onAccent },
   stepDone: { color: color.asideText },
   fill: { flex: 1 },
   sample: { backgroundColor: color.page, borderRadius: radius.xl - 2, padding: space.lg, gap: space.sm },
-  sampleLabel: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  sampleLabel: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
   pearl: { borderLeftWidth: 3, borderLeftColor: color.teal, paddingLeft: 10 },
-  pearlLabel: { fontFamily: font.uiSemibold, fontSize: 12, color: color.tealText },
-  pearlText: { fontFamily: font.ui, fontSize: 15, lineHeight: 21, color: color.ink },
+  pearlLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText },
+  pearlText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
 });

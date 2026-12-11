@@ -1,6 +1,6 @@
 import type { RecallCard } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
-import { RECALL_NOTE, RECALL_SOURCE, Screen, StatePanel, Toast, useRecallLayout } from '@skillrx/ui';
+import { RECALL_NOTE, RECALL_SOURCE, Screen, StatePanel, Toast, useFormTop, useRecallLayout } from '@skillrx/ui';
 import { router, useNavigation } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -72,6 +72,10 @@ export function RecallScreen() {
   const online = useOnline();
   const keys = useKeyboardUsed();
   const wide = layout.layoutClass !== 'phone';
+  // A tablet has height to spare: the card starts lower (as a form does), with its buttons right under it, so the
+  // screen is balanced without centring (a centred card would jump up as its answer opens).
+  const formTop = useFormTop();
+  const lower = layout.layoutClass === 'tablet' ? { paddingTop: formTop } : null;
   const split = layout.sourceWidth > 0;
   const run = load.state === 'ready' ? load.run : null;
   const card = run ? current(run) : null;
@@ -101,10 +105,12 @@ export function RecallScreen() {
   const overlay = <Toast text={menu.toast?.text ?? null} action={menu.toast?.action} onDone={menu.hideToast} />;
   const offline = !online && (card || done) ? <StatePanel announce="status" title={OFFLINE_TITLE} body={OFFLINE_RATING} chip={waiting ? waitingRatings(waiting) : undefined} /> : null;
 
-  if (!run || (!card && !done))
+  // Nothing due, or today's session already finished before this visit: a real empty state, not the done screen again.
+  const revisit = !!run && done && run.given.length === 0;
+  if (!run || (!card && !done) || revisit)
     return (
       <Screen kind="recall" header={header}>
-        <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} onRetry={retry} onToday={toToday} />
+        <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} ratedToday={revisit ? rated : 0} onRetry={retry} onToday={toToday} />
       </Screen>
     );
 
@@ -114,16 +120,18 @@ export function RecallScreen() {
     const actions = <RecallDoneActions next={next} onNext={onNext} onToday={toToday} />;
     return (
       <Screen kind="recall" header={header} overlay={overlay} footer={layout.pinnedActions ? actions : undefined}>
-        {offline}
-        <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} slips={slips ? <RxSlips rx={slips} onOpen={openBlock} /> : null} />
-        {layout.pinnedActions ? null : <View style={styles.actionsWide}>{actions}</View>}
+        <View style={lower}>
+          {offline}
+          <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} slips={slips ? <RxSlips rx={slips} onOpen={openBlock} /> : null} />
+          {layout.pinnedActions ? null : <View style={styles.actionsWide}>{actions}</View>}
+        </View>
       </Screen>
     );
   }
 
   const checking = rx.turn.phase === 'checking';
   const rxButtons = { draft: rx.turn.draft.trim().length > 0, checking, both: !!rx.angle, onCheck: () => void rx.check(), onShow: rx.show, suggested: rx.turn.check?.suggested ?? null };
-  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} />;
+  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} keys={keys} />;
   const onReportCheck = () => {
     const c = rx.turn.check;
     menu.report(card!, { reason: `Rx check${c ? ` (${c.verdict})` : ''} on "${rx.turn.sent ?? ''}"${c ? `: ${c.line}` : ''}`, onDone: rx.markReported });
@@ -153,10 +161,9 @@ export function RecallScreen() {
     return (
       <Screen kind={layout.screenKind} header={header} overlay={overlay} overlayClear={actionsHeight}>
         <View style={styles.split}>
-          <View style={[styles.cardColumn, { width: layout.contentWidth }]}>
+          <View style={[styles.cardColumn, lower, { width: layout.contentWidth }]}>
             {offline}
             {cardView}
-            <View style={styles.grow} />
             <View onLayout={(e) => setActionsHeight(e.nativeEvent.layout.height)}>{buttons}</View>
           </View>
           <View style={{ width: layout.sourceWidth }}>
@@ -169,7 +176,7 @@ export function RecallScreen() {
 
   return (
     <Screen kind="recall" header={header} overlay={overlay} footer={layout.pinnedActions ? buttons : undefined}>
-      <View style={[styles.column, wide && styles.columnWide]}>
+      <View style={[styles.column, wide && styles.columnWide, lower]}>
         {offline}
         {cardView}
         {layout.pinnedActions ? null : buttons}
@@ -189,7 +196,6 @@ const styles = StyleSheet.create({
   columnWide: { gap: space.xl, paddingTop: space.xxl },
   split: { flexGrow: 1, flexDirection: 'row', gap: RECALL_SOURCE.gap },
   cardColumn: { gap: space.lg },
-  grow: { flexGrow: 1 },
   note: { position: 'absolute', top: space.xxl },
   actionsWide: { marginTop: space.xxl },
 });

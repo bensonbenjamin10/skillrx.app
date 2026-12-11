@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -8,6 +8,7 @@ import { Connections } from '../src/connect-ai/Connections';
 import { ConsentFlow } from '../src/connect-ai/ConsentFlow';
 import { ProblemBox } from '../src/connect-ai/ProblemBox';
 import type { ConsentProblem } from '../src/connect-ai/words';
+import { noAnswerLine } from '../src/onboarding/errors';
 import { StateView } from '../src/onboarding/StateView';
 import { useSession } from '../src/session/context';
 import { setAfterSignIn } from '../src/sign-in/pending';
@@ -32,11 +33,11 @@ export default function ConnectAi() {
 
   let body;
   if (status === 'loading') body = <StateView />;
-  else if (status === 'unreachable') body = <StateView error="We couldn't reach SkillRx. Check your connection." onRetry={retry} />;
+  else if (status === 'unreachable') body = <StateView error={noAnswerLine()} onRetry={retry} />;
   else if (status === 'signedOut')
     body = (
       <View>
-        <Text style={styles.step}>CONNECT AN AI APP</Text>
+        <Text style={styles.step}>Connect an AI app</Text>
         <Text accessibilityRole="header" style={styles.title}>Sign in to continue</Text>
         <Text style={styles.lede}>
           {requestId ? 'An AI app asked to connect to SkillRx admin. ' : ''}Sign in with your admin WhatsApp number, and you’ll come
@@ -56,8 +57,8 @@ export default function ConnectAi() {
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: 13, letterSpacing: 0.4, color: color.muted },
-  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, marginTop: space.sm },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: space.sm },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   actions: { marginTop: space.xxl },
 });

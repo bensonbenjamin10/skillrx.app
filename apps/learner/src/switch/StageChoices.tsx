@@ -21,7 +21,7 @@ interface Props {
 }
 
 /**
- * "Where do you stand now?" (board "Switch"): the four stages, the chosen one with the doctor's detail. The year of
+ * "Where do you stand right now?" (board "Switch"): the four stages, the chosen one with the doctor's detail. The year of
  * residency shows for a doctor switching into residency, or for a resident who taps Resident to change their year.
  */
 export function StageChoices({ options, shown, saved, segment, year, onStage }: Props) {
@@ -30,7 +30,7 @@ export function StageChoices({ options, shown, saved, segment, year, onStage }: 
   const showYear = !!chosen?.hasResidencyYear && (segment !== saved.segment || yearOpen);
   const detail = shown.segment === segment ? stageDetail(options, shown) : null;
   return (
-    <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel="Where you stand now">
+    <View style={styles.cards} accessibilityRole="radiogroup" accessibilityLabel="Where you stand right now">
       {options.segments.map((s) => (
         <ChoiceCard
           key={s.id}

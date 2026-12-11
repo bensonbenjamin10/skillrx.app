@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countdown, dayLetter, examPhrase, greeting, longDate, topicLine } from './labels';
+import { countdown, dayName, examPhrase, greeting, longDate, topicLine } from './labels';
 
 describe('Today labels', () => {
   it('greets by the time of day', () => {
@@ -15,12 +15,10 @@ describe('Today labels', () => {
   });
   it('describes the topic step', () => {
     const t = { slug: 's', title: 'T', chapter: { number: 1, title: 'C' }, highYield: true, minutes: 15, noteMinutes: 12, checks: 3, sections: [], taster: false };
-    expect(topicLine(t, false)).toBe('Note · about 15 min · 3 checks inside');
-    expect(topicLine(t, true)).toBe('Topic note · about 15 min for you · 3 checks inside');
+    expect(topicLine(t)).toBe('Note · about 15 min · 3 checks inside');
   });
   it('names days and dates', () => {
-    expect(dayLetter('2026-12-10', false)).toBe('T');
-    expect(dayLetter('2026-12-10', true)).toBe('Thu');
+    expect(dayName('2026-12-10')).toBe('Thu');
     expect(longDate('2026-12-10')).toBe('Thursday, 10 December');
   });
 });

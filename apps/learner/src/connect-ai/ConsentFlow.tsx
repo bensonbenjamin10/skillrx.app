@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { StateView } from '../onboarding/StateView';
 import { useSession } from '../session/context';
@@ -28,5 +28,5 @@ export function ConsentFlow({ requestId }: { requestId: string }) {
 
 const styles = StyleSheet.create({
   leaving: { marginTop: space.xxl },
-  leavingText: { flex: 1, fontFamily: font.uiMedium, fontSize: 15, lineHeight: 22, color: color.ink },
+  leavingText: { flex: 1, fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
 });

@@ -1,4 +1,5 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { NavIcon } from './NavIcon';
@@ -18,7 +19,7 @@ export function AppNav({ kind, onMe }: { kind: NavKind; onMe: () => void }) {
     <View style={kind === 'bar' ? styles.bar : wide ? styles.sidebar : styles.rail} accessibilityRole="tablist">
       {kind === 'bar' ? null : (
         <View style={wide ? styles.brandWide : styles.brand}>
-          <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+          <RxMark size={32} />
           {wide ? <Text style={styles.name}>SkillRx</Text> : null}
         </View>
       )}
@@ -53,10 +54,8 @@ const styles = StyleSheet.create({
   sidebar: { flex: 1, gap: space.xs, paddingTop: space.xxl, paddingHorizontal: space.lg },
   brandWide: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.sm, paddingBottom: space.xxl },
   row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.md, borderRadius: 10 },
-  mark: { width: 36, height: 36, borderRadius: 10, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
-  name: { fontFamily: font.headingBold, fontSize: 20, color: color.ink },
-  label: { fontFamily: font.ui, fontSize: 12 },
-  rowLabel: { fontFamily: font.ui, fontSize: 15 },
+  name: { fontFamily: font.headingBold, fontSize: type.lead.size, color: color.ink },
+  label: { fontFamily: font.ui, fontSize: type.small.size },
+  rowLabel: { fontFamily: font.ui, fontSize: type.label.size },
   activeLabel: { fontFamily: font.uiSemibold },
 });

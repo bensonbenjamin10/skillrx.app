@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -52,6 +52,6 @@ const styles = StyleSheet.create({
   dotOn: { borderWidth: 6, borderColor: color.teal },
   dotOff: { borderWidth: 2, borderColor: color.muted },
   text: { flex: 1, gap: 2 },
-  title: { fontFamily: font.uiSemibold, fontSize: 16, color: color.ink },
-  sub: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
+  title: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.ink },
+  sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

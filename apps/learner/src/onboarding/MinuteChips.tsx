@@ -1,6 +1,7 @@
 import type { DailyMinutes } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { space } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { StyleSheet, View } from 'react-native';
 import { minutesLabel } from './labels';
 
 interface Props {
@@ -11,35 +12,26 @@ interface Props {
   compact?: boolean;
 }
 
-/** The daily-time chips: 15 min · 30 min · 45 min · 1 hr (board "Goal"). */
+/** The daily-time chips: 15 min · 30 min · 45 min · 1 hr (board "Goal"), the shared chip. */
 export function MinuteChips({ options, value, onChange, compact }: Props) {
   return (
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Daily time">
-      {options.map((m) => {
-        const on = value === m;
-        return (
-          <Pressable
-            key={m}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: on, checked: on }}
-            onPress={() => onChange(m)}
-            style={[styles.chip, compact ? styles.compact : styles.equal, on ? styles.on : styles.off]}
-          >
-            <Text style={[styles.label, on && styles.labelOn]}>{minutesLabel(m, compact)}</Text>
-          </Pressable>
-        );
-      })}
+      {options.map((m) => (
+        <Button
+          key={m}
+          variant="chip"
+          accessibilityRole="radio"
+          selected={value === m}
+          label={minutesLabel(m, compact)}
+          onPress={() => onChange(m)}
+          style={compact ? undefined : styles.equal}
+        />
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' },
-  chip: { minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   equal: { flex: 1 },
-  compact: { paddingHorizontal: space.xl },
-  off: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
-  on: { backgroundColor: color.tealTint, borderWidth: 2, borderColor: color.teal },
-  label: { fontFamily: font.ui, fontSize: 15, color: color.ink },
-  labelOn: { fontFamily: font.uiSemibold, color: color.tealText },
 });

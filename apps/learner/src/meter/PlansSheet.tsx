@@ -1,11 +1,11 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
-import { color, font, radius, touchTarget } from '@skillrx/tokens';
-import { StatePanel, useDialogLayout } from '@skillrx/ui';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { Button, StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
 import { noticeFor, payLine } from '../checkout/model';
-import { OFFLINE_TITLE } from '../states/copy';
+import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { whenBack } from './model';
@@ -19,7 +19,7 @@ interface Props {
   reason: 'limit' | 'browse';
   meter: Meter | null;
   onClose: () => void;
-  /** "Come back tomorrow": leave the reader for Today. */
+  /** At the limit, "Back to Today": leave the reader. "Not now" only ever closes the sheet. */
   onLeave?: () => void;
   /** Buying a plan (R1-09), owned by the screen so a pending payment outlives the sheet. */
   subscribe: Subscribe;
@@ -48,7 +48,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const title = reason === 'limit' ? (minutes ? `That's today's ${minutes} free minutes` : "That's today's free time") : 'Plans';
   const body =
     reason === 'limit'
-      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
+      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free reading resets ${back}.` : ''}`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
   const canBuy = subscribe.supported && !!(subscribe.via === 'store' ? data?.storeAvailable : data?.checkoutAvailable);
@@ -77,25 +77,24 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         <Plans data={data} load={load} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
         {data ? (
           <>
-            <View style={wide ? styles.grid : undefined}>
-              {wide ? (
-                data.benefits.map((b) => <Text key={b} style={[styles.benefit, styles.cell]}>{`✓  ${b}`}</Text>)
-              ) : (
-                <Text style={styles.benefit}>{`✓ ${data.benefits.join(' · ')}`}</Text>
-              )}
+            {/* What a plan opens, as a two-column checklist on every size (never a run-on line). */}
+            <View style={styles.grid} accessibilityRole="list">
+              {data.benefits.map((b) => (
+                <View key={b} style={styles.cell}>
+                  <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
+                  <Text style={styles.benefit}>{b}</Text>
+                </View>
+              ))}
             </View>
             {noticeFor(phase) ? (
               <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
             ) : (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityState={{ disabled: !canBuy || busy, busy }}
-                disabled={!canBuy || busy || !plan}
+              <Button
+                label={!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}
+                busy={busy}
+                disabled={!canBuy || !plan}
                 onPress={() => plan && subscribe.start(plan)}
-                style={({ pressed }) => [styles.primary, !canBuy && styles.primaryOff, (pressed || busy) && canBuy && styles.dim]}
-              >
-                <Text style={canBuy ? styles.primaryText : styles.primaryOffText}>{!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}</Text>
-              </Pressable>
+              />
             )}
             <Text style={styles.small}>
               {payLine(canBuy, subscribe.via, Platform.OS)}
@@ -104,9 +103,8 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
-          <Pressable accessibilityRole="button" onPress={reason === 'limit' && onLeave ? onLeave : onClose} style={styles.link}>
-            <Text style={styles.linkText}>{reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'}</Text>
-          </Pressable>
+          <Button variant="link" label="Not now" onPress={onClose} />
+          {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : null}
         </View>
       </ScrollView>
     </View>
@@ -135,8 +133,8 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
       <StatePanel
         framed={false}
         announce={load.offline ? 'status' : 'alert'}
-        title={load.offline ? OFFLINE_TITLE : "Couldn't load the plans."}
-        body={load.offline ? "The plans load as soon as you're back. Your place is saved." : 'Your place is saved. Try again.'}
+        title={load.offline ? OFFLINE_COPY.title : "Couldn't load the plans."}
+        body={load.offline ? OFFLINE_COPY.body : 'Your place is saved. Try again.'}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
     );
@@ -154,28 +152,22 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '80%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: 32, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
   close: { position: 'absolute', top: 16, right: 16, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
+  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: 12 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: 12 },
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink },
-  titleWide: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, paddingRight: 40 },
-  body: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
-  bodyWide: { fontSize: 16, lineHeight: 24 },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
+  body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  bodyWide: { fontSize: type.body.size, lineHeight: type.body.line },
   plans: { gap: 12, paddingTop: 4 },
   plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
-  cell: { width: '50%' },
-  benefit: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
-  primary: { minHeight: 52, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
-  primaryOff: { backgroundColor: color.meterTint },
-  primaryOffText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.textSecondary },
-  primaryText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
-  dim: { opacity: 0.85 },
-  small: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted, textAlign: 'center' },
-  links: { flexDirection: 'row', justifyContent: 'center' },
-  link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 12 },
-  linkText: { fontFamily: font.ui, fontSize: 14, color: color.textSecondary },
+  cell: { width: '50%', flexDirection: 'row', gap: space.sm, paddingRight: space.sm },
+  tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
+  benefit: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
+  links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: space.lg },
 });

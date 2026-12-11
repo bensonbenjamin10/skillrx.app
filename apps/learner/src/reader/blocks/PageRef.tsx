@@ -1,4 +1,4 @@
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { Text } from 'react-native';
 import { useReaderTheme } from '../theme';
 
@@ -9,5 +9,5 @@ import { useReaderTheme } from '../theme';
 export function PageRef({ label }: { label: string | null }) {
   const t = useReaderTheme();
   if (!label) return null;
-  return <Text style={{ fontFamily: font.ui, fontSize: 11, color: t.muted, letterSpacing: 0 }}>{`  ${label}`}</Text>;
+  return <Text style={{ fontFamily: font.ui, fontSize: type.small.size, color: t.muted, letterSpacing: 0 }}>{`  ${label}`}</Text>;
 }

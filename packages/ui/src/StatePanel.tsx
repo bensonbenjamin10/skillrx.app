@@ -1,6 +1,7 @@
-import { font, radius, space, touchTarget } from '@skillrx/tokens';
+import { font, radius, space, type } from '@skillrx/tokens';
 import { useEffect } from 'react';
-import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
+import { Button } from './Button';
 import { type Announce, announceProps, paletteWith, spokenStatus, type StatePalette } from './states';
 
 const web = Platform.OS === 'web';
@@ -39,45 +40,34 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
   }, [announce, title, body, chip]);
   return (
     <View {...announceProps(announce, web)} style={[styles.box, framed && [styles.framed, { backgroundColor: p.surface, borderColor: p.border }]]}>
-      <Text style={[styles.title, { color: p.title }]}>{title}</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: p.title }]}>{title}</Text>
       {body ? <Text style={[styles.body, { color: p.body }]}>{body}</Text> : null}
       {chip ? (
         <View style={[styles.chip, { backgroundColor: p.chip }]}>
           <Text style={[styles.chipText, { color: p.quiet }]}>{chip}</Text>
         </View>
       ) : null}
-      {actions.map((a) =>
-        a.kind === 'quiet' ? (
-          <Pressable key={a.label} accessibilityRole="button" accessibilityState={{ disabled: !!a.disabled }} disabled={a.disabled} onPress={a.onPress} style={styles.quiet}>
-            <Text style={[styles.quietText, { color: p.quiet }]}>{a.label}</Text>
-          </Pressable>
-        ) : (
-          <Pressable
-            key={a.label}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !!a.disabled }}
-            disabled={a.disabled}
-            onPress={a.onPress}
-            style={({ pressed }) => [styles.primary, { backgroundColor: p.accent }, (pressed || a.disabled) && styles.dim]}
-          >
-            <Text style={[styles.primaryText, { color: p.onAccent }]}>{a.label}</Text>
-          </Pressable>
-        ),
-      )}
+      {actions.map((a) => (
+        <Button
+          key={a.label}
+          label={a.label}
+          onPress={a.onPress}
+          disabled={a.disabled}
+          variant={a.kind === 'quiet' ? 'link' : 'primary'}
+          style={a.kind === 'quiet' ? styles.quiet : undefined}
+          colors={{ accent: p.accent, onAccent: p.onAccent, text: a.kind === 'quiet' ? p.quiet : p.accent }}
+        />
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  box: { gap: 10 },
-  framed: { padding: 18, borderRadius: radius.xl, borderWidth: 1 },
-  title: { fontFamily: font.ui, fontSize: 15, lineHeight: 21 },
-  body: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
+  box: { gap: space.md },
+  framed: { padding: space.xxl, borderRadius: radius.xl, borderWidth: 1 },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
+  body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   chip: { alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: radius.pill },
-  chipText: { fontFamily: font.ui, fontSize: 13 },
-  primary: { minHeight: touchTarget, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
-  primaryText: { fontFamily: font.uiSemibold, fontSize: 15 },
-  quiet: { minHeight: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  quietText: { fontFamily: font.ui, fontSize: 14 },
-  dim: { opacity: 0.6 },
+  chipText: { fontFamily: font.ui, fontSize: type.caption.size },
+  quiet: { alignSelf: 'center' },
 });

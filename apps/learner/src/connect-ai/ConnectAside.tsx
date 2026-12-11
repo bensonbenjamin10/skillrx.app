@@ -1,4 +1,5 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 const POINTS = [
@@ -13,7 +14,7 @@ export function ConnectAside() {
   return (
     <View style={styles.panel}>
       <View style={styles.brand}>
-        <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+        <RxMark size={32} />
         <Text style={styles.name}>SkillRx admin</Text>
       </View>
       <View style={styles.intro}>
@@ -39,17 +40,15 @@ export function ConnectAside() {
 const styles = StyleSheet.create({
   panel: { flex: 1, backgroundColor: color.ink, paddingVertical: 40, paddingHorizontal: 48, gap: 28 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mark: { width: 36, height: 36, borderRadius: 11, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
-  name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 20 },
+  name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.lead.size },
   intro: { gap: space.md, marginTop: space.xxl },
-  title: { color: color.onAccent, fontFamily: font.heading, fontSize: 30, lineHeight: 38 },
-  lede: { color: color.asideText, fontFamily: font.ui, fontSize: 16, lineHeight: 24 },
+  title: { color: color.onAccent, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line },
+  lede: { color: color.asideText, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   points: { gap: space.lg },
   point: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.asideActive, marginTop: 7 },
-  pointText: { flex: 1, color: color.asideText, fontFamily: font.ui, fontSize: 15, lineHeight: 22 },
+  pointText: { flex: 1, color: color.asideText, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   fill: { flex: 1 },
   note: { borderRadius: radius.lg, borderWidth: 1, borderColor: color.asideLine, padding: space.lg },
-  noteText: { color: color.asideMuted, fontFamily: font.ui, fontSize: 13, lineHeight: 19 },
+  noteText: { color: color.asideMuted, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { GoalEditor } from './GoalEditor';
@@ -43,21 +43,21 @@ export function GoalPhone(p: GoalProps) {
       <View style={phone ? styles.fill : styles.gap} />
       {p.error ? <Text accessibilityRole="alert" style={styles.error}>{p.error}</Text> : null}
       <View style={styles.actions}>
-        <Button label={p.starting ? 'Starting…' : 'Start my taster topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
+        <Button label={p.starting ? 'Starting…' : 'Read my first topic'} onPress={p.onStart} busy={p.starting} disabled={!p.minutes} />
       </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink, marginTop: 22, marginBottom: space.md },
-  note: { marginTop: 6, fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, marginTop: 22, marginBottom: space.md },
+  note: { marginTop: 6, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   ask: { marginTop: 22 },
   chips: { marginTop: space.md },
   preview: { marginTop: space.md },
-  line: { marginTop: space.sm, fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  line: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   fill: { flexGrow: 1, minHeight: space.xxl },
   gap: { height: space.xxl },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger, marginBottom: space.sm },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, marginBottom: space.sm },
   actions: { marginBottom: space.sm },
 });

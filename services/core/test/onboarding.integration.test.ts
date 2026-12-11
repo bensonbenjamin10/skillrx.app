@@ -114,7 +114,7 @@ describe('a new doctor sets up their path: name, stage, goal, daily time, start'
     expect((await call('GET', '/v1/path/profile')).json.profile).toMatchObject({ dailyMinutes: 45, specialtyId: 'general-medicine' });
   });
 
-  it('"Start my taster topic" completes onboarding; the next app start goes home', async () => {
+  it('"Read my first topic" completes onboarding; the next app start goes home', async () => {
     const r = await call('PUT', '/v1/path/profile', { complete: true });
     expect(r.json.profile.step).toBe('done');
     const at = r.json.profile.completedAt;

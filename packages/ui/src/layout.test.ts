@@ -12,7 +12,7 @@ describe('layout seam', () => {
     expect(layoutFor(390, 'reader')).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0 });
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
-    expect(layoutFor(1194, 'reader').contentWidth).toBe(680);
+    expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
     expect(layoutFor(1440, 'reader').contentWidth).toBe(620);
   });
   it('never exceeds the window in a narrow split view', () => {
@@ -38,7 +38,7 @@ describe('reader frame', () => {
   });
   it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
-    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 680 });
+    expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
   it('web: wider panels and the 620 measure (board "Reader, web")', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
@@ -55,9 +55,9 @@ describe('app frame (Today)', () => {
     expect(appLayoutFor(1194)).toMatchObject({ nav: 'rail', navWidth: 96, contentWidth: 1018, columns: 2 });
     expect(appLayoutFor(834)).toMatchObject({ nav: 'rail', columns: 1 });
   });
-  it('web: a 240-pt sidebar and a main column capped at 1160 (board "Today, web")', async () => {
+  it('web: a 200-pt sidebar (two items need no more) and a main column capped at 1160 (board "Today, web")', async () => {
     const { appLayoutFor } = await import('./layout');
-    expect(appLayoutFor(1440)).toMatchObject({ nav: 'sidebar', navWidth: 240, contentWidth: 1120, columns: 2 });
+    expect(appLayoutFor(1440)).toMatchObject({ nav: 'sidebar', navWidth: 200, contentWidth: 1160, columns: 2 });
     expect(appLayoutFor(2560).contentWidth).toBe(1160);
   });
 });
@@ -96,5 +96,14 @@ describe('recall frame', () => {
     expect(recallLayoutFor(1200)).toMatchObject({ contentWidth: 680, noteWidth: Math.floor((1200 - 80 - 680) / 2 - 32) });
     expect(recallLayoutFor(1194).noteWidth).toBe(0);
     expect(recallLayoutFor(1440)).toMatchObject({ sourceWidth: 0, screenKind: 'recall' });
+  });
+});
+
+describe('form top', () => {
+  it('top-aligns forms on tablet and web at min(15% of the height, 120); phones start at the top', async () => {
+    const { formTopFor } = await import('./layout');
+    expect(formTopFor(390, 844)).toBe(0);
+    expect(formTopFor(834, 1194)).toBe(120);
+    expect(formTopFor(1194, 600)).toBe(90);
   });
 });

@@ -1,5 +1,5 @@
 import type { TopicSummary } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
 /**
@@ -8,7 +8,7 @@ import { StyleSheet, Text, View } from 'react-native';
  */
 export function WinStats({ summary, cards }: { summary: TopicSummary; cards: number | null }) {
   const tiles = [
-    { value: String(summary.blocksRead), label: 'blocks in this topic' },
+    { value: String(summary.blocksRead), label: 'sections read' },
     summary.checksAnswered
       ? { value: `${summary.checksRight}/${summary.checksAnswered}`, label: summary.checksRight === 1 && summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },
@@ -36,7 +36,7 @@ export function WinStats({ summary, cards }: { summary: TopicSummary; cards: num
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 10, marginTop: space.xl },
   tile: { flex: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 14, padding: space.md, gap: 2 },
-  value: { fontFamily: font.headingBold, fontSize: 24, color: color.ink },
-  label: { fontFamily: font.ui, fontSize: 13, color: color.muted },
-  next: { marginTop: space.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 14, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary, overflow: 'hidden' },
+  value: { fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
+  label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
+  next: { marginTop: space.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 14, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, overflow: 'hidden' },
 });

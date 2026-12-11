@@ -1,6 +1,7 @@
 import type { PathProfile } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
 import { PreviewStrip } from '../onboarding/PreviewStrip';
 import { changeLines, NO_CHANGE } from './model';
 import type { Preview } from './useSwitch';
@@ -24,9 +25,7 @@ export function ChangeNote({ saved, preview, needsYear, wide, onRetry }: Props) 
     return (
       <View style={[styles.box, styles.row]}>
         <Text accessibilityRole="alert" style={[styles.text, styles.error]}>{preview.message}</Text>
-        <Pressable accessibilityRole="button" onPress={onRetry} style={styles.retry}>
-          <Text style={styles.link}>Try again</Text>
-        </Pressable>
+        <Button variant="link" label="Try again" onPress={onRetry} />
       </View>
     );
   if (preview.state === 'loading')
@@ -46,11 +45,9 @@ export function ChangeNote({ saved, preview, needsYear, wide, onRetry }: Props) 
 const styles = StyleSheet.create({
   stack: { gap: space.sm },
   box: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, gap: 2 },
-  note: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
-  text: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  note: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   error: { flex: 1, color: color.danger },
-  retry: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.sm },
-  link: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
   bone: { height: 88, backgroundColor: color.skeleton },
 });

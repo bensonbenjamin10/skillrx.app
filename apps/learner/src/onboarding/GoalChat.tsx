@@ -1,5 +1,5 @@
 import { formatMonthYear } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { AnswerBubble } from './AnswerBubble';
@@ -63,7 +63,7 @@ export function GoalChat(p: GoalProps) {
       ) : null}
       {p.error ? <Text accessibilityRole="alert" style={[styles.indent, styles.error]}>{p.error}</Text> : null}
       <View style={[styles.indent, styles.start]}>
-        <Button label={p.starting ? 'Starting…' : 'Start my taster topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
+        <Button label={p.starting ? 'Starting…' : 'Read my first topic'} onPress={p.onStart} busy={p.starting} disabled={!p.minutes} />
         <Text style={styles.hint}>Click any answer above to change it</Text>
       </View>
     </View>
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   indent: { marginLeft: 48 },
   chips: { marginTop: 6 },
   bold: { fontFamily: font.uiSemibold },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger },
   start: { flexDirection: 'row', alignItems: 'center', gap: space.lg, marginTop: space.md },
-  hint: { fontFamily: font.ui, fontSize: 14, color: color.muted },
+  hint: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
 });
