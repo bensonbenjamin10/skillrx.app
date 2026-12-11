@@ -64,9 +64,10 @@ export class DrizzleCards implements Cards {
 
   async make(c: NewCard): Promise<void> {
     // One statement: insert, or on the same source take the stronger reason only (a lower priority).
+    // clock_timestamp, not now(): cards made in one transaction keep the order they were made in (note order).
     await this.handle.db
       .insert(cards)
-      .values(c)
+      .values({ ...c, createdAt: sql`clock_timestamp()` })
       .onConflictDoUpdate({
         target: [cards.doctorId, cards.topicSlug, cards.sourceKind, cards.sourceId],
         set: {
