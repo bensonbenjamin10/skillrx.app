@@ -1,6 +1,6 @@
 import type { Confidence, OptionKey } from '@skillrx/contracts';
 import { font, readerTheme } from '@skillrx/tokens';
-import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
+import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -15,7 +15,7 @@ import { ReaderTopBar } from './ReaderTopBar';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
-import { useReaderTheme, type ThemePref } from './theme';
+import { readerPalette, useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
@@ -27,6 +27,8 @@ import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
+import { useOnline, useWhenBackOnline } from '../network/useOnline';
+import { readerBanner } from '../states/model';
 
 interface Props {
   slug: string;
@@ -52,7 +54,10 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   // A 402 METER_LIMIT on a save or an answer is the limit: the meter is read again and the plans open.
   const limitRef = useRef(() => {});
   const onLimit = useCallback(() => limitRef.current(), []);
-  const { answers, marks, misses, answer, retry } = useAnswers(slug, state, onLimit);
+  const { answers, marks, misses, answer, retry, retryAll, waiting } = useAnswers(slug, state, onLimit);
+  // Offline (board "States"): the note stays open, picks wait on the device and are sent by themselves once back.
+  const offline = readerBanner(useOnline(), waiting);
+  useWhenBackOnline(retryAll, waiting > 0);
   const pos = usePosition(slug, ids, state.position, state.furthestBlockId, onLimit);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
@@ -148,6 +153,11 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
+          {offline ? (
+            <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
+              <StatePanel announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
+            </View>
+          ) : null}
         </>
       }
       sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
@@ -184,6 +194,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
 
 const styles = StyleSheet.create({
   // Padding, not margin: the column's start is measured as this view's height.
+  offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
   top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
   title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
   titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },

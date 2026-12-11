@@ -20,6 +20,8 @@ describe('tokens', () => {
     ['amber text on tint', color.amberText, color.amberTint],
     ['india on tint', color.india, color.indiaTint],
     ['secondary on the meter', color.textSecondary, color.meterTint],
+    ['secondary on a state chip', color.textSecondary, color.stateChip],
+    ['muted on a state card', color.muted, color.surface],
   ])('%s meets AA 4.5:1', (_n, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

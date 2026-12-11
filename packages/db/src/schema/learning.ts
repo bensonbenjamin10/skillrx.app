@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { bigserial, boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 /** The learning context owns this schema. No other context reads these tables (CLAUDE.md §2). */
 export const learning = pgSchema('learning');
@@ -133,6 +133,8 @@ export const cards = learning.table(
     dueOn: date('due_on', { mode: 'string' }).notNull(),
     reviews: integer('reviews').notNull().default(0),
     lastRating: text('last_rating'),
+    /** Order made in: cards made together keep the note's order (timestamps tie within a millisecond). */
+    seq: bigserial('seq', { mode: 'number' }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

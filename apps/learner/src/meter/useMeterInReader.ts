@@ -43,10 +43,16 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
   const seenSubscribed = useCallback(() => setSubscribed(null), []);
   const openPlans = useCallback(() => setPlansOpen(true), []);
   const closePlans = useCallback(() => setPlansOpen(false), []);
+  // Several refusals at once (a batch of waiting answers synced at the limit, a save beside them) read the meter once.
+  const reading = useRef(false);
   const reachedLimit = useCallback(() => {
-    void refresh();
     shown.current = true;
     setPlansOpen(true);
+    if (reading.current) return;
+    reading.current = true;
+    void refresh().finally(() => {
+      reading.current = false;
+    });
   }, [refresh]);
   return { meter, moved, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
 }

@@ -1,5 +1,5 @@
 import { color, font, space } from '@skillrx/tokens';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { StateView } from '../onboarding/StateView';
 import { useSession } from '../session/context';
 import { ConsentCard } from './ConsentCard';
@@ -16,7 +16,6 @@ export function ConsentFlow({ requestId }: { requestId: string }) {
   if (state.kind === 'leaving')
     return (
       <View style={styles.leaving} accessibilityRole="alert">
-        <ActivityIndicator color={color.teal} />
         <Text style={styles.leavingText}>
           {state.decision === 'allow' ? 'Connected.' : 'You said no; nothing was shared.'} Taking you back to {APP_NAME[state.app]}…
         </Text>
@@ -28,6 +27,6 @@ export function ConsentFlow({ requestId }: { requestId: string }) {
 }
 
 const styles = StyleSheet.create({
-  leaving: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.xxl },
+  leaving: { marginTop: space.xxl },
   leavingText: { flex: 1, fontFamily: font.uiMedium, fontSize: 15, lineHeight: 22, color: color.ink },
 });

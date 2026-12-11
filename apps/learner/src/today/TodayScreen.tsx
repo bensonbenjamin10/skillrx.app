@@ -1,5 +1,5 @@
 import { space } from '@skillrx/tokens';
-import { AppScreen, useAppLayout } from '@skillrx/ui';
+import { AppScreen, StatePanel, useAppLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -12,6 +12,9 @@ import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
 import { useToday } from './useToday';
+import { todayView } from './view';
+import { useOnline } from '../network/useOnline';
+import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
@@ -27,6 +30,7 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
  */
 export function TodayScreen() {
   const { load, retry, refresh, refreshing } = useToday();
+  const view = todayView(load, useOnline());
   const layout = useAppLayout();
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
@@ -35,13 +39,13 @@ export function TodayScreen() {
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
   // history row), never in onboarding's step-by-step saves.
-  const needsGoal = load.state === 'ready' && !load.data.today && load.data.finished;
+  const needsGoal = view.kind === 'needsGoal';
   useEffect(() => {
     if (needsGoal) setSwitching(true);
   }, [needsGoal]);
 
-  if (load.state === 'ready' && !load.data.today && !needsGoal) return <Redirect href="/onboarding/goal" />;
-  if (load.state !== 'ready' || !load.data.today)
+  if (view.kind === 'onboarding') return <Redirect href="/onboarding/goal" />;
+  if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav}>
         <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? () => setSwitching(true) : undefined} />
@@ -61,6 +65,7 @@ export function TodayScreen() {
   return (
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refresh}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
+        {view.offline ? <StatePanel announce="status" title={OFFLINE_TODAY.title} body={OFFLINE_TODAY.body} /> : null}
         <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />
         <View style={two ? styles.row : styles.stack}>
           <View style={two ? styles.main : undefined}>{main}</View>

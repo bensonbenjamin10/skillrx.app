@@ -26,3 +26,16 @@ export function deviceTimeZone(): string {
     return INDIA_TIME_ZONE;
   }
 }
+
+/**
+ * Notifications off (board "States", Reminders · notifications off). Where the system has settings for the app it
+ * points there; a browser has none to open, so it says where to allow them.
+ */
+export function notificationsOffCopy(hasSettings: boolean): { title: string; body: string } {
+  return {
+    title: "Notifications are off, so reminders can't reach you.",
+    body: hasSettings
+      ? 'Turn them on in Settings, or get your daily recall on WhatsApp instead.'
+      : 'Allow them for this site in your browser settings, or get your daily recall on WhatsApp instead.',
+  };
+}

@@ -35,7 +35,7 @@ describe('recall: the schedule', () => {
 });
 
 describe('recall: the order and the turns', () => {
-  const c = (id: string, priority: number, dueOn: string, made = 0) => ({ id, priority, dueOn, createdAt: new Date(made) });
+  const c = (id: string, priority: number, dueOn: string, made = 0) => ({ id, priority, dueOn, createdAt: new Date(made), seq: made });
   it('confident misses first, then misses, then guesses, then the note’s cards; within one, the longest overdue, then the oldest', () => {
     const ordered = recallOrder([c('note', 3, '2026-12-01'), c('guess', 2, '2026-12-10'), c('sure2', 0, '2026-12-10', 2), c('miss', 1, '2026-12-09'), c('sure1', 0, '2026-12-10', 1), c('sure0', 0, '2026-12-08')]);
     expect(ordered.map((x) => x.id)).toEqual(['sure0', 'sure1', 'sure2', 'miss', 'guess', 'note']);
@@ -50,7 +50,7 @@ describe('recall: the order and the turns', () => {
 });
 
 describe('recall: a share of each session is kept for the note’s cards (review L8)', () => {
-  const card = (id: string, priority: number) => ({ id, priority, dueOn: '2026-12-01', createdAt: new Date(0) });
+  const card = (id: string, priority: number) => ({ id, priority, dueOn: '2026-12-01', createdAt: new Date(0), seq: 0 });
   const misses = Array.from({ length: 10 }, (_, i) => card(`m${i}`, 0));
   const notes = Array.from({ length: 5 }, (_, i) => card(`n${i}`, 3));
   it('a third of the day’s number, at least 2', () => {

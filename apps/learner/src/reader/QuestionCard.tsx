@@ -43,7 +43,7 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
       </View>
       {open && picked ? <ConfidenceButtons onAnswer={(c) => onAnswer(picked, c)} /> : null}
       {answer?.status === 'sending' ? <Text style={[styles.note, { color: t.muted }]}>Checking your answer…</Text> : null}
-      {answer?.status === 'failed' ? <SendProblem onRetry={onRetry} /> : null}
+      {answer?.status === 'failed' ? <SendProblem onRetry={onRetry} gone={answer.gone} /> : null}
       {done ? (
         <Pressable accessibilityRole="button" onPress={onExplain} style={styles.link}>
           <Text style={[styles.linkText, { color: t.tealText }]}>{answer.correct ? 'See why' : 'See why it’s ' + (answer.correctOption ?? q.correct)}</Text>

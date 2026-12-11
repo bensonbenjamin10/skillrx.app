@@ -44,3 +44,14 @@ export function lockoutMessage(secondsLeft: number): string {
 }
 
 export const isCode = (e: unknown, code: ApiCallError['code']): boolean => e instanceof ApiCallError && e.code === code;
+
+/**
+ * What a code problem offers besides its message (board "States", Error · code): a wrong code says the code may have
+ * expired and offers a new one once the resend wait is over; an expired code offers a new one at once (the server has
+ * no live code to protect). Locked, terms and other problems offer neither.
+ */
+export function codeProblemHelp(kind: string, resendWaitSeconds: number): { note: string | null; sendNew: boolean } {
+  if (kind === 'expired') return { note: null, sendNew: true };
+  if (kind === 'invalid') return { note: "Code expired? We'll send a new one.", sendNew: resendWaitSeconds <= 0 };
+  return { note: null, sendNew: false };
+}

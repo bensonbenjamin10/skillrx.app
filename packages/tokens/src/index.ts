@@ -28,6 +28,7 @@ export const color = {
   dangerStrong: '#D92D20',
   dangerTint: '#FEF3F2',
   skeleton: '#EEF0F3', // loading shapes (board "States")
+  stateChip: '#F2F4F7', // the quiet status chip on a state card ("3 answers waiting to sync", "Checking · 0:42")
   // The dark side panel on wide screens (sign-in on web): text and step marks on ink.
   asideText: '#B6BFCC',
   asideMuted: '#8C97A8',
@@ -132,7 +133,8 @@ export const font = {
 
 /** 4-pt scale. */
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 } as const;
-export const radius = { sm: 8, md: 12, lg: 14, xl: 18, pill: 999 } as const;
+/** Corner radii. `xs`: a line of text's loading shape; `card`: a quiet card (Today's week); `xxl`: a hero card (Today's session). */
+export const radius = { xs: 7, sm: 8, md: 12, lg: 14, card: 16, xl: 18, xxl: 20, pill: 999 } as const;
 
 /** Minimum touch target on every platform. */
 export const touchTarget = 44;

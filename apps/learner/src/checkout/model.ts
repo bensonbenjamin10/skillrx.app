@@ -51,3 +51,15 @@ export function isCheckoutScript(src: string): boolean {
     return false;
   }
 }
+
+/** What the plans show for a payment's phase (board "States"); null: nothing (a closed checkout is not an error). */
+export type NoticeKind = 'pending' | 'failed' | 'storeActive';
+export function noticeFor(phase: { kind: string }): NoticeKind | null {
+  return phase.kind === 'pending' || phase.kind === 'failed' || phase.kind === 'storeActive' ? phase.kind : null;
+}
+
+export const NOTICE_COPY = {
+  pending: { title: 'Waiting for your UPI app to confirm.', body: "Keep reading meanwhile. We'll open everything the moment it clears; no restart." },
+  failed: { title: "The payment didn't go through. You weren't charged." },
+  storeActive: { title: 'Your plan from the App Store or Google Play already renews. Everything is open.', body: "Manage it in your store's subscriptions." },
+} as const;

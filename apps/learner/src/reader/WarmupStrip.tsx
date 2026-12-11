@@ -68,7 +68,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
           />
         ))}
       </View>
-      {a?.status === 'failed' ? <SendProblem onRetry={() => onRetry(q.id)} /> : <ConfidenceButtons disabled={!picked} onAnswer={choose} />}
+      {a?.status === 'failed' ? <SendProblem onRetry={() => onRetry(q.id)} gone={a.gone} /> : <ConfidenceButtons disabled={!picked} onAnswer={choose} />}
     </View>
   );
 }

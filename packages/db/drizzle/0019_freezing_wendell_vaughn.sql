@@ -1,0 +1,1 @@
+ALTER TABLE "learning"."cards" ADD COLUMN "seq" bigserial NOT NULL;
