@@ -9,12 +9,13 @@ interface Props {
   selected: boolean;
   onPress: () => void;
   disabled?: boolean;
-  /** Board "Switch": no radio dot, a tinted card when chosen, a shorter row. */
-  plain?: boolean;
 }
 
-/** One answer of a single-choice question, as a card with a radio dot (board "Where you stand"). */
-export function ChoiceCard({ title, subtitle, detail, selected, onPress, disabled, plain }: Props) {
+/**
+ * One answer of a single-choice question, as a card with a radio dot (board "Where you stand"): the same card wherever
+ * the question is asked, onboarding and the switch alike (round 3, A3-07).
+ */
+export function ChoiceCard({ title, subtitle, detail, selected, onPress, disabled }: Props) {
   return (
     <Pressable
       accessibilityRole="radio"
@@ -22,9 +23,9 @@ export function ChoiceCard({ title, subtitle, detail, selected, onPress, disable
       accessibilityLabel={[title, subtitle, detail].filter(Boolean).join('. ')}
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.card, plain && styles.plain, selected && styles.on, selected && plain && styles.tint, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.card, selected && styles.on, pressed && styles.pressed]}
     >
-      {plain ? null : <View style={[styles.dot, selected ? styles.dotOn : styles.dotOff]} />}
+      <View style={[styles.dot, selected ? styles.dotOn : styles.dotOff]} />
       <View style={styles.text}>
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.sub}>{subtitle}</Text> : null}
@@ -48,8 +49,6 @@ const styles = StyleSheet.create({
     borderColor: color.line,
   },
   on: { borderWidth: 2, borderColor: color.teal, paddingHorizontal: space.lg - 1, paddingVertical: 9 },
-  plain: { minHeight: 52, paddingVertical: space.sm },
-  tint: { backgroundColor: color.tealTint, paddingVertical: space.sm - 1 },
   pressed: { opacity: 0.85 },
   dot: { width: 20, height: 20, borderRadius: 10 },
   dotOn: { borderWidth: 6, borderColor: color.teal },

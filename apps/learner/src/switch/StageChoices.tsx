@@ -34,7 +34,6 @@ export function StageChoices({ options, shown, saved, segment, year, onStage }: 
       {options.segments.map((s) => (
         <ChoiceCard
           key={s.id}
-          plain
           title={s.title}
           subtitle={s.subtitle}
           detail={s.id === segment ? detail : null}
