@@ -18,6 +18,8 @@ export interface RxButtons {
   onCheck: () => void;
   onShow: () => void;
   suggested: RecallRating | null;
+  /** Rx was asked and could not check: no rating is filled, since a filled one would read as Rx's advice (A3-06). */
+  gaveWay: boolean;
 }
 
 /** A tap that began on the button in this place before the answer opened is not a rating (fix: review 11 Dec). */
@@ -58,8 +60,9 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
       {revealed ? (
         <View style={styles.row}>
           {RATINGS.map((r) => {
-            // Rx's suggestion is the filled button; with none, Got it is, as on the approved board.
-            const main = suggested ? r.rating === suggested : r.rating === 'gotIt';
+            // Rx's suggestion is the filled button; when Rx could not check, none is; with no answer typed, Got it is, as
+            // on the approved board.
+            const main = suggested ? r.rating === suggested : rx?.gaveWay ? false : r.rating === 'gotIt';
             return (
               <Button
                 key={r.rating}
