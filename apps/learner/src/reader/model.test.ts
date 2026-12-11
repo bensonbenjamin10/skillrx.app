@@ -67,8 +67,8 @@ describe('reader states', () => {
     expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", retry: true });
     expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
     expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
-    // No answer reads as offline, whatever the device says (one offline state, fit-and-finish round 1).
-    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null }).title).toBe("You're offline");
+    // SkillRx not answering while the device has a network is not "offline" (review round 2).
+    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can't reach SkillRx", body: 'Check your connection and try again.', retry: true });
   });
 });
 

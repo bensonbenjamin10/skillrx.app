@@ -1,17 +1,34 @@
+import { DEVICE_REPORTS_NETWORK } from '../network/reported';
+
 /**
  * The words of the shared states (board "States"), in one place so a screen cannot drift from the board. Where the
  * board's words promise more than release 1 does, the promise is narrowed and the change noted in docs/ledger/R1-11.md.
  */
 /**
- * One offline state on every screen and platform (fit-and-finish review, round 1): "You're offline", "Check your
- * connection. Nothing you've done is lost.", "Try again". A call that got no answer and a device with no network read
- * the same, because the doctor's next step is the same.
+ * SkillRx did not answer (review round 2): the app cannot tell an outage from a dropped network, so it names what
+ * failed and asks the doctor to check, without telling them their network is down.
  */
-export const OFFLINE_COPY = {
+export const UNREACHABLE_COPY = {
+  title: "Can't reach SkillRx",
+  body: 'Check your connection and try again.',
+  action: 'Try again',
+} as const;
+
+/** The device itself says it has no network (the web's browser): "You're offline" is then a fact. */
+const DEVICE_OFFLINE_COPY = {
   title: "You're offline",
   body: "Check your connection. Nothing you've done is lost.",
   action: 'Try again',
 } as const;
+
+/**
+ * The words for the offline state: "You're offline" only where the device reports it; where offline is inferred from
+ * calls that got no answer (phone and tablet in release 1), the unreachable words.
+ */
+export const offlineCopyFor = (deviceReports: boolean) => (deviceReports ? DEVICE_OFFLINE_COPY : UNREACHABLE_COPY);
+
+/** One offline state on every screen of this platform. */
+export const OFFLINE_COPY = offlineCopyFor(DEVICE_REPORTS_NETWORK);
 export const OFFLINE_TITLE = OFFLINE_COPY.title;
 
 /**

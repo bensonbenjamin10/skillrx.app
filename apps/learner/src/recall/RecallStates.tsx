@@ -1,8 +1,7 @@
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { StyleSheet, View } from 'react-native';
-import { OFFLINE_COPY } from '../states/copy';
-import { errorBody, readsOffline, type LoadFailure } from '../states/failure';
+import { errorBody, noAnswerCopy, type LoadFailure } from '../states/failure';
 import { NOTHING_DUE, RECALL_ALREADY_DONE } from './copy';
 
 /**
@@ -12,20 +11,22 @@ import { NOTHING_DUE, RECALL_ALREADY_DONE } from './copy';
  */
 export function RecallStates({ failure, empty, ratedToday = 0, onRetry, onToday }: { failure: LoadFailure | null; empty: boolean; ratedToday?: number; onRetry: () => void; onToday: () => void }) {
   let state;
+  const none = failure ? noAnswerCopy(failure) : null;
   if (empty) {
     const c = ratedToday > 0 ? RECALL_ALREADY_DONE(ratedToday) : NOTHING_DUE;
     state = <StatePanel announce="status" title={c.title} body={c.body} actions={[{ label: 'Back to Today', onPress: onToday }]} />;
   }
   else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.recall} label="Loading today's recall" /></View>;
-  else if (readsOffline(failure))
+  else if (none) {
     state = (
       <StatePanel
         announce="status"
-        title={OFFLINE_COPY.title}
-        body={OFFLINE_COPY.body}
-        actions={[{ label: OFFLINE_COPY.action, onPress: onRetry }, { label: 'Back to Today', onPress: onToday, kind: 'quiet' }]}
+        title={none.title}
+        body={none.body}
+        actions={[{ label: none.action, onPress: onRetry }, { label: 'Back to Today', onPress: onToday, kind: 'quiet' }]}
       />
     );
+  }
   else
     state = (
       <StatePanel

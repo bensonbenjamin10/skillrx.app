@@ -1,4 +1,5 @@
 import { ApiCallError } from '@skillrx/api-client';
+import { OFFLINE_COPY, UNREACHABLE_COPY } from './copy';
 
 /**
  * Why something did not load: no network, not there (a withdrawn topic), or anything else: SkillRx could not be reached
@@ -25,12 +26,19 @@ export function loadFailureOf(e: unknown, online: boolean): LoadFailure {
   return { kind: 'other', cause: 'app', ref: null };
 }
 
-/** No answer at all, whatever the reason: the screen shows the one offline state ({@link OFFLINE_COPY}). */
-export const readsOffline = (f: LoadFailure): boolean => f.kind === 'offline' || (f.kind === 'other' && f.cause === 'unreachable');
+/**
+ * The words for a load that got no answer: offline when the device says so ({@link OFFLINE_COPY}), otherwise "Can't
+ * reach SkillRx" ({@link UNREACHABLE_COPY}), never blaming the doctor's network as fact. Null when SkillRx answered.
+ */
+export function noAnswerCopy(f: LoadFailure): { title: string; body: string; action: string } | null {
+  if (f.kind === 'offline') return OFFLINE_COPY;
+  if (f.kind === 'other' && f.cause === 'unreachable') return UNREACHABLE_COPY;
+  return null;
+}
 
 /** The line under an error's title: SkillRx answered with an error (its ref when sent), could not be reached, or the app failed. */
 export function errorBody(f: { cause: LoadCause; ref: string | null }): string {
-  if (f.cause === 'unreachable') return "We couldn't reach SkillRx just now. Try again.";
+  if (f.cause === 'unreachable') return UNREACHABLE_COPY.body;
   if (f.cause === 'server') return `Something went wrong on our side. Try again.${f.ref ? ` (Ref ${f.ref})` : ''}`;
   return 'Something went wrong. Try again.';
 }

@@ -8,7 +8,7 @@ import { Connections } from '../src/connect-ai/Connections';
 import { ConsentFlow } from '../src/connect-ai/ConsentFlow';
 import { ProblemBox } from '../src/connect-ai/ProblemBox';
 import type { ConsentProblem } from '../src/connect-ai/words';
-import { OFFLINE } from '../src/onboarding/errors';
+import { noAnswerLine } from '../src/onboarding/errors';
 import { StateView } from '../src/onboarding/StateView';
 import { useSession } from '../src/session/context';
 import { setAfterSignIn } from '../src/sign-in/pending';
@@ -33,7 +33,7 @@ export default function ConnectAi() {
 
   let body;
   if (status === 'loading') body = <StateView />;
-  else if (status === 'unreachable') body = <StateView error={OFFLINE} onRetry={retry} />;
+  else if (status === 'unreachable') body = <StateView error={noAnswerLine()} onRetry={retry} />;
   else if (status === 'signedOut')
     body = (
       <View>

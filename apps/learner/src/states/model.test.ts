@@ -20,7 +20,7 @@ describe('shared states', () => {
     expect(loadFailureOf(new Error('boom'), true)).toEqual({ kind: 'other', cause: 'app', ref: null });
     expect(errorBody({ cause: 'server', ref: 'abcdef12' })).toBe('Something went wrong on our side. Try again. (Ref abcdef12)');
     expect(errorBody({ cause: 'server', ref: null })).toBe('Something went wrong on our side. Try again.');
-    expect(errorBody({ cause: 'unreachable', ref: null })).toBe("We couldn't reach SkillRx just now. Try again.");
+    expect(errorBody({ cause: 'unreachable', ref: null })).toBe('Check your connection and try again.');
     expect(errorBody({ cause: 'app', ref: null })).toBe('Something went wrong. Try again.');
   });
   it('shows the offline reading card only offline, with the answers waiting to sync', () => {
@@ -32,12 +32,22 @@ describe('shared states', () => {
 });
 
 describe('offline words', () => {
-  it('reads a call with no answer as offline on every platform, with one set of words', async () => {
-    const { readsOffline } = await import('./failure');
-    const { OFFLINE_COPY } = await import('./copy');
-    expect(readsOffline({ kind: 'offline' })).toBe(true);
-    expect(readsOffline({ kind: 'other', cause: 'unreachable', ref: null })).toBe(true);
-    expect(readsOffline({ kind: 'other', cause: 'server', ref: null })).toBe(false);
+  it('says "offline" only for a device that reports no network; SkillRx not answering is "Can\'t reach SkillRx"', async () => {
+    const { noAnswerCopy } = await import('./failure');
+    const { OFFLINE_COPY, UNREACHABLE_COPY, offlineCopyFor } = await import('./copy');
+    expect(noAnswerCopy({ kind: 'offline' })).toBe(OFFLINE_COPY);
+    expect(noAnswerCopy({ kind: 'other', cause: 'unreachable', ref: null })).toBe(UNREACHABLE_COPY);
+    expect(noAnswerCopy({ kind: 'other', cause: 'server', ref: null })).toBeNull();
+    expect(noAnswerCopy({ kind: 'notFound' })).toBeNull();
+    expect(UNREACHABLE_COPY).toEqual({ title: "Can't reach SkillRx", body: 'Check your connection and try again.', action: 'Try again' });
+    // The web (the browser reports the network) says offline as fact; native, where it is inferred, never does.
     expect(OFFLINE_COPY).toEqual({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", action: 'Try again' });
+    expect(offlineCopyFor(false)).toBe(UNREACHABLE_COPY);
+  });
+  it('onboarding words follow the same split', async () => {
+    const { onboardingError, OFFLINE, UNREACHABLE } = await import('../onboarding/errors');
+    expect(onboardingError(err('NETWORK'), false)).toBe(OFFLINE);
+    expect(onboardingError(err('TIMEOUT'), true)).toBe(UNREACHABLE);
+    expect(UNREACHABLE).toBe("Can't reach SkillRx. Check your connection and try again.");
   });
 });
