@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LADDER, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
+import { composeSession, LADDER, noteShare, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
 
 describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
   it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
@@ -46,5 +46,20 @@ describe('recall: the order and the turns', () => {
   });
   it('about 20 seconds a card', () => {
     expect([recallMinutes(0), recallMinutes(1), recallMinutes(8), recallMinutes(12)]).toEqual([0, 1, 3, 4]);
+  });
+});
+
+describe('recall: a share of each session is kept for the note’s cards (review L8)', () => {
+  const card = (id: string, priority: number) => ({ id, priority, dueOn: '2026-12-01', createdAt: new Date(0) });
+  const misses = Array.from({ length: 10 }, (_, i) => card(`m${i}`, 0));
+  const notes = Array.from({ length: 5 }, (_, i) => card(`n${i}`, 3));
+  it('a third of the day’s number, at least 2', () => {
+    expect([noteShare(8), noteShare(3), noteShare(12), noteShare(1)]).toEqual([3, 2, 4, 1]);
+  });
+  it('misses first, but the note’s cards keep their share; room left unused goes to the other side', () => {
+    expect(composeSession(misses, notes, 8).map((c) => c.id)).toEqual(['m0', 'm1', 'm2', 'm3', 'm4', 'n0', 'n1', 'n2']);
+    expect(composeSession(misses.slice(0, 2), notes, 8).map((c) => c.id)).toEqual(['m0', 'm1', 'n0', 'n1', 'n2', 'n3', 'n4']);
+    expect(composeSession(misses, [], 8)).toHaveLength(8);
+    expect(composeSession(misses, notes.slice(0, 1), 8).map((c) => c.id).at(-1)).toBe('n0');
   });
 });

@@ -115,3 +115,45 @@ export function topicCards(m: CardMaterial): Array<{ source: CardSource; face: C
   });
   return [...written, ...blocks];
 }
+
+/** A card as stored, as far as what it shows goes. */
+export interface ShownCard {
+  sourceKind: SourceKind;
+  sourceId: string;
+  front: Span[];
+  back: Span[];
+  picked: OptionKey | null;
+  sure: boolean | null;
+  correctOption: OptionKey | null;
+  optionKeys: OptionKey[] | null;
+  pickedText: Span[] | null;
+}
+
+/** What a card of a live topic does today: show a face, or retire (a corrected key made the doctor's pick right). */
+export type CardView = { kind: 'show'; face: CardFace } | { kind: 'retire' };
+
+const sameKeys = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+
+/**
+ * The face of a card in this live version (R1-07 review M3). The live text while the source is in the note (a
+ * correction reaches the card), else the faces pinned when it was made. A question card made against a pinned key
+ * shows the live question only while the live right option and option keys match the pinned ones; when the live key
+ * is now the doctor's pick (they were right after all) the card is retired, as learning's `stillApplies` drops an
+ * answer whose key changed; any other change shows the pinned faces, the pick with its pinned text.
+ */
+export function cardView(m: CardMaterial, c: ShownCard): CardView {
+  const sure = c.sure ?? false;
+  const pinned: CardFace = {
+    front: c.front,
+    back: c.back,
+    blockType: null,
+    youPicked: c.picked ? { option: c.picked, text: c.pickedText ?? [{ text: c.picked }], sure } : null,
+  };
+  if (c.sourceKind === 'question' && c.correctOption) {
+    const q = m.questions.find((x) => x.id === c.sourceId);
+    if (q && c.picked && q.correct === c.picked && c.correctOption !== c.picked) return { kind: 'retire' };
+    if (q && (q.correct !== c.correctOption || !sameKeys(q.options.map((o) => o.key), c.optionKeys ?? []))) return { kind: 'show', face: pinned };
+  }
+  const live = faceOf(m, { kind: c.sourceKind, id: c.sourceId }, c.picked, sure);
+  return { kind: 'show', face: live ?? pinned };
+}

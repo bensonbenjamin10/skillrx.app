@@ -101,7 +101,10 @@ export const completions = learning.table(
  * nothing, except that a stronger reason (a confident miss after a guess) raises its `priority` (0 strongest:
  * sureWrong, missed, guessed, note). `front` and `back` are pinned rich text as made from `topic_version`; the service
  * re-derives them from the live note while the source is still in it. `step` indexes the interval ladder (1, 3, 7, 16,
- * 35 days); `due_on` is the doctor's reading day (6 am in their zone) it is next due.
+ * 35 days); `due_on` is the doctor's reading day (6 am in their zone) it is next due. A question card also pins the
+ * answer key it was made against (`correct_option`, `option_keys`) and the picked option's text, so a later change of
+ * the key is noticed: the live text is shown only while the key matches, and a card whose pick the new key makes right
+ * is retired (`retired_at`). `suspended_at`: the doctor set the card aside (owner's route); it is never asked meanwhile.
  */
 export const cards = learning.table(
   'cards',
@@ -118,6 +121,14 @@ export const cards = learning.table(
     /** A question card: the option picked and whether the doctor was sure. */
     picked: text('picked'),
     sure: boolean('sure'),
+    /** A question card: the right option, the option keys and the picked option's text when it was made. */
+    correctOption: text('correct_option'),
+    optionKeys: jsonb('option_keys').$type<string[]>(),
+    pickedText: jsonb('picked_text'),
+    /** Set by the doctor (POST /v1/cards/:id/suspend), cleared by unsuspend. */
+    suspendedAt: timestamp('suspended_at', { withTimezone: true }),
+    /** Set by the server when a corrected answer key makes the doctor's pick right: the card has nothing to teach. */
+    retiredAt: timestamp('retired_at', { withTimezone: true }),
     step: integer('step').notNull().default(0),
     dueOn: date('due_on', { mode: 'string' }).notNull(),
     reviews: integer('reviews').notNull().default(0),
@@ -132,13 +143,14 @@ export const cards = learning.table(
     check('cards_priority_ck', sql`${t.priority} between 0 and 3`),
     check('cards_step_ck', sql`${t.step} between 0 and 4`),
     check('cards_picked_ck', sql`${t.picked} in ('A', 'B', 'C', 'D', 'E')`),
+    check('cards_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
     check('cards_last_rating_ck', sql`${t.lastRating} in ('forgot', 'hard', 'gotIt')`),
   ],
 );
 
 /**
  * One recall session per doctor and reading day: the cards picked for it, in order (`queue`, card ids). Stable for the
- * day, so the app and WhatsApp deliver the same session. A card rated `forgot` is appended once more (at most twice).
+ * day, so the app and WhatsApp deliver the same session. A card rated `forgot` is appended again, at most twice per session.
  */
 export const recallSessions = learning.table(
   'recall_sessions',
@@ -167,10 +179,13 @@ export const recallAnswers = learning.table(
     channel: text('channel').notNull(),
     dueOn: date('due_on', { mode: 'string' }).notNull(),
     again: boolean('again').notNull(),
+    /** The doctor's reading day the rating was given on (a late rating of an earlier session is today's). */
+    ratedOn: date('rated_on', { mode: 'string' }),
     answeredAt: timestamp('answered_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index('recall_answers_session_idx').on(t.sessionId),
+    index('recall_answers_card_day_idx').on(t.cardId, t.ratedOn),
     check('recall_answers_rating_ck', sql`${t.rating} in ('forgot', 'hard', 'gotIt')`),
     check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),
   ],

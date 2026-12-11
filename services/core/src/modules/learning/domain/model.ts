@@ -39,6 +39,8 @@ export interface AnswerKey {
   /** The block showing each quick check, in `checkIds` order. */
   checkBlockIds: string[];
   warmup: string[];
+  /** Rule L9: where each warm-up question comes back, and the block that asks it there (content's `warmupPlaces`). */
+  warmupPlaces: Array<{ questionId: string; returnAfterBlockId: string; inNoteBlockId: string | null }>;
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
 }
 
@@ -63,11 +65,19 @@ export interface StoredCard {
   back: Span[];
   picked: OptionKey | null;
   sure: boolean | null;
+  /** A question card: the answer key it was made against and the picked option's text (null on other cards). */
+  correctOption: OptionKey | null;
+  optionKeys: OptionKey[] | null;
+  pickedText: Span[] | null;
   step: number;
   dueOn: string;
+  /** Set aside by the doctor: never asked while set. */
+  suspendedAt: Date | null;
+  /** Retired by the server (a corrected key made the pick right): never asked again. */
+  retiredAt: Date | null;
   createdAt: Date;
 }
-export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt'>;
+export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt' | 'suspendedAt' | 'retiredAt'>;
 
 /** One day's recall session: the card ids in the order they are asked (a forgotten card appended again). */
 export interface StoredSession {

@@ -37,9 +37,12 @@ export class CardsService {
     const m = await this.material.material(slug);
     const sure = a.confidence === 'sure';
     const face = m && faceOf(m, { kind: 'question', id: a.questionId }, a.chosen, sure);
-    if (!m || !face) return;
+    const q = m?.questions.find((x) => x.id === a.questionId);
+    if (!m || !face || !q) return;
     const dueOn = await this.firstDue(doctorId, now);
-    await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: 'question', sourceId: a.questionId, priority: PRIORITY[origin], front: face.front, back: face.back, picked: a.chosen, sure, dueOn });
+    // The key it was made against and the pick's text are pinned, so a later change of the key is noticed (review M3).
+    const pin = { correctOption: q.correct, optionKeys: q.options.map((o) => o.key), pickedText: face.youPicked?.text ?? null };
+    await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: 'question', sourceId: a.questionId, priority: PRIORITY[origin], front: face.front, back: face.back, picked: a.chosen, sure, ...pin, dueOn });
     log.info('LEARNING_CARD_MADE', 'a card was made from an answer', { origin });
   }
 
@@ -49,7 +52,7 @@ export class CardsService {
     if (!m) return;
     const dueOn = await this.firstDue(doctorId, now);
     for (const { source, face } of topicCards(m))
-      await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: source.kind, sourceId: source.id, priority: PRIORITY.note, front: face.front, back: face.back, picked: null, sure: null, dueOn });
+      await this.cards.make({ doctorId, topicSlug: slug, topicVersion: m.version, sourceKind: source.kind, sourceId: source.id, priority: PRIORITY.note, front: face.front, back: face.back, picked: null, sure: null, correctOption: null, optionKeys: null, pickedText: null, dueOn });
   }
 
   /** A new card is first due on the doctor's next reading day: recall is of yesterday's blocks (canon 07 part 7). */

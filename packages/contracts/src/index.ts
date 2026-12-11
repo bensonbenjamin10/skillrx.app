@@ -10,6 +10,7 @@ export * from './recall';
 export * from './messaging';
 export * from './billing';
 export * from './dates';
+export * from './warmup';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';

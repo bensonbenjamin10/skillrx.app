@@ -1,6 +1,6 @@
 import type { Block, Card, Question } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { type CardMaterial, faceOf, originOfAnswer, PRIORITY, topicCards } from './cards';
+import { type CardMaterial, cardView, faceOf, originOfAnswer, PRIORITY, type ShownCard, topicCards } from './cards';
 
 const t = (text: string) => [{ text }];
 const blocks = [
@@ -67,5 +67,31 @@ describe('cards: faces per block type', () => {
     expect(faceOf(m, { kind: 'block', id: 'b-gone' })).toBeNull();
     expect(faceOf(m, { kind: 'question', id: 'q-gone' })).toBeNull();
     expect(faceOf(m, { kind: 'card', id: 'c-gone' })).toBeNull();
+  });
+});
+
+describe('cards: a question card pins its answer key (review M3)', () => {
+  const pinned: ShownCard = {
+    sourceKind: 'question', sourceId: 'q-1', front: t('Old stem'), back: t('Old back'), picked: 'A', sure: true,
+    correctOption: 'B', optionKeys: ['A', 'B'], pickedText: t('1 week (as made)'),
+  };
+  const withKey = (correct: 'A' | 'B', keys = ['A', 'B']): CardMaterial => ({
+    ...m,
+    questions: [{ ...question, correct, options: keys.map((k) => ({ key: k, text: t(`opt ${k}`) })) } as Question],
+  });
+  it('the live question while its right option and option keys match the pinned ones', () => {
+    const v = cardView(m, pinned);
+    expect(v).toEqual({ kind: 'show', face: expect.objectContaining({ front: t('How long?'), youPicked: { option: 'A', text: t('1 week'), sure: true } }) });
+  });
+  it('the key now equals the doctor’s pick: the card is retired', () => {
+    expect(cardView(withKey('A'), pinned)).toEqual({ kind: 'retire' });
+  });
+  it('any other change of the key or the options: the pinned faces, with the pick’s pinned text', () => {
+    const face = { front: t('Old stem'), back: t('Old back'), blockType: null, youPicked: { option: 'A', text: t('1 week (as made)'), sure: true } };
+    expect(cardView(withKey('B', ['A', 'B', 'C']), pinned)).toEqual({ kind: 'show', face });
+    expect(cardView({ ...m, questions: [] }, pinned)).toEqual({ kind: 'show', face });
+  });
+  it('a right guess is not retired by a key that still agrees with it', () => {
+    expect(cardView(m, { ...pinned, picked: 'B', correctOption: 'B' }).kind).toBe('show');
   });
 });

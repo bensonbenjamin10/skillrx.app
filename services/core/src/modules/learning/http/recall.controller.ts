@@ -1,6 +1,7 @@
-import { Body, Controller, Get, HttpCode, Inject, Post, UseGuards } from '@nestjs/common';
-import { routes, type CardCountResponse, type RecallAnswerResponse, type RecallToday } from '@skillrx/contracts';
-import { parseBody } from '../../../platform/contract';
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { routes, type CardCountResponse, type CardSuspendResponse, type RecallAnswerResponse, type RecallToday } from '@skillrx/contracts';
+import { parseBody, parseParams } from '../../../platform/contract';
+import { AppError } from '../../../platform/errors';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { RecallService } from '../service/recall.service';
 
@@ -17,14 +18,29 @@ export class RecallController {
     return r.today.response.parse(await this.recall.today(doctorId));
   }
 
+  /** The app's route: the channel is always `app` (the WhatsApp adapter calls the service with its own). */
   @Post(r.answer.path)
   @HttpCode(200)
   async answer(@CurrentDoctor() doctorId: string, @Body() body: unknown): Promise<RecallAnswerResponse> {
-    return r.answer.response.parse(await this.recall.answer(doctorId, parseBody(r.answer.body, body)));
+    const b = parseBody(r.answer.body, body);
+    if (b.channel && b.channel !== 'app') throw new AppError('VALIDATION_FAILED', 'This route records answers given in the app.');
+    return r.answer.response.parse(await this.recall.answer(doctorId, { ...b, channel: 'app' }));
   }
 
   @Get(r.cardCount.path)
   async count(@CurrentDoctor() doctorId: string): Promise<CardCountResponse> {
     return r.cardCount.response.parse(await this.recall.count(doctorId));
+  }
+
+  @Post(r.suspendCard.path)
+  @HttpCode(200)
+  async suspend(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<CardSuspendResponse> {
+    return r.suspendCard.response.parse(await this.recall.suspend(doctorId, parseParams(r.suspendCard.params, params).id, true));
+  }
+
+  @Post(r.unsuspendCard.path)
+  @HttpCode(200)
+  async unsuspend(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<CardSuspendResponse> {
+    return r.unsuspendCard.response.parse(await this.recall.suspend(doctorId, parseParams(r.unsuspendCard.params, params).id, false));
   }
 }

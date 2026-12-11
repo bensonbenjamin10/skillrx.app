@@ -6,6 +6,7 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readingDate } from '../src/modules/learning/domain/recall';
+import { RecallService } from '../src/modules/learning/service/recall.service';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -29,6 +30,7 @@ const L = `/v1/learning/topics/${slug}`;
 
 let app: NestFastifyApplication;
 let withRecall: NestFastifyApplication; // the same API with RECALL_IN_TODAY on
+let perOne: NestFastifyApplication; // the same API with one card a day
 let sql: postgres.Sql;
 let admin = '';
 let doctor = '';
@@ -66,6 +68,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
   withRecall = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_IN_TODAY: true });
+  perOne = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_CARDS_PER_DAY: 1 });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
   other = await signIn(otherPhone);
@@ -82,6 +85,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await app?.close();
   await withRecall?.close();
+  await perOne?.close();
   await sql?.end();
 });
 
@@ -100,7 +104,7 @@ describe('a doctor’s cards are made without effort, and each day starts with a
   it('2. a warm-up guess that misses, and a quick check answered wrong and Sure, each make a card at once; the missed warm-up comes back after its block (L9)', async () => {
     const warm = await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-order', phase: 'warmup', chosen: 'B', confidence: 'guess' });
     expect(warm.json.attempt).toMatchObject({ correct: false, counted: true });
-    expect((await call('GET', `${L}/state`)).json.warmupReturns).toEqual([{ questionId: 'q-order', returnAfterBlockId: 'b-pearl', inNoteBlockId: null }]);
+    expect((await call('GET', `${L}/state`)).json.warmupReturns).toEqual([{ questionId: 'q-order', returnAfterBlockId: 'b-pearl', inNoteBlockId: 'b-case' }]);
     const attemptId = randomUUID();
     const sure = await call('POST', `${L}/attempts`, { attemptId, questionId: 'q-definition', phase: 'note', chosen: 'A', confidence: 'sure' });
     expect(sure.json.attempt).toMatchObject({ correct: false, counted: true });
@@ -149,15 +153,17 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     cardOf = Object.fromEntries(r.cards.map((c: Json) => [`${c.source.kind}:${c.source.id}`, c.id]));
   });
 
-  it('6. forgot sends the card to the end of today’s recall; got it then moves it three days out', async () => {
+  it('6. forgot sends the card to the end of today’s recall (re-queued at most twice); got it then moves it three days out; the app route records the app channel only', async () => {
     forgotId = randomUUID();
     const forgot = await rate({ sessionId: session, cardId: cardOf['question:q-definition'], rating: 'forgot', answerId: forgotId });
-    expect(forgot.json).toMatchObject({ answer: { rating: 'forgot', channel: 'app' }, dueOn: today(), again: true, remaining: 5 });
+    expect(forgot.json).toMatchObject({ answer: { rating: 'forgot', channel: 'app' }, dueOn: today(), again: true, remaining: 5, recorded: true });
     const r = await recall();
     expect(sources(r.cards)).toEqual(['question:q-order', 'card:c-pearl', 'card:c-mnemonic', 'block:b-trap', 'question:q-definition']);
     expect(r).toMatchObject({ total: 6, answered: 1 });
-    const got = await rate({ sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt', channel: 'whatsapp' });
-    expect(got.json).toMatchObject({ answer: { channel: 'whatsapp' }, dueOn: addDays(today(), 3), again: false, remaining: 4 });
+    // The app cannot claim another channel; left out, it is the app.
+    expect((await rate({ sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt', channel: 'whatsapp' })).status).toBe(400);
+    const got = await call('POST', '/v1/recall/answers', { answerId: randomUUID(), sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt' });
+    expect(got.json).toMatchObject({ answer: { channel: 'app' }, dueOn: addDays(today(), 3), again: false, remaining: 4, recorded: true });
   });
 
   it('7. a replayed answer id is recorded once; a reused id, or a card not waiting, is CONFLICT', async () => {
@@ -201,10 +207,94 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect((await call('GET', '/v1/cards/count')).json.total).toBe(5);
   });
 
-  it('11. a withdrawn topic holds its cards back until a new version is signed off; none is lost', async () => {
+  it('11. the doctor sets a card aside and takes it back: a suspended card is not asked, counted or rated', async () => {
+    const id = cardOf['card:c-mnemonic']!;
+    expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 5, dueToday: 3 });
+    expect((await call('POST', `/v1/cards/${id}/suspend`)).json).toEqual({ id, suspended: true, dueOn: today() });
+    const r = await recall();
+    expect(sources(r.cards)).toEqual(['card:c-pearl', 'block:b-trap']);
+    expect(r).toMatchObject({ total: 5, answered: 3, minutes: 1 });
+    expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 5, dueToday: 2 });
+    const held = await rate({ sessionId: session, cardId: id, rating: 'gotIt' });
+    expect([held.status, held.json.error.code]).toEqual([409, 'CARD_HELD_BACK']);
+    expect((await rate({ sessionId: session, cardId: cardOf['card:c-pearl'], rating: 'gotIt' })).json).toMatchObject({ remaining: 1 });
+    // Only the owner, only a card.
+    expect((await call('POST', `/v1/cards/${id}/suspend`, undefined, other)).status).toBe(404);
+    expect((await call('POST', '/v1/cards/not-a-card/suspend')).status).toBe(404);
+    expect((await call('POST', `/v1/cards/${id}/unsuspend`)).json).toEqual({ id, suspended: false, dueOn: today() });
+    expect(sources((await recall()).cards)).toEqual(['card:c-mnemonic', 'block:b-trap']);
+  });
+
+  it('12. a withdrawn topic holds its cards back until a new version is signed off: not shown, counted, planned or rated; none is lost', async () => {
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'Test over.' }, admin)).status).toBe(200);
-    expect((await recall()).cards).toEqual([]);
-    expect((await call('GET', '/v1/cards/count')).json.total).toBe(5);
-    expect((await rate({ sessionId: session, cardId: cardOf['card:c-pearl'], rating: 'gotIt' })).json.dueOn).toBe(addDays(today(), 3));
+    expect(await recall()).toMatchObject({ sessionId: session, cards: [], total: 4, answered: 4, minutes: 0 });
+    expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.session?.recall ?? null).toBeNull();
+    expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 5, dueToday: 0 });
+    const held = await rate({ sessionId: session, cardId: cardOf['card:c-mnemonic'], rating: 'gotIt' });
+    expect([held.status, held.json.error.code]).toEqual([409, 'CARD_HELD_BACK']);
+  });
+
+  it('13. held-back cards never starve recall: a live topic’s card is picked past them, even at one card a day', async () => {
+    const S = `/v1/learning/topics/${second}`;
+    expect((await call('PUT', `${S}/position`, { blockId: 'b-algorithm', at: new Date().toISOString(), sentAt: new Date().toISOString() })).status).toBe(200);
+    expect((await call('POST', `${S}/complete`, {})).status).toBe(200);
+    // Every card due today: five of the withdrawn topic, stronger or older, stand before the live one.
+    await sql`update learning.cards set due_on = ${today()} where doctor_id = ${doctorId}`;
+    await sql`delete from learning.recall_sessions where doctor_id = ${doctorId} and local_date = ${today()}`;
+    const r = (await call('GET', '/v1/recall/today', undefined, doctor, perOne)).json;
+    expect(r.cards.map((c: Json) => `${c.topicSlug} ${c.source.id}`)).toEqual([`${second} c-pearl`]);
+  });
+
+  it('14. a corrected answer key: a card whose pick is now right is retired; any other key change shows the card as made', async () => {
+    await sql`delete from learning.recall_sessions where doctor_id = ${doctorId} and local_date = ${today()}`;
+    await sql`update learning.cards set due_on = ${addDays(today(), 1)} where doctor_id = ${doctorId} and topic_slug = ${second} and source_id = 'b-trap'`;
+    // A kept question keeps its key, so a key changes only by leaving the note and coming back under the same id.
+    await publish(
+      slug,
+      (d) => {
+        d.questions = [];
+        d.warmup = [];
+        d.blocks = d.blocks.filter((b: Json) => b.id !== 'q-definition-check');
+        for (const st of d.blocks.find((b: Json) => b.id === 'b-case').steps) delete st.questionId;
+      },
+      { acceptRemovedBlockIds: ['q-definition-check'] },
+    );
+    await publish(slug, (d) => {
+      const order = d.questions.find((q: Json) => q.id === 'q-order');
+      order.correct = 'B'; // the doctor picked B
+      order.explanation.whyYourPickFeltRight = { A: 'First feels natural.', C: 'Order can feel arbitrary.' };
+      const def = d.questions.find((q: Json) => q.id === 'q-definition');
+      def.stem = 'Reworded stem.';
+      def.correct = 'C'; // the doctor picked A; the card was made against B
+      def.explanation.whyYourPickFeltRight = { A: 'x', B: 'y', D: 'z' };
+    });
+    const r = await recall();
+    expect(sources(r.cards)).toEqual(['question:q-definition', 'card:c-pearl', 'card:c-mnemonic', 'block:b-trap', 'card:c-pearl', 'card:c-mnemonic']);
+    expect(r.cards[0]).toMatchObject({ front: [{ text: 'What is a fixture?' }], youPicked: { option: 'A', text: [{ text: 'Real content' }], sure: true } });
+    expect(r.cards[0].back[0]).toEqual({ text: 'B. ', bold: true });
+    const [o] = await sql`select retired_at from learning.cards where id = ${cardOf['question:q-order']!}`;
+    expect(o!.retired_at).not.toBeNull();
+    expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 7, dueToday: 6 });
+    const held = await rate({ sessionId: r.sessionId, cardId: cardOf['question:q-order'], rating: 'gotIt' });
+    expect([held.status, held.json.error.code]).toEqual([409, 'CARD_HELD_BACK']);
+    session = r.sessionId;
+  });
+
+  it('15. a late rating of an earlier session changes nothing for a card waiting today or rated today; otherwise it is recorded, from any channel', async () => {
+    const [trap] = await sql`select id from learning.cards where doctor_id = ${doctorId} and topic_slug = ${second} and source_id = 'b-trap'`;
+    const qdef = cardOf['question:q-definition']!;
+    const old = async (days: number, queue: string[]) =>
+      (await sql`insert into learning.recall_sessions (doctor_id, local_date, queue) values (${doctorId}, ${addDays(today(), -days)}, ${sql.json(queue)}) returning id`)[0]!.id as string;
+    const yesterday = await old(1, [qdef, trap!.id]);
+    const late = await rate({ sessionId: yesterday, cardId: qdef, rating: 'gotIt' });
+    expect(late.json).toMatchObject({ recorded: false, again: false, dueOn: today() });
+    // A reply through the WhatsApp adapter (the service, as it will call it) for a card not in today's session.
+    const svc = app.get(RecallService, { strict: false });
+    const rec = await svc.answer(doctorId, { sessionId: yesterday, cardId: trap!.id, rating: 'forgot', answerId: randomUUID(), channel: 'whatsapp' });
+    expect(rec).toMatchObject({ recorded: true, again: false, dueOn: today(), answer: { channel: 'whatsapp' } });
+    const twoDaysAgo = await old(2, [trap!.id]);
+    expect((await rate({ sessionId: twoDaysAgo, cardId: trap!.id, rating: 'gotIt' })).json).toMatchObject({ recorded: false, dueOn: today() });
+    const [n] = await sql`select count(*)::int as n from learning.recall_answers where session_id in (${yesterday}, ${twoDaysAgo})`;
+    expect(n!.n).toBe(1);
   });
 });

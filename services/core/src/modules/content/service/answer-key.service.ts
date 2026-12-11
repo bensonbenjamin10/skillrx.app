@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { SegmentId, type OptionKey } from '@skillrx/contracts';
+import { SegmentId, warmupPlaces, type OptionKey, type WarmupPlace } from '@skillrx/contracts';
 import { TOPICS, type Topics } from '../repository/topics';
 
 /** What another context may know of a live topic to grade answers and anchor positions. Answers stay on the server side of this seam. */
@@ -21,6 +21,11 @@ export interface LiveAnswerKey {
   checkBlockIds: string[];
   /** The warm-up questions, by id. */
   warmup: string[];
+  /**
+   * Rule L9: where each warm-up question comes back (after the last block it teaches) and the question block or case
+   * block that asks it there. The same definition the import check and the content validator run (contracts warmup.ts).
+   */
+  warmupPlaces: WarmupPlace[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
 }
 
@@ -58,6 +63,7 @@ export class AnswerKeyService {
       checkIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.questionId] : [])),
       checkBlockIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.id] : [])),
       warmup: d.warmup,
+      warmupPlaces: warmupPlaces(d),
       questions: d.questions.map((q) => ({ id: q.id, options: q.options.map((o) => o.key), correct: q.correct, teaches: q.teaches })),
     };
   }

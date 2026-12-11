@@ -9,11 +9,17 @@ import { route } from './route';
  * wrong or a guess. Each day starts with a short recall of the cards due. Recall is free: it never uses the meter.
  */
 
-/** How the doctor rated a card: `forgot` (back at the end of today's recall), `hard` (tomorrow), `gotIt` (the interval grows). */
+/**
+ * How the doctor rated a card: `forgot` (back at the end of today's recall: the first and second `forgot` in a session
+ * each re-queue it, a third does not), `hard` (tomorrow), `gotIt` (the interval grows).
+ */
 export const RecallRating = z.enum(['forgot', 'hard', 'gotIt']);
 export type RecallRating = z.infer<typeof RecallRating>;
 
-/** Where the answer was given. Recall is a server-side session any channel can deliver (canon 07, Recall on WhatsApp). */
+/**
+ * Where the answer was given. Recall is a server-side session any channel can deliver (canon 07, Recall on WhatsApp).
+ * The app's route records `app` only; `whatsapp` is set by the server's WhatsApp adapter (later), never by a client.
+ */
 export const RecallChannel = z.enum(['app', 'whatsapp']);
 export type RecallChannel = z.infer<typeof RecallChannel>;
 
@@ -44,7 +50,9 @@ export type RecallCard = z.infer<typeof RecallCard>;
 /**
  * Today's recall, one session per doctor and reading day (a day starts at 6 am in the doctor's zone, as the meter's).
  * `sessionId` is stable for the day (null when nothing is due); `cards` are the ones still to rate, in order (a card
- * rated `forgot` comes back once more at the end). `total` counts the session's turns, `answered` those rated.
+ * rated `forgot` is appended to the end again, at most twice per session). Only cards that can be asked count: a card
+ * of a withdrawn topic, a suspended card and a retired card are held back (not in `cards`, `total` or `minutes`).
+ * `answered` counts the ratings given in the session; `total` is `answered` plus the cards still to rate.
  */
 export const RecallToday = z.object({
   sessionId: z.uuid().nullable(),
@@ -57,9 +65,13 @@ export const RecallToday = z.object({
 });
 export type RecallToday = z.infer<typeof RecallToday>;
 
-/** A rating. `answerId` is made by the client (a uuid), so a retry or a late WhatsApp reply is recorded once. */
+/**
+ * A rating. `answerId` is made by the client (a uuid), so a retry or a late WhatsApp reply is recorded once. `channel`
+ * may be left out; the app's route refuses `whatsapp` (400) and records `app`. A card held back (topic withdrawn,
+ * suspended, retired) is 409 `CARD_HELD_BACK`.
+ */
 export const PostRecallAnswerBody = z
-  .object({ sessionId: z.uuid(), cardId: z.uuid(), rating: RecallRating, answerId: z.uuid(), channel: RecallChannel })
+  .object({ sessionId: z.uuid(), cardId: z.uuid(), rating: RecallRating, answerId: z.uuid(), channel: RecallChannel.optional() })
   .strict();
 export type PostRecallAnswerBody = z.infer<typeof PostRecallAnswerBody>;
 
@@ -68,17 +80,32 @@ export const RecallAnswerResponse = z.object({
   answer: z.object({ cardId: z.uuid(), rating: RecallRating, channel: RecallChannel, answeredAt: z.iso.datetime() }),
   dueOn: z.iso.date(),
   again: z.boolean(),
-  /** Cards still to rate in this session after this one. */
+  /** Cards still to rate in this session after this one (held-back cards not counted). */
   remaining: z.number().int().nonnegative(),
+  /**
+   * False when nothing was recorded: a late rating of an earlier day's session (a WhatsApp reply the next morning) for
+   * a card already rated today or waiting in today's session. Then `dueOn` is the card's as it stands.
+   */
+  recorded: z.boolean(),
 });
 export type RecallAnswerResponse = z.infer<typeof RecallAnswerResponse>;
 
-/** How many cards the doctor has, and how many are due today ("cards made" on the first win and Today). */
+/**
+ * How many cards the doctor has (retired ones aside; held-back ones included), and how many can be asked today: due,
+ * not suspended, of a live topic ("cards made" on the first win and Today).
+ */
 export const CardCountResponse = z.object({ total: z.number().int().nonnegative(), dueToday: z.number().int().nonnegative() });
 export type CardCountResponse = z.infer<typeof CardCountResponse>;
+
+/** The doctor sets a card aside, or takes it back: a suspended card is never asked until it is unsuspended. */
+export const CardSuspendResponse = z.object({ id: z.uuid(), suspended: z.boolean(), dueOn: z.iso.date() });
+export type CardSuspendResponse = z.infer<typeof CardSuspendResponse>;
+const CardParams = z.object({ id: z.uuid() }).strict();
 
 export const recallRoutes = {
   today: route({ method: 'GET', path: '/v1/recall/today', response: RecallToday, auth: true }),
   answer: route({ method: 'POST', path: '/v1/recall/answers', body: PostRecallAnswerBody, response: RecallAnswerResponse, auth: true }),
   cardCount: route({ method: 'GET', path: '/v1/cards/count', response: CardCountResponse, auth: true }),
+  suspendCard: route({ method: 'POST', path: '/v1/cards/:id/suspend', params: CardParams, response: CardSuspendResponse, auth: true }),
+  unsuspendCard: route({ method: 'POST', path: '/v1/cards/:id/unsuspend', params: CardParams, response: CardSuspendResponse, auth: true }),
 } as const;

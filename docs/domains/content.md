@@ -244,8 +244,13 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
   check (where the meter places an answer). Billing's meter reads the same key for the note's block order. Neither
   reads content's tables (`learning.md`, `billing.md`).
 - Learning's cards (R1-07) read a live topic's title, blocks, questions and written cards through
-  `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables. A
-  written card's `sourceBlockId` tells learning which pearl, mnemonic or trap block it already covers (`learning.md`).
-- The content pack validator (`pnpm content:validate`) also requires each warm-up question to be asked in the note (a
-  question block or a case step) after the block it teaches, so a missed warm-up question has a place to come back
-  (canon 07 part 4, rule L9). The importer does not enforce this yet.
+  `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables, and
+  which of a doctor's card topics are live through `CardMaterialService.liveSlugs(slugs)` (one query, the same rule:
+  live, published and signed off), so recall filters held-back cards in SQL. A written card's `sourceBlockId` tells
+  learning which pearl, mnemonic or trap block it already covers (`learning.md`).
+- **Rule L9 (canon 07 part 4) is part of the import contract.** `documentIssues` (so `TopicDocument`, the server's
+  import and `pnpm content:validate` alike) requires each warm-up question to be asked again in the note, by a question
+  block or a case step, after the LAST block it `teaches`; the problem is reported at `warmup.<i>`. The one definition
+  is `warmupPlaces` / `warmupReturnIssues` in `packages/contracts/src/warmup.ts`, and the live answer key carries
+  `warmupPlaces` (`{ questionId, returnAfterBlockId, inNoteBlockId }`, `inNoteBlockId` the question block or the case
+  block) for learning, so the validator, the importer and the learner's state never disagree.

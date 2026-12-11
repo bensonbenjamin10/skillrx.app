@@ -2,13 +2,16 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { cards, recallAnswers, recallSessions } from '@skillrx/db/schema/learning';
-import { and, asc, count, eq, inArray, lte, sql } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, isNull, lt, lte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { NewCard, StoredCard, StoredRecallAnswer, StoredSession } from '../domain/model';
+import { PRIORITY } from '../domain/cards';
 import { pendingTurns } from '../domain/recall';
-import type { Cards, Decide, RateInput, RateResult } from './cards';
+import type { Cards, Decide, DueQuery, RateInput, RateResult } from './cards';
 
 type CardRow = typeof cards.$inferSelect;
+/** The note's own cards' priority (domain/cards.ts PRIORITY.note); question cards rank above it. */
+const PRIORITY_NOTE = PRIORITY.note;
 type AnswerRow = typeof recallAnswers.$inferSelect;
 type Db = DbHandle['db'];
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
@@ -26,10 +29,17 @@ const toCard = (r: CardRow): StoredCard => ({
   back: r.back as Span[],
   picked: r.picked as OptionKey | null,
   sure: r.sure,
+  correctOption: r.correctOption as OptionKey | null,
+  optionKeys: (r.optionKeys as OptionKey[] | null) ?? null,
+  pickedText: (r.pickedText as Span[] | null) ?? null,
   step: r.step,
   dueOn: r.dueOn,
+  suspendedAt: r.suspendedAt,
+  retiredAt: r.retiredAt,
   createdAt: r.createdAt,
 });
+/** A card that may be asked: not set aside by the doctor, not retired by the server. */
+const askable = and(isNull(cards.suspendedAt), isNull(cards.retiredAt));
 const toAnswer = (r: AnswerRow): StoredRecallAnswer => ({
   id: r.id,
   doctorId: r.doctorId,
@@ -65,6 +75,10 @@ export class DrizzleCards implements Cards {
           back: sql`excluded.back`,
           picked: sql`excluded.picked`,
           sure: sql`excluded.sure`,
+          correctOption: sql`excluded.correct_option`,
+          optionKeys: sql`excluded.option_keys`,
+          pickedText: sql`excluded.picked_text`,
+          retiredAt: null,
           topicVersion: sql`excluded.topic_version`,
           step: 0,
           dueOn: sql`least(${cards.dueOn}, excluded.due_on)`,
@@ -74,14 +88,28 @@ export class DrizzleCards implements Cards {
       });
   }
 
-  async due(doctorId: string, date: string, limit: number): Promise<StoredCard[]> {
+  async due(q: DueQuery): Promise<StoredCard[]> {
+    if (!q.slugs.length) return [];
     const rows = await this.handle.db
       .select()
       .from(cards)
-      .where(and(eq(cards.doctorId, doctorId), lte(cards.dueOn, date)))
+      .where(
+        and(
+          eq(cards.doctorId, q.doctorId),
+          lte(cards.dueOn, q.date),
+          askable,
+          inArray(cards.topicSlug, [...q.slugs]),
+          q.notes ? eq(cards.priority, PRIORITY_NOTE) : lt(cards.priority, PRIORITY_NOTE),
+        ),
+      )
       .orderBy(asc(cards.priority), asc(cards.dueOn), asc(cards.createdAt), asc(cards.id))
-      .limit(limit);
+      .limit(q.limit);
     return rows.map(toCard);
+  }
+
+  async slugs(doctorId: string): Promise<string[]> {
+    const rows = await this.handle.db.selectDistinct({ s: cards.topicSlug }).from(cards).where(and(eq(cards.doctorId, doctorId), isNull(cards.retiredAt)));
+    return rows.map((r) => r.s);
   }
 
   async byIds(doctorId: string, ids: readonly string[]): Promise<StoredCard[]> {
@@ -90,12 +118,26 @@ export class DrizzleCards implements Cards {
     return rows.map(toCard);
   }
 
-  async count(doctorId: string, date: string): Promise<{ total: number; due: number }> {
+  async count(doctorId: string, date: string, slugs: readonly string[]): Promise<{ total: number; due: number }> {
+    const live = slugs.length ? inArray(cards.topicSlug, [...slugs]) : sql`false`;
     const [r] = await this.handle.db
-      .select({ total: count(), due: sql<number>`count(*) filter (where ${cards.dueOn} <= ${date})` })
+      .select({ total: count(), due: sql<number>`count(*) filter (where ${and(lte(cards.dueOn, date), askable, live)})` })
       .from(cards)
-      .where(eq(cards.doctorId, doctorId));
+      .where(and(eq(cards.doctorId, doctorId), isNull(cards.retiredAt)));
     return { total: Number(r?.total ?? 0), due: Number(r?.due ?? 0) };
+  }
+
+  async retire(id: string, now: Date): Promise<void> {
+    await this.handle.db.update(cards).set({ retiredAt: now, updatedAt: now }).where(and(eq(cards.id, id), isNull(cards.retiredAt)));
+  }
+
+  async suspend(doctorId: string, id: string, suspended: boolean, now: Date): Promise<StoredCard | null> {
+    const [r] = await this.handle.db
+      .update(cards)
+      .set({ suspendedAt: suspended ? sql`coalesce(${cards.suspendedAt}, ${now.toISOString()}::timestamptz)` : null, updatedAt: now })
+      .where(and(eq(cards.id, id), eq(cards.doctorId, doctorId)))
+      .returning();
+    return r ? toCard(r) : null;
   }
 
   async session(doctorId: string, date: string): Promise<StoredSession | null> {
@@ -141,15 +183,18 @@ export class DrizzleCards implements Cards {
       // Under the lock, a second send of the same answer finds the first.
       const [prior] = await tx.select().from(recallAnswers).where(eq(recallAnswers.id, i.answerId)).limit(1);
       if (prior) return { kind: 'replay', answer: toAnswer(prior) };
-      const [c] = await tx.select().from(cards).where(and(eq(cards.id, i.cardId), eq(cards.doctorId, i.doctorId))).limit(1);
+      // The card's row lock too: a rating in another session (a late one) cannot reschedule it at the same moment.
+      const [c] = await tx.select().from(cards).where(and(eq(cards.id, i.cardId), eq(cards.doctorId, i.doctorId))).for('update');
       if (!c) return { kind: 'noCard' };
+      if (c.suspendedAt || c.retiredAt) return { kind: 'heldBack' };
       const session = toSession(s);
       const pending = pendingTurns(session.queue, await ratedIn(tx, session.id));
       if (!pending.includes(c.id)) return { kind: 'notWaiting' };
+      if (session.localDate !== i.today && (await this.ratedOrWaitingToday(tx, i, c.id))) return { kind: 'stale', card: toCard(c), pending };
       const next = decide(toCard(c), session, session.queue.filter((id) => id === c.id).length);
       const [a] = await tx
         .insert(recallAnswers)
-        .values({ id: i.answerId, doctorId: i.doctorId, sessionId: session.id, cardId: c.id, rating: i.rating, channel: i.channel, dueOn: next.dueOn, again: next.again, answeredAt: i.now })
+        .values({ id: i.answerId, doctorId: i.doctorId, sessionId: session.id, cardId: c.id, rating: i.rating, channel: i.channel, dueOn: next.dueOn, again: next.again, ratedOn: i.today, answeredAt: i.now })
         .onConflictDoNothing()
         .returning();
       if (!a) {
@@ -164,7 +209,21 @@ export class DrizzleCards implements Cards {
       const queue = next.again ? [...session.queue, c.id] : session.queue;
       if (next.again) await tx.update(recallSessions).set({ queue }).where(eq(recallSessions.id, session.id));
       // This turn is now rated; what is left is the pending list less this turn, plus the card again when it comes back.
-      return { kind: 'rated', answer: toAnswer(a), remaining: pending.length - 1 + (next.again ? 1 : 0) };
+      const left = [...pending];
+      left.splice(left.indexOf(c.id), 1);
+      return { kind: 'rated', answer: toAnswer(a), pending: next.again ? [...left, c.id] : left };
     });
+  }
+
+  /** A late rating's card was already rated on the doctor's reading day today, or waits in today's session. */
+  private async ratedOrWaitingToday(tx: Tx, i: RateInput, cardId: string): Promise<boolean> {
+    const [done] = await tx.select({ id: recallAnswers.id }).from(recallAnswers).where(and(eq(recallAnswers.cardId, cardId), eq(recallAnswers.ratedOn, i.today))).limit(1);
+    if (done) return true;
+    const [t] = await tx
+      .select({ queue: recallSessions.queue })
+      .from(recallSessions)
+      .where(and(eq(recallSessions.doctorId, i.doctorId), eq(recallSessions.localDate, i.today)))
+      .limit(1);
+    return !!t?.queue.includes(cardId);
   }
 }

@@ -83,6 +83,14 @@ describe('topic document', () => {
     expect(paths(doc((d) => d.blocks.push(kase)))).toEqual(['blocks.3.steps.0.questionId']);
   });
 
+  it('rule L9 is part of the import contract: a warm-up question is asked again after the last block it teaches', () => {
+    expect(issues(doc((d) => (d.warmup = ['q1'])))).toEqual([]);
+    // Also taught by a block after the only re-ask: the re-ask comes too early.
+    const late = (d: TopicDocumentInput) => (d.blocks.push({ type: 'text', id: 'b3', content: 'Three.' }), (d.questions![0]!.teaches = ['b1', 'b3']));
+    expect(paths(doc((d) => ((d.warmup = ['q1']), late(d))))).toEqual(['warmup.0']);
+    expect(issues(doc((d) => ((d.warmup = ['q1']), d.blocks.splice(2, 1))))).toEqual([expect.stringMatching(/^warmup\.0: .*not asked in the note/)]);
+  });
+
   it('a table row has one cell per column; a figure is https with alt and credit; pages run forwards', () => {
     const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [['1', '2'], ['3']] };
     expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1']);

@@ -5,7 +5,8 @@ import { addDays, dateInZone, INDIA_TIME_ZONE, isTimeZone, type RecallRating } f
  *
  * Schedule (Leitner-style, ratings forgot · hard · gotIt). A card is due first on the doctor's next reading day after
  * it is made: that first gap is the ladder's first rung (1 day). Then:
- * - `forgot`: back to the first rung, due today, and back once more at the end of today's session (at most twice);
+ * - `forgot`: back to the first rung, due today, and appended again to the end of today's session (at most twice per
+ *   session: the first and second `forgot` re-queue it, a third does not);
  * - `hard`:   the same rung, due tomorrow;
  * - `gotIt`:  the next rung (3, 7, 16, then 35 days, where it stays), due that many days from today.
  */
@@ -18,7 +19,7 @@ export const DAY_START_HOUR = 6;
 export const SECONDS_PER_CARD = 20;
 /** Cards in a day's recall when the server sets none (RECALL_CARDS_PER_DAY). */
 export const DEFAULT_CARDS_PER_DAY = 8;
-/** How many times a card rated `forgot` comes back in the same session. */
+/** How many times a card rated `forgot` comes back in the same session (it is re-queued at most twice). */
 export const MAX_AGAIN = 2;
 
 /** The doctor's reading day at `now`: the local date in `tz`, where the day turns at `startHour` (India when `tz` is unknown). */
@@ -60,6 +61,22 @@ export function recallOrder<T extends Candidate>(cards: readonly T[]): T[] {
   return [...cards].sort(
     (a, b) => a.priority - b.priority || a.dueOn.localeCompare(b.dueOn) || a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id),
   );
+}
+
+/** Note cards held for each session when any are due: a third of the day's number, at least 2 (never more than it). */
+export const noteShare = (perDay: number): number => Math.min(perDay, Math.max(2, Math.ceil(perDay / 3)));
+
+/**
+ * A new session's cards (R1-07 review L8): question cards (`misses`, in recall order) come first, but a share of the
+ * session (`noteShare`) is kept for the note's own cards (`notes`, in recall order) when any are due, so a doctor who
+ * misses a lot still revisits their pearls, mnemonics and traps. Room either side leaves unused goes to the other.
+ * In recall order, at most `perDay`.
+ */
+export function composeSession<T extends Candidate>(misses: readonly T[], notes: readonly T[], perDay: number): T[] {
+  const keep = Math.min(notes.length, noteShare(perDay));
+  const m = misses.slice(0, perDay - keep);
+  const n = notes.slice(0, perDay - m.length);
+  return recallOrder([...m, ...n]);
 }
 
 /**

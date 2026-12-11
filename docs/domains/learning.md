@@ -10,9 +10,9 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | --- | --- | --- |
 | `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `furthest_block_id`, `furthest_at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. `furthest_block_id` is the furthest block reached and `furthest_at` its clock (below); both null on rows saved before 0012, where the saved block stands in. |
 | `learning.completions` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `reading_seconds` (0–14400), `completed_at` | A finished topic. The first finish wins (`on conflict do nothing`): a retry or a second device keeps the first row. |
-| `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question`), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `picked` (A–E), `sure`, `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `created_at`, `updated_at` | A recall card (R1-07). Unique per (doctor, topic, source kind, source id). |
+| `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question`), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `picked` (A–E), `sure`, `correct_option` (A–E), `option_keys`, `picked_text` (a question card's pinned key and pick text), `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `suspended_at` (the owner set it aside), `retired_at` (a corrected key made the pick right), `created_at`, `updated_at` | A recall card (R1-07; pinning, suspend and retire: migration 0015). Unique per (doctor, topic, source kind, source id). |
 | `learning.recall_sessions` | `id`, `doctor_id`, `local_date`, `queue` (jsonb card ids), `created_at` | One per (doctor, reading day). |
-| `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `answered_at` | Every rating, with the schedule it produced. |
+| `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `rated_on` (the doctor's reading day it was given on), `answered_at` | Every rating, with the schedule it produced. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
@@ -90,10 +90,11 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
   review; `domain/warmup.ts`). The state lists, in warm-up order, each warm-up question whose counted warm-up answer
   was wrong and that has no counted answer in the note yet: `{ questionId, returnAfterBlockId, inNoteBlockId }`, where
   `returnAfterBlockId` is the last of the blocks it `teaches` in the live version's reading order and `inNoteBlockId`
-  the question block that asks it in the note (null when only a case step asks it). The content pack validator
-  (`pnpm content:validate`, `tools/src/content-rules.ts`) requires every warm-up question to be asked in the note, by a
-  question block or a case step, after the block it teaches, so the return always has a place. The reader does not use
-  the list yet (no screen change in R1-07).
+  the first block after it that asks it again: a question block, or the case block holding a step for it. One
+  definition (`packages/contracts/src/warmup.ts`, read here through content's answer key `warmupPlaces`) is also part of
+  the import contract (`documentIssues`), so the server's import and `pnpm content:validate` refuse a document where a
+  warm-up question has no such re-ask, and the return always has a place (null only for a version imported before).
+  The reader does not use the list yet (no screen change in R1-07).
 - **Not here yet:** peer % by cohort; block mastery.
 
 ## Cards and recall (R1-07, canon 07 part 7)
@@ -104,15 +105,24 @@ routes yet, and Today's recall step is behind `RECALL_IN_TODAY` (off by default;
 | Route | Does |
 | --- | --- |
 | `GET /v1/recall/today` | Today's recall: `{ sessionId, date, cards, total, answered, minutes }`. The first call of a reading day opens the day's session (when anything is due) and every later call, from any channel, returns the same one. `cards` are the turns still to rate, in order, each `{ id, topicSlug, topicTitle, origin, source: {kind, id}, blockType, front, back, youPicked }`. Nothing due: `sessionId` null and nothing is stored. |
-| `POST /v1/recall/answers` `{sessionId, cardId, rating, answerId, channel}` | Rates a card waiting in the session (200): `{ answer, dueOn, again, remaining }`. |
-| `GET /v1/cards/count` | `{ total, dueToday }`. |
+| `POST /v1/recall/answers` `{sessionId, cardId, rating, answerId, channel?}` | Rates a card waiting in the session (200): `{ answer, dueOn, again, remaining, recorded }`. The app's route records channel `app`: `whatsapp` from a client is 400 (the WhatsApp adapter will call the service with its own channel). A held-back card is 409 `CARD_HELD_BACK`. |
+| `GET /v1/cards/count` | `{ total, dueToday }`: `total` every card but retired ones (held-back ones included: none is lost); `dueToday` the askable cards of live topics due by today. |
+| `POST /v1/cards/:id/suspend` · `POST /v1/cards/:id/unsuspend` | The owner sets a card aside or takes it back (200): `{ id, suspended, dueOn }`. Another doctor's card, or a malformed id, is 404. Idempotent. A suspended card is never picked, shown, counted, planned or rated; unsuspended, it is asked again from its due day. |
 
-`RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes }` or null, read only.
+`RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes }` or null, read only, counting
+askable cards of live topics only.
+
+**Two days, on purpose.** Today's date (path) is the planner's calendar day in the doctor's zone, turning at midnight,
+because a plan is a calendar ("study X on the 12th"). Recall's day is the **reading day**, turning at 6 am in the
+doctor's zone, the meter's day, so a doctor reading past midnight still finishes "today's" recall and the free minutes
+and the recall turn over together. Between midnight and 6 am Today already shows the new date while recall (and Today's
+recall step, read from recall) is still yesterday's reading day's session.
 
 **Cards are made by the server** (`domain/cards.ts`, `service/cards.service.ts`), one per (doctor, topic, source), never
 twice (a retry, a replay or a second finish changes nothing):
 
-- **From a counted answer, at once.** A counted warm-up or in-note answer that was wrong, or right on a guess, makes a
+- **From a counted answer, at once.** It pins the answer key it was made against (`correct_option`, `option_keys`)
+  and the picked option's text (`picked_text`), next to its faces. A counted warm-up or in-note answer that was wrong, or right on a guess, makes a
   card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess), `guessed` (right
   on a guess); right and Sure makes none, and practice answers make none. A stronger reason later (a confident miss in
   the note after a guessed miss in the warm-up) raises the same card's priority, takes the new pick, keeps the earlier
@@ -131,13 +141,18 @@ twice (a retry, a replay or a second finish changes nothing):
   learning never imports path, which plans from learning.
 
 **The schedule** (`domain/recall.ts`, Leitner-style). Rungs: 1, 3, 7, 16, 35 days; a new card is on the first.
-`forgot` → first rung, due today, and appended once more to the end of today's session (at most twice per session;
-a late rating of an earlier day's session, such as a WhatsApp reply the next morning, is just due today); `hard` →
+`forgot` → first rung, due today, and appended again to the end of today's session (the first and second `forgot` in a
+session each re-queue it, a third does not; a late rating of an earlier day's session, such as a WhatsApp reply the
+next morning, is just due today); `hard` →
 same rung, due tomorrow; `gotIt` → next rung (3, 7, 16, 35, then stays at 35), due that many days on.
 
 **The session.** One per doctor and reading day (unique), opened by the first `GET /v1/recall/today` that finds cards
 due: up to `RECALL_CARDS_PER_DAY` (default 8, about 3 minutes at 20 s a card) due on or before today, ordered by
 priority (confident misses, misses, right guesses, then the note's cards), then the longest overdue, then the oldest.
+Only askable cards (not suspended, not retired) of live topics are read, filtered in SQL by the doctor's live topics
+(content's `liveSlugs`), so held-back cards never crowd out live ones. **A share is kept for the note's cards**
+(`domain/recall.ts` `composeSession`): when any are due, a third of the day's number, at least 2 (3 of 8), so a doctor
+who misses a lot still revisits their pearls, mnemonics and traps; room one side leaves unused goes to the other.
 Cards made today join tomorrow's, so the day's session never changes under the doctor, except for forgotten cards
 coming back at its end.
 
@@ -146,20 +161,34 @@ coming back at its end.
 - **One rating, one row:** `answerId` is the client's uuid; a replay returns the first record (`dueOn`, `again`) and
   changes nothing; the same id with another session, card or rating is `CONFLICT` (logged `RECALL_ANSWER_ID_REUSED`).
   A card that is not waiting in the session (already rated, and not queued again) is `CONFLICT`. Each rating runs in
-  one transaction under the session's row lock, so two ratings at once cannot both take one turn.
+  one transaction under the session's and the card's row locks (`select … for update`), so two ratings at once cannot
+  both take one turn, and a late rating in another session cannot reschedule the card at the same moment.
+- **Late ratings are no-ops when today already has the card.** A rating of an earlier day's session for a card already
+  rated on today's reading day (`recall_answers.rated_on`), or waiting in today's session, records nothing: 200 with
+  `recorded: false`, `again: false` and the card's `dueOn` as it stands (logged `RECALL_LATE_RATING_IGNORED`).
+  Otherwise a late rating is recorded as usual (`recorded: true`).
+- **Only askable cards of live topics count** (review M1): picked, shown, `total`, `minutes`, `remaining`, Today's step
+  and `dueToday`. `answered` counts the ratings given in the session and `total` is `answered` plus the cards still to
+  rate. Rating a card held back (topic not live, suspended, retired) is 409 `CARD_HELD_BACK`.
 - **Any channel:** a rating carries `channel` (`app` · `whatsapp`); the session is the server's, so the WhatsApp
   recall (canon 07, agreed idea) delivers the same cards through the messaging port later without a new model.
 - **Recall is free.** Nothing in recall asks the meter or the reading gate; it is never metered or limited.
 - **Republished and withdrawn topics.** A card keeps its source's id (content keeps block, card and question ids across
   versions), so a republish keeps every card; while the source is in the live version the card shows the live text (a
   correction reaches the card), else the faces pinned when it was made. A withdrawn topic's cards are held back (not
-  picked, not shown) until a new version is live, because a topic is withdrawn when something in it is wrong; they are
-  never deleted, and a rating already on its way is still accepted.
+  picked, shown, counted or rated) until a new version is live, because a topic is withdrawn when something in it is
+  wrong; they are never deleted.
+- **A changed answer key** (`domain/cards.ts` `cardView`; content refuses a changed key under a kept id, but a question
+  can leave the note and return under its id with another key). A question card shows the live question only while
+  the live right option and option keys match the ones pinned on the card. When the live key is now the doctor's pick
+  (they were right after all), the card is **retired** (`retired_at`, logged `RECALL_CARD_RETIRED`), as `stillApplies`
+  drops an answer whose key changed: never asked again, not counted; a stronger new reason from a later answer clears
+  it. Any other change shows the pinned faces, with the pick's pinned text.
 
 **Not built (later items):** the Recall screens (boards Recall, RecallDone, RecallWeb, awaiting approval); the "cards
 made" tile on the first win; the WhatsApp recall message (messaging port's interactive messages); the limit sheet's
-"Do your due cards now"; cards in block mastery; an "edit or delete a card" route (cards are made by the server and
-need no owner action to finish: rating is the doctor's whole interaction).
+"Do your due cards now"; cards in block mastery; editing a card (cards are made by the server; the owner can suspend
+and unsuspend one, which is how a card is cancelled).
 
 ## Clients
 

@@ -10,6 +10,7 @@ const key: AnswerKey = {
   checkIds: [],
   checkBlockIds: [],
   warmup: ['q-1'],
+  warmupPlaces: [],
   questions: [
     { id: 'q-1', options: ['A', 'B', 'C'], correct: 'B', teaches: ['b-2'] },
     { id: 'q-2', options: ['A', 'B'], correct: 'A', teaches: ['b-2', 'b-3'] },

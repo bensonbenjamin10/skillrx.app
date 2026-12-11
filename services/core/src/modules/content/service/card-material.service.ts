@@ -28,4 +28,9 @@ export class CardMaterialService {
     const d = live.document;
     return { slug: live.slug, version: live.version.version, title: d.topic.title, blocks: d.blocks, questions: d.questions, cards: d.cards };
   }
+
+  /** Which of these topics are live and signed off, the same rule as `material` (recall filters its cards by it). */
+  liveSlugs(slugs: readonly string[]): Promise<string[]> {
+    return this.topics.liveSlugs(slugs);
+  }
 }

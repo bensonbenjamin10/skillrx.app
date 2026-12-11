@@ -26,6 +26,11 @@ export const ErrorCode = z.enum([
    */
   'METER_LIMIT',
   'RATE_LIMITED',
+  /**
+   * A recall card that is held back and cannot be rated: its topic is not live (withdrawn), the doctor suspended it, or a
+   * corrected answer key retired it. The app drops the card from the session and moves on.
+   */
+  'CARD_HELD_BACK',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);
