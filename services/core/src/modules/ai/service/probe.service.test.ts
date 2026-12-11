@@ -24,6 +24,22 @@ describe('AiProbeService', () => {
     await p.probe(73_000);
     expect(port.generate).toHaveBeenCalledTimes(3);
   });
+  it('probes once at boot when keyed, and not at all without a key', async () => {
+    const port: AiPort & { generate: ReturnType<typeof vi.fn> } = {
+      generate: vi.fn().mockResolvedValue({ ok: true, text: '{"ok":true}', model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } }),
+    };
+    const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
+    new AiProbeService(new AiService(port)).onApplicationBootstrap();
+    await vi.waitFor(() => expect(out.mock.calls.map((c) => String(c[0])).join('')).toContain('AI_PROBE_OK'));
+    const line = JSON.parse(out.mock.calls.map((c) => String(c[0])).find((l) => l.includes('AI_PROBE_OK'))!);
+    out.mockRestore();
+    expect(port.generate).toHaveBeenCalledTimes(1);
+    expect(line.traceId).not.toBe('untraced');
+    const none = new AiService(null);
+    const spy = vi.spyOn(none, 'structured');
+    new AiProbeService(none).onApplicationBootstrap();
+    expect(spy).not.toHaveBeenCalled();
+  });
   it('shares one call between probes that arrive while it runs', async () => {
     let release: (v: AiReply) => void = () => {};
     const port: AiPort & { generate: ReturnType<typeof vi.fn> } = { generate: vi.fn(() => new Promise<AiReply>((r) => (release = r))) };

@@ -1,7 +1,8 @@
 # ai
 
 Owns Rx's model calls (canon 01: drafting, review, explanation). No tables. Its one route is the admins' probe
-(`GET /v1/admin/ai/probe`, the connector's `check_ai`): one tiny low-effort call, a success kept a minute and a failure 10 s, concurrent probes sharing one call. Other
+(`GET /v1/admin/ai/probe`, the connector's `check_ai`): one tiny low-effort call, a success kept a minute and a failure 10 s, concurrent probes sharing one call. With a key set, each boot probes once and logs `AI_PROBE_OK` (model, latency) or
+`AI_PROBE_FAILED` (code). Other
 contexts call its services, and the routes that use them (Ask Rx, Rx in recall) belong to the contexts that own those screens. Built as
 scaffolding (R0-012) for R1-21 *Ask about this* and Rx in recall (Recall revision 2); neither flow is built until its
 boards are checked.
