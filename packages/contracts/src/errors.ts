@@ -38,6 +38,11 @@ export const ErrorCode = z.enum([
   'PAYMENT_INVALID',
   /** Checkout is not configured on this server (no gateway keys). The app shows "Checkout opens soon". */
   'CHECKOUT_UNAVAILABLE',
+  /**
+   * A web purchase while the doctor's App Store or Google Play plan is open and renewing: it would charge twice. The app
+   * says the store plan already covers everything and where to manage it.
+   */
+  'STORE_PLAN_ACTIVE',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

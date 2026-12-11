@@ -1,5 +1,6 @@
 import type { CheckoutSession } from '@skillrx/contracts';
 import { color } from '@skillrx/tokens';
+import { isCheckoutScript } from './model';
 import type { CheckoutGateway, PayOutcome } from './port';
 
 /** The browser global the gateway's checkout script defines. */
@@ -16,8 +17,12 @@ type GatewayCtor = new (options: Record<string, unknown>) => GatewayCheckout;
 
 const loaded = new Map<string, Promise<boolean>>();
 
-/** Loads the checkout script once, from the URL the server sent (never a URL written into the app). */
+/**
+ * Loads the checkout script once, from the URL the server sent, and only when that URL is on the checkout host (a
+ * compromised or misconfigured server cannot make the app run another script, review L12).
+ */
 function load(src: string): Promise<boolean> {
+  if (!isCheckoutScript(src)) return Promise.resolve(false);
   const known = loaded.get(src);
   if (known) return known;
   const p = new Promise<boolean>((resolve) => {

@@ -2,12 +2,20 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { CheckoutResponse, CheckoutStatusResponse, Entitlement, EntitlementResponse, VerifyPaymentBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { ENTITLEMENTS, type Entitlements } from '../repository/entitlements';
+import { ENTITLEMENTS, type Entitlements, type StoredCheckout } from '../repository/entitlements';
 import { BILLING_CONFIG, type BillingConfig } from './config';
-import { PAYMENTS, type PaymentsPort } from './payments';
+import { PAYMENTS, type GatewayPayment, type PaymentsPort } from './payments';
 
 /** A payment reported in progress counts as pending for this long (a UPI collect request expires well before). */
 const PENDING_MS = 30 * 60_000;
+/** An open order is reused for this long when the doctor taps the same plan again (review L10). */
+const REUSE_MS = 30 * 60_000;
+/** At most this many new checkouts per doctor per hour; then 429 RATE_LIMITED (review L10). */
+export const CHECKOUTS_PER_HOUR = 10;
+const HOUR_MS = 60 * 60_000;
+
+/** What a payment proof came to: granted (now or before), money held but not captured yet, or not paid. */
+type Settled = 'granted' | 'already' | 'pending' | 'not_paid';
 
 /**
  * Web checkout (spine step 13, ADR-0005): one gateway order per purchase at the plan's configured price; the plan is
@@ -27,15 +35,24 @@ export class CheckoutService {
     return { entitlement, pending: pending && !entitlement.active };
   }
 
-  async start(doctorId: string, planId: string): Promise<CheckoutResponse> {
+  async start(doctorId: string, planId: string, now = new Date()): Promise<CheckoutResponse> {
     const gateway = this.gateway();
     const plan = this.config.plans.find((p) => p.id === planId);
     if (!plan) throw new AppError('NOT_FOUND', 'No such plan.');
+    // A store plan that renews already pays for everything; a web plan on top would charge twice (review L7).
+    if (await this.store.renewingStore(doctorId, now)) throw new AppError('STORE_PLAN_ACTIVE', 'Your plan from the App Store or Google Play is already renewing.');
     const amountPaise = plan.priceInr * 100;
-    const order = await gateway.createOrder({ amountPaise, receipt: `${plan.id}-${Date.now().toString(36)}`, doctorId, planId: plan.id });
+    const named = { planId: plan.id, planName: plan.name, name: this.config.checkout.name, description: `${plan.name} · ${this.config.checkout.description}` };
+    const open = await this.store.reusableCheckout(doctorId, plan.id, amountPaise, new Date(now.getTime() - REUSE_MS));
+    if (open) return { checkout: { ...gateway.reopen(open), ...named } };
+    if ((await this.store.checkoutsSince(doctorId, new Date(now.getTime() - HOUR_MS))) >= CHECKOUTS_PER_HOUR) {
+      log.warn('CHECKOUT_RATE_LIMITED', 'too many checkouts in an hour');
+      throw new AppError('RATE_LIMITED', 'That is a lot of checkouts in an hour. Try again a little later.');
+    }
+    const order = await gateway.createOrder({ amountPaise, receipt: `${plan.id}-${now.getTime().toString(36)}`, doctorId, planId: plan.id });
     await this.store.createCheckout({ orderId: order.orderId, doctorId, plan: plan.id, amountPaise, currency: order.currency, provider: order.provider });
     log.info('CHECKOUT_CREATED', 'web checkout created', { plan: plan.id, provider: order.provider });
-    return { checkout: { ...order, planId: plan.id, planName: plan.name, name: this.config.checkout.name, description: `${plan.name} · ${this.config.checkout.description}` } };
+    return { checkout: { ...order, ...named } };
   }
 
   /** The checkout's signed result: grants the plan at once (idempotent: a second call finds the order paid). */
@@ -47,9 +64,40 @@ export class CheckoutService {
       log.warn('PAYMENT_SIGNATURE_INVALID', 'checkout result signature did not match', { orderId: body.orderId });
       throw new AppError('PAYMENT_INVALID', 'The payment could not be confirmed.');
     }
-    const r = await this.store.grantWeb({ orderId: c.orderId, paymentId: body.paymentId, period: this.periodOf(c.plan), now });
-    if (r === 'granted') log.info('ENTITLEMENT_GRANTED', 'web plan granted', { plan: c.plan, via: 'checkout' });
+    // A valid signature says the doctor authorised a payment, not that the money is ours: ask the gateway (review M3).
+    let held: GatewayPayment | null | 'unreachable';
+    try {
+      held = await gateway.payment(body.paymentId);
+    } catch {
+      held = 'unreachable';
+    }
+    if (held === 'unreachable') await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
+    else await this.settle(gateway, c, body.paymentId, held, now, 'checkout');
     return this.entitlement(doctorId, now);
+  }
+
+  /**
+   * Grants the order's plan only for a captured payment of this order at its price. An authorised one is captured here
+   * for the server's amount first; if the capture fails the order is pending and the webhook or the status check
+   * finishes it.
+   */
+  private async settle(gateway: PaymentsPort, c: StoredCheckout, paymentId: string, held: GatewayPayment | null, now: Date, via: string): Promise<Settled> {
+    if (!held || (held.orderId !== null && held.orderId !== c.orderId) || held.amountPaise !== c.amountPaise || held.currency !== c.currency) {
+      log.warn('PAYMENT_MISMATCH', 'payment is not this order’s at its price', { via });
+      return 'not_paid';
+    }
+    if (held.status === 'authorized' && !(await gateway.capture({ paymentId, amountPaise: c.amountPaise, currency: c.currency }))) {
+      log.warn('PAYMENT_CAPTURE_FAILED', 'authorised payment could not be captured yet', { via });
+      await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
+      return 'pending';
+    }
+    if (held.status !== 'authorized' && held.status !== 'captured') {
+      if (held.status === 'created') await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
+      return held.status === 'created' ? 'pending' : 'not_paid';
+    }
+    const r = await this.store.grantWeb({ orderId: c.orderId, paymentId, period: this.periodOf(c.plan), now });
+    if (r === 'granted') log.info('ENTITLEMENT_GRANTED', 'web plan granted', { plan: c.plan, via });
+    return r === 'granted' ? 'granted' : 'already';
   }
 
   /**
@@ -61,11 +109,13 @@ export class CheckoutService {
     if (!c || c.doctorId !== doctorId) throw new AppError('NOT_FOUND', 'No such checkout.');
     let status: CheckoutStatusResponse['status'] = c.status === 'refunded' ? 'failed' : c.status;
     if (c.status !== 'paid' && c.status !== 'refunded' && this.payments) {
-      const seen = await this.payments.orderStatus(orderId).catch(() => null);
-      if (seen?.status === 'paid') {
-        const r = await this.store.grantWeb({ orderId, paymentId: seen.paymentId, period: this.periodOf(c.plan), now });
-        if (r === 'granted') log.info('ENTITLEMENT_GRANTED', 'web plan granted', { plan: c.plan, via: 'status' });
-        status = 'paid';
+      const gateway = this.payments;
+      const seen = await gateway.orderStatus(orderId).catch(() => null);
+      if (seen?.status === 'captured' || seen?.status === 'authorized') {
+        // Only captured money is paid: an authorised payment is captured first (review M3).
+        const held = await gateway.payment(seen.paymentId).catch(() => null);
+        const r = held ? await this.settle(gateway, c, seen.paymentId, held, now, 'status') : 'pending';
+        status = r === 'granted' || r === 'already' ? 'paid' : r === 'pending' ? 'pending' : c.status === 'failed' ? 'failed' : 'open';
       } else if (seen && seen.status !== 'open') {
         await this.store.markCheckout({ orderId, status: seen.status });
         status = seen.status;

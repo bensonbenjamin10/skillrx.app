@@ -25,20 +25,36 @@ const header = (h: Record<string, string | string[] | undefined>, name: string):
   return Array.isArray(v) ? v[0] : v;
 };
 
-/** Gateway event types and what they mean to us. A dispute (chargeback) ends the plan like a refund. */
+/**
+ * Gateway event types and what they mean to us (docs: "Payments", "Refunds" and "Disputes" webhooks). Only a processed
+ * refund and a lost dispute can end a plan; a refund merely created, a dispute opened (it may be won) or won are
+ * recorded and ignored (review M1, M2).
+ */
 const KINDS: Record<string, PaymentEventKind> = {
   'payment.captured': 'paid',
   'order.paid': 'paid',
   'payment.failed': 'failed',
-  'refund.created': 'refunded',
-  'refund.processed': 'refunded',
-  'payment.dispute.created': 'refunded',
-  'payment.dispute.lost': 'refunded',
+  'refund.processed': 'refund',
+  'payment.dispute.lost': 'dispute_lost',
 };
 
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' ? (v as Obj) : {});
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/**
+ * A refund is full when the payment's refunded amount reaches its amount (refund.* events carry the payment entity:
+ * `amount`, `amount_refunded`, `refund_status`); without the payment entity, when the refund's own amount does.
+ */
+function isFullRefund(payment: Obj, refund: Obj): boolean {
+  if (payment.refund_status === 'full') return true;
+  const amount = num(payment.amount);
+  const refunded = num(payment.amount_refunded);
+  if (amount !== null && refunded !== null) return refunded >= amount;
+  const own = num(refund.amount);
+  return amount !== null && own !== null && own >= amount;
+}
 
 /**
  * A webhook as our PaymentEvent, when its signature over the raw body is right; else null. The event id is the
@@ -59,12 +75,14 @@ export function parsePaymentWebhook(secret: string, rawBody: Buffer, headers: Re
   const order = obj(obj(p.order).entity);
   const refund = obj(obj(p.refund).entity);
   const dispute = obj(obj(p.dispute).entity);
-  const paymentId = str(payment.id) ?? str(refund.payment_id) ?? str(dispute.payment_id);
+  // A refund's or a dispute's own payment id wins: it names the payment the money came back from.
+  const paymentId = str(refund.payment_id) ?? str(dispute.payment_id) ?? str(payment.id);
   return {
     eventId: header(headers, 'x-razorpay-event-id') ?? `body:${hmacHex('event-id', rawBody)}`,
     type,
     kind: KINDS[type] ?? 'ignored',
     orderId: str(payment.order_id) ?? str(order.id),
     paymentId,
+    fullRefund: isFullRefund(payment, refund),
   };
 }

@@ -12,11 +12,20 @@ describe('period math', () => {
     expect(addPeriod(d('2028-02-29T10:00:00Z'), 'year').toISOString()).toBe('2029-02-28T10:00:00.000Z');
     expect(addPeriod(d('2027-03-31T10:00:00Z'), 'month').toISOString()).toBe('2027-04-30T10:00:00.000Z');
   });
-  it('a web purchase starts now, or when the open plan ends (paying early extends)', () => {
+  it('a web purchase starts now, or when the open plans end (paying early queues it)', () => {
     const now = d('2026-12-11T00:00:00Z');
-    expect(webPeriod(now, null, 'month')).toEqual({ start: now, end: d('2027-01-11T00:00:00Z') });
-    expect(webPeriod(now, d('2026-12-01T00:00:00Z'), 'month').start).toEqual(now);
-    expect(webPeriod(now, d('2027-01-11T00:00:00Z'), 'year')).toEqual({ start: d('2027-01-11T00:00:00Z'), end: d('2028-01-11T00:00:00Z') });
+    expect(webPeriod(now, null, 'month')).toEqual({ start: now, end: d('2027-01-11T00:00:00Z'), anchorDay: 11 });
+    expect(webPeriod(now, { end: d('2026-12-01T00:00:00Z'), anchorDay: 1 }, 'month')).toMatchObject({ start: now, anchorDay: 11 });
+    expect(webPeriod(now, { end: d('2027-01-11T00:00:00Z'), anchorDay: null }, 'year')).toEqual({ start: d('2027-01-11T00:00:00Z'), end: d('2028-01-11T00:00:00Z'), anchorDay: 11 });
+  });
+  it('keeps the anchor day across renewals by hand: 31 Jan → 28 Feb → 31 Mar → 30 Apr (review L11)', () => {
+    const first = webPeriod(d('2027-01-31T10:00:00Z'), null, 'month');
+    expect(first).toEqual({ start: d('2027-01-31T10:00:00Z'), end: d('2027-02-28T10:00:00Z'), anchorDay: 31 });
+    const second = webPeriod(d('2027-02-01T00:00:00Z'), { end: first.end, anchorDay: first.anchorDay }, 'month');
+    expect(second).toEqual({ start: d('2027-02-28T10:00:00Z'), end: d('2027-03-31T10:00:00Z'), anchorDay: 31 });
+    const third = webPeriod(d('2027-02-02T00:00:00Z'), { end: second.end, anchorDay: second.anchorDay }, 'month');
+    expect(third.end).toEqual(d('2027-04-30T10:00:00Z'));
+    expect(addPeriod(d('2027-02-28T10:00:00Z'), 'month')).toEqual(d('2027-03-28T10:00:00Z')); // without the anchor, the day drifts
   });
 });
 
@@ -29,6 +38,9 @@ const ev = (kind: StoreEvent['kind'], at: string, periodEnd: string | null = nul
   ref: 'otx',
   periodEnd: periodEnd ? d(periodEnd) : null,
   at: d(at),
+  sandbox: false,
+  transferredFrom: [],
+  transferredTo: [],
 });
 const now = d('2027-01-20T00:00:00Z');
 const running: StoreEntitlement = {
@@ -68,5 +80,10 @@ describe('store events', () => {
   it('a cancellation or expiration for a subscription never seen changes nothing; a purchase with no period is not granted', () => {
     expect(applyStoreEvent(null, ev('cancel', '2027-01-19T00:00:00Z'), null, now)).toEqual({ change: 'none', why: 'unknown_subscription' });
     expect(applyStoreEvent(null, ev('purchase', '2027-01-19T00:00:00Z'), 'monthly', now)).toEqual({ change: 'none', why: 'no_period' });
+  });
+  it('a product not in the plans configuration opens nothing; a known plan can still be cancelled (review L9)', () => {
+    expect(applyStoreEvent(null, ev('purchase', '2027-01-19T00:00:00Z', '2027-02-19T00:00:00Z'), null, now)).toEqual({ change: 'none', why: 'unknown_product' });
+    expect(applyStoreEvent(running, ev('renewal', '2027-02-11T00:00:00Z', '2027-03-11T00:00:00Z'), null, now)).toEqual({ change: 'none', why: 'unknown_product' });
+    expect(applyStoreEvent(running, ev('cancel', '2027-01-15T00:00:00Z'), null, now)).toMatchObject({ outcome: 'cancelled' });
   });
 });

@@ -14,11 +14,13 @@ const KINDS: Record<string, StoreEventKind> = {
   CANCELLATION: 'cancel',
   EXPIRATION: 'expire',
   BILLING_ISSUE: 'billing_issue',
+  TRANSFER: 'transfer',
 };
 
 type Obj = Record<string, unknown>;
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
 const ms = (v: unknown): Date | null => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? new Date(v) : null);
+const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x) : []);
 const digest = (s: string): Buffer => createHash('sha256').update(s).digest();
 
 export class RevenueCatWebhookAdapter implements StoreEntitlementsPort {
@@ -43,7 +45,11 @@ export class RevenueCatWebhookAdapter implements StoreEntitlementsPort {
   }
 }
 
-/** One RevenueCat event in our words. A cancellation by the store's customer support is a refund: it ends the plan now. */
+/**
+ * One RevenueCat event in our words. A cancellation by the store's customer support is a refund: it ends the plan now.
+ * `environment` is SANDBOX for a test purchase (production refuses those); a TRANSFER names the app users the
+ * purchases moved from and to (`transferred_from`, `transferred_to`) and carries no product or transaction.
+ */
 export function mapEvent(eventId: string, type: string, e: Obj): StoreEvent {
   let kind: StoreEventKind = KINDS[type] ?? 'ignored';
   if (type === 'CANCELLATION' && e.cancel_reason === 'CUSTOMER_SUPPORT') kind = 'refund';
@@ -57,5 +63,8 @@ export function mapEvent(eventId: string, type: string, e: Obj): StoreEvent {
     ref: str(e.original_transaction_id),
     periodEnd: ms(e.expiration_at_ms),
     at: ms(e.event_timestamp_ms) ?? ms(e.purchased_at_ms) ?? new Date(),
+    sandbox: e.environment === 'SANDBOX',
+    transferredFrom: type === 'TRANSFER' ? strs(e.transferred_from) : [],
+    transferredTo: type === 'TRANSFER' ? strs(e.transferred_to) : [],
   };
 }

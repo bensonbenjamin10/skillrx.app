@@ -68,4 +68,10 @@ describe('loadEnv', () => {
     expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
     expect(() => loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
   });
+  it('refuses Razorpay test keys in production; staging may use them', () => {
+    const prod = { ...base, ...twilio, APP_ENV: 'production' };
+    expect(() => loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' })).toThrow(/test keys are not allowed in production/);
+    expect(loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_live_1', RAZORPAY_KEY_SECRET: 's' }).RAZORPAY_KEY_ID).toBe('rzp_live_1');
+    expect(loadEnv({ ...base, APP_ENV: 'staging', DEV_VERIFICATION_CODE: '314159', RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' }).APP_ENV).toBe('staging');
+  });
 });

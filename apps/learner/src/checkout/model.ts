@@ -32,3 +32,22 @@ export function elapsedLabel(ms: number): string {
 export const isPaymentInvalid = (e: unknown): boolean => e instanceof ApiCallError && e.code === 'PAYMENT_INVALID';
 /** The call did not reach the server: the payment may have gone through; ask again rather than call it failed. */
 export const isOffline = (e: unknown): boolean => e instanceof ApiCallError && (e.code === 'NETWORK' || e.code === 'TIMEOUT');
+
+/** A web purchase refused because the doctor's store plan already renews (it would charge twice). */
+export const isStorePlanActive = (e: unknown): boolean => e instanceof ApiCallError && e.code === 'STORE_PLAN_ACTIVE';
+
+/**
+ * The only host the checkout script may load from, whatever URL the server sends (review L12). The one Razorpay host in
+ * the app, allowed by name in `check:vendors` (ADR-0005, addendum).
+ */
+export const CHECKOUT_SCRIPT_HOST = 'checkout.razorpay.com';
+
+/** True for an https URL on the checkout host only: never another host, scheme or a look-alike. */
+export function isCheckoutScript(src: string): boolean {
+  try {
+    const u = new URL(src);
+    return u.protocol === 'https:' && u.hostname === CHECKOUT_SCRIPT_HOST && !u.username && !u.password && !u.port;
+  } catch {
+    return false;
+  }
+}

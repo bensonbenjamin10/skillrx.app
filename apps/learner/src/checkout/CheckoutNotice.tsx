@@ -7,7 +7,7 @@ import type { SubscribePhase } from './useSubscribe';
 /**
  * The payment states on the plans (board "States"): UPI pending ("Waiting for your UPI app to confirm", checking with
  * a running clock; the doctor may keep reading) and failed ("You weren't charged", Try again, Use another method).
- * Nothing for any other phase: a doctor who closed the checkout cancelled, which is not an error.
+ * A doctor whose store plan renews is told so instead of paying twice. Nothing for any other phase: a doctor who closed the checkout cancelled, which is not an error.
  */
 export function CheckoutNotice({ phase, onRetry }: { phase: SubscribePhase; onRetry: () => void }) {
   const since = phase.kind === 'pending' ? phase.since : null;
@@ -26,6 +26,13 @@ export function CheckoutNotice({ phase, onRetry }: { phase: SubscribePhase; onRe
         <View style={styles.chip}>
           <Text style={styles.chipText}>{`Checking · ${elapsedLabel(now - since)}`}</Text>
         </View>
+      </View>
+    );
+  if (phase.kind === 'storeActive')
+    return (
+      <View style={styles.box} accessibilityLiveRegion="polite">
+        <Text style={styles.lead}>Your plan from the App Store or Google Play already renews. Everything is open.</Text>
+        <Text style={styles.note}>Manage it in your store's subscriptions.</Text>
       </View>
     );
   if (phase.kind !== 'failed') return null;

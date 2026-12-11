@@ -127,6 +127,11 @@ export const entitlements = billing.table(
     /** The purchase it stands for: the web order id, or the store's original transaction id. */
     externalRef: text('external_ref'),
     willRenew: boolean('will_renew').notNull().default(false),
+    /**
+     * Web plans: the day of the month the doctor's queue of plans runs on, so 31 Jan → 28 Feb → 31 Mar (each period is
+     * clamped to its month, the anchor is kept). Null for store plans (the store keeps its own).
+     */
+    anchorDay: integer('anchor_day'),
     lastEventAt: timestamp('last_event_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -136,6 +141,7 @@ export const entitlements = billing.table(
     uniqueIndex('entitlements_source_ref_uq').on(t.source, t.externalRef),
     check('entitlements_status_ck', sql`${t.status} in ('active', 'cancelled', 'expired', 'refunded')`),
     check('entitlements_source_ck', sql`${t.source} in ('store', 'web', 'grant')`),
+    check('entitlements_anchor_ck', sql`${t.anchorDay} is null or ${t.anchorDay} between 1 and 31`),
   ],
 );
 

@@ -11,27 +11,36 @@ export type EntitlementStatus = 'active' | 'cancelled' | 'expired' | 'refunded';
 export const OPEN_STATUSES: readonly EntitlementStatus[] = ['active', 'cancelled'];
 
 /**
- * `start` plus one period, in calendar months (UTC), clamped to the month's last day: 31 Jan + 1 month is 28 (or 29)
- * Feb, 29 Feb + 1 year is 28 Feb. The time of day is kept.
+ * `start` plus one period, in calendar months (UTC), on the anchor day of the month (the day the plans began; `start`'s
+ * day when none), clamped to the month's last day: 31 Jan + 1 month is 28 (or 29) Feb, and with anchor 31 the next
+ * month runs 28 Feb to 31 Mar (review L11). The time of day is kept.
  */
-export function addPeriod(start: Date, period: PlanPeriod): Date {
+export function addPeriod(start: Date, period: PlanPeriod, anchorDay: number = start.getUTCDate()): Date {
   const months = period === 'year' ? 12 : 1;
   const y = start.getUTCFullYear();
   const m = start.getUTCMonth() + months;
   const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   const d = new Date(start);
   d.setUTCDate(1);
-  d.setUTCFullYear(y, m, Math.min(start.getUTCDate(), lastDay));
+  d.setUTCFullYear(y, m, Math.min(anchorDay, lastDay));
   return d;
 }
 
+/** The end of the doctor's queue of open plans (the latest end) and the anchor day it runs on. */
+export interface PlanTail {
+  end: Date;
+  anchorDay: number | null;
+}
+
 /**
- * A web purchase's period. It starts now, or when the doctor's open plan ends if that is later, so paying again
- * before the end extends the plan rather than overlapping it (a renewal by hand).
+ * A web purchase's period. It starts now, or when the doctor's open plans end if that is later, so paying again
+ * before the end queues the plan after them rather than overlapping (a renewal by hand), on the same anchor day.
  */
-export function webPeriod(now: Date, openUntil: Date | null, period: PlanPeriod): { start: Date; end: Date } {
-  const start = openUntil && openUntil > now ? openUntil : now;
-  return { start, end: addPeriod(start, period) };
+export function webPeriod(now: Date, tail: PlanTail | null, period: PlanPeriod): { start: Date; end: Date; anchorDay: number } {
+  const queued = !!tail && tail.end > now;
+  const start = queued ? tail.end : now;
+  const anchorDay = queued ? (tail.anchorDay ?? tail.end.getUTCDate()) : now.getUTCDate();
+  return { start, end: addPeriod(start, period, anchorDay), anchorDay };
 }
 
 /** A store event in our words. The store adapter maps the vendor's types to these kinds. */
@@ -44,6 +53,8 @@ export type StoreEventKind =
   | 'refund'
   | 'expire'
   | 'billing_issue'
+  /** The store moved the purchases from one app user to another (a restore on a new account). */
+  | 'transfer'
   | 'ignored';
 
 export interface StoreEvent {
@@ -62,6 +73,11 @@ export interface StoreEvent {
   periodEnd: Date | null;
   /** When the event happened. */
   at: Date;
+  /** A sandbox (test) purchase: never applied in production (review M4). */
+  sandbox: boolean;
+  /** A transfer's app user ids, from and to (empty for every other kind). */
+  transferredFrom: string[];
+  transferredTo: string[];
 }
 
 /** An entitlement as the store events see it. */
@@ -75,7 +91,7 @@ export interface StoreEntitlement {
 }
 
 export type StoreOutcome =
-  | { change: 'none'; why: 'ignored' | 'stale' | 'unknown_subscription' | 'no_period' }
+  | { change: 'none'; why: 'ignored' | 'stale' | 'unknown_subscription' | 'no_period' | 'unknown_product' }
   | { change: 'write'; next: StoreEntitlement; outcome: 'granted' | 'extended' | 'updated' | 'cancelled' | 'ended' };
 
 /**
@@ -86,14 +102,16 @@ export type StoreOutcome =
  * store's grace period is its period end, and an expiration follows if payment never recovers.
  */
 export function applyStoreEvent(current: StoreEntitlement | null, e: StoreEvent, plan: string | null, now: Date): StoreOutcome {
-  if (e.kind === 'ignored' || e.kind === 'billing_issue') return { change: 'none', why: 'ignored' };
+  if (e.kind === 'ignored' || e.kind === 'billing_issue' || e.kind === 'transfer') return { change: 'none', why: 'ignored' };
   if (current?.lastEventAt && e.at < current.lastEventAt) return { change: 'none', why: 'stale' };
   const opens = e.kind === 'purchase' || e.kind === 'renewal' || e.kind === 'product_change' || e.kind === 'uncancel';
   if (opens) {
+    // A product not in the plans configuration opens nothing (review L9): the event is recorded, never guessed at.
+    if (!plan) return { change: 'none', why: 'unknown_product' };
     const end = laterOf(current?.periodEnd ?? null, e.periodEnd);
     if (!end) return { change: 'none', why: 'no_period' };
     const next: StoreEntitlement = {
-      plan: plan ?? current?.plan ?? 'unknown',
+      plan,
       status: 'active',
       periodStart: current?.periodStart ?? e.at,
       periodEnd: end,
@@ -117,8 +135,12 @@ export function applyStoreEvent(current: StoreEntitlement | null, e: StoreEvent,
 
 const laterOf = (a: Date | null, b: Date | null): Date | null => (a && b ? (a > b ? a : b) : (a ?? b));
 
-/** A web payment event in our words (the payment adapter maps the gateway's events to these). */
-export type PaymentEventKind = 'paid' | 'failed' | 'refunded' | 'ignored';
+/**
+ * A web payment event in our words (the payment adapter maps the gateway's events to these). `paid` is a captured
+ * payment; `refund` a processed refund; `dispute_lost` a chargeback the gateway decided against us. A dispute opened
+ * or won, and a refund only created, are recorded and change nothing (review M1, M2).
+ */
+export type PaymentEventKind = 'paid' | 'failed' | 'refund' | 'dispute_lost' | 'ignored';
 
 export interface PaymentEvent {
   eventId: string;
@@ -126,4 +148,6 @@ export interface PaymentEvent {
   kind: PaymentEventKind;
   orderId: string | null;
   paymentId: string | null;
+  /** A refund: true when the payment is refunded in full (amount refunded reaches the amount). */
+  fullRefund: boolean;
 }

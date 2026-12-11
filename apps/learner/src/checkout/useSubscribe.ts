@@ -2,7 +2,7 @@ import type { CheckoutSession, Entitlement } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { gateway } from './gateway';
-import { isOffline } from './model';
+import { isOffline, isStorePlanActive } from './model';
 
 /** How often a pending payment is checked, and for how long before the app stops asking (the server keeps listening). */
 const POLL_MS = 3_000;
@@ -15,6 +15,8 @@ export type SubscribePhase =
   /** A payment in progress (UPI waiting for the bank): the app checks every few seconds; the doctor may keep reading. */
   | { kind: 'pending'; since: number }
   | { kind: 'failed' }
+  /** The doctor's App Store or Google Play plan already renews: no web purchase on top of it. */
+  | { kind: 'storeActive' }
   | { kind: 'done'; entitlement: Entitlement };
 
 export interface Subscribe {
@@ -71,8 +73,8 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
         let session: CheckoutSession;
         try {
           session = (await client.billing.checkout({ planId })).checkout;
-        } catch {
-          if (live.current) setPhase({ kind: 'failed' });
+        } catch (e) {
+          if (live.current) setPhase(isStorePlanActive(e) ? { kind: 'storeActive' } : { kind: 'failed' });
           return;
         }
         order.current = session.orderId;
@@ -82,6 +84,8 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
           try {
             const r = await client.billing.verifyPayment({ orderId: outcome.orderId, paymentId: outcome.paymentId, signature: outcome.signature });
             if (r.entitlement.active) return finish(r.entitlement);
+            // Paid but not yet captured by the server: it finishes on the gateway's word, so keep checking.
+            if (r.pending) return setPhase({ kind: 'pending', since: Date.now() });
           } catch (e) {
             // Lost on the way back: the payment may be through; ask the server about the order instead.
             if (isOffline(e)) return setPhase({ kind: 'pending', since: Date.now() });

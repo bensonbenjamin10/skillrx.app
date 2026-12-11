@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { ENTITLEMENTS, type Entitlements, type RecordedEvent } from '../repository/entitlements';
@@ -8,6 +9,8 @@ import { PAYMENTS, STORE_ENTITLEMENTS, type PaymentsPort, type StoreEntitlements
 
 type Headers = Record<string, string | string[] | undefined>;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** A store app user id that is one of our doctor ids (lowercase uuid), or null (an anonymous RevenueCat id). */
+const ours = (id: string | null | undefined): string | null => (id && UUID.test(id) ? id.toLowerCase() : null);
 
 /**
  * The gateway's and the store's webhooks. Each is authenticated by its adapter (a signature over the raw body, or the
@@ -21,6 +24,7 @@ export class WebhooksService {
     @Inject(CheckoutService) private readonly checkout: CheckoutService,
     @Inject(PAYMENTS) private readonly payments: PaymentsPort | null,
     @Inject(STORE_ENTITLEMENTS) private readonly storeEvents: StoreEntitlementsPort | null,
+    @Inject(ENV) private readonly env: Pick<Env, 'APP_ENV'>,
   ) {}
 
   async payment(rawBody: Buffer | undefined, headers: Headers, payload: unknown, now = new Date()): Promise<string> {
@@ -37,7 +41,9 @@ export class WebhooksService {
         ? await this.store.grantWeb({ orderId: e.orderId, paymentId: e.paymentId, period: this.checkout.periodOf(c.plan), now, event: record })
         : await this.store.record(record, 'unknown_order');
     else if (e.kind === 'failed' && e.orderId) outcome = await this.store.markCheckout({ orderId: e.orderId, status: 'failed', event: record });
-    else if (e.kind === 'refunded') outcome = await this.store.refundWeb({ orderId: e.orderId, paymentId: e.paymentId, now, event: record });
+    else if (e.kind === 'refund' || e.kind === 'dispute_lost')
+      // A lost dispute takes the whole payment back; a refund ends the plan only in full (review M1, M2).
+      outcome = await this.store.reverseWeb({ orderId: e.orderId, paymentId: e.paymentId, full: e.kind === 'dispute_lost' || e.fullRefund, now, event: record });
     else outcome = await this.store.record(record, 'ignored');
     log.info('PAYMENT_WEBHOOK', `payment event ${e.type}`, { kind: e.kind, outcome });
     return outcome;
@@ -49,10 +55,17 @@ export class WebhooksService {
       log.warn('STORE_WEBHOOK_REFUSED', 'store webhook secret did not match or store not configured');
       throw new AppError('UNAUTHENTICATED', 'Not authorised.');
     }
-    const doctorId = e.doctorId && UUID.test(e.doctorId) ? e.doctorId : null;
-    const record: RecordedEvent = { provider: 'revenuecat', eventId: e.eventId, type: e.type, doctorId, ref: e.ref, payload: body };
+    const doctorId = ours(e.doctorId);
+    const to = e.kind === 'transfer' ? (e.transferredTo.map(ours).find(Boolean) ?? null) : null;
+    const record: RecordedEvent = { provider: 'revenuecat', eventId: e.eventId, type: e.type, doctorId: doctorId ?? to, ref: e.ref, payload: body };
     let outcome: string;
-    if (!doctorId) outcome = await this.store.record(record, 'no_doctor');
+    // A sandbox (test) purchase never opens a real plan in production; staging and local take them (review M4).
+    if (e.sandbox && this.env.APP_ENV === 'production') outcome = await this.store.record(record, 'sandbox');
+    else if (e.kind === 'transfer') {
+      // Ids that are not our doctors (anonymous app users) are ignored; nothing moves without a doctor on each side.
+      const from = e.transferredFrom.map(ours).filter((d): d is string => !!d);
+      outcome = to && from.length ? await this.store.transferStore(from, to, now, record) : await this.store.record(record, 'no_doctor');
+    } else if (!doctorId) outcome = await this.store.record(record, 'no_doctor');
     else {
       const plan = this.config.plans.find((p) => e.productId && p.storeProductIds.includes(e.productId))?.id ?? null;
       if (e.productId && !plan) log.warn('STORE_PRODUCT_UNKNOWN', 'store product is not in the plans configuration', { productId: e.productId });

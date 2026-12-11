@@ -90,6 +90,7 @@ function problems(env: Env): string[] {
   if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
     out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
   if (!!env.RAZORPAY_KEY_ID !== !!env.RAZORPAY_KEY_SECRET) out.push('RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (set both or neither)');
+  if (env.APP_ENV === 'production' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) out.push('RAZORPAY_KEY_ID (test keys are not allowed in production)');
   if (env.DEV_CHECKOUT && env.APP_ENV !== 'local') out.push('DEV_CHECKOUT (allowed only with APP_ENV=local)');
   if (env.ADMIN_MCP_ENABLED && env.APP_ENV !== 'local') {
     if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');

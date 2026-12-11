@@ -54,9 +54,9 @@ const put = (blockId: string, token = doctor) => {
 };
 const beat = (blockId: string) => call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: slug, blockId, seconds: 30 });
 const rewind = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${doctorId} and last_beat_at is not null`;
-/** A gateway webhook, signed like the gateway signs it (HMAC over the exact bytes), or forged. */
-const paymentHook = async (event: string, entity: Json, eventId = randomUUID(), forge = false) => {
-  const raw = JSON.stringify({ entity: 'event', event, payload: event.startsWith('refund') ? { refund: { entity } } : { payment: { entity } } });
+/** A gateway webhook, signed like the gateway signs it (HMAC over the exact bytes), or forged. `entity` is the payment's. */
+const paymentHook = async (event: string, entity: Json, eventId = randomUUID(), forge = false, extra: Json = {}) => {
+  const raw = JSON.stringify({ entity: 'event', event, payload: { payment: { entity }, ...extra } });
   const res = await inject({
     method: 'POST',
     url: '/v1/billing/webhooks/razorpay',
@@ -71,6 +71,19 @@ const storeHook = async (type: string, appUserId: string, extra: Json = {}, auth
   return res.statusCode;
 };
 const entitlement = async (token = doctor) => (await call('GET', '/v1/billing/entitlement', undefined, token)).json;
+/** A processed refund of `refunded` paise of a payment of `amount` (Razorpay sends the refund and the payment). */
+const refundHook = (paymentId: string, orderId: string, amount: number, refunded: number, eventId = randomUUID()) =>
+  paymentHook(
+    'refund.processed',
+    { id: paymentId, order_id: orderId, amount, amount_refunded: refunded, refund_status: refunded >= amount ? 'full' : 'partial', status: 'captured' },
+    eventId,
+    false,
+    { refund: { entity: { id: `rfnd_${randomUUID().slice(0, 8)}`, amount: refunded, payment_id: paymentId, status: 'processed' } } },
+  );
+const disputeHook = (event: string, paymentId: string, orderId: string) =>
+  paymentHook(event, { id: paymentId, order_id: orderId }, randomUUID(), false, { dispute: { entity: { payment_id: paymentId, phase: 'chargeback' } } });
+const outcomeOf = async (eventId: string) => (await sql`select outcome from billing.payment_events where event_id = ${eventId}`).map((e) => e.outcome);
+const verify = (c: Json, token = doctor) => call('POST', '/v1/billing/checkout/verify', { orderId: c.orderId, paymentId: c.dev.paymentId, signature: c.dev.signature }, token);
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -162,8 +175,20 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
     expect(events.map((e) => e.outcome)).toEqual(['already']);
   });
 
-  it('a refund ends the plan: the limit is back', async () => {
-    expect(await paymentHook('refund.processed', { id: `rfnd_${run}`, payment_id: order.dev.paymentId })).toBe(200);
+  it('a partial refund, a refund of another payment of the order, and an opened dispute keep the plan (review M1, M2)', async () => {
+    const partial = randomUUID();
+    expect(await refundHook(order.dev.paymentId, order.orderId, 399_900, 100_000, partial)).toBe(200);
+    expect(await outcomeOf(partial)).toEqual(['partial_refund']);
+    const other = randomUUID();
+    expect(await refundHook('pay_failed_attempt', order.orderId, 399_900, 399_900, other)).toBe(200);
+    expect(await outcomeOf(other)).toEqual(['other_payment']);
+    expect(await disputeHook('payment.dispute.created', order.dev.paymentId, order.orderId)).toBe(200);
+    expect(await paymentHook('refund.created', { id: order.dev.paymentId, order_id: order.orderId, amount: 399_900, amount_refunded: 399_900 })).toBe(200);
+    expect((await entitlement()).entitlement.active).toBe(true);
+  });
+
+  it('a full refund of the paying payment ends the plan: the limit is back', async () => {
+    expect(await refundHook(order.dev.paymentId, order.orderId, 399_900, 399_900)).toBe(200);
     expect((await entitlement()).entitlement.active).toBe(false);
     expect((await call('GET', `/v1/meter/topics/${slug}`)).json.meter.state).not.toBe('unlimited');
   });
@@ -181,7 +206,7 @@ describe('UPI pending, a failed payment, and a cancelled checkout', () => {
     gateway.settle(c.orderId, { status: 'pending' });
     expect((await call('GET', `/v1/billing/checkout/${c.orderId}`, undefined, upi)).json.status).toBe('pending');
     expect(await entitlement(upi)).toMatchObject({ pending: true, entitlement: { active: false } });
-    gateway.settle(c.orderId, { status: 'paid', paymentId: c.dev.paymentId });
+    gateway.settle(c.orderId, { status: 'authorized', paymentId: c.dev.paymentId });
     const done = (await call('GET', `/v1/billing/checkout/${c.orderId}`, undefined, upi)).json;
     expect(done).toMatchObject({ status: 'paid', entitlement: { active: true, plan: 'monthly' } });
     const days = (new Date(done.entitlement.periodEnd).getTime() - Date.now()) / DAY;
@@ -190,11 +215,37 @@ describe('UPI pending, a failed payment, and a cancelled checkout', () => {
     expect((await entitlement(upi)).pending).toBe(false);
   });
 
-  it('paying again before the end extends the plan from its end', async () => {
+  it('paying again before the end queues the plan after it: open only from its start (review L6)', async () => {
     const end = new Date((await entitlement(upi)).entitlement.periodEnd as string);
     const c = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, upi)).json.checkout;
-    const r = await call('POST', '/v1/billing/checkout/verify', { orderId: c.orderId, paymentId: c.dev.paymentId, signature: c.dev.signature }, upi);
-    expect(new Date(r.json.entitlement.periodEnd).getTime()).toBeGreaterThan(end.getTime() + 27 * DAY);
+    const r = await verify(c, upi);
+    // The doctor's open plan is still the first; the second waits for its end.
+    expect(r.json.entitlement.periodEnd).toBe(end.toISOString());
+    const [queued] = await sql`select period_start, period_end from billing.entitlements where external_ref = ${c.orderId}`;
+    expect(new Date(queued!.period_start).getTime()).toBe(end.getTime());
+    expect(new Date(queued!.period_end).getTime()).toBeGreaterThan(end.getTime() + 27 * DAY);
+  });
+
+  it('an authorised payment the gateway will not capture yet is pending, never paid; it opens once captured (review M3)', async () => {
+    const c = (await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, upi)).json.checkout;
+    gateway.refuseCapture(c.dev.paymentId);
+    const r = await verify(c, upi);
+    expect(r.status).toBe(200);
+    expect(r.json.entitlement.plan).toBe('monthly'); // the earlier plan, not this one
+    expect((await sql`select status from billing.checkouts where order_id = ${c.orderId}`)[0]!.status).toBe('pending');
+    gateway.settle(c.orderId, { status: 'authorized', paymentId: c.dev.paymentId });
+    expect((await call('GET', `/v1/billing/checkout/${c.orderId}`, undefined, upi)).json.status).toBe('pending');
+    expect((await sql`select count(*)::int as n from billing.entitlements where external_ref = ${c.orderId}`)[0]!.n).toBe(0);
+    gateway.refuseCapture(c.dev.paymentId, false);
+    expect((await call('GET', `/v1/billing/checkout/${c.orderId}`, undefined, upi)).json.status).toBe('paid');
+    expect((await sql`select count(*)::int as n from billing.entitlements where external_ref = ${c.orderId}`)[0]!.n).toBe(1);
+  });
+
+  it('a payment that is not this order’s, or not at its price, grants nothing', async () => {
+    const c = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, upi)).json.checkout;
+    gateway.setPayment(c.dev.paymentId, { status: 'captured', orderId: c.orderId, amountPaise: 100, currency: 'INR' });
+    expect((await verify(c, upi)).status).toBe(200);
+    expect((await sql`select status from billing.checkouts where order_id = ${c.orderId}`)[0]!.status).toBe('open');
   });
 
   it('a failed payment (gateway webhook) reads as failed and grants nothing', async () => {
@@ -230,9 +281,15 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
     expect((await entitlement(store)).entitlement.periodEnd).toBe(end);
   });
 
+  it('a web purchase is refused while the store plan renews (review L7)', async () => {
+    const r = await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, store);
+    expect([r.status, r.json.error.code]).toEqual([409, 'STORE_PLAN_ACTIVE']);
+  });
+
   it('a cancellation keeps the plan to its period end; an expiration ends it', async () => {
     expect(await storeHook('CANCELLATION', storeId, { cancel_reason: 'UNSUBSCRIBE', event_timestamp_ms: t(0) + 3000 })).toBe(200);
     expect((await entitlement(store)).entitlement).toMatchObject({ active: true, willRenew: false });
+    expect((await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, store)).status).toBe(200);
     expect((await call('GET', `/v1/meter/topics/${slug}`, undefined, store)).json.meter.state).toBe('unlimited');
     expect(await storeHook('EXPIRATION', storeId, { event_timestamp_ms: t(0) + 4000 })).toBe(200);
     expect((await entitlement(store)).entitlement.active).toBe(false);
@@ -247,5 +304,96 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
     const anon = randomUUID();
     expect(await storeHook('INITIAL_PURCHASE', '$RCAnonymousID:abc', { id: anon, expiration_at_ms: t(30) })).toBe(200);
     expect((await sql`select outcome from billing.payment_events where event_id = ${anon}`).map((e) => e.outcome)).toEqual(['no_doctor']);
+  });
+
+  it('a product not in the plans configuration is recorded and opens nothing (review L9)', async () => {
+    const id = randomUUID();
+    expect(await storeHook('INITIAL_PURCHASE', storeId, { id, original_transaction_id: `otx-mystery-${run}`, product_id: 'mystery_lifetime', expiration_at_ms: t(30) })).toBe(200);
+    expect(await outcomeOf(id)).toEqual(['unknown_product']);
+    expect((await entitlement(store)).entitlement.active).toBe(false);
+  });
+
+  it('a transfer moves the store plans to the doctor they went to; anonymous ids are ignored (review M5)', async () => {
+    const tx = `otx-transfer-${run}`;
+    expect(await storeHook('INITIAL_PURCHASE', storeId, { original_transaction_id: tx, expiration_at_ms: t(30) })).toBe(200);
+    const other = await signIn(`+9169${run}`);
+    const otherId = (await call('GET', '/v1/me', undefined, other)).json.id as string;
+    const transfer = (from: string[], to: string[], id = randomUUID()) =>
+      inject({
+        method: 'POST',
+        url: '/v1/billing/webhooks/revenuecat',
+        payload: { api_version: '1.0', event: { id, type: 'TRANSFER', transferred_from: from, transferred_to: to, event_timestamp_ms: Date.now(), environment: 'PRODUCTION' } },
+        headers: { authorization: RC },
+      });
+    const anon = randomUUID();
+    expect((await transfer([storeId], ['$RCAnonymousID:zz'], anon)).statusCode).toBe(200);
+    expect(await outcomeOf(anon)).toEqual(['no_doctor']);
+    expect((await entitlement(store)).entitlement.active).toBe(true);
+    const moved = randomUUID();
+    expect((await transfer(['$RCAnonymousID:yy', storeId.toUpperCase()], [otherId], moved)).statusCode).toBe(200);
+    expect(await outcomeOf(moved)).toEqual(['transferred']);
+    expect((await entitlement(store)).entitlement.active).toBe(false);
+    expect((await entitlement(other)).entitlement).toMatchObject({ active: true, source: 'store', plan: 'monthly' });
+    const rows = await sql`select doctor_id from billing.entitlements where source = 'store' and external_ref = ${tx}`;
+    expect(rows.map((r) => r.doctor_id)).toEqual([otherId]);
+  });
+});
+
+describe('a lost dispute and a refund of queued plans; reused and throttled checkouts', () => {
+  const queuePhone = `+9170${run}`;
+  let q = '';
+  let qId = '';
+  beforeAll(async () => {
+    q = await signIn(queuePhone);
+    qId = (await call('GET', '/v1/me', undefined, q)).json.id as string;
+  });
+  const row = async (orderId: string) => (await sql`select status, period_start, period_end from billing.entitlements where external_ref = ${orderId}`)[0]!;
+
+  it('tapping the same plan again reuses the open order; a paid one is never reused (review L10)', async () => {
+    const a = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, q)).json.checkout;
+    const b = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, q)).json.checkout;
+    expect(b).toEqual(a);
+    expect((await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, q)).json.checkout.orderId).not.toBe(a.orderId);
+    expect((await verify(a, q)).json.entitlement.active).toBe(true);
+    expect((await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, q)).json.checkout.orderId).not.toBe(a.orderId);
+  });
+
+  it('buy, buy, a lost dispute on the first: the second moves up and opens now; an opened or won dispute changes nothing (review M2, L6)', async () => {
+    await sql`update billing.checkouts set status = 'failed' where doctor_id = ${qId} and status = 'open'`;
+    const [first] = await sql`select order_id, payment_id from billing.checkouts where doctor_id = ${qId} and status = 'paid'`;
+    const second = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, q)).json.checkout;
+    await verify(second, q);
+    const before = await row(second.orderId);
+    expect(new Date(before.period_start).getTime()).toBeGreaterThan(Date.now() + 27 * DAY);
+    expect(await disputeHook('payment.dispute.created', first!.payment_id, first!.order_id)).toBe(200);
+    expect(await disputeHook('payment.dispute.won', first!.payment_id, first!.order_id)).toBe(200);
+    expect((await row(first!.order_id)).status).toBe('active');
+    expect(await disputeHook('payment.dispute.lost', first!.payment_id, first!.order_id)).toBe(200);
+    expect((await row(first!.order_id)).status).toBe('refunded');
+    const after = await row(second.orderId);
+    expect(Math.abs(new Date(after.period_start).getTime() - Date.now())).toBeLessThan(60_000);
+    const e = (await entitlement(q)).entitlement;
+    expect(e).toMatchObject({ active: true, plan: 'monthly' });
+    expect(new Date(e.periodEnd).getTime()).toBe(new Date(after.period_end).getTime());
+    // Refunding the second in full ends everything.
+    expect(await refundHook(second.dev.paymentId, second.orderId, 49_900, 49_900)).toBe(200);
+    expect((await entitlement(q)).entitlement.active).toBe(false);
+  });
+
+  it('a third plan bought after a refunded queued one starts now, not after the refunded one', async () => {
+    const c = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, q)).json.checkout;
+    const r = (await verify(c, q)).json.entitlement;
+    expect(r.active).toBe(true);
+    const days = (new Date(r.periodEnd).getTime() - Date.now()) / DAY;
+    expect(days).toBeGreaterThan(27);
+    expect(days).toBeLessThan(32);
+  });
+
+  it('more than ten new checkouts in an hour is 429 RATE_LIMITED', async () => {
+    await sql`update billing.checkouts set status = 'failed' where doctor_id = ${qId} and status = 'open'`;
+    for (let i = 0; i < 10; i++)
+      await sql`insert into billing.checkouts (order_id, doctor_id, plan, amount_paise, currency, provider, status) values (${`order_flood_${run}_${i}`}, ${qId}, 'monthly', 49900, 'INR', 'dev', 'failed')`;
+    const r = await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, q);
+    expect([r.status, r.json.error.code]).toEqual([429, 'RATE_LIMITED']);
   });
 });

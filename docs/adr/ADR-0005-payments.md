@@ -62,3 +62,34 @@ or UPI app).
 - **Granting on the app's report of success:** rejected (rule 7: the server is the only authority).
 - **The Razorpay Node SDK:** not needed; two REST calls and two HMACs are clearer than a dependency.
 - **Web checkout through RevenueCat Web Billing (Stripe):** rejected for India: UPI is the main method.
+
+## Addendum — review round 1 (PR #13), 2026-12-11
+
+The security review of the first build refined the decision; it does not reverse it.
+
+1. **Only captured money grants.** A valid checkout signature proves the doctor authorised a payment, not that it was
+   captured. After the signature, the server reads the payment through the port (`payment`); a captured payment of this
+   order at its price grants; an authorised one is captured by the server (`POST /v1/payments/:id/capture` with the
+   order's own amount and currency) and then grants; a failed capture leaves the order `pending` for the webhook
+   (`payment.captured`) or the status check to finish. The status check grants only captured payments. The dev gateway
+   mirrors this (payments start authorised and are captured by the server). §1's "first signed proof of payment" now
+   reads "first proof of a captured payment".
+2. **What ends a web plan (replaces §4's last sentence).** A `refund.processed` whose payment is the one that paid the
+   order (`checkouts.payment_id`) and refunds it in full; or a `payment.dispute.lost` for that payment. A partial
+   refund, a refund of another payment on the order, `refund.created`, and a dispute opened, won or closed are recorded
+   and change nothing. Ending a plan moves web plans queued after it earlier by the time cut. Owner action: subscribe
+   the webhook to `payment.dispute.lost` (and `refund.processed`); `refund.created` and `payment.dispute.created` may stay
+   subscribed but do nothing.
+3. **Queued plans** are open only from their `period_start`; a doctor's web plans keep an anchor day of the month
+   across renewals by hand (31 Jan → 28 Feb → 31 Mar).
+4. **Store events.** In production a RevenueCat `SANDBOX` event is recorded and never applied; `TRANSFER` moves store
+   plans between our doctors under their locks; a product not in billing's configuration opens nothing.
+5. **Checkout hygiene.** A web purchase is refused (409 `STORE_PLAN_ACTIVE`) while a renewing store plan is open; an
+   open order for the same plan is reused for 30 minutes, and new checkouts are limited to 10 per doctor per hour (429).
+   Production refuses to boot with `rzp_test_` keys.
+6. **One vendor host in the app, by name (rule exception).** The learner app now checks that the script URL the
+   server sends is `https://checkout.razorpay.com/...` before loading it, so a misconfigured or compromised server
+   cannot make the app run another origin's script with the doctor's payment. That needs the host string in the app:
+   `check:vendors` allows exactly `checkout.razorpay.com` in exactly `apps/learner/src/checkout/model.ts`
+   (`HOST_EXCEPTIONS` in `tools/src/rules.ts`, tested). The app still never calls Razorpay itself; every other vendor
+   host stays banned there. A second gateway means a second, named exception by addendum.

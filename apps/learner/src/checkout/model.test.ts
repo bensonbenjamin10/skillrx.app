@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { dateLabel, elapsedLabel, isOffline, isPaymentInvalid, subscribedLines } from './model';
+import { dateLabel, elapsedLabel, isCheckoutScript, isOffline, isPaymentInvalid, isStorePlanActive, subscribedLines } from './model';
 
 const plan = { active: true, plan: 'yearly', planName: 'Yearly', periodEnd: new Date(2027, 11, 10, 12).toISOString(), source: 'store' as const, willRenew: true };
 
@@ -21,5 +21,14 @@ describe('subscribing', () => {
     expect(isPaymentInvalid(new ApiCallError('PAYMENT_INVALID', 'x', 400, null))).toBe(true);
     expect(isOffline(new ApiCallError('NETWORK', 'x', 0, null))).toBe(true);
     expect(isOffline(new ApiCallError('PAYMENT_INVALID', 'x', 400, null))).toBe(false);
+  });
+  it('loads the checkout script only from the checkout host over https (review L12)', () => {
+    expect(isCheckoutScript('https://checkout.razorpay.com/v1/checkout.js')).toBe(true);
+    for (const bad of ['http://checkout.razorpay.com/v1/checkout.js', 'https://checkout.razorpay.com.evil.example/x.js', 'https://evil.example/checkout.razorpay.com/v1/checkout.js', 'https://user@checkout.razorpay.com/x.js', 'https://checkout.razorpay.com:8443/x.js', 'javascript:alert(1)', 'nonsense'])
+      expect(isCheckoutScript(bad)).toBe(false);
+  });
+  it('a store plan that renews refuses a web purchase with its own code', () => {
+    expect(isStorePlanActive(new ApiCallError('STORE_PLAN_ACTIVE', 'x', 409, null))).toBe(true);
+    expect(isStorePlanActive(new ApiCallError('CONFLICT', 'x', 409, null))).toBe(false);
   });
 });

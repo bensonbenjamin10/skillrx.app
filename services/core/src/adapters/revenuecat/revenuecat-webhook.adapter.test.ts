@@ -30,7 +30,7 @@ describe('RevenueCat webhook', () => {
     const kinds = ['INITIAL_PURCHASE', 'RENEWAL', 'CANCELLATION', 'EXPIRATION', 'BILLING_ISSUE', 'PRODUCT_CHANGE', 'UNCANCELLATION', 'TEST', 'TRANSFER'].map(
       (t) => a.parseWebhook(event(t), h)?.kind,
     );
-    expect(kinds).toEqual(['purchase', 'renewal', 'cancel', 'expire', 'billing_issue', 'product_change', 'uncancel', 'ignored', 'ignored']);
+    expect(kinds).toEqual(['purchase', 'renewal', 'cancel', 'expire', 'billing_issue', 'product_change', 'uncancel', 'ignored', 'transfer']);
     expect(a.parseWebhook(event('RENEWAL'), h)).toEqual({
       eventId: 'evt-RENEWAL',
       type: 'RENEWAL',
@@ -40,7 +40,17 @@ describe('RevenueCat webhook', () => {
       ref: 'otx_1',
       periodEnd: new Date(1_796_536_000_000),
       at: new Date(1_765_000_001_000),
+      sandbox: false,
+      transferredFrom: [],
+      transferredTo: [],
     });
+  });
+  it('marks a sandbox purchase; a transfer names the app users it moved from and to', () => {
+    const h = { authorization: 'rc-secret' };
+    expect(a.parseWebhook(event('INITIAL_PURCHASE', { environment: 'SANDBOX' }), h)?.sandbox).toBe(true);
+    expect(a.parseWebhook(event('INITIAL_PURCHASE', { environment: 'PRODUCTION' }), h)?.sandbox).toBe(false);
+    const t = a.parseWebhook({ api_version: '1.0', event: { id: 'evt-t', type: 'TRANSFER', transferred_from: ['$RCAnonymousID:x', DOCTOR], transferred_to: ['abc', 7] } }, h);
+    expect(t).toMatchObject({ kind: 'transfer', doctorId: null, transferredFrom: ['$RCAnonymousID:x', DOCTOR], transferredTo: ['abc'] });
   });
   it('a cancellation by customer support is a refund; a product change names the new product', () => {
     const h = { authorization: 'rc-secret' };
