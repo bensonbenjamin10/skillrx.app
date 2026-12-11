@@ -8,12 +8,12 @@ owns cards and daily recall, and later block mastery (canon 07 part 9).
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. |
+| `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `furthest_block_id`, `furthest_at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. `furthest_block_id` is the furthest block reached and `furthest_at` its clock (below); both null on rows saved before 0012, where the saved block stands in. |
 | `learning.completions` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `reading_seconds` (0–14400), `completed_at` | A finished topic. The first finish wins (`on conflict do nothing`): a retry or a second device keeps the first row. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`) and `0010` (completions), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions) and `0012` (furthest reached), generated.
 
 ## Endpoints
 
@@ -22,8 +22,8 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses }`: the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
-| `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns the position as stored afterwards, which is a newer device's when this save was older. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
+| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId }`: `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
+| `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns `{ position, furthestBlockId }`: the position as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
 | `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct` and `counted`), the right option it was graded against, the marks after it, and the misses on this question. |
 
 | `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
@@ -62,10 +62,18 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
 - **Margin marks** (canon 07 part 4): for each counted answer that applies to the live version, the blocks the question `teaches` get
   `knew` (teal tick) when it was right, `missed` (amber dot) when wrong; when several answers touch one block, the latest
   decides (a warm-up miss put right by the in-note question becomes a tick). Marks never hide, fold or reorder anything.
+- **The furthest block reached** (R1-08 review, `domain/reach.ts`). Kept per doctor and topic beside the position;
+  it never moves back when the doctor scrolls up. For a doctor with a plan, or in the taster, it follows each save.
+  For a metered doctor it moves forward **at most one block per 10 s of wall time since it last moved, banking at most
+  a minute** (so at most six blocks in one save); the clock carries fractions forward like the meter's cursor, so
+  rapid saves gain nothing. A save further on is still recorded as the place (resume works), but does not count as
+  reached. Two saves racing from the same reach: the one whose clock moved further wins. `ReadingPlaceService`
+  (exported, bound to the `READING_PLACES` port) tells the meter the reach, so a beat's stop is capped by it.
 - **The meter's limit holds here** (R1-08, `docs/domains/billing.md`). Before a position save or a new answer is
-  recorded, learning asks its `READING_GATE` port (`service/reading-gate.ts`, bound to billing's
-  `ReadingAccessService` in `app.module.ts`, so learning never imports billing). At the limit, in a metered topic, a
-  save or an answer past the later of the block where free time ran out and the doctor's saved place is refused with
+  recorded, learning asks the `READING_GATE` port (`platform/reading.ts`, bound to billing's `ReadingAccessService` in
+  `app.module.ts`, so learning never imports billing). In a metered topic the gate also charges the reading time since
+  the meter's cursor, so a client that never sends beats still reaches the limit. At the limit, a save or an answer
+  past the later of the block where free time ran out and the furthest block reached is refused with
   **402 `METER_LIMIT`** and nothing is written. An answer sits at the block that shows the quick check (content's
   `checkBlockIds`); a warm-up answer at the note's first block; another question at the first block it teaches. The
   taster and doctors with a plan are never refused. A replay of an answer already recorded is not asked again.

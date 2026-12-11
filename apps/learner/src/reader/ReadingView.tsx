@@ -48,9 +48,19 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   const ids = useMemo(() => blocks.map((b) => b.id), [blocks]);
   const sections = useMemo(() => sectionsOf(blocks), [blocks]);
   const questions = useMemo(() => questionIndex(topic), [topic]);
-  const { answers, marks, misses, answer, retry } = useAnswers(slug, state);
-  const pos = usePosition(slug, ids, state.position);
-  const m = useMeterInReader(slug, data.meter, state.position, ids, pos.current);
+  // A 402 METER_LIMIT on a save or an answer is the limit: the meter is read again and the plans open.
+  const limitRef = useRef(() => {});
+  const onLimit = useCallback(() => limitRef.current(), []);
+  const { answers, marks, misses, answer, retry } = useAnswers(slug, state, onLimit);
+  const pos = usePosition(slug, ids, state.position, state.furthestBlockId, onLimit);
+  const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
+  limitRef.current = m.reachedLimit;
+  /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
+  const { moved } = m;
+  const touched = useCallback(() => {
+    moved();
+    return false;
+  }, [moved]);
   // At the limit the note ends after the block the doctor was in (or the furthest they had reached), never mid-block.
   const shown = m.readable === null ? blocks : blocks.slice(0, m.readable + 1);
   const cut = m.readable !== null && m.readable < ids.length - 1;
@@ -134,7 +144,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
       onScroll={onScroll}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
         </>
       }
@@ -143,16 +153,21 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
-          {panel ? null : <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>{explanation}</ExplanationSheet>}
+          {panel ? null : (
+            <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>
+              {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
+            </ExplanationSheet>
+          )}
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} />
         </>
       }
     >
+      <View onStartShouldSetResponderCapture={touched}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
         {layout.sectionsWidth > 0 ? null : <TrustLineView trust={topic.trust} />}
-        <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />
+        {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
       </View>
       <View>
         {shown.map((b) => (
@@ -160,6 +175,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
         ))}
       </View>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
+      </View>
     </ReaderScreen>
   );
 }

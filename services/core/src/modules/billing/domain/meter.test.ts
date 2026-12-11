@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampBeat, crossedLimit, mayRecordAt, stateOf } from './meter';
+import { clampBeat, crossedLimit, mayRecordAt, stateOf, stopIndex } from './meter';
 
 const t = (s: number) => new Date(Date.UTC(2026, 11, 11, 10, 0, s));
 
@@ -60,5 +60,11 @@ describe('the block boundary', () => {
     expect(mayRecordAt(7, 4, 7)).toBe(true); // already read there: never taken away
     expect(mayRecordAt(2, 4, null)).toBe(true); // going back is fine
     expect(mayRecordAt(0, null, null)).toBe(false); // a topic opened after the limit: nothing new
+  });
+
+  it('the stop is never more than one block past the furthest reached', () => {
+    expect(stopIndex(3, 5)).toBe(3);
+    expect(stopIndex(40, 5)).toBe(6);
+    expect(stopIndex(40, -1)).toBe(0);
   });
 });

@@ -20,6 +20,8 @@ const adminPhone = `+9185${run}`;
 const doctorPhone = `+9184${run}`;
 const paidPhone = `+9183${run}`;
 const thirdPhone = `+9182${run}`;
+const savesPhone = `+9181${run}`;
+const forgerPhone = `+9180${run}`;
 const book = `meter-book-${run}`;
 const slug = `meter-topic-${run}`;
 const TASTER = 'fever-of-unknown-origin';
@@ -115,7 +117,10 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
   });
 
   it('reads the next topic in beats: free, then the last five minutes', async () => {
-    expect((await read(9.5, 'b-definition')).state).toBe('free');
+    expect((await read(9, 'b-definition')).state).toBe('free');
+    // Scrolls on: each save lands just after a beat, so it charges nothing more; reach follows a block at a time.
+    for (const b of ['b-definition', 'b-kinds', 'b-pearl']) expect((await put(b)).json.furthestBlockId).toBe(b);
+    expect((await read(0.5, 'b-definition')).state).toBe('free');
     expect(await read(0.5, 'b-kinds')).toMatchObject({ state: 'lastFive', usedSeconds: 600, remainingSeconds: 300 });
     expect((await call('GET', `/v1/meter/topics/${slug}`)).json.meter).toMatchObject({ state: 'lastFive', stopBlockId: null });
   });
@@ -157,7 +162,10 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
     await sql`update billing.meter_days set starts_at = starts_at - interval '1 day', ends_at = now() - interval '1 second' where doctor_id = ${doctorId}`;
     expect((await call('GET', '/v1/meter')).json.meter).toMatchObject({ state: 'free', usedSeconds: 0 });
     expect((await put('b-trap')).status).toBe(200);
-    expect((await read(1, 'b-trap')).usedSeconds).toBe(60);
+    // The save opened the day and charged the second or so since it began; the beats add their minute.
+    const used = (await read(1, 'b-trap')).usedSeconds as number;
+    expect(used).toBeGreaterThanOrEqual(60);
+    expect(used).toBeLessThanOrEqual(62);
     const days = await sql`select count(*)::int as n from billing.meter_days where doctor_id = ${doctorId}`;
     const credits = await sql`select source, seconds from billing.meter_credits where doctor_id = ${doctorId} order by created_at`;
     expect(days[0]!.n).toBe(2);
@@ -186,5 +194,52 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
     const id = randomUUID();
     expect((await beat('b-trap', slug, doctor, id)).status).toBe(200);
     expect((await beat('b-trap', slug, await signIn(thirdPhone), id)).status).toBe(409);
+  });
+});
+
+describe('the server charges progress itself: blocking the beats does not stop the meter (R1-08 review)', () => {
+  /** This doctor's counting cursor is `s` seconds back: the next save or answer may count that much. */
+  const back = (id: string, s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id}`;
+  const putAs = (token: string, blockId: string) => {
+    const now = new Date().toISOString();
+    return call('PUT', `${L}/position`, { blockId, at: now, sentAt: now }, token);
+  };
+
+  it('a reader that never sends a beat reaches the limit through position saves; scrolling back keeps what was reached', async () => {
+    const token = await signIn(savesPhone);
+    const id = (await call('GET', '/v1/me', undefined, token)).json.id as string;
+    // Fifteen saves a minute apart: the first opens the day, each counts the minute since the last.
+    const order = ['b-definition', 'b-kinds', 'b-pearl', ...Array<string>(11).fill('b-pearl'), 'b-definition'];
+    for (const b of order) {
+      await back(id, 60);
+      expect((await putAs(token, b)).status).toBe(200);
+    }
+    const m = (await call('GET', `/v1/meter/topics/${slug}`, undefined, token)).json.meter;
+    expect(m).toMatchObject({ state: 'limit', usedSeconds: 900, stopBlockId: 'b-definition' });
+    expect((await call('GET', `${L}/state`, undefined, token)).json.furthestBlockId).toBe('b-pearl');
+    // Free time ran out after scrolling back to the definition; the pearl, already reached, is still open (M1).
+    expect((await putAs(token, 'b-kinds')).status).toBe(200);
+    expect((await putAs(token, 'b-pearl')).status).toBe(200);
+    expect((await putAs(token, 'b-trap')).status).toBe(402);
+    // An answer at a check before the furthest reached is recorded; nothing more is counted.
+    expect((await call('POST', `${L}/attempts`, { attemptId: randomUUID(), questionId: 'q-definition', phase: 'note', chosen: 'A', confidence: 'sure' }, token)).status).toBe(200);
+    expect((await call('GET', '/v1/meter', undefined, token)).json.meter.usedSeconds).toBe(900);
+  });
+
+  it('a save far ahead is the place but not the reach, and a beat naming a far block stops free time one block past the reach (H1)', async () => {
+    const token = await signIn(forgerPhone);
+    const id = (await call('GET', '/v1/me', undefined, token)).json.id as string;
+    expect((await putAs(token, 'b-definition')).json.furthestBlockId).toBe('b-definition');
+    // Jumping to the last block saves the place, but reach moves on only as the clock allows: a fresh topic banks a
+    // minute (six blocks), the first save spent 20 s of it, so reach stops four blocks on, at the trap.
+    expect((await putAs(token, 'b-algorithm')).json.furthestBlockId).toBe('b-trap');
+    let m: Json = {};
+    for (let i = 0; i < 30 && m.state !== 'limit'; i++) {
+      await back(id, 30);
+      m = (await beat('b-algorithm', slug, token)).json.meter;
+    }
+    expect(m).toMatchObject({ state: 'limit', stopBlockId: 'b-india' });
+    expect((await putAs(token, 'b-india')).status).toBe(200);
+    expect((await putAs(token, 'b-algorithm')).status).toBe(402);
   });
 });

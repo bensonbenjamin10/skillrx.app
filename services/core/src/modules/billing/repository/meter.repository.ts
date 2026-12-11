@@ -3,7 +3,7 @@ import type { Db, DbHandle } from '@skillrx/db';
 import { meterBeats, meterCredits, meterDays, meterStops } from '@skillrx/db/schema/billing';
 import { and, desc, eq, gt, lte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { Beat, BeatDecision, DayOpening, StoredDay, StoredStop } from '../domain/model';
+import type { BeatDecision, Charge, DayOpening, StoredDay, StoredStop } from '../domain/model';
 import type { BeatOutcome, MeterStore } from './meter';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
@@ -53,30 +53,34 @@ export class DrizzleMeterStore implements MeterStore {
     return s ?? null;
   }
 
-  beat(
+  charge(
     doctorId: string,
-    beat: Beat,
+    charge: Charge,
     open: (last: { startsAt: Date; endsAt: Date } | null) => DayOpening,
     decide: (day: StoredDay) => BeatDecision,
     now: Date,
   ): Promise<BeatOutcome> {
     return this.handle.db.transaction(async (tx): Promise<BeatOutcome> => {
       await tx.execute(sql`select pg_advisory_xact_lock(${METER_LOCK}, hashtext(${doctorId}))`);
-      const [seen] = await tx.select({ doctorId: meterBeats.doctorId }).from(meterBeats).where(eq(meterBeats.id, beat.id)).limit(1);
-      if (seen) return { kind: seen.doctorId === doctorId ? 'replayed' : 'foreign' };
+      const beat = charge.beat;
+      if (beat) {
+        const [seen] = await tx.select({ doctorId: meterBeats.doctorId }).from(meterBeats).where(eq(meterBeats.id, beat.id)).limit(1);
+        if (seen) return { kind: seen.doctorId === doctorId ? 'replayed' : 'foreign' };
+      }
       const running = (await currentDay(tx, doctorId, now)) ?? (await this.openDay(tx, doctorId, open));
 
       const d = decide(running);
-      await tx.insert(meterBeats).values({
-        id: beat.id,
-        doctorId,
-        dayId: running.id,
-        topicSlug: beat.topicSlug,
-        blockId: beat.blockId,
-        claimedSeconds: beat.claimedSeconds,
-        countedSeconds: d.counted,
-        receivedAt: now,
-      });
+      if (beat)
+        await tx.insert(meterBeats).values({
+          id: beat.id,
+          doctorId,
+          dayId: running.id,
+          topicSlug: charge.topicSlug,
+          blockId: beat.blockId,
+          claimedSeconds: charge.claimedSeconds,
+          countedSeconds: d.counted,
+          receivedAt: now,
+        });
       if (d.counted > 0)
         await tx
           .update(meterDays)
@@ -85,7 +89,7 @@ export class DrizzleMeterStore implements MeterStore {
       if (d.stop)
         await tx
           .insert(meterStops)
-          .values({ dayId: running.id, topicSlug: beat.topicSlug, doctorId, blockId: beat.blockId, blockIndex: beat.blockIndex })
+          .values({ dayId: running.id, topicSlug: charge.topicSlug, doctorId, blockId: charge.stopAt.blockId, blockIndex: charge.stopAt.blockIndex })
           .onConflictDoNothing();
       return { kind: 'recorded', day: { ...running, usedSeconds: running.usedSeconds + d.counted, lastBeatAt: d.counted > 0 ? d.cursor : running.lastBeatAt } };
     });

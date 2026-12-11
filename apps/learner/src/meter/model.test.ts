@@ -1,5 +1,6 @@
+import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, minutesLeftOf, readableIndex, rupees, showsMeter, todayLine, whenBack } from './model';
+import { clockLabel, isMeterLimit, minutesLeftOf, readableIndex, rupees, showsMeter, todayLine, whenBack } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -16,6 +17,11 @@ describe('the reader and the meter', () => {
     expect(readableIndex(ids, { state: 'limit', stopBlockId: 'b2' }, ['b3', 'b1'])).toBe(3);
     expect(readableIndex(ids, { state: 'limit', stopBlockId: null }, [null])).toBe(-1);
     expect(readableIndex(ids, { state: 'limit', stopBlockId: 'gone' }, ['b1'])).toBe(1);
+  });
+  it('a 402 METER_LIMIT is the limit, not a failure to retry', () => {
+    expect(isMeterLimit(new ApiCallError('METER_LIMIT', 'used up', 402, null))).toBe(true);
+    expect(isMeterLimit(new ApiCallError('NETWORK', 'offline', 0, null))).toBe(false);
+    expect(isMeterLimit(new Error('x'))).toBe(false);
   });
   it('words: minutes round up, clock times and when free time comes back', () => {
     expect(minutesLeftOf(10)).toBe(1);

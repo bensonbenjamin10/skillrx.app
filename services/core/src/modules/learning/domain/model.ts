@@ -23,6 +23,9 @@ export interface StoredPosition {
   blockId: string;
   topicVersion: number;
   at: Date;
+  /** The furthest block reached (domain/reach.ts) and when it last moved; null before the first reach is stored. */
+  furthestBlockId?: string | null;
+  furthestAt?: Date | null;
 }
 
 /** The part of a live topic's answer key learning needs (content's `LiveAnswerKey`, by shape). */

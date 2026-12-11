@@ -7,7 +7,13 @@ import type { StoredPosition } from '../domain/model';
 import type { Positions } from './positions';
 
 type Row = typeof positions.$inferSelect;
-const toPosition = (r: Row): StoredPosition => ({ blockId: r.blockId, topicVersion: r.topicVersion, at: r.at });
+const toPosition = (r: Row): StoredPosition => ({
+  blockId: r.blockId,
+  topicVersion: r.topicVersion,
+  at: r.at,
+  furthestBlockId: r.furthestBlockId,
+  furthestAt: r.furthestAt,
+});
 
 @Injectable()
 export class DrizzlePositions implements Positions {
@@ -36,5 +42,13 @@ export class DrizzlePositions implements Positions {
       .returning();
     if (saved) return toPosition(saved);
     return (await this.find(doctorId, topicSlug))!;
+  }
+
+  async reach(doctorId: string, topicSlug: string, furthestBlockId: string, furthestAt: Date): Promise<void> {
+    await this.handle.db
+      .update(positions)
+      .set({ furthestBlockId, furthestAt })
+      // Two saves racing from the same reach: the one whose clock moved further wins, so reach never moves back.
+      .where(and(eq(positions.doctorId, doctorId), eq(positions.topicSlug, topicSlug), sql`(${positions.furthestAt} is null or ${positions.furthestAt} < ${furthestAt.toISOString()}::timestamptz)`));
   }
 }

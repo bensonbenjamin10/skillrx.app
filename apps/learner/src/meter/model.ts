@@ -1,3 +1,4 @@
+import { ApiCallError } from '@skillrx/api-client';
 import type { Meter, TopicMeter } from '@skillrx/contracts';
 
 /**
@@ -8,10 +9,14 @@ import type { Meter, TopicMeter } from '@skillrx/contracts';
 /** The reader shows the meter only in the last free minutes (canon 07). */
 export const showsMeter = (m: Pick<Meter, 'state'> | null): boolean => m?.state === 'lastFive';
 
+/** The server refused progress because today's free time is used up: a terminal state, never a failure to retry. */
+export const isMeterLimit = (e: unknown): boolean => e instanceof ApiCallError && e.code === 'METER_LIMIT';
+
 /**
  * At the limit, the last block the reader shows: the later of the block the doctor was in when free time ran out here
- * (`stopBlockId`), the place the server already holds, and the place the doctor had reached on this screen when the
- * limit arrived. -1: nothing in this note is open (a metered note opened after the limit). Null: no limit here.
+ * (`stopBlockId`) and the furthest block the server holds as reached (`reached`): the same rule the server applies to
+ * saves and answers, so nothing shown is refused. -1: nothing in this note is open (a metered note opened after the
+ * limit). Null: no limit here.
  */
 export function readableIndex(ids: readonly string[], m: Pick<TopicMeter, 'state' | 'stopBlockId'> | null, reached: ReadonlyArray<string | null>): number | null {
   if (m?.state !== 'limit') return null;

@@ -21,13 +21,23 @@ export interface StoredStop {
   blockIndex: number;
 }
 
-/** A beat as the reader sent it, with its block's place in the live note. */
-export interface Beat {
-  id: string;
-  topicSlug: string;
+/** A block and its place in the live note. */
+export interface BlockAt {
   blockId: string;
   blockIndex: number;
+}
+
+/**
+ * Reading time to charge in a topic: a beat from the reader, or the time since the cursor that a position save or a
+ * new answer brings (R1-08 review H1). Both move the same cursor, so time is counted once whichever arrives first.
+ */
+export interface Charge {
+  topicSlug: string;
   claimedSeconds: number;
+  /** Where free time ends in this topic if this charge uses up the day (capped: domain/meter.ts `stopIndex`). */
+  stopAt: BlockAt;
+  /** The reader's beat, kept once per id; null for a charge made by a position save or an answer (not stored). */
+  beat: { id: string; blockId: string } | null;
 }
 
 /** What to do with a beat on the day it falls in (decided by the service, applied by the store in one transaction). */

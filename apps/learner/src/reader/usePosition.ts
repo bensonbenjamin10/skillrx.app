@@ -2,6 +2,7 @@ import type { ReadingPosition } from '@skillrx/contracts';
 import type { Scroller } from '@skillrx/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
 import { blockAtLine, blockTop, isDoctorsScroll, restoreOffset } from './position';
 
@@ -14,8 +15,12 @@ const SAVE_AFTER_MS = 1500;
  * tracks the block on that line and saves it (debounced, and at once when the reader closes or the app or tab goes
  * to the background). Opening a note never saves anything: only the doctor moving does.
  */
-export function usePosition(slug: string, blockIds: readonly string[], saved: ReadingPosition | null) {
+export function usePosition(slug: string, blockIds: readonly string[], saved: ReadingPosition | null, savedFurthest: string | null, onLimit: () => void) {
   const { client } = useSession();
+  /** The furthest block the server holds as reached (never moves back): the meter's limit opens reading up to it. */
+  const [furthest, setFurthest] = useState(savedFurthest);
+  const limited = useRef(onLimit);
+  limited.current = onLimit;
   const scrollRef = useRef<Scroller | null>(null);
   const heights = useRef(new Map<string, number>());
   /** Where the column of blocks starts in the scroll content (the title, trust line and warm-up above it). */
@@ -36,8 +41,13 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
     const p = pending.current;
     pending.current = null;
     // `sentAt` lets the server put this device's clock on its own. A failed save is dropped: the next scroll saves
-    // again, and the server keeps the newest place any device sent.
-    if (p) void client.learning.putPosition({ slug }, { ...p, sentAt: new Date().toISOString() }).catch(() => undefined);
+    // again, and the server keeps the newest place any device sent. A save past the meter's limit is not a failure
+    // to retry: free time is used up, and the reader says so.
+    if (p)
+      void client.learning
+        .putPosition({ slug }, { ...p, sentAt: new Date().toISOString() })
+        .then((r) => setFurthest(r.furthestBlockId))
+        .catch((e: unknown) => isMeterLimit(e) && limited.current());
   }, [client, slug]);
 
   /**
@@ -50,10 +60,18 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
       timer.current = null;
       pending.current = null;
       const now = new Date().toISOString();
-      await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now });
+      const r = await client.learning.putPosition({ slug }, { blockId, at: now, sentAt: now });
+      setFurthest(r.furthestBlockId);
     },
     [client, slug],
   );
+
+  const here = useRef<string | null>(null);
+  /** Saves the block on the reading line now and waits (before the limit applies, so the server holds it). */
+  const saveHere = useCallback(async () => {
+    if (!moved.current || !here.current) return;
+    await saveAt(here.current).catch(() => undefined);
+  }, [saveAt]);
 
   /** Puts the saved block back on the reading line, once the column's start and every block above it are measured. */
   const restore = useCallback(() => {
@@ -133,5 +151,6 @@ export function usePosition(slug: string, blockIds: readonly string[], saved: Re
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
   }, [blockIds]);
 
-  return { scrollRef, current, onScroll, onBlockLayout, onTopLayout, scrollTo, saveAt };
+  here.current = current;
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, saveAt, saveHere };
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AnswerKeyService } from '../../content';
 import type { DoctorZoneService, TasterService } from '../../path';
-import type { ActiveEntitlement, Beat, BeatDecision, DayOpening, StoredDay, StoredStop } from '../domain/model';
+import type { ActiveEntitlement, BeatDecision, Charge, DayOpening, StoredDay, StoredStop } from '../domain/model';
 import type { Entitlements } from '../repository/entitlements';
 import type { BeatOutcome, MeterStore } from '../repository/meter';
 import { billingConfig } from './config';
@@ -22,8 +22,8 @@ class FakeStore implements MeterStore {
   async stop(dayId: string, slug: string) {
     return this.stops.get(`${dayId}/${slug}`) ?? null;
   }
-  async beat(doctorId: string, b: Beat, open: (l: { startsAt: Date; endsAt: Date } | null) => DayOpening, decide: (d: StoredDay) => BeatDecision, now: Date): Promise<BeatOutcome> {
-    const seen = this.beats.get(b.id);
+  async charge(doctorId: string, b: Charge, open: (l: { startsAt: Date; endsAt: Date } | null) => DayOpening, decide: (d: StoredDay) => BeatDecision, now: Date): Promise<BeatOutcome> {
+    const seen = b.beat ? this.beats.get(b.beat.id) : undefined;
     if (seen) return { kind: seen === doctorId ? 'replayed' : 'foreign' };
     let day = await this.current(doctorId, now);
     if (!day) {
@@ -32,10 +32,10 @@ class FakeStore implements MeterStore {
       this.days.push(day);
     }
     const r = decide(day);
-    this.beats.set(b.id, doctorId);
+    if (b.beat) this.beats.set(b.beat.id, doctorId);
     day.usedSeconds += r.counted;
     if (r.counted > 0) day.lastBeatAt = r.cursor;
-    if (r.stop && !this.stops.has(`${day.id}/${b.topicSlug}`)) this.stops.set(`${day.id}/${b.topicSlug}`, { topicSlug: b.topicSlug, blockId: b.blockId, blockIndex: b.blockIndex });
+    if (r.stop && !this.stops.has(`${day.id}/${b.topicSlug}`)) this.stops.set(`${day.id}/${b.topicSlug}`, { topicSlug: b.topicSlug, ...b.stopAt });
     return { kind: 'recorded', day };
   }
 }
@@ -46,8 +46,11 @@ function setup(plan: ActiveEntitlement | null = null) {
   const taster = { isTaster: (s: string) => s === 'taster' } as unknown as TasterService;
   const zones = { zoneOf: async () => 'Asia/Kolkata' } as unknown as DoctorZoneService;
   const keys = { liveKey: async (slug: string) => (slug === 'gone' ? null : { blockIds: BLOCKS }) } as unknown as AnswerKeyService;
-  const meter = new MeterService(store, ents, billingConfig(undefined), taster, zones, keys);
-  return { store, meter, access: new ReadingAccessService(meter) };
+  // How far learning holds the doctor reached, per topic (the READING_PLACES port).
+  const reached = new Map<string, string>([['topic', 'b3']]);
+  const places = { furthestBlockId: async (_d: string, slug: string) => reached.get(slug) ?? null };
+  const meter = new MeterService(store, ents, billingConfig(undefined), taster, zones, keys, places);
+  return { store, meter, reached, access: new ReadingAccessService(meter) };
 }
 
 let n = 0;
@@ -107,24 +110,65 @@ describe('the meter', () => {
 });
 
 describe('reading access at the limit', () => {
-  const step = (atBlockId: string, savedBlockId: string | null = null, topicSlug = 'topic') => ({ topicSlug, blockIds: BLOCKS, atBlockId, savedBlockId });
+  const step = (atBlockId: string, furthestBlockId: string | null = null, topicSlug = 'topic') => ({ topicSlug, blockIds: BLOCKS, atBlockId, furthestBlockId });
 
-  it('before the limit anything is recorded; at the limit only up to the stop block or the place reached', async () => {
+  it('before the limit anything is recorded; at the limit only up to the stop block or the furthest reached', async () => {
     const { meter, access } = setup();
-    await expect(access.assertMayRecord(DOC, step('b5'), at(1))).resolves.toBeUndefined();
-    await read(meter, 'topic', 0, 15, 'b3');
-    await expect(access.assertMayRecord(DOC, step('b3'), at(16))).resolves.toBeUndefined();
-    await expect(access.assertMayRecord(DOC, step('b4'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
-    await expect(access.assertMayRecord(DOC, step('b4', 'b4'), at(16))).resolves.toBeUndefined();
-    // Another metered topic opened after the limit: nothing new; the taster stays open.
-    await expect(access.assertMayRecord(DOC, step('b1', null, 'other'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
-    await expect(access.assertMayRecord(DOC, step('b5', null, 'taster'), at(16))).resolves.toBeUndefined();
+    await expect(access.record(DOC, step('b5'), at(1))).resolves.toEqual({ metered: true });
+    await read(meter, 'topic', 1, 15, 'b3');
+    await expect(access.record(DOC, step('b3'), at(17))).resolves.toEqual({ metered: true });
+    await expect(access.record(DOC, step('b4'), at(17))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+    await expect(access.record(DOC, step('b4', 'b4'), at(17))).resolves.toEqual({ metered: true });
+    // Another metered topic opened after the limit: nothing new; the taster stays open and is not metered.
+    await expect(access.record(DOC, step('b1', null, 'other'), at(17))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+    await expect(access.record(DOC, step('b5', null, 'taster'), at(17))).resolves.toEqual({ metered: false });
+  });
+
+  it('scrolling back does not shrink what is open: the furthest reached still counts (M1)', async () => {
+    const { meter, access } = setup();
+    await read(meter, 'topic', 0, 15, 'b2');
+    // The doctor had reached b4, then scrolled back to b2; going forward to b4 again is allowed, b5 is not.
+    await expect(access.record(DOC, step('b2', 'b4'), at(16))).resolves.toEqual({ metered: true });
+    await expect(access.record(DOC, step('b4', 'b4'), at(16))).resolves.toEqual({ metered: true });
+    await expect(access.record(DOC, step('b5', 'b4'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+  });
+
+  it('a beat naming a far block stops free time no further than one block past the furthest reached (H1)', async () => {
+    const { meter, reached } = setup();
+    reached.set('topic', 'b1');
+    const end = await read(meter, 'topic', 0, 15, 'b5');
+    expect(end).toMatchObject({ state: 'limit', stopBlockId: 'b2' });
+  });
+
+  it('with no beats at all, position saves and answers still reach the limit (H1)', async () => {
+    const { meter, access } = setup();
+    for (let i = 1; i <= 15 * 2; i++) await access.record(DOC, step('b2', 'b2'), at(i / 2));
+    expect(await meter.topicMeter(DOC, 'topic', at(15.5))).toMatchObject({ state: 'limit', usedSeconds: 900, stopBlockId: 'b2' });
+    await expect(access.record(DOC, step('b4', 'b2'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+  });
+
+  it('beats and saves share one cursor: together they never count more than the clock (H1)', async () => {
+    const { meter, access } = setup();
+    for (let i = 1; i <= 10; i++) {
+      await access.record(DOC, step('b2', 'b2'), at(i / 2 - 0.25));
+      await meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'b2', seconds: 30 }, at(i / 2));
+    }
+    // Five minutes of wall time from the first charge (which counted up to a minute back): at most 6 minutes.
+    expect((await meter.meter(DOC, at(5))).usedSeconds).toBeLessThanOrEqual(6 * 60);
+    expect((await meter.meter(DOC, at(5))).usedSeconds).toBeGreaterThanOrEqual(5 * 60);
+  });
+
+  it('the first charge of a day counts from no earlier than the day’s start (L3)', async () => {
+    const { meter } = setup();
+    // 6:00:20 am IST: 20 s into the day.
+    const m = await meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'b2', seconds: 60 }, new Date('2026-12-11T00:30:20Z'));
+    expect(m.usedSeconds).toBe(20);
   });
 
   it('the next reading day opens it again', async () => {
     const { meter, access } = setup();
     await read(meter, 'topic', 0, 15, 'b3');
-    await expect(access.assertMayRecord(DOC, step('b5'), at(60 * 24))).resolves.toBeUndefined();
+    await expect(access.record(DOC, step('b5'), at(60 * 24))).resolves.toEqual({ metered: true });
     expect((await meter.meter(DOC, at(60 * 24))).state).toBe('free');
   });
 });

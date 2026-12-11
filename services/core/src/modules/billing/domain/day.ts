@@ -45,12 +45,21 @@ export function dayAt(now: Date, tz: string, startHour: number): DayWindow {
   return { localDate, timezone: zone, startsAt, endsAt };
 }
 
+/** A reading day lasts at least this long, whatever the zone does (R1-08 review H2). */
+export const MIN_DAY_HOURS = 20;
+
 /**
- * The day to open at `now`, given the doctor's last day. A day is never cut short: a new day starts no earlier than
- * the last one ended, so moving the profile's zone east and back cannot buy a second day of free time.
+ * The day to open at `now`, given the doctor's last day. A day is never cut short and never too short:
+ * - it starts no earlier than the last one ended, so moving the profile's zone east cannot buy a second day;
+ * - it ends at the start hour in the (new) zone, but at least {@link MIN_DAY_HOURS} after it starts: when the next start
+ *   hour is closer than that (the zone moved west, or a traveller landed), it runs on to the following one.
+ * So day starts are at least 20 h apart: zone hopping earns at most one free credit per 20 h, and a traveller gets one
+ * long day while their days move to the new zone, never two credits in an evening.
  */
 export function nextDay(now: Date, tz: string, startHour: number, last: { startsAt: Date; endsAt: Date } | null): DayWindow {
   const day = dayAt(now, tz, startHour);
-  if (!last || last.endsAt <= day.startsAt) return day;
-  return { ...day, startsAt: last.endsAt };
+  const startsAt = last && last.endsAt > day.startsAt ? last.endsAt : day.startsAt;
+  let endsAt = day.endsAt;
+  for (let k = 2; endsAt.getTime() - startsAt.getTime() < MIN_DAY_HOURS * HOUR_MS; k++) endsAt = zonedInstant(addDays(day.localDate, k), startHour, day.timezone);
+  return { ...day, startsAt, endsAt };
 }

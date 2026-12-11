@@ -6,11 +6,12 @@ import { BillingModule, ReadingAccessService } from './modules/billing';
 import { ContentModule } from './modules/content';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
-import { LearningModule, READING_GATE } from './modules/learning';
+import { LearningModule, ReadingPlaceService } from './modules/learning';
 import { MessagingModule } from './modules/messaging';
 import { OpsModule } from './modules/ops';
 import { PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
+import { READING_GATE, READING_PLACES } from './platform/reading';
 
 /** The composition root: every context module, and the env every provider reads. */
 @Module({})
@@ -24,10 +25,12 @@ export class AppModule {
         { provide: ENV, useValue: env },
         verificationProvider,
         mcpEndpointProvider,
-        // Learning asks before it records progress; billing's meter answers (ports across contexts bind here).
+        // Ports across contexts bind here: learning asks billing's meter before it records progress; the meter asks
+        // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
         { provide: READING_GATE, useExisting: ReadingAccessService },
+        { provide: READING_PLACES, useExisting: ReadingPlaceService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, READING_GATE],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, READING_GATE, READING_PLACES],
     };
   }
 }

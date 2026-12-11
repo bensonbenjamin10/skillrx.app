@@ -17,6 +17,13 @@ export function clampBeat(claimedSeconds: number, cursor: Date | null, now: Date
   return { counted, cursor: new Date(from + counted * 1000) };
 }
 
+/**
+ * Where free time ends in a topic when it runs out at block `at`: that block, but never more than one block past the
+ * furthest block the server holds as reached (`furthest`, -1 for none). A beat or a save claiming a far block cannot
+ * open the note beyond what the doctor actually reached.
+ */
+export const stopIndex = (at: number, furthest: number): number => Math.max(0, Math.min(at, furthest + 1));
+
 export interface Usage {
   allowanceSeconds: number;
   usedSeconds: number;
@@ -37,8 +44,8 @@ export const crossedLimit = (before: Usage, after: Usage): boolean => remaining(
 /**
  * At the limit, may the doctor record a reading position or an answer at block `at` (its index in the live note)?
  * Only up to the later of the block they were in when free time ran out in this topic (`stop`) and the place they had
- * already reached (`saved`). Reading already open is never taken away; nothing further is opened.
+ * already reached (`furthest`, which never moves back when they scroll up). Reading already open is never taken away; nothing further is opened.
  */
-export function mayRecordAt(at: number, stop: number | null, saved: number | null): boolean {
-  return at <= Math.max(stop ?? -1, saved ?? -1);
+export function mayRecordAt(at: number, stop: number | null, furthest: number | null): boolean {
+  return at <= Math.max(stop ?? -1, furthest ?? -1);
 }
