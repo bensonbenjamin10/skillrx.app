@@ -27,7 +27,7 @@ function footerFor(status: ReturnType<typeof useSession>['status']) {
 export default function Welcome() {
   const { status } = useSession();
   // No answer from SkillRx: whether this doctor is signed in is not known yet, so the offline state, never Welcome.
-  if (status === 'unreachable') return <Unreachable />;
+  if (status === 'unreachable') return <Unreachable shell={{ kind: 'welcome' }} />;
   return (
     <Screen kind="form" card footer={footerFor(status)}>
       <View style={styles.brand}>

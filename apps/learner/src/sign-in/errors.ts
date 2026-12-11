@@ -1,4 +1,5 @@
 import { ApiCallError } from '@skillrx/api-client';
+import { noAnswerLine } from '../onboarding/errors';
 
 const tries = (n: number) => `${n} ${n === 1 ? 'try' : 'tries'} left`;
 
@@ -17,7 +18,8 @@ export function signInError(e: unknown): string {
       return e.message;
     case 'NETWORK':
     case 'TIMEOUT':
-      return "You're offline or the connection dropped. Check it and try again.";
+      // The same words as every other screen (round 2, A53): offline only when the device says so.
+      return noAnswerLine();
     case 'DEPENDENCY_UNAVAILABLE':
       return "We couldn't reach WhatsApp or SMS just now. Try again in a minute.";
     default:
