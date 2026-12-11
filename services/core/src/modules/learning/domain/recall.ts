@@ -54,12 +54,14 @@ export interface Candidate {
   priority: number;
   dueOn: string;
   createdAt: Date;
+  /** Order made in (ties of createdAt within a millisecond). */
+  seq: number;
 }
 
 /** Recall order: the strongest reason first (confident misses, then misses, then right guesses, then the note's cards), then the longest overdue, then the oldest. */
 export function recallOrder<T extends Candidate>(cards: readonly T[]): T[] {
   return [...cards].sort(
-    (a, b) => a.priority - b.priority || a.dueOn.localeCompare(b.dueOn) || a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id),
+    (a, b) => a.priority - b.priority || a.dueOn.localeCompare(b.dueOn) || a.seq - b.seq || a.id.localeCompare(b.id),
   );
 }
 

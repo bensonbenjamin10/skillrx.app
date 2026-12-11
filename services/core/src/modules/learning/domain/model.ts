@@ -76,8 +76,9 @@ export interface StoredCard {
   /** Retired by the server (a corrected key made the pick right): never asked again. */
   retiredAt: Date | null;
   createdAt: Date;
+  seq: number;
 }
-export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt' | 'suspendedAt' | 'retiredAt'>;
+export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt' | 'seq' | 'suspendedAt' | 'retiredAt'>;
 
 /** One day's recall session: the card ids in the order they are asked (a forgotten card appended again). */
 export interface StoredSession {

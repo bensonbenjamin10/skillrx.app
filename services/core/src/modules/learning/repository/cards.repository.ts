@@ -37,6 +37,7 @@ const toCard = (r: CardRow): StoredCard => ({
   suspendedAt: r.suspendedAt,
   retiredAt: r.retiredAt,
   createdAt: r.createdAt,
+  seq: r.seq,
 });
 /** A card that may be asked: not set aside by the doctor, not retired by the server. */
 const askable = and(isNull(cards.suspendedAt), isNull(cards.retiredAt));
@@ -64,10 +65,9 @@ export class DrizzleCards implements Cards {
 
   async make(c: NewCard): Promise<void> {
     // One statement: insert, or on the same source take the stronger reason only (a lower priority).
-    // clock_timestamp, not now(): cards made in one transaction keep the order they were made in (note order).
     await this.handle.db
       .insert(cards)
-      .values({ ...c, createdAt: sql`clock_timestamp()` })
+      .values(c)
       .onConflictDoUpdate({
         target: [cards.doctorId, cards.topicSlug, cards.sourceKind, cards.sourceId],
         set: {
@@ -103,7 +103,7 @@ export class DrizzleCards implements Cards {
           q.notes ? eq(cards.priority, PRIORITY_NOTE) : lt(cards.priority, PRIORITY_NOTE),
         ),
       )
-      .orderBy(asc(cards.priority), asc(cards.dueOn), asc(cards.createdAt), asc(cards.id))
+      .orderBy(asc(cards.priority), asc(cards.dueOn), asc(cards.seq))
       .limit(q.limit);
     return rows.map(toCard);
   }
