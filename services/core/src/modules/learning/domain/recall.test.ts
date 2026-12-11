@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composeSession, LADDER, noteShare, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
+import { composeSession, gotItInDays, LADDER, noteShare, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
 
 describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
   it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
@@ -31,6 +31,10 @@ describe('recall: the schedule', () => {
     expect(schedule(2, 'gotIt', today).dueOn).toBe('2026-12-27');
     expect(schedule(3, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
     expect(schedule(4, 'gotIt', today)).toEqual({ step: 4, dueOn: '2027-01-15', again: false });
+  });
+  it('"Got it · in N days" names the same interval the schedule gives', () => {
+    expect([0, 1, 2, 3, 4].map(gotItInDays)).toEqual([3, 7, 16, 35, 35]);
+    for (const step of [0, 1, 2, 3, 4]) expect(schedule(step, 'gotIt', today).dueOn).toBe(new Date(Date.UTC(2026, 11, 11 + gotItInDays(step))).toISOString().slice(0, 10));
   });
 });
 

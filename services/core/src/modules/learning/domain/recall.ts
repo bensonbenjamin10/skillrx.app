@@ -49,6 +49,9 @@ export function schedule(step: number, rating: RecallRating, today: string, time
   return { step: next, dueOn: addDays(today, LADDER[next]!), again: false };
 }
 
+/** Days until a card on rung `step` comes back if it is rated `gotIt` now ("Got it · in 3 days"). */
+export const gotItInDays = (step: number): number => LADDER[Math.min(Math.max(step, 0) + 1, LADDER.length - 1)]!;
+
 export interface Candidate {
   id: string;
   priority: number;

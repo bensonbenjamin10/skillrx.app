@@ -2,15 +2,20 @@ import type { TopicSummary } from '@skillrx/contracts';
 import { color, font, space } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
-/** What the doctor did in the note, counted by the server (board "First win"). Cards join when R1-07 makes them. */
-export function WinStats({ summary }: { summary: TopicSummary }) {
+/**
+ * What the doctor did in the note, counted by the server (board "First win"), and the cards it made (R1-07) with the
+ * line that says tomorrow starts with them.
+ */
+export function WinStats({ summary, cards }: { summary: TopicSummary; cards: number | null }) {
   const tiles = [
     { value: String(summary.blocksRead), label: 'blocks in this topic' },
     summary.checksAnswered
       ? { value: `${summary.checksRight}/${summary.checksAnswered}`, label: summary.checksRight === 1 && summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },
-  ];
+    cards === null ? null : { value: String(cards), label: cards === 1 ? 'card made' : 'cards made' },
+  ].filter((t) => t !== null);
   return (
+    <>
     <View style={styles.row}>
       {tiles.map((t) => (
         <View key={t.label} style={styles.tile} accessibilityLabel={`${t.value} ${t.label}`}>
@@ -19,6 +24,12 @@ export function WinStats({ summary }: { summary: TopicSummary }) {
         </View>
       ))}
     </View>
+    {cards ? (
+      <Text style={styles.next}>
+        {cards === 1 ? 'Recall starts tomorrow with this card.' : `Recall starts tomorrow from these ${cards} cards.`} Anything you missed or guessed comes first.
+      </Text>
+    ) : null}
+    </>
   );
 }
 
@@ -27,4 +38,5 @@ const styles = StyleSheet.create({
   tile: { flex: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 14, padding: space.md, gap: 2 },
   value: { fontFamily: font.headingBold, fontSize: 24, color: color.ink },
   label: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  next: { marginTop: space.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 14, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary, overflow: 'hidden' },
 });

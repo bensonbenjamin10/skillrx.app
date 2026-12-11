@@ -13,9 +13,10 @@ const SAVE_AFTER_MS = 1500;
  * another device), putting that block on the same reading line that later decides where the doctor is, and puts it
  * back again as fonts and the blocks above it settle, until the doctor scrolls. From the doctor's first scroll it
  * tracks the block on that line and saves it (debounced, and at once when the reader closes or the app or tab goes
- * to the background). Opening a note never saves anything: only the doctor moving does.
+ * to the background). Opening a note never saves anything: only the doctor moving does. `saved` may instead be the
+ * block a recall card opened the note at ("Open in note"), which is then not saved until the doctor scrolls.
  */
-export function usePosition(slug: string, blockIds: readonly string[], saved: ReadingPosition | null, savedFurthest: string | null, onLimit: () => void) {
+export function usePosition(slug: string, blockIds: readonly string[], saved: Pick<ReadingPosition, 'blockId'> | null, savedFurthest: string | null, onLimit: () => void) {
   const { client } = useSession();
   /** The furthest block the server holds as reached (never moves back): the meter's limit opens reading up to it. */
   const [furthest, setFurthest] = useState(savedFurthest);

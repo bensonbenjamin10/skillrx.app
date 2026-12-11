@@ -9,7 +9,7 @@ import { BlockView } from './BlockView';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
-import { blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
 import { SectionList } from './SectionList';
@@ -32,6 +32,8 @@ import { readerBanner } from '../states/model';
 
 interface Props {
   slug: string;
+  /** A recall card's source to open the note at ("Open in note", R1-07), instead of the saved place. */
+  openAt?: string;
   data: TopicData;
   pref: ThemePref;
   onPref: (p: ThemePref) => void;
@@ -43,7 +45,7 @@ interface Props {
  * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
  * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
  */
-export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
+export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props) {
   const { topic, state, segment } = data;
   const t = useReaderTheme();
   const layout = useReaderLayout();
@@ -58,7 +60,8 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   // Offline (board "States"): the note stays open, picks wait on the device and are sent by themselves once back.
   const offline = readerBanner(useOnline(), waiting);
   useWhenBackOnline(retryAll, waiting > 0);
-  const pos = usePosition(slug, ids, state.position, state.furthestBlockId, onLimit);
+  const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : null));
+  const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */

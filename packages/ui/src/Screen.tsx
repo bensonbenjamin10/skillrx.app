@@ -18,10 +18,12 @@ export interface ScreenProps {
   aside?: ReactNode;
   /** Put the column on a white card on tablet; phones stay edge to edge, desktop sits beside its side panel. */
   card?: boolean;
+  /** A bar across the whole window above the content, inside the safe area (daily recall's close and progress). */
+  header?: ReactNode;
 }
 
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
-export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card }: ScreenProps) {
+export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header }: ScreenProps) {
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
   const carded = !!card && layoutClass === 'tablet';
   const column = { width: contentWidth, alignSelf: 'center' as const };
@@ -29,6 +31,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
   const body = <View style={[styles.column, column, carded && styles.card]}>{children}</View>;
   const main = (
     <View style={styles.fill}>
+      {header}
       {scroll ? (
         <ScrollView
           keyboardShouldPersistTaps="handled"

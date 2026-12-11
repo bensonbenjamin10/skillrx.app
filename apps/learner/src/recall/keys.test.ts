@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest';
+import { keyAction } from './keys';
+
+describe('recall keys on the web (board "Recall, web")', () => {
+  it('Space shows the answer; then 1 Forgot, 2 Hard, 3 Got it', () => {
+    expect(keyAction(' ', false, true)).toEqual({ kind: 'reveal' });
+    expect(keyAction('3', false, true)).toBeNull(); // no rating before the answer
+    expect(keyAction('1', true, true)).toEqual({ kind: 'rate', rating: 'forgot' });
+    expect(keyAction('2', true, true)).toEqual({ kind: 'rate', rating: 'hard' });
+    expect(keyAction('3', true, true)).toEqual({ kind: 'rate', rating: 'gotIt' });
+  });
+  it('never while typing or with a modifier, and nothing for other keys', () => {
+    expect(keyAction('1', true, false)).toBeNull();
+    expect(keyAction('x', true, true)).toBeNull();
+    expect(keyAction('toString', true, true)).toBeNull();
+  });
+});

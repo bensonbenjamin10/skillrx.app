@@ -1,0 +1,26 @@
+import type { RecallRating } from '@skillrx/contracts';
+import { useEffect, useRef } from 'react';
+import { Platform } from 'react-native';
+import { keyAction } from './keys';
+
+/** Listens for those keys on the web while a card is on screen. Phone and tablet have no keyboard shortcut. */
+export function useRecallKeys(active: boolean, revealed: boolean, onReveal: () => void, onRate: (r: RecallRating) => void) {
+  const latest = useRef({ revealed, onReveal, onRate });
+  latest.current = { revealed, onReveal, onRate };
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !active || typeof document === 'undefined') return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      // A focused button already answers Space and Enter itself: leave those to it.
+      const onButton = !!t && (t.tagName === 'BUTTON' || t.getAttribute('role') === 'button') && (e.key === ' ' || e.key === 'Enter');
+      const a = keyAction(e.key, latest.current.revealed, !typing && !onButton && !e.altKey && !e.ctrlKey && !e.metaKey);
+      if (!a) return;
+      e.preventDefault();
+      if (a.kind === 'reveal') latest.current.onReveal();
+      else latest.current.onRate(a.rating);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [active]);
+}

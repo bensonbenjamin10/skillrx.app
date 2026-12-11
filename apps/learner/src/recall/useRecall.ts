@@ -1,0 +1,94 @@
+import type { RecallRating, TodayTopic } from '@skillrx/contracts';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { network } from '../network/status';
+import { useWhenBackOnline } from '../network/useOnline';
+import { newAttemptId } from '../reader/model';
+import { useSession } from '../session/context';
+import { type LoadFailure, loadFailureOf } from '../states/failure';
+import { applyKept, rate as rateRun, reveal as revealRun, settle, startRun, type RecallRun } from './model';
+import { openRecall, ratingsFor } from './sync';
+
+export type RecallLoad = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; run: RecallRun };
+
+/** What the done screen offers next: today's topic when it is still to read, and how many cards the doctor has. */
+export interface After {
+  next: TodayTopic | null;
+  cardsInAll: number | null;
+}
+
+/**
+ * Today's recall on this screen: the session (the one Today's Start loaded, else read now, after any ratings waiting on
+ * the device are sent), each rating given at once and sent in order through the doctor's line of ratings, the server's
+ * answer correcting whether a forgotten card comes back, and how many ratings are waiting to sync. Offline, ratings are
+ * kept on the device and sent by themselves when the device is back (board "States").
+ */
+export function useRecall() {
+  const { client, doctor } = useSession();
+  const doctorId = doctor?.id ?? '';
+  const [load, setLoad] = useState<RecallLoad>({ state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  const [waiting, setWaiting] = useState(0);
+  const [after, setAfter] = useState<After>({ next: null, cardsInAll: null });
+  const line = ratingsFor(client, doctorId);
+
+  useEffect(() => {
+    let live = true;
+    openRecall(client, doctorId)
+      .then((t) => live && setLoad({ state: 'ready', run: applyKept(startRun(t), line.queue.items()) }))
+      .catch((e: unknown) => live && setLoad({ state: 'failed', failure: loadFailureOf(e, network.online()) }));
+    // For the done screen, read while the doctor rates: nothing waits on these, and a failure just leaves them out.
+    void client.path.today().then((r) => live && setAfter((a) => ({ ...a, next: r.today?.status === 'ready' ? (r.today.session?.topic ?? null) : null }))).catch(() => undefined);
+    void client.recall.cardCount().then((c) => live && setAfter((a) => ({ ...a, cardsInAll: c.total }))).catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [client, doctorId, attempt, line]);
+
+  // The server's answers: a forgotten card's second ask is put right; the count of ratings waiting follows the line.
+  useEffect(() => {
+    const onSettled: Parameters<typeof line.listeners.add>[0] = (k, o) => {
+      if (o.kind === 'done') setLoad((l) => (l.state === 'ready' ? { ...l, run: settle(l.run, k.answerId, o.r.again) } : l));
+    };
+    const onCount = (n: number) => setWaiting(n);
+    line.listeners.add(onSettled);
+    line.counters.add(onCount);
+    setWaiting(line.queue.waiting());
+    return () => {
+      line.listeners.delete(onSettled);
+      line.counters.delete(onCount);
+    };
+  }, [line]);
+
+  const runNow = useRef<RecallRun | null>(null);
+  runNow.current = load.state === 'ready' ? load.run : null;
+
+  const reveal = useCallback(() => setLoad((l) => (l.state === 'ready' ? { ...l, run: revealRun(l.run) } : l)), []);
+
+  const rate = useCallback(
+    (rating: RecallRating) => {
+      const run = runNow.current;
+      const card = run?.queue[0];
+      if (!run || !card || !run.revealed || !run.sessionId) return;
+      const answerId = newAttemptId();
+      const next = rateRun(run, rating, answerId);
+      runNow.current = next;
+      setLoad({ state: 'ready', run: next });
+      void line.queue.add({ sessionId: run.sessionId, cardId: card.id, rating, answerId });
+    },
+    [line],
+  );
+
+  const retry = useCallback(() => {
+    setLoad({ state: 'loading' });
+    setAttempt((n) => n + 1);
+  }, []);
+
+  // Back online: ratings waiting on the device are sent; a recall that failed to load loads again.
+  useWhenBackOnline(() => void line.queue.pump(), waiting > 0);
+  useWhenBackOnline(retry, load.state === 'failed');
+
+  /** Sends the ratings waiting on the device now (the done screen's Try again). */
+  const resend = useCallback(() => void line.queue.pump(), [line]);
+
+  return { load, waiting, after, reveal, rate, retry, resend };
+}

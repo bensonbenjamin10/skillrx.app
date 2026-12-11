@@ -1,5 +1,5 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, dialogLayoutFor, layoutFor, readerLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout } from './layout';
+import { appLayoutFor, dialogLayoutFor, layoutFor, readerLayoutFor, recallLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -23,4 +23,10 @@ export function useAppLayout(): AppLayout {
 export function useDialogLayout(): DialogLayout {
   const { width } = useWindowDimensions();
   return dialogLayoutFor(width);
+}
+
+/** Daily recall's frame for the current window: the card's column, the note beside it on the web, where the buttons go. */
+export function useRecallLayout(): RecallLayout {
+  const { width } = useWindowDimensions();
+  return recallLayoutFor(width);
 }

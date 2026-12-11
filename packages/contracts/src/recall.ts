@@ -44,6 +44,8 @@ export const RecallCard = z.object({
   back: z.array(Span),
   /** A question card: the option the doctor picked, its text, and whether they were sure. Null otherwise. */
   youPicked: z.object({ option: OptionKey, text: z.array(Span), sure: z.boolean() }).nullable(),
+  /** Days until the card comes back if the doctor rates it `gotIt` now (the next rung: 3, 7, 16 or 35), for "Got it · in 3 days". */
+  gotItInDays: z.number().int().positive(),
 });
 export type RecallCard = z.infer<typeof RecallCard>;
 

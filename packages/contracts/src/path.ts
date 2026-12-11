@@ -133,7 +133,7 @@ export const Today = z.object({
     .object({
       /** Planned minutes of this session: recall's minutes (when shown) plus the topic's reading time at the doctor's pace (questions add theirs once they exist). */
       minutes: z.number().int().positive(),
-      /** Today's recall (R1-07): the cards still to rate and their minutes. Null when none are due, and always null while the server's RECALL_IN_TODAY is off (until the Recall screens ship). */
+      /** Today's recall (R1-07): the cards still to rate and their minutes. Null when none are still to rate (see `recall` below for a recall already done today), and always null while the server's RECALL_IN_TODAY is off. */
       recall: z.object({ cards: z.number().int().positive(), minutes: z.number().int().positive() }).nullable(),
       topic: TodayTopic,
       /** A question set after the note. Null until there is a question bank to draw from. */
@@ -141,6 +141,13 @@ export const Today = z.object({
       reason: z.string(),
     })
     .nullable(),
+  /**
+   * Today's recall (R1-07), whatever the session holds: `cards` still to rate and their `minutes`, and `answered`, the
+   * ratings already given in today's recall session (recall is done for today when `cards` is 0 and `answered` is not).
+   * Null when nothing is due and nothing was rated today, and while the server's RECALL_IN_TODAY is off. It is here as
+   * well as in `session.recall` so a doctor with no topic left today can still reach their due cards.
+   */
+  recall: z.object({ cards: z.number().int().nonnegative(), minutes: z.number().int().nonnegative(), answered: z.number().int().nonnegative() }).nullable(),
   /** With `doneToday`: tomorrow's topic, which the doctor may start now as an extra. */
   next: TodayTopic.nullable(),
   /** True until the doctor finishes their first topic ("No recall yet. Cards start after your first topic."). */

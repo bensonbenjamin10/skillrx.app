@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutClassFor, layoutFor, readerLayoutFor } from './layout';
+import { layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -72,5 +72,20 @@ describe('cards over the screen (plans)', () => {
     expect(dialogLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 600, gutter: 32 });
     expect(dialogLayoutFor(1440)).toMatchObject({ kind: 'dialog', width: 600 });
     expect(dialogLayoutFor(620).width).toBe(556);
+  });
+});
+
+describe('recall frame', () => {
+  it('phone: the card the full width between gutters, rating buttons pinned under the screen (board "Recall")', () => {
+    expect(recallLayoutFor(390)).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0, noteWidth: 0, pinnedActions: true });
+  });
+  it('tablet: the same centred card as the web, buttons under it, no note beside it (board "Recall, web")', () => {
+    expect(recallLayoutFor(1194)).toEqual({ layoutClass: 'tablet', gutter: 32, contentWidth: 680, asideWidth: 0, noteWidth: 0, pinnedActions: false });
+    expect(recallLayoutFor(744).contentWidth).toBe(744 - 64);
+  });
+  it('web: a 680 card with the note beside it when there is room, never wider than the side', () => {
+    expect(recallLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', contentWidth: 680, noteWidth: 300 });
+    expect(recallLayoutFor(1200)).toMatchObject({ contentWidth: 680, noteWidth: Math.floor((1200 - 80 - 680) / 2 - 32) });
+    expect(recallLayoutFor(1194).noteWidth).toBe(0);
   });
 });

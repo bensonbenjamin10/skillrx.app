@@ -75,8 +75,11 @@ export interface TodayInput {
   reminder: Reminder | null;
   /** True until the doctor has finished any topic. */
   firstDay: boolean;
-  /** Today's recall step (learning's cards, R1-07), or null: none due, or Today's recall is switched off (RECALL_IN_TODAY). */
-  recall?: { cards: number; minutes: number } | null;
+  /**
+   * Today's recall (learning's cards, R1-07): cards still to rate, their minutes and the ratings given today; or null:
+   * none due and none rated today, or Today's recall is switched off (RECALL_IN_TODAY).
+   */
+  recall?: { cards: number; minutes: number; answered: number } | null;
 }
 
 /** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
@@ -88,6 +91,8 @@ export function todayFrom(i: TodayInput): Today {
   const week = Math.floor(elapsed / 7) + 1;
   const mock = firstMockFrom(i.start, i.exam.date);
   const topic = p.status === 'ready' && p.current ? p.current : null;
+  // The session's recall step: only while cards are still to rate. Today's `recall` also says when it is done.
+  const toRate = i.recall && i.recall.cards > 0 ? { cards: i.recall.cards, minutes: i.recall.minutes } : null;
   return {
     status: p.status,
     date: i.today,
@@ -98,13 +103,14 @@ export function todayFrom(i: TodayInput): Today {
       ? {
           // The session's own length: recall's minutes plus the topic's reading time (questions add theirs once they
           // exist), never the daily budget, which may hold several topics.
-          minutes: topic.minutes + (i.recall?.minutes ?? 0),
-          recall: i.recall ?? null,
+          minutes: topic.minutes + (toRate?.minutes ?? 0),
+          recall: toRate,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,
           reason: reasonFor(p, topic, i.tasterSlug, i.today, i.exam.date, i.firstDay),
         }
       : null,
+    recall: i.recall && (i.recall.cards > 0 || i.recall.answered > 0) ? i.recall : null,
     next: p.status === 'doneToday' && p.current ? topicWire(p.current, i.tasterSlug) : null,
     firstDay: i.firstDay,
     progress: {

@@ -20,6 +20,8 @@ export const BONES = {
   form: [{ h: 22, w: '70%', r: radius.sm }, { h: 14 }, { h: 64, r: radius.md }, { h: 64, r: radius.md }, { h: 14, w: '60%' }],
   /** Today: the greeting, the countdown, the session card and the week. */
   today: [{ h: 14, w: '50%' }, { h: 36, w: '40%', r: radius.sm }, { h: 260, r: radius.xxl }, { h: 90, r: radius.card }],
+  /** Daily recall: where you are, one card, the buttons under it (board "Recall"). */
+  recall: [{ h: 14, w: '35%' }, { h: 240, r: radius.xxl }, { h: 56, r: radius.lg }],
   /** The actions under a screen while it decides which to show (Welcome's footer). */
   actions: [{ h: 52, r: radius.lg }, { h: 44, w: '60%', r: radius.lg }],
 } as const satisfies Record<string, readonly Bone[]>;

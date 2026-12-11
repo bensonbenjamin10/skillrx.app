@@ -10,7 +10,8 @@ type Load =
   | { state: 'failed'; message: string }
   /** The topic is not finished: there is no win to show, and the screen goes to Today. */
   | { state: 'notFinished' }
-  | { state: 'ready'; summary: TopicSummary; name: string | null };
+  /** `cards`: every card the doctor has (the first win's "cards made"); null when the count could not be read. */
+  | { state: 'ready'; summary: TopicSummary; name: string | null; cards: number | null };
 
 /**
  * The first win (spine step 9): what the doctor did in their first topic, from the server; then their reminder time,
@@ -29,8 +30,10 @@ export function useFirstWin(slug: string) {
     const win = remembered
       ? Promise.resolve({ completedAt: remembered.completedAt, summary: remembered.summary })
       : client.learning.topicSummary({ slug });
-    Promise.all([win, client.identity.me()])
-      .then(([w, me]) => live && setLoad(w.completedAt ? { state: 'ready', summary: w.summary, name: me.displayName } : { state: 'notFinished' }))
+    // The card count is a bonus: a failure leaves the tile out rather than failing the win.
+    const cards = client.recall.cardCount().then((c) => c.total, () => null);
+    Promise.all([win, client.identity.me(), cards])
+      .then(([w, me, n]) => live && setLoad(w.completedAt ? { state: 'ready', summary: w.summary, name: me.displayName, cards: n } : { state: 'notFinished' }))
       .catch((e: unknown) => live && setLoad({ state: 'failed', message: onboardingError(e) }));
     return () => {
       live = false;

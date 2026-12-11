@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 /** An on/off switch: exactly "true" or "false"; unset is off. */
 const flag = z.enum(['true', 'false']).default('false').transform((v) => v === 'true');
+const flagOn = z.enum(['true', 'false']).default('true').transform((v) => v === 'true');
 
 const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -81,10 +82,10 @@ const Env = z.object({
   /** Cards in a doctor's daily recall (learning, R1-07). Unset: 8 (about 3 minutes). */
   RECALL_CARDS_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(1).max(30).optional()),
   /**
-   * Today shows the recall step (`session.recall`) when on. Off by default until the Recall screens are approved and
-   * built: the app's Start would otherwise lead to a recall screen that does not exist yet.
+   * Today shows the recall step (`session.recall`, `recall`) when on, which is the default now that the Recall screens
+   * are built (R1-07). Kept as a switch so recall can be taken off Today without a deploy of the app: set it to false.
    */
-  RECALL_IN_TODAY: flag,
+  RECALL_IN_TODAY: flagOn,
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });

@@ -138,6 +138,7 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 5, dueToday: 5 });
     const shown = (await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.session;
     expect(shown.recall).toEqual({ cards: 5, minutes: 2 });
+    expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.recall).toEqual({ cards: 5, minutes: 2, answered: 0 });
     expect(shown.minutes).toBe(shown.topic.minutes + 2);
     expect((await call('GET', '/v1/today')).json.today.session.recall).toBeNull(); // RECALL_IN_TODAY off: the app is unchanged
     const r = await recall();
@@ -147,6 +148,7 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect(r.cards[0]).toMatchObject({ topicSlug: slug, blockType: null, youPicked: { option: 'A', sure: true } });
     expect(r.cards[0].back[0]).toEqual({ text: 'B. ', bold: true });
     expect(r.cards[4]).toMatchObject({ blockType: 'trap', youPicked: null });
+    expect(r.cards.map((c: Json) => c.gotItInDays)).toEqual([3, 3, 3, 3, 3]); // new cards: "Got it · in 3 days"
     const again = await recall();
     expect(again.sessionId).toBe(r.sessionId);
     expect(sources(again.cards)).toEqual(sources(r.cards));
@@ -165,6 +167,8 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect((await rate({ sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt', channel: 'whatsapp' })).status).toBe(400);
     const got = await call('POST', '/v1/recall/answers', { answerId: randomUUID(), sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt' });
     expect(got.json).toMatchObject({ answer: { channel: 'app' }, dueOn: addDays(today(), 3), again: false, remaining: 4, recorded: true });
+    // Today keeps counting: four still to rate, two ratings given.
+    expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.recall).toEqual({ cards: 4, minutes: 2, answered: 2 });
   });
 
   it('7. a replayed answer id is recorded once; a reused id, or a card not waiting, is CONFLICT', async () => {
@@ -229,7 +233,9 @@ describe('a doctor’s cards are made without effort, and each day starts with a
   it('12. a withdrawn topic holds its cards back until a new version is signed off: not shown, counted, planned or rated; none is lost', async () => {
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'Test over.' }, admin)).status).toBe(200);
     expect(await recall()).toMatchObject({ sessionId: session, cards: [], total: 4, answered: 4, minutes: 0 });
-    expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.session?.recall ?? null).toBeNull();
+    const t = (await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today;
+    expect(t.session?.recall ?? null).toBeNull();
+    expect(t.recall).toEqual({ cards: 0, minutes: 0, answered: 4 }); // done for today: nothing askable left
     expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 5, dueToday: 0 });
     const held = await rate({ sessionId: session, cardId: cardOf['card:c-mnemonic'], rating: 'gotIt' });
     expect([held.status, held.json.error.code]).toEqual([409, 'CARD_HELD_BACK']);

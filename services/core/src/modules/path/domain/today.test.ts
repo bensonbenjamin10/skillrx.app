@@ -26,8 +26,23 @@ describe('Today', () => {
   });
 
   it('recall leads the session when there are cards to recall: its minutes are added to the topic’s', () => {
-    const t = todayFrom(input(undefined, { recall: { cards: 8, minutes: 3 } }));
+    const t = todayFrom(input(undefined, { recall: { cards: 8, minutes: 3, answered: 0 } }));
     expect(t.session).toMatchObject({ minutes: 15, recall: { cards: 8, minutes: 3 }, topic: { minutes: 12 } });
+    expect(t.recall).toEqual({ cards: 8, minutes: 3, answered: 0 });
+  });
+
+  it('recall done today: no recall step left in the session, and Today still says it was done; none due and none rated is null', () => {
+    const done = todayFrom(input(undefined, { recall: { cards: 0, minutes: 0, answered: 6 } }));
+    expect(done.session).toMatchObject({ minutes: 12, recall: null });
+    expect(done.recall).toEqual({ cards: 0, minutes: 0, answered: 6 });
+    expect(todayFrom(input(undefined, { recall: { cards: 0, minutes: 0, answered: 0 } })).recall).toBeNull();
+    expect(todayFrom(input()).recall).toBeNull();
+  });
+
+  it('cards due after today’s topic is done: no session, but Today’s recall still leads to them', () => {
+    const p = plan({ ...base, dailyMinutes: 15, finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    const t = todayFrom(input(p, { firstDay: false, recall: { cards: 4, minutes: 2, answered: 0 } }));
+    expect(t).toMatchObject({ status: 'doneToday', session: null, recall: { cards: 4, minutes: 2, answered: 0 } });
   });
 
   it('the reason names the exam and high yield, or the chapter for the rest, and a gap behind the plan', () => {
