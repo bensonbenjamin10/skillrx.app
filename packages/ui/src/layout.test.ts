@@ -124,10 +124,12 @@ describe('form top', () => {
 });
 
 describe('equal chips in a row', () => {
-  it('keeps four equal chips in a row only where each fits its longest label; otherwise rows of two', () => {
+  it('keeps four equal chips in one row from a 360 phone up; two by two only below (a 320 phone)', () => {
     const phone = (w: number) => chipsPerRowFor(layoutFor(w, 'form').contentWidth, 4);
     expect(phone(320)).toBe(2);
-    expect(phone(390)).toBe(2);
+    expect(phone(359)).toBe(2);
+    expect(phone(360)).toBe(4);
+    expect(phone(390)).toBe(4);
     expect(phone(430)).toBe(4);
     expect(chipsPerRowFor(layoutFor(834, 'form').contentWidth - 64, 4)).toBe(4); // a tablet's carded column
     expect(chipsPerRowFor(100, 2)).toBe(2);

@@ -237,11 +237,12 @@ export function buttonRowStacksAt(width: number): boolean {
 }
 
 /**
- * Equal chips sharing one row (the four reminder times): each needs room for its longest label on one line at the label
- * size ("10:45 pm" is 67 wide in Inter 600 at 15) plus its side padding and outline. Where the column cannot give every
- * chip that, the row becomes rows of two: type is never shrunk to fit and a label never ends in "…" (round 2, A30).
+ * Equal chips sharing one row (the four reminder times: "6:30 am", "1 pm", "9 pm", "Other…"): each needs room for its
+ * longest label on one line at the label size ("6:30 am" is about 56 wide in Inter 600 at 15) plus its side padding (8
+ * each side) and outline. So a phone's column holds one row of four from 360 wide; only a narrower phone (320) sits
+ * them two by two. Type is never shrunk to fit and a label never ends in "…" (round 2 A30, round 3 design question).
  */
-export const CHIP_ROW = { gap: 8, minChip: 86 } as const;
+export const CHIP_ROW = { gap: 8, minChip: 74 } as const;
 
 export function chipsPerRowFor(columnWidth: number, count: number): number {
   const each = (columnWidth - CHIP_ROW.gap * (count - 1)) / count;

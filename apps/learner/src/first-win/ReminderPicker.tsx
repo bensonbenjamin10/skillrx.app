@@ -13,10 +13,10 @@ const STEPS = [
 
 /**
  * "When should I remind you?" (board "First win"): three quick times and Other…, which opens a stepper (15-minute
- * steps, an hour at a time with the outer buttons) for any time of day. The four chips share the row equally, like
- * onboarding's daily time, or sit two by two where a quarter of the column is too narrow for "10:45 pm" on one line (the
-layout seam decides); a custom time shows on its own chip in place of "Other…". `disabled`: the reminder is off, so no chip
- * is chosen and none can be.
+ * steps, an hour at a time with the outer buttons) for any time of day. The four chips share one row from a 360 phone up,
+ * like onboarding's daily time, and sit two by two only below that (the layout seam decides). The chip always says
+ * "Other…": the stepper under it shows the custom time, in one layout at every size, the time over its four steps.
+ * `disabled`: the reminder is off, so no chip is chosen and none can be.
  */
 export function ReminderPicker({ time, onTime, disabled }: { time: string; onTime: (t: string) => void; disabled?: boolean }) {
   const quick = (QUICK_TIMES as readonly string[]).includes(time);
@@ -26,28 +26,20 @@ export function ReminderPicker({ time, onTime, disabled }: { time: string; onTim
     <Button key={key} variant="chip" accessibilityRole="radio" accessibilityLabel={a11y} selected={!disabled && selected} disabled={disabled} label={label} onPress={onPress} style={perRow === 2 ? styles.half : styles.equal} />
   );
   const step = ([l, d, a]: (typeof STEPS)[number]) => (
-    <Button key={l} variant="chip" label={l} accessibilityLabel={a} onPress={() => onTime(shiftTime(time, d))} style={perRow === 2 ? styles.equal : undefined} />
+    <Button key={l} variant="chip" label={l} accessibilityLabel={a} onPress={() => onTime(shiftTime(time, d))} style={styles.equal} />
   );
   return (
     <View>
       <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Reminder time">
         {QUICK_TIMES.map((t) => chip(t, timeLabel(t), !other && time === t, () => { setOther(false); onTime(t); }))}
-        {chip('other', other && !quick ? timeLabel(time) : 'Other…', other, () => setOther(true), other && !quick ? `Other: ${timeLabel(time)}` : 'Other time')}
+        {chip('other', 'Other…', other, () => setOther(true), other ? `Other time: ${timeLabel(time)}` : 'Other time')}
       </View>
       {other && !disabled ? (
-        perRow === 2 ? (
-          // A narrow column: the time over its four steps, which share the row, so none runs past the edge.
-          <View style={styles.stepperNarrow}>
-            <Text style={styles.value} accessibilityLiveRegion="polite">{timeLabel(time)}</Text>
-            <View style={styles.stepper}>{STEPS.map(step)}</View>
-          </View>
-        ) : (
-          <View style={styles.stepper}>
-            {STEPS.slice(0, 2).map(step)}
-            <Text style={[styles.value, styles.grow]} accessibilityLiveRegion="polite">{timeLabel(time)}</Text>
-            {STEPS.slice(2).map(step)}
-          </View>
-        )
+        // The time over its four steps, which share the row, so none runs past the edge (A3-12).
+        <View style={styles.stepperBox}>
+          <Text style={styles.value} accessibilityLiveRegion="polite">{timeLabel(time)}</Text>
+          <View style={styles.stepper}>{STEPS.map(step)}</View>
+        </View>
       ) : null}
     </View>
   );
@@ -59,7 +51,6 @@ const styles = StyleSheet.create({
   /** Two to a row: a basis under half (the gap takes the rest), grown to share the row equally. */
   half: { flexBasis: '40%', flexGrow: 1 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
-  stepperNarrow: { marginTop: space.md },
-  grow: { flex: 1 },
+  stepperBox: { marginTop: space.md },
   value: { textAlign: 'center', fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
 });
