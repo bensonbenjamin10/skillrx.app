@@ -1,6 +1,6 @@
 # ADR-0008 — The note is a typed block model with media, native from day one
 
-- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Open questions below are still his to answer; defaults apply until he does.
+- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Founder's answers recorded at the end (D-33); the rest keep their defaults until he answers.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** ADR-0003 (content packs are data), ADR-0009 (every learner action is agent-callable), canon 04, 05, 07;
@@ -54,8 +54,9 @@ version and coordinates relative to it, canon 07), saved items, offline packs, a
 ### 3. Licensing and provenance on every media block
 
 Every `image`, `labelled-image`, `video` and `active-lesson` carries a `source`: origin (`licensed-book`,
-`open-licence`, `own`, `redrawn`, `commissioned`, `partner`), title, author, the page it came from, licence
-(`agreement`, `cc-by-4.0`, `cc-by-sa-4.0`, `cc0`, `public-domain`, `own`), the agreement reference when the licence is
+`open-licence`, `own`, `redrawn`, `commissioned`, `partner`, `youtube`), title, author, the page it came from, licence
+(`agreement`, `cc-by-4.0`, `cc-by-sa-4.0`, `cc0`, `public-domain`, `own`, `youtube-embed`; the last is valid only on
+a `video` from `youtube`, which plays in YouTube's player and is never rehosted), the agreement reference when the licence is
 an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners see, and when it was retrieved.
 
 - Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. The licence list is closed; adding one is a
@@ -74,12 +75,25 @@ an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners 
   were links into someone else's bucket). `CONTENT_ASSET_HOSTS` becomes our asset host only. Import makes WebP
   variants at 640, 1280 and 1920 wide; the reader picks one from the layout seam's media width.
 - **Video** goes through a new `VideoPort`, with the shape of Medico's `VideoProvider`: a document holds our media id,
-  never a provider id or a URL; the adapter turns the library entry's provider reference into a **short-lived playable
-  URL minted per doctor on demand** (`POST /v1/media/videos/:id/play`, the same access rule as reading the topic), and
-  reads status, duration and caption tracks. First adapter: **Cloudflare Stream** (signed tokens, HLS, WebVTT captions,
-  one vendor with R2 and RealtimeKit). Medico runs a Vimeo adapter in production and lists Cloudflare as a planned swap,
-  so the port is proven and the adapter is new work (open question 1). `check:vendors` keeps the vendor name in
-  `services/core/src/adapters/<vendor>` only.
+  never a provider id or a URL; the adapter turns the library entry's provider reference into a **playback grant minted
+  per doctor on demand** (`POST /v1/media/videos/:id/play`, the same access rule as reading the topic), and reads
+  status, duration and caption tracks. **Three adapters, all first-class** (Benson, 12 Dec 2026, D-33):
+  - **Cloudflare Stream** for our own recordings: signed playback tokens, HLS, WebVTT captions; one vendor with R2 and
+    RealtimeKit.
+  - **Vimeo** for our own recordings too: signed, short-lived playback URLs, exactly as Medico's production
+    `VideoProvider` does. Either host may hold a recording; the library entry records which.
+  - **YouTube** for good public videos we did not make: played through YouTube's own embedded player
+    (`youtube-nocookie.com`, IFrame Player API on the web, the same player in a WebView on phones and tablets). YouTube
+    gives no signed URL, so the grant is the video id plus the allowed start and end; the server still decides whether
+    the doctor may play it. We never download or rehost a YouTube video. Its captions are not ours to trust, so the
+    library holds our own reviewed transcript for Rx, search and listen mode. A daily check marks a YouTube entry
+    `unavailable` if the owner removes or privates it; the block then shows its fallback text and the admin connector
+    lists it for replacement. YouTube may show its own branding or ads in the player; we accept that for borrowed videos
+    and use our own hosts when that is not acceptable.
+  - **The embedded player is one component for every host.** Chapters, play-range links, Rx's "play this range"
+    (ADR-0009) and resume all work the same on Stream, Vimeo and YouTube, including for a video embedded as a lesson
+    inside a note. `check:vendors` keeps each vendor name in `services/core/src/adapters/<vendor>` only (the YouTube
+    player's client wrapper lives in one learner adapter file, allow-listed with its reason).
 - **The media library** is the `content` context's: `content.media` (id, kind, status, provenance, manifest hash,
   provider reference held for the adapter, transcript text for search and Rx grounding). Admin routes
   `PUT /v1/admin/media/...` are used by the pipeline and the admin connector (ADR-0004), which reuses them.
@@ -187,8 +201,9 @@ Media width comes from the layout seam (`useReaderLayout`), never from a screen 
 
 FUO (the taster), infective endocarditis, community-acquired pneumonia, DKA and AKI are rewritten in schema v2. Each
 gets stable part ids and media where it teaches; between them they show every media block, including at least one
-video with chapters and a play-range link, a labelled image with self-test, and one active lesson if a publisher can
-deliver one in time. Each also carries a walkthrough (ADR-0009). They go through review and sign-off like any note.
+video with chapters and a play-range link, a labelled image with self-test, and one active lesson. **Infective
+endocarditis gets the first Alpha active lesson** (Benson, 12 Dec 2026); the others use our own recordings or good
+YouTube videos where a video teaches better than prose. Each also carries a walkthrough (ADR-0009). They go through review and sign-off like any note.
 
 ### Draft schemas (illustrative; the real change lands in `packages/contracts` with its tests)
 
@@ -203,10 +218,10 @@ export const Anchor = z.object({ block: ContentId, part: ContentId.optional() })
 export const MediaPin = z.object({ id: Slug, sha256: Sha256 }).strict();
 
 export const MediaSource = z.object({
-  origin: z.enum(['licensed-book', 'open-licence', 'own', 'redrawn', 'commissioned', 'partner']),
+  origin: z.enum(['licensed-book', 'open-licence', 'own', 'redrawn', 'commissioned', 'partner', 'youtube']),
   title: line(300), author: line(200).optional(),
   from: z.url({ protocol: /^https$/ }).optional(),            // where it came from, never where we serve it
-  licence: z.enum(['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own']),
+  licence: z.enum(['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'youtube-embed']),
   agreement: z.string().regex(/^[A-Z0-9-]{3,40}$/).optional(), // required when licence is 'agreement'
   redrawnFrom: line(300).optional(), credit: line(300), retrievedAt: z.iso.date(),
 }).strict();
@@ -271,19 +286,18 @@ export const PlayRange = z.object({ block: ContentId, chapter: ContentId.optiona
 - **A separate media-plan file beside each topic** instead of `media-slot` blocks. Rejected: a slot sits where the
   media will go, so reviewers read the plan in place, and publish can refuse it in one rule.
 
-## Open questions for the founder
+## Founder's answers (12 Dec 2026, D-33)
 
-1. **Video host:** Cloudflare Stream (one vendor with R2 and live, new adapter) or Vimeo (Medico's running adapter
-   and, perhaps, an existing library)?
-2. **Where licensed video comes from:** does the legal team's licence cover the textbooks' companion videos and
-   figures, or will we record or commission our own?
-3. **Offline video and active lessons:** may a doctor download them (licence, storage, and whether a licensor needs
-   DRM), or stream only?
-4. **Share-alike images** (CC BY-SA, common on Commons): accept with attribution, or own and open-licence (CC BY,
-   CC0) only?
-5. **Active lessons for medicine:** is Solvico the publisher for SkillRx too, and which pilot topic should get the
-   first one?
-6. **The taster's media budget:** how rich should the free taster be (a labelled image and one short video range is
-   the proposal)?
-7. **Media review:** does the signing doctor review transcripts and labels themselves, or can a named media reviewer
-   sign them before the doctor signs the note?
+1. **Video host:** both Cloudflare Stream and Vimeo, each with signed playback as Medico does for Vimeo, plus YouTube as a
+   third first-class provider (§4). Embedded lessons may be YouTube too.
+2. **Where video comes from:** good YouTube videos, and recordings we make ourselves. The licence question for the
+   textbooks' companion videos and figures stays with the legal team (D-13).
+5. **First active lesson:** infective endocarditis (§12). The publisher question (Solvico) stays open.
+
+## Still open
+
+3. **Offline video and active lessons:** may a doctor download them (licence, storage, DRM), or stream only? YouTube
+   videos are stream only in any case. Default until answered: stream only.
+4. **Share-alike images** (CC BY-SA): accept with attribution, or CC BY and CC0 only? Default: accept with attribution.
+6. **The taster's media budget:** default is a labelled image and one short video range.
+7. **Media review:** default is that the signing doctor reviews transcripts and labels.

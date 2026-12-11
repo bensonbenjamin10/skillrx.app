@@ -1,6 +1,6 @@
 # ADR-0009 — Every learner action is agent-callable through one action layer
 
-- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Open questions below are still his to answer; defaults apply until he does.
+- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Founder's answers recorded at the end (D-33); the rest keep their defaults until he answers.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** ADR-0008 (anchors and media blocks), ADR-0004 (the admin connector acts through the admin's own routes),
@@ -77,7 +77,10 @@ An invalid action is dropped and logged `RX_ACTION_DROPPED` with its code, never
 - **Always visible.** Every Rx action shows where it happens and who did it: a pointer or pulse at the anchor and a
   line in an Rx strip ("Rx is showing you the Duke criteria · Stop · Undo"). Nothing Rx does is silent or off screen.
 - **Two modes.** By default Rx **suggests**: its actions arrive as chips the doctor taps, as in Alpha. In **Teach me**,
-  which the doctor starts on a section, Rx runs view, prompt and overlay actions itself, one step at a time, at most one
+  which the doctor starts on a section, and only while the doctor's **"Let Rx move the screen"** switch is on (in the
+  Rx strip and in settings; Benson, 12 Dec 2026, D-33), Rx moves the screen when the teaching needs it: scrolls to an
+  anchor, opens a part, plays a video range. With the switch off, every step waits for a tap. Rx runs view, prompt and
+  overlay actions itself, one step at a time, at most one
   every 1.5 s and at most 20 per teaching, with Stop and Pause always on screen. Leaving the reader, scrolling by hand
   or any tap outside the Rx strip pauses it.
 - **Grounded teaching.** In Teach me, Rx follows a **walkthrough** written by the pipeline and signed off with the
@@ -156,12 +159,15 @@ Teach me controls go through the design gate first (canon 05).
 - **Logging every doctor view action.** Rejected: a scroll log is surveillance, not learning data.
 - **Moving the admin connector (ADR-0004) onto this layer.** Out of scope: it acts on admin routes, not on a reader.
 
-## Open questions for the founder
+## Founder's answers (12 Dec 2026, D-33)
 
-1. **Teach me:** may Rx move the screen by itself once the doctor starts it, or should every step wait for a tap?
-2. **Rx's marks:** overlay until the doctor taps Keep, as proposed, or kept automatically in Rx's colour?
-3. **Improvising:** outside a reviewed walkthrough, may Rx point and play ranges on its own judgement (view actions
-   only), or only follow walkthroughs?
-4. **Voice:** should spoken commands in listen mode ("show me label 3", "play that again") dispatch actions too?
-5. **Retention:** is 90 days right for the Rx action log, and may it be used to improve walkthroughs?
-6. **Off switch:** should "Let Rx point things out" be on by default for every segment?
+1. **Teach me:** Rx may move the screen when needed, behind a switch the doctor controls ("Let Rx move the screen",
+   §3). Default for the switch until boards are approved: off, so the first Teach me asks once.
+
+## Still open (defaults apply)
+
+2. **Rx's marks:** overlay until the doctor taps Keep (default), or kept automatically in Rx's colour?
+3. **Improvising:** default is view actions on retrieved anchors only, outside reviewed walkthroughs.
+4. **Voice:** default is that spoken commands in listen mode dispatch view actions only.
+5. **Retention:** default 90 days for the Rx action log, used to improve walkthroughs only in aggregate.
+6. **Off switch:** default is "Let Rx point things out" on for every segment.
