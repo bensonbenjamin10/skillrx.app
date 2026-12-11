@@ -15,7 +15,6 @@ import { RatingButtons } from './RatingButtons';
 import { RecallCardView } from './RecallCardView';
 import { RecallDone } from './RecallDone';
 import { RecallDoneActions } from './RecallDoneActions';
-import { RecallNote } from './RecallNote';
 import { RecallSource } from './RecallSource';
 import { RecallStates } from './RecallStates';
 import { RecallTopBar } from './RecallTopBar';
@@ -29,9 +28,6 @@ import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 import { useRx } from './useRx';
 import { useSessionRx } from './useSessionRx';
-
-/** About 20 seconds a card (learning.md), for the note beside the card on the web. */
-const minutesFor = (cards: number) => Math.max(1, Math.round((cards * 20) / 60));
 
 /** Back to Today from wherever recall was opened (Today, or the limit sheet over a note). */
 const toToday = () => router.dismissTo('/today');
@@ -82,7 +78,9 @@ export function RecallScreen() {
   const done = run ? isDone(run) : false;
   const at = run && card ? progress(run) : null;
   const finished = useMemo(() => (run && done ? summary(run) : null), [run, done]);
-  const source = useCardSource(card, split);
+  // The note's source block beside the card: in the wide tablet's split, and in the web's side column.
+  const side = layout.noteWidth > 0;
+  const source = useCardSource(card, split || side);
   const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
   const rx = useRx(run, card, turnKey, reveal);
   // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
@@ -109,7 +107,7 @@ export function RecallScreen() {
   const revisit = !!run && done && run.given.length === 0;
   if (!run || (!card && !done) || revisit)
     return (
-      <Screen kind="recall" header={header}>
+      <Screen kind="recall" header={<RecallTopBar at={null} done={false} noBar layoutClass={layout.layoutClass} bar={layout.bar} keys={false} onClose={onClose} onMenu={null} />}>
         <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} ratedToday={revisit ? rated : 0} onRetry={retry} onToday={toToday} />
       </Screen>
     );
@@ -148,7 +146,7 @@ export function RecallScreen() {
       focus={run.given.length > 0 || menu.moved}
       onReveal={rx.show}
       onOpenNote={onOpen}
-      withSource={!split}
+      withSource={!split && !side}
       angle={rx.angle}
       field={field}
       checked={checked}
@@ -161,13 +159,14 @@ export function RecallScreen() {
     return (
       <Screen kind={layout.screenKind} header={header} overlay={overlay} overlayClear={actionsHeight}>
         <View style={styles.split}>
-          <View style={[styles.cardColumn, lower, { width: layout.contentWidth }]}>
+          {/* Both columns top-aligned at the scroll's own padding (A51). */}
+          <View style={[styles.cardColumn, { width: layout.contentWidth }]}>
             {offline}
             {cardView}
             <View onLayout={(e) => setActionsHeight(e.nativeEvent.layout.height)}>{buttons}</View>
           </View>
           <View style={{ width: layout.sourceWidth }}>
-            <RecallSource source={source} revealed={run.revealed} topicTitle={card!.topicTitle} backTo={`back to card ${at!.at} after`} onOpenNote={onOpen} />
+            <RecallSource source={source} revealed={run.revealed} topicTitle={card!.topicTitle} backTo={`You’ll come back to card ${at!.at}.`} onOpenNote={onOpen} />
           </View>
         </View>
         {cardMenu}
@@ -180,9 +179,9 @@ export function RecallScreen() {
         {offline}
         {cardView}
         {layout.pinnedActions ? null : buttons}
-        {layout.noteWidth > 0 && at ? (
+        {side && at ? (
           <View style={[styles.note, { left: layout.contentWidth + RECALL_NOTE.gap, width: layout.noteWidth }]}>
-            <RecallNote cards={at.of} minutes={minutesFor(at.of)} />
+            <RecallSource source={source} revealed={run.revealed} topicTitle={card!.topicTitle} backTo={`You’ll come back to card ${at.at}.`} onOpenNote={onOpen} />
           </View>
         ) : null}
       </View>

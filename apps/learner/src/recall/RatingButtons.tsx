@@ -9,7 +9,7 @@ import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
 import { ratingHint, type ForgotNext } from './model';
 import { RX_COPY } from './rx';
 
-/** Rx on these buttons (R1-26): a typed answer turns Show answer into Check my answer; after, Rx's suggestion is outlined. */
+/** Rx on these buttons (R1-26): a typed answer adds Check answer beside Show answer; after, Rx's suggestion is outlined. */
 export interface RxButtons {
   draft: boolean;
   checking: boolean;
@@ -54,7 +54,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
   const cap = (k: string, filled: boolean) => (keys ? <KeyCap k={k} tint={filled ? color.onAccent : color.tealText} /> : undefined);
   return (
     <View style={styles.box}>
-      <Text ref={ask} {...FOCUSABLE_ON_WEB} style={[styles.ask, NO_FOCUS_RING]}>{suggested ? RX_COPY.suggests(suggested) : revealed ? 'How did it go?' : 'Recall it first'}</Text>
+      <Text ref={ask} {...FOCUSABLE_ON_WEB} style={[styles.ask, NO_FOCUS_RING]}>{suggested ? RX_COPY.suggests(suggested) : revealed ? 'How did it go?' : ''}</Text>
       {revealed ? (
         <View style={styles.row}>
           {RATINGS.map((r) => {
@@ -87,7 +87,8 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
 
 const styles = StyleSheet.create({
   box: { gap: 10 },
-  ask: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textAlign: 'center' },
+  // Kept as an empty line before the answer (round 2, A49: the field's label and hint already guide), so nothing moves.
+  ask: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, minHeight: type.caption.line, color: color.muted, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 10 },
   one: { flex: 1 },
 });

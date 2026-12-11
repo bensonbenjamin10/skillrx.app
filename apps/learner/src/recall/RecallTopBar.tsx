@@ -15,6 +15,8 @@ interface Props {
   onClose: () => void;
   /** The card's ⋯ menu; null when no card is on screen (the space stays, so nothing jumps). */
   onMenu: (() => void) | null;
+  /** No session to measure (nothing due, or recall already done today): no bar, so nothing reads as just finished (A52). */
+  noBar?: boolean;
 }
 
 const KEY_HINTS: ReadonlyArray<{ keys: string[]; say: string }> = [
@@ -27,7 +29,7 @@ const KEY_HINTS: ReadonlyArray<{ keys: string[]; say: string }> = [
  * recall and its bar (the share RATED), the card's ⋯ menu, and on the web the keys once a keyboard is in use. Closing
  * needs no confirm: every rating is sent (or kept on the device) as it is given.
  */
-export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu }: Props) {
+export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu, noBar = false }: Props) {
   const wide = layoutClass !== 'phone';
   const fraction = done ? 1 : at ? Math.max(0.02, at.fraction) : 0;
   const fill = { width: `${Math.round(Math.min(1, fraction) * 100)}%` as const };
@@ -52,9 +54,9 @@ export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu
           aria-valuemax={value.max}
           aria-valuenow={value.now}
           aria-valuetext={value.text}
-          style={[styles.track, wide && styles.trackWide]}
+          style={[styles.track, wide && styles.trackWide, noBar && styles.noBar]}
         >
-          <View style={[styles.track, styles.fill, fill]} />
+          {noBar ? null : <View style={[styles.track, styles.fill, fill]} />}
         </View>
         {wide ? <View style={styles.spacer} /> : null}
         {wide && keys && onMenu ? (
@@ -82,6 +84,7 @@ export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu
 }
 
 const styles = StyleSheet.create({
+  noBar: { backgroundColor: 'transparent' },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   barPhone: { paddingTop: 4 },
   barWide: { gap: 14, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },

@@ -54,7 +54,7 @@ export const RX_COPY = {
   label: 'Your answer · optional',
   placeholder: 'Type your answer',
   explain: 'Recalling beats recognising. Rx checks your answer against your note.',
-  check: 'Check my answer',
+  check: 'Check answer',
   checking: 'Checking…',
   show: 'Show answer',
   justShow: 'Just show the answer',
@@ -68,9 +68,7 @@ export const RX_COPY = {
   angleKind: 'Same fact, asked differently',
   suggests: (r: RecallRating) => `Rx suggests ${RATING_NAME[r]}. You decide.`,
   angleLine: (page: string | null) => `Rx rewrote the question from your note${page ? ` (${page})` : ''} so you recall the fact, not the wording. The answer is the card's own.`,
-  sideTitle: 'Rx checks, you decide',
-  side: 'Answering before you look makes it stick. Rx marks it right, close or not yet, shows the page, and suggests a rating. Your tap decides.',
-  sourceFoot: 'Rx checks only against this block and the card’s answer. It suggests; your tap sets when the card returns.',
+  sourceFoot: 'Rx checks only against this section and the card’s answer. It suggests; your tap sets when the card returns.',
 } as const;
 
 /** Resolves to the promise's value, or null once `ms` have passed or when it fails: Rx never holds the doctor up. */

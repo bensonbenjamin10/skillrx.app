@@ -30,15 +30,16 @@ interface Props {
 export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, slips = null }: Props) {
   const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
   // Nothing rated in today's session (every card held back): only the cards in the deck.
+  // A tile that would say 0 is left out (round 2, A52); short labels keep every tile on one line.
   const tiles = [
-    done.cards ? { value: String(done.firstTry), label: 'first try' } : null,
-    done.cards ? { value: String(done.secondTry), label: 'second try' } : null,
-    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'cards in your deck' },
+    done.cards && done.firstTry ? { value: String(done.firstTry), label: 'first try' } : null,
+    done.cards && done.secondTry ? { value: String(done.secondTry), label: 'second try' } : null,
+    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'in deck' },
   ].filter((t) => t !== null);
   return (
     <View style={[styles.box, wide && styles.boxWide]}>
       <View style={styles.head}>
-        <Text ref={title} accessibilityRole="header" {...FOCUSABLE_ON_WEB} style={[styles.title, NO_FOCUS_RING]}>Recall done.</Text>
+        <Text ref={title} accessibilityRole="header" {...FOCUSABLE_ON_WEB} style={[styles.title, NO_FOCUS_RING]}>Recall done</Text>
         <Text style={styles.line}>{done.line}</Text>
       </View>
       <View style={styles.row}>

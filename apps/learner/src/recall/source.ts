@@ -15,10 +15,10 @@ const KIND: Partial<Record<Block['type'], string>> = {
   pearl: 'Pearl',
   trap: 'Where people go wrong',
   mnemonic: 'Mnemonic',
-  text: 'From the note',
+  text: 'From your note',
   india: 'India vs the textbook',
   table: 'Table',
-  list: 'From the note',
+  list: 'From your note',
   summary: 'Summary',
   case: 'Case',
   algorithm: 'Algorithm',
@@ -72,7 +72,7 @@ export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): So
   if (!text.length) return null;
   const heading = topic.blocks.slice(0, at).reverse().find((x): x is Extract<Block, { type: 'heading' }> => x.type === 'heading' && x.level === 1);
   const section = heading ? heading.text.replace(/^\d+\s*·\s*/, '') : topic.topic.title;
-  return { label: `${KIND[b.type] ?? 'From the note'} · ${section}`, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
+  return { label: `${KIND[b.type] ?? 'From your note'} · ${section}`, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
 }
 
 /** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */
