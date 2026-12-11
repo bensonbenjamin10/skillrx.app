@@ -10,11 +10,13 @@ export interface ProfileState {
   targetDateSetBy: 'calendar' | 'doctor' | null;
   dailyMinutes: DailyMinutes | null;
   completedAt: Date | null;
+  /** When the current plan starts: the last switch (R1-10); null, when onboarding finished. */
+  planStartedAt: Date | null;
 }
 
 export const EMPTY_PROFILE: ProfileState = {
   segment: null, residencyYear: null, specialtyId: null, examId: null,
-  targetDate: null, targetDateSetBy: null, dailyMinutes: null, completedAt: null,
+  targetDate: null, targetDateSetBy: null, dailyMinutes: null, completedAt: null, planStartedAt: null,
 };
 
 /** What the path context needs to know of the curriculum catalogue, handed in by the service. */
@@ -41,7 +43,7 @@ const fail = (message: string): UpdateResult => ({ ok: false, message });
  * doctor is asked again instead of the request failing. An unknown stage clears the answers that hang off it.
  */
 export function known(s: ProfileState, cat: CatalogueView): ProfileState {
-  if (s.segment && !cat.segment(s.segment)) return { ...EMPTY_PROFILE, dailyMinutes: s.dailyMinutes, completedAt: s.completedAt };
+  if (s.segment && !cat.segment(s.segment)) return { ...EMPTY_PROFILE, dailyMinutes: s.dailyMinutes, completedAt: s.completedAt, planStartedAt: s.planStartedAt };
   const r = { ...s };
   if (r.specialtyId && !cat.specialtyExists(r.specialtyId)) r.specialtyId = null;
   if (r.examId && !cat.examName(r.examId)) {

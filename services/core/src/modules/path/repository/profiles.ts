@@ -1,5 +1,9 @@
-import type { Reminder } from '@skillrx/contracts';
+import type { GoalChange, Reminder } from '@skillrx/contracts';
 import type { ProfileState } from '../domain/profile';
+import type { GoalChangeRecord } from '../domain/switch';
+
+/** A save's outcome as `change` decides it: the next state (and the switch to record, if it is one), or a refusal. */
+export type ProfileChange<E> = { ok: true; state: ProfileState; change?: GoalChangeRecord | null } | { ok: false; refusal: E };
 
 /** Port: the doctor's learning profile. Implemented by profiles.repository.ts. */
 export interface Profiles {
@@ -7,9 +11,16 @@ export interface Profiles {
   /**
    * Reads the profile under its row lock, lets `change` decide the next state, and writes it, in one transaction, so
    * two saves from two devices apply one after the other instead of one overwriting the other. `change` returning
-   * a refusal writes nothing. Creates the row on the first save.
+   * a refusal writes nothing. Creates the row on the first save. A switch (`change`) is recorded in the goal history in
+   * the same transaction, so two switches at once chain: the second's `from` is the first's `to`.
    */
-  update<E>(doctorId: string, change: (current: ProfileState | null) => { ok: true; state: ProfileState } | { ok: false; refusal: E }, now: Date): Promise<{ ok: true; state: ProfileState } | { ok: false; refusal: E }>;
+  update<E>(doctorId: string, change: (current: ProfileState | null) => ProfileChange<E>, now: Date): Promise<ProfileChange<E>>;
+}
+
+/** Port: the doctor's switches of stage or goal (R1-10), written by `Profiles.update`. */
+export interface GoalHistory {
+  /** Newest first. */
+  history(doctorId: string, limit: number): Promise<GoalChange[]>;
 }
 /** The doctor's reminder (null: none set, or turned off) and their device's time zone (null: never sent). */
 export interface ReminderSettings {
@@ -29,3 +40,4 @@ export interface Reminders {
 }
 export const PROFILES = Symbol('PROFILES');
 export const REMINDERS = Symbol('REMINDERS');
+export const GOAL_HISTORY = Symbol('GOAL_HISTORY');

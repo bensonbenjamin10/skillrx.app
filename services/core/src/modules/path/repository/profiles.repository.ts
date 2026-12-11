@@ -1,15 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DailyMinutes, Reminder, SegmentId } from '@skillrx/contracts';
+import type { DailyMinutes, GoalChange, GoalSnapshot, Reminder, SegmentId } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { profiles } from '@skillrx/db/schema/path';
-import { and, eq, isNotNull } from 'drizzle-orm';
+import { goalChanges, profiles } from '@skillrx/db/schema/path';
+import { and, desc, eq, isNotNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
-import type { Profiles, Reminders, ReminderSettings } from './profiles';
+import type { GoalHistory, ProfileChange, Profiles, Reminders, ReminderSettings } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
-type Change<E> = { ok: true; state: ProfileState } | { ok: false; refusal: E };
+type Change<E> = ProfileChange<E>;
 
 /** The row as the domain sees it. Ids and enums were checked by the service before they were written. */
 const toState = (r: Row): ProfileState => ({
@@ -21,15 +21,21 @@ const toState = (r: Row): ProfileState => ({
   targetDateSetBy: r.targetDateSetBy as ProfileState['targetDateSetBy'],
   dailyMinutes: r.dailyMinutes as DailyMinutes | null,
   completedAt: r.completedAt,
+  planStartedAt: r.planStartedAt,
 });
 
 @Injectable()
-export class DrizzleProfiles implements Profiles, Reminders {
+export class DrizzleProfiles implements Profiles, Reminders, GoalHistory {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
   async find(doctorId: string): Promise<ProfileState | null> {
     const [r] = await this.handle.db.select().from(profiles).where(eq(profiles.doctorId, doctorId)).limit(1);
     return r ? toState(r) : null;
+  }
+
+  async history(doctorId: string, limit: number): Promise<GoalChange[]> {
+    const rows = await this.handle.db.select().from(goalChanges).where(eq(goalChanges.doctorId, doctorId)).orderBy(desc(goalChanges.changedAt), desc(goalChanges.id)).limit(limit);
+    return rows.map((r) => ({ changedAt: r.changedAt.toISOString(), from: r.from as GoalSnapshot, to: r.to as GoalSnapshot, topicsFinished: r.topicsFinished }));
   }
 
   async settings(doctorId: string): Promise<ReminderSettings> {
@@ -94,6 +100,8 @@ export class DrizzleProfiles implements Profiles, Reminders {
   private async write<E>(tx: Tx, doctorId: string, result: Change<E>, now: Date): Promise<Change<E>> {
     if (!result.ok) return result;
     await tx.update(profiles).set({ ...result.state, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+    // The history's clock is read under the lock, so switches are ordered as they were applied.
+    if (result.change) await tx.insert(goalChanges).values({ doctorId, changedAt: sql`clock_timestamp()`, ...result.change });
     return result;
   }
 }

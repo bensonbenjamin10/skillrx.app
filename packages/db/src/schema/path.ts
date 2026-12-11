@@ -1,4 +1,4 @@
-import { boolean, check, date, pgSchema, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, date, index, integer, jsonb, pgSchema, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
 /** The path context owns this schema. No other context reads these tables (CLAUDE.md §2). */
@@ -26,6 +26,11 @@ export const profiles = path.table(
     dailyMinutes: smallint('daily_minutes'),
     /** Set once, when the doctor finishes onboarding ("Start my taster topic"). Later edits keep it. */
     completedAt: timestamp('completed_at', { withTimezone: true }),
+    /**
+     * When the current plan starts (R1-10): set to the moment a finished doctor switches stage or goal, so the path
+     * re-plans from that day. Null: the plan starts when onboarding finished (`completed_at`).
+     */
+    planStartedAt: timestamp('plan_started_at', { withTimezone: true }),
     /** When Rx reminds the doctor each day, "HH:MM" on a 24-hour clock in `timezone` (spine step 9). Null: not set. */
     reminderTime: text('reminder_time'),
     /** The IANA time zone the reminder time is in ("Asia/Kolkata"), from the doctor's device. */
@@ -42,5 +47,37 @@ export const profiles = path.table(
     check('profiles_reminder_time_ck', sql`${t.reminderTime} is null or ${t.reminderTime} ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'`),
     check('profiles_reminder_has_zone_ck', sql`${t.reminderTime} is null or ${t.timezone} is not null`),
     check('profiles_target_date_set_by_ck', sql`${t.targetDateSetBy} is null or ${t.targetDateSetBy} in ('calendar', 'doctor')`),
+  ],
+);
+
+/** A goal as the history keeps it: the answers that shape the plan. Ids are curriculum's, as on the profile. */
+export interface GoalSnapshot {
+  segment: string | null;
+  residencyYear: number | null;
+  specialtyId: string | null;
+  examId: string | null;
+  targetDate: string | null;
+  dailyMinutes: number | null;
+}
+
+/**
+ * Every switch of a finished doctor's stage or goal (spine step 14, R1-10): what the goal was, what it became, when,
+ * and how many topics the doctor had finished on the earlier plan. Written in the same transaction as the profile,
+ * under its row lock, so two switches at once chain (the second's `from` is the first's `to`). Append-only.
+ */
+export const goalChanges = path.table(
+  'goal_changes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    doctorId: uuid('doctor_id').notNull(),
+    changedAt: timestamp('changed_at', { withTimezone: true }).notNull().defaultNow(),
+    from: jsonb('from').$type<GoalSnapshot>().notNull(),
+    to: jsonb('to').$type<GoalSnapshot>().notNull(),
+    /** Topics finished between the earlier plan's start and the switch. */
+    topicsFinished: integer('topics_finished').notNull(),
+  },
+  (t) => [
+    index('goal_changes_doctor_idx').on(t.doctorId, t.changedAt),
+    check('goal_changes_topics_finished_ck', sql`${t.topicsFinished} >= 0`),
   ],
 );

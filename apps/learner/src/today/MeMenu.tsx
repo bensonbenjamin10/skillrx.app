@@ -5,11 +5,10 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch screen, R1-10, replaces it), the daily reminder, and
- * sign out. A small card
+ * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, and sign out. A small card
  * over the screen; tapping outside or Close dismisses it.
  */
-export function MeMenu({ open, name, onClose }: { open: boolean; name: string | null; onClose: () => void }) {
+export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void }) {
   const { signOut } = useSession();
   const { contentWidth } = useLayout('form');
   return (
@@ -24,7 +23,7 @@ export function MeMenu({ open, name, onClose }: { open: boolean; name: string | 
               variant="link"
               onPress={() => {
                 onClose();
-                router.push('/onboarding/goal');
+                onChangeGoal();
               }}
             />
             <Button

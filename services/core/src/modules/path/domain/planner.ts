@@ -7,8 +7,9 @@ import { daysBetween, type SegmentId } from '@skillrx/contracts';
  * 1. Order: the taster first, then the high-yield topics in book order, then the rest in book order.
  * 2. Minutes: each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
  *    the doctor's reading pace once they have finished a note at a believable speed.
- * 3. Days: the topics are laid end to end from the day the path started, a day holding the daily time; a topic
- *    longer than what is left of a day starts the next one.
+ * 3. Days: the topics are laid end to end from the day the plan started, a day holding the daily time; a topic
+ *    longer than what is left of a day starts the next one. A topic finished before the plan started (an earlier plan,
+ *    before a switch of stage or goal, R1-10) stays finished and takes no day: the plan re-starts from the switch.
  * 4. Today: every topic the schedule placed on or before today is today's work. Today offers the first of them not
  *    finished; once something was finished today and none of them is left, today is done and the next is tomorrow's.
  *    With nothing finished today, today stays `ready` with the next topic, even when the doctor is ahead.
@@ -129,7 +130,7 @@ export interface PlanInput {
   tasterSlug: string | null;
   segment: SegmentId;
   dailyMinutes: number;
-  /** The doctor's dates: when their path started (onboarding finished) and today. */
+  /** The doctor's dates: when their plan started (onboarding finished, or the last switch) and today. */
   start: string;
   today: string;
   finished: readonly Finished[];
@@ -140,9 +141,13 @@ export function plan(i: PlanInput): Plan {
   const bySlug = new Map(ordered.map((t) => [t.slug, t] as const));
   const pace = paceOf(i.finished, bySlug, i.segment);
   const done = new Set(i.finished.map((f) => f.slug));
+  const before = new Set(i.finished.filter((f) => f.date < i.start).map((f) => f.slug));
   const timed = ordered.map((t) => ({ ...t, noteMinutes: noteMinutes(t, i.segment), minutes: personalMinutes(noteMinutes(t, i.segment), pace) }));
-  const { days } = schedule(timed.map((t) => t.minutes), i.dailyMinutes);
-  const queue = timed.map((t, n) => ({ ...t, day: days[n]!, done: done.has(t.slug) }));
+  const laid = timed.filter((t) => !before.has(t.slug));
+  const { days } = schedule(laid.map((t) => t.minutes), i.dailyMinutes);
+  const dayOf = new Map(laid.map((t, n) => [t.slug, days[n]!] as const));
+  // A topic finished on an earlier plan has no day on this one (-1: before the plan's first day).
+  const queue = timed.map((t) => ({ ...t, day: dayOf.get(t.slug) ?? -1, done: done.has(t.slug) }));
   const elapsed = Math.max(0, daysBetween(i.start, i.today));
   const behind = queue.filter((t) => !t.done && t.day < elapsed).length;
   const dueLeft = queue.filter((t) => !t.done && t.day <= elapsed).length;

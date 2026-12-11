@@ -2,8 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import { canonicalTimeZone, indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type PutReminderBody, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
+import { ProgressService } from '../../learning';
 import { previewFor } from '../domain/preview';
 import { applyUpdate, current, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
+import { asSwitch, NOT_FINISHED } from '../domain/switch';
 import { PROFILES, REMINDERS, type Profiles, type Reminders, type ReminderSettings } from '../repository/profiles';
 import { PlanSources } from './plan-sources.service';
 
@@ -17,6 +19,7 @@ export class ProfileService {
     @Inject(REMINDERS) private readonly reminders: Reminders,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(PlanSources) private readonly sources: PlanSources,
+    @Inject(ProgressService) private readonly progress: ProgressService,
   ) {
     const c = this.catalogue;
     this.view = {
@@ -35,15 +38,22 @@ export class ProfileService {
     return { profile: s ? await this.toWire(current(s, this.view, indiaToday(now)), settings, now) : null };
   }
 
+  /**
+   * Saves answers. On a finished profile, a save that changes the goal is a switch (spine step 14, R1-10): the plan
+   * re-starts from now and the change is recorded in the goal history, both under the profile's row lock.
+   */
   async update(doctorId: string, given: UpdatePathProfileBody, now = new Date()): Promise<PathProfileResponse> {
     const { timezone: zone, ...body } = given;
     const timezone = zone === undefined ? undefined : knownZone(zone);
     const today = indiaToday(now);
+    const finishes = await this.progress.finished(doctorId);
+    const finishedSince = (from: Date) => finishes.filter((f) => f.completedAt >= from).length;
     const r = await this.profiles.update(
       doctorId,
-      (current) => {
-        const u = applyUpdate(current, body, this.view, today, now);
-        return u.ok ? u : { ok: false as const, refusal: u.message };
+      (stored) => {
+        const u = applyUpdate(stored, body, this.view, today, now);
+        if (!u.ok) return { ok: false as const, refusal: u.message };
+        return { ok: true as const, ...asSwitch(stored && current(stored, this.view, today), u.state, now, finishedSince) };
       },
       now,
     );
@@ -58,15 +68,15 @@ export class ProfileService {
    */
   async setReminder(doctorId: string, given: PutReminderBody, now = new Date()): Promise<ReminderResponse> {
     if ('off' in given) {
-      if (!(await this.reminders.clearReminder(doctorId, now))) throw new AppError('VALIDATION_FAILED', 'Finish setting up your path first.');
+      if (!(await this.reminders.clearReminder(doctorId, now))) throw new AppError('VALIDATION_FAILED', NOT_FINISHED);
       return { reminder: null };
     }
     const body = { ...given, timezone: knownZone(given.timezone) };
-    if (!(await this.reminders.setReminder(doctorId, body, now))) throw new AppError('VALIDATION_FAILED', 'Finish setting up your path first.');
+    if (!(await this.reminders.setReminder(doctorId, body, now))) throw new AppError('VALIDATION_FAILED', NOT_FINISHED);
     return { reminder: body };
   }
 
-  private async toWire(s: ProfileState, { reminder, timezone }: ReminderSettings, now: Date): Promise<PathProfile> {
+  async toWire(s: ProfileState, { reminder, timezone }: ReminderSettings, now: Date): Promise<PathProfile> {
     // The preview's pass is the live notes' minutes at the doctor's depth (the planner's), or the curriculum's plan.
     const pass = s.segment && s.targetDate && s.dailyMinutes ? await this.sources.pass(s.specialtyId, s.segment) : null;
     return {
