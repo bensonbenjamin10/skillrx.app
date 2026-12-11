@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ChannelRow } from '../first-win/ChannelRow';
 import { NotificationsOff } from '../first-win/NotificationsOff';
-import { DEFAULT_TIME, timeLabel } from '../first-win/reminder';
+import { DEFAULT_TIME, reminderLede } from '../first-win/reminder';
 import { ReminderChannels } from '../first-win/ReminderChannels';
 import { ReminderPicker } from '../first-win/ReminderPicker';
 import { useSaveReminder } from '../first-win/useSaveReminder';
@@ -86,7 +86,7 @@ export function ReminderScreen() {
     <Screen kind="form" card footer={footer}>
       <FrameTop onBack={busy ? undefined : back} />
       <Text accessibilityRole="header" style={styles.h1}>Your daily reminder</Text>
-      <Text style={styles.lede}>{on ? `Rx reminds you at ${timeLabel(time)}.` : 'Reminders are off.'}</Text>
+      <Text style={styles.lede}>{reminderLede(load.reminder, on, time)}</Text>
       {saving.state === 'notificationsOff' ? (
         <NotificationsOff onSettings={openSettings} onContinue={back} />
       ) : (

@@ -39,3 +39,12 @@ export function notificationsOffCopy(hasSettings: boolean): { title: string; bod
       : 'Allow them for this site in your browser settings, or get your daily recall on WhatsApp instead.',
   };
 }
+
+/**
+ * The lede says what is saved, never an unsaved choice as if it were: the saved time, or what Save will do with a
+ * pending change.
+ */
+export function reminderLede(saved: { time: string } | null, on: boolean, time: string): string {
+  if (on) return saved && saved.time === time ? `Rx reminds you at ${timeLabel(time)}.` : `Rx will remind you at ${timeLabel(time)}.`;
+  return saved ? 'Reminders will be off once you save.' : 'Reminders are off.';
+}

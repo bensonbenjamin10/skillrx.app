@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { notificationsOffCopy, shiftTime, timeLabel } from './reminder';
+import { notificationsOffCopy, reminderLede, shiftTime, timeLabel } from './reminder';
 
 describe('reminder times', () => {
   it('reads as the board writes them', () => {
@@ -17,5 +17,16 @@ describe('reminder times', () => {
       body: 'Turn them on in Settings, or get your daily recall on WhatsApp instead.',
     });
     expect(notificationsOffCopy(false).body).toMatch(/browser settings/);
+  });
+});
+
+describe('the reminder screen lede', () => {
+  it('names the saved time, and a pending one as what will happen', () => {
+    const say = (...a: Parameters<typeof reminderLede>) => reminderLede(...a).replace('\u00a0', ' ');
+    expect(say({ time: '21:00' }, true, '21:00')).toBe('Rx reminds you at 9 pm.');
+    expect(say({ time: '21:00' }, true, '06:30')).toBe('Rx will remind you at 6:30 am.');
+    expect(say(null, true, '21:00')).toBe('Rx will remind you at 9 pm.');
+    expect(say({ time: '21:00' }, false, '21:00')).toBe('Reminders will be off once you save.');
+    expect(say(null, false, '21:00')).toBe('Reminders are off.');
   });
 });
