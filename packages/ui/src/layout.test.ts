@@ -98,3 +98,12 @@ describe('recall frame', () => {
     expect(recallLayoutFor(1440)).toMatchObject({ sourceWidth: 0, screenKind: 'recall' });
   });
 });
+
+describe('form top', () => {
+  it('top-aligns forms on tablet and web at min(15% of the height, 120); phones start at the top', async () => {
+    const { formTopFor } = await import('./layout');
+    expect(formTopFor(390, 844)).toBe(0);
+    expect(formTopFor(834, 1194)).toBe(120);
+    expect(formTopFor(1194, 600)).toBe(90);
+  });
+});

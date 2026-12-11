@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Screen, useLayout } from '@skillrx/ui';
+import { RxMark, Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SETUP_STEPS, SetupAside } from './SetupAside';
@@ -16,7 +16,7 @@ export function OnboardingFrame({ step, children }: { step: number; children: Re
     <Screen kind="chat" card aside={<SetupAside current={step} />}>
       {layoutClass === 'tablet' ? (
         <View style={styles.brand}>
-          <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+          <RxMark size={32} />
           <Text style={styles.name}>SkillRx</Text>
         </View>
       ) : null}
@@ -37,8 +37,6 @@ export function OnboardingFrame({ step, children }: { step: number; children: Re
 
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xxl },
-  mark: { width: 30, height: 30, borderRadius: 9, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.small.size },
   name: { color: color.ink, fontFamily: font.headingBold, fontSize: type.lead.size },
   desktopTop: { height: 32 },
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.sm },

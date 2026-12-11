@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ContentKind } from './layout';
-import { useLayout } from './useLayout';
+import { useFormTop, useLayout } from './useLayout';
 
 export interface ScreenProps {
   children: ReactNode;
@@ -12,7 +12,10 @@ export interface ScreenProps {
   /** The reader sits on the cream page; everything else on the neutral frame. */
   surface?: 'frame' | 'page';
   scroll?: boolean;
-  /** Pinned below the content (primary actions), inside the safe area. */
+  /**
+   * The screen's main actions. Phones pin them below the content, inside the safe area; on tablet and web a form or a
+   * conversation keeps them inside its column (on the card), right under what they act on.
+   */
   footer?: ReactNode;
   /** A side panel beside the column, shown on desktop only (width from the layout seam). */
   aside?: ReactNode;
@@ -35,16 +38,26 @@ const SCROLL_PAD = 24;
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
 export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header, overlay, overlayClear = 0 }: ScreenProps) {
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
+  const formTop = useFormTop();
+  const form = kind === 'form' || kind === 'chat';
   const carded = !!card && layoutClass === 'tablet';
+  // Tablet and web forms: actions inside the column, under the content; only phones pin them.
+  const inlineFooter = !!footer && form && layoutClass !== 'phone';
   const column = { width: contentWidth, alignSelf: 'center' as const };
   const bg = { backgroundColor: surface === 'page' ? color.page : color.frame };
-  const body = <View style={[styles.column, column, carded && styles.card]}>{children}</View>;
+  const body = (
+    <View style={[styles.column, column, carded && styles.card]}>
+      {children}
+      {inlineFooter ? <View style={styles.inlineFooter}>{footer}</View> : null}
+    </View>
+  );
+  const top = form ? { paddingTop: SCROLL_PAD + formTop } : null;
   const scroller = scroll ? (
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, carded && styles.centered, { paddingHorizontal: gutter }]}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, top, { paddingHorizontal: gutter }]}>
       {body}
     </ScrollView>
   ) : (
-    <View style={[styles.scroll, styles.fill, { paddingHorizontal: gutter }]}>{body}</View>
+    <View style={[styles.scroll, styles.fill, top, { paddingHorizontal: gutter }]}>{body}</View>
   );
   const main = (
     <View style={styles.fill}>
@@ -54,7 +67,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
         {scroller}
         {overlay ? <View pointerEvents="box-none" style={[styles.overlay, { bottom: overlayClear > 0 ? overlayClear + SCROLL_PAD : 0 }]}>{overlay}</View> : null}
       </View>
-      {footer ? <View style={[column, styles.footer]}>{footer}</View> : null}
+      {footer && !inlineFooter ? <View style={[column, styles.footer]}>{footer}</View> : null}
     </View>
   );
   return (
@@ -77,7 +90,6 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row' },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingTop: SCROLL_PAD, paddingBottom: SCROLL_PAD },
-  centered: { justifyContent: 'center' },
   column: { flexGrow: 1 },
   card: {
     flexGrow: 0,
@@ -88,4 +100,5 @@ const styles = StyleSheet.create({
     padding: 32,
   },
   footer: { paddingBottom: 16, paddingTop: 8 },
+  inlineFooter: { marginTop: 32 },
 });

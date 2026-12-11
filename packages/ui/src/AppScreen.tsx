@@ -22,10 +22,13 @@ export interface AppScreenProps {
  */
 export function AppScreen({ children, nav, refreshing, onRefresh, overlay }: AppScreenProps) {
   const l = useAppLayout();
+  // A tablet in one column (portrait) has more height than Today fills: the column sits balanced in it, not at the top
+  // over an empty lower half. Phones scroll from the top; two columns fill the width instead.
+  const balanced = l.layoutClass === 'tablet' && l.columns === 1;
   const scroller = (
     <ScrollView
       style={styles.fill}
-      contentContainerStyle={[styles.scroll, { paddingHorizontal: l.gutter, paddingTop: l.layoutClass === 'phone' ? 12 : 36 }]}
+      contentContainerStyle={[styles.scroll, balanced && styles.middle, { paddingHorizontal: l.gutter, paddingTop: l.layoutClass === 'phone' ? 12 : 36 }]}
       refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={color.teal} /> : undefined}
     >
       <View style={{ width: l.contentWidth }}>{children}</View>
@@ -60,6 +63,7 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row' },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: 32 },
+  middle: { justifyContent: 'center' },
   bar: { backgroundColor: color.surface, borderTopWidth: 1, borderTopColor: color.border },
   side: { backgroundColor: color.surface, borderRightWidth: 1, borderRightColor: color.border },
 });

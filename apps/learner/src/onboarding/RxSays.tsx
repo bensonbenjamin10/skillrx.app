@@ -1,4 +1,5 @@
 import { color, font, space, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -7,12 +8,9 @@ import { StyleSheet, Text, View } from 'react-native';
  * a follow-up line without repeating the mark; `large` is the web size.
  */
 export function RxSays({ children, mark = true, large }: { children: ReactNode; mark?: boolean; large?: boolean }) {
-  const size = large ? 36 : 32;
   return (
     <View style={styles.row}>
-      <View style={[styles.mark, { width: size, height: size, borderRadius: large ? 11 : 10 }, !mark && styles.hidden]}>
-        {mark ? <Text style={styles.markText}>Rx</Text> : null}
-      </View>
+      <RxMark size={32} hidden={!mark} />
       <View style={[styles.bubble, large && styles.large]}>
         <Text style={[styles.text, large && styles.textLarge]}>{children}</Text>
       </View>
@@ -22,9 +20,6 @@ export function RxSays({ children, mark = true, large }: { children: ReactNode; 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  mark: { backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  hidden: { backgroundColor: 'transparent' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.small.size },
   bubble: {
     flexShrink: 1,
     backgroundColor: color.surface,

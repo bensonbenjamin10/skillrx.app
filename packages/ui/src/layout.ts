@@ -30,6 +30,17 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   recallSplit: { phone: null, tablet: 1084, desktop: 680 },
 };
 
+/**
+ * Where a form or a conversation starts on tablet and web: top-aligned, this far below the top of its area (15% of the
+ * window's height, at most 120), never centred, so a card that grows (an error, a new chat bubble) grows downward and
+ * nothing above it moves. Phones start at the top.
+ */
+export const FORM_TOP = { share: 0.15, max: 120 } as const;
+
+export function formTopFor(width: number, height: number): number {
+  return layoutClassFor(width) === 'phone' ? 0 : Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
+}
+
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
 export const ASIDE_WIDTH = 480;
 

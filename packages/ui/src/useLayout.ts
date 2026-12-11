@@ -1,5 +1,5 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, dialogLayoutFor, layoutFor, readerLayoutFor, recallLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout } from './layout';
+import { appLayoutFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -29,4 +29,10 @@ export function useDialogLayout(): DialogLayout {
 export function useRecallLayout(): RecallLayout {
   const { width } = useWindowDimensions();
   return recallLayoutFor(width);
+}
+
+/** How far below the top a form or conversation starts on tablet and web (0 on phones); see {@link formTopFor}. */
+export function useFormTop(): number {
+  const { width, height } = useWindowDimensions();
+  return formTopFor(width, height);
 }

@@ -1,4 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
+import { RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 const POINTS = [
@@ -13,7 +14,7 @@ export function ConnectAside() {
   return (
     <View style={styles.panel}>
       <View style={styles.brand}>
-        <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+        <RxMark size={32} />
         <Text style={styles.name}>SkillRx admin</Text>
       </View>
       <View style={styles.intro}>
@@ -39,8 +40,6 @@ export function ConnectAside() {
 const styles = StyleSheet.create({
   panel: { flex: 1, backgroundColor: color.ink, paddingVertical: 40, paddingHorizontal: 48, gap: 28 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mark: { width: 36, height: 36, borderRadius: 11, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.caption.size },
   name: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.lead.size },
   intro: { gap: space.md, marginTop: space.xxl },
   title: { color: color.onAccent, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line },

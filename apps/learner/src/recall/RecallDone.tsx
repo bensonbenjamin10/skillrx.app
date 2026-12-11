@@ -1,6 +1,6 @@
 import type { ComponentRef, ReactNode } from 'react';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { StatePanel } from '@skillrx/ui';
+import { RxMark, StatePanel } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { waitingRatings } from './copy';
 import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
@@ -51,7 +51,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, s
       </View>
       {done.rx ? (
         <View style={styles.rx}>
-          <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+          <RxMark size={24} />
           <Text style={styles.rxText}>{done.rx}</Text>
         </View>
       ) : null}
@@ -75,8 +75,6 @@ const styles = StyleSheet.create({
   value: { fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
   label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   rx: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },
-  mark: { width: 22, height: 22, borderRadius: 7, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { fontFamily: font.headingBold, fontSize: type.small.size, color: color.onAccent },
   rxText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   where: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, paddingHorizontal: space.xs },
 });
