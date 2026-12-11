@@ -12,7 +12,10 @@ export const NOTHING_DUE = {
 /** Offline while rating: ratings are kept on the device. */
 export const OFFLINE_RATING = "Your ratings are kept on this device and sent by themselves when you're back.";
 
-/** The toast on Today after recall is closed mid-session (board "Recall" revision 2, fix 7): nothing is lost. */
+/**
+ * The toast on Today after recall is closed mid-session (board "Recall" revision 2, fix 7): nothing is lost. `rated` is
+ * the cards rated (a card asked again counts once).
+ */
 export const closedLine = (rated: number): string => `${rated} rated. The rest wait on Today.`;
 
 /** The ⋯ menu's answers (fix 5). */

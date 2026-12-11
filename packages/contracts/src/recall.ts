@@ -112,15 +112,41 @@ const CardParams = z.object({ id: z.uuid() }).strict();
 
 /**
  * The doctor reports a card (board "Recall, revision 2": ⋯ → Report this card): something in it looks wrong. `reason`
- * is optional free text. One report per doctor and card: a second report of the same card returns the first
- * (`created` false). At most {@link CARD_REPORTS_PER_DAY} new reports per doctor in 24 hours, then 429 `RATE_LIMITED`.
- * A report never changes the card or the session; the doctor can set the card aside as well.
+ * is optional free text. The report records the topic's LIVE version and whether the doctor saw the live note's faces
+ * or those pinned when the card was made. One report per doctor, card and live version: a second report of the same
+ * card returns the first (`created` false) until the topic is republished. At most {@link CARD_REPORTS_PER_DAY} new
+ * reports per doctor in 24 hours, then 429 `RATE_LIMITED`. A report never changes the card or the session; the doctor
+ * can set the card aside as well.
  */
 export const CARD_REPORTS_PER_DAY = 20;
 export const CardReportBody = z.object({ reason: z.string().trim().min(1).max(500).optional() }).strict();
 export type CardReportBody = z.infer<typeof CardReportBody>;
 export const CardReportResponse = z.object({ id: z.uuid(), cardId: z.uuid(), reportedAt: z.iso.datetime(), created: z.boolean() });
 export type CardReportResponse = z.infer<typeof CardReportResponse>;
+
+/**
+ * Reports for reviewers (`GET /v1/admin/card-reports?limit=`, admin only; the ops connector's `list_card_reports`):
+ * grouped by what was reported (topic, live version, source block), newest first, with how many reports and how many
+ * doctors, which faces they saw, their reasons (distinct, newest first, at most {@link CARD_REPORT_REASONS}) and the
+ * latest time. Never a doctor's id or phone. `limit` groups, default 50, at most 200.
+ */
+export const CARD_REPORT_REASONS = 20;
+export const CardReportsQuery = z.object({ limit: z.coerce.number().int().min(1).max(200).optional() }).strict();
+export type CardReportsQuery = z.infer<typeof CardReportsQuery>;
+export const CardReportGroup = z.object({
+  topicSlug: z.string(),
+  topicVersion: z.number().int(),
+  sourceKind: z.enum(['block', 'card', 'question']),
+  sourceId: z.string(),
+  reports: z.number().int().min(1),
+  doctors: z.number().int().min(1),
+  shown: z.array(z.enum(['live', 'pinned'])),
+  reasons: z.array(z.string()).max(CARD_REPORT_REASONS),
+  latestAt: z.iso.datetime(),
+});
+export type CardReportGroup = z.infer<typeof CardReportGroup>;
+export const CardReportList = z.object({ groups: z.array(CardReportGroup) });
+export type CardReportList = z.infer<typeof CardReportList>;
 
 export const recallRoutes = {
   today: route({ method: 'GET', path: '/v1/recall/today', response: RecallToday, auth: true }),
@@ -129,4 +155,5 @@ export const recallRoutes = {
   suspendCard: route({ method: 'POST', path: '/v1/cards/:id/suspend', params: CardParams, response: CardSuspendResponse, auth: true }),
   unsuspendCard: route({ method: 'POST', path: '/v1/cards/:id/unsuspend', params: CardParams, response: CardSuspendResponse, auth: true }),
   reportCard: route({ method: 'POST', path: '/v1/cards/:id/report', params: CardParams, body: CardReportBody, response: CardReportResponse, auth: true }),
+  cardReports: route({ method: 'GET', path: '/v1/admin/card-reports', response: CardReportList, admin: true }),
 } as const;

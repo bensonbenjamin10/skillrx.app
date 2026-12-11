@@ -6,7 +6,7 @@ import { newAttemptId } from '../reader/model';
 import { useSession } from '../session/context';
 import { type LoadFailure, loadFailureOf } from '../states/failure';
 import { deviceTimeZone } from '../first-win/reminder';
-import { applyKept, rate as rateRun, reveal as revealRun, sessionIsToday, setAside as setAsideRun, settle, startRun, takeBack as takeBackRun, type RecallRun } from './model';
+import { applyKept, rate as rateRun, reveal as revealRun, sessionIsToday, setAside as setAsideRun, settle, startRun, takeBack as takeBackRun, unrecorded, type RecallRun } from './model';
 import { openRecall, ratingsFor } from './sync';
 
 export type RecallLoad = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; run: RecallRun };
@@ -68,6 +68,8 @@ export function useRecall() {
   useEffect(() => {
     const onSettled: Parameters<typeof line.listeners.add>[0] = (k, o) => {
       if (o.kind === 'done') setLoad((l) => (l.state === 'ready' ? { ...l, run: settle(l.run, k.answerId, o.r.again) } : l));
+      // Refused for good: if its card was set aside meanwhile, the rating was never recorded and leaves the counts.
+      if (o.kind === 'gone') setLoad((l) => (l.state === 'ready' ? { ...l, run: unrecorded(l.run, k.answerId) } : l));
       // No answer: the line stopped at this rating; it is sent again on a timer (below) or when the network is back.
       if (o.kind === 'waiting') setStalls((n) => n + 1);
     };

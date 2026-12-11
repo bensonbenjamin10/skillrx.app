@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CARD_REPORTS_PER_DAY, type CardCountResponse, type CardReportResponse, type CardSuspendResponse, type PostRecallAnswerBody, type RecallAnswerResponse, type RecallCard, type RecallChannel, type RecallToday } from '@skillrx/contracts';
+import { CARD_REPORT_REASONS, CARD_REPORTS_PER_DAY, type CardCountResponse, type CardReportList, type CardReportResponse, type CardSuspendResponse, type PostRecallAnswerBody, type RecallAnswerResponse, type RecallCard, type RecallChannel, type RecallToday } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { DOCTOR_ZONES, type DoctorZones } from '../../../platform/zones';
 import { CardMaterialService } from '../../content';
-import { type CardMaterial, cardView, ORIGINS } from '../domain/cards';
+import { type CardMaterial, cardView, ORIGINS, shownFaces } from '../domain/cards';
 import type { StoredCard, StoredRecallAnswer } from '../domain/model';
 import { composeSession, DEFAULT_CARDS_PER_DAY, gotItInDays, pendingTurns, ratedCounts, readingDate, recallMinutes, schedule } from '../domain/recall';
 import { CARD_REPORTS, type CardReports } from '../repository/card-reports';
@@ -100,22 +100,29 @@ export class RecallService {
   }
 
   /**
-   * The doctor reports their card (something in it looks wrong): recorded once per card, pinning its source, and logged
-   * `RECALL_CARD_REPORTED` for review. A new report past {@link CARD_REPORTS_PER_DAY} in 24 hours is RATE_LIMITED; a
-   * repeat of a report already made is never limited. Reporting changes nothing about the card or the session.
+   * The doctor reports their card (something in it looks wrong): recorded once per card and LIVE version, with what was
+   * shown (the live note's faces or the pinned ones) and its source, and logged `RECALL_CARD_REPORTED` with the topic and
+   * source for review. A new report past {@link CARD_REPORTS_PER_DAY} in 24 hours is RATE_LIMITED (checked under a
+   * per-doctor lock); a repeat of a report already made against this live version is never limited. After a republish
+   * the doctor can report the card again. Reporting changes nothing about the card or the session.
    */
   async report(doctorId: string, cardId: string, reason: string | null, now = new Date()): Promise<CardReportResponse> {
     const [card] = await this.cards.byIds(doctorId, [cardId]);
     if (!card) throw new AppError('NOT_FOUND', 'That card was not found.');
-    const first = await this.reports.find(doctorId, cardId);
-    if (first) return this.reportWire(first, false);
-    if ((await this.reports.countSince(doctorId, new Date(now.getTime() - 24 * 3600_000))) >= CARD_REPORTS_PER_DAY) {
+    const m = await this.material.material(card.topicSlug);
+    const as = { topicVersion: m?.version ?? card.topicVersion, shown: shownFaces(m, card) };
+    const r = await this.reports.report(card, as, reason, now, { since: new Date(now.getTime() - 24 * 3600_000), max: CARD_REPORTS_PER_DAY });
+    if (r.kind === 'limited') {
       log.warn('RECALL_CARD_REPORT_RATE_LIMITED', 'too many card reports in a day');
       throw new AppError('RATE_LIMITED', 'That is a lot of reports in one day. Try again tomorrow.');
     }
-    const r = await this.reports.report(card, reason, now);
-    if (r.created) log.info('RECALL_CARD_REPORTED', 'a doctor reported a card');
-    return this.reportWire(r.report, r.created);
+    if (r.kind === 'created') log.info('RECALL_CARD_REPORTED', 'a doctor reported a card', { topicSlug: card.topicSlug, topicVersion: as.topicVersion, sourceKind: card.sourceKind, sourceId: card.sourceId, shown: as.shown });
+    return this.reportWire(r.report, r.kind === 'created');
+  }
+
+  /** Card reports for reviewers, grouped by what was reported (admin only; never a doctor's id or phone). */
+  async reportGroups(limit = 50): Promise<CardReportList> {
+    return { groups: await this.reports.groups(limit, CARD_REPORT_REASONS) };
   }
 
   private reportWire(r: { id: string; cardId: string; createdAt: Date }, created: boolean): CardReportResponse {
@@ -135,7 +142,9 @@ export class RecallService {
     const n = session
       ? (await this.shown(doctorId, pendingTurns(session.queue, rated), materials, null)).length
       : (await this.pick(doctorId, date, materials, null)).length;
-    const answered = [...rated.values()].reduce((s, k) => s + k, 0);
+    // As `today`: the ratings of a card the doctor set aside leave the session's numbers.
+    const aside = new Set((await this.cards.byIds(doctorId, [...rated.keys()])).filter((c) => c.suspendedAt).map((c) => c.id));
+    const answered = [...rated].reduce((s, [id, k]) => (aside.has(id) ? s : s + k), 0);
     return n || answered ? { cards: n, minutes: recallMinutes(n), answered } : null;
   }
 

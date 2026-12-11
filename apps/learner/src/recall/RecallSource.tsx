@@ -2,10 +2,12 @@ import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Skeleton } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RichLine } from './RichLine';
-import type { CardSource } from './useCardSource';
+import { sourceSide, type CardSource } from './source';
 
 interface Props {
   source: CardSource;
+  /** The card's answer is showing: only then the block's words (they are what the card asks for). */
+  revealed: boolean;
   topicTitle: string;
   /** "back to card 4 after": the place recall keeps while the note is open. */
   backTo: string;
@@ -16,11 +18,13 @@ interface Props {
 const BONES = [{ h: 12, w: '60%' as const }, { h: 16 }, { h: 16 }, { h: 16, w: '70%' as const }];
 
 /**
- * Beside the card on a wide tablet (board "Recall, tablet"): the block of the note the card came from, on the note's
- * cream page, with its kind, section and page, and "Open in note ›", which keeps recall's place. When the note no longer
- * has that block, the topic and the way into the note are still there.
+ * Beside the card on a wide tablet (board "Recall, tablet"): once the answer shows, the block of the note the card came
+ * from, on the note's cream page, with its kind, section and page, and "Open in note ›", which keeps recall's place. On
+ * the question side (and when the note no longer has that block) only the topic and the way into the note: the block
+ * would give the answer away.
  */
-export function RecallSource({ source, topicTitle, backTo, onOpenNote }: Props) {
+export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote }: Props) {
+  const side = sourceSide(source, revealed);
   const open = (
     <Pressable accessibilityRole="link" accessibilityLabel={`Open in note: ${topicTitle}, ${backTo}`} onPress={onOpenNote} style={styles.open}>
       <Text style={styles.openText}>Open in note ›</Text>
@@ -31,17 +35,17 @@ export function RecallSource({ source, topicTitle, backTo, onOpenNote }: Props) 
     <View style={styles.box}>
       <Text accessibilityRole="header" style={styles.heading}>From your note</Text>
       <View style={styles.page}>
-        {source.state === 'loading' ? <Skeleton bones={BONES} label="Loading the block from your note" tint={color.pageBorder} /> : null}
-        {source.state === 'ready' ? (
+        {side.kind === 'loading' ? <Skeleton bones={BONES} label="Loading the block from your note" tint={color.pageBorder} /> : null}
+        {side.kind === 'block' ? (
           <>
             <Text style={styles.label}>
-              {source.view.label}
-              {source.view.page ? <Text style={styles.ref}>{`  ${source.view.page}`}</Text> : null}
+              {side.view.label}
+              {side.view.page ? <Text style={styles.ref}>{`  ${side.view.page}`}</Text> : null}
             </Text>
-            <RichLine serif spans={source.view.text} style={styles.text} />
+            <RichLine serif spans={side.view.text} style={styles.text} />
           </>
         ) : null}
-        {source.state === 'none' ? <Text style={styles.label}>{topicTitle.toUpperCase()}</Text> : null}
+        {side.kind === 'topic' ? <Text style={styles.label}>{topicTitle.toUpperCase()}</Text> : null}
         {open}
       </View>
     </View>

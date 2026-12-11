@@ -2,7 +2,7 @@ import type { RecallCard } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
 import { RECALL_NOTE, RECALL_SOURCE, Screen, StatePanel, Toast, useRecallLayout } from '@skillrx/ui';
 import { router, useNavigation } from 'expo-router';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useOnline } from '../network/useOnline';
 import { leaveFlash } from '../states/flash';
@@ -10,7 +10,7 @@ import { OFFLINE_TITLE } from '../states/copy';
 import { CardMenu } from './CardMenu';
 import { closedLine, OFFLINE_RATING, waitingRatings } from './copy';
 import { useKeyboardUsed } from './keyboard';
-import { current, forgotNext, isDone, progress, summary } from './model';
+import { current, forgotNext, isDone, progress, ratedCards, summary } from './model';
 import { RatingButtons } from './RatingButtons';
 import { RecallCardView } from './RecallCardView';
 import { RecallDone } from './RecallDone';
@@ -36,6 +36,11 @@ const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', par
  * note (the limit sheet), it goes back to it instead: the note is never on the stack twice.
  */
 type StackState = { index: number; routes: ReadonlyArray<{ name: string; params?: object }> } | undefined;
+/** Recall closes back onto Today (Today's Start, or a fresh Today when nothing is below): only there is "3 rated" said. */
+function closesOntoToday(state: StackState): boolean {
+  if (!state || state.index === 0) return true;
+  return state.routes[state.index - 1]?.name === 'today';
+}
 function openNext(state: StackState, slug: string) {
   const below = state && state.index > 0 ? state.routes[state.index - 1] : undefined;
   if (below?.name === 'topic/[slug]' && (below.params as { slug?: string } | undefined)?.slug === slug) router.back();
@@ -68,15 +73,19 @@ export function RecallScreen() {
   const source = useCardSource(card, split);
   useRecallKeys(!!card, run?.revealed ?? false, reveal, rate);
   const onOpen = useCallback(() => card && openNote(card), [card]);
+  const rated = run ? ratedCards(run) : 0;
   const onClose = useCallback(() => {
-    // Every rating is already sent or kept on the device: no prompt, and Today says what was kept.
-    if (at && at.at > 1) leaveFlash(closedLine(at.at - 1));
+    // Every rating is already sent or kept on the device: no prompt. Today says how many cards were rated, once; closed
+    // back onto a note (recall opened from the limit sheet) nothing is said: the note is not where the rest wait.
+    if (rated > 0 && !done && closesOntoToday(navigation.getState() as StackState)) leaveFlash(closedLine(rated));
     if (router.canGoBack()) router.back();
     else router.replace('/today');
-  }, [at]);
+  }, [rated, done, navigation]);
+  // The rating buttons' height on a wide tablet, where they sit at the foot of the card's column: the toast sits above.
+  const [actionsHeight, setActionsHeight] = useState(0);
 
-  const header = <RecallTopBar at={at} done={done} layoutClass={layout.layoutClass} keys={keys} onClose={onClose} onMenu={card ? () => menu.setOpen(true) : null} />;
-  const overlay = menu.toast ? <Toast text={menu.toast.text} action={menu.toast.action} onDone={menu.hideToast} /> : null;
+  const header = <RecallTopBar at={at} done={done} layoutClass={layout.layoutClass} bar={layout.bar} keys={keys} onClose={onClose} onMenu={card ? () => menu.setOpen(true) : null} />;
+  const overlay = <Toast text={menu.toast?.text ?? null} action={menu.toast?.action} onDone={menu.hideToast} />;
   const offline = !online && (card || done) ? <StatePanel announce="status" title={OFFLINE_TITLE} body={OFFLINE_RATING} chip={waiting ? waitingRatings(waiting) : undefined} /> : null;
 
   if (!run || (!card && !done))
@@ -107,26 +116,26 @@ export function RecallScreen() {
       revealed={run.revealed}
       wide={wide}
       position={`Card ${at!.at} of ${at!.of}`}
-      focus={run.given.length > 0}
+      focus={run.given.length > 0 || menu.moved}
       onReveal={reveal}
       onOpenNote={onOpen}
       withSource={!split}
     />
   );
-  const cardMenu = <CardMenu open={menu.open} wide={wide} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;
+  const cardMenu = <CardMenu open={menu.open} place={layout.menu} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;
 
   if (split)
     return (
-      <Screen kind={layout.screenKind} header={header} overlay={overlay}>
+      <Screen kind={layout.screenKind} header={header} overlay={overlay} overlayClear={actionsHeight}>
         <View style={styles.split}>
           <View style={[styles.cardColumn, { width: layout.contentWidth }]}>
             {offline}
             {cardView}
             <View style={styles.grow} />
-            {buttons}
+            <View onLayout={(e) => setActionsHeight(e.nativeEvent.layout.height)}>{buttons}</View>
           </View>
           <View style={{ width: layout.sourceWidth }}>
-            <RecallSource source={source} topicTitle={card!.topicTitle} backTo={`back to card ${at!.at} after`} onOpenNote={onOpen} />
+            <RecallSource source={source} revealed={run.revealed} topicTitle={card!.topicTitle} backTo={`back to card ${at!.at} after`} onOpenNote={onOpen} />
           </View>
         </View>
         {cardMenu}

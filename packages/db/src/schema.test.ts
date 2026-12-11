@@ -69,11 +69,13 @@ describe('learning cards schema', () => {
     for (const n of ['correct_option', 'option_keys', 'picked_text', 'suspended_at', 'retired_at']) expect(names).toContain(n);
     expect(getTableConfig(recallAnswers).columns.map((c) => c.name)).toContain('rated_on');
   });
-  it('card reports live in the learning schema: one per doctor and card, pinning the source', async () => {
+  it('card reports live in the learning schema: one per doctor, card and live version, pinning what was shown', async () => {
     const { cardReports } = await import('./schema/index');
     expect(getTableConfig(cardReports).schema).toBe('learning');
-    expect(getTableConfig(cardReports).indexes.find((i) => i.config.name === 'card_reports_card_uq')?.config.unique).toBe(true);
-    expect(getTableConfig(cardReports).columns.map((c) => c.name)).toEqual(expect.arrayContaining(['doctor_id', 'card_id', 'topic_slug', 'topic_version', 'source_kind', 'source_id', 'reason']));
+    const uq = getTableConfig(cardReports).indexes.find((i) => i.config.name === 'card_reports_card_version_uq')?.config;
+    expect(uq?.unique).toBe(true);
+    expect(uq?.columns.map((c) => (c as { name: string }).name)).toEqual(['doctor_id', 'card_id', 'topic_version']);
+    expect(getTableConfig(cardReports).columns.map((c) => c.name)).toEqual(expect.arrayContaining(['doctor_id', 'card_id', 'topic_slug', 'topic_version', 'shown', 'source_kind', 'source_id', 'reason']));
   });
 });
 

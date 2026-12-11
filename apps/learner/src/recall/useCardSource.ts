@@ -1,10 +1,9 @@
 import type { RecallCard, TopicRead } from '@skillrx/contracts';
 import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
-import { sourceOf, type SourceView } from './source';
+import { sourceOf, type CardSource } from './source';
 
-/** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */
-export type CardSource = { state: 'loading' } | { state: 'ready'; view: SourceView } | { state: 'none' };
+export type { CardSource } from './source';
 
 /**
  * The block of the note the card on screen came from, for the tablet's split (board "Recall, tablet"): read from the

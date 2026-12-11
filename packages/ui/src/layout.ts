@@ -147,6 +147,10 @@ export function dialogLayoutFor(width: number): DialogLayout {
  */
 export const RECALL_NOTE = { width: 300, gap: 32, minWidth: 180 } as const;
 export const RECALL_SOURCE = { width: 420, gap: 24, card: 640, minCard: 440 } as const;
+/** Recall's top bar: its height under the safe area and its side inset (the ⋯ sits that far from the window's edge). */
+export const RECALL_BAR = { phone: { height: 48, inset: 8 }, wide: { height: 64, inset: 24 } } as const;
+/** The card's ⋯ menu: this wide at most, opening just under the bar at the ⋯. */
+export const RECALL_MENU = { width: 260, gap: 4 } as const;
 
 export interface RecallLayout extends Layout {
   /** The note beside the card on the web (0: none), {@link RECALL_NOTE}.gap to the card's right. */
@@ -157,18 +161,24 @@ export interface RecallLayout extends Layout {
   screenKind: 'recall' | 'recallSplit';
   /** Phones pin the rating buttons under the screen; wider windows put them right under the card. */
   pinnedActions: boolean;
+  /** The top bar's height and side inset ({@link RECALL_BAR}). */
+  bar: { height: number; inset: number };
+  /** Where the card's ⋯ menu opens: from the top of the safe area, from the right edge, and its width. */
+  menu: { top: number; right: number; width: number };
 }
 
 export function recallLayoutFor(width: number): RecallLayout {
   const l = layoutFor(width, 'recall');
   const pinnedActions = l.layoutClass === 'phone';
+  const bar = l.layoutClass === 'phone' ? RECALL_BAR.phone : RECALL_BAR.wide;
+  const frame = { bar, menu: { top: bar.height + RECALL_MENU.gap, right: bar.inset, width: Math.min(RECALL_MENU.width, Math.max(0, width - bar.inset * 2)) } };
   if (l.layoutClass === 'tablet') {
     const split = layoutFor(width, 'recallSplit');
     const card = split.contentWidth - RECALL_SOURCE.gap - RECALL_SOURCE.width;
     if (card >= RECALL_SOURCE.minCard)
-      return { ...split, contentWidth: Math.min(RECALL_SOURCE.card, card), noteWidth: 0, sourceWidth: RECALL_SOURCE.width, screenKind: 'recallSplit', pinnedActions };
+      return { ...split, ...frame, contentWidth: Math.min(RECALL_SOURCE.card, card), noteWidth: 0, sourceWidth: RECALL_SOURCE.width, screenKind: 'recallSplit', pinnedActions };
   }
   const side = (width - l.gutter * 2 - l.contentWidth) / 2 - RECALL_NOTE.gap;
   const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
-  return { ...l, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
+  return { ...l, ...frame, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
 }

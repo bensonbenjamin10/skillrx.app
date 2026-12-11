@@ -130,4 +130,12 @@ describe('recall contracts', () => {
     expect(CardReportBody.safeParse({ verdict: 'wrong' }).success).toBe(false);
     expect(routes.recall.reportCard).toMatchObject({ method: 'POST', path: '/v1/cards/:id/report', auth: true });
   });
+  it('card reports for reviewers: admin only, a bounded limit, and nothing that names a doctor', async () => {
+    const { CardReportGroup, CardReportsQuery, routes } = await import('./index');
+    expect(routes.recall.cardReports).toMatchObject({ method: 'GET', path: '/v1/admin/card-reports', admin: true });
+    expect(CardReportsQuery.parse({ limit: '10' })).toEqual({ limit: 10 });
+    expect(CardReportsQuery.safeParse({ limit: '0' }).success).toBe(false);
+    expect(CardReportsQuery.safeParse({ limit: '201' }).success).toBe(false);
+    expect(Object.keys(CardReportGroup.shape).filter((k) => /doctorId|phone/i.test(k))).toEqual([]);
+  });
 });

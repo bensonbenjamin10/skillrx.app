@@ -21,18 +21,26 @@ export interface QueueDeps {
 }
 
 /**
- * Why a rating was let go unrecorded: `RECALL_RATING_GAVE_UP` it failed {@link MAX_TRIES} times with an answer other
- * than "no connection" (a 5xx, a bad response); `RECALL_RATING_UNSENDABLE` sending it threw something that is not a
+ * Why a rating was let go unrecorded: `RECALL_RATING_GAVE_UP` it failed {@link MAX_TRIES} times with an answer that
+ * may be about the rating itself (a 500, a bad response; never a 502/503/504, a timeout or no connection); `RECALL_RATING_UNSENDABLE` sending it threw something that is not a
  * call failure (a bug: sending it again would throw again); `RECALL_RATING_OVER_CAP` more ratings were waiting than the
  * device keeps, and this was the oldest.
  */
 export type DropCode = 'RECALL_RATING_GAVE_UP' | 'RECALL_RATING_UNSENDABLE' | 'RECALL_RATING_OVER_CAP';
 
-/** Tries of one rating that fail with an answer (not offline, not signed out) before it is let go, so it cannot block the line. */
+/**
+ * Tries of one rating that fail with an answer that may be about the rating itself (a 500, a response that does not
+ * match its contract) before it is let go, so it cannot block the line. "No answer" ({@link isNoAnswer}) never counts.
+ */
 export const MAX_TRIES = 5;
 
-/** No answer at all, or one that sending later fixes by itself: offline, timed out, or the sign-in to renew. Never counted. */
-const isNoAnswer = (e: ApiCallError): boolean => e.code === 'NETWORK' || e.code === 'TIMEOUT' || e.status === 401;
+/**
+ * No answer at all, or one that sending later fixes by itself: offline, timed out, the sign-in to renew, SkillRx
+ * unreachable or overloaded (502, 503, 504), or asked to slow down (408, 429). Never counted: such a rating is kept
+ * until it is sent, however long the outage (bounded only by the device's cap, `KEPT_CAP`).
+ */
+const NO_ANSWER_STATUS = new Set([401, 408, 429, 502, 503, 504]);
+export const isNoAnswer = (e: ApiCallError): boolean => e.code === 'NETWORK' || e.code === 'TIMEOUT' || NO_ANSWER_STATUS.has(e.status);
 
 /** A refusal that sending again cannot fix: a 4xx other than auth, timing out or being rate limited. */
 export function isFinal(e: unknown): boolean {

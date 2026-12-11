@@ -19,7 +19,7 @@ import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
-import { flashShown, takeFlash } from '../states/flash';
+import { takeFlash } from '../states/flash';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
@@ -37,7 +37,7 @@ export function TodayScreen() {
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const recall = useStartRecall();
-  // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall), once.
+  // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall): taken once.
   const [flash, setFlash] = useState<string | null>(null);
   useFocusEffect(
     useCallback(() => {
@@ -45,14 +45,8 @@ export function TodayScreen() {
       if (t) setFlash(t);
     }, []),
   );
-
-  const hideFlash = useCallback(() => {
-    setFlash((f) => {
-      if (f) flashShown(f);
-      return null;
-    });
-  }, []);
-  const overlay = flash ? <Toast text={flash} onDone={hideFlash} /> : null;
+  const hideFlash = useCallback(() => setFlash(null), []);
+  const overlay = <Toast text={flash} onDone={hideFlash} />;
   const name = load.state === 'ready' ? load.data.name : null;
   const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
 

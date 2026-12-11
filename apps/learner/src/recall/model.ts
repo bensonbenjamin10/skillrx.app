@@ -61,6 +61,9 @@ function turns(r: RecallRun): Turn[] {
   return all.filter((t) => !out.has(t.cardId));
 }
 
+/** How many cards of the session the doctor has rated (a card asked again counts once; set-aside cards not at all). */
+export const ratedCards = (r: RecallRun): number => new Set(turns(r).map((t) => t.cardId)).size;
+
 /** Whether the session is still today's on this device's clock and zone (the zone the doctor's day is cut in). */
 export const sessionIsToday = (r: RecallRun, now: Date, tz: string): boolean => readingDate(now, tz) === r.date;
 
@@ -162,6 +165,17 @@ export function settle(r: RecallRun, answerId: string, again: boolean): RecallRu
   return { ...r, given, queue: r.queue.filter((_, i) => i !== at) };
 }
 
+/**
+ * A rating the server refused for good, of a card the doctor set aside meanwhile (the two raced during an outage: the
+ * card was suspended before the queued rating reached the server, which then answered 409 CARD_HELD_BACK). It was
+ * never recorded, so it leaves `given`: taken back, the card counts as unrated, as the server has it.
+ */
+export function unrecorded(r: RecallRun, answerId: string): RecallRun {
+  const g = r.given.find((x) => x.answerId === answerId);
+  if (!g || !r.aside.some((a) => a.id === g.card.id)) return r;
+  return { ...r, given: r.given.filter((x) => x !== g), answered: Math.max(0, r.answered - 1) };
+}
+
 export const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('');
 
 /**
@@ -204,12 +218,14 @@ export function chipOf(card: RecallCard): { label: string; tone: 'miss' | 'note'
   return { label: 'From your note', tone: 'note', kind: null };
 }
 
-/** A short name for a card in Rx's line: a pearl, mnemonic or trap by its subject, a written card by its prompt in quotes. */
+/**
+ * A short name for a card on the done screen and in Rx's line (board "Recall done" revision 2: "Colonoscopy took a
+ * second try"): a pearl, mnemonic or trap by its subject; a quick check or a written card by its topic (its answer can
+ * read oddly as a name, "3 weeks took a second try", and its prompt is too long). Never "Your … question".
+ */
 export function cardName(card: RecallCard): string {
-  if (card.source.kind === 'question') return `Your ${card.topicTitle} question`;
-  const text = plain(card.front);
-  if (card.source.kind === 'card') return text.length <= 60 ? `“${text}”` : `One of your ${card.topicTitle} cards`;
-  const parts = text.split(' · ');
+  if (card.source.kind !== 'block') return card.topicTitle;
+  const parts = plain(card.front).split(' · ');
   const name = card.blockType === 'mnemonic' ? parts[0]! : (parts[1] ?? parts[0]!);
   return name.length > 60 ? `${name.slice(0, 57).trimEnd()}…` : name;
 }

@@ -22,10 +22,18 @@ export interface ScreenProps {
   header?: ReactNode;
   /** Drawn over the scrolling area, above any pinned footer (a `Toast`); it takes no touches outside itself. */
   overlay?: ReactNode;
+  /**
+   * The height of actions held at the foot of the column inside the scrolling area (daily recall's rating buttons on a
+   * wide tablet): the overlay sits above them, never over them. Pinned footers need nothing: the overlay ends above them.
+   */
+  overlayClear?: number;
 }
 
+/** The scrolling area's padding above and below the column. */
+const SCROLL_PAD = 24;
+
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
-export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header, overlay }: ScreenProps) {
+export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header, overlay, overlayClear = 0 }: ScreenProps) {
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
   const carded = !!card && layoutClass === 'tablet';
   const column = { width: contentWidth, alignSelf: 'center' as const };
@@ -44,7 +52,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
       {/* Always the same tree, so an overlay coming and going never remounts the content under it. */}
       <View style={styles.fill}>
         {scroller}
-        {overlay ? <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>{overlay}</View> : null}
+        {overlay ? <View pointerEvents="box-none" style={[styles.overlay, { bottom: overlayClear > 0 ? overlayClear + SCROLL_PAD : 0 }]}>{overlay}</View> : null}
       </View>
       {footer ? <View style={[column, styles.footer]}>{footer}</View> : null}
     </View>
@@ -65,9 +73,10 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0 },
   row: { flex: 1, flexDirection: 'row' },
   fill: { flex: 1 },
-  scroll: { flexGrow: 1, paddingTop: 24, paddingBottom: 24 },
+  scroll: { flexGrow: 1, paddingTop: SCROLL_PAD, paddingBottom: SCROLL_PAD },
   centered: { justifyContent: 'center' },
   column: { flexGrow: 1 },
   card: {

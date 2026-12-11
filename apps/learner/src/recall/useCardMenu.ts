@@ -18,9 +18,13 @@ export function useCardMenu(setAside: (id: string) => void, takeBack: (id: strin
   const { client } = useSession();
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<RecallToast | null>(null);
+  // The card on screen changed under the doctor (set aside, or taken back with Undo): focus goes to its prompt, not
+  // back to the top of the page with the control that went away.
+  const [moved, setMoved] = useState(false);
 
   const undo = useCallback(
     (card: RecallCard) => {
+      setMoved(true);
       takeBack(card.id);
       client.recall.unsuspendCard({ id: card.id }).catch(() => {
         setAside(card.id);
@@ -32,6 +36,7 @@ export function useCardMenu(setAside: (id: string) => void, takeBack: (id: strin
 
   const aside = useCallback(
     (card: RecallCard) => {
+      setMoved(true);
       setAside(card.id);
       client.recall
         .suspendCard({ id: card.id })
@@ -55,5 +60,5 @@ export function useCardMenu(setAside: (id: string) => void, takeBack: (id: strin
   );
 
   const hideToast = useCallback(() => setToast(null), []);
-  return { open, setOpen, toast, hideToast, aside, report };
+  return { open, setOpen, toast, hideToast, aside, report, moved };
 }

@@ -1,6 +1,6 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { sourceOf } from './source';
+import { sourceOf, sourceSide } from './source';
 
 const topic = {
   topic: { slug: 'ie', title: 'Infective endocarditis', highYield: true, segments: [] },
@@ -33,5 +33,19 @@ describe('the source block beside a recall card (board "Recall, tablet")', () =>
   });
   it('a source the live note no longer has: none (the card keeps its own faces)', () => {
     expect(sourceOf(topic, { source: { kind: 'block', id: 'gone' } })).toBeNull();
+  });
+});
+
+describe('the source column on the question side (review of revision 2, H1)', () => {
+  const view = sourceOf(topic, { source: { kind: 'block', id: 'b1' } })!;
+  it('before the answer: only the topic and the way into the note, never the block that answers the card', () => {
+    expect(sourceSide({ state: 'ready', view }, false)).toEqual({ kind: 'topic' });
+    expect(sourceSide({ state: 'loading' }, false)).toEqual({ kind: 'topic' });
+    expect(JSON.stringify(sourceSide({ state: 'ready', view }, false))).not.toContain('colonoscopy');
+  });
+  it('once the answer shows: the block, its bones while the note loads, the topic when the note no longer has it', () => {
+    expect(sourceSide({ state: 'ready', view }, true)).toEqual({ kind: 'block', view });
+    expect(sourceSide({ state: 'loading' }, true)).toEqual({ kind: 'loading' });
+    expect(sourceSide({ state: 'none' }, true)).toEqual({ kind: 'topic' });
   });
 });

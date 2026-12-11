@@ -1,6 +1,6 @@
 import type { RecallCard, RecallToday } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { applyKept, splitBack, cardName, chipOf, current, forgotNext, inDays, isDone, progress, rate, ratingHint, reveal, sessionIsToday, setAside, settle, startRun, summary, takeBack } from './model';
+import { applyKept, splitBack, cardName, chipOf, current, forgotNext, inDays, isDone, progress, rate, ratedCards, ratingHint, reveal, sessionIsToday, setAside, settle, startRun, summary, takeBack, unrecorded } from './model';
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const card = (n: number, extra: Partial<RecallCard> = {}): RecallCard => ({
@@ -121,6 +121,23 @@ describe('recall run', () => {
     expect(summary(done)).toMatchObject({ cards: 0 });
   });
 
+  it('"N rated" counts the cards rated, a card asked again once, a card set aside not at all (review L4)', () => {
+    const r = rated([card(1), card(2), card(3)], 'forgot', 'gotIt', 'gotIt', 'gotIt'); // card 1 asked twice
+    expect([r.given.length, ratedCards(r)]).toEqual([4, 3]);
+    expect(ratedCards(setAside(r, id(2)))).toBe(2);
+  });
+
+  it('a queued rating refused because its card was set aside meanwhile leaves the counts; taken back, the card is unrated (review L6)', () => {
+    const r = rated([card(1), card(2)], 'gotIt'); // card 1 rated, its rating still queued during an outage
+    const answerId = r.given[0]!.answerId;
+    const aside = setAside(r, id(1)); // the doctor sets card 1 aside before the rating reaches the server
+    const fixed = unrecorded(aside, answerId); // 409 CARD_HELD_BACK: never recorded
+    expect([fixed.given.length, fixed.answered]).toEqual([0, 0]);
+    expect(ratedCards(takeBack(fixed, id(1)))).toBe(0);
+    // A refusal of a card still in the session is not this case: nothing changes.
+    expect(unrecorded(r, answerId)).toBe(r);
+  });
+
   it('nothing due: no session, and not "done"', () => {
     const r = startRun({ sessionId: null, date: '2026-12-11', cards: [], total: 0, answered: 0, rated: [], minutes: 0 });
     expect(isDone(r)).toBe(false);
@@ -153,9 +170,9 @@ describe('recall words', () => {
   it('a card’s name for Rx: a note card’s subject, a question by its topic', () => {
     expect(cardName(card(1))).toBe('Duke criteria 1');
     expect(cardName(card(1, { blockType: 'mnemonic', front: [{ text: 'HACEK · what does it stand for?' }] }))).toBe('HACEK');
-    expect(cardName(card(1, { source: { kind: 'question', id: 'q' }, blockType: null }))).toBe('Your Infective endocarditis question');
-    expect(cardName(card(1, { source: { kind: 'card', id: 'c' }, blockType: null, front: [{ text: 'The four FUO categories?' }] }))).toBe('“The four FUO categories?”');
-    expect(cardName(card(1, { source: { kind: 'card', id: 'c' }, blockType: null, front: [{ text: 'x'.repeat(61) }] }))).toBe('One of your Infective endocarditis cards');
+    // A quick check or a written card by its topic, never "Your … question" (review of revision 2, L8).
+    expect(cardName(card(1, { source: { kind: 'question', id: 'q' }, blockType: null, back: [{ text: 'C. ', bold: true }, { text: '3 weeks' }] }))).toBe('Infective endocarditis');
+    expect(cardName(card(1, { source: { kind: 'card', id: 'c' }, blockType: null, front: [{ text: 'The four FUO categories?' }] }))).toBe('Infective endocarditis');
   });
 });
 

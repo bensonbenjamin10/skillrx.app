@@ -1,4 +1,4 @@
-import type { AuditEntry, BookList, TopicRead, ValidateResponse } from '@skillrx/contracts';
+import type { AuditEntry, BookList, CardReportList, TopicRead, ValidateResponse } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, readTool } from '../mcp-tool-types';
@@ -176,4 +176,30 @@ const listAudit = readTool({
   },
 });
 
-export const CONTENT_READ_TOOLS: AdminTool[] = [listBooks, listTopicsTool, getTopicDraft, getTopicLive, validateTopic, listAudit];
+const listCardReports = readTool({
+  name: 'list_card_reports',
+  title: 'Show reported cards',
+  description: 'Recall cards doctors reported as wrong, grouped by topic, live version and source block, newest first: how many reports and doctors, whether they saw the live note or the faces pinned when the card was made, and their reasons. Names no doctor.',
+  capability: 'content.read',
+  tier: 'read',
+  input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
+  async run({ api }, { limit }) {
+    const { groups } = await callJson<CardReportList>(api, { method: 'GET', path: '/v1/admin/card-reports' });
+    const rows = groups.slice(0, limit ?? 30);
+    return {
+      summary: rows.length ? `${rows.length} reported source${rows.length === 1 ? '' : 's'}, newest first.` : 'No card has been reported.',
+      view: {
+        kind: 'card',
+        title: 'Reported cards',
+        table: {
+          columns: ['Latest', 'Topic', 'Version', 'Source', 'Reports', 'Doctors', 'Shown', 'Reasons'],
+          rows: rows.map((g) => [when(g.latestAt), g.topicSlug, `v${g.topicVersion}`, `${g.sourceKind} ${g.sourceId}`, String(g.reports), String(g.doctors), g.shown.join(', '), g.reasons.join(' | ') || '—']),
+        },
+        notes: ['"pinned" means the doctor saw the card as it was made, not the live note (its source left the note, or its key changed).'],
+      },
+      data: rows,
+    };
+  },
+});
+
+export const CONTENT_READ_TOOLS: AdminTool[] = [listBooks, listTopicsTool, getTopicDraft, getTopicLive, validateTopic, listAudit, listCardReports];

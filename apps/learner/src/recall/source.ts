@@ -74,3 +74,18 @@ export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): So
   const section = heading ? heading.text.replace(/^\d+\s*·\s*/, '') : topic.topic.title;
   return { label: `${KIND[b.type] ?? 'From the note'} · ${section}`.toUpperCase(), page: pageLabel(topic.trust.book.shortLabel, b.page), text };
 }
+
+/** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */
+export type CardSource = { state: 'loading' } | { state: 'ready'; view: SourceView } | { state: 'none' };
+
+/**
+ * What the source column may show for the card on screen. On the question side only the topic and the way into the
+ * note: the block's words are what the card asks for, so they wait for the answer (board "Recall, tablet" draws the
+ * answer side; review of revision 2, H1). Once the answer shows, the block (or its bones while the note loads).
+ */
+export type SourceSide = { kind: 'topic' } | { kind: 'loading' } | { kind: 'block'; view: SourceView };
+
+export function sourceSide(source: CardSource, revealed: boolean): SourceSide {
+  if (!revealed || source.state === 'none') return { kind: 'topic' };
+  return source.state === 'ready' ? { kind: 'block', view: source.view } : { kind: 'loading' };
+}

@@ -1,5 +1,5 @@
 import { color, font, radius, touchTarget } from '@skillrx/tokens';
-import type { LayoutClass } from '@skillrx/ui';
+import type { LayoutClass, RecallLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -8,6 +8,8 @@ interface Props {
   /** Today's recall is done: the bar is full. */
   done: boolean;
   layoutClass: LayoutClass;
+  /** Its height and side inset, from the layout seam (the ⋯ menu opens under it, at the same inset). */
+  bar: RecallLayout['bar'];
   /** Show the keys (the web, once a hardware keyboard was used). */
   keys: boolean;
   onClose: () => void;
@@ -25,14 +27,14 @@ const KEY_HINTS: ReadonlyArray<{ keys: string[]; say: string }> = [
  * recall and its bar (the share RATED), the card's ⋯ menu, and on the web the keys once a keyboard is in use. Closing
  * needs no confirm: every rating is sent (or kept on the device) as it is given.
  */
-export function RecallTopBar({ at, done, layoutClass, keys, onClose, onMenu }: Props) {
+export function RecallTopBar({ at, done, layoutClass, bar, keys, onClose, onMenu }: Props) {
   const wide = layoutClass !== 'phone';
   const fraction = done ? 1 : at ? Math.max(0.02, at.fraction) : 0;
   const fill = { width: `${Math.round(Math.min(1, fraction) * 100)}%` as const };
   // The bar as a progress bar for screen readers: cards rated of the session.
   const value = at ? { max: at.of, now: at.at - 1, text: `Card ${at.at} of ${at.of}` } : { max: 1, now: done ? 1 : 0, text: done ? 'Done' : 'Recall' };
   return (
-    <View style={[styles.bar, wide ? styles.barWide : styles.barPhone]}>
+    <View style={[styles.bar, wide ? styles.barWide : styles.barPhone, { height: bar.height, paddingHorizontal: bar.inset }]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close recall" onPress={onClose} style={styles.icon}>
         <Text style={styles.x}>✕</Text>
       </Pressable>
@@ -81,8 +83,8 @@ export function RecallTopBar({ at, done, layoutClass, keys, onClose, onMenu }: P
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  barPhone: { paddingTop: 4, paddingHorizontal: 8 },
-  barWide: { height: 64, paddingHorizontal: 24, gap: 14, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },
+  barPhone: { paddingTop: 4 },
+  barWide: { gap: 14, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
   x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
   dots: { fontFamily: font.uiSemibold, fontSize: 22, lineHeight: 24, color: color.textSecondary },
