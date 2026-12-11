@@ -34,14 +34,15 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
                 onPress={() => onPick(c.id)}
                 style={[styles.chip, { backgroundColor: swatch.page, borderColor: on ? t.teal : t.sheetBorder, borderWidth: on ? 2 : 1 }]}
               >
-                <Text style={[styles.chipText, { color: swatch.ink }, on && styles.on]}>{c.label}</Text>
+                {/* The chosen theme says so in words as well as its ring: a dark swatch alone reads as chosen (A23). */}
+                <Text style={[styles.chipText, { color: swatch.ink }, on && styles.on]}>{on ? `✓ ${c.label}` : c.label}</Text>
               </Pressable>
             );
           })}
         </View>
         <Pressable accessibilityRole="menuitem" accessibilityState={{ selected: pref === 'auto' }} onPress={() => onPick('auto')} style={styles.auto}>
           <Text style={[styles.autoText, { color: pref === 'auto' ? t.tealText : t.muted }]}>
-            {pref === 'auto' ? '✓ ' : ''}Auto: follows your device's dark mode
+            {pref === 'auto' ? '✓ ' : ''}Auto (matches device)
           </Text>
         </Pressable>
       </View>

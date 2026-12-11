@@ -72,12 +72,13 @@ export function AlgorithmView({ block, pageRef }: { block: AlgorithmBlock; pageR
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 8 },
   label: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
-  step: { gap: 6, alignItems: 'flex-start' },
-  arrow: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, marginLeft: 16 },
+  // The question box and its answers take the card's full width; the answers share it equally (round 2, A25).
+  step: { gap: 6, alignItems: 'stretch' },
+  arrow: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, marginLeft: 16, alignSelf: 'flex-start' },
   node: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, overflow: 'hidden' },
-  branches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  branch: { minHeight: touchTarget, minWidth: 72, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  branchText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
+  branches: { flexDirection: 'row', gap: 8 },
+  branch: { flex: 1, minHeight: 48, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.lg, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  branchText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, textAlign: 'center' },
   outcome: { borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 14 },
   outcomeText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   again: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },

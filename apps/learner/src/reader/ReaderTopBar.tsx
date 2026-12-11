@@ -6,36 +6,39 @@ import { useReaderTheme } from './theme';
 interface Props {
   title: string;
   minutesLeft: number;
-  /** Today's free reading is used up (board "Limit"): the bar says "0 min free left" instead of the topic's time. */
-  freeUsedUp?: boolean;
   /** 0–1: how far through the note's blocks. */
   progress: number;
   onClose: () => void;
   onTheme: () => void;
 }
 
+/** The time slot's width: "14 min left" in tabular figures, so the title never re-truncates as the minutes change (A21). */
+const TIME_SLOT = 76;
+
 /**
  * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
- * over the progress line, the time left, and Aa. It never tucks away: close and Aa stay one tap away while reading.
+ * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
+ * (from the layout seam), with the time at the column's right edge. The slot always holds the note's time; free
+ * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading.
  */
-export function ReaderTopBar({ title, minutesLeft, freeUsedUp = false, progress, onClose, onTheme }: Props) {
+export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }: Props) {
   const t = useReaderTheme();
-  const { layoutClass } = useReaderLayout();
+  const { layoutClass, columnLeft, contentWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
-  const left = freeUsedUp ? '0 min free left' : `${minutesLeft} min left`;
+  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: columnLeft, width: contentWidth };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
-      accessibilityLabel={freeUsedUp ? `${title}, no free reading time left today` : `${title}, about ${minutesLeft} minutes left`}
+      accessibilityLabel={`${title}, about ${minutesLeft} minutes left`}
     >
       <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
         <Text style={[styles.x, { color: t.ink }]}>✕</Text>
       </Pressable>
-      <View style={[styles.where, !phone && styles.whereWide]}>
+      <View style={[styles.where, column]}>
         <View style={styles.line}>
           <Text numberOfLines={1} style={[styles.title, { color: t.secondary }]}>{title}</Text>
-          <Text style={[styles.meta, { color: t.muted }]}>{left}</Text>
+          <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
         </View>
         <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
       </View>
@@ -55,10 +58,9 @@ const styles = StyleSheet.create({
   x: { fontFamily: font.ui, fontSize: type.lead.size },
   aa: { fontFamily: font.heading, fontSize: type.body.size },
   where: { flex: 1, gap: 6 },
-  whereWide: { maxWidth: 560 },
   line: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   title: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   flex: { flex: 1 },
-  meta: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   track: { height: 3, borderRadius: 2 },
 });

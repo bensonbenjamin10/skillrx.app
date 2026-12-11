@@ -16,8 +16,6 @@ interface Props {
   /** "H21 p.134", from the trust line's book and the block's page. */
   pageRef: string | null;
   mark: BlockMark['mark'] | undefined;
-  /** A level-1 heading's section number. */
-  section?: number;
   /** Renders one of the topic's questions as a quick check (a question block, a case step). */
   question: (questionId: string) => ReactNode;
   /** The block's height, its spacing included (heights stay current on the web; positions do not). */
@@ -25,19 +23,19 @@ interface Props {
 }
 
 /** One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here. */
-export function BlockView({ block: b, pageRef, mark, section, question, onLayout }: Props) {
+export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props) {
   return (
     <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
       <MarginMark mark={mark} />
-      {render(b, pageRef, question, section)}
+      {render(b, pageRef, question)}
     </View>
   );
 }
 
-function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode, section?: number): ReactNode {
+function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode): ReactNode {
   switch (b.type) {
     case 'heading':
-      return <Heading block={b} pageRef={pageRef} number={section} />;
+      return <Heading block={b} pageRef={pageRef} />;
     case 'text':
       return <Prose spans={b.content} pageRef={pageRef} />;
     case 'pearl':

@@ -81,6 +81,8 @@ export interface ReaderLayout extends Layout {
    * side panels, at most {@link READER_TABLE}.maxWidth. The column's own width on phones.
    */
   wideWidth: number;
+  /** Where the column starts, from the window's left edge: the reader's top bar lines its title up with it (A21). */
+  columnLeft: number;
 }
 
 export const READER_ASIDES = {
@@ -104,7 +106,7 @@ export function readerLayoutFor(width: number): ReaderLayout {
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
   }
   const sizes = READER_ASIDES[layoutClass];
   const sectionsWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections ? sizes.sections : 0;
@@ -112,7 +114,8 @@ export function readerLayoutFor(width: number): ReaderLayout {
   const available = Math.max(0, width - sectionsWidth - panelWidth - gutter * 2);
   const cap = MAX_WIDTH.reader[layoutClass]!;
   const contentWidth = Math.min(cap, available);
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
+  const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
 }
 
 /**

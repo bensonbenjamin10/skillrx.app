@@ -39,7 +39,7 @@ export function SectionList({ sections, current, marks, trust, onGo }: Props) {
               style={[styles.row, on && { backgroundColor: t.tealTint }]}
             >
               <Text numberOfLines={2} style={[styles.title, { color: on ? t.tealText : t.secondary }, on && styles.on]}>{s.title}</Text>
-              {marks[i] === 'missed' ? <View style={[styles.dot, { backgroundColor: t.amber }]} /> : marks[i] === 'knew' ? <Text style={{ color: t.teal }}>✓</Text> : null}
+              {marks[i] === 'missed' ? <View style={[styles.dot, { backgroundColor: t.amber }]} /> : marks[i] === 'knew' ? <Text style={{ color: t.teal, lineHeight: type.label.line }}>✓</Text> : null}
               <Text style={[styles.meta, { color: t.muted }]}>{done ? 'done' : s.minutes ? `${s.minutes} min` : ''}</Text>
             </Pressable>
           );
@@ -51,12 +51,13 @@ export function SectionList({ sections, current, marks, trust, onGo }: Props) {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, paddingHorizontal: 14, paddingVertical: 20 },
+  fill: { flex: 1, paddingHorizontal: 8, paddingVertical: 20 },
   list: { gap: 2 },
   head: { fontFamily: font.uiSemibold, fontSize: type.small.size, paddingHorizontal: 8, paddingBottom: 8 },
-  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, borderRadius: radius.sm },
+  // Two lines at most, then an ellipsis; the minutes sit on the title's first line (round 2, A28).
+  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingHorizontal: 8, paddingVertical: 11, borderRadius: radius.sm },
   title: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   on: { fontFamily: font.uiSemibold },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  meta: { fontFamily: font.ui, fontSize: type.small.size },
+  dot: { width: 8, height: 8, borderRadius: 4, marginTop: 7 },
+  meta: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.label.line },
 });

@@ -89,7 +89,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
   const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
-  const sectionNo = new Map(sections.map((s, i) => [s.blockId, i + 1] as const));
   const sectionMarks = sections.map((s, i) => {
     const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
     return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
@@ -150,7 +149,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       onScroll={onScroll}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
           {offline ? (
@@ -183,7 +182,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       </View>
       <View>
         {shown.map((b) => (
-          <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
+          <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </View>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}

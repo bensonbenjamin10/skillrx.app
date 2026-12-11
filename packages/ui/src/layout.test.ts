@@ -50,6 +50,11 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1440).wideWidth).toBe(700);
     expect(readerLayoutFor(1920).wideWidth).toBe(900);
   });
+  it('says where the column starts, for the top bar to line up with it (A21)', () => {
+    expect(readerLayoutFor(834).columnLeft).toBe(117);
+    expect(readerLayoutFor(1194).columnLeft).toBe(252);
+    expect(readerLayoutFor(1440).columnLeft).toBe(360);
+  });
 });
 
 describe('app frame (Today)', () => {
