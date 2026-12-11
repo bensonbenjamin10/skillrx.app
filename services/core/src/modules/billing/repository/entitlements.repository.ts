@@ -102,6 +102,9 @@ const CHECKOUT_COLUMNS = {
 };
 const asCheckout = (r: { status: string } & Omit<StoredCheckout, 'status'>): StoredCheckout => ({ ...r, status: r.status as StoredCheckout['status'] });
 
+/** A plan counts as started up to 1 s early: the database keeps microseconds and its own clock, the app milliseconds. */
+const startedBy = (now: Date): Date => new Date(now.getTime() + 1000);
+
 @Injectable()
 export class DrizzleEntitlements implements Entitlements {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
@@ -111,7 +114,7 @@ export class DrizzleEntitlements implements Entitlements {
       .select({ plan: entitlements.plan, periodEnd: entitlements.periodEnd, source: entitlements.source, willRenew: entitlements.willRenew })
       .from(entitlements)
       .where(
-        and(eq(entitlements.doctorId, doctorId), inArray(entitlements.status, [...OPEN_STATUSES]), lte(entitlements.periodStart, now), gt(entitlements.periodEnd, now)),
+        and(eq(entitlements.doctorId, doctorId), inArray(entitlements.status, [...OPEN_STATUSES]), lte(entitlements.periodStart, startedBy(now)), gt(entitlements.periodEnd, now)),
       )
       .orderBy(desc(entitlements.periodEnd))
       .limit(1);
@@ -128,7 +131,7 @@ export class DrizzleEntitlements implements Entitlements {
           eq(entitlements.source, 'store'),
           eq(entitlements.status, 'active'),
           eq(entitlements.willRenew, true),
-          lte(entitlements.periodStart, now),
+          lte(entitlements.periodStart, startedBy(now)),
           gt(entitlements.periodEnd, now),
         ),
       )
