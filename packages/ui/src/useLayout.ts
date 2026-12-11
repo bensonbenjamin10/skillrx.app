@@ -40,6 +40,15 @@ export function useSheetLayout(): SheetLayout {
   return sheetLayoutFor(width);
 }
 
+/**
+ * The doctor's text size setting as a multiplier of the type scale (1 by default; larger at accessibility sizes), read
+ * in the seam like the window: anything that estimates text width from the type scale scales it by this.
+ */
+export function useFontScale(): number {
+  const { fontScale } = useWindowDimensions();
+  return fontScale > 0 ? fontScale : 1;
+}
+
 /** Daily recall's frame for the current window: the card's column, the note beside it on the web, where the buttons go. */
 export function useRecallLayout(): RecallLayout {
   const { width } = useWindowDimensions();

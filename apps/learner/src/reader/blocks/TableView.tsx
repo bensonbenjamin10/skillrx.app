@@ -1,6 +1,6 @@
 import type { Block } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { READER_TABLE, useReaderLayout } from '@skillrx/ui';
+import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -26,8 +26,9 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
 export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
   const t = useReaderTheme();
   const { contentWidth, wideWidth, layoutClass } = useReaderLayout();
+  const scale = useFontScale();
   const n = block.columns.length;
-  const size = (w: number) => tableColumns(block.columns, block.rows, w, type.label.size, type.caption.size);
+  const size = (w: number) => tableColumns(block.columns, block.rows, w, type.label.size, type.caption.size, scale);
   const natural = size(contentWidth).natural;
   const cards = layoutClass === 'phone' && (n >= READER_TABLE.cardsFrom || natural > contentWidth);
   // As wide as the table needs, between the column's measure and the widest the seam allows.

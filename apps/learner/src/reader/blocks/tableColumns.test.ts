@@ -27,4 +27,11 @@ describe('a table sized by its words (round 3, A15)', () => {
     expect(s.natural).toBeGreaterThan(320);
     expect(s.widths.reduce((a, b) => a + b, 0)).toBe(s.natural);
   });
+  it('scales the words by the doctor\u2019s text size, so an accessibility size never breaks a word', () => {
+    const rows = [[cell('immunocompromised'), cell('TB')]];
+    const at1 = tableColumns(['A', 'B'], rows, 200, 15, 13);
+    const at2 = tableColumns(['A', 'B'], rows, 200, 15, 13, 2);
+    expect(at2.widths[0]).toBe(Math.ceil(17 * 15 * 2 * EM_PER_CHAR + CELL_CHROME));
+    expect(at2.natural).toBeGreaterThan(at1.natural);
+  });
 });

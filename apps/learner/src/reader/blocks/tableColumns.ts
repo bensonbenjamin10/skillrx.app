@@ -30,12 +30,20 @@ export interface TableSizing {
  * Column widths for a table shown `view` wide. Each column gets the room its longest word needs (head at `headSize`,
  * cells at `bodySize`); the rest of `view` is shared out by how much text each column holds, so a column of long
  * sentences gets more room than one of names. When the words alone need more than `view`, the widths add up to more
- * than `view` and the table scrolls sideways.
+ * than `view` and the table scrolls sideways. `fontScale` is the doctor's text size setting (the layout seam's
+ * `useFontScale`): at an accessibility size the words are wider, and so are the columns, so none is broken mid-word.
  */
-export function tableColumns(columns: readonly string[], rows: ReadonlyArray<ReadonlyArray<readonly Span[]>>, view: number, bodySize: number, headSize: number): TableSizing {
+export function tableColumns(
+  columns: readonly string[],
+  rows: ReadonlyArray<ReadonlyArray<readonly Span[]>>,
+  view: number,
+  bodySize: number,
+  headSize: number,
+  fontScale = 1,
+): TableSizing {
   const mins = columns.map((head, i) => {
     const body = rows.reduce((m, r) => Math.max(m, longestWord(plain(r[i] ?? []))), 0);
-    const need = Math.max(longestWord(head) * headSize, body * bodySize) * EM_PER_CHAR + CELL_CHROME;
+    const need = Math.max(longestWord(head) * headSize, body * bodySize) * fontScale * EM_PER_CHAR + CELL_CHROME;
     return Math.max(MIN_COLUMN, Math.ceil(need));
   });
   const natural = mins.reduce((a, b) => a + b, 0);
