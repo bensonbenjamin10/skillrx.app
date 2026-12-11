@@ -63,7 +63,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'lg', disab
       testID={testID}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : styles.hug, pressed && styles.pressed, disabled && !busy && styles.disabled, style]}
+      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : variant === 'link' ? styles.center : styles.hug, pressed && styles.pressed, disabled && !busy && styles.disabled, style]}
     >
       <View style={styles.row}>
         {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
   fill: { alignSelf: 'stretch' },
   hug: { alignSelf: 'flex-start' },
+  center: { alignSelf: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
   label: { fontFamily: font.uiSemibold, textAlign: 'center' },
   hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
