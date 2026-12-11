@@ -57,7 +57,7 @@ export default function PhoneEntry() {
       <View style={styles.field}>
         <PhoneField value={number} onChange={(v) => { setNumber(v); setError(null); }} onSubmit={() => void send()} invalid={!!error} />
         {error ? (
-          <Text accessibilityRole="alert" style={styles.error}>{error}</Text>
+          <Text accessibilityRole="alert" style={[styles.hint, styles.error]}>{error}</Text>
         ) : (
           <Text style={styles.hint}>Use the number you have WhatsApp on. No WhatsApp? We'll send an SMS.</Text>
         )}
@@ -80,7 +80,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: 10 },
   field: { marginTop: 28, gap: space.sm },
-  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
-  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger },
+  // Two lines are kept for the hint or the error that replaces it, so the actions never move when one swaps in.
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, minHeight: type.caption.line * 2, color: color.muted },
+  error: { color: color.danger },
   actions: { marginTop: space.xxl, marginBottom: space.lg, gap: space.xs },
 });

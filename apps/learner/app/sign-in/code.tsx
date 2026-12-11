@@ -162,7 +162,9 @@ export default function CodeEntry() {
         <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
           <Text style={[styles.problemText, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
-          {help.sendNew ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
+          {help.sendNew ? (
+            <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />
+          ) : null}
           {shownProblem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
           {shownProblem.kind === 'terms' ? (
             <Button label="Accept and continue" onPress={() => { setProblem(null); void verify(code, terms.version); }} disabled={busy || code.length !== CODE_LENGTH} />

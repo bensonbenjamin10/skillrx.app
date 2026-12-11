@@ -21,7 +21,7 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 
 /**
  * Under the boxes: paste from the clipboard, then resend after the countdown. "Send again" names no channel, so the
- * server can switch to SMS when the WhatsApp code was never used; the alternatives name theirs.
+ * server can switch to SMS when the WhatsApp code was never used; the alternatives name theirs and are links at once.
  */
 export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, onNoCode, onResend }: Props) {
   const paste = async () => {
@@ -34,19 +34,17 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
   return (
     <View style={styles.row}>
       <Button variant="chip" disabled={busy} label={`Paste code from ${LABEL[channel]}`} onPress={() => void paste()} />
-      {waiting ? (
-        <Text style={styles.wait} accessibilityLiveRegion="polite">
-          Resend in {mmss(secondsLeft)}
-          {alternatives.length ? ` · ${alternatives.map((a) => `${LABEL[a]} instead`).join(' · ')}` : ''}
-        </Text>
-      ) : (
-        <View style={styles.links}>
+      <View style={styles.links}>
+        {waiting ? (
+          <Text style={styles.wait} accessibilityLiveRegion="polite">Resend in {mmss(secondsLeft)}</Text>
+        ) : (
           <Button variant="link" disabled={busy} label="Send again" onPress={() => onResend()} />
-          {alternatives.map((a) => (
-            <Button key={a} variant="link" disabled={busy} label={`Get it by ${LABEL[a]} instead`} onPress={() => onResend(a)} />
-          ))}
-        </View>
-      )}
+        )}
+        {/* Another channel is the doctor's explicit choice, so it never waits for the resend countdown. */}
+        {alternatives.map((a) => (
+          <Button key={a} variant="link" disabled={busy} label={`Get it by ${LABEL[a]} instead`} onPress={() => onResend(a)} />
+        ))}
+      </View>
     </View>
   );
 }
@@ -54,5 +52,5 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
 const styles = StyleSheet.create({
   row: { marginTop: 14, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
   wait: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
-  links: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
 });
