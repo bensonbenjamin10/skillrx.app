@@ -1,9 +1,9 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, FieldError, useLayout } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
@@ -155,17 +155,25 @@ export default function CodeEntry() {
       ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
       {desktop ? null : (
-        <Text style={[styles.lede, styles.sent]}>
-          Sent to {shown}.{' '}
-          {/* An inline link takes its line's size, at 600 (round 2, A06). */}
-          <Text accessibilityRole="link" onPress={busy ? undefined : changeNumber} style={styles.inlineLink}>Change number</Text>
-        </Text>
+        <View style={[styles.sentRow, styles.sent]}>
+          <Text style={styles.lede}>Sent to {shown}.</Text>
+          {/* A link at its line's size, at 600 (round 2, A06), with a 44-point target; muted while a call is out. */}
+          <Pressable
+            accessibilityRole="link"
+            accessibilityState={{ disabled: busy }}
+            disabled={busy}
+            onPress={changeNumber}
+            hitSlop={{ top: (touchTarget - type.label.line) / 2, bottom: (touchTarget - type.label.line) / 2, left: space.sm, right: space.sm }}
+          >
+            <Text style={[styles.lede, styles.inlineLink, busy ? styles.linkOff : null]}>Change number</Text>
+          </Pressable>
+        </View>
       )}
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} focusKey={focusKey} />
       <Text style={styles.selfCheck}>It checks itself once all 6 digits are in.</Text>
       {shownProblem ? (
         <View style={styles.problem}>
-          <FieldError message={shownProblem.message} tone={shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked) ? 'info' : 'error'} />
+          <FieldError message={shownProblem.message} tone={shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked) ? 'info' : 'error'} />
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
           {help.sendNew ? (
             <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />
@@ -205,7 +213,9 @@ const styles = StyleSheet.create({
   doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   sent: { marginTop: 6 },
+  sentRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4 },
   inlineLink: { fontFamily: font.uiSemibold, color: color.tealText },
+  linkOff: { color: color.muted },
   selfCheck: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
