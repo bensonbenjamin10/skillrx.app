@@ -54,18 +54,33 @@ export const DoctorSummary = z.object({
 });
 export type DoctorSummary = z.infer<typeof DoctorSummary>;
 
+/**
+ * The web app sends this header with the value `web` on every call. On verify and refresh it asks the server to keep
+ * the refresh token in an httpOnly cookie; a refresh or sign-out by that cookie is refused without it (with the page's
+ * Origin, it is the CSRF check). Native apps never send it and keep the token in the body.
+ */
+export const CLIENT_HEADER = 'x-skillrx-client';
+export const WEB_CLIENT = 'web';
+
 /** A signed-in session: a short access token and a rotating refresh token. */
 export const Session = z.object({
   accessToken: z.string(),
   accessExpiresAt: z.iso.datetime(),
-  refreshToken: z.string(),
+  /**
+   * The next refresh token. Left out when the session was refreshed by the web cookie: the token then lives only in
+   * that httpOnly cookie, where page script cannot read it.
+   */
+  refreshToken: z.string().optional(),
   refreshExpiresAt: z.iso.datetime(),
   doctor: DoctorSummary,
 });
 export type Session = z.infer<typeof Session>;
 
-/** Each refresh token works once. Using a spent one again signs out every device in that chain. */
-export const RefreshBody = z.object({ refreshToken: z.string().min(20) });
+/**
+ * Each refresh token works once. Using a spent one again signs out every device in that chain. Left out, the web
+ * cookie is used instead (which needs the `x-skillrx-client: web` header and an allowed Origin).
+ */
+export const RefreshBody = z.object({ refreshToken: z.string().min(20).optional() });
 export type RefreshBody = z.infer<typeof RefreshBody>;
 
 export const SignOutBody = RefreshBody;

@@ -14,6 +14,7 @@ export async function buildTestApp(
     APP_ENV: 'local',
     PORT: 0,
     CORS_ORIGINS: '',
+    AUTH_COOKIE_SAMESITE: 'none',
     TRUST_PROXY_HOPS: 1,
     JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
     ADMIN_PHONES: [],

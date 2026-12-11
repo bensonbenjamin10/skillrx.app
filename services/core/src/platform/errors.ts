@@ -30,12 +30,19 @@ export interface Issue {
   message: string;
 }
 
+/** Numbers the client shows beside the message (sign-in tries left, when a lockout ends). */
+export interface ErrorDetails {
+  triesLeft?: number;
+  retryAfterSeconds?: number;
+}
+
 /** The one error type services throw. The code is the contract; the message is for humans; `issues` name each problem's path. */
 export class AppError extends Error {
   constructor(
     readonly code: ErrorCode,
     message: string,
     readonly issues?: Issue[],
+    readonly details?: ErrorDetails,
   ) {
     super(message);
     this.name = 'AppError';
@@ -66,7 +73,9 @@ export class ErrorFilter implements ExceptionFilter {
     if (code === 'INTERNAL') log.error(code, exception instanceof Error ? exception.message : String(exception), { stack: exception instanceof Error ? exception.stack : undefined });
     else log.warn(code, message);
     const issues = exception instanceof AppError && exception.issues?.length ? exception.issues : undefined;
-    const body: ApiError = { error: { code, message, traceId, ...(issues ? { issues } : {}) } };
+    const details = exception instanceof AppError ? exception.details : undefined;
+    const body: ApiError = { error: { code, message, traceId, ...(issues ? { issues } : {}), ...details } };
+    if (details?.retryAfterSeconds) void reply.header('retry-after', String(details.retryAfterSeconds));
     // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
     const status = exception instanceof HttpException && code !== 'INTERNAL' ? exception.getStatus() : STATUS[code];
     void reply.status(status).send(body);

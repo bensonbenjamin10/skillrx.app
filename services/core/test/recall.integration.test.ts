@@ -18,9 +18,9 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const CODE = '424242';
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9183${run}`;
-const doctorPhone = `+9182${run}`;
-const otherPhone = `+9181${run}`;
+const adminPhone = `+91983${run.slice(1)}`;
+const doctorPhone = `+91982${run.slice(1)}`;
+const otherPhone = `+91981${run.slice(1)}`;
 const book = `recall-book-${run}`;
 const slug = `recall-topic-${run}`;
 const second = `recall-next-${run}`;
@@ -66,6 +66,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
   withRecall = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_IN_TODAY: true });
   perOne = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_CARDS_PER_DAY: 1 });

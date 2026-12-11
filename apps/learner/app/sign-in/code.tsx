@@ -7,14 +7,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
-import { isCode, signInError } from '../../src/sign-in/errors';
+import { isCode, lockoutMessage, lockoutSeconds, signInError } from '../../src/sign-in/errors';
 import { pendingSignIn, setPendingSignIn, takeAfterSignIn } from '../../src/sign-in/pending';
 import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
 import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 
-type Problem = { kind: 'invalid' | 'expired' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
+type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
 const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
 
@@ -37,6 +37,8 @@ export default function CodeEntry() {
   const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
   const [alternatives, setAlternatives] = useState<CodeChannel[]>(start?.alternatives ?? []);
   const [left, restart] = useCountdown(start?.resendAfterSeconds ?? 0);
+  // Too many wrong codes: the server says when this device may try again; the boxes wait until then.
+  const [lockLeft, restartLock] = useCountdown(0);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [focusKey, setFocusKey] = useState(0);
@@ -47,6 +49,7 @@ export default function CodeEntry() {
   if (!start) return <Redirect href={status === 'signedIn' ? '/' : '/sign-in'} />;
   if (status === 'signedIn') return <Redirect href="/" />;
   const phone = start.phone;
+  const locked = problem?.kind === 'locked' && lockLeft > 0;
 
   const verify = async (digits: string, termsVersion = terms.version) => {
     if (inflight.current) return;
@@ -58,8 +61,13 @@ export default function CodeEntry() {
       setPendingSignIn(null);
       leaveSignIn();
     } catch (e) {
+      const lock = lockoutSeconds(e);
       if (isCode(e, 'TERMS_OUTDATED')) await loadNewTerms();
-      else if (isCode(e, 'CODE_EXPIRED')) {
+      else if (lock) {
+        restartLock(lock);
+        setProblem({ kind: 'locked', message: '' });
+        setCode('');
+      } else if (isCode(e, 'CODE_EXPIRED')) {
         setProblem({ kind: 'expired', message: signInError(e) });
         setCode('');
       } else {
@@ -84,8 +92,9 @@ export default function CodeEntry() {
   };
 
   const onChange = (digits: string) => {
+    if (locked) return;
     setCode(digits);
-    if (problem?.kind === 'invalid') setProblem(null);
+    if (problem?.kind === 'invalid' || problem?.kind === 'locked') setProblem(null);
     const waitingOnTerms = problem?.kind === 'terms' || problem?.kind === 'termsFailed';
     if (digits.length === CODE_LENGTH && !waitingOnTerms) void verify(digits);
   };
@@ -111,6 +120,7 @@ export default function CodeEntry() {
   };
 
   const shown = formatIndianMobile(phone);
+  const shownProblem = problem?.kind === 'locked' ? { ...problem, message: lockoutMessage(lockLeft) } : problem;
   return (
     <SignInFrame>
       {desktop ? (
@@ -134,13 +144,13 @@ export default function CodeEntry() {
           </Pressable>
         </View>
       )}
-      <CodeCells value={code} onChange={onChange} disabled={busy} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
-      {problem ? (
-        <View accessibilityRole="alert" style={[styles.problem, problem.kind === 'other' && styles.notice]}>
-          <Text style={[styles.problemText, problem.kind === 'other' && styles.noticeText]}>{problem.message}</Text>
-          {problem.kind === 'expired' ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
-          {problem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
-          {problem.kind === 'terms' ? (
+      <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
+      {shownProblem ? (
+        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
+          <Text style={[styles.problemText, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
+          {shownProblem.kind === 'expired' ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
+          {shownProblem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
+          {shownProblem.kind === 'terms' ? (
             <Button label="Accept and continue" onPress={() => { setProblem(null); void verify(code, terms.version); }} disabled={busy || code.length !== CODE_LENGTH} />
           ) : null}
         </View>

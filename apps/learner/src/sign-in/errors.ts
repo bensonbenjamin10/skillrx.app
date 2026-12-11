@@ -1,11 +1,14 @@
 import { ApiCallError } from '@skillrx/api-client';
 
+const tries = (n: number) => `${n} ${n === 1 ? 'try' : 'tries'} left`;
+
 /** What a doctor sees when a sign-in call fails. Branches on the typed code, never on the server's prose. */
 export function signInError(e: unknown): string {
   if (!(e instanceof ApiCallError)) return 'Something went wrong. Try again.';
   switch (e.code) {
     case 'CODE_INVALID':
-      return "That code didn't match. Check the message and try again.";
+      // The board's wording ("States", Error · code): "That code didn't match. 2 tries left."
+      return e.triesLeft ? `That code didn't match. ${tries(e.triesLeft)}.` : "That code didn't match. Check the message and try again.";
     case 'CODE_EXPIRED':
       return "That code has expired. We'll send a new one.";
     case 'RATE_LIMITED':
@@ -20,6 +23,24 @@ export function signInError(e: unknown): string {
     default:
       return e.traceId ? `Something went wrong. Try again. (Ref ${e.traceId.slice(0, 8)})` : 'Something went wrong. Try again.';
   }
+}
+
+/**
+ * Seconds until this device may check a code again, when the failure was a lockout: the last wrong try
+ * (CODE_INVALID with no tries left), or a check refused while locked (RATE_LIMITED with when to retry). Else null.
+ */
+export function lockoutSeconds(e: unknown): number | null {
+  if (!(e instanceof ApiCallError) || !e.retryAfterSeconds) return null;
+  if (e.code === 'RATE_LIMITED' || (e.code === 'CODE_INVALID' && e.triesLeft === 0)) return e.retryAfterSeconds;
+  return null;
+}
+
+/** The lockout, counting down: "Too many wrong codes. Try again in 7:59." */
+export function lockoutMessage(secondsLeft: number): string {
+  if (secondsLeft <= 0) return 'You can try a code again now.';
+  const m = Math.floor(secondsLeft / 60);
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  return `Too many wrong codes. Try again in ${m}:${s}.`;
 }
 
 export const isCode = (e: unknown, code: ApiCallError['code']): boolean => e instanceof ApiCallError && e.code === code;

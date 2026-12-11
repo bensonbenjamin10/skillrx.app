@@ -16,9 +16,9 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 
 const CODE = '424242';
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9188${run}`;
-const doctorPhone = `+9187${run}`;
-const otherPhone = `+9186${run}`;
+const adminPhone = `+91988${run.slice(1)}`;
+const doctorPhone = `+91987${run.slice(1)}`;
+const otherPhone = `+91986${run.slice(1)}`;
 // The narrative plans over General Surgery, so other suites' Medicine fixtures in the same database don't join its map.
 const book = `today-book-${run}`;
 const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
@@ -69,6 +69,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   // Earlier runs' surgery topics, and the taster topic, start this run withdrawn (a disposable database).
   await sql`update content.topics set live_version_id = null, withdrawn_at = now()
     where slug in ('fever-of-unknown-origin', 'infective-endocarditis')

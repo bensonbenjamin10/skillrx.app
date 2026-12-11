@@ -4,7 +4,13 @@ import { TERMS_VERSION, type CodeChannel, type Me, type Session, type StartSignI
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import {
+  afterWrongTry,
+  CODE_LOG_PURGE_EVERY_MS,
+  CODE_LOG_RETENTION_DAYS,
+  CODE_WINDOW_SECONDS,
+  checkRefusal,
   ipKey,
+  minutesText,
   REFRESH_TTL_SECONDS,
   RESEND_AFTER_SECONDS,
   REUSE_GRACE_SECONDS,
@@ -12,6 +18,7 @@ import {
   sendRefusal,
 } from '../domain/policy';
 import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
+import { normalisePhone } from './phone';
 import { SESSIONS, type Sessions } from '../repository/sessions';
 import { TokenService } from './tokens';
 import { VERIFICATION, type StartOutcome, type VerificationPort } from './verification';
@@ -22,6 +29,7 @@ export const maskPhone = (p: string): string => (p.length > 6 ? `${p.slice(0, 3)
 /** Spine step 2: sign up or sign in with a code on WhatsApp (SMS fallback), then keep the session fresh. */
 @Injectable()
 export class SignInService {
+  private lastPurge = 0;
   constructor(
     @Inject(VERIFICATION) private readonly verification: VerificationPort,
     @Inject(ACCOUNTS) private readonly accounts: Accounts,
@@ -29,8 +37,10 @@ export class SignInService {
     @Inject(TokenService) private readonly tokens: TokenService,
   ) {}
 
-  async start(phone: string, wanted: CodeChannel | undefined, ip: string, now = new Date()): Promise<StartSignInResponse> {
+  async start(typed: string, wanted: CodeChannel | undefined, ip: string, now = new Date()): Promise<StartSignInResponse> {
+    const phone = mobileOrRefuse(typed);
     const key = ipKey(ip);
+    this.purgeNowAndThen(now);
     // WhatsApp says "sent" even to a number with no WhatsApp. With no channel asked for, a resend soon after an
     // unused WhatsApp code goes by SMS. An explicit choice is always honoured.
     let channel: CodeChannel = wanted ?? 'whatsapp';
@@ -58,13 +68,29 @@ export class SignInService {
     return outcome;
   }
 
-  async verify(phone: string, code: string, termsVersion: string, now = new Date()): Promise<Session> {
+  async verify(typed: string, code: string, termsVersion: string, ip: string, now = new Date()): Promise<Session> {
     // Checked before the code, so an app with old terms does not spend one of the code's tries.
     if (termsVersion !== TERMS_VERSION) throw new AppError('TERMS_OUTDATED', 'The terms have changed. Read the new terms to continue.');
+    const phone = mobileOrRefuse(typed);
+    const windowStart = new Date(now.getTime() - CODE_WINDOW_SECONDS * 1000);
+    // Counted (as wrong, until the vendor says otherwise) before the vendor is asked, so parallel guesses share one count.
+    const r = await this.accounts.reserveCheck(phone, ipKey(ip), now, windowStart, (c) => checkRefusal(c, now));
+    if (!r.ok) {
+      log.warn('CODE_CHECK_LOCKED', `checks refused for ${maskPhone(phone)}`, { retryAfterSeconds: r.refusal.retryAfterSeconds });
+      throw new AppError('RATE_LIMITED', r.refusal.message, undefined, { retryAfterSeconds: r.refusal.retryAfterSeconds });
+    }
     const result = await this.verification.check(phone, code);
-    if (result === 'wrong') throw new AppError('CODE_INVALID', 'That code is not right. Check the message and try again.');
+    if (result === 'unavailable') {
+      await this.accounts.releaseCheck(r.id);
+      throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not check the code just now. Try again.');
+    }
+    if (result === 'wrong') {
+      const after = afterWrongTry(r.counts, now);
+      const left = after.triesLeft === 0 ? `No tries left. Try again in ${minutesText(after.retryAfterSeconds!)}.` : `${after.triesLeft} ${after.triesLeft === 1 ? 'try' : 'tries'} left.`;
+      throw new AppError('CODE_INVALID', `That code is not right. ${left}`, undefined, after);
+    }
+    await this.accounts.settleCheck(r.id, result);
     if (result === 'expired') throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
-    if (result === 'unavailable') throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not check the code just now. Try again.');
     const doctor = await this.accounts.signIn(phone, termsVersion, now);
     log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`);
     const refresh = this.newRefresh(now);
@@ -96,6 +122,22 @@ export class SignInService {
 
   async signOut(refreshToken: string, now = new Date()): Promise<void> {
     await this.sessions.revokeFamilyOf(this.tokens.hashRefresh(refreshToken), now);
+  }
+
+  /**
+   * Retention: code sends and checks older than 30 days are deleted, at most once an hour per process, on the start
+   * path. No scheduler is needed, and a failure only logs: it never blocks a sign-in.
+   */
+  purgeNowAndThen(now: Date): void {
+    if (now.getTime() - this.lastPurge < CODE_LOG_PURGE_EVERY_MS) return;
+    this.lastPurge = now.getTime();
+    void this.purgeCodeLog(now).catch((e: unknown) => log.warn('CODE_LOG_PURGE_FAILED', e instanceof Error ? e.message : String(e)));
+  }
+
+  async purgeCodeLog(now: Date): Promise<number> {
+    const n = await this.accounts.purgeCodeLog(new Date(now.getTime() - CODE_LOG_RETENTION_DAYS * 24 * 60 * 60 * 1000));
+    if (n) log.info('CODE_LOG_PURGED', `${n} code sends and checks older than ${CODE_LOG_RETENTION_DAYS} days deleted`);
+    return n;
   }
 
   async me(doctorId: string): Promise<Omit<Me, 'role' | 'publicName'>> {
@@ -130,6 +172,15 @@ export class SignInService {
       doctor: { id: doctor.id, displayName: doctor.displayName, isNew },
     };
   }
+}
+
+/** The phone as canonical E.164, or VALIDATION_FAILED for a number that cannot sign in (a landline, an invalid one). */
+function mobileOrRefuse(typed: string): string {
+  const phone = normalisePhone(typed);
+  // Watched at launch: a refusal of a real mobile would mean the numbering metadata is behind (keep libphonenumber-js current).
+  if (!phone) log.warn('PHONE_REFUSED', `not a mobile number: ${maskPhone(typed)}`);
+  if (!phone) throw new AppError('VALIDATION_FAILED', 'That is not a mobile number. Check it and try again.');
+  return phone;
 }
 
 function startError(o: Exclude<StartOutcome, { ok: true }>): AppError {

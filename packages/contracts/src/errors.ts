@@ -55,6 +55,10 @@ export const ApiError = z.object({
     traceId: z.string(),
     /** VALIDATION_FAILED on a structured body (a content import): one entry per problem, with the path to fix. */
     issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
+    /** CODE_INVALID: tries this device's network has left at this code ("2 tries left"). 0 means locked out for now. */
+    triesLeft: z.number().int().nonnegative().optional(),
+    /** A lockout (RATE_LIMITED, or CODE_INVALID with no tries left): seconds until it may try again. */
+    retryAfterSeconds: z.number().int().positive().optional(),
   }),
 });
 export type ApiError = z.infer<typeof ApiError>;

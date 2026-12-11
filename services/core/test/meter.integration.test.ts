@@ -16,12 +16,12 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 
 const CODE = '424242';
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9185${run}`;
-const doctorPhone = `+9184${run}`;
-const paidPhone = `+9183${run}`;
-const thirdPhone = `+9182${run}`;
-const savesPhone = `+9181${run}`;
-const forgerPhone = `+9180${run}`;
+const adminPhone = `+91985${run.slice(1)}`;
+const doctorPhone = `+91984${run.slice(1)}`;
+const paidPhone = `+91983${run.slice(1)}`;
+const thirdPhone = `+91982${run.slice(1)}`;
+const savesPhone = `+91981${run.slice(1)}`;
+const forgerPhone = `+91980${run.slice(1)}`;
 const book = `meter-book-${run}`;
 const slug = `meter-topic-${run}`;
 const TASTER = 'fever-of-unknown-origin';
@@ -75,6 +75,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);

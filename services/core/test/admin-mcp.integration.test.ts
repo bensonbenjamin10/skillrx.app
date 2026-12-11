@@ -105,6 +105,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ ...base, ADMIN_PHONES: [adminPhone] });
   adminJwt = await signIn(adminPhone);
   doctorJwt = await signIn(doctorPhone);

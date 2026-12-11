@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { codeSends, doctors } from '@skillrx/db/schema/identity';
-import { and, desc, eq, gte, sql } from 'drizzle-orm';
+import { codeChecks, codeSends, doctors } from '@skillrx/db/schema/identity';
+import { and, desc, eq, gt, gte, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { SendCounts } from '../domain/policy';
-import type { Accounts, DoctorRow, Reservation } from './accounts';
+import type { CheckCounts, Counted, SendCounts } from '../domain/policy';
+import type { Accounts, CheckOutcomeRow, CheckReservation, DoctorRow, Reservation } from './accounts';
 
 const MIN = 60_000;
 /** Advisory-lock namespaces (first key of the two-key form), so each purpose has its own key space. */
-const LOCK_NS = { sendPhone: 1001, sendIp: 1002 } as const;
+const LOCK_NS = { sendPhone: 1001, sendIp: 1002, checkPhone: 1003, checkIp: 1004 } as const;
 const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, credentials: doctors.credentials, termsVersion: doctors.termsVersion };
 
 @Injectable()
@@ -56,11 +56,14 @@ export class DrizzleAccounts implements Accounts {
       const t = now.getTime();
       const since = (ms: number) => new Date(t - ms);
       const n = sql<number>`count(*)::int`;
-      // One connection inside a transaction: the three counts run in turn.
+      const mine = and(eq(codeSends.phoneE164, phone), eq(codeSends.ip, ipKey));
+      // One connection inside a transaction: the counts run in turn.
       const [a] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(10 * MIN))));
       const [b] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.phoneE164, phone), gte(codeSends.createdAt, since(24 * 60 * MIN))));
+      const [s10] = await tx.select({ n }).from(codeSends).where(and(mine, gte(codeSends.createdAt, since(10 * MIN))));
+      const [sDay] = await tx.select({ n }).from(codeSends).where(and(mine, gte(codeSends.createdAt, since(24 * 60 * MIN))));
       const [c] = await tx.select({ n }).from(codeSends).where(and(eq(codeSends.ip, ipKey), gte(codeSends.createdAt, since(60 * MIN))));
-      const refusal = decide({ phone10Min: a?.n ?? 0, phoneDay: b?.n ?? 0, ipHour: c?.n ?? 0 });
+      const refusal = decide({ phone10Min: a?.n ?? 0, phoneDay: b?.n ?? 0, source10Min: s10?.n ?? 0, sourceDay: sDay?.n ?? 0, ipHour: c?.n ?? 0 });
       if (refusal) return { ok: false as const, refusal };
       const [r] = await tx.insert(codeSends).values({ phoneE164: phone, ip: ipKey, channel, createdAt: now }).returning({ id: codeSends.id });
       return { ok: true as const, id: r!.id };
@@ -69,6 +72,51 @@ export class DrizzleAccounts implements Accounts {
 
   async releaseSend(id: string): Promise<void> {
     await this.handle.db.delete(codeSends).where(eq(codeSends.id, id));
+  }
+
+  async reserveCheck<R>(
+    phone: string,
+    ipKey: string,
+    now: Date,
+    windowStart: Date,
+    decide: (c: CheckCounts) => R | null,
+  ): Promise<CheckReservation<R>> {
+    return this.handle.db.transaction(async (tx) => {
+      await tx.execute(sql`set local lock_timeout = '2s'`);
+      await tx.execute(sql`select pg_advisory_xact_lock(${LOCK_NS.checkPhone}, hashtext(${phone}))`);
+      await tx.execute(sql`select pg_advisory_xact_lock(${LOCK_NS.checkIp}, hashtext(${ipKey}))`);
+      const agg = { n: sql<number>`count(*)::int`, oldest: sql<Date | string | null>`min(${codeChecks.createdAt})` };
+      // A try made before the phone's latest sign-in was settled by it; the window is the code's life.
+      const signedIn = tx.select({ at: doctors.termsAcceptedAt }).from(doctors).where(eq(doctors.phoneE164, phone));
+      const tries = and(
+        eq(codeChecks.phoneE164, phone),
+        ne(codeChecks.outcome, 'approved'),
+        gte(codeChecks.createdAt, windowStart),
+        sql`${codeChecks.createdAt} > coalesce((${signedIn}), '-infinity'::timestamptz)`,
+      );
+      const [p] = await tx.select(agg).from(codeChecks).where(tries);
+      const [s] = await tx.select(agg).from(codeChecks).where(and(tries, eq(codeChecks.ip, ipKey)));
+      const [i] = await tx.select(agg).from(codeChecks).where(and(eq(codeChecks.ip, ipKey), gt(codeChecks.createdAt, new Date(now.getTime() - 60 * MIN))));
+      const counts: CheckCounts = { phone: counted(p), source: counted(s), ipHour: counted(i) };
+      const refusal = decide(counts);
+      if (refusal !== null) return { ok: false as const, refusal };
+      const [r] = await tx.insert(codeChecks).values({ phoneE164: phone, ip: ipKey, createdAt: now }).returning({ id: codeChecks.id });
+      return { ok: true as const, id: r!.id, counts };
+    });
+  }
+
+  async settleCheck(id: string, outcome: CheckOutcomeRow): Promise<void> {
+    await this.handle.db.update(codeChecks).set({ outcome }).where(eq(codeChecks.id, id));
+  }
+
+  async releaseCheck(id: string): Promise<void> {
+    await this.handle.db.delete(codeChecks).where(eq(codeChecks.id, id));
+  }
+
+  async purgeCodeLog(before: Date): Promise<number> {
+    const sends = await this.handle.db.delete(codeSends).where(lt(codeSends.createdAt, before)).returning({ id: codeSends.id });
+    const checks = await this.handle.db.delete(codeChecks).where(lt(codeChecks.createdAt, before)).returning({ id: codeChecks.id });
+    return sends.length + checks.length;
   }
 
   async lastUnusedChannel(phone: string, since: Date): Promise<string | null> {
@@ -88,4 +136,10 @@ export class DrizzleAccounts implements Accounts {
       .limit(1);
     return r?.channel ?? null;
   }
+}
+
+/** A count and its oldest timestamp, as the driver returns them (the aggregate's timestamp can arrive as text). */
+function counted(r: { n: number; oldest: Date | string | null } | undefined): Counted {
+  const o = r?.oldest;
+  return { n: r?.n ?? 0, oldest: o ? new Date(o) : null };
 }
