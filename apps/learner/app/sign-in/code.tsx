@@ -1,9 +1,9 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
@@ -145,9 +145,7 @@ export default function CodeEntry() {
           <Text style={styles.step}>STEP 1 OF 2 · DONE</Text>
           <View style={styles.doneRow}>
             <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
-              <Text style={styles.change}>Change</Text>
-            </Pressable>
+            <Button variant="link" label="Change" onPress={changeNumber} disabled={busy} />
           </View>
           <Text style={[styles.step, styles.stepTwo]}>STEP 2 OF 2</Text>
         </View>
@@ -156,9 +154,7 @@ export default function CodeEntry() {
       {desktop ? null : (
         <View style={styles.sentRow}>
           <Text style={styles.lede}>Sent to {shown}.</Text>
-          <Pressable accessibilityRole="button" onPress={changeNumber} disabled={busy} style={styles.hit}>
-            <Text style={styles.change}>Change number</Text>
-          </Pressable>
+          <Button variant="link" label="Change number" onPress={changeNumber} disabled={busy} />
         </View>
       )}
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
@@ -200,8 +196,6 @@ const styles = StyleSheet.create({
   },
   doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
-  change: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
-  hit: { minHeight: touchTarget, justifyContent: 'center' },
   sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
   title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },

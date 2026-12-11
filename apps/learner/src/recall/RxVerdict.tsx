@@ -1,5 +1,6 @@
 import type { RecallCheck } from '@skillrx/contracts';
-import { color, font, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn, verdictTone } from './rx';
 
@@ -34,9 +35,7 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
           {turn.phase === 'checking' ? (
             <Text style={styles.againText}>{RX_COPY.checking}</Text>
           ) : online ? (
-            <Pressable accessibilityRole="button" onPress={onCheckAgain} style={styles.again}>
-              <Text style={styles.againText}>{RX_COPY.checkAgain}</Text>
-            </Pressable>
+            <Button variant="link" label={RX_COPY.checkAgain} onPress={onCheckAgain} />
           ) : null}
         </View>
       )}
@@ -54,7 +53,6 @@ const styles = StyleSheet.create({
   miss: { color: color.amberText },
   page: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText, backgroundColor: color.tealTint, borderRadius: 10, paddingVertical: 2, paddingHorizontal: space.sm, overflow: 'hidden' },
   grow: { flex: 1 },
-  again: { minHeight: touchTarget, justifyContent: 'center' },
   againText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.teal },
   could: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

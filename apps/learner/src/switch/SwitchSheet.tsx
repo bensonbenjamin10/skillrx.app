@@ -103,9 +103,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
           <View style={styles.footer}>
             {s.saveError ? <Text accessibilityRole="alert" style={styles.error}>{s.saveError}</Text> : null}
             <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} disabled={!changed || s.saving} />
-            <Pressable accessibilityRole="button" onPress={onClose} style={styles.cancel}>
-              <Text style={styles.cancelText}>Cancel</Text>
-            </Pressable>
+            <Button variant="link" label="Cancel" onPress={onClose} style={styles.cancel} />
           </View>
         </View>
       </View>
@@ -130,5 +128,4 @@ const styles = StyleSheet.create({
   footer: { gap: space.xs, paddingTop: space.sm },
   error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger },
   cancel: { minHeight: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
-  cancelText: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
 });

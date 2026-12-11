@@ -1,9 +1,10 @@
 import type { Question } from '@skillrx/contracts';
-import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { font, radius, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
-import { useReaderTheme } from './theme';
+import { readerButtons, useReaderTheme } from './theme';
 
 type Cards = NonNullable<Question['stillConfused']>;
 
@@ -23,17 +24,9 @@ export function StillConfused({ cards, onDone }: { cards: Cards; onDone: () => v
       <Rich serif spans={card.body} style={[styles.body, { color: t.body }]} />
       <View style={styles.row}>
         {i > 0 ? (
-          <Pressable accessibilityRole="button" onPress={() => setI(i - 1)} style={styles.link}>
-            <Text style={[styles.linkText, { color: t.tealText }]}>Back</Text>
-          </Pressable>
+          <Button variant="link" label="Back" onPress={() => setI(i - 1)} colors={readerButtons(t)} />
         ) : <View />}
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => (last ? onDone() : setI(i + 1))}
-          style={({ pressed }) => [styles.next, { backgroundColor: t.teal }, pressed && styles.dim]}
-        >
-          <Text style={[styles.nextText, { color: t.onAccent }]}>{last ? 'Back to the note' : 'Next'}</Text>
-        </Pressable>
+        <Button size="md" label={last ? 'Back to the note' : 'Next'} onPress={() => (last ? onDone() : setI(i + 1))} colors={readerButtons(t)} style={styles.next} />
       </View>
     </View>
   );
@@ -42,12 +35,8 @@ export function StillConfused({ cards, onDone }: { cards: Cards; onDone: () => v
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.md, padding: 14, gap: 8 },
   count: { fontFamily: font.ui, fontSize: type.small.size },
-  title: { fontFamily: font.heading, fontSize: type.lead.size, lineHeight: type.lead.line },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
   body: { fontFamily: font.note, fontSize: type.body.size, lineHeight: type.body.line },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  link: { minHeight: touchTarget, justifyContent: 'center' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
-  next: { minHeight: touchTarget, paddingHorizontal: 18, borderRadius: radius.md, justifyContent: 'center' },
-  nextText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
-  dim: { opacity: 0.85 },
+  next: { flex: 1, marginLeft: space.md },
 });

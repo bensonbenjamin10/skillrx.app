@@ -1,8 +1,11 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import type { LayoutClass } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button, type LayoutClass } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
 import { RxLine } from './RxLine';
+
+/** An outlined button on the ink card: a quiet line around white words. */
+const ON_INK = { accent: color.asideLine, surface: 'transparent', text: color.onAccent } as const;
 
 const COPY = {
   doneToday: { title: 'All done for today.', body: 'Your place, answers and progress are saved.' },
@@ -36,27 +39,13 @@ export function DayNote({ today, layoutClass, onOpen, onRefresh, onStartRecall, 
       <Text accessibilityRole="header" style={styles.title}>{c.title}</Text>
       <Text style={styles.body}>{c.body}</Text>
       {due ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ busy: startingRecall }}
-          onPress={onStartRecall}
-          style={({ pressed }) => [styles.recall, pressed && styles.dim]}
-        >
-          <Text style={styles.recallText}>
-            {startingRecall ? 'Starting…' : `Do your ${due.cards} due ${due.cards === 1 ? 'card' : 'cards'}`}
-            <Text style={styles.recallExtra}>{` · ${due.minutes} min`}</Text>
-          </Text>
-        </Pressable>
+        <Button variant="onDark" busy={startingRecall} label={startingRecall ? 'Starting…' : `Do your ${due.cards} due ${due.cards === 1 ? 'card' : 'cards'} · ${due.minutes} min`} onPress={onStartRecall} />
       ) : null}
       {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min. Want a head start? It is optional.`} /> : null}
       {next ? (
-        <Pressable accessibilityRole="button" onPress={() => onOpen(next.slug)} style={({ pressed }) => [styles.extra, pressed && styles.dim]}>
-          <Text style={styles.extraText}>Read tomorrow's topic now</Text>
-        </Pressable>
+        <Button variant="secondary" label="Read tomorrow's topic now" onPress={() => onOpen(next.slug)} colors={ON_INK} />
       ) : status === 'doneToday' ? null : (
-        <Pressable accessibilityRole="button" onPress={onRefresh} style={({ pressed }) => [styles.extra, pressed && styles.dim]}>
-          <Text style={styles.extraText}>Check again</Text>
-        </Pressable>
+        <Button variant="secondary" label="Check again" onPress={onRefresh} colors={ON_INK} />
       )}
     </View>
   );
@@ -68,10 +57,4 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.onAccent },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.asideText },
-  extra: { minHeight: 48, borderRadius: radius.lg, borderWidth: 1, borderColor: color.asideLine, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, marginTop: space.xs },
-  extraText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.onAccent },
-  recall: { minHeight: 50, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, marginTop: space.xs },
-  recallText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
-  recallExtra: { fontFamily: font.ui, color: color.onAccentSoft },
-  dim: { opacity: 0.85 },
 });

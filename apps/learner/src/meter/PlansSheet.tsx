@@ -1,11 +1,11 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
 import { color, font, radius, touchTarget, type } from '@skillrx/tokens';
-import { StatePanel, useDialogLayout } from '@skillrx/ui';
+import { Button, StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
 import { noticeFor, payLine } from '../checkout/model';
-import { OFFLINE_TITLE } from '../states/copy';
+import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { whenBack } from './model';
@@ -87,15 +87,12 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
             {noticeFor(phase) ? (
               <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
             ) : (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityState={{ disabled: !canBuy || busy, busy }}
-                disabled={!canBuy || busy || !plan}
+              <Button
+                label={!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}
+                busy={busy}
+                disabled={!canBuy || !plan}
                 onPress={() => plan && subscribe.start(plan)}
-                style={({ pressed }) => [styles.primary, !canBuy && styles.primaryOff, (pressed || busy) && canBuy && styles.dim]}
-              >
-                <Text style={canBuy ? styles.primaryText : styles.primaryOffText}>{!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}</Text>
-              </Pressable>
+              />
             )}
             <Text style={styles.small}>
               {payLine(canBuy, subscribe.via, Platform.OS)}
@@ -104,9 +101,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
-          <Pressable accessibilityRole="button" onPress={reason === 'limit' && onLeave ? onLeave : onClose} style={styles.link}>
-            <Text style={styles.linkText}>{reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'}</Text>
-          </Pressable>
+          <Button variant="link" label={reason === 'limit' ? (back?.startsWith('tomorrow') ? 'Come back tomorrow' : 'Come back later') : 'Not now'} onPress={reason === 'limit' && onLeave ? onLeave : onClose} />
         </View>
       </ScrollView>
     </View>
@@ -135,8 +130,8 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
       <StatePanel
         framed={false}
         announce={load.offline ? 'status' : 'alert'}
-        title={load.offline ? OFFLINE_TITLE : "Couldn't load the plans."}
-        body={load.offline ? "The plans load as soon as you're back. Your place is saved." : 'Your place is saved. Try again.'}
+        title={load.offline ? OFFLINE_COPY.title : "Couldn't load the plans."}
+        body={load.offline ? OFFLINE_COPY.body : 'Your place is saved. Try again.'}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
     );
@@ -169,13 +164,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   cell: { width: '50%' },
   benefit: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  primary: { minHeight: 52, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
-  primaryOff: { backgroundColor: color.meterTint },
-  primaryOffText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.textSecondary },
-  primaryText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
-  dim: { opacity: 0.85 },
   small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center' },
-  link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 12 },
-  linkText: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
 });

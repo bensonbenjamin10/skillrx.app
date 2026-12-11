@@ -25,7 +25,7 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
 
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
- * the server with Rx's reason and one Start (recall first while cards are due, R1-07), this week and the path. Phone stacks the cards over a tab bar; tablet
+ * the server with Rx's reason and one Start (recall first while cards are due, R1-07), this week and the path (on every size). Phone stacks the cards over a tab bar; tablet
  * and web put the session beside the path when the window has room for two columns. The stage chip and Me → "Change
  * my goal" open the switch (spine step 14); a saved switch reloads Today. A finished doctor whose goal can no longer be
  * planned is sent to the switch, not back into onboarding.
@@ -92,7 +92,7 @@ export function TodayScreen() {
           <View style={two ? styles.main : undefined}>{main}</View>
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {lc === 'desktop' ? <PathCard today={today} web /> : <WeekCard today={today} layoutClass={lc} />}
-            {lc === 'tablet' ? <PathCard today={today} web={false} /> : null}
+            {lc !== 'desktop' ? <PathCard today={today} web={false} /> : null}
           </View>
         </View>
         {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}

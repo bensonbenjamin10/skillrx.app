@@ -1,7 +1,8 @@
 import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, font, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
 import { useLayoutEffect, useRef } from 'react';
 import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
 import { ratingHint, type ForgotNext } from './model';
@@ -57,40 +58,25 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx }: 
           {RATINGS.map((r) => {
             // Rx's suggestion is the filled button; with none, Got it is, as on the approved board.
             const main = suggested ? r.rating === suggested : r.rating === 'gotIt';
-            const hint = ratingHint(r.rating, card, forgot);
             return (
-              <Pressable
+              <Button
                 key={r.rating}
-                accessibilityRole="button"
-                accessibilityLabel={`${r.label}, ${hint}`}
+                label={r.label}
+                hint={ratingHint(r.rating, card, forgot)}
+                variant={main ? 'primary' : 'secondary'}
                 onPress={() => onRateNow(r.rating)}
-                style={({ pressed }) => [styles.button, main ? styles.main : styles.plain, pressed && styles.dim]}
-              >
-                <Text style={[styles.label, main && styles.labelMain]}>{r.label}</Text>
-                <Text style={[styles.hint, main && styles.hintMain]}>{hint}</Text>
-              </Pressable>
+                style={styles.one}
+              />
             );
           })}
         </View>
       ) : pair ? (
         <View style={styles.row}>
-          <Pressable accessibilityRole="button" onPress={show} style={({ pressed }) => [styles.button, styles.plain, pressed && styles.dim]}>
-            <Text style={styles.label}>{rx.both ? RX_COPY.justShow : RX_COPY.show}</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ busy: rx.checking, disabled: rx.checking || !rx.draft }}
-            disabled={rx.checking || !rx.draft}
-            onPress={rx.onCheck}
-            style={({ pressed }) => [styles.button, styles.main, !rx.draft && !rx.checking && styles.off, pressed && styles.dim]}
-          >
-            <Text style={[styles.label, styles.labelMain]}>{rx.checking ? RX_COPY.checking : RX_COPY.check}</Text>
-          </Pressable>
+          <Button label={rx.both ? RX_COPY.justShow : RX_COPY.show} variant="secondary" onPress={show} style={styles.one} />
+          <Button label={rx.checking ? RX_COPY.checking : RX_COPY.check} busy={rx.checking} disabled={!rx.draft} onPress={rx.onCheck} style={styles.one} />
         </View>
       ) : (
-        <Pressable accessibilityRole="button" onPress={show} style={({ pressed }) => [styles.button, styles.main, styles.show, pressed && styles.dim]}>
-          <Text style={[styles.label, styles.labelMain]}>Show answer</Text>
-        </Pressable>
+        <Button label="Show answer" onPress={show} />
       )}
     </View>
   );
@@ -100,14 +86,5 @@ const styles = StyleSheet.create({
   box: { gap: 10 },
   ask: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 10 },
-  button: { flex: 1, minHeight: 56, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: space.sm },
-  show: { flex: 0 },
-  plain: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
-  main: { backgroundColor: color.teal },
-  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
-  labelMain: { color: color.onAccent },
-  hint: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
-  hintMain: { color: color.onAccentSoft },
-  dim: { opacity: 0.85 },
-  off: { opacity: 0.5 },
+  one: { flex: 1 },
 });

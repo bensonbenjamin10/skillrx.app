@@ -1,7 +1,8 @@
 import type { DailyMinutes, OnboardingOptions, PathProfile } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { GoalEditor, type Editing } from '../onboarding/GoalEditor';
 import { GoalRows, type GoalRow } from '../onboarding/GoalRows';
 import { toggle } from '../onboarding/goal';
@@ -41,9 +42,7 @@ export function GoalSection({ options, shown, minutes, onSpecialty, onExam, onDa
           <Text style={styles.value}>{shown ? goalLine(options, shown) : '…'}</Text>
           <Text style={styles.sub}>Main goal</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel="Change your main goal" onPress={() => setOpen(!open)} style={styles.change}>
-          <Text style={styles.link}>{open ? 'Done' : 'Change'}</Text>
-        </Pressable>
+        <Button variant="link" label={open ? 'Done' : 'Change'} accessibilityLabel="Change your main goal" onPress={() => setOpen(!open)} />
       </View>
       {open && shown ? (
         <View style={styles.editor}>
@@ -64,8 +63,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   value: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
-  change: { minWidth: touchTarget, minHeight: touchTarget, paddingHorizontal: space.sm + 2, alignItems: 'center', justifyContent: 'center' },
-  link: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   editor: { gap: space.sm },
   label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, marginTop: space.xs },
 });

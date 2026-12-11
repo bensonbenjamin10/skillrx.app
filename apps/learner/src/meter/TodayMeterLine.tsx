@@ -1,8 +1,9 @@
 import type { Meter } from '@skillrx/contracts';
-import { color, font, touchTarget, type } from '@skillrx/tokens';
+import { color, font, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../checkout/useSubscribe';
 import { useSession } from '../session/context';
 import { todayLine } from './model';
@@ -43,9 +44,7 @@ export function TodayMeterLine() {
   return (
     <View style={styles.row}>
       <Text style={styles.text}>{line}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="See plans" onPress={() => setOpen(true)} style={styles.link}>
-        <Text style={styles.plans}>Plans</Text>
-      </Pressable>
+      <Button variant="link" label="Plans" accessibilityLabel="See plans" onPress={() => setOpen(true)} />
       <PlansSheet open={open} reason="browse" meter={meter} onClose={() => setOpen(false)} subscribe={subscribe} />
     </View>
   );
@@ -54,6 +53,4 @@ export function TodayMeterLine() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 4 },
   text: { flex: 1, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
-  link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 4 },
-  plans: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.teal },
 });

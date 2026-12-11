@@ -1,7 +1,7 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import type { LayoutClass } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button, type LayoutClass } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
 import { topicLine } from './labels';
 import { RxLine } from './RxLine';
 import { SessionStep } from './SessionStep';
@@ -24,7 +24,8 @@ interface Props {
  * Today's session (spine step 10, boards "Today", "Today, tablet", "Today, web"): one ordered session on an ink card,
  * recall then the topic then questions, each with its time, Rx's reason, and one Start. Recall (R1-07) leads while
  * cards are still to rate (Start opens it) and shows a tick once today's are done (Start opens the topic); the
- * question set appears when the server sends one.
+ * question set appears when the server sends one. The note's sections show on every size ("In today's note"), and Start
+ * is the card's full width.
  */
 export function SessionCard({ session, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall }: Props) {
   const large = layoutClass !== 'phone';
@@ -53,7 +54,7 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
         ))}
       </View>
       <View style={styles.foot}>
-        {large && t.sections.length ? (
+        {t.sections.length ? (
           <View style={styles.chips}>
             <Text style={styles.chipsLabel}>In today's note</Text>
             {t.sections.map((s) => (
@@ -63,18 +64,7 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
         ) : null}
         <RxLine text={session.reason} large={large} />
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${start.label}, ${start.extra}`}
-        accessibilityState={{ busy: startingRecall && !!session.recall }}
-        onPress={start.press}
-        style={({ pressed }) => [styles.start, layoutClass === 'desktop' && styles.startWeb, pressed && styles.dim]}
-      >
-        <Text style={styles.startText}>
-          {start.label}
-          <Text style={styles.startExtra}>{` · ${start.extra}`}</Text>
-        </Text>
-      </Pressable>
+      <Button variant="onDark" label={`${start.label} · ${start.extra}`} busy={startingRecall && !!session.recall} onPress={start.press} />
     </View>
   );
 }
@@ -92,9 +82,4 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' },
   chipsLabel: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
   chip: { fontFamily: font.ui, fontSize: type.caption.size, color: color.onAccent, backgroundColor: color.sessionChip, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 10, overflow: 'hidden' },
-  start: { minHeight: 50, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
-  startWeb: { alignSelf: 'flex-start', minHeight: 48, borderRadius: radius.md, paddingHorizontal: space.xxxl },
-  startText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
-  startExtra: { fontFamily: font.ui, color: color.onAccentSoft },
-  dim: { opacity: 0.85 },
 });

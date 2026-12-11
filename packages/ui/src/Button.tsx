@@ -24,6 +24,8 @@ export interface ButtonProps {
   style?: StyleProp<ViewStyle>;
   /** A link that ends a list: red text, for "Sign out". */
   destructive?: boolean;
+  /** `radio` for a chip in a radiogroup. */
+  accessibilityRole?: 'button' | 'radio' | 'link';
   accessibilityLabel?: string;
   accessibilityHint?: string;
   testID?: string;
@@ -33,15 +35,15 @@ export interface ButtonProps {
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size = 'lg', disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size = 'lg', disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : size];
   const fg = destructive ? color.danger : labelColor(variant, c, selected);
-  const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(variant === 'chip' ? { selected: !!selected } : {}) };
+  const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(variant === 'chip' ? { selected: !!selected, checked: accessibilityRole === 'radio' ? !!selected : undefined } : {}) };
   const box: ViewStyle =
     variant === 'link'
       ? { minHeight: touchTarget, paddingHorizontal: space.sm }
-      : { minHeight: hint ? s.height + 4 : s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: s.padding };
+      : { minHeight: s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: s.padding };
   const fill: ViewStyle =
     variant === 'primary' || variant === 'onDark'
       ? { backgroundColor: c.accent }
@@ -54,7 +56,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'lg', disab
           : {};
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={accessibilityRole}
       accessibilityState={state}
       accessibilityLabel={accessibilityLabel ?? (hint ? `${label}, ${hint}` : undefined)}
       accessibilityHint={accessibilityHint}

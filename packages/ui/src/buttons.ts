@@ -42,7 +42,7 @@ export const APP_BUTTON_COLORS: ButtonColors = {
   outline: color.control,
   surface: color.surface,
   chipText: color.ink,
-  selected: color.ink,
+  selected: color.teal,
   onSelected: color.onAccent,
 };
 

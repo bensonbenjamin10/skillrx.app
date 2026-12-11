@@ -1,5 +1,6 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -8,7 +9,7 @@ import { plain } from './model';
 import { OptionRow } from './OptionRow';
 import { optionState } from './options';
 import { StillConfused } from './StillConfused';
-import { useReaderTheme } from './theme';
+import { readerButtons, useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
 
 interface Props {
@@ -79,21 +80,15 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
           </View>
           <View style={styles.links}>
             {!correct && showBlock ? (
-              <Pressable accessibilityRole="button" onPress={showBlock.go} style={styles.link}>
-                <Text style={[styles.linkText, { color: t.tealText }]}>{`↩ Show me ${showBlock.noun}`}</Text>
-              </Pressable>
+              <Button variant="link" label={`↩ Show me ${showBlock.noun}`} onPress={showBlock.go} colors={readerButtons(t)} />
             ) : null}
             {offerDeck ? (
-              <Pressable accessibilityRole="button" onPress={() => setDeck(true)} style={styles.link}>
-                <Text style={[styles.linkText, { color: t.tealText }]}>Still confused?</Text>
-              </Pressable>
+              <Button variant="link" label="Still confused?" onPress={() => setDeck(true)} colors={readerButtons(t)} />
             ) : null}
           </View>
         </>
       )}
-      <Pressable accessibilityRole="button" onPress={onClose} style={({ pressed }) => [styles.keep, { backgroundColor: t.teal }, pressed && styles.dim]}>
-        <Text style={[styles.keepText, { color: t.onAccent }]}>Keep reading</Text>
-      </Pressable>
+      <Button label="Keep reading" onPress={onClose} colors={readerButtons(t)} style={styles.keep} />
     </View>
   );
 }
@@ -111,9 +106,5 @@ const styles = StyleSheet.create({
   body: { gap: 8 },
   para: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  link: { minHeight: touchTarget, justifyContent: 'center' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
-  keep: { alignSelf: 'flex-end', height: 48, paddingHorizontal: 22, borderRadius: radius.lg, justifyContent: 'center', marginTop: 4 },
-  keepText: { fontFamily: font.uiSemibold, fontSize: type.body.size },
-  dim: { opacity: 0.85 },
+  keep: { marginTop: 4 },
 });

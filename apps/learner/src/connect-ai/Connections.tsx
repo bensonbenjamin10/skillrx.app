@@ -1,8 +1,9 @@
 import type { McpConnectionList } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import { StateView } from '../onboarding/StateView';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { API_URL } from '../api';
 import { useSession } from '../session/context';
 import { APP_NAME, type ConsentProblem, PROBLEM_WORDS, problemOf } from './words';
@@ -61,9 +62,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
                   {c.lastUsedAt ? ` · last used ${day(c.lastUsedAt)}` : ''}
                 </Text>
               </View>
-              <Pressable accessibilityRole="button" onPress={() => void disconnect(c.id)} disabled={busy === c.id} style={styles.hit}>
-                <Text style={styles.disconnect}>{busy === c.id ? 'Disconnecting…' : 'Disconnect'}</Text>
-              </Pressable>
+              <Button variant="link" destructive label={busy === c.id ? 'Disconnecting…' : 'Disconnect'} onPress={() => void disconnect(c.id)} disabled={busy === c.id} />
             </View>
           ))
         : null}
@@ -83,6 +82,4 @@ const styles = StyleSheet.create({
   itemText: { flex: 1, gap: 2 },
   itemName: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
   itemMeta: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
-  hit: { minHeight: touchTarget, justifyContent: 'center' },
-  disconnect: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.danger },
 });

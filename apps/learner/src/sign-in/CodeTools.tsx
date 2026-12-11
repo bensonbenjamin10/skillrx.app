@@ -1,7 +1,8 @@
 import type { CodeChannel } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
 import * as Clipboard from 'expo-clipboard';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { CODE_LENGTH } from './CodeCells';
 
 interface Props {
@@ -32,9 +33,7 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
   const waiting = secondsLeft > 0;
   return (
     <View style={styles.row}>
-      <Pressable accessibilityRole="button" disabled={busy} onPress={() => void paste()} style={styles.chip}>
-        <Text style={styles.chipText}>Paste code from {LABEL[channel]}</Text>
-      </Pressable>
+      <Button variant="chip" disabled={busy} label={`Paste code from ${LABEL[channel]}`} onPress={() => void paste()} />
       {waiting ? (
         <Text style={styles.wait} accessibilityLiveRegion="polite">
           Resend in {mmss(secondsLeft)}
@@ -42,13 +41,9 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
         </Text>
       ) : (
         <View style={styles.links}>
-          <Pressable accessibilityRole="button" disabled={busy} onPress={() => onResend()} style={styles.hit}>
-            <Text style={styles.link}>Send again</Text>
-          </Pressable>
+          <Button variant="link" disabled={busy} label="Send again" onPress={() => onResend()} />
           {alternatives.map((a) => (
-            <Pressable key={a} accessibilityRole="button" disabled={busy} onPress={() => onResend(a)} style={styles.hit}>
-              <Text style={styles.link}>Get it by {LABEL[a]} instead</Text>
-            </Pressable>
+            <Button key={a} variant="link" disabled={busy} label={`Get it by ${LABEL[a]} instead`} onPress={() => onResend(a)} />
           ))}
         </View>
       )}
@@ -58,10 +53,6 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
 
 const styles = StyleSheet.create({
   row: { marginTop: 14, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.tealTint },
-  chipText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
   wait: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  hit: { minHeight: 44, justifyContent: 'center' },
-  link: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
 });
