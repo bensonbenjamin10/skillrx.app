@@ -6,6 +6,7 @@ import { ContentModule } from './modules/content';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
 import { LearningModule } from './modules/learning';
+import { MessagingModule } from './modules/messaging';
 import { OpsModule } from './modules/ops';
 import { PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
@@ -17,7 +18,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule],
+      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule, MessagingModule],
       providers: [{ provide: ENV, useValue: env }, verificationProvider, mcpEndpointProvider],
       exports: [ENV, verificationProvider, mcpEndpointProvider],
     };

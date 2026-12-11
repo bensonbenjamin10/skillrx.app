@@ -44,3 +44,20 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
   });
 });
+
+describe('app frame (Today)', () => {
+  it('phone: a tab bar under the screen and one column between 16-pt gutters (board "Today")', async () => {
+    const { appLayoutFor } = await import('./layout');
+    expect(appLayoutFor(390)).toMatchObject({ nav: 'bar', navWidth: 0, gutter: 16, contentWidth: 358, columns: 1 });
+  });
+  it('tablet: a 96-pt rail, two columns in landscape, one in portrait (board "Today, tablet")', async () => {
+    const { appLayoutFor } = await import('./layout');
+    expect(appLayoutFor(1194)).toMatchObject({ nav: 'rail', navWidth: 96, contentWidth: 1018, columns: 2 });
+    expect(appLayoutFor(834)).toMatchObject({ nav: 'rail', columns: 1 });
+  });
+  it('web: a 240-pt sidebar and a main column capped at 1160 (board "Today, web")', async () => {
+    const { appLayoutFor } = await import('./layout');
+    expect(appLayoutFor(1440)).toMatchObject({ nav: 'sidebar', navWidth: 240, contentWidth: 1120, columns: 2 });
+    expect(appLayoutFor(2560).contentWidth).toBe(1160);
+  });
+});

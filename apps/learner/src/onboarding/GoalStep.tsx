@@ -2,20 +2,23 @@ import type { DailyMinutes } from '@skillrx/contracts';
 import { useLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
+import { deviceTimeZone } from '../first-win/reminder';
 import { GoalChat } from './GoalChat';
 import type { Editing } from './GoalEditor';
 import { GoalPhone } from './GoalPhone';
 import { OnboardingFrame } from './OnboardingFrame';
 import { StateView } from './StateView';
+import { useSession } from '../session/context';
 import { useOnboarding } from './useOnboarding';
 
 /**
  * Spine steps 5–7: goal (specialty, exam), the exam date pre-filled from its usual calendar, and the daily time with
- * the server's preview; "Start my taster topic" finishes onboarding. Every tap saves, so leaving and coming back
+ * the server's preview; "Start my taster topic" finishes onboarding and opens the taster. Every tap saves, so leaving and coming back
  * resumes here with the answers kept.
  */
 export function GoalStep() {
   const { load, save, saving, saveError, retry } = useOnboarding();
+  const { client } = useSession();
   const desktop = useLayout('chat', true).layoutClass === 'desktop';
   const [editing, setEditing] = useState<Editing>(null);
   const [tapped, setTapped] = useState<DailyMinutes | null>(null);
@@ -37,11 +40,18 @@ export function GoalStep() {
   };
   const onStart = async () => {
     setStarting(true);
-    const done = await save({ ...(tapped ? { dailyMinutes: tapped } : {}), complete: true });
+    // The device's zone rides with the finishing save, so Today's days are the doctor's own from the first day.
+    const done = await save({ ...(tapped ? { dailyMinutes: tapped } : {}), complete: true, timezone: deviceTimeZone() });
+    if (!done) return setStarting(false);
+    // Spine step 8: straight into the taster when the plan starts with it; otherwise (not published yet) Today says so.
+    const taster = await client.path
+      .today()
+      .then(({ today }) => (today?.session?.topic.taster ? today.session.topic.slug : null))
+      .catch(() => null);
     setStarting(false);
-    if (!done) return;
     if (router.canDismiss()) router.dismissAll();
-    router.replace('/home');
+    if (taster) router.replace({ pathname: '/topic/[slug]', params: { slug: taster } });
+    else router.replace('/today');
   };
   const props = {
     options,

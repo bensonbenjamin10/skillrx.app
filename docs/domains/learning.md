@@ -9,10 +9,11 @@ owns cards and daily recall, and later block mastery (canon 07 part 9).
 | Table | Columns | Notes |
 | --- | --- | --- |
 | `learning.positions` | `doctor_id`, `topic_slug` (pk together), `block_id`, `topic_version`, `at`, `updated_at` | One row per doctor and topic. `at` is when a device saw that block on its reading line, in server time. |
+| `learning.completions` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `reading_seconds` (0–14400), `completed_at` | A finished topic. The first finish wins (`on conflict do nothing`): a retry or a second device keeps the first row. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006` and `0007` (counting across versions, `correct_option`), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`) and `0010` (completions), generated.
 
 ## Endpoints
 
@@ -24,6 +25,14 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 | `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses }`: the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
 | `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns the position as stored afterwards, which is a newer device's when this save was older. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
 | `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct` and `counted`), the right option it was graded against, the marks after it, and the misses on this question. |
+
+| `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
+| `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ blocksRead, checks, checksAnswered, checksRight }` from the live version (teaching blocks, i.e. not headings or questions; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
+
+`GET …/state` also carries `completedAt` (null until finished).
+
+`ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
+and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, position save or finish.
 
 ## Invariants
 

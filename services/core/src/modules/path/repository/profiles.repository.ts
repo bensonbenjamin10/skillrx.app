@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DailyMinutes, SegmentId } from '@skillrx/contracts';
+import type { DailyMinutes, Reminder, SegmentId } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { profiles } from '@skillrx/db/schema/path';
-import { eq } from 'drizzle-orm';
+import { and, eq, isNotNull } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
-import type { Profiles } from './profiles';
+import type { Profiles, Reminders, ReminderSettings } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -24,12 +24,46 @@ const toState = (r: Row): ProfileState => ({
 });
 
 @Injectable()
-export class DrizzleProfiles implements Profiles {
+export class DrizzleProfiles implements Profiles, Reminders {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
   async find(doctorId: string): Promise<ProfileState | null> {
     const [r] = await this.handle.db.select().from(profiles).where(eq(profiles.doctorId, doctorId)).limit(1);
     return r ? toState(r) : null;
+  }
+
+  async settings(doctorId: string): Promise<ReminderSettings> {
+    const [r] = await this.handle.db
+      .select({ time: profiles.reminderTime, timezone: profiles.timezone, push: profiles.reminderPush, whatsapp: profiles.reminderWhatsapp })
+      .from(profiles)
+      .where(eq(profiles.doctorId, doctorId))
+      .limit(1);
+    return {
+      reminder: r?.time && r.timezone ? { time: r.time, timezone: r.timezone, push: r.push, whatsapp: r.whatsapp } : null,
+      timezone: r?.timezone ?? null,
+    };
+  }
+
+  async setReminder(doctorId: string, r: Reminder, now: Date): Promise<boolean> {
+    return this.onFinished(doctorId, { reminderTime: r.time, timezone: r.timezone, reminderPush: r.push, reminderWhatsapp: r.whatsapp, updatedAt: now });
+  }
+
+  async clearReminder(doctorId: string, now: Date): Promise<boolean> {
+    return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, updatedAt: now });
+  }
+
+  async setTimezone(doctorId: string, timezone: string, now: Date): Promise<void> {
+    await this.handle.db.update(profiles).set({ timezone, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+  }
+
+  /** Writes `set` on a finished profile; false (nothing written) before onboarding is finished. */
+  private async onFinished(doctorId: string, set: Partial<typeof profiles.$inferInsert>): Promise<boolean> {
+    const done = await this.handle.db
+      .update(profiles)
+      .set(set)
+      .where(and(eq(profiles.doctorId, doctorId), isNotNull(profiles.completedAt)))
+      .returning({ doctorId: profiles.doctorId });
+    return done.length > 0;
   }
 
   async update<E>(

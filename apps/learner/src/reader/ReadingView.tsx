@@ -1,9 +1,9 @@
 import type { Confidence, OptionKey } from '@skillrx/contracts';
-import { font, radius, readerTheme, touchTarget } from '@skillrx/tokens';
+import { font, readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
@@ -13,9 +13,11 @@ import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
+import { NoteEnd } from './NoteEnd';
 import { useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
+import { useFinish } from './useFinish';
 import { usePosition } from './usePosition';
 import type { TopicData } from './useTopicData';
 import { WarmupStrip } from './WarmupStrip';
@@ -43,6 +45,10 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   const questions = useMemo(() => questionIndex(topic), [topic]);
   const { answers, marks, misses, answer, retry } = useAnswers(slug, state);
   const pos = usePosition(slug, ids, state.position);
+  const lastId = ids[ids.length - 1];
+  const { saveAt } = pos;
+  const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
+  const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
   const [tucked, setTucked] = useState(false);
@@ -137,12 +143,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </View>
-      <View style={[styles.end, { borderTopColor: t.border }]}>
-        <Text style={[styles.endText, { color: t.muted }]}>That's the note. Your place and answers are saved on every device you use.</Text>
-        <Pressable accessibilityRole="button" onPress={onClose} style={({ pressed }) => [styles.done, { backgroundColor: t.teal }, pressed && styles.dim]}>
-          <Text style={[styles.doneText, { color: t.onAccent }]}>Done</Text>
-        </Pressable>
-      </View>
+      <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />
     </ReaderScreen>
   );
 }
@@ -152,9 +153,4 @@ const styles = StyleSheet.create({
   top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
   title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
   titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },
-  end: { marginTop: 18, paddingTop: 18, borderTopWidth: 1, gap: 12 },
-  endText: { fontFamily: font.ui, fontSize: 14, lineHeight: 20 },
-  done: { alignSelf: 'flex-start', minHeight: touchTarget + 4, paddingHorizontal: 22, borderRadius: radius.lg, justifyContent: 'center' },
-  doneText: { fontFamily: font.uiSemibold, fontSize: 16 },
-  dim: { opacity: 0.85 },
 });

@@ -7,8 +7,8 @@ export const OnboardingStep = z.enum(['stage', 'goal', 'done']);
 export type OnboardingStep = z.infer<typeof OnboardingStep>;
 
 /**
- * What the goal step shows under the daily-time chips, computed by the server (rule 7). PROVISIONAL: a simple
- * formula until the planner (R1-06) plans from the real topic map; see docs/domains/path.md.
+ * What the goal step shows under the daily-time chips, computed by the server's planner (rule 7) from the live topic
+ * map of the doctor's textbook; see docs/domains/path.md.
  */
 export const PathPreview = z.object({
   /** Whole months from today to the exam ("That's 17 months"). */
@@ -21,9 +21,33 @@ export const PathPreview = z.object({
   firstMock: z.iso.date(),
   /** Rounds at every daily time on offer, for "15 min gives one round · 45 min gives three". */
   roundsByMinutes: z.array(z.object({ minutes: DailyMinutes, rounds: z.number().int().nonnegative() })),
-  provisional: z.literal(true),
+  /**
+   * True while the published topics add up to less than the textbook's planned pass: the length of a pass is then the
+   * curriculum's estimate, not the sum of real notes. False once the live map is at least that long.
+   */
+  provisional: z.boolean(),
 });
 export type PathPreview = z.infer<typeof PathPreview>;
+
+/** "HH:MM" on a 24-hour clock. */
+export const ReminderTime = z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/, 'a time as HH:MM');
+
+/** An IANA time zone name as a device reports it ("Asia/Kolkata"); the server checks it is one it knows. */
+export const TimeZoneId = z.string().min(1).max(64).regex(/^[A-Za-z0-9_+\-/]+$/, 'a time zone name');
+
+/**
+ * The daily reminder (spine step 9): a time in the doctor's time zone, and the channels they chose. Sending it is a
+ * later item; the choice is the server's from now on.
+ */
+export const Reminder = z.object({ time: ReminderTime, timezone: TimeZoneId, push: z.boolean(), whatsapp: z.boolean() });
+export type Reminder = z.infer<typeof Reminder>;
+/** Set or change the reminder, or `{ off: true }` to turn it off: no time, no channels (the time zone is kept). */
+export const ReminderOff = z.object({ off: z.literal(true) }).strict();
+export const PutReminderBody = z.union([Reminder.strict(), ReminderOff]);
+export type PutReminderBody = z.infer<typeof PutReminderBody>;
+/** `reminder` is null once it is turned off. */
+export const ReminderResponse = z.object({ reminder: Reminder.nullable() });
+export type ReminderResponse = z.infer<typeof ReminderResponse>;
 
 export const PathProfile = z.object({
   segment: SegmentId.nullable(),
@@ -40,6 +64,10 @@ export const PathProfile = z.object({
   completedAt: z.iso.datetime().nullable(),
   /** Present once there is an exam date and a daily time. */
   preview: PathPreview.nullable(),
+  /** When Rx reminds the doctor each day; null until they set it after their first win, or once they turn it off. */
+  reminder: Reminder.nullable(),
+  /** The doctor's time zone, from their device (onboarding's finishing save, or the reminder); null before either. */
+  timezone: TimeZoneId.nullable(),
 });
 export type PathProfile = z.infer<typeof PathProfile>;
 
@@ -50,7 +78,8 @@ export type PathProfileResponse = z.infer<typeof PathProfileResponse>;
 /**
  * Save some answers. Anything left out keeps its value. The server fills what follows from an answer: a new stage
  * gets its usual exam (and specialty) when the old ones don't apply; a new exam or residency year gets the exam's
- * usual date unless `targetDate` is given. `complete: true` finishes onboarding and needs every answer.
+ * usual date unless `targetDate` is given. `complete: true` finishes onboarding and needs every answer. `timezone`: the
+ * device's IANA zone (the app sends it with `complete`), so Today's days are the doctor's own before any reminder.
  */
 export const UpdatePathProfileBody = z
   .object({
@@ -61,12 +90,85 @@ export const UpdatePathProfileBody = z
     targetDate: z.iso.date(),
     dailyMinutes: DailyMinutes,
     complete: z.literal(true),
+    timezone: TimeZoneId,
   })
   .partial()
   .strict();
 export type UpdatePathProfileBody = z.input<typeof UpdatePathProfileBody>;
 
+/** A topic as Today shows it, with the doctor's own time estimate. */
+export const TodayTopic = z.object({
+  slug: z.string(),
+  title: z.string(),
+  chapter: z.object({ number: z.number().int(), title: z.string() }),
+  highYield: z.boolean(),
+  /** The doctor's estimate: the note's minutes at their depth, adjusted by their reading pace once there is one. */
+  minutes: z.number().int().positive(),
+  /** The note's minutes at their depth, before the pace adjustment. */
+  noteMinutes: z.number().int().positive(),
+  checks: z.number().int().nonnegative(),
+  sections: z.array(z.string()),
+  /** The free taster topic (spine step 8): never metered. */
+  taster: z.boolean(),
+});
+export type TodayTopic = z.infer<typeof TodayTopic>;
+
+/**
+ * Today (spine step 10): one ordered session (recall, then the topic, then questions) planned to the daily time, with
+ * Rx's one-line reason, the exam countdown and the doctor's progress. Every number is the server's.
+ *
+ * `status`: `ready` a session to start (the first unfinished topic: one the schedule placed on or before today, or the
+ * next ahead when nothing was finished today); `doneToday` something was finished today and nothing due by today is
+ * left (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
+ */
+export const Today = z.object({
+  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
+  /** The doctor's date today, in their device's time zone (sent with onboarding and the reminder; India before either). */
+  date: z.iso.date(),
+  exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative(), monthsLeft: z.number().int().nonnegative() }),
+  dailyMinutes: DailyMinutes,
+  /** False while a topic the schedule placed before today is unfinished; null before the plan has a day behind it. */
+  onPace: z.boolean().nullable(),
+  session: z
+    .object({
+      /** Planned minutes of this session: the topic's reading time at the doctor's pace (plus recall and questions, once they exist). */
+      minutes: z.number().int().positive(),
+      /** Due cards (R1-07). Null until there are cards to recall. */
+      recall: z.object({ cards: z.number().int().positive(), minutes: z.number().int().positive() }).nullable(),
+      topic: TodayTopic,
+      /** A question set after the note. Null until there is a question bank to draw from. */
+      questions: z.object({ count: z.number().int().positive(), minutes: z.number().int().positive(), title: z.string() }).nullable(),
+      reason: z.string(),
+    })
+    .nullable(),
+  /** With `doneToday`: tomorrow's topic, which the doctor may start now as an extra. */
+  next: TodayTopic.nullable(),
+  /** True until the doctor finishes their first topic ("No recall yet. Cards start after your first topic."). */
+  firstDay: z.boolean(),
+  progress: z.object({
+    topicsDone: z.number().int().nonnegative(),
+    topicsTotal: z.number().int().nonnegative(),
+    /** Whole percent of the live path's minutes finished. */
+    percent: z.number().int().min(0).max(100),
+    week: z.number().int().positive(),
+    weeks: z.number().int().positive(),
+    /** The path's chapters in plan order with how much of each is done. */
+    chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
+  }),
+  /** Monday to Sunday of this week: whether the doctor read or answered anything that day. */
+  week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean() })).length(7), streak: z.number().int().nonnegative() }),
+  /** The first mock on the plan, if it is still ahead. */
+  firstMock: z.iso.date().nullable(),
+  reminder: Reminder.nullable(),
+});
+export type Today = z.infer<typeof Today>;
+/** `today` is null until onboarding is finished. */
+export const TodayResponse = z.object({ today: Today.nullable() });
+export type TodayResponse = z.infer<typeof TodayResponse>;
+
 export const pathRoutes = {
   getProfile: route({ method: 'GET', path: '/v1/path/profile', response: PathProfileResponse, auth: true }),
   updateProfile: route({ method: 'PUT', path: '/v1/path/profile', body: UpdatePathProfileBody, response: PathProfileResponse, auth: true }),
+  putReminder: route({ method: 'PUT', path: '/v1/path/reminder', body: PutReminderBody, response: ReminderResponse, auth: true }),
+  today: route({ method: 'GET', path: '/v1/today', response: TodayResponse, auth: true }),
 } as const;

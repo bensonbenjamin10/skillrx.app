@@ -13,7 +13,7 @@ export class CatalogueService {
   options(): OnboardingOptions {
     return {
       segments: SEGMENTS.map((s) => ({ ...s, examIds: [...s.examIds] })),
-      specialties: SPECIALTIES.map((s) => ({ ...s })),
+      specialties: SPECIALTIES.map(({ id, name, degree, textbook }) => ({ id, name, degree, textbook })),
       exams: EXAMS.map((e) => ({
         id: e.id,
         name: e.name,
@@ -42,6 +42,16 @@ export class CatalogueService {
   /** The textbook Rx sets for a goal: the specialty's, or the pilot subject's for stages without one. */
   textbook(specialtyId: string | null): string {
     return (this.specialty(specialtyId ?? PILOT_SPECIALTY_ID) ?? this.specialty(PILOT_SPECIALTY_ID)!).textbook;
+  }
+
+  /** The specialty a goal learns on: its own, or the pilot subject's for stages without one. */
+  learningSpecialtyId(specialtyId: string | null): string {
+    return this.specialty(specialtyId ?? PILOT_SPECIALTY_ID)?.id ?? PILOT_SPECIALTY_ID;
+  }
+
+  /** Minutes one pass through a specialty's notes is planned at, until the live notes add up to more. */
+  plannedPassMinutes(specialtyId: string | null): number {
+    return this.specialty(this.learningSpecialtyId(specialtyId))!.plannedPassMinutes;
   }
 
   defaultSpecialtyId(): string {

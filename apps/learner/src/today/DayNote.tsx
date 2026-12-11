@@ -1,0 +1,49 @@
+import type { Today } from '@skillrx/contracts';
+import { color, font, radius, space } from '@skillrx/tokens';
+import type { LayoutClass } from '@skillrx/ui';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { RxLine } from './RxLine';
+
+const COPY = {
+  doneToday: { title: 'All done for today.', body: 'Your place, answers and progress are saved.' },
+  noTopics: { title: 'Your first topics are being reviewed by doctors.', body: 'Rx plans your days from signed-off notes only. Your path starts here as soon as the first ones are live.' },
+  pathDone: { title: "You've finished every topic published so far.", body: 'More notes are being reviewed by doctors; Rx adds them to your path as they are signed off.' },
+} as const;
+
+/**
+ * Where the session card stands when there is no session (board "States"): all done for today (tomorrow's topic and an
+ * optional extra), nothing published yet for the doctor's textbook, or every live topic finished.
+ */
+export function DayNote({ today, layoutClass, onOpen, onRefresh }: { today: Today; layoutClass: LayoutClass; onOpen: (slug: string) => void; onRefresh: () => void }) {
+  const status = today.status === 'ready' ? 'doneToday' : today.status;
+  const c = COPY[status];
+  const next = today.next;
+  return (
+    <View style={[styles.card, layoutClass !== 'phone' && styles.cardLarge]} accessibilityRole="summary">
+      <Text style={styles.kicker}>Today's session</Text>
+      <Text accessibilityRole="header" style={styles.title}>{c.title}</Text>
+      <Text style={styles.body}>{c.body}</Text>
+      {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min. Want a head start? It is optional.`} /> : null}
+      {next ? (
+        <Pressable accessibilityRole="button" onPress={() => onOpen(next.slug)} style={({ pressed }) => [styles.extra, pressed && styles.dim]}>
+          <Text style={styles.extraText}>Read tomorrow's topic now</Text>
+        </Pressable>
+      ) : status === 'doneToday' ? null : (
+        <Pressable accessibilityRole="button" onPress={onRefresh} style={({ pressed }) => [styles.extra, pressed && styles.dim]}>
+          <Text style={styles.extraText}>Check again</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderRadius: 20, backgroundColor: color.ink, padding: 18, gap: 10 },
+  cardLarge: { borderRadius: 22, padding: 26, gap: space.md },
+  kicker: { fontFamily: font.uiSemibold, fontSize: 13, color: color.asideActive },
+  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.onAccent },
+  body: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.asideText },
+  extra: { minHeight: 48, borderRadius: radius.lg, borderWidth: 1, borderColor: color.asideLine, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, marginTop: space.xs },
+  extraText: { fontFamily: font.uiSemibold, fontSize: 15, color: color.onAccent },
+  dim: { opacity: 0.85 },
+});

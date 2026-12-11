@@ -41,7 +41,7 @@ export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailu
         <Text style={[styles.title, { color: t.ink }]}>{c.title}</Text>
         <Text style={[styles.body, { color: t.muted }]}>{c.body + ref}</Text>
         <Pressable accessibilityRole="button" onPress={c.retry ? onRetry : onClose} style={({ pressed }) => [styles.button, { backgroundColor: t.teal }, pressed && styles.dim]}>
-          <Text style={[styles.label, { color: t.onAccent }]}>{c.retry ? 'Try again' : 'Back home'}</Text>
+          <Text style={[styles.label, { color: t.onAccent }]}>{c.retry ? 'Try again' : 'Back to Today'}</Text>
         </Pressable>
       </View>
     </ReaderScreen>

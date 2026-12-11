@@ -31,7 +31,7 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | --- | --- | --- |
 | `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards. Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
-| `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version). Empty chapters left out. For the planner. |
+| `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks). Empty chapters left out. |
 | `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
 | `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. |
 | `GET /v1/admin/content/topics` | admin | Every topic: title, book, chapter, order, `learnerState` (`live` · `withdrawn` · `unpublished`), live version and reviewer, draft version and hash. |
@@ -234,7 +234,10 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
 - **The topic payload carries answers for offline reading; grading, attempts and access stay server-side.** Questions
   arrive with `correct` and the explanation so the reader works offline; attempts, Sure/Guess, results and the meter
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
-- The planner (R1-06) reads `GET /v1/books/:slug/toc`.
+- The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMap(specialtyId)` (content's index):
+  the TOC of that specialty's book with the most live topics, or null when none is live.
 - The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
-  null when the topic is not live. It never reads content's tables (`learning.md`).
+  null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's
+  summary), and `endBlockIds`, the blocks that end the note (the last two overall and the last two at each depth),
+  which learning's proof of reading checks before a first Finish. It never reads content's tables (`learning.md`).

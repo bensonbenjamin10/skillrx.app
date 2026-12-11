@@ -13,6 +13,7 @@ import { BooksService } from './service/catalogue.service';
 import { DraftsService } from './service/drafts.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
+import { TopicMapService } from './service/topic-map.service';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards. */
@@ -22,6 +23,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
   providers: [
     ReaderService,
     AnswerKeyService,
+    TopicMapService,
     DraftsService,
     PublishingService,
     BooksService,
@@ -29,6 +31,6 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: DOCUMENT_SCHEMA, useFactory: (env: Env) => documentSchemaFor(env), inject: [ENV] },
   ],
-  exports: [AnswerKeyService],
+  exports: [AnswerKeyService, TopicMapService],
 })
 export class ContentModule {}

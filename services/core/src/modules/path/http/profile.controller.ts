@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Inject, Put, UseGuards } from '@nestjs/common';
-import { routes, type PathProfileResponse } from '@skillrx/contracts';
+import { routes, type PathProfileResponse, type ReminderResponse } from '@skillrx/contracts';
 import { parseBody } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { ProfileService } from '../service/profile.service';
@@ -19,5 +19,10 @@ export class ProfileController {
   @Put(r.updateProfile.path)
   async update(@CurrentDoctor() doctorId: string, @Body() body: unknown): Promise<PathProfileResponse> {
     return r.updateProfile.response.parse(await this.profiles.update(doctorId, parseBody(r.updateProfile.body, body)));
+  }
+
+  @Put(r.putReminder.path)
+  async reminder(@CurrentDoctor() doctorId: string, @Body() body: unknown): Promise<ReminderResponse> {
+    return r.putReminder.response.parse(await this.profiles.setReminder(doctorId, parseBody(r.putReminder.body, body)));
   }
 }

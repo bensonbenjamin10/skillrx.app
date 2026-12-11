@@ -60,7 +60,18 @@ export const BookToc = z.object({
     ChapterRef.extend({
       pages: PageRef,
       topics: z.array(
-        z.object({ slug: Slug, title: z.string(), order: z.number().int(), highYield: z.boolean(), segments: z.array(TopicSegment), version: z.number().int() }),
+        z.object({
+          slug: Slug,
+          title: z.string(),
+          order: z.number().int(),
+          highYield: z.boolean(),
+          segments: z.array(TopicSegment),
+          version: z.number().int(),
+          /** The note's numbered sections (its level-1 headings), in order: "In today's note". */
+          sections: z.array(z.string()),
+          /** How many quick checks (in-note question blocks) the note has. */
+          checks: z.number().int().nonnegative(),
+        }),
       ),
     }),
   ),

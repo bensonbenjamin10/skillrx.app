@@ -39,6 +39,13 @@ describe('learning schema', () => {
     }
     expect(getTableConfig(attempts).indexes.find((i) => i.config.name === 'attempts_counted_question_uq')?.config.unique).toBe(true);
   });
+  it('a finished topic is one row per doctor and topic, keyed by both', async () => {
+    const { completions } = await import('./schema/index');
+    const c = getTableConfig(completions);
+    expect(c.schema).toBe('learning');
+    expect(c.primaryKeys[0]?.columns.map((x) => x.name)).toEqual(['doctor_id', 'topic_slug']);
+    expect(c.foreignKeys).toHaveLength(0);
+  });
 });
 
 describe('ops schema', () => {
@@ -52,5 +59,15 @@ describe('ops schema', () => {
       // Secrets are stored as hashes only: no column is named like a raw token.
       expect(c.columns.map((x) => x.name).filter((n) => n !== 'error_code' && /(token|code|secret)$/.test(n))).toEqual([]);
     }
+  });
+});
+
+describe('messaging schema', () => {
+  it('push devices live in the messaging schema, one row per token, no key into identity', async () => {
+    const { pushDevices } = await import('./schema/index');
+    const c = getTableConfig(pushDevices);
+    expect(c.schema).toBe('messaging');
+    expect(c.indexes.find((i) => i.config.name === 'push_devices_token_uq')?.config.unique).toBe(true);
+    expect(c.foreignKeys).toHaveLength(0);
   });
 });

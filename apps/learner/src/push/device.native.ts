@@ -1,0 +1,57 @@
+import Constants from 'expo-constants';
+import * as Notifications from 'expo-notifications';
+import { Linking, Platform } from 'react-native';
+import type { PushAccess, PushAnswer } from './port';
+
+/**
+ * The EAS project the Expo push service addresses this app by: `extra.eas.projectId` in the app config (set by
+ * `eas init`), or `EXPO_PUBLIC_EAS_PROJECT_ID` at build time. Without it there is no push token to register
+ * (docs/domains/messaging.md: an owner action).
+ */
+const projectId = (): string | undefined =>
+  (Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId || process.env.EXPO_PUBLIC_EAS_PROJECT_ID || undefined;
+
+let warned = false;
+
+/** This install's Expo push token, once notifications are allowed. Null, with one typed warning, when there is none. */
+async function token(): Promise<PushAnswer['device']> {
+  const id = projectId();
+  if (!id) {
+    if (!warned) console.warn('PUSH_NO_PROJECT_ID: no EAS project id (extra.eas.projectId or EXPO_PUBLIC_EAS_PROJECT_ID); push is not registered');
+    warned = true;
+    return null;
+  }
+  try {
+    const { data } = await Notifications.getExpoPushTokenAsync({ projectId: id });
+    return { platform: Platform.OS === 'ios' ? 'ios' : 'android', token: data };
+  } catch {
+    // The push service could not issue a token (no network, a simulator): the yes stands; registering waits.
+    console.warn('PUSH_TOKEN_UNAVAILABLE: the push service did not issue a token');
+    return null;
+  }
+}
+
+/** The native notifications adapter: expo-notifications behind the app's own port. */
+export const push: PushAccess = {
+  supported: true,
+  async ask(): Promise<PushAnswer> {
+    let granted = false;
+    try {
+      const current = await Notifications.getPermissionsAsync();
+      granted = (current.granted || !current.canAskAgain ? current : await Notifications.requestPermissionsAsync()).granted;
+    } catch {
+      return { status: 'unavailable', device: null };
+    }
+    if (!granted) return { status: 'denied', device: null };
+    return { status: 'granted', device: await token() };
+  },
+  async current(): Promise<PushAnswer['device']> {
+    try {
+      if (!(await Notifications.getPermissionsAsync()).granted) return null;
+    } catch {
+      return null;
+    }
+    return token();
+  },
+  openSettings: () => void Linking.openSettings(),
+};

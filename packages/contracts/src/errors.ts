@@ -18,6 +18,8 @@ export const ErrorCode = z.enum([
   'TERMS_OUTDATED',
   /** Sending timed out; the code may still arrive. The app goes to the code screen and offers a resend. */
   'CODE_DELAYED',
+  /** Finish before the doctor's saved place reached the end of the note. The app saves its place at the end, then finishes. */
+  'TOPIC_NOT_READ',
   'RATE_LIMITED',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',

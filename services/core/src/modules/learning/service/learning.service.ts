@@ -7,6 +7,7 @@ import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domai
 import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
+import { PROGRESS, type Progress } from '../repository/progress';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -30,11 +31,17 @@ export class LearningService {
     @Inject(AnswerKeyService) private readonly keys: AnswerKeyService,
     @Inject(ATTEMPTS) private readonly attempts: Attempts,
     @Inject(POSITIONS) private readonly positions: Positions,
+    @Inject(PROGRESS) private readonly progress: Progress,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses] = await Promise.all([this.positions.find(doctorId, slug), this.applying(doctorId, slug, key), this.attempts.misses(doctorId, slug)]);
+    const [position, counted, misses, finished] = await Promise.all([
+      this.positions.find(doctorId, slug),
+      this.applying(doctorId, slug, key),
+      this.attempts.misses(doctorId, slug),
+      this.progress.completion(doctorId, slug),
+    ]);
     return {
       slug,
       version: key.version,
@@ -43,6 +50,7 @@ export class LearningService {
       attempts: counted.map(toWire),
       marks: marksFor(key, counted),
       misses,
+      completedAt: finished?.completedAt.toISOString() ?? null,
     };
   }
 

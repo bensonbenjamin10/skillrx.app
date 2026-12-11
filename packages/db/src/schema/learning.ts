@@ -64,3 +64,24 @@ export const attempts = learning.table(
     check('attempts_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
   ],
 );
+
+/**
+ * A topic the doctor finished: they reached the end of its note and tapped Finish (spine steps 9 and 10). One row per
+ * doctor and topic, the first finish; finishing again changes nothing. `reading_seconds` is the time the app saw the
+ * note open and in front of the doctor in the session that finished it (capped), used only to make the planner's time
+ * estimates personal; it decides no access.
+ */
+export const completions = learning.table(
+  'completions',
+  {
+    doctorId: uuid('doctor_id').notNull(),
+    topicSlug: text('topic_slug').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    readingSeconds: integer('reading_seconds'),
+    completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'completions_pk', columns: [t.doctorId, t.topicSlug] }),
+    check('completions_reading_seconds_ck', sql`${t.readingSeconds} is null or ${t.readingSeconds} between 0 and 14400`),
+  ],
+);
