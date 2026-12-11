@@ -18,6 +18,12 @@ export const BUTTON_SIZE: Record<ButtonSize, { height: number; radius: number; f
   md: { height: touchTarget, radius: radius.lg, font: type.label.size, line: type.label.line, padding: 16 },
 };
 
+/**
+ * A chip's side padding: chips share a row equally (four daily times, four reminder times), so their words need less
+ * room than a button's for "6:30 am" to fit a quarter of a phone's column on one line.
+ */
+export const CHIP_PADDING = 12;
+
 /** The colours a button draws with: the app's by default, or the reader theme the doctor picked. */
 export interface ButtonColors {
   accent: string;
@@ -33,6 +39,9 @@ export interface ButtonColors {
   /** A chip when selected. */
   selected: string;
   onSelected: string;
+  /** A button that cannot be pressed yet: a neutral fill and muted words, never a faded teal (which reads as loading). */
+  disabledFill: string;
+  disabledText: string;
 }
 
 export const APP_BUTTON_COLORS: ButtonColors = {
@@ -44,6 +53,8 @@ export const APP_BUTTON_COLORS: ButtonColors = {
   chipText: color.ink,
   selected: color.teal,
   onSelected: color.onAccent,
+  disabledFill: color.control,
+  disabledText: color.muted,
 };
 
 /** Main actions take the full width they are given; a link and a chip are as wide as their words. */
@@ -54,4 +65,12 @@ export function labelColor(v: ButtonVariant, c: ButtonColors, selected = false):
   if (v === 'primary' || v === 'onDark') return c.onAccent;
   if (v === 'chip') return selected ? c.onSelected : c.chipText;
   return c.text;
+}
+
+/**
+ * How a disabled button draws, the same in every variant: filled ones (primary, onDark, secondary) take the neutral
+ * fill with muted words; a chip keeps its outline, and a link its place, with muted words. `null`: no fill change.
+ */
+export function disabledLook(v: ButtonVariant, c: ButtonColors): { fill: string | null; label: string } {
+  return { fill: fillsWidth(v) ? c.disabledFill : null, label: c.disabledText };
 }

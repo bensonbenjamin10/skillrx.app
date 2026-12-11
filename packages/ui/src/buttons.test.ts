@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_BUTTON_COLORS, BUTTON_SIZE, fillsWidth, labelColor } from './buttons';
+import { APP_BUTTON_COLORS, BUTTON_SIZE, disabledLook, fillsWidth, labelColor } from './buttons';
 
 describe('button family', () => {
   it('has two sizes on one radius: lg 52 at 17, md 44 at 15', () => {
@@ -21,4 +21,12 @@ describe('button family', () => {
     expect(labelColor('chip', c, true)).toBe(c.onSelected);
     expect(labelColor('chip', c, false)).toBe(c.chipText);
   });
+  it('draws a disabled button on a neutral fill with muted words, never a faded teal', () => {
+    const c = APP_BUTTON_COLORS;
+    for (const v of ['primary', 'secondary', 'onDark'] as const) expect(disabledLook(v, c)).toEqual({ fill: c.disabledFill, label: c.disabledText });
+    expect(disabledLook('link', c)).toEqual({ fill: null, label: c.disabledText });
+    expect(disabledLook('chip', c)).toEqual({ fill: null, label: c.disabledText });
+    expect(c.disabledFill).not.toBe(c.accent);
+  });
+
 });

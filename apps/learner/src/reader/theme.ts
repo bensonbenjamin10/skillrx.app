@@ -33,4 +33,6 @@ export const readerButtons = (t: ReaderTheme): Partial<ButtonColors> => ({
   chipText: t.ink,
   selected: t.teal,
   onSelected: t.onAccent,
+  disabledFill: t.control,
+  disabledText: t.muted,
 });

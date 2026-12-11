@@ -1,7 +1,7 @@
 import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
-import { APP_BUTTON_COLORS, BUTTON_SIZE, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
+import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 
 export interface ButtonProps {
   label: string;
@@ -38,14 +38,17 @@ export interface ButtonProps {
 export function Button({ label, onPress, variant = 'primary', size = 'lg', disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : size];
-  const fg = destructive ? color.danger : labelColor(variant, c, selected);
+  // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
+  const off = disabled && !busy ? disabledLook(variant, c) : null;
+  const fg = off ? off.label : destructive ? color.danger : labelColor(variant, c, selected);
   const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(variant === 'chip' ? { selected: !!selected, checked: accessibilityRole === 'radio' ? !!selected : undefined } : {}) };
   const box: ViewStyle =
     variant === 'link'
       ? { minHeight: touchTarget, paddingHorizontal: space.sm }
-      : { minHeight: s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: s.padding };
-  const fill: ViewStyle =
-    variant === 'primary' || variant === 'onDark'
+      : { minHeight: s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: variant === 'chip' ? CHIP_PADDING : s.padding };
+  const fill: ViewStyle = off?.fill
+    ? { backgroundColor: off.fill, borderWidth: variant === 'secondary' ? 1.5 : 0, borderColor: off.fill }
+    : variant === 'primary' || variant === 'onDark'
       ? { backgroundColor: c.accent }
       : variant === 'secondary'
         ? { backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent }
@@ -63,13 +66,13 @@ export function Button({ label, onPress, variant = 'primary', size = 'lg', disab
       testID={testID}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : variant === 'link' ? styles.center : styles.hug, pressed && styles.pressed, disabled && !busy && styles.disabled, style]}
+      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : variant === 'link' ? styles.center : styles.hug, pressed && styles.pressed, style]}
     >
       <View style={styles.row}>
         {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
         <Text numberOfLines={hint ? 1 : undefined} style={[styles.label, { fontSize: s.font, lineHeight: s.line, color: fg }]}>{label}</Text>
       </View>
-      {hint ? <Text style={[styles.hint, { color: variant === 'primary' || variant === 'onDark' ? c.onAccent : color.muted, opacity: variant === 'primary' || variant === 'onDark' ? 0.9 : 1 }]}>{hint}</Text> : null}
+      {hint ? <Text style={[styles.hint, { color: off ? off.label : variant === 'primary' || variant === 'onDark' ? c.onAccent : color.muted, opacity: !off && (variant === 'primary' || variant === 'onDark') ? 0.9 : 1 }]}>{hint}</Text> : null}
     </Pressable>
   );
 }
@@ -83,5 +86,4 @@ const styles = StyleSheet.create({
   label: { fontFamily: font.uiSemibold, textAlign: 'center' },
   hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
   pressed: { opacity: 0.85 },
-  disabled: { opacity: 0.5 },
 });
