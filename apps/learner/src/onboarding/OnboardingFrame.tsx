@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Screen } from '@skillrx/ui';
+import { Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FrameTop } from './FrameTop';
@@ -16,20 +16,22 @@ interface Props {
 
 /**
  * The frame every setup step shares, like sign-in's, and one step model at every size (round 2, A08): four steps, sign-in
- * not counted, "Step N of 4" under the ← at the top. Phone edge to edge; tablet the same column on a white card under
- * the brand row; web the same column beside the dark side panel, which names the four steps and ticks those done.
+ * not counted. Phone edge to edge and tablet a white card under the brand row, both with "Step N of 4" beside the ← at
+ * the top; web the same column (sign-in's width) beside the dark side panel, which names the four steps and ticks those
+ * done, so the panel is the web's one progress indicator (round 3, A3-05).
  */
 export function OnboardingFrame({ step, onBack, children, footer }: Props) {
   const total = SETUP_STEPS.length;
+  const rail = useLayout('chat', true).asideWidth > 0;
   return (
     <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer}>
       <FrameTop onBack={onBack}>
-        <View style={styles.progress} accessibilityRole="progressbar" accessibilityLabel={`Step ${step} of ${total}`}>
+        {rail ? null : <View style={styles.progress} accessibilityRole="progressbar" accessibilityLabel={`Step ${step} of ${total}`}>
           <View style={styles.track}>
             <View style={[styles.fillBar, { width: `${(step / total) * 100}%` }]} />
           </View>
           <Text style={styles.count}>Step {step} of {total}</Text>
-        </View>
+        </View>}
       </FrameTop>
       {children}
     </Screen>

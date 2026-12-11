@@ -20,9 +20,10 @@ const GUTTER: Record<LayoutClass, number> = { phone: 20, tablet: 32, desktop: 40
 /** Max content width. `null` = the full width between gutters. The reader keeps a comfortable measure. */
 const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   feed: { phone: null, tablet: 760, desktop: 1160 },
-  form: { phone: null, tablet: 520, desktop: 520 },
-  /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
-  chat: { phone: null, tablet: 520, desktop: 620 },
+  /** Every pre-Today step (welcome, sign-in, setup, first win) shares one column width per class (round 3, A3-05). */
+  form: { phone: null, tablet: 520, desktop: 560 },
+  /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
+  chat: { phone: null, tablet: 520, desktop: 560 },
   reader: { phone: null, tablet: 600, desktop: 620 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },

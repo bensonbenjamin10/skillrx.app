@@ -30,7 +30,8 @@ export function FrameTop({ onBack, backDisabled, backLabel, children }: Props) {
   return (
     <View style={styles.wide}>
       <View style={styles.row}>
-        {back}
+        {/* No ← (the first win): the brand starts at the card's edge, not after an empty slot (A3-17). */}
+        {onBack ? back : null}
         {layoutClass === 'tablet' ? (
           <View style={styles.brand}>
             <RxMark size={32} />

@@ -1,6 +1,6 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { Button, FieldError, useLayout } from '@skillrx/ui';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
+import { Button, FieldError } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -42,7 +42,6 @@ export default function CodeEntry() {
   const start = useRef(pendingSignIn()).current;
   const { client, signedIn, status } = useSession();
   const { terms, reload } = useTerms();
-  const desktop = useLayout('form', true).layoutClass === 'desktop';
   const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
   const [alternatives, setAlternatives] = useState<CodeChannel[]>(start?.alternatives ?? []);
   const [left, restart] = useCountdown(start?.resendAfterSeconds ?? 0);
@@ -143,32 +142,21 @@ export default function CodeEntry() {
   const help = codeProblemHelp(shownProblem?.kind ?? '', left);
   return (
     <SignInFrame holdBack={busy}>
-      {desktop ? (
-        <View style={styles.doneBox}>
-          <Text style={styles.step}>Step 1 of 2 · done</Text>
-          <View style={styles.doneRow}>
-            <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Button variant="link" label="Change" onPress={changeNumber} disabled={busy} />
-          </View>
-          <Text style={[styles.step, styles.stepTwo]}>Step 2 of 2</Text>
-        </View>
-      ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
-      {desktop ? null : (
-        <View style={[styles.sentRow, styles.sent]}>
-          <Text style={styles.lede}>Sent to {shown}.</Text>
-          {/* A link at its line's size, at 600 (round 2, A06), with a 44-point target; muted while a call is out. */}
-          <Pressable
-            accessibilityRole="link"
-            accessibilityState={{ disabled: busy }}
-            disabled={busy}
-            onPress={changeNumber}
-            hitSlop={{ top: (touchTarget - type.label.line) / 2, bottom: (touchTarget - type.label.line) / 2, left: space.sm, right: space.sm }}
-          >
-            <Text style={[styles.lede, styles.inlineLink, busy ? styles.linkOff : null]}>Change number</Text>
-          </Pressable>
-        </View>
-      )}
+      {/* One code screen at every size: no sign-in sub-stepper beside the setup rail (round 3, A3-04). */}
+      <View style={[styles.sentRow, styles.sent]}>
+        <Text style={styles.lede}>Sent to {shown}.</Text>
+        {/* A link at its line's size, at 600 (round 2, A06), with a 44-point target; muted while a call is out. */}
+        <Pressable
+          accessibilityRole="link"
+          accessibilityState={{ disabled: busy }}
+          disabled={busy}
+          onPress={changeNumber}
+          hitSlop={{ top: (touchTarget - type.label.line) / 2, bottom: (touchTarget - type.label.line) / 2, left: space.sm, right: space.sm }}
+        >
+          <Text style={[styles.lede, styles.inlineLink, busy ? styles.linkOff : null]}>Change number</Text>
+        </Pressable>
+      </View>
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} focusKey={focusKey} />
       <Text style={styles.selfCheck}>It checks itself once all 6 digits are in.</Text>
       {shownProblem ? (
@@ -203,15 +191,6 @@ export default function CodeEntry() {
 }
 
 const styles = StyleSheet.create({
-  doneBox: { gap: space.sm, marginBottom: space.xs },
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
-  stepTwo: { marginTop: 18 },
-  doneRow: {
-    flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface,
-    borderColor: color.border, borderWidth: 1, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: space.lg,
-  },
-  doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   sent: { marginTop: 6 },
   sentRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4 },
   inlineLink: { fontFamily: font.uiSemibold, color: color.tealText },
