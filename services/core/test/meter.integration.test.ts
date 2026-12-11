@@ -243,4 +243,15 @@ describe('the server charges progress itself: blocking the beats does not stop t
     expect((await putAs(token, 'b-india')).status).toBe(200);
     expect((await putAs(token, 'b-algorithm')).status).toBe(402);
   });
+
+  it('with no free reading configured (FREE_READING_MINUTES=0, which the env allows), the plans still load and say 0', async () => {
+    const none = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 0 });
+    try {
+      const res = await none.getHttpAdapter().getInstance().inject({ method: 'GET', url: '/v1/plans', headers: { authorization: `Bearer ${paid}` } });
+      expect(res.statusCode, res.body).toBe(200);
+      expect(res.json()).toMatchObject({ freeMinutesPerDay: 0 });
+    } finally {
+      await none.close();
+    }
+  });
 });

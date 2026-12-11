@@ -1,13 +1,13 @@
 import type { RecallCard } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
 import { RECALL_NOTE, Screen, StatePanel, useRecallLayout } from '@skillrx/ui';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_TITLE } from '../states/copy';
 import { OFFLINE_RATING, waitingRatings } from './copy';
-import { current, isDone, progress, summary } from './model';
+import { current, forgotNext, isDone, progress, summary } from './model';
 import { RatingButtons } from './RatingButtons';
 import { RecallCardView } from './RecallCardView';
 import { RecallDone } from './RecallDone';
@@ -15,7 +15,7 @@ import { RecallDoneActions } from './RecallDoneActions';
 import { RecallNote } from './RecallNote';
 import { RecallStates } from './RecallStates';
 import { RecallTopBar } from './RecallTopBar';
-import { useRecall } from './useRecall';
+import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 
 /** About 20 seconds a card (learning.md), for the note beside the card on the web. */
@@ -27,8 +27,16 @@ const close = () => (router.canGoBack() ? router.back() : router.replace('/today
 const toToday = () => router.dismissTo('/today');
 /** The note at the block the card came from; back returns to this card. */
 const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.source.id } });
-/** Today's topic after recall, in recall's place, so back from the note is Today. */
-const openNext = (slug: string) => router.replace({ pathname: '/topic/[slug]', params: { slug } });
+/**
+ * Today's topic after recall, in recall's place, so back from the note is Today. When recall was opened over that same
+ * note (the limit sheet), it goes back to it instead: the note is never on the stack twice.
+ */
+type StackState = { index: number; routes: ReadonlyArray<{ name: string; params?: object }> } | undefined;
+function openNext(state: StackState, slug: string) {
+  const below = state && state.index > 0 ? state.routes[state.index - 1] : undefined;
+  if (below?.name === 'topic/[slug]' && (below.params as { slug?: string } | undefined)?.slug === slug) router.back();
+  else router.replace({ pathname: '/topic/[slug]', params: { slug } });
+}
 
 /**
  * Daily recall (spine step 10; boards "Recall", "Recall done", "Recall, web"; canon 07 part 7): one card at a time,
@@ -39,6 +47,8 @@ const openNext = (slug: string) => router.replace({ pathname: '/topic/[slug]', p
  */
 export function RecallScreen() {
   const { load, waiting, after, reveal, rate, retry, resend } = useRecall();
+  const navigation = useNavigation();
+  const onNext = useCallback((slug: string) => openNext(navigation.getState() as StackState, slug), [navigation]);
   const layout = useRecallLayout();
   const online = useOnline();
   const wide = layout.layoutClass !== 'phone';
@@ -61,22 +71,33 @@ export function RecallScreen() {
     );
 
   if (finished) {
-    const actions = <RecallDoneActions next={after.next} onNext={openNext} onToday={toToday} />;
+    // At the limit today's topic would open on a used-up note (the taster is never metered): Back to Today leads.
+    const next = after.next && (after.next.taster || !after.atLimit) ? after.next : null;
+    const actions = <RecallDoneActions next={next} onNext={onNext} onToday={toToday} />;
     return (
       <Screen kind="recall" header={header} footer={layout.pinnedActions ? actions : undefined}>
         {offline}
-        <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} onResend={resend} />
+        <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} />
         {layout.pinnedActions ? null : <View style={styles.actionsWide}>{actions}</View>}
       </Screen>
     );
   }
 
-  const buttons = <RatingButtons card={card!} revealed={run.revealed} onReveal={reveal} onRate={rate} />;
+  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={reveal} onRate={rate} />;
   return (
     <Screen kind="recall" header={header} footer={layout.pinnedActions ? buttons : undefined}>
       <View style={[styles.column, wide && styles.columnWide]}>
         {offline}
-        <RecallCardView key={`${card!.id}:${run.answered}`} card={card!} revealed={run.revealed} wide={wide} onReveal={reveal} onOpenNote={onOpen} />
+        <RecallCardView
+          key={`${card!.id}:${run.answered}`}
+          card={card!}
+          revealed={run.revealed}
+          wide={wide}
+          position={`Card ${at!.at} of ${at!.of}`}
+          focus={run.given.length > 0}
+          onReveal={reveal}
+          onOpenNote={onOpen}
+        />
         {layout.pinnedActions ? null : buttons}
         {layout.noteWidth > 0 && at ? (
           <View style={[styles.note, { left: layout.contentWidth + RECALL_NOTE.gap, width: layout.noteWidth }]}>

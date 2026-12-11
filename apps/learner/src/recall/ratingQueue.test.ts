@@ -1,7 +1,8 @@
 import { ApiCallError } from '@skillrx/api-client';
 import type { RecallAnswerResponse } from '@skillrx/contracts';
 import { describe, expect, it, vi } from 'vitest';
-import { isFinal, ratingQueue, type RatingOutcome } from './ratingQueue';
+import { isFinal, MAX_TRIES, ratingQueue, type DropCode, type RatingOutcome } from './ratingQueue';
+import { KEPT_CAP } from './ratings';
 import type { KeptRating } from './ratings';
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -12,9 +13,10 @@ const err = (code: string, status: number) => new ApiCallError(code as never, co
 function harness(post: (k: KeptRating) => Promise<RecallAnswerResponse>, initial: KeptRating[] = []) {
   const saved: KeptRating[][] = [];
   const outcomes: Array<[string, RatingOutcome['kind']]> = [];
+  const drops: Array<[string, DropCode]> = [];
   const postSpy = vi.fn(post);
-  const q = ratingQueue({ post: postSpy, save: (i) => saved.push(i), settled: (x, o) => outcomes.push([x.answerId, o.kind]) }, initial);
-  return { q, saved, outcomes, postSpy };
+  const q = ratingQueue({ post: postSpy, save: (i) => saved.push(i), settled: (x, o) => outcomes.push([x.answerId, o.kind]), dropped: (x, c) => drops.push([x.answerId, c]) }, initial);
+  return { q, saved, outcomes, postSpy, drops };
 }
 
 describe('the line of recall ratings', () => {
@@ -71,5 +73,62 @@ describe('the line of recall ratings', () => {
     release();
     await Promise.all([a, b]);
     expect(h.postSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('a rating the server keeps failing is let go after a few tries, with a typed code; offline never counts', async () => {
+    let offline = true;
+    const h = harness(async (x) => {
+      if (offline) throw err('NETWORK', 0);
+      if (x.answerId === id(501)) throw err('INTERNAL', 500);
+      return ok();
+    });
+    await h.q.add(k(1));
+    await h.q.add(k(2));
+    for (let i = 0; i < 10; i++) await h.q.pump(); // offline: kept, however often it is tried
+    expect(h.q.waiting()).toBe(2);
+    offline = false;
+    for (let i = 0; i < MAX_TRIES - 1; i++) await h.q.pump();
+    expect(h.q.waiting()).toBe(2); // still trying
+    await h.q.pump();
+    expect(h.drops).toEqual([[id(501), 'RECALL_RATING_GAVE_UP']]);
+    expect(h.outcomes.filter(([, o]) => o !== 'waiting')).toEqual([[id(501), 'gone'], [id(502), 'done']]);
+    expect(h.q.waiting()).toBe(0);
+  });
+
+  it('a rating that cannot be sent at all (not a call failure) is let go at once and the line moves on', async () => {
+    const h = harness(async (x) => {
+      if (x.answerId === id(501)) throw new TypeError('bad');
+      return ok();
+    });
+    await h.q.add(k(1));
+    await h.q.add(k(2));
+    expect(h.drops).toEqual([[id(501), 'RECALL_RATING_UNSENDABLE']]);
+    expect(h.q.waiting()).toBe(0);
+  });
+
+  it('past the cap the oldest waiting rating goes, and says so', async () => {
+    const h = harness(async () => {
+      throw err('NETWORK', 0);
+    });
+    for (let i = 1; i <= KEPT_CAP + 1; i++) await h.q.add(k(i));
+    expect(h.q.waiting()).toBe(KEPT_CAP);
+    expect(h.drops).toEqual([[id(501), 'RECALL_RATING_OVER_CAP']]);
+  });
+
+  it('signed out: the line stops; a send in flight writes nothing back to the device', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const h = harness(async () => {
+      await gate;
+      return ok();
+    });
+    const sending = h.q.add(k(1));
+    const before = h.saved.length;
+    h.q.dispose();
+    release();
+    await sending;
+    await h.q.add(k(2));
+    expect(h.saved.length).toBe(before);
+    expect(h.postSpy).toHaveBeenCalledTimes(1);
   });
 });

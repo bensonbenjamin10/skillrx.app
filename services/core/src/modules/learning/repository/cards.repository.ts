@@ -168,6 +168,15 @@ export class DrizzleCards implements Cards {
     return ratedIn(this.handle.db, sessionId);
   }
 
+  async ratings(sessionId: string): Promise<Array<{ answerId: string; cardId: string; rating: RecallRating }>> {
+    const rows = await this.handle.db
+      .select({ answerId: recallAnswers.id, cardId: recallAnswers.cardId, rating: recallAnswers.rating })
+      .from(recallAnswers)
+      .where(eq(recallAnswers.sessionId, sessionId))
+      .orderBy(asc(recallAnswers.answeredAt), asc(recallAnswers.id));
+    return rows.map((r) => ({ ...r, rating: r.rating as RecallRating }));
+  }
+
   async answerById(id: string): Promise<StoredRecallAnswer | null> {
     const [r] = await this.handle.db.select().from(recallAnswers).where(eq(recallAnswers.id, id)).limit(1);
     return r ? toAnswer(r) : null;

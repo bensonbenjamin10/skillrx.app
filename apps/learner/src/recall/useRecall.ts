@@ -5,16 +5,24 @@ import { useWhenBackOnline } from '../network/useOnline';
 import { newAttemptId } from '../reader/model';
 import { useSession } from '../session/context';
 import { type LoadFailure, loadFailureOf } from '../states/failure';
-import { applyKept, rate as rateRun, reveal as revealRun, settle, startRun, type RecallRun } from './model';
+import { deviceTimeZone } from '../first-win/reminder';
+import { applyKept, rate as rateRun, reveal as revealRun, sessionIsToday, settle, startRun, type RecallRun } from './model';
 import { openRecall, ratingsFor } from './sync';
 
 export type RecallLoad = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; run: RecallRun };
 
-/** What the done screen offers next: today's topic when it is still to read, and how many cards the doctor has. */
+/**
+ * What the done screen offers next: today's topic when it is still to read, how many cards the doctor has, and whether
+ * today's free reading is used up (then the topic is not offered: it would open on a used-up note).
+ */
 export interface After {
   next: TodayTopic | null;
   cardsInAll: number | null;
+  atLimit: boolean;
 }
+
+/** Whether the session is still today's, on this device's clock and zone (a late session puts no card back). */
+export const isToday = (r: RecallRun): boolean => sessionIsToday(r, new Date(), deviceTimeZone());
 
 /**
  * Today's recall on this screen: the session (the one Today's Start loaded, else read now, after any ratings waiting on
@@ -28,17 +36,21 @@ export function useRecall() {
   const [load, setLoad] = useState<RecallLoad>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [waiting, setWaiting] = useState(0);
-  const [after, setAfter] = useState<After>({ next: null, cardsInAll: null });
+  const [after, setAfter] = useState<After>({ next: null, cardsInAll: null, atLimit: false });
   const line = ratingsFor(client, doctorId);
 
   useEffect(() => {
     let live = true;
     openRecall(client, doctorId)
-      .then((t) => live && setLoad({ state: 'ready', run: applyKept(startRun(t), line.queue.items()) }))
+      .then((t) => {
+        const run = startRun(t);
+        if (live) setLoad({ state: 'ready', run: applyKept(run, line.queue.items(), isToday(run)) });
+      })
       .catch((e: unknown) => live && setLoad({ state: 'failed', failure: loadFailureOf(e, network.online()) }));
     // For the done screen, read while the doctor rates: nothing waits on these, and a failure just leaves them out.
     void client.path.today().then((r) => live && setAfter((a) => ({ ...a, next: r.today?.status === 'ready' ? (r.today.session?.topic ?? null) : null }))).catch(() => undefined);
     void client.recall.cardCount().then((c) => live && setAfter((a) => ({ ...a, cardsInAll: c.total }))).catch(() => undefined);
+    void client.billing.meter().then((m) => live && setAfter((a) => ({ ...a, atLimit: m.meter.state === 'limit' }))).catch(() => undefined);
     return () => {
       live = false;
     };
@@ -70,7 +82,7 @@ export function useRecall() {
       const card = run?.queue[0];
       if (!run || !card || !run.revealed || !run.sessionId) return;
       const answerId = newAttemptId();
-      const next = rateRun(run, rating, answerId);
+      const next = rateRun(run, rating, answerId, isToday(run));
       runNow.current = next;
       setLoad({ state: 'ready', run: next });
       void line.queue.add({ sessionId: run.sessionId, cardId: card.id, rating, answerId });

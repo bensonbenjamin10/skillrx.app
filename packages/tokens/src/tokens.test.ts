@@ -22,6 +22,8 @@ describe('tokens', () => {
     ['secondary on the meter', color.textSecondary, color.meterTint],
     ['secondary on a state chip', color.textSecondary, color.stateChip],
     ['muted on a state card', color.muted, color.surface],
+    ['the quiet part of a label on teal ("in 3 days", "· 11 min")', color.onAccentSoft, color.teal],
+    ['text on teal', color.onAccent, color.teal],
   ])('%s meets AA 4.5:1', (_n, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

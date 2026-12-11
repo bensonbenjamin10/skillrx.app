@@ -1,7 +1,9 @@
+import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ratingHint } from './model';
+import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
+import { ratingHint, type ForgotNext } from './model';
 
 const RATINGS: ReadonlyArray<{ rating: RecallRating; label: string }> = [
   { rating: 'forgot', label: 'Forgot' },
@@ -12,17 +14,19 @@ const RATINGS: ReadonlyArray<{ rating: RecallRating; label: string }> = [
 /**
  * Under the card (boards "Recall", "Recall, web"): before the answer, one button that shows it; after, "How did it go?"
  * and Forgot (again today) / Hard (tomorrow) / Got it (when the server says it comes back). The same height either way,
- * so nothing under the card moves when the answer opens.
+ * so nothing under the card moves when the answer opens. As the answer opens, focus moves to "How did it go?" (the
+ * button that was focused is gone), so the next Tab is Forgot.
  */
-export function RatingButtons({ card, revealed, onReveal, onRate }: { card: RecallCard; revealed: boolean; onReveal: () => void; onRate: (r: RecallRating) => void }) {
+export function RatingButtons({ card, revealed, forgot, onReveal, onRate }: { card: RecallCard; revealed: boolean; forgot: ForgotNext; onReveal: () => void; onRate: (r: RecallRating) => void }) {
+  const ask = useFocusWhen<ComponentRef<typeof Text>>(revealed);
   return (
     <View style={styles.box}>
-      <Text style={styles.ask}>{revealed ? 'How did it go?' : 'Recall it first'}</Text>
+      <Text ref={ask} {...FOCUSABLE_ON_WEB} style={[styles.ask, NO_FOCUS_RING]}>{revealed ? 'How did it go?' : 'Recall it first'}</Text>
       {revealed ? (
         <View style={styles.row}>
           {RATINGS.map((r) => {
             const main = r.rating === 'gotIt';
-            const hint = ratingHint(r.rating, card);
+            const hint = ratingHint(r.rating, card, forgot);
             return (
               <Pressable
                 key={r.rating}

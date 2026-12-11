@@ -1,13 +1,19 @@
+import type { ComponentRef } from 'react';
 import type { RecallCard } from '@skillrx/contracts';
 import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { chipOf, splitBack } from './model';
+import { useFocusWhen } from './focus';
+import { chipOf, plain, splitBack } from './model';
 import { RichLine } from './RichLine';
 
 interface Props {
   card: RecallCard;
   revealed: boolean;
   wide: boolean;
+  /** "Card 2 of 6", read with the prompt. */
+  position: string;
+  /** Focus goes to the prompt as the card opens (after a rating, so focus is never lost; the position is read with it). */
+  focus: boolean;
   onReveal: () => void;
   /** Opens the note at the block the card came from. */
   onOpenNote: () => void;
@@ -17,7 +23,8 @@ interface Props {
  * One recall card (boards "Recall", "Recall, web"): why it is here (amber for a miss), the prompt, then, after one tap,
  * the answer, what the doctor picked when it was a quick check, and where it comes from with "Open in note".
  */
-export function RecallCardView({ card, revealed, wide, onReveal, onOpenNote }: Props) {
+export function RecallCardView({ card, revealed, wide, position, focus, onReveal, onOpenNote }: Props) {
+  const prompt = useFocusWhen<ComponentRef<typeof View>>(focus);
   const chip = chipOf(card);
   const { answer, why } = splitBack(card);
   const miss = chip.tone === 'miss';
@@ -53,7 +60,14 @@ export function RecallCardView({ card, revealed, wide, onReveal, onOpenNote }: P
       {revealed ? (
         <View style={styles.inner} accessibilityLiveRegion="polite">{body}</View>
       ) : (
-        <Pressable accessibilityRole="button" accessibilityHint="Shows the answer" onPress={onReveal} style={styles.inner}>
+        <Pressable
+          ref={prompt}
+          accessibilityRole="button"
+          accessibilityLabel={`${position}. ${chip.label}. ${plain(card.front)}`}
+          accessibilityHint="Shows the answer"
+          onPress={onReveal}
+          style={styles.inner}
+        >
           {body}
         </Pressable>
       )}

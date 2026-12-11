@@ -1,4 +1,4 @@
-import type { RecallCard, RecallRating, RecallToday, Span } from '@skillrx/contracts';
+import { readingDate, type RecallCard, type RecallRated, type RecallRating, type RecallToday, type Span } from '@skillrx/contracts';
 import type { KeptRating } from './ratings';
 
 /**
@@ -25,6 +25,10 @@ export interface Given {
 
 export interface RecallRun {
   sessionId: string | null;
+  /** The session's reading day: a rating after it has turned (6 am) is a late one, and puts no card back. */
+  date: string;
+  /** Ratings the server had recorded in this session before this screen opened (a reload, another device), oldest first. */
+  earlier: RecallRated[];
   /** Turns still to rate, in order; the first is on screen. */
   queue: RecallCard[];
   /** Turns rated in this session, before this screen opened and on it. */
@@ -33,7 +37,24 @@ export interface RecallRun {
   given: Given[];
 }
 
-export const startRun = (t: RecallToday): RecallRun => ({ sessionId: t.sessionId, queue: t.cards, answered: t.answered, revealed: false, given: [] });
+export const startRun = (t: RecallToday): RecallRun => ({ sessionId: t.sessionId, date: t.date, earlier: t.rated, queue: t.cards, answered: t.answered, revealed: false, given: [] });
+
+/** Whether the session is still today's on this device's clock and zone (the zone the doctor's day is cut in). */
+export const sessionIsToday = (r: RecallRun, now: Date, tz: string): boolean => readingDate(now, tz) === r.date;
+
+/** What `forgot` does to the card on screen: back at the end today; tomorrow (put back twice already); or, in a late session, the next recall. */
+export type ForgotNext = 'again' | 'tomorrow' | 'next';
+
+/** How many times the server put the card back in this session: before this screen opened, and on it. */
+const timesBack = (r: RecallRun, cardId: string): number =>
+  Math.min(MAX_AGAIN, r.earlier.filter((e) => e.cardId === cardId && e.rating === 'forgot').length) + r.given.filter((g) => g.card.id === cardId && g.again).length;
+
+/** The server's rule for a `forgot` of the card on screen (learning.md), so the hint and the queue say the same. */
+export function forgotNext(r: RecallRun, today: boolean): ForgotNext {
+  const card = r.queue[0];
+  if (!today) return 'next';
+  return card && timesBack(r, card.id) >= MAX_AGAIN ? 'tomorrow' : 'again';
+}
 
 export const current = (r: RecallRun): RecallCard | null => r.queue[0] ?? null;
 export const isDone = (r: RecallRun): boolean => r.sessionId !== null && r.queue.length === 0;
@@ -45,12 +66,14 @@ export function progress(r: RecallRun): { at: number; of: number; fraction: numb
   return { at: Math.min(of, r.answered + 1), of, fraction: of ? r.answered / of : 1 };
 }
 
-/** Rates the card on screen: it leaves the queue; `forgot` puts it back at the end unless it already came back twice. */
-export function rate(r: RecallRun, rating: RecallRating, answerId: string): RecallRun {
+/**
+ * Rates the card on screen: it leaves the queue; `forgot` puts it back at the end unless it already came back twice or
+ * the session is no longer today's (`today` false: the server records a late rating but asks nothing again).
+ */
+export function rate(r: RecallRun, rating: RecallRating, answerId: string, today = true): RecallRun {
   const card = r.queue[0];
   if (!card || !r.revealed) return r;
-  const back = r.given.filter((g) => g.card.id === card.id && g.again).length;
-  const again = rating === 'forgot' && back < MAX_AGAIN;
+  const again = rating === 'forgot' && forgotNext(r, today) === 'again';
   const rest = r.queue.slice(1);
   return { ...r, queue: again ? [...rest, forgotten(card)] : rest, answered: r.answered + 1, revealed: false, given: [...r.given, { answerId, card, rating, again }] };
 }
@@ -59,13 +82,13 @@ export function rate(r: RecallRun, rating: RecallRating, answerId: string): Reca
  * Ratings of this session still waiting on the device (given offline, not yet recorded): their cards are taken out as
  * if just rated, so a reopened recall does not ask them again before the ratings reach the server.
  */
-export function applyKept(r: RecallRun, kept: readonly KeptRating[]): RecallRun {
+export function applyKept(r: RecallRun, kept: readonly KeptRating[], today = true): RecallRun {
   let run = r;
   for (const k of kept) {
     const at = k.sessionId === run.sessionId ? run.queue.findIndex((c) => c.id === k.cardId) : -1;
     if (at < 0) continue;
     const card = run.queue[at]!;
-    run = rate({ ...run, queue: [card, ...run.queue.filter((_, i) => i !== at)], revealed: true }, k.rating, k.answerId);
+    run = rate({ ...run, queue: [card, ...run.queue.filter((_, i) => i !== at)], revealed: true }, k.rating, k.answerId, today);
   }
   return { ...run, revealed: r.revealed && run === r };
 }
@@ -103,9 +126,11 @@ export function inDays(n: number): string {
   return `in ${n} days`;
 }
 
-/** The line under each rating button (board "Recall"). */
-export function ratingHint(rating: RecallRating, card: RecallCard): string {
-  if (rating === 'forgot') return 'again today';
+const FORGOT_HINT: Record<ForgotNext, string> = { again: 'again today', tomorrow: 'tomorrow', next: 'next recall' };
+
+/** The line under each rating button (board "Recall"); `forgot` from the same rule as the queue (`forgotNext`). */
+export function ratingHint(rating: RecallRating, card: RecallCard, forgot: ForgotNext = 'again'): string {
+  if (rating === 'forgot') return FORGOT_HINT[forgot];
   if (rating === 'hard') return 'tomorrow';
   return inDays(card.gotItInDays);
 }
@@ -133,9 +158,9 @@ export function cardName(card: RecallCard): string {
 }
 
 export interface DoneSummary {
-  /** Cards rated on this screen. */
+  /** Cards rated in today's session: before this screen opened (the server's word) and on it. */
   cards: number;
-  /** Of those, rated anything but forgot the first time they came up here. */
+  /** Of those, rated anything but forgot the first time they came up. */
   remembered: number;
   forgot: number;
   line: string;
@@ -145,11 +170,15 @@ export interface DoneSummary {
 
 /** The done screen (board "Recall done"): what came back, what was asked again, and the card that moved furthest. */
 export function summary(r: RecallRun): DoneSummary {
-  const first = new Map<string, Given>();
-  for (const g of r.given) if (!first.has(g.card.id)) first.set(g.card.id, g);
+  // The whole session in order: the server's ratings from before this screen, then this screen's (a rating kept on the
+  // device and already recorded is counted once, by its answer id).
+  const here = new Set(r.given.map((g) => g.answerId));
+  const all = [...r.earlier.filter((e) => !here.has(e.answerId)), ...r.given.map((g) => ({ answerId: g.answerId, cardId: g.card.id, rating: g.rating }))];
+  const first = new Map<string, RecallRating>();
+  for (const g of all) if (!first.has(g.cardId)) first.set(g.cardId, g.rating);
   const cards = first.size;
-  const forgot = new Set(r.given.filter((g) => g.rating === 'forgot').map((g) => g.card.id)).size;
-  const remembered = [...first.values()].filter((g) => g.rating !== 'forgot').length;
+  const forgot = new Set(all.filter((g) => g.rating === 'forgot').map((g) => g.cardId)).size;
+  const remembered = [...first.values()].filter((x) => x !== 'forgot').length;
   let line: string;
   if (!cards) line = "You've rated today's cards. Each one comes back on its day.";
   else if (!forgot) line = cards === 1 ? 'It came back.' : `All ${cards} came back.`;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composeSession, gotItInDays, LADDER, noteShare, pendingTurns, readingDate, recallMinutes, recallOrder, schedule } from './recall';
+import { composeSession, gotItInDays, LADDER, noteShare, pendingTurns, ratedCounts, readingDate, recallMinutes, recallOrder, schedule } from './recall';
 
 describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
   it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
@@ -47,6 +47,7 @@ describe('recall: the order and the turns', () => {
   it('a forgotten card queued again keeps its later turn after one rating', () => {
     expect(pendingTurns(['a', 'b', 'c', 'a'], new Map([['a', 1], ['b', 1]]))).toEqual(['c', 'a']);
     expect(pendingTurns(['a', 'b'], new Map())).toEqual(['a', 'b']);
+    expect(ratedCounts([{ cardId: 'a' }, { cardId: 'b' }, { cardId: 'a' }])).toEqual(new Map([['a', 2], ['b', 1]]));
   });
   it('about 20 seconds a card', () => {
     expect([recallMinutes(0), recallMinutes(1), recallMinutes(8), recallMinutes(12)]).toEqual([0, 1, 3, 4]);

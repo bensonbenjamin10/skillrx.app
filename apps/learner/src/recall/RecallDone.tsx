@@ -1,7 +1,9 @@
+import type { ComponentRef } from 'react';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { StatePanel } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { waitingRatings } from './copy';
+import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
 import type { DoneSummary } from './model';
 
 interface Props {
@@ -11,6 +13,8 @@ interface Props {
   /** Ratings still waiting on the device to be sent. */
   waiting: number;
   wide: boolean;
+  /** Focus goes to the title as the screen opens after the last rating (the rating buttons are gone). */
+  focus: boolean;
   /** Sends the waiting ratings now. */
   onResend: () => void;
 }
@@ -20,8 +24,9 @@ interface Props {
  * doctor has, Rx's line about the card that moved furthest, and where cards come from. The way on (today's topic, or
  * back to Today) is `RecallDoneActions`.
  */
-export function RecallDone({ done, cardsInAll, waiting, wide, onResend }: Props) {
-  // Reopened after today's cards were all rated (nothing rated on this screen): only the cards in all.
+export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend }: Props) {
+  const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
+  // Nothing rated in today's session (every card held back): only the cards in all.
   const tiles = [
     done.cards ? { value: String(done.remembered), label: 'remembered' } : null,
     done.cards ? { value: String(done.forgot), label: 'asked again' } : null,
@@ -30,7 +35,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, onResend }: Props)
   return (
     <View style={[styles.box, wide && styles.boxWide]}>
       <View style={styles.head}>
-        <Text accessibilityRole="header" style={styles.title}>Recall done.</Text>
+        <Text ref={title} accessibilityRole="header" {...FOCUSABLE_ON_WEB} style={[styles.title, NO_FOCUS_RING]}>Recall done.</Text>
         <Text style={styles.line}>{done.line}</Text>
       </View>
       <View style={styles.row}>

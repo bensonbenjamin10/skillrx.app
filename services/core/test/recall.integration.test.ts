@@ -29,7 +29,8 @@ const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 
 let app: NestFastifyApplication;
-let withRecall: NestFastifyApplication; // the same API with RECALL_IN_TODAY on
+let withRecall: NestFastifyApplication; // the same API with RECALL_IN_TODAY on (said outright; it is also the default)
+let noRecall: NestFastifyApplication; // the same API with RECALL_IN_TODAY switched off
 let perOne: NestFastifyApplication; // the same API with one card a day
 let sql: postgres.Sql;
 let admin = '';
@@ -69,6 +70,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] });
   withRecall = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_IN_TODAY: true });
+  noRecall = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_IN_TODAY: false });
   perOne = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], RECALL_CARDS_PER_DAY: 1 });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
@@ -86,6 +88,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await app?.close();
   await withRecall?.close();
+  await noRecall?.close();
   await perOne?.close();
   await sql?.end();
 });
@@ -98,7 +101,7 @@ describe('a doctor’s cards are made without effort, and each day starts with a
   });
 
   it('1. before any card there is nothing to recall, and no session is opened', async () => {
-    expect(await recall()).toEqual({ sessionId: null, date: today(), cards: [], total: 0, answered: 0, minutes: 0 });
+    expect(await recall()).toEqual({ sessionId: null, date: today(), cards: [], total: 0, answered: 0, rated: [], minutes: 0 });
     expect((await call('GET', '/v1/cards/count')).json).toEqual({ total: 0, dueToday: 0 });
   });
 
@@ -140,11 +143,12 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect(shown.recall).toEqual({ cards: 5, minutes: 2 });
     expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.recall).toEqual({ cards: 5, minutes: 2, answered: 0 });
     expect(shown.minutes).toBe(shown.topic.minutes + 2);
-    expect((await call('GET', '/v1/today')).json.today.session.recall).toBeNull(); // RECALL_IN_TODAY off: the app is unchanged
+    expect((await call('GET', '/v1/today')).json.today.session.recall).toEqual({ cards: 5, minutes: 2 }); // on by default
+    expect((await call('GET', '/v1/today', undefined, doctor, noRecall)).json.today.session.recall).toBeNull(); // switched off: Today has no recall step
     const r = await recall();
     expect(sources(r.cards)).toEqual(['question:q-definition', 'question:q-order', 'card:c-pearl', 'card:c-mnemonic', 'block:b-trap']);
     expect(r.cards.map((c: Json) => c.origin)).toEqual(['sureWrong', 'missed', 'note', 'note', 'note']);
-    expect(r).toMatchObject({ date: today(), total: 5, answered: 0, minutes: 2 });
+    expect(r).toMatchObject({ date: today(), total: 5, answered: 0, rated: [], minutes: 2 });
     expect(r.cards[0]).toMatchObject({ topicSlug: slug, blockType: null, youPicked: { option: 'A', sure: true } });
     expect(r.cards[0].back[0]).toEqual({ text: 'B. ', bold: true });
     expect(r.cards[4]).toMatchObject({ blockType: 'trap', youPicked: null });
@@ -162,11 +166,17 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     expect(forgot.json).toMatchObject({ answer: { rating: 'forgot', channel: 'app' }, dueOn: today(), again: true, remaining: 5, recorded: true });
     const r = await recall();
     expect(sources(r.cards)).toEqual(['question:q-order', 'card:c-pearl', 'card:c-mnemonic', 'block:b-trap', 'question:q-definition']);
-    expect(r).toMatchObject({ total: 6, answered: 1 });
+    expect(r).toMatchObject({ total: 6, answered: 1, rated: [{ answerId: forgotId, cardId: cardOf['question:q-definition'], rating: 'forgot' }] });
     // The app cannot claim another channel; left out, it is the app.
     expect((await rate({ sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt', channel: 'whatsapp' })).status).toBe(400);
-    const got = await call('POST', '/v1/recall/answers', { answerId: randomUUID(), sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt' });
+    const gotId = randomUUID();
+    const got = await call('POST', '/v1/recall/answers', { answerId: gotId, sessionId: session, cardId: cardOf['question:q-definition'], rating: 'gotIt' });
     expect(got.json).toMatchObject({ answer: { channel: 'app' }, dueOn: addDays(today(), 3), again: false, remaining: 4, recorded: true });
+    // The session's ratings, oldest first: a screen opened now (a reload, another device) counts both on its done screen.
+    expect((await recall()).rated).toEqual([
+      { answerId: forgotId, cardId: cardOf['question:q-definition'], rating: 'forgot' },
+      { answerId: gotId, cardId: cardOf['question:q-definition'], rating: 'gotIt' },
+    ]);
     // Today keeps counting: four still to rate, two ratings given.
     expect((await call('GET', '/v1/today', undefined, doctor, withRecall)).json.today.recall).toEqual({ cards: 4, minutes: 2, answered: 2 });
   });

@@ -1,4 +1,4 @@
-import { addDays, dateInZone, INDIA_TIME_ZONE, isTimeZone, type RecallRating } from '@skillrx/contracts';
+import { addDays, DAY_START_HOUR, readingDate, type RecallRating } from '@skillrx/contracts';
 
 /**
  * Daily recall (canon 07 part 7, R1-07): the reading day, the schedule and the session's order. Pure.
@@ -13,22 +13,14 @@ import { addDays, dateInZone, INDIA_TIME_ZONE, isTimeZone, type RecallRating } f
 
 /** Days between reviews, by rung. A card's `step` indexes this. */
 export const LADDER: readonly number[] = [1, 3, 7, 16, 35];
-/** A reading day starts at 6 am in the doctor's zone: the same day as the meter's (billing.md). */
-export const DAY_START_HOUR = 6;
+/** A reading day starts at 6 am in the doctor's zone: the same day as the meter's (billing.md). Shared with the app. */
+export { DAY_START_HOUR, readingDate };
 /** About 20 seconds a card: 8 cards are a 3-minute recall. */
 export const SECONDS_PER_CARD = 20;
 /** Cards in a day's recall when the server sets none (RECALL_CARDS_PER_DAY). */
 export const DEFAULT_CARDS_PER_DAY = 8;
 /** How many times a card rated `forgot` comes back in the same session (it is re-queued at most twice). */
 export const MAX_AGAIN = 2;
-
-/** The doctor's reading day at `now`: the local date in `tz`, where the day turns at `startHour` (India when `tz` is unknown). */
-export function readingDate(now: Date, tz: string, startHour = DAY_START_HOUR): string {
-  const zone = isTimeZone(tz) ? tz : INDIA_TIME_ZONE;
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
-  const date = dateInZone(now, zone);
-  return hour < startHour ? addDays(date, -1) : date;
-}
 
 export interface Scheduled {
   step: number;
@@ -97,6 +89,13 @@ export function pendingTurns(queue: readonly string[], rated: ReadonlyMap<string
     if (n > (rated.get(id) ?? 0)) out.push(id);
   }
   return out;
+}
+
+/** Ratings given per card, from a session's ratings. */
+export function ratedCounts(ratings: ReadonlyArray<{ cardId: string }>): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const r of ratings) m.set(r.cardId, (m.get(r.cardId) ?? 0) + 1);
+  return m;
 }
 
 /** Whole minutes for `cards` cards (0 for none). */

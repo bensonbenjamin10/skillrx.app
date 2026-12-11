@@ -10,7 +10,7 @@ meter and on access: the app shows what it is told.
 
 | Key | Value | Notes |
 | --- | --- | --- |
-| `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. |
+| `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. 0 is allowed (no free reading: the meter is at its limit from the first beat), and `GET /v1/plans` says 0; the app then words the limit and the plans without a number. |
 | `meter.lastMinutes` | 5 | `lastFive` starts at this many minutes left (canon 07: the meter shows in the reader only then). |
 | `meter.dayStartsAtHour` | 6 | A reading day runs 6 am to 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at 6 am"). |
 | `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices (Benson, R1-09). Web checkout charges exactly this. Each plan lists its `storeProductIds` (placeholders `skillrx_yearly`, `skillrx_monthly`): a store event names one. |

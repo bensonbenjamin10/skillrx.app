@@ -45,3 +45,11 @@ export function isDoctorsScroll(y: number, expected: number, contentHeight: numb
   const reachable = Math.min(expected, Math.max(0, contentHeight - viewHeight));
   return Math.abs(y - reachable) > 2;
 }
+
+/** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */
+export function laterOf(ids: readonly string[], a: string | null, b: string | null): string | null {
+  const ia = a ? ids.indexOf(a) : -1;
+  const ib = b ? ids.indexOf(b) : -1;
+  const i = Math.max(ia, ib);
+  return i < 0 ? null : ids[i]!;
+}

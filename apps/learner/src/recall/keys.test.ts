@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyAction } from './keys';
+import { isControl, keyAction } from './keys';
 
 describe('recall keys on the web (board "Recall, web")', () => {
   it('Space shows the answer; then 1 Forgot, 2 Hard, 3 Got it', () => {
@@ -13,5 +13,12 @@ describe('recall keys on the web (board "Recall, web")', () => {
     expect(keyAction('1', true, false)).toBeNull();
     expect(keyAction('x', true, true)).toBeNull();
     expect(keyAction('toString', true, true)).toBeNull();
+  });
+  it('Space and Enter on a focused link, button or field are left to it', () => {
+    expect(isControl('A', null)).toBe(true);
+    expect(isControl('DIV', 'link')).toBe(true);
+    expect(isControl('div', 'button')).toBe(true);
+    expect(isControl('DIV', null)).toBe(false);
+    expect(isControl('H2', 'heading')).toBe(false);
   });
 });

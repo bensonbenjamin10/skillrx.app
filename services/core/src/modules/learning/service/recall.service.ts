@@ -7,7 +7,7 @@ import { DOCTOR_ZONES, type DoctorZones } from '../../../platform/zones';
 import { CardMaterialService } from '../../content';
 import { type CardMaterial, cardView, ORIGINS } from '../domain/cards';
 import type { StoredCard, StoredRecallAnswer } from '../domain/model';
-import { composeSession, DEFAULT_CARDS_PER_DAY, gotItInDays, pendingTurns, readingDate, recallMinutes, schedule } from '../domain/recall';
+import { composeSession, DEFAULT_CARDS_PER_DAY, gotItInDays, pendingTurns, ratedCounts, readingDate, recallMinutes, schedule } from '../domain/recall';
 import { CARDS, type Cards } from '../repository/cards';
 
 /** Question cards read per card wanted, so a card a corrected key retires can be passed over. */
@@ -45,13 +45,14 @@ export class RecallService {
     let session = await this.cards.session(doctorId, date);
     if (!session) {
       const picked = await this.pick(doctorId, date, materials, now);
-      if (!picked.length) return { sessionId: null, date, cards: [], total: 0, answered: 0, minutes: 0 };
+      if (!picked.length) return { sessionId: null, date, cards: [], total: 0, answered: 0, rated: [], minutes: 0 };
       session = await this.cards.openSession(doctorId, date, picked.map((c) => c.id));
     }
-    const rated = await this.cards.rated(session.id);
-    const shown = await this.shown(doctorId, pendingTurns(session.queue, rated), materials, now);
-    const answered = [...rated.values()].reduce((s, n) => s + n, 0);
-    return { sessionId: session.id, date, cards: shown, total: answered + shown.length, answered, minutes: recallMinutes(shown.length) };
+    // Every rating of the session, so a screen opened mid-session counts the whole session on its done screen.
+    const rated = await this.cards.ratings(session.id);
+    const shown = await this.shown(doctorId, pendingTurns(session.queue, ratedCounts(rated)), materials, now);
+    const answered = rated.length;
+    return { sessionId: session.id, date, cards: shown, total: answered + shown.length, answered, rated, minutes: recallMinutes(shown.length) };
   }
 
   async answer(doctorId: string, body: RecallAnswerInput, now = new Date()): Promise<RecallAnswerResponse> {

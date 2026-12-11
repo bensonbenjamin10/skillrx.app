@@ -45,6 +45,8 @@ export function ratingsFor(client: SkillRxClient, doctorId: string): Line {
 }
 
 forgetOnSignOut(() => {
+  // The old line stops: a rating in flight that answers after sign-out writes nothing back for the next doctor to see.
+  line?.queue.dispose();
   line = null;
   prefetched = null;
 });

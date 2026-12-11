@@ -20,14 +20,25 @@ export function RecallTopBar({ at, done, layoutClass, onClose }: Props) {
   const label = at ? `Recall · ${at.at} of ${at.of}` : 'Recall';
   const fraction = done ? 1 : at ? Math.max(0.02, at.fraction) : 0;
   const fill = { width: `${Math.round(Math.min(1, fraction) * 100)}%` as const };
+  // The bar as a progress bar for screen readers: cards rated of the session.
+  const value = at ? { max: at.of, now: at.at - 1, text: `Card ${at.at} of ${at.of}` } : { max: 1, now: done ? 1 : 0, text: done ? 'Done' : 'Recall' };
   return (
     <View style={[styles.bar, wide ? styles.barWide : styles.barPhone]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close recall" onPress={onClose} style={styles.icon}>
         <Text style={styles.x}>✕</Text>
       </Pressable>
-      <View style={wide ? styles.whereWide : styles.where} accessibilityLabel={at ? `Card ${at.at} of ${at.of}` : 'Recall'}>
-        <Text style={[styles.label, wide && styles.labelWide]}>{label}</Text>
-        <View style={[styles.track, wide && styles.trackWide]}>
+      <View style={wide ? styles.whereWide : styles.where}>
+        {/* Read politely as it changes: "Recall · 3 of 6" as each card opens. */}
+        <Text accessibilityLiveRegion="polite" style={[styles.label, wide && styles.labelWide]}>{label}</Text>
+        <View
+          role="progressbar"
+          aria-label="Today's recall"
+          aria-valuemin={0}
+          aria-valuemax={value.max}
+          aria-valuenow={value.now}
+          aria-valuetext={value.text}
+          style={[styles.track, wide && styles.trackWide]}
+        >
           <View style={[styles.track, styles.fill, fill]} />
         </View>
       </View>

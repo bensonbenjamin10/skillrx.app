@@ -9,6 +9,7 @@ import { BlockView } from './BlockView';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
+import { laterOf } from './position';
 import { blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
@@ -61,7 +62,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const offline = readerBanner(useOnline(), waiting);
   useWhenBackOnline(retryAll, waiting > 0);
   const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : null));
-  const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit);
+  // Opened at a recall card: the doctor's own place (the later of where they were and the furthest they reached) is
+  // not moved back by reading around the card; saving starts only past it.
+  const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
+  const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */

@@ -22,7 +22,7 @@ export async function buildTestApp(
     CONTENT_ASSET_HOSTS: [],
     ADMIN_MCP_ENABLED: false,
     ADMIN_MCP_WRITES_ENABLED: false,
-    RECALL_IN_TODAY: false,
+    RECALL_IN_TODAY: true, // the real default (env.ts): Today leads with recall
     DEV_CHECKOUT: false,
     ...env,
   };

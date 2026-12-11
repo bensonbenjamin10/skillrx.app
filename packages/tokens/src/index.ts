@@ -38,7 +38,7 @@ export const color = {
   sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line
   sessionChip: '#1C2A3F', // "In today's note" section chips
   sessionReason: '#D0D5DD', // Rx's reason
-  onAccentSoft: '#CFEDE8', // the quiet part of a label on teal ("· 3 min")
+  onAccentSoft: '#E6F6F3', // the quiet part of a label on teal ("· 3 min", "in 3 days"): AA on teal at 12 px
   scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
   meterTint: '#EEF0F3', // the reading meter's pill and the plan sheet's neutral surfaces (board "Last 5 free minutes")
 } as const;

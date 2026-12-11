@@ -16,7 +16,23 @@ export interface QueueDeps {
   settled: (k: KeptRating, o: RatingOutcome) => void;
   /** The number waiting changed. */
   changed?: (waiting: number) => void;
+  /** A rating let go without the server recording it, with a typed code (default: a console warning). */
+  dropped?: (k: KeptRating, code: DropCode) => void;
 }
+
+/**
+ * Why a rating was let go unrecorded: `RECALL_RATING_GAVE_UP` it failed {@link MAX_TRIES} times with an answer other
+ * than "no connection" (a 5xx, a bad response); `RECALL_RATING_UNSENDABLE` sending it threw something that is not a
+ * call failure (a bug: sending it again would throw again); `RECALL_RATING_OVER_CAP` more ratings were waiting than the
+ * device keeps, and this was the oldest.
+ */
+export type DropCode = 'RECALL_RATING_GAVE_UP' | 'RECALL_RATING_UNSENDABLE' | 'RECALL_RATING_OVER_CAP';
+
+/** Tries of one rating that fail with an answer (not offline, not signed out) before it is let go, so it cannot block the line. */
+export const MAX_TRIES = 5;
+
+/** No answer at all, or one that sending later fixes by itself: offline, timed out, or the sign-in to renew. Never counted. */
+const isNoAnswer = (e: ApiCallError): boolean => e.code === 'NETWORK' || e.code === 'TIMEOUT' || e.status === 401;
 
 /** A refusal that sending again cannot fix: a 4xx other than auth, timing out or being rate limited. */
 export function isFinal(e: unknown): boolean {
@@ -29,32 +45,51 @@ export function isFinal(e: unknown): boolean {
  * right on its second ask must reach the server in that order). Each is kept on the device before it is sent and let
  * go once the server has answered, so a rating made offline, or in a tab that is closed, is sent the next time recall
  * opens or the device is back online, with its own answer id (the server records it once). A rating with no answer
- * stops the line until the next `pump`.
+ * stops the line until the next `pump`; one the server keeps failing ({@link MAX_TRIES}), or that cannot be sent, is
+ * let go with a typed code, so one bad rating never holds the rest back. `dispose` (sign-out) stops the line for good:
+ * nothing more is sent or kept on the device.
  */
 export function ratingQueue(deps: QueueDeps, initial: readonly KeptRating[] = []) {
   let items: KeptRating[] = [...initial];
   let running: Promise<void> | null = null;
+  let disposed = false;
+  const tries = new Map<string, number>();
+  const dropped = deps.dropped ?? ((_k: KeptRating, code: DropCode) => console.warn(`${code}: a recall rating was let go unrecorded`));
 
   const put = (next: KeptRating[]) => {
+    if (disposed) return;
     items = next;
     deps.save(items);
     deps.changed?.(items.length);
   };
 
+  /** Lets a rating go: it leaves the device and the line, and the screen hears it is gone. */
+  const letGo = (k: KeptRating, code: DropCode | null) => {
+    tries.delete(k.answerId);
+    put(withoutKept(items, k.answerId));
+    if (code) dropped(k, code);
+    deps.settled(k, { kind: 'gone' });
+  };
+
   async function run(): Promise<void> {
-    while (items.length) {
+    while (items.length && !disposed) {
       const k = items[0]!;
       try {
         const r = await deps.post(k);
+        if (disposed) return;
+        tries.delete(k.answerId);
         put(withoutKept(items, k.answerId));
         deps.settled(k, { kind: 'done', r });
       } catch (e: unknown) {
-        if (!isFinal(e)) {
+        if (disposed) return;
+        if (!(e instanceof ApiCallError)) letGo(k, 'RECALL_RATING_UNSENDABLE');
+        else if (isFinal(e)) letGo(k, null);
+        else if (!isNoAnswer(e) && (tries.get(k.answerId) ?? 0) + 1 >= MAX_TRIES) letGo(k, 'RECALL_RATING_GAVE_UP');
+        else {
+          if (!isNoAnswer(e)) tries.set(k.answerId, (tries.get(k.answerId) ?? 0) + 1);
           deps.settled(k, { kind: 'waiting' });
           return;
         }
-        put(withoutKept(items, k.answerId));
-        deps.settled(k, { kind: 'gone' });
       }
     }
   }
@@ -69,7 +104,11 @@ export function ratingQueue(deps: QueueDeps, initial: readonly KeptRating[] = []
 
   /** A new rating: kept, then sent after every rating before it. */
   function add(k: KeptRating): Promise<void> {
-    put(withKept(items, k));
+    if (disposed) return Promise.resolve();
+    const next = withKept(items, k);
+    // Past the device's cap the oldest waiting ratings go first: never silently.
+    for (const x of items) if (x.answerId !== k.answerId && !next.some((y) => y.answerId === x.answerId)) dropped(x, 'RECALL_RATING_OVER_CAP');
+    put(next);
     // A run in progress picks it up; otherwise start one. If the run in progress stopped at a rating with no answer,
     // this one waits behind it until the next pump.
     return running ? running.then(() => pump()) : pump();
@@ -82,6 +121,11 @@ export function ratingQueue(deps: QueueDeps, initial: readonly KeptRating[] = []
     if (next !== items) put(next);
   }
 
-  return { add, pump, merge, waiting: () => items.length, items: () => [...items] };
+  /** Signed out: stop for good; nothing more is sent or written to the device. */
+  function dispose(): void {
+    disposed = true;
+  }
+
+  return { add, pump, merge, dispose, waiting: () => items.length, items: () => [...items] };
 }
 export type RatingQueue = ReturnType<typeof ratingQueue>;
