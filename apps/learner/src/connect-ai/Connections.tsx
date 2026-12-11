@@ -62,7 +62,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
                   {c.lastUsedAt ? ` · last used ${day(c.lastUsedAt)}` : ''}
                 </Text>
               </View>
-              <Button variant="link" destructive label={busy === c.id ? 'Disconnecting…' : 'Disconnect'} onPress={() => void disconnect(c.id)} disabled={busy === c.id} />
+              <Button variant="link" destructive label={busy === c.id ? 'Disconnecting…' : 'Disconnect'} onPress={() => void disconnect(c.id)} busy={busy === c.id} />
             </View>
           ))
         : null}

@@ -73,8 +73,8 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
         <Text accessibilityRole="alert" style={styles.error}>{PROBLEM_WORDS[failed].body}</Text>
       ) : null}
       <View style={styles.actions}>
-        <Button label={busy === 'allow' ? 'Connecting…' : `Allow ${app}`} onPress={onAllow} disabled={!!busy} />
-        <Button label={busy === 'deny' ? 'Saying no…' : 'Deny'} variant="link" onPress={onDeny} disabled={!!busy} />
+        <Button label={busy === 'allow' ? 'Connecting…' : `Allow ${app}`} onPress={onAllow} busy={busy === 'allow'} disabled={busy === 'deny'} />
+        <Button label={busy === 'deny' ? 'Saying no…' : 'Deny'} variant="link" onPress={onDeny} busy={busy === 'deny'} disabled={busy === 'allow'} />
       </View>
     </View>
   );

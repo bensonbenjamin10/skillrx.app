@@ -63,12 +63,13 @@ export default function PhoneEntry() {
         )}
       </View>
       <View style={styles.actions}>
-        <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} disabled={!!busy} />
+        <Button label={busy === 'whatsapp' ? 'Sending…' : 'Send code on WhatsApp'} onPress={() => void send()} busy={busy === 'whatsapp'} disabled={busy === 'sms'} />
         <Button
           label={busy === 'sms' ? 'Sending…' : 'Get it by SMS instead'}
           variant="link"
           onPress={() => void send('sms')}
-          disabled={!!busy}
+          busy={busy === 'sms'}
+          disabled={busy === 'whatsapp'}
         />
       </View>
       <TermsNote termsUrl={terms.url} />

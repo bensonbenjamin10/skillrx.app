@@ -102,7 +102,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
           </ScrollView>
           <View style={styles.footer}>
             {s.saveError ? <Text accessibilityRole="alert" style={styles.error}>{s.saveError}</Text> : null}
-            <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} disabled={!changed || s.saving} />
+            <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} busy={s.saving} disabled={!changed} />
             <Button variant="link" label="Cancel" onPress={onClose} style={styles.cancel} />
           </View>
         </View>

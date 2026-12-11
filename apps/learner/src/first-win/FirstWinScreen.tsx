@@ -39,7 +39,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
     saving.state === 'notificationsOff' ? null : (
       <View style={styles.footer}>
         {saving.state === 'failed' ? <Text style={styles.error} accessibilityRole="alert">{saving.message}</Text> : null}
-        <Button label={busy ? 'Saving…' : 'Set reminder and see my path'} onPress={onSet} disabled={busy} />
+        <Button label={busy ? 'Saving…' : 'Set reminder and see my path'} onPress={onSet} busy={busy} />
         <Button label="Not now" variant="link" onPress={toToday} disabled={busy} />
       </View>
     );

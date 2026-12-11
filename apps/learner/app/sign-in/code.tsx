@@ -49,7 +49,9 @@ export default function CodeEntry() {
   // Too many wrong codes: the server says when this device may try again; the boxes wait until then.
   const [lockLeft, restartLock] = useCountdown(0);
   const [code, setCode] = useState('');
-  const [busy, setBusy] = useState(false);
+  // What is in flight: checking the code, or sending a new one (on a named channel, or whichever the server picks).
+  const [doing, setDoing] = useState<{ kind: 'verify' } | { kind: 'resend'; to: CodeChannel | null } | null>(null);
+  const busy = doing !== null;
   const [focusKey, setFocusKey] = useState(0);
   const leaving = useRef(false);
   const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
@@ -65,7 +67,7 @@ export default function CodeEntry() {
   const verify = async (digits: string, termsVersion = terms.version) => {
     if (inflight.current) return;
     inflight.current = true;
-    setBusy(true);
+    setDoing({ kind: 'verify' });
     try {
       const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion });
       leaving.current = true;
@@ -93,7 +95,7 @@ export default function CodeEntry() {
       }
     } finally {
       inflight.current = false;
-      setBusy(false);
+      setDoing(null);
     }
   };
 
@@ -118,7 +120,7 @@ export default function CodeEntry() {
   const resend = async (to?: CodeChannel) => {
     if (inflight.current) return;
     inflight.current = true;
-    setBusy(true);
+    setDoing({ kind: 'resend', to: to ?? null });
     setProblem(null);
     setCode('');
     try {
@@ -130,7 +132,7 @@ export default function CodeEntry() {
       setProblem({ kind: 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
     } finally {
       inflight.current = false;
-      setBusy(false);
+      setDoing(null);
       setFocusKey((k) => k + 1);
     }
   };
@@ -171,12 +173,13 @@ export default function CodeEntry() {
           ) : null}
         </View>
       ) : null}
-      {busy ? <Text style={styles.checking}>Checking…</Text> : null}
+      {doing?.kind === 'verify' ? <Text style={styles.checking}>Checking…</Text> : null}
       <CodeTools
         channel={channel}
         secondsLeft={left}
         alternatives={alternatives}
         busy={busy}
+        resending={doing?.kind === 'resend' ? (doing.to ?? 'again') : null}
         onPaste={onChange}
         onNoCode={() => setProblem({ kind: 'other', message: 'No 6-digit code on the clipboard. Copy it from the message, or type it.' })}
         onResend={(c) => void resend(c)}

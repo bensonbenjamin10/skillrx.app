@@ -86,7 +86,7 @@ export function StageStep() {
       <View style={phone ? styles.fill : styles.gap} />
       {saveError ? <Text accessibilityRole="alert" style={styles.error}>{saveError}</Text> : null}
       <View style={styles.actions}>
-        <Button label={busy ? 'Saving…' : 'Continue'} onPress={() => void next()} disabled={busy} />
+        <Button label={busy ? 'Saving…' : 'Continue'} onPress={() => void next()} busy={busy} />
       </View>
     </OnboardingFrame>
   );
