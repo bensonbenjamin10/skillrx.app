@@ -113,7 +113,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     const date = addDays(indiaToday(new Date()), 250);
     const p = await preview({ segment: 'pg', examId: 'neet-pg', targetDate: date, dailyMinutes: 45 });
     expect(p.status, JSON.stringify(p.json)).toBe(200);
-    expect(p.json).toMatchObject({ changed: true, topicsKept: 1 });
+    expect(p.json).toMatchObject({ changed: true, restarts: true, topicsKept: 1, topicsElsewhere: 0 });
     expect(p.json.profile).toMatchObject({ segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg', targetDate: date, targetDateSetBy: 'doctor', dailyMinutes: 45, step: 'done' });
     expect(p.json.profile.preview.daysLeft).toBe(250);
     // Today re-planned from today: on the new plan's first day, the taster stays finished, nobody is behind.
@@ -157,6 +157,8 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     });
     const [row] = await sql`select plan_started_at, completed_at from path.profiles where doctor_id = ${doctorId}`;
     expect(row!.plan_started_at.getTime()).toBeGreaterThan(row!.completed_at.getTime());
+    // One clock: the new plan starts exactly when the history says the goal changed.
+    expect(row!.plan_started_at.toISOString()).toBe(h[0]!.changedAt);
   });
 
   it('saving the same goal again re-plans nothing and records nothing', async () => {
@@ -167,19 +169,53 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     expect(await goalRows()).toHaveLength(1);
   });
 
+  it('ten days on the new plan pass without reading; changing only the daily time keeps the plan, so behind stays behind', async () => {
+    await sql`update path.profiles set plan_started_at = plan_started_at - interval '10 days' where doctor_id = ${doctorId}`;
+    const startOf = async () => (await sql`select plan_started_at from path.profiles where doctor_id = ${doctorId}`)[0]!.plan_started_at as Date;
+    const started = await startOf();
+    const behind = await today();
+    expect(behind).toMatchObject({ onPace: false, dailyMinutes: 45 });
+    // The preview says the plan keeps its start: Today is re-laid at 30 minutes from the same day, still behind.
+    const p = await preview({ dailyMinutes: 30 });
+    expect(p.json).toMatchObject({ changed: true, restarts: false, today: { onPace: false, dailyMinutes: 30, progress: { week: behind.progress.week } } });
+    // 45 → 30 → 45 (with and without `complete`): saved, nothing recorded, the plan's start untouched.
+    for (const body of [{ dailyMinutes: 30, complete: true }, { dailyMinutes: 45 }]) expect((await call('PUT', '/v1/path/profile', body)).status).toBe(200);
+    expect(await startOf()).toEqual(started);
+    expect(await goalRows()).toHaveLength(1);
+    const back = await today();
+    expect(back).toMatchObject({ onPace: false, dailyMinutes: 45, progress: behind.progress });
+    expect(back.session.reason).toBe(behind.session.reason);
+    expect(back.session.reason).toMatch(/behind/);
+  });
+
   it('two switches at once both land, one after the other, and the history chains', async () => {
+    const date = addDays(indiaToday(new Date()), 300);
     const [a, b] = await Promise.all([
-      call('PUT', '/v1/path/profile', { dailyMinutes: 60, complete: true }),
+      call('PUT', '/v1/path/profile', { targetDate: date, dailyMinutes: 60, complete: true }),
       call('PUT', '/v1/path/profile', { examId: 'ini-cet', complete: true }),
     ]);
     expect([a.status, b.status]).toEqual([200, 200]);
-    expect(await profile()).toMatchObject({ segment: 'pg', examId: 'ini-cet', dailyMinutes: 60, targetDateSetBy: 'calendar' });
+    expect(await profile()).toMatchObject({ segment: 'pg', examId: 'ini-cet', dailyMinutes: 60 });
     const h = await history();
     expect(h).toHaveLength(3);
     expect(h[0]!.from).toEqual(h[1]!.to); // the later switch started from the earlier one's goal
     expect(h[0]!.to).toMatchObject({ examId: 'ini-cet', dailyMinutes: 60 });
     expect(h[2]!.from.segment).toBe('resident');
     expect(h.map((c) => c.topicsFinished)).toEqual([0, 0, 1]); // nothing finished on the short-lived plans
+  });
+
+  it('a finished goal is never left half-made: with its exam retired, a partial save is refused and the switch fixes it once', async () => {
+    await sql`update path.profiles set exam_id = 'retired-exam' where doctor_id = ${doctorId}`;
+    expect(await today()).toBeNull(); // the app sends a finished doctor to the switch, not to onboarding
+    const partial = await call('PUT', '/v1/path/profile', { dailyMinutes: 15 });
+    expect(partial.json.error).toMatchObject({ code: 'VALIDATION_FAILED', message: 'Finish your goal and daily time first.' });
+    expect(await goalRows()).toHaveLength(3);
+    expect((await profile()).dailyMinutes).toBe(60);
+    const fixed = await call('PUT', '/v1/path/profile', { examId: 'neet-pg', complete: true });
+    expect(fixed.status, JSON.stringify(fixed.json)).toBe(200);
+    expect(await goalRows()).toHaveLength(4);
+    expect((await history())[0]).toMatchObject({ from: { examId: null }, to: { examId: 'neet-pg' } });
+    expect(await today()).toMatchObject({ exam: { id: 'neet-pg' }, onPace: null });
   });
 
   it('another doctor sees none of it', async () => {

@@ -73,7 +73,8 @@ export const current = (s: ProfileState, cat: CatalogueView, today: string): Pro
 /**
  * Applies one save to a profile. Pure: the service runs it under the profile's row lock. A save may be partial; the
  * result must still be coherent: a stage's exam, specialty and year always fit that stage, and a usual date follows
- * its exam and the resident's year unless the doctor set the date themselves.
+ * its exam and the resident's year unless the doctor set the date themselves. On a finished profile every save is
+ * checked as `complete` is (a whole goal, a date not passed), so a finished doctor's goal is never left half-made.
  */
 export function applyUpdate(stored: ProfileState | null, body: UpdatePathProfileBody, cat: CatalogueView, today: string, now: Date): UpdateResult {
   const s: ProfileState = { ...(stored ? current(stored, cat, today) : EMPTY_PROFILE) };
@@ -128,7 +129,8 @@ export function applyUpdate(stored: ProfileState | null, body: UpdatePathProfile
   if (body.dailyMinutes !== undefined) s.dailyMinutes = body.dailyMinutes;
 
   if (seg.hasResidencyYear && s.residencyYear === null) return fail('Choose your year of residency.');
-  if (body.complete) {
+  // A finished profile stays finished: every later save (a switch) must leave a whole goal with a date not passed.
+  if (body.complete || s.completedAt) {
     if (!s.examId || !s.targetDate || !s.dailyMinutes || (seg.hasSpecialty && !s.specialtyId)) return fail('Finish your goal and daily time first.');
     if (daysBetween(today, s.targetDate) <= 0) return fail(EXAM_DATE_PASSED);
     s.completedAt ??= now;

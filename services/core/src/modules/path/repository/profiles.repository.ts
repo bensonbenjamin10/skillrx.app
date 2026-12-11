@@ -74,17 +74,17 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory {
 
   async update<E>(
     doctorId: string,
-    change: (current: ProfileState | null) => Change<E>,
+    change: (current: ProfileState | null) => Promise<Change<E>>,
     now: Date,
   ): Promise<Change<E>> {
     return this.handle.db.transaction(async (tx) => {
       const lock = () => tx.select().from(profiles).where(eq(profiles.doctorId, doctorId)).for('update').limit(1);
       const [r] = await lock();
-      if (r) return this.write(tx, doctorId, change(toState(r)), now);
+      if (r) return this.write(tx, doctorId, await change(toState(r)), now);
       // First save. Two first saves can race (two devices): both see no row. Insert or do nothing; the loser's insert
       // waits on the winner's key, then does nothing, and the loser re-runs its change on the winner's row under the
       // lock, so it merges its answers into the winner's instead of overwriting them.
-      const first = change(null);
+      const first = await change(null);
       if (!first.ok) return first;
       const inserted = await tx
         .insert(profiles)
@@ -93,15 +93,23 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory {
         .returning({ doctorId: profiles.doctorId });
       if (inserted.length) return first;
       const [winner] = await lock();
-      return this.write(tx, doctorId, change(winner ? toState(winner) : null), now);
+      return this.write(tx, doctorId, await change(winner ? toState(winner) : null), now);
     });
   }
 
   private async write<E>(tx: Tx, doctorId: string, result: Change<E>, now: Date): Promise<Change<E>> {
     if (!result.ok) return result;
-    await tx.update(profiles).set({ ...result.state, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
-    // The history's clock is read under the lock, so switches are ordered as they were applied.
-    if (result.change) await tx.insert(goalChanges).values({ doctorId, changedAt: sql`clock_timestamp()`, ...result.change });
-    return result;
+    if (!result.change) {
+      await tx.update(profiles).set({ ...result.state, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+      return result;
+    }
+    // A switch: one reading of the database's clock, under the lock, starts the new plan and dates the history row,
+    // so switches are ordered as they were applied and the plan starts exactly when the history says it changed.
+    const [{ at }] = (await tx.execute(sql`select clock_timestamp() as at`)) as unknown as [{ at: Date | string }];
+    const startedAt = new Date(at);
+    const state = { ...result.state, planStartedAt: startedAt };
+    await tx.update(profiles).set({ ...state, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
+    await tx.insert(goalChanges).values({ doctorId, changedAt: startedAt, ...result.change });
+    return { ...result, state };
   }
 }

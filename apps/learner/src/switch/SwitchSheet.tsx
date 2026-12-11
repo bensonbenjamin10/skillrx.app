@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StateView } from '../onboarding/StateView';
 import { ChangeNote } from './ChangeNote';
 import { GoalSection } from './GoalSection';
-import { earlierLine, needsYear, withDate, withExam, withMinutes, withSpecialty, withStage } from './model';
+import { earlierLine, needsYear, shownGoal, withDate, withExam, withMinutes, withSpecialty, withStage } from './model';
 import { StageChoices } from './StageChoices';
 import { useSwitch } from './useSwitch';
 
@@ -29,6 +29,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
   const wide = d.kind === 'dialog';
   const data = s.load.state === 'ready' ? s.load.data : null;
   const changed = s.preview.state === 'ready' && s.preview.data.changed;
+  const minutesOnly = s.preview.state === 'ready' && !s.preview.data.restarts;
   const scroll = useRef<{ scrollToEnd(o: { animated: boolean }): void } | null>(null);
   // A new preview lands under the goals: bring it into view, so the doctor sees what changes before confirming.
   useEffect(() => {
@@ -47,14 +48,14 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
   else {
     const { options, saved, earlier } = data;
     const p = s.patch;
-    const shown = s.preview.state === 'ready' ? s.preview.data.profile : p.segment === undefined ? saved : null;
+    const shown = shownGoal(p, s.preview, s.lastGood, saved);
     const waitingYear = needsYear(options, p);
     body = (
       <>
         <StageChoices
           options={options}
-          shown={shown ?? saved}
-          savedSegment={saved.segment}
+          shown={shown}
+          saved={saved}
           segment={p.segment ?? saved.segment}
           year={'residencyYear' in p ? (p.residencyYear ?? null) : saved.residencyYear}
           onStage={(seg, year, hasYear) => s.change(withStage(p, saved, seg, year, hasYear))}
@@ -101,7 +102,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
           </ScrollView>
           <View style={styles.footer}>
             {s.saveError ? <Text accessibilityRole="alert" style={styles.error}>{s.saveError}</Text> : null}
-            <Button label={s.saving ? 'Re-planning…' : 'Re-plan my path'} onPress={() => void replan()} disabled={!changed || s.saving} />
+            <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} disabled={!changed || s.saving} />
             <Pressable accessibilityRole="button" onPress={onClose} style={styles.cancel}>
               <Text style={styles.cancelText}>Cancel</Text>
             </Pressable>

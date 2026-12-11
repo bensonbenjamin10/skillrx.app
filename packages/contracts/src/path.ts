@@ -175,15 +175,19 @@ export const SwitchBody = UpdatePathProfileBody.omit({ complete: true, timezone:
 export type SwitchBody = z.input<typeof SwitchBody>;
 
 /**
- * What a switch would do, before the doctor confirms (nothing is saved): the goal as the server would keep it (with its
- * preview), whether it differs from the saved one, Today as it would be re-planned from today, and how many finished
- * topics stay finished.
+ * What a change would do, before the doctor confirms (nothing is saved): the goal as the server would keep it (with
+ * its preview), whether it differs from the saved one, whether it is a switch that starts the plan again today
+ * (`restarts`: stage, year, specialty, exam or date changed; false for a change of daily time alone, which re-lays the
+ * same plan from its own start), Today as it would be planned, and the finished topics: those on the new goal's path
+ * (`topicsKept`) and those that stay finished in the doctor's history but are not on it (`topicsElsewhere`).
  */
 export const SwitchPreviewResponse = z.object({
   profile: PathProfile,
   changed: z.boolean(),
+  restarts: z.boolean(),
   today: Today.nullable(),
   topicsKept: z.number().int().nonnegative(),
+  topicsElsewhere: z.number().int().nonnegative(),
 });
 export type SwitchPreviewResponse = z.infer<typeof SwitchPreviewResponse>;
 

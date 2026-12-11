@@ -1,7 +1,8 @@
 import { color, font, radius, space } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRef } from 'react';
+import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 
 /**
@@ -11,8 +12,21 @@ import { useSession } from '../session/context';
 export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void }) {
   const { signOut } = useSession();
   const { contentWidth } = useLayout('form');
+  // iOS drops a modal presented while another is still dismissing: open the switch once Me has gone (onDismiss, iOS
+  // only). Android and web present it straight after closing.
+  const afterDismiss = useRef<(() => void) | null>(null);
+  const closeThen = (next: () => void) => {
+    if (Platform.OS === 'ios') afterDismiss.current = next;
+    onClose();
+    if (Platform.OS !== 'ios') next();
+  };
+  const dismissed = () => {
+    const next = afterDismiss.current;
+    afterDismiss.current = null;
+    next?.();
+  };
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} onDismiss={dismissed}>
       <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel="Close">
         <Pressable style={[styles.card, { width: contentWidth }]} accessibilityViewIsModal onPress={() => undefined}>
           <Text accessibilityRole="header" style={styles.title}>{name ?? 'Your account'}</Text>
@@ -21,10 +35,7 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
             <Button
               label="Change my goal"
               variant="link"
-              onPress={() => {
-                onClose();
-                onChangeGoal();
-              }}
+              onPress={() => closeThen(onChangeGoal)}
             />
             <Button
               label="Reminder"

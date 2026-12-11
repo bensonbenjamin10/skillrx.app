@@ -102,6 +102,17 @@ describe('an exam date that has passed', () => {
   });
 });
 
+describe('a finished profile', () => {
+  const done: ProfileState = { ...EMPTY_PROFILE, segment: 'practice', specialtyId: 'general-medicine', examId: 'plab2', targetDate: '2027-08-15', targetDateSetBy: 'calendar', dailyMinutes: 30, completedAt: new Date('2026-12-01T00:00:00Z') };
+  it('every save is checked as complete is: a half-made goal or a passed date is refused, a whole one kept finished', () => {
+    const retired = { ...done, examId: 'gone' };
+    expect(apply(retired, { dailyMinutes: 45 })).toEqual({ ok: false, message: 'Finish your goal and daily time first.' });
+    const mine = { ...done, targetDate: '2026-12-01', targetDateSetBy: 'doctor' as const };
+    expect(apply(mine, { dailyMinutes: 45 })).toEqual({ ok: false, message: EXAM_DATE_PASSED });
+    expect(ok(apply(done, { dailyMinutes: 45 }))).toMatchObject({ dailyMinutes: 45, completedAt: done.completedAt });
+  });
+});
+
 describe('a stored answer the catalogue no longer knows', () => {
   it('an unknown stage counts as no stage, and a save that names a stage starts again', () => {
     const old = { ...EMPTY_PROFILE, segment: 'intern' as SegmentId, examId: 'neet-pg', targetDate: '2027-08-15', targetDateSetBy: 'calendar' as const, dailyMinutes: 45 as const };

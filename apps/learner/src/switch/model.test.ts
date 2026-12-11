@@ -1,6 +1,6 @@
 import type { OnboardingOptions, PathProfile, SwitchPreviewResponse } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { changeLines, earlierLine, goalLine, needsYear, NO_CHANGE, stageDetail, withExam, withMinutes, withStage } from './model';
+import { changeLines, earlierLine, goalLine, needsYear, NO_CHANGE, shownGoal, stageDetail, withExam, withMinutes, withStage } from './model';
 
 const options: OnboardingOptions = {
   segments: [
@@ -41,19 +41,44 @@ describe('the switch sheet', () => {
     const p = {
       profile: { ...saved, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg', targetDate: '2027-08-18', dailyMinutes: 45, preview: preview(250) },
       changed: true,
+      restarts: true,
       today: { status: 'ready', session: { topic: { title: 'Community-acquired pneumonia', minutes: 13 } }, next: null },
       topicsKept: 1,
+      topicsElsewhere: 0,
     } as unknown as SwitchPreviewResponse;
     expect(changeLines(saved, p)).toEqual([
       'Weeks left: 35 (was 74)',
       'Daily time: 45 min (was 30 min)',
       'Today: Community-acquired pneumonia, about 13 min',
+      'Your plan starts again from today.',
       'Your 1 finished topic stays finished; your reading and cards always stay.',
     ]);
+    // Only the new path's topics count on it; the rest stay in the doctor's history.
+    expect(changeLines(saved, { ...p, topicsKept: 2, topicsElsewhere: 1 }).at(-1)).toBe('Your 2 finished topics stay finished, and 1 more stays in your history; your reading and cards always stay.');
+    expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 3 }).at(-1)).toBe('Your 3 finished topics stay in your history; your reading and cards always stay.');
+    expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 0 }).at(-1)).toBe('Your reading and cards always stay.');
     expect(NO_CHANGE).toMatch(/^No change yet/);
   });
-  it('keeps the earlier goal in view', () => {
+  it('a daily time change alone does not say the plan starts again', () => {
+    const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: null, topicsKept: 1, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;
+    const lines = changeLines(saved, p);
+    expect(lines).toContain('Same plan, same start: only the daily time changes.');
+    expect(lines.join(' ')).not.toMatch(/starts again/);
+  });
+  it('keeps the earlier goal in view, with its daily time when that changed too', () => {
     const line = earlierLine(options, { changedAt: '2026-12-11T06:00:00.000Z', from: saved, to: { ...saved, segment: 'pg' }, topicsFinished: 1 });
     expect(line).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 1 topic finished · changed 11 Dec');
+    const faster = earlierLine(options, { changedAt: '2026-12-11T06:00:00.000Z', from: saved, to: { ...saved, segment: 'pg', dailyMinutes: 45 }, topicsFinished: 1 });
+    expect(faster).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 30 min a day · 1 topic finished · changed 11 Dec');
+  });
+  it('keeps the goal rows while a preview loads or after it is refused, so the doctor can fix the field', () => {
+    const pg = { ...saved, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg' } as PathProfile;
+    const ready = { state: 'ready', data: { profile: pg } } as unknown as Parameters<typeof shownGoal>[1];
+    expect(shownGoal({}, { state: 'none' }, pg, saved)).toBe(saved);
+    expect(shownGoal({ segment: 'pg' }, ready, null, saved)).toBe(pg);
+    expect(shownGoal({ segment: 'pg', targetDate: '2026-01-01' }, { state: 'error', message: 'The exam date must be in the future.' }, pg, saved)).toBe(pg);
+    expect(shownGoal({ segment: 'pg' }, { state: 'loading' }, pg, saved)).toBe(pg);
+    // A stage change refused before any answer: the saved goal's rows stay, never none.
+    expect(shownGoal({ segment: 'pg' }, { state: 'error', message: 'Your exam date has passed; choose a new one.' }, null, saved)).toBe(saved);
   });
 });

@@ -5,7 +5,7 @@ import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
 import { previewFor } from '../domain/preview';
 import { applyUpdate, current, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
-import { asSwitch, NOT_FINISHED } from '../domain/switch';
+import { NOT_FINISHED, switchOf } from '../domain/switch';
 import { PROFILES, REMINDERS, type Profiles, type Reminders, type ReminderSettings } from '../repository/profiles';
 import { PlanSources } from './plan-sources.service';
 
@@ -39,21 +39,25 @@ export class ProfileService {
   }
 
   /**
-   * Saves answers. On a finished profile, a save that changes the goal is a switch (spine step 14, R1-10): the plan
-   * re-starts from now and the change is recorded in the goal history, both under the profile's row lock.
+   * Saves answers. On a finished profile every save must leave a whole goal with a date not passed (`applyUpdate`),
+   * and a save that changes what the plan is aimed at is a switch (spine step 14, R1-10): under the profile's row lock
+   * the topics finished on the plan being left are counted, the plan re-starts and the change is recorded. A change of
+   * daily time alone re-lays the same plan from its own start and records nothing.
    */
   async update(doctorId: string, given: UpdatePathProfileBody, now = new Date()): Promise<PathProfileResponse> {
     const { timezone: zone, ...body } = given;
     const timezone = zone === undefined ? undefined : knownZone(zone);
     const today = indiaToday(now);
-    const finishes = await this.progress.finished(doctorId);
-    const finishedSince = (from: Date) => finishes.filter((f) => f.completedAt >= from).length;
     const r = await this.profiles.update(
       doctorId,
-      (stored) => {
+      async (stored) => {
         const u = applyUpdate(stored, body, this.view, today, now);
         if (!u.ok) return { ok: false as const, refusal: u.message };
-        return { ok: true as const, ...asSwitch(stored && current(stored, this.view, today), u.state, now, finishedSince) };
+        const sw = switchOf(stored && current(stored, this.view, today), u.state);
+        if (!sw) return { ok: true as const, state: u.state };
+        const finished = await this.progress.finished(doctorId);
+        const topicsFinished = finished.filter((f) => f.completedAt >= sw.since).length;
+        return { ok: true as const, state: u.state, change: { from: sw.from, to: sw.to, topicsFinished } };
       },
       now,
     );

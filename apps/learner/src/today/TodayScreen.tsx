@@ -1,7 +1,7 @@
 import { space } from '@skillrx/tokens';
 import { AppScreen, useAppLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppNav } from './AppNav';
 import { DayNote } from './DayNote';
@@ -22,7 +22,8 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
  * the server with Rx's reason and one Start, this week and the path. Phone stacks the cards over a tab bar; tablet
  * and web put the session beside the path when the window has room for two columns. The stage chip and Me → "Change
- * my goal" open the switch (spine step 14); a saved switch reloads Today.
+ * my goal" open the switch (spine step 14); a saved switch reloads Today. A finished doctor whose goal can no longer be
+ * planned is sent to the switch, not back into onboarding.
  */
 export function TodayScreen() {
   const { load, retry, refresh, refreshing } = useToday();
@@ -32,11 +33,18 @@ export function TodayScreen() {
   const name = load.state === 'ready' ? load.data.name : null;
   const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
 
-  if (load.state === 'ready' && !load.data.today) return <Redirect href="/onboarding/goal" />;
+  // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
+  // history row), never in onboarding's step-by-step saves.
+  const needsGoal = load.state === 'ready' && !load.data.today && load.data.finished;
+  useEffect(() => {
+    if (needsGoal) setSwitching(true);
+  }, [needsGoal]);
+
+  if (load.state === 'ready' && !load.data.today && !needsGoal) return <Redirect href="/onboarding/goal" />;
   if (load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} />
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? () => setSwitching(true) : undefined} />
         <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
         <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={retry} />
       </AppScreen>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { plan, type MapTopic } from './planner';
 import { EMPTY_PROFILE, type ProfileState } from './profile';
-import { asSwitch, goalOf, planStart, sameGoal } from './switch';
+import { goalOf, planStart, sameGoal, switchOf } from './switch';
 
 const ONBOARDED = new Date('2026-12-01T05:00:00Z');
 const NOW = new Date('2026-12-10T10:00:00Z');
@@ -17,33 +17,33 @@ const resident: ProfileState = {
   completedAt: ONBOARDED,
 };
 const pg: ProfileState = { ...resident, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg', targetDate: '2027-08-15' };
-const finishes = [new Date('2026-12-02T10:00:00Z'), new Date('2026-12-09T10:00:00Z')];
-const since = (from: Date) => finishes.filter((d) => d >= from).length;
-
 describe('a switch of stage or goal', () => {
-  it('a finished doctor changing stage, exam and date is a switch: the plan re-starts now and the change is kept', () => {
-    const r = asSwitch(resident, pg, NOW, since);
-    expect(r.state.planStartedAt).toEqual(NOW);
-    expect(r.change).toEqual({ from: goalOf(resident), to: goalOf(pg), topicsFinished: 2 });
-    expect(r.change!.from).toMatchObject({ segment: 'resident', examId: 'exit-exam', targetDate: '2028-05-15' });
+  it('a finished doctor changing stage, exam and date is a switch, counted from the plan being left', () => {
+    expect(switchOf(resident, pg)).toEqual({ from: goalOf(resident), to: goalOf(pg), since: ONBOARDED });
+    expect(switchOf(resident, pg)!.from).toMatchObject({ segment: 'resident', examId: 'exit-exam', targetDate: '2028-05-15' });
+    const switched = { ...resident, planStartedAt: NOW };
+    expect(switchOf(switched, pg)!.since).toEqual(NOW);
   });
 
-  it('counts the topics finished on the plan being left, not on an earlier one', () => {
-    const switched = { ...resident, planStartedAt: new Date('2026-12-05T00:00:00Z') };
-    expect(asSwitch(switched, pg, NOW, since).change!.topicsFinished).toBe(1);
+  it('a change of year, specialty or date alone is a switch; with the daily time too, the history keeps both', () => {
+    expect(switchOf(resident, { ...resident, residencyYear: 2 })).not.toBeNull();
+    expect(switchOf(resident, { ...resident, targetDate: '2028-11-15' })).not.toBeNull();
+    expect(switchOf(resident, { ...pg, dailyMinutes: 45 })!.to.dailyMinutes).toBe(45);
   });
 
-  it('a daily time change alone is a switch too', () => {
-    expect(asSwitch(resident, { ...resident, dailyMinutes: 60 }, NOW, since).change?.to.dailyMinutes).toBe(60);
+  it('a daily time change alone is not a switch: the plan keeps its start, so flipping 30 → 45 → 30 resets nothing', () => {
+    const faster = { ...resident, dailyMinutes: 45 as const };
+    expect(switchOf(resident, faster)).toBeNull();
+    expect(switchOf(faster, resident)).toBeNull();
+    expect(sameGoal(goalOf(resident), goalOf(faster))).toBe(false);
   });
 
   it('is not a switch before onboarding is finished, or when the goal is unchanged', () => {
-    const unfinished = { ...resident, completedAt: null };
-    expect(asSwitch(unfinished, pg, NOW, since)).toEqual({ state: pg, change: null });
-    expect(asSwitch(null, pg, NOW, since).change).toBeNull();
+    expect(switchOf({ ...resident, completedAt: null }, pg)).toBeNull();
+    expect(switchOf(null, pg)).toBeNull();
     // Only who set the date changed: the goal is the same, nothing is re-planned.
     const same = { ...resident, targetDateSetBy: 'doctor' as const };
-    expect(asSwitch(resident, same, NOW, since)).toEqual({ state: same, change: null });
+    expect(switchOf(resident, same)).toBeNull();
     expect(sameGoal(goalOf(resident), goalOf(same))).toBe(true);
   });
 
@@ -88,5 +88,14 @@ describe('the planner after a switch', () => {
     const p = plan({ ...base, start: '2026-12-10', finished: [...finished, { slug: 'ie', date: '2026-12-10', readingSeconds: null }] });
     expect(p.queue.find((q) => q.slug === 'ie')).toMatchObject({ done: true, day: 0 });
     expect(p.status).toBe('doneToday');
+  });
+
+  it('a daily time change alone re-lays the same plan from its own start: a doctor behind stays behind', () => {
+    const at30 = plan({ ...base, dailyMinutes: 30, start: '2026-12-01' });
+    const at45 = plan({ ...base, dailyMinutes: 45, start: '2026-12-01' });
+    const back = plan({ ...base, dailyMinutes: 30, start: '2026-12-01' });
+    expect(at30.behind).toBeGreaterThan(0);
+    expect(at45.behind).toBeGreaterThan(0);
+    expect(back).toEqual(at30);
   });
 });

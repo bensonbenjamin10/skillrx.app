@@ -50,7 +50,28 @@ export function stageDetail(o: OnboardingOptions, p: PathProfile): string | null
 const weeks = (days: number) => Math.floor(days / 7);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** What the switch changes, line by line: weeks left, daily time, Today, and what stays. */
+/** The server's preview of the change being made, asked again after every change; only the newest answer counts. */
+export type Preview = { state: 'none' } | { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: SwitchPreviewResponse };
+
+/**
+ * The goal the sheet shows: the saved one with no change made, the server's preview once it answers, and while it
+ * works or after it refused, the last goal it accepted (else the saved one), so the goal rows stay and the doctor can
+ * fix the field it refused.
+ */
+export function shownGoal(patch: SwitchBody, preview: Preview, lastGood: PathProfile | null, saved: PathProfile): PathProfile {
+  if (!Object.keys(patch).length) return saved;
+  if (preview.state === 'ready') return preview.data.profile;
+  return lastGood ?? saved;
+}
+
+/** "Your 2 finished topics stay finished, and 1 more stays in your history" (only the new path's topics count on it). */
+function keptLine(kept: number, elsewhere: number): string {
+  const more = elsewhere ? `${kept ? `, and ${elsewhere} more` : `Your ${plural(elsewhere, 'finished topic')}`} ${elsewhere === 1 ? 'stays' : 'stay'} in your history` : '';
+  const head = kept ? `Your ${plural(kept, 'finished topic')} ${kept === 1 ? 'stays' : 'stay'} finished` : '';
+  return head || more ? `${head}${more}; your reading and cards always stay.` : 'Your reading and cards always stay.';
+}
+
+/** What the change does, line by line: weeks left, daily time, Today, whether the plan starts again, and what stays. */
 export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): string[] {
   const out: string[] = [];
   const now = p.profile.preview?.daysLeft;
@@ -63,14 +84,16 @@ export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): strin
   if (t?.status === 'noTopics') out.push('Today: no notes are published for this goal yet.');
   else if (t?.status === 'pathDone') out.push('Today: every published topic is finished.');
   else if (topic) out.push(`Today: ${topic.title}, about ${topic.minutes} min`);
-  out.push(p.topicsKept ? `Your ${plural(p.topicsKept, 'finished topic')} ${p.topicsKept === 1 ? 'stays' : 'stay'} finished; your reading and cards always stay.` : 'Your reading and cards always stay.');
+  out.push(p.restarts ? 'Your plan starts again from today.' : 'Same plan, same start: only the daily time changes.');
+  out.push(keptLine(p.topicsKept, p.topicsElsewhere));
   return out;
 }
 
 export const NO_CHANGE = 'No change yet. Pick a new stage or goal to see what changes: weeks left, daily time and Today. Your reading and cards always stay.';
 
-/** "Earlier: Resident, MD General Medicine exit exam · May 2028 · 1 topic finished · changed 11 Dec". */
+/** "Earlier: Resident, MD General Medicine exit exam · May 2028 · 30 min a day · 1 topic finished · changed 11 Dec". */
 export function earlierLine(o: OnboardingOptions, c: GoalChange): string {
   const stage = o.segments.find((s) => s.id === c.from.segment)?.title ?? 'Earlier stage';
-  return `Earlier: ${stage}, ${goalLine(o, c.from)} · ${plural(c.topicsFinished, 'topic')} finished · changed ${formatDayMonth(indiaToday(new Date(c.changedAt)))}`;
+  const minutes = c.from.dailyMinutes && c.from.dailyMinutes !== c.to.dailyMinutes ? ` · ${c.from.dailyMinutes} min a day` : '';
+  return `Earlier: ${stage}, ${goalLine(o, c.from)}${minutes} · ${plural(c.topicsFinished, 'topic')} finished · changed ${formatDayMonth(indiaToday(new Date(c.changedAt)))}`;
 }

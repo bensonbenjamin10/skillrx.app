@@ -7,7 +7,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | Table | Columns | Notes |
 | --- | --- | --- |
 | `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
-| `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read from the clock after the lock (`clock_timestamp()`), so concurrent switches are ordered as applied and chain. Index `(doctor_id, changed_at)`. Generated migration 0013. |
+| `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read once from the database's clock after the lock (`clock_timestamp()`) and used for `plan_started_at` too, so concurrent switches are ordered as applied and chain, and the plan starts exactly when the history says it changed. Index `(doctor_id, changed_at)`. Generated migration 0013. |
 
 ## Endpoints
 
@@ -16,7 +16,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/path/profile` | bearer | `{ profile }`, null before the first save. The profile carries `textbook` (set by Rx), `step` (`stage`, `goal`, `done`: where the app resumes) and `preview`. |
 | `PUT /v1/path/profile` | bearer | Saves any subset of `segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`, and `complete: true`. Returns the profile as saved. A refusal is `VALIDATION_FAILED` with a message written for the doctor. |
 | `PUT /v1/path/reminder` | bearer | `{ time: "HH:MM", timezone, push, whatsapp }` → `{ reminder }`. Needs a finished profile ("Finish setting up your path first."). The time zone is stored under its current IANA name (`canonicalTimeZone`: a browser in India says `Asia/Calcutta`, stored `Asia/Kolkata`); one the server's runtime does not know is `VALIDATION_FAILED` at `timezone`. The profile carries it as `reminder` (null until set). |
-| `POST /v1/path/switch/preview` | bearer | Body: any of `segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes` (strict; no `complete`, no `timezone`). Applies them to the saved goal by the same rules as onboarding plus `complete`'s (a full goal, a date not passed) and returns `{ profile, changed, today, topicsKept }`: the goal as it would be kept (with its preview), whether it differs from the saved goal, Today re-planned from now (or the saved plan's Today when unchanged), and the number of finished topics (all stay finished). **Writes nothing.** Needs a finished profile ("Finish setting up your path first."); a refusal is `VALIDATION_FAILED` with onboarding's message. |
+| `POST /v1/path/switch/preview` | bearer | Body: any of `segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes` (strict; no `complete`, no `timezone`). Applies them to the saved goal by the same rules as onboarding plus `complete`'s (a full goal, a date not passed) and returns `{ profile, changed, restarts, today, topicsKept, topicsElsewhere }`: the goal as it would be kept (with its preview), whether it differs from the saved goal, whether it is a switch that starts the plan again (false for a daily-time change alone), Today as it would be planned (from now for a switch, else from the saved plan's start), and the finished topics on the new goal's path (`topicsKept`) and those that stay finished but are not on it (`topicsElsewhere`). **Writes nothing.** Needs a finished profile ("Finish setting up your path first."); a refusal is `VALIDATION_FAILED` with onboarding's message. |
 | `GET /v1/path/history` | bearer | `{ changes }`: the doctor's switches, newest first, at most 20 (`changedAt`, `from`, `to`, `topicsFinished`). |
 | `GET /v1/today` | bearer | `{ today }`: null until the profile is finished (the app sends the doctor to the goal step). Shape in `packages/contracts/src/path.ts` (`Today`). |
 
@@ -42,6 +42,10 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
   exam's Rx-set date with it).
 - `complete: true` needs every answer; it sets `completed_at` once. Later saves (the switch) keep it, so a
   finished doctor goes home on every app start; an unfinished one resumes at `step`.
+- **A finished goal is never half-made.** On a finished profile every save, with or without `complete`, is checked as
+  `complete` is (a whole goal, a date not passed) or refused `VALIDATION_FAILED`. A finished doctor whose Today is
+  null (a stage or exam the catalogue retired) is sent by the app to the switch, which saves once, never to
+  onboarding's step-by-step saves.
 
 ## Switching stage or goal (spine step 14, R1-10)
 
@@ -50,8 +54,13 @@ with `complete: true`, so a passed date is refused). Under the same row lock, `d
 the goal before (as it stands today, so a stale calendar date moved on is not a change) with the goal after:
 
 - **Unchanged** (or onboarding not finished): nothing else happens. Onboarding's step-by-step saves never write history.
-- **Changed** (stage, year, specialty, exam, date or daily time): `plan_started_at` is set to now and a
-  `path.goal_changes` row is written with `from`, `to` and the topics finished on the plan being left.
+- **Daily time only** (stage, year, specialty, exam and date unchanged): not a switch. The time is saved and the same
+  plan is re-laid at it from its own start (`plan_started_at` untouched, no history row), so a doctor who is behind
+  stays behind: flipping 30 → 45 → 30 minutes cannot reset the pace.
+- **Changed** (stage, year, specialty, exam or date, with or without the daily time): a switch. Under the lock the
+  service counts the topics finished on the plan being left (learning's `ProgressService`), then the repository reads
+  the database's clock once and sets `plan_started_at` to it and writes a `path.goal_changes` row (`from`, `to`,
+  `topics_finished`) with `changed_at` the same moment.
 
 **The path re-plans from today.** Today lays the plan from `plan_started_at ?? completed_at`, so the countdown is the
 new exam's, the week counter restarts and nobody is "behind" on the first day of a new plan. Learning's finishes,
@@ -148,9 +157,14 @@ The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred dialog on tablet and web (`useDialogLayout`). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time
-  chips), then the server's preview of the change (weeks left, daily time, Today's topic, finished topics kept, the
-  rounds strip) or "No change yet…". "Re-plan my path" is enabled only for a change the server accepted; it saves the
-  change and Today reloads. Cancel, ✕ or the scrim save nothing. The newest switch shows as "Earlier: …" (history).
+  chips), then the server's preview of the change (weeks left, daily time, Today's topic, whether the plan starts
+  again or keeps its start, finished topics on the new path and those kept in the history, the rounds strip) or "No
+  change yet…". While a preview loads or after it is refused, the goal rows show the last goal the server accepted
+  (else the saved one), so the doctor can fix the refused field. "Re-plan my path" ("Save my daily time" for a time
+  change alone) is enabled only for a change the server accepted; it saves the change and Today reloads. Cancel, ✕
+  or the scrim save nothing. Going back to the saved stage brings back the saved year of residency. The newest switch
+  shows as "Earlier: …" (with the earlier daily time when that changed too). From Me, the switch opens after Me's
+  dismissal on iOS.
 - `/first-win` follows the finish the server marks `firstFinish`. It is read only: it shows the reader's answer, or
   after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). Blocks in the topic and
   checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;
