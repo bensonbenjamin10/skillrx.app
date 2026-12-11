@@ -28,6 +28,7 @@ export const color = {
   dangerStrong: '#D92D20',
   dangerTint: '#FEF3F2',
   skeleton: '#EEF0F3', // loading shapes (board "States")
+  stateChip: '#F2F4F7', // the quiet status chip on a state card ("3 answers waiting to sync", "Checking · 0:42")
   // The dark side panel on wide screens (sign-in on web): text and step marks on ink.
   asideText: '#B6BFCC',
   asideMuted: '#8C97A8',

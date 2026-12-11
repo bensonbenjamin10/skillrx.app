@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { dateLabel, elapsedLabel, isCheckoutScript, isOffline, isPaymentInvalid, isStorePlanActive, subscribedLines } from './model';
+import { dateLabel, elapsedLabel, isCheckoutScript, isOffline, isPaymentInvalid, isStorePlanActive, NOTICE_COPY, noticeFor, subscribedLines } from './model';
 
 const plan = { active: true, plan: 'yearly', planName: 'Yearly', periodEnd: new Date(2027, 11, 10, 12).toISOString(), source: 'store' as const, willRenew: true };
 
@@ -30,5 +30,13 @@ describe('subscribing', () => {
   it('a store plan that renews refuses a web purchase with its own code', () => {
     expect(isStorePlanActive(new ApiCallError('STORE_PLAN_ACTIVE', 'x', 409, null))).toBe(true);
     expect(isStorePlanActive(new ApiCallError('CONFLICT', 'x', 409, null))).toBe(false);
+  });
+  it('shows UPI pending, a failed payment or a renewing store plan, and nothing for a closed checkout', () => {
+    expect(noticeFor({ kind: 'pending' })).toBe('pending');
+    expect(noticeFor({ kind: 'failed' })).toBe('failed');
+    expect(noticeFor({ kind: 'storeActive' })).toBe('storeActive');
+    for (const kind of ['idle', 'busy', 'done']) expect(noticeFor({ kind })).toBeNull();
+    expect(NOTICE_COPY.pending.title).toBe('Waiting for your UPI app to confirm.');
+    expect(NOTICE_COPY.failed.title).toBe("The payment didn't go through. You weren't charged.");
   });
 });

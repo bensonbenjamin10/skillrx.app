@@ -1,14 +1,14 @@
 import { color, font, radius, space } from '@skillrx/tokens';
-import { Button, Screen } from '@skillrx/ui';
+import { BONES, Button, Screen, Skeleton } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../src/session/context';
 import { Resume } from '../src/onboarding/Resume';
 import { WelcomeDemo } from '../src/WelcomeDemo';
 
 /** The actions under Welcome: sign in when signed out; a signed-in doctor resumes setup or goes home. */
 function footerFor(status: ReturnType<typeof useSession>['status'], retry: () => void) {
-  if (status === 'loading') return <ActivityIndicator color={color.teal} accessibilityLabel="Loading" />;
+  if (status === 'loading') return <Skeleton bones={BONES.actions} label="Loading" />;
   if (status === 'signedIn') return <Resume />;
   if (status === 'unreachable')
     return (

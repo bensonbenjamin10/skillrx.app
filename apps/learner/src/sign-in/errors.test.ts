@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { lockoutMessage, lockoutSeconds, signInError } from './errors';
+import { codeProblemHelp, lockoutMessage, lockoutSeconds, signInError } from './errors';
 
 const err = (code: ApiCallError['code'], triesLeft: number | null = null, retry: number | null = null, message = 'server says') =>
   new ApiCallError(code, message, 400, 't', [], triesLeft, retry);
@@ -19,5 +19,11 @@ describe('sign-in errors', () => {
     expect(lockoutSeconds(err('RATE_LIMITED'))).toBeNull();
     expect(lockoutMessage(479)).toBe('Too many wrong codes. Try again in 7:59.');
     expect(lockoutMessage(0)).toBe('You can try a code again now.');
+  });
+  it('offers a new code after a wrong one once the resend wait is over, and at once for an expired one', () => {
+    expect(codeProblemHelp('invalid', 20)).toEqual({ note: "Code expired? We'll send a new one.", sendNew: false });
+    expect(codeProblemHelp('invalid', 0)).toEqual({ note: "Code expired? We'll send a new one.", sendNew: true });
+    expect(codeProblemHelp('expired', 20)).toEqual({ note: null, sendNew: true });
+    for (const k of ['locked', 'terms', 'termsFailed', 'other', '']) expect(codeProblemHelp(k, 0)).toEqual({ note: null, sendNew: false });
   });
 });

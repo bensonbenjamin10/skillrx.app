@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
-import { isCode, lockoutMessage, lockoutSeconds, signInError } from '../../src/sign-in/errors';
+import { codeProblemHelp, isCode, lockoutMessage, lockoutSeconds, signInError } from '../../src/sign-in/errors';
 import { pendingSignIn, setPendingSignIn, takeAfterSignIn } from '../../src/sign-in/pending';
 import { SignInFrame } from '../../src/sign-in/SignInFrame';
 import { TermsNote } from '../../src/sign-in/TermsNote';
@@ -121,6 +121,7 @@ export default function CodeEntry() {
 
   const shown = formatIndianMobile(phone);
   const shownProblem = problem?.kind === 'locked' ? { ...problem, message: lockoutMessage(lockLeft) } : problem;
+  const help = codeProblemHelp(shownProblem?.kind ?? '', left);
   return (
     <SignInFrame>
       {desktop ? (
@@ -148,7 +149,8 @@ export default function CodeEntry() {
       {shownProblem ? (
         <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
           <Text style={[styles.problemText, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
-          {shownProblem.kind === 'expired' ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
+          {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
+          {help.sendNew ? <Button label="Send a new code" onPress={() => void resend()} disabled={busy} /> : null}
           {shownProblem.kind === 'termsFailed' ? <Button label="Try again" onPress={() => void loadNewTerms()} /> : null}
           {shownProblem.kind === 'terms' ? (
             <Button label="Accept and continue" onPress={() => { setProblem(null); void verify(code, terms.version); }} disabled={busy || code.length !== CODE_LENGTH} />
@@ -189,6 +191,7 @@ const styles = StyleSheet.create({
   lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
   problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
   problemText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.danger },
+  helpText: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.textSecondary },
   notice: { backgroundColor: color.tealTint },
   noticeText: { color: color.tealText },
   checking: { marginTop: space.md, fontFamily: font.ui, fontSize: 13, color: color.muted },

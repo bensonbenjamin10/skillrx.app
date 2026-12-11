@@ -1,6 +1,6 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
 import { color, font, radius, touchTarget } from '@skillrx/tokens';
-import { useDialogLayout } from '@skillrx/ui';
+import { StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
@@ -127,12 +127,12 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
     );
   if (load.state === 'failed')
     return (
-      <View style={styles.failed}>
-        <Text style={styles.body}>{load.offline ? "You're offline, so the plans can't load. Your place is saved." : "Couldn't load the plans."}</Text>
-        <Pressable accessibilityRole="button" onPress={onRetry} style={styles.retry}>
-          <Text style={styles.primaryText}>Try again</Text>
-        </Pressable>
-      </View>
+      <StatePanel
+        framed={false}
+        title={load.offline ? "You're offline, so the plans can't load." : "Couldn't load the plans."}
+        body={load.offline ? 'Your place is saved. They load as soon as you are back.' : 'Your place is saved. Try again.'}
+        actions={[{ label: 'Try again', onPress: onRetry }]}
+      />
     );
   return (
     <View accessibilityRole="radiogroup" style={wide ? styles.plansWide : styles.plans}>
@@ -160,8 +160,6 @@ const styles = StyleSheet.create({
   plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
-  failed: { gap: 10 },
-  retry: { minHeight: touchTarget + 4, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   cell: { width: '50%' },
   benefit: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },

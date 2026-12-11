@@ -76,5 +76,15 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
     [answers, send],
   );
 
-  return { answers, marks, misses, answer, retry };
+  /** Sends every answer kept on the device after a failed send (back online), each with its own id: recorded once. */
+  const retryAll = useCallback(() => {
+    for (const [k, a] of Object.entries(answers)) {
+      if (a.status !== 'failed') continue;
+      const at = k.indexOf(':');
+      void send(k.slice(0, at) as AttemptPhase, k.slice(at + 1), a);
+    }
+  }, [answers, send]);
+  const waiting = Object.values(answers).filter((a) => a.status === 'failed').length;
+
+  return { answers, marks, misses, answer, retry, retryAll, waiting };
 }

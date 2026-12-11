@@ -1,9 +1,11 @@
-import { ApiCallError } from '@skillrx/api-client';
 import type { TopicLearningState, TopicMeter, TopicRead } from '@skillrx/contracts';
 import { useCallback, useEffect, useState } from 'react';
+import { network } from '../network/status';
+import { useWhenBackOnline } from '../network/useOnline';
 import { useSession } from '../session/context';
+import { type LoadFailure, loadFailureOf } from '../states/failure';
 
-export type LoadFailure = { kind: 'offline' } | { kind: 'notFound' } | { kind: 'other'; ref: string | null };
+export type { LoadFailure };
 
 export interface TopicData {
   topic: TopicRead;
@@ -16,16 +18,10 @@ export interface TopicData {
 
 type Load = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: TopicData };
 
-export function failureOf(e: unknown): LoadFailure {
-  if (e instanceof ApiCallError) {
-    if (e.code === 'NETWORK' || e.code === 'TIMEOUT') return { kind: 'offline' };
-    if (e.code === 'NOT_FOUND') return { kind: 'notFound' };
-    return { kind: 'other', ref: e.traceId?.slice(0, 8) ?? null };
-  }
-  return { kind: 'other', ref: null };
-}
-
-/** The note, the doctor's place and answers in it, and their depth, loaded together. */
+/**
+ * The note, the doctor's place and answers in it, and their depth, loaded together. A load that failed offline tries
+ * again by itself when the network is back (board "States").
+ */
 export function useTopicData(slug: string) {
   const { client } = useSession();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
@@ -41,12 +37,13 @@ export function useTopicData(slug: string) {
       client.billing.topicMeter({ slug }).then((r) => r.meter).catch(() => null),
     ])
       .then(([topic, state, segment, meter]) => live && setLoad({ state: 'ready', data: { topic, state, segment, meter } }))
-      .catch((e: unknown) => live && setLoad({ state: 'failed', failure: failureOf(e) }));
+      .catch((e: unknown) => live && setLoad({ state: 'failed', failure: loadFailureOf(e, network.online()) }));
     return () => {
       live = false;
     };
   }, [client, slug, attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  useWhenBackOnline(retry, load.state === 'failed' && load.failure.kind === 'offline');
   return { load, retry };
 }

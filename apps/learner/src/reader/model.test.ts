@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
 import { minutesLeft, newAttemptId, pageLabel, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
+import { readerFailureCopy } from './failure';
 
 const topic = {
   topic: { slug: 't', title: 'T', highYield: true, segments: [{ segment: 'resident', minutes: 12 }, { segment: 'pg', minutes: 8 }] },
@@ -52,5 +53,14 @@ describe('the reader model', () => {
   });
   it('answer ids are uuids', () => {
     expect(newAttemptId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  });
+});
+
+describe('reader states', () => {
+  it('says why a note did not open, and offers the way on', () => {
+    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline.", retry: true });
+    expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
+    expect(readerFailureCopy({ kind: 'other', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
+    expect(readerFailureCopy({ kind: 'other', ref: null }).body).toBe("We couldn't reach SkillRx just now. Try again.");
   });
 });

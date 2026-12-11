@@ -2,12 +2,15 @@ import { ApiCallError, createClient, SessionManager } from '@skillrx/api-client'
 import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
+import { network } from '../network/status';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
 import { forgetSignedOutDoctor } from './signedOut';
 import { isWeb, sessionStore } from './store';
 
 /** On the web every call says it is the web app and carries the httpOnly refresh cookie (sent only to /v1/auth). */
 const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credentials: 'include' as const } : {};
+/** Every call tells the network status what it found (native infers offline from the app's own calls). */
+const observed = network.observe((input, init) => fetch(input, init));
 
 /** Holds the one client and session manager for the app, and whether the doctor is signed in. */
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -16,12 +19,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
 
   const { manager, client } = useMemo(() => {
-    const m = new SessionManager({ baseUrl: API_URL, ...transport, webCookie: isWeb }, sessionStore, () => {
+    const m = new SessionManager({ baseUrl: API_URL, ...transport, fetch: observed, webCookie: isWeb }, sessionStore, () => {
       forgetSignedOutDoctor();
       setDoctor(null);
       setStatus('signedOut');
     });
-    return { manager: m, client: createClient({ baseUrl: API_URL, ...transport, getToken: m.getToken }) };
+    const c = createClient({ baseUrl: API_URL, ...transport, fetch: observed, getToken: m.getToken });
+    // While offline, the health check is how an inferred status notices the way back.
+    network.setProbe(() => c.ops.health());
+    return { manager: m, client: c };
   }, []);
 
   useEffect(() => {
