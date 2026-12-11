@@ -60,8 +60,8 @@ export function ReminderScreen() {
   if (load.state !== 'ready')
     return (
       <Screen kind="form" card>
+        <FrameTop onBack={back} />
         <StateView error={load.state === 'failed' ? load.message : null} onRetry={retry} />
-        <Button label="Back" variant="link" onPress={back} />
       </Screen>
     );
 
