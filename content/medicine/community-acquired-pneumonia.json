@@ -10,15 +10,15 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 13
+        "minutes": 14
       },
       {
         "segment": "pg",
-        "minutes": 11
+        "minutes": 12
       },
       {
         "segment": "mbbs",
-        "minutes": 9
+        "minutes": 10
       }
     ]
   },
@@ -62,7 +62,7 @@
           "bold": true
         },
         {
-          "text": ". Cough, fever, pleuritic pain, breathlessness and crackles or bronchial breathing suggest it; the X-ray confirms it. Older patients may present only with confusion, falls or a fast respiratory rate."
+          "text": ". Cough, fever, pleuritic pain, breathlessness and crackles or bronchial breathing suggest it; the X-ray confirms it (ATS 2025 accepts lung ultrasound instead where the expertise exists). Older patients may present only with confusion, falls or a fast respiratory rate."
         }
       ]
     },
@@ -106,7 +106,7 @@
       "type": "mnemonic",
       "id": "b-cap-curb",
       "mnemonic": "CURB-65",
-      "expansion": "Confusion (new); Urea above 7 mmol/L (BUN above 19 mg/dL); Respiratory rate 30/min or more; Blood pressure systolic below 90 or diastolic 60 mmHg or less; age 65 or more. One point each. 0 to 1: usually home; 2: consider admission; 3 or more: severe, consider ICU."
+      "expansion": "Confusion (new); Urea above about 42 mg/dL (7 mmol/L; BUN above 19 mg/dL); Respiratory rate 30/min or more; Blood pressure systolic below 90 or diastolic 60 mmHg or less; age 65 or more. One point each. 0 to 1: usually home; 2: consider admission; 3 or more: severe, consider ICU."
     },
     {
       "type": "text",
@@ -135,11 +135,11 @@
       "rows": [
         [
           "Septic shock needing vasopressors",
-          "Respiratory rate 30/min or more; PaO2/FiO2 250 or less; multilobar infiltrates; confusion or disorientation"
+          "Respiratory rate 30/min or more; PaO2/FiO2 250 mmHg (33.3 kPa) or less; multilobar infiltrates; confusion or disorientation"
         ],
         [
           "Respiratory failure needing mechanical ventilation",
-          "Uraemia (BUN 20 mg/dL or more); leucopenia (WBC below 4,000/µL); thrombocytopenia (platelets below 100,000/µL); hypothermia (below 36 °C); hypotension needing aggressive fluid resuscitation"
+          "Uraemia (BUN 20 mg/dL or more, a blood urea of about 43 mg/dL or 7.1 mmol/L); leucopenia (WBC below 4,000/µL, 4 × 10⁹/L); thrombocytopenia (platelets below 100,000/µL, 100 × 10⁹/L); hypothermia (below 36 °C); hypotension needing aggressive fluid resuscitation"
         ]
       ]
     },
@@ -155,7 +155,7 @@
           "bold": true
         },
         {
-          "text": ". Urea is about 2.14 times BUN, so the CURB-65 cut-off of 7 mmol/L is a blood urea of about 42 mg/dL (a BUN of about 19 to 20 mg/dL). Reading a urea of 30 mg/dL against the BUN cut-off of 19 scores a point that is not there (it is only about 14 mg/dL of BUN). The same applies to the severe-CAP minor criterion, which is written as BUN 20 mg/dL or more (a urea of about 43 mg/dL). The ICS/NCCP guidance uses CRB-65, which needs no urea, for the initial assessment: a score above 1 means consider admission."
+          "text": ". Urea is about 2.14 times BUN, so the CURB-65 cut-off of 7 mmol/L is a blood urea of about 42 mg/dL (a BUN of about 19 to 20 mg/dL). Reading a urea of 30 mg/dL (5.0 mmol/L) against the BUN cut-off of 19 scores a point that is not there (it is only about 14 mg/dL of BUN). The same applies to the severe-CAP minor criterion, which is written as BUN 20 mg/dL or more (a urea of about 43 mg/dL). The ICS/NCCP guidance uses CRB-65, which needs no urea, for the initial assessment: a score above 1 means consider admission."
         }
       ],
       "sources": [
@@ -361,6 +361,86 @@
     },
     {
       "type": "heading",
+      "id": "h-cap-whats-new",
+      "level": 1,
+      "text": "What changed: ATS/IDSA 2019 vs ATS 2025",
+      "minutes": 2
+    },
+    {
+      "type": "text",
+      "id": "b-cap-ats2025-intro",
+      "content": [
+        {
+          "text": "High-yield and exam-relevant: ",
+          "bold": true
+        },
+        {
+          "text": "the American Thoracic Society updated its adult CAP guideline in 2025 (Am J Respir Crit Care Med, published online July 2025). It re-asked only four questions: lung ultrasound for diagnosis, antibiotics when a respiratory virus test is positive, antibiotic duration, and corticosteroids. Everything else in this note (severity criteria, empirical regimens, MRSA and Pseudomonas cover, the end of HCAP) still comes from ATS/IDSA 2019. "
+        },
+        {
+          "text": "IDSA did not endorse the 2025 update",
+          "bold": true
+        },
+        {
+          "text": ": IDSA experts sat on the panel, but only the ATS approved it. IDSA's objection centred on giving empirical antibiotics to virus-positive patients, citing weak evidence and the risk of antibiotic overuse. Older question banks carry the 2019 answers, so read which guideline a question asks for."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-ats2025-table",
+      "caption": "ATS/IDSA 2019 vs ATS 2025. The 2025 recommendations are conditional unless marked strong, and all rest on low or very low-quality evidence.",
+      "columns": [
+        "Question",
+        "ATS/IDSA 2019",
+        "ATS 2025 (not endorsed by IDSA)"
+      ],
+      "rows": [
+        [
+          "Imaging to diagnose CAP",
+          "Chest radiograph; lung ultrasound not addressed",
+          "New: lung ultrasound is an acceptable alternative to chest X-ray where the expertise exists"
+        ],
+        [
+          "Outpatient without comorbidity, positive respiratory virus test",
+          "Influenza-positive: give standard antibacterial treatment (strong); other viruses not addressed",
+          "New: suggest no empirical antibiotics"
+        ],
+        [
+          "Outpatient with comorbidity, or any inpatient (non-severe or severe), virus-positive",
+          "Influenza-positive: give standard antibacterial treatment (strong)",
+          "Suggest empirical antibiotics, for possible bacterial co-infection"
+        ],
+        [
+          "Duration, once clinically stable",
+          "At least 5 days in all (strong)",
+          "Outpatients and non-severe inpatients: under 5 days, minimum 3. Severe CAP: 5 days or more (strong)"
+        ],
+        [
+          "Corticosteroids, non-severe CAP",
+          "Not routinely (strong)",
+          "Recommend against (strong): unchanged"
+        ],
+        [
+          "Corticosteroids, severe CAP",
+          "Suggest not routinely (also not in severe influenza)",
+          "Changed: suggest giving them, except in influenza"
+        ],
+        [
+          "Empirical regimens, severity criteria, MRSA and Pseudomonas cover",
+          "Set out in 2019",
+          "Not re-addressed: the 2019 advice stands"
+        ]
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cap-ats2025-trap",
+      "title": "Where people go wrong: answering with the old guideline",
+      "content": "Two answers flipped between 2019 and 2025. A healthy outpatient with radiological CAP and a positive influenza test got antibiotics under 2019; under ATS 2025, a healthy outpatient with any positive respiratory virus test is suggested no empirical antibiotics (conditional, very low-quality evidence). And severe CAP moved from 'no routine steroids' to 'suggest steroids' (not in influenza). Duration shortened too: 3 to under 5 days once stable, outside severe CAP. Because IDSA did not endorse the 2025 update, both documents are still quoted: name the guideline when you answer."
+    },
+    {
+      "type": "heading",
       "id": "h-cap-india",
       "level": 1,
       "text": "India vs the textbook",
@@ -441,8 +521,9 @@
         "Severe CAP: vasopressors or ventilation (major), or 3 or more minor criteria.",
         "Healthy outpatient: amoxicillin or doxycycline. Inpatient: beta-lactam plus macrolide.",
         "MRSA or Pseudomonas cover only for a previous isolate or validated risk; HCAP is gone.",
-        "Treat until clinically stable: at least 5 days (ATS/IDSA 2019); ATS 2025 allows 3 to 5 days in non-severe CAP that has stabilised.",
-        "India: report urea, not BUN (cut-off about 42 mg/dL); avoid empirical fluoroquinolones because of TB; think melioidosis, scrub typhus, leptospirosis and H1N1."
+        "Treat until clinically stable: at least 5 days (ATS/IDSA 2019); ATS 2025 suggests 3 to under 5 days in non-severe CAP that has stabilised, 5 or more in severe CAP.",
+        "What changed (ATS 2025, not endorsed by IDSA): lung ultrasound accepted for diagnosis; no antibiotics for a virus-positive outpatient without comorbidity; steroids suggested in severe CAP except influenza; 3 to under 5 days once stable in non-severe CAP.",
+        "India: report urea, not BUN (cut-off about 42 mg/dL, 7 mmol/L); avoid empirical fluoroquinolones because of TB; think melioidosis, scrub typhus, leptospirosis and H1N1."
       ]
     }
   ],
@@ -471,14 +552,14 @@
       "correct": "C",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "The systolic is above 90, so blood pressure looks normal, and age and RR are the obvious points. But a diastolic of 60 or less scores, and the urea is above 7 mmol/L.",
+          "A": "The systolic is above 90, so blood pressure looks normal, and age and RR are the obvious points. But a diastolic of 60 or less scores, and the urea is above 42 mg/dL (7 mmol/L).",
           "B": "You probably counted urea, RR and age, and missed the diastolic of 58: the 'B' scores for systolic below 90 or diastolic 60 or less.",
           "D": "Five needs confusion, and this patient is oriented."
         },
-        "whyRight": "Urea 9 mmol/L (above 7): 1. RR 32: 1. Diastolic 58 (60 or less): 1. Age 68: 1. Confusion: 0. Total 4: severe pneumonia; consider ICU or HDU.",
+        "whyRight": "Urea 54 mg/dL (9 mmol/L), above 42 mg/dL (7 mmol/L): 1. RR 32: 1. Diastolic 58 (60 or less): 1. Age 68: 1. Confusion: 0. Total 4: severe pneumonia; consider ICU or HDU.",
         "memoryCues": [
           "The B in CURB has two ways in: systolic below 90 OR diastolic 60 or less.",
-          "Urea 7 mmol/L = about 42 mg/dL."
+          "Urea about 42 mg/dL = 7 mmol/L."
         ],
         "allOptions": {
           "A": "Misses the diastolic and the urea.",
@@ -803,7 +884,7 @@
     {
       "id": "c-cap-curb",
       "front": "CURB-65: the five points?",
-      "back": "New confusion; urea above 7 mmol/L; RR 30 or more; SBP below 90 or DBP 60 or less; age 65 or more.",
+      "back": "New confusion; urea above about 42 mg/dL (7 mmol/L); RR 30 or more; SBP below 90 or DBP 60 or less; age 65 or more.",
       "sourceBlockId": "b-cap-curb",
       "kind": "auto"
     },
@@ -868,6 +949,20 @@
       "front": "Severe CAP in a diabetic farmer in the monsoon: what might standard regimens miss?",
       "back": "Melioidosis: ceftazidime or meropenem.",
       "sourceBlockId": "b-cap-india-tropical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-ats2025-virus",
+      "front": "Healthy outpatient with CAP and a positive respiratory virus test: antibiotics? (2019 vs ATS 2025)",
+      "back": "ATS 2025: suggest withholding them (conditional; IDSA did not endorse). ATS/IDSA 2019: give standard antibiotics if influenza-positive.",
+      "sourceBlockId": "b-cap-ats2025-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-ats2025-steroids",
+      "front": "Severe CAP: corticosteroids? (2019 vs ATS 2025)",
+      "back": "2019: not routinely. ATS 2025: suggest them (conditional), except in influenza. Non-severe CAP: no steroids under both.",
+      "sourceBlockId": "b-cap-ats2025-table",
       "kind": "manual"
     }
   ]
