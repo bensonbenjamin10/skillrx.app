@@ -1,6 +1,6 @@
 import { color, radius, space } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CloseButton } from './CloseButton';
 import { useSheetLayout } from './useLayout';
@@ -40,8 +40,13 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
   const phone = l.kind === 'sheet';
   return (
     <Modal visible={open} transparent animationType={phone ? 'slide' : 'fade'} onRequestClose={onClose} onDismiss={onDismiss}>
-      <View style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : styles.center]}>
-        <Pressable accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+      {/* A field in the sheet (the reminder's "Other…" time, a search) stays above the keyboard: iOS pads the sheet up;
+          Android resizes the window itself; the web has no keyboard inset. */}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : styles.center]}
+      >
+        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
         <View
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}
@@ -58,7 +63,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
           <CloseButton onPress={onClose} accessibilityLabel={closeLabel} inset={phone ? 4 : 16} color={colors.close} />
           {children}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
