@@ -10,9 +10,11 @@ export interface StructuredAsk<T> {
   schema: z.ZodType<T>;
   maxOutputTokens?: number;
   temperature?: number;
+  timeoutMs?: number;
+  effort?: 'low';
 }
 
-export type Structured<T> = { ok: true; value: T; usage: AiUsage } | { ok: false; code: AiFailureCode };
+export type Structured<T> = { ok: true; value: T; usage: AiUsage; model: string; latencyMs: number } | { ok: false; code: AiFailureCode };
 
 /** The zod schema as the JSON Schema the vendor is given; `$schema` is metadata no vendor needs. */
 export function jsonSchemaOf(schema: z.ZodType): Record<string, unknown> {
@@ -50,6 +52,8 @@ export class AiService {
       jsonSchema,
       maxOutputTokens: ask.maxOutputTokens ?? 4096,
       ...(ask.temperature !== undefined ? { temperature: ask.temperature } : {}),
+      ...(ask.timeoutMs !== undefined ? { timeoutMs: ask.timeoutMs } : {}),
+      ...(ask.effort ? { effort: ask.effort } : {}),
     });
     const latencyMs = Math.round(performance.now() - started);
     if (!reply.ok) return this.fail(ask.purpose, reply.code, latencyMs);
@@ -62,7 +66,7 @@ export class AiService {
     const checked = ask.schema.safeParse(parsed);
     if (!checked.success) return this.fail(ask.purpose, 'AI_BAD_OUTPUT', latencyMs, 'not the schema');
     log.info('AI_CALL', 'ai reply', { purpose: ask.purpose, model: reply.model, latencyMs, ...reply.usage });
-    return { ok: true, value: checked.data, usage: reply.usage };
+    return { ok: true, value: checked.data, usage: reply.usage, model: reply.model, latencyMs };
   }
 
   private fail(purpose: string, code: AiFailureCode, latencyMs: number, detail?: string): { ok: false; code: AiFailureCode } {

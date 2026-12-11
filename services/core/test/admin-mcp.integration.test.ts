@@ -151,6 +151,10 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
+    // Rx's AI probe: no key in tests, so it says so (and calls nothing).
+    const ai = (await tool(conn.access, 'check_ai')).structuredContent.view;
+    expect(ai.title).toBe('Rx’s AI is not answering');
+    expect(ai.facts[0].value).toBe('No AI key is set on this deployment');
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);

@@ -1,4 +1,4 @@
-import { type AdminDoctor, DoctorCredentials, type HealthResponse, type Me, type OnboardingOptions } from '@skillrx/contracts';
+import { type AdminDoctor, type AiProbeResponse, DoctorCredentials, type HealthResponse, type Me, type OnboardingOptions } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
@@ -80,6 +80,31 @@ const health = readTool({
   },
 });
 
+const checkAi = readTool({
+  name: 'check_ai',
+  title: 'Check Rx’s AI',
+  description: 'Whether Rx’s AI model (Gemini) answers on this SkillRx API: one tiny test call, kept for a minute. Says which model answered and how fast, or why it did not.',
+  capability: 'ops.read',
+  tier: 'read',
+  input: z.object({}),
+  async run({ api }) {
+    const p = await callJson<AiProbeResponse>(api, { method: 'GET', path: '/v1/admin/ai/probe' });
+    const why = !p.configured ? 'No AI key is set on this deployment' : (p.code ?? 'unknown');
+    return {
+      summary: p.ok ? `Rx's AI answered (${p.model}, ${p.latencyMs} ms).` : `Rx's AI did not answer: ${why}.`,
+      view: {
+        kind: 'card',
+        title: p.ok ? 'Rx’s AI answers' : 'Rx’s AI is not answering',
+        tone: p.ok ? 'good' : 'danger',
+        facts: p.ok
+          ? [{ label: 'Model', value: p.model ?? '—' }, { label: 'Answered in', value: `${p.latencyMs} ms` }]
+          : [{ label: 'Why', value: why }],
+      },
+      data: p,
+    };
+  },
+});
+
 const setCredentials = writeTool({
   name: 'set_doctor_credentials',
   title: 'Set a doctor’s credentials',
@@ -112,4 +137,4 @@ const setCredentials = writeTool({
   },
 });
 
-export const ACCOUNT_TOOLS: AdminTool[] = [whoAmI, onboardingOptions, health, setCredentials];
+export const ACCOUNT_TOOLS: AdminTool[] = [whoAmI, onboardingOptions, health, checkAi, setCredentials];

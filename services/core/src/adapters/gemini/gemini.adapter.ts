@@ -4,7 +4,7 @@ import { log } from '../../platform/log';
 /**
  * Gemini through its REST API (fetch, no SDK): POST /v1beta/models/{model}:generateContent with `x-goog-api-key`,
  * `systemInstruction`, one user turn, and `generationConfig.responseMimeType: application/json` +
- * `responseJsonSchema`. https://ai.google.dev/api/generate-content · https://ai.google.dev/gemini-api/docs/structured-output
+ * `responseJsonSchema`; `effort: low` sends `thinkingConfig.thinkingLevel: low` (Gemini 3). https://ai.google.dev/api/generate-content · https://ai.google.dev/gemini-api/docs/structured-output
  * Thought parts (`thought: true`) are not the answer and are dropped.
  */
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -20,6 +20,12 @@ interface GeminiResponse {
   usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
   modelVersion?: string;
 }
+
+/**
+ * Low effort for the model in use: Gemini 3 takes `thinkingLevel`; 2.5 takes a token budget instead (and refuses
+ * `thinkingLevel`), where 512 keeps thinking short on Flash and Pro alike.
+ */
+export const thinkingFor = (model: string): Record<string, unknown> => (/^gemini-2\./.test(model) ? { thinkingBudget: 512 } : { thinkingLevel: 'low' });
 
 export interface GeminiConfig {
   apiKey: string;
@@ -41,6 +47,7 @@ export class GeminiAdapter implements AiPort {
         responseJsonSchema: req.jsonSchema,
         maxOutputTokens: req.maxOutputTokens,
         ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+        ...(req.effort ? { thinkingConfig: thinkingFor(this.cfg.model) } : {}),
       },
     };
     let res: Response;
@@ -49,20 +56,28 @@ export class GeminiAdapter implements AiPort {
         method: 'POST',
         headers: { 'x-goog-api-key': this.cfg.apiKey, 'content-type': 'application/json' },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(req.timeoutMs ?? TIMEOUT_MS),
       });
     } catch (e) {
-      log.warn('GEMINI_UNREACHABLE', 'gemini unreachable', { purpose: req.purpose, error: e instanceof Error ? e.name : 'unknown' });
-      return { ok: false, code: 'AI_UNAVAILABLE' };
+      const name = e instanceof Error ? e.name : 'unknown';
+      log.warn('GEMINI_UNREACHABLE', 'gemini unreachable', { purpose: req.purpose, error: name });
+      return { ok: false, code: name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_UNAVAILABLE' };
     }
     if (res.status !== 200) {
-      const err = (await res.json().catch(() => ({}))) as { error?: { status?: string } };
-      log.warn('GEMINI_REFUSED_REQUEST', 'gemini answered an error', { purpose: req.purpose, status: res.status, vendorStatus: err.error?.status ?? null });
+      const err = (await res.json().catch(() => ({}))) as { error?: { status?: string; message?: string } };
+      // Google's message names the field it refused; it never echoes the key or the prompt.
+      log.warn('GEMINI_REFUSED_REQUEST', 'gemini answered an error', { purpose: req.purpose, status: res.status, vendorStatus: err.error?.status ?? null, vendorMessage: err.error?.message?.slice(0, 200) ?? null });
       if (res.status === 429) return { ok: false, code: 'AI_RATE_LIMITED' };
       if (res.status >= 500) return { ok: false, code: 'AI_UNAVAILABLE' };
       return { ok: false, code: 'AI_REJECTED' };
     }
-    const data = (await res.json().catch(() => null)) as GeminiResponse | null;
+    let data: GeminiResponse | null;
+    try {
+      data = (await res.json()) as GeminiResponse;
+    } catch (e) {
+      // The timeout also covers reading the body.
+      return { ok: false, code: e instanceof Error && e.name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_BAD_OUTPUT' };
+    }
     if (!data) return { ok: false, code: 'AI_BAD_OUTPUT' };
     if (data.promptFeedback?.blockReason) {
       log.warn('GEMINI_PROMPT_BLOCKED', 'gemini blocked the prompt', { purpose: req.purpose, reason: data.promptFeedback.blockReason });

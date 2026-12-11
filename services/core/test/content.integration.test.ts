@@ -87,6 +87,9 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
       const asDoctor = await call(r.method, path, r.method === 'GET' || r.method === 'DELETE' ? undefined : {}, doctor);
       expect([asDoctor.status, asDoctor.json.error.code]).toEqual([403, 'FORBIDDEN']);
     }
+    // Rx's AI probe (ai context) is admin-only too.
+    expect((await call('GET', routes.ai.probe.path, undefined, '')).status).toBe(401);
+    expect((await call('GET', routes.ai.probe.path, undefined, doctor)).status).toBe(403);
     expect(await auditCount()).toBe(0);
   });
 
