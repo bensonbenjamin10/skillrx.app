@@ -50,7 +50,7 @@ export function GoalPhone(p: GoalProps) {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, marginTop: 22, marginBottom: space.md },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: 22, marginBottom: space.md },
   note: { marginTop: 6, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   ask: { marginTop: 22 },
   chips: { marginTop: space.md },

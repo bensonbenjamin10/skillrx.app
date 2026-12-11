@@ -10,7 +10,7 @@ export function WinStats({ summary, cards }: { summary: TopicSummary; cards: num
   const tiles = [
     { value: String(summary.blocksRead), label: 'sections read' },
     summary.checksAnswered
-      ? { value: `${summary.checksRight}/${summary.checksAnswered}`, label: summary.checksRight === 1 && summary.checksAnswered === 1 ? 'check right' : 'checks right' }
+      ? { value: `${summary.checksRight} of ${summary.checksAnswered}`, label: summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },
     cards === null ? null : { value: String(cards), label: cards === 1 ? 'card made' : 'cards made' },
   ].filter((t) => t !== null);

@@ -45,7 +45,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
     );
   return (
     <Screen kind="form" card footer={footer}>
-      <Text accessibilityRole="header" style={styles.h1}>{load.name ? `First topic done, ${load.name}.` : 'First topic done.'}</Text>
+      <Text accessibilityRole="header" style={styles.h1}>{load.name ? `First topic done, ${load.name.replace(/ /g, '\u00a0')}` : 'First topic done'}</Text>
       <Text style={styles.lede}>That's how every day works: a short recall, one topic, a few questions.</Text>
       <WinStats summary={load.summary} cards={load.cards} />
       {saving.state === 'notificationsOff' ? (
@@ -62,7 +62,7 @@ export function FirstWinScreen({ slug }: { slug: string }) {
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3, color: color.ink },
+  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   footer: { gap: 6 },

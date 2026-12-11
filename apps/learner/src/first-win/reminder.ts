@@ -4,11 +4,11 @@ import { canonicalTimeZone, INDIA_TIME_ZONE } from '@skillrx/contracts';
 export const QUICK_TIMES = ['06:30', '13:00', '21:00'] as const;
 export const DEFAULT_TIME = '21:00';
 
-/** "6:30 am", "1 pm", "9 pm" from "HH:MM". */
+/** "6:30 am", "1 pm", "9 pm" from "HH:MM"; the number and "am" never split across lines. */
 export function timeLabel(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number) as [number, number];
   const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+  return `${hour}${m ? `:${String(m).padStart(2, '0')}` : ''}\u00a0${h < 12 ? 'am' : 'pm'}`;
 }
 
 /** Moves "HH:MM" by `minutes`, wrapping round the day. */

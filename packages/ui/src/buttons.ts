@@ -20,9 +20,10 @@ export const BUTTON_SIZE: Record<ButtonSize, { height: number; radius: number; f
 
 /**
  * A chip's side padding: chips share a row equally (four daily times, four reminder times), so their words need less
- * room than a button's for "6:30 am" to fit a quarter of a phone's column on one line.
+ * room than a button's for "6:30 am" to fit a quarter of a phone's column on one line (round 2, A30). A chip's label is
+ * always one line.
  */
-export const CHIP_PADDING = 12;
+export const CHIP_PADDING = 8;
 
 /** The colours a button draws with: the app's by default, or the reader theme the doctor picked. */
 export interface ButtonColors {

@@ -145,6 +145,8 @@ export const touchTarget = 44;
  */
 export const type = {
   display: { size: 30, line: 36 },
+  /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
+  pageTitle: { size: 28, line: 34 },
   title: { size: 22, line: 28 },
   /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */
   lead: { size: 17, line: 24 },

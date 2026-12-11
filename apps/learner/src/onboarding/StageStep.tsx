@@ -102,7 +102,7 @@ export function StageStep() {
 
 const styles = StyleSheet.create({
   name: { marginTop: space.xxl, gap: space.sm },
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, marginTop: space.xxl, marginBottom: space.xs },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.xxl, marginBottom: space.xs },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted, marginBottom: space.md },
   cards: { gap: 10 },
   fill: { flexGrow: 1, minHeight: space.xxl },

@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   box: { paddingTop: 48, gap: 14 },
   boxWide: { paddingTop: space.xxxl },
   head: { gap: space.sm, paddingHorizontal: space.xs, marginBottom: 10 },
-  title: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   row: { flexDirection: 'row', gap: 10 },
   tile: { flex: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },

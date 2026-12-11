@@ -70,7 +70,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
     >
       <View style={styles.row}>
         {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
-        <Text numberOfLines={hint ? 1 : undefined} style={[styles.label, { fontSize: s.font, lineHeight: s.line, color: fg }]}>{label}</Text>
+        <Text numberOfLines={hint || variant === 'chip' ? 1 : undefined} style={[styles.label, { fontSize: s.font, lineHeight: s.line, color: fg }]}>{label}</Text>
       </View>
       {hint ? <Text style={[styles.hint, { color: off ? off.label : variant === 'primary' || variant === 'onDark' ? c.onAccent : color.muted, opacity: !off && (variant === 'primary' || variant === 'onDark') ? 0.9 : 1 }]}>{hint}</Text> : null}
     </Pressable>

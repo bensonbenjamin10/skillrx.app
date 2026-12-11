@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
   problemText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.danger },

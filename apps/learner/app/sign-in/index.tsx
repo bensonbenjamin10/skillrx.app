@@ -78,7 +78,7 @@ export default function PhoneEntry() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: 10 },
   field: { marginTop: 28, gap: space.sm },
   // Two lines are kept for the hint or the error that replaces it, so the actions never move when one swaps in.
