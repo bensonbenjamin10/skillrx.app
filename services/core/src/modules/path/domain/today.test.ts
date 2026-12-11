@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { plan, type MapTopic } from './planner';
-import { reasonFor, timeToExam, todayFrom, weekOf } from './today';
+import { reasonFor, todayFrom, topicsAround, weekOf } from './today';
 
 const topic = (slug: string, chapter: number, highYield: boolean): MapTopic => ({
   slug, title: slug === 'fuo' ? 'Fever of unknown origin' : `Topic ${slug}`, chapter: { number: chapter, title: `Chapter ${chapter}` }, order: 1, highYield,
@@ -53,8 +53,6 @@ describe('Today', () => {
     );
     const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
     expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
-    expect(timeToExam('2026-12-10', '2026-12-30')).toBe('in 2 weeks');
-    expect(timeToExam('2026-12-10', '2026-12-11')).toBe('tomorrow');
   });
 
   it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in topics (the bar and the count agree)', () => {
@@ -65,12 +63,23 @@ describe('Today', () => {
     expect(t.next?.slug).toBe('ie');
     expect(t.progress).toMatchObject({ topicsDone: 1, percent: 33 });
     expect(t.progress.chapters[0]).toEqual({ number: 20, title: 'Chapter 20', done: 1, total: 1 });
-    // The finished topic stays listed, by its note title.
+    // The finished topic stays listed, by its note title; tomorrow's topic is next, not now, on a done-for-today day.
     expect(t.progress.topics).toEqual([
       { title: 'Fever of unknown origin', state: 'done' },
-      { title: 'Topic ie', state: 'now' },
+      { title: 'Topic ie', state: 'next' },
       { title: 'Topic cap', state: 'next' },
     ]);
+  });
+
+  it('the path list tags the first unfinished topic now only while it is today’s session', () => {
+    const finished = [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }];
+    const done = plan({ ...base, dailyMinutes: 15, finished });
+    expect(done.status).toBe('doneToday');
+    expect(topicsAround(done).find((x) => x.title === 'Topic ie')?.state).toBe('next');
+    expect(topicsAround(done).some((x) => x.state === 'now')).toBe(false);
+    const ready = plan({ ...base, today: '2026-12-11', finished });
+    expect(ready.status).toBe('ready');
+    expect(topicsAround(ready).find((x) => x.title === 'Topic ie')?.state).toBe('now');
   });
 
   it('the path list keeps the latest two finished topics; a finished path lists them alone', () => {
