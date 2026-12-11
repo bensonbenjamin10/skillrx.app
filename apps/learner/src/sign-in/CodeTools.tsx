@@ -23,7 +23,7 @@ const LABEL: Record<CodeChannel, string> = { whatsapp: 'WhatsApp', sms: 'SMS' };
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /**
- * Under the boxes: paste from the clipboard, then resend after the countdown. "Send again" names no channel, so the
+ * Under the boxes: paste from the clipboard, then resend after the countdown. "Send a new code" names no channel, so the
  * server can switch to SMS when the WhatsApp code was never used; the alternatives name theirs and are links at once.
  */
 export function CodeTools({ channel, secondsLeft, alternatives, busy, resending, onPaste, onNoCode, onResend }: Props) {
@@ -41,7 +41,7 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, resending,
         {waiting ? (
           <Text style={styles.wait} accessibilityLiveRegion="polite">Resend in {mmss(secondsLeft)}</Text>
         ) : (
-          <Button variant="link" busy={resending === 'again'} disabled={busy && resending !== 'again'} label="Send again" onPress={() => onResend()} />
+          <Button variant="link" busy={resending === 'again'} disabled={busy && resending !== 'again'} label="Send a new code" onPress={() => onResend()} />
         )}
         {/* Another channel is the doctor's explicit choice, so it never waits for the resend countdown. */}
         {alternatives.map((a) => (

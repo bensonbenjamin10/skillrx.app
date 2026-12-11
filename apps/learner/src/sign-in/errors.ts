@@ -48,10 +48,12 @@ export const isCode = (e: unknown, code: ApiCallError['code']): boolean => e ins
 /**
  * What a code problem offers besides its message (board "States", Error · code): a wrong code offers "Send a new
  * code" once the resend wait is over; an expired code offers a new one at once (the server has
- * no live code to protect). Locked, terms and other problems offer neither.
+ * no live code to protect). A send the limits refused adds one line on why, under the server's own words; nothing
+ * is said about limits otherwise. Locked, terms and other problems offer neither.
  */
 export function codeProblemHelp(kind: string, resendWaitSeconds: number): { note: string | null; sendNew: boolean } {
   if (kind === 'expired') return { note: null, sendNew: true };
   if (kind === 'invalid') return { note: null, sendNew: resendWaitSeconds <= 0 };
+  if (kind === 'sendRefused') return { note: 'New codes are limited for each number, to keep your account safe.', sendNew: false };
   return { note: null, sendNew: false };
 }

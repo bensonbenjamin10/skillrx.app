@@ -16,7 +16,7 @@ import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
 
-type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'other'; message: string } | null;
+type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'sendRefused' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
 const SLOW = 'Sending is slow right now. Your code may take a minute to arrive.';
 
@@ -129,7 +129,8 @@ export default function CodeEntry() {
       setAlternatives(r.alternatives);
       restart(r.resendAfterSeconds);
     } catch (e) {
-      setProblem({ kind: 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
+      // A send the limits refused keeps the server's words, with one line on why (codeProblemHelp).
+      setProblem({ kind: isCode(e, 'RATE_LIMITED') ? 'sendRefused' : 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });
     } finally {
       inflight.current = false;
       setDoing(null);
@@ -161,8 +162,8 @@ export default function CodeEntry() {
       )}
       <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
       {shownProblem ? (
-        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
-          <Text style={[styles.problemText, (shownProblem.kind === 'other' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
+        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
+          <Text style={[styles.problemText, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
           {help.sendNew ? (
             <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />

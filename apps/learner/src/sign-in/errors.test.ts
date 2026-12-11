@@ -25,5 +25,7 @@ describe('sign-in errors', () => {
     expect(codeProblemHelp('invalid', 0)).toEqual({ note: null, sendNew: true });
     expect(codeProblemHelp('expired', 20)).toEqual({ note: null, sendNew: true });
     for (const k of ['locked', 'terms', 'termsFailed', 'other', '']) expect(codeProblemHelp(k, 0)).toEqual({ note: null, sendNew: false });
+    // Limits are mentioned only when a send was refused.
+    expect(codeProblemHelp('sendRefused', 0)).toEqual({ note: 'New codes are limited for each number, to keep your account safe.', sendNew: false });
   });
 });
