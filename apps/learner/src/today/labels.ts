@@ -15,16 +15,16 @@ export function examPhrase(exam: Today['exam']): string {
   return `your ${name}, ${formatMonthYear(exam.date)}`;
 }
 
-/** "Note · about 15 min · 3 checks inside". */
-export function topicLine(t: TodayTopic, wide: boolean): string {
+/** "Note · about 15 min · 3 checks inside", the same words on every size. */
+export function topicLine(t: TodayTopic): string {
   const checks = t.checks ? ` · ${t.checks} ${t.checks === 1 ? 'check' : 'checks'} inside` : '';
-  return `${wide ? 'Topic note' : 'Note'} · about ${t.minutes} min${wide ? ' for you' : ''}${checks}`;
+  return `Note · about ${t.minutes} min${checks}`;
 }
 
-/** "Mon"… for the web board, "M"… for the phone and tablet boards. */
-export function dayLetter(iso: string, long: boolean): string {
+/** "Mon"… "Sun" on every size: seven of them fit a phone's week, and a lone "T" or "S" is ambiguous. */
+export function dayName(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`).getUTCDay();
-  return (long ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'])[d]!;
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]!;
 }
 
 /** "Thursday, 10 December" for the web header. */

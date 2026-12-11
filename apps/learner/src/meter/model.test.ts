@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, isMeterLimit, minutesLeftOf, readableIndex, rupees, showsMeter, todayLine, whenBack } from './model';
+import { clockLabel, isMeterLimit, minutesLeftOf, readableIndex, rupees, showsMeter, todayLine, whenBack, whenBackShort } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -41,7 +41,10 @@ describe('the reader and the meter', () => {
   it("Today's line: minutes left, used up, nothing with a plan", () => {
     const now = new Date(2026, 11, 11, 21, 0);
     expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('Free reading today · 3 of 15 min left');
-    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe('Free reading today · used up · back tomorrow at 6 am');
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe("Today's free reading is used up · back tomorrow, 6 am");
+    // Before 6 am the same reset is today's.
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe("Today's free reading is used up · back today, 6 am");
+    expect(whenBackShort(null, now)).toBeNull();
     expect(todayLine({ ...meter, state: 'unlimited' }, now)).toBeNull();
   });
 });

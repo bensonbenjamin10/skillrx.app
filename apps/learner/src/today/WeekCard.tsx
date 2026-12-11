@@ -2,7 +2,7 @@ import type { Today } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
-import { dayLetter } from './labels';
+import { dayName } from './labels';
 
 /** This week (boards "Today", "Today, tablet", "Today, web"): a tick on each day the doctor read or answered something. */
 export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: LayoutClass }) {
@@ -19,8 +19,8 @@ export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: La
         {today.week.days.map((d) => {
           const isToday = d.date === today.date;
           return (
-            <View key={d.date} style={styles.day} accessibilityLabel={`${dayLetter(d.date, true)}: ${d.active ? 'studied' : isToday ? 'today' : 'not yet'}`}>
-              <Text style={styles.letter}>{dayLetter(d.date, web)}</Text>
+            <View key={d.date} style={styles.day} accessibilityLabel={`${dayName(d.date)}: ${d.active ? 'studied' : isToday ? 'today' : 'not yet'}`}>
+              <Text style={styles.letter}>{dayName(d.date)}</Text>
               <View style={[{ width: size, height: size, borderRadius: size / 2 }, styles.dot, d.active ? styles.on : isToday ? styles.now : styles.off]}>
                 {d.active ? <Text style={styles.tick}>✓</Text> : null}
               </View>

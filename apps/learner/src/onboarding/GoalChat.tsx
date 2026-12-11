@@ -63,7 +63,7 @@ export function GoalChat(p: GoalProps) {
       ) : null}
       {p.error ? <Text accessibilityRole="alert" style={[styles.indent, styles.error]}>{p.error}</Text> : null}
       <View style={[styles.indent, styles.start]}>
-        <Button label={p.starting ? 'Starting…' : 'Start my taster topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
+        <Button label={p.starting ? 'Starting…' : 'Read my first topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
         <Text style={styles.hint}>Click any answer above to change it</Text>
       </View>
     </View>

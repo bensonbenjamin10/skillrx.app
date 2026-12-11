@@ -45,6 +45,9 @@ export function whenBack(resetsAt: string | null, now: Date): string | null {
   return `on ${at.getDate()}/${at.getMonth() + 1} at ${clockLabel(at)}`;
 }
 
+/** The same moment, said shorter for a line of parts: "tomorrow, 6 am", "today, 6 am". */
+export const whenBackShort = (resetsAt: string | null, now: Date): string | null => whenBack(resetsAt, now)?.replace(' at ', ', ') ?? null;
+
 /** Whole rupees with Indian digit grouping: ₹3,999 and ₹1,23,456. */
 export function rupees(n: number): string {
   const s = String(Math.round(Math.abs(n)));
@@ -58,8 +61,8 @@ export function todayLine(m: Meter | null, now: Date): string | null {
   if (!m || m.state === 'unlimited' || m.state === 'exempt') return null;
   const total = Math.round(m.allowanceSeconds / 60);
   if (m.state === 'limit') {
-    const back = whenBack(m.resetsAt, now);
-    return `Free reading today · used up${back ? ` · back ${back}` : ''}`;
+    const back = whenBackShort(m.resetsAt, now);
+    return `Today's free reading is used up${back ? ` · back ${back}` : ''}`;
   }
   return `Free reading today · ${minutesLeftOf(m.remainingSeconds)} of ${total} min left`;
 }

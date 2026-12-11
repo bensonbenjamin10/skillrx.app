@@ -48,7 +48,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const title = reason === 'limit' ? (minutes ? `That's today's ${minutes} free minutes` : "That's today's free time") : 'Plans';
   const body =
     reason === 'limit'
-      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free time comes back ${back}.` : ''}`
+      ? `${wide ? 'You stopped at the end of a block, so nothing is cut off.' : 'Your place is saved.'}${back ? ` Free reading resets ${back}.` : ''}`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
   const plan = data?.plans.find((p) => p.id === chosen);
   const canBuy = subscribe.supported && !!(subscribe.via === 'store' ? data?.storeAvailable : data?.checkoutAvailable);

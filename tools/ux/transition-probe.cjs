@@ -83,7 +83,7 @@ function probe() {
   await p.locator('input').first().fill('Dr Asha');
   await p.getByRole('radio', { name: /^PG aspirant/ }).click();
   await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
-  await step('goal', () => p.getByRole('button', { name: /Start my taster topic/ }).click());
+  await step('goal', () => p.getByRole('button', { name: /Read my first topic/ }).click());
   await step('finish', () => p.getByRole('button', { name: 'Finish topic' }).click());
   await step('first-win', () => p.getByRole('button', { name: 'Not now' }).click());
   await step('reload-today', () => p.reload());

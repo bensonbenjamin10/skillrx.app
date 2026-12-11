@@ -8,6 +8,9 @@ import { SessionStep } from './SessionStep';
 
 type Session = NonNullable<Today['session']>;
 
+/** How many of the note's sections a phone lists before "+N". */
+const PHONE_SECTIONS = 3;
+
 interface Props {
   session: Session;
   /** Today's recall whatever the session holds: shown as done once today's cards are all rated. */
@@ -24,8 +27,8 @@ interface Props {
  * Today's session (spine step 10, boards "Today", "Today, tablet", "Today, web"): one ordered session on an ink card,
  * recall then the topic then questions, each with its time, Rx's reason, and one Start. Recall (R1-07) leads while
  * cards are still to rate (Start opens it) and shows a tick once today's are done (Start opens the topic); the
- * question set appears when the server sends one. The note's sections show on every size ("In today's note"), and Start
- * is the card's full width.
+ * question set appears when the server sends one. The note's sections show on every size ("In today's note", three and
+ * "+N" on phones), and Start is the card's full width.
  */
 export function SessionCard({ session, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall }: Props) {
   const large = layoutClass !== 'phone';
@@ -34,18 +37,23 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
   const steps = [
     session.recall ? { title: 'Recall', line: `${session.recall.cards} ${session.recall.cards === 1 ? 'card' : 'cards'} · ${session.recall.minutes} min · misses first`, done: false } : null,
     doneRecall ? { title: 'Recall', line: 'Done for today', done: true } : null,
-    { title: t.title, line: topicLine(t, layoutClass === 'desktop'), done: false },
+    { title: t.title, line: topicLine(t), done: false },
     session.questions ? { title: session.questions.title, line: `${session.questions.count} questions · ${session.questions.minutes} min`, done: false } : null,
   ].filter((s) => s !== null);
   const now = steps.findIndex((s) => !s.done);
+  // Each step's line carries its own time; the head adds them up only when there is more than one, and Start repeats
+  // neither, so a one-step session says "14 min" once.
   const start = session.recall
-    ? { label: startingRecall ? 'Starting…' : 'Start with recall', extra: `${session.recall.minutes} min`, press: onStartRecall }
-    : { label: t.taster ? 'Start my taster topic' : 'Start the topic', extra: `${t.minutes} min`, press: onStart };
+    ? { label: startingRecall ? 'Starting…' : 'Start with recall', press: onStartRecall }
+    : { label: t.taster ? 'Read my first topic' : 'Start the topic', press: onStart };
+  // Phones show the first three of the note's sections and how many more, so the card stays one screen tall.
+  const shownSections = large ? t.sections : t.sections.slice(0, PHONE_SECTIONS);
+  const moreSections = t.sections.length - shownSections.length;
   return (
     <View style={[styles.card, large && styles.cardLarge]}>
       <View style={styles.head}>
         <Text style={[styles.kicker, large && styles.kickerLarge]}>Today's session</Text>
-        <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text>
+        {steps.length > 1 ? <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text> : null}
       </View>
       <View>
         {firstDay && !session.recall && !doneRecall ? <Text style={styles.noRecall}>No recall yet. Cards start after your first topic.</Text> : null}
@@ -57,14 +65,17 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
         {t.sections.length ? (
           <View style={styles.chips}>
             <Text style={styles.chipsLabel}>In today's note</Text>
-            {t.sections.map((s) => (
+            {shownSections.map((s) => (
               <Text key={s} style={styles.chip}>{s}</Text>
             ))}
+            {moreSections > 0 ? (
+              <Text style={styles.chip} accessibilityLabel={`and ${moreSections} more`}>{`+${moreSections}`}</Text>
+            ) : null}
           </View>
         ) : null}
         <RxLine text={session.reason} large={large} />
       </View>
-      <Button variant="onDark" label={`${start.label} · ${start.extra}`} busy={startingRecall && !!session.recall} onPress={start.press} />
+      <Button variant="onDark" label={start.label} busy={startingRecall && !!session.recall} onPress={start.press} />
     </View>
   );
 }

@@ -2,6 +2,7 @@ import type { Today } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ChevronDown } from './ChevronDown';
 import { countdown, examPhrase, greeting, longDate } from './labels';
 
 interface Props {
@@ -25,30 +26,18 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
   const pace = paceWord(today.onPace);
   const chip = segment ? (
     <Pressable accessibilityRole="button" accessibilityLabel={`Switch stage or goal. Planned for: ${segment}`} onPress={onSwitch} style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
-      <Text style={styles.chipText}>{`${segment} ▾`}</Text>
+      <Text style={styles.chipText}>{segment}</Text>
+      <ChevronDown tint={color.ink} />
     </Pressable>
   ) : null;
 
-  if (layoutClass === 'desktop')
+  // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line. Web puts the
+  // date before the greeting.
+  if (layoutClass !== 'phone')
     return (
       <View style={styles.row}>
         <View style={styles.fill}>
-          <Text style={styles.dateLine}>{`${longDate(today.date)} · ${hello}`}</Text>
-          <Text accessibilityRole="header" style={styles.h1}>
-            {`${today.exam.name} · `}
-            <Text style={styles.teal}>{countdown(today.exam.daysLeft)}</Text>
-            {today.exam.daysLeft ? ' to go' : ''}
-          </Text>
-        </View>
-        {chip}
-      </View>
-    );
-
-  if (layoutClass === 'tablet')
-    return (
-      <View style={styles.row}>
-        <View style={styles.fill}>
-          <Text style={styles.hello}>{hello}</Text>
+          <Text style={layoutClass === 'desktop' ? styles.dateLine : styles.hello}>{layoutClass === 'desktop' ? `${longDate(today.date)} · ${hello}` : hello}</Text>
           <View style={styles.inline}>
             <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
             <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
@@ -81,7 +70,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   helloRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.xs },
   hello: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
-  chip: { minHeight: 44, paddingHorizontal: space.md, borderRadius: 22, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface, justifyContent: 'center' },
+  chip: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingLeft: space.md, paddingRight: 10, borderRadius: 22, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface },
   pressed: { opacity: 0.8 },
   chipText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.ink },
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
@@ -94,6 +83,4 @@ const styles = StyleSheet.create({
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   dateLine: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted, marginBottom: space.xs },
-  h1: { fontFamily: font.heading, fontSize: type.display.size, letterSpacing: -0.3, color: color.ink },
-  teal: { color: color.teal },
 });

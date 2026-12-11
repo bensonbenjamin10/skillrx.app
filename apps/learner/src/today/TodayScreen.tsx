@@ -16,6 +16,7 @@ import { todayView } from './view';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
+import { useTodayMeter } from '../meter/useTodayMeter';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
@@ -37,6 +38,7 @@ export function TodayScreen() {
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const recall = useStartRecall();
+  const meter = useTodayMeter();
   // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall): taken once.
   const [flash, setFlash] = useState<string | null>(null);
   useFocusEffect(
@@ -80,7 +82,15 @@ export function TodayScreen() {
       startingRecall={recall.starting}
     />
   ) : (
-    <DayNote today={today} layoutClass={lc} onOpen={open} onRefresh={refresh} onStartRecall={recall.start} startingRecall={recall.starting} />
+    <DayNote
+      today={today}
+      layoutClass={lc}
+      freeUsedUp={meter.meter?.state === 'limit'}
+      onOpen={open}
+      onRefresh={refresh}
+      onStartRecall={recall.start}
+      startingRecall={recall.starting}
+    />
   );
   const two = layout.columns === 2;
   return (
@@ -96,7 +106,7 @@ export function TodayScreen() {
           </View>
         </View>
         {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}
-        <TodayMeterLine />
+        <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
       <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={refresh} />

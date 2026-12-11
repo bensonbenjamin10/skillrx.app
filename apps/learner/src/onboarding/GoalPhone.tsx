@@ -43,7 +43,7 @@ export function GoalPhone(p: GoalProps) {
       <View style={phone ? styles.fill : styles.gap} />
       {p.error ? <Text accessibilityRole="alert" style={styles.error}>{p.error}</Text> : null}
       <View style={styles.actions}>
-        <Button label={p.starting ? 'Starting…' : 'Start my taster topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
+        <Button label={p.starting ? 'Starting…' : 'Read my first topic'} onPress={p.onStart} disabled={p.starting || !p.minutes} />
       </View>
     </>
   );

@@ -16,6 +16,8 @@ const COPY = {
 interface Props {
   today: Today;
   layoutClass: LayoutClass;
+  /** Today's free reading is used up: a head start would only open on the limit, so it is not offered. */
+  freeUsedUp: boolean;
   onOpen: (slug: string) => void;
   onRefresh: () => void;
   /** Cards still due today (R1-07): recall is reached from here when no topic is left. */
@@ -25,14 +27,15 @@ interface Props {
 
 /**
  * Where the session card stands when there is no session (board "States"): all done for today (tomorrow's topic and an
- * optional extra), nothing published yet for the doctor's textbook, or every live topic finished. Cards still due today
+ * optional extra, offered only while free reading is left), nothing published yet for the doctor's textbook, or every live topic finished. Cards still due today
  * keep their way in: "Do your N due cards" leads to recall.
  */
-export function DayNote({ today, layoutClass, onOpen, onRefresh, onStartRecall, startingRecall }: Props) {
+export function DayNote({ today, layoutClass, freeUsedUp, onOpen, onRefresh, onStartRecall, startingRecall }: Props) {
   const status = today.status === 'ready' ? 'doneToday' : today.status;
   const due = today.recall && today.recall.cards > 0 ? today.recall : null;
   const c = due && status === 'doneToday' ? { ...COPY.doneToday, title: "Today's topic is done." } : COPY[status];
   const next = today.next;
+  const headStart = !!next && !freeUsedUp;
   return (
     <View style={[styles.card, layoutClass !== 'phone' && styles.cardLarge]} accessibilityRole="summary">
       <Text style={styles.kicker}>Today's session</Text>
@@ -41,10 +44,10 @@ export function DayNote({ today, layoutClass, onOpen, onRefresh, onStartRecall, 
       {due ? (
         <Button variant="onDark" busy={startingRecall} label={startingRecall ? 'Starting…' : `Do your ${due.cards} due ${due.cards === 1 ? 'card' : 'cards'} · ${due.minutes} min`} onPress={onStartRecall} />
       ) : null}
-      {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min. Want a head start? It is optional.`} /> : null}
-      {next ? (
+      {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min.${headStart ? ' Want a head start?' : ''}`} /> : null}
+      {next && headStart ? (
         <Button variant="secondary" label="Read tomorrow's topic now" onPress={() => onOpen(next.slug)} colors={ON_INK} />
-      ) : status === 'doneToday' ? null : (
+      ) : next || status === 'doneToday' ? null : (
         <Button variant="secondary" label="Check again" onPress={onRefresh} colors={ON_INK} />
       )}
     </View>
