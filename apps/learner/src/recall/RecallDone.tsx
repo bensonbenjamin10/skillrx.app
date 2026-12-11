@@ -22,18 +22,18 @@ interface Props {
 }
 
 /**
- * Recall done (board "Recall done", revision 2): what came back over the whole session ("All 6 came back. Colonoscopy
+ * Recall done (board "Recall done", revision 2): what was remembered over the whole session ("All 6 cards remembered. Colonoscopy
  * took a second try, so it's back tomorrow."), first try / second try / every card the doctor has, Rx's line about the
  * card that moved furthest, and that recall is free. The way on (today's topic, or
  * back to Today) is `RecallDoneActions`.
  */
 export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, slips = null }: Props) {
   const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
-  // Nothing rated in today's session (every card held back): only the cards in all.
+  // Nothing rated in today's session (every card held back): only the cards in the deck.
   const tiles = [
     done.cards ? { value: String(done.firstTry), label: 'first try' } : null,
     done.cards ? { value: String(done.secondTry), label: 'second try' } : null,
-    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'cards in all' },
+    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'cards in your deck' },
   ].filter((t) => t !== null);
   return (
     <View style={[styles.box, wide && styles.boxWide]}>

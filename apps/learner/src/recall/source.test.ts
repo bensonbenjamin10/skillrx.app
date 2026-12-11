@@ -20,16 +20,16 @@ const topic = {
 describe('the source block beside a recall card (board "Recall, tablet")', () => {
   it('a block card: its own block, kind and section, page and words', () => {
     expect(sourceOf(topic, { source: { kind: 'block', id: 'b1' } })).toEqual({
-      label: 'PEARL · ORGANISMS',
+      label: 'Pearl · Organisms',
       page: 'H21 p.1045',
       text: [{ text: 'Any ' }, { text: 'S. gallolyticus', italic: true }, { text: ' bacteraemia earns a colonoscopy.' }],
     });
-    expect(sourceOf(topic, { source: { kind: 'block', id: 'b3' } })).toMatchObject({ label: 'WHERE PEOPLE GO WRONG · ORGANISMS', page: null, text: [{ text: 'Culture-negative. ', bold: true }, { text: 'Think HACEK.' }] });
+    expect(sourceOf(topic, { source: { kind: 'block', id: 'b3' } })).toMatchObject({ label: 'Where people go wrong · Organisms', page: null, text: [{ text: 'Culture-negative. ', bold: true }, { text: 'Think HACEK.' }] });
   });
   it('a written card: its source block; a question: the block that teaches it; before any heading, the topic', () => {
-    expect(sourceOf(topic, { source: { kind: 'card', id: 'c1' } })).toMatchObject({ label: 'MNEMONIC · ORGANISMS', text: [{ text: 'HACEK: ', bold: true }, { text: 'Haemophilus, …' }] });
-    expect(sourceOf(topic, { source: { kind: 'question', id: 'q' } })?.label).toBe('PEARL · ORGANISMS');
-    expect(sourceOf(topic, { source: { kind: 'block', id: 'b0' } })?.label).toBe('PEARL · INFECTIVE ENDOCARDITIS');
+    expect(sourceOf(topic, { source: { kind: 'card', id: 'c1' } })).toMatchObject({ label: 'Mnemonic · Organisms', text: [{ text: 'HACEK: ', bold: true }, { text: 'Haemophilus, …' }] });
+    expect(sourceOf(topic, { source: { kind: 'question', id: 'q' } })?.label).toBe('Pearl · Organisms');
+    expect(sourceOf(topic, { source: { kind: 'block', id: 'b0' } })?.label).toBe('Pearl · Infective endocarditis');
   });
   it('a source the live note no longer has: none (the card keeps its own faces)', () => {
     expect(sourceOf(topic, { source: { kind: 'block', id: 'gone' } })).toBeNull();

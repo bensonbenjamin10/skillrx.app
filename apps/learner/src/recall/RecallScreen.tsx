@@ -131,7 +131,7 @@ export function RecallScreen() {
 
   const checking = rx.turn.phase === 'checking';
   const rxButtons = { draft: rx.turn.draft.trim().length > 0, checking, both: !!rx.angle, onCheck: () => void rx.check(), onShow: rx.show, suggested: rx.turn.check?.suggested ?? null };
-  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} />;
+  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} keys={keys} />;
   const onReportCheck = () => {
     const c = rx.turn.check;
     menu.report(card!, { reason: `Rx check${c ? ` (${c.verdict})` : ''} on "${rx.turn.sent ?? ''}"${c ? `: ${c.line}` : ''}`, onDone: rx.markReported });

@@ -32,7 +32,7 @@ export function RxWhy({ turn, onReport }: { turn: RxTurn; onReport: () => void }
 const styles = StyleSheet.create({
   box: { gap: space.sm, paddingTop: space.xs },
   why: { backgroundColor: color.amberTint, borderRadius: radius.md, padding: space.md, gap: 4 },
-  whyLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.5, color: color.amberText },
+  whyLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.amberText },
   whyText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   report: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   reportText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textDecorationLine: 'underline' },

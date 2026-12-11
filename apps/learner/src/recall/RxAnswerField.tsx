@@ -1,16 +1,20 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
+import { Skeleton } from '@skillrx/ui';
+import { KeyCap } from './KeyCap';
 import { ANSWER_MAX, RX_COPY } from './rx';
 
 const WEB = Platform.OS === 'web';
+/** The verdict's shape: Rx's one line and the page beside it. */
+const VERDICT_BONES = [{ h: 14, w: '80%' }, { h: 14, w: '45%' }] as const;
 /** The teal border shows focus, so the browser's own ring is off (RN-Web accepts 'none'). */
 const NO_WEB_OUTLINE = WEB ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
 
 interface Props {
   value: string;
   onChange: (v: string) => void;
-  /** Enter on the web (board RecallWeb2: "Type it and press Enter"). */
+  /** Enter on the web, said by the "Enter check" key beside the label (board RecallWeb2). */
   onSubmit: () => void;
   disabled: boolean;
   /** One line with Enter to check: a wide web window with a keyboard. A phone-width browser gets several lines. */
@@ -26,10 +30,18 @@ export function RxAnswerField({ value, onChange, onSubmit, disabled, oneLine }: 
   const [focused, setFocused] = useState(false);
   return (
     <View style={styles.wrap}>
-      <Text style={styles.label}>{RX_COPY.label}</Text>
+      <View style={styles.labelRow}>
+        <Text style={styles.label}>{RX_COPY.label}</Text>
+        {oneLine ? (
+          <View style={styles.enter}>
+            <KeyCap k="Enter" tint={color.muted} />
+            <Text style={styles.enterText}>check</Text>
+          </View>
+        ) : null}
+      </View>
       <TextInput
         accessibilityLabel="Your answer, optional. Rx checks it against your note."
-        placeholder={oneLine ? RX_COPY.placeholderWeb : RX_COPY.placeholder}
+        placeholder={RX_COPY.placeholder}
         placeholderTextColor={color.muted}
         value={value}
         onChangeText={onChange}
@@ -45,14 +57,25 @@ export function RxAnswerField({ value, onChange, onSubmit, disabled, oneLine }: 
         onBlur={() => setFocused(false)}
         style={[styles.input, !oneLine && styles.multi, focused && styles.focused, NO_WEB_OUTLINE]}
       />
-      <Text style={styles.explain}>{RX_COPY.explain}</Text>
+      {/* While Rx checks, the line under the field becomes the shape of the verdict that is coming. */}
+      {disabled ? (
+        <View style={styles.checking}>
+          <Text style={styles.checkingText}>{RX_COPY.checking}</Text>
+          <Skeleton bones={VERDICT_BONES} label="Rx is checking your answer" gap={space.xs} />
+        </View>
+      ) : (
+        <Text style={styles.explain}>{RX_COPY.explain}</Text>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
-  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.3, color: color.textSecondary },
+  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.textSecondary },
+  enter: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  enterText: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
   input: {
     minHeight: 48,
     paddingHorizontal: space.md,
@@ -68,5 +91,7 @@ const styles = StyleSheet.create({
   },
   multi: { minHeight: 72, textAlignVertical: 'top' },
   focused: { borderColor: color.teal, borderWidth: 2 },
+  checking: { gap: space.sm, paddingTop: 2 },
+  checkingText: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText },
   explain: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

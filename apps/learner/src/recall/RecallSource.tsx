@@ -46,7 +46,7 @@ export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote 
             <RichLine serif spans={side.view.text} style={styles.text} />
           </>
         ) : null}
-        {side.kind === 'topic' ? <Text style={styles.label}>{topicTitle.toUpperCase()}</Text> : null}
+        {side.kind === 'topic' ? <Text style={styles.label}>{topicTitle}</Text> : null}
         {open}
       </View>
       <Text style={styles.foot}>{RX_COPY.sourceFoot}</Text>
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   box: { gap: 14 },
   heading: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.textSecondary },
   page: { backgroundColor: color.page, borderWidth: 1, borderColor: color.pageBorder, borderRadius: radius.xl, padding: space.xl, gap: 10 },
-  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.4, color: color.teal },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.teal },
   ref: { fontFamily: font.ui, letterSpacing: 0, color: color.muted },
   text: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line, color: color.text },
   open: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6 },

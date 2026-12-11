@@ -52,7 +52,7 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
       {revealed ? (
         <View style={styles.answer}>
           {checked}
-          <Text style={styles.answerLabel}>ANSWER</Text>
+          <Text style={styles.answerLabel}>Answer</Text>
           <RichLine serif spans={answer} style={[why ? styles.answerText : styles.back, wide && (why ? styles.answerWide : styles.backWide)]} />
           {why ? <RichLine spans={why} style={[styles.why, wide && styles.whyWide]} /> : null}
           {/* What they picked belongs to the card's own wording, and repeats what "You wrote" already says. */}
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   frontWide: { fontSize: type.title.size, lineHeight: type.title.line },
   frontSmall: { fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   answer: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: color.control, paddingTop: 14, gap: space.sm },
-  answerLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.4, color: color.teal },
+  answerLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.teal },
   back: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line, color: color.ink },
   backWide: { fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line },
   answerText: { fontFamily: font.noteSemibold, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line, color: color.ink },
