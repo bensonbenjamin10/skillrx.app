@@ -1,6 +1,6 @@
 import type { RecallCard } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
-import { RECALL_NOTE, RECALL_SOURCE, Screen, StatePanel, Toast, useFormTop, useRecallLayout } from '@skillrx/ui';
+import { RECALL_NOTE, Screen, StatePanel, Toast, useFormTop, useRecallLayout } from '@skillrx/ui';
 import { router, useNavigation } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -158,7 +158,7 @@ export function RecallScreen() {
   if (split)
     return (
       <Screen kind={layout.screenKind} header={header} overlay={overlay} overlayClear={actionsHeight}>
-        <View style={styles.split}>
+        <View style={[styles.split, { gap: layout.sourceGap }]}>
           {/* Both columns top-aligned at the scroll's own padding (A51). */}
           <View style={[styles.cardColumn, { width: layout.contentWidth }]}>
             {offline}
@@ -193,7 +193,7 @@ export function RecallScreen() {
 const styles = StyleSheet.create({
   column: { gap: 22 },
   columnWide: { gap: space.xl, paddingTop: space.xxl },
-  split: { flexGrow: 1, flexDirection: 'row', gap: RECALL_SOURCE.gap },
+  split: { flexGrow: 1, flexDirection: 'row' },
   cardColumn: { gap: space.lg },
   note: { position: 'absolute', top: space.xxl },
   actionsWide: { marginTop: space.xxl },

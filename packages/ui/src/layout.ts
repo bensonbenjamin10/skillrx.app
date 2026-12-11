@@ -28,7 +28,7 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
-  recallSplit: { phone: null, tablet: 1084, desktop: 680 },
+  recallSplit: { phone: null, tablet: 1084, desktop: 1100 },
 };
 
 /**
@@ -198,6 +198,11 @@ export function sheetLayoutFor(width: number): SheetLayout {
  */
 export const RECALL_NOTE = { width: 300, gap: 32, minWidth: 180 } as const;
 export const RECALL_SOURCE = { width: 420, gap: 24, card: 640, minCard: 440 } as const;
+/**
+ * Daily recall on the web (round 3, A3-11): one centred 1100 grid, the card (620) and the note's source block (440)
+ * side by side, top-aligned, so the source reads at a full measure instead of a squeezed note in the margin.
+ */
+export const RECALL_WEB = { card: 620, source: 440, gap: 40, minCard: 520 } as const;
 /** Recall's top bar: its height under the safe area and its side inset (the ⋯ sits that far from the window's edge). */
 export const RECALL_BAR = { phone: { height: 48, inset: 8 }, wide: { height: 64, inset: 24 } } as const;
 /** The card's ⋯ menu: this wide at most, opening just under the bar at the ⋯. */
@@ -206,8 +211,10 @@ export const RECALL_MENU = { width: 260, gap: 4 } as const;
 export interface RecallLayout extends Layout {
   /** The note beside the card on the web (0: none), {@link RECALL_NOTE}.gap to the card's right. */
   noteWidth: number;
-  /** The note's source block beside the card on a tablet (0: none), {@link RECALL_SOURCE}.gap to the card's right. */
+  /** The note's source block beside the card on a tablet or the web (0: none), `sourceGap` to the card's right. */
   sourceWidth: number;
+  /** The gap between the card's column and the source block. */
+  sourceGap: number;
   /** The kind the screen's column takes: the card alone, or the card with the source block beside it. */
   screenKind: 'recall' | 'recallSplit';
   /** Phones pin the rating buttons under the screen; wider windows put them right under the card. */
@@ -223,15 +230,16 @@ export function recallLayoutFor(width: number): RecallLayout {
   const pinnedActions = l.layoutClass === 'phone';
   const bar = l.layoutClass === 'phone' ? RECALL_BAR.phone : RECALL_BAR.wide;
   const frame = { bar, menu: { top: bar.height + RECALL_MENU.gap, right: bar.inset, width: Math.min(RECALL_MENU.width, Math.max(0, width - bar.inset * 2)) } };
-  if (l.layoutClass === 'tablet') {
+  if (l.layoutClass !== 'phone') {
+    const s = l.layoutClass === 'tablet' ? { card: RECALL_SOURCE.card, source: RECALL_SOURCE.width, gap: RECALL_SOURCE.gap, minCard: RECALL_SOURCE.minCard } : RECALL_WEB;
     const split = layoutFor(width, 'recallSplit');
-    const card = split.contentWidth - RECALL_SOURCE.gap - RECALL_SOURCE.width;
-    if (card >= RECALL_SOURCE.minCard)
-      return { ...split, ...frame, contentWidth: Math.min(RECALL_SOURCE.card, card), noteWidth: 0, sourceWidth: RECALL_SOURCE.width, screenKind: 'recallSplit', pinnedActions };
+    const card = split.contentWidth - s.gap - s.source;
+    if (card >= s.minCard)
+      return { ...split, ...frame, contentWidth: Math.min(s.card, card), noteWidth: 0, sourceWidth: s.source, sourceGap: s.gap, screenKind: 'recallSplit', pinnedActions };
   }
   const side = (width - l.gutter * 2 - l.contentWidth) / 2 - RECALL_NOTE.gap;
   const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
-  return { ...l, ...frame, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
+  return { ...l, ...frame, noteWidth, sourceWidth: 0, sourceGap: 0, screenKind: 'recall', pinnedActions };
 }
 
 /**

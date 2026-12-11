@@ -36,13 +36,14 @@ export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote 
   );
   return (
     <View style={styles.box}>
-      <Text accessibilityRole="header" style={styles.heading}>From your note</Text>
+      {/* The section is the heading; "From your note" is said once, as the eyebrow (A3-16). */}
+      <Text accessibilityRole="header" style={styles.heading}>{side.kind === 'block' ? side.view.section : 'From your note'}</Text>
       <View style={styles.page}>
         {side.kind === 'loading' ? <Skeleton bones={BONES} label="Loading this part of your note" tint={color.pageBorder} /> : null}
         {side.kind === 'block' ? (
           <>
             <Text style={styles.label}>
-              {side.view.label}
+              {side.view.kind ? `From your note · ${side.view.kind}` : 'From your note'}
               {side.view.page ? <Text style={styles.ref}>{`  ${side.view.page}`}</Text> : null}
             </Text>
             <RichLine serif spans={side.view.text} style={styles.text} />
