@@ -1,5 +1,5 @@
 import type { OptionKey, Span } from '@skillrx/contracts';
-import { font, radius } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { useReaderTheme } from './theme';
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   tile: { flexBasis: '47%', flexGrow: 1 },
   pressed: { opacity: 0.85 },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  check: { fontSize: 12, lineHeight: 14 },
-  text: { flex: 1, fontFamily: font.ui, fontSize: 15, lineHeight: 20 },
+  check: { fontSize: type.small.size, lineHeight: type.small.line },
+  text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   strong: { fontFamily: font.uiSemibold },
 });

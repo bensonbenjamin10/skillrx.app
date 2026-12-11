@@ -1,4 +1,4 @@
-import { color, font, space, touchTarget } from '@skillrx/tokens';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Screen, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
@@ -46,10 +46,10 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xxl },
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   mark: { width: 30, height: 30, borderRadius: 9, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 11 },
-  name: { color: color.ink, fontFamily: font.headingBold, fontSize: 17 },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.small.size },
+  name: { color: color.ink, fontFamily: font.headingBold, fontSize: type.lead.size },
   hit: { minHeight: touchTarget, minWidth: touchTarget, justifyContent: 'center' },
-  backText: { color: color.tealText, fontFamily: font.uiSemibold, fontSize: 15 },
+  backText: { color: color.tealText, fontFamily: font.uiSemibold, fontSize: type.label.size },
   arrow: { marginLeft: -10, alignSelf: 'flex-start', alignItems: 'center' },
-  arrowText: { color: color.ink, fontSize: 24 },
+  arrowText: { color: color.ink, fontSize: type.title.size },
 });

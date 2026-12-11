@@ -1,4 +1,4 @@
-import { color, font } from '@skillrx/tokens';
+import { color, font, type } from '@skillrx/tokens';
 import { Linking, StyleSheet, Text } from 'react-native';
 import { PRIVACY_URL } from './useTerms';
 
@@ -15,6 +15,6 @@ export function TermsNote({ termsUrl, lead }: { termsUrl: string; lead?: string 
 }
 
 const styles = StyleSheet.create({
-  text: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   link: { color: color.tealText, textDecorationLine: 'underline' },
 });

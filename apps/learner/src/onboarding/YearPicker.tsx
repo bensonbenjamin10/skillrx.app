@@ -1,4 +1,4 @@
-import { color, font, space, touchTarget } from '@skillrx/tokens';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 /** "Year of residency 1 2 3" (board "Where you stand"); shown for residents only. */
@@ -27,10 +27,10 @@ export function YearPicker({ value, onChange }: { value: number | null; onChange
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.md },
-  label: { flex: 1, fontFamily: font.ui, fontSize: 14, color: color.textSecondary },
+  label: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
   year: { minWidth: touchTarget, minHeight: touchTarget, borderRadius: touchTarget / 2, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: color.teal },
   off: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
-  num: { fontFamily: font.ui, fontSize: 16, color: color.ink },
+  num: { fontFamily: font.ui, fontSize: type.body.size, color: color.ink },
   numOn: { fontFamily: font.uiSemibold, color: color.onAccent },
 });

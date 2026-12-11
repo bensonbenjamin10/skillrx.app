@@ -1,5 +1,5 @@
 import type { Confidence, OptionKey } from '@skillrx/contracts';
-import { font, readerTheme } from '@skillrx/tokens';
+import { font, readerTheme, type } from '@skillrx/tokens';
 import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
@@ -203,6 +203,6 @@ const styles = StyleSheet.create({
   // Padding, not margin: the column's start is measured as this view's height.
   offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
   top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
-  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
-  titleWide: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, letterSpacing: -0.3 },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
+  titleWide: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
 });

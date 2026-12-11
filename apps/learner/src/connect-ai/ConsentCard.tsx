@@ -1,5 +1,5 @@
 import type { McpAuthorizationView } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { APP_NAME, type ConsentProblem, PROBLEM_WORDS } from './words';
@@ -81,21 +81,21 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: 13, letterSpacing: 0.4, color: color.muted },
-  title: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, marginTop: space.sm },
-  lede: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary, marginTop: space.sm },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, letterSpacing: 0.4, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   readOnly: { marginTop: space.lg, padding: space.md, borderRadius: radius.md, backgroundColor: color.tealTint },
-  readOnlyText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.tealText },
+  readOnlyText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.tealText },
   warn: { marginTop: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
-  warnText: { fontFamily: font.uiMedium, fontSize: 14, lineHeight: 20, color: color.danger },
-  label: { fontFamily: font.uiSemibold, fontSize: 14, color: color.ink, marginTop: space.xl },
+  warnText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.danger },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink, marginTop: space.xl },
   list: { gap: space.sm, marginTop: space.sm },
   row: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
-  tick: { fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 22, color: color.teal },
-  ability: { flex: 1, fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.text },
+  tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
+  ability: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.text },
   url: { marginTop: space.sm, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: color.border, backgroundColor: color.frame },
-  urlText: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.ink },
-  hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted, marginTop: space.sm },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger, marginTop: space.lg },
+  urlText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.ink },
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, marginTop: space.sm },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, marginTop: space.lg },
   actions: { marginTop: space.xxl, gap: space.xs },
 });

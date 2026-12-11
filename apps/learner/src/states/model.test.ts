@@ -25,17 +25,19 @@ describe('shared states', () => {
   });
   it('shows the offline reading card only offline, with the answers waiting to sync', () => {
     expect(readerBanner(true, 3)).toBeNull();
-    expect(readerBanner(false, 0)).toEqual({ title: "You're offline. This note stays open on this device.", body: "Answers sync when you're back. Explanations need a connection." });
+    expect(readerBanner(false, 0)).toEqual({ title: "You're offline", body: "This note stays open. Your answers sync when you're back; explanations need a connection." });
     expect(readerBanner(false, 3)?.chip).toBe('3 answers waiting to sync');
     expect(readerBanner(false, 1)?.chip).toBe('1 answer waiting to sync');
   });
 });
 
 describe('offline words', () => {
-  it('says "offline" only where the device reports it; native, where it is inferred, says SkillRx cannot be reached', async () => {
-    const web = await import('./offlineWords');
-    const native = await import('./offlineWords.native');
-    expect(web.OFFLINE_TITLE).toBe("You're offline.");
-    expect(native.OFFLINE_TITLE).toBe("Can't reach SkillRx. Check your connection.");
+  it('reads a call with no answer as offline on every platform, with one set of words', async () => {
+    const { readsOffline } = await import('./failure');
+    const { OFFLINE_COPY } = await import('./copy');
+    expect(readsOffline({ kind: 'offline' })).toBe(true);
+    expect(readsOffline({ kind: 'other', cause: 'unreachable', ref: null })).toBe(true);
+    expect(readsOffline({ kind: 'other', cause: 'server', ref: null })).toBe(false);
+    expect(OFFLINE_COPY).toEqual({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", action: 'Try again' });
   });
 });

@@ -1,6 +1,6 @@
 import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLayoutEffect, useRef } from 'react';
 import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
@@ -98,15 +98,15 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx }: 
 
 const styles = StyleSheet.create({
   box: { gap: 10 },
-  ask: { fontFamily: font.ui, fontSize: 13, color: color.muted, textAlign: 'center' },
+  ask: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 10 },
   button: { flex: 1, minHeight: 56, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: space.sm },
   show: { flex: 0 },
   plain: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
   main: { backgroundColor: color.teal },
-  label: { fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
   labelMain: { color: color.onAccent },
-  hint: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  hint: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
   hintMain: { color: color.onAccentSoft },
   dim: { opacity: 0.85 },
   off: { opacity: 0.5 },

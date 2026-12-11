@@ -1,7 +1,7 @@
 import type { BlockMark, TopicRead } from '@skillrx/contracts';
 
 type TrustLine = TopicRead['trust'];
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Section } from './model';
 import { useReaderTheme } from './theme';
@@ -54,10 +54,10 @@ export function SectionList({ sections, current, blockCount, marks, trust, onGo 
 const styles = StyleSheet.create({
   fill: { flex: 1, paddingHorizontal: 14, paddingVertical: 20 },
   list: { gap: 2 },
-  head: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.5, paddingHorizontal: 8, paddingBottom: 8 },
+  head: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.5, paddingHorizontal: 8, paddingBottom: 8 },
   row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, borderRadius: radius.sm },
-  title: { flex: 1, fontFamily: font.ui, fontSize: 14, lineHeight: 19 },
+  title: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   on: { fontFamily: font.uiSemibold },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  meta: { fontFamily: font.ui, fontSize: 12 },
+  meta: { fontFamily: font.ui, fontSize: type.small.size },
 });

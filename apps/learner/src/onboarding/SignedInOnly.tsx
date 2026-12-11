@@ -4,13 +4,19 @@ import { Redirect } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSession } from '../session/context';
+import { Unreachable } from '../states/Unreachable';
 
-/** Onboarding and home are for a signed-in doctor; anyone else goes to Welcome. Loading shows shapes, not a spinner. */
+/**
+ * Onboarding and home are for a signed-in doctor; a signed-out visitor goes to Welcome. Loading shows shapes, not a
+ * spinner; no answer from SkillRx shows the offline state in place.
+ */
 export function SignedInOnly({ children }: { children: ReactNode }) {
   const { status } = useSession();
   // The column's width and gutters come from the layout seam (a form's), never a width of its own.
   const { gutter, contentWidth } = useLayout('form');
-  if (status === 'signedOut' || status === 'unreachable') return <Redirect href="/" />;
+  if (status === 'signedOut') return <Redirect href="/" />;
+  // SkillRx did not answer: stay here with the offline state, never Welcome (a signed-in doctor is not sent away).
+  if (status === 'unreachable') return <Unreachable />;
   if (status === 'loading')
     return (
       <View style={[styles.frame, { paddingHorizontal: gutter }]}>

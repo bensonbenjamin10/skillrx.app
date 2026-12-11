@@ -1,5 +1,5 @@
 import type { TodayTopic } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 /**
@@ -33,11 +33,11 @@ export function RecallDoneActions({ next, onNext, onToday }: { next: TodayTopic 
 const styles = StyleSheet.create({
   box: { gap: 6 },
   main: { minHeight: 52, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, paddingVertical: space.sm },
-  mainText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  mainText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
   line: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', maxWidth: '100%' },
   title: { flexShrink: 1 },
   extra: { fontFamily: font.ui, color: color.onAccentSoft, flexShrink: 0 },
   quiet: { minHeight: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  quietText: { fontFamily: font.uiSemibold, fontSize: 15, color: color.teal },
+  quietText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   dim: { opacity: 0.85 },
 });

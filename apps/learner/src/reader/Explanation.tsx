@@ -1,5 +1,5 @@
 import type { OptionKey, Question } from '@skillrx/contracts';
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -100,20 +100,20 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
 
 const styles = StyleSheet.create({
   root: { gap: 10 },
-  verdict: { fontFamily: font.heading, fontSize: 22, lineHeight: 28 },
-  sub: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, marginTop: -6 },
+  verdict: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
+  sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, marginTop: -6 },
   options: { gap: 6, marginTop: 4 },
   tabs: { borderBottomWidth: 1, flexGrow: 0 },
   tabRow: { gap: 18 },
   tab: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', minHeight: touchTarget, justifyContent: 'center' },
-  tabText: { fontFamily: font.ui, fontSize: 14 },
+  tabText: { fontFamily: font.ui, fontSize: type.label.size },
   tabOn: { fontFamily: font.uiSemibold },
   body: { gap: 8 },
-  para: { fontFamily: font.note, fontSize: 17, lineHeight: 26 },
+  para: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   link: { minHeight: touchTarget, justifyContent: 'center' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: 15 },
+  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   keep: { alignSelf: 'flex-end', height: 48, paddingHorizontal: 22, borderRadius: radius.lg, justifyContent: 'center', marginTop: 4 },
-  keepText: { fontFamily: font.uiSemibold, fontSize: 16 },
+  keepText: { fontFamily: font.uiSemibold, fontSize: type.body.size },
   dim: { opacity: 0.85 },
 });

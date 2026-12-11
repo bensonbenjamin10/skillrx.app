@@ -1,5 +1,5 @@
 import type { Meter } from '@skillrx/contracts';
-import { color, font, touchTarget } from '@skillrx/tokens';
+import { color, font, touchTarget, type } from '@skillrx/tokens';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -53,7 +53,7 @@ export function TodayMeterLine() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 4 },
-  text: { flex: 1, fontFamily: font.ui, fontSize: 12, lineHeight: 16, color: color.muted },
+  text: { flex: 1, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 4 },
-  plans: { fontFamily: font.uiSemibold, fontSize: 12, color: color.teal },
+  plans: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.teal },
 });

@@ -58,10 +58,11 @@ describe('the reader model', () => {
 
 describe('reader states', () => {
   it('says why a note did not open, and offers the way on', () => {
-    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline.", retry: true });
+    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", retry: true });
     expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
     expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
-    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null }).body).toBe("We couldn't reach SkillRx just now. Try again.");
+    // No answer reads as offline, whatever the device says (one offline state, fit-and-finish round 1).
+    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null }).title).toBe("You're offline");
   });
 });
 

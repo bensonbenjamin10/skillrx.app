@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 import { ANSWER_MAX, RX_COPY } from './rx';
@@ -52,7 +52,7 @@ export function RxAnswerField({ value, onChange, onSubmit, disabled, oneLine }: 
 
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
-  label: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.3, color: color.textSecondary },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.3, color: color.textSecondary },
   input: {
     minHeight: 48,
     paddingHorizontal: space.md,
@@ -63,10 +63,10 @@ const styles = StyleSheet.create({
     // AA for a control's outline (3:1) on the card: the lighter control grey is 1.5:1.
     borderColor: color.muted,
     fontFamily: font.ui,
-    fontSize: 16,
+    fontSize: type.body.size,
     color: color.ink,
   },
   multi: { minHeight: 72, textAlignVertical: 'top' },
   focused: { borderColor: color.teal, borderWidth: 2 },
-  explain: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted },
+  explain: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

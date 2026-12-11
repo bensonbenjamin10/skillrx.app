@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
 import { StyleSheet, Text } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -27,7 +27,7 @@ export function Heading({ block, pageRef, number }: { block: HeadingBlock; pageR
 }
 
 const styles = StyleSheet.create({
-  label: { marginTop: 10, fontFamily: font.uiSemibold, fontSize: 13, lineHeight: 18, letterSpacing: 0.4 },
-  title: { marginTop: 12, fontFamily: font.heading, fontSize: 28, lineHeight: 34, letterSpacing: -0.3 },
-  sub: { marginTop: 6, fontFamily: font.uiSemibold, fontSize: 17, lineHeight: 24 },
+  label: { marginTop: 10, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, letterSpacing: 0.4 },
+  title: { marginTop: 12, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, letterSpacing: -0.3 },
+  sub: { marginTop: 6, fontFamily: font.uiSemibold, fontSize: type.lead.size, lineHeight: type.lead.line },
 });

@@ -1,5 +1,5 @@
 import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -56,10 +56,10 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.xl - 2, paddingVertical: 12, paddingHorizontal: 16, gap: 8 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: 12, lineHeight: 16, letterSpacing: 0.5 },
-  note: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
-  stem: { fontFamily: font.ui, fontSize: 16, lineHeight: 23 },
+  label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.5 },
+  note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  stem: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   options: { gap: 6 },
   link: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: 15 },
+  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
 });

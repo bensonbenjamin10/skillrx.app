@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 /** One way to be reminded, as a checkbox row (board "First win"). */
@@ -19,8 +19,8 @@ const styles = StyleSheet.create({
   tall: { minHeight: 56 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: color.control, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: color.teal, borderColor: color.teal },
-  tick: { fontFamily: font.ui, fontSize: 14, color: color.onAccent },
+  tick: { fontFamily: font.ui, fontSize: type.label.size, color: color.onAccent },
   text: { flex: 1 },
-  label: { fontFamily: font.ui, fontSize: 15, color: color.ink },
-  hint: { fontFamily: font.ui, fontSize: 12, lineHeight: 16, color: color.muted },
+  label: { fontFamily: font.ui, fontSize: type.label.size, color: color.ink },
+  hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

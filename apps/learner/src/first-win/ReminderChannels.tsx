@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { ChannelRow } from './ChannelRow';
 
@@ -27,5 +27,5 @@ export function ReminderChannels({ whatsapp, onWhatsapp, pushOn, onPush, pushSup
 
 const styles = StyleSheet.create({
   channels: { marginTop: 14, gap: space.sm },
-  note: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
+  note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

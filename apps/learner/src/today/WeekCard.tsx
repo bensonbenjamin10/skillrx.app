@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { dayLetter } from './labels';
@@ -12,7 +12,7 @@ export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: La
   return (
     <View style={[styles.card, web && styles.cardWeb]}>
       <View style={styles.head}>
-        <Text style={[styles.title, web && styles.titleWeb]}>This week</Text>
+        <Text accessibilityRole="header" style={styles.title}>This week</Text>
         <Text style={styles.meta}>{[today.progress.topicsTotal ? `${today.progress.topicsDone} of ${today.progress.topicsTotal} topics` : '', streak > 1 ? `${streak}-day streak` : ''].filter(Boolean).join(' · ')}</Text>
       </View>
       <View style={styles.days}>
@@ -36,15 +36,14 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 16, paddingVertical: space.md, paddingHorizontal: 14, gap: 10 },
   cardWeb: { borderRadius: 20, padding: space.xxl, gap: 14 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  title: { fontFamily: font.uiSemibold, fontSize: 13, color: color.ink },
-  titleWeb: { fontFamily: font.heading, fontSize: 18 },
-  meta: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  meta: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   days: { flexDirection: 'row' },
   day: { flex: 1, alignItems: 'center', gap: 6 },
-  letter: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  letter: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
   dot: { alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: color.teal },
   now: { borderWidth: 2, borderColor: color.teal },
   off: { backgroundColor: color.skeleton },
-  tick: { fontFamily: font.ui, fontSize: 12, color: color.onAccent },
+  tick: { fontFamily: font.ui, fontSize: type.small.size, color: color.onAccent },
 });

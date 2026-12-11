@@ -1,40 +1,84 @@
-import { color, font, radius, touchTarget } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
+import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
+import { APP_BUTTON_COLORS, BUTTON_SIZE, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 
 export interface ButtonProps {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'link';
+  variant?: ButtonVariant;
+  /** `lg` (52): a screen's main action. `md` (44): in a card, a row of several, a dialog's second action. */
+  size?: ButtonSize;
   disabled?: boolean;
+  /** Working: a spinner before the label, and taps are ignored ("Checking…", "Starting…"). */
+  busy?: boolean;
+  /** A chip's chosen state. */
+  selected?: boolean;
+  /** A quieter second line under the label (a recall rating's "in 3 days"). */
+  hint?: string;
+  /** Something drawn before the label (an icon). */
+  icon?: ReactNode;
+  /** The reader theme's colours, or another surface's. */
+  colors?: Partial<ButtonColors>;
+  /** Placement only: `flex: 1` in a row, a margin. Never a size or colour (those are the variant's). */
+  style?: StyleProp<ViewStyle>;
+  /** A link that ends a list: red text, for "Sign out". */
+  destructive?: boolean;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+  testID?: string;
 }
 
-/** The one button. Primary is teal; link is the quiet secondary action. Always at least a 44pt target. */
-export function Button({ label, onPress, variant = 'primary', disabled }: ButtonProps) {
-  const primary = variant === 'primary';
+/**
+ * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
+ * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
+ */
+export function Button({ label, onPress, variant = 'primary', size = 'lg', disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
+  const c = { ...APP_BUTTON_COLORS, ...colors };
+  const s = BUTTON_SIZE[variant === 'chip' ? 'md' : size];
+  const fg = destructive ? color.danger : labelColor(variant, c, selected);
+  const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(variant === 'chip' ? { selected: !!selected } : {}) };
+  const box: ViewStyle =
+    variant === 'link'
+      ? { minHeight: touchTarget, paddingHorizontal: space.sm }
+      : { minHeight: hint ? s.height + 4 : s.height, borderRadius: variant === 'chip' ? 999 : s.radius, paddingHorizontal: s.padding };
+  const fill: ViewStyle =
+    variant === 'primary' || variant === 'onDark'
+      ? { backgroundColor: c.accent }
+      : variant === 'secondary'
+        ? { backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent }
+        : variant === 'chip'
+          ? selected
+            ? { backgroundColor: c.selected, borderWidth: 1, borderColor: c.selected }
+            : { backgroundColor: c.surface, borderWidth: 1, borderColor: c.outline }
+          : {};
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
+      accessibilityState={state}
+      accessibilityLabel={accessibilityLabel ?? (hint ? `${label}, ${hint}` : undefined)}
+      accessibilityHint={accessibilityHint}
+      testID={testID}
+      disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.base,
-        primary && styles.primary,
-        pressed && styles.pressed,
-        disabled && styles.disabled,
-      ]}
+      style={({ pressed }) => [styles.base, box, fill, fillsWidth(variant) ? styles.fill : styles.hug, pressed && styles.pressed, disabled && !busy && styles.disabled, style]}
     >
-      <Text style={[styles.label, primary ? styles.primaryLabel : styles.linkLabel]}>{label}</Text>
+      <View style={styles.row}>
+        {busy ? <ActivityIndicator size="small" color={fg} /> : icon}
+        <Text numberOfLines={hint ? 1 : undefined} style={[styles.label, { fontSize: s.font, lineHeight: s.line, color: fg }]}>{label}</Text>
+      </View>
+      {hint ? <Text style={[styles.hint, { color: variant === 'primary' || variant === 'onDark' ? c.onAccent : color.muted, opacity: variant === 'primary' || variant === 'onDark' ? 0.9 : 1 }]}>{hint}</Text> : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { minHeight: touchTarget + 8, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, paddingHorizontal: 20 },
-  primary: { backgroundColor: color.teal },
+  base: { alignItems: 'center', justifyContent: 'center' },
+  fill: { alignSelf: 'stretch' },
+  hug: { alignSelf: 'flex-start' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
+  label: { fontFamily: font.uiSemibold, textAlign: 'center' },
+  hint: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
-  label: { fontFamily: font.uiSemibold, fontSize: 17 },
-  primaryLabel: { color: color.onAccent },
-  linkLabel: { color: color.tealText, textDecorationLine: 'underline' },
 });

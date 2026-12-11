@@ -1,4 +1,4 @@
-import { color, font, radius, readerTheme, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, readerTheme, touchTarget, type } from '@skillrx/tokens';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderTheme, type ThemePref } from './theme';
@@ -51,11 +51,11 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
 
 const styles = StyleSheet.create({
   menu: { position: 'absolute', right: 16, width: 240, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  label: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.5 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.5 },
   row: { flexDirection: 'row', gap: 6 },
   chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  chipText: { fontFamily: font.ui, fontSize: 13 },
+  chipText: { fontFamily: font.ui, fontSize: type.caption.size },
   on: { fontFamily: font.uiSemibold },
   auto: { minHeight: touchTarget, justifyContent: 'center' },
-  autoText: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
+  autoText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

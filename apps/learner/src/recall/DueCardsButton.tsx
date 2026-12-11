@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useSession } from '../session/context';
@@ -42,6 +42,6 @@ export function DueCardsButton({ open, onLeave }: { open: boolean; onLeave: () =
 
 const styles = StyleSheet.create({
   button: { minHeight: 48, borderRadius: radius.lg, borderWidth: 1.5, borderColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
-  text: { fontFamily: font.uiSemibold, fontSize: 15, color: color.tealText },
+  text: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
   dim: { opacity: 0.85 },
 });

@@ -15,7 +15,7 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
   const summary = block.type === 'summary';
   const items = summary ? block.points : block.items;
   const numbered = block.type === 'list' && block.style === 'number';
-  const size = summary ? { size: 16, line: 23 } : layoutClass === 'phone' ? typeScale.note : typeScale.noteLarge;
+  const size = summary ? typeScale.body : layoutClass === 'phone' ? typeScale.note : typeScale.noteLarge;
   const text = { fontFamily: summary ? font.ui : font.note, fontSize: size.size, lineHeight: size.line, color: t.body };
   return (
     <View style={[styles.list, summary && [styles.card, { backgroundColor: t.surface, borderColor: t.border }]]}>
@@ -35,7 +35,7 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
 const styles = StyleSheet.create({
   list: { gap: 6 },
   card: { borderWidth: 1, borderRadius: radius.md, padding: 14 },
-  label: { fontFamily: font.uiSemibold, fontSize: 12, lineHeight: 16, letterSpacing: 0.5, marginBottom: 2 },
+  label: { fontFamily: font.uiSemibold, fontSize: typeScale.small.size, lineHeight: typeScale.small.line, letterSpacing: 0.5, marginBottom: 2 },
   item: { flexDirection: 'row', gap: 8 },
   marker: { minWidth: 18 },
   flex: { flex: 1 },

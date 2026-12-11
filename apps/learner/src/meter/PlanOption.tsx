@@ -1,5 +1,5 @@
 import type { Plan } from '@skillrx/contracts';
-import { color, font, radius } from '@skillrx/tokens';
+import { color, font, radius, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { rupees } from './model';
 
@@ -55,10 +55,10 @@ const styles = StyleSheet.create({
   badge: { position: 'absolute', paddingVertical: 2, paddingHorizontal: 8, borderRadius: 8, backgroundColor: color.teal },
   badgeRow: { top: -10, right: 14 },
   badgeWide: { top: -11, left: 16 },
-  badgeText: { fontFamily: font.uiSemibold, fontSize: 12, color: color.onAccent },
+  badgeText: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.onAccent },
   flex: { flex: 1, gap: 2 },
-  name: { fontFamily: font.uiSemibold, fontSize: 16, color: color.ink },
-  big: { fontFamily: font.headingBold, fontSize: 28, color: color.ink },
-  unit: { fontFamily: font.uiMedium, fontSize: 15, color: color.muted },
-  detail: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted },
+  name: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.ink },
+  big: { fontFamily: font.headingBold, fontSize: type.display.size, color: color.ink },
+  unit: { fontFamily: font.uiMedium, fontSize: type.label.size, color: color.muted },
+  detail: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

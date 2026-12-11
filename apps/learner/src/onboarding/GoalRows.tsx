@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export interface GoalRow {
@@ -41,10 +41,10 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, overflow: 'hidden' },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: 14 },
   divider: { borderBottomWidth: 1, borderBottomColor: color.border },
-  label: { width: 88, fontFamily: font.ui, fontSize: 13, color: color.muted },
-  value: { flex: 1, fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
+  label: { width: 88, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
+  value: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
   edit: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
   editOpen: { backgroundColor: color.tealTint },
-  pencil: { fontSize: 17, color: color.teal },
-  byRx: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  pencil: { fontSize: type.lead.size, color: color.teal },
+  byRx: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
 });

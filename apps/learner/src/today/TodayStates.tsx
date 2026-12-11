@@ -1,8 +1,8 @@
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { StyleSheet, View } from 'react-native';
-import { OFFLINE_TITLE } from '../states/copy';
-import { errorBody } from '../states/failure';
+import { OFFLINE_COPY } from '../states/copy';
+import { errorBody, readsOffline } from '../states/failure';
 import type { TodayFailure } from './useToday';
 
 /**
@@ -22,13 +22,13 @@ export function TodayStates({ failure, onRetry, onUpdateGoal }: { failure: Today
       />
     );
   else if (!failure) return <View style={styles.bones}><Skeleton bones={BONES.today} label="Loading today's plan" /></View>;
-  else if (failure.kind === 'offline')
+  else if (readsOffline(failure))
     state = (
       <StatePanel
         announce="status"
-        title={OFFLINE_TITLE}
-        body="Your place in every note and your answers are kept. Today loads as soon as you're back."
-        actions={[{ label: 'Try again', onPress: onRetry }]}
+        title={OFFLINE_COPY.title}
+        body={OFFLINE_COPY.body}
+        actions={[{ label: OFFLINE_COPY.action, onPress: onRetry }]}
       />
     );
   else

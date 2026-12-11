@@ -1,22 +1,16 @@
-import { color, font, radius, space } from '@skillrx/tokens';
-import { BONES, Button, Screen, Skeleton } from '@skillrx/ui';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { BONES, Button, RxMark, Screen, Skeleton } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../src/session/context';
 import { Resume } from '../src/onboarding/Resume';
+import { Unreachable } from '../src/states/Unreachable';
 import { WelcomeDemo } from '../src/WelcomeDemo';
 
 /** The actions under Welcome: sign in when signed out; a signed-in doctor resumes setup or goes home. */
-function footerFor(status: ReturnType<typeof useSession>['status'], retry: () => void) {
+function footerFor(status: ReturnType<typeof useSession>['status']) {
   if (status === 'loading') return <Skeleton bones={BONES.actions} label="Loading" />;
   if (status === 'signedIn') return <Resume />;
-  if (status === 'unreachable')
-    return (
-      <View style={styles.actions}>
-        <Text style={styles.small}>We couldn't reach SkillRx. Check your connection.</Text>
-        <Button label="Try again" onPress={retry} />
-      </View>
-    );
   return (
     <View style={styles.actions}>
       <Button label="Get started" onPress={() => router.push('/sign-in')} />
@@ -31,11 +25,13 @@ function footerFor(status: ReturnType<typeof useSession>['status'], retry: () =>
  * WhatsApp code signs in an existing doctor or creates a new one, so there is one door.
  */
 export default function Welcome() {
-  const { status, retry } = useSession();
+  const { status } = useSession();
+  // No answer from SkillRx: whether this doctor is signed in is not known yet, so the offline state, never Welcome.
+  if (status === 'unreachable') return <Unreachable />;
   return (
-    <Screen kind="form" footer={footerFor(status, retry)}>
+    <Screen kind="form" footer={footerFor(status)}>
       <View style={styles.brand}>
-        <View style={styles.mark}><Text style={styles.markText}>Rx</Text></View>
+        <RxMark size={32} />
         <Text style={styles.name}>SkillRx</Text>
       </View>
       <Text accessibilityRole="header" style={styles.headline}>Your daily prescription for learning medicine.</Text>
@@ -50,11 +46,9 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.xxl, marginBottom: space.xxxl },
-  mark: { width: 36, height: 36, borderRadius: 10, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
-  name: { fontFamily: font.headingBold, fontSize: 20, color: color.ink },
-  headline: { fontFamily: font.heading, fontSize: 30, lineHeight: 36, color: color.ink, marginBottom: space.md },
-  lede: { fontFamily: font.ui, fontSize: 16, lineHeight: 24, color: color.textSecondary, marginBottom: space.xxl },
+  name: { fontFamily: font.headingBold, fontSize: type.lead.size, color: color.ink },
+  headline: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginBottom: space.md },
+  lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary, marginBottom: space.xxl },
   actions: { gap: space.sm, paddingHorizontal: 0, borderRadius: radius.md },
-  small: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.muted, textAlign: 'center' },
+  small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textAlign: 'center' },
 });

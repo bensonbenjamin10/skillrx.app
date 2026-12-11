@@ -1,4 +1,4 @@
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../reader/theme';
 
@@ -22,8 +22,8 @@ export function LimitEnd({ nothingOpen, onPlans }: { nothingOpen: boolean; onPla
 
 const styles = StyleSheet.create({
   end: { marginTop: 14, gap: 14, alignItems: 'center' },
-  text: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, textAlign: 'center' },
+  text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, textAlign: 'center' },
   button: { minHeight: touchTarget + 4, paddingHorizontal: 22, borderRadius: radius.lg, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  label: { fontFamily: font.uiSemibold, fontSize: 15 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   dim: { opacity: 0.85 },
 });

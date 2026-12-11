@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { announceProps } from './states';
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   /** Nothing showing: the live region stays, takes no room and draws nothing. */
   idle: { width: 1, height: 1, overflow: 'hidden', opacity: 0 },
   line: { flex: 1 },
-  text: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.onAccent },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.onAccent },
   action: { minHeight: touchTarget, minWidth: touchTarget, paddingHorizontal: space.sm, alignItems: 'center', justifyContent: 'center' },
-  actionText: { fontFamily: font.uiSemibold, fontSize: 14, color: color.asideActive },
+  actionText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.asideActive },
 });

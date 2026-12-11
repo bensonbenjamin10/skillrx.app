@@ -1,5 +1,5 @@
 import type { Question } from '@skillrx/contracts';
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -41,13 +41,13 @@ export function StillConfused({ cards, onDone }: { cards: Cards; onDone: () => v
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.md, padding: 14, gap: 8 },
-  count: { fontFamily: font.ui, fontSize: 12 },
-  title: { fontFamily: font.heading, fontSize: 18, lineHeight: 24 },
-  body: { fontFamily: font.note, fontSize: 16, lineHeight: 24 },
+  count: { fontFamily: font.ui, fontSize: type.small.size },
+  title: { fontFamily: font.heading, fontSize: type.lead.size, lineHeight: type.lead.line },
+  body: { fontFamily: font.note, fontSize: type.body.size, lineHeight: type.body.line },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   link: { minHeight: touchTarget, justifyContent: 'center' },
-  linkText: { fontFamily: font.uiSemibold, fontSize: 15 },
+  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   next: { minHeight: touchTarget, paddingHorizontal: 18, borderRadius: radius.md, justifyContent: 'center' },
-  nextText: { fontFamily: font.uiSemibold, fontSize: 15 },
+  nextText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   dim: { opacity: 0.85 },
 });

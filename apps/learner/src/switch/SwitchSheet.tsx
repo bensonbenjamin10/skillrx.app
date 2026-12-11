@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -120,15 +120,15 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '90%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: space.xxxl, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
   close: { position: 'absolute', top: space.lg, right: space.lg, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
+  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: space.sm + 2, paddingBottom: space.md },
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink },
-  titleWide: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, paddingRight: 40 },
-  earlier: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
+  earlier: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   footer: { gap: space.xs, paddingTop: space.sm },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger },
   cancel: { minHeight: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
-  cancelText: { fontFamily: font.ui, fontSize: 14, color: color.textSecondary },
+  cancelText: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
 });

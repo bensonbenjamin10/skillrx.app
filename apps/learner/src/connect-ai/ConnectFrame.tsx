@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   desktopTop: { height: 72 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xl },
   mark: { width: 30, height: 30, borderRadius: 9, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 11 },
-  name: { color: color.ink, fontFamily: font.headingBold, fontSize: 17 },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.small.size },
+  name: { color: color.ink, fontFamily: font.headingBold, fontSize: type.lead.size },
 });

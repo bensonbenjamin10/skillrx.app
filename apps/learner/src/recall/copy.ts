@@ -5,9 +5,15 @@ export const waitingRatings = (n: number): string => `${n} ${n === 1 ? 'rating' 
 
 /** Nothing due today (the empty state). */
 export const NOTHING_DUE = {
-  title: 'Nothing to recall today.',
+  title: 'Nothing to recall today',
   body: 'Cards come back on the day they are due. Finish a topic, or miss or guess a quick check, and its cards join a later recall.',
 } as const;
+
+/** Recall opened again after today's session was finished: an empty state, not the done screen a second time. */
+export const RECALL_ALREADY_DONE = (rated: number) => ({
+  title: "Today's recall is done",
+  body: `You rated ${rated} ${rated === 1 ? 'card' : 'cards'} today. The next ones come back on their day.`,
+});
 
 /** Offline while rating: ratings are kept on the device. */
 export const OFFLINE_RATING = "Your ratings are kept on this device and sent by themselves when you're back.";

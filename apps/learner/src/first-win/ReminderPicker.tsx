@@ -1,4 +1,4 @@
-import { color, font, space, touchTarget } from '@skillrx/tokens';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { QUICK_TIMES, shiftTime, timeLabel } from './reminder';
@@ -44,10 +44,10 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space.md },
   chip: { minHeight: touchTarget, paddingHorizontal: 13, justifyContent: 'center', borderRadius: 22, backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
   chipOn: { backgroundColor: color.teal, borderColor: color.teal },
-  chipText: { fontFamily: font.ui, fontSize: 14, color: color.ink },
+  chipText: { fontFamily: font.ui, fontSize: type.label.size, color: color.ink },
   chipTextOn: { fontFamily: font.uiSemibold, color: color.onAccent },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10 },
   step: { minWidth: touchTarget, minHeight: touchTarget, paddingHorizontal: 10, borderRadius: 12, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
-  stepText: { fontFamily: font.ui, fontSize: 13, color: color.textSecondary },
-  value: { flex: 1, textAlign: 'center', fontFamily: font.headingBold, fontSize: 20, color: color.ink },
+  stepText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.textSecondary },
+  value: { flex: 1, textAlign: 'center', fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
 });

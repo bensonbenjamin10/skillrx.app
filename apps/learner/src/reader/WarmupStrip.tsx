@@ -1,5 +1,5 @@
 import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
-import { font, radius } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
@@ -76,12 +76,12 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
 const styles = StyleSheet.create({
   card: { marginTop: 4, borderRadius: radius.xl - 2, borderWidth: 1, padding: 14, gap: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  title: { fontFamily: font.uiSemibold, fontSize: 14 },
+  title: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   dots: { flexDirection: 'row', gap: 4 },
   dot: { width: 8, height: 6, borderRadius: 3 },
   current: { width: 18 },
   flex: { flex: 1 },
-  hint: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
-  stem: { fontFamily: font.note, fontSize: 18, lineHeight: 26 },
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  stem: { fontFamily: font.note, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

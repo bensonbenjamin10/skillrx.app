@@ -221,6 +221,17 @@ export function deviceShape(f: SourceFile): Violation[] {
     : [];
 }
 
+/**
+ * Rule 9's typographic half (fit-and-finish review, round 1): every text size in the learner app and the UI kit comes
+ * from the `type` scale in @skillrx/tokens. A raw number drifts: the app had 20 sizes before this rule.
+ */
+export function typeScale(f: SourceFile): Violation[] {
+  if (!/^(apps\/learner|packages\/ui)\/.+\.tsx?$/.test(f.path) || isTest(f.path)) return [];
+  const code = stripComments(f.text);
+  const n = code.match(/\bfontSize:\s*\d/g)?.length ?? 0;
+  return n ? [{ rule: 'type-scale', path: f.path, message: `${n} raw fontSize value(s); use type.<step>.size from @skillrx/tokens` }] : [];
+}
+
 /** Rule 6: migrations are generated, never hand-edited — every SQL file must be listed in the drizzle journal. */
 export function migrationsJournal(files: SourceFile[]): Violation[] {
   const journal = files.find((f) => f.path === 'packages/db/drizzle/meta/_journal.json');
@@ -253,7 +264,7 @@ export function resolveRel(fromPath: string, spec: string): string {
   return parts.join('/');
 }
 
-export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape];
+export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale];
 
 export function checkAll(files: SourceFile[]): Violation[] {
   const all = [...files.flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];

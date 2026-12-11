@@ -1,5 +1,5 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
-import { color, font, radius, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, touchTarget, type } from '@skillrx/tokens';
 import { StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -154,28 +154,28 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '80%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: 32, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
   close: { position: 'absolute', top: 16, right: 16, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
+  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: 12 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: 12 },
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink },
-  titleWide: { fontFamily: font.heading, fontSize: 26, lineHeight: 32, color: color.ink, paddingRight: 40 },
-  body: { fontFamily: font.ui, fontSize: 15, lineHeight: 22, color: color.textSecondary },
-  bodyWide: { fontSize: 16, lineHeight: 24 },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
+  body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  bodyWide: { fontSize: type.body.size, lineHeight: type.body.line },
   plans: { gap: 12, paddingTop: 4 },
   plansWide: { flexDirection: 'row', gap: 14, paddingTop: 10 },
   bone: { height: 64, borderRadius: radius.lg, backgroundColor: color.skeleton },
   boneWide: { flex: 1, height: 120 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
   cell: { width: '50%' },
-  benefit: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  benefit: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   primary: { minHeight: 52, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   primaryOff: { backgroundColor: color.meterTint },
-  primaryOffText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.textSecondary },
-  primaryText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  primaryOffText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.textSecondary },
+  primaryText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
   dim: { opacity: 0.85 },
-  small: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted, textAlign: 'center' },
+  small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center' },
   link: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: 12 },
-  linkText: { fontFamily: font.ui, fontSize: 14, color: color.textSecondary },
+  linkText: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
 });

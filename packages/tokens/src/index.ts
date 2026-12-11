@@ -139,11 +139,22 @@ export const radius = { xs: 7, sm: 8, md: 12, lg: 14, card: 16, xl: 18, xxl: 20,
 /** Minimum touch target on every platform. */
 export const touchTarget = 44;
 
+/**
+ * The type scale. Every text size in the apps comes from here (`pnpm rules` fails on a raw fontSize in a learner
+ * screen). Section headings use `title` on every layout class; a big number uses `display`.
+ */
 export const type = {
   display: { size: 30, line: 36 },
   title: { size: 22, line: 28 },
+  /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */
+  lead: { size: 17, line: 24 },
   body: { size: 16, line: 23 },
+  /** UI labels: the medium button, list rows, option text. */
+  label: { size: 15, line: 21 },
   note: { size: 17, line: 27 }, // phone; tablet and web 18/29
   noteLarge: { size: 18, line: 29 },
+  /** Secondary lines: hints, meta, page refs on the app frame. */
   caption: { size: 13, line: 18 },
+  /** The smallest text: tab labels, kicker labels, a rating's hint line. */
+  small: { size: 12, line: 16 },
 } as const;

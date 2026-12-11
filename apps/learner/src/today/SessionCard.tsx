@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { topicLine } from './labels';
@@ -83,18 +83,18 @@ const styles = StyleSheet.create({
   card: { borderRadius: 20, backgroundColor: color.ink, paddingTop: 18, paddingHorizontal: 18, paddingBottom: space.lg, gap: 10 },
   cardLarge: { borderRadius: 22, padding: 26, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  kicker: { fontFamily: font.uiSemibold, fontSize: 13, color: color.asideActive },
-  kickerLarge: { fontSize: 15 },
-  minutes: { fontFamily: font.ui, fontSize: 13, color: color.asideText },
-  minutesLarge: { fontSize: 14 },
-  noRecall: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.asideText, paddingBottom: space.xs },
+  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
+  kickerLarge: { fontSize: type.label.size },
+  minutes: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
+  minutesLarge: { fontSize: type.label.size },
+  noRecall: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText, paddingBottom: space.xs },
   foot: { borderTopWidth: 1, borderTopColor: color.sessionLine, paddingTop: 10, gap: 10 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' },
-  chipsLabel: { fontFamily: font.ui, fontSize: 13, color: color.asideText },
-  chip: { fontFamily: font.ui, fontSize: 13, color: color.onAccent, backgroundColor: color.sessionChip, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 10, overflow: 'hidden' },
+  chipsLabel: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
+  chip: { fontFamily: font.ui, fontSize: type.caption.size, color: color.onAccent, backgroundColor: color.sessionChip, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 10, overflow: 'hidden' },
   start: { minHeight: 50, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
   startWeb: { alignSelf: 'flex-start', minHeight: 48, borderRadius: radius.md, paddingHorizontal: space.xxxl },
-  startText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  startText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
   startExtra: { fontFamily: font.ui, color: color.onAccentSoft },
   dim: { opacity: 0.85 },
 });

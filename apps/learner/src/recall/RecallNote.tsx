@@ -1,4 +1,4 @@
-import { color, font } from '@skillrx/tokens';
+import { color, font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { RX_COPY } from './rx';
 
@@ -18,7 +18,7 @@ export function RecallNote({ cards, minutes }: { cards: number; minutes: number 
 
 const styles = StyleSheet.create({
   box: { gap: 12 },
-  title: { fontFamily: font.uiSemibold, fontSize: 13, color: color.ink },
+  title: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.ink },
   second: { marginTop: 8 },
-  body: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  body: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

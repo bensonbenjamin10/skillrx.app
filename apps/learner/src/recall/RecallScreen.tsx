@@ -101,10 +101,12 @@ export function RecallScreen() {
   const overlay = <Toast text={menu.toast?.text ?? null} action={menu.toast?.action} onDone={menu.hideToast} />;
   const offline = !online && (card || done) ? <StatePanel announce="status" title={OFFLINE_TITLE} body={OFFLINE_RATING} chip={waiting ? waitingRatings(waiting) : undefined} /> : null;
 
-  if (!run || (!card && !done))
+  // Nothing due, or today's session already finished before this visit: a real empty state, not the done screen again.
+  const revisit = !!run && done && run.given.length === 0;
+  if (!run || (!card && !done) || revisit)
     return (
       <Screen kind="recall" header={header}>
-        <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} onRetry={retry} onToday={toToday} />
+        <RecallStates failure={load.state === 'failed' ? load.failure : null} empty={!!run} ratedToday={revisit ? rated : 0} onRetry={retry} onToday={toToday} />
       </Screen>
     );
 

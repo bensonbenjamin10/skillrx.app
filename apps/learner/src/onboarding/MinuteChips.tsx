@@ -1,5 +1,5 @@
 import type { DailyMinutes } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { minutesLabel } from './labels';
 
@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
   compact: { paddingHorizontal: space.xl },
   off: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.control },
   on: { backgroundColor: color.tealTint, borderWidth: 2, borderColor: color.teal },
-  label: { fontFamily: font.ui, fontSize: 15, color: color.ink },
+  label: { fontFamily: font.ui, fontSize: type.label.size, color: color.ink },
   labelOn: { fontFamily: font.uiSemibold, color: color.tealText },
 });

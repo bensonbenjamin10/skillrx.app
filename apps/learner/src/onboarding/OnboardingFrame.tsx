@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -38,11 +38,11 @@ export function OnboardingFrame({ step, children }: { step: number; children: Re
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xxl },
   mark: { width: 30, height: 30, borderRadius: 9, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 11 },
-  name: { color: color.ink, fontFamily: font.headingBold, fontSize: 17 },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.small.size },
+  name: { color: color.ink, fontFamily: font.headingBold, fontSize: type.lead.size },
   desktopTop: { height: 32 },
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.sm },
   track: { flex: 1, height: 4, borderRadius: 2, backgroundColor: color.line, overflow: 'hidden' },
   bar: { height: 4, backgroundColor: color.teal, borderRadius: radius.sm },
-  count: { fontFamily: font.ui, fontSize: 12, color: color.muted },
+  count: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
 });

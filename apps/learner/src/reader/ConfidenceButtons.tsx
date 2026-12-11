@@ -1,4 +1,4 @@
-import { font, radius } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import type { Confidence } from '@skillrx/contracts';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
@@ -36,6 +36,6 @@ export function ConfidenceButtons({ onAnswer, disabled }: { onAnswer: (c: Confid
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8 },
   button: { flex: 1, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  label: { fontFamily: font.uiSemibold, fontSize: 15 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   dim: { opacity: 0.6 },
 });

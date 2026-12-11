@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
 /** The Welcome board's sample: a pearl from a note and the quick check placed after it (approved 10 Dec 2026). */
@@ -24,13 +24,13 @@ export function WelcomeDemo() {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: color.page, borderColor: color.pageBorder, borderWidth: 1, borderRadius: radius.xl, padding: space.lg, gap: space.md },
-  source: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  source: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   pearl: { borderLeftWidth: 3, borderLeftColor: color.teal, paddingLeft: space.md, gap: 2 },
-  pearlLabel: { fontFamily: font.uiSemibold, fontSize: 13, color: color.tealText },
-  pearlText: { fontFamily: font.ui, fontSize: 16, lineHeight: 23, color: color.ink },
+  pearlLabel: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.tealText },
+  pearlText: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   check: { backgroundColor: color.surface, borderRadius: radius.md, borderColor: color.border, borderWidth: 1, padding: space.md, gap: space.sm },
-  checkStem: { fontFamily: font.ui, fontSize: 15, lineHeight: 21, color: color.ink },
+  checkStem: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   options: { flexDirection: 'row', gap: space.sm },
-  option: { flex: 1, fontFamily: font.ui, fontSize: 15, color: color.ink, borderColor: color.control, borderWidth: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, overflow: 'hidden' },
-  hint: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  option: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.ink, borderColor: color.control, borderWidth: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, overflow: 'hidden' },
+  hint: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
 });

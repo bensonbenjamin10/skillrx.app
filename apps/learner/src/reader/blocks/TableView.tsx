@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font, radius } from '@skillrx/tokens';
+import { font, radius, type } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
@@ -30,7 +30,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
     setAtEnd(contentOffset.x + layoutMeasurement.width >= contentSize.width - 4);
   };
   const cell = [styles.cell, { borderColor: t.border }];
-  const text = { fontFamily: font.ui, fontSize: 14, lineHeight: 19, color: t.ink };
+  const text = { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: t.ink };
   return (
     <View style={styles.wrap}>
       {block.caption ? <Text style={[styles.caption, { color: t.muted }]}>{block.caption}<PageRef label={pageRef} /></Text> : null}
@@ -72,11 +72,11 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
 
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
-  caption: { fontFamily: font.uiMedium, fontSize: 13, lineHeight: 18 },
+  caption: { fontFamily: font.uiMedium, fontSize: type.caption.size, lineHeight: type.caption.line },
   card: { borderWidth: 1, borderRadius: radius.md },
   row: { flexDirection: 'row' },
   cell: { flex: 1, paddingVertical: 9, paddingHorizontal: 12, borderRightWidth: 1, borderBottomWidth: 1 },
-  head: { fontFamily: font.uiSemibold, fontSize: 13, lineHeight: 18 },
+  head: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   last: { borderRightWidth: 0 },
   bottom: { borderBottomWidth: 0 },
   fade: { position: 'absolute', top: 1, bottom: 1, right: 1, flexDirection: 'row', borderTopRightRadius: radius.md, borderBottomRightRadius: radius.md, overflow: 'hidden' },

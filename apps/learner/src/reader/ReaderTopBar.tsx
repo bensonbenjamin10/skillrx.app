@@ -1,4 +1,4 @@
-import { font, touchTarget } from '@skillrx/tokens';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
@@ -55,15 +55,15 @@ const styles = StyleSheet.create({
   barPhone: { paddingTop: 4, paddingBottom: 8, paddingHorizontal: 12 },
   barWide: { height: 64, paddingHorizontal: 20, gap: 12 },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  x: { fontFamily: font.ui, fontSize: 18 },
-  aa: { fontFamily: font.heading, fontSize: 16 },
+  x: { fontFamily: font.ui, fontSize: type.lead.size },
+  aa: { fontFamily: font.heading, fontSize: type.body.size },
   where: { flex: 1, gap: 6 },
   whereWide: { maxWidth: 560 },
   flex: { flex: 1 },
-  meta: { fontFamily: font.ui, fontSize: 13, lineHeight: 17 },
+  meta: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   track: { height: 3, borderRadius: 2 },
   tucked: { paddingTop: 6 },
   tuckedRow: { height: 28, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20 },
-  tuckedTitle: { flex: 1, fontFamily: font.uiSemibold, fontSize: 13 },
+  tuckedTitle: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.caption.size },
   line: { height: 2 },
 });

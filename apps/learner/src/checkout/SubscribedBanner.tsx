@@ -1,5 +1,5 @@
 import type { Entitlement } from '@skillrx/contracts';
-import { color, font, radius } from '@skillrx/tokens';
+import { color, font, radius, type } from '@skillrx/tokens';
 import { useReaderLayout } from '@skillrx/ui';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   tick: { width: 32, height: 32, borderRadius: 16, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  tickText: { fontSize: 16, color: color.onAccent },
+  tickText: { fontSize: type.body.size, color: color.onAccent },
   text: { flex: 1, gap: 2 },
-  title: { fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 20, color: color.onAccent },
-  detail: { fontFamily: font.ui, fontSize: 13, lineHeight: 18, color: color.asideText },
+  title: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.onAccent },
+  detail: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText },
 });

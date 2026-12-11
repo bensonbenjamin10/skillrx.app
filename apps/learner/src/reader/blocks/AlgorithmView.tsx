@@ -1,5 +1,5 @@
 import type { Block } from '@skillrx/contracts';
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
@@ -71,15 +71,15 @@ export function AlgorithmView({ block, pageRef }: { block: AlgorithmBlock; pageR
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 8 },
-  label: { fontFamily: font.uiSemibold, fontSize: 14, lineHeight: 20 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   step: { gap: 6, alignItems: 'flex-start' },
-  arrow: { fontFamily: font.ui, fontSize: 14, lineHeight: 14, marginLeft: 16 },
-  node: { fontFamily: font.ui, fontSize: 15, lineHeight: 21, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, overflow: 'hidden' },
+  arrow: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, marginLeft: 16 },
+  node: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, overflow: 'hidden' },
   branches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   branch: { minHeight: touchTarget, minWidth: 72, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  branchText: { fontFamily: font.uiSemibold, fontSize: 14 },
+  branchText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   outcome: { borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 14 },
-  outcomeText: { fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 21 },
+  outcomeText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   again: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
-  againText: { fontFamily: font.uiSemibold, fontSize: 14 },
+  againText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
 });

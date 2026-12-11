@@ -1,5 +1,5 @@
 import { DISPLAY_NAME_MAX } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 
@@ -32,7 +32,7 @@ export function NameField({ value, onChange, invalid }: { value: string; onChang
 
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
-  label: { fontFamily: font.uiSemibold, fontSize: 14, color: color.textSecondary },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.textSecondary },
   input: {
     minHeight: 52,
     paddingHorizontal: space.lg,
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: color.control,
     fontFamily: font.ui,
-    fontSize: 17,
+    fontSize: type.lead.size,
     color: color.ink,
   },
   focused: { borderColor: color.teal, borderWidth: 2 },

@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RxLine } from './RxLine';
@@ -65,13 +65,13 @@ export function DayNote({ today, layoutClass, onOpen, onRefresh, onStartRecall, 
 const styles = StyleSheet.create({
   card: { borderRadius: 20, backgroundColor: color.ink, padding: 18, gap: 10 },
   cardLarge: { borderRadius: 22, padding: 26, gap: space.md },
-  kicker: { fontFamily: font.uiSemibold, fontSize: 13, color: color.asideActive },
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.onAccent },
-  body: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.asideText },
+  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.onAccent },
+  body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.asideText },
   extra: { minHeight: 48, borderRadius: radius.lg, borderWidth: 1, borderColor: color.asideLine, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, marginTop: space.xs },
-  extraText: { fontFamily: font.uiSemibold, fontSize: 15, color: color.onAccent },
+  extraText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.onAccent },
   recall: { minHeight: 50, borderRadius: radius.lg, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, marginTop: space.xs },
-  recallText: { fontFamily: font.uiSemibold, fontSize: 16, color: color.onAccent },
+  recallText: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.onAccent },
   recallExtra: { fontFamily: font.ui, color: color.onAccentSoft },
   dim: { opacity: 0.85 },
 });

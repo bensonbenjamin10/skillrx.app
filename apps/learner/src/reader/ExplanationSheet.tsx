@@ -1,4 +1,4 @@
-import { font, touchTarget } from '@skillrx/tokens';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -34,6 +34,6 @@ const styles = StyleSheet.create({
   handleRow: { alignItems: 'center', paddingTop: 8, paddingBottom: 2 },
   handle: { width: 36, height: 5, borderRadius: 3 },
   close: { position: 'absolute', top: 10, right: 8, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: 18 },
+  x: { fontFamily: font.ui, fontSize: type.lead.size },
   content: { paddingTop: 6, paddingHorizontal: 20, paddingBottom: 24 },
 });

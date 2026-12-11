@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import type { RecallLayout } from '@skillrx/ui';
 import type { ComponentRef } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -52,6 +52,6 @@ const styles = StyleSheet.create({
   menu: { position: 'absolute', backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, paddingVertical: space.xs, shadowColor: color.ink, shadowOpacity: 0.16, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   item: { minHeight: touchTarget + space.md, justifyContent: 'center', paddingHorizontal: space.lg, paddingVertical: space.sm, gap: 2 },
   pressed: { backgroundColor: color.frame },
-  label: { fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
-  line: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  label: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
+  line: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
 });

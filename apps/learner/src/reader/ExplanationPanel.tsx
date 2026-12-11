@@ -1,4 +1,4 @@
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { padding: 20 },
   empty: { gap: 6, marginTop: 8 },
-  title: { fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 21 },
-  body: { fontFamily: font.ui, fontSize: 13, lineHeight: 19 },
+  title: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
+  body: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

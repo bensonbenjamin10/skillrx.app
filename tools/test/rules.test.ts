@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, fileSize, layering, migrationsJournal, sha256, vendors,
+  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, typeScale, fileSize, layering, migrationsJournal, sha256, vendors,
 } from '../src/rules.ts';
 
 const lines = (n: number) => Array.from({ length: n }, (_, i) => `const a${i} = ${i};`).join('\n') + '\n';
@@ -184,5 +184,17 @@ describe('review round 2', () => {
     expect(vendors({ path: repo, text: "import { doctors } from '../../../../../../packages/db/src/schema/identity';" })).toHaveLength(1);
     expect(vendors({ path: 'services/core/src/adapters/x/a.ts', text: "import { doctors } from '@skillrx/db/schema/identity';" })).toHaveLength(1);
     expect(vendors({ path: 'apps/learner/app/a.test.tsx', text: "import postgres from 'postgres';" })).toHaveLength(1);
+  });
+});
+
+describe('type scale', () => {
+  it('fails a raw fontSize in the learner app and the UI kit', () => {
+    expect(typeScale({ path: 'apps/learner/src/x.tsx', text: 'const s = { fontSize: 14 };' })).toHaveLength(1);
+    expect(typeScale({ path: 'packages/ui/src/x.tsx', text: 'fontSize: 9' })).toHaveLength(1);
+  });
+  it('passes a token, a test and other apps', () => {
+    expect(typeScale({ path: 'apps/learner/src/x.tsx', text: 'fontSize: type.body.size' })).toHaveLength(0);
+    expect(typeScale({ path: 'apps/learner/src/x.test.tsx', text: 'fontSize: 14' })).toHaveLength(0);
+    expect(typeScale({ path: 'apps/console/app/x.tsx', text: 'fontSize: 14' })).toHaveLength(0);
   });
 });

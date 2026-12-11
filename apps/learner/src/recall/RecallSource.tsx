@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Skeleton } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RichLine } from './RichLine';
@@ -56,13 +56,13 @@ export function RecallSource({ source, revealed, topicTitle, backTo, onOpenNote 
 
 const styles = StyleSheet.create({
   box: { gap: 14 },
-  heading: { fontFamily: font.uiSemibold, fontSize: 13, color: color.textSecondary },
+  heading: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.textSecondary },
   page: { backgroundColor: color.page, borderWidth: 1, borderColor: color.pageBorder, borderRadius: radius.xl, padding: space.xl, gap: 10 },
-  label: { fontFamily: font.uiSemibold, fontSize: 12, letterSpacing: 0.4, color: color.teal },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.4, color: color.teal },
   ref: { fontFamily: font.ui, letterSpacing: 0, color: color.muted },
-  text: { fontFamily: font.note, fontSize: 17, lineHeight: 26, color: color.text },
+  text: { fontFamily: font.note, fontSize: type.note.size, lineHeight: type.note.line, color: color.text },
   open: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  openText: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
-  foot: { fontFamily: font.ui, fontSize: 12, lineHeight: 17, color: color.muted },
-  openAfter: { fontFamily: font.ui, fontSize: 14, color: color.muted },
+  openText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
+  foot: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
+  openAfter: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
 });

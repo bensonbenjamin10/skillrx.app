@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   focused: { borderColor: color.teal },
   invalid: { borderColor: color.danger },
-  prefix: { fontFamily: font.heading, fontSize: 18, color: color.ink },
+  prefix: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
   divider: { width: 1, alignSelf: 'stretch', marginVertical: space.md, marginHorizontal: space.md, backgroundColor: color.border },
-  input: { flex: 1, fontFamily: font.heading, fontSize: 18, color: color.ink, paddingVertical: space.md, letterSpacing: 0.5 },
+  input: { flex: 1, fontFamily: font.heading, fontSize: type.lead.size, color: color.ink, paddingVertical: space.md, letterSpacing: 0.5 },
 });

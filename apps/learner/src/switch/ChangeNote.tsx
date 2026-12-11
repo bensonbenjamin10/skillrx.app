@@ -1,5 +1,5 @@
 import type { PathProfile } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PreviewStrip } from '../onboarding/PreviewStrip';
 import { changeLines, NO_CHANGE } from './model';
@@ -46,11 +46,11 @@ export function ChangeNote({ saved, preview, needsYear, wide, onRetry }: Props) 
 const styles = StyleSheet.create({
   stack: { gap: space.sm },
   box: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, gap: 2 },
-  note: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
-  text: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
+  note: { backgroundColor: color.frame, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   error: { flex: 1, color: color.danger },
   retry: { minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: space.sm },
-  link: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
+  link: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   bone: { height: 88, backgroundColor: color.skeleton },
 });

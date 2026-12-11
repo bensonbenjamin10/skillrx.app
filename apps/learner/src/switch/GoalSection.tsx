@@ -1,5 +1,5 @@
 import type { DailyMinutes, OnboardingOptions, PathProfile } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { GoalEditor, type Editing } from '../onboarding/GoalEditor';
@@ -59,13 +59,13 @@ export function GoalSection({ options, shown, minutes, onSpecialty, onExam, onDa
 
 const styles = StyleSheet.create({
   wrap: { gap: space.sm + 2, marginTop: 6 },
-  h3: { fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
+  h3: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
   goal: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.sm + 2, paddingVertical: space.sm, paddingLeft: 14, paddingRight: space.xs, borderRadius: radius.md, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
   fill: { flex: 1 },
-  value: { fontFamily: font.uiSemibold, fontSize: 15, color: color.ink },
-  sub: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  value: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.ink },
+  sub: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   change: { minWidth: touchTarget, minHeight: touchTarget, paddingHorizontal: space.sm + 2, alignItems: 'center', justifyContent: 'center' },
-  link: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
+  link: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   editor: { gap: space.sm },
-  label: { fontFamily: font.ui, fontSize: 13, color: color.muted, marginTop: space.xs },
+  label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, marginTop: space.xs },
 });

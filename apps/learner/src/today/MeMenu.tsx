@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useRef } from 'react';
@@ -64,7 +64,7 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
 const styles = StyleSheet.create({
   scrim: { flex: 1, backgroundColor: color.scrim, alignItems: 'center', justifyContent: 'center' },
   card: { backgroundColor: color.surface, borderRadius: radius.xl, padding: space.xl, gap: space.sm },
-  title: { fontFamily: font.heading, fontSize: 20, color: color.ink },
-  body: { fontFamily: font.ui, fontSize: 14, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, color: color.ink },
+  body: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   actions: { marginTop: space.md, gap: space.xs },
 });

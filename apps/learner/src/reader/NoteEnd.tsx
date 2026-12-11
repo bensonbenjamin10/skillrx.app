@@ -1,4 +1,4 @@
-import { font, radius, touchTarget } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
 import type { FinishState } from './useFinish';
@@ -36,8 +36,8 @@ export function NoteEnd({ finish, finishedBefore, onFinish }: { finish: FinishSt
 
 const styles = StyleSheet.create({
   end: { marginTop: 18, paddingTop: 18, borderTopWidth: 1, gap: 12 },
-  text: { fontFamily: font.ui, fontSize: 14, lineHeight: 20 },
+  text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   button: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: touchTarget + 4, paddingHorizontal: 22, borderRadius: radius.lg },
-  label: { fontFamily: font.uiSemibold, fontSize: 16 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.body.size },
   dim: { opacity: 0.85 },
 });

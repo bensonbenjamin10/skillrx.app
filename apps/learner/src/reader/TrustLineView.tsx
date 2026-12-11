@@ -1,7 +1,7 @@
 import type { TopicRead } from '@skillrx/contracts';
 
 type TrustLine = TopicRead['trust'];
-import { font } from '@skillrx/tokens';
+import { font, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
 import { trustParts } from './trust';
@@ -35,5 +35,5 @@ export function TrustLineView({ trust, stacked }: { trust: TrustLine; stacked?: 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 4 },
   stack: { gap: 2, padding: 8 },
-  text: { fontFamily: font.ui, fontSize: 12, lineHeight: 18 },
+  text: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
 });

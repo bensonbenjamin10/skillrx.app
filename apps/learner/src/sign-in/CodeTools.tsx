@@ -1,5 +1,5 @@
 import type { CodeChannel } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import * as Clipboard from 'expo-clipboard';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CODE_LENGTH } from './CodeCells';
@@ -59,9 +59,9 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, onPaste, o
 const styles = StyleSheet.create({
   row: { marginTop: 14, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
   chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.tealTint },
-  chipText: { fontFamily: font.uiSemibold, fontSize: 14, color: color.tealText },
-  wait: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  chipText: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
+  wait: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   hit: { minHeight: 44, justifyContent: 'center' },
-  link: { fontFamily: font.uiSemibold, fontSize: 14, color: color.tealText },
+  link: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
 });

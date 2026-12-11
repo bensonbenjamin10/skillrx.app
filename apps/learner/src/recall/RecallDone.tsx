@@ -1,5 +1,5 @@
 import type { ComponentRef, ReactNode } from 'react';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { StatePanel } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { waitingRatings } from './copy';
@@ -68,15 +68,15 @@ const styles = StyleSheet.create({
   box: { paddingTop: 48, gap: 14 },
   boxWide: { paddingTop: space.xxxl },
   head: { gap: space.sm, paddingHorizontal: space.xs, marginBottom: 10 },
-  title: { fontFamily: font.headingBold, fontSize: 30, lineHeight: 36, color: color.ink },
-  line: { fontFamily: font.ui, fontSize: 16, lineHeight: 23, color: color.textSecondary },
+  title: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink },
+  line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   row: { flexDirection: 'row', gap: 10 },
   tile: { flex: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },
-  value: { fontFamily: font.headingBold, fontSize: 26, color: color.ink },
-  label: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  value: { fontFamily: font.headingBold, fontSize: type.title.size, color: color.ink },
+  label: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   rx: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },
   mark: { width: 22, height: 22, borderRadius: 7, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { fontFamily: font.headingBold, fontSize: 9, color: color.onAccent },
-  rxText: { flex: 1, fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.textSecondary },
-  where: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted, paddingHorizontal: space.xs },
+  markText: { fontFamily: font.headingBold, fontSize: type.small.size, color: color.onAccent },
+  rxText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  where: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, paddingHorizontal: space.xs },
 });

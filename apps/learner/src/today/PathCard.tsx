@@ -1,5 +1,5 @@
 import { formatDayMonth, type Today } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Chapter = Today['progress']['chapters'][number];
@@ -25,7 +25,7 @@ export function PathCard({ today, web }: { today: Today; web: boolean }) {
   return (
     <View style={[styles.card, web && styles.cardWeb]}>
       <View style={styles.head}>
-        <Text style={styles.title}>Your path</Text>
+        <Text accessibilityRole="header" style={styles.title}>Your path</Text>
         <Text style={styles.meta}>{`Week ${p.week} of ${p.weeks}${web ? pace : ''}`}</Text>
       </View>
       {done && done.done === done.total ? <Text style={styles.done}>{`✓ ${done.title}`}</Text> : null}
@@ -49,13 +49,13 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, paddingVertical: 18, paddingHorizontal: space.xl, gap: 10 },
   cardWeb: { padding: space.xxl, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.sm },
-  title: { fontFamily: font.heading, fontSize: 18, color: color.ink },
-  meta: { fontFamily: font.ui, fontSize: 14, color: color.muted },
-  done: { fontFamily: font.ui, fontSize: 15, color: color.textSecondary },
-  now: { fontFamily: font.uiSemibold, fontSize: 15, color: color.tealText },
-  next: { fontFamily: font.ui, fontSize: 15, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  meta: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  done: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
+  now: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.tealText },
+  next: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   bottom: { marginTop: space.sm, gap: 6 },
   track: { height: 6, borderRadius: 3, backgroundColor: color.skeleton, overflow: 'hidden' },
   bar: { height: 6, borderRadius: 3, backgroundColor: color.teal },
-  small: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  small: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
 });

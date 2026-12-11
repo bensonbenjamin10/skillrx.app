@@ -1,5 +1,5 @@
 import { formatDayMonth, type PathPreview } from '@skillrx/contracts';
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { doneByLabel, minutesLabel, roundsAt } from './labels';
 
@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
   dim: { opacity: 0.55 },
   cell: { flex: 1, gap: 2 },
   cellWide: { gap: 2 },
-  label: { fontFamily: font.ui, fontSize: 12, color: color.muted },
-  labelWide: { fontSize: 13 },
-  value: { fontFamily: font.uiSemibold, fontSize: 16, color: color.ink },
-  valueWide: { fontSize: 15 },
+  label: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },
+  labelWide: { fontSize: type.caption.size },
+  value: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.ink },
+  valueWide: { fontSize: type.label.size },
 });

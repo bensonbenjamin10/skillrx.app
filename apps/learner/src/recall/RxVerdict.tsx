@@ -1,5 +1,5 @@
 import type { RecallCheck } from '@skillrx/contracts';
-import { color, font, space, touchTarget } from '@skillrx/tokens';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn, verdictTone } from './rx';
 
@@ -46,15 +46,15 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
 
 const styles = StyleSheet.create({
   box: { gap: space.sm, paddingTop: space.xs },
-  wrote: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  wrote: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   sent: { fontFamily: font.uiSemibold, color: color.textSecondary },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  line: { flex: 1, fontFamily: font.uiSemibold, fontSize: 15, lineHeight: 21 },
+  line: { flex: 1, fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   right: { color: color.tealText },
   miss: { color: color.amberText },
-  page: { fontFamily: font.uiSemibold, fontSize: 12, color: color.tealText, backgroundColor: color.tealTint, borderRadius: 10, paddingVertical: 2, paddingHorizontal: space.sm, overflow: 'hidden' },
+  page: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText, backgroundColor: color.tealTint, borderRadius: 10, paddingVertical: 2, paddingHorizontal: space.sm, overflow: 'hidden' },
   grow: { flex: 1 },
   again: { minHeight: touchTarget, justifyContent: 'center' },
-  againText: { fontFamily: font.uiSemibold, fontSize: 13, color: color.teal },
-  could: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
+  againText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.teal },
+  could: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { NavIcon } from './NavIcon';
@@ -54,9 +54,9 @@ const styles = StyleSheet.create({
   brandWide: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.sm, paddingBottom: space.xxl },
   row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.md, borderRadius: 10 },
   mark: { width: 36, height: 36, borderRadius: 10, backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: 13 },
-  name: { fontFamily: font.headingBold, fontSize: 20, color: color.ink },
-  label: { fontFamily: font.ui, fontSize: 12 },
-  rowLabel: { fontFamily: font.ui, fontSize: 15 },
+  markText: { color: color.onAccent, fontFamily: font.headingBold, fontSize: type.caption.size },
+  name: { fontFamily: font.headingBold, fontSize: type.lead.size, color: color.ink },
+  label: { fontFamily: font.ui, fontSize: type.small.size },
+  rowLabel: { fontFamily: font.ui, fontSize: type.label.size },
   activeLabel: { fontFamily: font.uiSemibold },
 });

@@ -1,4 +1,4 @@
-import { color, font, radius, space, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn } from './rx';
 import { hasVerdict } from './RxVerdict';
@@ -32,9 +32,9 @@ export function RxWhy({ turn, onReport }: { turn: RxTurn; onReport: () => void }
 const styles = StyleSheet.create({
   box: { gap: space.sm, paddingTop: space.xs },
   why: { backgroundColor: color.amberTint, borderRadius: radius.md, padding: space.md, gap: 4 },
-  whyLabel: { fontFamily: font.uiSemibold, fontSize: 11, letterSpacing: 0.5, color: color.amberText },
-  whyText: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.ink },
+  whyLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.5, color: color.amberText },
+  whyText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   report: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
-  reportText: { fontFamily: font.ui, fontSize: 13, color: color.muted, textDecorationLine: 'underline' },
+  reportText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textDecorationLine: 'underline' },
   reportedText: { textDecorationLine: 'none' },
 });

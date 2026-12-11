@@ -1,4 +1,4 @@
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 /** The doctor's answer in the web conversation; clicking it opens its choices (board "Onboarding (web)"). */
@@ -29,5 +29,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
   },
   active: { backgroundColor: color.tealText },
-  text: { fontFamily: font.uiMedium, fontSize: 16, lineHeight: 24, color: color.onAccent },
+  text: { fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.onAccent },
 });

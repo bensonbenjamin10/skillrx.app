@@ -1,4 +1,4 @@
-import { font, touchTarget } from '@skillrx/tokens';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import { BONES, ReaderScreen, Skeleton, StatePanel } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { readerFailureCopy } from './failure';
@@ -40,7 +40,7 @@ export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailu
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', paddingHorizontal: 12, paddingVertical: 6, borderBottomWidth: 1 },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  x: { fontFamily: font.ui, fontSize: 18 },
+  x: { fontFamily: font.ui, fontSize: type.lead.size },
   bones: { paddingTop: 24 },
   box: { marginTop: 32 },
 });

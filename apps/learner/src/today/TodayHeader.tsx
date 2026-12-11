@@ -1,5 +1,5 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { countdown, examPhrase, greeting, longDate } from './labels';
@@ -80,20 +80,20 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: space.lg },
   fill: { flex: 1 },
   helloRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.xs },
-  hello: { fontFamily: font.ui, fontSize: 15, color: color.textSecondary },
+  hello: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
   chip: { minHeight: 44, paddingHorizontal: space.md, borderRadius: 22, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface, justifyContent: 'center' },
   pressed: { opacity: 0.8 },
-  chipText: { fontFamily: font.ui, fontSize: 13, color: color.ink },
+  chipText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.ink },
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
-  big: { fontFamily: font.headingBold, fontSize: 34, lineHeight: 40, letterSpacing: -0.5, color: color.ink },
-  pace: { fontFamily: font.uiSemibold, fontSize: 14, color: color.teal },
+  big: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },
+  pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   paceQuiet: { color: color.muted },
-  to: { fontFamily: font.ui, fontSize: 14, color: color.muted },
-  bigTablet: { fontFamily: font.headingBold, fontSize: 38, letterSpacing: -0.5, color: color.ink },
-  toTablet: { fontFamily: font.ui, fontSize: 15, color: color.muted },
-  paceTablet: { fontFamily: font.uiSemibold, fontSize: 15, color: color.teal },
-  dateLine: { fontFamily: font.ui, fontSize: 14, color: color.muted, marginBottom: space.xs },
-  h1: { fontFamily: font.heading, fontSize: 30, letterSpacing: -0.3, color: color.ink },
+  to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, letterSpacing: -0.5, color: color.ink },
+  toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
+  paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
+  dateLine: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted, marginBottom: space.xs },
+  h1: { fontFamily: font.heading, fontSize: type.display.size, letterSpacing: -0.3, color: color.ink },
   teal: { color: color.teal },
 });

@@ -1,5 +1,6 @@
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
+import { OFFLINE_COPY } from '../states/copy';
 import { StyleSheet, View } from 'react-native';
 import { OFFLINE } from './errors';
 
@@ -13,9 +14,9 @@ export function StateView({ error, onRetry }: { error?: string | null; onRetry?:
     <View style={styles.box}>
       {error ? (
         <StatePanel
-          title={error === OFFLINE ? "You're offline." : "Couldn't load your setup."}
-          body={error === OFFLINE ? "Nothing you've saved is lost. Check your connection and try again." : error}
-          actions={onRetry ? [{ label: 'Try again', onPress: onRetry }] : []}
+          title={error === OFFLINE ? OFFLINE_COPY.title : "Couldn't load this."}
+          body={error === OFFLINE ? OFFLINE_COPY.body : error}
+          actions={onRetry ? [{ label: OFFLINE_COPY.action, onPress: onRetry }] : []}
         />
       ) : (
         <Skeleton bones={BONES.form} label="Loading" />

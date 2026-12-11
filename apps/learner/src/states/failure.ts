@@ -25,6 +25,9 @@ export function loadFailureOf(e: unknown, online: boolean): LoadFailure {
   return { kind: 'other', cause: 'app', ref: null };
 }
 
+/** No answer at all, whatever the reason: the screen shows the one offline state ({@link OFFLINE_COPY}). */
+export const readsOffline = (f: LoadFailure): boolean => f.kind === 'offline' || (f.kind === 'other' && f.cause === 'unreachable');
+
 /** The line under an error's title: SkillRx answered with an error (its ref when sent), could not be reached, or the app failed. */
 export function errorBody(f: { cause: LoadCause; ref: string | null }): string {
   if (f.cause === 'unreachable') return "We couldn't reach SkillRx just now. Try again.";

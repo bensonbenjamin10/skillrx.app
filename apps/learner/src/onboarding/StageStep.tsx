@@ -1,5 +1,5 @@
 import type { SegmentId } from '@skillrx/contracts';
-import { color, font, space } from '@skillrx/tokens';
+import { color, font, space, type } from '@skillrx/tokens';
 import { Button, useLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -82,11 +82,11 @@ export function StageStep() {
 
 const styles = StyleSheet.create({
   name: { marginTop: space.xxl },
-  title: { fontFamily: font.heading, fontSize: 22, lineHeight: 28, color: color.ink, marginTop: 22, marginBottom: space.xs },
-  lede: { fontFamily: font.ui, fontSize: 14, lineHeight: 20, color: color.muted, marginBottom: space.md },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, marginTop: 22, marginBottom: space.xs },
+  lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted, marginBottom: space.md },
   cards: { gap: 10 },
   fill: { flexGrow: 1, minHeight: space.xxl },
   gap: { height: space.xxl },
-  error: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.danger, marginBottom: space.sm },
+  error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, marginBottom: space.sm },
   actions: { marginBottom: space.sm },
 });

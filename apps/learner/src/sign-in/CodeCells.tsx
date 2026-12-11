@@ -1,4 +1,4 @@
-import { color, font, radius, space } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { useLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -78,8 +78,8 @@ const styles = StyleSheet.create({
   filled: { borderWidth: 1.5, borderColor: color.teal },
   next: { borderWidth: 1.5, borderColor: color.ink },
   invalid: { borderWidth: 1.5, borderColor: color.danger },
-  digit: { fontFamily: font.heading, fontSize: 22, color: color.ink },
-  digitWide: { fontSize: 24 },
+  digit: { fontFamily: font.heading, fontSize: type.title.size, color: color.ink },
+  digitWide: { fontSize: type.title.size },
   // Covers the boxes so a tap anywhere focuses it, but is invisible: the boxes show the digits.
   hidden: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.011, color: 'transparent' },
 });
