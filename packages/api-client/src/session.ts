@@ -1,11 +1,21 @@
 import { routes, type Session } from '@skillrx/contracts';
 import { ApiCallError, call, type ClientOptions } from './index';
 
-/** Where the app keeps the session: secure storage on a device, browser storage on the web. */
+/** Where the app keeps the session: secure storage on a device; memory on the web (the cookie is the persistence). */
 export interface SessionStore {
   load(): Promise<Session | null>;
   save(session: Session): Promise<void>;
   clear(): Promise<void>;
+}
+
+export interface SessionOptions extends Omit<ClientOptions, 'getToken'> {
+  /**
+   * Web: the refresh token lives in an httpOnly cookie the server sets (send `credentials: 'include'` and the web
+   * header in the options too). The store is then memory only, and a reload restores the session by a cookie refresh.
+   * When the browser refuses the cookie (third-party cookies blocked), the session falls back to memory: it works
+   * until the page is reloaded, then the doctor signs in again.
+   */
+  webCookie?: boolean;
 }
 
 /** Refresh this long before the access token expires, so a request never leaves with a dying token. */
@@ -15,7 +25,8 @@ const EARLY_MS = 60_000;
  * Keeps a doctor signed in. Hands out a fresh access token, refreshing at most once at a time (single flight), so two
  * screens loading together never race each other for the same refresh token.
  *
- * - CONFLICT: another tab or process rotated first. Reload the stored session and use it, never sign out.
+ * - CONFLICT: another tab or process rotated first. Reload the stored session (or, on the web, the cookie) and use it,
+ *   never sign out.
  * - UNAUTHENTICATED: the session really ended. Clear it and tell the app (`onSignedOut`).
  * - Network or timeout: keep the session; the call fails and the app retries later.
  */
@@ -23,9 +34,10 @@ export class SessionManager {
   private session: Session | null = null;
   private loaded = false;
   private inflight: Promise<Session | null> | null = null;
+  private loading: Promise<Session | null> | null = null;
 
   constructor(
-    private readonly opts: Omit<ClientOptions, 'getToken'>,
+    private readonly opts: SessionOptions,
     private readonly store: SessionStore,
     private readonly onSignedOut: () => void = () => undefined,
     private readonly now: () => number = Date.now,
@@ -48,20 +60,28 @@ export class SessionManager {
   }
 
   async signedIn(session: Session): Promise<void> {
-    await this.store.save(session); // store first, so memory never holds a token the store doesn't know
-    this.session = session;
+    let s = session;
+    if (this.opts.webCookie && s.refreshToken) {
+      // Spend verify's token by the cookie at once: success means the browser kept the cookie and the token leaves
+      // memory; any failure keeps the token in memory (the fallback: signed in until a reload).
+      s = await call(this.opts, routes.identity.refresh, {}).catch(() => s);
+    }
+    await this.store.save(s); // store first, so memory never holds a token the store doesn't know
+    this.session = s;
     this.loaded = true;
   }
 
   async signOut(): Promise<void> {
-    const s = await this.loadOnce();
+    const s = await this.loadOnce().catch(() => this.session);
     await this.forget();
-    if (s) await call(this.opts, routes.identity.signOut, { refreshToken: s.refreshToken }).catch(() => undefined);
+    // On the web, sign out by the cookie even with nothing in memory, so the server clears it.
+    if (s?.refreshToken) await call(this.opts, routes.identity.signOut, { refreshToken: s.refreshToken }).catch(() => undefined);
+    else if (s || this.opts.webCookie) await call(this.opts, routes.identity.signOut, {}).catch(() => undefined);
   }
 
   /** Single flight: every caller during a refresh waits on the same one. */
   refresh(): Promise<Session | null> {
-    this.inflight ??= this.doRefresh().finally(() => { this.inflight = null; });
+    this.inflight ??= (this.opts.webCookie ? this.doWebRefresh() : this.doRefresh()).finally(() => { this.inflight = null; });
     return this.inflight;
   }
 
@@ -97,21 +117,81 @@ export class SessionManager {
         }
         throw e;
       }
-      if (e.code === 'UNAUTHENTICATED') {
-        await this.forget();
-        this.onSignedOut();
-        return null;
-      }
+      if (e.code === 'UNAUTHENTICATED') return this.ended();
       throw e;
     }
   }
 
-  private async loadOnce(): Promise<Session | null> {
-    if (!this.loaded) {
-      this.session = await this.store.load();
-      this.loaded = true;
+  /**
+   * Web: refresh by the cookie first, always. Tabs share the cookie, so it holds the family's newest token; a token in
+   * memory (kept only when the cookie probe after verify failed) may be one another tab has since spent through the
+   * cookie, and spending it would look like theft and revoke the family. The memory token is used only when the
+   * cookie refresh is UNAUTHENTICATED (the browser refused or dropped the cookie). On CONFLICT (another tab rotated a
+   * moment ago) the cookie already holds the newer token: try once more.
+   */
+  private async doWebRefresh(): Promise<Session | null> {
+    const mine = await this.loadOnce();
+    if (!mine) return null;
+    try {
+      let next: Session;
+      try {
+        next = await this.cookieRefresh();
+      } catch (e) {
+        if (!(e instanceof ApiCallError && e.code === 'UNAUTHENTICATED' && mine.refreshToken)) throw e;
+        next = await call(this.opts, routes.identity.refresh, { refreshToken: mine.refreshToken });
+      }
+      await this.store.save(next);
+      this.session = next;
+      return next;
+    } catch (e) {
+      if (e instanceof ApiCallError && e.code === 'UNAUTHENTICATED') return this.ended();
+      throw e;
     }
-    return this.session;
+  }
+
+  /** A refresh by the shared cookie, tried once more on CONFLICT (another tab rotated it a moment ago). */
+  private async cookieRefresh(): Promise<Session> {
+    try {
+      return await call(this.opts, routes.identity.refresh, {});
+    } catch (e) {
+      if (e instanceof ApiCallError && e.code === 'CONFLICT') return call(this.opts, routes.identity.refresh, {});
+      throw e;
+    }
+  }
+
+  /** Single flight too: on the web the first load may be a cookie refresh, and two would race each other. */
+  private async loadOnce(): Promise<Session | null> {
+    if (this.loaded) return this.session;
+    this.loading ??= (async () => {
+      const s = (await this.store.load()) ?? (this.opts.webCookie ? await this.restoreFromCookie() : null);
+      if (!this.loaded) {
+        this.session = s;
+        this.loaded = true;
+      }
+      return this.session;
+    })().finally(() => { this.loading = null; });
+    return this.loading;
+  }
+
+  /**
+   * Web, after a reload: the cookie (if the browser kept one) gives a fresh session, retried once on CONFLICT like a
+   * refresh (two tabs reloading together). A network failure throws.
+   */
+  private async restoreFromCookie(): Promise<Session | null> {
+    try {
+      const s = await this.cookieRefresh();
+      await this.store.save(s);
+      return s;
+    } catch (e) {
+      if (e instanceof ApiCallError && e.code === 'UNAUTHENTICATED') return null;
+      throw e;
+    }
+  }
+
+  private async ended(): Promise<null> {
+    await this.forget();
+    this.onSignedOut();
+    return null;
   }
 
   private async forget(): Promise<void> {

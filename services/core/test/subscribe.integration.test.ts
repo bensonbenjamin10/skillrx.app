@@ -20,11 +20,11 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
 const CODE = '424242';
 const RC = 'rc-test-secret';
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9175${run}`;
-const doctorPhone = `+9174${run}`;
-const upiPhone = `+9173${run}`;
-const storePhone = `+9172${run}`;
-const otherPhone = `+9171${run}`;
+const adminPhone = `+91975${run.slice(1)}`;
+const doctorPhone = `+91974${run.slice(1)}`;
+const upiPhone = `+91973${run.slice(1)}`;
+const storePhone = `+91972${run.slice(1)}`;
+const otherPhone = `+91971${run.slice(1)}`;
 const book = `sub-book-${run}`;
 const slug = `sub-topic-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
@@ -89,6 +89,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   // Two free minutes a day, so the limit comes in a few beats; the dev gateway (local only) and a store webhook secret.
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone], FREE_READING_MINUTES: 2, DEV_CHECKOUT: true, REVENUECAT_WEBHOOK_SECRET: RC });
   gateway = app.get(PAYMENTS);
@@ -316,7 +317,7 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
   it('a transfer moves the store plans to the doctor they went to; anonymous ids are ignored (review M5)', async () => {
     const tx = `otx-transfer-${run}`;
     expect(await storeHook('INITIAL_PURCHASE', storeId, { original_transaction_id: tx, expiration_at_ms: t(30) })).toBe(200);
-    const other = await signIn(`+9169${run}`);
+    const other = await signIn(`+91969${run.slice(1)}`);
     const otherId = (await call('GET', '/v1/me', undefined, other)).json.id as string;
     const transfer = (from: string[], to: string[], id = randomUUID()) =>
       inject({
@@ -340,7 +341,7 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
 });
 
 describe('a lost dispute and a refund of queued plans; reused and throttled checkouts', () => {
-  const queuePhone = `+9170${run}`;
+  const queuePhone = `+91970${run.slice(1)}`;
   let q = '';
   let qId = '';
   beforeAll(async () => {

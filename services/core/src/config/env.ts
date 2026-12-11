@@ -10,8 +10,19 @@ const Env = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
   CORS_ORIGINS: z.string().default(''),
+  /**
+   * SameSite of the web refresh cookie. `none` (with Secure) while the learner web app and the API are on different
+   * sites (two *.up.railway.app hosts: that suffix is on the Public Suffix List, so each host is its own site). Once
+   * they share a site (skillrx.app and api.skillrx.app), set `lax` or `strict`.
+   */
+  AUTH_COOKIE_SAMESITE: z.enum(['none', 'lax', 'strict']).default('none'),
   /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
+  /**
+   * A probe for TRUST_PROXY_HOPS: on, each sign-in request logs `AUTH_FORWARDED` with the raw X-Forwarded-For, the
+   * derived `req.ip` and its source key (no phone, no code). Turn on briefly after a deploy or a proxy change, then off.
+   */
+  AUTH_LOG_FORWARDED: flag,
   /** Signs access tokens (HS256). At least 32 random characters; rotate by redeploying with a new value. */
   JWT_SECRET: z.string().min(32),
   /** Twilio Verify. All three set: codes go out by WhatsApp and SMS. None set: the dev sender (never in production). */
@@ -89,6 +100,7 @@ function problems(env: Env): string[] {
   if (env.NODE_ENV === 'production' && env.APP_ENV === 'local') out.push('APP_ENV (local is not allowed with NODE_ENV=production)');
   if (env.APP_ENV === 'staging' && !twilio.every(Boolean) && !env.DEV_VERIFICATION_CODE)
     out.push('DEV_VERIFICATION_CODE (staging without Twilio needs its own code)');
+  if (env.CORS_ORIGINS.split(',').some((o) => o.trim() === '*')) out.push('CORS_ORIGINS (list exact origins; * cannot carry the sign-in cookie)');
   if (!!env.RAZORPAY_KEY_ID !== !!env.RAZORPAY_KEY_SECRET) out.push('RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET (set both or neither)');
   if (env.APP_ENV === 'production' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) out.push('RAZORPAY_KEY_ID (test keys are not allowed in production)');
   if (env.DEV_CHECKOUT && env.APP_ENV !== 'local') out.push('DEV_CHECKOUT (allowed only with APP_ENV=local)');

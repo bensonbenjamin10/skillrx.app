@@ -42,10 +42,14 @@ export function configureHttpApp(app: NestFastifyApplication, env: Pick<Env, 'CO
     done();
   });
   app.useGlobalFilters(new ErrorFilter());
-  const origins = env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
+  const origins = allowedOrigins(env.CORS_ORIGINS);
   // Every method a declared route uses (the CORS default is GET, HEAD and POST only, which would block PUT and PATCH).
-  app.enableCors({ origin: origins, methods: corsMethods(), exposedHeaders: [TRACE_HEADER] });
+  // Credentials (the web refresh cookie) only for the listed origins: the list is exact, never `*` or a reflection.
+  app.enableCors({ origin: origins, methods: corsMethods(), exposedHeaders: [TRACE_HEADER, 'retry-after'], credentials: true });
 }
+
+/** The exact origins allowed to call with credentials (CORS_ORIGINS). The web cookie's CSRF check reads the same list. */
+export const allowedOrigins = (csv: string): string[] => csv.split(',').map((s) => s.trim()).filter(Boolean);
 
 /**
  * Fastify options for main.ts and the tests. Trust exactly the proxy hops in front of us (`true` would let a client

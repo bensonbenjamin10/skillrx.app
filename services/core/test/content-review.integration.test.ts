@@ -61,6 +61,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   const env = { DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone] };
   app = await buildTestApp(env);
   wide = await buildTestApp({ ...env, CONTENT_ASSET_HOSTS: ['upload.wikimedia.org', WIDE_HOST] });

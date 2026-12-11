@@ -38,6 +38,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   // Every injected request comes from 127.0.0.1; clear its send log so reruns stay under the per-IP limit.
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE });
 });
 afterAll(async () => {

@@ -59,6 +59,7 @@ beforeAll(async () => {
   await runMigrations(url);
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   app = await buildTestApp({ DATABASE_URL: url, DEV_VERIFICATION_CODE: CODE, ADMIN_PHONES: [adminPhone, admin2Phone] });
   admin = await signIn(adminPhone);
   admin2 = await signIn(admin2Phone);

@@ -16,21 +16,32 @@ function parse(raw: string | null): Session | null {
   }
 }
 
+/** The web keeps the session in this page's memory only: the refresh token lives in the server's httpOnly cookie. */
+let memory: Session | null = null;
+
 /**
- * Phone and tablet: the OS keychain / keystore. Web: localStorage for now; an httpOnly refresh cookie replaces it
- * in R0-010 (identity hardening), since script on the page can read localStorage.
+ * Phone and tablet: the OS keychain / keystore. Web: memory only (R0-010). Page script can read localStorage, so the
+ * web refresh token is an httpOnly cookie instead, and a reload restores the session from it (SessionManager's
+ * `webCookie`). Any session an older build left in localStorage is deleted on first load.
  */
-export const sessionStore: SessionStore =
-  Platform.OS === 'web'
-    ? {
-        load: async () => parse(globalThis.localStorage?.getItem(KEY) ?? null),
-        save: async (s) => globalThis.localStorage?.setItem(KEY, JSON.stringify(s)),
-        clear: async () => globalThis.localStorage?.removeItem(KEY),
-      }
-    : {
-        // A read error throws: during a refresh it must not look like "signed out" (that would delete the session).
-        // The provider treats a failed read at start as signed out, without clearing anything.
-        load: async () => parse(await SecureStore.getItemAsync(KEY)),
-        save: (s) => SecureStore.setItemAsync(KEY, JSON.stringify(s)),
-        clear: () => SecureStore.deleteItemAsync(KEY),
-      };
+export const isWeb = Platform.OS === 'web';
+export const sessionStore: SessionStore = isWeb
+  ? {
+      load: async () => {
+        globalThis.localStorage?.removeItem(KEY);
+        return memory;
+      },
+      save: async (s) => {
+        memory = s;
+      },
+      clear: async () => {
+        memory = null;
+      },
+    }
+  : {
+      // A read error throws: during a refresh it must not look like "signed out" (that would delete the session).
+      // The provider treats a failed read at start as signed out, without clearing anything.
+      load: async () => parse(await SecureStore.getItemAsync(KEY)),
+      save: (s) => SecureStore.setItemAsync(KEY, JSON.stringify(s)),
+      clear: () => SecureStore.deleteItemAsync(KEY),
+    };

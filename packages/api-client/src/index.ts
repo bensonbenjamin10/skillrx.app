@@ -10,6 +10,10 @@ export class ApiCallError extends Error {
     readonly traceId: string | null,
     /** VALIDATION_FAILED on a structured body (a content import): each problem with its path. */
     readonly issues: ReadonlyArray<{ path: string; message: string }> = [],
+    /** CODE_INVALID: tries left at the sign-in code ("2 tries left"); 0 means locked out for now. */
+    readonly triesLeft: number | null = null,
+    /** A lockout: seconds until the doctor may try again. */
+    readonly retryAfterSeconds: number | null = null,
   ) {
     super(message);
     this.name = 'ApiCallError';
@@ -23,6 +27,10 @@ export interface ClientOptions {
   fetch?: typeof fetch;
   /** Per-call timeout. Default 15 s. */
   timeoutMs?: number;
+  /** Sent on every call: the web app's `x-skillrx-client: web` (contracts' CLIENT_HEADER). */
+  headers?: Record<string, string>;
+  /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
+  credentials?: RequestCredentials;
 }
 
 type AnyRoute = Route<z.ZodType, z.ZodType | undefined, z.ZodType | undefined>;
@@ -45,10 +53,12 @@ export async function call<R extends AnyRoute>(
       method: r.method,
       headers: {
         accept: 'application/json',
+        ...opts.headers,
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),
         ...(token ? { authorization: `Bearer ${token}` } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
+      ...(opts.credentials ? { credentials: opts.credentials } : {}),
       signal: AbortSignal.timeout(opts.timeoutMs ?? 15_000),
     });
   } catch (e) {
@@ -59,7 +69,10 @@ export async function call<R extends AnyRoute>(
   const json: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = ApiError.safeParse(json);
-    if (err.success) throw new ApiCallError(err.data.error.code, err.data.error.message, res.status, err.data.error.traceId, err.data.error.issues ?? []);
+    if (err.success) {
+      const e = err.data.error;
+      throw new ApiCallError(e.code, e.message, res.status, e.traceId, e.issues ?? [], e.triesLeft ?? null, e.retryAfterSeconds ?? null);
+    }
     throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId);
   }
   const parsed = r.response.safeParse(json);

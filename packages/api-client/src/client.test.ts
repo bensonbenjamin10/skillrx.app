@@ -63,4 +63,21 @@ describe('path parameters', () => {
     });
     await expect(c.content.books()).rejects.toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blocks.0.id', message: 'dup' }] });
   });
+  it('carries tries left and a lockout end on a refused code', async () => {
+    const c = createClient({
+      baseUrl: 'http://x',
+      fetch: fakeFetch(400, { error: { code: 'CODE_INVALID', message: 'no', traceId: 't', triesLeft: 0, retryAfterSeconds: 480 } }),
+    });
+    await expect(c.identity.verifySignIn({ phone: '+919876543210', code: '123456', termsVersion: 'v' })).rejects.toMatchObject({ triesLeft: 0, retryAfterSeconds: 480 });
+  });
+  it('sends the web header and credentials when configured', async () => {
+    let seen: RequestInit | null = null;
+    const f = (async (_u: string, init: RequestInit) => {
+      seen = init;
+      return new Response(JSON.stringify({ status: 'ok', database: 'up', version: '1' }), { status: 200 });
+    }) as unknown as typeof fetch;
+    await createClient({ baseUrl: 'http://x', fetch: f, headers: { 'x-skillrx-client': 'web' }, credentials: 'include' }).ops.health();
+    expect(new Headers(seen!.headers).get('x-skillrx-client')).toBe('web');
+    expect(seen!.credentials).toBe('include');
+  });
 });

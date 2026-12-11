@@ -1,14 +1,31 @@
-import { Body, Controller, Get, HttpCode, Inject, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import { routes, type Session, type SignOutResponse, type StartSignInResponse, type Terms } from '@skillrx/contracts';
-import type { FastifyRequest } from 'fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
+import { ENV, type Env } from '../../../config/env';
+import { AppError } from '../../../platform/errors';
 import { parseBody } from '../../../platform/contract';
 import { SignInService } from '../service/sign-in.service';
+import { logForwarded } from './forwarded-probe';
+import { WebSession, webBody } from './web-session';
 
 const r = routes.identity;
+const ENDED = 'This session has ended. Sign in again.';
 
+/**
+ * Sign-in routes. `req.ip` is the client's address as the trusted proxy hop reported it (platform/http.ts), and keys
+ * the per-network limits. A web client (`x-skillrx-client: web`) gets its refresh token in an httpOnly cookie.
+ */
 @Controller()
 export class AuthController {
-  constructor(@Inject(SignInService) private readonly signIn: SignInService) {}
+  private readonly web: WebSession;
+  private readonly logForwarded: boolean;
+  constructor(
+    @Inject(SignInService) private readonly signIn: SignInService,
+    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'AUTH_LOG_FORWARDED'>,
+  ) {
+    this.web = new WebSession(env);
+    this.logForwarded = env.AUTH_LOG_FORWARDED;
+  }
 
   @Get(r.terms.path)
   terms(): Terms {
@@ -18,29 +35,48 @@ export class AuthController {
   @Post(r.startSignIn.path)
   @HttpCode(200)
   async start(@Body() body: unknown, @Req() req: FastifyRequest): Promise<StartSignInResponse> {
+    logForwarded(this.logForwarded, 'start', req);
     const b = parseBody(r.startSignIn.body, body);
     return r.startSignIn.response.parse(await this.signIn.start(b.phone, b.channel, req.ip));
   }
 
   @Post(r.verifySignIn.path)
   @HttpCode(200)
-  async verify(@Body() body: unknown): Promise<Session> {
+  async verify(@Body() body: unknown, @Req() req: FastifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<Session> {
+    logForwarded(this.logForwarded, 'verify', req);
     const b = parseBody(r.verifySignIn.body, body);
-    return r.verifySignIn.response.parse(await this.signIn.verify(b.phone, b.code, b.termsVersion));
+    const web = this.web.wants(req);
+    const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip);
+    if (web) this.web.set(reply, session.refreshToken!);
+    return r.verifySignIn.response.parse(session);
   }
 
   @Post(r.refresh.path)
   @HttpCode(200)
-  async refresh(@Body() body: unknown): Promise<Session> {
+  async refresh(@Body() body: unknown, @Req() req: FastifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<Session> {
     const b = parseBody(r.refresh.body, body);
-    return r.refresh.response.parse(await this.signIn.refresh(b.refreshToken));
+    const web = this.web.wants(req);
+    const token = this.web.tokenOf(req, b, web);
+    if (!token) throw new AppError('UNAUTHENTICATED', ENDED);
+    try {
+      const session = await this.signIn.refresh(token);
+      if (web) this.web.set(reply, session.refreshToken!);
+      return r.refresh.response.parse(web ? webBody(session, !b.refreshToken) : session);
+    } catch (e) {
+      // A cookie that no longer works is taken away, so the browser stops sending it.
+      if (web && !b.refreshToken && e instanceof AppError && e.code === 'UNAUTHENTICATED') this.web.clear(reply);
+      throw e;
+    }
   }
 
   @Post(r.signOut.path)
   @HttpCode(200)
-  async signOut(@Body() body: unknown): Promise<SignOutResponse> {
+  async signOut(@Body() body: unknown, @Req() req: FastifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<SignOutResponse> {
     const b = parseBody(r.signOut.body, body);
-    await this.signIn.signOut(b.refreshToken);
+    const web = this.web.wants(req);
+    const token = this.web.tokenOf(req, b, web);
+    if (token) await this.signIn.signOut(token);
+    if (web) this.web.clear(reply);
     return { ok: true };
   }
 }

@@ -35,7 +35,7 @@ export const refreshTokens = identity.table(
   (t) => [index('refresh_tokens_family_idx').on(t.familyId), index('refresh_tokens_doctor_idx').on(t.doctorId)],
 );
 
-/** One row per code sent, for the server's own send limits (per phone and per client IP). */
+/** One row per code sent, for the server's own send limits (per phone, per phone from one source, per client IP). Purged after 30 days. */
 export const codeSends = identity.table(
   'code_sends',
   {
@@ -46,4 +46,21 @@ export const codeSends = identity.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('code_sends_phone_idx').on(t.phoneE164, t.createdAt), index('code_sends_ip_idx').on(t.ip, t.createdAt)],
+);
+
+/**
+ * One row per check of a sign-in code, for the try limits (per phone, per phone from one source, per IP). Recorded as
+ * `wrong` before the vendor is asked, so parallel checks cannot pass one count; then settled to the real outcome
+ * (`approved`, `expired`), or deleted when the vendor could not be reached. Purged after 30 days, like `code_sends`.
+ */
+export const codeChecks = identity.table(
+  'code_checks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    phoneE164: text('phone_e164').notNull(),
+    ip: text('ip').notNull(),
+    outcome: text('outcome').notNull().default('wrong'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('code_checks_phone_idx').on(t.phoneE164, t.createdAt), index('code_checks_ip_idx').on(t.ip, t.createdAt)],
 );

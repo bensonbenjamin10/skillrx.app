@@ -1,10 +1,13 @@
-import { createClient, SessionManager } from '@skillrx/api-client';
-import type { DoctorSummary, Session } from '@skillrx/contracts';
+import { ApiCallError, createClient, SessionManager } from '@skillrx/api-client';
+import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
 import { forgetSignedOutDoctor } from './signedOut';
-import { sessionStore } from './store';
+import { isWeb, sessionStore } from './store';
+
+/** On the web every call says it is the web app and carries the httpOnly refresh cookie (sent only to /v1/auth). */
+const transport = isWeb ? { headers: { [CLIENT_HEADER]: WEB_CLIENT }, credentials: 'include' as const } : {};
 
 /** Holds the one client and session manager for the app, and whether the doctor is signed in. */
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -13,12 +16,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0);
 
   const { manager, client } = useMemo(() => {
-    const m = new SessionManager({ baseUrl: API_URL }, sessionStore, () => {
+    const m = new SessionManager({ baseUrl: API_URL, ...transport, webCookie: isWeb }, sessionStore, () => {
       forgetSignedOutDoctor();
       setDoctor(null);
       setStatus('signedOut');
     });
-    return { manager: m, client: createClient({ baseUrl: API_URL, getToken: m.getToken }) };
+    return { manager: m, client: createClient({ baseUrl: API_URL, ...transport, getToken: m.getToken }) };
   }, []);
 
   useEffect(() => {
@@ -33,8 +36,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setStatus(s ? 'signedIn' : 'signedOut');
         if (s) manager.current().catch(() => undefined);
       })
-      // Storage that can't be read at start (locked keychain, blocked web storage): ask to sign in, delete nothing.
-      .catch(() => live && setStatus('signedOut'));
+      // Storage that can't be read at start (locked keychain): ask to sign in, delete nothing. On the web the start is a
+      // cookie refresh: offline or a server error there is "unreachable" (Try again), not signed out.
+      .catch((e: unknown) => {
+        if (!live) return;
+        const transient = e instanceof ApiCallError && !['UNAUTHENTICATED', 'FORBIDDEN', 'VALIDATION_FAILED'].includes(e.code);
+        setStatus(isWeb && transient ? 'unreachable' : 'signedOut');
+      });
     return () => {
       live = false;
     };

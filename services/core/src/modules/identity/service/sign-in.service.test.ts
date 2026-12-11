@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { TERMS_VERSION, type CodeChannel } from '@skillrx/contracts';
-import type { Accounts, DoctorRow } from '../repository/accounts';
+import { ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
 import type { RotateResult, Sessions } from '../repository/sessions';
 import { SignInService } from './sign-in.service';
 import { TokenService } from './tokens';
 import type { CheckOutcome, StartOutcome, VerificationPort } from './verification';
 
 const phone = '+919812345678';
+const ip = '1.2.3.4';
+const now = new Date('2026-12-11T10:00:00Z');
 const doctor: DoctorRow = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phoneE164: phone, displayName: null, credentials: null, termsVersion: 'v' };
 
 interface Opts {
@@ -15,12 +17,23 @@ interface Opts {
   refusal?: string;
   last?: string | null;
   rotate?: RotateResult;
+  /** Wrong tries already counted at this phone's code, and from this source. */
+  tries?: { phone: number; source: number };
+  /** No code was sent to the phone in the window. */
+  noCode?: boolean;
+  /** The reservation's lock timed out. */
+  busy?: boolean;
+  /** Recording the vendor's verdict fails. */
+  settleFails?: boolean;
 }
 function setup(opts: Opts = {}) {
   const started: CodeChannel[] = [];
   const revoked: string[] = [];
   const reserved: string[] = [];
   const released: string[] = [];
+  const settled: string[] = [];
+  const checkReleased: string[] = [];
+  let purgedBefore: Date | null = null;
   let checks = 0;
   const verification: VerificationPort = {
     start: async (_p, c) => { started.push(c); return opts.start?.(c) ?? { ok: true }; },
@@ -32,12 +45,28 @@ function setup(opts: Opts = {}) {
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
     setCredentials: async (_id, credentials) => ({ ...doctor, credentials }),
     reserveSend: async (_p, _ip, c) => {
+      if (opts.busy) throw new ReservationBusy();
       if (opts.refusal) return { ok: false, refusal: opts.refusal };
       reserved.push(c);
       return { ok: true, id: `r${reserved.length}` };
     },
     releaseSend: async (id) => { released.push(id); },
     lastUnusedChannel: async () => opts.last ?? null,
+    reserveCheck: async (_p, _ip, _now, _w, decide) => {
+      if (opts.busy) throw new ReservationBusy();
+      if (opts.noCode) return { ok: false, noCode: true };
+      const t = opts.tries ?? { phone: 0, source: 0 };
+      const at = new Date('2026-12-11T09:58:00Z');
+      const counts = { phone: { n: t.phone, oldest: t.phone ? at : null }, source: { n: t.source, oldest: t.source ? at : null }, ipHour: { n: 0, oldest: null } };
+      const refusal = decide(counts);
+      return refusal ? { ok: false, refusal } : { ok: true, id: 'c1', counts };
+    },
+    settleCheck: async (id, outcome) => {
+      if (opts.settleFails) throw new Error('connection reset');
+      settled.push(`${id}:${outcome}`);
+    },
+    releaseCheck: async (id) => { checkReleased.push(id); },
+    purgeCodeLog: async (before) => { purgedBefore = before; return 3; },
   };
   const sessions: Sessions = {
     issue: async () => undefined,
@@ -47,7 +76,7 @@ function setup(opts: Opts = {}) {
     liveSuccessor: async () => null,
   };
   const svc = new SignInService(verification, accounts, sessions, new TokenService({ JWT_SECRET: 'k'.repeat(32) }));
-  return { svc, started, revoked, reserved, released, checks: () => checks };
+  return { svc, started, revoked, reserved, released, settled, checkReleased, checks: () => checks, purgedBefore: () => purgedBefore };
 }
 
 describe('SignInService.start', () => {
@@ -87,12 +116,69 @@ describe('SignInService.start', () => {
 
 describe('SignInService.verify and refresh', () => {
   it('maps a wrong and an expired code to their own codes', async () => {
-    await expect(setup({ check: 'wrong' }).svc.verify(phone, '111111', TERMS_VERSION)).rejects.toMatchObject({ code: 'CODE_INVALID' });
-    await expect(setup({ check: 'expired' }).svc.verify(phone, '111111', TERMS_VERSION)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+    await expect(setup({ check: 'wrong' }).svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_INVALID' });
+    const expired = setup({ check: 'expired' });
+    await expect(expired.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+    expect(expired.settled).toEqual(['c1:expired']);
+  });
+  it('a wrong code says how many tries are left, then that none are and when to come back', async () => {
+    await expect(setup({ check: 'wrong' }).svc.verify(phone, '111111', TERMS_VERSION, ip, now)).rejects.toMatchObject({
+      code: 'CODE_INVALID', message: 'That code is not right. 2 tries left.', details: { triesLeft: 2 },
+    });
+    await expect(setup({ check: 'wrong', tries: { phone: 3, source: 0 } }).svc.verify(phone, '111111', TERMS_VERSION, ip, now)).rejects.toMatchObject({
+      details: { triesLeft: 1 }, message: /1 try left/,
+    });
+    await expect(setup({ check: 'wrong', tries: { phone: 2, source: 2 } }).svc.verify(phone, '111111', TERMS_VERSION, ip, now)).rejects.toMatchObject({
+      details: { triesLeft: 0, retryAfterSeconds: 480 }, message: /No tries left. Try again in 8 minutes/,
+    });
+  });
+  it('a locked-out source is refused before the vendor is asked', async () => {
+    const s = setup({ tries: { phone: 3, source: 3 } });
+    await expect(s.svc.verify(phone, '111111', TERMS_VERSION, ip, now)).rejects.toMatchObject({ code: 'RATE_LIMITED', details: { retryAfterSeconds: 480 } });
+    expect(s.checks()).toBe(0);
+  });
+  it('a check the vendor never judged is un-counted; an approved one is settled', async () => {
+    const down = setup({ check: 'unavailable' });
+    await expect(down.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(down.checkReleased).toEqual(['c1']);
+    const ok = setup();
+    await ok.svc.verify(phone, '111111', TERMS_VERSION, ip);
+    expect(ok.settled).toEqual(['c1:approved']);
+  });
+  it('with no code sent to the phone, a check is CODE_EXPIRED without asking the vendor', async () => {
+    const s = setup({ noCode: true });
+    await expect(s.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+    expect(s.checks()).toBe(0);
+  });
+  it('an approved code signs in even when recording the approval fails', async () => {
+    const s = setup({ settleFails: true });
+    expect((await s.svc.verify(phone, '111111', TERMS_VERSION, ip)).doctor.id).toBe(doctor.id);
+    await expect(setup({ settleFails: true, check: 'expired' }).svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+  });
+  it('a lock timeout on a reservation is RATE_LIMITED, not INTERNAL, and asks no vendor', async () => {
+    const s = setup({ busy: true });
+    await expect(s.svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'RATE_LIMITED', details: undefined });
+    expect(s.checks()).toBe(0);
+    const send = setup({ busy: true });
+    await expect(send.svc.start(phone, 'sms', ip)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    expect(send.started).toEqual([]);
+  });
+  it('refuses a landline or an invalid number on start and verify, before any count or vendor call', async () => {
+    const s = setup();
+    await expect(s.svc.start('+911123456789', undefined, ip)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(s.svc.verify('+915123456789', '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    expect([s.reserved, s.started, s.checks()]).toEqual([[], [], 0]);
+  });
+  it('purges the code log older than 30 days at most once an hour', async () => {
+    const s = setup();
+    s.svc.purgeNowAndThen(now);
+    await Promise.resolve();
+    expect(s.purgedBefore()).toEqual(new Date('2026-11-11T10:00:00Z'));
+    expect(await s.svc.purgeCodeLog(now)).toBe(3);
   });
   it('old terms are TERMS_OUTDATED, without spending a try on the code', async () => {
     const s = setup();
-    await expect(s.svc.verify(phone, '111111', '2020-01-01')).rejects.toMatchObject({ code: 'TERMS_OUTDATED' });
+    await expect(s.svc.verify(phone, '111111', '2020-01-01', ip)).rejects.toMatchObject({ code: 'TERMS_OUTDATED' });
     expect(s.checks()).toBe(0);
   });
   it('a reuse inside the race window whose successor is gone is a retryable CONFLICT and revokes nothing', async () => {
