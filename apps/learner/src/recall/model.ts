@@ -266,7 +266,7 @@ export function summary(r: RecallRun): DoneSummary {
   const notYet = runs.filter((x) => x[x.length - 1]!.rating === 'forgot').length;
   const parts: string[] = [];
   if (!cards) parts.push("You've rated today's cards. Each one comes back on its day.");
-  else if (!notYet) parts.push(cards === 1 ? 'It came back.' : `All ${cards} came back.`);
+  else if (!notYet) parts.push(cards === 1 ? 'It came back.' : cards === 2 ? 'Both came back.' : `All ${cards} came back.`);
   else parts.push(`${cards - notYet} of ${cards} came back.`);
   if (second.length) parts.push(secondTryLine(second.length, second.length === 1 ? second[0]![second[0]!.length - 1] : undefined));
   if (notYet) parts.push(notYet === 1 ? "The one that didn't is back tomorrow." : `The ${notYet} that didn't are back tomorrow.`);

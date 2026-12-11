@@ -24,6 +24,7 @@ export const CARD_MENU = {
   asideFailed: "Couldn't set the card aside. Try again.",
   backFailed: "Couldn't take the card back. It stays set aside.",
   reported: "Reported. Thanks: we'll check this card.",
+  reportedCheck: "Reported. Thanks: we'll look at Rx's check.",
   reportFailed: "Couldn't send the report. Try again.",
   reportLimited: "You've reported a lot today. Try again tomorrow.",
 } as const;

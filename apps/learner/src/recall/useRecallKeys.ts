@@ -12,6 +12,11 @@ export function useRecallKeys(active: boolean, revealed: boolean, onReveal: () =
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      // Esc leaves the answer field (board RecallWeb2: "Esc then Space shows the answer"); what was typed stays.
+      if (typing && e.key === 'Escape') {
+        t.blur();
+        return;
+      }
       // A focused control (a button, a link such as "Open in note", a field) answers Space and Enter itself: leave those
       // to it, also when focus is inside one.
       let control = false;

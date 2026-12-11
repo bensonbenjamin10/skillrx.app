@@ -1,5 +1,6 @@
 import { color, font } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
+import { RX_COPY } from './rx';
 
 /** Beside the card on the web (board "Recall, web"): what today's recall is, and that it is free. */
 export function RecallNote({ cards, minutes }: { cards: number; minutes: number }) {
@@ -9,6 +10,8 @@ export function RecallNote({ cards, minutes }: { cards: number; minutes: number 
       <Text style={styles.body}>
         {`${cards} ${cards === 1 ? 'card' : 'cards'} · misses and guesses first, then cards due today. About ${Math.max(1, minutes)} ${minutes > 1 ? 'minutes' : 'minute'}. Free: recall never uses your reading minutes.`}
       </Text>
+      <Text style={[styles.title, styles.second]}>{RX_COPY.sideTitle}</Text>
+      <Text style={styles.body}>{RX_COPY.side}</Text>
     </View>
   );
 }
@@ -16,5 +19,6 @@ export function RecallNote({ cards, minutes }: { cards: number; minutes: number 
 const styles = StyleSheet.create({
   box: { gap: 12 },
   title: { fontFamily: font.uiSemibold, fontSize: 13, color: color.ink },
+  second: { marginTop: 8 },
   body: { fontFamily: font.ui, fontSize: 13, lineHeight: 19, color: color.muted },
 });

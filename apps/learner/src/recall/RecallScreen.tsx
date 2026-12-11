@@ -19,10 +19,16 @@ import { RecallNote } from './RecallNote';
 import { RecallSource } from './RecallSource';
 import { RecallStates } from './RecallStates';
 import { RecallTopBar } from './RecallTopBar';
+import { RxAnswerField } from './RxAnswerField';
+import { RxSlips } from './RxSlips';
+import { hasVerdict, RxVerdict } from './RxVerdict';
+import { RxWhy } from './RxWhy';
 import { useCardMenu } from './useCardMenu';
 import { useCardSource } from './useCardSource';
 import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
+import { useRx } from './useRx';
+import { useSessionRx } from './useSessionRx';
 
 /** About 20 seconds a card (learning.md), for the note beside the card on the web. */
 const minutesFor = (cards: number) => Math.max(1, Math.round((cards * 20) / 60));
@@ -31,6 +37,8 @@ const minutesFor = (cards: number) => Math.max(1, Math.round((cards * 20) / 60))
 const toToday = () => router.dismissTo('/today');
 /** The note at the block the card came from. Recall stays under it, so back returns to this card as it was left. */
 const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.source.id } });
+/** A block Rx says to re-read after recall (board RecallDone2). */
+const openBlock = (r: { topicSlug: string; blockId: string }) => router.push({ pathname: '/topic/[slug]', params: { slug: r.topicSlug, at: r.blockId } });
 /**
  * Today's topic after recall, in recall's place, so back from the note is Today. When recall was opened over that same
  * note (the limit sheet), it goes back to it instead: the note is never on the stack twice.
@@ -71,7 +79,12 @@ export function RecallScreen() {
   const at = run && card ? progress(run) : null;
   const finished = useMemo(() => (run && done ? summary(run) : null), [run, done]);
   const source = useCardSource(card, split);
-  useRecallKeys(!!card, run?.revealed ?? false, reveal, rate);
+  const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
+  const rx = useRx(run, card, turnKey, reveal);
+  // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
+  const slips = useSessionRx(run?.sessionId ?? null, done && waiting === 0);
+  // Every way of showing the answer (the card, Space, the buttons) goes through Rx, so a check on its way is dropped.
+  useRecallKeys(!!card, run?.revealed ?? false, rx.show, rate);
   const onOpen = useCallback(() => card && openNote(card), [card]);
   const rated = run ? ratedCards(run) : 0;
   const onClose = useCallback(() => {
@@ -102,13 +115,21 @@ export function RecallScreen() {
     return (
       <Screen kind="recall" header={header} overlay={overlay} footer={layout.pinnedActions ? actions : undefined}>
         {offline}
-        <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} />
+        <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} slips={slips ? <RxSlips rx={slips} onOpen={openBlock} /> : null} />
         {layout.pinnedActions ? null : <View style={styles.actionsWide}>{actions}</View>}
       </Screen>
     );
   }
 
-  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={reveal} onRate={rate} />;
+  const checking = rx.turn.phase === 'checking';
+  const rxButtons = { draft: rx.turn.draft.trim().length > 0, checking, both: !!rx.angle, onCheck: () => void rx.check(), onShow: rx.show, suggested: rx.turn.check?.suggested ?? null };
+  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} />;
+  const onReportCheck = () => {
+    const c = rx.turn.check;
+    menu.report(card!, { reason: `Rx check${c ? ` (${c.verdict})` : ''} on "${rx.turn.sent ?? ''}"${c ? `: ${c.line}` : ''}`, onDone: rx.markReported });
+  };
+  const field = <RxAnswerField value={rx.turn.draft} onChange={rx.setDraft} onSubmit={() => void rx.check()} disabled={checking} oneLine={layout.layoutClass === 'desktop'} />;
+  const checked = hasVerdict(rx.turn) ? <RxVerdict turn={rx.turn} online={online} onOpenNote={onOpen} onCheckAgain={() => void rx.check()} /> : null;
   const cardView = (
     <RecallCardView
       key={`${card!.id}:${run.answered}:${run.aside.length}`}
@@ -117,9 +138,13 @@ export function RecallScreen() {
       wide={wide}
       position={`Card ${at!.at} of ${at!.of}`}
       focus={run.given.length > 0 || menu.moved}
-      onReveal={reveal}
+      onReveal={rx.show}
       onOpenNote={onOpen}
       withSource={!split}
+      angle={rx.angle}
+      field={field}
+      checked={checked}
+      verdict={<RxWhy turn={rx.turn} onReport={onReportCheck} />}
     />
   );
   const cardMenu = <CardMenu open={menu.open} place={layout.menu} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;
