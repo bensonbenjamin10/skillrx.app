@@ -13,7 +13,7 @@ const ITEMS = [
  * The app's navigation (boards "Today", "Today, tablet", "Today, web"): a tab bar on phones, a rail on tablets, a
  * sidebar with the brand on the web. Path, Library and Live join it when they are built; Me holds sign-out for now.
  */
-export function AppNav({ kind, onMe }: { kind: NavKind; onMe: () => void }) {
+export function AppNav({ kind, onMe, meOpen = false }: { kind: NavKind; onMe: () => void; meOpen?: boolean }) {
   const wide = kind === 'sidebar';
   return (
     <View style={kind === 'bar' ? styles.bar : wide ? styles.sidebar : styles.rail} accessibilityRole="tablist">
@@ -24,7 +24,8 @@ export function AppNav({ kind, onMe }: { kind: NavKind; onMe: () => void }) {
         </View>
       )}
       {ITEMS.map((it) => {
-        const active = it.key === 'today';
+        // While Me's menu is open, Me is the active tab (round 2, A44).
+        const active = it.key === (meOpen ? 'me' : 'today');
         const tint = active ? (kind === 'bar' ? color.teal : color.tealText) : color.muted;
         const bg = active && kind !== 'bar' ? color.tealTint : color.surface;
         return (

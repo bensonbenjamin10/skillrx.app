@@ -57,7 +57,7 @@ export function TodayScreen() {
   const hideFlash = useCallback(() => setFlash(null), []);
   const overlay = <Toast text={flash} onDone={hideFlash} />;
   const name = load.state === 'ready' ? load.data.name : null;
-  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
+  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} meOpen={me} />;
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
   // history row), never in onboarding's step-by-step saves.
