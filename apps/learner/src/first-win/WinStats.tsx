@@ -1,14 +1,16 @@
 import type { TopicSummary } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
+import { sectionsRead } from './stats';
 
 /**
  * What the doctor did in the note, counted by the server (board "First win"), and the cards it made (R1-07) with the
  * line that says tomorrow starts with them.
  */
 export function WinStats({ summary, cards }: { summary: TopicSummary; cards: number | null }) {
+  const sections = sectionsRead(summary);
   const tiles = [
-    { value: String(summary.sections), label: summary.sections === 1 ? 'section read' : 'sections read' },
+    { value: String(sections), label: sections === 1 ? 'section read' : 'sections read' },
     summary.checksAnswered
       ? { value: `${summary.checksRight} of ${summary.checksAnswered}`, label: summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },

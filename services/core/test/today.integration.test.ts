@@ -162,6 +162,8 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(first.json).toMatchObject({ firstFinish: true, summary: { checks: 6, checksAnswered: 2, checksRight: 1 } });
     // Sections, as the reader's "In this note" lists them (the note's top-level headings), never its blocks (A3-03).
     expect(first.json.summary.sections).toBe(5);
+    // Older builds read blocksRead without parsing the response: it still comes, with the section count.
+    expect(first.json.summary.blocksRead).toBe(5);
     // Finishing again (a retry, a second device) keeps the first finish, and is not a first win again.
     const again = await call('POST', `${L}/complete`, { readingSeconds: 60 });
     expect(again.json).toMatchObject({ completedAt: first.json.completedAt, firstFinish: false });

@@ -8,8 +8,11 @@ import type { AnswerKey, StoredAttempt } from './model';
 export function summarize(key: AnswerKey, counted: StoredAttempt[]): TopicSummary {
   const checks = new Set(key.checkIds);
   const answered = counted.filter((a) => a.phase === 'note' && checks.has(a.questionId));
+  const sections = key.sectionIds.length;
   return {
-    sections: key.sectionIds.length,
+    sections,
+    // Builds before the section count read `blocksRead`; they get the same number (deprecated, see the contract).
+    blocksRead: sections,
     checks: checks.size,
     checksAnswered: answered.length,
     checksRight: answered.filter((a) => a.correct).length,
