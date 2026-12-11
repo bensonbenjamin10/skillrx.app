@@ -31,6 +31,13 @@ describe('GeminiAdapter', () => {
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: { type: 'object' }, maxOutputTokens: 100, temperature: 0.1 },
     });
   });
+  it('sends low effort as thinkingLevel and times out as AI_TIMEOUT', async () => {
+    const { f, a } = adapter(reply(200, answer([{ text: '{}' }])));
+    await a.generate({ ...req, effort: 'low', timeoutMs: 3000 });
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+    const timeout = Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+    expect(await adapter(timeout).a.generate(req)).toEqual({ ok: false, code: 'AI_TIMEOUT' });
+  });
   it('drops thought parts and joins the rest', async () => {
     const { a } = adapter(reply(200, answer([{ text: 'thinking', thought: true }, { text: '{"a":' }, { text: '1}' }])));
     expect(await a.generate(req)).toMatchObject({ ok: true, text: '{"a":1}' });

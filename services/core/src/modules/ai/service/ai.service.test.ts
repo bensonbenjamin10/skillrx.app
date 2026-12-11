@@ -16,7 +16,7 @@ describe('AiService.structured', () => {
   });
   it('sends the schema as JSON Schema with defaults and returns the checked value', async () => {
     const port = portOf(ok('{"answer":"yes","n":2}'));
-    expect(await new AiService(port).structured(ask)).toEqual({ ok: true, value: { answer: 'yes', n: 2 }, usage: { inputTokens: 3, outputTokens: 4, thoughtTokens: 0 } });
+    expect(await new AiService(port).structured(ask)).toMatchObject({ ok: true, value: { answer: 'yes', n: 2 }, usage: { inputTokens: 3, outputTokens: 4, thoughtTokens: 0 }, model: 'm' });
     const req = port.generate.mock.calls[0]![0];
     expect(req).toMatchObject({ purpose: 'test', system: 'sys', prompt: 'p', maxOutputTokens: 4096 });
     expect(req).not.toHaveProperty('temperature');

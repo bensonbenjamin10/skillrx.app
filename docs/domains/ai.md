@@ -1,7 +1,8 @@
 # ai
 
-Owns Rx's model calls (canon 01: drafting, review, explanation). No tables and no routes: other contexts call its
-services, and the routes that use them (Ask Rx, Rx in recall) belong to the contexts that own those screens. Built as
+Owns Rx's model calls (canon 01: drafting, review, explanation). No tables. Its one route is the admins' probe
+(`GET /v1/admin/ai/probe`, the connector's `check_ai`): one tiny low-effort call, its result kept a minute. Other
+contexts call its services, and the routes that use them (Ask Rx, Rx in recall) belong to the contexts that own those screens. Built as
 scaffolding (R0-012) for R1-21 *Ask about this* and Rx in recall (Recall revision 2); neither flow is built until its
 boards are checked.
 
@@ -15,7 +16,8 @@ boards are checked.
   25 s timeout, thought parts dropped, temperature sent only when a caller sets one (Gemini 3 advises its default),
   `maxOutputTokens` 4096 by default because thinking counts against it; thinking tokens logged as `thoughtTokens`.
   Withheld finish reasons (safety, recitation, `OTHER`, …) are `AI_REFUSED`; an unknown one is logged
-  `GEMINI_UNKNOWN_FINISH`. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
+  `GEMINI_UNKNOWN_FINISH`. A call may set `effort: low` (sent as `thinkingConfig.thinkingLevel: low`) and its own
+  `timeoutMs`. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
   `GEMINI_API_KEY` is set, else none. Model from `GEMINI_MODEL` (default `gemini-3.8-flash`; a model code only).
 
 ## Services
@@ -33,7 +35,7 @@ boards are checked.
 
 ## Typed failures
 
-`AI_NOT_CONFIGURED` (no key) · `AI_UNAVAILABLE` (network, timeout, 5xx) · `AI_RATE_LIMITED` (429) · `AI_REFUSED`
+`AI_NOT_CONFIGURED` (no key) · `AI_TIMEOUT` (no answer within the call's `timeoutMs`; default 25 s) · `AI_UNAVAILABLE` (network, timeout, 5xx) · `AI_RATE_LIMITED` (429) · `AI_REFUSED`
 (prompt blocked or reply withheld: safety, recitation) · `AI_BAD_OUTPUT` (cut off, empty, not JSON, not the schema) ·
 `AI_REJECTED` (the vendor refused our request: key, model, body) · `AI_QUESTION_INVALID`, `AI_NO_PASSAGES` (grounded
 answers, checked before any call). Vendor detail is logged as `GEMINI_*` codes.

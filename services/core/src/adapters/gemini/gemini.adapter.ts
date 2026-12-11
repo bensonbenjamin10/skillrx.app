@@ -4,7 +4,7 @@ import { log } from '../../platform/log';
 /**
  * Gemini through its REST API (fetch, no SDK): POST /v1beta/models/{model}:generateContent with `x-goog-api-key`,
  * `systemInstruction`, one user turn, and `generationConfig.responseMimeType: application/json` +
- * `responseJsonSchema`. https://ai.google.dev/api/generate-content · https://ai.google.dev/gemini-api/docs/structured-output
+ * `responseJsonSchema`; `effort: low` sends `thinkingConfig.thinkingLevel: low` (Gemini 3). https://ai.google.dev/api/generate-content · https://ai.google.dev/gemini-api/docs/structured-output
  * Thought parts (`thought: true`) are not the answer and are dropped.
  */
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -41,6 +41,7 @@ export class GeminiAdapter implements AiPort {
         responseJsonSchema: req.jsonSchema,
         maxOutputTokens: req.maxOutputTokens,
         ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+        ...(req.effort ? { thinkingConfig: { thinkingLevel: req.effort } } : {}),
       },
     };
     let res: Response;
@@ -49,11 +50,12 @@ export class GeminiAdapter implements AiPort {
         method: 'POST',
         headers: { 'x-goog-api-key': this.cfg.apiKey, 'content-type': 'application/json' },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(req.timeoutMs ?? TIMEOUT_MS),
       });
     } catch (e) {
-      log.warn('GEMINI_UNREACHABLE', 'gemini unreachable', { purpose: req.purpose, error: e instanceof Error ? e.name : 'unknown' });
-      return { ok: false, code: 'AI_UNAVAILABLE' };
+      const name = e instanceof Error ? e.name : 'unknown';
+      log.warn('GEMINI_UNREACHABLE', 'gemini unreachable', { purpose: req.purpose, error: name });
+      return { ok: false, code: name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_UNAVAILABLE' };
     }
     if (res.status !== 200) {
       const err = (await res.json().catch(() => ({}))) as { error?: { status?: string } };
