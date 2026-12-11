@@ -1,5 +1,5 @@
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
+import { appLayoutFor, chipsPerRowFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -49,4 +49,13 @@ export function useFormTop(): number {
  */
 export function hasFinePointer(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
+}
+
+/**
+ * How many equal chips share a row in the current window's column (see {@link chipsPerRowFor}). A tablet card's padding
+ * still leaves its column far wider than four chips need.
+ */
+export function useChipsPerRow(count: number, kind: ContentKind, aside = false): number {
+  const { width } = useWindowDimensions();
+  return chipsPerRowFor(layoutFor(width, kind, aside).contentWidth, count);
 }

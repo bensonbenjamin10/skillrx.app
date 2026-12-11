@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
+import { chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -128,5 +128,13 @@ describe('bottom sheet (A17)', () => {
     expect(sheetLayoutFor(834)).toEqual({ layoutClass: 'tablet', width: 640, centred: true });
     expect(sheetLayoutFor(1440)).toEqual({ layoutClass: 'desktop', width: 640, centred: true });
     expect(sheetLayoutFor(640)).toEqual({ layoutClass: 'tablet', width: 576, centred: true });
+  });
+  it('keeps four equal chips in a row only where each fits its longest label; otherwise rows of two', () => {
+    const phone = (w: number) => chipsPerRowFor(layoutFor(w, 'form').contentWidth, 4);
+    expect(phone(320)).toBe(2);
+    expect(phone(390)).toBe(2);
+    expect(phone(430)).toBe(4);
+    expect(chipsPerRowFor(layoutFor(834, 'form').contentWidth - 64, 4)).toBe(4); // a tablet's carded column
+    expect(chipsPerRowFor(100, 2)).toBe(2);
   });
 });

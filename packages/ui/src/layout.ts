@@ -237,3 +237,15 @@ export function recallLayoutFor(width: number): RecallLayout {
   const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
   return { ...l, ...frame, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
 }
+
+/**
+ * Equal chips sharing one row (the four reminder times): each needs room for its longest label on one line at the label
+ * size ("10:45 pm" is 67 wide in Inter 600 at 15) plus its side padding and outline. Where the column cannot give every
+ * chip that, the row becomes rows of two: type is never shrunk to fit and a label never ends in "…" (round 2, A30).
+ */
+export const CHIP_ROW = { gap: 8, minChip: 86 } as const;
+
+export function chipsPerRowFor(columnWidth: number, count: number): number {
+  const each = (columnWidth - CHIP_ROW.gap * (count - 1)) / count;
+  return each >= CHIP_ROW.minChip ? count : Math.min(count, 2);
+}

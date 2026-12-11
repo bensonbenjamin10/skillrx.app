@@ -1,5 +1,5 @@
 export * from './layout';
-export { useAppLayout, useDialogLayout, useFormTop, hasFinePointer, useLayout, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
+export { useAppLayout, useChipsPerRow, useDialogLayout, useFormTop, hasFinePointer, useLayout, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
 export { Button, type ButtonProps } from './Button';
