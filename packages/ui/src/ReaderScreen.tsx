@@ -1,7 +1,7 @@
 import type { ReactNode, RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useReaderLayout } from './useLayout';
+import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** What the reader needs of its scroll view: to scroll to a place in the note. */
 export interface Scroller {
@@ -32,9 +32,18 @@ export interface ReaderScreenProps {
 
 /**
  * The note reader's frame (CLAUDE.md §3 rule 9): full viewport, safe area, the column's measure and the side panels all
- * come from the layout seam (`readerLayoutFor`); the reader never measures the window itself.
+ * come from the layout seam (`readerLayoutFor`); the reader never measures the window itself. Everything inside reads
+ * the frame with the panel open or closed as it is here.
  */
-export function ReaderScreen({ children, background, header, sections, panel, overlay, edge, scrollRef, onScroll }: ReaderScreenProps) {
+export function ReaderScreen(props: ReaderScreenProps) {
+  return (
+    <ReaderPanelOpen.Provider value={!!props.panel}>
+      <ReaderFrame {...props} />
+    </ReaderPanelOpen.Provider>
+  );
+}
+
+function ReaderFrame({ children, background, header, sections, panel, overlay, edge, scrollRef, onScroll }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, panelWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   return (
@@ -54,8 +63,8 @@ export function ReaderScreen({ children, background, header, sections, panel, ov
         >
           <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
         </ScrollView>
-        {/* No panel yet (nothing to explain): its width stays as open page, so the column never moves when one opens. */}
-        {panelWidth > 0 ? panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : <View style={{ width: panelWidth }} /> : null}
+        {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
+        {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
       </View>
       {overlay}
     </SafeAreaView>

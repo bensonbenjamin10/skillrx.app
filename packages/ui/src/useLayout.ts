@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
@@ -13,10 +14,13 @@ export function useButtonRowStacks(): boolean {
   return buttonRowStacksAt(width);
 }
 
-/** The note reader's frame for the current window: column, section list and explanation panel. */
+/** Whether the reader's explanation panel is open: set by `ReaderScreen` for everything inside it. */
+export const ReaderPanelOpen = createContext(false);
+
+/** The note reader's frame for the current window (and, inside `ReaderScreen`, whether its panel is open). */
 export function useReaderLayout(): ReaderLayout {
   const { width } = useWindowDimensions();
-  return readerLayoutFor(width);
+  return readerLayoutFor(width, useContext(ReaderPanelOpen));
 }
 
 /** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */

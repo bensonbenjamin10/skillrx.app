@@ -24,7 +24,7 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   form: { phone: null, tablet: 520, desktop: 560 },
   /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
   chat: { phone: null, tablet: 520, desktop: 560 },
-  reader: { phone: null, tablet: 600, desktop: 620 },
+  reader: { phone: null, tablet: 600, desktop: 680 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
@@ -72,9 +72,15 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
  * panel on the right when the window has room for them beside a comfortable column; on phones and narrow tablets the
  * note takes the whole width and explanations open as a bottom sheet. `markLane` is room left of the column for the
  * margin marks on phones (on wider windows the gutter holds them).
+ *
+ * Round 3 (A3-10, B3-01): no empty space is held for a panel that is not open. With the panel closed the column is
+ * centred in the room right of the section list; when it opens the column moves left to make room, and on a tablet
+ * the section list gives way to it (the web keeps both).
  */
 export interface ReaderLayout extends Layout {
+  /** The section list's width now: 0 where there is no room, or on a tablet while the panel is open. */
   sectionsWidth: number;
+  /** The panel's width where the window has room for one (whether or not it is open); 0: explanations open as a sheet. */
   panelWidth: number;
   markLane: number;
   /**
@@ -101,7 +107,7 @@ export const READER_ASIDES = {
  */
 export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
-export function readerLayoutFor(width: number): ReaderLayout {
+export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
@@ -109,9 +115,11 @@ export function readerLayoutFor(width: number): ReaderLayout {
     return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
   }
   const sizes = READER_ASIDES[layoutClass];
-  const sectionsWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections ? sizes.sections : 0;
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
-  const available = Math.max(0, width - sectionsWidth - panelWidth - gutter * 2);
+  const open = panelOpen && panelWidth > 0;
+  const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
+  const sectionsWidth = roomForSections && (layoutClass === 'desktop' || !open) ? sizes.sections : 0;
+  const available = Math.max(0, width - sectionsWidth - (open ? panelWidth : 0) - gutter * 2);
   const cap = MAX_WIDTH.reader[layoutClass]!;
   const contentWidth = Math.min(cap, available);
   const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);

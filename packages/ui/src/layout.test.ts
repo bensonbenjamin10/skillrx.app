@@ -13,7 +13,7 @@ describe('layout seam', () => {
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
     expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
-    expect(layoutFor(1440, 'reader').contentWidth).toBe(620);
+    expect(layoutFor(1440, 'reader').contentWidth).toBe(680);
   });
   it('never exceeds the window in a narrow split view', () => {
     expect(layoutFor(620, 'feed').contentWidth).toBe(620 - 64);
@@ -34,27 +34,35 @@ describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
     expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, markLane: 14, contentWidth: 336, sectionsWidth: 0, panelWidth: 0 });
   });
-  it('tablet landscape: sections and the explanation panel beside the column (board "Reader, tablet")', () => {
-    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 580 });
+  it('tablet landscape: sections beside a centred 600 column; an open panel takes the sections\' place (A3-10, B3-01)', () => {
+    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 600 });
+    // Closed: the column is centred in the room right of the sections, equal margins either side.
+    const closed = readerLayoutFor(1194);
+    expect(closed.columnLeft - 220).toBe(1194 - closed.columnLeft - closed.contentWidth);
+    // Open: the section list gives way, the panel is beside the column.
+    expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 32 + (1194 - 330 - 64 - 600) / 2 });
   });
   it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
-  it('web: wider panels and the 620 measure (board "Reader, web")', () => {
-    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
+  it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {
+    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 680, columnLeft: 280 + 40 + (1440 - 280 - 80 - 680) / 2 });
+    expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, contentWidth: 680, columnLeft: 280 + 40 + 10 });
   });
   it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
     expect(readerLayoutFor(390).wideWidth).toBe(336);
     expect(readerLayoutFor(834).wideWidth).toBe(760);
-    expect(readerLayoutFor(1194).wideWidth).toBe(580);
-    expect(readerLayoutFor(1440).wideWidth).toBe(700);
+    expect(readerLayoutFor(1194).wideWidth).toBe(760);
+    expect(readerLayoutFor(1194, true).wideWidth).toBe(760);
+    expect(readerLayoutFor(1440).wideWidth).toBe(900);
+    expect(readerLayoutFor(1440, true).wideWidth).toBe(700);
     expect(readerLayoutFor(1920).wideWidth).toBe(900);
   });
   it('says where the column starts, for the top bar to line up with it (A21)', () => {
     expect(readerLayoutFor(834).columnLeft).toBe(117);
-    expect(readerLayoutFor(1194).columnLeft).toBe(252);
-    expect(readerLayoutFor(1440).columnLeft).toBe(360);
+    expect(readerLayoutFor(1194).columnLeft).toBe(220 + 32 + 155);
+    expect(readerLayoutFor(1440).columnLeft).toBe(520);
   });
 });
 
