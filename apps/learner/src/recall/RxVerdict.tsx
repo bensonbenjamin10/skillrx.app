@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn, verdictTone } from './rx';
 
 /** Rx's check has something to show: the doctor sent an answer and Rx answered or gave way. */
-export const hasVerdict = (t: RxTurn): boolean => (t.phase === 'checked' || t.phase === 'unchecked') && !!t.sent;
+export const hasVerdict = (t: RxTurn): boolean => (t.phase === 'checked' || t.phase === 'unchecked' || (t.phase === 'checking' && t.again)) && !!t.sent;
 
 /**
  * Above the answer (board RecallChecked): what the doctor wrote and Rx's one line (amber for close and not yet), with
@@ -31,7 +31,9 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
       ) : (
         <View style={styles.row}>
           <Text style={[styles.could, styles.grow]}>{RX_COPY.couldNot}</Text>
-          {online ? (
+          {turn.phase === 'checking' ? (
+            <Text style={styles.againText}>{RX_COPY.checking}</Text>
+          ) : online ? (
             <Pressable accessibilityRole="button" onPress={onCheckAgain} style={styles.again}>
               <Text style={styles.againText}>{RX_COPY.checkAgain}</Text>
             </Pressable>

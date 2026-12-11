@@ -25,9 +25,11 @@ export interface RxTurn {
   check: RecallCheck | null;
   /** The doctor reported this check: the link says so and is not offered again. */
   reported: boolean;
+  /** Check again after Rx gave way: the answer is already showing, so "You wrote" stays while Rx checks. */
+  again: boolean;
 }
 
-export const freshTurn = (): RxTurn => ({ draft: '', phase: 'idle', sent: null, check: null, reported: false });
+export const freshTurn = (): RxTurn => ({ draft: '', phase: 'idle', sent: null, check: null, reported: false, again: false });
 
 /** Whether a typed answer is waiting: the reveal button becomes "Check my answer". */
 export const hasDraft = (t: RxTurn): boolean => t.draft.trim().length > 0;
@@ -55,7 +57,8 @@ export const RX_COPY = {
   explain: 'Saying it beats recognising it. Rx checks your answer against your note on this.',
   check: 'Check my answer',
   checking: 'Checking…',
-  justShow: 'Show answer',
+  show: 'Show answer',
+  justShow: 'Just show the answer',
   typedHint: 'Typed something? The button becomes Check my answer.',
   checkAgain: 'Check again',
   reported: 'Reported',

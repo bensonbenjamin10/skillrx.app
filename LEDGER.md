@@ -51,3 +51,11 @@ Breadth items (below the line) start only when the spine is walkable end to end.
 | R1-23 | Search: quick keyword pass + hybrid meaning pass, scopes, short cited Rx answer, preview on tablet and web | 11 | SearchPhone, SearchWeb | R1-03 | todo | | |
 | R1-24 | Pen: ink anchored to blocks, tools, lasso to Rx / card / text, my marks | 11 | PenTablet, PenPhone | R1-04 | todo | | |
 | R1-25 | Listen mode with spoken checks | 11 | Listen | R1-04 | todo | | |
+
+## Decisions and standing items (Benson, 11 Dec 2026; Decision Log D-27 to D-31)
+
+- **Live classes (Cloudflare)** start only after every planned and approved learner feature is built (through pen, listen and the rest). Never started by an agent alone: planned and built only when Benson is at his desk. Reuse what themedico and plan-alpha already have (Cloudflare architecture, teacher and student surfaces, recording).
+- **Harrison's page numbers** stay estimates, documented; revisit last.
+- **Pre-prod checklist:** remind Benson to set Cloudflare `core` to DNS only before production.
+- **Console (admin.skillrx.app)** comes after the whole learner side. Until then, and after every build, the admin MCP connector (`/mcp`) must expose any new admin capability.
+- Deferred review items recorded in the rows above are accepted.

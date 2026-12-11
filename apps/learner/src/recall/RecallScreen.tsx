@@ -81,8 +81,10 @@ export function RecallScreen() {
   const source = useCardSource(card, split);
   const turnKey = run && card ? `${card.id}:${run.answered}:${run.aside.length}` : '';
   const rx = useRx(run, card, turnKey, reveal);
-  const slips = useSessionRx(run?.sessionId ?? null, done);
-  useRecallKeys(!!card, run?.revealed ?? false, reveal, rate);
+  // Rx's slips are read once every rating has reached the server (and again when the line empties after being offline).
+  const slips = useSessionRx(run?.sessionId ?? null, done && waiting === 0);
+  // Every way of showing the answer (the card, Space, the buttons) goes through Rx, so a check on its way is dropped.
+  useRecallKeys(!!card, run?.revealed ?? false, rx.show, rate);
   const onOpen = useCallback(() => card && openNote(card), [card]);
   const rated = run ? ratedCards(run) : 0;
   const onClose = useCallback(() => {
@@ -121,7 +123,7 @@ export function RecallScreen() {
 
   const checking = rx.turn.phase === 'checking';
   const rxButtons = { draft: rx.turn.draft.trim().length > 0, checking, both: !!rx.angle, onCheck: () => void rx.check(), onShow: rx.show, suggested: rx.turn.check?.suggested ?? null };
-  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={reveal} onRate={rate} rx={rxButtons} />;
+  const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={rx.show} onRate={rate} rx={rxButtons} />;
   const onReportCheck = () => {
     const c = rx.turn.check;
     menu.report(card!, { reason: `Rx check${c ? ` (${c.verdict})` : ''} on "${rx.turn.sent ?? ''}"${c ? `: ${c.line}` : ''}`, onDone: rx.markReported });
@@ -136,7 +138,7 @@ export function RecallScreen() {
       wide={wide}
       position={`Card ${at!.at} of ${at!.of}`}
       focus={run.given.length > 0 || menu.moved}
-      onReveal={reveal}
+      onReveal={rx.show}
       onOpenNote={onOpen}
       withSource={!split}
       angle={rx.angle}

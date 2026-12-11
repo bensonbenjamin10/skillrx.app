@@ -2,7 +2,7 @@ import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
 import { color, font, radius, space } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
 import { ratingHint, type ForgotNext } from './model';
 import { RX_COPY } from './rx';
@@ -36,10 +36,13 @@ const RATINGS: ReadonlyArray<{ rating: RecallRating; label: string }> = [
 export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx }: { card: RecallCard; revealed: boolean; forgot: ForgotNext; onReveal: () => void; onRate: (r: RecallRating) => void; rx?: RxButtons }) {
   const ask = useFocusWhen<ComponentRef<typeof Text>>(revealed);
   const suggested = revealed ? (rx?.suggested ?? null) : null;
+  // The lock starts when the answer opens or Rx's suggestion moves the filled button, never on a re-mount (a resize).
   const openedAt = useRef(0);
-  useEffect(() => {
-    if (revealed) openedAt.current = Date.now();
-  }, [revealed]);
+  const was = useRef({ revealed, suggested });
+  useLayoutEffect(() => {
+    if (revealed && (!was.current.revealed || was.current.suggested !== suggested)) openedAt.current = Date.now();
+    was.current = { revealed, suggested };
+  }, [revealed, suggested]);
   const onRateNow = (r: RecallRating) => {
     if (Date.now() - openedAt.current >= RATE_LOCK_MS) onRate(r);
   };
@@ -72,7 +75,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx }: 
       ) : pair ? (
         <View style={styles.row}>
           <Pressable accessibilityRole="button" onPress={show} style={({ pressed }) => [styles.button, styles.plain, pressed && styles.dim]}>
-            <Text style={styles.label}>{RX_COPY.justShow}</Text>
+            <Text style={styles.label}>{rx.both ? RX_COPY.justShow : RX_COPY.show}</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
