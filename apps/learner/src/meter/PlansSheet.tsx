@@ -81,7 +81,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
             <View style={styles.grid} accessibilityRole="list">
               {data.benefits.map((b) => (
                 <View key={b} style={styles.cell}>
-                  <Text style={styles.tick}>✓</Text>
+                  <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
                   <Text style={styles.benefit}>{b}</Text>
                 </View>
               ))}
