@@ -1,6 +1,6 @@
 # ADR-0009 — Every learner action is agent-callable through one action layer
 
-- **Status:** Accepted (Benson approved the plan, 11 Dec 2026, 00:19 IST 12 Dec). Open questions below are still his to answer; defaults apply until he does.
+- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Open questions below are still his to answer; defaults apply until he does.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** ADR-0008 (anchors and media blocks), ADR-0004 (the admin connector acts through the admin's own routes),

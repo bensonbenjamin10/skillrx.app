@@ -1,6 +1,6 @@
 # ADR-0008 — The note is a typed block model with media, native from day one
 
-- **Status:** Accepted (Benson approved the plan, 11 Dec 2026, 00:19 IST 12 Dec). Open questions below are still his to answer; defaults apply until he does.
+- **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Open questions below are still his to answer; defaults apply until he does.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** ADR-0003 (content packs are data), ADR-0009 (every learner action is agent-callable), canon 04, 05, 07;
