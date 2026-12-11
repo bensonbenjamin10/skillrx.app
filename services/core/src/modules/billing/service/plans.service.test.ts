@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { billingConfig } from './config';
+import { PlansService, spread } from './plans.service';
+
+describe('plans', () => {
+  it('are configured placeholders: ₹3,999 a year (recommended) and ₹499 a month; checkout not open yet', () => {
+    const r = new PlansService(billingConfig(undefined)).plans();
+    expect(r.plans.map((p) => [p.id, p.priceInr, p.recommended])).toEqual([['yearly', 3999, true], ['monthly', 499, false]]);
+    expect(r).toMatchObject({ checkoutAvailable: false, freeMinutesPerDay: 15 });
+  });
+  it('spread the price per month and per day', () => {
+    expect(spread(3999, 'year')).toEqual({ perMonthInr: 333, perDayInr: 11 });
+    expect(spread(499, 'month')).toEqual({ perMonthInr: 499, perDayInr: 17 });
+  });
+  it('the free minutes come from the env when set', () => {
+    expect(billingConfig(30).meter.freeMinutesPerDay).toBe(30);
+    expect(() => billingConfig(-1)).toThrow();
+  });
+});

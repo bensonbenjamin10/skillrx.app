@@ -44,7 +44,7 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
   question keeps its answer across versions (content's anchor rule), so a doctor reading a version that was just
   superseded is graded the same. Each attempt keeps the option it was graded against (`correct_option`).
 - **The first answer counts; the rest are practice.** The first answer per (doctor, topic, question, phase) is
-  `counted`, whatever the version; later ones are kept with `counted = false` for mastery and "Still confused?", and
+  `counted`, whatever the version; later ones are kept with `counted = false` for "Still confused?" (never for mastery), and
   move no mark. A republish therefore keeps the marks, the warm-up done and the quick checks answered. A counted
   answer applies while its question is in the live version with the answer it was graded against (content refuses a
   changed answer under a kept id; a question removed and later re-added with another answer stops applying, and the
@@ -62,8 +62,20 @@ and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, posi
 - **Margin marks** (canon 07 part 4): for each counted answer that applies to the live version, the blocks the question `teaches` get
   `knew` (teal tick) when it was right, `missed` (amber dot) when wrong; when several answers touch one block, the latest
   decides (a warm-up miss put right by the in-note question becomes a tick). Marks never hide, fold or reorder anything.
-- **Not here yet:** the meter (R1-08) decides access by plan; cards from misses and confidently wrong answers (R1-07);
-  peer % by cohort; block mastery.
+- **The meter's limit holds here** (R1-08, `docs/domains/billing.md`). Before a position save or a new answer is
+  recorded, learning asks its `READING_GATE` port (`service/reading-gate.ts`, bound to billing's
+  `ReadingAccessService` in `app.module.ts`, so learning never imports billing). At the limit, in a metered topic, a
+  save or an answer past the later of the block where free time ran out and the doctor's saved place is refused with
+  **402 `METER_LIMIT`** and nothing is written. An answer sits at the block that shows the quick check (content's
+  `checkBlockIds`); a warm-up answer at the note's first block; another question at the first block it teaches. The
+  taster and doctors with a plan are never refused. A replay of an answer already recorded is not asked again.
+- **Practice is bounded and never weighs** (R1-04 review L10, `domain/practice.ts`). A practice answer (the question
+  already has its counted answer in this phase) is refused with **429 `RATE_LIMITED`** when the doctor gave 30 or
+  more practice answers in the last 10 minutes (server time, every topic; logged `LEARNING_PRACTICE_RATE_LIMITED`).
+  The counted first answer is never limited. Practice feeds only "Still confused?" (misses); margin marks, the first
+  win's numbers and Today read counted answers only, and block mastery (canon 07 part 9, later) must weigh counted
+  answers only.
+- **Not here yet:** cards from misses and confidently wrong answers (R1-07); peer % by cohort; block mastery.
 
 ## Clients
 

@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
-import { and, asc, count, eq } from 'drizzle-orm';
+import { and, asc, count, eq, gte } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { NewAttempt, StoredAttempt } from '../domain/model';
 import type { Attempts } from './attempts';
@@ -54,6 +54,23 @@ export class DrizzleAttempts implements Attempts {
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true)))
       .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
     return rows.map(toAttempt);
+  }
+
+  async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {
+    const [r] = await this.handle.db
+      .select({ id: attempts.id })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.questionId, questionId), eq(attempts.phase, phase), eq(attempts.counted, true)))
+      .limit(1);
+    return !!r;
+  }
+
+  async practiceSince(doctorId: string, since: Date): Promise<number> {
+    const [r] = await this.handle.db
+      .select({ n: count() })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, false), gte(attempts.createdAt, since)));
+    return Number(r?.n ?? 0);
   }
 
   async misses(doctorId: string, topicSlug: string): Promise<Record<string, number>> {

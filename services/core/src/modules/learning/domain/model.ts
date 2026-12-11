@@ -33,6 +33,8 @@ export interface AnswerKey {
   /** The blocks that count as the end of the note at some depth (content's `endBlockIds`). */
   endBlockIds: string[];
   checkIds: string[];
+  /** The block showing each quick check, in `checkIds` order. */
+  checkBlockIds: string[];
   warmup: string[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
 }

@@ -240,4 +240,6 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
   null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's
   summary), and `endBlockIds`, the blocks that end the note (the last two overall and the last two at each depth),
-  which learning's proof of reading checks before a first Finish. It never reads content's tables (`learning.md`).
+  which learning's proof of reading checks before a first Finish, and `checkBlockIds`, the block showing each in-note
+  check (where the meter places an answer). Billing's meter reads the same key for the note's block order. Neither
+  reads content's tables (`learning.md`, `billing.md`).

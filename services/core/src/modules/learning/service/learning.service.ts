@@ -5,9 +5,11 @@ import { log } from '../../../platform/log';
 import { AnswerKeyService } from '../../content';
 import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domain/grading';
 import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
+import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
+import { READING_GATE, type ReadingGate } from './reading-gate';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -32,6 +34,7 @@ export class LearningService {
     @Inject(ATTEMPTS) private readonly attempts: Attempts,
     @Inject(POSITIONS) private readonly positions: Positions,
     @Inject(PROGRESS) private readonly progress: Progress,
+    @Inject(READING_GATE) private readonly access: ReadingGate,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
@@ -57,6 +60,9 @@ export class LearningService {
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
     const key = await this.key(slug);
     if (!key.blockIds.includes(body.blockId)) throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
+    // At the meter's limit, nothing past the block the doctor was in (or had reached) is recorded: 402 METER_LIMIT.
+    const before = await this.positions.find(doctorId, slug);
+    await this.access.assertMayRecord(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId: body.blockId, savedBlockId: before?.blockId ?? null }, now);
     // Last write wins by when the block was seen in server time: each device's clock is corrected by its own skew.
     const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
     const saved = await this.positions.save(doctorId, slug, { blockId: body.blockId, topicVersion: key.version, at }, now);
@@ -82,6 +88,14 @@ export class LearningService {
   private async record(doctorId: string, slug: string, key: AnswerKey, body: PostAttemptBody, now: Date): Promise<StoredAttempt> {
     const g = grade(key, body.questionId, body.phase, body.chosen);
     if (!g.ok) throw new AppError(g.code, g.message);
+    const saved = await this.positions.find(doctorId, slug);
+    const atBlockId = answerBlock(key, body.phase, body.questionId);
+    await this.access.assertMayRecord(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, savedBlockId: saved?.blockId ?? null }, now);
+    // A practice answer (the question already has its counted one) is bounded per doctor (domain/practice.ts).
+    if ((await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) && !practiceAllowed(await this.attempts.practiceSince(doctorId, practiceWindowStart(now)))) {
+      log.warn('LEARNING_PRACTICE_RATE_LIMITED', 'too many practice answers in a short time');
+      throw new AppError('RATE_LIMITED', 'That is a lot of practice in a few minutes. Take a short break and try again.');
+    }
     return this.attempts.record({
       id: body.attemptId,
       doctorId,

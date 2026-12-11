@@ -12,6 +12,7 @@ import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
 import { useToday } from './useToday';
+import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { WeekCard } from './WeekCard';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
@@ -57,6 +58,7 @@ export function TodayScreen() {
           </View>
         </View>
         {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}
+        <TodayMeterLine />
       </View>
       <MeMenu open={me} name={name} onClose={() => setMe(false)} />
     </AppScreen>

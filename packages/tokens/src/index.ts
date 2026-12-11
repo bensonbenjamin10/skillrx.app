@@ -19,7 +19,7 @@ export const color = {
   tealText: '#075E52',
   tealTint: '#E7F3F1',
   tealLine: '#9FD3CA',
-  amber: '#B45309', // traps, misses and the meter only
+  amber: '#B45309', // traps and misses only: the meter is neutral (canon 07, board "Last 5 free minutes")
   amberText: '#9A4508',
   amberTint: '#FFF7ED',
   india: '#3B4A9E', // "India vs the textbook" label
@@ -39,6 +39,7 @@ export const color = {
   sessionReason: '#D0D5DD', // Rx's reason
   onAccentSoft: '#CFEDE8', // the quiet part of a label on teal ("· 3 min")
   scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
+  meterTint: '#EEF0F3', // the reading meter's pill and the plan sheet's neutral surfaces (board "Last 5 free minutes")
 } as const;
 
 /**
@@ -74,6 +75,7 @@ const paper = {
   sheet: '#FFFFFF', // the explanation sheet and the theme picker
   sheetBorder: '#EAECF0',
   scrim: 'rgba(15,27,45,0.32)',
+  meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
 
 export type ReaderTheme = { readonly [K in keyof typeof paper]: string };
@@ -110,6 +112,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     sheet: '#2A2826',
     sheetBorder: '#3A3835',
     scrim: 'rgba(0,0,0,0.5)',
+    meter: '#2E2C29',
   },
 };
 

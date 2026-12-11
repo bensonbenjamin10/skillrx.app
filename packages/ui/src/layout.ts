@@ -113,3 +113,23 @@ export function appLayoutFor(width: number): AppLayout {
     columns: layoutClass !== 'phone' && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
   };
 }
+
+/**
+ * A card over the screen (board "Limit" on phones, "Plans, web" on wide screens): a bottom sheet the width of the
+ * window on phones; a centred dialog on tablet and web, at most {@link DIALOG_MAX_WIDTH} wide with the gutter around it.
+ */
+export const DIALOG_MAX_WIDTH = 600;
+
+export interface DialogLayout {
+  layoutClass: LayoutClass;
+  kind: 'sheet' | 'dialog';
+  width: number;
+  gutter: number;
+}
+
+export function dialogLayoutFor(width: number): DialogLayout {
+  const layoutClass = layoutClassFor(width);
+  if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, gutter: 20 };
+  const gutter = GUTTER[layoutClass];
+  return { layoutClass, kind: 'dialog', width: Math.min(DIALOG_MAX_WIDTH, Math.max(0, width - gutter * 2)), gutter: 32 };
+}

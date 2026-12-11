@@ -10,7 +10,7 @@ import { DrizzleProgress } from './repository/progress.repository';
 import { LearningService } from './service/learning.service';
 import { ProgressService } from './service/progress.service';
 
-/** Owns reading positions, answers and finished topics (and, from R1-07, cards). Reads a topic's answer key through content's service. */
+/** Owns reading positions, answers and finished topics (and, from R1-07, cards). Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress. */
 @Module({
   imports: [ContentModule],
   controllers: [LearningController],

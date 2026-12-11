@@ -31,8 +31,8 @@ export const positions = learning.table(
  * so a replay returns the verdict the doctor was given even after the question leaves the note. The first answer per
  * (doctor, topic, question, phase) counts (`counted`, at most one by a partial unique index), across versions: a kept
  * question keeps its id and answer (content refuses a changed answer under the same id), so a republish keeps the
- * doctor's marks. Later answers are practice and are kept for mastery. `id` is made by the app, so a retried or
- * re-synced answer is recorded once.
+ * doctor's marks. Later answers are practice, kept for "Still confused?" and never weighed in mastery. `id` is made by
+ * the app, so a retried or re-synced answer is recorded once.
  */
 export const attempts = learning.table(
   'attempts',

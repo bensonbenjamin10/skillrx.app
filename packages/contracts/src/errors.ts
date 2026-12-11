@@ -20,6 +20,11 @@ export const ErrorCode = z.enum([
   'CODE_DELAYED',
   /** Finish before the doctor's saved place reached the end of the note. The app saves its place at the end, then finishes. */
   'TOPIC_NOT_READ',
+  /**
+   * Today's free reading is used up and this reading position or answer is past the block the doctor was in when it
+   * ran out. The app shows the plans; the place already saved stays.
+   */
+  'METER_LIMIT',
   'RATE_LIMITED',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',

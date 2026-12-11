@@ -42,6 +42,9 @@ See ADR-0001 §8. Ports exist only at real provider boundaries.
 
 ## Metering
 
-One atomic server call: `consume(doctorId, meterKey, amount, refId) → { allowed, used, limit, remaining }`. Meters and
-per-plan limits are configuration rows (Medico ADR-0008). Unique-content de-duplication: re-opening the same section
-does not count twice.
+One atomic server call: `consume(doctorId, meterKey, amount, refId) → { allowed, used, limit, remaining }`. Release 1
+has one meter, free reading time (Benson, 11 Dec 2026: 15 minutes a day): `POST /v1/meter/consume` is that call, with
+the reader's beat as `amount` and its id as `refId`, so a retried beat counts once (R1-08, `docs/domains/billing.md`).
+The meter's numbers and the plans are configuration (billing's config, Medico ADR-0008), and each day's allowance is a
+credit row, so a rule that changes allowance is configuration, not a rewrite. The limit ends at a block boundary and
+is enforced where progress is recorded (learning asks billing through a port).

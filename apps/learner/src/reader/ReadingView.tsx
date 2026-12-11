@@ -2,6 +2,7 @@ import type { Confidence, OptionKey } from '@skillrx/contracts';
 import { font, readerTheme } from '@skillrx/tokens';
 import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
@@ -21,6 +22,10 @@ import { useFinish } from './useFinish';
 import { usePosition } from './usePosition';
 import type { TopicData } from './useTopicData';
 import { WarmupStrip } from './WarmupStrip';
+import { LimitEnd } from '../meter/LimitEnd';
+import { MeterPill } from '../meter/MeterPill';
+import { PlansSheet } from '../meter/PlansSheet';
+import { useMeterInReader } from '../meter/useMeterInReader';
 
 interface Props {
   slug: string;
@@ -45,6 +50,10 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
   const questions = useMemo(() => questionIndex(topic), [topic]);
   const { answers, marks, misses, answer, retry } = useAnswers(slug, state);
   const pos = usePosition(slug, ids, state.position);
+  const m = useMeterInReader(slug, data.meter, state.position, ids, pos.current);
+  // At the limit the note ends after the block the doctor was in (or the furthest they had reached), never mid-block.
+  const shown = m.readable === null ? blocks : blocks.slice(0, m.readable + 1);
+  const cut = m.readable !== null && m.readable < ids.length - 1;
   const lastId = ids[ids.length - 1];
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
@@ -68,6 +77,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
+    m.moved();
     const y = e.nativeEvent.contentOffset.y;
     if (layout.layoutClass === 'phone' && Math.abs(y - lastY.current) > 8) {
       setTucked(y > 120 && y > lastY.current);
@@ -122,7 +132,12 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
-      header={<ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />}
+      header={
+        <>
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} tucked={tucked} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
+        </>
+      }
       sections={<SectionList sections={sections} current={sectionAt} blockCount={ids.length} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
       panel={<ExplanationPanel>{panel ? explanation : null}</ExplanationPanel>}
       overlay={
@@ -130,6 +145,7 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
           {panel ? null : <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>{explanation}</ExplanationSheet>}
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
+          <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} />
         </>
       }
     >
@@ -139,11 +155,11 @@ export function ReadingView({ slug, data, pref, onPref, onClose }: Props) {
         <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />
       </View>
       <View>
-        {blocks.map((b) => (
+        {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </View>
-      <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />
+      {cut ? <LimitEnd nothingOpen={m.readable! < 0} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
     </ReaderScreen>
   );
 }

@@ -61,3 +61,16 @@ describe('app frame (Today)', () => {
     expect(appLayoutFor(2560).contentWidth).toBe(1160);
   });
 });
+
+describe('cards over the screen (plans)', () => {
+  it('phone: a bottom sheet the width of the window (board "Limit")', async () => {
+    const { dialogLayoutFor } = await import('./layout');
+    expect(dialogLayoutFor(390)).toMatchObject({ kind: 'sheet', width: 390, gutter: 20 });
+  });
+  it('tablet and web: a centred dialog at most 600 wide (board "Plans, web")', async () => {
+    const { dialogLayoutFor } = await import('./layout');
+    expect(dialogLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 600, gutter: 32 });
+    expect(dialogLayoutFor(1440)).toMatchObject({ kind: 'dialog', width: 600 });
+    expect(dialogLayoutFor(620).width).toBe(556);
+  });
+});
