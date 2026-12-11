@@ -8,7 +8,7 @@ import { StyleSheet, Text, View } from 'react-native';
  */
 export function WinStats({ summary, cards }: { summary: TopicSummary; cards: number | null }) {
   const tiles = [
-    { value: String(summary.blocksRead), label: 'blocks in this topic' },
+    { value: String(summary.blocksRead), label: 'sections read' },
     summary.checksAnswered
       ? { value: `${summary.checksRight}/${summary.checksAnswered}`, label: summary.checksRight === 1 && summary.checksAnswered === 1 ? 'check right' : 'checks right' }
       : { value: String(summary.checks), label: 'checks inside' },

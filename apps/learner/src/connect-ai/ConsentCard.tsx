@@ -31,7 +31,7 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
   const from = view.startedFrom;
   return (
     <View>
-      <Text style={styles.step}>CONNECT AN AI APP</Text>
+      <Text style={styles.step}>Connect an AI app</Text>
       <Text accessibilityRole="header" style={styles.title}>Allow {app} to work in SkillRx admin as you?</Text>
       <Text style={styles.lede}>
         {app} asked to connect to your SkillRx admin account.{named}
@@ -81,7 +81,7 @@ export function ConsentCard({ view, busy, failed, onAllow, onDeny }: Props) {
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, letterSpacing: 0.4, color: color.muted },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   readOnly: { marginTop: space.lg, padding: space.md, borderRadius: radius.md, backgroundColor: color.tealTint },

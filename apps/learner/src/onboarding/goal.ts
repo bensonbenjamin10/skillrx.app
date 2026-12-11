@@ -23,7 +23,7 @@ export interface GoalProps {
 export const dateNote = (p: PathProfile): string =>
   p.targetDateSetBy === 'doctor'
     ? 'You set this exam date. Change it any time.'
-    : "Exam date is from your batch's usual calendar. Change it if yours differs.";
+    : "We've used the usual exam month. Change it if yours differs.";
 
 export const HEAVY_DAY = 'On a heavy duty day, Rx shrinks Today to 10 min without breaking your streak.';
 

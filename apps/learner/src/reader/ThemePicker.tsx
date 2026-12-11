@@ -21,7 +21,7 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
       <View accessibilityViewIsModal accessibilityRole="menu" accessibilityLabel="Reading theme" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
-        <Text style={[styles.label, { color: t.muted }]}>READING THEME</Text>
+        <Text style={[styles.label, { color: t.muted }]}>Reading theme</Text>
         <View style={styles.row}>
           {CHOICES.map((c) => {
             const swatch = readerTheme[c.id];
@@ -51,7 +51,7 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
 
 const styles = StyleSheet.create({
   menu: { position: 'absolute', right: 16, width: 240, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, letterSpacing: 0.5 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size },
   row: { flexDirection: 'row', gap: 6 },
   chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   chipText: { fontFamily: font.ui, fontSize: type.caption.size },

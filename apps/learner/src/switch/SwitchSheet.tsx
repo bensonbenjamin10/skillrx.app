@@ -97,7 +97,7 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
               scroll.current = r;
             }}
             contentContainerStyle={styles.content} bounces={false} keyboardShouldPersistTaps="handled">
-            <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>Where do you stand now?</Text>
+            <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>Where do you stand right now?</Text>
             {body}
           </ScrollView>
           <View style={styles.footer}>

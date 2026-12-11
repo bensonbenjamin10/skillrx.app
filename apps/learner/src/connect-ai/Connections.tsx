@@ -42,7 +42,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
 
   return (
     <View>
-      <Text style={styles.step}>AI APPS</Text>
+      <Text style={styles.step}>AI apps</Text>
       <Text accessibilityRole="header" style={styles.title}>Connect Claude or ChatGPT</Text>
       <Text style={styles.lede}>In Claude: Settings → Connectors → Add custom connector. In ChatGPT: Settings → Apps → Create. Use this address:</Text>
       <View style={styles.url}>
@@ -71,7 +71,7 @@ export function Connections({ onProblem }: { onProblem: (p: ConsentProblem) => v
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, letterSpacing: 0.4, color: color.muted },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   url: { marginTop: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: color.border, backgroundColor: color.frame },

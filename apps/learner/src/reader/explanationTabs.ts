@@ -16,7 +16,7 @@ export function tabsFor(q: Question, chosen: OptionKey, correct: boolean, short:
   const tabs: Tab[] = [];
   if (!correct) tabs.push({ id: 'pick', label: short ? 'Your pick' : `Why ${chosen} felt right` });
   tabs.push({ id: 'right', label: `Why ${right}` });
-  tabs.push({ id: 'cue', label: short ? 'Cue' : 'Memory cue' });
+  tabs.push({ id: 'cue', label: short ? 'Clue' : 'Memory clue' });
   tabs.push({ id: 'options', label: short ? 'Options' : 'All options' });
   if (q.explanation.references.length) tabs.push({ id: 'refs', label: short ? 'Refs' : 'References' });
   return tabs;

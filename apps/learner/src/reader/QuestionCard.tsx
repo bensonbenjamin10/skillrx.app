@@ -32,8 +32,8 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
   return (
     <View style={[styles.card, { borderColor: t.tealLine, backgroundColor: t.check }]}>
       <View style={styles.head}>
-        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'QUICK CHECK · BACK FROM YOUR WARM-UP' : 'QUICK CHECK'}</Text>
-        {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were Sure' : 'You were guessing'}</Text> : null}
+        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : 'Quick check'}</Text>
+        {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}</Text> : null}
       </View>
       <Rich spans={q.stem} style={[styles.stem, { color: t.ink }]} />
       <View style={styles.options}>
@@ -56,7 +56,7 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.xl - 2, paddingVertical: 12, paddingHorizontal: 16, gap: 8 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.5 },
+  label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   stem: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   options: { gap: 6 },

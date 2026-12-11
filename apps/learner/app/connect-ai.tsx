@@ -37,7 +37,7 @@ export default function ConnectAi() {
   else if (status === 'signedOut')
     body = (
       <View>
-        <Text style={styles.step}>CONNECT AN AI APP</Text>
+        <Text style={styles.step}>Connect an AI app</Text>
         <Text accessibilityRole="header" style={styles.title}>Sign in to continue</Text>
         <Text style={styles.lede}>
           {requestId ? 'An AI app asked to connect to SkillRx admin. ' : ''}Sign in with your admin WhatsApp number, and you’ll come
@@ -57,7 +57,7 @@ export default function ConnectAi() {
 }
 
 const styles = StyleSheet.create({
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, letterSpacing: 0.4, color: color.muted },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.sm },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, marginTop: space.sm },
   actions: { marginTop: space.xxl },

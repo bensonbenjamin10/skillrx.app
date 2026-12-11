@@ -18,7 +18,7 @@ export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageR
   const text = { fontFamily: font.note, fontSize: type.body.size, lineHeight: type.body.line, color: t.body };
   return (
     <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
-      <Text style={[styles.label, { color: t.muted }]}>{block.title ? `CASE · ${block.title.toUpperCase()}` : 'CASE'}<PageRef label={pageRef} /></Text>
+      <Text style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></Text>
       <Rich serif spans={block.presentation} style={text} />
       {block.steps.map((s, i) => (
         <View key={i} style={[styles.step, { borderTopColor: t.border }]}>
@@ -41,7 +41,7 @@ export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageR
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, padding: 16, gap: 10 },
-  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.5 },
+  label: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   step: { borderTopWidth: 1, paddingTop: 10, gap: 8 },
   prompt: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   reveal: { borderRadius: radius.md, padding: 12 },

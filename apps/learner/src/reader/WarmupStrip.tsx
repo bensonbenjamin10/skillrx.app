@@ -59,7 +59,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
           ))}
         </View>
         <View style={styles.flex} />
-        <Text style={[styles.hint, { color: t.muted }]}>optional · or just scroll</Text>
+        <Text style={[styles.hint, { color: t.muted }]}>Optional</Text>
       </View>
       <Rich serif spans={q.stem} style={[styles.stem, { color: t.ink }]} />
       <View style={styles.grid}>

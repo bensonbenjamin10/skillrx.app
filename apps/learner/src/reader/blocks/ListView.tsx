@@ -19,7 +19,7 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
   const text = { fontFamily: summary ? font.ui : font.note, fontSize: size.size, lineHeight: size.line, color: t.body };
   return (
     <View style={[styles.list, summary && [styles.card, { backgroundColor: t.surface, borderColor: t.border }]]}>
-      {summary ? <Text style={[styles.label, { color: t.muted }]}>SUMMARY<PageRef label={pageRef} /></Text> : null}
+      {summary ? <Text style={[styles.label, { color: t.muted }]}>Summary<PageRef label={pageRef} /></Text> : null}
       {items.map((item, i) => (
         <View key={i} style={styles.item}>
           <Text style={[text, styles.marker, { color: t.muted }]}>{numbered ? `${i + 1}.` : '•'}</Text>
@@ -35,7 +35,7 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
 const styles = StyleSheet.create({
   list: { gap: 6 },
   card: { borderWidth: 1, borderRadius: radius.md, padding: 14 },
-  label: { fontFamily: font.uiSemibold, fontSize: typeScale.small.size, lineHeight: typeScale.small.line, letterSpacing: 0.5, marginBottom: 2 },
+  label: { fontFamily: font.uiSemibold, fontSize: typeScale.small.size, lineHeight: typeScale.small.line, marginBottom: 2 },
   item: { flexDirection: 'row', gap: 8 },
   marker: { minWidth: 18 },
   flex: { flex: 1 },

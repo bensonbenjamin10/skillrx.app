@@ -10,7 +10,7 @@ import { minutesLeftOf } from './model';
 export function MeterPill({ remainingSeconds }: { remainingSeconds: number }) {
   const t = useReaderTheme();
   const min = minutesLeftOf(remainingSeconds);
-  const label = `${min} min of free reading left · you'll finish this block`;
+  const label = `${min} min of free reading left · enough to finish this section`;
   return (
     <View style={[styles.wrap, { backgroundColor: t.page }]} pointerEvents="none">
       <View accessibilityRole="text" accessibilityLiveRegion="polite" accessibilityLabel={label} style={[styles.pill, { backgroundColor: t.meter }]}>

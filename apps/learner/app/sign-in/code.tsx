@@ -142,12 +142,12 @@ export default function CodeEntry() {
     <SignInFrame holdBack={busy}>
       {desktop ? (
         <View style={styles.doneBox}>
-          <Text style={styles.step}>STEP 1 OF 2 · DONE</Text>
+          <Text style={styles.step}>Step 1 of 2 · done</Text>
           <View style={styles.doneRow}>
             <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
             <Button variant="link" label="Change" onPress={changeNumber} disabled={busy} />
           </View>
-          <Text style={[styles.step, styles.stepTwo]}>STEP 2 OF 2</Text>
+          <Text style={[styles.step, styles.stepTwo]}>Step 2 of 2</Text>
         </View>
       ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
@@ -190,7 +190,7 @@ export default function CodeEntry() {
 
 const styles = StyleSheet.create({
   doneBox: { gap: space.sm, marginBottom: space.xs },
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, letterSpacing: 0.4, color: color.muted },
+  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
   stepTwo: { marginTop: 18 },
   doneRow: {
     flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface,
