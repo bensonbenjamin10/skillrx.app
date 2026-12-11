@@ -14,7 +14,7 @@ export interface SkeletonProps {
 /** Loading (board "States"): the shapes of the real blocks, never a spinner. */
 export function Skeleton({ bones, label, tint = color.skeleton, gap = space.md }: SkeletonProps) {
   return (
-    <View accessibilityRole="progressbar" accessibilityLabel={label} aria-busy style={{ gap }}>
+    <View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityState={{ busy: true }} aria-busy style={{ gap }}>
       {bones.map((b, i) => (
         <View key={i} style={boneStyle(b, tint)} />
       ))}

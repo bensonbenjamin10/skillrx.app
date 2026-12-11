@@ -1,6 +1,7 @@
 import { space } from '@skillrx/tokens';
 import { BONES, Skeleton, StatePanel } from '@skillrx/ui';
 import { StyleSheet, View } from 'react-native';
+import { OFFLINE_TITLE } from '../states/copy';
 import { errorBody } from '../states/failure';
 import type { TodayFailure } from './useToday';
 
@@ -24,7 +25,8 @@ export function TodayStates({ failure, onRetry, onUpdateGoal }: { failure: Today
   else if (failure.kind === 'offline')
     state = (
       <StatePanel
-        title="You're offline."
+        announce="status"
+        title={OFFLINE_TITLE}
         body="Your place in every note and your answers are kept. Today loads as soon as you're back."
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
@@ -33,7 +35,7 @@ export function TodayStates({ failure, onRetry, onUpdateGoal }: { failure: Today
     state = (
       <StatePanel
         title="Couldn't load today's plan."
-        body={errorBody(failure.kind === 'other' ? failure : { ref: null })}
+        body={errorBody(failure.kind === 'other' ? failure : { cause: 'server', ref: null })}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
     );

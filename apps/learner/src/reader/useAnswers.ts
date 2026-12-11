@@ -1,8 +1,10 @@
 import type { AttemptPhase, BlockMark, Confidence, OptionKey, TopicLearningState } from '@skillrx/contracts';
-import { useCallback, useRef, useState } from 'react';
-import { isMeterLimit } from '../meter/model';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSession } from '../session/context';
+import { answerSync, type Outcome } from './answerSync';
 import { newAttemptId } from './model';
+import { withoutWaiting, withWaiting, type Waiting } from './waiting';
+import { waitingStore } from './waitingStore';
 
 /** One answer on this device: sent, waiting for the server, or kept here after a failed send. */
 export interface Answer {
@@ -10,6 +12,10 @@ export interface Answer {
   chosen: OptionKey;
   confidence: Confidence;
   status: 'sending' | 'failed' | 'done';
+  /** When it was answered (sent with a later sync). */
+  answeredAt?: string;
+  /** The topic or question is gone (404): it stays failed and is not resent by itself. */
+  gone?: boolean;
   /** The server's verdict; the app never decides it. */
   correct?: boolean;
   correctOption?: OptionKey;
@@ -18,12 +24,14 @@ export interface Answer {
 export const answerKey = (phase: AttemptPhase, questionId: string): string => `${phase}:${questionId}`;
 
 /**
- * The doctor's answers in this topic. A pick is kept on the device until the server has recorded and graded it; a
- * failed send keeps its attempt id, so "Try again" can never record it twice. A refusal at the meter's limit is not a
- * failure: the pick is dropped and `onLimit` shows the limit and the plans.
+ * The doctor's answers in this topic. A pick that got no answer from the server is kept on the device for this doctor
+ * (`waitingStore`), so it outlives a closed note or a restarted app; it is resent with its own attempt id (recorded
+ * once) when the note opens and when the device is back online, picks waiting from other topics included. A refusal at
+ * the meter's limit is not a failure: the pick is dropped and `onLimit` shows the limit and the plans.
  */
 export function useAnswers(slug: string, initial: TopicLearningState, onLimit: () => void) {
-  const { client } = useSession();
+  const { client, doctor } = useSession();
+  const doctorId = doctor?.id ?? null;
   const limited = useRef(onLimit);
   limited.current = onLimit;
   const [answers, setAnswers] = useState<Record<string, Answer>>(() =>
@@ -33,58 +41,96 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
   );
   const [marks, setMarks] = useState<BlockMark[]>(initial.marks);
   const [misses, setMisses] = useState<Record<string, number>>(initial.misses);
-  const inFlight = useRef(new Set<string>());
+  const answersNow = useRef(answers);
+  answersNow.current = answers;
 
-  const send = useCallback(
-    async (phase: AttemptPhase, questionId: string, a: Answer): Promise<boolean> => {
-      const k = answerKey(phase, questionId);
-      if (inFlight.current.has(k)) return false;
-      inFlight.current.add(k);
-      setAnswers((all) => ({ ...all, [k]: { ...a, status: 'sending' } }));
-      try {
-        const r = await client.learning.postAttempt({ slug }, { attemptId: a.attemptId, questionId, phase, chosen: a.chosen, confidence: a.confidence });
+  const sync = useMemo(() => {
+    const here = (w: Waiting) => w.slug === slug;
+    const put = (w: Waiting, a: Answer | null) =>
+      setAnswers((all) => {
+        const k = answerKey(w.phase, w.questionId);
+        return a ? { ...all, [k]: a } : Object.fromEntries(Object.entries(all).filter(([key]) => key !== k));
+      });
+    const pick = (w: Waiting): Answer => ({ attemptId: w.attemptId, chosen: w.chosen, confidence: w.confidence, answeredAt: w.answeredAt, status: 'sending' });
+    return answerSync({
+      post: (s, body) => client.learning.postAttempt({ slug: s }, body),
+      sending: (w) => here(w) && put(w, pick(w)),
+      settled: (w, o: Outcome, r) => {
+        if (!here(w)) return;
         // A practice retry is shown as answered; the server's counted answer decides the marks.
-        setAnswers((all) => ({ ...all, [k]: { ...a, status: 'done', correct: r.attempt.correct, correctOption: r.correctOption } }));
-        setMarks(r.marks);
-        setMisses((m) => ({ ...m, [questionId]: r.misses }));
-        return true;
-      } catch (e: unknown) {
-        if (isMeterLimit(e)) {
-          // Today's free time is used up: not a failure to retry. The pick goes back, and the reader shows the limit.
-          setAnswers((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== k)));
-          limited.current();
-        } else setAnswers((all) => ({ ...all, [k]: { ...a, status: 'failed' } }));
-        return false;
-      } finally {
-        inFlight.current.delete(k);
-      }
-    },
-    [client, slug],
+        if (o === 'done' && r) {
+          put(w, { ...pick(w), status: 'done', correct: r.attempt.correct, correctOption: r.correctOption });
+          setMarks(r.marks);
+          setMisses((m) => ({ ...m, [w.questionId]: r.misses }));
+        } else if (o === 'limit') put(w, null);
+        else put(w, { ...pick(w), status: 'failed', gone: o === 'gone' });
+      },
+      keep: (w) => doctorId && void waitingStore.update(doctorId, (q) => withWaiting(q, w)),
+      release: (w) => doctorId && void waitingStore.update(doctorId, (q) => withoutWaiting(q, w)),
+      limit: () => limited.current(),
+    });
+  }, [client, slug, doctorId]);
+
+  const waitingOf = useCallback(
+    (phase: AttemptPhase, questionId: string, a: Answer): Waiting => ({
+      slug,
+      phase,
+      questionId,
+      attemptId: a.attemptId,
+      chosen: a.chosen,
+      confidence: a.confidence,
+      answeredAt: a.answeredAt ?? new Date().toISOString(),
+    }),
+    [slug],
   );
 
   const answer = useCallback(
-    (phase: AttemptPhase, questionId: string, chosen: OptionKey, confidence: Confidence) =>
-      send(phase, questionId, { attemptId: newAttemptId(), chosen, confidence, status: 'sending' }),
-    [send],
+    async (phase: AttemptPhase, questionId: string, chosen: OptionKey, confidence: Confidence) =>
+      (await sync.sendOne(waitingOf(phase, questionId, { attemptId: newAttemptId(), chosen, confidence, status: 'sending', answeredAt: new Date().toISOString() }))) === 'done',
+    [sync, waitingOf],
   );
 
   const retry = useCallback(
-    (phase: AttemptPhase, questionId: string): Promise<boolean> => {
-      const a = answers[answerKey(phase, questionId)];
-      return a?.status === 'failed' ? send(phase, questionId, a) : Promise.resolve(false);
+    async (phase: AttemptPhase, questionId: string): Promise<boolean> => {
+      const a = answersNow.current[answerKey(phase, questionId)];
+      return a?.status === 'failed' ? (await sync.sendOne(waitingOf(phase, questionId, a))) === 'done' : false;
     },
-    [answers, send],
+    [sync, waitingOf],
   );
 
-  /** Sends every answer kept on the device after a failed send (back online), each with its own id: recorded once. */
-  const retryAll = useCallback(() => {
-    for (const [k, a] of Object.entries(answers)) {
-      if (a.status !== 'failed') continue;
+  /** Sends every pick waiting on the device (this note's and other topics'), each once with its own id. */
+  const retryAll = useCallback(async () => {
+    const stored = doctorId ? await waitingStore.load(doctorId) : [];
+    const mine = Object.entries(answersNow.current).flatMap(([k, a]) => {
+      if (a.status !== 'failed' || a.gone) return [];
       const at = k.indexOf(':');
-      void send(k.slice(0, at) as AttemptPhase, k.slice(at + 1), a);
-    }
-  }, [answers, send]);
-  const waiting = Object.values(answers).filter((a) => a.status === 'failed').length;
+      return [waitingOf(k.slice(0, at) as AttemptPhase, k.slice(at + 1), a)];
+    });
+    await sync.resendAll([...mine, ...stored]);
+  }, [doctorId, sync, waitingOf]);
+
+  // Opening the note: picks of this topic kept on the device show as waiting, then everything waiting is sent.
+  useEffect(() => {
+    if (!doctorId) return;
+    let live = true;
+    void waitingStore.load(doctorId).then((stored) => {
+      if (!live || !stored.length) return;
+      setAnswers((all) => {
+        const next = { ...all };
+        for (const w of stored) {
+          const k = answerKey(w.phase, w.questionId);
+          if (w.slug === slug && next[k]?.status !== 'done') next[k] = { attemptId: w.attemptId, chosen: w.chosen, confidence: w.confidence, answeredAt: w.answeredAt, status: 'failed' };
+        }
+        return next;
+      });
+      void sync.resendAll(stored);
+    });
+    return () => {
+      live = false;
+    };
+  }, [doctorId, slug, sync]);
+
+  const waiting = Object.values(answers).filter((a) => a.status === 'failed' && !a.gone).length;
 
   return { answers, marks, misses, answer, retry, retryAll, waiting };
 }

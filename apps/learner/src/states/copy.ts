@@ -2,7 +2,10 @@
  * The words of the shared states (board "States"), in one place so a screen cannot drift from the board. Where the
  * board's words promise more than release 1 does, the promise is narrowed and the change noted in docs/ledger/R1-11.md.
  */
-export const OFFLINE_TITLE = "You're offline.";
+import { OFFLINE_TITLE } from './offlineWords';
+
+/** "You're offline." on the web; on phone and tablet, where offline is inferred, "Can't reach SkillRx…" (offlineWords). */
+export { OFFLINE_TITLE };
 
 /**
  * Offline while reading (board: "You're offline. Today's topic and cards are saved on this device."). The open note is
@@ -10,7 +13,7 @@ export const OFFLINE_TITLE = "You're offline.";
  * note stays open rather than that it is saved.
  */
 export const OFFLINE_READING = {
-  title: "You're offline. This note stays open on this device.",
+  title: `${OFFLINE_TITLE} This note stays open on this device.`,
   body: "Answers sync when you're back. Explanations need a connection.",
 } as const;
 

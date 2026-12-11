@@ -4,6 +4,7 @@ import { StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
+import { OFFLINE_TITLE } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { whenBack } from './model';
@@ -129,8 +130,9 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
     return (
       <StatePanel
         framed={false}
-        title={load.offline ? "You're offline, so the plans can't load." : "Couldn't load the plans."}
-        body={load.offline ? 'Your place is saved. They load as soon as you are back.' : 'Your place is saved. Try again.'}
+        announce={load.offline ? 'status' : 'alert'}
+        title={load.offline ? OFFLINE_TITLE : "Couldn't load the plans."}
+        body={load.offline ? "The plans load as soon as you're back. Your place is saved." : 'Your place is saved. Try again.'}
         actions={[{ label: 'Try again', onPress: onRetry }]}
       />
     );

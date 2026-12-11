@@ -1,6 +1,9 @@
 import { font, radius, space, touchTarget } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { type Announce, announceProps, paletteWith, type StatePalette } from './states';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { type Announce, announceProps, paletteWith, spokenStatus, type StatePalette } from './states';
+
+const web = Platform.OS === 'web';
 
 export interface StateAction {
   label: string;
@@ -26,12 +29,16 @@ export interface StatePanelProps {
 /**
  * The one state card (board "States"): offline, an error with Try again, a payment pending or failed, notifications
  * off. A title, a quieter line, an optional status chip and up to two actions, each at least 44pt. Announced as it
- * appears, so a screen reader hears the change without hunting for it.
+ * appears, so a screen reader hears the change without hunting for it (`announceProps`).
  */
 export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true }: StatePanelProps) {
   const p = paletteWith(palette);
+  // Phone and tablet: a status is spoken politely as it appears or changes (the web uses role="status").
+  useEffect(() => {
+    if (!web && announce === 'status') AccessibilityInfo.announceForAccessibility(spokenStatus([title, body, chip]));
+  }, [announce, title, body, chip]);
   return (
-    <View {...announceProps(announce)} style={[styles.box, framed && [styles.framed, { backgroundColor: p.surface, borderColor: p.border }]]}>
+    <View {...announceProps(announce, web)} style={[styles.box, framed && [styles.framed, { backgroundColor: p.surface, borderColor: p.border }]]}>
       <Text style={[styles.title, { color: p.title }]}>{title}</Text>
       {body ? <Text style={[styles.body, { color: p.body }]}>{body}</Text> : null}
       {chip ? (
@@ -66,7 +73,7 @@ const styles = StyleSheet.create({
   framed: { padding: 18, borderRadius: radius.xl, borderWidth: 1 },
   title: { fontFamily: font.ui, fontSize: 15, lineHeight: 21 },
   body: { fontFamily: font.ui, fontSize: 13, lineHeight: 18 },
-  chip: { alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: 18 },
+  chip: { alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: radius.pill },
   chipText: { fontFamily: font.ui, fontSize: 13 },
   primary: { minHeight: touchTarget, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
   primaryText: { fontFamily: font.uiSemibold, fontSize: 15 },
