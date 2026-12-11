@@ -136,7 +136,7 @@ The meter is read again at `resetsAt` and whenever the app or tab comes back to 
 limit after 6 am without a reload. Any touch in the note or the explanation (answers, algorithm steps, tabs) counts
 as reading, like a scroll. After the last open block: "You finished this block. Your free
 time ends here." and the plans (board "Limit" as a bottom sheet on phones; "Plans, web" as a centred dialog on tablet
-and web, from `dialogLayoutFor` in the layout seam). **Subscribe (R1-09):** on the web, "Continue with Yearly" asks
+and web, the one `Sheet` primitive from `sheetLayoutFor` in the layout seam). **Subscribe (R1-09):** on the web, "Continue with Yearly" asks
 the server for a checkout and opens it through the app's checkout port (`apps/learner/src/checkout/`: `gateway.ts`
 loads the script URL the server sent, only when it is https on `checkout.razorpay.com`, or confirms through the dev gateway); a success goes to verify, then the meter is
 read again (now `unlimited`: the whole note opens, no restart), the plans close and the Subscribed banner shows "You're

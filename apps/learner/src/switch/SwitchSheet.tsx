@@ -1,8 +1,7 @@
 import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { Button, CloseButton, useDialogLayout } from '@skillrx/ui';
+import { Button, Sheet } from '@skillrx/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StateView } from '../onboarding/StateView';
 import { ChangeNote } from './ChangeNote';
 import { GoalSection } from './GoalSection';
@@ -18,15 +17,12 @@ interface Props {
 }
 
 /**
- * Spine step 14, switch stage or goal (board "Switch"): a sheet over Today on phones, a centred dialog on tablet and
- * web (the layout seam). Every pick is previewed by the server and nothing is saved until "Re-plan my path"; Cancel,
+ * Spine step 14, switch stage or goal (board "Switch"): a sheet over Today on phones, a centred card on tablet and
+ * web (the one `Sheet`). Every pick is previewed by the server and nothing is saved until "Re-plan my path"; Cancel,
  * the scrim or ✕ leave the goal, Today and the history as they were. Reading, cards and answers are never touched.
  */
 export function SwitchSheet({ open, onClose, onSwitched }: Props) {
-  const d = useDialogLayout();
-  const { bottom } = useSafeAreaInsets();
   const s = useSwitch(open);
-  const wide = d.kind === 'dialog';
   const data = s.load.state === 'ready' ? s.load.data : null;
   const changed = s.preview.state === 'ready' && s.preview.data.changed;
   const minutesOnly = s.preview.state === 'ready' && !s.preview.data.restarts;
@@ -76,50 +72,30 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
   }
 
   return (
-    <Modal visible={open} transparent animationType={wide ? 'fade' : 'slide'} onRequestClose={onClose}>
-      <View style={[styles.backdrop, wide ? styles.center : styles.bottom]}>
-        <Pressable accessibilityLabel="Cancel the switch" onPress={onClose} style={StyleSheet.absoluteFill} />
-        <View
-          accessibilityViewIsModal
-          style={[wide ? styles.dialog : styles.sheet, { width: d.width, paddingHorizontal: d.gutter, paddingBottom: (wide ? 28 : 20) + (wide ? 0 : bottom) }]}
-        >
-          {wide ? null : (
-            <View style={styles.handleRow}>
-              <View style={styles.handle} />
-            </View>
-          )}
-          {/* The ✕ at every size, and Cancel the one text action (round 2, A43). */}
-          <CloseButton onPress={onClose} accessibilityLabel="Cancel the switch" inset={wide ? 16 : 4} />
-          <ScrollView
-            ref={(r) => {
-              scroll.current = r;
-            }}
-            contentContainerStyle={styles.content} bounces={false} keyboardShouldPersistTaps="handled">
-            <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>Where do you stand right now?</Text>
-            {body}
-          </ScrollView>
-          <View style={styles.footer}>
-            {s.saveError ? <Text accessibilityRole="alert" style={styles.error}>{s.saveError}</Text> : null}
-            <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} busy={s.saving} disabled={!changed} />
-            <Button variant="link" label="Cancel" onPress={onClose} style={styles.cancel} />
-          </View>
-        </View>
+    <Sheet open={open} onClose={onClose} closeLabel="Cancel the switch" accessibilityLabel="Where do you stand right now?">
+      {/* The ✕ at every size (the Sheet's), and Cancel the one text action (round 2, A43). */}
+      <ScrollView
+        ref={(r) => {
+          scroll.current = r;
+        }}
+        style={styles.scroll}
+        contentContainerStyle={styles.content} bounces={false} keyboardShouldPersistTaps="handled">
+        <Text accessibilityRole="header" style={styles.title}>Where do you stand right now?</Text>
+        {body}
+      </ScrollView>
+      <View style={styles.footer}>
+        {s.saveError ? <Text accessibilityRole="alert" style={styles.error}>{s.saveError}</Text> : null}
+        <Button label={s.saving ? 'Saving…' : minutesOnly ? 'Save my daily time' : 'Re-plan my path'} onPress={() => void replan()} busy={s.saving} disabled={!changed} />
+        <Button variant="link" label="Cancel" onPress={onClose} style={styles.cancel} />
       </View>
-    </Modal>
+    </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: color.scrim },
-  center: { alignItems: 'center', justifyContent: 'center', padding: space.xxl },
-  bottom: { justifyContent: 'flex-end' },
-  sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '90%' },
-  dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: space.xxxl, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
-  handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
-  handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
+  scroll: { flexShrink: 1 },
   content: { gap: space.sm + 2, paddingBottom: space.md },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
-  titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   earlier: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   footer: { gap: space.xs, paddingTop: space.sm },
   error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger },

@@ -12,3 +12,14 @@ export function optionState(k: OptionKey, answer: Answer | undefined, picked: Op
   if (k === answer.chosen) return answer.correct ? 'rightPick' : 'wrongPick';
   return k === right ? 'answer' : 'other';
 }
+
+/** Two options to a row only when every option is at most this many characters (round 2 A19, round 3 A3-01). */
+export const SHORT_OPTION = 12;
+
+/**
+ * How many options share a row: two only while every option is short ("Lymphoma", "TB"), so a long option never sits
+ * beside another as a ragged, hug-width pill; otherwise one full-width row each, whose text wraps.
+ */
+export function choiceColumns(options: readonly { text: string }[]): 1 | 2 {
+  return options.length > 1 && options.every((o) => o.text.length <= SHORT_OPTION) ? 2 : 1;
+}

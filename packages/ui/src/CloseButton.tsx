@@ -7,6 +7,8 @@ export interface CloseButtonProps {
   accessibilityLabel?: string;
   /** How far in from the card's top right corner. */
   inset?: number;
+  /** The ✕'s colour where the card is not the app's (the reader's themes). */
+  color?: string;
 }
 
 /**
@@ -14,10 +16,10 @@ export interface CloseButtonProps {
  * size. A card has at most one text action besides it ("Cancel" abandons an edit, "Not now" defers, "Close" for
  * something read only).
  */
-export function CloseButton({ onPress, accessibilityLabel = 'Close', inset = 8 }: CloseButtonProps) {
+export function CloseButton({ onPress, accessibilityLabel = 'Close', inset = 8, color: tint }: CloseButtonProps) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={({ pressed }) => [styles.hit, { top: inset, right: inset }, pressed && styles.pressed]}>
-      <Text style={styles.x}>✕</Text>
+      <Text style={[styles.x, tint ? { color: tint } : null]}>✕</Text>
     </Pressable>
   );
 }

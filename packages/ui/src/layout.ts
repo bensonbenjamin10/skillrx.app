@@ -154,43 +154,31 @@ export function appLayoutFor(width: number): AppLayout {
 }
 
 /**
- * A card over the screen (board "Limit" on phones, "Plans, web" on wide screens): a bottom sheet the width of the
- * window on phones; a centred dialog on tablet and web, at most {@link DIALOG_MAX_WIDTH} wide with the gutter around it.
- */
-export const DIALOG_MAX_WIDTH = 600;
-
-export interface DialogLayout {
-  layoutClass: LayoutClass;
-  kind: 'sheet' | 'dialog';
-  width: number;
-  gutter: number;
-}
-
-export function dialogLayoutFor(width: number): DialogLayout {
-  const layoutClass = layoutClassFor(width);
-  if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, gutter: 20 };
-  const gutter = GUTTER[layoutClass];
-  return { layoutClass, kind: 'dialog', width: Math.min(DIALOG_MAX_WIDTH, Math.max(0, width - gutter * 2)), gutter: 32 };
-}
-
-/**
- * A bottom sheet (the explanation under a quick check, round 2 A17): the width of the window on phones; on tablet and
- * web never edge to edge but centred, at most {@link SHEET_MAX_WIDTH} (the reader's column and a little), so its lines
- * keep a readable measure.
+ * THE card over the screen (round 3, A3-02): every sheet (Me, the switch, the plans, the explanation) takes its frame
+ * from here through the one `Sheet` primitive. On phones a bottom sheet the width of the window; on tablet (portrait
+ * and landscape) and the web never edge to edge but a centred card at most {@link SHEET_MAX_WIDTH} wide (the reader's
+ * column and a little), rounded on every corner, so its lines keep a readable measure.
  */
 export const SHEET_MAX_WIDTH = 640;
+/** The card's inner side padding: the phone gutter on phones, a roomier one on the centred card. */
+const SHEET_GUTTER = { phone: 20, wide: 32 } as const;
 
 export interface SheetLayout {
   layoutClass: LayoutClass;
+  /** `sheet`: from the bottom edge, edge to edge (phones). `dialog`: a centred card (tablet and web). */
+  kind: 'sheet' | 'dialog';
   width: number;
   /** False on phones: the sheet runs edge to edge. */
   centred: boolean;
+  /** The card's inner side padding. */
+  gutter: number;
 }
 
 export function sheetLayoutFor(width: number): SheetLayout {
   const layoutClass = layoutClassFor(width);
-  if (layoutClass === 'phone') return { layoutClass, width, centred: false };
-  return { layoutClass, width: Math.min(SHEET_MAX_WIDTH, Math.max(0, width - GUTTER[layoutClass] * 2)), centred: true };
+  if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, centred: false, gutter: SHEET_GUTTER.phone };
+  const w = Math.min(SHEET_MAX_WIDTH, Math.max(0, width - GUTTER[layoutClass] * 2));
+  return { layoutClass, kind: 'dialog', width: w, centred: true, gutter: SHEET_GUTTER.wide };
 }
 
 /**

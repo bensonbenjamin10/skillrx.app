@@ -6,7 +6,7 @@ import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, V
 import { Rich } from './blocks/Rich';
 import { tabBody, tabsFor, type TabId } from './explanationTabs';
 import { plain } from './model';
-import { OptionRow } from './OptionRow';
+import { ChoiceList } from './ChoiceList';
 import { optionState } from './options';
 import { StillConfused } from './StillConfused';
 import { readerButtons, useReaderTheme } from './theme';
@@ -59,7 +59,7 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
       </Text>
       {listOptions ? (
         <View style={styles.options}>
-          {q.options.map((o) => <OptionRow key={o.key} k={o.key} text={o.text} state={optionState(o.key, answer, null, q.correct)} />)}
+          <ChoiceList options={q.options} stateOf={(k) => optionState(k, answer, null, q.correct)} />
         </View>
       ) : variant === 'sheet' ? (
         <Text style={[styles.pick, { color: t.secondary }]}>{`Your pick: ${answer.chosen} · Answer: ${right}`}</Text>
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   root: { gap: 10 },
   verdict: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, marginTop: -6 },
-  options: { gap: 6, marginTop: 4 },
+  options: { marginTop: 4 },
   pick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   tabs: { borderBottomWidth: 1, flexGrow: 0 },
   tabRow: { gap: 18 },

@@ -74,16 +74,16 @@ describe('app frame (Today)', () => {
   });
 });
 
-describe('cards over the screen (plans)', () => {
-  it('phone: a bottom sheet the width of the window (board "Limit")', async () => {
-    const { dialogLayoutFor } = await import('./layout');
-    expect(dialogLayoutFor(390)).toMatchObject({ kind: 'sheet', width: 390, gutter: 20 });
+describe('cards over the screen (the one Sheet, A3-02)', () => {
+  it('phone: a bottom sheet the width of the window (board "Limit")', () => {
+    expect(sheetLayoutFor(390)).toEqual({ layoutClass: 'phone', kind: 'sheet', width: 390, centred: false, gutter: 20 });
+    expect(sheetLayoutFor(320).width).toBe(320);
   });
-  it('tablet and web: a centred dialog at most 600 wide (board "Plans, web")', async () => {
-    const { dialogLayoutFor } = await import('./layout');
-    expect(dialogLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 600, gutter: 32 });
-    expect(dialogLayoutFor(1440)).toMatchObject({ kind: 'dialog', width: 600 });
-    expect(dialogLayoutFor(620).width).toBe(556);
+  it('tablet portrait, tablet landscape and web: a centred card at most 640 wide', () => {
+    expect(sheetLayoutFor(834)).toEqual({ layoutClass: 'tablet', kind: 'dialog', width: 640, centred: true, gutter: 32 });
+    expect(sheetLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 640, centred: true });
+    expect(sheetLayoutFor(1440)).toEqual({ layoutClass: 'desktop', kind: 'dialog', width: 640, centred: true, gutter: 32 });
+    expect(sheetLayoutFor(640).width).toBe(576);
   });
 });
 
@@ -122,13 +122,7 @@ describe('form top', () => {
   });
 });
 
-describe('bottom sheet (A17)', () => {
-  it('edge to edge on phones, centred and at most 640 wide on tablet and web', () => {
-    expect(sheetLayoutFor(390)).toEqual({ layoutClass: 'phone', width: 390, centred: false });
-    expect(sheetLayoutFor(834)).toEqual({ layoutClass: 'tablet', width: 640, centred: true });
-    expect(sheetLayoutFor(1440)).toEqual({ layoutClass: 'desktop', width: 640, centred: true });
-    expect(sheetLayoutFor(640)).toEqual({ layoutClass: 'tablet', width: 576, centred: true });
-  });
+describe('equal chips in a row', () => {
   it('keeps four equal chips in a row only where each fits its longest label; otherwise rows of two', () => {
     const phone = (w: number) => chipsPerRowFor(layoutFor(w, 'form').contentWidth, 4);
     expect(phone(320)).toBe(2);

@@ -1,0 +1,83 @@
+import { color, radius, space } from '@skillrx/tokens';
+import type { ReactNode } from 'react';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CloseButton } from './CloseButton';
+import { useSheetLayout } from './useLayout';
+
+/** The colours a sheet is drawn in: the app's by default; the reader passes its theme's (Paper, Sepia, Night). */
+export interface SheetColors {
+  surface: string;
+  scrim: string;
+  handle: string;
+  close: string;
+}
+
+const APP_SHEET: SheetColors = { surface: color.surface, scrim: color.scrim, handle: color.control, close: color.textSecondary };
+
+export interface SheetProps {
+  open: boolean;
+  onClose: () => void;
+  /** What the ✕ and a tap on the scrim do, for a screen reader ("Cancel the switch", "Close and keep reading"). */
+  closeLabel?: string;
+  /** The card's name for a screen reader. */
+  accessibilityLabel?: string;
+  colors?: SheetColors;
+  /** iOS: called once the sheet has gone (open another modal only then). */
+  onDismiss?: () => void;
+  children: ReactNode;
+}
+
+/**
+ * THE card over the screen (round 3, A3-02): a bottom sheet with a handle on phones, a centred card at most 640 wide
+ * on tablet and web, its width from the layout seam ({@link useSheetLayout}). It owns the scrim (a tap closes), the ✕,
+ * the safe area under a phone's sheet and the card's padding; the content lays itself out inside (a ScrollView may
+ * fill it: the card never grows past 90% of the window). No sheet sizes itself.
+ */
+export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, children }: SheetProps) {
+  const l = useSheetLayout();
+  const { bottom } = useSafeAreaInsets();
+  const phone = l.kind === 'sheet';
+  return (
+    <Modal visible={open} transparent animationType={phone ? 'slide' : 'fade'} onRequestClose={onClose} onDismiss={onDismiss}>
+      <View style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : styles.center]}>
+        <Pressable accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        <View
+          accessibilityViewIsModal
+          accessibilityLabel={accessibilityLabel}
+          style={[
+            phone ? styles.sheet : styles.card,
+            { width: l.width, backgroundColor: colors.surface, paddingHorizontal: l.gutter, paddingBottom: phone ? space.xl + bottom : space.xxl },
+          ]}
+        >
+          {phone ? (
+            <View style={styles.handleRow}>
+              <View style={[styles.handle, { backgroundColor: colors.handle }]} />
+            </View>
+          ) : null}
+          <CloseButton onPress={onClose} accessibilityLabel={closeLabel} inset={phone ? 4 : 16} color={colors.close} />
+          {children}
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  bottom: { justifyContent: 'flex-end', alignItems: 'center' },
+  center: { justifyContent: 'center', alignItems: 'center', padding: space.xxl },
+  sheet: { borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingTop: 10, maxHeight: '90%' },
+  card: {
+    borderRadius: radius.sheet,
+    paddingTop: space.xxxl,
+    maxHeight: '90%',
+    shadowColor: color.ink,
+    shadowOpacity: 0.3,
+    shadowRadius: 30,
+    shadowOffset: { width: 0, height: 20 },
+    elevation: 12,
+  },
+  handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
+  handle: { width: 40, height: 5, borderRadius: 3 },
+});

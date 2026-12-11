@@ -4,14 +4,10 @@ import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { ConfidenceButtons } from './ConfidenceButtons';
-import { plain } from './model';
-import { OptionRow } from './OptionRow';
+import { ChoiceList } from './ChoiceList';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
-
-/** Two options to a row only when every option is at most this long (characters); otherwise one to a row (A19). */
-const SHORT_OPTION = 12;
 
 interface Props {
   questions: Question[];
@@ -41,8 +37,6 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
       </View>
     );
   const q = questions[at]!;
-  // Two to a row only while every option is short; one long option puts them all one to a row (no ragged wraps).
-  const half = q.options.every((o) => plain(o.text).length <= SHORT_OPTION);
   const a = answers[q.id];
   const choose = (c: Confidence) => {
     if (!picked) return;
@@ -57,18 +51,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
         <Text style={[styles.hint, { color: t.muted }]}>Optional</Text>
       </View>
       <Rich serif spans={q.stem} style={[styles.stem, { color: t.ink }]} />
-      <View style={styles.grid}>
-        {q.options.map((o) => (
-          <OptionRow
-            key={o.key}
-            half={half}
-            k={o.key}
-            text={o.text}
-            state={(a?.chosen ?? picked) === o.key ? 'picked' : 'idle'}
-            onPress={a ? undefined : () => setPicked(o.key)}
-          />
-        ))}
-      </View>
+      <ChoiceList options={q.options} stateOf={(k) => ((a?.chosen ?? picked) === k ? 'picked' : 'idle')} onPick={a ? undefined : setPicked} />
       {a?.status === 'failed' ? <SendProblem onRetry={() => onRetry(q.id)} gone={a.gone} /> : <ConfidenceButtons key={q.id} disabled={!picked} onAnswer={choose} />}
     </View>
   );
@@ -81,5 +64,4 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   stem: { fontFamily: font.note, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

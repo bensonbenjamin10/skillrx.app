@@ -1,5 +1,5 @@
 export * from './layout';
-export { useAppLayout, useChipsPerRow, useDialogLayout, useFormTop, hasFinePointer, useLayout, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
+export { useAppLayout, useChipsPerRow, useFormTop, hasFinePointer, useLayout, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
 export { Button, type ButtonProps } from './Button';
@@ -15,3 +15,4 @@ export { BackButton, BACK_SLOT, type BackButtonProps } from './BackButton';
 export { FieldError, type FieldErrorProps } from './FieldError';
 export { CloseButton, type CloseButtonProps } from './CloseButton';
 export { StatusStrip, STATUS_STRIP_HEIGHT, type StatusStripProps } from './StatusStrip';
+export { Sheet, type SheetColors, type SheetProps } from './Sheet';

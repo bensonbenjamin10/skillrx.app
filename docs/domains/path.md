@@ -156,7 +156,7 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
   bar; tablet a rail and two columns; web a sidebar). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
-  centred dialog on tablet and web (`useDialogLayout`). "Where do you stand now?" (the four stages, a year for
+  centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time
   chips), then the server's preview of the change (weeks left, daily time, Today's topic, whether the plan starts
   again or keeps its start, finished topics on the new path and those kept in the history, the rounds strip) or "No
