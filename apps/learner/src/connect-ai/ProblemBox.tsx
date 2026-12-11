@@ -1,5 +1,6 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
+import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { type ConsentProblem, PROBLEM_WORDS } from './words';
 
@@ -10,7 +11,13 @@ export function ProblemBox({ problem, onRetry, onSignOut }: { problem: ConsentPr
     <View style={styles.box} accessibilityRole="alert">
       <Text accessibilityRole="header" style={styles.title}>{w.title}</Text>
       <Text style={styles.body}>{w.body}</Text>
-      {problem === 'notAdmin' ? <Button label="Sign out" onPress={onSignOut} /> : null}
+      {/* A doctor's way on is back to their own app; signing out to use the admin number is the quiet second (A3-18). */}
+      {problem === 'notAdmin' ? (
+        <>
+          <Button label="Back to Today" onPress={() => router.replace('/today')} />
+          <Button variant="link" label="Sign out and use the admin number" onPress={onSignOut} />
+        </>
+      ) : null}
       {problem === 'offline' || problem === 'other' ? <Button label="Try again" onPress={onRetry} /> : null}
     </View>
   );
