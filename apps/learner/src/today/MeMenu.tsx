@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button, useDialogLayout } from '@skillrx/ui';
+import { Button, CloseButton, useDialogLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -35,6 +35,7 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
       <View style={[styles.scrim, sheet ? styles.bottom : styles.center]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
         <View style={[sheet ? styles.sheet : styles.dialog, { width }, { paddingBottom: space.xl + (sheet ? insets.bottom : 0) }]} accessibilityViewIsModal>
+          <CloseButton onPress={onClose} inset={12} />
           <Text accessibilityRole="header" style={styles.title}>{name ?? 'Your account'}</Text>
           <Text style={styles.body}>Signed in on this device.</Text>
           <View style={styles.list}>
@@ -58,7 +59,7 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
               }}
             />
           </View>
-          <Button label="Close" variant="secondary" onPress={onClose} />
+          <Button label="Close" variant="link" onPress={onClose} />
         </View>
       </View>
     </Modal>
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
   center: { justifyContent: 'center', alignItems: 'center' },
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, paddingTop: space.xxl, paddingHorizontal: space.xl, gap: space.xs },
   dialog: { backgroundColor: color.surface, borderRadius: radius.xxl, padding: space.xxl, gap: space.xs },
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   body: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   list: { marginTop: space.md, marginBottom: space.lg },
   rule: { height: 1, backgroundColor: color.border },

@@ -1,6 +1,6 @@
 import type { Meter, PlansResponse } from '@skillrx/contracts';
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { Button, StatePanel, useDialogLayout } from '@skillrx/ui';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button, CloseButton, StatePanel, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CheckoutNotice } from '../checkout/CheckoutNotice';
@@ -67,9 +67,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         </View>
       )}
       {/* The ✕ at every size (round 2, A43), and one text action at the foot. */}
-      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={[styles.close, !wide && styles.closeSheet]}>
-        <Text style={styles.x}>✕</Text>
-      </Pressable>
+      <CloseButton onPress={onClose} inset={wide ? 16 : 4} />
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
         <Text accessibilityRole="header" style={wide ? styles.titleWide : styles.title}>{title}</Text>
         <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
@@ -149,12 +147,9 @@ const styles = StyleSheet.create({
   bottom: { justifyContent: 'flex-end' },
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '80%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: 32, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
-  close: { position: 'absolute', top: 16, right: 16, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: type.lead.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: 12 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: 12 },
-  closeSheet: { top: 4, right: 8 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },

@@ -13,3 +13,4 @@ export { APP_PALETTE, BONES, announceProps, paletteWith, type Announce, type Bon
 export { Switch, SWITCH_SIZE, type SwitchProps } from './Switch';
 export { BackButton, BACK_SLOT, type BackButtonProps } from './BackButton';
 export { FieldError, type FieldErrorProps } from './FieldError';
+export { CloseButton, type CloseButtonProps } from './CloseButton';

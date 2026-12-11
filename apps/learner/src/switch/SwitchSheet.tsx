@@ -1,5 +1,5 @@
 import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { Button, useDialogLayout } from '@skillrx/ui';
+import { Button, CloseButton, useDialogLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -83,15 +83,13 @@ export function SwitchSheet({ open, onClose, onSwitched }: Props) {
           accessibilityViewIsModal
           style={[wide ? styles.dialog : styles.sheet, { width: d.width, paddingHorizontal: d.gutter, paddingBottom: (wide ? 28 : 20) + (wide ? 0 : bottom) }]}
         >
-          {wide ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="Cancel" onPress={onClose} style={styles.close}>
-              <Text style={styles.x}>✕</Text>
-            </Pressable>
-          ) : (
+          {wide ? null : (
             <View style={styles.handleRow}>
               <View style={styles.handle} />
             </View>
           )}
+          {/* The ✕ at every size, and Cancel the one text action (round 2, A43). */}
+          <CloseButton onPress={onClose} accessibilityLabel="Cancel the switch" inset={wide ? 16 : 4} />
           <ScrollView
             ref={(r) => {
               scroll.current = r;
@@ -117,12 +115,10 @@ const styles = StyleSheet.create({
   bottom: { justifyContent: 'flex-end' },
   sheet: { backgroundColor: color.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, maxHeight: '90%' },
   dialog: { backgroundColor: color.surface, borderRadius: 22, paddingTop: space.xxxl, maxHeight: '92%', shadowColor: color.ink, shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 20 }, elevation: 12 },
-  close: { position: 'absolute', top: space.lg, right: space.lg, width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  x: { fontFamily: font.ui, fontSize: type.title.size, color: color.textSecondary },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: color.control },
   content: { gap: space.sm + 2, paddingBottom: space.md },
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   titleWide: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, paddingRight: 40 },
   earlier: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
   footer: { gap: space.xs, paddingTop: space.sm },
