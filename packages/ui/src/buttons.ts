@@ -57,6 +57,12 @@ export const APP_BUTTON_COLORS: ButtonColors = {
   disabledText: color.muted,
 };
 
+/**
+ * A variant's size when the screen names none: a link sits in or beside running text, so it is `md` (the label size,
+ * 15) and never louder than the words around it; every other variant is a screen's action at `lg`.
+ */
+export const defaultSize = (v: ButtonVariant): ButtonSize => (v === 'link' ? 'md' : 'lg');
+
 /** Main actions take the full width they are given; a link and a chip are as wide as their words. */
 export const fillsWidth = (v: ButtonVariant): boolean => v === 'primary' || v === 'secondary' || v === 'onDark';
 

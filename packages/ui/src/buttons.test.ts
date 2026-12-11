@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { APP_BUTTON_COLORS, BUTTON_SIZE, disabledLook, fillsWidth, labelColor } from './buttons';
+import { APP_BUTTON_COLORS, BUTTON_SIZE, defaultSize, disabledLook, fillsWidth, labelColor } from './buttons';
 
 describe('button family', () => {
   it('has two sizes on one radius: lg 52 at 17, md 44 at 15', () => {
     expect(BUTTON_SIZE.lg).toMatchObject({ height: 52, radius: 14, font: 17 });
     expect(BUTTON_SIZE.md).toMatchObject({ height: 44, radius: 14, font: 15 });
+  });
+  it('sizes a link like the words around it (md) and other actions at lg, unless the screen says', () => {
+    expect(defaultSize('link')).toBe('md');
+    for (const v of ['primary', 'secondary', 'onDark', 'chip'] as const) expect(defaultSize(v)).toBe('lg');
   });
   it('never sizes a main action by its words', () => {
     expect(fillsWidth('primary')).toBe(true);

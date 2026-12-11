@@ -1,13 +1,13 @@
 import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
-import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
+import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, defaultSize, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 
 export interface ButtonProps {
   label: string;
   onPress: () => void;
   variant?: ButtonVariant;
-  /** `lg` (52): a screen's main action. `md` (44): in a card, a row of several, a dialog's second action. */
+  /** `lg` (52): a screen's main action. `md` (44): in a card, a row of several, a dialog's second action. Default: `md` for a link, else `lg`. */
   size?: ButtonSize;
   disabled?: boolean;
   /** Working: a spinner before the label, and taps are ignored ("Checking…", "Starting…"). */
@@ -35,9 +35,9 @@ export interface ButtonProps {
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size = 'lg', disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
-  const s = BUTTON_SIZE[variant === 'chip' ? 'md' : size];
+  const s = BUTTON_SIZE[variant === 'chip' ? 'md' : (size ?? defaultSize(variant))];
   // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
   const off = disabled && !busy ? disabledLook(variant, c) : null;
   const fg = off ? off.label : destructive ? color.danger : labelColor(variant, c, selected);

@@ -54,6 +54,6 @@ export function CodeTools({ channel, secondsLeft, alternatives, busy, resending,
 
 const styles = StyleSheet.create({
   row: { marginTop: 14, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm },
-  wait: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
+  wait: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
 });
