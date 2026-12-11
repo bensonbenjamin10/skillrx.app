@@ -192,3 +192,30 @@ export const recallAnswers = learning.table(
     check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),
   ],
 );
+
+/**
+ * A doctor's report of a card (POST /v1/cards/:id/report, R1-07 revision 2): something in it looks wrong. One per doctor
+ * and card (a second report returns the first). Pins what the card was made from (topic, version, source) so the
+ * report still names the block after a republish; `reason` is the doctor's optional words. A report changes nothing
+ * about the card or the session; it is the record a reviewer works from (canon 04 step 7).
+ */
+export const cardReports = learning.table(
+  'card_reports',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    doctorId: uuid('doctor_id').notNull(),
+    cardId: uuid('card_id').notNull(),
+    topicSlug: text('topic_slug').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    sourceKind: text('source_kind').notNull(),
+    sourceId: text('source_id').notNull(),
+    reason: text('reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('card_reports_card_uq').on(t.doctorId, t.cardId),
+    index('card_reports_doctor_time_idx').on(t.doctorId, t.createdAt),
+    check('card_reports_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('card_reports_reason_ck', sql`char_length(${t.reason}) <= 500`),
+  ],
+);

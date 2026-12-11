@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
-import { routes, type CardCountResponse, type CardSuspendResponse, type RecallAnswerResponse, type RecallToday } from '@skillrx/contracts';
+import { routes, type CardCountResponse, type CardReportResponse, type CardSuspendResponse, type RecallAnswerResponse, type RecallToday } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
 import { AuthGuard, CurrentDoctor } from '../../identity';
@@ -36,6 +36,15 @@ export class RecallController {
   @HttpCode(200)
   async suspend(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<CardSuspendResponse> {
     return r.suspendCard.response.parse(await this.recall.suspend(doctorId, parseParams(r.suspendCard.params, params).id, true));
+  }
+
+  /** "Report this card": something in it looks wrong. Recorded once per card; at most 20 new reports a day. */
+  @Post(r.reportCard.path)
+  @HttpCode(200)
+  async report(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown): Promise<CardReportResponse> {
+    const { id } = parseParams(r.reportCard.params, params);
+    const b = parseBody(r.reportCard.body, body ?? {});
+    return r.reportCard.response.parse(await this.recall.report(doctorId, id, b.reason ?? null));
   }
 
   @Post(r.unsuspendCard.path)

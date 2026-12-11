@@ -12,15 +12,17 @@ export interface AppScreenProps {
   /** Pull to refresh, where the platform has it. */
   refreshing?: boolean;
   onRefresh?: () => void;
+  /** Drawn over the main column's scrolling area, above the tab bar (a `Toast`); it takes no touches outside itself. */
+  overlay?: ReactNode;
 }
 
 /**
  * The signed-in app's screens (Today first): safe area, navigation, gutters and the main column's width are inherited
  * from the layout seam, never re-decided by a screen.
  */
-export function AppScreen({ children, nav, refreshing, onRefresh }: AppScreenProps) {
+export function AppScreen({ children, nav, refreshing, onRefresh, overlay }: AppScreenProps) {
   const l = useAppLayout();
-  const main = (
+  const scroller = (
     <ScrollView
       style={styles.fill}
       contentContainerStyle={[styles.scroll, { paddingHorizontal: l.gutter, paddingTop: l.layoutClass === 'phone' ? 12 : 36 }]}
@@ -28,6 +30,13 @@ export function AppScreen({ children, nav, refreshing, onRefresh }: AppScreenPro
     >
       <View style={{ width: l.contentWidth }}>{children}</View>
     </ScrollView>
+  );
+  // Always the same tree, so an overlay coming and going never remounts the content under it.
+  const main = (
+    <View style={styles.fill}>
+      {scroller}
+      {overlay ? <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>{overlay}</View> : null}
+    </View>
   );
   return (
     <SafeAreaView style={styles.root} edges={l.nav === 'bar' ? ['top', 'left', 'right'] : ['top', 'bottom', 'left', 'right']}>

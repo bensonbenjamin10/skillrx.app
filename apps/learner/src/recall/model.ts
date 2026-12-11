@@ -23,6 +23,12 @@ export interface Given {
   again: boolean;
 }
 
+/** A card the doctor set aside in this session: its turns still to rate, kept so "Undo" puts them back. */
+export interface Aside {
+  id: string;
+  turns: RecallCard[];
+}
+
 export interface RecallRun {
   sessionId: string | null;
   /** The session's reading day: a rating after it has turned (6 am) is a late one, and puts no card back. */
@@ -35,9 +41,25 @@ export interface RecallRun {
   answered: number;
   revealed: boolean;
   given: Given[];
+  /** Cards set aside on this screen: out of the queue and out of every count (the server leaves them out after a reload). */
+  aside: Aside[];
 }
 
-export const startRun = (t: RecallToday): RecallRun => ({ sessionId: t.sessionId, date: t.date, earlier: t.rated, queue: t.cards, answered: t.answered, revealed: false, given: [] });
+export const startRun = (t: RecallToday): RecallRun => ({ sessionId: t.sessionId, date: t.date, earlier: t.rated, queue: t.cards, answered: t.answered, revealed: false, given: [], aside: [] });
+
+/** One rating of the session, from the server (`earlier`) or this screen (with its card). */
+type Turn = { answerId: string; cardId: string; rating: RecallRating; card: RecallCard | null };
+
+/**
+ * The session's ratings in order: the server's from before this screen opened, then this screen's (a rating kept on
+ * the device and already recorded is counted once, by its answer id). A card set aside is left out.
+ */
+function turns(r: RecallRun): Turn[] {
+  const here = new Set(r.given.map((g) => g.answerId));
+  const out = new Set(r.aside.map((a) => a.id));
+  const all: Turn[] = [...r.earlier.filter((e) => !here.has(e.answerId)).map((e) => ({ ...e, card: null })), ...r.given.map((g) => ({ answerId: g.answerId, cardId: g.card.id, rating: g.rating, card: g.card }))];
+  return all.filter((t) => !out.has(t.cardId));
+}
 
 /** Whether the session is still today's on this device's clock and zone (the zone the doctor's day is cut in). */
 export const sessionIsToday = (r: RecallRun, now: Date, tz: string): boolean => readingDate(now, tz) === r.date;
@@ -60,10 +82,45 @@ export const current = (r: RecallRun): RecallCard | null => r.queue[0] ?? null;
 export const isDone = (r: RecallRun): boolean => r.sessionId !== null && r.queue.length === 0;
 export const reveal = (r: RecallRun): RecallRun => (r.queue.length ? { ...r, revealed: true } : r);
 
-/** "Recall · 3 of 6" and the bar: the turn on screen of every turn in the session. */
-export function progress(r: RecallRun): { at: number; of: number; fraction: number } {
-  const of = r.answered + r.queue.length;
-  return { at: Math.min(of, r.answered + 1), of, fraction: of ? r.answered / of : 1 };
+/**
+ * "Recall · 3 of 6" and the bar: the turn on screen of every turn in the session, and the bar's share is the turns
+ * RATED (33% while card 3 of 6 is on screen). A forgotten card asked again grows the total, and the count says why, so
+ * it is never a silent jump: `later` the turns still to come that are a card asked again ("· 1 again at the end"),
+ * `back` those already reached, the one on screen included ("7 of 7 · 1 came back").
+ */
+export function progress(r: RecallRun): { at: number; of: number; fraction: number; back: number; later: number } {
+  const done = turns(r);
+  const order = [...done.map((t) => t.cardId), ...r.queue.map((c) => c.id)];
+  const seen = new Set<string>();
+  let back = 0;
+  let later = 0;
+  order.forEach((id, i) => {
+    if (seen.has(id)) {
+      if (i <= done.length) back += 1;
+      else later += 1;
+    }
+    seen.add(id);
+  });
+  const of = order.length;
+  return { at: Math.min(of, done.length + 1), of, fraction: of ? done.length / of : 1, back, later };
+}
+
+/**
+ * Sets the card on screen (or any card of the session) aside: its turns leave the queue and its ratings every count,
+ * as the server will (POST /v1/cards/:id/suspend). Kept in `aside` so {@link takeBack} can undo it.
+ */
+export function setAside(r: RecallRun, cardId: string): RecallRun {
+  const gone = r.queue.filter((c) => c.id === cardId);
+  if (r.aside.some((a) => a.id === cardId)) return r;
+  const onScreen = r.queue[0]?.id === cardId;
+  return { ...r, queue: r.queue.filter((c) => c.id !== cardId), aside: [...r.aside, { id: cardId, turns: gone }], revealed: onScreen ? false : r.revealed };
+}
+
+/** Undoes {@link setAside}: the card's turns come back first, so the doctor sees it again at once. */
+export function takeBack(r: RecallRun, cardId: string): RecallRun {
+  const a = r.aside.find((x) => x.id === cardId);
+  if (!a) return r;
+  return { ...r, queue: [...a.turns, ...r.queue], aside: r.aside.filter((x) => x !== a), revealed: a.turns.length ? false : r.revealed };
 }
 
 /**
@@ -158,32 +215,47 @@ export function cardName(card: RecallCard): string {
 }
 
 export interface DoneSummary {
-  /** Cards rated in today's session: before this screen opened (the server's word) and on it. */
+  /** Cards rated in today's session (set-aside ones aside): before this screen opened (the server's word) and on it. */
   cards: number;
-  /** Of those, rated anything but forgot the first time they came up. */
-  remembered: number;
-  forgot: number;
+  /** Rated anything but forgot the first time they came up. */
+  firstTry: number;
+  /** Forgotten at first, then remembered when they came back in the session. */
+  secondTry: number;
   line: string;
   /** Rx's line: the card that moved furthest out, when it moved a week or more. */
   rx: string | null;
 }
 
-/** The done screen (board "Recall done"): what came back, what was asked again, and the card that moved furthest. */
+/** Back tomorrow after hard; after a forgot the card is on the first rung, so got it brings it back in 3 days. */
+const backAfter = (rating: RecallRating): string => (rating === 'hard' ? 'tomorrow' : inDays(FIRST_GOT_IT_DAYS));
+
+function secondTryLine(n: number, only: Turn | undefined): string {
+  if (n > 1) return `${n} took a second try, so they're back within ${FIRST_GOT_IT_DAYS} days.`;
+  const name = only?.card ? cardName(only.card) : 'One card';
+  return `${name} took a second try, so it's back ${only ? backAfter(only.rating) : 'soon'}.`;
+}
+
+/**
+ * The done screen (board "Recall done", revision 2): what came back, built from the whole session (the server's
+ * `rated` and this screen's ratings), "All 6 came back. Colonoscopy took a second try, so it's back tomorrow.", the
+ * tiles first try / second try, and the card that moved furthest.
+ */
 export function summary(r: RecallRun): DoneSummary {
-  // The whole session in order: the server's ratings from before this screen, then this screen's (a rating kept on the
-  // device and already recorded is counted once, by its answer id).
-  const here = new Set(r.given.map((g) => g.answerId));
-  const all = [...r.earlier.filter((e) => !here.has(e.answerId)), ...r.given.map((g) => ({ answerId: g.answerId, cardId: g.card.id, rating: g.rating }))];
-  const first = new Map<string, RecallRating>();
-  for (const g of all) if (!first.has(g.cardId)) first.set(g.cardId, g.rating);
-  const cards = first.size;
-  const forgot = new Set(all.filter((g) => g.rating === 'forgot').map((g) => g.cardId)).size;
-  const remembered = [...first.values()].filter((x) => x !== 'forgot').length;
-  let line: string;
-  if (!cards) line = "You've rated today's cards. Each one comes back on its day.";
-  else if (!forgot) line = cards === 1 ? 'It came back.' : `All ${cards} came back.`;
-  else line = `${remembered} of ${cards} came back. ${forgot === 1 ? 'The one you forgot was' : `The ${forgot} you forgot were`} asked again at the end.`;
-  const best = r.given.filter((g) => g.rating === 'gotIt').sort((a, b) => b.card.gotItInDays - a.card.gotItInDays)[0];
+  const byCard = new Map<string, Turn[]>();
+  for (const t of turns(r)) byCard.set(t.cardId, [...(byCard.get(t.cardId) ?? []), t]);
+  const runs = [...byCard.values()];
+  const cards = runs.length;
+  const firstTry = runs.filter((x) => x[0]!.rating !== 'forgot').length;
+  const second = runs.filter((x) => x[0]!.rating === 'forgot' && x[x.length - 1]!.rating !== 'forgot');
+  const notYet = runs.filter((x) => x[x.length - 1]!.rating === 'forgot').length;
+  const parts: string[] = [];
+  if (!cards) parts.push("You've rated today's cards. Each one comes back on its day.");
+  else if (!notYet) parts.push(cards === 1 ? 'It came back.' : `All ${cards} came back.`);
+  else parts.push(`${cards - notYet} of ${cards} came back.`);
+  if (second.length) parts.push(secondTryLine(second.length, second.length === 1 ? second[0]![second[0]!.length - 1] : undefined));
+  if (notYet) parts.push(notYet === 1 ? "The one that didn't is back tomorrow." : `The ${notYet} that didn't are back tomorrow.`);
+  const out = new Set(r.aside.map((a) => a.id));
+  const best = r.given.filter((g) => g.rating === 'gotIt' && !out.has(g.card.id)).sort((a, b) => b.card.gotItInDays - a.card.gotItInDays)[0];
   const rx = best && best.card.gotItInDays >= 7 ? `${cardName(best.card)} came back again. It moves to ${inDays(best.card.gotItInDays).replace(/^in /, '')} from now.` : null;
-  return { cards, remembered, forgot, line, rx };
+  return { cards, firstTry, secondTry: second.length, line: parts.join(' '), rx };
 }

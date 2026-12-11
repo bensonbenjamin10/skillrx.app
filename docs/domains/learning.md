@@ -13,10 +13,11 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.cards` | `id`, `doctor_id`, `topic_slug`, `topic_version`, `source_kind` (`block` · `card` · `question`), `source_id`, `priority` (0–3), `front`, `back` (jsonb rich text, pinned as made), `picked` (A–E), `sure`, `correct_option` (A–E), `option_keys`, `picked_text` (a question card's pinned key and pick text), `step` (0–4), `due_on` (date), `reviews`, `last_rating`, `suspended_at` (the owner set it aside), `retired_at` (a corrected key made the pick right), `created_at`, `updated_at` | A recall card (R1-07; pinning, suspend and retire: migration 0015). Unique per (doctor, topic, source kind, source id). |
 | `learning.recall_sessions` | `id`, `doctor_id`, `local_date`, `queue` (jsonb card ids), `created_at` | One per (doctor, reading day). |
 | `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `rated_on` (the doctor's reading day it was given on), `answered_at` | Every rating, with the schedule it produced. |
+| `learning.card_reports` | `id`, `doctor_id`, `card_id`, `topic_slug`, `topic_version`, `source_kind`, `source_id` (pinned from the card), `reason` (≤ 500, optional), `created_at` | A doctor's report of a card (R1-07 revision 2). Unique per (doctor, card); migration 0022. The record a reviewer works from (canon 04 step 7); it changes nothing about the card. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached) and `0014` (cards, recall sessions and answers), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) and `0022` (card reports), generated.
 
 ## Endpoints
 
@@ -108,7 +109,8 @@ recall can be taken off Today (`path.md`).
 | `GET /v1/recall/today` | Today's recall: `{ sessionId, date, cards, total, answered, rated, minutes }`; `rated` is the session's ratings so far, oldest first (`{ answerId, cardId, rating }`), so a screen opened mid-session counts the whole session. The first call of a reading day opens the day's session (when anything is due) and every later call, from any channel, returns the same one. `cards` are the turns still to rate, in order, each `{ id, topicSlug, topicTitle, origin, source: {kind, id}, blockType, front, back, youPicked, gotItInDays }` (`gotItInDays`: when the card comes back if rated got it now, from its rung: 3, 7, 16 or 35). Nothing due: `sessionId` null and nothing is stored. |
 | `POST /v1/recall/answers` `{sessionId, cardId, rating, answerId, channel?}` | Rates a card waiting in the session (200): `{ answer, dueOn, again, remaining, recorded }`. The app's route records channel `app`: `whatsapp` from a client is 400 (the WhatsApp adapter will call the service with its own channel). A held-back card is 409 `CARD_HELD_BACK`. |
 | `GET /v1/cards/count` | `{ total, dueToday }`: `total` every card but retired ones (held-back ones included: none is lost); `dueToday` the askable cards of live topics due by today. |
-| `POST /v1/cards/:id/suspend` · `POST /v1/cards/:id/unsuspend` | The owner sets a card aside or takes it back (200): `{ id, suspended, dueOn }`. Another doctor's card, or a malformed id, is 404. Idempotent. A suspended card is never picked, shown, counted, planned or rated; unsuspended, it is asked again from its due day. |
+| `POST /v1/cards/:id/suspend` · `POST /v1/cards/:id/unsuspend` | The owner sets a card aside or takes it back (200): `{ id, suspended, dueOn }`. Another doctor's card, or a malformed id, is 404. Idempotent. A suspended card is never picked, shown, counted, planned or rated; unsuspended, it is asked again from its due day. Set aside mid-session, it also leaves that session's numbers: `GET /v1/recall/today` leaves its ratings out of `rated` and `answered` (and so `total`); taken back, its turn and ratings return. |
+| `POST /v1/cards/:id/report` `{reason?}` | The owner reports a card ("Report this card", 200): `{ id, cardId, reportedAt, created }`. One report per doctor and card: a repeat returns the first (`created: false`, never limited). At most `CARD_REPORTS_PER_DAY` (20) new reports per doctor in 24 hours, then 429 `RATE_LIMITED` (logged `RECALL_CARD_REPORT_RATE_LIMITED`); a new report is logged `RECALL_CARD_REPORTED`. `reason` is trimmed, 1–500 characters; any other field is 400. Another doctor's card, or a malformed id, is 404. The row pins the card's topic, version and source, so it names the block after a republish. |
 
 `RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes, answered }` or null (nothing
 due and nothing rated today), read only, counting askable cards of live topics only; `answered` lets Today show
@@ -188,8 +190,10 @@ coming back at its end.
   it. Any other change shows the pinned faces, with the pick's pinned text.
 
 **Not built (later items):** the WhatsApp recall message (messaging port's interactive messages); cards in block
-mastery; editing a card (cards are made by the server; the owner can suspend and unsuspend one through the API, which
-is how a card is cancelled; no board offers it in the app yet); a list of all cards.
+mastery; editing a card (cards are made by the server; the owner sets one aside from recall's ⋯ menu, which is how a
+card is cancelled, and can undo it there; there is no list of set-aside cards to take one back later); a list of all
+cards; a reviewer's view of card reports (they are rows and log lines today); Rx in recall (boards RecallAsk,
+RecallChecked, RecallAngle: a later item).
 
 ## Clients
 
@@ -232,3 +236,24 @@ Phones pin the buttons under the screen; tablet and web centre a 680 card with t
 keys and "Today's recall" beside the card (`recallLayoutFor` in the layout seam). With no topic left today, Today's
 card offers "Do your N due cards"; the limit sheet offers "Do your N due cards now · free" (recall is never metered). The
 first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.
+
+**Revision 2** (boards RecallDone2, RecallTablet, RecallWeb2, approved 11 Dec 2026; their Rx parts are a later item).
+The question side comes first; a tap on the card or "Show answer" shows the answer. The bar is the share of turns
+RATED (33% while card 3 of 6 is on screen). A forgot grows the session out loud: "Recall · 2 of 7 · 1 again at the
+end", then "7 of 7 · 1 came back" on the card itself (`progress`: `later`, `back`). The ⋯ menu in the top bar: "Set
+this card aside" takes the card out of the queue and every count at once (`setAside`), then `POST …/suspend`, with
+Undo on a toast (`takeBack`, `POST …/unsuspend`; a failure puts the card back and says so); "Report this card" sends
+`POST …/report` and the card stays. "Open in note" keeps recall's place: recall stays under the note, so back returns
+to the same card with its answer still shown (the tablet says "back to card N after"). Close needs no confirm: it
+leaves "N rated. The rest wait on Today." (`states/flash.ts`) that Today shows as a `Toast` (a new `packages/ui`
+primitive, drawn in the new `overlay` slot of `Screen` and `AppScreen`). The done screen reads the whole session:
+"All 6 came back. Colonoscopy took a second try, so it's back tomorrow." (or "in 3 days" after Got it on the second
+try; "M of N came back … The one that didn't is back tomorrow." when a card was forgotten every time), tiles first try
+/ second try / cards in all, and "Recall never uses your reading minutes." A wide tablet (`recallLayoutFor`: the
+`recallSplit` kind, a ≤ 640 card column beside a 420 source block when both fit) shows the block of the note the card
+came from beside the card (`RecallSource`, from the live note `GET /v1/topics/:slug` through the reader's `blockFor`,
+read once per topic; its kind, section, page and words; the topic alone when the note no longer has the block), with
+the rating buttons at the foot of the card's column. The web's key hints ("Space show answer · 1 2 3 rate") show on
+tablet and desktop widths only once a hardware key was pressed in the visit (`keyboard.ts`), never on touch. A rating
+that gets no answer while online is sent again by itself with its own id after 5 s, 15 s, 30 s, then every minute
+(`RESEND_MS`), as well as with the next rating and when back online; the next card is always on screen at once.

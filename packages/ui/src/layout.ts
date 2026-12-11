@@ -5,7 +5,7 @@
 export type LayoutClass = 'phone' | 'tablet' | 'desktop';
 
 /** What a screen's main column holds; each kind has one width per layout class. */
-export type ContentKind = 'feed' | 'form' | 'chat' | 'reader' | 'recall';
+export type ContentKind = 'feed' | 'form' | 'chat' | 'reader' | 'recall' | 'recallSplit';
 
 export const BREAKPOINTS = { tablet: 600, desktop: 1200 } as const;
 
@@ -26,6 +26,8 @@ const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   reader: { phone: null, tablet: 680, desktop: 620 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
+  /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
+  recallSplit: { phone: null, tablet: 1084, desktop: 680 },
 };
 
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
@@ -137,23 +139,36 @@ export function dialogLayoutFor(width: number): DialogLayout {
 }
 
 /**
- * Daily recall's frame (boards "Recall" on phones, "Recall, web" for tablet and web): one card at a time in the centred
- * `recall` column (the full width between gutters on phones, at most 680 on tablet and web). Phones pin the rating
- * buttons under the screen; wider windows put them right under the card, and the web adds a quiet note beside the card
- * ("Today's recall") when the window has room for it.
+ * Daily recall's frame (boards "Recall" on phones, "Recall, tablet", "Recall, web"): one card at a time in the centred
+ * `recall` column (the full width between gutters on phones, at most 680 on narrow tablets and the web). Phones pin the
+ * rating buttons under the screen; wider windows put them under the card. A tablet with room for both puts the card's
+ * column (at most {@link RECALL_SOURCE}.card) beside the block of the note the card came from ({@link RECALL_SOURCE}.width);
+ * the web adds a quiet note beside the card ("Today's recall") when the window has room for it.
  */
 export const RECALL_NOTE = { width: 300, gap: 32, minWidth: 180 } as const;
+export const RECALL_SOURCE = { width: 420, gap: 24, card: 640, minCard: 440 } as const;
 
 export interface RecallLayout extends Layout {
   /** The note beside the card on the web (0: none), {@link RECALL_NOTE}.gap to the card's right. */
   noteWidth: number;
+  /** The note's source block beside the card on a tablet (0: none), {@link RECALL_SOURCE}.gap to the card's right. */
+  sourceWidth: number;
+  /** The kind the screen's column takes: the card alone, or the card with the source block beside it. */
+  screenKind: 'recall' | 'recallSplit';
   /** Phones pin the rating buttons under the screen; wider windows put them right under the card. */
   pinnedActions: boolean;
 }
 
 export function recallLayoutFor(width: number): RecallLayout {
   const l = layoutFor(width, 'recall');
+  const pinnedActions = l.layoutClass === 'phone';
+  if (l.layoutClass === 'tablet') {
+    const split = layoutFor(width, 'recallSplit');
+    const card = split.contentWidth - RECALL_SOURCE.gap - RECALL_SOURCE.width;
+    if (card >= RECALL_SOURCE.minCard)
+      return { ...split, contentWidth: Math.min(RECALL_SOURCE.card, card), noteWidth: 0, sourceWidth: RECALL_SOURCE.width, screenKind: 'recallSplit', pinnedActions };
+  }
   const side = (width - l.gutter * 2 - l.contentWidth) / 2 - RECALL_NOTE.gap;
   const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
-  return { ...l, noteWidth, pinnedActions: l.layoutClass === 'phone' };
+  return { ...l, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
 }

@@ -3,6 +3,8 @@ import { ContentModule } from '../content';
 import { LearningController } from './http/learning.controller';
 import { RecallController } from './http/recall.controller';
 import { ATTEMPTS } from './repository/attempts';
+import { CARD_REPORTS } from './repository/card-reports';
+import { DrizzleCardReports } from './repository/card-reports.repository';
 import { CARDS } from './repository/cards';
 import { DrizzleCards } from './repository/cards.repository';
 import { DrizzleAttempts } from './repository/attempts.repository';
@@ -27,6 +29,7 @@ import { RecallService } from './service/recall.service';
     CardsService,
     RecallService,
     { provide: CARDS, useClass: DrizzleCards },
+    { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },
     { provide: POSITIONS, useClass: DrizzlePositions },
     { provide: PROGRESS, useClass: DrizzleProgress },

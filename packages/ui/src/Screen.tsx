@@ -20,28 +20,32 @@ export interface ScreenProps {
   card?: boolean;
   /** A bar across the whole window above the content, inside the safe area (daily recall's close and progress). */
   header?: ReactNode;
+  /** Drawn over the scrolling area, above any pinned footer (a `Toast`); it takes no touches outside itself. */
+  overlay?: ReactNode;
 }
 
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
-export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header }: ScreenProps) {
+export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header, overlay }: ScreenProps) {
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
   const carded = !!card && layoutClass === 'tablet';
   const column = { width: contentWidth, alignSelf: 'center' as const };
   const bg = { backgroundColor: surface === 'page' ? color.page : color.frame };
   const body = <View style={[styles.column, column, carded && styles.card]}>{children}</View>;
+  const scroller = scroll ? (
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, carded && styles.centered, { paddingHorizontal: gutter }]}>
+      {body}
+    </ScrollView>
+  ) : (
+    <View style={[styles.scroll, styles.fill, { paddingHorizontal: gutter }]}>{body}</View>
+  );
   const main = (
     <View style={styles.fill}>
       {header}
-      {scroll ? (
-        <ScrollView
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[styles.scroll, carded && styles.centered, { paddingHorizontal: gutter }]}
-        >
-          {body}
-        </ScrollView>
-      ) : (
-        <View style={[styles.scroll, styles.fill, { paddingHorizontal: gutter }]}>{body}</View>
-      )}
+      {/* Always the same tree, so an overlay coming and going never remounts the content under it. */}
+      <View style={styles.fill}>
+        {scroller}
+        {overlay ? <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>{overlay}</View> : null}
+      </View>
       {footer ? <View style={[column, styles.footer]}>{footer}</View> : null}
     </View>
   );

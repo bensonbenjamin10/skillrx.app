@@ -1,7 +1,7 @@
 import { space } from '@skillrx/tokens';
-import { AppScreen, StatePanel, useAppLayout } from '@skillrx/ui';
-import { Redirect, router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { AppScreen, StatePanel, Toast, useAppLayout } from '@skillrx/ui';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppNav } from './AppNav';
 import { DayNote } from './DayNote';
@@ -19,6 +19,7 @@ import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
+import { flashShown, takeFlash } from '../states/flash';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
@@ -36,6 +37,22 @@ export function TodayScreen() {
   const [me, setMe] = useState(false);
   const [switching, setSwitching] = useState(false);
   const recall = useStartRecall();
+  // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall), once.
+  const [flash, setFlash] = useState<string | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const t = takeFlash();
+      if (t) setFlash(t);
+    }, []),
+  );
+
+  const hideFlash = useCallback(() => {
+    setFlash((f) => {
+      if (f) flashShown(f);
+      return null;
+    });
+  }, []);
+  const overlay = flash ? <Toast text={flash} onDone={hideFlash} /> : null;
   const name = load.state === 'ready' ? load.data.name : null;
   const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
 
@@ -49,7 +66,7 @@ export function TodayScreen() {
   if (view.kind === 'onboarding') return <Redirect href="/onboarding/goal" />;
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
-      <AppScreen nav={nav}>
+      <AppScreen nav={nav} overlay={overlay}>
         <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? () => setSwitching(true) : undefined} />
         <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
         <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={retry} />
@@ -73,7 +90,7 @@ export function TodayScreen() {
   );
   const two = layout.columns === 2;
   return (
-    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refresh}>
+    <AppScreen nav={nav} refreshing={refreshing} onRefresh={refresh} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {view.offline ? <StatePanel announce="status" title={OFFLINE_TODAY.title} body={OFFLINE_TODAY.body} /> : null}
         <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />

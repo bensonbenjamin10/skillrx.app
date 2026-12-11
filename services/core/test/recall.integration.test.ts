@@ -314,4 +314,44 @@ describe('a doctor’s cards are made without effort, and each day starts with a
     const [n] = await sql`select count(*)::int as n from learning.recall_answers where session_id in (${yesterday}, ${twoDaysAgo})`;
     expect(n!.n).toBe(1);
   });
+  it('16. a card set aside leaves the session and its numbers, ratings included; taken back, it and its ratings return', async () => {
+    const before = await recall();
+    const first = before.cards[0];
+    const forgot = await rate({ sessionId: before.sessionId, cardId: first.id, rating: 'forgot' });
+    expect(forgot.json).toMatchObject({ again: true });
+    const rated = await recall();
+    expect(rated).toMatchObject({ total: before.total + 1, answered: before.answered + 1 });
+    expect((await call('POST', `/v1/cards/${first.id}/suspend`)).status).toBe(200);
+    const aside = await recall();
+    expect(aside.cards.map((c: Json) => c.id)).not.toContain(first.id);
+    expect(aside.rated.map((a: Json) => a.cardId)).not.toContain(first.id);
+    expect(aside).toMatchObject({ answered: before.answered, total: before.total - 1 });
+    expect((await call('POST', `/v1/cards/${first.id}/unsuspend`)).status).toBe(200);
+    expect(await recall()).toMatchObject({ answered: rated.answered, total: rated.total, rated: rated.rated });
+  });
+
+  it('17. the doctor reports a card: recorded once with its source, only their own, the reason bounded, at most 20 new a day', async () => {
+    const id = cardOf['card:c-pearl']!;
+    const first = await call('POST', `/v1/cards/${id}/report`, { reason: 'The pearl says the opposite of the table.' });
+    expect(first.status).toBe(200);
+    expect(first.json).toMatchObject({ cardId: id, created: true });
+    const again = await call('POST', `/v1/cards/${id}/report`, {});
+    expect(again.json).toMatchObject({ id: first.json.id, created: false });
+    const rows = await sql`select topic_slug, source_kind, source_id, reason from learning.card_reports where doctor_id = ${doctorId}`;
+    expect(rows.map((r) => [r.topic_slug, r.source_kind, r.source_id, r.reason])).toEqual([[slug, 'card', 'c-pearl', 'The pearl says the opposite of the table.']]);
+    expect((await call('POST', `/v1/cards/${id}/report`, {}, other)).status).toBe(404);
+    expect((await call('POST', '/v1/cards/not-a-card/report', {})).status).toBe(404);
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, { reason: 'x'.repeat(501) })).status).toBe(400);
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, { verdict: 'wrong' })).status).toBe(400);
+    expect((await call('POST', `/v1/cards/${id}/report`, {}, '')).status).toBe(401);
+    // Nineteen more today (made directly): the 21st new report is refused; a repeat of one already made is not.
+    for (let i = 0; i < 19; i++)
+      await sql`insert into learning.card_reports (doctor_id, card_id, topic_slug, topic_version, source_kind, source_id) values (${doctorId}, ${randomUUID()}, ${slug}, 1, 'block', ${`b-${i}`})`;
+    const limited = await call('POST', `/v1/cards/${cardOf['card:c-mnemonic']}/report`, {});
+    expect([limited.status, limited.json.error.code]).toEqual([429, 'RATE_LIMITED']);
+    expect((await call('POST', `/v1/cards/${id}/report`, {})).json).toMatchObject({ id: first.json.id, created: false });
+    // Reporting changes nothing about the card.
+    const [c] = await sql`select suspended_at, retired_at from learning.cards where id = ${id}`;
+    expect(c).toMatchObject({ suspended_at: null, retired_at: null });
+  });
 });

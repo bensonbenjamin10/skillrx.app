@@ -1,23 +1,32 @@
-import { color, font, touchTarget } from '@skillrx/tokens';
+import { color, font, radius, touchTarget } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
-  /** "Recall · 3 of 6"; null on the done screen and while loading (the bar stays, so nothing jumps). */
-  at: { at: number; of: number; fraction: number } | null;
+  /** "Recall · 3 of 6", with "· 1 again at the end" when a forgot grew the session and "· 1 came back" once it did; null on the done screen and while loading (the bar stays, so nothing jumps). */
+  at: { at: number; of: number; fraction: number; back: number; later: number } | null;
   /** Today's recall is done: the bar is full. */
   done: boolean;
   layoutClass: LayoutClass;
+  /** Show the keys (the web, once a hardware keyboard was used). */
+  keys: boolean;
   onClose: () => void;
+  /** The card's ⋯ menu; null when no card is on screen (the space stays, so nothing jumps). */
+  onMenu: (() => void) | null;
 }
 
+const KEY_HINTS: ReadonlyArray<{ keys: string[]; say: string }> = [
+  { keys: ['Space'], say: 'show answer' },
+  { keys: ['1', '2', '3'], say: 'rate' },
+];
+
 /**
- * Recall's top bar (boards "Recall", "Recall, web"): close, where the doctor is in today's recall and its bar; the web
- * also lists the keys. Closing loses nothing: every rating is sent (or kept on the device) as it is given.
+ * Recall's top bar (boards "Recall", "Recall, tablet", "Recall, web", revision 2): close, where the doctor is in today's
+ * recall and its bar (the share RATED), the card's ⋯ menu, and on the web the keys once a keyboard is in use. Closing
+ * needs no confirm: every rating is sent (or kept on the device) as it is given.
  */
-export function RecallTopBar({ at, done, layoutClass, onClose }: Props) {
+export function RecallTopBar({ at, done, layoutClass, keys, onClose, onMenu }: Props) {
   const wide = layoutClass !== 'phone';
-  const label = at ? `Recall · ${at.at} of ${at.of}` : 'Recall';
   const fraction = done ? 1 : at ? Math.max(0.02, at.fraction) : 0;
   const fill = { width: `${Math.round(Math.min(1, fraction) * 100)}%` as const };
   // The bar as a progress bar for screen readers: cards rated of the session.
@@ -29,7 +38,11 @@ export function RecallTopBar({ at, done, layoutClass, onClose }: Props) {
       </Pressable>
       <View style={wide ? styles.whereWide : styles.where}>
         {/* Read politely as it changes: "Recall · 3 of 6" as each card opens. */}
-        <Text accessibilityLiveRegion="polite" style={[styles.label, wide && styles.labelWide]}>{label}</Text>
+        <Text accessibilityLiveRegion="polite" style={[styles.label, wide && styles.labelWide]}>
+          {at ? `Recall · ${at.at} of ${at.of}` : 'Recall'}
+          {at && at.back > 0 ? <Text style={styles.back}>{` · ${at.back} came back`}</Text> : null}
+          {at && !at.back && at.later > 0 ? <Text style={styles.back}>{` · ${at.later} again at the end`}</Text> : null}
+        </Text>
         <View
           role="progressbar"
           aria-label="Today's recall"
@@ -41,24 +54,49 @@ export function RecallTopBar({ at, done, layoutClass, onClose }: Props) {
         >
           <View style={[styles.track, styles.fill, fill]} />
         </View>
+        {wide ? <View style={styles.spacer} /> : null}
+        {wide && keys && onMenu ? (
+          <View accessibilityLabel="Keys: Space shows the answer, 1 2 3 rate" style={styles.keys}>
+            {KEY_HINTS.map((h) => (
+              <View key={h.say} style={styles.keyGroup}>
+                {h.keys.map((k) => (
+                  <Text key={k} style={styles.kbd}>{k}</Text>
+                ))}
+                <Text style={styles.say}>{h.say}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
       </View>
-      {layoutClass === 'desktop' ? <Text style={styles.keys}>Keys: Space shows the answer · 1 Forgot · 2 Hard · 3 Got it</Text> : <View style={styles.icon} />}
+      {onMenu ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Card options: set this card aside, report it" onPress={onMenu} style={styles.icon}>
+          <Text style={styles.dots}>⋯</Text>
+        </Pressable>
+      ) : (
+        <View style={styles.icon} />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  barPhone: { paddingTop: 4, paddingHorizontal: 12 },
-  barWide: { height: 64, paddingHorizontal: 24, gap: 16, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },
-  icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
+  barPhone: { paddingTop: 4, paddingHorizontal: 8 },
+  barWide: { height: 64, paddingHorizontal: 24, gap: 14, backgroundColor: color.surface, borderBottomWidth: 1, borderBottomColor: color.border },
+  icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
   x: { fontFamily: font.ui, fontSize: 20, color: color.textSecondary },
+  dots: { fontFamily: font.uiSemibold, fontSize: 22, lineHeight: 24, color: color.textSecondary },
   where: { flex: 1, gap: 6 },
   whereWide: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16 },
   label: { fontFamily: font.ui, fontSize: 13, lineHeight: 17, color: color.muted },
   labelWide: { fontSize: 14 },
+  back: { color: color.ink },
   track: { height: 4, borderRadius: 2, backgroundColor: color.border },
   trackWide: { width: 280 },
   fill: { backgroundColor: color.teal },
-  keys: { fontFamily: font.ui, fontSize: 13, color: color.muted },
+  spacer: { flex: 1 },
+  keys: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  keyGroup: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  kbd: { minWidth: 18, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1, borderBottomWidth: 2, borderColor: color.control, borderRadius: 6, backgroundColor: color.surface, fontFamily: font.ui, fontSize: 12, color: color.textSecondary, textAlign: 'center', overflow: 'hidden' },
+  say: { fontFamily: font.ui, fontSize: 13, color: color.muted, marginLeft: 2 },
 });

@@ -11,3 +11,16 @@ export const NOTHING_DUE = {
 
 /** Offline while rating: ratings are kept on the device. */
 export const OFFLINE_RATING = "Your ratings are kept on this device and sent by themselves when you're back.";
+
+/** The toast on Today after recall is closed mid-session (board "Recall" revision 2, fix 7): nothing is lost. */
+export const closedLine = (rated: number): string => `${rated} rated. The rest wait on Today.`;
+
+/** The ⋯ menu's answers (fix 5). */
+export const CARD_MENU = {
+  aside: "Set aside. It won't come back in recall.",
+  asideFailed: "Couldn't set the card aside. Try again.",
+  backFailed: "Couldn't take the card back. It stays set aside.",
+  reported: "Reported. Thanks: we'll check this card.",
+  reportFailed: "Couldn't send the report. Try again.",
+  reportLimited: "You've reported a lot today. Try again tomorrow.",
+} as const;

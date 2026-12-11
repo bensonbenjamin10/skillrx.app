@@ -1,31 +1,35 @@
 import type { RecallCard } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
-import { RECALL_NOTE, Screen, StatePanel, useRecallLayout } from '@skillrx/ui';
+import { RECALL_NOTE, RECALL_SOURCE, Screen, StatePanel, Toast, useRecallLayout } from '@skillrx/ui';
 import { router, useNavigation } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useOnline } from '../network/useOnline';
+import { leaveFlash } from '../states/flash';
 import { OFFLINE_TITLE } from '../states/copy';
-import { OFFLINE_RATING, waitingRatings } from './copy';
+import { CardMenu } from './CardMenu';
+import { closedLine, OFFLINE_RATING, waitingRatings } from './copy';
+import { useKeyboardUsed } from './keyboard';
 import { current, forgotNext, isDone, progress, summary } from './model';
 import { RatingButtons } from './RatingButtons';
 import { RecallCardView } from './RecallCardView';
 import { RecallDone } from './RecallDone';
 import { RecallDoneActions } from './RecallDoneActions';
 import { RecallNote } from './RecallNote';
+import { RecallSource } from './RecallSource';
 import { RecallStates } from './RecallStates';
 import { RecallTopBar } from './RecallTopBar';
+import { useCardMenu } from './useCardMenu';
+import { useCardSource } from './useCardSource';
 import { isToday, useRecall } from './useRecall';
 import { useRecallKeys } from './useRecallKeys';
 
 /** About 20 seconds a card (learning.md), for the note beside the card on the web. */
 const minutesFor = (cards: number) => Math.max(1, Math.round((cards * 20) / 60));
 
-/** Closing keeps every rating (each is sent, or kept on the device, as it is given), so no exit prompt is needed. */
-const close = () => (router.canGoBack() ? router.back() : router.replace('/today'));
 /** Back to Today from wherever recall was opened (Today, or the limit sheet over a note). */
 const toToday = () => router.dismissTo('/today');
-/** The note at the block the card came from; back returns to this card. */
+/** The note at the block the card came from. Recall stays under it, so back returns to this card as it was left. */
 const openNote = (c: RecallCard) => router.push({ pathname: '/topic/[slug]', params: { slug: c.topicSlug, at: c.source.id } });
 /**
  * Today's topic after recall, in recall's place, so back from the note is Today. When recall was opened over that same
@@ -39,28 +43,40 @@ function openNext(state: StackState, slug: string) {
 }
 
 /**
- * Daily recall (spine step 10; boards "Recall", "Recall done", "Recall, web"; canon 07 part 7): one card at a time,
- * the answer on a tap, then Forgot / Hard / Got it, with where the doctor is in today's session. Forgotten cards come
- * back at the end, as the server says; the done screen counts what came back and leads to today's topic or Today.
- * Phones pin the buttons under the screen; tablet and web put them under a centred card, and the web adds the keys and
- * a note beside the card. Recall is free: nothing here touches the reading meter.
+ * Daily recall (spine step 10; boards "Recall", "Recall, tablet", "Recall, web", "Recall done", revision 2; canon 07
+ * part 7): one card at a time, the question side first, the answer on a tap or "Show answer", then Forgot / Hard /
+ * Got it. The bar counts the cards rated; a forgotten card comes back at the end and the count says so ("7 of 7 · 1
+ * came back"). The ⋯ menu sets a card aside or reports it. Closing needs no confirm (every rating is already kept):
+ * Today says how many were rated. Phones pin the buttons under the screen; a wide tablet puts the note's source block
+ * beside the card; the web adds a note beside the card and, once a keyboard is used, the keys. Recall is free.
  */
 export function RecallScreen() {
-  const { load, waiting, after, reveal, rate, retry, resend } = useRecall();
+  const { load, waiting, after, reveal, rate, setAside, takeBack, retry, resend } = useRecall();
+  const menu = useCardMenu(setAside, takeBack);
   const navigation = useNavigation();
   const onNext = useCallback((slug: string) => openNext(navigation.getState() as StackState, slug), [navigation]);
   const layout = useRecallLayout();
   const online = useOnline();
+  const keys = useKeyboardUsed();
   const wide = layout.layoutClass !== 'phone';
+  const split = layout.sourceWidth > 0;
   const run = load.state === 'ready' ? load.run : null;
   const card = run ? current(run) : null;
   const done = run ? isDone(run) : false;
   const at = run && card ? progress(run) : null;
   const finished = useMemo(() => (run && done ? summary(run) : null), [run, done]);
+  const source = useCardSource(card, split);
   useRecallKeys(!!card, run?.revealed ?? false, reveal, rate);
   const onOpen = useCallback(() => card && openNote(card), [card]);
+  const onClose = useCallback(() => {
+    // Every rating is already sent or kept on the device: no prompt, and Today says what was kept.
+    if (at && at.at > 1) leaveFlash(closedLine(at.at - 1));
+    if (router.canGoBack()) router.back();
+    else router.replace('/today');
+  }, [at]);
 
-  const header = <RecallTopBar at={at} done={done} layoutClass={layout.layoutClass} onClose={close} />;
+  const header = <RecallTopBar at={at} done={done} layoutClass={layout.layoutClass} keys={keys} onClose={onClose} onMenu={card ? () => menu.setOpen(true) : null} />;
+  const overlay = menu.toast ? <Toast text={menu.toast.text} action={menu.toast.action} onDone={menu.hideToast} /> : null;
   const offline = !online && (card || done) ? <StatePanel announce="status" title={OFFLINE_TITLE} body={OFFLINE_RATING} chip={waiting ? waitingRatings(waiting) : undefined} /> : null;
 
   if (!run || (!card && !done))
@@ -75,7 +91,7 @@ export function RecallScreen() {
     const next = after.next && (after.next.taster || !after.atLimit) ? after.next : null;
     const actions = <RecallDoneActions next={next} onNext={onNext} onToday={toToday} />;
     return (
-      <Screen kind="recall" header={header} footer={layout.pinnedActions ? actions : undefined}>
+      <Screen kind="recall" header={header} overlay={overlay} footer={layout.pinnedActions ? actions : undefined}>
         {offline}
         <RecallDone done={finished} cardsInAll={after.cardsInAll} waiting={online ? waiting : 0} wide={wide} focus={run.given.length > 0} onResend={resend} />
         {layout.pinnedActions ? null : <View style={styles.actionsWide}>{actions}</View>}
@@ -84,20 +100,44 @@ export function RecallScreen() {
   }
 
   const buttons = <RatingButtons card={card!} revealed={run.revealed} forgot={forgotNext(run, isToday(run))} onReveal={reveal} onRate={rate} />;
+  const cardView = (
+    <RecallCardView
+      key={`${card!.id}:${run.answered}:${run.aside.length}`}
+      card={card!}
+      revealed={run.revealed}
+      wide={wide}
+      position={`Card ${at!.at} of ${at!.of}`}
+      focus={run.given.length > 0}
+      onReveal={reveal}
+      onOpenNote={onOpen}
+      withSource={!split}
+    />
+  );
+  const cardMenu = <CardMenu open={menu.open} wide={wide} onAside={() => menu.aside(card!)} onReport={() => menu.report(card!)} onClose={() => menu.setOpen(false)} />;
+
+  if (split)
+    return (
+      <Screen kind={layout.screenKind} header={header} overlay={overlay}>
+        <View style={styles.split}>
+          <View style={[styles.cardColumn, { width: layout.contentWidth }]}>
+            {offline}
+            {cardView}
+            <View style={styles.grow} />
+            {buttons}
+          </View>
+          <View style={{ width: layout.sourceWidth }}>
+            <RecallSource source={source} topicTitle={card!.topicTitle} backTo={`back to card ${at!.at} after`} onOpenNote={onOpen} />
+          </View>
+        </View>
+        {cardMenu}
+      </Screen>
+    );
+
   return (
-    <Screen kind="recall" header={header} footer={layout.pinnedActions ? buttons : undefined}>
+    <Screen kind="recall" header={header} overlay={overlay} footer={layout.pinnedActions ? buttons : undefined}>
       <View style={[styles.column, wide && styles.columnWide]}>
         {offline}
-        <RecallCardView
-          key={`${card!.id}:${run.answered}`}
-          card={card!}
-          revealed={run.revealed}
-          wide={wide}
-          position={`Card ${at!.at} of ${at!.of}`}
-          focus={run.given.length > 0}
-          onReveal={reveal}
-          onOpenNote={onOpen}
-        />
+        {cardView}
         {layout.pinnedActions ? null : buttons}
         {layout.noteWidth > 0 && at ? (
           <View style={[styles.note, { left: layout.contentWidth + RECALL_NOTE.gap, width: layout.noteWidth }]}>
@@ -105,6 +145,7 @@ export function RecallScreen() {
           </View>
         ) : null}
       </View>
+      {cardMenu}
     </Screen>
   );
 }
@@ -112,6 +153,9 @@ export function RecallScreen() {
 const styles = StyleSheet.create({
   column: { gap: 22 },
   columnWide: { gap: space.xl, paddingTop: space.xxl },
+  split: { flexGrow: 1, flexDirection: 'row', gap: RECALL_SOURCE.gap },
+  cardColumn: { gap: space.lg },
+  grow: { flexGrow: 1 },
   note: { position: 'absolute', top: space.xxl },
   actionsWide: { marginTop: space.xxl },
 });

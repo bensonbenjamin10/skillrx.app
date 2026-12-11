@@ -43,7 +43,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate }: { ca
         </View>
       ) : (
         <Pressable accessibilityRole="button" onPress={onReveal} style={({ pressed }) => [styles.button, styles.main, styles.show, pressed && styles.dim]}>
-          <Text style={[styles.label, styles.labelMain]}>Show the answer</Text>
+          <Text style={[styles.label, styles.labelMain]}>Show answer</Text>
         </Pressable>
       )}
     </View>

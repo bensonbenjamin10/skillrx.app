@@ -110,10 +110,23 @@ export const CardSuspendResponse = z.object({ id: z.uuid(), suspended: z.boolean
 export type CardSuspendResponse = z.infer<typeof CardSuspendResponse>;
 const CardParams = z.object({ id: z.uuid() }).strict();
 
+/**
+ * The doctor reports a card (board "Recall, revision 2": ⋯ → Report this card): something in it looks wrong. `reason`
+ * is optional free text. One report per doctor and card: a second report of the same card returns the first
+ * (`created` false). At most {@link CARD_REPORTS_PER_DAY} new reports per doctor in 24 hours, then 429 `RATE_LIMITED`.
+ * A report never changes the card or the session; the doctor can set the card aside as well.
+ */
+export const CARD_REPORTS_PER_DAY = 20;
+export const CardReportBody = z.object({ reason: z.string().trim().min(1).max(500).optional() }).strict();
+export type CardReportBody = z.infer<typeof CardReportBody>;
+export const CardReportResponse = z.object({ id: z.uuid(), cardId: z.uuid(), reportedAt: z.iso.datetime(), created: z.boolean() });
+export type CardReportResponse = z.infer<typeof CardReportResponse>;
+
 export const recallRoutes = {
   today: route({ method: 'GET', path: '/v1/recall/today', response: RecallToday, auth: true }),
   answer: route({ method: 'POST', path: '/v1/recall/answers', body: PostRecallAnswerBody, response: RecallAnswerResponse, auth: true }),
   cardCount: route({ method: 'GET', path: '/v1/cards/count', response: CardCountResponse, auth: true }),
   suspendCard: route({ method: 'POST', path: '/v1/cards/:id/suspend', params: CardParams, response: CardSuspendResponse, auth: true }),
   unsuspendCard: route({ method: 'POST', path: '/v1/cards/:id/unsuspend', params: CardParams, response: CardSuspendResponse, auth: true }),
+  reportCard: route({ method: 'POST', path: '/v1/cards/:id/report', params: CardParams, body: CardReportBody, response: CardReportResponse, auth: true }),
 } as const;
