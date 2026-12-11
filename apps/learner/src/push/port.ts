@@ -19,6 +19,11 @@ export interface PushAccess {
   ask(): Promise<PushAnswer>;
   /** The push address for this install if the doctor already allowed notifications; never asks. Never throws. */
   current(): Promise<PushAnswer['device']>;
+  /**
+   * Calls `open` with the app route a tapped notification carries (`data.url`, e.g. "/today"), including the tap that
+   * launched the app. Each notification is handed over once. Returns the unsubscribe.
+   */
+  onOpen(open: (url: string) => void): () => void;
   /** Opens the system settings for this app, where the platform has them; null on the web. */
   readonly openSettings: (() => void) | null;
 }

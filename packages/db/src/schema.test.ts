@@ -94,3 +94,13 @@ describe('messaging schema', () => {
     expect(c.foreignKeys).toHaveLength(0);
   });
 });
+
+describe('engagement schema', () => {
+  it('one reminder per doctor and reading day, in the engagement schema, with no key into identity', async () => {
+    const { reminders } = await import('./schema/index');
+    const t = getTableConfig(reminders);
+    expect(t.schema).toBe('engagement');
+    expect(t.foreignKeys).toHaveLength(0);
+    expect(t.indexes.find((i) => i.config.name === 'reminders_doctor_day_uq')?.config.unique).toBe(true);
+  });
+});

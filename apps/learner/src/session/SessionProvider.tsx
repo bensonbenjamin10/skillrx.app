@@ -3,6 +3,7 @@ import { CLIENT_HEADER, WEB_CLIENT, type DoctorSummary, type Session } from '@sk
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { API_URL } from '../api';
 import { network } from '../network/status';
+import { push } from '../push/device';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
 import { forgetSignedOutDoctor } from './signedOut';
 import { isWeb, sessionStore } from './store';
@@ -64,7 +65,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [manager],
   );
   const signOut = useCallback(async () => {
-    await manager.signOut();
+    // This install's push token (never asks), so the server stops sending it this doctor's reminders. Waits at most
+    // 3 s: signing out never hangs on the push service.
+    const token = await Promise.race([push.current().then((d) => d?.token ?? null), new Promise<null>((r) => setTimeout(() => r(null), 3000))]).catch(() => null);
+    await manager.signOut(token);
     forgetSignedOutDoctor();
     setDoctor(null);
     setStatus('signedOut');

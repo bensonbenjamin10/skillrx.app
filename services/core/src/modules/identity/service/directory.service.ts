@@ -19,6 +19,16 @@ export class DirectoryService {
     return d ? publicNameOf(d.displayName, d.credentials) : null;
   }
 
+  /**
+   * How Rx addresses and reaches a doctor (engagement's reminder, R1-13): their phone and the first word of their
+   * display name (null before they gave one). Null when there is no such doctor.
+   */
+  async contactOf(doctorId: string): Promise<{ phone: string; firstName: string | null } | null> {
+    const d = await this.accounts.findById(doctorId);
+    if (!d) return null;
+    return { phone: d.phoneE164, firstName: d.displayName?.trim().split(/\s+/)[0] || null };
+  }
+
   /** Admin: a doctor's name and credentials. No such doctor: NOT_FOUND. */
   async adminView(doctorId: string): Promise<AdminDoctor> {
     const d = await this.accounts.findById(doctorId);

@@ -42,6 +42,24 @@ export interface Reminders {
   /** Records the device's time zone on an existing profile. */
   setTimezone(doctorId: string, timezone: string, now: Date): Promise<void>;
 }
+
+/** A finished doctor with a reminder on at least one channel (the scheduler's audience, R1-13). */
+export interface ReminderSubscriber {
+  doctorId: string;
+  time: string;
+  timezone: string;
+  push: boolean;
+  whatsapp: boolean;
+}
+
+/** Port: who has a daily reminder, looked up by zone and wall-clock time. Implemented by profiles.repository.ts. */
+export interface ReminderAudience {
+  /** The time zones of finished doctors with a reminder on. */
+  reminderZones(): Promise<string[]>;
+  /** Finished doctors in `zone` whose reminder time is one of `times` ("HH:MM") with a channel on. */
+  remindersAt(zone: string, times: readonly string[]): Promise<ReminderSubscriber[]>;
+}
 export const PROFILES = Symbol('PROFILES');
 export const REMINDERS = Symbol('REMINDERS');
 export const GOAL_HISTORY = Symbol('GOAL_HISTORY');
+export const REMINDER_AUDIENCE = Symbol('REMINDER_AUDIENCE');

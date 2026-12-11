@@ -207,5 +207,10 @@ describe('SessionManager on the web (httpOnly refresh cookie)', () => {
     expect(r.urls.at(-1)).toBe('http://x/v1/auth/sign-out');
     expect(r.bodies.at(-1)).toEqual({});
   });
+  it('sign-out carries the install’s push token, so its reminders stop', async () => {
+    const r = recorder([() => json(200, { ok: true })]);
+    const m = new SessionManager({ ...web, fetch: r.f }, memStore(null), undefined, () => T0);
+    await m.signOut('ExponentPushToken[abc]');
+    expect(r.bodies.at(-1)).toEqual({ pushToken: 'ExponentPushToken[abc]' });
+  });
 });
-

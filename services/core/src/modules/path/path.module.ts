@@ -5,10 +5,11 @@ import { LearningModule } from '../learning';
 import { ProfileController } from './http/profile.controller';
 import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
-import { GOAL_HISTORY, PROFILES, REMINDERS } from './repository/profiles';
+import { GOAL_HISTORY, PROFILES, REMINDER_AUDIENCE, REMINDERS } from './repository/profiles';
 import { DrizzleProfiles } from './repository/profiles.repository';
 import { DoctorZoneService } from './service/doctor-zone.service';
 import { PlanSources } from './service/plan-sources.service';
+import { ReminderAudienceService } from './service/reminder-audience.service';
 import { ProfileService } from './service/profile.service';
 import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
@@ -20,8 +21,8 @@ import { TodayService } from './service/today.service';
  * taster) without importing the planner, which reads learning, which asks billing before it records progress.
  */
 @Module({
-  providers: [TasterService, DoctorZoneService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }],
-  exports: [TasterService, DoctorZoneService, PROFILES, REMINDERS, GOAL_HISTORY],
+  providers: [TasterService, DoctorZoneService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }, { provide: REMINDER_AUDIENCE, useExisting: PROFILES }, ReminderAudienceService],
+  exports: [TasterService, DoctorZoneService, PROFILES, REMINDERS, GOAL_HISTORY, ReminderAudienceService],
 })
 export class PathCoreModule {}
 
@@ -33,6 +34,7 @@ export class PathCoreModule {}
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
   controllers: [ProfileController, TodayController, SwitchController],
   providers: [ProfileService, TodayService, PlanSources, SwitchService],
-  exports: [PathCoreModule],
+  // Engagement's reminder reads Today and the reminder audience (R1-13).
+  exports: [PathCoreModule, TodayService],
 })
 export class PathModule {}

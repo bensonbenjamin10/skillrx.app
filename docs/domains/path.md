@@ -142,9 +142,10 @@ meter cuts reading days in it. It and `TasterService` live in `PathCoreModule` (
 store), which has no dependency on another context, so billing can import it without importing the planner (which
 reads learning, which asks billing's meter before it records progress).
 
-The reminder time is stored here; **nothing sends it yet**. Sending (a scheduled job, the push adapter in
-`messaging`, WhatsApp) is a follow-up recorded in `LEDGER.md`. The push token is messaging's
-(`docs/domains/messaging.md`).
+The reminder time is stored here and **sent by engagement** (R1-13, `docs/domains/engagement.md`): its scheduler asks
+`ReminderAudienceService` (exported) for finished doctors with a time and a channel on, by zone and wall-clock time
+(index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
+(exported). The push token is messaging's (`docs/domains/messaging.md`).
 
 ## Clients
 

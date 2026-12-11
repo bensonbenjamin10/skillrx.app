@@ -2,10 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { DailyMinutes, GoalChange, GoalSnapshot, Reminder, SegmentId } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { goalChanges, profiles } from '@skillrx/db/schema/path';
-import { and, desc, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
-import type { GoalHistory, ProfileChange, Profiles, Reminders, ReminderSettings } from './profiles';
+import type { GoalHistory, ProfileChange, Profiles, ReminderAudience, Reminders, ReminderSettings, ReminderSubscriber } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -25,7 +25,7 @@ const toState = (r: Row): ProfileState => ({
 });
 
 @Injectable()
-export class DrizzleProfiles implements Profiles, Reminders, GoalHistory {
+export class DrizzleProfiles implements Profiles, Reminders, GoalHistory, ReminderAudience {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
   async find(doctorId: string): Promise<ProfileState | null> {
@@ -56,6 +56,23 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory {
 
   async clearReminder(doctorId: string, now: Date): Promise<boolean> {
     return this.onFinished(doctorId, { reminderTime: null, reminderPush: false, reminderWhatsapp: false, updatedAt: now });
+  }
+
+  /** A finished doctor with a reminder time and a channel on. */
+  private readonly subscribed = and(isNotNull(profiles.completedAt), isNotNull(profiles.reminderTime), isNotNull(profiles.timezone), or(eq(profiles.reminderPush, true), eq(profiles.reminderWhatsapp, true)));
+
+  async reminderZones(): Promise<string[]> {
+    const rows = await this.handle.db.selectDistinct({ zone: profiles.timezone }).from(profiles).where(this.subscribed);
+    return rows.map((r) => r.zone!).filter(Boolean);
+  }
+
+  async remindersAt(zone: string, times: readonly string[]): Promise<ReminderSubscriber[]> {
+    if (!times.length) return [];
+    const rows = await this.handle.db
+      .select({ doctorId: profiles.doctorId, time: profiles.reminderTime, timezone: profiles.timezone, push: profiles.reminderPush, whatsapp: profiles.reminderWhatsapp })
+      .from(profiles)
+      .where(and(this.subscribed, eq(profiles.timezone, zone), inArray(profiles.reminderTime, [...times])));
+    return rows.map((r) => ({ doctorId: r.doctorId, time: r.time!, timezone: r.timezone!, push: r.push, whatsapp: r.whatsapp }));
   }
 
   async setTimezone(doctorId: string, timezone: string, now: Date): Promise<void> {

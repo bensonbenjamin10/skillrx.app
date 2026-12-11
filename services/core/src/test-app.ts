@@ -24,6 +24,7 @@ export async function buildTestApp(
     ADMIN_MCP_WRITES_ENABLED: false,
     RECALL_IN_TODAY: true, // the real default (env.ts): Today leads with recall
     DEV_CHECKOUT: false,
+    REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };
   let builder = Test.createTestingModule({ imports: [AppModule.forRoot(full)] });

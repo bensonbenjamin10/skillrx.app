@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { PushPlatform } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { pushDevices } from '@skillrx/db/schema/messaging';
+import { inArray } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { PushDeviceRecord } from '../domain/model';
 import type { PushDevices } from './devices';
@@ -17,5 +18,16 @@ export class DrizzlePushDevices implements PushDevices {
       .onConflictDoUpdate({ target: pushDevices.token, set: { doctorId, platform, lastSeenAt: now } })
       .returning();
     return { id: r!.id, doctorId: r!.doctorId, platform: r!.platform as PushPlatform, createdAt: r!.createdAt, lastSeenAt: r!.lastSeenAt };
+  }
+
+  async tokensOf(doctorIds: readonly string[]): Promise<Array<{ doctorId: string; token: string }>> {
+    if (!doctorIds.length) return [];
+    return this.handle.db.select({ doctorId: pushDevices.doctorId, token: pushDevices.token }).from(pushDevices).where(inArray(pushDevices.doctorId, [...doctorIds]));
+  }
+
+  async remove(tokens: readonly string[]): Promise<number> {
+    if (!tokens.length) return 0;
+    const gone = await this.handle.db.delete(pushDevices).where(inArray(pushDevices.token, [...tokens])).returning({ id: pushDevices.id });
+    return gone.length;
   }
 }

@@ -86,6 +86,17 @@ const Env = z.object({
    * are built (R1-07). Kept as a switch so recall can be taken off Today without a deploy of the app: set it to false.
    */
   RECALL_IN_TODAY: flagOn,
+  /**
+   * Rx's daily reminder (engagement, R1-13, ADR-0006): on, this process checks every minute for doctors whose reminder
+   * time has come and sends it by push and WhatsApp. Off by default, so staging sends only when turned on.
+   */
+  REMINDERS_ENABLED: flag,
+  /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
+  TWILIO_WHATSAPP_FROM: z.string().optional(),
+  /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */
+  TWILIO_REMINDER_CONTENT_SID: z.string().regex(/^HX[0-9a-fA-F]{32}$/, 'TWILIO_REMINDER_CONTENT_SID is a Content SID, like HX…').optional(),
+  /** Expo access token: only when the Expo project turned on enhanced push security. */
+  EXPO_ACCESS_TOKEN: z.string().optional(),
   /** Railway sets this on deploy; shown by /v1/health. */
   RAILWAY_GIT_COMMIT_SHA: z.string().optional(),
 });
@@ -109,6 +120,8 @@ function problems(env: Env): string[] {
     if (!env.PUBLIC_API_URL) out.push('PUBLIC_API_URL (required when ADMIN_MCP_ENABLED is on outside local)');
     if (!env.LEARNER_WEB_URL) out.push('LEARNER_WEB_URL (required when ADMIN_MCP_ENABLED is on outside local)');
   }
+  if (env.REMINDERS_ENABLED && env.APP_ENV !== 'local' && !env.LEARNER_WEB_URL)
+    out.push('LEARNER_WEB_URL (required when REMINDERS_ENABLED is on outside local: the reminder links to <LEARNER_WEB_URL>/today)');
   return out;
 }
 

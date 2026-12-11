@@ -8,5 +8,9 @@ export interface PushDevices {
    * (`last_seen_at`) and, when another doctor held it, moves to this one (one app install, one doctor at a time).
    */
   register(doctorId: string, platform: PushPlatform, token: string, now: Date): Promise<PushDeviceRecord>;
+  /** Every push token of these doctors. */
+  tokensOf(doctorIds: readonly string[]): Promise<Array<{ doctorId: string; token: string }>>;
+  /** Deletes these tokens (signed out, or reported dead by the push service). Returns how many were deleted. */
+  remove(tokens: readonly string[]): Promise<number>;
 }
 export const PUSH_DEVICES = Symbol('PUSH_DEVICES');

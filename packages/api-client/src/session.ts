@@ -71,12 +71,14 @@ export class SessionManager {
     this.loaded = true;
   }
 
-  async signOut(): Promise<void> {
+  /** Signs out. `pushToken`: this install's push token, so the server stops sending it the doctor's reminders. */
+  async signOut(pushToken?: string | null): Promise<void> {
     const s = await this.loadOnce().catch(() => this.session);
     await this.forget();
+    const device = pushToken ? { pushToken } : {};
     // On the web, sign out by the cookie even with nothing in memory, so the server clears it.
-    if (s?.refreshToken) await call(this.opts, routes.identity.signOut, { refreshToken: s.refreshToken }).catch(() => undefined);
-    else if (s || this.opts.webCookie) await call(this.opts, routes.identity.signOut, {}).catch(() => undefined);
+    if (s?.refreshToken) await call(this.opts, routes.identity.signOut, { refreshToken: s.refreshToken, ...device }).catch(() => undefined);
+    else if (s || this.opts.webCookie || pushToken) await call(this.opts, routes.identity.signOut, device).catch(() => undefined);
   }
 
   /** Single flight: every caller during a refresh waits on the same one. */
