@@ -27,7 +27,7 @@ export default function ConnectAi() {
   const [problem, setProblem] = useState<ConsentProblem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const hideToast = useCallback(() => setToast(null), []);
-  const copied = useCallback(() => setToast('Copied'), []);
+  const copied = useCallback((ok: boolean) => setToast(ok ? 'Copied' : "Couldn't copy. Select the address instead."), []);
 
   const signIn = () => {
     setAfterSignIn(requestId ? `/connect-ai?request=${requestId}` : '/connect-ai');
@@ -56,8 +56,9 @@ export default function ConnectAi() {
   else if (requestId) body = <ConsentFlow requestId={requestId} />;
   else body = <Connections onProblem={setProblem} onCopied={copied} />;
 
-  // ← only where the page is the admin's own (no AI app is waiting on an answer): it is never a dead end (A47).
-  const onBack = requestId || status !== 'signedIn' ? undefined : () => (router.canGoBack() ? router.back() : router.replace('/today'));
+  // ← only where the page is the admin's own (no AI app is waiting on an answer): it is never a dead end (A47), and it
+  // always goes where its label says, Today, whatever opened this page.
+  const onBack = requestId || status !== 'signedIn' ? undefined : () => router.replace('/today');
   return (
     <ConnectFrame onBack={onBack} overlay={<Toast text={toast} onDone={hideToast} />}>
       {body}

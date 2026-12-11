@@ -20,8 +20,8 @@ const STEPS: Array<{ app: string; steps: string[] }> = [
 
 interface Props {
   onProblem: (p: ConsentProblem) => void;
-  /** The address went to the clipboard: the page shows "Copied". */
-  onCopied: () => void;
+  /** The address went to the clipboard (true: the page shows "Copied") or could not (false: it says to select it). */
+  onCopied: (ok: boolean) => void;
 }
 
 /** /connect-ai with no request: the address with Copy, how to add it, and the admin's connected apps with Disconnect. */
@@ -55,7 +55,10 @@ export function Connections({ onProblem, onCopied }: Props) {
 
   const address = `${API_URL.replace(/\/$/, '')}/mcp`;
   const copy = () => {
-    Clipboard.setStringAsync(address).then(onCopied, () => undefined);
+    Clipboard.setStringAsync(address).then(
+      (ok) => onCopied(ok !== false),
+      () => onCopied(false),
+    );
   };
 
   return (
