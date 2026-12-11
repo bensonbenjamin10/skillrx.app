@@ -94,12 +94,11 @@ export const READER_ASIDES = {
 } as const;
 
 /**
- * A note's table (fit-and-finish round 2, A15): never narrower per column than `minColumn` (140 of words plus the
- * cell's padding), so no word is broken mid-word; past that it scrolls sideways and says so. On a phone a table of
- * `cardsFrom` columns or more is drawn as one card per row instead. On tablet and web a table may run wider than the
- * reading measure, up to `maxWidth`.
+ * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
+ * mid-word); on a phone a table of `cardsFrom` columns or more, or one whose words need more than the column, is drawn
+ * as one card per row instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
  */
-export const READER_TABLE = { minColumn: 164, cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
+export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
 export function readerLayoutFor(width: number): ReaderLayout {
   const layoutClass = layoutClassFor(width);

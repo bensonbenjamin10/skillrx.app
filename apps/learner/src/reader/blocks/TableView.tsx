@@ -7,29 +7,33 @@ import { useReaderTheme } from '../theme';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 import { TableCards } from './TableCards';
+import { tableColumns } from './tableColumns';
 
 type TableBlock = Extract<Block, { type: 'table' }>;
 
 /** The fade at the right edge of a table that runs on: steps of the card's colour, strongest at the edge. */
 const FADE = [0.25, 0.5, 0.75, 0.92];
-/** Words wrap between words only: a column is never narrower than its longest word needs (READER_TABLE.minColumn). */
-const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap: 'normal', hyphens: 'manual' } : {}) as TextStyle;
+/** Words wrap between words only, never mid-word and never hyphenated by the browser (every run, nested ones too). */
+const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap: 'normal', wordWrap: 'normal', hyphens: 'none' } : {}) as TextStyle;
 
 /**
- * A table on a white card (board "Taster"). On a phone, a table of three or more columns is a stack of row cards
- * ({@link TableCards}). Elsewhere it is a grid that may run past the reading measure, centred on the column, up to the
- * seam's `wideWidth`; a column is never narrower than READER_TABLE.minColumn, so words wrap whole. A table wider still
- * scrolls sideways and says so: a fade at the right edge and "Swipe for more ›" until its last column is in view.
+ * A table on a white card (board "Taster"). On a phone, a table of three or more columns, or one whose words need more
+ * than the column (a two-column table at 320), is a stack of row cards ({@link TableCards}). Elsewhere it is a grid
+ * whose columns are sized by their words ({@link tableColumns}): it may run past the reading measure, centred on the
+ * column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A table wider still scrolls sideways and
+ * says so: a fade at the right edge and "Swipe for more ›" until its last column is in view.
  */
 export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
   const t = useReaderTheme();
   const { contentWidth, wideWidth, layoutClass } = useReaderLayout();
   const n = block.columns.length;
-  const cards = layoutClass === 'phone' && n >= READER_TABLE.cardsFrom;
-  const natural = n * READER_TABLE.minColumn;
+  const size = (w: number) => tableColumns(block.columns, block.rows, w, type.label.size, type.caption.size);
+  const natural = size(contentWidth).natural;
+  const cards = layoutClass === 'phone' && (n >= READER_TABLE.cardsFrom || natural > contentWidth);
   // As wide as the table needs, between the column's measure and the widest the seam allows.
   const view = Math.min(wideWidth, Math.max(contentWidth, natural));
-  const width = Math.max(view, natural);
+  const { widths } = size(view);
+  const width = widths.reduce((a, b) => a + b, 0);
   const runsOn = width > view + 1;
   const [atEnd, setAtEnd] = useState(false);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -61,14 +65,14 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
           <View style={{ width }}>
             <View style={styles.row}>
               {block.columns.map((c, i) => (
-                <Text key={i} style={[cell, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
+                <Text key={i} style={[cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
               ))}
             </View>
             {block.rows.map((r, j) => (
               <View key={j} style={styles.row}>
                 {r.map((c, i) => (
-                  <View key={i} style={[cell, i === r.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
-                    <Rich spans={c} style={i === 0 ? [text, styles.rowName] : text} />
+                  <View key={i} style={[cell, { width: widths[i] }, i === r.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                    <Rich spans={c} spanStyle={WHOLE_WORDS} style={i === 0 ? [text, styles.rowName] : text} />
                   </View>
                 ))}
               </View>
@@ -92,7 +96,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.md, overflow: 'hidden' },
   rowName: { fontFamily: font.uiSemibold },
   row: { flexDirection: 'row' },
-  cell: { flex: 1, paddingVertical: 9, paddingHorizontal: 12, borderRightWidth: 1, borderBottomWidth: 1 },
+  cell: { paddingVertical: 9, paddingHorizontal: 12, borderRightWidth: 1, borderBottomWidth: 1 },
   head: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   last: { borderRightWidth: 0 },
   bottom: { borderBottomWidth: 0 },

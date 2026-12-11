@@ -1,0 +1,50 @@
+import type { Span } from '@skillrx/contracts';
+
+/**
+ * A table's columns sized by their content (round 3, A15): a column is never narrower than its longest word needs, so a
+ * word wraps only at a space (or after a hyphen) and is never broken mid-word ("immunocompromised"). Widths are an
+ * estimate from character counts, deliberately generous: a word's advance in Inter is at most {@link EM_PER_CHAR} of
+ * the font size per character on average, even for a run of "m"s.
+ */
+export const EM_PER_CHAR = 0.62;
+/** A cell's side padding (12 + 12) and its border. */
+export const CELL_CHROME = 26;
+/** No column is narrower than this, however short its words. */
+export const MIN_COLUMN = 96;
+
+const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('');
+
+/** The longest unbreakable run in a text: words split at spaces, and after a hyphen or a slash. */
+export function longestWord(text: string): number {
+  return text.split(/\s+|(?<=[-/])/).reduce((m, w) => Math.max(m, w.length), 0);
+}
+
+export interface TableSizing {
+  /** Each column's width. */
+  widths: number[];
+  /** The narrowest the table can be with no word broken. */
+  natural: number;
+}
+
+/**
+ * Column widths for a table shown `view` wide. Each column gets the room its longest word needs (head at `headSize`,
+ * cells at `bodySize`); the rest of `view` is shared out by how much text each column holds, so a column of long
+ * sentences gets more room than one of names. When the words alone need more than `view`, the widths add up to more
+ * than `view` and the table scrolls sideways.
+ */
+export function tableColumns(columns: readonly string[], rows: ReadonlyArray<ReadonlyArray<readonly Span[]>>, view: number, bodySize: number, headSize: number): TableSizing {
+  const mins = columns.map((head, i) => {
+    const body = rows.reduce((m, r) => Math.max(m, longestWord(plain(r[i] ?? []))), 0);
+    const need = Math.max(longestWord(head) * headSize, body * bodySize) * EM_PER_CHAR + CELL_CHROME;
+    return Math.max(MIN_COLUMN, Math.ceil(need));
+  });
+  const natural = mins.reduce((a, b) => a + b, 0);
+  const extra = view - natural;
+  if (extra <= 0) return { widths: mins, natural };
+  const weights = columns.map((head, i) => Math.max(head.length, rows.reduce((s, r) => s + plain(r[i] ?? []).length, 0) / Math.max(1, rows.length)));
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  const widths = mins.map((m, i) => Math.floor(m + (extra * weights[i]!) / total));
+  // Whatever rounding left goes to the last column, so the table fills its view exactly.
+  widths[widths.length - 1]! += view - widths.reduce((a, b) => a + b, 0);
+  return { widths, natural };
+}
