@@ -1,7 +1,7 @@
 # billing
 
-Owns the `billing` Postgres schema: plans, the reading meter and its allowance ledger, and entitlements. Spine step 12
-(meter and limit) from R1-08; step 13 (subscribe) writes entitlements in R1-09. The server is the only authority on the
+Owns the `billing` Postgres schema: plans, the reading meter and its allowance ledger, web checkouts, payment and store
+events, and entitlements. Spine step 12 (meter and limit) from R1-08; step 13 (subscribe) from R1-09 (ADR-0005). The server is the only authority on the
 meter and on access: the app shows what it is told.
 
 ## Configuration (data, not constants)
@@ -13,8 +13,11 @@ meter and on access: the app shows what it is told.
 | `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. |
 | `meter.lastMinutes` | 5 | `lastFive` starts at this many minutes left (canon 07: the meter shows in the reader only then). |
 | `meter.dayStartsAtHour` | 6 | A reading day runs 6 am to 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at 6 am"). |
-| `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices until the store products exist (R1-09). |
-| `checkoutAvailable` | false | Until R1-09; the app shows "Checkout opens soon". |
+| `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices (Benson, R1-09). Web checkout charges exactly this. Each plan lists its `storeProductIds` (placeholders `skillrx_yearly`, `skillrx_monthly`): a store event names one. |
+| `checkout` | name "SkillRx", a description line | What the web checkout shows. |
+
+`checkoutAvailable` (on `GET /v1/plans`) is not configuration: it is true only when a web gateway is bound (Razorpay
+keys set, or the local dev gateway), so the app never offers a checkout that cannot open.
 
 Each day's allowance is written to the credit ledger when the day opens, so a change applies from each doctor's next
 day and never rewrites a day already counted.
@@ -29,7 +32,9 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 | `billing.meter_credits` | `id`, `day_id` → `meter_days`, `doctor_id`, `source`, `seconds`, `created_at` | The allowance ledger. Allowance = sum of the day's credits. Source `free_daily` only (one per day, partial unique index); a future rule adds a source, never a rewrite. |
 | `billing.meter_beats` | `id` (the app's uuid), `doctor_id`, `day_id`, `topic_slug`, `block_id`, `claimed_seconds`, `counted_seconds`, `received_at` | Every counted (or limit-time) beat, once per id. Taster and plan beats are not stored, nor the time charged by a position save or an answer (it moves the day's `used_seconds` and cursor only). |
 | `billing.meter_stops` | (`day_id`, `topic_slug`) pk, `doctor_id`, `block_id`, `block_index`, `created_at` | Where free time ran out in a topic on a day. |
-| `billing.entitlements` | `id`, `doctor_id`, `plan`, `status` (`active` · `cancelled` · `expired` · `refunded`), `period_end`, `source` (`store` · `web` · `grant`), `created_at`, `updated_at` | Unlimited reading while `status = 'active'` and `period_end > now`. Nothing in the product writes it yet (R1-09). |
+| `billing.entitlements` | `id`, `doctor_id`, `plan`, `status` (`active` · `cancelled` · `expired` · `refunded`), `period_start`, `period_end`, `source` (`store` · `web` · `grant`), `external_ref`, `will_renew`, `last_event_at`, `created_at`, `updated_at` | One row per purchase: unique (`source`, `external_ref`) = the web order, or the store's original transaction (its renewals extend the row). **Open** (unlimited reading) while `status` is `active` or `cancelled` (cancelled = will not renew) and `period_start <= now < period_end` (a web plan queued after another is not open before it starts). `last_event_at`: the last store event applied. `anchor_day`: a web plan's day of the month (31 Jan → 28 Feb → 31 Mar); null for store plans. Generated migrations `0016` and `0017` (`anchor_day`). |
+| `billing.checkouts` | `order_id` (pk, the gateway's), `doctor_id`, `plan`, `amount_paise`, `currency`, `provider`, `status` (`open` · `pending` · `paid` · `failed` · `refunded`), `payment_id` (unique), `created_at`, `updated_at` | One per web checkout, at the plan's price. Moves to `paid` once, under the doctor's lock, in the transaction that writes the entitlement. Migration `0016`. |
+| `billing.payment_events` | `id`, `provider` (`razorpay` · `revenuecat`), `event_id`, `type`, `doctor_id`, `ref`, `outcome`, `payload` (jsonb), `received_at` | Every webhook event, unique (`provider`, `event_id`): recorded and applied once, in the same transaction. `outcome` says what it did (`granted`, `already`, `extended`, `cancelled`, `ended`, `stale`, `ignored`, `no_doctor`, `unknown_order`, `partial_refund`, `other_payment`, `sandbox`, `unknown_product`, `transferred`, `nothing_to_transfer`). Migration `0016`. |
 
 ## Endpoints
 
@@ -39,6 +44,12 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 | `GET /v1/meter/topics/:slug` | bearer | The same plus `topicSlug` and `stopBlockId`, and `state: 'exempt'` for the taster. 404 for a topic that is not live. |
 | `POST /v1/meter/consume` `{beatId, topicSlug, blockId, seconds ≤ 60}` | bearer | One beat of active reading (below). Returns the topic meter after it. 404 unknown topic; 400 a block not in the live note; 409 a beat id another doctor used. |
 | `GET /v1/plans` | bearer | `{ plans: [{ id, name, period, priceInr, perMonthInr, perDayInr, recommended, note }], benefits, checkoutAvailable, freeMinutesPerDay }`. |
+| `GET /v1/billing/entitlement` | bearer | `{ entitlement: { active, plan, planName, periodEnd, source, willRenew }, pending }`. `pending`: a web payment reported in progress in the last 30 min and no plan yet. |
+| `POST /v1/billing/checkout` `{planId}` | bearer | Creates a gateway order at the plan's price: `{ checkout: { provider, orderId, planId, planName, amountPaise, currency, keyId, scriptUrl, name, description, dev } }`. The doctor's open order for the same plan at the same price, created in the last 30 min, is reused (no new order). 404 unknown plan; 409 `STORE_PLAN_ACTIVE` while a store plan is open and renewing (it would charge twice); 429 `RATE_LIMITED` after 10 new checkouts in an hour; 503 `CHECKOUT_UNAVAILABLE` without a gateway. Unknown fields (an amount) are refused. |
+| `POST /v1/billing/checkout/verify` `{orderId, paymentId, signature}` | bearer | The checkout's signed result. A valid signature is not payment: the server reads the payment from the gateway, and grants only a **captured** payment of this order at its price; an authorised one is captured first (`POST /payments/:id/capture` with the server's amount). A capture that fails, or a gateway that cannot be reached, leaves the order `pending` (`pending: true`), finished by the webhook or the status check. Idempotent (a second call, or the webhook, finds the order paid). 400 `PAYMENT_INVALID` for a forged or altered signature (nothing granted); 404 another doctor's order. Returns the entitlement. |
+| `GET /v1/billing/checkout/:orderId` | bearer | `{ status: open · pending · paid · failed, entitlement }`. While not paid here, asks the gateway: a captured payment is granted now (a late or missing webhook), an authorised one is captured then granted (or stays `pending` if the capture fails), a payment in progress is `pending` (UPI). |
+| `POST /v1/billing/webhooks/razorpay` | signature | Raw-body HMAC (`X-Razorpay-Signature`, `RAZORPAY_WEBHOOK_SECRET`), once per `X-Razorpay-Event-Id`. `payment.captured`, `order.paid` grant; `payment.failed` marks the checkout failed (never a paid one). `refund.processed` ends the plan only when its payment is the order's paying payment (`checkouts.payment_id`) and the payment is refunded in full (`amount_refunded >= amount`); a partial refund is `partial_refund`, a refund of another payment of the order `other_payment`, and neither changes access. `payment.dispute.lost` ends the plan its payment bought; a dispute opened (`created`), won or closed, and `refund.created`, are recorded and ignored. Ending a plan moves the web plans queued on from it without a gap earlier by what was cut (never into an open store plan's period), each anchored on its new end's day. Others are recorded and ignored. 401 on a bad signature. |
+| `POST /v1/billing/webhooks/revenuecat` | shared secret | Authorization = `REVENUECAT_WEBHOOK_SECRET` (or `Bearer` it). `app_user_id` is our doctor id. Purchase, renewal, product change, uncancellation open the plan to `expiration_at_ms` (never shorter); cancellation keeps it to the period end, without renewal; cancellation by customer support (a refund) and expiration end it now; billing issue changes nothing. An event older than the last applied is `stale`; an anonymous app user id is recorded as `no_doctor`; a product not in the plans configuration opens nothing (`unknown_product`). With `APP_ENV=production` a `SANDBOX` event is recorded as `sandbox` and applied nowhere (staging and local apply them). `TRANSFER` moves the store plans of the `transferred_from` doctors to the first `transferred_to` doctor, under every doctor's lock, and sets their `last_event_at` to the transfer's time (no other event changes a store plan's doctor) (ids that are not our doctor uuids are ignored; none on a side is `no_doctor`). 401 without the secret. |
 
 **Beats, and progress the server charges itself.** The position save is learning's (last write wins, debounced,
 sent on scroll); reading time is billing's and must be counted whether or not the doctor scrolls past a block. The
@@ -85,6 +96,32 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   for the furthest block reached, to cap a beat's stop). Neither context imports the other; billing reads path's core
   module (zone, taster) and content's `AnswerKeyService` (block order).
 - Logged: `METER_LIMIT_REACHED` (a beat used up the day), `METER_LIMIT` (a refusal), `METER_BEAT_ID_REUSED`.
+- **Subscribing (R1-09, ADR-0005).** Nothing is granted on the app's word: only a signature checked with our secret
+  (the checkout's result or the gateway's webhook) or the gateway's own record of the order. An order is granted once:
+  the first proof flips `checkouts.status` to `paid` and writes the entitlement in one transaction under the doctor's
+  advisory lock (namespace 1102); every later proof answers as already paid. Only a **captured** payment grants (review round 1, M3).
+  A web plan runs one calendar period (`domain/subscription.ts` `addPeriod`, on the queue's anchor day, clamped to the
+  month's end) from now, or from the end of the doctor's queue of plans if later (paying early queues a plan, which is
+  not open before its start). The meter reads any open entitlement as `unlimited`, so learning's gate accepts
+  progress past the stop at once, and the reader's next meter read lifts the limit without a restart. A full refund of the paying payment, or a lost dispute, ends the
+  plan now (never before it started) and moves plans queued after it earlier. Store events are applied once, in order of their own time.
+- **Review round 2 (PR #13).** An order is paid by one payment: a proof of another payment of an order already `paid`
+  or `refunded` answers `already` and is never captured (L1). A refund moves only the web plans that follow on from
+  the refunded one without a gap (each starting where the one before ended), and never into the period of an open
+  store or support plan that covers the time cut (the chain starts no earlier than its end) (L4); each plan moved, and
+  the refunded one, takes the day of its new end as `anchor_day`. A new web plan keeps the tail's `anchor_day` only
+  while the tail ends on it (clamped to the month); otherwise it anchors on the tail's end day, so it is always one
+  whole period (M1: A 1 Jan–1 Feb, B 1 Feb–1 Mar, A refunded 20 Jan → B 20 Jan–17 Feb → C 17 Feb–17 Mar). Only
+  `TRANSFER` moves a store plan between doctors: a store event never rewrites `doctor_id`, and a transfer sets the
+  plan's `last_event_at` to the transfer's time, so an older event for the old doctor is `stale` (L3). Logged:
+  `PAYMENT_ALREADY_SETTLED`.
+- Ports, bound at the composition root (`adapters/payments.provider.ts`): `PAYMENTS` (Razorpay when `RAZORPAY_KEY_ID`
+  and `RAZORPAY_KEY_SECRET` are set, placeholders counting as unset; the local dev gateway with `DEV_CHECKOUT=true` and
+  `APP_ENV=local`; else null) and `STORE_ENTITLEMENTS` (RevenueCat when `REVENUECAT_WEBHOOK_SECRET` is set; else null and
+  the store webhook refuses everything). Logged: `CHECKOUT_CREATED`, `ENTITLEMENT_GRANTED`, `PAYMENT_SIGNATURE_INVALID`,
+  `PAYMENT_WEBHOOK`, `PAYMENT_WEBHOOK_REFUSED`, `STORE_WEBHOOK`, `STORE_WEBHOOK_REFUSED`, `STORE_PRODUCT_UNKNOWN`,
+  `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`.
+  `env.ts` refuses to boot with `APP_ENV=production` and a `rzp_test_` key id.
 
 ## Clients
 
@@ -99,13 +136,25 @@ The meter is read again at `resetsAt` and whenever the app or tab comes back to 
 limit after 6 am without a reload. Any touch in the note or the explanation (answers, algorithm steps, tabs) counts
 as reading, like a scroll. After the last open block: "You finished this block. Your free
 time ends here." and the plans (board "Limit" as a bottom sheet on phones; "Plans, web" as a centred dialog on tablet
-and web, from `dialogLayoutFor` in the layout seam). Checkout is R1-09: the main button reads "Checkout opens soon"
-and is disabled, with a line saying plans can't be bought yet. Today shows "Free reading today · N of 15 min left ·
+and web, from `dialogLayoutFor` in the layout seam). **Subscribe (R1-09):** on the web, "Continue with Yearly" asks
+the server for a checkout and opens it through the app's checkout port (`apps/learner/src/checkout/`: `gateway.ts`
+loads the script URL the server sent, only when it is https on `checkout.razorpay.com`, or confirms through the dev gateway); a success goes to verify, then the meter is
+read again (now `unlimited`: the whole note opens, no restart), the plans close and the Subscribed banner shows "You're
+on Yearly. Everything is open." with "renews …" for a renewing store plan or "paid until …" for a web plan. Closing the
+checkout asks the server about the order: nothing paid is a cancellation (no error); a payment in progress shows "Waiting
+for your UPI app to confirm" with "Checking · 0:42", checked every 3 s while the doctor keeps reading; a failure shows
+"The payment didn't go through. You weren't charged." with Try again and Use another method. A verify that answers
+`pending` (paid, not yet captured) shows the same waiting state. A doctor whose store plan renews is told "Your plan
+from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On native the checkout
+port has no purchase yet (`gateway.native.ts`): the main button reads "Checkout opens soon" and is disabled, with a line
+saying plans can't be bought in the app yet. Today shows "Free reading today · N of 15 min left ·
 Plans" (board "Today"), hidden with a plan.
 
 ## Not here yet
 
-Store purchase, restore and the entitlement webhook (R1-09, `StorePort` / RevenueCat); web checkout (D-20); the "Do
+Native store purchase and "Restore purchase" (RevenueCat's native SDK in the app: a dev build, a `check:vendors` rule
+change by ADR, and the store products; the server's webhook is ready); a Me line with the plan and its renewal date (no
+board shows it); UPI AutoPay renewals (ADR-0005); the "Do
 your due cards now · free" action on the limit sheet (cards and recall exist since R1-07, server side, and are never metered: `/v1/recall/*` never asks the meter; the action waits for the Recall screens); the "You read N topics and answered N
 questions today" line; earning minutes (canon 07: not agreed; only the credit ledger's shape exists); an admin route to
 change the configuration.

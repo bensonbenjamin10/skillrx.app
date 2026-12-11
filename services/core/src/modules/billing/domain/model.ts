@@ -54,9 +54,10 @@ export interface DayOpening {
   freeSeconds: number;
 }
 
-/** An active plan. */
+/** An open plan (active, or cancelled and still running to its period end). */
 export interface ActiveEntitlement {
   plan: string;
   periodEnd: Date;
-  source: string;
+  source: 'store' | 'web' | 'grant';
+  willRenew: boolean;
 }

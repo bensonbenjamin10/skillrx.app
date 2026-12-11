@@ -42,7 +42,7 @@ class FakeStore implements MeterStore {
 
 function setup(plan: ActiveEntitlement | null = null) {
   const store = new FakeStore();
-  const ents: Entitlements = { active: async () => plan };
+  const ents = { active: async () => plan } as Pick<Entitlements, 'active'> as Entitlements;
   const taster = { isTaster: (s: string) => s === 'taster' } as unknown as TasterService;
   const zones = { zoneOf: async () => 'Asia/Kolkata' } as unknown as DoctorZoneService;
   const keys = { liveKey: async (slug: string) => (slug === 'gone' ? null : { blockIds: BLOCKS }) } as unknown as AnswerKeyService;
@@ -79,7 +79,7 @@ describe('the meter', () => {
   });
 
   it('a doctor with a plan is unlimited and nothing is counted', async () => {
-    const { meter, store } = setup({ plan: 'yearly', periodEnd: at(60 * 24 * 365), source: 'grant' });
+    const { meter, store } = setup({ plan: 'yearly', periodEnd: at(60 * 24 * 365), source: 'grant', willRenew: false });
     expect((await read(meter, 'topic', 0, 20)).state).toBe('unlimited');
     expect(store.days).toHaveLength(0);
   });

@@ -48,6 +48,11 @@ describe('vendors', () => {
   it('fails a vendor URL outside an adapter', () => {
     expect(vendors({ path: 'services/core/src/x.ts', text: "fetch('https://verify.twilio.com/v2')" })).toHaveLength(1);
   });
+  it('allows the checkout host in the learner checkout model only, and no other host there (ADR-0005 addendum)', () => {
+    expect(vendors({ path: 'apps/learner/src/checkout/model.ts', text: "const H = 'checkout.razorpay.com';" })).toHaveLength(0);
+    expect(vendors({ path: 'apps/learner/src/checkout/model.ts', text: "fetch('https://api.razorpay.com/v1')" })).toHaveLength(1);
+    expect(vendors({ path: 'apps/learner/src/checkout/gateway.ts', text: "const H = 'checkout.razorpay.com';" })).toHaveLength(1);
+  });
 });
 
 describe('cross-context and layering', () => {

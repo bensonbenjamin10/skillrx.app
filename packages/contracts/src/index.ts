@@ -9,6 +9,7 @@ export * from './learning';
 export * from './recall';
 export * from './messaging';
 export * from './billing';
+export * from './checkout';
 export * from './dates';
 export * from './warmup';
 

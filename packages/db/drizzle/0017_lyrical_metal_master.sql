@@ -1,0 +1,2 @@
+ALTER TABLE "billing"."entitlements" ADD COLUMN "anchor_day" integer;--> statement-breakpoint
+ALTER TABLE "billing"."entitlements" ADD CONSTRAINT "entitlements_anchor_ck" CHECK ("billing"."entitlements"."anchor_day" is null or "billing"."entitlements"."anchor_day" between 1 and 31);

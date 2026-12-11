@@ -71,7 +71,12 @@ const VENDOR_SDKS = [
 /** Banned outright: the stack ADR-0001 replaced. */
 const BANNED = ['@supabase/supabase-js', '@supabase/ssr', 'supabase'];
 /** Vendor hostnames that must not appear in code outside an adapter. */
-const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'r2.cloudflarestorage.com', 'exp.host'];
+/**
+ * The narrowest exceptions to the host rule, each by file and host, with its ADR. The learner app checks the checkout
+ * script's host before loading the URL the server sent (ADR-0005, addendum: review L12); it never calls the host itself.
+ */
+const HOST_EXCEPTIONS: Record<string, string[]> = { 'apps/learner/src/checkout/model.ts': ['checkout.razorpay.com'] };
+const VENDOR_HOSTS = ['verify.twilio.com', 'api.twilio.com', 'generativelanguage.googleapis.com', 'api.revenuecat.com', 'api.razorpay.com', 'checkout.razorpay.com', 'r2.cloudflarestorage.com', 'exp.host'];
 
 const importsOf = (text: string): string[] => {
   const out: string[] = [];
@@ -114,7 +119,7 @@ export function vendors(f: SourceFile): Violation[] {
   }
   if (!isAdapter(f.path) && !isTest(f.path))
     for (const host of VENDOR_HOSTS)
-      if (f.text.includes(host)) out.push({ rule: 'vendors', path: f.path, message: `vendor URL "${host}" outside an adapter` });
+      if (f.text.includes(host) && !HOST_EXCEPTIONS[f.path]?.includes(host)) out.push({ rule: 'vendors', path: f.path, message: `vendor URL "${host}" outside an adapter` });
   return out;
 }
 
