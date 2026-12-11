@@ -34,7 +34,7 @@ describe('the reader and the meter', () => {
     expect(whenBack(new Date(2026, 11, 12, 6, 0).toISOString(), new Date(2026, 11, 12, 2, 0))).toBe('today at 6\u00a0am');
     // One sentence everywhere (A37).
     expect(freeResetLabel(new Date(2026, 11, 12, 6, 0).toISOString(), now)).toBe('Free reading is back tomorrow at 6\u00a0am');
-    expect(freeResetLabel(null, now)).toBe('Free reading comes back tomorrow');
+    expect(freeResetLabel(null, now)).toBe('Free reading comes back when your daily free time resets');
   });
   it('rupees with Indian grouping', () => {
     expect(rupees(499)).toBe('₹499');
@@ -78,7 +78,7 @@ describe('where a note stops at the limit', () => {
     const sixTomorrow = new Date(2026, 11, 13, 6, 0).toISOString();
     expect(limitEndLine(true, sixToday, new Date(2026, 11, 12, 1, 30))).toBe('Free reading is back today at 6\u00a0am. This note opens then.');
     expect(limitEndLine(true, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('Free reading is back tomorrow at 6\u00a0am. This note opens then.');
-    expect(limitEndLine(true, null, new Date())).toBe('Free reading comes back tomorrow. This note opens then.');
+    expect(limitEndLine(true, null, new Date())).toBe('Free reading comes back when your daily free time resets. This note opens then.');
     expect(limitEndLine(false, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('You finished this section. Free reading is back tomorrow at 6\u00a0am.');
   });
 });

@@ -54,7 +54,7 @@ export function whenBack(resetsAt: string | null, now: Date): string | null {
  */
 export function freeResetLabel(resetsAt: string | null, now: Date): string {
   const back = whenBack(resetsAt, now);
-  return back ? `Free reading is back ${back}` : 'Free reading comes back tomorrow';
+  return back ? `Free reading is back ${back}` : 'Free reading comes back when your daily free time resets';
 }
 
 /** Whole rupees with Indian digit grouping: ₹3,999 and ₹1,23,456. */
