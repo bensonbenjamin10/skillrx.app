@@ -55,6 +55,22 @@ describe('learning schema', () => {
   });
 });
 
+describe('learning cards schema', () => {
+  it('cards, recall sessions and recall answers live in the learning schema; one card per doctor, topic and source; one session per doctor and day', async () => {
+    const { cards, recallSessions, recallAnswers } = await import('./schema/index');
+    for (const t of [cards, recallSessions, recallAnswers]) {
+      expect(getTableConfig(t).schema).toBe('learning');
+      expect(getTableConfig(t).foreignKeys).toHaveLength(0);
+    }
+    expect(getTableConfig(cards).indexes.find((i) => i.config.name === 'cards_source_uq')?.config.unique).toBe(true);
+    expect(getTableConfig(recallSessions).indexes.find((i) => i.config.name === 'recall_sessions_day_uq')?.config.unique).toBe(true);
+    // A question card pins its answer key; the doctor can set a card aside; a corrected key retires a card.
+    const names = getTableConfig(cards).columns.map((c) => c.name);
+    for (const n of ['correct_option', 'option_keys', 'picked_text', 'suspended_at', 'retired_at']) expect(names).toContain(n);
+    expect(getTableConfig(recallAnswers).columns.map((c) => c.name)).toContain('rated_on');
+  });
+});
+
 describe('ops schema', () => {
   it('the admin connector tables live in the ops schema, keep only hashes, and key only into ops', async () => {
     const { mcpClients, mcpAuthorizations, mcpGrants, mcpConfirmations, mcpToolCalls } = await import('./schema/index');

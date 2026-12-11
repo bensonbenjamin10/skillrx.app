@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Block, CONTENT_SCHEMA_VERSION, ContentId, PageRef, RichText, Slug } from './content-blocks';
 import { SegmentId } from './curriculum';
+import { warmupReturnIssues } from './warmup';
 
 /** Option keys, in the order shown. */
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
@@ -231,6 +232,8 @@ export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
 
   d.warmup.forEach((id, i) => !qIds.has(id) && add(['warmup', i], `no question "${id}" in this topic`));
   if (dupes(d.warmup).size) add(['warmup'], 'a warm-up question is listed more than once');
+  // Rule L9: each warm-up question is asked again after the last block it teaches (one definition, ./warmup.ts).
+  out.push(...warmupReturnIssues(d));
   d.cards.forEach((c, i) => !blockIdx.has(c.sourceBlockId) && add(['cards', i, 'sourceBlockId'], `no block "${c.sourceBlockId}" in this topic`));
   return out;
 }

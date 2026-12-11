@@ -1,4 +1,4 @@
-import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
+import type { AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 
 /** An answer as stored. `correct` was decided by the server when it was recorded. */
 export interface StoredAttempt {
@@ -39,6 +39,8 @@ export interface AnswerKey {
   /** The block showing each quick check, in `checkIds` order. */
   checkBlockIds: string[];
   warmup: string[];
+  /** Rule L9: where each warm-up question comes back, and the block that asks it there (content's `warmupPlaces`). */
+  warmupPlaces: Array<{ questionId: string; returnAfterBlockId: string; inNoteBlockId: string | null }>;
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
 }
 
@@ -48,4 +50,52 @@ export interface StoredCompletion {
   topicVersion: number;
   readingSeconds: number | null;
   completedAt: Date;
+}
+
+/** A doctor's recall card as stored (R1-07). `front`/`back` are pinned as made; `dueOn` is a reading day. */
+export interface StoredCard {
+  id: string;
+  doctorId: string;
+  topicSlug: string;
+  topicVersion: number;
+  sourceKind: 'block' | 'card' | 'question';
+  sourceId: string;
+  priority: number;
+  front: Span[];
+  back: Span[];
+  picked: OptionKey | null;
+  sure: boolean | null;
+  /** A question card: the answer key it was made against and the picked option's text (null on other cards). */
+  correctOption: OptionKey | null;
+  optionKeys: OptionKey[] | null;
+  pickedText: Span[] | null;
+  step: number;
+  dueOn: string;
+  /** Set aside by the doctor: never asked while set. */
+  suspendedAt: Date | null;
+  /** Retired by the server (a corrected key made the pick right): never asked again. */
+  retiredAt: Date | null;
+  createdAt: Date;
+}
+export type NewCard = Omit<StoredCard, 'id' | 'step' | 'createdAt' | 'suspendedAt' | 'retiredAt'>;
+
+/** One day's recall session: the card ids in the order they are asked (a forgotten card appended again). */
+export interface StoredSession {
+  id: string;
+  doctorId: string;
+  localDate: string;
+  queue: string[];
+}
+
+/** A rating as stored, with the schedule it produced. */
+export interface StoredRecallAnswer {
+  id: string;
+  doctorId: string;
+  sessionId: string;
+  cardId: string;
+  rating: RecallRating;
+  channel: RecallChannel;
+  dueOn: string;
+  again: boolean;
+  answeredAt: Date;
 }

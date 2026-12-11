@@ -28,7 +28,7 @@ schema. Database rows never reach the wire.
 | curriculum | stages, specialties and their textbooks, exams, syllabi, weightings, calendars |
 | content | the book → chapter → topic map and each topic's note: blocks, figures, tables, cards, questions; versions, provenance, reviewer sign-off |
 | path | stage (segment), goal, target exam and date, daily time and the reminder time chosen with it, the plan, Today, re-planning |
-| learning | reading sessions and positions, highlights, card reviews, question attempts, progress |
+| learning | reading sessions and positions, highlights, question attempts, progress, cards and daily recall (sessions, ratings, the schedule) |
 | engagement | buddy, streaks, reminder sending and nudges, (later) discussions |
 | live | live and recorded sessions (after the spine) |
 | billing | plans, meters, limits, usage, store subscriptions, entitlements |

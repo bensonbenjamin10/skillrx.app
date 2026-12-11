@@ -131,9 +131,9 @@ export const Today = z.object({
   onPace: z.boolean().nullable(),
   session: z
     .object({
-      /** Planned minutes of this session: the topic's reading time at the doctor's pace (plus recall and questions, once they exist). */
+      /** Planned minutes of this session: recall's minutes (when shown) plus the topic's reading time at the doctor's pace (questions add theirs once they exist). */
       minutes: z.number().int().positive(),
-      /** Due cards (R1-07). Null until there are cards to recall. */
+      /** Today's recall (R1-07): the cards still to rate and their minutes. Null when none are due, and always null while the server's RECALL_IN_TODAY is off (until the Recall screens ship). */
       recall: z.object({ cards: z.number().int().positive(), minutes: z.number().int().positive() }).nullable(),
       topic: TodayTopic,
       /** A question set after the note. Null until there is a question bank to draw from. */

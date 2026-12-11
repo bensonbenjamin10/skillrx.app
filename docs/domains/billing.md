@@ -106,6 +106,6 @@ Plans" (board "Today"), hidden with a plan.
 ## Not here yet
 
 Store purchase, restore and the entitlement webhook (R1-09, `StorePort` / RevenueCat); web checkout (D-20); the "Do
-your due cards now · free" action on the limit sheet (cards are R1-07); the "You read N topics and answered N
+your due cards now · free" action on the limit sheet (cards and recall exist since R1-07, server side, and are never metered: `/v1/recall/*` never asks the meter; the action waits for the Recall screens); the "You read N topics and answered N
 questions today" line; earning minutes (canon 07: not agreed; only the credit ledger's shape exists); an admin route to
 change the configuration.

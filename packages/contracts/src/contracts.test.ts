@@ -111,3 +111,14 @@ describe('reminders and push devices', () => {
     expect(ok('ExponentPushToken[abc] ')).toBe(false);
   });
 });
+
+describe('recall contracts', () => {
+  it('a rating is strict: a uuid answer id, one of three ratings, and a channel', async () => {
+    const { PostRecallAnswerBody } = await import('./index');
+    const ok = { sessionId: '7d3c8c5e-1f3a-4f8a-9d1b-2a6f0e3b9c11', cardId: '0b5e6a7c-2d4f-4b1a-8c3e-9f0a1b2c3d4e', rating: 'gotIt', answerId: 'f1e2d3c4-b5a6-4978-8a9b-0c1d2e3f4a5b', channel: 'whatsapp' };
+    expect(PostRecallAnswerBody.safeParse(ok).success).toBe(true);
+    expect(PostRecallAnswerBody.safeParse({ ...ok, rating: 'easy' }).success).toBe(false);
+    expect(PostRecallAnswerBody.safeParse({ ...ok, channel: 'sms' }).success).toBe(false);
+    expect(PostRecallAnswerBody.safeParse({ ...ok, dueOn: '2026-12-12' }).success).toBe(false);
+  });
+});

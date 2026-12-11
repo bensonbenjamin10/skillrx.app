@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { TopicDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, desc, eq, getTableColumns, inArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, getTableColumns, inArray, isNotNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Decision } from '../domain/lifecycle';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
@@ -114,6 +114,16 @@ export class DrizzleTopics implements Topics {
       .where(eq(topics.slug, slug))
       .limit(1);
     return r ? { slug: r.slug, version: toVersion(r.version), document: r.document as TopicDocument } : null;
+  }
+
+  async liveSlugs(slugs: readonly string[]): Promise<string[]> {
+    if (!slugs.length) return [];
+    const rows = await this.handle.db
+      .select({ slug: topics.slug })
+      .from(topics)
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
+      .where(and(inArray(topics.slug, [...slugs]), isNotNull(topicVersions.signedOffBy), isNotNull(topicVersions.reviewerDisplay), isNotNull(topicVersions.signedOffAt)));
+    return rows.map((r) => r.slug);
   }
 
   async document(versionId: string): Promise<TopicDocument | null> {

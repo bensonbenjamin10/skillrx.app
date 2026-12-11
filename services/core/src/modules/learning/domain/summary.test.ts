@@ -10,6 +10,7 @@ const key: AnswerKey = {
   checkIds: ['q-a', 'q-b'],
   checkBlockIds: ['b-qa', 'b-qb'],
   warmup: ['q-w'],
+  warmupPlaces: [],
   questions: [],
 };
 const a = (questionId: string, phase: 'note' | 'warmup', correct: boolean): StoredAttempt => ({

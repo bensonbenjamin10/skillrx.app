@@ -9,6 +9,7 @@ import { DrizzleCatalogue } from './repository/catalogue.repository';
 import { TOPICS } from './repository/topics';
 import { DrizzleTopics } from './repository/topics.repository';
 import { AnswerKeyService } from './service/answer-key.service';
+import { CardMaterialService } from './service/card-material.service';
 import { BooksService } from './service/catalogue.service';
 import { DraftsService } from './service/drafts.service';
 import { PublishingService } from './service/publishing.service';
@@ -23,6 +24,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
   providers: [
     ReaderService,
     AnswerKeyService,
+    CardMaterialService,
     TopicMapService,
     DraftsService,
     PublishingService,
@@ -31,6 +33,6 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: DOCUMENT_SCHEMA, useFactory: (env: Env) => documentSchemaFor(env), inject: [ENV] },
   ],
-  exports: [AnswerKeyService, TopicMapService],
+  exports: [AnswerKeyService, CardMaterialService, TopicMapService],
 })
 export class ContentModule {}

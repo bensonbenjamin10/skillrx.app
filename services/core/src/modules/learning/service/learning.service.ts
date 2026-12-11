@@ -7,10 +7,12 @@ import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domai
 import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
 import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
 import { advance, reachIn } from '../domain/reach';
+import { warmupReturns } from '../domain/warmup';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { READING_GATE, type ReadingGate } from '../../../platform/reading';
+import { CardsService } from './cards.service';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -41,6 +43,7 @@ export class LearningService {
     @Inject(POSITIONS) private readonly positions: Positions,
     @Inject(PROGRESS) private readonly progress: Progress,
     @Inject(READING_GATE) private readonly access: ReadingGate,
+    @Inject(CardsService) private readonly cards: CardsService,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
@@ -61,6 +64,7 @@ export class LearningService {
       misses,
       completedAt: finished?.completedAt.toISOString() ?? null,
       furthestBlockId: furthestOf(key, position),
+      warmupReturns: warmupReturns(key, counted),
     };
   }
 
@@ -91,6 +95,8 @@ export class LearningService {
       log.warn('LEARNING_ATTEMPT_ID_REUSED', 'an attempt id came back with a different answer');
       throw new AppError('CONFLICT', 'That answer id was already used for another answer.');
     }
+    // A counted miss or guess makes its card at once (idempotent, so a replay repairs one a crash left unmade).
+    if (stored.counted) await this.cards.fromAnswer(doctorId, slug, stored, now);
     const correctOption = stored.correctOption ?? key.questions.find((q) => q.id === stored.questionId)?.correct ?? (stored.correct ? stored.chosen : null);
     if (!correctOption) throw new AppError('NOT_FOUND', 'This question is no longer in the note.');
     const [counted, misses] = await Promise.all([this.applying(doctorId, slug, key), this.attempts.misses(doctorId, slug)]);

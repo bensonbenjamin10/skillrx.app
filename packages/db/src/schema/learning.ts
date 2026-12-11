@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, index, integer, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 /** The learning context owns this schema. No other context reads these tables (CLAUDE.md §2). */
 export const learning = pgSchema('learning');
@@ -91,5 +91,102 @@ export const completions = learning.table(
   (t) => [
     primaryKey({ name: 'completions_pk', columns: [t.doctorId, t.topicSlug] }),
     check('completions_reading_seconds_ck', sql`${t.readingSeconds} is null or ${t.readingSeconds} between 0 and 14400`),
+  ],
+);
+
+/**
+ * A doctor's recall card (R1-07, canon 07 part 7). Made by the server, never by the app: from a finished topic's
+ * pearls, mnemonics, traps and the cards written into its note (`source_kind` 'block' or 'card'), and at once from a
+ * counted answer that was wrong or a guess ('question'). One card per (doctor, topic, source): making it again changes
+ * nothing, except that a stronger reason (a confident miss after a guess) raises its `priority` (0 strongest:
+ * sureWrong, missed, guessed, note). `front` and `back` are pinned rich text as made from `topic_version`; the service
+ * re-derives them from the live note while the source is still in it. `step` indexes the interval ladder (1, 3, 7, 16,
+ * 35 days); `due_on` is the doctor's reading day (6 am in their zone) it is next due. A question card also pins the
+ * answer key it was made against (`correct_option`, `option_keys`) and the picked option's text, so a later change of
+ * the key is noticed: the live text is shown only while the key matches, and a card whose pick the new key makes right
+ * is retired (`retired_at`). `suspended_at`: the doctor set the card aside (owner's route); it is never asked meanwhile.
+ */
+export const cards = learning.table(
+  'cards',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    doctorId: uuid('doctor_id').notNull(),
+    topicSlug: text('topic_slug').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    sourceKind: text('source_kind').notNull(),
+    sourceId: text('source_id').notNull(),
+    priority: integer('priority').notNull(),
+    front: jsonb('front').notNull(),
+    back: jsonb('back').notNull(),
+    /** A question card: the option picked and whether the doctor was sure. */
+    picked: text('picked'),
+    sure: boolean('sure'),
+    /** A question card: the right option, the option keys and the picked option's text when it was made. */
+    correctOption: text('correct_option'),
+    optionKeys: jsonb('option_keys').$type<string[]>(),
+    pickedText: jsonb('picked_text'),
+    /** Set by the doctor (POST /v1/cards/:id/suspend), cleared by unsuspend. */
+    suspendedAt: timestamp('suspended_at', { withTimezone: true }),
+    /** Set by the server when a corrected answer key makes the doctor's pick right: the card has nothing to teach. */
+    retiredAt: timestamp('retired_at', { withTimezone: true }),
+    step: integer('step').notNull().default(0),
+    dueOn: date('due_on', { mode: 'string' }).notNull(),
+    reviews: integer('reviews').notNull().default(0),
+    lastRating: text('last_rating'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('cards_source_uq').on(t.doctorId, t.topicSlug, t.sourceKind, t.sourceId),
+    index('cards_due_idx').on(t.doctorId, t.dueOn),
+    check('cards_source_kind_ck', sql`${t.sourceKind} in ('block', 'card', 'question')`),
+    check('cards_priority_ck', sql`${t.priority} between 0 and 3`),
+    check('cards_step_ck', sql`${t.step} between 0 and 4`),
+    check('cards_picked_ck', sql`${t.picked} in ('A', 'B', 'C', 'D', 'E')`),
+    check('cards_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
+    check('cards_last_rating_ck', sql`${t.lastRating} in ('forgot', 'hard', 'gotIt')`),
+  ],
+);
+
+/**
+ * One recall session per doctor and reading day: the cards picked for it, in order (`queue`, card ids). Stable for the
+ * day, so the app and WhatsApp deliver the same session. A card rated `forgot` is appended again, at most twice per session.
+ */
+export const recallSessions = learning.table(
+  'recall_sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    doctorId: uuid('doctor_id').notNull(),
+    localDate: date('local_date', { mode: 'string' }).notNull(),
+    queue: jsonb('queue').$type<string[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('recall_sessions_day_uq').on(t.doctorId, t.localDate)],
+);
+
+/**
+ * Every rating of a card in a session. `id` is made by the client (app or the WhatsApp adapter), so a retry is recorded
+ * once; `channel` says where it was given. `due_on` and `again` are the schedule it produced.
+ */
+export const recallAnswers = learning.table(
+  'recall_answers',
+  {
+    id: uuid('id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    sessionId: uuid('session_id').notNull(),
+    cardId: uuid('card_id').notNull(),
+    rating: text('rating').notNull(),
+    channel: text('channel').notNull(),
+    dueOn: date('due_on', { mode: 'string' }).notNull(),
+    again: boolean('again').notNull(),
+    /** The doctor's reading day the rating was given on (a late rating of an earlier session is today's). */
+    ratedOn: date('rated_on', { mode: 'string' }),
+    answeredAt: timestamp('answered_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('recall_answers_session_idx').on(t.sessionId),
+    index('recall_answers_card_day_idx').on(t.cardId, t.ratedOn),
+    check('recall_answers_rating_ck', sql`${t.rating} in ('forgot', 'hard', 'gotIt')`),
+    check('recall_answers_channel_ck', sql`${t.channel} in ('app', 'whatsapp')`),
   ],
 );

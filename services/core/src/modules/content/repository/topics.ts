@@ -20,6 +20,8 @@ export interface Topics {
   list(): Promise<TopicState[]>;
   /** The live version, or null (never published, withdrawn, or no such topic). Never a draft. */
   live(slug: string): Promise<LiveTopic | null>;
+  /** Which of these slugs have a live, signed-off version (one query, no documents read). */
+  liveSlugs(slugs: readonly string[]): Promise<string[]>;
   /** A version's document. */
   document(versionId: string): Promise<TopicDocument | null>;
   /** A version's stored document with the hash recorded beside it, read together (one row, one read). */

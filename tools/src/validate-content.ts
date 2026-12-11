@@ -2,7 +2,9 @@
  * Validates the content pack without a database: every topic JSON against the import contract
  * (TopicDocumentShape + documentIssues, i.e. TopicDocument with the default asset hosts), and book.json against
  * the admin book/chapter bodies. Also checks each topic's chapter exists in book.json and its source pages lie
- * within that chapter's pages (rule 9, which the server checks at import against the stored chapter).
+ * within that chapter's pages (rule 9, which the server checks at import against the stored chapter). Rule L9 (every
+ * warm-up question is asked again after the last block it teaches) is part of documentIssues, so the server's import
+ * and this validator run the same definition (`@skillrx/contracts` warmup.ts).
  *
  *   pnpm content:validate
  */
