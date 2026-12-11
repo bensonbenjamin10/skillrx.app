@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { RECALL_CHECKS_PER_DAY, RxVerdict, type RecallAngleResponse, type RecallCheckBody, type RecallCheckResponse, type RecallSessionRxResponse } from '@skillrx/contracts';
 import { z } from 'zod';
@@ -5,7 +6,7 @@ import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { AiService } from '../../ai';
 import { CardMaterialService } from '../../content';
-import { type CardFace, type CardMaterial, cardView } from '../domain/cards';
+import { type CardFace, type CardMaterial, cardView, shownFaces } from '../domain/cards';
 import type { StoredCard } from '../domain/model';
 import {
   ANGLE_SYSTEM,
@@ -29,22 +30,29 @@ import { RECALL_RX, type RecallRx, type StoredCheck } from '../repository/recall
 
 /** Board rule: if Rx is slow (3 s) or down, the answer just shows. The app gives up at 3 s; the server a little later. */
 const CHECK_TIMEOUT_MS = 3500;
-/** An angle and the done line are asked ahead of time (a re-queued card, the last card), so they may take longer. */
-const SLOW_TIMEOUT_MS = 8000;
+/** An angle is asked ahead of time (while the card waits at the end of the queue), so it may take longer. */
+const ANGLE_TIMEOUT_MS = 8000;
+/** The done screen waits on its line like a check does: slow is no line. */
+const LINE_TIMEOUT_MS = 3000;
 const REREAD_MAX = 3;
+/** After Rx failed on an angle or a done line, the same ask is not sent again for a minute (reloads, retries). */
+const FAILED_FOR_MS = 60_000;
+const FAILED_MAX = 5000;
 
 const CheckSchema: z.ZodType<CheckReply> = z.object({
   verdict: RxVerdict,
-  line: z.string().describe('one short sentence to the doctor, at most 15 words'),
+  line: z.string().trim().min(1).describe('one short sentence to the doctor, at most 15 words'),
   whySlips: z.string().nullable().describe('one sentence on the doctor\'s repeated pattern, or null'),
 });
-const AngleSchema = z.object({ stem: z.string().describe('the rewritten question, at most 60 words') });
-const LineSchema = z.object({ line: z.string().describe('one sentence, at most 20 words') });
+const AngleSchema = z.object({ stem: z.string().trim().min(1).describe('the rewritten question, at most 60 words') });
+const LineSchema = z.object({ line: z.string().trim().min(1).describe('one sentence, at most 20 words') });
 
 interface Askable {
   card: StoredCard;
   m: CardMaterial;
   face: CardFace;
+  /** The card shows its pinned faces (its key changed or its source left the note): the live block no longer matches it. */
+  pinned: boolean;
 }
 
 /**
@@ -54,6 +62,9 @@ interface Askable {
  */
 @Injectable()
 export class RecallRxService {
+  /** Asks Rx failed on lately (angle or done line), with when they may be asked again. One per process; bounded. */
+  private readonly failed = new Map<string, number>();
+
   constructor(
     @Inject(CARDS) private readonly cards: Cards,
     @Inject(RECALL_RX) private readonly rx: RecallRx,
@@ -64,14 +75,15 @@ export class RecallRxService {
   async check(doctorId: string, cardId: string, b: RecallCheckBody, now = new Date()): Promise<RecallCheckResponse> {
     const prior = await this.rx.checkById(b.checkId);
     if (prior) return this.replay(doctorId, cardId, b, prior);
-    const { card, m, face } = await this.askable(doctorId, cardId);
+    const { card, m, face, pinned } = await this.askable(doctorId, cardId);
     await this.inSession(doctorId, b.sessionId, card.id);
     if ((await this.rx.checksSince(doctorId, new Date(now.getTime() - 24 * 3600_000))) >= RECALL_CHECKS_PER_DAY) {
       log.warn('RECALL_CHECK_RATE_LIMITED', 'too many recall checks in a day');
       throw new AppError('RATE_LIMITED', 'That is a lot of checks for one day. Show the answers instead, or try tomorrow.');
     }
-    const source = sourcePassage(m, card);
-    const angle = b.angle ? await this.rx.angle(card.id, m.version) : null;
+    // A pinned card is judged against its own key only: the live block teaches a different answer now.
+    const source = pinned ? null : sourcePassage(m, card);
+    const angle = b.angle && !pinned ? await this.rx.angle(card.id, m.version) : null;
     const history = await this.history(doctorId, card);
     const r = await this.ai.structured({
       purpose: 'recall.check',
@@ -101,65 +113,94 @@ export class RecallRxService {
   }
 
   async angle(doctorId: string, cardId: string, sessionId: string): Promise<RecallAngleResponse> {
-    const { card, m, face } = await this.askable(doctorId, cardId);
+    const { card, m, face, pinned } = await this.askable(doctorId, cardId);
     await this.inSession(doctorId, sessionId, card.id);
+    if (pinned) return { angle: null };
     const cameBack = (await this.cards.ratings(sessionId)).some((a) => a.cardId === card.id && a.rating === 'forgot');
     if (!angleEligible(card, cameBack)) return { angle: null };
     const kept = await this.rx.angle(card.id, m.version);
     if (kept) return { angle: { stem: kept.stem, page: kept.page } };
+    const failKey = `angle:${card.id}:${m.version}`;
+    if (this.failedLately(failKey)) return { angle: null };
     const source = sourcePassage(m, card);
     const question = spansText(face.front);
+    const answerKey = spansText(face.back);
     const r = await this.ai.structured({
       purpose: 'recall.angle',
       system: ANGLE_SYSTEM,
-      prompt: anglePrompt(question, spansText(face.back), source),
+      prompt: anglePrompt(question, answerKey, source),
       schema: AngleSchema,
       maxOutputTokens: 1024,
       effort: 'low',
-      timeoutMs: SLOW_TIMEOUT_MS,
+      timeoutMs: ANGLE_TIMEOUT_MS,
     });
-    const stem = r.ok ? keepAngle(r.value.stem, question) : null;
-    if (!r.ok || !stem) return { angle: null };
+    const stem = r.ok ? keepAngle(r.value.stem, question, answerKey) : null;
+    if (!r.ok || !stem) {
+      this.markFailed(failKey);
+      if (r.ok) log.warn('RECALL_ANGLE_UNUSABLE', 'rx gave an angle we do not keep');
+      return { angle: null };
+    }
     const saved = await this.rx.saveAngle({ cardId: card.id, topicVersion: m.version, stem, page: source?.page ?? null, doctorId, model: r.model });
     log.info('RECALL_ANGLE_MADE', 'rx made a new angle for a card');
     return { angle: { stem: saved.stem, page: saved.page } };
   }
 
   /**
-   * The done screen's Rx: the cards rated Forgot or Hard in the session, or checked close / not yet, are its slips. The
-   * blocks to re-read are their source blocks (ours); the sentence is Rx's, kept per session and number of slips.
+   * The done screen's Rx: the cards the doctor rated Forgot or Hard in the session are its slips (their tap, never Rx's
+   * verdict), leaving out cards set aside or retired. The blocks to re-read are their source blocks (ours); the sentence
+   * is Rx's, kept per session and set of slips.
    */
   async sessionRx(doctorId: string, sessionId: string): Promise<RecallSessionRxResponse> {
     const session = await this.cards.sessionById(doctorId, sessionId);
     if (!session) throw new AppError('NOT_FOUND', 'That recall session was not found.');
-    const checks = await this.rx.sessionChecks(doctorId, sessionId);
-    const slipped = new Set([
-      ...(await this.cards.ratings(sessionId)).filter((a) => a.rating !== 'gotIt').map((a) => a.cardId),
-      ...checks.filter((c) => c.verdict && c.verdict !== 'right').map((c) => c.cardId),
-    ]);
+    const slipped = new Set((await this.cards.ratings(sessionId)).filter((a) => a.rating !== 'gotIt').map((a) => a.cardId));
     if (!slipped.size) return { line: null, reread: [] };
+    const checks = await this.rx.sessionChecks(doctorId, sessionId);
     const slips: Slip[] = [];
+    const ids: string[] = [];
     const reread: RecallSessionRxResponse['reread'] = [];
     for (const card of await this.cards.byIds(doctorId, [...slipped])) {
+      if (card.suspendedAt || card.retiredAt) continue;
       const m = await this.material.material(card.topicSlug);
       const v = m && cardView(m, card);
       if (!m || !v || v.kind !== 'show') continue;
+      ids.push(card.id);
       const lastAnswer = checks.filter((c) => c.cardId === card.id).at(-1)?.answer ?? null;
       slips.push({ question: spansText(v.face.front), answerKey: spansText(v.face.back), answer: lastAnswer });
-      const src = sourcePassage(m, card);
+      const src = shownFaces(m, card) === 'live' ? sourcePassage(m, card) : null;
       if (src && reread.length < REREAD_MAX && !reread.some((x) => x.blockId === src.blockId && x.topicSlug === card.topicSlug))
-        reread.push({ topicSlug: card.topicSlug, topicTitle: m.title, blockId: src.blockId });
+        reread.push({ topicSlug: card.topicSlug, topicTitle: m.title, blockId: src.blockId, page: src.page });
     }
     if (!slips.length) return { line: null, reread };
-    return { line: await this.slipsLine(doctorId, sessionId, slips), reread };
+    return { line: await this.slipsLine(doctorId, sessionId, ids, slips), reread };
   }
 
-  private async slipsLine(doctorId: string, sessionId: string, slips: Slip[]): Promise<string | null> {
-    const kept = await this.rx.sessionNote(sessionId, slips.length);
+  private async slipsLine(doctorId: string, sessionId: string, ids: string[], slips: Slip[]): Promise<string | null> {
+    const key = createHash('sha256').update([...ids].sort().join(',')).digest('hex');
+    const kept = await this.rx.sessionNote(sessionId, key);
     if (kept) return kept;
-    const r = await this.ai.structured({ purpose: 'recall.slips', system: SLIPS_SYSTEM, prompt: slipsPrompt(slips), schema: LineSchema, maxOutputTokens: 512, effort: 'low', timeoutMs: SLOW_TIMEOUT_MS });
+    const failKey = `slips:${sessionId}:${key}`;
+    if (this.failedLately(failKey)) return null;
+    const r = await this.ai.structured({ purpose: 'recall.slips', system: SLIPS_SYSTEM, prompt: slipsPrompt(slips), schema: LineSchema, maxOutputTokens: 512, effort: 'low', timeoutMs: LINE_TIMEOUT_MS });
     const line = r.ok ? keepSlipsLine(r.value.line) : null;
-    return line ? this.rx.saveSessionNote(sessionId, slips.length, doctorId, line) : null;
+    if (!line) {
+      this.markFailed(failKey);
+      return null;
+    }
+    return this.rx.saveSessionNote(sessionId, key, doctorId, line);
+  }
+
+  private failedLately(key: string, now = Date.now()): boolean {
+    const until = this.failed.get(key);
+    if (until === undefined) return false;
+    if (until > now) return true;
+    this.failed.delete(key);
+    return false;
+  }
+
+  private markFailed(key: string, now = Date.now()): void {
+    if (this.failed.size >= FAILED_MAX) this.failed.delete(this.failed.keys().next().value!);
+    this.failed.set(key, now + FAILED_FOR_MS);
   }
 
   /** Earlier wrong answers, newest first: past checks Rx found close or not yet, then the pick that made the card. */
@@ -177,7 +218,7 @@ export class RecallRxService {
     const m = card.suspendedAt || card.retiredAt ? null : await this.material.material(card.topicSlug);
     const v = m ? cardView(m, card) : null;
     if (!m || !v || v.kind !== 'show') throw new AppError('CARD_HELD_BACK', 'That card is held back: its topic is not live, it is suspended, or it was retired.');
-    return { card, m, face: v.face };
+    return { card, m, face: v.face, pinned: shownFaces(m, card) === 'pinned' };
   }
 
   private async inSession(doctorId: string, sessionId: string, cardId: string): Promise<void> {
@@ -187,13 +228,13 @@ export class RecallRxService {
   }
 
   private async replay(doctorId: string, cardId: string, b: RecallCheckBody, prior: StoredCheck): Promise<RecallCheckResponse> {
-    if (prior.doctorId !== doctorId || prior.cardId !== cardId || prior.sessionId !== b.sessionId) {
+    if (prior.doctorId !== doctorId || prior.cardId !== cardId || prior.sessionId !== b.sessionId || prior.answer !== b.answer) {
       log.warn('RECALL_CHECK_ID_REUSED', 'a recall check id came back for another card');
       throw new AppError('CONFLICT', 'That check id was already used.');
     }
     const [card] = await this.cards.byIds(doctorId, [cardId]);
     const m = card ? await this.material.material(card.topicSlug) : null;
-    return this.wire(prior, card && m ? (sourcePassage(m, card)?.page ?? null) : null);
+    return this.wire(prior, card && m && shownFaces(m, card) === 'live' ? (sourcePassage(m, card)?.page ?? null) : null);
   }
 
   private wire(c: StoredCheck, page: string | null): RecallCheckResponse {

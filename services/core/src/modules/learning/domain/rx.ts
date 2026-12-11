@@ -139,10 +139,17 @@ export function anglePrompt(question: string, answerKey: string, source: SourceP
   return [`Original question: ${question}`, `Answer key: ${answerKey}`, source ? `Source passage: ${source.text}` : 'Source passage: none'].join('\n\n');
 }
 
-/** A usable stem: not blank, not the original, not too long. */
-export function keepAngle(stem: string, original: string): string | null {
+const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** The key's own words, without a question card's option letter ("B. Colon" → "colon"). */
+const keyWords = (answerKey: string): string => norm(answerKey.replace(/^[A-E]\.\s+/, ''));
+
+/** A usable stem: not blank, not the original, not giving the answer away, not too long. */
+export function keepAngle(stem: string, original: string, answerKey: string): string | null {
   const s = stem.trim();
-  if (s.length < 12 || s.toLowerCase() === original.trim().toLowerCase()) return null;
+  if (s.length < 12 || norm(s) === norm(original)) return null;
+  const key = keyWords(answerKey);
+  if (key.length >= 3 && ` ${norm(s)} `.includes(` ${key} `)) return null;
   return cap(s, STEM_MAX);
 }
 

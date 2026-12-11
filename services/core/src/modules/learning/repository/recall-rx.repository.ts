@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { RecallRating } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { cardAngles, recallChecks, recallSessionNotes } from '@skillrx/db/schema/learning';
-import { and, count, desc, eq, gte, inArray } from 'drizzle-orm';
+import { cardAngles, recallAnswers, recallChecks, recallSessionNotes } from '@skillrx/db/schema/learning';
+import { and, count, desc, eq, gte, inArray, notExists } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { RxVerdict } from '../domain/rx';
 import type { RecallRx, StoredAngle, StoredCheck } from './recall-rx';
@@ -36,7 +36,20 @@ export class DrizzleRecallRx implements RecallRx {
     const rows = await this.db
       .select({ answer: recallChecks.answer })
       .from(recallChecks)
-      .where(and(eq(recallChecks.doctorId, doctorId), eq(recallChecks.cardId, cardId), inArray(recallChecks.verdict, ['close', 'notYet'])))
+      .where(
+        and(
+          eq(recallChecks.doctorId, doctorId),
+          eq(recallChecks.cardId, cardId),
+          inArray(recallChecks.verdict, ['close', 'notYet']),
+          // The doctor's tap overrules Rx: a check they then rated Got it in that session is not a miss.
+          notExists(
+            this.db
+              .select({ one: recallAnswers.id })
+              .from(recallAnswers)
+              .where(and(eq(recallAnswers.sessionId, recallChecks.sessionId), eq(recallAnswers.cardId, recallChecks.cardId), eq(recallAnswers.rating, 'gotIt'))),
+          ),
+        ),
+      )
       .orderBy(desc(recallChecks.createdAt))
       .limit(limit);
     return rows.map((r) => r.answer);
@@ -70,7 +83,7 @@ export class DrizzleRecallRx implements RecallRx {
     return (await this.angle(a.cardId, a.topicVersion))!;
   }
 
-  async sessionNote(sessionId: string, slips: number): Promise<string | null> {
+  async sessionNote(sessionId: string, slips: string): Promise<string | null> {
     const [r] = await this.db
       .select({ line: recallSessionNotes.line })
       .from(recallSessionNotes)
@@ -79,7 +92,7 @@ export class DrizzleRecallRx implements RecallRx {
     return r?.line ?? null;
   }
 
-  async saveSessionNote(sessionId: string, slips: number, doctorId: string, line: string): Promise<string> {
+  async saveSessionNote(sessionId: string, slips: string, doctorId: string, line: string): Promise<string> {
     await this.db.insert(recallSessionNotes).values({ sessionId, slips, doctorId, line }).onConflictDoNothing();
     return (await this.sessionNote(sessionId, slips)) ?? line;
   }

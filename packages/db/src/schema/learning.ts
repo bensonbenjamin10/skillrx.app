@@ -285,7 +285,8 @@ export const recallSessionNotes = learning.table(
   'recall_session_notes',
   {
     sessionId: uuid('session_id').notNull(),
-    slips: integer('slips').notNull(),
+    /** The slipped cards' ids, sorted and hashed (sha-256, hex): a different set of slips is a different sentence. */
+    slips: text('slips').notNull(),
     doctorId: uuid('doctor_id').notNull(),
     line: text('line').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

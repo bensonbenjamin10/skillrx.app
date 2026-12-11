@@ -50,11 +50,12 @@ export type RecallAngleResponse = z.infer<typeof RecallAngleResponse>;
 
 /**
  * Rx's read of today's slips for the done screen: one sentence on what the slips share (null with no slips or when Rx
- * is down) and the blocks to re-read (the slipped cards' source blocks, at most 3; from the server, not the model).
+ * is slow or down) and the blocks to re-read with their page (the source blocks of the cards the doctor rated Forgot or
+ * Hard, at most 3; from the server, not the model). Cards set aside are left out.
  */
 export const RecallSessionRxResponse = z.object({
   line: z.string().nullable(),
-  reread: z.array(z.object({ topicSlug: z.string(), topicTitle: z.string(), blockId: z.string() })).max(3),
+  reread: z.array(z.object({ topicSlug: z.string(), topicTitle: z.string(), blockId: z.string(), page: z.string().nullable() })).max(3),
 });
 export type RecallSessionRxResponse = z.infer<typeof RecallSessionRxResponse>;
 

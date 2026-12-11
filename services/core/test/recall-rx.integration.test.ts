@@ -124,8 +124,9 @@ describe('Rx in recall: a doctor types an answer, Rx checks it; the doctor still
     // Rx suggests; nothing is rated until the doctor taps.
     const [n] = await sql`select count(*)::int as n from learning.recall_answers where session_id = ${session}`;
     expect(n!.n).toBe(0);
-    // A check id reused for another card is a conflict.
+    // A check id reused for another card, or for other words, is a conflict.
     expect((await check(cardOf['card:c-pearl']!, { checkId })).json.error.code).toBe('CONFLICT');
+    expect((await check(cardOf['question:q-definition']!, { checkId, answer: 'something else' })).json.error.code).toBe('CONFLICT');
   });
 
   it('2. a right answer on a card with no history: Got it suggested, and no "why it slips" even if the model offers one', async () => {
@@ -142,6 +143,16 @@ describe('Rx in recall: a doctor types an answer, Rx checks it; the doctor still
     expect(row).toEqual({ verdict: null, failure: 'AI_TIMEOUT' });
     replies['recall.check'] = { verdict: 'notYet', line: 'Not yet.', whySlips: null };
     expect((await check(cardOf['card:c-mnemonic']!, { checkId })).json.check).toBeNull(); // a retry replays the outcome
+  });
+
+  it('3b. the doctor’s tap overrules Rx: a check they then rated Got it is not a miss "why it slips" draws on', async () => {
+    replies['recall.check'] = { verdict: 'notYet', line: 'Not yet.', whySlips: null };
+    await check(cardOf['block:b-trap']!, { answer: 'my own words' });
+    expect((await call('POST', '/v1/recall/answers', { answerId: randomUUID(), sessionId: session, cardId: cardOf['block:b-trap'], rating: 'gotIt', channel: 'app' })).status).toBe(200);
+    replies['recall.check'] = { verdict: 'notYet', line: 'Not yet.', whySlips: 'You always say your own words.' };
+    const res = await check(cardOf['block:b-trap']!, { answer: 'my own words again' });
+    expect(res.json.check.whySlips).toBeNull();
+    expect(asked.at(-1)!.prompt).toContain('Earlier wrong answers (JSON, newest first): []');
   });
 
   it('4. only the doctor’s own card, in their open session; bad bodies are 400', async () => {
@@ -172,19 +183,75 @@ describe('Rx in recall: a doctor types an answer, Rx checks it; the doctor still
     expect(asked.at(-1)!.prompt).toContain('Question: A test needs the same input every run. What does it load?');
   });
 
-  it('6. the done screen: one Rx sentence on today’s slips and the block to re-read; kept for the session', async () => {
-    replies['recall.slips'] = { line: 'Today’s slip was what a fixture is.' };
-    const res = await call('GET', `/v1/recall/sessions/${session}/rx`);
-    expect(res.json).toEqual({ line: 'Today’s slip was what a fixture is.', reread: [{ topicSlug: slug, topicTitle: fixture.topic.title, blockId: 'b-definition' }] });
+  it('6. the done screen: one Rx sentence on the cards the doctor rated Forgot or Hard and the blocks to re-read; kept per set of slips', async () => {
+    const rx = () => call('GET', `/v1/recall/sessions/${session}/rx`);
+    const fixtureTitle = fixture.topic.title as string;
+    const definition = { topicSlug: slug, topicTitle: fixtureTitle, blockId: 'b-definition', page: 'p.10' };
+    // Rx down: no line, the blocks still; not asked again on a reload.
+    replies['recall.slips'] = 'AI_TIMEOUT';
+    expect((await rx()).json).toEqual({ line: null, reread: [definition] });
+    const failed = calls('recall.slips');
+    expect(asked.at(-1)!.timeoutMs).toBe(3000);
+    expect((await rx()).json.line).toBeNull();
+    expect(calls('recall.slips')).toBe(failed);
+    // Checks Rx found wrong are not slips by themselves (b-trap was checked not yet, then rated Got it): only taps are.
+    expect((await rx()).json.reread.map((r: Json) => r.blockId)).toEqual(['b-definition']);
+    // A new slip is a new set: a new sentence, kept.
+    expect((await call('POST', '/v1/recall/answers', { answerId: randomUUID(), sessionId: session, cardId: cardOf['card:c-pearl'], rating: 'hard', channel: 'app' })).status).toBe(200);
+    replies['recall.slips'] = { line: 'Today’s slips were both about what a test reads first.' };
+    const res = await rx();
+    expect(res.json.line).toBe('Today’s slips were both about what a test reads first.');
+    expect(res.json.reread).toHaveLength(2);
+    expect(res.json.reread).toContainEqual(definition);
+    expect(res.json.reread).toContainEqual({ topicSlug: slug, topicTitle: fixtureTitle, blockId: 'b-pearl', page: 'p.11' });
     const before = calls('recall.slips');
-    expect((await call('GET', `/v1/recall/sessions/${session}/rx`)).json).toEqual(res.json);
+    expect((await rx()).json).toEqual(res.json);
     expect(calls('recall.slips')).toBe(before);
+    // A card set aside leaves the done screen.
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-pearl']}/suspend`)).status).toBe(200);
+    expect((await rx()).json.reread).toEqual([definition]);
+    expect((await call('POST', `/v1/cards/${cardOf['card:c-pearl']}/unsuspend`)).status).toBe(200);
+    expect((await rx()).json.line).toBe(res.json.line);
     expect((await call('GET', `/v1/recall/sessions/${session}/rx`, undefined, other)).status).toBe(404);
   });
 
   it('7. Rx in recall is free: no reading minutes', async () => {
     const [beats] = await sql`select count(*)::int as n from billing.meter_beats where doctor_id = ${doctorId}`;
     expect(beats!.n).toBe(0);
+  });
+
+  it('7b. a card whose key was corrected shows its pinned faces: Rx judges it by its own key only, and gives no angle', async () => {
+    // As in recall's own narrative: a kept question keeps its key, so it leaves the note and comes back corrected.
+    const publish = async (edit: (d: Json) => void, extra: Json = {}) => {
+      const d = structuredClone(fixture);
+      d.topic.slug = slug;
+      d.topic.book = book;
+      edit(d);
+      const imported = await call('POST', `${A}/import`, d, admin);
+      expect(imported.status).toBe(200);
+      expect((await call('POST', `${A}/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Key corrected.', ...extra }, admin)).status).toBe(200);
+    };
+    await publish(
+      (d) => {
+        d.questions = [];
+        d.warmup = [];
+        d.blocks = d.blocks.filter((x: Json) => x.id !== 'q-definition-check');
+        for (const st of d.blocks.find((x: Json) => x.id === 'b-case').steps) delete st.questionId;
+      },
+      { acceptRemovedBlockIds: ['q-definition-check'] },
+    );
+    await publish((d) => {
+      const q = d.questions.find((x: Json) => x.id === 'q-definition');
+      q.correct = 'C'; // the doctor picked A; the card was made against B
+      q.explanation.whyYourPickFeltRight = { A: 'x', B: 'y', D: 'z' };
+    });
+    replies['recall.check'] = { verdict: 'close', line: 'Close.', whySlips: null };
+    const res = await check(cardOf['question:q-definition']!, { answer: 'fixed data' });
+    expect(res.json.check).toMatchObject({ verdict: 'close', page: null });
+    expect(asked.at(-1)!.prompt).toContain('Source passage: none');
+    const before = calls('recall.angle');
+    expect((await angle(cardOf['question:q-definition']!)).json).toEqual({ angle: null });
+    expect(calls('recall.angle')).toBe(before);
   });
 
   it('8. at most 200 checks a day, then 429', async () => {

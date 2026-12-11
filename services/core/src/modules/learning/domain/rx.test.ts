@@ -69,11 +69,13 @@ describe('rx: a new angle', () => {
     expect(angleEligible({ priority: 1, reviews: 3 }, false)).toBe(false); // a guess, not a confident miss
   });
   it('an angle that is blank, too short or the same question is not kept', () => {
-    expect(keepAngle('  ', 'Q?')).toBeNull();
-    expect(keepAngle('Too short', 'Q?')).toBeNull();
-    expect(keepAngle(' What is a fixture? ', 'what is a fixture?')).toBeNull();
-    expect(keepAngle('A 40-year-old has epigastric pain. Which organism?', 'Q?')).toBe('A 40-year-old has epigastric pain. Which organism?');
-    expect(keepAngle('y'.repeat(900), 'Q?')?.length).toBe(600);
+    expect(keepAngle('  ', 'Q?', 'K')).toBeNull();
+    expect(keepAngle('Too short', 'Q?', 'K')).toBeNull();
+    expect(keepAngle(' What is a fixture? ', 'what is a fixture?', 'K')).toBeNull();
+    expect(keepAngle('Epigastric pain after NSAIDs: is it the colon?', 'Q?', 'B. Colon')).toBeNull(); // gives the answer away
+    expect(keepAngle('Epigastric pain after NSAIDs: which organ is scoped?', 'Q?', 'B. Colon')).not.toBeNull();
+    expect(keepAngle('A 40-year-old has epigastric pain. Which organism?', 'Q?', 'H. pylori')).toBe('A 40-year-old has epigastric pain. Which organism?');
+    expect(keepAngle('y'.repeat(900), 'Q?', 'K')?.length).toBe(600);
   });
 });
 

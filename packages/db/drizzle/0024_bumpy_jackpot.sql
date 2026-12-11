@@ -29,7 +29,7 @@ CREATE TABLE "learning"."recall_checks" (
 --> statement-breakpoint
 CREATE TABLE "learning"."recall_session_notes" (
 	"session_id" uuid NOT NULL,
-	"slips" integer NOT NULL,
+	"slips" text NOT NULL,
 	"doctor_id" uuid NOT NULL,
 	"line" text NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
