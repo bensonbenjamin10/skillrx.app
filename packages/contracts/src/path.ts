@@ -165,8 +165,9 @@ export const Today = z.object({
     /** The path's chapters in plan order with how much of each is done. */
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
     /**
-     * The path around today, by note title in plan order: the latest finished topics (up to two), the topic now, and
-     * the one after it. Finished topics stay listed.
+     * The path around today, by note title in plan order: the latest finished topics (up to two), the first unfinished
+     * topic (`now` while it is today's session; `next` on a `doneToday` day, when it is tomorrow's) and the one after it.
+     * Finished topics stay listed.
      */
     topics: z.array(z.object({ title: z.string(), state: z.enum(['done', 'now', 'next']) })),
   }),
