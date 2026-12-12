@@ -1,0 +1,107 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { Block } from '@skillrx/contracts';
+import { checkFor, locate, type MediaFacts, mediaFacts, type Place, visibleAt } from '../domain/grounding-places';
+import { passagesOf } from '../domain/passages';
+import { TOPICS, type Topics } from '../repository/topics';
+import { type QueryVector, SearchReadService, type SearchScope } from './search-read.service';
+
+/** Characters of the open note Rx is given at most (about 6k tokens); the selected line and its neighbours come first. */
+const OPEN_NOTE_CHARS = 24_000;
+/** Blocks either side of the selected one that come before the rest of the note. */
+const NEIGHBOURS = 3;
+/** Passages from the doctor's other notes, found by the same search as Search. */
+const OTHER_NOTES = 8;
+const SEARCH_WIDE = 12;
+
+/** One passage Rx may answer from, with what the answer needs to point back at it. */
+export interface GroundingPassage {
+  topic: { slug: string; title: string };
+  /** From the note the doctor has open: only these can carry marks, labels and clips. */
+  open: boolean;
+  block: string;
+  part: string | null;
+  blockType: string;
+  /** "Diagnosis › Duke criteria", or null above the first heading. */
+  section: string | null;
+  text: string;
+  /** The line the doctor selected. */
+  selected: boolean;
+  media: MediaFacts | null;
+}
+
+export interface Grounding {
+  /** The open note and the version answered from; null when asked of all notes. */
+  topic: { slug: string; title: string; version: number } | null;
+  passages: GroundingPassage[];
+  check: { questionId: string; block: string } | null;
+  /** The exact place of a quote in a block of the open note (for a mark); null: no such block. */
+  place(block: string, part: string | null, quote: string | null): Place | null;
+}
+
+/**
+ * What Rx reads to answer (R1-21, ADR-0014 §6), for learning's Ask Rx: the open note's live version in the doctor's
+ * depth, the selected line first, then passages of their other notes found by search. Only live, signed-off notes;
+ * never a question's options or a case's reveals (the index's own cut). Learning never reads content's tables.
+ */
+@Injectable()
+export class GroundingReadService {
+  constructor(
+    @Inject(TOPICS) private readonly topics: Topics,
+    @Inject(SearchReadService) private readonly search: SearchReadService,
+  ) {}
+
+  /** Null: the topic is not live, or the anchor is not a block this doctor is shown in it. */
+  async gather(scope: SearchScope, at: { topic: string; block: string | null; part: string | null } | null, question: string, vector: QueryVector | null): Promise<Grounding | null> {
+    if (!at) {
+      const hits = await this.search.passages(scope, question, vector, SEARCH_WIDE, null);
+      return { topic: null, passages: hits.map((h) => other(h)), check: null, place: () => null };
+    }
+    const live = await this.topics.live(at.topic);
+    if (!live || !live.version.signOff) return null;
+    const doc = live.document;
+    const blocks = new Map<string, Block>(doc.blocks.map((b) => [b.id, b]));
+    const shown = doc.blocks.filter((b) => visibleAt(b, scope.segment));
+    const index = new Map(shown.map((b, i) => [b.id, i]));
+    if (at.block !== null && !index.has(at.block)) return null;
+    const topic = { slug: live.slug, title: doc.topic.title };
+    const mine: GroundingPassage[] = passagesOf(doc)
+      .filter((p) => p.kind === 'block' && index.has(p.anchorId))
+      .map((p) => ({ topic, open: true, block: p.anchorId, part: p.part, blockType: p.blockType, section: p.section, text: p.text, selected: p.anchorId === at.block && (!at.part || p.part === at.part), media: mediaFacts(blocks.get(p.anchorId)!) }));
+    // A selected row or item that starts no passage of its own (it sits inside a group): the whole block is the selection.
+    if (at.block !== null && !mine.some((p) => p.selected)) for (const p of mine) p.selected = p.block === at.block;
+    const centre = at.block === null ? 0 : index.get(at.block)!;
+    const near = (p: GroundingPassage) => Math.abs(index.get(p.block)! - centre);
+    const ordered = at.block === null ? mine : [...mine.filter((p) => p.selected), ...mine.filter((p) => !p.selected && near(p) <= NEIGHBOURS), ...mine.filter((p) => !p.selected && near(p) > NEIGHBOURS)];
+    const open: GroundingPassage[] = [];
+    let used = 0;
+    for (const p of ordered) {
+      if (used + p.text.length > OPEN_NOTE_CHARS) break;
+      open.push(p);
+      used += p.text.length;
+    }
+    const others = (await this.search.passages(scope, question, vector, OTHER_NOTES, live.slug)).map((h) => other(h));
+    return {
+      topic: { ...topic, version: live.version.version },
+      passages: [...open, ...others],
+      check: at.block === null ? null : checkFor(doc, at.block, scope.segment),
+      place: (block, part, quote) => (blocks.has(block) ? locate(blocks.get(block)!, part, quote) : null),
+    };
+  }
+
+  /** The live version's number, or null when the note is no longer live (an answer's marks are then withheld). */
+  async liveVersion(slug: string): Promise<number | null> {
+    return (await this.topics.live(slug))?.version.version ?? null;
+  }
+}
+
+const other = (h: { topicSlug: string; topicTitle: string; anchorId: string; part: string | null; blockType: string; section: string | null; text: string }): GroundingPassage => ({
+  topic: { slug: h.topicSlug, title: h.topicTitle },
+  open: false,
+  block: h.anchorId,
+  part: h.part,
+  blockType: h.blockType,
+  section: h.section,
+  text: h.text,
+  selected: false,
+  media: null,
+});

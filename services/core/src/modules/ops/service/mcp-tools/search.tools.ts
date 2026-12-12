@@ -1,7 +1,8 @@
-import { type SearchIndexStatus, SearchReindexMode, Slug } from '@skillrx/contracts';
+import { type RxReportList, type SearchIndexStatus, SearchReindexMode, Slug } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
+import { when } from './shared';
 
 const facts = (s: SearchIndexStatus) => [
   { label: 'Live notes indexed', value: `${s.indexedTopics} of ${s.liveTopics}` },
@@ -62,4 +63,32 @@ const reindex = writeTool({
   },
 });
 
-export const SEARCH_TOOLS: AdminTool[] = [checkIndex, reindex];
+const short = (s: string | null, max: number) => (s === null ? '—' : s.length > max ? `${s.slice(0, max - 1)}…` : s);
+
+const listRxReports = readTool({
+  name: 'list_rx_reports',
+  title: 'Show reported Rx answers',
+  description:
+    'Answers of Rx that doctors reported as wrong or unhelpful, newest first: the question, the note and line it was asked about, what Rx said, and the doctor’s reason. Use it to find a note that needs fixing or a kind of question Rx answers badly. Names no doctor.',
+  capability: 'content.read',
+  tier: 'read',
+  input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
+  async run({ api }, { limit }) {
+    const { reports } = await callJson<RxReportList>(api, { method: 'GET', path: `/v1/admin/rx/reports?limit=${limit ?? 30}` });
+    return {
+      summary: reports.length ? `${reports.length} reported answer${reports.length === 1 ? '' : 's'}, newest first.` : 'No answer of Rx has been reported.',
+      view: {
+        kind: 'card',
+        title: 'Reported Rx answers',
+        table: {
+          columns: ['Reported', 'Note', 'Line', 'Question', 'Rx said', 'Reason'],
+          rows: reports.map((r) => [when(r.reportedAt), r.topic ? `${r.topic}${r.version === null ? '' : ` v${r.version}`}` : 'All notes', r.block ?? '—', short(r.question, 80), short(r.answer, 160), short(r.reason, 120)]),
+        },
+        notes: ['"Rx said" is shortened here; the data holds the whole answer.'],
+      },
+      data: reports,
+    };
+  },
+});
+
+export const SEARCH_TOOLS: AdminTool[] = [checkIndex, listRxReports, reindex];

@@ -18,3 +18,5 @@ export {
   type StoredObject,
 } from './service/media-ports';
 export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';
+export { type Grounding, type GroundingPassage, GroundingReadService } from './service/grounding-read.service';
+export type { MediaFacts, Place } from './domain/grounding-places';
