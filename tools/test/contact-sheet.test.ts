@@ -57,3 +57,25 @@ describe('contact sheet', () => {
     expect(s.html).not.toContain('<atrium>');
   });
 });
+
+describe('contact sheet, review fixes', () => {
+  /** A JPEG whose EXIF says orientation `o`, stored 321 wide and 123 high. */
+  const exifJpeg = (o: number): Uint8Array => {
+    const tiff = [0x49, 0x49, 0x2a, 0x00, 0x08, 0, 0, 0, 0x01, 0x00, 0x12, 0x01, 0x03, 0x00, 0x01, 0, 0, 0, o, 0, 0, 0, 0, 0, 0, 0];
+    const app1 = [...Array.from('Exif').map((c) => c.charCodeAt(0)), 0, 0, ...tiff];
+    const len = app1.length + 2;
+    return new Uint8Array([0xff, 0xd8, 0xff, 0xe1, len >> 8, len & 0xff, ...app1,
+      0xff, 0xc0, 0x00, 0x11, 0x08, 0x00, 123, 0x01, 0x41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  };
+  it('swaps width and height for a JPEG turned by EXIF, as the library stores it', () => {
+    expect(pictureSize(exifJpeg(6))).toEqual({ width: 123, height: 321 });
+    expect(pictureSize(exifJpeg(1))).toEqual({ width: 321, height: 123 });
+  });
+  it('stops on a picture whose size cannot be read', () => {
+    const f = { mime: 'image/jpeg', bytes: new Uint8Array(40) };
+    expect(flagsFor(picture(), f)[0]).toMatchObject({ level: 'stop' });
+  });
+  it('shows no length for a video without one', () => {
+    expect(renderContactSheet({ blocks: [{ type: 'video', id: 'v' }] }, new Map()).html).not.toContain('undefined');
+  });
+});

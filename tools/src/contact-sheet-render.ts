@@ -3,6 +3,8 @@
  * at each picture before review, as Medico's notes SOP requires (Part A step 7). Pure: the caller supplies the topic
  * document and the picture files it found, keyed by sha256; this returns one self-contained HTML page.
  *
+ * Pictures are matched by the sha256 of their bytes, so a re-saved or converted copy shows as missing.
+ *
  * Each card shows the picture with its labels pinned where the reader will pin them, then the alt text, caption,
  * credit and source, and the flags a checker must act on: file missing, wrong size, needs Benson's permission
  * (ADR-0011), made with an image model (a clinician looks, ADR-0010), and an empty "checked" line.
@@ -50,16 +52,39 @@ export function pictureSize(b: Uint8Array): { width: number; height: number } | 
   }
   if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
     let i = 2;
+    let turned = false;
     while (i + 9 < b.length) {
       if (b[i] !== 0xff) return undefined;
       const marker = b[i + 1]!;
+      if (marker === 0xe1) turned ||= exifTurned(b, i + 4, u16(i + 2) - 2);
       if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
-        return { width: u16(i + 7), height: u16(i + 5) };
+        const width = u16(i + 7);
+        const height = u16(i + 5);
+        // The library stores a picture the way it is shown (EXIF orientations 5 to 8 swap width and height).
+        return turned ? { width: height, height: width } : { width, height };
       }
       i += 2 + u16(i + 2);
     }
   }
   return undefined;
+}
+
+/** Whether a JPEG's EXIF segment (at `at`, `len` bytes) sets an orientation of 5 to 8, a quarter turn. */
+function exifTurned(b: Uint8Array, at: number, len: number): boolean {
+  if (len < 14 || String.fromCharCode(...b.slice(at, at + 4)) !== 'Exif') return false;
+  const t = at + 6;
+  const le = b[t] === 0x49;
+  const r16 = (i: number) => (le ? b[i]! | (b[i + 1]! << 8) : (b[i]! << 8) | b[i + 1]!);
+  const r32 = (i: number) => (le ? r16(i) + r16(i + 2) * 65536 : r16(i) * 65536 + r16(i + 2));
+  const ifd = t + r32(t + 4);
+  if (ifd + 2 > at + len) return false;
+  const n = r16(ifd);
+  for (let k = 0; k < n; k++) {
+    const e = ifd + 2 + k * 12;
+    if (e + 12 > at + len) return false;
+    if (r16(e) === 0x0112) return r16(e + 8) >= 5 && r16(e + 8) <= 8;
+  }
+  return false;
 }
 
 const esc = (s: unknown): string =>
@@ -93,7 +118,8 @@ export function flagsFor(block: Obj, file: SheetFile | undefined): Flag[] {
     if (!file) flags.push({ level: 'stop', text: 'Picture file not found: cannot be checked' });
     else {
       const size = pictureSize(file.bytes);
-      if (size && (size.width !== asset.width || size.height !== asset.height)) {
+      if (!size) flags.push({ level: 'stop', text: 'Could not read the picture\'s size: the library takes JPEG, PNG or WebP' });
+      else if (size.width !== asset.width || size.height !== asset.height) {
         flags.push({ level: 'stop', text: `File is ${size.width}×${size.height}; the block says ${String(asset.width)}×${String(asset.height)}` });
       }
     }
@@ -129,7 +155,7 @@ function cardHtml(block: Obj, n: number, files: ReadonlyMap<string, SheetFile>):
       : row('Title', block.title) + row('Kind', block.kind) + row('Alt', block.alt) + row('Caption', block.caption) +
         row('Credit', source.credit) + row('Origin', source.origin) + row('Licence', source.licence) +
         row('Redrawn from', source.redrawnFrom) + row('From', source.from) +
-        (block.type === 'video' ? row('Length', `${String(block.durationSec)} s`) : '');
+        (block.type === 'video' && typeof block.durationSec === 'number' ? row('Length', `${block.durationSec} s`) : '');
   const legend = labels.length
     ? `<ol class="labels">${labels.map((l) => `<li>${esc(l.text)}${l.card === false ? ' <i>(no card)</i>' : ''}</li>`).join('')}</ol>`
     : '';
