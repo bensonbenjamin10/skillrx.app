@@ -26,6 +26,8 @@ export const ErrorCode = z.enum([
    */
   'METER_LIMIT',
   'RATE_LIMITED',
+  /** Today's Rx answers are used up (RX_ASKS_PER_DAY). The app says when Rx is back; reading is not affected. */
+  'RX_DAILY_LIMIT',
   /**
    * A recall card that is held back and cannot be rated: its topic is not live (withdrawn), the doctor suspended it, or a
    * corrected answer key retired it. The app drops the card from the session and moves on.

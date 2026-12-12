@@ -1,5 +1,5 @@
 {
-  "id": "7e5c8c67-1ab1-4b25-8a04-7c6120f78b59",
+  "id": "e93c91a4-45bf-4075-b1a3-815ae90b8160",
   "prevId": "dce2e935-a6e0-497a-a96b-db5a31f3723a",
   "version": "7",
   "dialect": "postgresql",
@@ -803,12 +803,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "part": {
-          "name": "part",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         },
         "page_from": {
           "name": "page_from",
@@ -2920,6 +2914,284 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "learning.rx_asks": {
+      "name": "rx_asks",
+      "schema": "learning",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "doctor_id": {
+          "name": "doctor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question": {
+          "name": "question",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "topic_slug": {
+          "name": "topic_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "topic_title": {
+          "name": "topic_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "topic_version": {
+          "name": "topic_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_block": {
+          "name": "anchor_block",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_part": {
+          "name": "anchor_part",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_cell": {
+          "name": "anchor_cell",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_from": {
+          "name": "anchor_from",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_to": {
+          "name": "anchor_to",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "failure": {
+          "name": "failure",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reading": {
+          "name": "reading",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "reply": {
+          "name": "reply",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "check_question_id": {
+          "name": "check_question_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "check_block": {
+          "name": "check_block",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reported_at": {
+          "name": "reported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "report_reason": {
+          "name": "report_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "answered_at": {
+          "name": "answered_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "rx_asks_doctor_day_idx": {
+          "name": "rx_asks_doctor_day_idx",
+          "columns": [
+            {
+              "expression": "doctor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "day",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "rx_asks_reported_idx": {
+          "name": "rx_asks_reported_idx",
+          "columns": [
+            {
+              "expression": "reported_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"learning\".\"rx_asks\".\"reported_at\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "rx_asks_state_ck": {
+          "name": "rx_asks_state_ck",
+          "value": "\"learning\".\"rx_asks\".\"state\" in ('pending', 'answer', 'notInNote', 'failed')"
+        },
+        "rx_asks_question_ck": {
+          "name": "rx_asks_question_ck",
+          "value": "char_length(\"learning\".\"rx_asks\".\"question\") between 1 and 300"
+        },
+        "rx_asks_report_reason_ck": {
+          "name": "rx_asks_report_reason_ck",
+          "value": "char_length(\"learning\".\"rx_asks\".\"report_reason\") <= 500"
+        },
+        "rx_asks_anchor_ck": {
+          "name": "rx_asks_anchor_ck",
+          "value": "\"learning\".\"rx_asks\".\"anchor_block\" is null or \"learning\".\"rx_asks\".\"topic_slug\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.rx_openers": {
+      "name": "rx_openers",
+      "schema": "learning",
+      "columns": {
+        "topic_slug": {
+          "name": "topic_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "topic_version": {
+          "name": "topic_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "block_id": {
+          "name": "block_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "part": {
+          "name": "part",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "segment": {
+          "name": "segment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "suggestions": {
+          "name": "suggestions",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "rx_openers_topic_slug_topic_version_block_id_part_segment_pk": {
+          "name": "rx_openers_topic_slug_topic_version_block_id_part_segment_pk",
+          "columns": [
+            "topic_slug",
+            "topic_version",
+            "block_id",
+            "part",
+            "segment"
+          ]
+        }
+      },
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},

@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'reindex_search']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -161,7 +161,10 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(idx.structuredContent.view.facts.map((f: Json) => f.label)).toContain('Findable by meaning');
     const retry = await tool(conn.access, 'reindex_search', {});
     expect(retry.structuredContent.view.title).toMatch(/Retry refused passages for every note/);
-    expect((await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' })).isError).toBe(true);
+    const noTopic = await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' });
+    expect([noTopic.isError, noTopic.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Reported answers of Rx, read through the admin route with its limit as a query value.
+    expect((await tool(conn.access, 'list_rx_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported Rx answers');
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);
@@ -215,6 +218,9 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(pub.confirmed.structuredContent.view.title).toBe('Done');
     const live = await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt);
     expect([live.status, live.json.trust.reviewedBy]).toEqual([200, 'Connector Admin']);
+    // One live note's index, by slug (a query value, never part of the path).
+    const one = await tool(conn.access, 'check_search_index', { topic: slug });
+    expect([one.isError ?? false, one.structuredContent.view.facts[0].label]).toEqual([false, 'Live notes indexed']);
   });
 
   it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {

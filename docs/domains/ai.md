@@ -49,6 +49,19 @@ boards are checked.
   and an answer only when the model says it is answerable, the text is not blank and at least one real passage is
   cited; otherwise `notInNote`. Answers are capped at 1,200 characters.
 
+- `GroundedAskService` (Ask Rx, R1-21): `ask(question, turns, passages, selectedLine?)` answers in typed pieces from
+  passages the caller retrieved, each under a per-request key (`p1…pN`; the caller maps keys back to places and never
+  sends a block id). The reply is a lead, 1–4 points each on one passage with an exact quote and a short label, an
+  optional two-column comparison, an optional item to show (a picture's label, a video's chapter) and two follow-ups;
+  or what the notes do not give. Kept (`domain/ask.ts`, `keepAsk`): only points on passages actually given; a quote
+  only when it is in its passage word for word; an answer only with a lead and at least one point whose quote was
+  found. Numbers (digits, or a word up to twelve in the passage): a point and its label against its own passage, a
+  comparison cell against the passage it names, the lead against every passage the answer cites; never against the
+  question. A comparison naming a passage that was not given is dropped. The sentence on what is missing may repeat
+  only numbers from the question. Otherwise `ungrounded` (logged `RX_ANSWER_UNGROUNDED`). 8 s at most
+  (`ASK_TIMEOUT_MS`). `openers(passages, selectedLine?)`: two short questions about the selected passage (low effort,
+  5 s; empty on any failure).
+
 ## Typed failures
 
 `AI_NOT_CONFIGURED` (no key) · `AI_TIMEOUT` (no answer within the call's `timeoutMs`; default 25 s) · `AI_UNAVAILABLE` (network, 5xx) · `AI_RATE_LIMITED` (429) · `AI_REFUSED`
@@ -58,6 +71,6 @@ answers, checked before any call). Vendor detail is logged as `GEMINI_*` codes.
 
 ## Not built
 
-Routes, a per-doctor AI meter, caching, streaming, the screens. A check that numbers and doses in an answer appear in
-the cited passages (citations are checked, the text is not). A live smoke call against Gemini (the key is in Railway;
+Caching of answers, streaming, the screens. Ask Rx's routes and its per-doctor daily count are learning's (R1-21);
+its answers' numbers are checked against the cited passages, `GroundedAnswerService`'s are not. A live smoke call against Gemini (the key is in Railway;
 the first route that uses this context makes the first live call and must confirm `responseJsonSchema` and the model id). These come with R1-21 and Rx in recall, from their boards.
