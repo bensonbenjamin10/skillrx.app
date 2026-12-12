@@ -30,15 +30,41 @@ export interface LibraryInput {
 export const minutesLeftAt = (minutes: number, fraction: number): number => Math.max(1, Math.min(minutes, Math.round(minutes * (1 - fraction))));
 
 /**
+ * Where the doctor stands in one note, in the one wording the Library and the Path share: `read` once finished; else
+ * `today` when it is the topic Today offers; else `continue` when their saved place is past the first block; else
+ * `new`. `minutesLeft` for any unfinished note they are part-way through (so a part-read `today` note has it too).
+ * A read note's score is the first win's: right out of the checks answered, never more than the note has.
+ */
+export function standing(
+  t: { slug: string; checks: number },
+  minutes: number,
+  mine: ShelfEntry | undefined,
+  todaySlug: string | null,
+): Pick<LibraryNote, 'state' | 'minutes' | 'minutesLeft' | 'checks' | 'checksAnswered' | 'checksRight'> {
+  const finished = !!mine?.finishedAt;
+  const partWay = !finished && mine?.readFraction != null;
+  return {
+    state: finished ? 'read' : t.slug === todaySlug ? 'today' : partWay ? 'continue' : 'new',
+    minutes,
+    minutesLeft: partWay ? minutesLeftAt(minutes, mine!.readFraction!) : null,
+    checks: t.checks,
+    checksAnswered: Math.min(t.checks, mine?.checksAnswered ?? 0),
+    checksRight: Math.min(t.checks, mine?.checksAnswered ?? 0, mine?.checksRight ?? 0),
+  };
+}
+
+/** The topic Today offers, when this is the doctor's own subject and there is a session to start. */
+export const todaySlugOf = (plan: Plan, own = true): string | null => (own && plan.status === 'ready' ? (plan.current?.slug ?? null) : null);
+
+/**
  * The Library (R1-36), pure: the map's chapters in book order, grouped by the book's part (a part's chapters stay
  * together where its first chapter falls; chapters with no part set make one group with no title, last), each live note
  * with the doctor's state:
  *
- * - `read` once finished; else `today` when it is the topic Today offers (own subject, plan `ready`); else `continue`
- *   when the doctor's saved place is past the first block; else `new`.
- * - `minutesLeft` for any unfinished note the doctor is part-way through (so a part-read `today` note has it too).
+ * - where the doctor stands in it ({@link standing}; only the doctor's own subject has a `today`).
  * - `planWeek` for an unfinished note of the doctor's own subject: the week of the plan its day falls in, never one
- *   already past (a note the doctor is behind on is this week's, as Today offers it).
+ *   already past (a note the doctor is behind on is this week's, as Today offers it), and this week for the next
+ *   unread note wherever the schedule put it (Today counts it in this week, and the Path lists it there).
  * - `continue` at the top: the part-read, unfinished note whose place was saved last.
  */
 export function libraryFrom(i: LibraryInput): Library {
@@ -46,7 +72,8 @@ export function libraryFrom(i: LibraryInput): Library {
   if (!i.map || !i.map.chapters.length) return { ...base, book: null, notes: 0, read: 0, continue: null, parts: [], elsewhere: i.elsewhere };
   const queued = new Map(i.plan.queue.map((t) => [t.slug, t] as const));
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
-  const todaySlug = i.own && i.plan.status === 'ready' ? (i.plan.current?.slug ?? null) : null;
+  const todaySlug = todaySlugOf(i.plan, i.own);
+  const nextSlug = i.plan.current?.slug ?? null;
 
   const parts = new Map<string | null, LibraryNote[]>();
   for (const c of [...i.map.chapters].sort((a, b) => a.number - b.number)) {
@@ -54,20 +81,14 @@ export function libraryFrom(i: LibraryInput): Library {
     for (const t of [...c.topics].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))) {
       const mine = shelf.get(t.slug);
       const laid = queued.get(t.slug);
-      const minutes = laid?.minutes ?? 1;
-      const finished = !!mine?.finishedAt;
-      const partWay = !finished && mine?.readFraction != null;
+      const where = standing(t, laid?.minutes ?? 1, mine, todaySlug);
+      const week = t.slug === nextSlug ? i.week : Math.max(i.week, Math.floor((laid?.day ?? 0) / 7) + 1);
       notes.push({
         slug: t.slug,
         title: t.title,
         chapter: { number: c.number, title: c.title, pages: c.pages },
-        state: finished ? 'read' : t.slug === todaySlug ? 'today' : partWay ? 'continue' : 'new',
-        minutes,
-        minutesLeft: partWay ? minutesLeftAt(minutes, mine!.readFraction!) : null,
-        planWeek: i.own && !finished && laid && laid.day >= 0 ? Math.max(i.week, Math.floor(laid.day / 7) + 1) : null,
-        checks: t.checks,
-        checksAnswered: Math.min(t.checks, mine?.checksAnswered ?? 0),
-        checksRight: Math.min(t.checks, mine?.checksAnswered ?? 0, mine?.checksRight ?? 0),
+        ...where,
+        planWeek: i.own && where.state !== 'read' && laid && laid.day >= 0 ? week : null,
         sections: t.sections,
         reviewedBy: t.reviewedBy,
         reviewedAt: t.reviewedAt,

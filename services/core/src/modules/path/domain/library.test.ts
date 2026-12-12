@@ -73,6 +73,15 @@ describe('the Library', () => {
     expect(weeks(1)).toEqual({ fuo: 1, cap: 1, ie: 1, aki: 1 });
     expect(weeks(3)).toEqual({ fuo: 3, cap: 3, ie: 3, aki: 3 });
   });
+  it('the next unread note is this week’s wherever the schedule put it, as Today counts it and the Path lists it', () => {
+    // Four 12-minute notes at 5 minutes a day fall on days 0, 3, 6 and 9: the fourth is week 2's.
+    const slow = (finished: NonNullable<Parameters<typeof laid>[1]>) => plan({ topics: topicsOf(map), tasterSlug: 'fuo', segment: 'resident', dailyMinutes: 5, start: '2026-12-10', today: '2026-12-12', finished });
+    const weeks = (finished: NonNullable<Parameters<typeof laid>[1]>) =>
+      Object.fromEntries(libraryFrom({ subject, own: true, map, plan: slow(finished), week: 1, shelf: [], elsewhere: null }).parts.flatMap((p) => p.notes).map((n) => [n.slug, n.planWeek]));
+    expect(weeks([])).toEqual({ fuo: 1, cap: 1, ie: 1, aki: 2 });
+    const done = ['fuo', 'cap', 'ie'].map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }));
+    expect(weeks(done).aki).toBe(1);
+  });
   it('chapters with no part set make one untitled group, last', () => {
     const m: BookToc = { ...map, chapters: [chapter(5, null, topic('a')), chapter(20, 'Cardinal manifestations', topic('fuo')), chapter(400, null, topic('z'))] };
     const l = libraryFrom({ subject, own: true, map: m, plan: laid(m), week: 1, shelf: [], elsewhere: null });

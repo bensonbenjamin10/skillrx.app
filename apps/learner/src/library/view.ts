@@ -24,12 +24,15 @@ export function headerLine(l: Library, short = false): string {
 /** "· 1 of 2 read" beside a part's name. */
 export const partCount = (p: Library['parts'][number]): string => `${p.read} of ${p.notes.length} read`;
 
+/** Where the doctor stands in a note, as the Library and the Path both carry it (the plan's week only in the Library). */
+export type Standing = Pick<LibraryNote, 'state' | 'minutes' | 'minutesLeft' | 'checks' | 'checksAnswered' | 'checksRight'> & { planWeek?: number | null };
+
 /**
  * A row's status line, as a bold lead (teal) and the rest: "**Today** · about 12 min · 6 checks". A read note says
  * its score as the first win does, out of the checks the doctor answered ("5 of 5 checks right"), and nothing about
  * checks when they answered none.
  */
-export function statusLine(n: LibraryNote, withWeek = true): { lead: string | null; rest: string } {
+export function statusLine(n: Standing, withWeek = true): { lead: string | null; rest: string } {
   const checks = `${n.checks} ${n.checks === 1 ? 'check' : 'checks'}`;
   if (n.state === 'read') return { lead: null, rest: n.checksAnswered ? `Read · ${n.checksRight} of ${n.checksAnswered} ${n.checksAnswered === 1 ? 'check' : 'checks'} right` : 'Read' };
   const time = n.minutesLeft !== null ? `${n.minutesLeft} min left` : `about ${n.minutes} min`;

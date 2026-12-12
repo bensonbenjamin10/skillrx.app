@@ -17,7 +17,7 @@ export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
 });
 
 /** An exam's name as a doctor says it mid-sentence: "Exit exam" reads "exit exam"; "NEET PG" stays as it is. */
-const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name);
+export const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name);
 
 /**
  * Rx's one line under the session: why this topic, today. Built from what the planner decided, so it is never more
@@ -49,11 +49,27 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
 export const PATH_ROWS = 6;
 
 /**
- * This week of the plan (round 3, A36), by note title in plan order, and its count. The week's set is: every topic the
- * schedule placed in the plan's week `week`; every topic the doctor finished during that plan-week (by the date they
- * finished it, so finishing a leftover never shrinks the week: review M2); any unfinished one the schedule placed in an
- * earlier week (a leftover); and the first unfinished topic wherever it sits (the doctor's next read, even when it is
- * ahead of the plan). `thisWeek` counts that whole set.
+ * This week of the plan (round 3, A36), in plan order: every topic the schedule placed in the plan's week `week`;
+ * every topic the doctor finished during that plan-week (by the date they finished it, so finishing a leftover never
+ * shrinks the week: review M2); any unfinished one the schedule placed in an earlier week (a leftover); and the first
+ * unfinished topic wherever it sits (the doctor's next read, even when it is ahead of the plan). Today counts this set
+ * and the Path lists it, so the two always agree on the week.
+ */
+export function weekSet(p: Plan, week: number, start: string, finishedOn: ReadonlyMap<string, string>): Plan['queue'] {
+  const from = (week - 1) * 7;
+  const to = from + 6;
+  const weekFrom = addDays(start, from);
+  const weekTo = addDays(start, to);
+  const first = p.queue.find((t) => !t.done);
+  const finishedThisWeek = (slug: string): boolean => {
+    const d = finishedOn.get(slug);
+    return d !== undefined && d >= weekFrom && d <= weekTo;
+  };
+  return p.queue.filter((t) => (t.day >= from && t.day <= to) || (t.done && finishedThisWeek(t.slug)) || (!t.done && t.day < from) || t === first);
+}
+
+/**
+ * This week of the plan by note title in plan order, and its count: {@link weekSet}, which `thisWeek` counts whole.
  *
  * The rows are capped at {@link PATH_ROWS} (review M1): the unfinished leftovers other than the next read collapse into
  * one count (`earlier`, "+12 from earlier weeks"), and when the week alone is longer, the rows are a window around the
@@ -67,17 +83,8 @@ export function topicsAround(
   finishedOn: ReadonlyMap<string, string>,
 ): Pick<Today['progress'], 'topics' | 'earlier' | 'more' | 'thisWeek'> {
   const from = (week - 1) * 7;
-  const to = from + 6;
-  const weekFrom = addDays(start, from);
-  const weekTo = addDays(start, to);
   const first = p.queue.find((t) => !t.done);
-  const finishedThisWeek = (slug: string): boolean => {
-    const d = finishedOn.get(slug);
-    return d !== undefined && d >= weekFrom && d <= weekTo;
-  };
-  const set = p.queue.filter(
-    (t) => (t.day >= from && t.day <= to) || (t.done && finishedThisWeek(t.slug)) || (!t.done && t.day < from) || t === first,
-  );
+  const set = weekSet(p, week, start, finishedOn);
   const thisWeek = { done: set.filter((t) => t.done).length, total: set.length };
   const leftover = (t: (typeof set)[number]): boolean => !t.done && t.day < from && t !== first;
   const earlier = set.filter(leftover).length;

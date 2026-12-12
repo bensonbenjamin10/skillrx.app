@@ -1,9 +1,9 @@
 import type { Today } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ChevronDown } from './ChevronDown';
+import { StyleSheet, Text, View } from 'react-native';
 import { countdown, examPhrase, greeting } from './labels';
+import { StageChip } from './StageChip';
 
 interface Props {
   today: Today;
@@ -24,12 +24,7 @@ const paceWord = (onPace: boolean | null) => (onPace === null ? null : onPace ? 
 export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Props) {
   const hello = greeting(new Date().getHours(), name);
   const pace = paceWord(today.onPace);
-  const chip = segment ? (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Switch stage or goal. Planned for: ${segment}`} onPress={onSwitch} style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
-      <Text style={styles.chipText}>{segment}</Text>
-      <ChevronDown tint={color.ink} />
-    </Pressable>
-  ) : null;
+  const chip = segment ? <StageChip segment={segment} onPress={onSwitch} /> : null;
 
   // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line. No date line on
   // any size (round 2, A39).
@@ -70,9 +65,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   helloRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.xs },
   hello: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
-  chip: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingLeft: space.md, paddingRight: 10, borderRadius: 22, borderWidth: 1, borderColor: color.control, backgroundColor: color.surface },
-  pressed: { opacity: 0.8 },
-  chipText: { fontFamily: font.ui, fontSize: type.caption.size, color: color.ink },
   count: { paddingHorizontal: space.xs, paddingTop: 10, paddingBottom: space.lg, gap: 2 },
   inline: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: space.sm },
   big: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },

@@ -9,19 +9,20 @@ import { NavIcon } from './NavIcon';
 
 const ITEMS = [
   { key: 'today', label: 'Today', href: '/today' },
+  { key: 'path', label: 'Path', href: '/path' },
   { key: 'library', label: 'Library', href: '/library' },
   { key: 'me', label: 'Me', href: null },
 ] as const;
 
 /** The tabs that are pages of their own. */
-export type AppTab = 'today' | 'library';
+export type AppTab = 'today' | 'path' | 'library';
 
 const web = Platform.OS === 'web';
 
 /**
  * The app's navigation (boards "Today", TodayIsland*, "Today, web"; ADR-0013): a tab bar on phones; on tablets the
  * floating island, a pill only as wide as its tabs, centred in its own strip below the page; on the web from 1200 wide a
- * sidebar with the brand. Path joins it when it is built; Live last (D-27). Me holds sign-out for now.
+ * sidebar with the brand. Live joins it last (D-27). Me holds sign-out for now.
  * On the web it is a navigation landmark: each page a real link (the current one marked) whose click Back undoes
  * (`useTabLink`); Me a button that opens its menu. In the apps a tab list: a tab replaces the page it leaves, without
  * a slide, so the tabs never pile up behind Back (`app/_layout.tsx`).

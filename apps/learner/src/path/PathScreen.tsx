@@ -1,0 +1,112 @@
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, useAppLayout } from '@skillrx/ui';
+import { Redirect, router } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useTabBack } from '../library/useTabBack';
+import { useOpenTab } from '../nav/useTabLink';
+import { usePageTitle } from '../nav/usePageTitle';
+import { useOnline } from '../network/useOnline';
+import { OFFLINE_TODAY, STALE_PATH } from '../states/copy';
+import { SEGMENT_LABEL } from '../today/labels';
+import { StageChip } from '../today/StageChip';
+import { useAppChrome } from '../today/useAppChrome';
+import { PartsCard } from './PartsCard';
+import { PathRail } from './PathRail';
+import { PathStates } from './PathStates';
+import { PathSummary } from './PathSummary';
+import { usePath } from './usePath';
+import { doneCopy, hasParts, headerLine, NO_TOPICS } from './view';
+
+const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
+
+/**
+ * The Path (boards Path*, R1-37): the doctor's whole plan as the server laid it. How far along they are and Rx's line
+ * on the pace; then the weeks as a rail, with this week's notes to open; and, where the window has two columns, the
+ * same path by the part of the book beside it. The stage chip opens the switch of stage or goal, as on Today. Nothing
+ * here counts, schedules or decides: every number, date and line is the server's.
+ */
+export function PathScreen() {
+  const { load, retry, refresh, refreshing, stale } = usePath();
+  const online = useOnline();
+  const layout = useAppLayout();
+  const openTab = useOpenTab();
+  // Every past week listed, once the doctor asks for them.
+  const [all, setAll] = useState(false);
+  const data = load.state === 'ready' ? load.data : null;
+  // A saved switch lays a new plan: loaded again from its shapes.
+  const { nav, sheets, openSwitch } = useAppChrome('path', data?.name ?? null, retry);
+  useTabBack();
+  usePageTitle('Path');
+
+  // Onboarding is not finished: Today decides where the doctor goes.
+  if (data && !data.plan && !data.finished) return <Redirect href="/today" />;
+
+  const plan = data?.plan ?? null;
+  const phone = layout.layoutClass === 'phone';
+  const two = layout.columns === 2;
+  const loading = load.state === 'loading';
+  const segment = data?.segment ? (SEGMENT_LABEL[data.segment] ?? null) : null;
+  const laid = plan && plan.status !== 'noTopics' ? plan : null;
+  // While loading, the shapes stand where the cards will: the progress card in the head, the parts beside the rail.
+  const aside = laid && hasParts(laid) ? <PartsCard plan={laid} /> : loading && two ? <View style={[styles.bone, styles.partsBone]} /> : undefined;
+  const strip = !plan ? null : !online ? OFFLINE_TODAY : stale ? STALE_PATH : null;
+  const header = (
+    <View style={styles.header}>
+      {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
+      <View style={styles.head}>
+        <View style={styles.headRow}>
+          <Text accessibilityRole="header" aria-level={1} style={[styles.title, styles.fill]}>Your path</Text>
+          {segment ? <StageChip segment={segment} onPress={openSwitch} /> : null}
+        </View>
+        {/* Under the title's row, so a long exam name has the page's whole width before it wraps. */}
+        {plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : null}
+        {/* The exam's line, as a shape while loading, so the cards below sit where they will. */}
+        {loading ? <View style={styles.subBone} /> : null}
+      </View>
+      {laid ? <PathSummary plan={laid} phone={phone} /> : null}
+      {loading ? <View style={[styles.bone, phone ? styles.summaryBonePhone : styles.summaryBone]} /> : null}
+    </View>
+  );
+  const toLibrary = () => openTab('library', '/library');
+  const done = laid?.status === 'pathDone' ? doneCopy(laid) : null;
+  // The sheets sit outside the frame: the frame's panes change with the window, and an open sheet must not start again.
+  return (
+    <>
+      <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
+        {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
+        <View style={[styles.stack, two && laid && !aside ? styles.narrow : null]}>
+          {laid ? (
+            <>
+              {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} />
+            </>
+          ) : plan ? (
+            <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />
+          ) : (
+            <PathStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onSetGoal={data ? openSwitch : undefined} />
+          )}
+        </View>
+      </AppScreen>
+      {sheets}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { gap: space.lg },
+  narrow: { width: '100%', maxWidth: APP_UPRIGHT_WIDTH },
+  bone: { borderRadius: radius.xxl, backgroundColor: color.skeleton },
+  // The progress card's heights: the count's row and Rx's line; on a phone the pace sits on a row of its own and the line takes two.
+  summaryBone: { height: 98 },
+  summaryBonePhone: { height: 153 },
+  partsBone: { height: 250 },
+  head: { gap: space.xs },
+  // As tall as the stage chip with or without it, so the line below never moves when the chip arrives.
+  headRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  fill: { flex: 1 },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
+  sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
+  subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
+  stack: { gap: space.lg },
+});

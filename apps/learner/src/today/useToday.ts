@@ -1,11 +1,6 @@
 import type { PathProfile, Today } from '@skillrx/contracts';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { network } from '../network/status';
-import { useWhenBackOnline } from '../network/useOnline';
-import { useSession } from '../session/context';
-import { type LoadFailure, loadFailureOf } from '../states/failure';
-import { keepLoad, lastLoad } from '../states/lastLoad';
+import type { LoadFailure } from '../states/failure';
+import { type TabLoad, useTabLoad } from '../states/useTabLoad';
 
 export type TodayFailure = LoadFailure;
 
@@ -18,59 +13,15 @@ export interface TodayData {
   finished: boolean;
 }
 
-export type TodayLoad = { state: 'loading' } | { state: 'failed'; failure: TodayFailure } | { state: 'ready'; data: TodayData };
+export type TodayLoad = TabLoad<TodayData>;
 
 /**
- * Today as the server planned it, with the doctor's name and stage for the header. Reloads on retry, on refresh, and
- * quietly each time the screen comes back into focus (back from the reader, the reminder, another tab), keeping what
- * it shows until the new plan arrives. Back online after an offline failure, or with a plan loaded before going
- * offline, it loads again by itself (board "States"). Opened again in this run of the app (back from another tab), it
- * starts from the plan it last showed, not the loading shapes.
+ * Today as the server planned it, with the doctor's name and stage for the header. How it loads and reloads (retry,
+ * refresh, coming back into focus, back online, and starting from the plan it last showed): `useTabLoad`.
  */
 export function useToday() {
-  const { client, doctor } = useSession();
-  const who = doctor?.id;
-  const [load, setLoad] = useState<TodayLoad>(() => {
-    const last = lastLoad<TodayData>('today', who);
-    return last ? { state: 'ready', data: last } : { state: 'loading' };
+  return useTabLoad<TodayData>('today', async (client) => {
+    const [{ today }, me, { profile }] = await Promise.all([client.path.today(), client.identity.me(), client.path.getProfile()]);
+    return { today, name: me.displayName, segment: profile?.segment ?? null, finished: !!profile?.completedAt };
   });
-  const [refreshing, setRefreshing] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let live = true;
-    Promise.all([client.path.today(), client.identity.me(), client.path.getProfile()])
-      .then(([{ today }, me, { profile }]) => {
-        if (!live) return;
-        const data = { today, name: me.displayName, segment: profile?.segment ?? null, finished: !!profile?.completedAt };
-        keepLoad('today', who, data);
-        setLoad({ state: 'ready', data });
-      })
-      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? l : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
-      .finally(() => live && setRefreshing(false));
-    return () => {
-      live = false;
-    };
-  }, [client, who, attempt]);
-
-  const focused = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      // The first focus is the mount, which already loads.
-      if (focused.current) setAttempt((n) => n + 1);
-      focused.current = true;
-    }, []),
-  );
-
-  const retry = useCallback(() => {
-    setLoad({ state: 'loading' });
-    setAttempt((n) => n + 1);
-  }, []);
-  const refresh = useCallback(() => {
-    setRefreshing(true);
-    setAttempt((n) => n + 1);
-  }, []);
-  // Back online: a failed load tries again, and a plan on screen is refreshed quietly.
-  useWhenBackOnline(() => (load.state === 'ready' ? setAttempt((n) => n + 1) : retry()), load.state !== 'loading');
-  return { load, retry, refresh, refreshing };
 }

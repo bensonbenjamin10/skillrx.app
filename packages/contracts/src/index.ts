@@ -5,6 +5,7 @@ export * from './identity';
 export * from './curriculum';
 export * from './path';
 export * from './library';
+export * from './path-plan';
 export * from './content';
 export * from './media';
 export * from './media-video';
