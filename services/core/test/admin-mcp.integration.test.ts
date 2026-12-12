@@ -169,10 +169,16 @@ describe('an admin connects Claude and runs content work through it', () => {
     const tried = await tool(conn.access, 'try_search', { q: 'no such words here' });
     expect([tried.isError ?? false, tried.structuredContent.view.facts[1].value]).toEqual([false, 'did not run: words only']);
     const probed = await tool(conn.access, 'probe_search', { q: 'no such words here' });
-    expect(probed.structuredContent.view.facts.map((f: Json) => f.label)).toEqual(['Notes of', 'Floor', 'Model']);
+    // The admin's own study and, with no depth chosen yet, every depth; a fresh database has no book there, an older one does.
+    expect([probed.isError ?? false, probed.structuredContent.view.facts[0]]).toEqual([false, { label: 'Notes of', value: 'general-medicine, every depth' }]);
     const asked = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?' });
     expect([asked.isError ?? false, asked.structuredContent.view.title]).toEqual([false, 'Rx did not answer']);
-    expect((await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' })).isError).toBe(true);
+    const noTopicGiven = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' });
+    expect([noTopicGiven.isError, noTopicGiven.structuredContent.view.code]).toEqual([true, 'MCP_BAD_INPUT']);
+    // A real ask each time (ADR-0015): never listed as read-only or repeatable, unlike a read.
+    const listed = (await mcp(conn.access, 'tools/list')).json.result.tools as Json[];
+    const hints = (n: string) => { const a = listed.find((t) => t.name === n)!.annotations; return [a.readOnlyHint, a.idempotentHint]; };
+    expect([hints('try_ask_rx'), hints('try_search')]).toEqual([[false, false], [true, true]]);
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);
@@ -326,6 +332,8 @@ describe('an admin connects Claude and runs content work through it', () => {
     try {
       const names = ((await mcp(conn.access, 'tools/list', {}, readOnly)).json.result.tools as Json[]).map((t) => t.name);
       expect(names).toContain('list_topics');
+      expect(names).toContain('try_search');
+      expect(names).not.toContain('try_ask_rx'); // spends the admin's own answers: off with writes (ADR-0015)
       expect(names.filter((n) => /^(upsert|import|replace|discard|publish|withdraw|set_|confirm)/.test(n))).toEqual([]);
       const refused = await tool(conn.access, 'upsert_book', { slug: book, title: 'X', edition: '1e', shortLabel: 'X', specialtyId: 'general-medicine' }, readOnly);
       expect(refused.isError).toBe(true);

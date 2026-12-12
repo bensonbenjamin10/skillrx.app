@@ -191,26 +191,34 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect((await search(token, 'concepts')).json).toMatchObject({ concepts: { state: 'unavailable', items: [] } });
   });
 
-  it('an admin probes a phrase: every distance, the floor, and what a doctor would see; a doctor cannot', async () => {
+  it('an admin probes a phrase: every distance, the floor, and what passes a doctor’s search; a doctor cannot', async () => {
     const probe = (body: Json, tok = admin) => call('POST', routes.search.probe.path, body, tok);
     expect((await probe({ q: 'pinkish eruption', specialtyId: 'general-medicine' }, doctor)).status).toBe(403);
     expect((await probe({ q: 'p' })).status).toBe(400);
     const near = await probe({ q: 'pinkish eruption', specialtyId: 'general-medicine', segment: 'resident' });
     expect(near.status).toBe(200);
-    expect(near.json).toMatchObject({ specialtyId: 'general-medicine', segment: 'resident', model: 'gemini-embedding-001', floor: 0.75, embedded: true });
-    expect(near.json.hits[0]).toMatchObject({ topic: slug, block: 'b-pearl', distance: 0, keyword: null, shown: true });
-    // The word: found by keyword, shown whatever its distance; the nearest by meaning alone sit outside the floor.
+    expect(near.json).toMatchObject({ specialtyId: 'general-medicine', segment: 'resident', book: expect.any(String), model: 'gemini-embedding-001', floor: 0.75, embedded: true, meaningFailed: false, keywordFailed: false });
+    expect(near.json.hits[0]).toMatchObject({ topic: slug, block: 'b-pearl', part: null, keyword: null, shown: true });
+    expect(near.json.hits[0].distance).toBeLessThan(0.0001);
+    // One row per block, however many passages a block has.
+    const keys = (near.json.hits as Json[]).map((h) => `${h.topic}/${h.block}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    // The word: found by keyword, passing whatever its distance; the nearest by meaning alone sit outside the floor.
     const word = await probe({ q: exactWord, specialtyId: 'general-medicine', segment: 'resident' });
     const hits = word.json.hits as Json[];
     expect(hits.find((h) => h.topic === slug && h.block === 'b-pearl')).toMatchObject({ keyword: 'strong', shown: true });
     expect(hits.some((h) => h.keyword === null && h.distance > 0.75 && h.shown === false)).toBe(true);
-    // No specialty named: the admin's own study. No model: keywords only, said so.
+    // A specialty with nothing published (or a mistyped id): said so, nothing read.
+    expect((await probe({ q: exactWord, specialtyId: `none-${run}` })).json).toMatchObject({ book: null, embedded: false, hits: [] });
+    // No specialty named: the admin's own study (here a surgery resident), never another book. No model: words only, said so.
+    const target = new Date(Date.now() + 200 * 86_400_000).toISOString().slice(0, 10);
+    expect((await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'general-surgery', examId: 'exit-exam', targetDate: target, dailyMinutes: 30, complete: true }, admin)).status).toBe(200);
     queryFails = true;
     const own = await probe({ q: `${exactWord} cultures` }); // words not asked before: a query's vector is kept a while
     queryFails = false;
-    expect(own.json).toMatchObject({ specialtyId: expect.any(String), embedded: false });
-    expect((own.json.hits as Json[]).length).toBeGreaterThan(0);
-    expect((own.json.hits as Json[]).every((h) => h.distance === null && h.keyword !== null)).toBe(true);
+    expect(own.json).toMatchObject({ specialtyId: 'general-surgery', segment: 'resident', embedded: false, meaningFailed: false });
+    expect((own.json.hits as Json[]).some((h) => h.topic === surgSlug && h.block === 'b-pearl')).toBe(true);
+    expect((own.json.hits as Json[]).every((h) => h.distance === null && h.keyword !== null && h.topic !== slug)).toBe(true);
   });
 
   it('a withdrawn note leaves search at once', async () => {

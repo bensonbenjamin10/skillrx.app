@@ -22,6 +22,7 @@ export function abilitiesFor(writesEnabled: boolean): string[] {
     read,
     'Prepare changes to books, chapters, topic drafts and the picture library, which you confirm before anything is saved',
     'Prepare a sign-off (publish) or a withdrawal, which only you can confirm, on the card in the chat: the AI cannot confirm them for you',
+    'Try Rx as you would in the app: each test question it asks Rx uses one of your own answers for the day',
   ];
 }
 

@@ -129,38 +129,51 @@ export const SearchResponse = z.object({
 export type SearchResponse = z.infer<typeof SearchResponse>;
 
 /**
- * Admin: how the index answers one query for a specialty's notes, leg by leg, with the distance of every meaning hit
- * whether or not it passes the floor. For tuning the floor on real questions; doctors never see distances.
+ * Admin: how the index answers one phrase for a specialty's notes, leg by leg, one row per block as a doctor's search
+ * has it: the nearest blocks by meaning with their distance, whether or not they pass the floor, then blocks only the
+ * words found. For tuning the floor on real questions; doctors never see distances. Note passages only (question
+ * stems are not probed).
  */
 export const SearchProbeBody = z.strictObject({
   q: z.string().trim().min(SEARCH_QUERY_MIN).max(SEARCH_QUERY_MAX),
   /** Whose notes to search. Left out: the admin's own specialty and depth, as their own search would use. */
   specialtyId: z.string().trim().min(1).max(80).optional(),
+  /** The depth to read at. Left out with a `specialtyId`: every depth, which no onboarded doctor's search is. */
   segment: SegmentId.optional(),
 });
 export type SearchProbeBody = z.infer<typeof SearchProbeBody>;
 export const SearchProbeHit = z.object({
   topic: Slug,
   block: z.string(),
+  /** The row, item or node of the passage described (the block's nearest by meaning, else its first word match). */
+  part: z.string().nullable(),
   blockType: z.string(),
   section: z.string().nullable(),
   excerpt: z.string(),
-  /** Cosine distance of the query to this passage (0 the same, 1 unrelated); null: not among the nearest by meaning. */
+  /** Cosine distance of the phrase to the block's nearest passage (0 the same, 1 unrelated); null: the meaning leg did not read it. */
   distance: z.number().nullable(),
-  /** `strong`: every word, exactly or by stem. `weak`: a prefix or only some words. null: no keyword match. */
+  /** `strong`: every word matched (exactly or by stem). `weak`: some words, or the last as a prefix. null: no word match. */
   keyword: z.enum(['strong', 'weak']).nullable(),
-  /** Whether a doctor's search would show it (a keyword hit, or a meaning hit within the floor). */
+  /**
+   * Passes a doctor's search: a word match, or a meaning hit within the floor. It may still sit beyond the pages a
+   * doctor can reach (behind many strong word matches), and the `all` view shows only the first few.
+   */
   shown: z.boolean(),
 });
 export type SearchProbeHit = z.infer<typeof SearchProbeHit>;
 export const SearchProbeResponse = z.object({
-  /** The specialty and depth that were searched. */
+  /** The specialty and depth that were searched. A null depth: every depth. */
   specialtyId: z.string(),
   segment: SegmentId.nullable(),
+  /** The book searched; null: nothing is published for this specialty (or the id is not one), and nothing was read. */
+  book: z.string().nullable(),
   model: z.string(),
   floor: z.number(),
-  /** False: the query could not be embedded (the meaning leg did not run). */
+  /** False: the model did not embed the phrase, so the meaning leg did not run. */
   embedded: z.boolean(),
+  /** A leg that was run and failed in the database: its hits are missing. */
+  meaningFailed: z.boolean(),
+  keywordFailed: z.boolean(),
   hits: z.array(SearchProbeHit),
 });
 export type SearchProbeResponse = z.infer<typeof SearchProbeResponse>;
