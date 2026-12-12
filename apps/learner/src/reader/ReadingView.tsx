@@ -190,6 +190,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         </>
       }
       muted={t.muted}
+      scrim={t.scrim}
+      ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} />}
       panel={panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null}
       overlay={

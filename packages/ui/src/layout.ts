@@ -106,6 +106,11 @@ export interface ReaderLayout extends Layout {
   wideWidth: number;
   /** Where the column starts, from the window's left edge: the reader's top bar lines its title up with it (A21). */
   columnLeft: number;
+  /**
+   * Contents opens from the top bar as a drawer over the note (ADR-0013): on a tablet or the web wherever the section
+   * list is not beside the column (a tablet held upright, or one too narrow for it). Phones keep their own reader.
+   */
+  contentsDrawer: boolean;
 }
 
 export const READER_ASIDES = {
@@ -125,12 +130,24 @@ export const READER_ASIDES = {
  */
 export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
-export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout {
+/**
+ * The reader's frame. `height` is the window's: held upright (taller than wide), a tablet or a browser window keeps the
+ * note's full column, with no section list or panel beside it; Contents opens as a drawer and explanations as the sheet
+ * (ADR-0013, device test 12 Dec: the section list took a fifth of an upright Galaxy Tab S9 Ultra). 0: width alone.
+ */
+export function readerLayoutFor(width: number, panelOpen = false, height = 0): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contentsDrawer: false };
+  }
+  if (height > width) {
+    const cap = MAX_WIDTH.reader[layoutClass]!;
+    const available = Math.max(0, width - gutter * 2);
+    const contentWidth = Math.min(cap, available);
+    const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
+    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft: gutter + (available - contentWidth) / 2, contentsDrawer: true };
   }
   const sizes = READER_ASIDES[layoutClass];
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
@@ -146,41 +163,68 @@ export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout 
   const available = Math.max(0, width - left - (open ? panelWidth : 0) - gutter * 2);
   const contentWidth = Math.min(cap, available);
   const columnLeft = left + gutter + Math.max(0, (available - contentWidth) / 2);
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
+  const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0;
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)), contentsDrawer };
 }
 
 /**
- * The signed-in app's frame (boards "Today", "Today, tablet", "Today, web"): its navigation is a tab bar under the
- * screen on phones, a rail on tablets and a sidebar on the web; the main column runs beside it, in one column, or two
- * side by side when there is room for both at a readable width.
+ * The signed-in app's frame (boards "Today", TodayIsland*, ADR-0013): a tab bar under the screen on phones; on tablets,
+ * in both orientations, the floating island (a pill as wide as its tabs, in its own strip below the page); on the web
+ * from 1200 wide a sidebar. One column, or two side by side only when the window is wider than tall and there is room
+ * for both at a readable width.
  */
-export type AppNav = 'bar' | 'rail' | 'sidebar';
+export type AppNav = 'bar' | 'island' | 'sidebar';
 
-export const APP_NAV_WIDTH: Record<LayoutClass, number> = { phone: 0, tablet: 96, desktop: 200 };
 const APP_GUTTER: Record<LayoutClass, number> = { phone: 16, tablet: 40, desktop: 40 };
 const APP_MAX_WIDTH = 1160;
+/** A window held upright (taller than wide) is one column, at most this wide (boards TodayIslandPortrait, TodayIslandLarge). */
+export const APP_UPRIGHT_WIDTH = 760;
+/** The web's sidebar (two to four items need no more). */
+export const APP_SIDEBAR_WIDTH = 200;
 /** Below this main-column width the cards stack in one column. */
 export const APP_TWO_COLUMNS_FROM = 720;
+/** A tablet is a window at least this wide AND this tall (Medico's rule): a phone on its side stays a phone. */
+export const TABLET_MIN_SIDE = 600;
+
+/** The tab island's touch row, its pill's padding, and the strip's padding above and below (board TodayIsland*). */
+const ISLAND_ROW = 44;
+const ISLAND_PILL_PAD = 6;
+const ISLAND_STRIP_PAD = 8;
+/**
+ * The island's strip above the safe area's bottom: the one number anything floating (a toast) uses to clear it. The
+ * device's bottom inset is added by the strip itself.
+ */
+export const NAV_CHROME_HEIGHT = ISLAND_STRIP_PAD + ISLAND_ROW + ISLAND_PILL_PAD * 2 + ISLAND_STRIP_PAD;
 
 export interface AppLayout extends Layout {
   nav: AppNav;
+  /** The sidebar's width beside the main column; 0 for the bar and the island, which sit below it. */
   navWidth: number;
   columns: 1 | 2;
 }
 
-export function appLayoutFor(width: number): AppLayout {
-  const layoutClass = layoutClassFor(width);
-  const navWidth = APP_NAV_WIDTH[layoutClass];
+/**
+ * The app frame for a window `width` × `height` (0: as wide as tall). `web`: the sidebar is the web's alone; phone and
+ * tablet apps never get it, however wide (a Galaxy Tab S9 Ultra on its side is about 1,690 wide).
+ */
+export function appLayoutFor(width: number, height = 0, web = true): AppLayout {
+  const tall = height > 0 ? height : width;
+  const phoneShaped = width < TABLET_MIN_SIDE || tall < TABLET_MIN_SIDE;
+  const layoutClass: LayoutClass = phoneShaped ? 'phone' : layoutClassFor(width);
+  const nav: AppNav = phoneShaped ? 'bar' : web && layoutClass === 'desktop' ? 'sidebar' : 'island';
+  const navWidth = nav === 'sidebar' ? APP_SIDEBAR_WIDTH : 0;
   const gutter = APP_GUTTER[layoutClass];
-  const contentWidth = Math.min(APP_MAX_WIDTH, Math.max(0, width - navWidth - gutter * 2));
+  const upright = !phoneShaped && height > width;
+  const cap = upright ? APP_UPRIGHT_WIDTH : APP_MAX_WIDTH;
+  const contentWidth = Math.min(cap, Math.max(0, width - navWidth - gutter * 2));
   return {
     layoutClass,
     gutter,
     asideWidth: 0,
     navWidth,
     contentWidth,
-    nav: layoutClass === 'phone' ? 'bar' : layoutClass === 'tablet' ? 'rail' : 'sidebar',
-    columns: layoutClass !== 'phone' && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
+    nav,
+    columns: !phoneShaped && !upright && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
   };
 }
 
