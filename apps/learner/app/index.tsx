@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { BONES, Button, RxMark, Screen, Skeleton } from '@skillrx/ui';
+import { BONES, Button, RxMark, Screen, Skeleton, useCarded } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../src/session/context';
@@ -26,11 +26,13 @@ function footerFor(status: ReturnType<typeof useSession>['status']) {
  */
 export default function Welcome() {
   const { status } = useSession();
+  // On the card (tablet and web) its padding is the brand row's top margin: no second gap above it (round 4, R4-10).
+  const carded = useCarded('form');
   // No answer from SkillRx: whether this doctor is signed in is not known yet, so the offline state, never Welcome.
   if (status === 'unreachable') return <Unreachable shell={{ kind: 'welcome' }} />;
   return (
     <Screen kind="form" card footer={footerFor(status)}>
-      <View style={styles.brand}>
+      <View style={[styles.brand, carded && styles.brandCarded]}>
         <RxMark size={32} />
         <Text style={styles.name}>SkillRx</Text>
       </View>
@@ -46,6 +48,7 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.xxl, marginBottom: space.xxxl },
+  brandCarded: { marginTop: 0, marginBottom: space.xxl },
   name: { fontFamily: font.headingBold, fontSize: type.lead.size, color: color.ink },
   headline: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginBottom: space.md },
   lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary, marginBottom: space.xxl },

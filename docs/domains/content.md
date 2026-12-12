@@ -151,7 +151,7 @@ segment the topic serves). These are the 13 block types; `schemaVersion` stays 1
 | `pearl` | `content` (rich) | A high-yield pearl. Becomes a card. |
 | `trap` | `title`?, `content` (rich) | "Where people go wrong": why the wrong answer felt right. |
 | `india` | `content` (rich), `sources` (1–10) | "India vs the textbook": where Indian practice differs (NTEP, ICMR, cost). |
-| `table` | `caption`?, `columns` (1–8), `rows` (each a list of rich cells, one per column) | |
+| `table` | `caption`?, `rowHeaders`? (default false), `columns` (1–8), `rows` (each a list of rich cells, one per column) | `rowHeaders: true` says the first column names its row, so a phone may draw each row as a card titled by it; leave it off for independent columns (major vs minor criteria), which stay a grid that scrolls sideways (R4-01). A one-column table cannot have row headers. |
 | `figure` | `kind` (`image` · `diagram` · `algorithm`), `url` (https, an allowed asset host), `sha256` (of the image file, 64 lowercase hex), `alt`, `caption`? (rich), `credit` | Real images first; a redraw says so in `credit` ("Redrawn from Harrison's Fig. 20-1"). The hash pins the picture the reviewer saw. |
 | `list` | `style` (`bullet` · `number`), `items` (rich, 1–40) | |
 | `mnemonic` | `mnemonic`, `expansion` (rich) | Becomes a card. |
@@ -226,6 +226,18 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
    tree (see above).
 8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
 9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
+
+### Additive fields
+
+**Read schemas tolerate additive fields; authoring schemas are strict; core deploys before content using a new field
+is imported.** The block, question, card and segment schemas are defined once (`packages/contracts`,
+`content-blocks.ts` and `content-document.ts`) and built twice: strict for authoring (import, replace, validate,
+`content:validate`), where an unknown key is a mistake and is refused; and as the `Read*` variants for what a learner
+build parses (`TopicRead`, `BookToc` pages, recall card spans), where an unknown key is dropped. So an older app that
+meets a field it does not know (a table's `rowHeaders`) still renders the note, without it, instead of failing the
+whole response as `BAD_RESPONSE`. The order of a release that adds a field: the contract and core deploy first, then
+content using the field is imported and published, then the app that draws it ships. Removing or changing a field, or
+adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
 
 ## Clients
 

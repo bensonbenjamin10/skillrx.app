@@ -2,12 +2,12 @@ import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Rich } from './blocks/Rich';
 import { ConfidenceButtons } from './ConfidenceButtons';
 import { ChoiceList } from './ChoiceList';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
+import { QuestionStem } from './QuestionStem';
 
 interface Props {
   questions: Question[];
@@ -50,7 +50,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
         <View style={styles.flex} />
         <Text style={[styles.hint, { color: t.muted }]}>Optional</Text>
       </View>
-      <Rich serif spans={q.stem} style={[styles.stem, { color: t.ink }]} />
+      <QuestionStem spans={q.stem} />
       <ChoiceList options={q.options} stateOf={(k) => ((a?.chosen ?? picked) === k ? 'picked' : 'idle')} onPick={a ? undefined : setPicked} />
       {a?.status === 'failed' ? <SendProblem onRetry={() => onRetry(q.id)} gone={a.gone} /> : <ConfidenceButtons key={q.id} disabled={!picked} onAnswer={choose} />}
     </View>
@@ -63,5 +63,4 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.uiSemibold, fontSize: type.label.size },
   flex: { flex: 1 },
   hint: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
-  stem: { fontFamily: font.note, fontSize: type.noteLarge.size, lineHeight: type.noteLarge.line },
 });

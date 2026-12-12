@@ -12,6 +12,8 @@ interface Props {
   children: ReactNode;
   /** The step's main actions: pinned under the screen on phones, under the content on tablet and web. */
   footer?: ReactNode;
+  /** false: the footer follows the content on phones too (Screen's `pinFooter`). */
+  pinFooter?: boolean;
 }
 
 /**
@@ -20,11 +22,11 @@ interface Props {
  * the top; web the same column (sign-in's width) beside the dark side panel, which names the four steps and ticks those
  * done, so the panel is the web's one progress indicator (round 3, A3-05).
  */
-export function OnboardingFrame({ step, onBack, children, footer }: Props) {
+export function OnboardingFrame({ step, onBack, children, footer, pinFooter }: Props) {
   const total = SETUP_STEPS.length;
   const rail = useLayout('chat', true).asideWidth > 0;
   return (
-    <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer}>
+    <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer} pinFooter={pinFooter}>
       <FrameTop onBack={onBack}>
         {rail ? null : <View style={styles.progress} accessibilityRole="progressbar" accessibilityLabel={`Step ${step} of ${total}`}>
           <View style={styles.track}>

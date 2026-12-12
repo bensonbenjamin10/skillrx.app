@@ -68,6 +68,14 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
 }
 
 /**
+ * Whether a screen that asks for a card (`<Screen card>`) is drawn on one: from a tablet up; on the web a step beside
+ * its dark side panel is framed by the panel instead (A3-17). Phones stay edge to edge.
+ */
+export function cardedFor(layout: Pick<Layout, 'layoutClass' | 'asideWidth'>): boolean {
+  return layout.layoutClass === 'tablet' || (layout.layoutClass === 'desktop' && layout.asideWidth === 0);
+}
+
+/**
  * The note reader's frame (boards "Reader, tablet" and "Reader, web"): a section list on the left and the explanation
  * panel on the right when the window has room for them beside a comfortable column; on phones and narrow tablets the
  * note takes the whole width and explanations open as a bottom sheet. `markLane` is room left of the column for the
@@ -75,11 +83,19 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
  *
  * Round 3 (A3-10, B3-01): no empty space is held for a panel that is not open. With the panel closed the column is
  * centred in the room right of the section list; when it opens the column moves left to make room, and on a tablet
- * the section list gives way to it (the web keeps both).
+ * the section list collapses to a rail that opens it again (round 4, B3-01; the web keeps both).
  */
 export interface ReaderLayout extends Layout {
   /** The section list's width now: 0 where there is no room, or on a tablet while the panel is open. */
   sectionsWidth: number;
+  /**
+   * On a tablet with room for the section list, while the panel is open the list collapses to a rail this wide, with
+   * one button that opens it over the column (round 4, B3-01). Only where the rail leaves the column its full measure
+   * (from 1042 wide on a tablet); narrower, there is no rail and closing the panel brings the list back. 0 otherwise.
+   */
+  sectionsRail: number;
+  /** How wide the section list is when opened from the rail (its usual width). 0 where there is no rail. */
+  sectionsFlyout: number;
   /** The panel's width where the window has room for one (whether or not it is open); 0: explanations open as a sheet. */
   panelWidth: number;
   markLane: number;
@@ -97,6 +113,8 @@ export const READER_ASIDES = {
   desktop: { sections: 280, panel: 380 },
   /** Narrower than these, the tablet drops the section list, then the panel (the column keeps its measure). */
   minWidthForSections: 1000,
+  /** The collapsed section list on a tablet while the panel is open (board "Main"). */
+  rail: 48,
   minWidthForPanel: 900,
 } as const;
 
@@ -112,18 +130,23 @@ export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout 
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
   }
   const sizes = READER_ASIDES[layoutClass];
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
   const open = panelOpen && panelWidth > 0;
   const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
   const sectionsWidth = roomForSections && (layoutClass === 'desktop' || !open) ? sizes.sections : 0;
-  const available = Math.max(0, width - sectionsWidth - (open ? panelWidth : 0) - gutter * 2);
   const cap = MAX_WIDTH.reader[layoutClass]!;
+  // The rail only where it costs the column nothing: beside the open panel it must leave the full measure (1000–1041
+  // wide it would not, and there is no gutter wide enough to hold it), so there the list waits for the panel to close.
+  const railFits = width - READER_ASIDES.rail - (open ? panelWidth : 0) - gutter * 2 >= cap;
+  const sectionsRail = roomForSections && sectionsWidth === 0 && railFits ? READER_ASIDES.rail : 0;
+  const left = sectionsWidth + sectionsRail;
+  const available = Math.max(0, width - left - (open ? panelWidth : 0) - gutter * 2);
   const contentWidth = Math.min(cap, available);
-  const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
+  const columnLeft = left + gutter + Math.max(0, (available - contentWidth) / 2);
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
 }
 
 /**

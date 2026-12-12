@@ -2,7 +2,7 @@ import { color } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { ContentKind } from './layout';
+import { cardedFor, type ContentKind } from './layout';
 import { useFormTop, useLayout } from './useLayout';
 
 export interface ScreenProps {
@@ -17,6 +17,12 @@ export interface ScreenProps {
    * conversation keeps them inside its column (on the card), right under what they act on.
    */
   footer?: ReactNode;
+  /**
+   * false: the footer follows the content on phones too, never pinned. For a step whose action commits a choice made
+   * above it (the first win's "Set reminder"): pinned, a short phone shows the action with the choice below the fold,
+   * and one tap commits a time the doctor never saw (round 4, R4-02).
+   */
+  pinFooter?: boolean;
   /** A side panel beside the column, shown on desktop only (width from the layout seam). */
   aside?: ReactNode;
   /** Put the column on a white card on tablet and web; phones stay edge to edge, a web step with a side panel sits beside it. */
@@ -34,25 +40,28 @@ export interface ScreenProps {
 
 /** The scrolling area's padding above and below the column. */
 const SCROLL_PAD = 24;
+/** Room under a carded column at the end of the scroll. */
+const CARD_FOOT = 40;
 
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
-export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, aside, card, header, overlay, overlayClear = 0 }: ScreenProps) {
+export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, pinFooter = true, aside, card, header, overlay, overlayClear = 0 }: ScreenProps) {
   const { gutter, contentWidth, asideWidth, layoutClass } = useLayout(kind, !!aside);
   const formTop = useFormTop();
   const form = kind === 'form' || kind === 'chat';
   // The white card from a tablet up; on the web a step beside its dark side panel is framed by the panel instead (A3-17).
-  const carded = !!card && (layoutClass === 'tablet' || (layoutClass === 'desktop' && asideWidth === 0));
+  const carded = !!card && cardedFor({ layoutClass, asideWidth });
   // Tablet and web forms: actions inside the column, under the content; only phones pin them.
-  const inlineFooter = !!footer && form && layoutClass !== 'phone';
+  const inlineFooter = !!footer && ((form && layoutClass !== 'phone') || !pinFooter);
   const column = { width: contentWidth, alignSelf: 'center' as const };
   const bg = { backgroundColor: surface === 'page' ? color.page : color.frame };
   const body = (
     <View style={[styles.column, column, carded && styles.card]}>
       {children}
-      {inlineFooter ? <View style={styles.inlineFooter}>{footer}</View> : null}
+      {inlineFooter ? <View style={layoutClass === 'phone' ? styles.followingFooter : styles.inlineFooter}>{footer}</View> : null}
     </View>
   );
-  const top = form ? { paddingTop: SCROLL_PAD + formTop } : null;
+  // A card never runs to the window's bottom edge: at least CARD_FOOT under it once scrolled to the end (R4-10).
+  const top = form ? { paddingTop: SCROLL_PAD + formTop, ...(carded ? { paddingBottom: CARD_FOOT } : null) } : null;
   const scroller = scroll ? (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, top, { paddingHorizontal: gutter }]}>
       {body}
@@ -102,4 +111,5 @@ const styles = StyleSheet.create({
   },
   footer: { paddingBottom: 16, paddingTop: 8 },
   inlineFooter: { marginTop: 32 },
+  followingFooter: { marginTop: 24 },
 });

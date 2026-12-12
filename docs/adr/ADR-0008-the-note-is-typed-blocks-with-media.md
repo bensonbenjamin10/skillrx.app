@@ -272,6 +272,9 @@ export const PlayRange = z.object({ block: ContentId, chapter: ContentId.optiona
 - Video egress costs money per minute watched; the play route logs `MEDIA_PLAY` with topic, video and doctor.
 - Reading the note on the web exposes images (unsigned, hash-pathed CDN URLs) and video (signed, short-lived).
 - One-way doors: the anchor format, part ids, and Alpha's package and bridge v1.
+- Fields are added without breaking installed apps: read schemas tolerate additive fields (an unknown key is dropped),
+  authoring schemas stay strict, and core deploys before content using a new field is imported
+  (`docs/domains/content.md`, "Additive fields"). A new block type is not additive and needs a schema version.
 
 ## Alternatives considered
 

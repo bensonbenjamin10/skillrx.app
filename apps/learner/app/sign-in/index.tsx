@@ -28,7 +28,7 @@ export default function PhoneEntry() {
     if (inflight.current) return;
     const phone = indianMobileToE164(number);
     if (!phone) {
-      setError('Enter your 10-digit mobile number, like 98765 43210.');
+      setError('Enter your 10-digit mobile number, like 98765\u00a043210.');
       return;
     }
     inflight.current = true;

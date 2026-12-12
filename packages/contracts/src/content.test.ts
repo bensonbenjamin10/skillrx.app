@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCK_TYPES, documentIssues, TopicDocument, topicDocument, TopicDocumentShape, type TopicDocumentInput } from './index';
+import { Block, BLOCK_TYPES, documentIssues, ReadSpan, TopicDocument, topicDocument, TopicDocumentShape, TopicRead, type TopicDocumentInput } from './index';
 
 type Edit = (d: TopicDocumentInput & Record<string, unknown>) => void;
 
@@ -94,6 +94,9 @@ describe('topic document', () => {
   it('a table row has one cell per column; a figure is https with alt and credit; pages run forwards', () => {
     const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [['1', '2'], ['3']] };
     expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1']);
+    // Row headers (R4-01): optional, off by default; a one-column table has nothing beside them.
+    expect(issues(doc((d) => d.blocks.push({ ...table, rows: [['1', '2']], rowHeaders: true })))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.push({ ...table, columns: ['a'], rows: [['1']], rowHeaders: true })))).toEqual(['blocks.3.rowHeaders']);
     const fig = { type: 'figure' as const, id: 'f', kind: 'image' as const, url: 'http://x.org/a.png', alt: 'a', credit: 'c', sha256: 'a'.repeat(64) };
     expect(paths(doc((d) => d.blocks.push(fig)))).toEqual(['blocks.3.url']);
     expect(paths(doc((d) => d.blocks.push({ ...fig, url: 'https://upload.wikimedia.org/a.png', sha256: 'nope' })))).toEqual(['blocks.3.sha256']);
@@ -142,5 +145,56 @@ describe('topic document', () => {
 
   it('documentIssues is the same check, usable without parsing twice', () => {
     expect(documentIssues(TopicDocumentShape.parse(doc()))).toEqual([]);
+  });
+});
+
+describe('additive fields: reads tolerate, authoring refuses', () => {
+  /** A topic as the API serves it, with keys a later core might add (here `futureKey`) at several depths. */
+  const wire = () => ({
+    topic: { slug: 't', title: 'T', highYield: false, segments: [{ segment: 'pg', minutes: 5, futureKey: 1 }] },
+    version: { number: 1, publishedAt: '2026-12-10T00:00:00.000Z' },
+    trust: {
+      book: { slug: 'b', title: 'B', edition: '1', shortLabel: 'B1' },
+      chapter: { number: 1, title: 'C' },
+      pages: { from: 1, to: 2, futureKey: 1 },
+      guidelines: [],
+      reviewedBy: 'Dr R',
+      reviewedAt: '2026-12-10T00:00:00.000Z',
+    },
+    warmup: [],
+    blocks: [
+      { type: 'text', id: 'b1', content: [{ text: 'One.', futureKey: 1 }] },
+      { type: 'table', id: 'b2', rowHeaders: true, futureKey: 'x', columns: ['A', 'B'], rows: [[[{ text: 'a' }], [{ text: 'b' }]]] },
+    ],
+    questions: [
+      {
+        id: 'q1',
+        stem: [{ text: 'Which?' }],
+        options: [{ key: 'A', text: [{ text: 'a' }], futureKey: 1 }, { key: 'B', text: [{ text: 'b' }] }],
+        correct: 'A',
+        explanation: { whyYourPickFeltRight: { B: [{ text: 'x' }] }, whyRight: [{ text: 'y' }], memoryCues: [[{ text: 'z' }]], allOptions: {}, references: [], futureKey: 1 },
+        difficulty: 'easy',
+        tags: [],
+        teaches: ['b1'],
+        futureKey: 1,
+      },
+    ],
+    cards: [{ id: 'c1', front: [{ text: 'f' }], back: [{ text: 'b' }], sourceBlockId: 'b1', kind: 'auto', futureKey: 1 }],
+  });
+
+  it('a TopicRead with keys it does not know parses, and the keys are dropped', () => {
+    const r = TopicRead.safeParse(wire());
+    expect(r.success).toBe(true);
+    expect(JSON.stringify(r.data)).not.toContain('futureKey');
+    expect(r.data!.blocks[1]).toMatchObject({ type: 'table', rowHeaders: true });
+  });
+
+  it('a recall card with a span key it does not know parses', () => {
+    expect(ReadSpan.safeParse({ text: 'x', futureKey: 1 }).data).toEqual({ text: 'x' });
+  });
+
+  it('the same unknown key is still refused on import', () => {
+    expect(paths(doc((d) => Object.assign(d.blocks[0]!, { futureKey: 1 })))).toContain('blocks.0');
+    expect(Block.safeParse({ type: 'text', id: 'b1', content: [{ text: 'One.', futureKey: 1 }] }).success).toBe(false);
   });
 });

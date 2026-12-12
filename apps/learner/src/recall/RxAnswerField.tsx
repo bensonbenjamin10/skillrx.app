@@ -57,10 +57,10 @@ export function RxAnswerField({ value, onChange, onSubmit, disabled, oneLine }: 
         onBlur={() => setFocused(false)}
         style={[styles.input, !oneLine && styles.multi, focused && styles.focused, NO_WEB_OUTLINE]}
       />
-      {/* While Rx checks, the line under the field becomes the shape of the verdict that is coming. */}
+      {/* While Rx checks, the line under the field becomes the shape of the verdict that is coming; the button alone says
+          "Checking…", never twice (round 4, R4-07). */}
       {disabled ? (
         <View style={styles.checking}>
-          <Text style={styles.checkingText}>{RX_COPY.checking}</Text>
           <Skeleton bones={VERDICT_BONES} label="Rx is checking your answer" gap={space.xs} />
         </View>
       ) : (
@@ -92,6 +92,5 @@ const styles = StyleSheet.create({
   multi: { minHeight: 72, textAlignVertical: 'top' },
   focused: { borderColor: color.teal, borderWidth: 2 },
   checking: { gap: space.sm, paddingTop: 2 },
-  checkingText: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText },
   explain: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });

@@ -7,7 +7,7 @@ import { useReaderTheme } from '../theme';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 import { TableCards } from './TableCards';
-import { tableColumns } from './tableColumns';
+import { tableAsCards, tableColumns } from './tableColumns';
 
 type TableBlock = Extract<Block, { type: 'table' }>;
 
@@ -17,8 +17,9 @@ const FADE = [0.25, 0.5, 0.75, 0.92];
 const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap: 'normal', wordWrap: 'normal', hyphens: 'none' } : {}) as TextStyle;
 
 /**
- * A table on a white card (board "Taster"). On a phone, a table of three or more columns, or one whose words need more
- * than the column (a two-column table at 320), is a stack of row cards ({@link TableCards}). Elsewhere it is a grid
+ * A table on a white card (board "Taster"). On a phone, a table whose first column names its rows (`rowHeaders`) and
+ * that has three or more columns, or words that need more than the column, is a stack of row cards ({@link TableCards},
+ * {@link tableAsCards}); a table of independent columns stays a grid (R4-01), its first column no bolder than the rest. Elsewhere it is a grid
  * whose columns are sized by their words ({@link tableColumns}): it may run past the reading measure, centred on the
  * column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A table wider still scrolls sideways and
  * says so: a fade at the right edge and "Swipe for more ›" until its last column is in view.
@@ -30,7 +31,8 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   const n = block.columns.length;
   const size = (w: number) => tableColumns(block.columns, block.rows, w, type.label.size, type.caption.size, scale);
   const natural = size(contentWidth).natural;
-  const cards = layoutClass === 'phone' && (n >= READER_TABLE.cardsFrom || natural > contentWidth);
+  const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });
+  const rowNames = block.rowHeaders === true;
   // As wide as the table needs, between the column's measure and the widest the seam allows.
   const view = Math.min(wideWidth, Math.max(contentWidth, natural));
   const { widths } = size(view);
@@ -73,7 +75,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
               <View key={j} style={styles.row}>
                 {r.map((c, i) => (
                   <View key={i} style={[cell, { width: widths[i] }, i === r.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
-                    <Rich spans={c} spanStyle={WHOLE_WORDS} style={i === 0 ? [text, styles.rowName] : text} />
+                    <Rich spans={c} spanStyle={WHOLE_WORDS} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                   </View>
                 ))}
               </View>

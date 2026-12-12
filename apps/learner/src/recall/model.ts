@@ -209,6 +209,15 @@ export function ratingHint(rating: RecallRating, card: RecallCard, forgot: Forgo
   return inDays(card.gotItInDays).replace(/^in /, '');
 }
 
+/**
+ * How a rating button is drawn once the answer is open: Rx's suggestion is the one filled button. With no verdict (the
+ * doctor just showed the answer, or Rx could not check) all three are outline, whatever the card's chip says: a filled
+ * "Got it" under "Missed · a guess" reads as advice nobody gave (round 3, A3-06).
+ */
+export function ratingVariant(rating: RecallRating, suggested: RecallRating | null): 'primary' | 'secondary' {
+  return suggested !== null && rating === suggested ? 'primary' : 'secondary';
+}
+
 /** Why the card is here, on its chip: amber for a miss (amber means misses and traps), quiet for the note's cards. */
 export function chipOf(card: RecallCard): { label: string; tone: 'miss' | 'note'; kind: string | null } {
   const quick = card.source.kind === 'question' ? 'Quick check' : null;

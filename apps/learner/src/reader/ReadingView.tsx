@@ -165,8 +165,12 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       header={
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
-          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
+        </>
+      }
+      strip={
+        <>
+          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {offline ? (
             <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
               <StatePanel announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
@@ -174,7 +178,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
           ) : null}
         </>
       }
-      sections={<SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={pos.scrollTo} />}
+      muted={t.muted}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} />}
       panel={panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null}
       overlay={
         <>
@@ -192,7 +197,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       <View onStartShouldSetResponderCapture={touched}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
-        {layout.sectionsWidth > 0 ? null : <TrustLineView trust={topic.trust} />}
+        {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
         {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
       </View>
       <View>
