@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { Slug } from './content-blocks';
+import { SegmentId } from './curriculum';
 import { route } from './route';
 
 /**
@@ -127,9 +128,47 @@ export const SearchResponse = z.object({
 });
 export type SearchResponse = z.infer<typeof SearchResponse>;
 
+/**
+ * Admin: how the index answers one query for a specialty's notes, leg by leg, with the distance of every meaning hit
+ * whether or not it passes the floor. For tuning the floor on real questions; doctors never see distances.
+ */
+export const SearchProbeBody = z.strictObject({
+  q: z.string().trim().min(SEARCH_QUERY_MIN).max(SEARCH_QUERY_MAX),
+  /** Whose notes to search. Left out: the admin's own specialty and depth, as their own search would use. */
+  specialtyId: z.string().trim().min(1).max(80).optional(),
+  segment: SegmentId.optional(),
+});
+export type SearchProbeBody = z.infer<typeof SearchProbeBody>;
+export const SearchProbeHit = z.object({
+  topic: Slug,
+  block: z.string(),
+  blockType: z.string(),
+  section: z.string().nullable(),
+  excerpt: z.string(),
+  /** Cosine distance of the query to this passage (0 the same, 1 unrelated); null: not among the nearest by meaning. */
+  distance: z.number().nullable(),
+  /** `strong`: every word, exactly or by stem. `weak`: a prefix or only some words. null: no keyword match. */
+  keyword: z.enum(['strong', 'weak']).nullable(),
+  /** Whether a doctor's search would show it (a keyword hit, or a meaning hit within the floor). */
+  shown: z.boolean(),
+});
+export type SearchProbeHit = z.infer<typeof SearchProbeHit>;
+export const SearchProbeResponse = z.object({
+  /** The specialty and depth that were searched. */
+  specialtyId: z.string(),
+  segment: SegmentId.nullable(),
+  model: z.string(),
+  floor: z.number(),
+  /** False: the query could not be embedded (the meaning leg did not run). */
+  embedded: z.boolean(),
+  hits: z.array(SearchProbeHit),
+});
+export type SearchProbeResponse = z.infer<typeof SearchProbeResponse>;
+
 export const searchRoutes = {
   quick: route({ method: 'POST', path: '/v1/search/quick', body: SearchQuickBody, response: SearchQuickResponse, auth: true }),
   search: route({ method: 'POST', path: '/v1/search', body: SearchBody, response: SearchResponse, auth: true }),
   indexStatus: route({ method: 'GET', path: '/v1/admin/search/index', response: SearchIndexStatus, admin: true }),
   reindex: route({ method: 'POST', path: '/v1/admin/search/reindex', body: SearchReindexBody, response: SearchReindexResponse, admin: true }),
+  probe: route({ method: 'POST', path: '/v1/admin/search/probe', body: SearchProbeBody, response: SearchProbeResponse, admin: true }),
 } as const;

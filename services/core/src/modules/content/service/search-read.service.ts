@@ -127,6 +127,17 @@ export class SearchReadService {
     return { hits, failed: kw === null && (!vector || mn === null) };
   }
 
+  /** Both legs as they come, the meaning leg without its floor (every distance), for the admin probe. Null: that leg failed or did not run. */
+  async legs(scope: SearchScope, q: string, vector: QueryVector | null, limit: number): Promise<{ keyword: KeywordRow[] | null; meaning: MeaningRow[] | null }> {
+    const ts = terms(q);
+    const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
+    const [keyword, meaning] = await Promise.all([
+      all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, limit)) : Promise.resolve<KeywordRow[]>([]),
+      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, 2, limit)) : Promise.resolve<MeaningRow[] | null>(null),
+    ]);
+    return { keyword, meaning };
+  }
+
   private async section<T>(
     scope: SearchScope,
     kind: 'block' | 'question',

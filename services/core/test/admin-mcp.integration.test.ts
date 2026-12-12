@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -165,6 +165,14 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect([noTopic.isError, noTopic.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
     // Reported answers of Rx, read through the admin route with its limit as a query value.
     expect((await tool(conn.access, 'list_rx_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported Rx answers');
+    // Trying search and Rx as the admin: the doctor's own routes. No AI key in tests, so search says words only and Rx does not answer.
+    const tried = await tool(conn.access, 'try_search', { q: 'no such words here' });
+    expect([tried.isError ?? false, tried.structuredContent.view.facts[1].value]).toEqual([false, 'did not run: words only']);
+    const probed = await tool(conn.access, 'probe_search', { q: 'no such words here' });
+    expect(probed.structuredContent.view.facts.map((f: Json) => f.label)).toEqual(['Notes of', 'Floor', 'Model']);
+    const asked = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?' });
+    expect([asked.isError ?? false, asked.structuredContent.view.title]).toEqual([false, 'Rx did not answer']);
+    expect((await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' })).isError).toBe(true);
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);

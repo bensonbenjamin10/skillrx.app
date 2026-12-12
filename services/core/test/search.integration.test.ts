@@ -191,6 +191,28 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect((await search(token, 'concepts')).json).toMatchObject({ concepts: { state: 'unavailable', items: [] } });
   });
 
+  it('an admin probes a phrase: every distance, the floor, and what a doctor would see; a doctor cannot', async () => {
+    const probe = (body: Json, tok = admin) => call('POST', routes.search.probe.path, body, tok);
+    expect((await probe({ q: 'pinkish eruption', specialtyId: 'general-medicine' }, doctor)).status).toBe(403);
+    expect((await probe({ q: 'p' })).status).toBe(400);
+    const near = await probe({ q: 'pinkish eruption', specialtyId: 'general-medicine', segment: 'resident' });
+    expect(near.status).toBe(200);
+    expect(near.json).toMatchObject({ specialtyId: 'general-medicine', segment: 'resident', model: 'gemini-embedding-001', floor: 0.75, embedded: true });
+    expect(near.json.hits[0]).toMatchObject({ topic: slug, block: 'b-pearl', distance: 0, keyword: null, shown: true });
+    // The word: found by keyword, shown whatever its distance; the nearest by meaning alone sit outside the floor.
+    const word = await probe({ q: exactWord, specialtyId: 'general-medicine', segment: 'resident' });
+    const hits = word.json.hits as Json[];
+    expect(hits.find((h) => h.topic === slug && h.block === 'b-pearl')).toMatchObject({ keyword: 'strong', shown: true });
+    expect(hits.some((h) => h.keyword === null && h.distance > 0.75 && h.shown === false)).toBe(true);
+    // No specialty named: the admin's own study. No model: keywords only, said so.
+    queryFails = true;
+    const own = await probe({ q: `${exactWord} cultures` }); // words not asked before: a query's vector is kept a while
+    queryFails = false;
+    expect(own.json).toMatchObject({ specialtyId: expect.any(String), embedded: false });
+    expect((own.json.hits as Json[]).length).toBeGreaterThan(0);
+    expect((own.json.hits as Json[]).every((h) => h.distance === null && h.keyword !== null)).toBe(true);
+  });
+
   it('a withdrawn note leaves search at once', async () => {
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'Testing search.' }, admin)).status).toBe(200);
     expect((await search(token, 'notes')).json.notes.state).toBe('no_match');

@@ -172,6 +172,11 @@ through content's exported service (R1-23 part 3).
   failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
   loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.
   Connector tools `check_search_index` and `reindex_search` (a previewed change).
+  `POST /v1/admin/search/probe {q, specialtyId?, segment?}` (`SearchProbeService`): one phrase against the index, leg
+  by leg, for tuning `MEANING_FLOOR`: the 12 nearest passages by meaning with their cosine distance (no floor), the
+  keyword hits and their strength, and `shown` (a keyword hit, or inside the floor: what a doctor's search would
+  show). No specialty named: the admin's own study, through the `DOCTOR_STUDY` port. Distances are never on a doctor's
+  route. Connector tool `probe_search`.
 - **Reads** (`SearchReadService`, exported for learning's search routes): every read takes a scope (specialty and
   depth); live versions only; keyword and meaning legs are read separately and merged keyword-first, one hit per block
   (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its

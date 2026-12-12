@@ -28,6 +28,7 @@ import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
 import { SearchIndexer } from './service/search-indexer.service';
 import { SearchIndexService } from './service/search-index.service';
+import { SearchProbeService } from './service/search-probe.service';
 import { SearchReadService } from './service/search-read.service';
 import { GroundingReadService } from './service/grounding-read.service';
 import { SEARCH_READS } from './repository/search-reads';
@@ -51,6 +52,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     SearchIndexer,
     SearchIndexService,
     SearchReadService,
+    SearchProbeService,
     GroundingReadService,
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
