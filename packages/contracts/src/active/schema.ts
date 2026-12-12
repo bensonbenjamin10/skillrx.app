@@ -178,7 +178,8 @@ const Token = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/, 'expected a lowercase t
 /** `proof.json` (04 §2.5): the content side's checks, a signed self-declaration Alpha cannot re-run. */
 export const ActiveProof = z
   .object({
-    builtAt: z.string().datetime({ offset: true }),
+    // zod 3's datetime({ offset: true }), which Alpha runs: seconds optional, offsets +05:30, +0530 or +05.
+    builtAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}(?::?\d{2})?)$/, 'expected an ISO date-time with an offset'),
     runtime: ActiveRuntime,
     scienceCheck: z
       .object({

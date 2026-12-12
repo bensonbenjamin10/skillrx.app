@@ -123,9 +123,9 @@ const Env = z.object({
    * Alpha active lessons (ADR-0008 §6). The Ed25519 PUBLIC keys a lesson export may be signed with, as JSON keyId → raw
    * 32-byte key in base64 (Alpha's ACTIVE_LESSON_PUBLISHER_KEYS format). Unset or invalid: no lesson can be imported.
    */
-  ACTIVE_LESSON_PUBLISHER_KEYS: z.string().optional(),
+  ACTIVE_LESSON_PUBLISHER_KEYS: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
   /** The HMAC key of lesson run links (at least 32 characters: `openssl rand -base64 48`). Unset: no lesson can be opened. */
-  ACTIVE_LESSON_RUN_SECRET: z.string().min(32, 'ACTIVE_LESSON_RUN_SECRET is at least 32 characters').optional(),
+  ACTIVE_LESSON_RUN_SECRET: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(32, 'ACTIVE_LESSON_RUN_SECRET is at least 32 characters').optional()),
   /** Hosts a lesson export may be imported from by url (comma-separated hostnames). Empty: none. Every file is checked against the signature. */
   ACTIVE_LESSON_SOURCE_HOSTS: z
     .string()

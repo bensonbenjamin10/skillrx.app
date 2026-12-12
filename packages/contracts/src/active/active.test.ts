@@ -83,6 +83,12 @@ describe('active lessons: the copy is pinned to Alpha', () => {
     expect(extra.ok).toBe(false);
   });
 
+  it('reads a proof time as Alpha does (zod 3): seconds optional, offsets with or without a colon', () => {
+    for (const builtAt of ['2026-11-27T16:20:00+05:30', '2026-11-27T16:20+05:30', '2026-11-27T16:20:00+0530', '2026-11-27T10:50:00Z'])
+      expect(checkActivePackage(intent.manifest, intent.tutor, { ...(intent.proof as object), builtAt }).ok).toBe(true);
+    expect(checkActivePackage(intent.manifest, intent.tutor, { ...(intent.proof as object), builtAt: '27 Nov 2026' }).ok).toBe(false);
+  });
+
   it('reads bridge messages and checks them against the manifest', () => {
     const manifest = {
       moments: intent.manifest.moments as never,

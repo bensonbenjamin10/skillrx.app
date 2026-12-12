@@ -162,18 +162,41 @@ describe('running an active lesson', () => {
   });
 });
 
+describe('a signed-off lesson cannot change behind its pin', () => {
+  it('keeps each signed manifest apart, even over the same files, and checks the documents it reads back', async () => {
+    const a = exportOf(key);
+    remote.urls = a.urls;
+    const pinA = (await svc().importLesson('ie-a', body, actor)).sha256;
+    const b = exportOf(key, { edit: (m) => (m.title = 'Infective endocarditis, corrected') });
+    expect(b.contentHash).toBe(a.contentHash);
+    remote.urls = b.urls;
+    await svc().importLesson('ie-b', body, actor);
+    notes.t = [{ id: 'ie-a', sha256: pinA }];
+    // A fresh service (as after a restart) reads lesson A's own documents, not B's.
+    expect((await svc().run('t', 'ie-a', 'd1')).title).toBe('Infective endocarditis');
+    // Documents changed in the bucket are refused, not believed.
+    const docsKey = `active/${a.contentHash}/docs-${pinA}.json`;
+    const stored = JSON.parse(Buffer.from((await store.get(docsKey))!.bytes).toString());
+    stored.manifest.title = 'Tampered';
+    await store.put(docsKey, Buffer.from(JSON.stringify(stored)), 'application/json');
+    expect(await message(svc().run('t', 'ie-a', 'd1'))).toMatch(/^NOT_FOUND/);
+  });
+});
+
 describe('run tokens and headers', () => {
   it('reads back what it mints, and nothing else', () => {
     const t = mintRunToken({ mediaId: 'ie-lesson-01', pin: 'a'.repeat(64), contentHash: 'b'.repeat(64), exp: 1100 }, SECRET, 1000);
     expect(readRunToken(t, SECRET, 1000)).toMatchObject({ ok: true, claims: { mediaId: 'ie-lesson-01', exp: 1100 } });
     expect(readRunToken(t, `${SECRET}x`, 1000)).toEqual({ ok: false, reason: 'signature' });
     expect(readRunToken(t, SECRET, 1100)).toEqual({ ok: false, reason: 'expired' });
+    expect(readRunToken(mintRunToken({ mediaId: 'x', pin: 'a'.repeat(64), contentHash: 'b'.repeat(64), exp: 1100 }, SECRET, 1000), SECRET, 1000).ok).toBe(true);
     expect(() => mintRunToken({ mediaId: 'x-1', pin: 'a'.repeat(64), contentHash: 'b'.repeat(64), exp: 1000 + 7201 }, SECRET, 1000)).toThrow(RangeError);
   });
 
   it('names the run path in the CSP and only the learner web as a frame', () => {
     const csp = runCsp('https://core.skillrx.app/v1/active/r/T/', frameAncestors(['https://skillrx.app', 'not an origin'], false));
     expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain('sandbox allow-scripts');
     expect(csp).toContain('connect-src https://core.skillrx.app/v1/active/r/T/');
     expect(csp).toContain('frame-ancestors https://skillrx.app;');
     expect(frameAncestors([], false)).toBe("'none'");

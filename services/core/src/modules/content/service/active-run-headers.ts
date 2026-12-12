@@ -22,6 +22,8 @@ export function frameAncestors(origins: readonly string[], local: boolean): stri
 export function runCsp(base: string, ancestors: string): string {
   return [
     "default-src 'none'",
+    // Run in an opaque origin even when opened directly or in the native WebView, never as the API's own origin.
+    'sandbox allow-scripts',
     `script-src ${base}`,
     `style-src ${base} 'unsafe-inline'`,
     `img-src ${base} data:`,

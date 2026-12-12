@@ -12,7 +12,8 @@ const VERSION = 1;
 const ISSUER = 'skillrx';
 const DOMAIN = 'skillrx-active-run.v1.';
 const SKEW_SEC = 60;
-const MEDIA_ID = /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/;
+/** A media id (ContentId's shape: 1–64 characters). */
+const MEDIA_ID = /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$|^[a-z0-9]$/;
 const HEX64 = /^[0-9a-f]{64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** The whole token's grammar, matched before anything is decoded (and the run path's token part). */

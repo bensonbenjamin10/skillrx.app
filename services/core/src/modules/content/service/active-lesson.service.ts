@@ -8,7 +8,7 @@ import type { MediaRecord } from '../domain/media';
 import type { Actor } from '../domain/model';
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { TOPICS, type Topics } from '../repository/topics';
-import { checkLessonExport, sha256Hex } from './active-lesson-check';
+import { checkLessonExport, docsMatchPin, sha256Hex } from './active-lesson-check';
 import { parsePublisherKeys, type PublisherKeys } from './active-lesson-keys';
 import { fetchLessonDocs, fetchLessonFiles, type LessonSource } from './active-lesson-fetch';
 import { mintRunToken, readRunToken, RUN_TOKEN_MAX_SEC } from './active-run-token';
@@ -21,8 +21,10 @@ const RUN_WINDOW_MS = 10 * 60 * 1000;
 /** File reads per run per minute (a lesson is ~40 files; seeking its sounds adds range reads). */
 const READS_PER_RUN_MINUTE = 600;
 const RUN_SECRET_MIN = 32;
-/** Signed documents kept in memory, by pin (they never change under a pin). */
+/** Signed documents kept in memory, by pin (checked against it when loaded; they never change under a pin). */
 const DOCS_CACHE = 64;
+/** Checked file bytes kept in memory, so a range read or a reload does not fetch and hash the whole file again. */
+const FILE_CACHE_BYTES = 48 * 1024 * 1024;
 
 export interface ServedLessonFile {
   data: Buffer;
@@ -41,6 +43,9 @@ export class ActiveLessonService {
   private readonly runs = new Map<string, number[]>();
   private readonly reads = new Map<string, number[]>();
   private readonly docs = new Map<string, LessonDocs>();
+  /** By file sha256 (content-addressed: a hit is the very bytes the manifest names). Oldest first. */
+  private readonly files = new Map<string, Buffer>();
+  private filesBytes = 0;
 
   constructor(
     @Inject(MEDIA) private readonly library: MediaLibrary,
@@ -74,7 +79,7 @@ export class ActiveLessonService {
 
     await fetchLessonFiles(source, pkg.files, async (file, bytes) => this.put(store, lessonFileKey(pkg.manifest.contentHash, file.path), bytes, activeContentType(file.path)!));
     const docs: LessonDocs = { manifest: pkg.manifest, tutor: pkg.tutor, proof: pkg.proof, signature: pkg.signature };
-    await this.put(store, lessonDocsKey(pkg.manifest.contentHash), Buffer.from(JSON.stringify(docs), 'utf8'), 'application/json');
+    await this.put(store, lessonDocsKey(pkg.manifest.contentHash, pkg.pin), Buffer.from(JSON.stringify(docs), 'utf8'), 'application/json');
 
     const record: Omit<MediaRecord, 'createdAt' | 'updatedAt'> = {
       id,
@@ -145,18 +150,39 @@ export class ActiveLessonService {
     if (!lesson || lesson.kind !== 'active-lesson' || lesson.status !== 'ready' || lesson.sha256 !== claims.pin || lesson.providerRef !== claims.contentHash) throw notFound;
     const file = (await this.lessonDocs(lesson)).manifest.files.find((f: ActiveFile) => f.path === path);
     if (!file) throw notFound;
-    const found = await this.store.get(lessonFileKey(claims.contentHash, path)).catch((e: Error) => {
-      log.error('MEDIA_READ_FAILED', 'could not read a lesson file', { id: lesson.id, path, cause: e.name, error: e.message });
+    const data = await this.checkedFile(lesson, claims.contentHash, file);
+    if (!data) throw notFound;
+    return { data, contentType, sha256: file.sha256 };
+  }
+
+  /** A file's bytes, checked against its signed sha256 once and then kept in memory; null when the bucket no longer holds them. */
+  private async checkedFile(lesson: MediaRecord, contentHash: string, file: ActiveFile): Promise<Buffer | null> {
+    const hit = this.files.get(file.sha256);
+    if (hit) {
+      this.files.delete(file.sha256);
+      this.files.set(file.sha256, hit);
+      return hit;
+    }
+    const found = await this.store!.get(lessonFileKey(contentHash, file.path)).catch((e: Error) => {
+      log.error('MEDIA_READ_FAILED', 'could not read a lesson file', { id: lesson.id, path: file.path, cause: e.name, error: e.message });
       return null;
     });
     const data = found ? Buffer.from(found.bytes) : null;
-    const sha256 = data ? sha256Hex(data) : null;
-    if (!data || data.length !== file.bytes || sha256 !== file.sha256) {
-      if (found) log.error('MEDIA_LESSON_TAMPERED', 'a lesson file in the bucket no longer matches its signed manifest', { id: lesson.id, path });
-      else log.error('MEDIA_OBJECT_MISSING', 'a lesson file is missing from the bucket', { id: lesson.id, path });
-      throw notFound;
+    if (!data || data.length !== file.bytes || sha256Hex(data) !== file.sha256) {
+      if (found) log.error('MEDIA_LESSON_TAMPERED', 'a lesson file in the bucket no longer matches its signed manifest', { id: lesson.id, path: file.path });
+      else log.error('MEDIA_OBJECT_MISSING', 'a lesson file is missing from the bucket', { id: lesson.id, path: file.path });
+      return null;
     }
-    return { data, contentType, sha256: sha256! };
+    if (data.length <= FILE_CACHE_BYTES / 4) {
+      this.files.set(file.sha256, data);
+      this.filesBytes += data.length;
+      for (const [k, v] of this.files) {
+        if (this.filesBytes <= FILE_CACHE_BYTES) break;
+        this.files.delete(k);
+        this.filesBytes -= v.length;
+      }
+    }
+    return data;
   }
 
   /** The browser origins that may frame a run, and whether this is a local server (localhost may too). */
@@ -186,16 +212,22 @@ export class ActiveLessonService {
     }
   }
 
-  /** The signed documents stored at import, cached by pin. */
+  /** The signed documents stored at import, checked against the entry's pin (from the database), then cached by pin. */
   private async lessonDocs(lesson: MediaRecord): Promise<LessonDocs> {
     const cached = this.docs.get(lesson.sha256);
     if (cached) return cached;
-    const found = this.store ? await this.store.get(lessonDocsKey(lesson.providerRef!)).catch(() => null) : null;
-    if (!found) {
-      log.error('MEDIA_OBJECT_MISSING', 'a lesson\'s documents are missing from the bucket', { id: lesson.id });
-      throw new AppError('DEPENDENCY_UNAVAILABLE', 'This lesson could not be opened just now.');
+    const found = this.store ? await this.store.get(lessonDocsKey(lesson.providerRef!, lesson.sha256)).catch(() => null) : null;
+    let docs: LessonDocs | null = null;
+    try {
+      docs = found ? (JSON.parse(Buffer.from(found.bytes).toString('utf8')) as LessonDocs) : null;
+    } catch {
+      docs = null;
     }
-    const docs = JSON.parse(Buffer.from(found.bytes).toString('utf8')) as LessonDocs;
+    if (!docs || !docsMatchPin(docs, lesson.sha256, lesson.providerRef!)) {
+      if (found) log.error('MEDIA_LESSON_TAMPERED', 'a lesson\'s documents in the bucket no longer match its pin', { id: lesson.id });
+      else log.error('MEDIA_OBJECT_MISSING', 'a lesson\'s documents are missing from the bucket', { id: lesson.id });
+      throw new AppError('NOT_FOUND', 'This lesson could not be opened.');
+    }
     if (this.docs.size >= DOCS_CACHE) this.docs.delete(this.docs.keys().next().value!);
     this.docs.set(lesson.sha256, docs);
     return docs;
@@ -206,7 +238,9 @@ export class ActiveLessonService {
     const since = now.getTime() - ms;
     const recent = (window.get(key) ?? []).filter((t) => t > since);
     if (recent.length >= limit) {
-      log.warn('MEDIA_LESSON_LIMIT', 'a lesson limit was reached', { kind: window === this.runs ? 'run' : 'read' });
+      if (recent.length === limit) log.warn('MEDIA_LESSON_LIMIT', 'a lesson limit was reached', { kind: window === this.runs ? 'run' : 'read' });
+      recent.push(now.getTime());
+      window.set(key, recent.slice(-limit - 1));
       throw new AppError('RATE_LIMITED', message);
     }
     recent.push(now.getTime());

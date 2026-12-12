@@ -8,8 +8,12 @@ import type { ActiveFile, ActiveManifest, ActiveProof, ActiveSignature, ActiveTu
 
 /** A served file of a package, as the content side exported it. */
 export const lessonFileKey = (contentHash: string, path: string): string => `active/${contentHash}/package/${path}`;
-/** The four signed documents together, as stored at import (read back to serve a run and, later, to ground Rx). */
-export const lessonDocsKey = (contentHash: string): string => `active/${contentHash}/package.json`;
+/**
+ * The four signed documents of ONE signed manifest, keyed by its pin (two signed manifests may share a contentHash: the
+ * same files with a corrected tutor pack or title). Read back to serve a run and, later, to ground Rx, and checked
+ * against the pin each time they are loaded.
+ */
+export const lessonDocsKey = (contentHash: string, pin: string): string => `active/${contentHash}/docs-${pin}.json`;
 
 /** What the library keeps of a lesson besides its files. The tutor pack is for the server only, never served. */
 export interface LessonDocs {

@@ -36,7 +36,7 @@ export async function fetchLessonDocs(s: LessonSource): Promise<RawLessonDocs> {
 async function readJson(s: LessonSource, name: string, optional: boolean): Promise<unknown> {
   let bytes: Uint8Array;
   try {
-    bytes = await s.remote.fetch(new URL(name, s.from), { maxBytes: DOC_MAX_BYTES, allowHost: allowed(s) });
+    bytes = await s.remote.fetch(new URL(name, s.from), { maxBytes: DOC_MAX_BYTES, allowHost: allowed(s), accept: 'application/json' });
   } catch (e) {
     if (optional && e instanceof RemoteFileFailure && e.code === 'REMOTE_REFUSED') return undefined;
     throw failure(e, name);
@@ -54,17 +54,24 @@ async function readJson(s: LessonSource, name: string, optional: boolean): Promi
  */
 export async function fetchLessonFiles(s: LessonSource, files: readonly ActiveFile[], keep: (file: ActiveFile, bytes: Uint8Array) => Promise<void>): Promise<void> {
   const queue = [...files];
+  let failed = false;
   const worker = async (): Promise<void> => {
-    for (let file = queue.shift(); file; file = queue.shift()) {
+    for (let file = queue.shift(); file && !failed; file = queue.shift()) {
       let bytes: Uint8Array;
       try {
-        bytes = await s.remote.fetch(new URL(`package/${file.path}`, s.from), { maxBytes: file.bytes, allowHost: allowed(s) });
+        bytes = await s.remote.fetch(new URL(`package/${file.path}`, s.from), { maxBytes: file.bytes, allowHost: allowed(s), accept: '*/*' });
       } catch (e) {
+        failed = true;
         throw failure(e, `package/${file.path}`);
       }
-      if (bytes.byteLength !== file.bytes || sha256Hex(bytes) !== file.sha256)
+      if (bytes.byteLength !== file.bytes || sha256Hex(bytes) !== file.sha256) {
+        failed = true;
         throw validationFailed([{ path: `package/${file.path}`, message: 'differs from the signed manifest (changed after signing, or a broken copy)' }]);
-      await keep(file, bytes);
+      }
+      await keep(file, bytes).catch((e: unknown) => {
+        failed = true;
+        throw e;
+      });
     }
   };
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker));
