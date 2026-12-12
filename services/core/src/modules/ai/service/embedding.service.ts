@@ -29,6 +29,11 @@ export class EmbeddingService {
 
   constructor(@Inject(AI) private readonly port: AiPort | null) {}
 
+  /** False without an AI key: callers that poll (the indexer) skip quietly instead of failing each time. */
+  get configured(): boolean {
+    return this.port !== null;
+  }
+
   /** Passages to index, split into vendor-sized batches; all or nothing (the indexer retries the lot later). */
   async documents(purpose: string, texts: readonly string[], timeoutMs?: number): Promise<Embedded> {
     if (!this.port) return this.fail(purpose, 'AI_NOT_CONFIGURED', 0);

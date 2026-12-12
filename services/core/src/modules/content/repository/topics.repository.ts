@@ -7,6 +7,7 @@ import { DB } from '../../../platform/database.module';
 import type { Decision } from '../domain/lifecycle';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
+import { indexLiveVersion, unindexTopic } from './search-index.repository';
 import type { Actor, LiveTopic, MutateResult, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
@@ -127,8 +128,12 @@ export class DrizzleTopics implements Topics {
   }
 
   /** A version's document as v2: a version stored as v1 is upgraded for reading, its stored row untouched (ADR-0008 §1). */
-  async document(versionId: string): Promise<TopicDocument | null> {
-    const [r] = await this.handle.db.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
+  document(versionId: string): Promise<TopicDocument | null> {
+    return this.documentIn(this.handle.db, versionId);
+  }
+
+  private async documentIn(q: Q, versionId: string): Promise<TopicDocument | null> {
+    const [r] = await q.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
     return r ? upgradeStored(r.d as TopicDocument | TopicDocumentV1) : null;
   }
 
@@ -198,10 +203,13 @@ export class DrizzleTopics implements Topics {
           })
           .where(eq(topicVersions.id, draft!.id));
         await setTopic({ liveVersionId: draft!.id, withdrawnAt: null, chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
+        // The search index changes with the live version, in the same transaction (ADR-0014).
+        await indexLiveVersion(tx, t.id, draft!.id, d.placement.chapterId, (await this.documentIn(tx, draft!.id))!, now);
         break;
       case 'withdraw':
         await tx.update(topicVersions).set({ withdrawnAt: now, withdrawReason: d.reason, updatedAt: now }).where(eq(topicVersions.id, t.liveVersionId!));
         await setTopic({ liveVersionId: null, withdrawnAt: now });
+        await unindexTopic(tx, t.id);
         break;
     }
     await writeAudit(tx, actor, { action: d.audit.action, target: `topic:${t.slug}`, version: d.audit.version, detail: d.audit.detail }, now);

@@ -16,8 +16,7 @@ for (const path of listed) {
     // deleted in the working tree but still in the index
   }
 }
-// Size budgets apply to source, not to generated JSON snapshots.
-const violations = checkAll(files.filter((f) => !(f.path.endsWith('.json') && f.path.includes('/drizzle/meta/') && !f.path.endsWith('_journal.json'))));
+const violations = checkAll(files);
 if (violations.length) {
   for (const v of violations) console.error(`✗ [${v.rule}] ${v.path}: ${v.message}`);
   console.error(`\n${violations.length} rule violation(s). Follow the rule or change it with an ADR (CLAUDE.md §3).`);

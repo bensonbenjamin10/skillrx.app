@@ -105,6 +105,11 @@ const Env = z.object({
    * time has come and sends it by push and WhatsApp. Off by default, so staging sends only when turned on.
    */
   REMINDERS_ENABLED: flag,
+  /**
+   * The search index's upkeep (content, ADR-0014): on, this process checks each minute for live notes not yet indexed
+   * and passages waiting for their vectors. On by default; tests turn it off and call the indexer's tick themselves.
+   */
+  SEARCH_INDEXER_ENABLED: flagOn,
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

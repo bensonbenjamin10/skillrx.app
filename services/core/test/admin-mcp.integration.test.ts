@@ -149,13 +149,19 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'reindex_search']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
     const ai = (await tool(conn.access, 'check_ai')).structuredContent.view;
     expect(ai.title).toBe('Rx’s AI is not answering');
     expect(ai.facts[0].value).toBe('No AI key is set on this deployment');
+    // The search index: counts for every live note; a retry preview refuses a note that is not live and changes nothing.
+    const idx = await tool(conn.access, 'check_search_index');
+    expect(idx.structuredContent.view.facts.map((f: Json) => f.label)).toContain('Findable by meaning');
+    const retry = await tool(conn.access, 'reindex_search', {});
+    expect(retry.structuredContent.view.title).toMatch(/Retry refused passages for every note/);
+    expect((await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' })).isError).toBe(true);
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);

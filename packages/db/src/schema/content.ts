@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { type AnyPgColumn, boolean, check, foreignKey, index, integer, jsonb, pgSchema, smallint, text, timestamp, unique, uniqueIndex, uuid, type PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, check, customType, foreignKey, index, integer, jsonb, pgSchema, smallint, text, timestamp, unique, uniqueIndex, uuid, vector, type PgTableExtraConfigValue } from 'drizzle-orm/pg-core';
 
 /** The content context owns this schema. No other context reads these tables (CLAUDE.md §2). */
 export const content = pgSchema('content');
@@ -172,5 +172,63 @@ export const media = content.table(
     check('media_status_ck', sql`${t.status} in ('ready', 'processing', 'unavailable')`),
     check('media_image_size_ck', sql`${t.kind} <> 'image' or (${t.width} > 0 and ${t.height} > 0)`),
     check('media_video_ck', sql`${t.kind} <> 'video' or (${t.provider} in ('youtube', 'cloudflare-stream', 'vimeo') and ${t.providerRef} is not null and ${t.title} is not null and ${t.durationSec} > 0)`),
+  ],
+);
+
+/** Postgres full-text vector; written only by the generated column below. */
+const tsvector = customType<{ data: string }>({ dataType: () => 'tsvector' });
+
+/**
+ * The search index (ADR-0014): one row per passage of a LIVE, signed-off version, cut by block type (a table by row,
+ * a list by item groups; questions by stem only, never their options, answers or explanations). Written in the publish
+ * transaction, replaced on republish, removed on withdraw; every read also joins `topics.live_version_id` so a stale
+ * row is never served. `embedding` (768, the model in `embed_model`) is filled by the in-process indexer; until then
+ * the row is found by keywords only. `tsv`: exact words (`simple`, weight A for the section, B for the text) plus
+ * English stems (weight C), so DKA, IgA and HbA1c match as typed and "infections" finds "infection".
+ */
+export const searchPassages = content.table(
+  'search_passages',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    topicId: uuid('topic_id').notNull().references(() => topics.id),
+    versionId: uuid('version_id').notNull().references(() => topicVersions.id),
+    bookId: uuid('book_id').notNull().references(() => books.id),
+    kind: text('kind').notNull(),
+    /** The block id, or the question id for a question. */
+    anchorId: text('anchor_id').notNull(),
+    /** The part (table row, first list item of the group) the passage starts at. */
+    part: text('part'),
+    seq: smallint('seq').notNull(),
+    blockType: text('block_type').notNull(),
+    /** The topic's title, for the text that is embedded and for results. */
+    title: text('title').notNull(),
+    section: text('section'),
+    text: text('text').notNull(),
+    pageFrom: integer('page_from'),
+    pageTo: integer('page_to'),
+    /** The depths that see the passage; null: every depth. */
+    segments: text('segments').array(),
+    /** SHA-256 of the embedded text; an unchanged passage keeps its vector on republish. */
+    textHash: text('text_hash').notNull(),
+    tsv: tsvector('tsv')
+      .notNull()
+      .generatedAlwaysAs(
+        sql`setweight(to_tsvector('simple'::regconfig, coalesce(section, '')), 'A') || setweight(to_tsvector('simple'::regconfig, text), 'B') || setweight(to_tsvector('english'::regconfig, coalesce(section, '') || ' ' || text), 'C')`,
+      ),
+    embedding: vector('embedding', { dimensions: 768 }),
+    embedModel: text('embed_model'),
+    embeddedAt: timestamp('embedded_at', { withTimezone: true }),
+    /** Embedding failures in a row; the indexer backs off a passage that keeps failing. */
+    embedFailures: smallint('embed_failures').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('search_passages_version_anchor_uq').on(t.versionId, t.kind, t.anchorId, t.seq),
+    index('search_passages_book_idx').on(t.bookId),
+    index('search_passages_topic_idx').on(t.topicId),
+    index('search_passages_tsv_idx').using('gin', t.tsv),
+    index('search_passages_unembedded_idx').on(t.createdAt).where(sql`${t.embedding} is null`),
+    check('search_passages_kind_ck', sql`${t.kind} in ('block', 'question')`),
+    check('search_passages_embedded_ck', sql`(${t.embedding} is null) = (${t.embedModel} is null)`),
   ],
 );
