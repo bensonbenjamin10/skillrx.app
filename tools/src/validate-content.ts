@@ -79,9 +79,20 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
 // Every JSON under content/ is exempt from the size budget (ADR-0003), so every one must be validated here:
 // content/<subject>/book.json plus its topics, and nothing anywhere else.
 const root = join(here, '../../content');
-const tuningRead = AuthoringTuning.safeParse(JSON.parse(readFileSync(join(root, 'tuning.json'), 'utf8')));
-if (!tuningRead.success) fail('tuning.json', JSON.stringify(tuningRead.error.issues));
-const tuning = tuningRead.success ? tuningRead.data : undefined;
+function readTuning(): AuthoringTuning | undefined {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(join(root, 'tuning.json'), 'utf8'));
+  } catch (e) {
+    const missing = (e as NodeJS.ErrnoException).code === 'ENOENT';
+    fail('tuning.json', missing ? 'missing; the authoring tuning lives in content/tuning.json (ADR-0012 §1a)' : `is not valid JSON: ${(e as Error).message}`);
+    return undefined;
+  }
+  const r = AuthoringTuning.safeParse(raw);
+  if (!r.success) for (const i of r.error.issues) fail('tuning.json', `${i.path.join('.') || '(root)'}: ${i.message}`);
+  return r.success ? r.data : undefined;
+}
+const tuning = readTuning();
 let topics = 0;
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (entry.isDirectory()) {

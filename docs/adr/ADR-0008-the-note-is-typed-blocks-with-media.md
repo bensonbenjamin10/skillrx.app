@@ -1,5 +1,9 @@
 # ADR-0008 — The note is a typed block model with media, native from day one
 
+> **Lessons superseded (12 Dec 2026):** everything here about active lessons as Alpha packages (§1 table row, §3, §4, §5,
+> §6, §12 and the draft `ActiveLessonBlock`) is replaced by [ADR-0012](ADR-0012-lessons-are-our-own-steps-in-the-note.md):
+> a lesson is our own typed steps inside the note. The rest of this ADR stands.
+
 - **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Founder's answers recorded at the end (D-33); the rest keep their defaults until he answers.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)

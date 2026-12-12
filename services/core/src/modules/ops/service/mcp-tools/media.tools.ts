@@ -17,10 +17,10 @@ const listMedia = readTool({
   name: 'list_media',
   title: 'List the media library',
   description:
-    'Lists pictures and videos (and later lessons) in the media library, newest first: id, size or length, licence, credit and the sha256 a note pins. To use a picture in a note, copy its sha256, width and height into the image block\'s `asset`; for a video, its id and sha256 into the video block\'s `video` pin.',
+    'Lists pictures and videos in the media library (active lessons are written in the note itself, not kept here), newest first: id, size or length, licence, credit and the sha256 a note pins. To use a picture in a note, copy its sha256, width and height into the image block\'s `asset`; for a video, its id and sha256 into the video block\'s `video` pin.',
   capability: 'content.read',
   tier: 'read',
-  input: z.object({ kind: z.enum(['image', 'video', 'active-lesson']).optional() }),
+  input: z.object({ kind: z.enum(['image', 'video']).optional() }),
   async run({ api }, { kind }) {
     const all = (await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: M })).media.filter((m) => !kind || m.kind === kind);
     return {

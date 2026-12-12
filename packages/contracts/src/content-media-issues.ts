@@ -82,6 +82,20 @@ function* spanLinks(value: unknown, path: Path): Generator<{ path: Path; span: R
   for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') yield* spanLinks(v, [...path, k]);
 }
 
+/**
+ * A lesson follows reading and closes its section (ADR-0012 §1a): never before the section's text, and nothing but its
+ * questions between it and the next section, the summary or the end.
+ */
+function lessonPlacement(blocks: ReadonlyArray<Record<string, unknown>>, i: number, add: Add): void {
+  const prev = blocks[i - 1];
+  if (!prev || prev.type === 'heading') add(['blocks', i], 'a lesson comes after the reading it practises, never first in a section');
+  for (let j = i + 1; j < blocks.length; j++) {
+    const b = blocks[j]!;
+    if ((b.type === 'heading' && b.level === 1) || b.type === 'summary') break;
+    if (b.type !== 'question') return add(['blocks', i], 'a lesson closes its section; move it after the section\'s reading (only its questions may follow)');
+  }
+}
+
 /** The v2 rules: part ids, anchors and play ranges, licences, chapters, alt text and the topic's media budget. */
 export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
   const blocks = new Map(d.blocks.map((b) => [b.id, b] as const));
@@ -98,7 +112,10 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
       partsOf(b).forEach((x, j) => (seen.has(x.id) ? add([...at, f, j, 'id'], `part id "${x.id}" is used more than once in this block`) : seen.add(x.id)));
     }
     sourceIssues(b, at, add);
-    if (b.type === 'active-lesson') lessonIssues(b as unknown as Parameters<typeof lessonIssues>[0], at, add);
+    if (b.type === 'active-lesson') {
+      lessonIssues(b as unknown as Parameters<typeof lessonIssues>[0], at, add);
+      lessonPlacement(d.blocks, i, add);
+    }
     if (b.type === 'image' || b.type === 'labelled-image') {
       images++;
       if ((b.kind === 'diagram' || b.kind === 'flowchart') && !b.longDescription)

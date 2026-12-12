@@ -218,6 +218,37 @@ for `redrawn`), `page`?, `credit` (the line learners see), `retrievedAt` (a date
 Benson obtains the rights holder's permission for each (ADR-0011); a no-derivatives source cannot be `redrawn` or
 `generated`.
 
+An `active-lesson` block's steps (ADR-0012). Every step has `kind`, `id`, `prompt` (≤ 300), `why` (rich, shown once it
+is answered), and optional `hint` (≤ 300) and `adds` (rich: a line the case gains when the step opens). Then, per kind:
+
+| Kind | Fields | Rules (`documentIssues`) |
+| --- | --- | --- |
+| `sort` | `bins` 2–4 `{id, label}`; `items` 2–8 `{id, text, bin, why}` (`why` said when it lands in the wrong box) | every item names a box in the step; every box gets an item |
+| `pick` | `options` 2–5 `{id, text, right, why?}` | exactly one `right`; every wrong option has a `why` |
+| `order` | `items` 3–7 `{id, text}`, written in the right order (the app shuffles) | |
+| `reveal` | `answer` (rich) | |
+
+Across the block, every part id is unique and no two boxes, options or items in a step read the same. The lesson
+follows reading: it never directly follows a heading, and only questions sit between it and the next level-1 heading,
+the summary or the end. Fictional example:
+
+```jsonc
+{
+  "type": "active-lesson", "id": "b-shapes", "title": "Sort the shapes", "minutes": 4,
+  "reason": "Applying the rule to findings teaches it better than reading it.",
+  "intro": "Sort, then pick.", "case": "A box of shapes.",
+  "steps": [
+    { "kind": "sort", "id": "st-sort", "prompt": "Which box?", "why": "Corners decide it.",
+      "bins": [{ "id": "bin-round", "label": "Round" }, { "id": "bin-corner", "label": "Corners" }],
+      "items": [{ "id": "it-circle", "text": "Circle", "bin": "bin-round", "why": "No corners." },
+                { "id": "it-square", "text": "Square", "bin": "bin-corner", "why": "Four corners." }] },
+    { "kind": "pick", "id": "st-pick", "prompt": "Three sides?", "hint": "Count them.", "why": "Tri means three.",
+      "options": [{ "id": "op-tri", "text": "Triangle", "right": true }, { "id": "op-sq", "text": "Square", "why": "Four sides." }] }
+  ],
+  "fallback": "Round things are circles; things with corners are polygons."
+}
+```
+
 An `algorithm` block, for example (fictional):
 
 ```jsonc

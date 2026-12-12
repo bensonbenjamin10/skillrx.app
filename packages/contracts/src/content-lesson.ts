@@ -48,7 +48,7 @@ export function defineLesson<B extends z.ZodRawShape, R extends z.ZodType>(obj: 
   /** Put each finding in its box: 2–4 boxes, 2–8 findings, each belonging to one box. */
   const SortStep = step('sort', {
     bins: z.array(obj({ id: Id, label: line(60) })).min(2).max(4),
-    items: z.array(obj({ id: Id, text: line(160), bin: Id, /** Said when it is put in the wrong box. */ why: line(300).optional() })).min(2).max(8),
+    items: z.array(obj({ id: Id, text: line(160), bin: Id, /** Said when it is put in the wrong box. */ why: line(300) })).min(2).max(8),
   });
   /** Choose one: 2–5 options, exactly one right; every wrong option says why it is wrong. */
   const PickStep = step('pick', {
@@ -95,15 +95,26 @@ export function lessonPartIds(b: { steps?: ReadonlyArray<Step> }): string[] {
 
 type Path = (string | number)[];
 
-/** The rules a per-field schema cannot say: ids unique in the block, every box used, one right option, reasons on wrong ones. */
+/** The rules a per-field schema cannot say: ids unique in the block, texts unique in a step, every box used, one right option, reasons on wrong ones. */
 export function lessonIssues(b: { steps: ReadonlyArray<Step> }, at: Path, add: (path: Path, message: string) => void): void {
   const seen = new Set<string>();
-  for (const id of lessonPartIds(b)) {
-    if (seen.has(id)) add([...at, 'steps'], `part id "${id}" is used more than once in this lesson`);
+  const once = (id: string, path: Path) => {
+    if (seen.has(id)) add([...path, 'id'], `part id "${id}" is used more than once in this lesson`);
     seen.add(id);
-  }
+  };
   b.steps.forEach((s, i) => {
     const p = [...at, 'steps', i];
+    once(s.id, p);
+    for (const f of ['bins', 'options', 'items'] as const) {
+      const parts = (s[f] as Array<{ id: string; text?: string; label?: string }> | undefined) ?? [];
+      const texts = new Set<string>();
+      parts.forEach((x, j) => {
+        once(x.id, [...p, f, j]);
+        const t = (x.text ?? x.label ?? '').trim().toLowerCase();
+        if (t && texts.has(t)) add([...p, f, j], `"${x.text ?? x.label}" appears twice in this step; a doctor cannot tell them apart`);
+        texts.add(t);
+      });
+    }
     if (s.kind === 'sort') {
       const bins = new Set((s.bins as Array<{ id: string }>).map((x) => x.id));
       const items = s.items as Array<{ bin: string }>;
