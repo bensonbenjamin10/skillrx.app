@@ -8,8 +8,6 @@ import { MEANING_FLOOR, SearchReadService } from './search-read.service';
 
 /** Blocks listed per leg. */
 const EACH = 12;
-/** Meaning rows read: a table is a passage per row, so more rows than blocks are needed. */
-const MEANING_ROWS = 60;
 const EXCERPT = 180;
 
 /**
@@ -36,8 +34,8 @@ export class SearchProbeService {
     // Nothing published there (or a mistyped id): said so, and no model call is spent on it.
     if (book === null) return { ...head, book, embedded: false, meaningFailed: false, keywordFailed: false, hits: [] };
     const embedded = await this.embeddings.query('search.probe', b.q);
-    const { keyword, meaning } = await this.reads.legs(scope, b.q, embedded.ok ? { vector: embedded.vector, model } : null, MEANING_ROWS);
-    const hits = probeHits(keyword ?? [], meaning ?? [], MEANING_FLOOR, EACH).map((h) => {
+    const { keyword, meaning } = await this.reads.legs(scope, b.q, embedded.ok ? { vector: embedded.vector, model } : null);
+    const hits = probeHits((keyword ?? []).map((r) => ({ ...r, unread: r.embedModel !== model })), meaning, MEANING_FLOOR, EACH).map((h) => {
       const flat = h.row.text.replace(/\s+/g, ' ').trim();
       return {
         topic: h.row.topicSlug,

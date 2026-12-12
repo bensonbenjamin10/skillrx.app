@@ -59,9 +59,17 @@ export class GroundingReadService {
   ) {}
 
   /** Null: the topic is not live, or the anchor is not a block, part, cell or range this doctor is shown in it. */
-  async gather(scope: SearchScope, at: ({ topic: string; block: string | null } & Selection) | null, question: string, vector: QueryVector | null): Promise<Grounding | null> {
+  async gather(
+    scope: SearchScope,
+    at: ({ topic: string; block: string | null } & Selection) | null,
+    question: string,
+    vector: QueryVector | null,
+    /** Asked of all notes and nothing found: searched again with these words (a follow-up falls back to the question before it). */
+    orElse: { question: string; vector: QueryVector | null } | null = null,
+  ): Promise<Grounding | null> {
     if (!at) {
-      const found = await this.search.passages(scope, question, vector, SEARCH_WIDE, null);
+      let found = await this.search.passages(scope, question, vector, SEARCH_WIDE, null);
+      if (orElse && found.hits.length === 0 && !found.failed) found = await this.search.passages(scope, orElse.question, orElse.vector, SEARCH_WIDE, null);
       return { topic: null, passages: found.hits.map((h) => other(h)), selectedLine: null, searchFailed: found.failed, check: null, place: () => null };
     }
     const live = await this.topics.live(at.topic);

@@ -22,7 +22,7 @@ export const allWordsQuery = (ts: readonly string[]): string | null => (ts.lengt
 /** Every word, the last as a prefix ("duke crit" finds "Duke criteria"): a weak hit in the deep pass, below exact words. */
 export const prefixQuery = (ts: readonly string[]): string | null => (ts.length ? ts.map((t, i) => (i === ts.length - 1 ? `${t}:*` : t)).join(' & ') : null);
 
-/** Any word; for the weak keyword tier (stems, `english`). */
+/** Any word (stems, `english`): finds blocks with only some of the words, which count alone only while the meaning leg does not run. */
 export const anyWordQuery = (ts: readonly string[]): string | null => (ts.length ? ts.join(' | ') : null);
 
 /** Where the terms start words in `text`, as [from, to) ranges, sorted and not overlapping. */

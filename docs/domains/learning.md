@@ -250,8 +250,16 @@ Rx's slips line and blocks to re-read under the tiles.
   `DOCTOR_STUDY` port (path's `DoctorStudyService`, bound in `app.module.ts`). The index is content's, read through
   its exported `SearchReadService`; learning never reads content's tables.
 - **Keyword first.** Strong keyword hits (every word exactly, ranked above every stem; MI is MI, never Mitral) →
-  meaning hits within cosine distance 0.75 (`MEANING_FLOOR`, to be tuned on the staging eval) → weak keyword hits (the
-  last word as a prefix, or some words). One hit per block. The doctor's text is never read as tsquery operators.
+  meaning hits within cosine distance 0.38 (`MEANING_FLOOR`; tuned on the staging eval of 13 Dec 2026, where real
+  phrases sat at 0.21 to 0.33 and phrases no note covers at 0.41 to 0.48) → weak keyword hits (every word, the last as
+  a prefix, exactly or by stem). A note block with only some of the words counts on its own only when the meaning leg
+  could not judge it: the leg did not run (no model, or it failed), or the passage has no vector of the current model
+  yet. When it was judged, such a block must also be within the floor (ADR-0016). Question stems keep their
+  some-words matches. One hit per block, shown by its best row (every word before some). The doctor's text is never
+  read as tsquery operators. Known limits: "curb 65" and "covid 19" typed without the hyphen match the stored
+  "CURB-65" and "COVID-19" only by meaning (Postgres stores `-65` as a signed number; to be fixed where the index
+  text is built), and words spread over two pieces of one long paragraph (cut at 1,200 characters) count as some of
+  the words.
   Each leg runs under its own statement timeout (1.5 s keywords, 2.5 s meaning), at most 4 legs in flight per replica
   (a leg waiting over 1.5 s for a slot gives up); one failing leg narrows the answer, never fails it.
 - **One query embedding per search** through ai's `EmbeddingService` (2 s, cached 60 s, so paging does not embed
@@ -281,8 +289,10 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
   range the block does not have is `NOT_FOUND`.
 - **What Rx reads** comes from content's `GroundingReadService`: the open note's live version at the doctor's depth
   (the passage holding the selection first, then its neighbours, then the rest, up to 24k characters), plus up to 8
-  passages of their other notes found by the same search as Search (12 when asked from Search). Never a question's
-  options or a case's reveals. The model sees per-request keys (`p1…pN`), never block ids; the question, the selected
+  passages of their other notes found by the same search as Search (12 when asked from Search), with a looser
+  meaning floor than Search shows results at (`GROUNDING_FLOOR` 0.45, ADR-0016: a passage that is only near costs
+  nothing, since the answer must still cite it word for word). A follow-up asked from Search whose words find
+  nothing is read against what the question before it found. Never a question's options or a case's reveals. The model sees per-request keys (`p1…pN`), never block ids; the question, the selected
   words and earlier turns go as JSON.
 - **The answer is typed parts** (`RxAnswer`): a bold `lead`, then `compare` (two columns, rows of a label and two
   cells), `point` lines, and `label` (a label of the note's own labelled picture) or `clip` (a chapter of the note's
@@ -300,8 +310,9 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
   the doctor typed proves nothing ("Is it 650 mg?" never comes back "Yes, 650 mg"). A comparison naming a passage it
   was not given is dropped whole. Otherwise the reply is the fixed "I can't answer that from your notes without
   guessing" (`notInNote`; logged `RX_ANSWER_UNGROUNDED`). When the model says the notes do not answer, the reply is
-  what is missing (it may repeat only the doctor's own numbers, or it too becomes the fixed line) and the nearest
-  thing the notes do say, with its source. Limits of the rule: number words in an answer ("three times daily") and
+  what is missing (it may repeat only the doctor's own numbers, or it too becomes the fixed line) and, only when a
+  passage is about the same disease, drug or topic the question names, the nearest thing the notes do say, with its
+  source (otherwise `says` is empty and there is no source chip). Limits of the rule: number words in an answer ("three times daily") and
   drug names are not checked.
 - **Thirty a day, for everyone** (`RX_ASKS_PER_DAY`; Benson, 13 Dec 2026), free and paid, by the doctor's reading day.
   Counted in the database under a per-doctor advisory lock (2201), so asks sent at once never pass it. Answers and
@@ -326,8 +337,9 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
 - **Not built:** the step sketch part (it comes with the pen, R1-24), voice in and out, saving an answer as a card
   (R1-22), concept links (R1-20), streaming, the contextual follow-ups after a Check me ("Why not lymphoma?"), a
   `text` part (in the contract for later), a purge job, and reading a note's tail past 24k characters by search
-  (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Not yet done: a run against
-  the real model on staging (answer quality, how often the number check refuses a good answer, latency against 8 s).
+  (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Staging run with
+  the real model, 13 Dec 2026 (project files `skillrx/design/reviews/search-ask-staging-eval.md`): the first run timed
+  out on 6 of 8 questions (the model was on its default thinking); the ask now runs at low effort.
 
 ## Clients
 
