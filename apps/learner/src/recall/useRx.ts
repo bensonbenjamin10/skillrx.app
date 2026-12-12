@@ -15,7 +15,7 @@ type AngleAsk = { angle: Angle | null; asks: number; asking: boolean };
  * Rx on the card in front of the doctor (R1-26). The typed answer and Rx's check belong to one turn (`turnKey`): a new
  * card starts empty, and so does a card hidden again (taken back after Set aside). A new angle is fetched while the card
  * waits one place back, and used only if it is there when the card comes up, so a card never changes under the doctor.
- * Checking waits at most 3 s; slow, down or offline, the answer shows with "Rx couldn't check this one". Any way of
+ * Checking waits at most 7.5 s; slow, down or offline, the answer shows with "Rx couldn't check this one". Any way of
  * showing the answer (`show`) drops a check still on its way. Nothing here rates: the doctor's tap does.
  */
 export function useRx(run: RecallRun | null, card: RecallCard | null, turnKey: string, reveal: () => void) {

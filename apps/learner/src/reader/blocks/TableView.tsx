@@ -29,7 +29,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   const { contentWidth, wideWidth, layoutClass } = useReaderLayout();
   const scale = useFontScale();
   const n = block.columns.length;
-  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale);
+  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale, Platform.OS === 'web');
   const natural = size(contentWidth).natural;
   const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });
   const rowNames = block.rowHeaders === true;

@@ -1,6 +1,6 @@
 import { color } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { cardedFor, type ContentKind } from './layout';
 import { useFormTop, useLayout } from './useLayout';
@@ -69,8 +69,10 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
   ) : (
     <View style={[styles.scroll, styles.fill, top, { paddingHorizontal: gutter }]}>{body}</View>
   );
+  // The keyboard pushes the pinned actions up with it (device test 12 Dec: recall's Show answer and Check answer sat
+  // under the keyboard on Android). The web needs nothing: the browser resizes the page.
   const main = (
-    <View style={styles.fill}>
+    <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'web' ? undefined : 'padding'} enabled={Platform.OS !== 'web'}>
       {header}
       {/* Always the same tree, so an overlay coming and going never remounts the content under it. */}
       <View style={styles.fill}>
@@ -78,7 +80,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
         {overlay ? <View pointerEvents="box-none" style={[styles.overlay, { bottom: overlayClear > 0 ? overlayClear + SCROLL_PAD : 0 }]}>{overlay}</View> : null}
       </View>
       {footer && !inlineFooter ? <View style={[column, styles.footer]}>{footer}</View> : null}
-    </View>
+    </KeyboardAvoidingView>
   );
   return (
     <SafeAreaView style={[styles.root, bg]} edges={['top', 'bottom', 'left', 'right']}>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset, revealOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -46,3 +46,20 @@ describe('reading position', () => {
     expect(laterOf(ids, null, null)).toBeNull();
   });
 });
+
+describe('a lesson step\u2019s result brought into view (device test, 12 Dec)', () => {
+  it('scrolls down just enough to show the card\u2019s foot, and not at all when it is in view', () => {
+    expect(revealOffset(0, 800, 300, 400)).toBeNull();
+    expect(revealOffset(0, 800, 300, 600)).toBe(116);
+  });
+  it('never scrolls backwards, even for a card taller than the screen', () => {
+    // Reading the middle of a 1,200-tall card: the foot comes up; the page never goes back to the card's top (300).
+    expect(revealOffset(1000, 400, 300, 1200)).toBe(1116);
+    expect(revealOffset(500, 700, 300, 2000)).toBe(1616);
+    expect(revealOffset(900, 700, 300, 1200)).toBeNull();
+  });
+  it('does nothing before the screen\u2019s height is known', () => {
+    expect(revealOffset(0, 0, 300, 600)).toBeNull();
+  });
+});
+

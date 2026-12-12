@@ -28,8 +28,8 @@ import {
 import { CARDS, type Cards } from '../repository/cards';
 import { RECALL_RX, type RecallRx, type StoredCheck } from '../repository/recall-rx';
 
-/** Board rule: if Rx is slow (3 s) or down, the answer just shows. The app gives up at 3 s; the server a little later. */
-const CHECK_TIMEOUT_MS = 3500;
+/** If Rx is slow or down, the answer just shows. The app gives up at 7.5 s; the server 2 s sooner, for the reads before the model call and the round trip (device test 12 Dec: a cold first check took 3.5 s). */
+export const CHECK_TIMEOUT_MS = 5500;
 /** An angle is asked ahead of time (while the card waits at the end of the queue), so it may take longer. */
 const ANGLE_TIMEOUT_MS = 8000;
 /** The done screen waits on its line like a check does: slow is no line. */

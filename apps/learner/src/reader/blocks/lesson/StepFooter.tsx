@@ -1,6 +1,8 @@
 import { Button, ButtonRow } from '@skillrx/ui';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { readerButtons, useReaderTheme } from '../../theme';
+import { useStepResult } from './stepResult';
 
 /** Where a step is: being answered, answered wrong (try again), or done (move on). */
 export type StepPhase = 'answering' | 'wrong' | 'right';
@@ -26,6 +28,10 @@ export interface StepFooterProps {
 export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, onNext, last }: StepFooterProps) {
   const t = useReaderTheme();
   const c = readerButtons(t);
+  const onResult = useStepResult();
+  useEffect(() => {
+    if (phase !== 'answering') onResult?.();
+  }, [phase, onResult]);
   // Once the answer can be shown, that comes first: a doctor stuck after two tries should not have to open a hint to find it.
   const second = onShow ? (
     <Button key="show" label="Show answer" variant="secondary" colors={c} onPress={onShow} />
@@ -42,6 +48,14 @@ export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, on
     ) : null;
   const buttons = (phase === 'right' ? [main] : [second, main]).filter(Boolean);
   if (!buttons.length) return null;
+  // A step a tap answers (pick) has no main action: its hint is a quiet link, never a lone full-width button that
+  // reads as the step's action (device test 12 Dec).
+  if (!main && hintLeft && !onShow)
+    return (
+      <View style={styles.alone}>
+        <Button label="Hint" variant="link" colors={c} onPress={onHint} />
+      </View>
+    );
   return (
     <View style={[styles.footer, { borderTopColor: t.border }]}>
       <ButtonRow>{buttons}</ButtonRow>
@@ -49,4 +63,4 @@ export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, on
   );
 }
 
-const styles = StyleSheet.create({ footer: { borderTopWidth: 1, paddingTop: 14 } });
+const styles = StyleSheet.create({ footer: { borderTopWidth: 1, paddingTop: 14 }, alone: { alignItems: 'flex-start' } });

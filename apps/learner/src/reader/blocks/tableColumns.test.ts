@@ -10,6 +10,15 @@ describe('a table sized by its words (round 3, A15)', () => {
     expect(longestWord('PaO2/FiO2')).toBe(5);
   });
 
+  it('in the apps a hyphenated compound is one word: Android broke "Healthcare-ass / ociated" (device test, 12 Dec)', () => {
+    expect(longestWord('Healthcare-associated', false)).toBe('Healthcare-associated'.length);
+    expect(longestWord('PaO2/FiO2', false)).toBe(9);
+    const web = tableColumns(['Setting'], [[cell('Healthcare-associated')]], 200, 15, 13);
+    const app = tableColumns(['Setting'], [[cell('Healthcare-associated')]], 200, 15, 13, 1, false);
+    expect(app.natural).toBeGreaterThan(web.natural);
+    expect(app.natural).toBeGreaterThanOrEqual(Math.ceil('Healthcare-associated'.length * 15 * EM_PER_CHAR + CELL_CHROME));
+  });
+
   it('never gives a column less than its longest word, so "immunocompromised" is never broken', () => {
     const { widths } = tableColumns(['Kind', 'Who'], [[cell('Classic'), cell('Any patient, not immunocompromised')]], 300, 15, 13);
     expect(widths[1]).toBeGreaterThanOrEqual(Math.ceil('immunocompromised'.length * 15 * EM_PER_CHAR + CELL_CHROME));
