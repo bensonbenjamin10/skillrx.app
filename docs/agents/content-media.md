@@ -11,7 +11,8 @@ them). Sign-off refuses a picture the library does not hold at that exact size o
 the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b;
 video and lessons after). Slots are always refused. A labelled image may carry a short `title` (up to 80 characters, "TEE view,
 labelled") shown above the picture beside Test me; the `alt` stays the full description a screen reader speaks.
-Zoom waits for the zoom viewer's own board, so `zoom` has no effect yet.
+A picture opens full screen with "Tap to zoom" unless the block sets `zoom: false`; a labelled image always can, and
+its pins and their names (Labels switch) go with it.
 
 ## 1. Plan: does media teach this better than prose?
 

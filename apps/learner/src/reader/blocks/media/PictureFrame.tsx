@@ -6,6 +6,7 @@ import { useReaderTheme } from '../../theme';
 import { PictureIcon } from './PictureIcon';
 import { type Asset, pictureBox, pictureUrl } from './pictureUrl';
 import { usePicturePass } from './usePicturePass';
+import { ZoomChip } from './zoom/ZoomChip';
 
 interface Props {
   asset: Asset;
@@ -15,13 +16,15 @@ interface Props {
   maxHeight: number;
   /** Shown over the picture (a labelled image's pins), in the picture's own box. */
   overlay?: ReactNode;
+  /** Opens the zoom viewer; the chip shows once the picture is there to zoom. */
+  onZoom?: () => void;
 }
 
 /**
  * A picture of the note in its rounded box (boards "Reader with media"): the stored size that covers the box. When the picture cannot load (offline, board "Reader with media offline") the box becomes its
  * description: "Picture not downloaded" and the alt text, so the doctor still learns what it shows.
  */
-export function PictureFrame({ asset, alt, width, maxHeight, overlay }: Props) {
+export function PictureFrame({ asset, alt, width, maxHeight, overlay, onZoom }: Props) {
   const t = useReaderTheme();
   const access = usePicturePass();
   const [loadFailed, setFailed] = useState(false);
@@ -57,6 +60,7 @@ export function PictureFrame({ asset, alt, width, maxHeight, overlay }: Props) {
         />
       ) : null}
       {overlay}
+      {onZoom && access.pass ? <ZoomChip onPress={onZoom} /> : null}
     </View>
   );
 }

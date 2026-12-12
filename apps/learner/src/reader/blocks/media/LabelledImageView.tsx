@@ -10,6 +10,7 @@ import { MediaCaption } from './MediaCaption';
 import { PictureFrame } from './PictureFrame';
 import { pictureBox } from './pictureUrl';
 import { usePictureWidth } from './usePictureWidth';
+import { ZoomViewer } from './zoom/ZoomViewer';
 
 type LabelledBlock = Extract<Block, { type: 'labelled-image' }>;
 
@@ -26,6 +27,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
   const { width, shift, inset, maxHeight } = usePictureWidth();
   const [testing, setTesting] = useState(block.selfTest);
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
+  const [zoomed, setZoomed] = useState(false);
   const shown = (id: string) => !testing || revealed.has(id);
   const reveal = (id: string) => setRevealed((r) => new Set(r).add(id));
   const toggle = (on: boolean) => {
@@ -57,6 +59,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         width={width}
         maxHeight={maxHeight}
         overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} />}
+        onZoom={() => setZoomed(true)}
       />
       {testing ? (
         <Text style={[styles.progress, { color: t.muted, paddingHorizontal: inset }]} accessibilityLiveRegion="polite">
@@ -65,6 +68,16 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
       ) : null}
       <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} />
       <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
+      <ZoomViewer
+        open={zoomed}
+        onClose={() => setZoomed(false)}
+        asset={block.asset}
+        title={block.title ?? block.source.title}
+        alt={block.alt}
+        caption={block.caption}
+        credit={block.source.credit}
+        labels={{ pins: block.labels, shown }}
+      />
     </View>
   );
 }
