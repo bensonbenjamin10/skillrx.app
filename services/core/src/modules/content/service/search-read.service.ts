@@ -9,15 +9,16 @@ import {
   type SearchQuickResponse,
 } from '@skillrx/contracts';
 import { mergeHits, preview } from '../domain/search-merge';
-import { allWordsQuery, anyWordQuery, excerpt, matchRanges, quickRank, terms } from '../domain/search-text';
+import { allWordsQuery, anyWordQuery, excerpt, matchRanges, prefixQuery, quickRank, terms } from '../domain/search-text';
 import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope } from '../repository/search-reads';
 
 /** Medico's floor, to be tuned on the staging eval: a doctor asking about what no note covers gets nothing. */
 export const MEANING_FLOOR = 0.75;
 /** Quick pass: at most this many topics and as many sections. */
 const QUICK_EACH = 6;
-/** Candidates read per leg: enough for the deepest page. */
+/** Candidates read per leg: enough for the deepest page; a preview needs only a few topics' worth. */
 const CANDIDATES = SEARCH_CURSOR_MAX + SEARCH_PAGE;
+const PREVIEW_CANDIDATES = 30;
 /** `all`'s preview: at most this many hits from one topic. */
 const PREVIEW_PER_TOPIC = 2;
 
@@ -77,7 +78,7 @@ export class SearchReadService {
    * Notes or questions for `q`: a preview of {@link SEARCH_PREVIEW} (`all`; `next` "0" when there are more, to search
    * that scope alone) or a page of {@link SEARCH_PAGE} from `offset`.
    */
-  notes(scope: SearchScope, q: string, vector: QueryVector | null, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchNoteHit>> {
+  notes(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchNoteHit>> {
     return this.section(scope, 'block', q, vector, page, (h, matchedBy, ts) => ({
       topic: { slug: h.topicSlug, title: h.topicTitle },
       chapter: { number: h.chapterNumber, title: h.chapterTitle },
@@ -90,7 +91,7 @@ export class SearchReadService {
     }));
   }
 
-  questions(scope: SearchScope, q: string, vector: QueryVector | null, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchQuestionHit>> {
+  questions(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchQuestionHit>> {
     return this.section(scope, 'question', q, vector, page, (h, matchedBy, ts) => ({
       topic: { slug: h.topicSlug, title: h.topicTitle },
       questionId: h.anchorId,
@@ -105,19 +106,26 @@ export class SearchReadService {
     scope: SearchScope,
     kind: 'block' | 'question',
     q: string,
-    vector: QueryVector | null,
+    vector: Promise<QueryVector | null>,
     page: { preview: boolean; offset: number },
     shape: (h: PassageHit, matchedBy: 'keyword' | 'meaning' | 'both', ts: string[]) => T,
   ): Promise<SectionResult<T>> {
     const ts = terms(q);
     const all = allWordsQuery(ts);
+    const prefix = prefixQuery(ts);
     const any = anyWordQuery(ts);
+    const limit = page.preview ? PREVIEW_CANDIDATES : CANDIDATES;
+    // Keywords start at once; meaning waits for the query's vector (embedded once, in parallel, by the caller).
+    let hadVector = false;
     const [kw, mn] = await Promise.all([
-      all && any ? settle(this.reads.keyword(scope, kind, { all, any, raw: q }, CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
-      vector ? settle(this.reads.meaning(scope, kind, vector.vector, vector.model, MEANING_FLOOR, CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
+      all && prefix && any ? settle(this.reads.keyword(scope, kind, { all, prefix, any, raw: q }, limit)) : Promise.resolve<KeywordRow[]>([]),
+      vector.then((v) => {
+        hadVector = v !== null;
+        return v ? settle(this.reads.meaning(scope, kind, v.vector, v.model, MEANING_FLOOR, limit)) : Promise.resolve<MeaningRow[] | null>(null);
+      }),
     ]);
     // Unavailable only when no leg answered: keywords failed, and meaning failed or did not run.
-    const meaningFailed = vector !== null && mn === null;
+    const meaningFailed = hadVector && mn === null;
     if (kw === null && mn === null) return { state: 'unavailable', items: [], next: null, meaningFailed };
     const rows = new Map<string, PassageHit>();
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);

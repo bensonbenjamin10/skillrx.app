@@ -16,8 +16,11 @@ export function terms(q: string): string[] {
   return [...new Set(words.map((w) => w.slice(0, MAX_TERM_CHARS)))].slice(0, MAX_TERMS);
 }
 
-/** Every word exact, the last one also as a prefix ("duke crit" finds "Duke criteria"); for `simple`. Null: no words. */
-export const allWordsQuery = (ts: readonly string[]): string | null => (ts.length ? ts.map((t, i) => (i === ts.length - 1 ? `${t}:*` : t)).join(' & ') : null);
+/** Every word exact ("mi" is MI, never "mitral"); for `simple`. Null: no words. */
+export const allWordsQuery = (ts: readonly string[]): string | null => (ts.length ? ts.join(' & ') : null);
+
+/** Every word, the last as a prefix ("duke crit" finds "Duke criteria"): a weak hit in the deep pass, below exact words. */
+export const prefixQuery = (ts: readonly string[]): string | null => (ts.length ? ts.map((t, i) => (i === ts.length - 1 ? `${t}:*` : t)).join(' & ') : null);
 
 /** Any word; for the weak keyword tier (stems, `english`). */
 export const anyWordQuery = (ts: readonly string[]): string | null => (ts.length ? ts.join(' | ') : null);

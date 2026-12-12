@@ -7,6 +7,12 @@ import { type KeywordQuery, type KeywordRow, type MeaningRow, type PassageHit, t
 
 /** Each leg's own limit (plan M10): a slow leg loses its section, never the whole search. */
 const KEYWORD_TIMEOUT = '1500ms';
+/**
+ * Search legs in flight per process at most: each holds a pooled connection for its transaction, and the reader and
+ * everything else share that pool. A leg waiting for a slot waits at most LEG_QUEUE_MS, then its section is unavailable.
+ */
+const LEGS_IN_FLIGHT = 4;
+const LEG_QUEUE_MS = 1500;
 const MEANING_TIMEOUT = '2500ms';
 
 const passageColumns = sql`
@@ -21,6 +27,18 @@ const scoped = (s: SearchScope) => sql`
   join content.books b on b.id = p.book_id and b.specialty_id = ${s.specialtyId}
   join content.chapters c on c.id = t.chapter_id
   where ${s.segment ? sql`(p.segments is null or ${s.segment} = any(p.segments))` : sql`true`}`;
+
+/** Best first before the limit, so a long book never drops the title that is the query: whole, starts with, earliest, shortest. */
+const best = (col: SQL, q: string) => sql`(lower(${col}) = ${q}) desc, (lower(${col}) like ${likeStart(q)}) desc, position(${q} in lower(${col})), length(${col})`;
+const likeStart = (s: string) => `${s.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+
+const pgCode = (e: unknown): string => {
+  for (let x: unknown = e, i = 0; x && typeof x === 'object' && i < 4; x = (x as { cause?: unknown }).cause, i++) {
+    const code = (x as { code?: unknown }).code;
+    if (typeof code === 'string') return code;
+  }
+  return 'unknown';
+};
 
 /** `%`, `_` and `\` taken literally in a LIKE pattern. */
 const like = (s: string) => `%${s.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
@@ -42,25 +60,28 @@ export class DrizzleSearchReads implements SearchReads {
   async quick(scope: SearchScope, contains: string, limit: number): Promise<QuickRow[]> {
     const pattern = like(contains);
     return this.leg(KEYWORD_TIMEOUT, 'quick', sql`
-      (select distinct on (t.id) 'topic' as kind, t.slug as "topicSlug", p.title as "topicTitle", c.number as "chapterNumber",
+      (select * from (select distinct on (t.id) 'topic' as kind, t.slug as "topicSlug", p.title as "topicTitle", c.number as "chapterNumber",
               c.title as "chapterTitle", null::text as "anchorId", p.title
          ${scoped(scope)} and p.title ilike ${pattern}
-        order by t.id limit ${limit})
+        order by t.id) x
+        order by ${best(sql`x.title`, contains)} limit ${limit})
       union all
       (select 'heading', t.slug, p.title, c.number, c.title, p.anchor_id, p.text
          ${scoped(scope)} and p.kind = 'block' and p.block_type = 'heading' and p.text ilike ${pattern}
-        order by p.created_at limit ${limit})`);
+        order by ${best(sql`p.text`, contains)} limit ${limit})`);
   }
 
   async keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number): Promise<KeywordRow[]> {
-    const a = sql`to_tsquery('simple', ${q.all})`;
-    const stems = sql`websearch_to_tsquery('english', ${q.raw})`;
+    const exact = sql`to_tsquery('simple', ${q.all})`;
+    const prefix = sql`to_tsquery('simple', ${q.prefix})`;
+    const stems = sql`plainto_tsquery('english', ${q.raw})`;
     const any = sql`to_tsquery('english', ${q.any})`;
+    // Exact words first (MI is MI, never Mitral), then every stem; a prefix or some words only are weak hits.
     const rows = await this.leg<KeywordRow & { rank: string | number }>(KEYWORD_TIMEOUT, 'keyword', sql`
       select ${passageColumns},
-             (p.tsv @@ ${a} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as strong,
-             ts_rank_cd(p.tsv, ${a} || ${any}) as rank
-        ${scoped(scope)} and p.kind = ${kind} and p.tsv @@ (${a} || ${any})
+             (p.tsv @@ ${exact} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as strong,
+             ts_rank_cd(p.tsv, ${exact} || ${any}) + (case when p.tsv @@ ${exact} then 1 else 0 end) as rank
+        ${scoped(scope)} and p.kind = ${kind} and p.tsv @@ (${exact} || ${prefix} || ${any})
        order by strong desc, rank desc, p.id
        limit ${limit}`);
     return rows.map((r) => ({ ...r, rank: Number(r.rank) }));
@@ -77,15 +98,59 @@ export class DrizzleSearchReads implements SearchReads {
   }
 
   /** One leg in its own transaction under its own statement timeout; any failure becomes SearchLegFailed. */
+  private readonly slots = new Slots(LEGS_IN_FLIGHT);
+
   private async leg<T extends PassageHit | QuickRow>(timeout: string, name: string, q: SQL): Promise<T[]> {
+    if (!(await this.slots.take(LEG_QUEUE_MS))) {
+      log.warn('SEARCH_LEG_FAILED', 'a search leg waited too long for a slot; its section is unavailable', { leg: name, pgCode: 'queue' });
+      throw new SearchLegFailed(name);
+    }
     try {
       return await this.handle.db.transaction(async (tx) => {
         await tx.execute(sql.raw(`set local statement_timeout = '${timeout}'`));
         return (await tx.execute(q)) as unknown as T[];
       });
     } catch (e) {
-      log.warn('SEARCH_LEG_FAILED', 'a search leg failed; its section is unavailable', { leg: name, message: e instanceof Error ? e.message.slice(0, 200) : 'unknown' });
+      // The Postgres code only (57014: the leg's time ran out): a driver's message carries the SQL and the doctor's words.
+      log.warn('SEARCH_LEG_FAILED', 'a search leg failed; its section is unavailable', { leg: name, pgCode: pgCode(e) });
       throw new SearchLegFailed(name);
+    } finally {
+      this.slots.give();
     }
+  }
+}
+
+/** A counting semaphore whose waiters give up after a while. */
+class Slots {
+  private free: number;
+  private readonly waiting: Array<() => void> = [];
+
+  constructor(n: number) {
+    this.free = n;
+  }
+
+  take(waitMs: number): Promise<boolean> {
+    if (this.free > 0) {
+      this.free--;
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      const go = () => {
+        clearTimeout(timer);
+        resolve(true);
+      };
+      const timer = setTimeout(() => {
+        const i = this.waiting.indexOf(go);
+        if (i !== -1) this.waiting.splice(i, 1);
+        resolve(false);
+      }, waitMs);
+      this.waiting.push(go);
+    });
+  }
+
+  give(): void {
+    const next = this.waiting.shift();
+    if (next) next();
+    else this.free++;
   }
 }

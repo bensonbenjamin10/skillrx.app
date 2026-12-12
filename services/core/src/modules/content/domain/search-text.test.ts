@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { allWordsQuery, anyWordQuery, excerpt, matchRanges, quickRank, terms } from './search-text';
+import { allWordsQuery, anyWordQuery, excerpt, matchRanges, prefixQuery, quickRank, terms } from './search-text';
 
 describe('search words', () => {
   it('keeps letters and digits only, lowercased and once each, so nothing reaches a tsquery as an operator', () => {
     expect(terms("Duke's  criteria & (IE) | !major:* HbA1c")).toEqual(['duke', 's', 'criteria', 'ie', 'major', 'hba1c']);
     expect(terms('  ')).toEqual([]);
-    expect(allWordsQuery(['duke', 'crit'])).toBe('duke & crit:*');
+    expect(allWordsQuery(['duke', 'crit'])).toBe('duke & crit');
+    expect(prefixQuery(['duke', 'crit'])).toBe('duke & crit:*');
     expect(anyWordQuery(['duke', 'crit'])).toBe('duke | crit');
     expect(allWordsQuery([])).toBeNull();
   });

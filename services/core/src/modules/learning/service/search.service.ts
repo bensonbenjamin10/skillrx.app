@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { SearchBody, SearchQuickResponse, SearchResponse } from '@skillrx/contracts';
+import { SEARCH_CURSOR_MAX, type SearchBody, type SearchQuickResponse, type SearchResponse } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
@@ -38,7 +38,7 @@ export class SearchService {
     this.limit(this.searchWindow, doctorId, now);
     const scope = await this.study.studyOf(doctorId);
     const offset = body.cursor === undefined ? 0 : Number(body.cursor);
-    if (!Number.isInteger(offset) || offset < 0) throw new AppError('VALIDATION_FAILED', 'That page of results is not valid. Search again.');
+    if (!Number.isInteger(offset) || offset < 0 || offset > SEARCH_CURSOR_MAX) throw new AppError('VALIDATION_FAILED', 'That page of results is not valid. Search again.');
     const book = await this.reads.bookTitle(scope.specialtyId);
     const unavailable = { state: 'unavailable' as const, items: [], next: null };
     const want = (s: 'notes' | 'questions') => body.scope === 'all' || body.scope === s;
@@ -46,14 +46,16 @@ export class SearchService {
       // Concepts (R1-20) and saves (R1-22) are not built yet: their section says so, nothing fails.
       return { book, degraded: false, [body.scope]: unavailable };
     }
-    const embedded = await this.embeddings.query('search', body.q, now);
-    const vector: QueryVector | null = embedded.ok ? { vector: embedded.vector, model: this.env.GEMINI_EMBED_MODEL } : null;
+    // One embedding, started now and shared: the keyword legs never wait for it.
+    const embedding = this.embeddings.query('search', body.q, now);
+    const vector: Promise<QueryVector | null> = embedding.then((e) => (e.ok ? { vector: e.vector, model: this.env.GEMINI_EMBED_MODEL } : null));
     const page = { preview: body.scope === 'all', offset };
     const [notes, questions] = await Promise.all([
       want('notes') ? this.reads.notes(scope, body.q, vector, page) : null,
       want('questions') ? this.reads.questions(scope, body.q, vector, page) : null,
     ]);
-    const degraded = !vector || !!notes?.meaningFailed || !!questions?.meaningFailed;
+    const embedded = await embedding;
+    const degraded = !embedded.ok || !!notes?.meaningFailed || !!questions?.meaningFailed;
     if (degraded) log.info('SEARCH_DEGRADED', 'search ran on keywords only', { code: embedded.ok ? 'SEARCH_MEANING_LEG_FAILED' : embedded.code });
     const wire = <T>(s: { state: 'ok' | 'no_match' | 'unavailable'; items: T[]; next: string | null } | null) => (s ? { state: s.state, items: s.items, next: s.next } : undefined);
     return {

@@ -29,8 +29,9 @@ export interface PassageHit {
 }
 
 export interface KeywordRow extends PassageHit {
-  /** Every word matched (exact, the last as a prefix; or every stem). */
+  /** Every word matched, exactly or by its stem. Prefix-only and some-words hits are weak. */
   strong: boolean;
+  /** Exact words rank above stems: ts rank, plus 1 when every word is there exactly. */
   rank: number;
 }
 export interface MeaningRow extends PassageHit {
@@ -39,11 +40,13 @@ export interface MeaningRow extends PassageHit {
 
 /** Keyword queries, built by the domain from the doctor's words (letters and digits only). */
 export interface KeywordQuery {
-  /** `simple`: every word, the last also a prefix. */
+  /** `simple`: every word exactly. */
   all: string;
+  /** `simple`: every word, the last as a prefix (a weak hit). */
+  prefix: string;
   /** `english`: any word's stem. */
   any: string;
-  /** The words as typed, for `websearch_to_tsquery('english')` (every stem). */
+  /** The words as typed, for `plainto_tsquery('english')` (every stem; no operators read from the doctor's text). */
   raw: string;
 }
 
@@ -66,7 +69,7 @@ export class SearchLegFailed extends Error {}
 export interface SearchReads {
   /** The book searched for a specialty, as doctors know it: the one with the most live notes; null when none. */
   bookTitle(specialtyId: string): Promise<string | null>;
-  /** Topic titles and headings containing `contains` (already lowercased words), at most `limit` of each. */
+  /** Topic titles and headings containing `contains` (lowercased), best first (whole, starts with, earliest), at most `limit` of each. */
   quick(scope: SearchScope, contains: string, limit: number): Promise<QuickRow[]>;
   keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number): Promise<KeywordRow[]>;
   /** Passages with a vector of `model` within `floor` cosine distance of `vector`, nearest first. */

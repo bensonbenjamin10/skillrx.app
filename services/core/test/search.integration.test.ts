@@ -17,6 +17,8 @@ const CODE = '000000';
 const run = String(Date.now()).slice(-8);
 // A word no other test file writes, so a shared database's other notes never answer these searches.
 const token = `zq${run}`;
+/** Only in the pearl as a whole word, and as the start of a longer word in another block: exact must rank first. */
+const exactWord = `zp${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const med = `srch-med-${run}`;
 const surg = `srch-surg-${run}`;
@@ -29,7 +31,8 @@ const doc = (s: string, book: string, edit: (d: Json) => void = () => undefined)
   d.topic.title = `Sample ${token} topic`;
   const block = (id: string) => d.blocks.find((b: Json) => b.id === id);
   block('h-what').text = `Duke ${token} criteria`;
-  block('b-pearl').content = `Blood cultures for ${token} come before the echo.`;
+  block('b-pearl').content = `Blood cultures for ${token} come before the echo, ${exactWord}.`;
+  block('b-cycle').content = `Write, then read, then ${exactWord}ide check.`;
   block('b-mnemonic').expansion = `Write, Read, Check ${token} depth`;
   d.questions.find((q: Json) => q.id === 'q-definition').stem = `Which ${token} test comes first?`;
   edit(d);
@@ -54,7 +57,10 @@ const fakeAi: AiPort = {
   embed: async (r: EmbedRequest) => {
     if (r.task === 'query' && queryFails) return { ok: false, code: 'AI_REJECTED' };
     for (const t of r.texts) if (r.task === 'document' && t.includes('Blood cultures for')) pearlText = t;
-    return { ok: true, vectors: r.texts.map((t) => vectorOf(r.task === 'query' && t === 'pinkish eruption' ? pearlText : t)), model: 'gemini-embedding-001' };
+    // Any other query points where no note is (a shared database holds other runs' copies of this note, which a
+    // word-count vector would find), so only the one phrase exercises the meaning leg.
+    const far = Array.from({ length: 768 }, (_, i) => (i === 766 ? 1 : 0));
+    return { ok: true, vectors: r.texts.map((t) => (r.task === 'document' ? vectorOf(t) : t === 'pinkish eruption' ? vectorOf(pearlText) : far)), model: 'gemini-embedding-001' };
   },
 };
 
@@ -140,7 +146,7 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect(anchors).toEqual(expect.arrayContaining(['h-what', 'b-pearl']));
     expect(anchors).not.toContain('b-mnemonic'); // a pg-only block: not this resident's depth
     const pearl = (all.json.notes.items as Json[]).find((n) => n.anchor.block === 'b-pearl')!;
-    expect(pearl).toMatchObject({ page: 'SM1 p.11', blockType: 'pearl', matchedBy: 'both', chapter: { number: 1 } });
+    expect(pearl).toMatchObject({ page: 'SM1 p.11', blockType: 'pearl', matchedBy: 'keyword', chapter: { number: 1 } });
     const [from, to] = pearl.matches[0];
     expect(pearl.excerpt.slice(from, to)).toBe(token);
     const q = await search(token, 'questions');
@@ -153,8 +159,15 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
 
   it('meaning finds what shares no word with the note; nothing outside the floor is ever returned', async () => {
     const r = await search('pinkish eruption', 'notes');
-    expect(r.json.notes.items[0]).toMatchObject({ anchor: { block: 'b-pearl' }, matchedBy: 'meaning', matches: [] });
+    expect(r.json.notes.items[0]).toMatchObject({ topic: { slug }, anchor: { block: 'b-pearl' }, matchedBy: 'meaning', matches: [] });
     expect((await search(`qv${run}none`, 'notes')).json.notes).toMatchObject({ state: 'no_match', items: [] });
+  });
+
+  it('an exact word ranks above a longer word it starts (MI before Mitral)', async () => {
+    const r = await search(exactWord, 'notes');
+    const items = r.json.notes.items as Json[];
+    expect(items.map((n) => n.anchor.block)).toEqual(['b-pearl', 'b-cycle']);
+    expect(items[0]!.matches.length).toBeGreaterThan(0);
   });
 
   it('without the model the deep pass runs on keywords and says so', async () => {

@@ -241,11 +241,13 @@ Rx's slips line and blocks to re-read under the tiles.
   their own, or the pilot subject's), at their depth (passages for another depth never appear). Read through the
   `DOCTOR_STUDY` port (path's `DoctorStudyService`, bound in `app.module.ts`). The index is content's, read through
   its exported `SearchReadService`; learning never reads content's tables.
-- **Keyword first.** Strong keyword hits (every word, the last as a prefix, or every stem) → meaning hits within
-  cosine distance 0.75 (`MEANING_FLOOR`, to be tuned on the staging eval) → weak keyword hits (some words). One hit
-  per block. Each leg runs under its own statement timeout (1.5 s keywords, 2.5 s meaning); one failing leg narrows the
-  answer, never fails it.
-- **One query embedding per search** through ai's `EmbeddingService` (2 s, cached 60 s, so paging does not embed again).
+- **Keyword first.** Strong keyword hits (every word exactly, ranked above every stem; MI is MI, never Mitral) →
+  meaning hits within cosine distance 0.75 (`MEANING_FLOOR`, to be tuned on the staging eval) → weak keyword hits (the
+  last word as a prefix, or some words). One hit per block. The doctor's text is never read as tsquery operators.
+  Each leg runs under its own statement timeout (1.5 s keywords, 2.5 s meaning), at most 4 legs in flight per replica
+  (a leg waiting over 1.5 s for a slot gives up); one failing leg narrows the answer, never fails it.
+- **One query embedding per search** through ai's `EmbeddingService` (2 s, cached 60 s, so paging does not embed
+  again), started with the keyword legs so they never wait for it.
 - **Meters nothing.** Opening a hit goes through the reader and its meter. Cost guard: 120 quick and 60 deep searches a
   minute per doctor, per replica (`RATE_LIMITED`).
 - **Words never in a URL** (both are POST), and never logged.
