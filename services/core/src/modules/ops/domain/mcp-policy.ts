@@ -20,7 +20,7 @@ export function abilitiesFor(writesEnabled: boolean): string[] {
   if (!writesEnabled) return [read, 'Nothing it can change: changes through AI apps are switched off'];
   return [
     read,
-    'Prepare changes to books, chapters and topic drafts, which you confirm before anything is saved',
+    'Prepare changes to books, chapters, topic drafts and the picture library, which you confirm before anything is saved',
     'Prepare a sign-off (publish) or a withdrawal, which only you can confirm, on the card in the chat: the AI cannot confirm them for you',
   ];
 }

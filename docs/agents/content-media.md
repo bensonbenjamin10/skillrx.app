@@ -4,9 +4,12 @@ How a drafter plans and writes the media of a note (ADR-0008; canon 04 steps 2 a
 the schema is `packages/contracts/src/content-media.ts`, the rules `content-media-issues.ts`. Media is part of the
 note from day one, not an attachment: a picture sits where it teaches.
 
-**Today:** a draft may hold media blocks and slots, and `content:validate` and import check them. Publish refuses
-both until the media library (`content.media`) and the reader's media views are built (ADR-0008 §4, §10); this brief
-is how drafts are written now so nothing is redone then.
+**Today:** a draft may hold media blocks and slots, and `content:validate` and import check them. Pictures go into
+the media library first: `import_image` on the admin connector (an open-licence url) or `PUT /v1/admin/media/images/:id`
+(a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (`list_media` shows
+them). Sign-off refuses a picture the library does not hold at that exact size, and refuses every media type until the
+reader can show it (`MEDIA_LIVE_TYPES`: pictures join with the reader's picture views, R1-28 part 2b; video and lessons
+after). Slots are always refused.
 
 ## 1. Plan: does media teach this better than prose?
 

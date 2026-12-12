@@ -1,0 +1,59 @@
+import type { MediaSource } from '@skillrx/contracts';
+
+/**
+ * Pure rules of the media library (ADR-0008 §3, §4). Where an original may be fetched from, where its bytes are kept,
+ * and which licences an imported picture may carry.
+ */
+
+/**
+ * Hosts an image may be imported from by url: open-licence sources with stable file urls. Anything else (a licensed
+ * book's figure, our own drawing) comes in as bytes, under the licence the admin states.
+ */
+export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'cdn.ncbi.nlm.nih.gov', 'europepmc.org'] as const;
+
+export const importHostAllowed = (host: string): boolean => (IMPORT_HOSTS as readonly string[]).includes(host.toLowerCase());
+
+/** Storage keys, content-addressed by the original's sha256, so a key's bytes never change. */
+export const originalKey = (sha256: string): string => `media/${sha256}/original`;
+export const variantKey = (sha256: string, width: number): string => `media/${sha256}/${width}.webp`;
+
+/** One stored size of an image. */
+export interface ImageVariant {
+  width: number;
+  height: number;
+  bytes: number;
+}
+
+export type MediaKind = 'image' | 'video' | 'active-lesson';
+export type MediaStatus = 'ready' | 'processing' | 'unavailable';
+
+export interface MediaRecord {
+  id: string;
+  kind: MediaKind;
+  status: MediaStatus;
+  sha256: string;
+  width: number | null;
+  height: number | null;
+  bytes: number;
+  contentType: string;
+  variants: ImageVariant[];
+  provenance: MediaSource;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** A picture's licence, checked at import (the same pairs the note's validator checks, ADR-0008 §3). */
+export function pictureSourceProblem(s: MediaSource): string | null {
+  if (s.licence === 'youtube-embed' || s.origin === 'youtube') return 'youtube-embed is only for a video';
+  if (s.licence === 'agreement' && !s.agreement) return 'an agreement licence names the agreement';
+  if (s.licence !== 'agreement' && s.agreement) return 'only an agreement licence names an agreement';
+  if (s.origin === 'redrawn' && !s.redrawnFrom) return 'a redrawn picture says what it was redrawn from';
+  return null;
+}
+
+/** The weight of the size a tablet loads: the largest stored size no wider than 1280 (else the smallest). */
+export const tabletBytes = (variants: ImageVariant[]): number => {
+  const fit = variants.filter((v) => v.width <= 1280);
+  const pick = fit.length ? fit.reduce((a, b) => (b.width > a.width ? b : a)) : variants.reduce((a, b) => (b.width < a.width ? b : a), variants[0]!);
+  return pick?.bytes ?? 0;
+};

@@ -1,0 +1,133 @@
+import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { TERMS_VERSION } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import sharp from 'sharp';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildTestApp } from '../src/test-app';
+
+// The media library, part 2a (R1-28): an admin imports a picture, the API serves its sizes, sign-off checks the pin.
+// Real disposable Postgres (CLAUDE.md §5); the bucket is the in-memory one APP_ENV=local gets. No URL is a red run.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
+
+const CODE = '000000';
+const run = String(Date.now()).slice(-8);
+const adminPhone = `+9195${run}`;
+const doctorPhone = `+9196${run}`;
+const book = `media-book-${run}`;
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+const source = { origin: 'open-licence', title: 'Janeway lesions', licence: 'cc-by-4.0', credit: 'A. Author, CC BY 4.0', retrievedAt: '2026-12-12' };
+
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+let admin = '';
+let doctor = '';
+
+const call = async (method: Method, path: string, body?: unknown, token = admin) => {
+  const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: token ? { authorization: `Bearer ${token}` } : {} });
+  return { status: res.statusCode, json: (res.headers['content-type']?.includes('json') ? res.json() : {}) as Json, raw: res.rawPayload, headers: res.headers };
+};
+const signIn = async (phone: string): Promise<string> => {
+  await call('POST', '/v1/auth/start', { phone }, '');
+  return (await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION }, '')).json.accessToken as string;
+};
+const png = async (width: number, height: number, r: number) => (await sharp({ create: { width, height, channels: 3, background: { r, g: 90, b: 90 } } }).png().toBuffer()).toString('base64');
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
+  admin = await signIn(adminPhone);
+  doctor = await signIn(doctorPhone);
+  await call('PATCH', '/v1/me', { displayName: 'Media Admin' });
+  await call('PUT', `/v1/admin/content/books/${book}`, { title: 'Media Book', edition: '1e', shortLabel: 'MB1', specialtyId: 'general-medicine' });
+  await call('PUT', `/v1/admin/content/books/${book}/chapters/1`, { title: 'Media chapter', pages: { from: 1, to: 50 } });
+});
+afterAll(async () => {
+  await app?.close();
+  await sql?.end();
+});
+
+describe('an admin imports a picture and the reader can load its sizes', () => {
+  const id = `ie-janeway-${run}`;
+  let entry: Json;
+
+  it('imports under our id, records it ready with an audit row, and lists it', async () => {
+    const r = await call('PUT', `/v1/admin/media/images/${id}`, { data: await png(1600, 1200, Number(run) % 250), source });
+    expect(r.status).toBe(200);
+    entry = r.json;
+    expect(entry).toMatchObject({ id, kind: 'image', status: 'ready', width: 1600, height: 1200, contentType: 'image/png', provenance: { licence: 'cc-by-4.0' } });
+    expect(entry.variants.map((v: Json) => v.width)).toEqual([640, 1280, 1600]);
+    expect((await call('GET', `/v1/admin/media/${id}`)).json.sha256).toBe(entry.sha256);
+    expect((await call('GET', '/v1/admin/media')).json.media.some((m: Json) => m.id === id)).toBe(true);
+    const [a] = await sql<{ action: string }[]>`select action from content.audit where target = ${'media:' + id}`;
+    expect(a!.action).toBe('media.import');
+  });
+
+  it('serves each size publicly at its hash path, immutable; unknown sizes and hashes are 404', async () => {
+    const r = await call('GET', `/media/${entry.sha256}/640.webp`, undefined, '');
+    expect(r.status).toBe(200);
+    expect(r.headers['content-type']).toBe('image/webp');
+    expect(r.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+    expect(await sharp(r.raw).metadata()).toMatchObject({ format: 'webp', width: 640, height: 480 });
+    expect((await call('GET', `/media/${entry.sha256}/1920.webp`, undefined, '')).status).toBe(404);
+    expect((await call('GET', `/media/${'f'.repeat(64)}/640.webp`, undefined, '')).status).toBe(404);
+    expect((await call('GET', `/media/${entry.sha256}/original`, undefined, '')).status).toBe(404);
+  });
+
+  it('the same file again is a retry; another file under the id, or the file under a new id, is CONFLICT', async () => {
+    const same = await call('PUT', `/v1/admin/media/images/${id}`, { data: await png(1600, 1200, Number(run) % 250), source });
+    expect(same.json.sha256).toBe(entry.sha256);
+    const other = await call('PUT', `/v1/admin/media/images/${id}`, { data: await png(1600, 1200, (Number(run) + 1) % 250), source });
+    expect([other.status, other.json.error.code]).toEqual([409, 'CONFLICT']);
+    const dup = await call('PUT', `/v1/admin/media/images/${id}-again`, { data: await png(1600, 1200, Number(run) % 250), source });
+    expect(dup.json.error).toMatchObject({ code: 'CONFLICT', message: expect.stringContaining(id) });
+  });
+
+  it('takes a picture of several megabytes (past the 1 MiB default body limit)', async () => {
+    const noise = (await sharp(randomBytes(1100 * 1100 * 3), { raw: { width: 1100, height: 1100, channels: 3 } }).png().toBuffer()).toString('base64');
+    expect(noise.length).toBeGreaterThan(3 * 1024 * 1024);
+    expect((await call('PUT', `/v1/admin/media/images/noise-${run}`, { data: noise, source })).status).toBe(200);
+  });
+
+  it('a doctor cannot import or list; a url from another host is refused', async () => {
+    expect((await call('GET', '/v1/admin/media', undefined, doctor)).status).toBe(403);
+    expect((await call('PUT', `/v1/admin/media/images/x-${run}`, { data: await png(800, 800, 1), source }, doctor)).status).toBe(403);
+    const r = await call('PUT', `/v1/admin/media/images/x-${run}`, { url: 'https://example.com/a.png', source });
+    expect(r.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'url' }] });
+  });
+
+  it('says which pinned files it holds, with the size and credit they were imported with', async () => {
+    const r = await call('POST', '/v1/admin/media/held', { sha256: [entry.sha256, 'd'.repeat(64)] });
+    expect(r.status).toBe(200);
+    expect(r.json.held).toEqual([{ sha256: entry.sha256, width: 1600, height: 1200, licence: 'cc-by-4.0', credit: source.credit, tabletBytes: entry.variants[1].bytes }]);
+    expect((await call('POST', '/v1/admin/media/held', { sha256: [] }, doctor)).status).toBe(403);
+  });
+
+  it('sign-off checks the pin against the library, and still holds pictures back until the reader can show them', async () => {
+    const image = (asset: Json) => ({ type: 'image', id: 'b-photo', kind: 'photo', asset, alt: 'Janeway lesions on a sole', source });
+    for (const [slug, asset, why] of [
+      [`held-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /cannot show image blocks yet/],
+      [`wrong-size-${run}`, { sha256: entry.sha256, width: 800, height: 600 }, /holds it at 1600×1200/],
+      [`missing-${run}`, { sha256: 'e'.repeat(64), width: 1600, height: 1200 }, /not in the media library/],
+      [`credit-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /credit it was imported with/],
+    ] as const) {
+      const d = structuredClone(fixture);
+      d.topic.slug = slug;
+      d.topic.book = book;
+      d.blocks.splice(8, 0, slug.startsWith('credit-') ? { ...image(asset), source: { ...source, credit: 'Not the credit' } } : image(asset));
+      const imported = await call('POST', '/v1/admin/content/import', d);
+      expect(imported.status).toBe(200);
+      const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
+      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: expect.arrayContaining([{ path: 'blocks.8', message: expect.stringMatching(why) }]) });
+    }
+  });
+});

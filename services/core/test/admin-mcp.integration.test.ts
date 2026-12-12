@@ -4,6 +4,7 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
+import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Env } from '../src/config/env';
 import { buildTestApp } from '../src/test-app';
@@ -148,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -221,6 +222,19 @@ describe('an admin connects Claude and runs content work through it', () => {
     const asked = await tool(conn.access, 'publish_topic', { slug: mediaSlug, note: 'Read in full' });
     expect([asked.isError, asked.structuredContent.view.code]).toEqual([true, 'MCP_MEDIA_NOT_READY']);
     expect(asked._meta?.['skillrx/cardKey']).toBeUndefined();
+  });
+
+  it('lists the media library, and refuses to prepare an import under an id already taken', async () => {
+    const png = (await sharp({ create: { width: 900, height: 700, channels: 3, background: { r: Number(run) % 250, g: 7, b: 7 } } }).png().toBuffer()).toString('base64');
+    const id = `mcp-pic-${run}`;
+    const source = { origin: 'own', title: 'Ours', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-12' };
+    expect((await api('PUT', `/v1/admin/media/images/${id}`, { data: png, source }, adminJwt)).status).toBe(200);
+    const listed = await tool(conn.access, 'list_media', { kind: 'image' });
+    const rows = JSON.parse((listed.content[1].text as string).replace(/^[^[]*/, '')) as Json[];
+    expect(rows).toEqual(expect.arrayContaining([expect.objectContaining({ id, asset: expect.objectContaining({ width: 900, height: 700 }) })]));
+    expect(listed.structuredContent.view.table.rows.some((r: string[]) => r[0] === id)).toBe(true);
+    const taken = await tool(conn.access, 'import_image', { id, url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/x.png', source });
+    expect([taken.isError, taken.structuredContent.view.code]).toEqual([true, 'MCP_MEDIA_ID_TAKEN']);
   });
 
   it('withdraws only with the code from the card, which the model never sees; a wrong code cancels', async () => {

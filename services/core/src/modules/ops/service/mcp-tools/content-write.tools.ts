@@ -2,7 +2,7 @@ import { type AdminTopicDetail, type BookList, type Me, mediaNotLiveYet, UpsertB
 import { z } from 'zod';
 import { ApiCallError, type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, ToolRefusal, writeTool } from '../mcp-tool-types';
-import { changeLine, getDraft, listTopics, Slug, STATE_WORDS } from './shared';
+import { changeLine, getDraft, heldPictures, listTopics, Slug, STATE_WORDS } from './shared';
 
 const A = '/v1/admin/content';
 const Document = z.record(z.string(), z.unknown()).describe('The whole topic document (the JSON file in content/<specialty>/<slug>.json).');
@@ -161,9 +161,10 @@ const publish = writeTool({
   }),
   async prepare({ api }, input): Promise<PreparedChange> {
     const [d, me] = await Promise.all([getDraft(api, input.slug), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
+    const held = await heldPictures(api, d.draft.document.blocks);
     if (input.contentHash && input.contentHash !== d.draft.contentHash)
       throw new ToolRefusal('MCP_HASH_CHANGED', `The draft changed since that review: its hash is now ${d.draft.contentHash}. Review the current draft first.`);
-    const media = mediaNotLiveYet(d.draft.document.blocks);
+    const media = mediaNotLiveYet(d.draft.document.blocks, held);
     if (media.length)
       throw new ToolRefusal('MCP_MEDIA_NOT_READY', `This draft cannot be signed off yet: ${media.map((m) => m.message).join('; ')}.`);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The trust line names you, and your account has no name yet. Set your name in the SkillRx app first.');

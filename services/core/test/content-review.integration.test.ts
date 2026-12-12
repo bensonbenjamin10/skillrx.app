@@ -70,6 +70,10 @@ beforeAll(async () => {
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Review chapter', pages: { from: 1, to: 50 } });
 });
 afterAll(async () => {
+  // This run's topics leave the map, so a later suite's taster and path plan over their own (the switch suite did not).
+  if (sql)
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.slug = ${book})`.catch(() => undefined);
   await app?.close();
   await sql?.end();
 });

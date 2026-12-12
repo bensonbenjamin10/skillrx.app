@@ -135,3 +135,38 @@ export const audit = content.table(
   },
   (t) => [index('audit_at_idx').on(t.at), index('audit_target_idx').on(t.target, t.at)],
 );
+
+/**
+ * The media library (ADR-0008 §4): every picture, video and Alpha active lesson a note may pin, by our own id. A note
+ * pins an image by its `sha256` (of the original file we hold) and a video or lesson by `id` + manifest hash, so a
+ * signed-off asset cannot change behind its pin: an entry's `sha256` never changes once set (a new file is a new id).
+ *
+ * `variants`: the stored sizes of an image, `[{ width, height, bytes, key }]` (WebP; keys `media/<sha256>/<width>.webp`).
+ * `provenance`: the MediaSource it was imported under. `provider` and `provider_ref`: where a video or lesson plays
+ * from (read only by its adapter); null for an image, which we serve ourselves.
+ */
+export const media = content.table(
+  'media',
+  {
+    id: text('id').primaryKey(),
+    kind: text('kind').notNull(),
+    status: text('status').notNull(),
+    sha256: text('sha256').notNull().unique(),
+    width: integer('width'),
+    height: integer('height'),
+    bytes: integer('bytes').notNull(),
+    contentType: text('content_type').notNull(),
+    variants: jsonb('variants').notNull().default(sql`'[]'::jsonb`),
+    provenance: jsonb('provenance').notNull(),
+    provider: text('provider'),
+    providerRef: text('provider_ref'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('media_kind_ck', sql`${t.kind} in ('image', 'video', 'active-lesson')`),
+    check('media_status_ck', sql`${t.status} in ('ready', 'processing', 'unavailable')`),
+    check('media_image_size_ck', sql`${t.kind} <> 'image' or (${t.width} > 0 and ${t.height} > 0)`),
+  ],
+);

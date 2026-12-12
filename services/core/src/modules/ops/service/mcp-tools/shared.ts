@@ -1,4 +1,4 @@
-import type { AdminDraft, AdminTopicSummary } from '@skillrx/contracts';
+import { type AdminDraft, type AdminTopicSummary, type HeldPicture, pictureAssets } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 
@@ -42,4 +42,13 @@ export function capped(value: unknown, max = 150_000): unknown {
   const text = JSON.stringify(value);
   if (text.length <= max) return value;
   return { truncated: true, note: `cut to the first ${max} characters of ${text.length}`, text: text.slice(0, max) };
+}
+
+/** The media library's answer for a draft's pinned pictures, as a lookup for `mediaNotLiveYet` (the rule publish runs). */
+export async function heldPictures(api: ApiCaller, blocks: AdminDraft['draft']['document']['blocks']): Promise<(sha: string) => HeldPicture | undefined> {
+  const sha256 = [...new Set(pictureAssets(blocks).map((a) => a.sha256))];
+  if (!sha256.length) return () => undefined;
+  const { held } = await callJson<{ held: HeldPicture[] }>(api, { method: 'POST', path: '/v1/admin/media/held', body: { sha256 } });
+  const bySha = new Map(held.map((h) => [h.sha256, h]));
+  return (sha) => bySha.get(sha);
 }
