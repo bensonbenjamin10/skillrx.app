@@ -1,4 +1,4 @@
-import { type AdminMedia, MediaSource } from '@skillrx/contracts';
+import { type AdminMedia, MediaSource, needsPermission } from '@skillrx/contracts';
 import { z } from 'zod';
 import { ApiCallError, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -6,6 +6,8 @@ import { when } from './shared';
 
 const M = '/v1/admin/media';
 const MediaId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/, 'a media id is lowercase words joined by hyphens, like ie-janeway-lesions');
+/** The licence as the list shows it, flagged when Benson must record the rights holder's permission. */
+const licenceCell = (licence: string): string => (needsPermission(licence) ? `${licence} (needs permission)` : licence);
 const size = (m: AdminMedia): string => (m.width && m.height ? `${m.width}×${m.height}` : '—');
 
 const listMedia = readTool({
@@ -23,10 +25,10 @@ const listMedia = readTool({
       view: {
         kind: 'card',
         title: 'Media library',
-        table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), m.provenance.licence as string, m.provenance.credit as string, when(m.createdAt)]) },
+        table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), licenceCell(m.provenance.licence as string), m.provenance.credit as string, when(m.createdAt)]) },
         notes: ['A note pins a picture by its sha256 and size, so a picture can never change under a signed-off note.'],
       },
-      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, asset: { sha256: m.sha256, width: m.width, height: m.height }, licence: m.provenance.licence, credit: m.provenance.credit })),
+      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, asset: { sha256: m.sha256, width: m.width, height: m.height }, licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), credit: m.provenance.credit })),
     };
   },
 });
@@ -55,7 +57,10 @@ const importImage = writeTool({
         { label: 'Credit', value: source.credit },
       ],
       impact: 'Adds a picture to the library. Learners see it only once a note pins it and a doctor signs that note off.',
-      warnings: source.origin === 'open-licence' ? [] : [`The origin is "${source.origin}": check we hold the right to use it.`],
+      warnings: [
+        ...(source.origin === 'open-licence' ? [] : [`The origin is "${source.origin}": check we hold the right to use it.`]),
+        ...(needsPermission(source.licence) ? [`${source.licence} needs the rights holder's permission for SkillRx: record it before learners see this picture.`] : []),
+      ],
       undo: null,
       steps: [{ method: 'PUT', path: `${M}/images/${seg(id)}`, body: { url, source }, label: `Import ${id}` }],
       after: { tool: 'list_media', args: { kind: 'image' } },

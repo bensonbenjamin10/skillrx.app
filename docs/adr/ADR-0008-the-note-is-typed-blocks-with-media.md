@@ -59,9 +59,9 @@ Every `image`, `labelled-image`, `video` and `active-lesson` carries a `source`:
 a `video` from `youtube`, which plays in YouTube's player and is never rehosted), the agreement reference when the licence is
 an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners see, and when it was retrieved.
 
-*Extended by ADR-0010 (12 Dec 2026): origin `generated` for simulated teaching images.*
+*Extended by ADR-0010 (origin `generated`) and ADR-0011 (non-commercial and no-derivatives licences), 12 Dec 2026.*
 
-- Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. The licence list is closed; adding one is a
+- Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. *(Superseded by ADR-0011: accepted with Benson's permission.)* The licence list is closed; adding one is a
   contracts change.
 - An `agreement` licence must name an agreement the content config knows (Benson's legal team's register, D-13).
 - The credit line is shown on the block and on the trust line's sources list.
