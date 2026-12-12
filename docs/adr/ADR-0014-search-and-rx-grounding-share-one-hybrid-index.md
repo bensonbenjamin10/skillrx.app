@@ -1,7 +1,7 @@
 # ADR-0014 — Search and Rx's grounding share one hybrid index of the live notes
 
-- **Status:** Proposed (claude, 12 Dec 2026). Decision 1 (embeddings through `AiPort`) is in use from PR 49; Benson
-  approves the rest before the index (the pgvector migration) merges.
+- **Status:** Accepted (Benson, 13 Dec 2026 IST). Decision 1 (embeddings through `AiPort`) in use from PR 49; the
+  index (pgvector migration) from PR 51.
 - **Date:** 2026-12-12
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** canon 07 (Search, Ask about this), ADR-0001 (`AiPort`, Neon), ADR-0006 (in-process ticks), ADR-0008
