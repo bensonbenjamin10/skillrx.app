@@ -22,6 +22,13 @@ const otherPhone = `+91986${run.slice(1)}`;
 // The narrative plans over General Surgery, so other suites' Medicine fixtures in the same database don't join its map.
 const book = `today-book-${run}`;
 const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
+// The packs pin pictures that live in staging's media library, not in this test database, and this suite is about
+// the path, not media: drop picture blocks and the cards drawn from them.
+const PICTURES = new Set(['image', 'labelled-image']);
+const withoutPictures = (d: Json): Json => {
+  const gone = new Set((d.blocks as Json[]).filter((b) => PICTURES.has(b.type as string)).map((b) => b.id as string));
+  return { ...d, blocks: (d.blocks as Json[]).filter((b) => !gone.has(b.id as string)), cards: (d.cards as Json[]).filter((c) => !gone.has(c.sourceBlockId as string)) };
+};
 const A = '/v1/admin/content';
 
 let app: NestFastifyApplication;
@@ -45,7 +52,7 @@ const signIn = async (p: string): Promise<string> => {
 };
 /** Imports a real content pack topic into this run's book and signs it off. */
 const publish = async (name: string) => {
-  const d = pack(name);
+  const d = withoutPictures(pack(name));
   d.topic.book = book;
   d.drafting.draftedAt = new Date().toISOString(); // a new document each run, so a re-import is never "identical to live"
   const imported = await call('POST', `${A}/import`, d, admin);

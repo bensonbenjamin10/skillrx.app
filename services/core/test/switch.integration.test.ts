@@ -23,6 +23,13 @@ const otherPhone = `+91983${run.slice(1)}`;
 const book = `switch-book-${run}`;
 const PACKS = ['fever-of-unknown-origin', 'community-acquired-pneumonia', 'infective-endocarditis', 'acute-kidney-injury', 'diabetic-ketoacidosis'];
 const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
+// The packs pin pictures that live in staging's media library, not in this test database, and this suite is about
+// the path, not media: drop picture blocks and the cards drawn from them.
+const PICTURES = new Set(['image', 'labelled-image']);
+const withoutPictures = (d: Json): Json => {
+  const gone = new Set((d.blocks as Json[]).filter((b) => PICTURES.has(b.type as string)).map((b) => b.id as string));
+  return { ...d, blocks: (d.blocks as Json[]).filter((b) => !gone.has(b.id as string)), cards: (d.cards as Json[]).filter((c) => !gone.has(c.sourceBlockId as string)) };
+};
 const A = '/v1/admin/content';
 const FUO = '/v1/learning/topics/fever-of-unknown-origin';
 
@@ -66,7 +73,7 @@ beforeAll(async () => {
   await call('PUT', `${A}/books/${book}`, { title: 'Medicine fixture book', edition: '1e', shortLabel: 'MX1', specialtyId: 'general-medicine' }, admin);
   for (const c of pack('book').chapters as Json[]) await call('PUT', `${A}/books/${book}/chapters/${c.number}`, { title: c.title, pages: c.pages }, admin);
   for (const slug of PACKS) {
-    const d = pack(slug);
+    const d = withoutPictures(pack(slug));
     d.topic.book = book;
     d.drafting.draftedAt = new Date().toISOString();
     const imported = await call('POST', `${A}/import`, d, admin);
