@@ -34,8 +34,13 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
                 onPress={() => onPick(c.id)}
                 style={[styles.chip, { backgroundColor: on ? t.tealTint : t.sheet, borderColor: on ? t.teal : t.sheetBorder, borderWidth: on ? 2 : 1 }]}
               >
-                {/* Every chip is drawn alike, with a small swatch of its page: a whole dark chip read as chosen (A23). */}
-                <View style={[styles.swatch, { backgroundColor: swatch.page, borderColor: swatch.ink }]} />
+                {/*
+                  Every chip is drawn alike, with a small sample of its page: "Aa" in its ink, square-cornered and in the
+                  same ring for all three. A round dot read as a radio, and the dark one as the chosen radio (A23).
+                */}
+                <View style={[styles.swatch, { backgroundColor: swatch.page, borderColor: t.sheetBorder }]}>
+                  <Text style={[styles.sample, { color: swatch.ink }]}>Aa</Text>
+                </View>
                 <Text style={[styles.chipText, { color: on ? t.tealText : t.ink }, on && styles.on]}>{on ? `✓ ${c.label}` : c.label}</Text>
               </Pressable>
             );
@@ -56,7 +61,8 @@ const styles = StyleSheet.create({
   label: { fontFamily: font.uiSemibold, fontSize: type.small.size },
   row: { flexDirection: 'row', gap: 6 },
   chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, gap: 4 },
-  swatch: { width: 18, height: 18, borderRadius: 9, borderWidth: 1 },
+  swatch: { width: 30, height: 20, borderRadius: radius.xs, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  sample: { fontFamily: font.note, fontSize: type.small.size, lineHeight: type.small.size + 2 },
   chipText: { fontFamily: font.ui, fontSize: type.caption.size },
   on: { fontFamily: font.uiSemibold },
   auto: { minHeight: touchTarget, justifyContent: 'center' },
