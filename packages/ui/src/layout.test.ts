@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
+import { cardedFor, chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -159,5 +159,14 @@ describe('a row of buttons (A3-08)', () => {
     expect(buttonRowStacksAt(359)).toBe(true);
     expect(buttonRowStacksAt(360)).toBe(false);
     expect(buttonRowStacksAt(390)).toBe(false);
+  });
+});
+
+describe('carded', () => {
+  it('a screen that asks for a card is on one from a tablet up, never on a phone, and not beside a web side panel', () => {
+    expect(cardedFor(layoutFor(390, 'form'))).toBe(false);
+    expect(cardedFor(layoutFor(834, 'form'))).toBe(true);
+    expect(cardedFor(layoutFor(1440, 'form'))).toBe(true);
+    expect(cardedFor(layoutFor(1440, 'form', true))).toBe(false);
   });
 });

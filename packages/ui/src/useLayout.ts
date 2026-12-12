@@ -1,11 +1,19 @@
 import { createContext, useContext } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, buttonRowStacksAt, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
+import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
   const { width } = useWindowDimensions();
   return layoutFor(width, kind, aside);
+}
+
+/**
+ * Whether `<Screen kind card>` is on its card in the current window ({@link cardedFor}): for content that sits
+ * differently on the card (Welcome's brand row takes the card's padding as its top margin, R4-10).
+ */
+export function useCarded(kind: ContentKind = 'feed', aside = false): boolean {
+  return cardedFor(useLayout(kind, aside));
 }
 
 /** Whether a row of buttons stacks in the current window (below 360 wide; see {@link buttonRowStacksAt}). */

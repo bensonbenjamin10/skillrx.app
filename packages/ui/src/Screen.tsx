@@ -2,7 +2,7 @@ import { color } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { ContentKind } from './layout';
+import { cardedFor, type ContentKind } from './layout';
 import { useFormTop, useLayout } from './useLayout';
 
 export interface ScreenProps {
@@ -49,7 +49,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
   const formTop = useFormTop();
   const form = kind === 'form' || kind === 'chat';
   // The white card from a tablet up; on the web a step beside its dark side panel is framed by the panel instead (A3-17).
-  const carded = !!card && (layoutClass === 'tablet' || (layoutClass === 'desktop' && asideWidth === 0));
+  const carded = !!card && cardedFor({ layoutClass, asideWidth });
   // Tablet and web forms: actions inside the column, under the content; only phones pin them.
   const inlineFooter = !!footer && ((form && layoutClass !== 'phone') || !pinFooter);
   const column = { width: contentWidth, alignSelf: 'center' as const };

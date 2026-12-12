@@ -68,6 +68,14 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
 }
 
 /**
+ * Whether a screen that asks for a card (`<Screen card>`) is drawn on one: from a tablet up; on the web a step beside
+ * its dark side panel is framed by the panel instead (A3-17). Phones stay edge to edge.
+ */
+export function cardedFor(layout: Pick<Layout, 'layoutClass' | 'asideWidth'>): boolean {
+  return layout.layoutClass === 'tablet' || (layout.layoutClass === 'desktop' && layout.asideWidth === 0);
+}
+
+/**
  * The note reader's frame (boards "Reader, tablet" and "Reader, web"): a section list on the left and the explanation
  * panel on the right when the window has room for them beside a comfortable column; on phones and narrow tablets the
  * note takes the whole width and explanations open as a bottom sheet. `markLane` is room left of the column for the
