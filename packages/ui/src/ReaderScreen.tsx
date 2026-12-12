@@ -1,5 +1,5 @@
 import { color } from '@skillrx/tokens';
-import { useCallback, useEffect, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
@@ -74,14 +74,15 @@ function ReaderFrame({ children, background, header, strip, sections, panel, ove
   useEffect(() => {
     if (!drawer) setDrawerOpen(false);
   }, [drawer]);
-  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const anchor = useRef<ComponentRef<typeof View>>(null);
+  const contents = useMemo(() => (drawer ? { open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : null), [drawer, drawerOpen]);
   const closeAll = useCallback(() => {
     setRailOpen(false);
     setDrawerOpen(false);
   }, []);
   const list = typeof sections === 'function' ? sections(closeAll) : sections;
   return (
-    <ReaderContents.Provider value={drawer ? openDrawer : null}>
+    <ReaderContents.Provider value={contents}>
       <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
         {header}
         <View style={styles.row}>
@@ -119,7 +120,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, ove
           {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
         </View>
         {drawer ? (
-          <ContentsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink}>
+          <ContentsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor}>
             {list}
           </ContentsDrawer>
         ) : null}

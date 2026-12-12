@@ -46,7 +46,8 @@ export function AppScreen({ children, nav, refreshing, onRefresh, overlay }: App
       contentContainerStyle={[styles.scroll, { paddingHorizontal: l.gutter, paddingTop: l.layoutClass === 'phone' ? 12 : 40 }]}
       refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={color.teal} /> : undefined}
     >
-      <View style={{ width: l.contentWidth }}>{children}</View>
+      {/* Centred between the gutters: upright, the column is narrower than the window (ADR-0013), under its island. */}
+      <View style={{ width: l.contentWidth, alignSelf: 'center' }}>{children}</View>
     </ScrollView>
   );
   // Always the same tree, so an overlay coming and going never remounts the content under it.

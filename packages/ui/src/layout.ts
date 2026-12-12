@@ -8,6 +8,8 @@ export type LayoutClass = 'phone' | 'tablet' | 'desktop';
 export type ContentKind = 'feed' | 'form' | 'chat' | 'reader' | 'recall' | 'recallSplit';
 
 export const BREAKPOINTS = { tablet: 600, desktop: 1200 } as const;
+/** A tablet is a window at least this wide AND this tall (Medico's rule): a phone on its side stays a phone. */
+export const TABLET_MIN_SIDE = 600;
 
 export function layoutClassFor(width: number): LayoutClass {
   if (width >= BREAKPOINTS.desktop) return 'desktop';
@@ -108,9 +110,28 @@ export interface ReaderLayout extends Layout {
   columnLeft: number;
   /**
    * Contents opens from the top bar as a drawer over the note (ADR-0013): on a tablet or the web wherever the section
-   * list is not beside the column (a tablet held upright, or one too narrow for it). Phones keep their own reader.
+   * list is not beside the column (a tablet held upright, or one too narrow for it). Phones keep their own reader,
+   * also on their side (a window under 600 tall).
    */
   contentsDrawer: boolean;
+  /**
+   * The top bar's title and progress line: they follow the column, but never run under the bar's buttons (close on
+   * the left; Aa, and Contents where it is a drawer, on the right).
+   */
+  barLeft: number;
+  barWidth: number;
+}
+
+/** The reader's top bar on tablet and web: its side padding, a button, and the gap between its parts. */
+export const READER_BAR = { pad: 20, button: 44, gap: 12 } as const;
+
+/** Where the top bar's title column sits: the reading column, kept clear of the buttons on either side. */
+function readerBar(width: number, columnLeft: number, contentWidth: number, contentsDrawer: boolean): { barLeft: number; barWidth: number } {
+  const { pad, button, gap } = READER_BAR;
+  const leftEdge = pad + button + gap;
+  const rightEdge = width - pad - button - gap - (contentsDrawer ? button + gap : 0);
+  const barLeft = Math.max(columnLeft, leftEdge);
+  return { barLeft, barWidth: Math.max(0, Math.min(columnLeft + contentWidth, rightEdge) - barLeft) };
 }
 
 export const READER_ASIDES = {
@@ -140,14 +161,15 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0): R
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contentsDrawer: false };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth };
   }
   if (height > width) {
     const cap = MAX_WIDTH.reader[layoutClass]!;
     const available = Math.max(0, width - gutter * 2);
     const contentWidth = Math.min(cap, available);
     const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
-    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft: gutter + (available - contentWidth) / 2, contentsDrawer: true };
+    const columnLeft = gutter + (available - contentWidth) / 2;
+    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true) };
   }
   const sizes = READER_ASIDES[layoutClass];
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
@@ -163,8 +185,10 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0): R
   const available = Math.max(0, width - left - (open ? panelWidth : 0) - gutter * 2);
   const contentWidth = Math.min(cap, available);
   const columnLeft = left + gutter + Math.max(0, (available - contentWidth) / 2);
-  const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0;
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)), contentsDrawer };
+  // A phone on its side (under 600 tall) keeps the phone's reader: no Contents drawer (ADR-0013 §2).
+  const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0 && !(height > 0 && height < TABLET_MIN_SIDE);
+  const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer) };
 }
 
 /**
@@ -183,18 +207,13 @@ export const APP_UPRIGHT_WIDTH = 760;
 export const APP_SIDEBAR_WIDTH = 200;
 /** Below this main-column width the cards stack in one column. */
 export const APP_TWO_COLUMNS_FROM = 720;
-/** A tablet is a window at least this wide AND this tall (Medico's rule): a phone on its side stays a phone. */
-export const TABLET_MIN_SIDE = 600;
 
-/** The tab island's touch row, its pill's padding, and the strip's padding above and below (board TodayIsland*). */
-const ISLAND_ROW = 44;
-const ISLAND_PILL_PAD = 6;
-const ISLAND_STRIP_PAD = 8;
 /**
- * The island's strip above the safe area's bottom: the one number anything floating (a toast) uses to clear it. The
- * device's bottom inset is added by the strip itself.
+ * The tab island's measures (board TodayIsland*), owned here: a tab's least width and height, the pill's padding and
+ * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom. The strip sits below
+ * the page, so nothing floating needs to clear it.
  */
-export const NAV_CHROME_HEIGHT = ISLAND_STRIP_PAD + ISLAND_ROW + ISLAND_PILL_PAD * 2 + ISLAND_STRIP_PAD;
+export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8 } as const;
 
 export interface AppLayout extends Layout {
   nav: AppNav;
@@ -205,10 +224,11 @@ export interface AppLayout extends Layout {
 
 /**
  * The app frame for a window `width` × `height` (0: as wide as tall). `web`: the sidebar is the web's alone; phone and
- * tablet apps never get it, however wide (a Galaxy Tab S9 Ultra on its side is about 1,690 wide).
+ * tablet apps never get it, however wide (a Galaxy Tab S9 Ultra on its side is about 1,690 wide). And only a device
+ * can be a phone on its side: a browser window is judged by its width alone (a 1280 × 590 laptop window is a desktop).
  */
 export function appLayoutFor(width: number, height = 0, web = true): AppLayout {
-  const tall = height > 0 ? height : width;
+  const tall = height > 0 && !web ? height : TABLET_MIN_SIDE;
   const phoneShaped = width < TABLET_MIN_SIDE || tall < TABLET_MIN_SIDE;
   const layoutClass: LayoutClass = phoneShaped ? 'phone' : layoutClassFor(width);
   const nav: AppNav = phoneShaped ? 'bar' : web && layoutClass === 'desktop' ? 'sidebar' : 'island';

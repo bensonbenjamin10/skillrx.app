@@ -27,9 +27,11 @@ most of its area empty and takes width from the page.
    - Tablets, in both orientations, get the island: a pill as wide as its tabs, centred in its own strip of the frame's
      colour *below* the page. Nothing scrolls under it.
    - The web keeps the left sidebar from 1,200 wide; a browser window from 600 to 1,199 wide gets the island.
-   - The strip's height (`NAV_CHROME_HEIGHT`) is the one number anything floating (a toast) uses to clear it.
+   - The island's measures (`ISLAND` in the layout seam) are owned by `packages/ui`; the nav reads them, never its own
+     numbers. The strip sits below the page, so nothing has to be padded to clear it.
 2. **What makes a tablet.** A window at least 600 wide *and* at least 600 tall. A phone on its side stays a phone, and
-   split view follows the window. On phones and tablets (not the web) the sidebar never appears, whatever the width.
+   split view follows the window. Only a device can be a phone on its side: a browser window is judged by its width
+   alone, so a short laptop window stays a desktop. On phones and tablets (not the web) the sidebar never appears, whatever the width.
 3. **The window's shape decides the columns.** Two columns only when the window is wider than tall. Upright, every tab
    is one column, 760 wide at most.
 4. **Where the island shows.** On Today, Path, Library and Me only. Never in the reader, recall or onboarding. It hides

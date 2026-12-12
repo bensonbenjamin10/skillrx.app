@@ -23,12 +23,12 @@ const TIME_SLOT = 76;
  */
 export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }: Props) {
   const t = useReaderTheme();
-  const { layoutClass, columnLeft, contentWidth } = useReaderLayout();
+  const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
   // A tablet held upright (ADR-0013): Contents opens the section list as a drawer, beside Aa.
   const contents = useReaderContents();
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
-  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: columnLeft, width: contentWidth };
+  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: barLeft, width: barWidth };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
@@ -46,7 +46,7 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
       </View>
       {phone ? null : <View style={styles.flex} />}
       {contents ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Contents" onPress={contents} style={styles.icon}>
+        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} onPress={contents.open} style={styles.icon}>
           <View style={styles.list}>
             {[16, 16, 11].map((w, i) => (
               <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
