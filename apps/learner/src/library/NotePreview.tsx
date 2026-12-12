@@ -1,0 +1,49 @@
+import type { LibraryNote } from '@skillrx/contracts';
+import { color, font, radius, space, type } from '@skillrx/tokens';
+import { Button, RxMark } from '@skillrx/ui';
+import { StyleSheet, Text, View } from 'react-native';
+import { previewOf } from './view';
+
+/**
+ * The note chosen in the list, beside it on two columns (boards "Library, tablet" and "Library, web"): where it sits
+ * in the book, its time and checks, its sections as a plain numbered list, who reviewed it and when, Rx's line when it
+ * is today's topic, and the one button that opens it.
+ */
+export function NotePreview({ note, part, onOpen }: { note: LibraryNote; part: string | null; onOpen: () => void }) {
+  const p = previewOf(note, part);
+  return (
+    <View style={styles.card}>
+      <Text style={styles.small}>{p.kicker}</Text>
+      <Text accessibilityRole="header" aria-level={2} style={styles.title}>{note.title}</Text>
+      <Text style={styles.meta}>{p.meta}</Text>
+      {note.sections.length ? (
+        <View style={styles.sections}>
+          <Text style={styles.label}>In this note</Text>
+          {note.sections.map((s, i) => (
+            <Text key={`${i}-${s}`} style={styles.section}>{`${i + 1}. ${s}`}</Text>
+          ))}
+        </View>
+      ) : null}
+      {p.reviewed ? <Text style={styles.small}>{p.reviewed}</Text> : null}
+      {p.rx ? (
+        <View style={styles.rx}>
+          <RxMark size={24} />
+          <Text style={styles.rxText}>{p.rx}</Text>
+        </View>
+      ) : null}
+      <Button label={p.action} onPress={onOpen} accessibilityLabel={`${p.action}: ${note.title}`} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl, gap: space.md },
+  small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  meta: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  sections: { gap: 6, borderTopWidth: 1, borderTopColor: color.border, paddingTop: space.md },
+  label: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
+  section: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.text },
+  rx: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  rxText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+});

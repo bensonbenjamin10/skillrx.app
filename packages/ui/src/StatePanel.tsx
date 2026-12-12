@@ -9,8 +9,8 @@ const web = Platform.OS === 'web';
 export interface StateAction {
   label: string;
   onPress: () => void;
-  /** `primary`: the teal button; `quiet`: the plain secondary below it ("Use another method"). */
-  kind?: 'primary' | 'quiet';
+  /** `primary`: the teal button; `secondary`: the outlined one, for a way round rather than the fix ("Open Medicine"); `quiet`: the plain link below ("Use another method"). */
+  kind?: 'primary' | 'secondary' | 'quiet';
   disabled?: boolean;
 }
 
@@ -53,7 +53,7 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
           label={a.label}
           onPress={a.onPress}
           disabled={a.disabled}
-          variant={a.kind === 'quiet' ? 'link' : 'primary'}
+          variant={a.kind === 'quiet' ? 'link' : a.kind === 'secondary' ? 'secondary' : 'primary'}
           style={a.kind === 'quiet' ? styles.quiet : undefined}
           colors={{ accent: p.accent, onAccent: p.onAccent, text: a.kind === 'quiet' ? p.quiet : p.accent }}
         />

@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { indiaToday, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../src/test-app';
+import { pack, withoutPictures } from './fixtures/packs';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
 const url = process.env.TEST_DATABASE_URL;
@@ -21,14 +21,6 @@ const doctorPhone = `+91987${run.slice(1)}`;
 const otherPhone = `+91986${run.slice(1)}`;
 // The narrative plans over General Surgery, so other suites' Medicine fixtures in the same database don't join its map.
 const book = `today-book-${run}`;
-const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
-// The packs pin pictures that live in staging's media library, not in this test database, and this suite is about
-// the path, not media: drop picture blocks and the cards drawn from them.
-const PICTURES = new Set(['image', 'labelled-image']);
-const withoutPictures = (d: Json): Json => {
-  const gone = new Set((d.blocks as Json[]).filter((b) => PICTURES.has(b.type as string)).map((b) => b.id as string));
-  return { ...d, blocks: (d.blocks as Json[]).filter((b) => !gone.has(b.id as string)), cards: (d.cards as Json[]).filter((c) => !gone.has(c.sourceBlockId as string)) };
-};
 const A = '/v1/admin/content';
 
 let app: NestFastifyApplication;

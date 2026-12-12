@@ -1,0 +1,23 @@
+import type { AppNav as NavKind } from '@skillrx/ui';
+import { useCallback, useState, type ReactNode } from 'react';
+import { AppNav, type AppTab } from './AppNav';
+import { MeMenu } from './MeMenu';
+import { SwitchSheet } from '../switch/SwitchSheet';
+
+/**
+ * What every tab's page carries around its own content: the navigation with this tab marked, Me's menu, and the goal
+ * switch Me opens (spine step 14). `onSwitched` runs once a switch is saved, so the page loads again for the new goal.
+ */
+export function useAppChrome(current: AppTab, name: string | null, onSwitched: () => void): { nav: (kind: NavKind) => ReactNode; sheets: ReactNode; openSwitch: () => void } {
+  const [me, setMe] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const openSwitch = useCallback(() => setSwitching(true), []);
+  const nav = (kind: NavKind) => <AppNav kind={kind} current={current} onMe={() => setMe(true)} meOpen={me} />;
+  const sheets = (
+    <>
+      <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={openSwitch} />
+      <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={onSwitched} />
+    </>
+  );
+  return { nav, sheets, openSwitch };
+}

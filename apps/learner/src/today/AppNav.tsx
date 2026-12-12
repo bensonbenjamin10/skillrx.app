@@ -1,53 +1,79 @@
 import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { ISLAND, RxMark } from '@skillrx/ui';
 import type { AppNav as NavKind } from '@skillrx/ui';
+import { Link, router } from 'expo-router';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NavIcon } from './NavIcon';
 
 const ITEMS = [
-  { key: 'today', label: 'Today' },
-  { key: 'me', label: 'Me' },
+  { key: 'today', label: 'Today', href: '/today' },
+  { key: 'library', label: 'Library', href: '/library' },
+  { key: 'me', label: 'Me', href: null },
 ] as const;
+
+/** The tabs that are pages of their own. */
+export type AppTab = 'today' | 'library';
 
 const web = Platform.OS === 'web';
 
 /**
  * The app's navigation (boards "Today", TodayIsland*, "Today, web"; ADR-0013): a tab bar on phones; on tablets the
  * floating island, a pill only as wide as its tabs, centred in its own strip below the page; on the web from 1200 wide a
- * sidebar with the brand. Path and Library join it when they are built; Live last (D-27). Me holds sign-out for now.
- * On the web it is a navigation landmark of buttons (the current page marked); in the apps a tab list.
+ * sidebar with the brand. Path joins it when it is built; Live last (D-27). Me holds sign-out for now.
+ * On the web it is a navigation landmark: each page a real link (the current one marked), Me a button that opens its
+ * menu; in the apps a tab list. A tab replaces the page it leaves, without a slide, so the tabs never pile up behind
+ * Back (`app/_layout.tsx`).
  */
-export function AppNav({ kind, onMe, meOpen = false }: { kind: NavKind; onMe?: () => void; meOpen?: boolean }) {
+export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind; current: AppTab; onMe?: () => void; meOpen?: boolean }) {
   const wide = kind === 'sidebar';
   const island = kind === 'island';
   const { bottom } = useSafeAreaInsets();
   const items = ITEMS.map((it) => {
     // While Me's menu is open, Me is the active tab (round 2, A44).
-    const active = it.key === (meOpen ? 'me' : 'today');
+    const active = it.key === (meOpen ? 'me' : current);
     const tint = active ? (kind === 'bar' ? color.teal : color.tealText) : color.muted;
     const bg = active && kind !== 'bar' ? color.tealTint : color.surface;
-    const me = it.key === 'me';
-    // On the web these are buttons in the navigation landmark: nothing here goes to another address yet. Today is the
-    // page you are on; Me opens its menu, so it says so and whether the menu is open (review M5).
-    const a11y = web
-      ? { ...(it.key === 'today' ? { 'aria-current': 'page' as const } : null), ...(me ? { 'aria-haspopup': 'dialog' as const, 'aria-expanded': meOpen } : null) }
-      : null;
-    return (
-      <Pressable
-        key={it.key}
-        accessibilityRole={web ? 'button' : 'tab'}
-        accessibilityState={web ? { disabled: me && !onMe } : { selected: active, disabled: me && !onMe }}
-        {...a11y}
-        disabled={me && !onMe}
-        accessibilityLabel={me ? 'Me: your account and sign out' : it.label}
-        onPress={me ? onMe : undefined}
-        style={({ pressed }) => [kind === 'bar' ? styles.tab : wide ? styles.row : styles.islandTab, { backgroundColor: bg }, pressed && styles.pressed]}
-      >
+    const shape = StyleSheet.flatten([kind === 'bar' ? styles.tab : wide ? styles.row : styles.islandTab, { backgroundColor: bg }]);
+    const look = ({ pressed }: { pressed: boolean }) => [shape, pressed && styles.pressed];
+    const inside = (
+      <>
         <NavIcon kind={it.key} tint={tint} bg={bg} bold={active} />
         <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[wide ? styles.rowLabel : styles.label, { color: tint }, active && styles.activeLabel]}>
           {it.label}
         </Text>
+      </>
+    );
+    if (it.href === null)
+      // Me opens its menu, so on the web it is a button that says so and whether the menu is open (review M5).
+      return (
+        <Pressable
+          key={it.key}
+          accessibilityRole={web ? 'button' : 'tab'}
+          accessibilityState={web ? { disabled: !onMe } : { selected: active, disabled: !onMe }}
+          {...(web ? { 'aria-haspopup': 'dialog' as const, 'aria-expanded': meOpen } : null)}
+          disabled={!onMe}
+          accessibilityLabel="Me: your account and sign out"
+          onPress={onMe}
+          style={look}
+        >
+          {inside}
+        </Pressable>
+      );
+    const here = it.key === current;
+    // On the web a page is a real link (open in a new tab, copy its address), marked when it is the page you are on.
+    if (web)
+      return (
+        <Link key={it.key} href={it.href} replace asChild>
+          {/* One plain style object, not a list or a pressed-state function: the link hands it on as it is. */}
+          <Pressable accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} style={shape}>
+            {inside}
+          </Pressable>
+        </Link>
+      );
+    return (
+      <Pressable key={it.key} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => router.replace(it.href)} style={look}>
+        {inside}
       </Pressable>
     );
   });

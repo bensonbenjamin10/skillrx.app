@@ -40,6 +40,12 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
 and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, position save or finish.
 
+`ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in four queries
+(`domain/shelf.ts`, pure): finished or not, how far the saved place is through the live version's blocks (null on the
+first block or with no place), when the place was saved, and how many of the note's checks they answered and got right
+first time, by the same rule as the summary (`stillApplies`: an answer counts only while its question is in the live
+note with the same right option). The Library is built from it; nothing here knows what a Library is.
+
 ## Invariants
 
 - **The server grades.** The topic payload carries answers so the reader works offline (`content.md`), but the body of

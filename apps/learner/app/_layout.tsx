@@ -34,7 +34,11 @@ export default function RootLayout() {
       <SessionProvider>
         <PushOnStart />
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          {/* The tabs: one replaces another in place, with no slide (AppNav). */}
+          <Stack.Screen name="today" options={{ animation: 'none' }} />
+          <Stack.Screen name="library" options={{ animation: 'none' }} />
+        </Stack>
       </SessionProvider>
     </SafeAreaProvider>
   );

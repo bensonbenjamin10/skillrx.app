@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../src/test-app';
+import { pack, withoutPictures } from './fixtures/packs';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
 const url = process.env.TEST_DATABASE_URL;
@@ -21,7 +21,6 @@ const doctorPhone = `+91984${run.slice(1)}`;
 const otherPhone = `+91983${run.slice(1)}`;
 // The narrative reads an Obstetrics book, so other suites' Medicine and Surgery fixtures in the same database stay out of its map.
 const book = `library-book-${run}`;
-const pack = (name: string) => JSON.parse(readFileSync(new URL(`../../../content/medicine/${name}.json`, import.meta.url), 'utf8')) as Json;
 const A = '/v1/admin/content';
 const CAP = 'community-acquired-pneumonia';
 const AKI = 'acute-kidney-injury';
@@ -42,7 +41,7 @@ const signIn = async (p: string): Promise<string> => {
 };
 /** Imports a real content pack topic into this run's book and signs it off. */
 const publish = async (name: string) => {
-  const d = pack(name);
+  const d = withoutPictures(pack(name));
   d.topic.book = book;
   d.drafting.draftedAt = new Date().toISOString(); // a new document each run, so a re-import is never "identical to live"
   const imported = await call('POST', `${A}/import`, d, admin);
@@ -126,7 +125,7 @@ describe('a resident opens the Library: their book by its parts, and where they 
   });
 
   it('opening a note is not starting it; reading on makes it Continue, with the minutes left', async () => {
-    const d = pack(AKI);
+    const d = withoutPictures(pack(AKI));
     const ids = (d.blocks as Json[]).map((b) => b.id as string);
     await place(AKI, ids[0]!);
     expect(notesOf(await library())[AKI]).toMatchObject({ state: 'new', minutesLeft: null });
