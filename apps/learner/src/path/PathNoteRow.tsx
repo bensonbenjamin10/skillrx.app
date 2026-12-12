@@ -36,5 +36,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   status: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   lead: { fontFamily: font.uiSemibold, color: color.tealText },
-  chevron: { fontFamily: font.ui, fontSize: type.title.size, color: color.muted },
+  chevron: { fontFamily: font.ui, fontSize: type.lead.size, color: color.control },
 });

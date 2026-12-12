@@ -1,6 +1,6 @@
 import type { PathNote, PathPlan, PathWeek } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
+import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, leftoverLabel, leftoverLine, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
 
 const note = (over: Partial<PathNote> = {}): PathNote => ({
   slug: 'infective-endocarditis',
@@ -19,7 +19,7 @@ const read = (slug: string, title: string) => note({ slug, title, state: 'read',
 const week = (n: number, when: PathWeek['when'], notes: PathNote[] = [], over: Partial<PathWeek> = {}): PathWeek => {
   const from = new Date(Date.UTC(2026, 11, 1 + (n - 1) * 7));
   const to = new Date(Date.UTC(2026, 11, 7 + (n - 1) * 7));
-  return { week: n, from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10), when, read: notes.filter((x) => x.state === 'read').length, total: notes.length, notes, ...over };
+  return { week: n, from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10), when, read: notes.filter((x) => x.state === 'read').length, total: notes.length, earlier: 0, notes, ...over };
 };
 
 const plan = (over: Partial<PathPlan> = {}): PathPlan => ({
@@ -54,6 +54,8 @@ describe('the Path’s words', () => {
     expect(headerLine(plan())).toBe('Exit exam, May 2027 · 154 days to go');
     expect(headerLine(plan({ exam: { id: 'x', name: 'Exit exam', date: '2026-12-10', daysLeft: 1 } }))).toBe('Exit exam, Dec 2026 · 1 day to go');
     expect(headerLine(plan({ exam: { id: 'x', name: 'Exit exam', date: '2026-12-09', daysLeft: 0 } }))).toBe('Exit exam, Dec 2026 · today');
+    // A date that has passed is never "today" (the server floors the days left at 0).
+    expect(headerLine(plan({ exam: { id: 'x', name: 'Exit exam', date: '2026-12-05', daysLeft: 0 } }))).toBe('Exit exam, Dec 2026 · was on 5 Dec');
   });
 
   it('counts the topics read, in the singular for a path of one', () => {
@@ -65,6 +67,7 @@ describe('the Path’s words', () => {
     expect(paceChip(plan())).toEqual({ label: 'On pace', quiet: false });
     expect(paceChip(plan({ onPace: false, behind: 2 }))).toEqual({ label: 'Catching up', quiet: true });
     expect(paceChip(plan({ onPace: null }))).toBeNull();
+    expect(paceChip(plan({ status: 'pathDone', onPace: true }))).toBeNull();
   });
 
   it('writes a week’s dates within a month and across its end', () => {
@@ -84,7 +87,10 @@ describe('the Path’s words', () => {
     expect(weekLine(past!)).toBe('2 read · Fever of unknown origin, Community-acquired pneumonia');
     expect(weekLine(week(1, 'past'))).toBe('Nothing read');
     expect(weekLine(here!)).toBe('0 of 2 read');
-    expect(weekLine(week(2, 'here'))).toBe('Nothing left this week');
+    // Leftovers from earlier weeks are counted in the week's total and said in one line, not listed.
+    expect(weekLine(week(3, 'here', [note()], { total: 5, earlier: 4 }))).toBe('0 of 5 read');
+    expect(leftoverLine(4)).toBe('+4 from earlier weeks');
+    expect(leftoverLabel(1)).toBe('1 more topic from earlier weeks, not listed here');
     expect(weekLine(ahead!)).toBe('1 topic · Diabetic ketoacidosis');
   });
 
@@ -133,11 +139,13 @@ describe('the rail’s steps', () => {
     const p = plan({ weeks, week: 5 });
     expect(kinds(p)).toEqual(['earlier', 'week 3', 'week 4', 'week 5', 'mock']);
     const fold = stepsOf(p, false)[0]!;
-    expect(fold).toEqual({ kind: 'earlier', from: 1, to: 2, read: 1 });
+    expect(fold).toEqual({ kind: 'earlier', from: 1, to: 2, read: 1, open: false });
     expect(earlierTitle(fold as { from: number; to: number })).toBe('Weeks 1–2');
     expect(earlierLine(1)).toBe('1 topic read');
     expect(earlierLine(0)).toBe('Nothing read');
-    expect(kinds(p, true)).toEqual(['week 1', 'week 2', 'week 3', 'week 4', 'week 5', 'mock']);
+    // Opened, the fold stays as their heading (with Hide), so the way back is where the doctor's focus is.
+    expect(kinds(p, true)).toEqual(['earlier', 'week 1', 'week 2', 'week 3', 'week 4', 'week 5', 'mock']);
+    expect(stepsOf(p, true)[0]).toMatchObject({ kind: 'earlier', open: true });
   });
 
   it('does not fold a single older week', () => {

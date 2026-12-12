@@ -24,10 +24,15 @@ export interface PathPlanInput {
 const WORDS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = (n: number, unit: string): string => `${WORDS[n] ?? n} ${unit}${n === 1 ? '' : 's'}`;
 
-/** A stretch of days as a doctor says it: "three days", "two weeks" (to the nearest week), "about four months". */
+/**
+ * A stretch of days as a doctor says it: "three days", "a week", "ten days", "two weeks", "about four months". Under
+ * two weeks it is said in weeks only within a day of a whole one (13 days is "two weeks"; 11 days is "11 days", never
+ * "two weeks"); from two weeks on, to the nearest week.
+ */
 export function span(days: number): string {
-  if (days < 7) return count(Math.max(1, days), 'day');
-  if (days < 63) return count(Math.round(days / 7), 'week');
+  const weeks = Math.round(days / 7);
+  if (days < 7 || (days < 14 && Math.abs(days - weeks * 7) > 1)) return count(Math.max(1, days), 'day');
+  if (days < 63) return count(weeks, 'week');
   return `about ${count(Math.round(days / 30), 'month')}`;
 }
 
@@ -62,7 +67,7 @@ export function paceLine(i: { dailyMinutes: number; total: number; finishBy: str
           ? `, the day of your ${exam}`
           : `, after your ${exam} on ${dayOf(i.exam.date, i.today)}`;
   const gap = i.behind > 0 ? `You are ${i.behind} ${i.behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '';
-  const what = i.total === 1 ? 'your topic' : `all ${i.total}`;
+  const what = i.total === 1 ? 'your topic' : i.total === 2 ? 'both topics' : `all ${i.total}`;
   return `${gap}At ${i.dailyMinutes} min a day you finish ${what} by ${dayOf(i.finishBy, i.today)}${tail}.`;
 }
 
@@ -84,11 +89,18 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
  * The plan's weeks (see `PathWeek` in the contracts): this week is exactly the set Today counts; a topic read outside
  * it sits in the week the doctor read it; an unread one ahead sits where the schedule puts it. A topic read on an
  * earlier plan (before the last switch) is in no week: counted in `before`.
+ *
+ * As on Today, this week counts its leftovers (unread topics the schedule placed in an earlier week) but does not list
+ * them, other than the next read: a doctor back after a gap sees their next note and "+48 from earlier weeks", not a
+ * wall of rows. A week with nothing in it is a step only when something was owed in it: a past week by whose end a
+ * topic the schedule had placed was still unread. So a doctor who was ahead, or who has read everything, is never told
+ * "Nothing read" for a week that asked nothing of them.
  */
 export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'finishedOn' | 'shelf'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
   const todaySlug = todaySlugOf(p);
+  const first = p.queue.find((t) => !t.done);
   const here = new Set(weekSet(p, i.week, i.start, i.finishedOn).map((t) => t.slug));
   const byWeek = new Map<number, Plan['queue']>();
   let before = 0;
@@ -101,14 +113,30 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'fini
     const week = here.has(t.slug) ? i.week : t.done ? Math.min(i.week, Math.floor(daysBetween(i.start, read!) / 7) + 1) : Math.floor(t.day / 7) + 1;
     byWeek.set(week, [...(byWeek.get(week) ?? []), t]);
   }
+  // Something the schedule placed by the end of `week` was still unread when that week ended.
+  const owed = (week: number): boolean => {
+    const end = addDays(i.start, week * 7 - 1);
+    return p.queue.some((t) => t.day >= 0 && t.day < week * 7 && (!t.done || (i.finishedOn.get(t.slug) ?? '') > end));
+  };
   const weeks: PathWeek[] = [];
   for (let week = 1; week <= Math.max(i.week, ...byWeek.keys()); week += 1) {
     const topics = byWeek.get(week) ?? [];
-    // A week ahead with nothing placed in it (a long topic runs through it) is not a step on the rail.
-    if (!topics.length && week > i.week) continue;
+    // A week ahead with nothing placed in it (a long topic runs through it) is not a step on the rail; nor is this
+    // week once everything is read, nor a past week that owed nothing.
+    if (!topics.length && (week >= i.week || !owed(week))) continue;
     const from = addDays(i.start, (week - 1) * 7);
-    const notes: PathNote[] = topics.map((t) => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug) }));
-    weeks.push({ week, from, to: addDays(from, 6), when: week < i.week ? 'past' : week === i.week ? 'here' : 'ahead', read: topics.filter((t) => t.done).length, total: topics.length, notes });
+    const leftover = (t: Plan['queue'][number]): boolean => week === i.week && !t.done && t.day < (i.week - 1) * 7 && t !== first;
+    const notes: PathNote[] = topics.filter((t) => !leftover(t)).map((t) => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug) }));
+    weeks.push({
+      week,
+      from,
+      to: addDays(from, 6),
+      when: week < i.week ? 'past' : week === i.week ? 'here' : 'ahead',
+      read: topics.filter((t) => t.done).length,
+      total: topics.length,
+      earlier: topics.length - notes.length,
+      notes,
+    });
   }
   return { weeks, before };
 }

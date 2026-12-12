@@ -195,10 +195,21 @@ and when they finish.
   - `here` is exactly the set Today counts ("Week 2 of your plan: 1 of 5 topics", `weekSet`): the notes the schedule
     places in this week (read or not), those finished during it, any unread one left from an earlier week, and the next
     unread note wherever it sits. Today and the Path can never disagree on this week.
+    Its leftovers from earlier weeks, other than the next read, are counted (`earlier`, "+48 from earlier weeks", the
+    same number as Today's) and not listed: a doctor back after a gap sees their next note, not a wall of rows.
   - `past` is what the doctor read that week, by the date they finished it. Never what the schedule asked of it: the
-    schedule is laid again whenever a note is published or the pace changes, so only the reading is a fact. A past
-    week may be empty.
-  - `ahead` is the unread notes the schedule places there; an empty week ahead is left out.
+    schedule is laid again whenever a note is published or the pace changes. One exception follows from this week
+    being Today's: a note read early that the schedule places in this week counts in this week while it lasts, and in
+    the week it was read once this week is past.
+  - `ahead` is the unread notes the schedule places there.
+  - An empty week is a step only when something was owed in it: a past week by whose end a topic the schedule had
+    placed was still unread ("Nothing read"). A week that asked nothing (the doctor was ahead, or had read everything)
+    is left out, as is an empty week ahead, and this week once everything is read. So after the last note the rail
+    ends at the week it was read in, and does not grow by a "Nothing read" line each week.
+  - KNOWN LIMIT, for the product seat: a doctor far behind has every unread topic in this week's count and no weeks
+    ahead, while Rx's line gives the day they finish at their pace. Laying the rail's weeks ahead from that same
+    catch-up schedule would make the two agree; it changes what "this week" means on Today too, so it is a decision,
+    not a fix (LEDGER R1-37).
 - `before`: topics read on an earlier plan (before the last switch of stage or goal). Read, counted in `topicsRead`,
   and in no week of this plan.
 - A note carries the Library's standing (`standing`: `state`, `minutes`, `minutesLeft`, the three check numbers), so a
@@ -206,7 +217,8 @@ and when they finish.
 - `finishBy`: the day the last unread topic falls on when the rest is laid from today (tomorrow once today's is done)
   at the daily time. `line` is Rx's one sentence on it, built by the server from those numbers ("At 30 min a day you
   finish all 5 by 21 Dec, two weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
-  it closes on the first mock while that is ahead, else the exam). No model writes it.
+  it closes on the first mock while that is ahead, else the exam). A gap under two weeks is said in weeks only within
+  a day of a whole one (13 days is "two weeks", 11 days is "11 days"). No model writes it.
 - `parts`: the path's topics by the book's part, in book order, chapters with no part last (`title: null`).
 - `status` is Today's. `noTopics`: no weeks. `pathDone`: the weeks are the ones the doctor read in.
 
@@ -239,10 +251,12 @@ and when they finish.
   Today) and "Exit exam, May 2027 · 154 days to go"; the progress card ("2 of 5 topics read", a bar, "On pace" or a
   quiet "Catching up", Rx's line); then the rail of weeks: past weeks with what was read ("2 read · titles", or
   "Nothing read"), this week marked "You are here" with its notes as rows that open them (the Library's marks and
-  words), the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first mock as a milestone. Past weeks older than
-  the last two fold into "Weeks 1–4" with Show; topics read on an earlier plan lead the rail as "Before this plan".
-  Two columns (a tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none
-  the page keeps to the upright column (760). States: loading shapes; a strip over the last plan when offline or when
+  words) and "+48 from earlier weeks" for leftovers, the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
+  mock as a milestone. Past weeks older than the last two fold into "Weeks 1–4" with Show, which stays as their
+  heading with Hide once open; topics read on an earlier plan lead the rail as "Before this plan". Two columns (a
+  tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the rail keeps
+  to the upright column's width (760) and the head stays where it is. States: loading shapes that stand exactly where
+  the cards land (the progress card's in the head, the parts' beside the rail); a strip over the last plan when offline or when
   a reload failed ("Couldn't refresh · last plan"); "Couldn't load your path" with Try again; "No path yet" with "Set
   my goal" (a goal that can no longer be planned: opens the switch); "Your notes are on the way" with "Open the
   Library" (nothing published for the subject yet); and "All 5 notes read" over the weeks the doctor read in. It loads

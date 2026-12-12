@@ -30,6 +30,8 @@ export interface ButtonProps {
   accessibilityRole?: 'button' | 'radio' | 'link';
   accessibilityLabel?: string;
   accessibilityHint?: string;
+  /** For a button that opens and closes something in place ("Show" / "Hide"): whether it is open now. */
+  expanded?: boolean;
   testID?: string;
 }
 
@@ -37,13 +39,13 @@ export interface ButtonProps {
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, expanded, testID }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : (size ?? defaultSize(variant))];
   // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
   const off = disabled && !busy ? disabledLook(variant, c) : null;
   const fg = off ? off.label : destructive ? color.danger : labelColor(variant, c, selected);
-  const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(variant === 'chip' ? { selected: !!selected, checked: accessibilityRole === 'radio' ? !!selected : undefined } : {}) };
+  const state: AccessibilityState = { disabled: !!disabled || !!busy, busy: !!busy, ...(expanded === undefined ? {} : { expanded }), ...(variant === 'chip' ? { selected: !!selected, checked: accessibilityRole === 'radio' ? !!selected : undefined } : {}) };
   const box: ViewStyle =
     variant === 'link'
       ? { minHeight: touchTarget, paddingHorizontal: space.sm }

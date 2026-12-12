@@ -44,14 +44,15 @@ export function PathScreen() {
 
   const plan = data?.plan ?? null;
   const phone = layout.layoutClass === 'phone';
+  const two = layout.columns === 2;
+  const loading = load.state === 'loading';
   const segment = data?.segment ? (SEGMENT_LABEL[data.segment] ?? null) : null;
   const laid = plan && plan.status !== 'noTopics' ? plan : null;
-  const aside = laid && hasParts(laid) ? <PartsCard plan={laid} /> : undefined;
-  // With nothing beside it, a wide window keeps the page to the upright column: a rail of short lines is not stretched.
-  const narrow = layout.columns === 2 && laid && !aside ? styles.narrow : null;
+  // While loading, the shapes stand where the cards will: the progress card in the head, the parts beside the rail.
+  const aside = laid && hasParts(laid) ? <PartsCard plan={laid} /> : loading && two ? <View style={[styles.bone, styles.partsBone]} /> : undefined;
   const strip = !plan ? null : !online ? OFFLINE_TODAY : stale ? STALE_PATH : null;
   const header = (
-    <View style={[styles.header, narrow]}>
+    <View style={styles.header}>
       {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
       <View style={styles.head}>
         <View style={styles.headRow}>
@@ -61,9 +62,10 @@ export function PathScreen() {
         {/* Under the title's row, so a long exam name has the page's whole width before it wraps. */}
         {plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : null}
         {/* The exam's line, as a shape while loading, so the cards below sit where they will. */}
-        {load.state === 'loading' ? <View style={styles.subBone} /> : null}
+        {loading ? <View style={styles.subBone} /> : null}
       </View>
       {laid ? <PathSummary plan={laid} phone={phone} /> : null}
+      {loading ? <View style={[styles.bone, phone ? styles.summaryBonePhone : styles.summaryBone]} /> : null}
     </View>
   );
   const toLibrary = () => openTab('library', '/library');
@@ -72,14 +74,15 @@ export function PathScreen() {
   return (
     <>
       <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
-        <View style={[styles.stack, narrow]}>
+        {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
+        <View style={[styles.stack, two && laid && !aside ? styles.narrow : null]}>
           {laid ? (
             <>
-              {done ? <StatePanel announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
-              <PathRail plan={laid} all={all} onShowAll={() => setAll(true)} onNote={open} />
+              {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} />
             </>
           ) : plan ? (
-            <StatePanel announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />
+            <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />
           ) : (
             <PathStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onSetGoal={data ? openSwitch : undefined} />
           )}
@@ -92,7 +95,12 @@ export function PathScreen() {
 
 const styles = StyleSheet.create({
   header: { gap: space.lg },
-  narrow: { width: '100%', maxWidth: APP_UPRIGHT_WIDTH, alignSelf: 'center' },
+  narrow: { width: '100%', maxWidth: APP_UPRIGHT_WIDTH },
+  bone: { borderRadius: radius.xxl, backgroundColor: color.skeleton },
+  // The progress card's heights: the count's row and Rx's line; on a phone the pace sits on a row of its own and the line takes two.
+  summaryBone: { height: 98 },
+  summaryBonePhone: { height: 153 },
+  partsBone: { height: 250 },
   head: { gap: space.xs },
   // As tall as the stage chip with or without it, so the line below never moves when the chip arrives.
   headRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.md },

@@ -8,17 +8,21 @@ import { statusLine } from '../library/view';
 
 const topics = (n: number): string => `${n} ${n === 1 ? 'topic' : 'topics'}`;
 
-/** "Exit exam, May 2027 · 154 days to go". */
+/** "Exit exam, May 2027 · 154 days to go"; on the day "today"; once the date has passed "was on 5 Dec" (never "today"). */
 export function headerLine(p: PathPlan): string {
-  const left = p.exam.daysLeft === 0 ? 'today' : `${p.exam.daysLeft} ${p.exam.daysLeft === 1 ? 'day' : 'days'} to go`;
+  const left = p.exam.date < p.date ? `was on ${formatDayMonth(p.exam.date)}` : p.exam.daysLeft === 0 ? 'today' : `${p.exam.daysLeft} ${p.exam.daysLeft === 1 ? 'day' : 'days'} to go`;
   return `${p.exam.name}, ${formatMonthYear(p.exam.date)} · ${left}`;
 }
 
 /** The big count and its words: "2 of 5" "topics read". */
 export const countOf = (p: PathPlan): { count: string; words: string } => ({ count: `${p.topicsRead} of ${p.topicsTotal}`, words: `${p.topicsTotal === 1 ? 'topic' : 'topics'} read` });
 
-/** The pace, in Today's words: on pace in teal, catching up said quietly (amber is for misses only). Null on day one. */
-export const paceChip = (p: PathPlan): { label: string; quiet: boolean } | null => (p.onPace === null ? null : p.onPace ? { label: 'On pace', quiet: false } : { label: 'Catching up', quiet: true });
+/**
+ * The pace, in Today's words: on pace in teal, catching up said quietly (amber is for misses only). Null on day one,
+ * and once everything is read (there is nothing left to pace).
+ */
+export const paceChip = (p: PathPlan): { label: string; quiet: boolean } | null =>
+  p.onPace === null || p.status === 'pathDone' ? null : p.onPace ? { label: 'On pace', quiet: false } : { label: 'Catching up', quiet: true };
 
 /** "1–7 Dec", or "29 Dec – 4 Jan" across a month's end. */
 export function dateRange(from: string, to: string): string {
@@ -40,12 +44,16 @@ export const weekTitle = (w: PathWeek): string => `Week ${w.week} · ${dateRange
  */
 export function weekLine(w: PathWeek): string {
   if (w.when === 'past') return w.read ? `${w.read} read · ${titlesOf(w.notes)}` : 'Nothing read';
-  if (w.when === 'here') return w.total ? `${w.read} of ${w.total} read` : 'Nothing left this week';
+  if (w.when === 'here') return `${w.read} of ${w.total} read`;
   return `${topics(w.total)} · ${titlesOf(w.notes)}`;
 }
 
 /** What a screen reader hears for a week's heading. */
 export const weekLabel = (w: PathWeek): string => `${weekTitle(w).replace(' · ', ', ')}${w.when === 'here' ? ', you are here' : ''}. ${weekLine(w).replace(/ · /g, ': ')}.`;
+
+/** This week's unread topics from earlier weeks, counted and not listed, in Today's words: "+3 from earlier weeks". */
+export const leftoverLine = (n: number): string => `+${n} from earlier weeks`;
+export const leftoverLabel = (n: number): string => `${n} more ${n === 1 ? 'topic' : 'topics'} from earlier weeks, not listed here`;
 
 /** What a screen reader hears for a note's row: the title and where the doctor stands. */
 export function noteLabel(n: PathNote): string {
@@ -61,7 +69,7 @@ export const MOCK_LINE = 'A milestone in your plan';
 /** One step of the rail, top to bottom. */
 export type Step =
   | { kind: 'before'; read: number }
-  | { kind: 'earlier'; from: number; to: number; read: number }
+  | { kind: 'earlier'; from: number; to: number; read: number; open: boolean }
   | { kind: 'week'; week: PathWeek }
   | { kind: 'mock'; date: string };
 
@@ -70,17 +78,17 @@ export const PAST_SHOWN = 2;
 
 /**
  * The rail's steps in order: topics read before this plan (if any), the past weeks (those older than the last
- * {@link PAST_SHOWN} folded into one step unless `all`; a single older week is not worth a fold), this week, the weeks
- * ahead, and the first mock where its date falls among them.
+ * {@link PAST_SHOWN} fold into one step, which stays as their heading once `all` opens them; a single older week is
+ * not worth a fold), this week, the weeks ahead, and the first mock where its date falls among them.
  */
 export function stepsOf(p: PathPlan, all: boolean): Step[] {
   const past = p.weeks.filter((w) => w.when === 'past');
-  const fold = all || past.length < PAST_SHOWN + 2 ? [] : past.slice(0, past.length - PAST_SHOWN);
+  const fold = past.length < PAST_SHOWN + 2 ? [] : past.slice(0, past.length - PAST_SHOWN);
   const steps: Step[] = [];
   if (p.before) steps.push({ kind: 'before', read: p.before });
-  if (fold.length) steps.push({ kind: 'earlier', from: fold[0]!.week, to: fold[fold.length - 1]!.week, read: fold.reduce((n, w) => n + w.read, 0) });
+  if (fold.length) steps.push({ kind: 'earlier', from: fold[0]!.week, to: fold[fold.length - 1]!.week, read: fold.reduce((n, w) => n + w.read, 0), open: all });
   let mock = p.firstMock;
-  for (const w of p.weeks.slice(fold.length)) {
+  for (const w of p.weeks.slice(all ? 0 : fold.length)) {
     if (mock && mock < w.from) {
       steps.push({ kind: 'mock', date: mock });
       mock = null;

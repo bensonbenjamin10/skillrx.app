@@ -30,7 +30,7 @@ const path = (today: string, finished: Finished[] = [], shelf: ShelfEntry[] = []
   return { out, today: today_ };
 };
 const read = (slug: string, date: string): Finished => ({ slug, date, readingSeconds: null });
-const rail = (o: ReturnType<typeof path>['out']) => o.weeks.map((w) => [w.week, w.when, `${w.read}/${w.total}`, w.notes.map((n) => `${n.slug}:${n.state}`).join(' ')]);
+const rail = (o: ReturnType<typeof path>['out']) => o.weeks.map((w) => [w.week, w.when, `${w.read}/${w.total}`, `${w.notes.map((n) => `${n.slug}:${n.state}`).join(' ')}${w.earlier ? ` +${w.earlier}` : ''}`]);
 
 describe('the Path', () => {
   it('lays the whole plan by week from the day it started: this week, then the weeks ahead where the schedule puts each note', () => {
@@ -60,14 +60,33 @@ describe('the Path', () => {
     expect(out.line).toMatch(/^You are 1 topic behind the plan\. At 5 min a day you finish all 5 by /);
   });
 
-  it('a week with nothing read says so by being empty; a week ahead with nothing placed in it is left out', () => {
-    const { out } = path('2026-12-16');
-    expect(rail(out).slice(0, 3)).toEqual([
+  it('a doctor back after a gap: the weeks that went unread are empty, and this week lists the next read and its own notes, the leftovers counted', () => {
+    const { out, today } = path('2026-12-16');
+    // Week 3 holds dka; fuo is the next read; cap, ie and aki are leftovers: counted, as on Today, not listed.
+    expect(rail(out)).toEqual([
       [1, 'past', '0/0', ''],
       [2, 'past', '0/0', ''],
-      [3, 'here', '0/5', 'fuo:today cap:new ie:new aki:new dka:new'],
+      [3, 'here', '0/5', 'fuo:today dka:new +3'],
     ]);
-    expect(out.weeks).toHaveLength(3);
+    expect({ done: out.weeks[2]!.read, total: out.weeks[2]!.total }).toEqual(today.progress.thisWeek);
+    expect(out.weeks[2]!.earlier).toBe(today.progress.earlier);
+    expect(out.weeks.slice(0, 2).map((w) => w.earlier)).toEqual([0, 0]);
+  });
+
+  it('a week that owed nothing is not a step: a doctor ahead of the plan is never told "nothing read"', () => {
+    // All of weeks 1 and 2 read in week 1; opened in week 3, where dka is. Week 2 asked nothing more of them.
+    const early = ['fuo', 'cap', 'ie', 'aki'].map((s, n) => read(s, `2026-12-0${n + 2}`));
+    expect(rail(path('2026-12-16', early).out)).toEqual([
+      [1, 'past', '4/4', 'fuo:read cap:read ie:read aki:read'],
+      [3, 'here', '0/1', 'dka:today'],
+    ]);
+    // Read a week late, the same notes leave week 1 empty and owed.
+    const late = ['fuo', 'cap', 'ie', 'aki'].map((s, n) => read(s, `2026-12-${10 + n}`));
+    expect(rail(path('2026-12-16', late).out)).toEqual([
+      [1, 'past', '0/0', ''],
+      [2, 'past', '4/4', 'fuo:read cap:read ie:read aki:read'],
+      [3, 'here', '0/1', 'dka:today'],
+    ]);
   });
 
   it('the next unread note is this week, as Today counts it, even when the schedule has it ahead', () => {
@@ -105,7 +124,8 @@ describe('the Path', () => {
     expect(out).toMatchObject({ status: 'pathDone', topicsRead: 5, percent: 100, finishBy: null, line: null });
     // ie and aki were read early: the plan has them in week 2, so they are this week's, read (as Today counts them).
     expect(rail(out)).toEqual([[1, 'past', '3/3', 'fuo:read cap:read dka:read'], [2, 'here', '2/2', 'ie:read aki:read']]);
-    expect(path('2026-12-23', all).out.weeks.map((w) => `${w.when} ${w.total}`)).toEqual(['past 5', 'past 0', 'past 0', 'here 0']);
+    // Weeks later there is nothing new to say: the rail ends at the week the last note was read.
+    expect(rail(path('2026-12-23', all).out)).toEqual([[1, 'past', '5/5', 'fuo:read cap:read ie:read aki:read dka:read']]);
   });
 
   it('nothing published yet: no weeks, no parts, no line', () => {
@@ -143,11 +163,12 @@ describe("Rx's line on the pace", () => {
     expect(paceLine({ ...base, exam: { name: 'NEET PG', date: '2027-03-01' }, finishBy: '2027-04-02', firstMock: null })).toBe('At 30 min a day you finish all 5 by 2 Apr 2027, after your NEET PG on 1 Mar 2027.');
   });
   it('names the gap first when the doctor is behind, and one topic as one', () => {
-    expect(paceLine({ ...base, behind: 2, finishBy: '2026-12-23', firstMock: '2027-01-03' })).toBe('You are 2 topics behind the plan. At 30 min a day you finish all 5 by 23 Dec, eleven days before your first mock.'.replace('eleven days', 'two weeks'));
+    expect(paceLine({ ...base, behind: 2, finishBy: '2026-12-23', firstMock: '2027-01-03' })).toBe('You are 2 topics behind the plan. At 30 min a day you finish all 5 by 23 Dec, 11 days before your first mock.');
+    expect(paceLine({ ...base, total: 2, finishBy: '2026-12-21', firstMock: null })).toMatch(/^At 30 min a day you finish both topics by 21 Dec, /);
     expect(paceLine({ ...base, total: 1, finishBy: '2026-12-09', firstMock: '2026-12-12' })).toBe('At 30 min a day you finish your topic by 9 Dec, three days before your first mock.');
   });
   it('nothing left: no line', () => expect(paceLine({ ...base, finishBy: null, firstMock: null })).toBeNull());
   it('says a stretch of days as a doctor would', () => {
-    expect([1, 2, 6, 7, 10, 11, 13, 62, 63, 150].map(span)).toEqual(['a day', 'two days', 'six days', 'a week', 'a week', 'two weeks', 'two weeks', 'nine weeks', 'about two months', 'about five months']);
+    expect([1, 2, 6, 7, 8, 10, 11, 13, 14, 17, 62, 63, 150].map(span)).toEqual(['a day', 'two days', 'six days', 'a week', 'a week', 'ten days', '11 days', 'two weeks', 'two weeks', 'two weeks', 'nine weeks', 'about two months', 'about five months']);
   });
 });

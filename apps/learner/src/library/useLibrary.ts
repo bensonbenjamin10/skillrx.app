@@ -2,7 +2,7 @@ import type { Library } from '@skillrx/contracts';
 import { type TabLoad, useTabLoad } from '../states/useTabLoad';
 
 export interface LibraryData {
-  /** Null: onboarding is not finished. */
+  /** Null: onboarding is not finished, or the goal can no longer be planned (Today opens the switch for it). */
   library: Library | null;
   name: string | null;
 }

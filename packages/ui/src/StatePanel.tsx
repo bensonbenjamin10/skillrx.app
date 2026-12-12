@@ -28,6 +28,8 @@ export interface StatePanelProps {
   framed?: boolean;
   /** True inside a card or a reading column that already sets the measure: as wide as that column, not the state column. */
   fill?: boolean;
+  /** The title's heading level where the page already has its own title above the card (2 under a page's h1). */
+  level?: 1 | 2 | 3;
 }
 
 /**
@@ -36,7 +38,7 @@ export interface StatePanelProps {
  * `STATE_PANEL_WIDTH`, centred where the page is (unless it fills a column that sets its own measure). Announced as it appears, so a screen reader hears the change without
  * hunting for it (`announceProps`).
  */
-export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true, fill = false }: StatePanelProps) {
+export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true, fill = false, level }: StatePanelProps) {
   const p = paletteWith(palette);
   // Phone and tablet: a status is spoken politely as it appears or changes (the web uses role="status").
   useEffect(() => {
@@ -44,7 +46,7 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
   }, [announce, title, body, chip]);
   return (
     <View {...announceProps(announce, web)} style={[styles.box, framed && [styles.framed, !fill && styles.capped, { backgroundColor: p.surface, borderColor: p.border }]]}>
-      <Text accessibilityRole="header" style={[styles.title, { color: p.title }]}>{title}</Text>
+      <Text accessibilityRole="header" {...(level ? { 'aria-level': level } : null)} style={[styles.title, { color: p.title }]}>{title}</Text>
       {body ? <Text style={[styles.body, { color: p.body }]}>{body}</Text> : null}
       {chip ? (
         <View style={[styles.chip, { backgroundColor: p.chip }]}>

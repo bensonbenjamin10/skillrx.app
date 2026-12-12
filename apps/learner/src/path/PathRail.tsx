@@ -5,13 +5,13 @@ import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { PathNoteRow } from './PathNoteRow';
 import { RAIL_WIDTH, RailMark, type RailMarkKind } from './RailMark';
-import { beforeLine, earlierLine, earlierTitle, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
+import { beforeLine, earlierLine, earlierTitle, leftoverLabel, leftoverLine, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
 
 interface Props {
   plan: PathPlan;
   /** Every past week listed, not folded. */
   all: boolean;
-  onShowAll: () => void;
+  onToggleAll: () => void;
   onNote: (slug: string) => void;
 }
 
@@ -35,11 +35,13 @@ const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : 
 /**
  * The plan as a rail of weeks (boards Path*): the weeks behind with what was read in them, this week ("You are here")
  * with its notes to open, the weeks ahead with what is coming, and the first mock as a milestone. Weeks older than the
- * last two fold into one step until the doctor opens them, so this week is never far down the page. Topics read on an
- * earlier plan (before a switch of goal) lead the rail as one line.
+ * last two fold into one step until the doctor opens them (and folds them again), so this week is never far down the
+ * page. Topics read on an earlier plan (before a switch of goal) lead the rail as one line. This week's leftovers from
+ * earlier weeks, other than the next read, are one counted line, as on Today. Nothing to show: no card.
  */
-export function PathRail({ plan, all, onShowAll, onNote }: Props) {
+export function PathRail({ plan, all, onToggleAll, onNote }: Props) {
   const steps = stepsOf(plan, all);
+  if (!steps.length) return null;
   return (
     <View style={styles.card}>
       {steps.map((s, i) => {
@@ -59,11 +61,12 @@ export function PathRail({ plan, all, onShowAll, onNote }: Props) {
                 </View>
                 <Text style={styles.sub}>{weekLine(w)}</Text>
               </View>
-              {w.when === 'here' && w.notes.length ? (
+              {w.when === 'here' && (w.notes.length || w.earlier) ? (
                 <View style={styles.notes}>
                   {w.notes.map((n) => (
                     <PathNoteRow key={n.slug} note={n} onPress={() => onNote(n.slug)} />
                   ))}
+                  {w.earlier ? <Text accessibilityLabel={leftoverLabel(w.earlier)} style={styles.leftover}>{leftoverLine(w.earlier)}</Text> : null}
                 </View>
               ) : null}
             </RailStep>
@@ -78,7 +81,9 @@ export function PathRail({ plan, all, onShowAll, onNote }: Props) {
                 <Text style={styles.title}>{title}</Text>
                 <Text style={styles.sub}>{sub}</Text>
               </View>
-              {s.kind === 'earlier' ? <Button variant="link" label="Show" accessibilityLabel={`Show weeks ${s.from} to ${s.to}`} onPress={onShowAll} /> : null}
+              {s.kind === 'earlier' ? (
+                <Button variant="link" label={s.open ? 'Hide' : 'Show'} accessibilityLabel={`${s.open ? 'Hide' : 'Show'} weeks ${s.from} to ${s.to}`} expanded={s.open} onPress={onToggleAll} />
+              ) : null}
             </View>
           </RailStep>
         );
@@ -91,7 +96,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, paddingVertical: space.lg, paddingLeft: space.md, paddingRight: space.lg },
   step: { flexDirection: 'row', gap: space.md },
   gutter: { width: RAIL_WIDTH, alignItems: 'center' },
-  line: { flex: 1, width: 2, borderRadius: 1, backgroundColor: color.control },
+  line: { flex: 1, width: 1.5, borderRadius: 1, backgroundColor: color.border },
   lineRead: { backgroundColor: color.teal, opacity: 0.45 },
   body: { flex: 1 },
   gap: { paddingBottom: space.lg },
@@ -104,5 +109,7 @@ const styles = StyleSheet.create({
   hereText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.tealText },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   notes: { paddingTop: space.sm },
+  // Level with the rows' words: past the row's mark and its gap.
+  leftover: { paddingLeft: 38, paddingVertical: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   foldRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

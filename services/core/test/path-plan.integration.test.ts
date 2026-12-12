@@ -57,7 +57,7 @@ const plan = async (token = doctor) => {
 };
 const today = async () => (await call('GET', '/v1/today')).json.today as Json;
 const library = async () => Object.fromEntries((((await call('GET', '/v1/library')).json.library.parts as Json[]).flatMap((p) => p.notes as Json[])).map((n) => [n.slug, n])) as Record<string, Json>;
-const rail = (p: Json) => (p.weeks as Json[]).map((w) => [w.week, w.when, `${w.read}/${w.total}`, (w.notes as Json[]).map((n) => `${n.slug}:${n.state}`).join(' ')]);
+const rail = (p: Json) => (p.weeks as Json[]).map((w) => [w.week, w.when, `${w.read}/${w.total}`, `${(w.notes as Json[]).map((n) => `${n.slug}:${n.state}`).join(' ')}${w.earlier ? ` +${w.earlier}` : ''}`]);
 const finish = async (slug: string, last: string) => {
   await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: new Date().toISOString(), sentAt: new Date().toISOString() });
   expect((await call('POST', `/v1/learning/topics/${slug}/complete`, { readingSeconds: 14 * 60 })).status).toBe(200);
@@ -149,16 +149,16 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     expect((await today()).progress.thisWeek).toEqual({ done: 1, total: 3 });
   });
 
-  it('fifteen days on with two notes unread: two weeks past, this week holds the leftovers, and Rx names the gap', async () => {
+  it('fifteen days on with two notes unread: two weeks past, this week holds the next read and counts the other, and Rx names the gap', async () => {
     await backdate(15);
     const p = await plan();
     expect(p).toMatchObject({ status: 'ready', week: 3, onPace: false, behind: 2, topicsRead: 1 });
-    expect(rail(p)).toEqual([[1, 'past', '1/1', `${CAP}:read`], [2, 'past', '0/0', ''], [3, 'here', '0/2', `${AKI}:today ${DKA}:new`]]);
+    expect(rail(p)).toEqual([[1, 'past', '1/1', `${CAP}:read`], [2, 'past', '0/0', ''], [3, 'here', '0/2', `${AKI}:today +1`]]);
     expect(p.weeks.map((w: Json) => w.from)).toEqual([addDays(indiaDay(), -15), addDays(indiaDay(), -8), addDays(indiaDay(), -1)]);
     expect(p.line).toMatch(/^You are 2 topics behind the plan\. At 30 min a day you finish all 3 by /);
     expect(p.finishBy).toBe(indiaDay());
     const t = await today();
-    expect(t.progress).toMatchObject({ week: 3, thisWeek: { done: 0, total: 2 } });
+    expect(t.progress).toMatchObject({ week: 3, thisWeek: { done: 0, total: 2 }, earlier: 1 });
     expect(t.onPace).toBe(false);
     // The Library says the same week for the notes still to read.
     const l = await library();
@@ -192,8 +192,9 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
   });
 
   it('a goal that can no longer be planned has no Path, no Library and no Today alike', async () => {
-    const [them] = await sql`select doctor_id from path.profiles order by completed_at desc limit 1`;
-    await sql`update path.profiles set exam_id = 'an-exam-no-longer-offered' where doctor_id = ${them!.doctor_id}`;
+    // The exam leaves the catalogue under the other doctor's saved goal (their own row, by their own id).
+    const them = (await call('GET', '/v1/me', undefined, other)).json.id as string;
+    await sql`update path.profiles set exam_id = 'an-exam-no-longer-offered' where doctor_id = ${them}`;
     expect(await plan(other)).toBeNull();
     expect((await call('GET', '/v1/library', undefined, other)).json.library).toBeNull();
     expect((await call('GET', '/v1/today', undefined, other)).json.today).toBeNull();
