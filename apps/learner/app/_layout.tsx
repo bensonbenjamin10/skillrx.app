@@ -37,6 +37,7 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false }}>
           {/* The tabs: one takes another's place with no slide (AppNav): replaced in the apps, a history entry on the web. */}
           <Stack.Screen name="today" options={{ animation: 'none' }} />
+          <Stack.Screen name="path" options={{ animation: 'none' }} />
           <Stack.Screen name="library" options={{ animation: 'none' }} />
         </Stack>
       </SessionProvider>
