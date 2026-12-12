@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { HeldPicture } from '@skillrx/contracts';
+import type { HeldPicture, HeldVideo } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { media } from '@skillrx/db/schema/content';
 import { and, desc, eq, inArray } from 'drizzle-orm';
@@ -81,5 +81,20 @@ export class DrizzleMedia implements MediaLibrary {
       tabletBytes: tabletBytes(m.variants),
     }));
   }
-}
 
+  async heldVideos(sha256s: string[]): Promise<HeldVideo[]> {
+    if (!sha256s.length) return [];
+    const rows = await this.handle.db
+      .select()
+      .from(media)
+      .where(and(eq(media.kind, 'video'), inArray(media.sha256, [...new Set(sha256s)])));
+    return rows.map(toRecord).map((m) => ({
+      id: m.id,
+      sha256: m.sha256,
+      status: m.status,
+      durationSec: m.durationSec ?? 0,
+      licence: m.provenance.licence,
+      credit: m.provenance.credit,
+    }));
+  }
+}

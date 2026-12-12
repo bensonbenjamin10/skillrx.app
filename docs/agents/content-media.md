@@ -8,8 +8,10 @@ note from day one, not an attachment: a picture sits where it teaches.
 the media library first: `import_image` on the admin connector (an open-licence url) or `PUT /v1/admin/media/images/:id`
 (a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (`list_media` shows
 them). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
-the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b;
-video and lessons after). Slots are always refused. A labelled image may carry a short `title` (up to 80 characters, "TEE view,
+the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b,
+video since R1-31, lessons after). A video block's `video` pin is the `{id, sha256}` that `list_media` gives; sign-off
+refuses it unless the library holds that entry ready on its host, the block's `durationSec` is within 2 seconds of the
+length the import recorded, and its `source` licence and credit are the import's. Slots are always refused. A labelled image may carry a short `title` (up to 80 characters, "TEE view,
 labelled") shown above the picture beside Test me; the `alt` stays the full description a screen reader speaks.
 A picture opens full screen with "Tap to zoom" unless the block sets `zoom: false`; a labelled image always can, and
 its pins and their names (Labels switch) go with it.

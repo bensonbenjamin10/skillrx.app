@@ -1,0 +1,31 @@
+import { font, type } from '@skillrx/tokens';
+import { Platform, Text } from 'react-native';
+import { useReaderTheme } from '../theme';
+import { useVideoLinks } from './media/video/VideoLinks';
+import type { PlayLink } from './media/video/videoTime';
+
+/**
+ * A play link in the text (boards "Reader with media: video"): the words the note wrote, as a teal chip with a play mark;
+ * a tap plays that part of the video block it names, brought into view. Outside a note (a recall card) it is plain text.
+ * The chip is one unbroken run. On the web the tap area reaches 44 points tall around it without moving the lines, as
+ * the board draws it; native text cannot pad an inline run, so spaces stand in for the chip's padding there.
+ */
+export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLink; style: object[] }) {
+  const t = useReaderTheme();
+  const links = useVideoLinks();
+  if (!links) return <Text style={style}>{text}</Text>;
+  const web = Platform.OS === 'web';
+  return (
+    <Text accessibilityRole="link" accessibilityLabel={text} accessibilityHint="Plays this part of the video" onPress={() => links.play(link)} suppressHighlighting style={[...style, web ? reach : null]}>
+      <Text style={[{ fontFamily: font.uiSemibold, fontSize: type.label.size, color: t.tealText, backgroundColor: t.tealTint }, web ? chip : null]}>
+        {web ? '► ' : ' ► '}
+        {text.replace(/ /g, ' ')}
+        {web ? '' : ' '}
+      </Text>
+    </Text>
+  );
+}
+
+// Web only (inline padding does not move the lines): the chip's own padding, and a clear 44-point tap area around it.
+const chip = { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 3, whiteSpace: 'nowrap' } as object;
+const reach = { paddingTop: 10, paddingBottom: 10, cursor: 'pointer' } as object;

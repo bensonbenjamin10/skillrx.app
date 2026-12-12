@@ -23,6 +23,7 @@ import { useFinish } from './useFinish';
 import { usePosition } from './usePosition';
 import type { TopicData } from './useTopicData';
 import { WarmupStrip } from './WarmupStrip';
+import { VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { LimitEnd } from '../meter/LimitEnd';
 import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
@@ -157,6 +158,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
 
   return (
+    <VideoLinksProvider topic={slug} scrollTo={pos.scrollTo}>
     <ReaderScreen
       background={t.page}
       edge={t.bar}
@@ -208,6 +210,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
     </ReaderScreen>
+    </VideoLinksProvider>
   );
 }
 

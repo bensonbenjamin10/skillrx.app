@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Sha256 } from './content-blocks';
 import { MediaSource } from './content-media';
-import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoTranscript } from './media-video';
+import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoPoster, VideoTranscript } from './media-video';
 import { route } from './route';
 
 /**
@@ -97,10 +97,14 @@ export const AdminMedia = z.object({
 export type AdminMedia = z.infer<typeof AdminMedia>;
 export const AdminMediaList = z.object({ media: z.array(AdminMedia) });
 
-/** Which of these files the library holds as ready pictures (by sha256), for sign-off's check and its preview. */
+/**
+ * Which of these hashes the library holds, for sign-off's check and its preview: `held` the ready pictures (by file
+ * sha256), `videos` the videos (by manifest sha256, with their status: ready, still processing, or gone from their host).
+ */
 export const HeldPicturesBody = z.object({ sha256: z.array(Sha256).max(64) }).strict();
 export const HeldPicturesResponse = z.object({
   held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), credit: z.string(), tabletBytes: z.number().int() })),
+  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing', 'unavailable']), durationSec: z.number().int(), licence: z.string(), credit: z.string() })).default([]),
 });
 
 /** An import body may carry 8 MB as base64 (about 10.7 MiB) plus the source. */
@@ -116,4 +120,5 @@ export const mediaRoutes = {
   importVideo: route({ method: 'PUT', path: `${admin}/videos/:id`, params: VideoIdParams, body: ImportVideoBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
   playVideo: route({ method: 'POST', path: '/v1/topics/:topic/videos/:id/play', params: NoteVideoParams, body: PlayVideoBody, response: VideoGrant, auth: true }),
   transcript: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/transcript', params: NoteVideoParams, response: VideoTranscript, auth: true }),
+  videoPoster: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/poster', params: NoteVideoParams, response: VideoPoster, auth: true }),
 } as const;

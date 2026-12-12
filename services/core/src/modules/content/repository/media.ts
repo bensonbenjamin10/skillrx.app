@@ -1,4 +1,4 @@
-import type { HeldPicture } from '@skillrx/contracts';
+import type { HeldPicture, HeldVideo } from '@skillrx/contracts';
 import type { MediaRecord } from '../domain/media';
 import type { Actor } from './topics';
 
@@ -16,4 +16,6 @@ export interface MediaLibrary {
   list(limit: number): Promise<MediaRecord[]>;
   /** The ready pictures among these files (by sha256), with the size, licence and credit they were imported with. */
   heldPictures(sha256s: string[]): Promise<HeldPicture[]>;
+  /** The videos among these manifest hashes, whatever their status, with the length, licence and credit they were imported with. */
+  heldVideos(sha256s: string[]): Promise<HeldVideo[]>;
 }

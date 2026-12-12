@@ -97,6 +97,13 @@ export type VideoGrant = z.infer<typeof VideoGrant>;
 
 export const VideoTranscript = z.object({ id: z.string(), text: z.string() });
 
+/**
+ * A video's poster for the note, before anyone plays it: asked when the note shows the video, so it is not a play
+ * (no grant spent, nothing logged as watched). Null when the host has none or the video is still being prepared.
+ */
+export const VideoPoster = z.object({ id: z.string(), poster: z.url().nullable() });
+export type VideoPoster = z.infer<typeof VideoPoster>;
+
 export const VideoIdParams = z.object({ id: ContentId }).strict();
 /** A video as played from a note: the topic it is in and our media id. */
 export const NoteVideoParams = z.object({ topic: Slug, id: ContentId }).strict();

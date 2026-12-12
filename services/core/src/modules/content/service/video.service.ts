@@ -16,6 +16,8 @@ import { VIDEO_HOSTS, type VideoHost, VideoHostFailure, type VideoHosts } from '
 const LENGTH_SLACK_SECONDS = 2;
 /** Play grants per doctor in a window: generous for a reading session, low enough that a loop cannot spend a host's API limit. */
 const GRANTS_PER_WINDOW = 60;
+/** Posters are asked each time a note with videos opens (a topic has at most 3): far more room than plays. */
+const POSTERS_PER_WINDOW = 300;
 const GRANT_WINDOW_MS = 10 * 60 * 1000;
 
 /**
@@ -33,6 +35,7 @@ export class VideoService {
 
   /** Recent grants per doctor (one process serves the API; a restart forgives). */
   private readonly grants = new Map<string, number[]>();
+  private readonly posters = new Map<string, number[]>();
 
   /**
    * Imports a video under our id. The pin is a hash over host, reference, length and transcript, so the same import
@@ -119,6 +122,23 @@ export class VideoService {
     };
   }
 
+  /**
+   * A video's poster for the note, before it is played (the same access rule). Not a play: nothing is logged as watched,
+   * and it is counted apart from play grants, with room for a note's videos opened many times. A video not ready yet,
+   * or a host that cannot answer, has no poster: the note still shows the video, on black.
+   */
+  async poster(topic: string, id: string, doctorId: string, now = new Date()): Promise<{ id: string; poster: string | null }> {
+    const v = await this.inNote(topic, id);
+    this.spend(this.posters, POSTERS_PER_WINDOW, doctorId, now);
+    if (v.status !== 'ready') return { id, poster: null };
+    try {
+      const p = await this.ask(() => this.host(v.provider!).playback(v.providerRef!, {}, now), { id, provider: v.provider });
+      return { id, poster: p.poster };
+    } catch {
+      return { id, poster: null };
+    }
+  }
+
   /** Our reviewed transcript of a video in a note (the same rule as playing it). */
   async transcript(topic: string, id: string): Promise<{ id: string; text: string }> {
     const v = await this.inNote(topic, id);
@@ -148,15 +168,20 @@ export class VideoService {
   }
 
   private spendGrant(doctorId: string, now: Date): void {
+    this.spend(this.grants, GRANTS_PER_WINDOW, doctorId, now);
+  }
+
+  /** Counts one ask in a doctor's 10-minute window, refusing past `limit`. */
+  private spend(window: Map<string, number[]>, limit: number, doctorId: string, now: Date): void {
     const since = now.getTime() - GRANT_WINDOW_MS;
-    const recent = (this.grants.get(doctorId) ?? []).filter((t) => t > since);
-    if (recent.length >= GRANTS_PER_WINDOW) {
-      log.warn('MEDIA_VIDEO_GRANT_LIMIT', 'a doctor asked for too many video grants', { doctorId });
+    const recent = (window.get(doctorId) ?? []).filter((t) => t > since);
+    if (recent.length >= limit) {
+      log.warn('MEDIA_VIDEO_GRANT_LIMIT', 'a doctor asked for too many videos', { doctorId, kind: window === this.posters ? 'poster' : 'play' });
       throw new AppError('RATE_LIMITED', 'Too many videos started at once. Try again in a few minutes.');
     }
     recent.push(now.getTime());
-    this.grants.set(doctorId, recent);
-    if (this.grants.size > 10_000) for (const [k, ts] of this.grants) if (!ts.some((t) => t > since)) this.grants.delete(k);
+    window.set(doctorId, recent);
+    if (window.size > 10_000) for (const [k, ts] of window) if (!ts.some((t) => t > since)) window.delete(k);
   }
 
   /** The video, when the topic's live, signed-off note pins exactly this entry (id and hash); else NOT_FOUND. */

@@ -1,0 +1,71 @@
+import { font, radius, type } from '@skillrx/tokens';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { PlayIcon } from './PlayIcon';
+import type { GrantProblem } from './useVideoGrant';
+import { clock } from './videoTime';
+
+interface Props {
+  width: number;
+  height: number;
+  title: string;
+  durationSec: number;
+  poster: string | null;
+  youtube: boolean;
+  /** Why it cannot play now, said over the poster; tapping it tries again unless the device is offline. */
+  problem: GrantProblem | null;
+  onPlay: () => void;
+}
+
+const WORDS: Record<GrantProblem, string> = {
+  offline: 'Plays when you’re online',
+  preparing: 'Still being prepared · Try again',
+  failed: 'Couldn’t load the video · Try again',
+};
+
+/**
+ * A video before it plays (boards "Reader with media: video"): the poster, dimmed, with the play button in its middle
+ * (YouTube's red one, and its name, for a YouTube video) and the length in the corner. Offline it says it plays when
+ * the device is online (board "Reader with media offline").
+ */
+export function VideoPoster({ width, height, title, durationSec, poster, youtube, problem, onPlay }: Props) {
+  const label = problem ? `${WORDS[problem]}. ${title}, ${clock(durationSec)}` : `Play the video: ${title}, ${clock(durationSec)}`;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: problem === 'offline' }}
+      disabled={problem === 'offline'}
+      onPress={onPlay}
+      style={[styles.box, { width, height }]}
+    >
+      {poster ? <Image source={{ uri: poster }} style={[styles.poster, { width, height }]} resizeMode="cover" accessible={false} /> : null}
+      {youtube ? <Text style={styles.brand}>YouTube</Text> : null}
+      <View style={styles.middle} pointerEvents="none">
+        {problem ? (
+          <Text style={styles.note}>{WORDS[problem]}</Text>
+        ) : youtube ? (
+          <View style={styles.tube}>
+            <PlayIcon size={22} tint="#FFFFFF" />
+          </View>
+        ) : (
+          <View style={styles.play}>
+            <PlayIcon size={26} tint="#0F1B2D" />
+          </View>
+        )}
+      </View>
+      <Text style={styles.length}>{clock(durationSec)}</Text>
+    </Pressable>
+  );
+}
+
+// Video sits on black in every theme: these are the boards' colours, not the reading theme's.
+const styles = StyleSheet.create({
+  box: { borderRadius: radius.lg, overflow: 'hidden', backgroundColor: '#000000', position: 'relative' },
+  poster: { position: 'absolute', left: 0, top: 0, opacity: 0.45 },
+  brand: { position: 'absolute', left: 12, top: 10, fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: '#FFFFFF' },
+  middle: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  play: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
+  tube: { width: 68, height: 48, borderRadius: 12, backgroundColor: '#E62117', alignItems: 'center', justifyContent: 'center' },
+  note: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 22, backgroundColor: 'rgba(15,27,45,0.85)', color: '#FFFFFF', fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, overflow: 'hidden' },
+  length: { position: 'absolute', right: 10, bottom: 10, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 6, overflow: 'hidden', backgroundColor: 'rgba(0,0,0,0.75)', color: '#FFFFFF', fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+});

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminMedia, type HeldPicture, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths } from '@skillrx/contracts';
+import { type AdminMedia, type HeldPicture, type HeldVideo, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { IMPORT_HOSTS, importHostAllowed, type ImageVariant, type MediaRecord, originalKey, pictureSourceProblem, variantKey } from '../domain/media';
@@ -120,6 +120,10 @@ export class MediaService {
   /** The ready pictures among these files, by sha256 (sign-off and the connector's preview). */
   heldPictures(sha256s: string[]): Promise<HeldPicture[]> {
     return this.library.heldPictures(sha256s);
+  }
+
+  heldVideos(sha256s: string[]): Promise<HeldVideo[]> {
+    return this.library.heldVideos(sha256s);
   }
 
   /**

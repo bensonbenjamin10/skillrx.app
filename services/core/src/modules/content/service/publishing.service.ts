@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminTopicDetail, type AuditList, pictureAssets, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused } from '@skillrx/contracts';
+import { type AdminTopicDetail, type AuditList, pictureAssets, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused, videoPins } from '@skillrx/contracts';
 import type { z } from 'zod';
 import { issuesOf } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
@@ -88,8 +88,11 @@ export class PublishingService {
     }
     const parsed = this.schema.safeParse(this.asV2(stored));
     if (!parsed.success) throw validationFailed(issuesOf(parsed.error));
-    const held = await this.media.heldPictures(pictureAssets(parsed.data.blocks).map((a) => a.sha256));
-    const media = publishMediaIssues(parsed.data, new Map(held.map((h) => [h.sha256, h])));
+    const [pictures, videos] = await Promise.all([
+      this.media.heldPictures(pictureAssets(parsed.data.blocks).map((a) => a.sha256)),
+      this.media.heldVideos(videoPins(parsed.data.blocks).map((v) => v.sha256)),
+    ]);
+    const media = publishMediaIssues(parsed.data, { pictures: new Map(pictures.map((h) => [h.sha256, h])), videos: new Map(videos.map((h) => [h.sha256, h])) });
     if (media.length) throw validationFailed(media);
     const r = await resolveDocument(this.catalogue, parsed.data);
     if (!r.ok) throw validationFailed(r.issues);
