@@ -69,24 +69,33 @@ function ReaderFrame({ children, background, header, strip, sections, panel, ove
       <View style={styles.row}>
         {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
         {rail ? (
-          <SectionsRail width={sectionsRail} flyout={sectionsFlyout} open={railOpen} onToggle={() => setRailOpen((o) => !o)} background={background} edge={edge} tint={muted}>
+          <SectionsRail
+            width={sectionsRail}
+            flyout={sectionsFlyout}
+            open={railOpen}
+            onToggle={() => setRailOpen((o) => !o)}
+            onClose={() => setRailOpen(false)}
+            background={background}
+            edge={edge}
+            tint={muted}
+          >
             {list}
           </SectionsRail>
         ) : null}
         <View style={styles.fill}>
-        {strip}
-        <ScrollView
-          ref={(r) => {
-            if (scrollRef) scrollRef.current = r;
-          }}
-          style={styles.fill}
-          onScroll={onScroll}
-          scrollEventThrottle={64}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
-        >
-          <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
-        </ScrollView>
+          {strip}
+          <ScrollView
+            ref={(r) => {
+              if (scrollRef) scrollRef.current = r;
+            }}
+            style={styles.fill}
+            onScroll={onScroll}
+            scrollEventThrottle={64}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+          >
+            <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+          </ScrollView>
         </View>
         {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
         {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
