@@ -6,7 +6,7 @@ import type { AiPort, AiReply } from './port';
 
 const passages = [{ blockId: 'b1', text: 'Three sets of blood cultures before antibiotics.', page: '1043' }];
 const svc = (reply: AiReply) => {
-  const port: AiPort & { generate: ReturnType<typeof vi.fn> } = { generate: vi.fn().mockResolvedValue(reply) };
+  const port: AiPort & { generate: ReturnType<typeof vi.fn> } = { embed: vi.fn(), generate: vi.fn().mockResolvedValue(reply) };
   return { port, s: new GroundedAnswerService(new AiService(port)) };
 };
 const ok = (value: unknown): AiReply => ({ ok: true, text: JSON.stringify(value), model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } });

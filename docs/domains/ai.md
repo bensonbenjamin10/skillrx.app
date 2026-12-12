@@ -1,7 +1,7 @@
 # ai
 
 Owns Rx's model calls (canon 01: drafting, review, explanation). No tables. Its one route is the admins' probe
-(`GET /v1/admin/ai/probe`, the connector's `check_ai`): one tiny low-effort call, a success kept a minute and a failure 10 s, concurrent probes sharing one call. With a key set, each boot probes once and logs `AI_PROBE_OK` (model, latency) or
+(`GET /v1/admin/ai/probe`, the connector's `check_ai`): one tiny low-effort call plus one tiny embedding (`embed` in the reply; logged at boot as `AI_EMBED_PROBE_OK`/`AI_EMBED_PROBE_FAILED`), a success kept a minute and a failure 10 s, concurrent probes sharing one call. With a key set, each boot probes once and logs `AI_PROBE_OK` (model, latency) or
 `AI_PROBE_FAILED` (code). Other
 contexts call its services, and the routes that use them (Ask Rx, Rx in recall) belong to the contexts that own those screens. Built as
 scaffolding (R0-012) for R1-21 *Ask about this* and Rx in recall (Recall revision 2); neither flow is built until its
@@ -21,7 +21,22 @@ boards are checked.
   `timeoutMs`. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
   `GEMINI_API_KEY` is set, else none. Model from `GEMINI_MODEL` (default `gemini-3.8-flash`; a model code only).
 
+- `AiPort.embed({purpose, texts, task: document | query})` → `{ok, vectors, model}` (ADR-0014): the Gemini adapter posts
+  `batchEmbedContents` (`adapters/gemini/gemini-embed.ts`) with `gemini-embedding-001` (env `GEMINI_EMBED_MODEL`),
+  RETRIEVAL_DOCUMENT or RETRIEVAL_QUERY, `outputDimensionality` 768, at most 100 texts a call; every vector is checked
+  (count, 768 finite numbers) or the call is `AI_BAD_OUTPUT`. Generate and embed share one request helper
+  (`gemini-http.ts`), so failures map to the same codes.
+
 ## Services
+
+- `EmbeddingService.documents(purpose, texts)`: passages to index, in batches of 100, all or nothing; logs `AI_EMBED`
+  (purpose, model, count, latency), never the text. `query(purpose, text)`: one doctor query, embedded as typed (case kept:
+  IgA, ALL), only trimmed; 2 s at most; the vector is kept a minute (paging and the Rx answer reuse it) and identical
+  queries in flight share one call; an outage (timeout, unavailable, rate limited) pauses query embedding for 30 s
+  (`AI_UNAVAILABLE` meanwhile, no call), so search falls back to keywords without waiting.
+- The probe embeds one passage and the same words as a query (10 s each): identical vectors mean the vendor ignored
+  the task type (search would quietly be worse), reported as `AI_EMBED_TASK_IGNORED`. A result is kept a minute only
+  when both models answered.
 
 - `AiService.structured({purpose, system, prompt, schema})`: the one way to ask. The zod schema goes to the model as
   JSON Schema (`$schema` dropped) and the reply is parsed and checked against it. Logs `AI_CALL` (purpose, model,

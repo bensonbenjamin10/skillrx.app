@@ -5,7 +5,7 @@ import type { AiPort, AiReply } from './port';
 
 const Schema = z.object({ answer: z.string(), n: z.number().int() });
 const ask = { purpose: 'test', system: 'sys', prompt: 'p', schema: Schema };
-const portOf = (reply: AiReply): AiPort & { generate: ReturnType<typeof vi.fn> } => ({ generate: vi.fn().mockResolvedValue(reply) });
+const portOf = (reply: AiReply): AiPort & { generate: ReturnType<typeof vi.fn> } => ({ embed: vi.fn(), generate: vi.fn().mockResolvedValue(reply) });
 const ok = (text: string): AiReply => ({ ok: true, text, model: 'm', usage: { inputTokens: 3, outputTokens: 4, thoughtTokens: 0 } });
 
 describe('AiService.structured', () => {
