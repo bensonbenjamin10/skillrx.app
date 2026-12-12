@@ -253,6 +253,27 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-aki-casts-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "cb5ee7ddb5a2bc219decfad8daf0b7e54daf8b2f541900689922bdd601d01d7f",
+        "width": 4000,
+        "height": 2250
+      },
+      "alt": "Urine sediment under the microscope, light-brown field: two large cylindrical casts packed with coarse dark granules.",
+      "caption": "Coarse granular casts in urine sediment. Muddy-brown granular casts with tubular cells point to ATN; the sediment of prerenal AKI is bland.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Granular casts in urine microscopy",
+        "author": "Ajay Kumar Chaurasiya",
+        "from": "https://commons.wikimedia.org/wiki/File:Granular_Casts_in_Urine_Microscopy.jpg",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: Ajay Kumar Chaurasiya, CC BY 4.0, Wikimedia Commons",
+        "retrievedAt": "2026-12-12"
+      }
+    },
+    {
       "type": "trap",
       "id": "b-aki-fena-trap",
       "title": "Where people go wrong: the FENa",
@@ -273,6 +294,27 @@
           "text": " with a bladder scan and kidney ultrasound. It is the most reversible cause, and the easiest to miss in an older man or a patient with a catheter."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-aki-hydro-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "ea282cdfe1d3d55ad33262da776b27e85948b9d5520928a85a8b65caf549e0de",
+        "width": 3521,
+        "height": 2538
+      },
+      "alt": "Ultrasound of the right kidney in its long axis (marked RT KIDNEY, with a 'Dilated calyx' pointer): the bright central sinus is split by several dark, fluid-filled, dilated calyces.",
+      "caption": "Moderate hydronephrosis: dilated calyces, the ultrasound sign of obstruction. A normal scan makes obstruction unlikely, but very early or encased obstruction can be missed.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound of right kidney moderate hydronephrosis",
+        "author": "Cerevisae",
+        "from": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_right_kidney_moderate_hydronephrosis.jpg",
+        "licence": "cc-by-sa-4.0",
+        "credit": "Ultrasound: Cerevisae, CC BY-SA 4.0, Wikimedia Commons",
+        "retrievedAt": "2026-12-12"
+      }
     },
     {
       "type": "question",
@@ -335,6 +377,96 @@
           ]
         }
       ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-aki-cause-lesson",
+      "title": "Find the cause, one patient",
+      "minutes": 4,
+      "reason": "Working one patient through the algorithm, with a diuretic muddying the FENa, teaches the order of checks and the FEUrea rule by using them, which the tables alone do not.",
+      "intro": "Walk one patient from a rising creatinine to the cause, in the order the algorithm runs.",
+      "case": "71-year-old man with heart failure on furosemide, day 4 of IV gentamicin for a urinary infection, with a spell of low blood pressure on day 2. Creatinine 1.1 to 2.6 mg/dL (97 to 230 µmol/L); urine output 0.4 mL/kg/h for 14 hours.",
+      "steps": [
+        {
+          "kind": "order",
+          "id": "st-checks",
+          "prompt": "Gentamicin is the obvious suspect, but a suspect is not a diagnosis. Put the checks in the order the algorithm runs them.",
+          "hint": "Start with the cause that is easiest to reverse and easiest to miss.",
+          "why": "Obstruction first, because it is the most reversible cause and easy to miss in an older man; then volume, with the urine indices; then the sediment, which names an intrinsic cause.",
+          "items": [
+            {
+              "id": "o-scan",
+              "text": "Bladder scan and kidney ultrasound"
+            },
+            {
+              "id": "o-volume",
+              "text": "Judge volume: history, examination, urine indices"
+            },
+            {
+              "id": "o-sediment",
+              "text": "Urine dipstick and microscopy"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-fena",
+          "prompt": "The same trap as the question above: he is on furosemide and his FENa is 2.8%. What does it tell you?",
+          "adds": "Bladder scan 90 mL after voiding; no hydronephrosis. FENa 2.8%.",
+          "hint": "What does furosemide do to sodium in the urine?",
+          "why": "Furosemide makes the kidney waste sodium, so a FENa above 1% cannot rule out prerenal AKI here. FEUrea is the index to use on a diuretic.",
+          "options": [
+            {
+              "id": "op-atn",
+              "text": "ATN, because the FENa is above 2%",
+              "why": "On a loop diuretic the drug itself drives sodium into the urine, so a high FENa does not prove ATN."
+            },
+            {
+              "id": "op-feurea",
+              "text": "Little on its own: check the FEUrea",
+              "right": true
+            },
+            {
+              "id": "op-prerenal",
+              "text": "Prerenal, because he has heart failure",
+              "why": "Heart failure makes prerenal AKI likely, but the indices must still be read; this FENa does not support or refute it."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-where",
+          "prompt": "Where is the problem, and what caused it?",
+          "adds": "FEUrea 58%. Microscopy: muddy-brown granular casts and tubular epithelial cells.",
+          "why": "An FEUrea above 50% and muddy-brown casts both point to tubular injury. In the question above, an FEUrea of 28% meant prerenal; here 58% means ATN. Old age and infection tend to lower FEUrea, so 58% in a 71-year-old with an infection still counts.",
+          "answer": "Intrinsic: acute tubular necrosis, most likely from two hits: the low blood pressure on day 2 (ischaemic) and gentamicin (nephrotoxic, and worse with a loop diuretic). Gentamicin ATN is often non-oliguric, so his low urine output fits the ischaemic hit too."
+        },
+        {
+          "kind": "pick",
+          "id": "st-change",
+          "prompt": "You have found the cause. What does it change today?",
+          "hint": "Which of the two hits can you still take away?",
+          "why": "The ischaemic hit is over; the nephrotoxin is still running. Stop gentamicin and treat the infection with an antibiotic that spares the kidney. Supportive care for ATN follows in the next section.",
+          "options": [
+            {
+              "id": "op-stop-genta",
+              "text": "Stop gentamicin; treat the infection with a kidney-sparing antibiotic",
+              "right": true
+            },
+            {
+              "id": "op-bolus",
+              "text": "Fluid boluses until the urine output picks up",
+              "why": "ATN does not respond to fluid, and in heart failure boluses cause overload."
+            },
+            {
+              "id": "op-wait",
+              "text": "Change nothing until the creatinine peaks",
+              "why": "Every dose of gentamicin adds injury; waiting lets the one removable cause keep working."
+            }
+          ]
+        }
+      ],
+      "fallback": "Find the cause in order, even when there is an obvious suspect. First a bladder scan and kidney ultrasound, because obstruction is the most reversible cause. Then judge volume with the urine indices; on a loop diuretic use the FEUrea, because furosemide raises the FENa (FEUrea below 35% suggests prerenal, above 50% ATN). Then the sediment: muddy-brown granular casts mean ATN. In this patient, a low blood pressure spell and gentamicin most likely caused ATN. What it changes today: stop gentamicin and treat the infection with a kidney-sparing antibiotic; fluid boluses do not help ATN and overload a failing heart."
     },
     {
       "type": "heading",
@@ -405,6 +537,43 @@
         },
         {
           "text": " loop diuretics if the patient passes urine, potassium binders, and dialysis if it cannot be controlled. Sodium bicarbonate only helps if there is metabolic acidosis."
+        }
+      ]
+    },
+    {
+      "type": "labelled-image",
+      "id": "b-aki-ecg-image",
+      "kind": "scan",
+      "title": "Hyperkalaemia ECG, labelled",
+      "asset": {
+        "sha256": "997f33c8ee62203d2095c61521350bc8eced7047de4e386d9f3100b33d0be6be",
+        "width": 1158,
+        "height": 893
+      },
+      "alt": "12-lead ECG at 25 mm/s: tall, narrow-based, symmetrical peaked T waves, most marked in the chest leads V3 to V5.",
+      "caption": "Peaked T waves in hyperkalaemia (potassium 8.2 mmol/L in this patient). Any ECG change means calcium first.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hyperkalemia ECG",
+        "author": "Michael-Joseph F. Agbayani and Eddieson Gonzales",
+        "from": "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: M.-J. F. Agbayani and E. Gonzales, CC BY 4.0, Wikimedia Commons",
+        "retrievedAt": "2026-12-12"
+      },
+      "labels": [
+        {
+          "id": "l-peaked-t-v3",
+          "x": 0.615,
+          "y": 0.315,
+          "text": "Peaked T wave in V3"
+        },
+        {
+          "id": "l-peaked-t-v4",
+          "x": 0.8,
+          "y": 0.41,
+          "text": "Peaked T wave in V4",
+          "card": false
         }
       ]
     },

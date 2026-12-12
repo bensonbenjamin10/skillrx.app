@@ -19,7 +19,7 @@ Each topic is one import document (`schemaVersion: 2`, ADR-0008; converted from 
 positional part ids the API gives the live v1 versions, `r1…`, `i1…`, `p1…`, `s1…`, so nothing anchored moves) written in our own words from the textbook and the named
 guidelines: typed blocks with level-1 sections and minutes, pearls, traps, India blocks, an algorithm, tables, a
 summary, 5–6 in-note questions with the five-tab explanation (some with "Still confused?" decks), warm-up ids and
-cards. Segments: resident, PG, MBBS. No media yet: the pilots are rewritten with media per `docs/agents/content-media.md` (ADR-0008 §12). Block-level page refs are left out until pages are verified. Level-1 heading text carries
+cards. Segments: resident, PG, MBBS. Media is added per topic as planned in each `<slug>.media.md` (`docs/agents/content-media.md`; plan and reviews in the project files, `skillrx/design/reviews/pilot-media-plan*.md`): AKI has three pictures and a case lesson, IE a Janeway photo and CAP a labelled lobar X-ray (13 Dec 2026); an FUO picture and two short videos follow. Block-level page refs are left out until pages are verified. Level-1 heading text carries
 no number: the reader numbers sections. Drafting model: `claude-opus-5-5`; no review model has run yet.
 
 ## Validate

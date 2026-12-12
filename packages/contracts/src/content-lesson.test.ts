@@ -117,4 +117,24 @@ describe('authoring tuning (ADR-0012 §1a)', () => {
       'section "s1" asks 2 question(s); the tuning says 0–1',
     ]);
   });
+  it('counts pictures, videos and whole video minutes, written or planned', () => {
+    const d = {
+      blocks: [
+        { id: 's1', type: 'heading', level: 1 },
+        { id: 'i1', type: 'image' },
+        { id: 'i2', type: 'labelled-image' },
+        { id: 'm1', type: 'media-slot', wants: 'image' },
+        { id: 'v1', type: 'video', durationSec: 148 },
+        { id: 'm2', type: 'media-slot', wants: 'video' },
+      ],
+      cards: [{ sourceBlockId: 'i2' }],
+    };
+    const t = { ...tuning, picturesPerTopic: { min: 0, max: 2 }, videosPerTopic: { min: 0, max: 1 }, videoMinutesPerTopic: { min: 0, max: 2 } };
+    expect(tuningAdvice(d, t)).toEqual([
+      '3 picture(s), written or planned; the tuning says 0–2 per topic',
+      '2 video(s), written or planned; the tuning says 0–1 per topic',
+      '3 min of video (whole lengths); the tuning says 0–2 per topic',
+    ]);
+    expect(tuningAdvice(d, { ...t, picturesPerTopic: { min: 0, max: 6 }, videosPerTopic: { min: 0, max: 2 }, videoMinutesPerTopic: { min: 0, max: 5 } })).toEqual([]);
+  });
 });

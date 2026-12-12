@@ -32,6 +32,13 @@ When the asset is not ready, write a `media-slot` in its place:
 `{ "type": "media-slot", "id": "b-ie-janeway-slot", "wants": "image", "brief": "Photo of Janeway lesions on the sole, open licence", "teaches": "what Janeway lesions look like" }`.
 A slot is a plan, never something a learner sees; sign-off refuses it.
 
+**The media plan file.** Beside each topic, `content/<subject>/<slug>.media.md` has one line per level-1 section: its
+heading id in backticks, the media it carries (block ids), or "none" and why. The drafter writes it with the note; the
+reviewer checks it; `pnpm content:validate` lists a topic without one, or a section it does not name, as advice. Write
+it before sourcing, so sourcing is its own step and can run while the note is reviewed. Amounts are tuning
+(`picturesPerTopic`, `videosPerTopic`, `videoMinutesPerTopic` in `content/tuning.json`), never targets: a section that
+needs nothing gets nothing.
+
 ## 2. Source, in this order (the Medico picture SOP, Benson 12 Dec 2026)
 
 SkillRx sources pictures the way Medico's notes and mock papers already do (Drive: "SOP — PG notes correction to
@@ -79,6 +86,30 @@ small to read or with an orphan leader line, text or a patient's name burned int
 checker** works the teaching point (or the question) from the picture alone and compares it with the note; a rejected
 picture is redone, up to three rounds. Pictures that came from an image model are listed for a clinician's look.
 
+
+**How to find** (what worked on the five Medicine pilots, 12 Dec 2026):
+
+- *Commons*: search files with the API (`/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=…&prop=imageinfo&iiprop=url|size|extmetadata`)
+  and read `LicenseShortName`, `Artist` and the size before looking. Try the sign's name, then the finding
+  ("granular casts urine"), then the test ("hydronephrosis ultrasound").
+- *Europe PMC / PMC*: open-access case reports have the clinical photos Commons lacks (rashes, fundi); filter by
+  licence (`LICENSE:"cc by"`), then use the figure's own licence line, not the article's.
+- *YouTube*: prefer a short stand-alone clip (15–90 s) from a clinician or institution, with creator captions (not
+  auto-generated). Check the length on the video's own page.
+- The cloud container cannot reach these hosts; a browser can. Open each **original** file, look at it at full size,
+  and compute its sha256 there (`crypto.subtle.digest`); after `import_image` the library's sha256 must be the same.
+
+**Traps found so far:** CC BY 2.0 and 2.5 are not in our licence list (most BMC and Cardiovascular Ultrasound echo
+clips on Commons are 2.0); pictures under 640 px on the long side and originals over 8 MB are refused; a burned-in
+arrow on a labelled picture gives the self-test away (label the other structures); check headers and corners of
+ECGs and scans for names and ids; reject pictures with distracting skin markings, jewellery or faces; prefer a sign
+shown on brown skin when there is a choice. CC BY-SA pictures: resizing and re-encoding is a format shift, not an
+adaptation; pins drawn over a BY-SA picture are at most an adaptation of that picture, never of the note.
+
+**Video in the reader today:** a video block plays from its start to its end; only a `play` link in the text with
+`from`/`to` stops at a range. So pin short clips, not a range of a long lecture, and give `durationSec` as the whole
+length. The transcript is part of the pinned entry: write and review it before `import_video`. Do not set
+`audioStandsAlone` on a YouTube video (YouTube's terms do not allow its sound to play alone).
 
 ## 3. Write the block
 

@@ -13,9 +13,13 @@
  * content/tuning.json is the authoring tuning (ADR-0012 §1a): how many lessons, steps, minutes, questions and cards a
  * topic should carry. A topic outside it is listed as advice and never fails: the numbers are tuned as content is made.
  *
+ * Each topic has a media plan beside it, `<slug>.media.md` (docs/agents/content-media.md §1): one line per level-1
+ * section naming its heading id and what media it has, or "none" and why. A missing plan, or a section it does not
+ * name, is listed as advice for the reviewer, never a failure.
+ *
  *   pnpm content:validate
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AuthoringTuning, MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
@@ -67,6 +71,19 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
     for (const a of tuning ? tuningAdvice(d, tuning) : []) {
       advice++;
       process.stdout.write(`  tuning: ${a}\n`);
+    }
+    const planFile = join(dir, `${d.topic.slug}.media.md`);
+    const sections = d.blocks.filter((b) => b.type === 'heading' && b.level === 1).map((b) => b.id);
+    if (!existsSync(planFile)) {
+      advice++;
+      process.stdout.write(`  media plan: no ${d.topic.slug}.media.md beside the topic (content-media.md §1)\n`);
+    } else {
+      const plan = readFileSync(planFile, 'utf8');
+      const unplanned = sections.filter((id) => !plan.includes(`\`${id}\``));
+      if (unplanned.length) {
+        advice++;
+        process.stdout.write(`  media plan: ${d.topic.slug}.media.md does not name section(s) ${unplanned.join(', ')}\n`);
+      }
     }
     if (slots.length) {
       openSlots += slots.length;
