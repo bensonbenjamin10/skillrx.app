@@ -45,7 +45,8 @@ export function FirstWinScreen({ slug }: { slug: string }) {
       </View>
     );
   return (
-    <OnboardingFrame step={4} footer={footer}>
+    // "Set reminder" follows the times and channels it commits, never pinned above them (round 4, R4-02).
+    <OnboardingFrame step={4} footer={footer} pinFooter={false}>
       <Text accessibilityRole="header" style={styles.h1}>{load.name ? `First topic done, ${load.name.replace(/ /g, '\u00a0')}` : 'First topic done'}</Text>
       <Text style={styles.lede}>That’s how every day works: a short recall, one topic, a few questions.</Text>
       <WinStats summary={load.summary} cards={load.cards} />
