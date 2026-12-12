@@ -58,6 +58,9 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `list_audit` | read | `GET /v1/admin/content/audit` |
 | `list_card_reports` | read | `GET /v1/admin/card-reports` (reported recall cards grouped by topic, live version and source; names no doctor) |
 | `list_rx_reports` | read | `GET /v1/admin/rx/reports` (answers of Rx that doctors reported: question, note, line, answer text, reason; names no doctor) |
+| `try_search` | read | `POST /v1/search` as the connected admin (their own specialty's notes and depth): the passages and questions a doctor would get, and how each was found |
+| `probe_search` | read | `POST /v1/admin/search/probe` (the nearest passages by meaning with distances, keyword matches, and what the floor lets through; for tuning search) |
+| `try_ask_rx` | read, `spends` (ADR-0015) | `POST /v1/rx/ask` as the connected admin, then `GET /v1/rx/asks/:id` about twice a second for the app's own wait (`RX_ANSWER_WAIT_MS`); if the wait runs out or a poll fails it stops the ask (`POST …/cancel`), so nothing is left running. Shows the answer's lines, marks, sources and time. A real ask with the real model: it uses one of the admin's own 30 answers for the day and stays in their own ask history; nothing a learner sees changes, so it has no preview, but it is listed as neither read-only nor repeatable and, like a write, is not listed or callable while writes are off |
 | `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter |
 | `import_topic_draft`, `replace_topic_draft`, `discard_topic_draft` | draft | draft routes (learners see nothing) |
 | `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |
@@ -65,7 +68,7 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `withdraw_topic` | irreversible | withdraw; needs the card's 4-digit code, typed |
 | `confirm_change` | — | runs a previewed change |
 
-With `ADMIN_MCP_WRITES_ENABLED=false` the write tools and `confirm_change` are not listed and are refused if called.
+With `ADMIN_MCP_WRITES_ENABLED=false` the write tools, `try_ask_rx` (ADR-0015) and `confirm_change` are not listed and are refused if called.
 
 **Preview → confirm.** A write tool never writes. It returns a preview card and a confirmation token (10 minutes,
 single use, stored hashed, bound to the doctor **and the grant**: another connection of the same doctor cannot use

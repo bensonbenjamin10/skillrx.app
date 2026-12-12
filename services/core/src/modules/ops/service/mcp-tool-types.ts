@@ -60,6 +60,12 @@ interface ToolBase<S extends z.ZodType> {
 
 export interface ReadTool<S extends z.ZodType = z.ZodType> extends ToolBase<S> {
   tier: 'read';
+  /**
+   * The tool runs one of the admin's OWN doctor actions for real (ADR-0015: an Ask Rx answer from their own day's
+   * allowance). Nothing a learner sees changes, so it has no preview; but it is never listed as read-only or
+   * repeatable, and like a write it is neither listed nor callable while writes are off.
+   */
+  spends?: true;
   run(ctx: ToolContext, input: z.infer<S>): Promise<ReadResult>;
 }
 
