@@ -89,8 +89,8 @@ describe('the Path’s words', () => {
     expect(weekLine(here!)).toBe('0 of 2 read');
     // Leftovers from earlier weeks are counted in the week's total and said in one line, not listed.
     expect(weekLine(week(3, 'here', [note()], { total: 5, earlier: 4 }))).toBe('0 of 5 read');
-    expect(leftoverLine(4)).toBe('+4 from earlier weeks');
-    expect(leftoverLabel(1)).toBe('1 more topic from earlier weeks, not listed here');
+    expect(leftoverLine(4)).toEqual({ count: '+4 more from earlier weeks, in ', door: 'the Library' });
+    expect(leftoverLabel(1)).toBe('1 more topic from earlier weeks, not listed here. Opens the Library');
     expect(weekLine(ahead!)).toBe('1 topic · Diabetic ketoacidosis');
   });
 

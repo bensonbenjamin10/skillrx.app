@@ -195,8 +195,9 @@ and when they finish.
   - `here` is exactly the set Today counts ("Week 2 of your plan: 1 of 5 topics", `weekSet`): the notes the schedule
     places in this week (read or not), those finished during it, any unread one left from an earlier week, and the next
     unread note wherever it sits. Today and the Path can never disagree on this week.
-    Its leftovers from earlier weeks, other than the next read, are counted (`earlier`, "+48 from earlier weeks", the
-    same number as Today's) and not listed: a doctor back after a gap sees their next note, not a wall of rows.
+    Its leftovers from earlier weeks, other than the next read, are counted (`earlier`, the same number as Today's)
+    and not listed: a doctor back after a gap sees their next note, not a wall of rows. The Path says it as "+48 more
+    from earlier weeks, in the Library", a line that opens the Library, where every one of them is.
   - `past` is what the doctor read that week, by the date they finished it. Never what the schedule asked of it: the
     schedule is laid again whenever a note is published or the pace changes. One exception follows from this week
     being Today's: a note read early that the schedule places in this week counts in this week while it lasts, and in
@@ -244,8 +245,8 @@ and when they finish.
   own column; on the web the page scrolls as one and the pane sticks. The
   pane's one button opens the note, and so does pressing the chosen row again; choosing a row is read out (a live
   title on the web, spoken in the apps). The pane opens on today's topic, else the note to continue, else the first
-  unread. States: loading shapes; a strip over the last list when offline ("Offline · last list") or when a reload
-  failed ("Couldn't refresh · last list"); "Couldn't load the library" with Try again; and "Your notes are on the way"
+  unread. States: loading shapes; a strip over the last list when offline ("Offline. Showing your last list.") or when a reload
+  failed ("Couldn't refresh. Showing your last list."); "Couldn't load the library" with Try again; and "Your notes are on the way"
   with "Open <subject>" (`GET /v1/library/:subject`) when the doctor's subject has none yet. The subject opened
   meanwhile is remembered for this run of the app (`useMeanwhileSubject`), so the tab returns to it, with "Back to
   your subject" under the header. State cards are at most 560 wide, centred (`STATE_PANEL_WIDTH`). It loads again on
@@ -257,10 +258,11 @@ and when they finish.
   words) and "+48 from earlier weeks" for leftovers, the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
   mock as a milestone. Past weeks older than the last two fold into "Weeks 1–4" with Show, which stays as their
   heading with Hide once open; topics read on an earlier plan lead the rail as "Before this plan". Two columns (a
-  tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the rail keeps
-  to the upright column's width (760) and the head stays where it is. States: loading shapes that stand exactly where
+  tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the progress
+  card and the rail both keep to the upright column's width (760) at the page's left edge, under a full-width title
+  row. A week behind with nothing read is a small grey dot on the rail, never the ring of a week to come. States: loading shapes that stand exactly where
   the cards land (the progress card's in the head, the parts' beside the rail); a strip over the last plan when offline or when
-  a reload failed ("Couldn't refresh · last plan"); "Couldn't load your path" with Try again; "No path yet" with "Set
+  a reload failed ("Couldn't refresh. Showing your last plan."); "Couldn't load your path" with Try again; "No path yet" with "Set
   my goal" (a goal that can no longer be planned: opens the switch); "Your notes are on the way" with "Open the
   Library" (nothing published for the subject yet); and "All 5 notes read" over the weeks the doctor read in. It loads
   again on focus, on pull to refresh and when the network returns (`useTabLoad`, shared by the three tabs).

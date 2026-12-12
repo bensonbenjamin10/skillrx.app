@@ -1,12 +1,12 @@
 import { color } from '@skillrx/tokens';
 import { StyleSheet, View } from 'react-native';
 
-export type RailMarkKind = 'read' | 'here' | 'open' | 'mock';
+export type RailMarkKind = 'read' | 'here' | 'open' | 'empty' | 'mock';
 
 /**
  * A step's mark on the Path's rail (boards Path*): a week with reading in it a filled circle with a tick; this week a
- * filled dot in a halo; a week ahead, or one with nothing read, an empty ring; the mock a small flag. Drawing only:
- * the step's words say the same.
+ * filled dot in a halo; a week ahead an empty ring; a week behind with nothing read a small grey dot, so it is never
+ * taken for a week still to come; the mock a small flag. Drawing only: the step's words say the same.
  */
 export function RailMark({ kind }: { kind: RailMarkKind }) {
   return (
@@ -21,6 +21,8 @@ export function RailMark({ kind }: { kind: RailMarkKind }) {
         </View>
       ) : kind === 'open' ? (
         <View style={[styles.round, styles.open]} />
+      ) : kind === 'empty' ? (
+        <View style={styles.empty} />
       ) : (
         <View style={styles.flag}>
           <View style={styles.pole} />
@@ -41,6 +43,7 @@ const styles = StyleSheet.create({
   read: { backgroundColor: color.teal },
   halo: { width: RAIL_WIDTH, height: RAIL_WIDTH, borderRadius: RAIL_WIDTH / 2, backgroundColor: color.tealTint, alignItems: 'center', justifyContent: 'center' },
   open: { borderWidth: 1.5, borderColor: color.control, backgroundColor: color.surface },
+  empty: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.control },
   tick: { width: 5, height: 9, marginTop: -2, borderRightWidth: 2, borderBottomWidth: 2, borderColor: color.onAccent, transform: [{ rotate: '45deg' }] },
   flag: { width: 14, height: 16, flexDirection: 'row' },
   pole: { width: 1.5, height: 16, backgroundColor: color.textSecondary },

@@ -13,6 +13,7 @@ export const color = {
   border: '#EAECF0',
   line: '#E4E7EC', // choice cards, Rx bubbles and the step bar's track (boards "Where you stand", "Goal")
   control: '#D0D5DD', // input and option outlines
+  chevron: '#98A2B3', // a row's chevron (boards Library*, Path*): drawing only, never text
   onAccent: '#FFFFFF', // text on teal or ink
   pageBorder: '#EBE5DE',
   teal: '#0B7A6B', // Rx, primary actions
