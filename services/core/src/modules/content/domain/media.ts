@@ -1,4 +1,4 @@
-import type { MediaSource } from '@skillrx/contracts';
+import { type MediaSource, SIMULATED_CREDIT } from '@skillrx/contracts';
 
 /**
  * Pure rules of the media library (ADR-0008 §3, §4). Where an original may be fetched from, where its bytes are kept,
@@ -48,6 +48,8 @@ export function pictureSourceProblem(s: MediaSource): string | null {
   if (s.licence === 'agreement' && !s.agreement) return 'an agreement licence names the agreement';
   if (s.licence !== 'agreement' && s.agreement) return 'only an agreement licence names an agreement';
   if (s.origin === 'redrawn' && !s.redrawnFrom) return 'a redrawn picture says what it was redrawn from';
+  if (s.origin === 'generated' && s.licence !== 'own') return 'a generated picture is our own (licence own)';
+  if (s.origin === 'generated' && !SIMULATED_CREDIT.test(s.credit)) return 'a generated picture\'s credit says "Simulated"';
   return null;
 }
 
