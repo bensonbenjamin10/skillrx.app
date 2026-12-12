@@ -10,6 +10,7 @@ import { MediaCaption } from './MediaCaption';
 import { PictureFrame } from './PictureFrame';
 import { pictureBox } from './pictureUrl';
 import { usePictureWidth } from './usePictureWidth';
+import { chipCorner } from './zoom/chipCorner';
 import { ZoomViewer } from './zoom/ZoomViewer';
 
 type LabelledBlock = Extract<Block, { type: 'labelled-image' }>;
@@ -60,6 +61,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         maxHeight={maxHeight}
         overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} />}
         onZoom={() => setZoomed(true)}
+        zoomCorner={chipCorner(block.labels, box)}
       />
       {testing ? (
         <Text style={[styles.progress, { color: t.muted, paddingHorizontal: inset }]} accessibilityLiveRegion="polite">

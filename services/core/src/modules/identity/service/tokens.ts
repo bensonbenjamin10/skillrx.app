@@ -66,8 +66,9 @@ export class TokenService {
     const [doctorId, expText, sig] = parts as [string, string, string];
     if (!UUID.test(doctorId) || !/^[0-9]{1,12}$/.test(expText)) return null;
     const exp = Number(expText);
-    const expected = Buffer.from(this.mediaSig(doctorId, exp), 'base64url');
-    const given = Buffer.from(sig, 'base64url');
+    // Compared as text, so only the one spelling of a signature is accepted (one pass, one url, one cache entry).
+    const expected = Buffer.from(this.mediaSig(doctorId, exp), 'utf8');
+    const given = Buffer.from(sig, 'utf8');
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
     return exp * 1000 > now.getTime() ? doctorId : null;
   }

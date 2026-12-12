@@ -47,6 +47,8 @@ describe('TokenService', () => {
     expect(t.verifyMediaPass(`7f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11.${exp}.${sig}`, now)).toBeNull();
     expect(t.verifyMediaPass(t.signAccess(id, now).token, now)).toBeNull();
     expect(t.verifyMediaPass('', now)).toBeNull();
+    expect(t.verifyMediaPass(`${pass}!!`, now)).toBeNull();
+    expect(t.verifyMediaPass(`${pass}=`, now)).toBeNull();
     expect(t.verifyAccess(pass, now)).toBeNull();
   });
 });

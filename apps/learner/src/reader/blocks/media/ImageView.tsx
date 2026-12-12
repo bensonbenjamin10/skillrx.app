@@ -21,7 +21,7 @@ export function ImageView({ block, pageRef }: { block: ImageBlock; pageRef: stri
       <PictureFrame asset={block.asset} alt={alt} width={width} maxHeight={maxHeight} onZoom={block.zoom ? () => setZoomed(true) : undefined} />
       <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
       {block.zoom ? (
-        <ZoomViewer open={zoomed} onClose={() => setZoomed(false)} asset={block.asset} title={block.source.title} alt={alt} caption={block.caption} credit={block.source.credit} />
+        <ZoomViewer open={zoomed} onClose={() => setZoomed(false)} asset={block.asset} title={block.alt} alt={alt} caption={block.caption} credit={block.source.credit} />
       ) : null}
     </View>
   );

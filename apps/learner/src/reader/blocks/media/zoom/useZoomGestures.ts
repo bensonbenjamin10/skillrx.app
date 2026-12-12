@@ -25,8 +25,10 @@ const middle = (t: Touch[]): Point => (t.length < 2 ? { x: t[0]?.pageX ?? 0, y: 
  * React Native's own responder, so phone, tablet and web behave alike with no gesture library.
  */
 export function useZoomGestures({ area, fit, view, setView, areaRef }: Args) {
-  const latest = useRef({ area, fit, view });
-  latest.current = { area, fit, view };
+  // Every handler reads the current area, fit, view and setter through this ref: the responder is made once, and a
+  // stale closure would clamp against the area of the first render (0×0 before layout) and undo every pan.
+  const latest = useRef({ area, fit, view, setView });
+  latest.current = { area, fit, view, setView };
   const origin = useRef<Point>({ x: 0, y: 0 });
   const measure = () => areaRef.current?.measureInWindow((x, y) => (origin.current = { x, y }));
   // A point on the page, as points from the middle of the area.
@@ -63,11 +65,11 @@ export function useZoomGestures({ area, fit, view, setView, areaRef }: Args) {
           moved = true;
           const m = middle(t);
           const zoomed = zoomAt(start, start.scale * (spread(t) / startSpread), fromMiddle(startMiddle), f, a);
-          setView(clampView({ ...zoomed, x: zoomed.x + m.x - startMiddle.x, y: zoomed.y + m.y - startMiddle.y }, f, a));
+          latest.current.setView(clampView({ ...zoomed, x: zoomed.x + m.x - startMiddle.x, y: zoomed.y + m.y - startMiddle.y }, f, a));
           return;
         }
         const now = middle(t);
-        setView(clampView({ ...start, x: start.x + now.x - startMiddle.x, y: start.y + now.y - startMiddle.y }, f, a));
+        latest.current.setView(clampView({ ...start, x: start.x + now.x - startMiddle.x, y: start.y + now.y - startMiddle.y }, f, a));
       },
       onPanResponderRelease: (e) => {
         if (moved) return;
@@ -76,7 +78,7 @@ export function useZoomGestures({ area, fit, view, setView, areaRef }: Args) {
           lastTap = 0;
           const { view: v, fit: f, area: a } = latest.current;
           const p = e.nativeEvent;
-          setView(v.scale > 1 ? FIT : zoomAt(v, DOUBLE_TAP_SCALE, fromMiddle({ x: p.pageX, y: p.pageY }), f, a));
+          latest.current.setView(v.scale > 1 ? FIT : zoomAt(v, DOUBLE_TAP_SCALE, fromMiddle({ x: p.pageX, y: p.pageY }), f, a));
         } else lastTap = now;
       },
     });
@@ -93,11 +95,11 @@ export function useZoomGestures({ area, fit, view, setView, areaRef }: Args) {
       const r = node.getBoundingClientRect();
       origin.current = { x: r.left, y: r.top };
       const { view: v, fit: f, area: a } = latest.current;
-      setView(zoomAt(v, v.scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), fromMiddle({ x: e.clientX, y: e.clientY }), f, a));
+      latest.current.setView(zoomAt(v, v.scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), fromMiddle({ x: e.clientX, y: e.clientY }), f, a));
     };
     node.addEventListener('wheel', onWheel, { passive: false });
     return () => node.removeEventListener('wheel', onWheel);
-  }, [areaRef.current, setView]);
+  }, [areaRef.current]);
 
   return responder.panHandlers;
 }

@@ -10,6 +10,10 @@ interface Props {
   asset: Asset;
   alt: string;
   pass: string | null;
+  /** The pass could not be fetched (offline). */
+  passFailed: boolean;
+  /** A size was refused with this pass: it may have run out while the reader stayed open. */
+  onPassFailed: (bad: string) => void;
   view: ZoomView;
   setView: (v: ZoomView) => void;
   onArea: (area: Size) => void;
@@ -24,10 +28,17 @@ const ZOOM_CSS_WIDTH = 1920;
  * The picture's area between the bar and the controls (board "Picture zoom"): the picture fitted whole at 100%, moved
  * and scaled by the doctor's hands, its pins on top, everything outside the area clipped so no control covers a pin.
  */
-export function ZoomStage({ asset, alt, pass, view, setView, onArea, pins, named }: Props) {
+export function ZoomStage({ asset, alt, pass, passFailed, onPassFailed, view, setView, onArea, pins, named }: Props) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const [area, setArea] = useState<Size>({ width: 0, height: 0 });
-  const [failed, setFailed] = useState(false);
+  // Each layer fails on its own: a missing largest size leaves the screen's size in place.
+  const [smallFailed, setSmallFailed] = useState(false);
+  const [largeFailed, setLargeFailed] = useState(false);
+  const failed = smallFailed && largeFailed;
+  const refused = (layer: (v: boolean) => void) => () => {
+    layer(true);
+    if (pass) onPassFailed(pass);
+  };
   const fit = fitBox(asset, area);
   const hands = useZoomGestures({ area, fit, view, setView, areaRef: ref });
   const layout = (e: LayoutChangeEvent) => {
@@ -37,9 +48,9 @@ export function ZoomStage({ asset, alt, pass, view, setView, onArea, pins, named
   };
   return (
     <View ref={ref} style={[styles.area, styles.web]} onLayout={layout} {...hands}>
-      {failed || !pass ? (
-        <Text style={[roomText.hint, styles.missing]}>{failed ? `Picture not downloaded. ${alt}` : ''}</Text>
-      ) : (
+      {failed || (!pass && passFailed) ? (
+        <Text style={[roomText.hint, styles.missing]}>{`Picture not downloaded. ${alt}`}</Text>
+      ) : !pass || area.width === 0 ? null : (
         <View
           style={{
             position: 'absolute',
@@ -51,16 +62,20 @@ export function ZoomStage({ asset, alt, pass, view, setView, onArea, pins, named
           }}
         >
           {/* The size the screen already has shows at once (no black wait); the largest size lands over it. */}
-          <Image source={{ uri: pictureUrl(asset, fit.width, PixelRatio.get(), pass) }} resizeMode="contain" style={StyleSheet.absoluteFill} />
-          <Image
-            source={{ uri: pictureUrl(asset, ZOOM_CSS_WIDTH, 1, pass) }}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={alt}
-            resizeMode="contain"
-            onError={() => setFailed(true)}
-            style={StyleSheet.absoluteFill}
-          />
+          {smallFailed ? null : (
+            <Image source={{ uri: pictureUrl(asset, fit.width, PixelRatio.get(), pass) }} resizeMode="contain" onError={refused(setSmallFailed)} style={StyleSheet.absoluteFill} />
+          )}
+          {largeFailed ? null : (
+            <Image
+              source={{ uri: pictureUrl(asset, ZOOM_CSS_WIDTH, 1, pass) }}
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={alt}
+              resizeMode="contain"
+              onError={refused(setLargeFailed)}
+              style={StyleSheet.absoluteFill}
+            />
+          )}
         </View>
       )}
       {pins && !failed ? <ZoomPins pins={pins} view={view} fit={fit} area={area} named={named} /> : null}

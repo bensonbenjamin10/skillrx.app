@@ -19,19 +19,23 @@ export function createPassStore(fetchPass: () => Promise<MediaPass>, now: () => 
   return {
     /** The pass, if one fresh for this doctor is held now; no request. */
     peek: fresh,
+    /** Forget this pass (a picture was refused with it): the next `get` asks for a new one. */
+    drop(pass: string) {
+      if (held?.pass.pass === pass) held = null;
+    },
     /** The pass for this doctor: the held one, or one request shared by every caller. A failure rejects and is not kept. */
     get(doctorId: string): Promise<string> {
       const have = fresh(doctorId);
       if (have) return Promise.resolve(have);
       if (inflight?.doctorId === doctorId) return inflight.promise;
-      const promise = fetchPass().then(
+      const promise: Promise<string> = fetchPass().then(
         (pass) => {
+          if (inflight?.promise === promise) inflight = null;
           held = { doctorId, pass };
-          inflight = null;
           return pass.pass;
         },
         (e: unknown) => {
-          inflight = null;
+          if (inflight?.promise === promise) inflight = null;
           throw e;
         },
       );

@@ -23,4 +23,14 @@ describe('the picture pass store', () => {
     expect(await store.get('d1')).toBe('p2');
     expect(store.peek('d2')).toBeNull();
   });
+
+  it('asks again once a refused pass is dropped', async () => {
+    const fetchPass = vi.fn().mockResolvedValueOnce({ pass: 'old', expiresAt: '2030-01-01T00:00:00.000Z' }).mockResolvedValue({ pass: 'new', expiresAt: '2030-01-01T00:00:00.000Z' });
+    const store = createPassStore(fetchPass, () => at('2026-12-12T10:00:00Z'));
+    expect(await store.get('d1')).toBe('old');
+    store.drop('other');
+    expect(await store.get('d1')).toBe('old');
+    store.drop('old');
+    expect(await store.get('d1')).toBe('new');
+  });
 });

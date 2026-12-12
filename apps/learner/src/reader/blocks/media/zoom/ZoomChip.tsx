@@ -1,15 +1,18 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
+import { hasFinePointer } from '@skillrx/ui';
 import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 import { ZoomIcon } from '../ZoomIcon';
+import type { Corner } from './chipCorner';
 import { room } from './room';
 
 /** Touch says tap; the web says Zoom (boards "Reader with media", web). */
-const LABEL = Platform.OS === 'web' ? 'Zoom' : 'Tap to zoom';
+const LABEL = Platform.OS === 'web' && hasFinePointer() ? 'Zoom' : 'Tap to zoom';
 
 /** The chip in a picture's corner that opens the zoom viewer: dark glass and white ink in every theme, on the picture. */
-export function ZoomChip({ onPress }: { onPress: () => void }) {
+export function ZoomChip({ onPress, corner = 'bottom-right' }: { onPress: () => void; corner?: Corner }) {
+  const at = { [corner.startsWith('bottom') ? 'bottom' : 'top']: 10, [corner.endsWith('right') ? 'right' : 'left']: 10 };
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Zoom the picture" onPress={onPress} style={styles.chip} hitSlop={4}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Zoom the picture" onPress={onPress} style={[styles.chip, at]} hitSlop={4}>
       <ZoomIcon tint={room.ink} />
       <Text style={styles.label}>{LABEL}</Text>
     </Pressable>
@@ -19,8 +22,6 @@ export function ZoomChip({ onPress }: { onPress: () => void }) {
 const styles = StyleSheet.create({
   chip: {
     position: 'absolute',
-    right: 10,
-    bottom: 10,
     height: touchTarget,
     paddingHorizontal: 14,
     borderRadius: touchTarget / 2,

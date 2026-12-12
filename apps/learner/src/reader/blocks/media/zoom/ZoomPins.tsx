@@ -21,8 +21,8 @@ interface Props {
 
 const HIT = 44;
 const DOT = 28;
-/** Past this from the right edge a name is drawn to the pin's left, so it stays on screen. */
-const FLIP = 200;
+/** Room kept between a name and the area's edge. */
+const GUTTER = 8;
 
 /**
  * A labelled picture's numbered pins over the zoomed picture (board "Picture zoom"): the same size at every zoom, at
@@ -33,9 +33,12 @@ export function ZoomPins({ pins, view, fit, area, named }: Props) {
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       {pins.map((p, i) => {
         const at = pointOnScreen(p, view, fit, area);
-        if (at.x < 8 || at.y < 8 || at.x > area.width - 8 || at.y > area.height - 8) return null;
+        // A pin whose 44-point target would be cut by the edge is not drawn.
+        if (at.x < HIT / 2 || at.y < HIT / 2 || at.x > area.width - HIT / 2 || at.y > area.height - HIT / 2) return null;
         const name = named(p.id);
-        const flip = at.x > area.width - FLIP;
+        // A name goes on the side with more room, and is cut short with an ellipsis rather than by the edge.
+        const flip = at.x > area.width / 2;
+        const space = (flip ? at.x : area.width - at.x) - HIT / 2 - 6 - GUTTER;
         return (
           <View
             key={p.id}
@@ -49,7 +52,7 @@ export function ZoomPins({ pins, view, fit, area, named }: Props) {
               </View>
             </View>
             {name ? (
-              <Text style={styles.name} numberOfLines={1}>
+              <Text style={[styles.name, { maxWidth: space }]} numberOfLines={1}>
                 {p.text}
               </Text>
             ) : null}

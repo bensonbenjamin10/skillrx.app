@@ -57,9 +57,12 @@ Sign-off runs `mediaNotLiveYet` with the library's answer for the draft's pins: 
 pinned size, credited under the licence and credit it was imported with, and the topic's pictures at tablet width must
 weigh at most 4 MB together (ADR-0008 §5). A media type is refused until it is in `MEDIA_LIVE_TYPES`, which a type joins
 in the same change that ships its reader view (pictures joined in part 2b; video and lessons have not). Pictures are
-for signed-in doctors only, through the picture pass above (Benson, 12 Dec, Decision Log). A pass outlives a sign-out
-by at most 36 hours; that is the price of a picture tag that cannot carry a bearer token, and the bytes it opens are
-note figures, not a doctor's data.
+for signed-in doctors only, through the picture pass above (Benson, 12 Dec, Decision Log). A picture url carries its
+pass, so until the pass expires (at most 36 hours) anyone the url is sent to can open that picture without signing in,
+and signing out or removing the account does not end it. That is the price of a picture tag that cannot carry a bearer
+token; the bytes are note figures, not a doctor's data, and the doctor id in the pass makes a shared url traceable. If
+sharing shows up, shorten the window. The reader asks for a new pass when the app returns to the front with under 12
+hours left, and when a picture is refused (once, then it shows the picture's description).
 
 ## Lifecycle and invariants
 
