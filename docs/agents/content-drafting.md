@@ -49,7 +49,20 @@ retained, with Medico's questions inside the reading. One JSON document per topi
 10. **Validate:** `pnpm content:validate` must pass. It lists open media slots; they are allowed in a draft and
     refused at sign-off.
 
-## Then
+## Then: review, cross-check, sign-off (the Medico notes SOP, Part A)
 
-A stronger model reviews the note and its media plan (canon 04 step 3); a named doctor signs off the words and media
-together by the content hash (step 5). Drafts are imported through the admin connector; the doctor publishes.
+1. **Review every note**, never a sample, by a stronger model than the drafter (canon 04 step 3), with the media plan.
+   It fixes critical and major errors and clear minor ones, and sends a note back once with the reason only for a real
+   error. Work in groups of about five notes so the reviewer holds a chapter's context.
+2. **Look at every picture** on the topic's contact sheet (`content-media.md` §2, `pnpm content:sheet`).
+3. **Consistency pass** over the chapter once its topics are reviewed: one fact is said one way (a dose, a cut-off, a
+   criterion), no topic contradicts another, nothing is taught twice where a `concept` link would do, terms and units
+   match.
+4. **Question-bank cross-check:** for each topic, read Medico's question bank on the topic (the Medico admin connector,
+   `find_questions`, read-only) and compare every fact the bank tests with the note. List each disagreement with both
+   sides and a source for the signing doctor. Never copy a key into a note to settle it: bank keys can be wrong too
+   (the Medico figure job found 101 key and explanation problems). Never write to Medico from this work.
+5. **Import the draft** through the admin connector (`validate_topic`, then `import_topic_draft`). The doctor reviews and
+   signs off the words and media together by the content hash (step 5) and publishes it himself.
+6. **Readback** after he publishes: `get_topic_live` shows the version and hash he reviewed. A mismatch is reported,
+   never fixed in place.

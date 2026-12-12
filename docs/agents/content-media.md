@@ -62,7 +62,12 @@ Record where it came from (`from`, an https url), `title`, `author`, `retrievedA
 ("Photo: J. Smith, CC BY 4.0, Wikimedia Commons").
 
 **How the work runs** (as in the Medico SOP): at most 2 sourcing agents at once (Commons rate-limits a shared address);
-download with curl. **Look at every picture** on a contact sheet before review. Typical catches: left and right
+download with curl, and keep each file named by its sha256 (`<sha256>.webp`). **Look at every picture** on the topic's
+contact sheet before review: `pnpm content:sheet content/<subject>/<topic>.json --images <folder>` writes one page with
+every picture, its labels pinned where the reader pins them, alt text, caption, credit and licence, and flags what
+must be fixed (a missing or wrongly sized file, an open slot; it exits 1) and what a person must look at (a licence
+that needs Benson's permission, a generated picture, a missing caption). The same picture used twice in a topic is one
+library entry: reuse its `asset` and say "(see the echo above)" rather than upload it again. Typical catches: left and right
 mislabelled, leader lines to the wrong structure, a caption claiming more than the picture shows, a micrograph too
 small to read or with an orphan leader line, text or a patient's name burned into a scan (crop it). Then a **separate
 checker** works the teaching point (or the question) from the picture alone and compares it with the note; a rejected
