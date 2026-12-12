@@ -1,0 +1,145 @@
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  SEARCH_CURSOR_MAX,
+  SEARCH_EXCERPT_MAX,
+  SEARCH_PAGE,
+  SEARCH_PREVIEW,
+  type SearchNoteHit,
+  type SearchQuestionHit,
+  type SearchQuickResponse,
+} from '@skillrx/contracts';
+import { mergeHits, preview } from '../domain/search-merge';
+import { allWordsQuery, anyWordQuery, excerpt, matchRanges, quickRank, terms } from '../domain/search-text';
+import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope } from '../repository/search-reads';
+
+/** Medico's floor, to be tuned on the staging eval: a doctor asking about what no note covers gets nothing. */
+export const MEANING_FLOOR = 0.75;
+/** Quick pass: at most this many topics and as many sections. */
+const QUICK_EACH = 6;
+/** Candidates read per leg: enough for the deepest page. */
+const CANDIDATES = SEARCH_CURSOR_MAX + SEARCH_PAGE;
+/** `all`'s preview: at most this many hits from one topic. */
+const PREVIEW_PER_TOPIC = 2;
+
+export type { SearchScope } from '../repository/search-reads';
+
+/** The query's vector, when the meaning leg can run: embedded by the caller through ai (one embedding per search). */
+export interface QueryVector {
+  vector: readonly number[];
+  model: string;
+}
+
+export interface SectionResult<T> {
+  state: 'ok' | 'no_match' | 'unavailable';
+  items: T[];
+  next: string | null;
+  /** The meaning leg was given a vector and failed: these results are keywords only. */
+  meaningFailed: boolean;
+}
+
+/**
+ * Search over content's index of live notes (R1-23, ADR-0014), for learning's search routes. Keywords and meaning
+ * are read separately, so one leg failing only narrows the answer; they are merged keyword-first, one hit per block.
+ * Every read takes the doctor's scope; results show a short excerpt and never a question's options or answers.
+ */
+@Injectable()
+export class SearchReadService {
+  constructor(@Inject(SEARCH_READS) private readonly reads: SearchReads) {}
+
+  bookTitle(specialtyId: string): Promise<string | null> {
+    return this.reads.bookTitle(specialtyId);
+  }
+
+  async quick(scope: SearchScope, q: string): Promise<SearchQuickResponse> {
+    const ts = terms(q);
+    const contains = q.toLowerCase().replace(/\s+/g, ' ').trim();
+    if (!ts.length) return { topics: [], sections: [] };
+    // Titles containing the whole query; the domain ranks exact → prefix → word-start → contains.
+    const rows = await this.reads.quick(scope, contains, 50).catch((e: unknown) => {
+      if (e instanceof SearchLegFailed) return [];
+      throw e;
+    });
+    const ranked = (kind: 'topic' | 'heading') =>
+      rows
+        .filter((r) => r.kind === kind)
+        .map((r) => ({ r, rank: quickRank(r.title, contains, ts) }))
+        .filter((x): x is { r: (typeof rows)[number]; rank: number } => x.rank !== null)
+        .sort((a, b) => a.rank - b.rank || a.r.title.length - b.r.title.length || a.r.title.localeCompare(b.r.title))
+        .slice(0, QUICK_EACH)
+        .map((x) => x.r);
+    return {
+      topics: ranked('topic').map((r) => ({ slug: r.topicSlug, title: r.topicTitle, chapter: { number: r.chapterNumber, title: r.chapterTitle }, matches: matchRanges(r.title, ts) })),
+      sections: ranked('heading').map((r) => ({ topic: { slug: r.topicSlug, title: r.topicTitle }, anchor: r.anchorId!, title: r.title, matches: matchRanges(r.title, ts) })),
+    };
+  }
+
+  /**
+   * Notes or questions for `q`: a preview of {@link SEARCH_PREVIEW} (`all`; `next` "0" when there are more, to search
+   * that scope alone) or a page of {@link SEARCH_PAGE} from `offset`.
+   */
+  notes(scope: SearchScope, q: string, vector: QueryVector | null, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchNoteHit>> {
+    return this.section(scope, 'block', q, vector, page, (h, matchedBy, ts) => ({
+      topic: { slug: h.topicSlug, title: h.topicTitle },
+      chapter: { number: h.chapterNumber, title: h.chapterTitle },
+      anchor: { block: h.anchorId, part: h.part },
+      blockType: h.blockType,
+      section: h.section,
+      ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
+      page: h.pageFrom === null ? null : `${h.bookShortLabel} p.${h.pageFrom}`,
+      matchedBy,
+    }));
+  }
+
+  questions(scope: SearchScope, q: string, vector: QueryVector | null, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchQuestionHit>> {
+    return this.section(scope, 'question', q, vector, page, (h, matchedBy, ts) => ({
+      topic: { slug: h.topicSlug, title: h.topicTitle },
+      questionId: h.anchorId,
+      block: h.part,
+      section: h.section,
+      ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
+      matchedBy,
+    }));
+  }
+
+  private async section<T>(
+    scope: SearchScope,
+    kind: 'block' | 'question',
+    q: string,
+    vector: QueryVector | null,
+    page: { preview: boolean; offset: number },
+    shape: (h: PassageHit, matchedBy: 'keyword' | 'meaning' | 'both', ts: string[]) => T,
+  ): Promise<SectionResult<T>> {
+    const ts = terms(q);
+    const all = allWordsQuery(ts);
+    const any = anyWordQuery(ts);
+    const [kw, mn] = await Promise.all([
+      all && any ? settle(this.reads.keyword(scope, kind, { all, any, raw: q }, CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
+      vector ? settle(this.reads.meaning(scope, kind, vector.vector, vector.model, MEANING_FLOOR, CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
+    ]);
+    // Unavailable only when no leg answered: keywords failed, and meaning failed or did not run.
+    const meaningFailed = vector !== null && mn === null;
+    if (kw === null && mn === null) return { state: 'unavailable', items: [], next: null, meaningFailed };
+    const rows = new Map<string, PassageHit>();
+    for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
+    // One hit per block: a long block's several passages count once, at their best.
+    const merged = mergeHits(
+      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, rank: r.rank })),
+      (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
+    ).map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
+    if (!merged.length) return { state: 'no_match', items: [], next: null, meaningFailed };
+    const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);
+    const end = page.offset + SEARCH_PAGE;
+    const next = page.preview ? (merged.length > chosen.length ? '0' : null) : end < merged.length && end <= SEARCH_CURSOR_MAX ? String(end) : null;
+    return { state: chosen.length ? 'ok' : 'no_match', items: chosen.map((m) => shape(m.hit, m.matchedBy, ts)), next, meaningFailed };
+  }
+}
+
+/** A leg's rows, or null when it failed (its section degrades; any other error is a bug and propagates). */
+async function settle<T>(p: Promise<T[]>): Promise<T[] | null> {
+  try {
+    return await p;
+  } catch (e) {
+    if (e instanceof SearchLegFailed) return null;
+    throw e;
+  }
+}

@@ -172,6 +172,11 @@ through content's exported service (R1-23 part 3).
   failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
   loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.
   Connector tools `check_search_index` and `reindex_search` (a previewed change).
+- **Reads** (`SearchReadService`, exported for learning's search routes): every read takes a scope (specialty and
+  depth); live versions only; keyword and meaning legs are read separately and merged keyword-first, one hit per block
+  (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its
+  question block, or the case), so a hit can open the reader there; rows written before this carry null until the
+  note is republished.
 
 ## The import format (authoring spec)
 

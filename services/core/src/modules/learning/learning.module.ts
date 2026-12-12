@@ -25,11 +25,13 @@ import { ProgressService } from './service/progress.service';
 import { ReadingPlaceService } from './service/reading-place.service';
 import { RecallRxService } from './service/recall-rx.service';
 import { RecallService } from './service/recall.service';
+import { SearchController } from './http/search.controller';
+import { SearchService } from './service/search.service';
 
-/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. */
+/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. */
 @Module({
   imports: [ContentModule, AiModule],
-  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController],
+  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController],
   providers: [
     LearningService,
     ProgressService,
@@ -37,6 +39,7 @@ import { RecallService } from './service/recall.service';
     CardsService,
     RecallService,
     RecallRxService,
+    SearchService,
     { provide: CARDS, useClass: DrizzleCards },
     { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },

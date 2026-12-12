@@ -15,10 +15,11 @@ import { IdentityModule } from './modules/identity';
 import { LearningModule, ReadingPlaceService } from './modules/learning';
 import { MessagingModule, PushDevicesService } from './modules/messaging';
 import { OpsModule } from './modules/ops';
-import { DoctorZoneService, PathModule } from './modules/path';
+import { DoctorStudyService, DoctorZoneService, PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
 import { READING_GATE, READING_PLACES } from './platform/reading';
+import { DOCTOR_STUDY } from './platform/study';
 import { DOCTOR_ZONES } from './platform/zones';
 
 /** The composition root: every context module, and the env every provider reads. */
@@ -52,10 +53,12 @@ export class AppModule {
         { provide: READING_PLACES, useExisting: ReadingPlaceService },
         // Learning's recall cuts reading days in the doctor's zone, which path keeps (platform/zones.ts).
         { provide: DOCTOR_ZONES, useExisting: DoctorZoneService },
+        // Learning's search scopes to the doctor's textbook and depth, which path keeps (platform/study.ts).
+        { provide: DOCTOR_STUDY, useExisting: DoctorStudyService },
         // Sign-out (identity) forgets the install's push token (messaging) (platform/devices.ts).
         { provide: DEVICE_SIGN_OUT, useExisting: PushDevicesService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT],
     };
   }
 }

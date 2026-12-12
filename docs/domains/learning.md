@@ -230,6 +230,26 @@ reason). Rx's suggested rating is the filled button; ratings ignore taps for 400
 fetched while the card waits one place back and is used only if it arrived before the card came up. The done screen adds
 Rx's slips line and blocks to re-read under the tiles.
 
+## Search (R1-23, ADR-0014)
+
+| Route | Behaviour |
+| --- | --- |
+| `POST /v1/search/quick` `{q}` (2–100 chars) | While the doctor types: topic titles and note headings containing the words, ranked whole title → starts with → every word starts a word → contains, at most 6 of each, with match ranges. Keywords only, no model. |
+| `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts`, `saved` (`unavailable` until R1-20 and R1-22). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`. Question hits: the stem only and the block that asks it. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
+
+- **Scope before ranking.** The live notes of the books of the doctor's learning specialty (the planner's rule:
+  their own, or the pilot subject's), at their depth (passages for another depth never appear). Read through the
+  `DOCTOR_STUDY` port (path's `DoctorStudyService`, bound in `app.module.ts`). The index is content's, read through
+  its exported `SearchReadService`; learning never reads content's tables.
+- **Keyword first.** Strong keyword hits (every word, the last as a prefix, or every stem) → meaning hits within
+  cosine distance 0.75 (`MEANING_FLOOR`, to be tuned on the staging eval) → weak keyword hits (some words). One hit
+  per block. Each leg runs under its own statement timeout (1.5 s keywords, 2.5 s meaning); one failing leg narrows the
+  answer, never fails it.
+- **One query embedding per search** through ai's `EmbeddingService` (2 s, cached 60 s, so paging does not embed again).
+- **Meters nothing.** Opening a hit goes through the reader and its meter. Cost guard: 120 quick and 60 deep searches a
+  minute per doctor, per replica (`RATE_LIMITED`).
+- **Words never in a URL** (both are POST), and never logged.
+
 ## Clients
 
 The reader (`apps/learner/app/topic/[slug].tsx`, R1-04) loads the topic (`content`) and this state together; restores
