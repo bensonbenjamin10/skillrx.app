@@ -20,7 +20,7 @@ export interface UnindexedVersion {
   versionId: string;
 }
 
-/** Passages failing this many times in a row are left until an admin reindexes (they stay keyword-searchable). */
+/** Passages failing this many times in a row are left until an admin retries them (they stay keyword-searchable). */
 export const EMBED_FAILURES_MAX = 5;
 
 /** Port: the search index's upkeep (ADR-0014). Implemented by search-index.repository.ts. */
@@ -34,8 +34,13 @@ export interface SearchIndex {
   unindexed(limit: number): Promise<UnindexedVersion[]>;
   /** Writes the live version's passages if it still has none and is still live (the backfill). */
   backfill(slug: string, versionId: string): Promise<boolean>;
-  /** Clears failures and drops vectors (all, or one topic's), so the next ticks embed them again. */
-  reset(slug: string | null): Promise<number>;
-  status(model: string): Promise<IndexStatus>;
+  /** Clears the failures of refused passages (all, or one topic's), keeping every vector: the next ticks try them again. */
+  retryRefused(slug: string | null): Promise<number>;
+  /** Drops vectors and failures (all, or one topic's): meaning search loses them until they are embedded again. */
+  dropVectors(slug: string | null): Promise<number>;
+  /** The index's counts, of every live note or of one. */
+  status(model: string, slug: string | null): Promise<IndexStatus>;
+  /** Runs `fn` if no other replica is running a tick (a transaction-scoped try-lock); false when one is. */
+  withTickLock(fn: () => Promise<void>): Promise<boolean>;
 }
 export const SEARCH_INDEX = Symbol('SEARCH_INDEX');

@@ -10,6 +10,10 @@ import type { Tx } from './audit.repository';
 import { EMBED_FAILURES_MAX, type IndexStatus, type SearchIndex, type Unembedded, type UnindexedVersion } from './search-index';
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+/** The indexer's tick lock: one replica embeds at a time, so a passage is never paid for, or failed, twice. */
+const TICK_LOCK = [1201, 1] as const;
+/** As reminders' lock (ADR-0006): the lock's own connection idles while the tick calls the vendor, a few minutes at most. */
+const LOCK_IDLE_TIMEOUT = '300s';
 
 /**
  * Makes `versionId` the topic's indexed version, inside the caller's transaction (publish, or the backfill under the
@@ -45,6 +49,7 @@ export async function indexLiveVersion(tx: Tx, topicId: string, versionId: strin
      where n.version_id = ${versionId} and n.embedding is null
        and o.topic_id = ${topicId} and o.version_id <> ${versionId}
        and o.text_hash = n.text_hash and o.embedding is not null`);
+  // Duplicates of one text carry the same text, so any of their vectors will do; one of another model is re-embedded in place.
   await tx.delete(searchPassages).where(and(eq(searchPassages.topicId, topicId), ne(searchPassages.versionId, versionId)));
 }
 
@@ -52,6 +57,9 @@ export async function indexLiveVersion(tx: Tx, topicId: string, versionId: strin
 export async function unindexTopic(tx: Tx, topicId: string): Promise<void> {
   await tx.delete(searchPassages).where(eq(searchPassages.topicId, topicId));
 }
+
+/** All rows, or one topic's. */
+const topicOf = (slug: string | null) => (slug ? sql`${searchPassages.topicId} = (select id from content.topics where slug = ${slug})` : sql`true`);
 
 /** Rows of a version that is still its topic's live one. */
 const live = sql`exists (select 1 from content.topics lt where lt.id = ${searchPassages.topicId} and lt.live_version_id = ${searchPassages.versionId})`;
@@ -126,27 +134,46 @@ export class DrizzleSearchIndex implements SearchIndex {
     });
   }
 
-  async reset(slug: string | null): Promise<number> {
-    const where = slug ? sql`${searchPassages.topicId} = (select id from content.topics where slug = ${slug})` : sql`true`;
+  async retryRefused(slug: string | null): Promise<number> {
     const rows = await this.handle.db
       .update(searchPassages)
-      .set({ embedding: null, embedModel: null, embeddedAt: null, embedFailures: 0 })
-      .where(where)
+      .set({ embedFailures: 0 })
+      .where(and(topicOf(slug), sql`${searchPassages.embedFailures} > 0`))
       .returning({ id: searchPassages.id });
     return rows.length;
   }
 
-  async status(model: string): Promise<IndexStatus> {
+  async dropVectors(slug: string | null): Promise<number> {
+    const rows = await this.handle.db
+      .update(searchPassages)
+      .set({ embedding: null, embedModel: null, embeddedAt: null, embedFailures: 0 })
+      .where(topicOf(slug))
+      .returning({ id: searchPassages.id });
+    return rows.length;
+  }
+
+  withTickLock(fn: () => Promise<void>): Promise<boolean> {
+    return this.handle.db.transaction(async (tx) => {
+      const [row] = (await tx.execute(sql`select pg_try_advisory_xact_lock(${TICK_LOCK[0]}, ${TICK_LOCK[1]}) as got`)) as unknown as [{ got: boolean }];
+      if (!row?.got) return false;
+      await tx.execute(sql.raw(`set local idle_in_transaction_session_timeout = '${LOCK_IDLE_TIMEOUT}'`));
+      await fn();
+      return true;
+    });
+  }
+
+  async status(model: string, slug: string | null): Promise<IndexStatus> {
+    const one = slug ? sql`and t.slug = ${slug}` : sql``;
     const [r] = (await this.handle.db.execute(sql`
       select
-        (select count(*) from content.topics where live_version_id is not null)::int as "liveTopics",
+        (select count(*) from content.topics t where t.live_version_id is not null ${one})::int as "liveTopics",
         count(distinct p.topic_id)::int as "indexedTopics",
         count(p.id)::int as passages,
         count(p.id) filter (where p.embed_model = ${model})::int as embedded,
         count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures < ${EMBED_FAILURES_MAX})::int as waiting,
         count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures >= ${EMBED_FAILURES_MAX})::int as failing
       from content.search_passages p
-      join content.topics t on t.id = p.topic_id and t.live_version_id = p.version_id`)) as unknown as IndexStatus[];
+      join content.topics t on t.id = p.topic_id and t.live_version_id = p.version_id ${one}`)) as unknown as IndexStatus[];
     return r!;
   }
 }

@@ -5,8 +5,9 @@ import type { Block, PageRef, Question, Span, TopicDocument } from '@skillrx/con
  * given to answer from. Cut by block type, so a hit lands on the row, item or node that answers (a table by row with
  * its columns named, a list in groups of items), never on half a sentence of a table. Pure.
  *
- * Never in a passage: a case's reveals (search must not give away what happened next), questions' options, answers
- * and explanations (only the stem), media slots (drafts only), and the question blocks themselves.
+ * Never in a passage: a case's reveals (search must not give away what happened next), and so nothing after a case's
+ * first step either, since a later step's prompt or question usually restates the reveal before it; questions'
+ * options, answers and explanations (only the stem); media slots (drafts only); and the question blocks themselves.
  */
 export interface PassageDraft {
   kind: 'block' | 'question';
@@ -106,8 +107,8 @@ export function blockPieces(b: Block): Array<{ part: string | null; text: string
         b.nodes.map((n) => ({ id: n.id, text: `${n.text} ${n.branches.map((x) => `[${x.label}${x.outcome ? `: ${x.outcome}` : ''}]`).join(' ')}` })),
       );
     case 'case':
-      // The presentation and what the reader is asked, never the reveals.
-      return whole(b.title, spans(b.presentation), ...b.steps.map((s) => spans(s.prompt)));
+      // The presentation and the first thing the reader is asked: later prompts build on reveals.
+      return whole(b.title, spans(b.presentation), b.steps[0] ? spans(b.steps[0].prompt) : null);
     case 'image':
       return whole(b.caption ? spans(b.caption) : null, b.alt, b.longDescription ? spans(b.longDescription) : null);
     case 'labelled-image':
@@ -124,11 +125,12 @@ export function blockPieces(b: Block): Array<{ part: string | null; text: string
 
 const pages = (p: PageRef | undefined) => ({ pageFrom: p?.from ?? null, pageTo: p?.to ?? null });
 
-/** Every passage of a note, in reading order: its blocks, then the stems of the questions it places. */
+/** Every passage of a note, in reading order: its blocks, then the stems of the questions it places (with their block's section, page and depths). */
 export function passagesOf(doc: TopicDocument): PassageDraft[] {
   const title = doc.topic.title;
   const out: PassageDraft[] = [];
   const placed = new Map<string, Block>();
+  const hidden = new Set<string>();
   let h1: string | null = null;
   let h2: string | null = null;
   const sectionOf = (): string | null => [h1, h2].filter(Boolean).join(' › ') || null;
@@ -139,6 +141,12 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
       else h2 = b.text;
     }
     if (b.type === 'question') placed.set(b.questionId, b);
+    // A case's first step may ask a question: it lives with the case. Later steps' questions are not indexed at all.
+    if (b.type === 'case')
+      b.steps.forEach((st, i) => {
+        if (st.questionId && i === 0) placed.set(st.questionId, b);
+        else if (st.questionId) hidden.add(st.questionId);
+      });
     const section = sectionOf();
     sections.set(b.id, section);
     blockPieces(b).forEach((p, seq) =>
@@ -146,10 +154,11 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
     );
   }
   for (const q of doc.questions as Question[]) {
+    if (hidden.has(q.id) && !placed.has(q.id)) continue;
     const at = placed.get(q.id);
     const section = at ? (sections.get(at.id) ?? null) : null;
     splitText(spans(q.stem)).forEach((text, seq) =>
-      out.push({ kind: 'question', anchorId: q.id, part: null, seq, blockType: 'question', section, text, pageFrom: null, pageTo: null, segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
+      out.push({ kind: 'question', anchorId: q.id, part: null, seq, blockType: 'question', section, text, ...pages(at?.page), segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
     );
   }
   return out;

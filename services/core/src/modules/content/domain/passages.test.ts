@@ -63,4 +63,34 @@ describe('passagesOf', () => {
     expect(JSON.stringify(ps)).not.toContain('Secret answer');
     expect(ps.find((p) => p.anchorId === 'p')!.embedText).toBe(embedText('Infective endocarditis', 'Diagnosis › Duke criteria', 'Two positive cultures.'));
   });
+  it('keeps a case to its presentation and first step: the first step’s question lives with the case, later ones are left out', () => {
+    const doc = docOf(
+      [
+        { type: 'heading', id: 'h1', level: 1, text: 'Cases' },
+        {
+          type: 'case',
+          id: 'c',
+          page: { from: 1050, to: 1050 },
+          segments: ['resident'],
+          title: 'Fever and a murmur',
+          presentation: s('A 40-year-old with fever.'),
+          steps: [
+            { id: 's1', prompt: s('What first?'), questionId: 'q1', reveal: s('Cultures grew S. aureus.') },
+            { id: 's2', prompt: s('Given S. aureus, what next?'), questionId: 'q2', reveal: s('TEE showed an abscess.') },
+          ],
+        },
+      ],
+      [
+        { id: 'q1', stem: s('Which test first?'), options: [{ key: 'A', text: s('x') }] },
+        { id: 'q2', stem: s('The cultures grew S. aureus. Which next?'), options: [{ key: 'A', text: s('x') }] },
+      ],
+    );
+    const ps = passagesOf(doc);
+    const text = JSON.stringify(ps);
+    expect(text).not.toContain('S. aureus');
+    expect(text).not.toContain('abscess');
+    expect(ps.find((p) => p.anchorId === 'c')!.text).toBe('Fever and a murmur\nA 40-year-old with fever.\nWhat first?');
+    expect(ps.find((p) => p.anchorId === 'q1')).toMatchObject({ section: 'Cases', segments: ['resident'], pageFrom: 1050, pageTo: 1050 });
+    expect(ps.find((p) => p.anchorId === 'q2')).toBeUndefined();
+  });
 });

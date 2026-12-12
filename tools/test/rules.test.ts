@@ -114,6 +114,10 @@ describe('migrations', () => {
     expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;\ndelete from identity.doctors;'))).toHaveLength(1);
     expect(migrationsJournal(files('update content.topics set slug = 1;'))).toHaveLength(1);
     expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;', 'create extension pg_trgm; create table b ();'))).toHaveLength(1);
+    // A comment cannot hide the statement, and a deleted snapshot cannot disguise a migration.
+    expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;', 'create/**/extension pg_trgm; create table b ();'))).toHaveLength(1);
+    const noSnap = files('CREATE EXTENSION IF NOT EXISTS vector;').filter((f) => !f.path.endsWith('0001_snapshot.json'));
+    expect(migrationsJournal(noSnap).map((v) => v.message)).toContain('every migration keeps its drizzle snapshot (packages/db/drizzle/meta)');
   });
 });
 

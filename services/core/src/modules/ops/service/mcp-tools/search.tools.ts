@@ -1,4 +1,4 @@
-import type { SearchIndexStatus } from '@skillrx/contracts';
+import { type SearchIndexStatus, SearchReindexMode, Slug } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
@@ -12,16 +12,19 @@ const facts = (s: SearchIndexStatus) => [
   { label: 'Model', value: s.model },
 ];
 
+const statusOf = (api: Parameters<typeof callJson>[0], topic?: string) =>
+  callJson<SearchIndexStatus>(api, { method: 'GET', path: topic ? `/v1/admin/search/index?topic=${encodeURIComponent(topic)}` : '/v1/admin/search/index' });
+
 const checkIndex = readTool({
   name: 'check_search_index',
   title: 'Check the search index',
   description:
-    'How far SkillRx’s search index is: how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, and how many the model refused.',
+    'How far SkillRx’s search index is, for every live note or one (by slug): how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, and how many the model refused.',
   capability: 'ops.read',
   tier: 'read',
-  input: z.object({}),
-  async run({ api }) {
-    const s = await callJson<SearchIndexStatus>(api, { method: 'GET', path: '/v1/admin/search/index' });
+  input: z.object({ topic: Slug.optional() }),
+  async run({ api }, input) {
+    const s = await statusOf(api, input.topic);
     const complete = s.indexedTopics === s.liveTopics && s.embedded === s.passages;
     return {
       summary: complete ? `Search is complete: ${s.passages} passages of ${s.liveTopics} notes.` : `Search is catching up: ${s.embedded} of ${s.passages} passages findable by meaning, ${s.indexedTopics} of ${s.liveTopics} notes indexed.`,
@@ -33,22 +36,28 @@ const checkIndex = readTool({
 
 const reindex = writeTool({
   name: 'reindex_search',
-  title: 'Rebuild search for a note or all notes',
+  title: 'Retry or rebuild search for a note or all notes',
   description:
-    'Drops the meaning vectors of one live note (by its slug) or of every note, so search embeds them again within minutes. Use after the embedding model changes or when passages were refused. Keyword search keeps working meanwhile.',
+    'For one live note (by its slug) or every note. mode "refused" (the default) gives passages the model refused another try and keeps everything already findable. mode "all" drops the meaning vectors so search embeds them again: those passages are found by keywords only until then. Neither is needed after a model change; the index re-embeds on its own.',
   capability: 'content.write',
   tier: 'draft',
-  input: z.object({ topic: z.string().min(1).max(64).optional() }),
+  input: z.object({ topic: Slug.optional(), mode: SearchReindexMode.default('refused') }),
   async prepare({ api }, input): Promise<PreparedChange> {
-    const s = await callJson<SearchIndexStatus>(api, { method: 'GET', path: '/v1/admin/search/index' });
+    // Also refuses a topic that is not live (404), before anything is proposed.
+    const s = await statusOf(api, input.topic);
+    const all = input.mode === 'all';
+    const minutes = Math.max(1, Math.ceil(s.passages / 200));
+    const what = input.topic ? `“${input.topic}”` : 'every note';
     return {
-      headline: input.topic ? `Rebuild search for “${input.topic}”` : 'Rebuild search for every note',
+      headline: all ? `Rebuild search for ${what}` : `Retry refused passages for ${what}`,
       facts: [{ label: 'Notes', value: input.topic ?? `all ${s.liveTopics}` }, ...facts(s)],
-      impact: 'Those passages are found by keywords only until the model has embedded them again (usually a few minutes). Doctors lose nothing else.',
-      warnings: input.topic ? [] : [`Every passage (${s.passages}) is embedded again: a few cents of model use.`],
+      impact: all
+        ? `${s.passages} passages are found by keywords only until the model has embedded them again: about ${minutes} minute${minutes === 1 ? '' : 's'}. Doctors lose nothing else.`
+        : `${s.failing} refused passage${s.failing === 1 ? '' : 's'} get another try within a minute. Nothing already findable changes.`,
+      warnings: all ? [`Every one of these ${s.passages} passages is embedded again (paid model use). Use only if vectors are wrong, not after a model change.`] : [],
       undo: 'Nothing to undo: the vectors come back on their own.',
-      steps: [{ method: 'POST', path: '/v1/admin/search/reindex', body: input.topic ? { topic: input.topic } : {}, label: 'Rebuild search' }],
-      after: { tool: 'check_search_index', args: {} },
+      steps: [{ method: 'POST', path: '/v1/admin/search/reindex', body: { ...(input.topic ? { topic: input.topic } : {}), mode: input.mode }, label: all ? 'Rebuild search' : 'Retry refused passages' }],
+      after: { tool: 'check_search_index', args: input.topic ? { topic: input.topic } : {} },
     };
   },
 });

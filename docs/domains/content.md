@@ -146,11 +146,13 @@ through content's exported service (R1-23 part 3).
 - **Passages** (`domain/passages.ts`): cut by block type. Text, pearl, trap, India, mnemonic: the block, split at
   sentence ends past 1,200 characters. List and summary: groups of items (`part` = the group's first item). Table: one
   row a passage, each cell named by its column ("Ferritin: often > 3,000"), `part` = the row id. Algorithm: groups of
-  nodes. Case: title, presentation and the prompts, **never the reveals**. Pictures: title, caption, alt text, labels
+  nodes. Case: title, presentation and the **first** step's prompt only, **never the reveals** (a later step builds on
+  the reveal before it). Pictures: title, caption, alt text, labels
   and their details. Video: title, listen line, chapter titles. Lesson: title, intro and its "read as text" words.
-  Questions: the **stem only** (never options, answers or explanations), under the section where the note places them.
-  Media slots and question blocks: nothing. `section` = "level-1 › level-2" heading; pages and depths (`segments`) are
-  the block's.
+  Questions: the **stem only** (never options, answers or explanations), with the section, page and depths of the
+  block that places them; a question asked from a case's first step lives with the case, and one asked from a later
+  step is not indexed. Media slots and question blocks: nothing. `section` = "level-1 › level-2" heading; pages and
+  depths (`segments`) are the block's.
 - **Written with the live version.** Publish writes the version's passages in its transaction, copies each vector from
   the topic's previous rows whose embedded text (`text_hash` = SHA-256 of "title — section" + text) is unchanged, and
   deletes the previous rows; withdraw deletes the topic's rows. Keyword search is right the moment a note goes live.
@@ -159,12 +161,16 @@ through content's exported service (R1-23 part 3).
 - **Vectors.** `SearchIndexer` (in process, ADR-0006's pattern; `SEARCH_INDEXER_ENABLED`, on by default) ticks each
   minute and right after a publish: it backfills live versions with no passages (notes live before search, or
   published by an older replica mid-deploy), then embeds up to 200 passages without a vector of `GEMINI_EMBED_MODEL`
-  through ai's `EmbeddingService`. A batch the model refuses is halved until the passage is found; that passage counts a
-  failure and is left after 5 (`failing`; still found by keywords). An outage (timeout, unavailable, rate limited)
-  backs off 2, 4, 8 up to 10 ticks. No key: passages wait, search is keyword-only. Replicas may overlap: a vector is
-  saved only where none of that model is.
-- **Admin.** `GET /v1/admin/search/index` (live and indexed notes, passages, embedded, waiting, failing, model) and
-  `POST /v1/admin/search/reindex {topic?}` (drops vectors so they are embedded again; keyword search keeps working).
+  through ai's `EmbeddingService`. One replica ticks at a time (a transaction-scoped try-lock, key `(1201, 1)`); the
+  others skip. When the model refuses a batch, a canary text is embedded: if that is refused too, the fault is the
+  key, billing or model, so nothing is marked and the indexer backs off. Otherwise the batch is halved until the
+  passage is found; that passage counts a failure and is left after 5 (`failing`; still found by keywords). An outage
+  (timeout, unavailable, rate limited) or a refusal of everything backs off 2, 4, 8 up to 10 minutes. No key: passages
+  wait quietly, search is keyword-only. A model change needs nothing: rows of another model are re-embedded in place.
+- **Admin.** `GET /v1/admin/search/index?topic=` (live and indexed notes, passages, embedded, waiting, failing, model;
+  for every note or one live note) and `POST /v1/admin/search/reindex {topic?, mode}`: `refused` (default) clears
+  failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
+  loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.
   Connector tools `check_search_index` and `reindex_search` (a previewed change).
 
 ## The import format (authoring spec)

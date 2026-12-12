@@ -265,13 +265,22 @@ function customMigrations(files: SourceFile[], sql: SourceFile[]): Violation[] {
     return canonical(rest);
   };
   const out: Violation[] = [];
+  const snapshots = files.some((x) => x.path.endsWith('_snapshot.json'));
   for (const f of sql) {
     const n = Number(f.path.replace(/^.*\//, '').slice(0, 4));
     const body = f.text.trim();
-    const custom = n > 0 && snapshot(n) !== null && snapshot(n) === snapshot(n - 1);
+    // Comments cannot hide a statement from the extension check: `CREATE/**/EXTENSION` reads as CREATE EXTENSION.
+    const bare = body.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/--.*$/gm, ' ');
+    if (snapshot(n) === null) {
+      if (!snapshots) continue; // a set of files with no drizzle meta at all (a unit test): nothing to compare
+      // Deleting a snapshot would make any migration look generated, or custom: every migration keeps its own.
+      out.push({ rule: 'migrations', path: f.path, message: 'every migration keeps its drizzle snapshot (packages/db/drizzle/meta)' });
+      continue;
+    }
+    const custom = n > 0 && snapshot(n) === snapshot(n - 1);
     if (custom && !ALLOWED_CUSTOM_MIGRATIONS.has(body))
       out.push({ rule: 'migrations', path: f.path, message: 'a custom (hand-written) migration may only be an allowlisted CREATE EXTENSION (ADR-0014)' });
-    if (!custom && /create\s+extension/i.test(body))
+    if (!custom && /create\s+extension/i.test(bare))
       out.push({ rule: 'migrations', path: f.path, message: 'CREATE EXTENSION belongs in its own custom migration (ADR-0014)' });
   }
   return out;
