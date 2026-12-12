@@ -2,13 +2,13 @@ import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Rich } from './blocks/Rich';
 import { ConfidenceButtons } from './ConfidenceButtons';
 import { ChoiceList } from './ChoiceList';
 import { optionState } from './options';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
 import type { Answer } from './useAnswers';
+import { QuestionStem } from './QuestionStem';
 
 interface Props {
   question: Question;
@@ -37,7 +37,7 @@ export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup
         <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : seenInWarmup ? 'Warm-up again · see if it stuck' : 'Quick check'}</Text>
         {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}</Text> : null}
       </View>
-      <Rich spans={q.stem} style={[styles.stem, { color: t.ink }]} />
+      <QuestionStem spans={q.stem} />
       <ChoiceList options={q.options} stateOf={(k) => optionState(k, answer, picked, q.correct)} onPick={open ? setPicked : undefined} />
       {open && picked ? <ConfidenceButtons onAnswer={(c) => onAnswer(picked, c)} /> : null}
       {answer?.status === 'sending' ? <Text style={[styles.note, { color: t.muted }]}>Checking your answer…</Text> : null}
@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
-  stem: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
   link: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
 });

@@ -165,8 +165,12 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       header={
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
-          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
+        </>
+      }
+      strip={
+        <>
+          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {offline ? (
             <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
               <StatePanel announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />

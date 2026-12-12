@@ -24,7 +24,7 @@ interface Props {
   angle?: Angle | null;
   /** Under the question, before the answer: "Your answer · optional" (board RecallAsk). Outside the tap target. */
   field?: ReactNode;
-  /** Above the answer once Rx has checked: what the doctor wrote and Rx's line (board RecallChecked). The stem shrinks. */
+  /** Above the answer once Rx has checked: what the doctor wrote and Rx's line (board RecallChecked). */
   checked?: ReactNode;
   /** Under the answer: why it slips for this doctor, and reporting the check. */
   verdict?: ReactNode;
@@ -47,7 +47,8 @@ export function RecallCardView({ card, revealed, wide, position, focus, onReveal
         <Text style={[styles.chip, miss ? styles.chipMiss : styles.chipNote]}>{chip.label}</Text>
         {chip.kind ? <Text style={styles.kind}>{chip.kind}</Text> : null}
       </View>
-      <RichLine serif spans={front} style={[styles.front, wide && styles.frontWide, revealed && checked ? styles.frontSmall : null]} />
+      {/* One rule (round 4, R4-03): the question shrinks in every revealed state, checked or not (board RecallPortrait). */}
+      <RichLine serif spans={front} style={[styles.front, wide && styles.frontWide, revealed ? styles.frontSmall : null]} />
       {angle ? <Text style={styles.angle}>{RX_COPY.angleLine(angle.page)}</Text> : null}
       {revealed ? (
         <View style={styles.answer}>

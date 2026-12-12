@@ -40,6 +40,8 @@ export interface ScreenProps {
 
 /** The scrolling area's padding above and below the column. */
 const SCROLL_PAD = 24;
+/** Room under a carded column at the end of the scroll. */
+const CARD_FOOT = 40;
 
 /** Every screen starts here: safe area, surface, gutters and content width are inherited, never re-decided. */
 export function Screen({ children, kind = 'feed', surface = 'frame', scroll = true, footer, pinFooter = true, aside, card, header, overlay, overlayClear = 0 }: ScreenProps) {
@@ -58,7 +60,8 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
       {inlineFooter ? <View style={layoutClass === 'phone' ? styles.followingFooter : styles.inlineFooter}>{footer}</View> : null}
     </View>
   );
-  const top = form ? { paddingTop: SCROLL_PAD + formTop } : null;
+  // A card never runs to the window's bottom edge: at least CARD_FOOT under it once scrolled to the end (R4-10).
+  const top = form ? { paddingTop: SCROLL_PAD + formTop, ...(carded ? { paddingBottom: CARD_FOOT } : null) } : null;
   const scroller = scroll ? (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, top, { paddingHorizontal: gutter }]}>
       {body}

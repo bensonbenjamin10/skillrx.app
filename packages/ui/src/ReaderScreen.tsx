@@ -17,6 +17,11 @@ export interface ReaderScreenProps {
   /** Pinned above the note: the reader's top bar. */
   header?: ReactNode;
   /**
+   * Pinned above the column only, between the side panels (the meter's pill, the offline strip): the section list and
+   * the panel keep their place when it comes and goes (round 4, R4-06).
+   */
+  strip?: ReactNode;
+  /**
    * The section list, left of the column where the window has room (width from the seam). On a tablet with the panel
    * open it collapses to a rail; given as a function, it is told how to close the list opened from that rail (a pick).
    */
@@ -49,7 +54,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, sections, panel, overlay, edge, muted, scrollRef, onScroll }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, panel, overlay, edge, muted, scrollRef, onScroll }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
@@ -68,6 +73,8 @@ function ReaderFrame({ children, background, header, sections, panel, overlay, e
             {list}
           </SectionsRail>
         ) : null}
+        <View style={styles.fill}>
+        {strip}
         <ScrollView
           ref={(r) => {
             if (scrollRef) scrollRef.current = r;
@@ -80,6 +87,7 @@ function ReaderFrame({ children, background, header, sections, panel, overlay, e
         >
           <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
         </ScrollView>
+        </View>
         {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
         {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
       </View>
