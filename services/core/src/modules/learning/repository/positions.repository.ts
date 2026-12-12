@@ -28,6 +28,10 @@ export class DrizzlePositions implements Positions {
     return r ? toPosition(r) : null;
   }
 
+  places(doctorId: string): Promise<Array<{ topicSlug: string; blockId: string; at: Date }>> {
+    return this.handle.db.select({ topicSlug: positions.topicSlug, blockId: positions.blockId, at: positions.at }).from(positions).where(eq(positions.doctorId, doctorId));
+  }
+
   async save(doctorId: string, topicSlug: string, p: StoredPosition, now: Date): Promise<StoredPosition> {
     // One statement: insert, or overwrite only when this save is newer. Two devices saving at once cannot interleave,
     // and an older save (a slow request from the phone after the tablet moved on) changes nothing.

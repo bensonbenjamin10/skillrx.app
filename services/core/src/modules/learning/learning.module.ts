@@ -28,6 +28,7 @@ import { CardsService } from './service/cards.service';
 import { LearningService } from './service/learning.service';
 import { ProgressService } from './service/progress.service';
 import { ReadingPlaceService } from './service/reading-place.service';
+import { ShelfService } from './service/shelf.service';
 import { RecallRxService } from './service/recall-rx.service';
 import { RecallService } from './service/recall.service';
 import { SearchController } from './http/search.controller';
@@ -41,6 +42,7 @@ import { SearchService } from './service/search.service';
     LearningService,
     ProgressService,
     ReadingPlaceService,
+    ShelfService,
     CardsService,
     RecallService,
     RecallRxService,
@@ -55,6 +57,6 @@ import { SearchService } from './service/search.service';
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },
   ],
-  exports: [ProgressService, ReadingPlaceService, RecallService],
+  exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService],
 })
 export class LearningModule {}

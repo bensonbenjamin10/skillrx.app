@@ -19,6 +19,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `POST /v1/path/switch/preview` | bearer | Body: any of `segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes` (strict; no `complete`, no `timezone`). Applies them to the saved goal by the same rules as onboarding plus `complete`'s (a full goal, a date not passed) and returns `{ profile, changed, restarts, today, topicsKept, topicsElsewhere }`: the goal as it would be kept (with its preview), whether it differs from the saved goal, whether it is a switch that starts the plan again (false for a daily-time change alone), Today as it would be planned (from now for a switch, else from the saved plan's start), and the finished topics on the new goal's path (`topicsKept`) and those that stay finished but are not on it (`topicsElsewhere`). **Writes nothing.** Needs a finished profile ("Finish setting up your path first."); a refusal is `VALIDATION_FAILED` with onboarding's message. |
 | `GET /v1/path/history` | bearer | `{ changes }`: the doctor's switches, newest first, at most 20 (`changedAt`, `from`, `to`, `topicsFinished`). |
 | `GET /v1/today` | bearer | `{ today }`: null until the profile is finished (the app sends the doctor to the goal step). Shape in `packages/contracts/src/path.ts` (`Today`). |
+| `GET /v1/library` · `GET /v1/library/:subject` | bearer | `{ library }` (R1-36): the live notes of one subject's textbook, grouped by the book's parts in book order, with the doctor's state in each. Without a subject it is the subject the doctor's goal learns on (`own: true`); with one, that subject's (an unknown one is `NOT_FOUND`). Null until the profile is finished. Shape in `packages/contracts/src/library.ts` (`Library`). |
 
 ## Invariants
 
@@ -147,6 +148,38 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
 (index `profiles_reminder_idx (timezone, reminder_time)`, migration 0020), and reads Today through `TodayService`
 (exported). The push token is messaging's (`docs/domains/messaging.md`).
 
+## The Library (R1-36, `domain/library.ts`, pure)
+
+Actor: a doctor who wants to see their textbook as SkillRx has it, find a note, and carry on where they left off.
+
+`LibraryService` asks three things and joins them in `libraryFrom`: the subject's map (`content`: live topics by
+chapter, with each chapter's `part`, sections, checks and reviewer), the doctor's plan (the same `plan()` Today uses, so
+the minutes, the order and today's topic are the same numbers), and their shelf (`learning`'s `ShelfService`: finished
+notes, saved places, first answers to the checks).
+
+- **Parts** keep the book's order; chapters whose `part` is not set come last under no heading. A part counts its read
+  notes.
+- **State**, one wording on every screen: `read` (finished) > `today` (the topic Today offers; only in the doctor's own
+  subject) > `continue` (a saved place past the note's first block) > `new`.
+- `minutes` is the doctor's estimate for the whole note; `minutesLeft` is set for any unfinished note with a place past
+  the first block (a `today` note keeps it), from the share of blocks still ahead, never under 1.
+- `planWeek`: the week of the plan an unfinished note falls in (`floor(day / 7) + 1`), never a week already past (a
+  note the doctor is behind on is this week's, as Today offers it); null once read and in another subject's book.
+- `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
+  still apply to the live version) and how many of those were right: the same three numbers as the first win's
+  summary, so a read note says "5 of 5 checks right" on both, and nothing about a score when none was answered.
+- `continue`: the unfinished, part-read note the doctor read in most recently.
+- A subject with nothing published returns `book: null`, no parts, and `elsewhere`: the pilot subject, when it has
+  notes, to read meanwhile.
+
+The second repetition of Today's set-up (time zone, plan start, plan) lives in `LibraryService`; extract a shared plan
+service when the Path tab adds the third.
+
+Cost: a fixed number of queries whatever the size of the book. The doctor's finishes are read once and handed to
+`ShelfService`, and content is asked only about this book's notes the doctor touched. What still grows with the book
+is reading each live document for its sections and checks: before a book passes about 100 live notes, store sections
+and the check count on the version row at publish, and window the list in the app (LEDGER R1-36).
+
 ## Clients
 
 - The learner app's Welcome reads `GET /v1/path/profile` for a signed-in doctor and goes to `/onboarding/stage`,
@@ -156,6 +189,30 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
   bar; tablet the floating tab island below the page, two columns only when wider than tall; web a sidebar from 1200
   wide; ADR-0013). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
+- `/library` (boards Library*, `src/library/*`): the Library tab. Header ("Harrison's 21e · your General Medicine
+  textbook · 5 notes"; on a phone "Harrison's 21e · 5 notes", one line), the Continue card, then the parts with their
+  notes (mark, title, "Today · about 12 min · 6 checks", "Ch 128 · pp 1027–1040"; a read note "Read · 5 of 5 checks
+  right", or "Read" when no check was answered). One column (phone, an upright tablet): a tap opens the note. Two
+  columns (a tablet on its side, the web): the frame's two panes (`AppScreen` `header` and `aside`): the preview of
+  the chosen note stays in view beside the list (its place in the book, time, sections as a numbered list, reviewer
+  and date in India time, Rx's line when it is today's topic). In the apps the head stays and the list scrolls in its
+  own column; on the web the page scrolls as one and the pane sticks. The
+  pane's one button opens the note, and so does pressing the chosen row again; choosing a row is read out (a live
+  title on the web, spoken in the apps). The pane opens on today's topic, else the note to continue, else the first
+  unread. States: loading shapes; a strip over the last list when offline ("Offline · last list") or when a reload
+  failed ("Couldn't refresh · last list"); "Couldn't load the library" with Try again; and "Your notes are on the way"
+  with "Open <subject>" (`GET /v1/library/:subject`) when the doctor's subject has none yet. The subject opened
+  meanwhile is remembered for this run of the app (`useMeanwhileSubject`), so the tab returns to it, with "Back to
+  your subject" under the header. State cards are at most 560 wide, centred (`STATE_PANEL_WIDTH`). It loads again on
+  focus, on pull to refresh and when the network returns.
+- The tabs (Today, Library; `AppNav`): in the apps a tab replaces the page it leaves with no slide
+  (`app/_layout.tsx`), so tabs do not pile up behind Back; Android's Back on the Library goes to Today. On the web
+  each tab is a real link, the current one `aria-current="page"`. Opening a tab adds to the browser's history, so
+  Back returns to the page before; clicking a tab that is already behind the page goes back to it
+  (`src/nav/useTabLink.ts`), so no tab is mounted twice, and a second Back then leaves that page as it would have
+  before the visit (Today → Library → Today → Back leaves Today; a tab navigator would be the full fix). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
+  the same run of the app paints what it last showed and refreshes quietly (`src/states/lastLoad.ts`: in memory, per
+  doctor, never stored; forgotten at sign-out and when a goal switch is saved).
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time

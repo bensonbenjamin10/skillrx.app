@@ -4,7 +4,7 @@ import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
 import { and, asc, count, eq, gte } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { NewAttempt, StoredAttempt } from '../domain/model';
+import type { CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
 import type { Attempts } from './attempts';
 
 type Row = typeof attempts.$inferSelect;
@@ -54,6 +54,13 @@ export class DrizzleAttempts implements Attempts {
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.topicSlug, topicSlug), eq(attempts.counted, true)))
       .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
     return rows.map(toAttempt);
+  }
+
+  countedChecks(doctorId: string): Promise<CountedCheck[]> {
+    return this.handle.db
+      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, correctOption: attempts.correctOption })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), eq(attempts.phase, 'note'))) as Promise<CountedCheck[]>;
   }
 
   async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {

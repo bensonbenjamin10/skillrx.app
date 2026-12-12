@@ -14,6 +14,7 @@ export interface ChapterRecord {
   bookId: string;
   number: number;
   title: string;
+  part: string | null;
   pageFrom: number;
   pageTo: number | null;
   updatedAt: Date;

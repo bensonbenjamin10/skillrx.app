@@ -14,6 +14,9 @@ export interface TocTopic {
   sections: string[];
   /** The number of in-note question blocks. */
   checks: number;
+  /** Who signed the live version off, as the trust line names them, and when. */
+  reviewedBy: string;
+  reviewedAt: Date | null;
 }
 
 export interface AuditRecord {
@@ -36,7 +39,8 @@ export interface Catalogue {
   upsertChapter(
     bookSlug: string,
     number: number,
-    c: { title: string; pageFrom: number; pageTo: number | null },
+    /** `part` undefined: keep the part the chapter has (none on a new chapter). */
+    c: { title: string; pageFrom: number; pageTo: number | null; part?: string | null },
     actor: Actor,
     now: Date,
   ): Promise<{ chapter: ChapterRecord; changed: boolean } | null>;

@@ -1,5 +1,5 @@
 import type { AttemptPhase } from '@skillrx/contracts';
-import type { NewAttempt, StoredAttempt } from '../domain/model';
+import type { CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
 
 /** Port: a doctor's answers. Implemented by attempts.repository.ts. */
 export interface Attempts {
@@ -13,6 +13,8 @@ export interface Attempts {
   record(a: NewAttempt): Promise<StoredAttempt>;
   /** The counted answers in a topic, every version, oldest first (one per question and phase). */
   counted(doctorId: string, topicSlug: string): Promise<StoredAttempt[]>;
+  /** The doctor's counted answers to in-note questions in every topic (one query; only what a reading state needs). */
+  countedChecks(doctorId: string): Promise<CountedCheck[]>;
   /** True when the doctor already has the counted answer to this question in this phase (any version). */
   hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean>;
   /** How many practice (not counted) answers the doctor recorded since `since` (server time), every topic. */

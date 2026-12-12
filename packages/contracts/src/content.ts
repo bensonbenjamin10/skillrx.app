@@ -67,6 +67,8 @@ export const BookToc = z.object({
   book: BookRef.extend({ specialtyId: z.string() }),
   chapters: z.array(
     ChapterRef.extend({
+      /** The part of the book the chapter sits in ("Infectious diseases"); null until an admin sets it. */
+      part: z.string().nullable().default(null),
       pages: ReadPageRef,
       topics: z.array(
         z.object({
@@ -80,6 +82,9 @@ export const BookToc = z.object({
           sections: z.array(z.string()),
           /** How many quick checks (in-note question blocks) the note has. */
           checks: z.number().int().nonnegative(),
+          /** The trust line's reviewer and review date, for a preview before the note is opened. */
+          reviewedBy: z.string().default(''),
+          reviewedAt: z.iso.datetime().nullable().default(null),
         }),
       ),
     }),
@@ -95,9 +100,11 @@ export const UpsertBookBody = z
 export type UpsertBookBody = z.infer<typeof UpsertBookBody>;
 export const AdminBook = BookRef.extend({ specialtyId: z.string(), updatedAt: z.iso.datetime() });
 
-export const UpsertChapterBody = z.object({ title: z.string().trim().min(1).max(200), pages: PageRef }).strict();
+/** `part`: the part of the book the chapter sits in. Left out, the chapter keeps the part it has; null clears it. */
+export const ChapterPart = z.string().trim().min(1).max(120);
+export const UpsertChapterBody = z.object({ title: z.string().trim().min(1).max(200), pages: PageRef, part: ChapterPart.nullable().optional() }).strict();
 export type UpsertChapterBody = z.infer<typeof UpsertChapterBody>;
-export const AdminChapter = ChapterRef.extend({ book: Slug, pages: PageRef, updatedAt: z.iso.datetime() });
+export const AdminChapter = ChapterRef.extend({ book: Slug, part: z.string().nullable(), pages: PageRef, updatedAt: z.iso.datetime() });
 
 // ---- Admin: topics, drafts, sign-off ----
 

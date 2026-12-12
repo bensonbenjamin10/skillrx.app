@@ -3,22 +3,21 @@ import { AppScreen, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AppNav } from './AppNav';
 import { DayNote } from './DayNote';
 import { SEGMENT_LABEL } from './labels';
-import { MeMenu } from './MeMenu';
 import { PathCard } from './PathCard';
 import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
+import { useAppChrome } from './useAppChrome';
 import { useToday } from './useToday';
 import { todayView } from './view';
+import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { useTodayMeter } from '../meter/useTodayMeter';
 import { headStartOffered } from '../meter/model';
-import { SwitchSheet } from '../switch/SwitchSheet';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
 import { takeFlash } from '../states/flash';
@@ -36,8 +35,6 @@ export function TodayScreen() {
   const { load, retry, refresh, refreshing } = useToday();
   const view = todayView(load, useOnline());
   const layout = useAppLayout();
-  const [me, setMe] = useState(false);
-  const [switching, setSwitching] = useState(false);
   const recall = useStartRecall();
   const meter = useTodayMeter();
   // Pull to refresh (and Check again, and a saved switch) reads the plan and the meter together.
@@ -57,22 +54,24 @@ export function TodayScreen() {
   const hideFlash = useCallback(() => setFlash(null), []);
   const overlay = <Toast text={flash} onDone={hideFlash} />;
   const name = load.state === 'ready' ? load.data.name : null;
-  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} meOpen={me} />;
+  const ready = view.kind === 'ready' && load.state === 'ready' && !!load.data.today;
+  // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
+  usePageTitle('Today');
+  const { nav, sheets, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry);
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
   // history row), never in onboarding's step-by-step saves.
   const needsGoal = view.kind === 'needsGoal';
   useEffect(() => {
-    if (needsGoal) setSwitching(true);
-  }, [needsGoal]);
+    if (needsGoal) openSwitch();
+  }, [needsGoal, openSwitch]);
 
   if (view.kind === 'onboarding') return <Redirect href="/onboarding/goal" />;
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav} overlay={overlay}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? () => setSwitching(true) : undefined} />
-        <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
-        <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={retry} />
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} />
+        {sheets}
       </AppScreen>
     );
 
@@ -104,7 +103,7 @@ export function TodayScreen() {
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
-        <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />
+        <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         <View style={two ? styles.row : styles.stack}>
           <View style={two ? styles.main : undefined}>{main}</View>
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
@@ -115,8 +114,7 @@ export function TodayScreen() {
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
-      <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />
-      <SwitchSheet open={switching} onClose={() => setSwitching(false)} onSwitched={refreshAll} />
+      {sheets}
     </AppScreen>
   );
 }

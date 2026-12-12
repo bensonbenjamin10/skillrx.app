@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { SegmentId, warmupPlaces, type OptionKey, type WarmupPlace } from '@skillrx/contracts';
-import { TOPICS, type Topics } from '../repository/topics';
+import { TOPICS, type NoteFacts, type Topics } from '../repository/topics';
+
+export type { NoteFacts };
 
 /** What another context may know of a live topic to grade answers and anchor positions. Answers stay on the server side of this seam. */
 export interface LiveAnswerKey {
@@ -72,5 +74,14 @@ export class AnswerKeyService {
       questions: d.questions.map((q) => ({ id: q.id, options: q.options.map((o) => o.key), correct: q.correct, teaches: q.teaches })),
       lessons: d.blocks.flatMap((b) => (b.type === 'active-lesson' ? [{ blockId: b.id, stepIds: b.steps.map((s) => s.id) }] : [])),
     };
+  }
+
+  /**
+   * For live notes a doctor has touched (learning's reading states): each note's length in blocks, where the asked
+   * block sits in it, and the answers to its quick checks. One query, no document read; a note that is not live is
+   * left out.
+   */
+  noteFacts(asks: ReadonlyArray<{ slug: string; blockId: string | null }>): Promise<NoteFacts[]> {
+    return this.topics.noteFacts(asks);
   }
 }

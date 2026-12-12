@@ -8,7 +8,7 @@ import type { Decision } from '../domain/lifecycle';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
 import { indexLiveVersion, unindexTopic } from './search-index.repository';
-import type { Actor, LiveTopic, MutateResult, Topics } from './topics';
+import type { Actor, LiveTopic, MutateResult, NoteFacts, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
 type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document'> & { title: string };
@@ -125,6 +125,21 @@ export class DrizzleTopics implements Topics {
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
       .where(and(inArray(topics.slug, [...slugs]), isNotNull(topicVersions.signedOffBy), isNotNull(topicVersions.reviewerDisplay), isNotNull(topicVersions.signedOffAt)));
     return rows.map((r) => r.slug);
+  }
+
+  async noteFacts(asks: ReadonlyArray<{ slug: string; blockId: string | null }>): Promise<NoteFacts[]> {
+    if (!asks.length) return [];
+    const doc = topicVersions.document;
+    const asked = sql.join(asks.map((a) => sql`(${a.slug}::text, ${a.blockId}::text)`), sql`, `);
+    const blockIndex = sql<number | null>`(select (i - 1)::int from jsonb_array_elements(${doc}->'blocks') with ordinality as x(b, i) where b->>'id' = a.block_id limit 1)`;
+    // The quick checks: the questions the note's question blocks show (the same set as the answer key's `checkIds`).
+    const checks = sql<NoteFacts['checks']>`coalesce((select jsonb_agg(jsonb_build_object('id', q->>'id', 'correct', q->>'correct')) from jsonb_array_elements(${doc}->'questions') as q where q->>'id' in (select b->>'questionId' from jsonb_array_elements(${doc}->'blocks') as b where b->>'type' = 'question')), '[]'::jsonb)`;
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, blocks: sql<number>`jsonb_array_length(${doc}->'blocks')`, blockIndex, checks })
+      .from(sql`(values ${asked}) as a(slug, block_id)`)
+      .innerJoin(topics, sql`${topics.slug} = a.slug`)
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
+    return rows.map((r) => ({ slug: r.slug, blocks: Number(r.blocks), blockIndex: r.blockIndex === null ? null : Number(r.blockIndex), checks: r.checks }));
   }
 
   /** A version's document as v2: a version stored as v1 is upgraded for reading, its stored row untouched (ADR-0008 §1). */

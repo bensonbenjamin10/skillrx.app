@@ -22,6 +22,7 @@ const chapterCols = {
   bookId: chapters.bookId,
   number: chapters.number,
   title: chapters.title,
+  part: chapters.part,
   pageFrom: chapters.pageFrom,
   pageTo: chapters.pageTo,
   updatedAt: chapters.updatedAt,
@@ -61,22 +62,24 @@ export class DrizzleCatalogue implements Catalogue {
     });
   }
 
-  async upsertChapter(bookSlug: string, number: number, c: { title: string; pageFrom: number; pageTo: number | null }, actor: Actor, now: Date) {
+  async upsertChapter(bookSlug: string, number: number, { part, ...c }: { title: string; pageFrom: number; pageTo: number | null; part?: string | null }, actor: Actor, now: Date) {
     return this.handle.db.transaction(async (tx) => {
       const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).limit(1);
       if (!book) return null;
       const ins = await tx
         .insert(chapters)
-        .values({ bookId: book.id, number, ...c, createdAt: now, updatedAt: now })
+        .values({ bookId: book.id, number, ...c, part: part ?? null, createdAt: now, updatedAt: now })
         .onConflictDoNothing({ target: [chapters.bookId, chapters.number] })
         .returning({ id: chapters.id });
       const created = ins.length > 0;
       const [cur] = await tx.select(chapterCols).from(chapters).where(and(eq(chapters.bookId, book.id), eq(chapters.number, number))).for('update').limit(1);
-      const same = cur!.title === c.title && cur!.pageFrom === c.pageFrom && cur!.pageTo === c.pageTo;
+      // A part left out keeps the one the chapter has.
+      const after = { ...c, part: part === undefined ? cur!.part : part };
+      const same = cur!.title === after.title && cur!.pageFrom === after.pageFrom && cur!.pageTo === after.pageTo && cur!.part === after.part;
       if (same && !created) return { chapter: cur!, changed: false };
-      const [chapter] = same ? [cur!] : await tx.update(chapters).set({ ...c, updatedAt: now }).where(eq(chapters.id, cur!.id)).returning(chapterCols);
-      const before = created ? null : { title: cur!.title, pageFrom: cur!.pageFrom, pageTo: cur!.pageTo };
-      await writeAudit(tx, actor, { action: created ? 'content.chapter.create' : 'content.chapter.update', target: `book:${bookSlug}/chapter:${number}`, version: null, detail: { before, after: c } }, now);
+      const [chapter] = same ? [cur!] : await tx.update(chapters).set({ ...after, updatedAt: now }).where(eq(chapters.id, cur!.id)).returning(chapterCols);
+      const before = created ? null : { title: cur!.title, pageFrom: cur!.pageFrom, pageTo: cur!.pageTo, part: cur!.part };
+      await writeAudit(tx, actor, { action: created ? 'content.chapter.create' : 'content.chapter.update', target: `book:${bookSlug}/chapter:${number}`, version: null, detail: { before, after } }, now);
       return { chapter: chapter!, changed: true };
     });
   }
@@ -107,7 +110,7 @@ export class DrizzleCatalogue implements Catalogue {
     const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
     const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
     const rows = await this.handle.db
-      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks })
+      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
@@ -117,7 +120,7 @@ export class DrizzleCatalogue implements Catalogue {
       ...c,
       topics: rows
         .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks) })),
+        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt })),
     }));
     return { book, chapters: chaptersOut };
   }

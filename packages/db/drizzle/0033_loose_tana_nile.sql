@@ -1,0 +1,1 @@
+ALTER TABLE "content"."chapters" ADD COLUMN "part" text;

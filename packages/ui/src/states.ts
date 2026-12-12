@@ -20,6 +20,8 @@ export const BONES = {
   form: [{ h: 22, w: '70%', r: radius.sm }, { h: 14 }, { h: 64, r: radius.md }, { h: 64, r: radius.md }, { h: 14, w: '60%' }],
   /** Today: the greeting, the countdown, the session card and the week. */
   today: [{ h: 14, w: '50%' }, { h: 36, w: '40%', r: radius.sm }, { h: 260, r: radius.xxl }, { h: 90, r: radius.card }],
+  /** The Library under its title: the Continue card and the list of notes (board "States", Library loading). */
+  library: [{ h: 84, r: radius.xxl }, { h: 320, r: radius.xxl }],
   /** Daily recall: where you are, one card, the buttons under it (board "Recall"). */
   recall: [{ h: 14, w: '35%' }, { h: 240, r: radius.xxl }, { h: 56, r: radius.lg }],
   /** The actions under a screen while it decides which to show (Welcome's footer). */
@@ -36,6 +38,8 @@ export interface StatePalette {
   body: string;
   accent: string;
   onAccent: string;
+  /** The outline of a secondary action (a way round, not the fix). */
+  outline: string;
   chip: string;
   quiet: string;
 }
@@ -47,6 +51,7 @@ export const APP_PALETTE: StatePalette = {
   body: color.muted,
   accent: color.teal,
   onAccent: color.onAccent,
+  outline: color.control,
   chip: color.stateChip,
   quiet: color.textSecondary,
 };

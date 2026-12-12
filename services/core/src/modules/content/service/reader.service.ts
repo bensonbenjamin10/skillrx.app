@@ -58,8 +58,9 @@ export class ReaderService {
         .map((c) => ({
           number: c.number,
           title: c.title,
+          part: c.part,
           pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) },
-          topics: c.topics,
+          topics: c.topics.map((t) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null })),
         })),
     };
   }

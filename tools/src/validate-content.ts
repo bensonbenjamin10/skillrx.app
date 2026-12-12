@@ -34,12 +34,12 @@ const fail = (file: string, msg: string) => {
 };
 
 function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | undefined): number {
-  type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; pages: { from: number; to?: number } }[] };
+  type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; part?: string; pages: { from: number; to?: number } }[] };
   const bookFile = JSON.parse(readFileSync(join(dir, 'book.json'), 'utf8')) as BookFile;
   const book = UpsertBookBody.safeParse(bookFile.book);
   if (!book.success) fail(`${subject}/book.json`, JSON.stringify(book.error.issues));
   for (const c of bookFile.chapters) {
-    const r = UpsertChapterBody.safeParse({ title: c.title, pages: c.pages });
+    const r = UpsertChapterBody.safeParse({ title: c.title, pages: c.pages, ...(c.part !== undefined ? { part: c.part } : {}) });
     if (!r.success) fail(`${subject}/book.json`, `chapter ${c.number}: ${JSON.stringify(r.error.issues)}`);
   }
 

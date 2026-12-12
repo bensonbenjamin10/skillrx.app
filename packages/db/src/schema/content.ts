@@ -27,6 +27,8 @@ export const chapters = content.table(
     bookId: uuid('book_id').notNull().references(() => books.id),
     number: integer('number').notNull(),
     title: text('title').notNull(),
+    /** The part of the book the chapter sits in ("Infectious diseases"): the Library groups by it. Null: not set yet. */
+    part: text('part'),
     pageFrom: integer('page_from').notNull(),
     pageTo: integer('page_to'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
