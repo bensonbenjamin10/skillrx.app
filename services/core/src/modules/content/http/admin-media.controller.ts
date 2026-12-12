@@ -3,20 +3,30 @@ import { routes } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AdminGuard, CurrentDoctor } from '../../identity';
 import { MediaService } from '../service/media.service';
+import { VideoService } from '../service/video.service';
 import { actorOf } from './actor';
 
 const r = routes.media;
 
-/** Admin: the media library (ADR-0008 §4). Imports pictures; lists and shows entries; says which pinned files are held. */
+/** Admin: the media library (ADR-0008 §4). Imports pictures and videos; lists and shows entries; says which pinned files are held. */
 @Controller()
 @UseGuards(AdminGuard)
 export class AdminMediaController {
-  constructor(@Inject(MediaService) private readonly media: MediaService) {}
+  constructor(
+    @Inject(MediaService) private readonly media: MediaService,
+    @Inject(VideoService) private readonly videos: VideoService,
+  ) {}
 
   @Put(r.importImage.path)
   async importImage(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
     const p = parseParams(r.importImage.params, params);
     return r.importImage.response.parse(await this.media.importImage(p.id, parseBody(r.importImage.body, body), actorOf(doctorId)));
+  }
+
+  @Put(r.importVideo.path)
+  async importVideo(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
+    const p = parseParams(r.importVideo.params, params);
+    return r.importVideo.response.parse(await this.videos.importVideo(p.id, parseBody(r.importVideo.body, body), actorOf(doctorId)));
   }
 
   @Get(r.list.path)

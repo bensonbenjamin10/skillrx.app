@@ -1,0 +1,103 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { MemoryStore } from '../../../adapters/dev/memory-store.adapter';
+import { YouTubeVideoHost } from '../../../adapters/youtube/youtube-video.adapter';
+import type { MediaRecord } from '../domain/media';
+import type { MediaLibrary } from '../repository/media';
+import { VideoHostFailure, type VideoHost } from './video-ports';
+import { VideoService } from './video.service';
+
+const actor = { doctorId: '00000000-0000-4000-8000-000000000001', traceId: 't' };
+const yt = { origin: 'youtube', title: 'Mitral regurgitation murmur', licence: 'youtube-embed', credit: 'Video: Heart Sounds channel on YouTube', from: 'https://www.youtube.com/watch?v=abcdefghijk', retrievedAt: '2026-12-12' } as const;
+const own = { origin: 'own', title: 'Lumbar puncture', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-12' } as const;
+const transcript = 'A pansystolic murmur heard best at the apex, radiating to the axilla.';
+const body = { provider: 'youtube', ref: 'abcdefghijk', title: 'MR murmur', durationSec: 258, transcript, captions: true, source: yt } as const;
+
+class FakeLibrary implements MediaLibrary {
+  rows = new Map<string, MediaRecord>();
+  async byId(id: string) { return this.rows.get(id) ?? null; }
+  async bySha(sha: string) { return [...this.rows.values()].find((r) => r.sha256 === sha) ?? null; }
+  async create(r: Omit<MediaRecord, 'createdAt' | 'updatedAt'>, _a: unknown, now: Date) {
+    if (this.rows.has(r.id) || [...this.rows.values()].some((x) => x.sha256 === r.sha256)) return false;
+    this.rows.set(r.id, { ...r, createdAt: now, updatedAt: now });
+    return true;
+  }
+  async list() { return [...this.rows.values()]; }
+  async heldPictures() { return []; }
+}
+
+/** A Stream-like host whose answers a test sets. */
+class FakeHost implements VideoHost {
+  readonly provider = 'cloudflare-stream' as const;
+  facts$: { durationSec: number | null; ready: boolean } | VideoHostFailure = { durationSec: 600, ready: true };
+  async facts() {
+    if (this.facts$ instanceof VideoHostFailure) throw this.facts$;
+    return this.facts$;
+  }
+  async playback(_ref: string, _r: unknown, now: Date) {
+    return { play: { kind: 'hls' as const, url: 'https://customer-x.cloudflarestream.com/tok/manifest/video.m3u8', expiresAt: new Date(now.getTime() + 3600_000).toISOString() }, poster: null };
+  }
+}
+
+let library: FakeLibrary;
+let store: MemoryStore;
+let stream: FakeHost;
+const svc = (s: MemoryStore | null = store) => new VideoService(library, s, { youtube: new YouTubeVideoHost(), 'cloudflare-stream': stream });
+const streamBody = { ...body, provider: 'cloudflare-stream', ref: 'a'.repeat(32), durationSec: 600, source: own } as const;
+
+beforeEach(() => {
+  library = new FakeLibrary();
+  store = new MemoryStore();
+  stream = new FakeHost();
+});
+
+describe('VideoService.importVideo', () => {
+  it('pins a YouTube video by a hash over host, id, length and transcript, and keeps the transcript', async () => {
+    const m = await svc().importVideo('mr-murmur', body, actor);
+    expect(m).toMatchObject({ id: 'mr-murmur', kind: 'video', status: 'ready', provider: 'youtube', providerRef: 'abcdefghijk', title: 'MR murmur', durationSec: 258, width: null });
+    expect(m.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect((await svc().transcript('mr-murmur')).text).toBe(transcript);
+  });
+  it('answers a retry with the entry, and refuses a changed transcript under the same id', async () => {
+    const a = await svc().importVideo('mr-murmur', body, actor);
+    expect((await svc().importVideo('mr-murmur', body, actor)).sha256).toBe(a.sha256);
+    await expect(svc().importVideo('mr-murmur', { ...body, transcript: transcript + ' Louder on expiration.' }, actor)).rejects.toMatchObject({ code: 'CONFLICT' });
+    await expect(svc().importVideo('mr-murmur-2', body, actor)).rejects.toMatchObject({ code: 'CONFLICT' });
+    expect((await svc().importVideo('mr-murmur-v2', { ...body, transcript: transcript + ' Louder on expiration.' }, actor)).id).toBe('mr-murmur-v2');
+  });
+  it('refuses a length the host disagrees with, and records a video the host is still encoding as processing', async () => {
+    await expect(svc().importVideo('lp', { ...streamBody, durationSec: 640 }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    stream.facts$ = { durationSec: 601, ready: false };
+    expect((await svc().importVideo('lp', streamBody, actor)).status).toBe('processing');
+  });
+  it('maps host failures: no such video is a validation error, a host down is DEPENDENCY_UNAVAILABLE', async () => {
+    stream.facts$ = new VideoHostFailure('VIDEO_NOT_FOUND', 'x');
+    await expect(svc().importVideo('lp', streamBody, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    stream.facts$ = new VideoHostFailure('VIDEO_HOST_UNAVAILABLE', 'x');
+    await expect(svc().importVideo('lp', streamBody, actor)).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(library.rows.size).toBe(0);
+  });
+  it('answers DEPENDENCY_UNAVAILABLE for a host that is not set up, or without storage', async () => {
+    await expect(svc().importVideo('v', { ...streamBody, provider: 'vimeo', ref: '123456789' }, actor)).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+    await expect(svc(null).importVideo('v', body, actor)).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE' });
+  });
+});
+
+describe('VideoService.play', () => {
+  it('grants a YouTube range on youtube-nocookie with the credit, clamping the end to the length', async () => {
+    await svc().importVideo('mr-murmur', body, actor);
+    const g = await svc().play('mr-murmur', { start: 42, end: 9999 }, actor.doctorId);
+    expect(g).toMatchObject({ id: 'mr-murmur', provider: 'youtube', start: 42, end: 258, credit: yt.credit, poster: 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg' });
+    expect(g.play.kind).toBe('youtube');
+    if (g.play.kind === 'youtube') {
+      expect(g.play.embedUrl).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk\?/);
+      expect(new URL(g.play.embedUrl).searchParams.get('start')).toBe('42');
+      expect(new URL(g.play.embedUrl).searchParams.get('end')).toBe('258');
+    }
+  });
+  it('grants an HLS link for our own recording, and refuses a start past the end or an unknown id', async () => {
+    await svc().importVideo('lp', streamBody, actor);
+    expect((await svc().play('lp', {}, actor.doctorId)).play.kind).toBe('hls');
+    await expect(svc().play('lp', { start: 600 }, actor.doctorId)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().play('nope', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+});

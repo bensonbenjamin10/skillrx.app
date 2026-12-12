@@ -72,6 +72,13 @@ const Env = z.object({
    * Endpoint, bucket and both keys together switch it on. None: an in-memory bucket with APP_ENV=local, else picture
    * imports answer DEPENDENCY_UNAVAILABLE. On Railway, reference the bucket's own variables (${{media.ENDPOINT}}, …).
    */
+  /** Cloudflare Stream (our recordings, D-33). All three set: Stream videos play from signed links; none: they answer DEPENDENCY_UNAVAILABLE. */
+  CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
+  CLOUDFLARE_STREAM_API_TOKEN: z.string().optional(),
+  /** The `<code>` in the account's Stream subdomain customer-<code>.cloudflarestream.com. */
+  CLOUDFLARE_STREAM_CUSTOMER_CODE: z.string().regex(/^[a-z0-9]+$/, 'CLOUDFLARE_STREAM_CUSTOMER_CODE is the code in customer-<code>.cloudflarestream.com').optional(),
+  /** Vimeo (our recordings, as Medico). A personal access token with the video_files scope; unset: Vimeo videos answer DEPENDENCY_UNAVAILABLE. */
+  VIMEO_ACCESS_TOKEN: z.string().optional(),
   STORAGE_S3_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
   STORAGE_S3_BUCKET: z.string().regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/, 'STORAGE_S3_BUCKET is a bucket name').optional(),
   STORAGE_S3_REGION: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).default('auto')),
@@ -120,6 +127,8 @@ function problems(env: Env): string[] {
   const out: string[] = [];
   const storage = [env.STORAGE_S3_ENDPOINT, env.STORAGE_S3_BUCKET, env.STORAGE_S3_ACCESS_KEY_ID, env.STORAGE_S3_SECRET_ACCESS_KEY];
   if (env.STORAGE_S3_URL_STYLE === 'virtual-host' && env.STORAGE_S3_BUCKET?.includes('.')) out.push('STORAGE_S3_URL_STYLE (a bucket name with dots breaks https as a host name: use path)');
+  const stream = [env.CLOUDFLARE_ACCOUNT_ID, env.CLOUDFLARE_STREAM_API_TOKEN, env.CLOUDFLARE_STREAM_CUSTOMER_CODE];
+  if (stream.some(Boolean) && !stream.every(Boolean)) out.push('CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_STREAM_API_TOKEN, CLOUDFLARE_STREAM_CUSTOMER_CODE (set all three or none)');
   if (storage.some(Boolean) && !storage.every(Boolean)) out.push('STORAGE_S3_ENDPOINT, STORAGE_S3_BUCKET, STORAGE_S3_ACCESS_KEY_ID, STORAGE_S3_SECRET_ACCESS_KEY (set all four or none)');
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
   if (env.APP_ENV !== 'local' && !twilio.every(Boolean)) out.push(`TWILIO_* (required in ${env.APP_ENV}: real WhatsApp codes only)`);

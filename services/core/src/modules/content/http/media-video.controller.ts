@@ -1,0 +1,26 @@
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { routes } from '@skillrx/contracts';
+import { parseBody, parseParams } from '../../../platform/contract';
+import { AuthGuard, CurrentDoctor } from '../../identity';
+import { VideoService } from '../service/video.service';
+
+const r = routes.media;
+
+/** Signed-in doctors: a grant to play a note's video (or a range of it), and our transcript of it (ADR-0008 §4). */
+@Controller()
+@UseGuards(AuthGuard)
+export class MediaVideoController {
+  constructor(@Inject(VideoService) private readonly videos: VideoService) {}
+
+  @Post(r.playVideo.path)
+  @HttpCode(200)
+  async play(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
+    const p = parseParams(r.playVideo.params, params);
+    return r.playVideo.response.parse(await this.videos.play(p.id, parseBody(r.playVideo.body, body ?? {}), doctorId));
+  }
+
+  @Get(r.transcript.path)
+  async transcript(@Param() params: unknown) {
+    return r.transcript.response.parse(await this.videos.transcript(parseParams(r.transcript.params, params).id));
+  }
+}

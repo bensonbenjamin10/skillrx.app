@@ -22,6 +22,10 @@ const toRecord = (r: Row): MediaRecord => ({
   contentType: r.contentType,
   variants: r.variants as ImageVariant[],
   provenance: r.provenance as MediaRecord['provenance'],
+  provider: r.provider as MediaRecord['provider'],
+  providerRef: r.providerRef,
+  title: r.title,
+  durationSec: r.durationSec,
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
 });
@@ -48,7 +52,7 @@ export class DrizzleMedia implements MediaLibrary {
         .onConflictDoNothing()
         .returning({ id: media.id });
       if (!inserted.length) return false;
-      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, licence: r.provenance.licence } }, now);
+      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, provider: r.provider, providerRef: r.providerRef, licence: r.provenance.licence } }, now);
       return true;
     });
   }

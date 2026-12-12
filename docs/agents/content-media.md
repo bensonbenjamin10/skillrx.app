@@ -55,7 +55,10 @@ print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first;
    fetches urls from the open-licence hosts (ADR-0010).
 5. **Video:** our own recordings (Cloudflare Stream or Vimeo, `origin: "own"`) or a good public YouTube video
    (`origin: "youtube"`, `licence: "youtube-embed"`; played in YouTube's player, never downloaded or rehosted). Every
-   video needs English captions and our own reviewed transcript in the library before it can go live.
+   video needs English captions and our own reviewed transcript in the library before it can go live. Add it with
+   `import_video` on the connector (or `PUT /v1/admin/media/videos/:id`): the host's id, the exact length in seconds,
+   the transcript, and the source; then pin the entry's `id` and `sha256` in the block's `video`. A corrected
+   transcript is a new entry under a new id (a pin never changes).
 6. **Remove** a decorative picture; never add one.
 
 Record where it came from (`from`, an https url), `title`, `author`, `retrievedAt`, and the `credit` line learners see

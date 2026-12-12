@@ -1,4 +1,4 @@
-import { type MediaSource, noDerivatives, SIMULATED_CREDIT } from '@skillrx/contracts';
+import { type MediaSource, noDerivatives, SIMULATED_CREDIT, type VideoProvider } from '@skillrx/contracts';
 
 /**
  * Pure rules of the media library (ADR-0008 §3, §4). Where an original may be fetched from, where its bytes are kept,
@@ -16,6 +16,8 @@ export const importHostAllowed = (host: string): boolean => (IMPORT_HOSTS as rea
 /** Storage keys, content-addressed by the original's sha256, so a key's bytes never change. */
 export const originalKey = (sha256: string): string => `media/${sha256}/original`;
 export const variantKey = (sha256: string, width: number): string => `media/${sha256}/${width}.webp`;
+/** A video's transcript, kept under the video's manifest hash. */
+export const transcriptKey = (sha256: string): string => `media/${sha256}/transcript.txt`;
 
 /** One stored size of an image. */
 export interface ImageVariant {
@@ -38,6 +40,11 @@ export interface MediaRecord {
   contentType: string;
   variants: ImageVariant[];
   provenance: MediaSource;
+  /** A video's host, the host's id, its title and length; null for a picture. */
+  provider: VideoProvider | null;
+  providerRef: string | null;
+  title: string | null;
+  durationSec: number | null;
   createdAt: Date;
   updatedAt: Date;
 }

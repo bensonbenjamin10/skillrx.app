@@ -4,6 +4,7 @@ import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminMediaController } from './http/admin-media.controller';
 import { MediaFilesController } from './http/media-files.controller';
 import { MediaPassController } from './http/media-pass.controller';
+import { MediaVideoController } from './http/media-video.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
 import { ReaderController } from './http/reader.controller';
 import { CATALOGUE } from './repository/catalogue';
@@ -17,6 +18,7 @@ import { CardMaterialService } from './service/card-material.service';
 import { BooksService } from './service/catalogue.service';
 import { DraftsService } from './service/drafts.service';
 import { MediaService } from './service/media.service';
+import { VideoService } from './service/video.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
@@ -25,7 +27,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, and the media library. */
 @Module({
   imports: [CurriculumModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController],
+  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -35,6 +37,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     PublishingService,
     BooksService,
     MediaService,
+    VideoService,
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: MEDIA, useClass: DrizzleMedia },

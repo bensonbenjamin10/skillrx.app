@@ -160,6 +160,9 @@ export const media = content.table(
     provenance: jsonb('provenance').notNull(),
     provider: text('provider'),
     providerRef: text('provider_ref'),
+    /** A video's title and length (a picture has none). */
+    title: text('title'),
+    durationSec: integer('duration_sec'),
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -168,5 +171,6 @@ export const media = content.table(
     check('media_kind_ck', sql`${t.kind} in ('image', 'video', 'active-lesson')`),
     check('media_status_ck', sql`${t.status} in ('ready', 'processing', 'unavailable')`),
     check('media_image_size_ck', sql`${t.kind} <> 'image' or (${t.width} > 0 and ${t.height} > 0)`),
+    check('media_video_ck', sql`${t.kind} <> 'video' or (${t.provider} in ('youtube', 'cloudflare-stream', 'vimeo') and ${t.providerRef} is not null and ${t.title} is not null and ${t.durationSec} > 0)`),
   ],
 );
