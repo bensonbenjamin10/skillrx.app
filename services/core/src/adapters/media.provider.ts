@@ -33,8 +33,16 @@ export const remoteFilesProvider: Provider = { provide: REMOTE_FILES, useValue: 
 /** Video hosts: YouTube always (no key); Stream and Vimeo when their keys are set, else absent (DEPENDENCY_UNAVAILABLE). */
 export const videoHostsFor = (env: Env): VideoHosts => ({
   youtube: new YouTubeVideoHost(),
-  ...(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_STREAM_API_TOKEN && env.CLOUDFLARE_STREAM_CUSTOMER_CODE
-    ? { 'cloudflare-stream': new StreamVideoHost({ accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_STREAM_API_TOKEN, customerCode: env.CLOUDFLARE_STREAM_CUSTOMER_CODE }) }
+  ...(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_STREAM_API_TOKEN && env.CLOUDFLARE_STREAM_CUSTOMER_CODE && env.CLOUDFLARE_STREAM_SIGNING_KEY_ID && env.CLOUDFLARE_STREAM_SIGNING_KEY_PEM
+    ? {
+        'cloudflare-stream': new StreamVideoHost({
+          accountId: env.CLOUDFLARE_ACCOUNT_ID,
+          apiToken: env.CLOUDFLARE_STREAM_API_TOKEN,
+          customerCode: env.CLOUDFLARE_STREAM_CUSTOMER_CODE,
+          signingKeyId: env.CLOUDFLARE_STREAM_SIGNING_KEY_ID,
+          signingKeyPem: env.CLOUDFLARE_STREAM_SIGNING_KEY_PEM,
+        }),
+      }
     : {}),
   ...(env.VIMEO_ACCESS_TOKEN ? { vimeo: new VimeoVideoHost(env.VIMEO_ACCESS_TOKEN) } : {}),
 });

@@ -6,7 +6,10 @@ import { VideoService } from '../service/video.service';
 
 const r = routes.media;
 
-/** Signed-in doctors: a grant to play a note's video (or a range of it), and our transcript of it (ADR-0008 §4). */
+/**
+ * Signed-in doctors: a grant to play a video in a live note (or a range of it), and our transcript of it. A video is
+ * reached only through a note that pins it (ADR-0008 §4: the same access rule as reading the topic).
+ */
 @Controller()
 @UseGuards(AuthGuard)
 export class MediaVideoController {
@@ -16,11 +19,12 @@ export class MediaVideoController {
   @HttpCode(200)
   async play(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
     const p = parseParams(r.playVideo.params, params);
-    return r.playVideo.response.parse(await this.videos.play(p.id, parseBody(r.playVideo.body, body ?? {}), doctorId));
+    return r.playVideo.response.parse(await this.videos.play(p.topic, p.id, parseBody(r.playVideo.body, body ?? {}), doctorId));
   }
 
   @Get(r.transcript.path)
   async transcript(@Param() params: unknown) {
-    return r.transcript.response.parse(await this.videos.transcript(parseParams(r.transcript.params, params).id));
+    const p = parseParams(r.transcript.params, params);
+    return r.transcript.response.parse(await this.videos.transcript(p.topic, p.id));
   }
 }

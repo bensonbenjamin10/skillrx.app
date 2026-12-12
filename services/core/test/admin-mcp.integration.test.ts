@@ -225,7 +225,7 @@ describe('an admin connects Claude and runs content work through it', () => {
   });
 
   it('lists the media library, and refuses to prepare an import under an id already taken', async () => {
-    const png = (await sharp({ create: { width: 900, height: 700, channels: 3, background: { r: Number(run) % 250, g: 7, b: 7 } } }).png().toBuffer()).toString('base64');
+    const png = (await sharp({ create: { width: 900, height: 700, channels: 3, background: { r: Number(run) % 250, g: Math.floor(Number(run) / 250) % 250, b: Math.floor(Number(run) / 62_500) % 250 } } }).png().toBuffer()).toString('base64');
     const id = `mcp-pic-${run}`;
     const source = { origin: 'own', title: 'Ours', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-12' };
     expect((await api('PUT', `/v1/admin/media/images/${id}`, { data: png, source }, adminJwt)).status).toBe(200);

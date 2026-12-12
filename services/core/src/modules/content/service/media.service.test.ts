@@ -20,6 +20,7 @@ class FakeLibrary implements MediaLibrary {
     this.rows.set(r.id, { ...r, createdAt: now, updatedAt: now });
     return true;
   }
+  async markReady() {}
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
 }

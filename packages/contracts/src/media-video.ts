@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ContentId } from './content-blocks';
+import { ContentId, Slug } from './content-blocks';
 import { MediaSource } from './content-media';
 
 /**
@@ -60,7 +60,10 @@ export type ImportVideoBody = z.infer<typeof ImportVideoBody>;
 export const videoManifest = (provider: VideoProvider, ref: string, durationSec: number, transcriptSha256: string): string =>
   `skillrx-video-v1\n${provider}\n${ref}\n${durationSec}\n${transcriptSha256}`;
 
-/** Ask to play a video, optionally a range of it (a `play` link or a chapter). */
+/**
+ * Ask to play a video in a note, optionally a range of it (a `play` link or a chapter). The route names the note it is
+ * played from: a doctor may play a video exactly when a live note they can read pins it (ADR-0008 §4, the topic's rule).
+ */
 export const PlayVideoBody = z
   .object({ start: z.number().int().min(0).optional(), end: z.number().int().min(1).optional() })
   .strict()
@@ -71,8 +74,10 @@ export type PlayVideoBody = z.infer<typeof PlayVideoBody>;
 export const VideoPlay = z.discriminatedUnion('kind', [
   /** YouTube's IFrame player on youtube-nocookie. */
   z.object({ kind: z.literal('youtube'), videoId: z.string(), embedUrl: z.url() }),
-  /** An HLS stream from a signed link that stops working at `expiresAt`. */
+  /** An HLS stream from a signed link that stops working at `expiresAt`: ask for a new grant then, and resume. */
   z.object({ kind: z.literal('hls'), url: z.url(), expiresAt: z.iso.datetime() }),
+  /** A single MP4 file from a signed link (Vimeo without HLS), with the same expiry rule. */
+  z.object({ kind: z.literal('file'), url: z.url(), expiresAt: z.iso.datetime() }),
 ]);
 export type VideoPlay = z.infer<typeof VideoPlay>;
 
@@ -93,3 +98,5 @@ export type VideoGrant = z.infer<typeof VideoGrant>;
 export const VideoTranscript = z.object({ id: z.string(), text: z.string() });
 
 export const VideoIdParams = z.object({ id: ContentId }).strict();
+/** A video as played from a note: the topic it is in and our media id. */
+export const NoteVideoParams = z.object({ topic: Slug, id: ContentId }).strict();

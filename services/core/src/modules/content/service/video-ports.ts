@@ -13,6 +13,8 @@ export interface VideoFacts {
   durationSec: number | null;
   /** The host can play it now (Stream: encoded; Vimeo: available). */
   ready: boolean;
+  /** Anyone with the host's id can play it without our grant (Stream without requireSignedURLs). Refused at import. */
+  publicPlayback: boolean;
 }
 
 export interface VideoPlayback {

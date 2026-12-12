@@ -96,7 +96,7 @@ const importVideo = writeTool({
         { label: 'Licence', value: video.source.licence },
         { label: 'Credit', value: video.source.credit },
       ],
-      impact: 'Adds a video to the library. Learners see it only once a note pins it and a doctor signs that note off.',
+      impact: 'Adds a video to the library once the host confirms it (Stream and Vimeo: the length must match and Stream must require signed links; the same video and transcript cannot be added twice). Learners see it only once a note pins it and a doctor signs that note off.',
       warnings: video.provider === 'youtube' ? ['A YouTube video can carry YouTube\'s ads and can be taken down by its owner; prefer our own recording where one exists.'] : [],
       undo: null,
       steps: [{ method: 'PUT', path: `${M}/videos/${seg(id)}`, body: video, label: `Add ${id}` }],

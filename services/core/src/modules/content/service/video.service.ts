@@ -6,6 +6,7 @@ import { log } from '../../../platform/log';
 import { type MediaRecord, transcriptKey } from '../domain/media';
 import type { Actor } from '../domain/model';
 import { MEDIA, type MediaLibrary } from '../repository/media';
+import { TOPICS, type Topics } from '../repository/topics';
 import { OBJECT_STORE, type ObjectStore } from './media-ports';
 import { toAdminMedia } from './media.service';
 import { validationFailed } from './issues';
@@ -13,6 +14,9 @@ import { VIDEO_HOSTS, type VideoHost, VideoHostFailure, type VideoHosts } from '
 
 /** The host's length and ours may differ by rounding; past this they are two different videos. */
 const LENGTH_SLACK_SECONDS = 2;
+/** Play grants per doctor in a window: generous for a reading session, low enough that a loop cannot spend a host's API limit. */
+const GRANTS_PER_WINDOW = 60;
+const GRANT_WINDOW_MS = 10 * 60 * 1000;
 
 /**
  * Videos in the media library (ADR-0008 §4, D-33): import (an admin pins a host's video, its length and our reviewed
@@ -24,7 +28,11 @@ export class VideoService {
     @Inject(MEDIA) private readonly library: MediaLibrary,
     @Inject(OBJECT_STORE) private readonly store: ObjectStore | null,
     @Inject(VIDEO_HOSTS) private readonly hosts: VideoHosts,
+    @Inject(TOPICS) private readonly topics: Topics,
   ) {}
+
+  /** Recent grants per doctor (one process serves the API; a restart forgives). */
+  private readonly grants = new Map<string, number[]>();
 
   /**
    * Imports a video under our id. The pin is a hash over host, reference, length and transcript, so the same import
@@ -40,13 +48,15 @@ export class VideoService {
 
     const byId = await this.library.byId(id);
     if (byId) {
-      if (byId.sha256 === sha256) return toAdminMedia(byId);
+      if (byId.sha256 === sha256) return toAdminMedia(await this.refreshed(byId, now));
       throw new AppError('CONFLICT', `"${id}" already holds another video or transcript. A media id never changes; import this one under a new id.`);
     }
     const bySha = await this.library.bySha(sha256);
     if (bySha) throw new AppError('CONFLICT', `This video and transcript are already in the library as "${bySha.id}"; pin that one.`);
 
     const facts = await this.ask(() => host.facts(body.ref), { id, provider: body.provider });
+    if (facts.publicPlayback)
+      throw validationFailed([{ path: 'ref', message: `this ${body.provider} video plays without a signed link; turn on signed urls (Stream: requireSignedURLs) so only signed-in doctors can watch it` }]);
     if (facts.durationSec !== null && Math.abs(facts.durationSec - body.durationSec) > LENGTH_SLACK_SECONDS)
       throw validationFailed([{ path: 'durationSec', message: `${body.provider} says this video is ${facts.durationSec} s long, not ${body.durationSec} s` }]);
 
@@ -81,15 +91,21 @@ export class VideoService {
     return toAdminMedia((await this.library.byId(id))!);
   }
 
-  /** A signed-in doctor's grant to play a video, or a range of it. */
-  async play(id: string, range: PlayVideoBody, doctorId: string, now = new Date()): Promise<VideoGrant> {
-    const v = await this.video(id);
+  /**
+   * A signed-in doctor's grant to play a video, or a range of it, from a note. ADR-0008 §4: the same access rule as
+   * reading the topic, so the topic must be live (signed off) and pin exactly this entry (id and hash).
+   */
+  async play(topic: string, id: string, range: PlayVideoBody, doctorId: string, now = new Date()): Promise<VideoGrant> {
+    const found = await this.inNote(topic, id);
+    this.spendGrant(doctorId, now);
+    const v = await this.refreshed(found, now);
+    if (v.status !== 'ready') throw new AppError('VIDEO_NOT_READY', 'This video is still being prepared. Try again in a few minutes.');
     const duration = v.durationSec!;
     if ((range.start ?? 0) >= duration) throw validationFailed([{ path: 'start', message: `the video is ${duration} s long` }]);
     const end = range.end === undefined ? undefined : Math.min(range.end, duration);
     const host = this.host(v.provider!);
     const p = await this.ask(() => host.playback(v.providerRef!, { start: range.start, end }, now), { id, provider: v.provider });
-    log.info('MEDIA_VIDEO_GRANT', 'video play granted', { id, provider: v.provider, doctorId, start: range.start ?? null, end: end ?? null });
+    log.info('MEDIA_VIDEO_GRANT', 'video play granted', { id, provider: v.provider, doctorId, topic, start: range.start ?? null, end: end ?? null });
     return {
       id: v.id,
       provider: v.provider!,
@@ -103,9 +119,9 @@ export class VideoService {
     };
   }
 
-  /** Our reviewed transcript of a video. */
-  async transcript(id: string): Promise<{ id: string; text: string }> {
-    const v = await this.video(id);
+  /** Our reviewed transcript of a video in a note (the same rule as playing it). */
+  async transcript(topic: string, id: string): Promise<{ id: string; text: string }> {
+    const v = await this.inNote(topic, id);
     if (!this.store) throw new AppError('DEPENDENCY_UNAVAILABLE', 'The transcript could not be loaded just now.');
     let found;
     try {
@@ -119,6 +135,37 @@ export class VideoService {
       throw new AppError('NOT_FOUND', 'This video has no transcript.');
     }
     return { id: v.id, text: Buffer.from(found.bytes).toString('utf8') };
+  }
+
+  /** A `processing` video asks its host again, and is recorded ready once the host is. */
+  private async refreshed(v: MediaRecord, now: Date): Promise<MediaRecord> {
+    if (v.status !== 'processing') return v;
+    const facts = await this.ask(() => this.host(v.provider!).facts(v.providerRef!), { id: v.id, provider: v.provider });
+    if (!facts.ready) return v;
+    await this.library.markReady(v.id, now);
+    log.info('MEDIA_VIDEO_READY', 'a video the host was preparing is ready', { id: v.id, provider: v.provider });
+    return { ...v, status: 'ready', updatedAt: now };
+  }
+
+  private spendGrant(doctorId: string, now: Date): void {
+    const since = now.getTime() - GRANT_WINDOW_MS;
+    const recent = (this.grants.get(doctorId) ?? []).filter((t) => t > since);
+    if (recent.length >= GRANTS_PER_WINDOW) {
+      log.warn('MEDIA_VIDEO_GRANT_LIMIT', 'a doctor asked for too many video grants', { doctorId });
+      throw new AppError('RATE_LIMITED', 'Too many videos started at once. Try again in a few minutes.');
+    }
+    recent.push(now.getTime());
+    this.grants.set(doctorId, recent);
+    if (this.grants.size > 10_000) for (const [k, ts] of this.grants) if (!ts.some((t) => t > since)) this.grants.delete(k);
+  }
+
+  /** The video, when the topic's live, signed-off note pins exactly this entry (id and hash); else NOT_FOUND. */
+  private async inNote(topic: string, id: string): Promise<MediaRecord> {
+    const v = await this.video(id);
+    const live = await this.topics.live(topic);
+    const pinned = !!live?.version.signOff && live.document.blocks.some((b) => b.type === 'video' && b.video.id === id && b.video.sha256 === v.sha256);
+    if (!pinned) throw new AppError('NOT_FOUND', 'This video is not in a note you can read.');
+    return v;
   }
 
   private async video(id: string): Promise<MediaRecord> {

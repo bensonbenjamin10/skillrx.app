@@ -57,6 +57,10 @@ export class DrizzleMedia implements MediaLibrary {
     });
   }
 
+  async markReady(id: string, now: Date): Promise<void> {
+    await this.handle.db.update(media).set({ status: 'ready', updatedAt: now }).where(and(eq(media.id, id), eq(media.status, 'processing')));
+  }
+
   async list(limit: number): Promise<MediaRecord[]> {
     const rows = await this.handle.db.select().from(media).orderBy(desc(media.createdAt), desc(media.id)).limit(limit);
     return rows.map(toRecord);

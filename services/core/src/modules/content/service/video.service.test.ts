@@ -3,6 +3,7 @@ import { MemoryStore } from '../../../adapters/dev/memory-store.adapter';
 import { YouTubeVideoHost } from '../../../adapters/youtube/youtube-video.adapter';
 import type { MediaRecord } from '../domain/media';
 import type { MediaLibrary } from '../repository/media';
+import type { LiveTopic, Topics } from '../repository/topics';
 import { VideoHostFailure, type VideoHost } from './video-ports';
 import { VideoService } from './video.service';
 
@@ -21,6 +22,10 @@ class FakeLibrary implements MediaLibrary {
     this.rows.set(r.id, { ...r, createdAt: now, updatedAt: now });
     return true;
   }
+  async markReady(id: string) {
+    const r = this.rows.get(id);
+    if (r?.status === 'processing') this.rows.set(id, { ...r, status: 'ready' });
+  }
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
 }
@@ -28,7 +33,7 @@ class FakeLibrary implements MediaLibrary {
 /** A Stream-like host whose answers a test sets. */
 class FakeHost implements VideoHost {
   readonly provider = 'cloudflare-stream' as const;
-  facts$: { durationSec: number | null; ready: boolean } | VideoHostFailure = { durationSec: 600, ready: true };
+  facts$: { durationSec: number | null; ready: boolean; publicPlayback: boolean } | VideoHostFailure = { durationSec: 600, ready: true, publicPlayback: false };
   async facts() {
     if (this.facts$ instanceof VideoHostFailure) throw this.facts$;
     return this.facts$;
@@ -41,13 +46,26 @@ class FakeHost implements VideoHost {
 let library: FakeLibrary;
 let store: MemoryStore;
 let stream: FakeHost;
-const svc = (s: MemoryStore | null = store) => new VideoService(library, s, { youtube: new YouTubeVideoHost(), 'cloudflare-stream': stream });
+/** Live notes by slug, each pinning the videos listed. */
+let notes: Record<string, { pins: Array<{ id: string; sha256: string }>; signedOff?: boolean }>;
+const topics = {
+  async live(slug: string): Promise<LiveTopic | null> {
+    const n = notes[slug];
+    if (!n) return null;
+    const blocks = n.pins.map((video, i) => ({ type: 'video', id: `b-v${i}`, video }));
+    return { slug, version: { signOff: n.signedOff === false ? null : { at: new Date() } }, document: { blocks } } as unknown as LiveTopic;
+  },
+} as unknown as Topics;
+const svc = (s: MemoryStore | null = store) => new VideoService(library, s, { youtube: new YouTubeVideoHost(), 'cloudflare-stream': stream }, topics);
+/** Puts a video in a live note, so a doctor may play it from there. */
+const inNote = (m: { id: string; sha256: string }, slug = 'ie') => (notes[slug] = { pins: [...(notes[slug]?.pins ?? []), { id: m.id, sha256: m.sha256 }] });
 const streamBody = { ...body, provider: 'cloudflare-stream', ref: 'a'.repeat(32), durationSec: 600, source: own } as const;
 
 beforeEach(() => {
   library = new FakeLibrary();
   store = new MemoryStore();
   stream = new FakeHost();
+  notes = {};
 });
 
 describe('VideoService.importVideo', () => {
@@ -55,7 +73,9 @@ describe('VideoService.importVideo', () => {
     const m = await svc().importVideo('mr-murmur', body, actor);
     expect(m).toMatchObject({ id: 'mr-murmur', kind: 'video', status: 'ready', provider: 'youtube', providerRef: 'abcdefghijk', title: 'MR murmur', durationSec: 258, width: null });
     expect(m.sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect((await svc().transcript('mr-murmur')).text).toBe(transcript);
+    inNote(m);
+    expect((await svc().transcript('ie', 'mr-murmur')).text).toBe(transcript);
+    await expect(svc().transcript('other', 'mr-murmur')).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
   it('answers a retry with the entry, and refuses a changed transcript under the same id', async () => {
     const a = await svc().importVideo('mr-murmur', body, actor);
@@ -66,8 +86,22 @@ describe('VideoService.importVideo', () => {
   });
   it('refuses a length the host disagrees with, and records a video the host is still encoding as processing', async () => {
     await expect(svc().importVideo('lp', { ...streamBody, durationSec: 640 }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
-    stream.facts$ = { durationSec: 601, ready: false };
+    stream.facts$ = { durationSec: 601, ready: false, publicPlayback: false };
     expect((await svc().importVideo('lp', streamBody, actor)).status).toBe('processing');
+  });
+  it('refuses a Stream video anyone could play without our grant', async () => {
+    stream.facts$ = { durationSec: 600, ready: true, publicPlayback: true };
+    await expect(svc().importVideo('lp', streamBody, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+  });
+  it('promotes a processing video once the host is ready: on a retried import or a play', async () => {
+    stream.facts$ = { durationSec: 600, ready: false, publicPlayback: false };
+    const m = await svc().importVideo('lp', streamBody, actor);
+    inNote(m);
+    expect((await svc().importVideo('lp', streamBody, actor)).status).toBe('processing');
+    await expect(svc().play('ie', 'lp', {}, actor.doctorId)).rejects.toMatchObject({ code: 'VIDEO_NOT_READY' });
+    stream.facts$ = { durationSec: 600, ready: true, publicPlayback: false };
+    expect((await svc().play('ie', 'lp', {}, actor.doctorId)).play.kind).toBe('hls');
+    expect(library.rows.get('lp')?.status).toBe('ready');
   });
   it('maps host failures: no such video is a validation error, a host down is DEPENDENCY_UNAVAILABLE', async () => {
     stream.facts$ = new VideoHostFailure('VIDEO_NOT_FOUND', 'x');
@@ -84,8 +118,8 @@ describe('VideoService.importVideo', () => {
 
 describe('VideoService.play', () => {
   it('grants a YouTube range on youtube-nocookie with the credit, clamping the end to the length', async () => {
-    await svc().importVideo('mr-murmur', body, actor);
-    const g = await svc().play('mr-murmur', { start: 42, end: 9999 }, actor.doctorId);
+    inNote(await svc().importVideo('mr-murmur', body, actor));
+    const g = await svc().play('ie', 'mr-murmur', { start: 42, end: 9999 }, actor.doctorId);
     expect(g).toMatchObject({ id: 'mr-murmur', provider: 'youtube', start: 42, end: 258, credit: yt.credit, poster: 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg' });
     expect(g.play.kind).toBe('youtube');
     if (g.play.kind === 'youtube') {
@@ -95,9 +129,28 @@ describe('VideoService.play', () => {
     }
   });
   it('grants an HLS link for our own recording, and refuses a start past the end or an unknown id', async () => {
-    await svc().importVideo('lp', streamBody, actor);
-    expect((await svc().play('lp', {}, actor.doctorId)).play.kind).toBe('hls');
-    await expect(svc().play('lp', { start: 600 }, actor.doctorId)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
-    await expect(svc().play('nope', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    inNote(await svc().importVideo('lp', streamBody, actor));
+    expect((await svc().play('ie', 'lp', {}, actor.doctorId)).play.kind).toBe('hls');
+    await expect(svc().play('ie', 'lp', { start: 600 }, actor.doctorId)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().play('ie', 'nope', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+  it('plays only from a live, signed-off note that pins this exact entry', async () => {
+    const m = await svc().importVideo('mr-murmur', body, actor);
+    await expect(svc().play('ie', 'mr-murmur', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    notes.ie = { pins: [{ id: 'mr-murmur', sha256: 'f'.repeat(64) }] };
+    await expect(svc().play('ie', 'mr-murmur', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    notes.ie = { pins: [{ id: m.id, sha256: m.sha256 }], signedOff: false };
+    await expect(svc().play('ie', 'mr-murmur', {}, actor.doctorId)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    notes.ie = { pins: [{ id: m.id, sha256: m.sha256 }] };
+    expect((await svc().play('ie', 'mr-murmur', {}, actor.doctorId)).id).toBe('mr-murmur');
+  });
+  it('limits how many grants one doctor can ask for in ten minutes', async () => {
+    inNote(await svc().importVideo('mr-murmur', body, actor));
+    const s = svc();
+    const t0 = new Date('2026-12-12T12:00:00Z');
+    for (let i = 0; i < 60; i++) await s.play('ie', 'mr-murmur', {}, actor.doctorId, t0);
+    await expect(s.play('ie', 'mr-murmur', {}, actor.doctorId, t0)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    expect((await s.play('ie', 'mr-murmur', {}, 'other-doctor', t0)).id).toBe('mr-murmur');
+    expect((await s.play('ie', 'mr-murmur', {}, actor.doctorId, new Date(t0.getTime() + 11 * 60_000))).id).toBe('mr-murmur');
   });
 });

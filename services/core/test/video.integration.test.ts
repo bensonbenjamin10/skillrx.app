@@ -72,18 +72,16 @@ describe('an admin pins a YouTube video and a doctor plays a range of it', () =>
     expect(r.status).toBe(503);
     expect(r.json.error.code).toBe('DEPENDENCY_UNAVAILABLE');
   });
-  it('grants a signed-in doctor a range on youtube-nocookie, and the transcript', async () => {
-    const g = await call('POST', `/v1/media/videos/${id}/play`, { start: 42, end: 90 }, doctor);
-    expect(g.status).toBe(200);
-    expect(g.json).toMatchObject({ id, provider: 'youtube', start: 42, end: 90, credit: source.credit, play: { kind: 'youtube', videoId: 'abcdefghijk' } });
-    expect(g.json.play.embedUrl).toContain('https://www.youtube-nocookie.com/embed/abcdefghijk?');
-    expect((await call('POST', `/v1/media/videos/${id}/play`, undefined, doctor)).json.start).toBeNull();
-    expect((await call('GET', `/v1/media/videos/${id}/transcript`, undefined, doctor)).json.text).toBe(transcript);
+  it('plays and shows the transcript only through a live note that pins the video', async () => {
+    // Sign-off refuses video blocks until the reader's player ships (R1-30 part 2d), so no live note can pin one yet:
+    // every route answers as for a video the doctor cannot reach. The grant itself is covered in video.service.test.ts.
+    const slug = `no-such-topic-${run}`;
+    expect((await call('POST', `/v1/topics/${slug}/videos/${id}/play`, { start: 42, end: 90 }, doctor)).status).toBe(404);
+    expect((await call('GET', `/v1/topics/${slug}/videos/${id}/transcript`, undefined, doctor)).status).toBe(404);
   });
-  it('refuses a signed-out caller, a start past the end and an unknown video', async () => {
-    expect((await call('POST', `/v1/media/videos/${id}/play`, {}, '')).status).toBe(401);
-    expect((await call('GET', `/v1/media/videos/${id}/transcript`, undefined, '')).status).toBe(401);
-    expect((await call('POST', `/v1/media/videos/${id}/play`, { start: 300 }, doctor)).status).toBe(400);
-    expect((await call('POST', `/v1/media/videos/nope-${run}/play`, {}, doctor)).status).toBe(404);
+  it('refuses a signed-out caller and a range that ends before it starts', async () => {
+    expect((await call('POST', `/v1/topics/x/videos/${id}/play`, {}, '')).status).toBe(401);
+    expect((await call('GET', `/v1/topics/x/videos/${id}/transcript`, undefined, '')).status).toBe(401);
+    expect((await call('POST', `/v1/topics/x/videos/${id}/play`, { start: 90, end: 42 }, doctor)).status).toBe(400);
   });
 });
