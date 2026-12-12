@@ -24,7 +24,7 @@ export const MEDIA_LICENCES = [
   'cc-by-nc-4.0', 'cc-by-nc-sa-4.0', 'cc-by-nd-4.0', 'cc-by-nc-nd-4.0', 'cc-by-nc-3.0', 'cc-by-nc-sa-3.0', 'cc-by-nd-3.0', 'cc-by-nc-nd-3.0',
 ] as const;
 export type MediaLicence = (typeof MEDIA_LICENCES)[number];
-/** A licence whose use in a paid product needs the rights holder's permission (non-commercial), recorded by Benson. */
+/** A licence whose use in a paid product needs the rights holder's permission (non-commercial or no-derivatives), recorded by Benson. */
 export const needsPermission = (licence: string): boolean => /^cc-by-(nc|nd|nc-sa|nc-nd)-/.test(licence);
 /** A no-derivatives licence: the picture is shown as it is, never redrawn, cropped or generated from. */
 export const noDerivatives = (licence: string): boolean => /-nd-/.test(licence);

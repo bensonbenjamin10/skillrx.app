@@ -88,6 +88,7 @@ describe('MediaService.importImage', () => {
   it('refuses a licence a picture cannot carry', async () => {
     const data = (await png(1000, 800)).toString('base64');
     await expect(svc().importImage('yt', { data, source: { ...source, licence: 'youtube-embed', origin: 'youtube' } }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().importImage('nd', { data, source: { ...source, licence: 'cc-by-nd-4.0', origin: 'redrawn', redrawnFrom: 'Fig. 1' } }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
   });
 
   it('imports by url only from an open-licence host', async () => {
