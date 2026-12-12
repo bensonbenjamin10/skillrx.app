@@ -5,6 +5,10 @@ import { route } from './route';
 
 export * from './content-blocks';
 export * from './content-document';
+export * from './content-media';
+export * from './content-media-issues';
+export * from './content-v1';
+export * from './content-upgrade';
 
 /** SHA-256 (hex) of a topic document in canonical form. The reviewing doctor signs off exactly this. */
 export const ContentHash = z.string().regex(/^[0-9a-f]{64}$/, 'a content hash is 64 hex characters');

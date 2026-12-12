@@ -1,0 +1,54 @@
+# Drafting a topic note (the brief)
+
+The brief for whoever drafts a topic, a model through the AI port or an editor by hand (canon 04 step 2). It is
+versioned with the contract: a change to `packages/contracts` content schemas and the change to this brief land in
+one PR (ADR-0008 §11). The format itself is `docs/domains/content.md` ("The import format"); media is
+`content-media.md`. Product rules come from canon 07 and the Medico PG notes SOP (Drive, 20 Oct 2026), whose owner's
+rules are restated here so this file is enough.
+
+## What a note is
+
+A doctor never reads book pages. They read a note we build from the book: high-yield, in our own words, made to be
+retained, with Medico's questions inside the reading. One JSON document per topic version, `schemaVersion: 2`.
+
+## Owner's rules (Benson)
+
+- Give the correct fact plainly. Never mention a lecturer, a transcript or "the textbook says"; the trust line names
+  the book and guidelines.
+- No note grows for its own sake. Cut what does not earn its place; never cut what the exam or the ward needs.
+- Real images first; redraw wrong diagrams as Decode-style schematics; remove decorative pictures (`content-media.md`).
+- No cutting intelligence or picture coverage for cost.
+- Clinical units: mg/dL with other units in brackets; where Indian practice differs, say so in an India block and name
+  its source (NTEP, ICMR, national guidelines); where a guideline changed, say old vs new.
+
+## Steps
+
+1. **Read the source pages** for the topic (the chapter's pages in `book.json`; licensed books only, D-13) and the
+   guidelines named in `source.guidelines`.
+2. **Sections.** Level-1 headings, each with `minutes`, no numbers in the text (the reader numbers them), shown to every
+   segment. A section teaches one thing.
+3. **Blocks in each section,** in reading order: `text` for a concept, `table` where rows compare, `algorithm` for a
+   decision, `pearl`, `trap` ("where people go wrong"), `india`, `mnemonic`, `case`, `summary` at the end.
+4. **Media plan** for every section (`content-media.md`): would a picture, a labelled picture, a video range or an
+   Alpha active lesson teach this better than prose? Write the block, or a `media-slot` with a brief. Say "none" in
+   your notes when prose is best; the reviewer checks it.
+5. **Questions:** 5–6 in the note, each one or two blocks after the block that teaches it (never directly under it),
+   with all five explanation tabs: why each wrong pick felt right, why right, 1–5 memory cues, a line on every option,
+   references. "Still confused?" decks (2–8 cards) for the hardest concepts. Up to 3 warm-up questions, each asked
+   again in the note after the last block it teaches (rule L9).
+6. **Cards:** pearls and mnemonics become cards; add cards for what learners miss. A card from one row or label names
+   it in `sourcePart`.
+7. **Depths:** `segments` on blocks that only some depths need (never on a level-1 heading); `topic.segments` with
+   minutes per depth.
+8. **Ids:** every block and every part (table rows, list items, summary points, case steps, labels, chapters,
+   algorithm nodes) gets a stable, meaningful id (`b-duke`, `r-major-blood-cultures`). **Revising a topic keeps every
+   id it can**; a removed id must be accepted at sign-off. A changed question answer needs a new question id.
+9. **Links:** `concept` to a curriculum concept sparingly; `go` to a place in this note ("see the Duke table");
+   `play` to a chapter or range of a video block in this note. One link per span.
+10. **Validate:** `pnpm content:validate` must pass. It lists open media slots; they are allowed in a draft and
+    refused at sign-off.
+
+## Then
+
+A stronger model reviews the note and its media plan (canon 04 step 3); a named doctor signs off the words and media
+together by the content hash (step 5). Drafts are imported through the admin connector; the doctor publishes.

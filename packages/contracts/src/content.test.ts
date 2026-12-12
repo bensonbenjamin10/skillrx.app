@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Block, BLOCK_TYPES, documentIssues, ReadSpan, TopicDocument, topicDocument, TopicDocumentShape, TopicRead, type TopicDocumentInput } from './index';
+import { Block, BLOCK_TYPES, documentIssues, ReadSpan, TopicDocument, TopicDocumentShape, TopicRead, type TopicDocumentInput } from './index';
 
 type Edit = (d: TopicDocumentInput & Record<string, unknown>) => void;
 
 /** A minimal valid document (fictional, not medical content). */
 const doc = (edit: Edit = () => undefined): unknown => {
   const d: TopicDocumentInput = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     topic: { slug: 't', title: 'T', book: 'b', chapter: 1, order: 0, highYield: false, segments: [{ segment: 'pg', minutes: 5 }] },
     source: { pages: { from: 1, to: 2 } },
     drafting: { model: 'editor', draftedAt: '2026-12-10T00:00:00Z' },
@@ -46,12 +46,16 @@ describe('topic document', () => {
   });
 
   it('defines every block type canon 07 needs', () => {
-    expect([...BLOCK_TYPES].sort()).toEqual(['algorithm', 'case', 'figure', 'heading', 'india', 'list', 'mnemonic', 'pearl', 'question', 'summary', 'table', 'text', 'trap']);
+    expect([...BLOCK_TYPES].sort()).toEqual([
+      'active-lesson', 'algorithm', 'case', 'heading', 'image', 'india', 'labelled-image', 'list', 'media-slot', 'mnemonic', 'pearl',
+      'question', 'summary', 'table', 'text', 'trap', 'video',
+    ]);
   });
 
   it('refuses an unknown block type, a newer schema version and unknown fields', () => {
-    expect(paths(doc((d) => d.blocks.push({ type: 'video', id: 'v' } as never)))).toEqual(['blocks.3.type']);
-    expect(paths(doc((d) => (d.schemaVersion = 2 as never)))).toEqual(['schemaVersion']);
+    expect(paths(doc((d) => d.blocks.push({ type: 'podcast', id: 'v' } as never)))).toEqual(['blocks.3.type']);
+    expect(paths(doc((d) => (d.schemaVersion = 3 as never)))).toEqual(['schemaVersion']);
+    expect(paths(doc((d) => (d.schemaVersion = 1 as never)))).toEqual(['schemaVersion']);
     expect(paths(doc((d) => ((d.blocks[0] as Record<string, unknown>).colour = 'red')))).toEqual(['blocks.0']);
   });
 
@@ -79,7 +83,7 @@ describe('topic document', () => {
     expect(paths(doc((d) => (d.cards![0]!.sourceBlockId = 'nope')))).toEqual(['cards.0.sourceBlockId']);
     expect(paths(doc((d) => (d.warmup = ['nope'])))).toEqual(['warmup.0']);
     expect(paths(doc((d) => (d.warmup = ['q1', 'q1', 'q1', 'q1'])))).toEqual(['warmup']);
-    const kase = { type: 'case' as const, id: 'k', presentation: 'p', steps: [{ prompt: 'p', questionId: 'nope', reveal: 'r' }] };
+    const kase = { type: 'case' as const, id: 'k', presentation: 'p', steps: [{ id: 's1', prompt: 'p', questionId: 'nope', reveal: 'r' }] };
     expect(paths(doc((d) => d.blocks.push(kase)))).toEqual(['blocks.3.steps.0.questionId']);
   });
 
@@ -91,26 +95,14 @@ describe('topic document', () => {
     expect(issues(doc((d) => ((d.warmup = ['q1']), d.blocks.splice(2, 1))))).toEqual([expect.stringMatching(/^warmup\.0: .*not asked in the note/)]);
   });
 
-  it('a table row has one cell per column; a figure is https with alt and credit; pages run forwards', () => {
-    const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [['1', '2'], ['3']] };
-    expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1']);
+  it('a table row has one cell per column; pages run forwards', () => {
+    const row = (id: string, ...cells: string[]) => ({ id, cells });
+    const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [row('r1', '1', '2'), row('r2', '3')] };
+    expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1.cells']);
     // Row headers (R4-01): optional, off by default; a one-column table has nothing beside them.
-    expect(issues(doc((d) => d.blocks.push({ ...table, rows: [['1', '2']], rowHeaders: true })))).toEqual([]);
-    expect(paths(doc((d) => d.blocks.push({ ...table, columns: ['a'], rows: [['1']], rowHeaders: true })))).toEqual(['blocks.3.rowHeaders']);
-    const fig = { type: 'figure' as const, id: 'f', kind: 'image' as const, url: 'http://x.org/a.png', alt: 'a', credit: 'c', sha256: 'a'.repeat(64) };
-    expect(paths(doc((d) => d.blocks.push(fig)))).toEqual(['blocks.3.url']);
-    expect(paths(doc((d) => d.blocks.push({ ...fig, url: 'https://upload.wikimedia.org/a.png', sha256: 'nope' })))).toEqual(['blocks.3.sha256']);
+    expect(issues(doc((d) => d.blocks.push({ ...table, rows: [row('r1', '1', '2')], rowHeaders: true })))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.push({ ...table, columns: ['a'], rows: [row('r1', '1')], rowHeaders: true })))).toEqual(['blocks.3.rowHeaders']);
     expect(paths(doc((d) => (d.blocks[0]!.page = { from: 5, to: 4 })))).toEqual(['blocks.0.page.to']);
-  });
-
-  it('a figure loads only from an allowed asset host (Wikimedia by default), over https, without a port', () => {
-    const fig = (url: string) => ({ type: 'figure' as const, id: 'f', kind: 'image' as const, url, alt: 'a', credit: 'c', sha256: 'a'.repeat(64) });
-    expect(issues(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org/x/a.png'))))).toEqual([]);
-    expect(paths(doc((d) => d.blocks.push(fig('https://example.org/a.png'))))).toEqual(['blocks.3.url']);
-    expect(paths(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org:8443/a.png'))))).toEqual(['blocks.3.url']);
-    const parsed = TopicDocumentShape.parse(doc((d) => d.blocks.push(fig('https://assets.example.org/a.png'))));
-    expect(documentIssues(parsed, { assetHosts: ['assets.example.org'] })).toEqual([]);
-    expect(topicDocument({ assetHosts: ['assets.example.org'] }).safeParse(doc((d) => d.blocks.push(fig('https://upload.wikimedia.org/a.png')))).success).toBe(false);
   });
 
   it('only a level-1 heading has minutes', () => {
@@ -164,7 +156,7 @@ describe('additive fields: reads tolerate, authoring refuses', () => {
     warmup: [],
     blocks: [
       { type: 'text', id: 'b1', content: [{ text: 'One.', futureKey: 1 }] },
-      { type: 'table', id: 'b2', rowHeaders: true, futureKey: 'x', columns: ['A', 'B'], rows: [[[{ text: 'a' }], [{ text: 'b' }]]] },
+      { type: 'table', id: 'b2', rowHeaders: true, futureKey: 'x', columns: ['A', 'B'], rows: [{ id: 'r1', cells: [[{ text: 'a' }], [{ text: 'b' }]], futureKey: 1 }] },
     ],
     questions: [
       {

@@ -29,7 +29,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   const { contentWidth, wideWidth, layoutClass } = useReaderLayout();
   const scale = useFontScale();
   const n = block.columns.length;
-  const size = (w: number) => tableColumns(block.columns, block.rows, w, type.label.size, type.caption.size, scale);
+  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale);
   const natural = size(contentWidth).natural;
   const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });
   const rowNames = block.rowHeaders === true;
@@ -72,9 +72,9 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
               ))}
             </View>
             {block.rows.map((r, j) => (
-              <View key={j} style={styles.row}>
-                {r.map((c, i) => (
-                  <View key={i} style={[cell, { width: widths[i] }, i === r.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+              <View key={r.id} style={styles.row}>
+                {r.cells.map((c, i) => (
+                  <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
                     <Rich spans={c} spanStyle={WHOLE_WORDS} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                   </View>
                 ))}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "topic": {
     "slug": "community-acquired-pneumonia",
     "title": "Community-acquired pneumonia",
@@ -133,14 +133,20 @@
         "Minor criteria"
       ],
       "rows": [
-        [
-          "Septic shock needing vasopressors",
-          "Respiratory rate 30/min or more; PaO2/FiO2 250 mmHg (33.3 kPa) or less; multilobar infiltrates; confusion or disorientation"
-        ],
-        [
-          "Respiratory failure needing mechanical ventilation",
-          "Uraemia (BUN 20 mg/dL or more, a blood urea of about 43 mg/dL or 7.1 mmol/L); leucopenia (WBC below 4,000/µL, 4 × 10⁹/L); thrombocytopenia (platelets below 100,000/µL, 100 × 10⁹/L); hypothermia (below 36 °C); hypotension needing aggressive fluid resuscitation"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Septic shock needing vasopressors",
+            "Respiratory rate 30/min or more; PaO2/FiO2 250 mmHg (33.3 kPa) or less; multilobar infiltrates; confusion or disorientation"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Respiratory failure needing mechanical ventilation",
+            "Uraemia (BUN 20 mg/dL or more, a blood urea of about 43 mg/dL or 7.1 mmol/L); leucopenia (WBC below 4,000/µL, 4 × 10⁹/L); thrombocytopenia (platelets below 100,000/µL, 100 × 10⁹/L); hypothermia (below 36 °C); hypotension needing aggressive fluid resuscitation"
+          ]
+        }
       ]
     },
     {
@@ -184,12 +190,30 @@
       "id": "b-cap-tests",
       "style": "bullet",
       "items": [
-        "Outpatients: no routine sputum or blood cultures.",
-        "Inpatients, non-severe: cultures are not routine; send them if you start MRSA or Pseudomonas cover, or if the patient had either organism before, or was in hospital with IV antibiotics in the last 90 days.",
-        "Severe CAP: blood cultures and sputum Gram stain and culture before antibiotics; pneumococcal and Legionella urinary antigens.",
-        "Test for influenza (and SARS-CoV-2) when they are circulating; treat influenza in inpatients with oseltamivir whatever the duration of illness.",
-        "Procalcitonin: do not use it to decide whether to start antibiotics in radiological CAP.",
-        "Follow-up chest X-ray: ATS/IDSA advise against it routinely when symptoms resolve within 5 to 7 days. British (BTS) guidance suggests one at about 6 weeks for persisting symptoms or signs, or a higher risk of lung cancer (smokers, over 50). In India, a shadow that has not cleared also needs TB excluded."
+        {
+          "id": "i1",
+          "text": "Outpatients: no routine sputum or blood cultures."
+        },
+        {
+          "id": "i2",
+          "text": "Inpatients, non-severe: cultures are not routine; send them if you start MRSA or Pseudomonas cover, or if the patient had either organism before, or was in hospital with IV antibiotics in the last 90 days."
+        },
+        {
+          "id": "i3",
+          "text": "Severe CAP: blood cultures and sputum Gram stain and culture before antibiotics; pneumococcal and Legionella urinary antigens."
+        },
+        {
+          "id": "i4",
+          "text": "Test for influenza (and SARS-CoV-2) when they are circulating; treat influenza in inpatients with oseltamivir whatever the duration of illness."
+        },
+        {
+          "id": "i5",
+          "text": "Procalcitonin: do not use it to decide whether to start antibiotics in radiological CAP."
+        },
+        {
+          "id": "i6",
+          "text": "Follow-up chest X-ray: ATS/IDSA advise against it routinely when symptoms resolve within 5 to 7 days. British (BTS) guidance suggests one at about 6 weeks for persisting symptoms or signs, or a higher risk of lung cancer (smokers, over 50). In India, a shadow that has not cleared also needs TB excluded."
+        }
       ]
     },
     {
@@ -215,26 +239,41 @@
         "Regimen"
       ],
       "rows": [
-        [
-          "Outpatient, no comorbidity",
-          "Amoxicillin 1 g three times daily, or doxycycline 100 mg twice daily, or a macrolide (azithromycin 500 mg day 1 then 250 mg daily, or clarithromycin 500 mg twice daily) only where pneumococcal macrolide resistance is below 25%"
-        ],
-        [
-          "Outpatient with comorbidity (chronic heart, lung, liver or kidney disease, diabetes, alcohol use disorder, cancer, asplenia)",
-          "Amoxicillin-clavulanate (e.g., 875/125 mg twice daily) or cefpodoxime or cefuroxime, PLUS a macrolide or doxycycline; OR a respiratory fluoroquinolone alone (levofloxacin 750 mg daily or moxifloxacin 400 mg daily)"
-        ],
-        [
-          "Inpatient, non-severe",
-          "A beta-lactam (ceftriaxone 1 to 2 g daily, cefotaxime, ampicillin-sulbactam or ceftaroline) PLUS a macrolide (azithromycin 500 mg daily); OR a respiratory fluoroquinolone alone"
-        ],
-        [
-          "Inpatient, severe",
-          "A beta-lactam PLUS a macrolide, or a beta-lactam PLUS a respiratory fluoroquinolone"
-        ],
-        [
-          "Prior respiratory MRSA or Pseudomonas, or (severe CAP) recent hospitalisation with IV antibiotics plus local risk factors",
-          "Add MRSA cover (vancomycin or linezolid) and/or antipseudomonal cover (piperacillin-tazobactam, cefepime, ceftazidime, meropenem); culture and de-escalate at 48 hours if negative"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Outpatient, no comorbidity",
+            "Amoxicillin 1 g three times daily, or doxycycline 100 mg twice daily, or a macrolide (azithromycin 500 mg day 1 then 250 mg daily, or clarithromycin 500 mg twice daily) only where pneumococcal macrolide resistance is below 25%"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Outpatient with comorbidity (chronic heart, lung, liver or kidney disease, diabetes, alcohol use disorder, cancer, asplenia)",
+            "Amoxicillin-clavulanate (e.g., 875/125 mg twice daily) or cefpodoxime or cefuroxime, PLUS a macrolide or doxycycline; OR a respiratory fluoroquinolone alone (levofloxacin 750 mg daily or moxifloxacin 400 mg daily)"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Inpatient, non-severe",
+            "A beta-lactam (ceftriaxone 1 to 2 g daily, cefotaxime, ampicillin-sulbactam or ceftaroline) PLUS a macrolide (azithromycin 500 mg daily); OR a respiratory fluoroquinolone alone"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Inpatient, severe",
+            "A beta-lactam PLUS a macrolide, or a beta-lactam PLUS a respiratory fluoroquinolone"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Prior respiratory MRSA or Pseudomonas, or (severe CAP) recent hospitalisation with IV antibiotics plus local risk factors",
+            "Add MRSA cover (vancomycin or linezolid) and/or antipseudomonal cover (piperacillin-tazobactam, cefepime, ceftazidime, meropenem); culture and de-escalate at 48 hours if negative"
+          ]
+        }
       ]
     },
     {
@@ -398,41 +437,62 @@
         "ATS 2025 (not endorsed by IDSA)"
       ],
       "rows": [
-        [
-          "Imaging to diagnose CAP",
-          "Chest radiograph; lung ultrasound not addressed",
-          "New: lung ultrasound is an acceptable alternative to chest X-ray where the expertise exists"
-        ],
-        [
-          "Outpatient without comorbidity, positive respiratory virus test",
-          "Influenza-positive: give standard antibacterial treatment (strong); other viruses not addressed",
-          "New: suggest no empirical antibiotics"
-        ],
-        [
-          "Outpatient with comorbidity, or any inpatient (non-severe or severe), virus-positive",
-          "Influenza-positive: give standard antibacterial treatment (strong)",
-          "Suggest empirical antibiotics, for possible bacterial co-infection"
-        ],
-        [
-          "Duration, once clinically stable",
-          "At least 5 days in all (strong)",
-          "Outpatients and non-severe inpatients: under 5 days, minimum 3. Severe CAP: 5 days or more (strong)"
-        ],
-        [
-          "Corticosteroids, non-severe CAP",
-          "Not routinely (strong)",
-          "Recommend against (strong): unchanged"
-        ],
-        [
-          "Corticosteroids, severe CAP",
-          "Suggest not routinely (also not in severe influenza)",
-          "Changed: suggest giving them, except in influenza"
-        ],
-        [
-          "Empirical regimens, severity criteria, MRSA and Pseudomonas cover",
-          "Set out in 2019",
-          "Not re-addressed: the 2019 advice stands"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Imaging to diagnose CAP",
+            "Chest radiograph; lung ultrasound not addressed",
+            "New: lung ultrasound is an acceptable alternative to chest X-ray where the expertise exists"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Outpatient without comorbidity, positive respiratory virus test",
+            "Influenza-positive: give standard antibacterial treatment (strong); other viruses not addressed",
+            "New: suggest no empirical antibiotics"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Outpatient with comorbidity, or any inpatient (non-severe or severe), virus-positive",
+            "Influenza-positive: give standard antibacterial treatment (strong)",
+            "Suggest empirical antibiotics, for possible bacterial co-infection"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Duration, once clinically stable",
+            "At least 5 days in all (strong)",
+            "Outpatients and non-severe inpatients: under 5 days, minimum 3. Severe CAP: 5 days or more (strong)"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Corticosteroids, non-severe CAP",
+            "Not routinely (strong)",
+            "Recommend against (strong): unchanged"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Corticosteroids, severe CAP",
+            "Suggest not routinely (also not in severe influenza)",
+            "Changed: suggest giving them, except in influenza"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Empirical regimens, severity criteria, MRSA and Pseudomonas cover",
+            "Set out in 2019",
+            "Not re-addressed: the 2019 advice stands"
+          ]
+        }
       ]
     },
     {
@@ -518,14 +578,38 @@
       "type": "summary",
       "id": "b-cap-summary",
       "points": [
-        "CAP = lower respiratory symptoms + a new infiltrate. Pneumococcus is the commonest bacterial cause; viruses are as common; most cases never get an organism.",
-        "CURB-65 or PSI (ATS/IDSA prefer PSI) guide the site of care; judgement overrides the score.",
-        "Severe CAP: vasopressors or ventilation (major), or 3 or more minor criteria.",
-        "Healthy outpatient: amoxicillin or doxycycline. Inpatient: beta-lactam plus macrolide.",
-        "MRSA or Pseudomonas cover only for a previous isolate or validated risk; HCAP is gone.",
-        "Treat until clinically stable: at least 5 days (ATS/IDSA 2019); ATS 2025 suggests 3 to under 5 days in non-severe CAP that has stabilised, 5 or more in severe CAP.",
-        "What changed (ATS 2025, not endorsed by IDSA): lung ultrasound accepted for diagnosis; no antibiotics for a virus-positive outpatient without comorbidity; steroids suggested in severe CAP except influenza; 3 to under 5 days once stable in non-severe CAP.",
-        "India: report urea, not BUN (cut-off about 42 mg/dL, 7 mmol/L); avoid empirical fluoroquinolones because of TB; think melioidosis, scrub typhus, leptospirosis and H1N1."
+        {
+          "id": "p1",
+          "text": "CAP = lower respiratory symptoms + a new infiltrate. Pneumococcus is the commonest bacterial cause; viruses are as common; most cases never get an organism."
+        },
+        {
+          "id": "p2",
+          "text": "CURB-65 or PSI (ATS/IDSA prefer PSI) guide the site of care; judgement overrides the score."
+        },
+        {
+          "id": "p3",
+          "text": "Severe CAP: vasopressors or ventilation (major), or 3 or more minor criteria."
+        },
+        {
+          "id": "p4",
+          "text": "Healthy outpatient: amoxicillin or doxycycline. Inpatient: beta-lactam plus macrolide."
+        },
+        {
+          "id": "p5",
+          "text": "MRSA or Pseudomonas cover only for a previous isolate or validated risk; HCAP is gone."
+        },
+        {
+          "id": "p6",
+          "text": "Treat until clinically stable: at least 5 days (ATS/IDSA 2019); ATS 2025 suggests 3 to under 5 days in non-severe CAP that has stabilised, 5 or more in severe CAP."
+        },
+        {
+          "id": "p7",
+          "text": "What changed (ATS 2025, not endorsed by IDSA): lung ultrasound accepted for diagnosis; no antibiotics for a virus-positive outpatient without comorbidity; steroids suggested in severe CAP except influenza; 3 to under 5 days once stable in non-severe CAP."
+        },
+        {
+          "id": "p8",
+          "text": "India: report urea, not BUN (cut-off about 42 mg/dL, 7 mmol/L); avoid empirical fluoroquinolones because of TB; think melioidosis, scrub typhus, leptospirosis and H1N1."
+        }
       ]
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "topic": {
     "slug": "diabetic-ketoacidosis",
     "title": "Diabetic ketoacidosis",
@@ -75,18 +75,27 @@
         "Criterion"
       ],
       "rows": [
-        [
-          "D: diabetes or hyperglycaemia",
-          "Glucose 200 mg/dL (11.1 mmol/L) or more, OR a known history of diabetes whatever the glucose"
-        ],
-        [
-          "K: ketosis",
-          "Blood beta-hydroxybutyrate 3.0 mmol/L or more, or urine ketones 2+ or more"
-        ],
-        [
-          "A: acidosis",
-          "pH below 7.3 and/or bicarbonate below 18 mmol/L (18 mEq/L)"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "D: diabetes or hyperglycaemia",
+            "Glucose 200 mg/dL (11.1 mmol/L) or more, OR a known history of diabetes whatever the glucose"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "K: ketosis",
+            "Blood beta-hydroxybutyrate 3.0 mmol/L or more, or urine ketones 2+ or more"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "A: acidosis",
+            "pH below 7.3 and/or bicarbonate below 18 mmol/L (18 mEq/L)"
+          ]
+        }
       ]
     },
     {
@@ -127,41 +136,62 @@
         "HHS"
       ],
       "rows": [
-        [
-          "Typical patient",
-          "Type 1 (any age), also type 2",
-          "Older, type 2"
-        ],
-        [
-          "Onset",
-          "Hours to a day",
-          "Days to weeks"
-        ],
-        [
-          "Glucose",
-          "200 mg/dL (11.1 mmol/L) or more, or known diabetes (can be normal)",
-          "600 mg/dL (33.3 mmol/L) or more"
-        ],
-        [
-          "Ketones",
-          "Beta-hydroxybutyrate 3.0 mmol/L or more",
-          "Little (below 3.0 mmol/L)"
-        ],
-        [
-          "Acidosis",
-          "pH below 7.3 and/or bicarbonate below 18",
-          "pH 7.3 or more, bicarbonate 15 or more"
-        ],
-        [
-          "Osmolality",
-          "Variable",
-          "Markedly raised: effective osmolality (2 × Na + glucose, in mmol/L; glucose mg/dL ÷ 18) above 300, or total above 320 mOsm/kg"
-        ],
-        [
-          "Main danger",
-          "Acidosis, potassium shifts, cerebral oedema (young)",
-          "Dehydration, thrombosis, altered consciousness"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Typical patient",
+            "Type 1 (any age), also type 2",
+            "Older, type 2"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Onset",
+            "Hours to a day",
+            "Days to weeks"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Glucose",
+            "200 mg/dL (11.1 mmol/L) or more, or known diabetes (can be normal)",
+            "600 mg/dL (33.3 mmol/L) or more"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Ketones",
+            "Beta-hydroxybutyrate 3.0 mmol/L or more",
+            "Little (below 3.0 mmol/L)"
+          ]
+        },
+        {
+          "id": "r5",
+          "cells": [
+            "Acidosis",
+            "pH below 7.3 and/or bicarbonate below 18",
+            "pH 7.3 or more, bicarbonate 15 or more"
+          ]
+        },
+        {
+          "id": "r6",
+          "cells": [
+            "Osmolality",
+            "Variable",
+            "Markedly raised: effective osmolality (2 × Na + glucose, in mmol/L; glucose mg/dL ÷ 18) above 300, or total above 320 mOsm/kg"
+          ]
+        },
+        {
+          "id": "r7",
+          "cells": [
+            "Main danger",
+            "Acidosis, potassium shifts, cerebral oedema (young)",
+            "Dehydration, thrombosis, altered consciousness"
+          ]
+        }
       ]
     },
     {
@@ -176,11 +206,26 @@
       "id": "b-dka-assess",
       "style": "bullet",
       "items": [
-        "Capillary glucose and blood ketones (beta-hydroxybutyrate) hourly at the bedside.",
-        "Venous blood gas (pH, bicarbonate) and potassium at baseline, then every 1 to 2 hours at first, then every 2 to 4 hours. Arterial samples are not needed for monitoring.",
-        "Anion gap = Na minus (Cl + HCO3). Corrected sodium: add about 1.6 mmol/L for every 100 mg/dL (5.6 mmol/L) of glucose above 100 mg/dL (some use 2.4).",
-        "Find the precipitant: ECG, troponin if indicated, cultures, chest X-ray, urine, lipase if abdominal pain persists after acidosis improves.",
-        "Severe DKA (JBDS): ketones above 6 mmol/L, bicarbonate below 5, pH below 7.0, potassium below 3.5 on admission, GCS below 12, SpO2 below 92%, systolic BP below 90, heart rate above 100 or below 60, anion gap above 16. Any one: HDU or ICU."
+        {
+          "id": "i1",
+          "text": "Capillary glucose and blood ketones (beta-hydroxybutyrate) hourly at the bedside."
+        },
+        {
+          "id": "i2",
+          "text": "Venous blood gas (pH, bicarbonate) and potassium at baseline, then every 1 to 2 hours at first, then every 2 to 4 hours. Arterial samples are not needed for monitoring."
+        },
+        {
+          "id": "i3",
+          "text": "Anion gap = Na minus (Cl + HCO3). Corrected sodium: add about 1.6 mmol/L for every 100 mg/dL (5.6 mmol/L) of glucose above 100 mg/dL (some use 2.4)."
+        },
+        {
+          "id": "i4",
+          "text": "Find the precipitant: ECG, troponin if indicated, cultures, chest X-ray, urine, lipase if abdominal pain persists after acidosis improves."
+        },
+        {
+          "id": "i5",
+          "text": "Severe DKA (JBDS): ketones above 6 mmol/L, bicarbonate below 5, pH below 7.0, potassium below 3.5 on admission, GCS below 12, SpO2 below 92%, systolic BP below 90, heart rate above 100 or below 60, anion gap above 16. Any one: HDU or ICU."
+        }
       ]
     },
     {
@@ -340,42 +385,54 @@
       "id": "b-dka-other",
       "style": "bullet",
       "items": [
-        [
-          {
-            "text": "Bicarbonate: ",
-            "bold": true
-          },
-          {
-            "text": "only if pH is below 7.0. It has not improved outcomes above that, and it worsens hypokalaemia."
-          }
-        ],
-        [
-          {
-            "text": "Phosphate: ",
-            "bold": true
-          },
-          {
-            "text": "not routine; replace if below 1.0 mg/dL (0.32 mmol/L), or with cardiac dysfunction, respiratory weakness or haemolysis."
-          }
-        ],
-        [
-          {
-            "text": "Resolution: ",
-            "bold": true
-          },
-          {
-            "text": "beta-hydroxybutyrate below 0.6 mmol/L and venous pH 7.3 or more (or bicarbonate 18 mmol/L or more). Glucose alone does not define resolution: it normalises long before the ketones clear."
-          }
-        ],
-        [
-          {
-            "text": "Cerebral oedema: ",
-            "bold": true
-          },
-          {
-            "text": "mainly in children and young adults; headache, falling GCS, bradycardia. Avoid a fast fall in osmolality; treat with mannitol or hypertonic saline."
-          }
-        ]
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Bicarbonate: ",
+              "bold": true
+            },
+            {
+              "text": "only if pH is below 7.0. It has not improved outcomes above that, and it worsens hypokalaemia."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Phosphate: ",
+              "bold": true
+            },
+            {
+              "text": "not routine; replace if below 1.0 mg/dL (0.32 mmol/L), or with cardiac dysfunction, respiratory weakness or haemolysis."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Resolution: ",
+              "bold": true
+            },
+            {
+              "text": "beta-hydroxybutyrate below 0.6 mmol/L and venous pH 7.3 or more (or bicarbonate 18 mmol/L or more). Glucose alone does not define resolution: it normalises long before the ketones clear."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Cerebral oedema: ",
+              "bold": true
+            },
+            {
+              "text": "mainly in children and young adults; headache, falling GCS, bradycardia. Avoid a fast fall in osmolality; treat with mannitol or hypertonic saline."
+            }
+          ]
+        }
       ]
     },
     {
@@ -406,19 +463,23 @@
       "presentation": "A 19-year-old with type 1 diabetes has vomited for a day and stopped insulin because she was not eating. Drowsy, deep sighing breaths, HR 118, BP 98/60. Glucose 486 mg/dL (27.0 mmol/L), beta-hydroxybutyrate 5.8 mmol/L, venous pH 7.08, bicarbonate 7 mmol/L, potassium 4.2 mmol/L.",
       "steps": [
         {
+          "id": "s1",
           "prompt": "What comes first?",
           "reveal": "One litre of isotonic crystalloid over the first hour, after a cannula and bloods. Fluids before insulin."
         },
         {
+          "id": "s2",
           "prompt": "Potassium is 4.2. Start insulin? With what?",
           "reveal": "Yes: fixed-rate IV insulin 0.1 unit/kg/h, with 20 to 30 mmol potassium in each litre. Her heart rate above 100 is a JBDS severity marker, so she goes to HDU; recheck potassium within 1 to 2 hours."
         },
         {
+          "id": "s3",
           "prompt": "pH is 7.08. Bicarbonate?",
           "reveal": "No: only below pH 7.0. Fluids and insulin will correct the acidosis.",
           "questionId": "q-dka-bicarb"
         },
         {
+          "id": "s4",
           "prompt": "At hour 6, glucose is 230 mg/dL (12.8 mmol/L), ketones 3.1 mmol/L. Next?",
           "reveal": "Add dextrose 10% and continue insulin. She is not resolved until ketones are below 0.6 and pH is 7.3 or more.",
           "questionId": "q-dka-dextrose"
@@ -489,14 +550,38 @@
       "type": "summary",
       "id": "b-dka-summary",
       "points": [
-        "DKA = D (glucose 200 mg/dL [11.1 mmol/L] or more, or known diabetes) + K (beta-hydroxybutyrate 3.0 or more) + A (pH below 7.3 and/or bicarbonate below 18).",
-        "SGLT2 inhibitors cause euglycaemic DKA: check ketones whatever the glucose.",
-        "Fluids first: isotonic crystalloid at 500 to 1000 mL/h for the first 2 to 4 hours; saline or a balanced crystalloid.",
-        "Potassium below 3.5: hold insulin and replace. Total-body potassium is always low.",
-        "Insulin 0.1 unit/kg/h; add dextrose when glucose is below 250 mg/dL (13.9 mmol/L); keep insulin until ketones are below 0.6 and pH is 7.3 or more.",
-        "Bicarbonate only below pH 7.0. Urine dipsticks mislead during treatment.",
-        "Overlap SC basal insulin 1 to 2 h before stopping the drip.",
-        "India: missed insulin, late type 1 presentations, mucormycosis and melioidosis."
+        {
+          "id": "p1",
+          "text": "DKA = D (glucose 200 mg/dL [11.1 mmol/L] or more, or known diabetes) + K (beta-hydroxybutyrate 3.0 or more) + A (pH below 7.3 and/or bicarbonate below 18)."
+        },
+        {
+          "id": "p2",
+          "text": "SGLT2 inhibitors cause euglycaemic DKA: check ketones whatever the glucose."
+        },
+        {
+          "id": "p3",
+          "text": "Fluids first: isotonic crystalloid at 500 to 1000 mL/h for the first 2 to 4 hours; saline or a balanced crystalloid."
+        },
+        {
+          "id": "p4",
+          "text": "Potassium below 3.5: hold insulin and replace. Total-body potassium is always low."
+        },
+        {
+          "id": "p5",
+          "text": "Insulin 0.1 unit/kg/h; add dextrose when glucose is below 250 mg/dL (13.9 mmol/L); keep insulin until ketones are below 0.6 and pH is 7.3 or more."
+        },
+        {
+          "id": "p6",
+          "text": "Bicarbonate only below pH 7.0. Urine dipsticks mislead during treatment."
+        },
+        {
+          "id": "p7",
+          "text": "Overlap SC basal insulin 1 to 2 h before stopping the drip."
+        },
+        {
+          "id": "p8",
+          "text": "India: missed insulin, late type 1 presentations, mucormycosis and melioidosis."
+        }
       ]
     }
   ],

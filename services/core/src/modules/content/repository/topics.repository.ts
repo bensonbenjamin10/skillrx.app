@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { TopicDocument } from '@skillrx/contracts';
+import { type TopicDocument, type TopicDocumentV1, upgradeStored } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
 import { and, asc, desc, eq, getTableColumns, inArray, isNotNull, sql } from 'drizzle-orm';
@@ -113,7 +113,7 @@ export class DrizzleTopics implements Topics {
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
       .where(eq(topics.slug, slug))
       .limit(1);
-    return r ? { slug: r.slug, version: toVersion(r.version), document: r.document as TopicDocument } : null;
+    return r ? { slug: r.slug, version: toVersion(r.version), document: upgradeStored(r.document as TopicDocument | TopicDocumentV1) } : null;
   }
 
   async liveSlugs(slugs: readonly string[]): Promise<string[]> {
@@ -126,9 +126,10 @@ export class DrizzleTopics implements Topics {
     return rows.map((r) => r.slug);
   }
 
+  /** A version's document as v2: a version stored as v1 is upgraded for reading, its stored row untouched (ADR-0008 §1). */
   async document(versionId: string): Promise<TopicDocument | null> {
     const [r] = await this.handle.db.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
-    return (r?.d as TopicDocument | undefined) ?? null;
+    return r ? upgradeStored(r.d as TopicDocument | TopicDocumentV1) : null;
   }
 
   async stored(versionId: string): Promise<{ document: unknown; contentHash: string } | null> {

@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
 import { Callout } from './blocks/Callout';
 import { CaseView } from './blocks/CaseView';
-import { FigureView } from './blocks/FigureView';
 import { Heading } from './blocks/Heading';
 import { ListView } from './blocks/ListView';
 import { MarginMark } from './blocks/MarginMark';
@@ -45,8 +44,6 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
       return <Callout block={b} pageRef={pageRef} />;
     case 'table':
       return <TableView block={b} pageRef={pageRef} />;
-    case 'figure':
-      return <FigureView block={b} pageRef={pageRef} />;
     case 'list':
     case 'summary':
       return <ListView block={b} pageRef={pageRef} />;
@@ -56,6 +53,14 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
       return <AlgorithmView block={b} pageRef={pageRef} />;
     case 'question':
       return question(b.questionId);
+    // Media (ADR-0008) is refused at sign-off until the media library and these views are built and their boards
+    // approved, so a live note never holds one; a media slot is a draft's plan and never reaches a reader.
+    case 'image':
+    case 'labelled-image':
+    case 'video':
+    case 'active-lesson':
+    case 'media-slot':
+      return null;
   }
 }
 

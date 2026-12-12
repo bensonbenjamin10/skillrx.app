@@ -1,4 +1,4 @@
-import type { TopicDocument } from '@skillrx/contracts';
+import { MEDIA_BLOCK_TYPES, type TopicDocument } from '@skillrx/contracts';
 
 /**
  * The canonical text of a document: object keys sorted at every level, undefined left out, no whitespace. Two
@@ -76,4 +76,18 @@ export function removedIdIssues(removed: readonly string[], accepted: readonly s
     extra.length ? `${extra.map((id) => `"${id}"`).join(', ')} ${extra.length > 1 ? 'are' : 'is'} not removed` : '',
   ].filter(Boolean);
   return [{ path: 'acceptRemovedBlockIds', message: `list exactly the removed block ids: ${parts.join('; ')}` }];
+}
+
+/**
+ * What publish refuses about media (ADR-0008 §1, §11): a media slot is a draft's plan, never something learners see;
+ * and media blocks need the media library (`content.media`, its pins and the reader's media views), which is not
+ * built yet, so until it is no version with media can go live. A draft may hold both.
+ */
+export function publishMediaIssues(doc: TopicDocument): StabilityIssue[] {
+  const media = new Set<string>(MEDIA_BLOCK_TYPES);
+  return doc.blocks.flatMap((b, i) => {
+    if (b.type === 'media-slot') return [{ path: `blocks.${i}`, message: `"${b.id}" is a media slot (${b.wants}: ${b.teaches}); replace it with the ${b.wants} or remove it before sign-off` }];
+    if (media.has(b.type)) return [{ path: `blocks.${i}`, message: `"${b.id}" is a ${b.type}; media cannot go live until the media library is built (ADR-0008 §4)` }];
+    return [];
+  });
 }

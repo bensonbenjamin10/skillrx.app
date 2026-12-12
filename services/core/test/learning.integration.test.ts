@@ -185,14 +185,14 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
     const phoneSave = (await put('b-india', new Date())).json.position;
     expect(phoneSave.blockId).toBe('b-india');
     await new Promise((r) => setTimeout(r, 20));
-    // The tablet saw b-figure just now, by its clock 20 minutes ago.
-    const tabletSave = await put('b-figure', new Date(Date.now() + slow), tablet, slow);
-    expect(tabletSave.json.position.blockId).toBe('b-figure');
+    // The tablet saw b-cycle just now, by its clock 20 minutes ago.
+    const tabletSave = await put('b-cycle', new Date(Date.now() + slow), tablet, slow);
+    expect(tabletSave.json.position.blockId).toBe('b-cycle');
     expect(new Date(tabletSave.json.position.at).getTime()).toBeGreaterThan(new Date(phoneSave.at).getTime());
     // And its save from before the phone's, by the same slow clock, still loses.
     const stale = await put('b-steps', new Date(Date.now() + slow - 60_000), tablet, slow);
-    expect(stale.json.position.blockId).toBe('b-figure');
-    expect((await call('GET', `${L}/state`)).json.position.blockId).toBe('b-figure');
+    expect(stale.json.position.blockId).toBe('b-cycle');
+    expect((await call('GET', `${L}/state`)).json.position.blockId).toBe('b-cycle');
   });
 
   it('8. a republish that keeps the questions keeps the answers: marks, the warm-up done and the quick checks answered', async () => {
@@ -203,7 +203,7 @@ describe('a doctor reads a topic: warm-up, reading, an in-note question, the exp
     expect(after.marks).toEqual(before.marks);
     expect(after.attempts).toEqual(before.attempts);
     expect(after.attempts.some((a: Json) => a.phase === 'warmup' && a.questionId === 'q-order')).toBe(true);
-    expect(after.position.blockId).toBe('b-figure');
+    expect(after.position.blockId).toBe('b-cycle');
     // The warm-up question answered in version 1 is practice in version 2: it is not counted twice.
     const again = await answer({ questionId: 'q-order', phase: 'warmup', chosen: 'A', confidence: 'sure' });
     expect(again.json).toMatchObject({ attempt: { counted: false, correct: true } });

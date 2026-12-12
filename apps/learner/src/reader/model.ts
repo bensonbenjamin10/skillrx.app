@@ -73,7 +73,8 @@ export const questionIndex = (topic: TopicRead): Map<string, Question> => new Ma
 export function blockNoun(b: Block | undefined): string {
   if (!b) return 'the note';
   if (b.type === 'pearl' || b.type === 'trap' || b.type === 'table' || b.type === 'algorithm' || b.type === 'summary' || b.type === 'mnemonic') return `the ${b.type}`;
-  if (b.type === 'figure') return 'the figure';
+  if (b.type === 'image' || b.type === 'labelled-image') return 'the picture';
+  if (b.type === 'video') return 'the video';
   if (b.type === 'india') return 'the India note';
   return 'where it’s taught';
 }

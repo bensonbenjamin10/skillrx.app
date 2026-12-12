@@ -1,9 +1,7 @@
-import { DEFAULT_CONTENT_ASSET_HOSTS, topicDocument } from '@skillrx/contracts';
-import type { Env } from '../../../config/env';
+import { TopicDocument } from '@skillrx/contracts';
 
-/** The topic-document schema this deployment runs: the contract's rules with its asset hosts (CONTENT_ASSET_HOSTS). */
+/** The topic-document schema the content services check against (the import contract), injectable for tests. */
 export const DOCUMENT_SCHEMA = Symbol('DOCUMENT_SCHEMA');
-export type DocumentSchema = ReturnType<typeof topicDocument>;
+export type DocumentSchema = typeof TopicDocument;
 
-export const documentSchemaFor = (env: Pick<Env, 'CONTENT_ASSET_HOSTS'>): DocumentSchema =>
-  topicDocument({ assetHosts: env.CONTENT_ASSET_HOSTS.length ? env.CONTENT_ASSET_HOSTS : DEFAULT_CONTENT_ASSET_HOSTS });
+export const documentSchemaFor = (): DocumentSchema => TopicDocument;
