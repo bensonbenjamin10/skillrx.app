@@ -3,6 +3,7 @@ export { ContentModule } from './content.module';
 export { AnswerKeyService, type LiveAnswerKey, type NoteFacts } from './service/answer-key.service';
 export { TopicMapService } from './service/topic-map.service';
 export { CardMaterialService, type CardMaterial } from './service/card-material.service';
+export { MEANING_FLOOR, type QueryVector, SearchReadService, type SearchScope, type SectionResult } from './service/search-read.service';
 export {
   IMAGE_TOOLS,
   type ImageInfo,

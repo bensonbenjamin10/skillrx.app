@@ -35,7 +35,101 @@ export type SearchReindexBody = z.infer<typeof SearchReindexBody>;
 export const SearchReindexResponse = z.object({ reset: z.number().int().nonnegative(), status: SearchIndexStatus });
 export type SearchReindexResponse = z.infer<typeof SearchReindexResponse>;
 
+
+
+/**
+ * Doctor search (R1-23, canon 07): what the doctor typed, scoped by the server to their learning specialty's books
+ * and their depth. POST so the words never sit in a URL (logs, proxies); it reads only and meters nothing.
+ */
+export const SEARCH_QUERY_MIN = 2;
+export const SEARCH_QUICK_MAX = 100;
+export const SEARCH_QUERY_MAX = 300;
+/** Characters of a passage shown around its first match. */
+export const SEARCH_EXCERPT_MAX = 180;
+/** Hits per section in `all`, and per page when one scope is searched. */
+export const SEARCH_PREVIEW = 3;
+export const SEARCH_PAGE = 10;
+/** The deepest a doctor can page: past this, the words need narrowing. */
+export const SEARCH_CURSOR_MAX = 100;
+
+const Query = (max: number) => z.string().trim().min(SEARCH_QUERY_MIN).max(max);
+
+/** The quick pass while typing: keywords only, no model. */
+export const SearchQuickBody = z.strictObject({ q: Query(SEARCH_QUICK_MAX) });
+export type SearchQuickBody = z.infer<typeof SearchQuickBody>;
+
+const TopicRef = z.object({ slug: Slug, title: z.string() });
+/** [from, to) character offsets of the doctor's words in a title or excerpt, for bolding. */
+export const MatchRange = z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]);
+export type MatchRange = z.infer<typeof MatchRange>;
+
+export const SearchQuickResponse = z.object({
+  topics: z.array(TopicRef.extend({ chapter: z.object({ number: z.number().int(), title: z.string() }), matches: z.array(MatchRange) })),
+  /** Headings of the notes: open the topic at `anchor`. */
+  sections: z.array(z.object({ topic: TopicRef, anchor: z.string(), title: z.string(), matches: z.array(MatchRange) })),
+});
+export type SearchQuickResponse = z.infer<typeof SearchQuickResponse>;
+
+/** `concepts` and `saved` answer `unavailable` until concept links (R1-20) and saves (R1-22) exist. */
+export const SearchScope = z.enum(['all', 'notes', 'questions', 'concepts', 'saved']);
+export type SearchScope = z.infer<typeof SearchScope>;
+
+/** `cursor`: the opaque `next` of the previous page of the same scope. */
+export const SearchBody = z.strictObject({ q: Query(SEARCH_QUERY_MAX), scope: SearchScope.default('all'), cursor: z.string().max(16).optional() });
+export type SearchBody = z.infer<typeof SearchBody>;
+
+/** How a hit was found: the doctor's words, their meaning (the model), or both. */
+export const MatchedBy = z.enum(['keyword', 'meaning', 'both']);
+export type MatchedBy = z.infer<typeof MatchedBy>;
+
+export const SearchNoteHit = z.object({
+  topic: TopicRef,
+  chapter: z.object({ number: z.number().int(), title: z.string() }),
+  /** Open the reader here (ADR-0008 anchor): the block, and the row, item or node the passage starts at. */
+  anchor: z.object({ block: z.string(), part: z.string().nullable() }),
+  blockType: z.string(),
+  /** "Diagnosis › Duke criteria". */
+  section: z.string().nullable(),
+  excerpt: z.string().max(SEARCH_EXCERPT_MAX + 2),
+  matches: z.array(MatchRange),
+  /** "H21 p.1045", or null when the block has no page. */
+  page: z.string().nullable(),
+  matchedBy: MatchedBy,
+});
+export type SearchNoteHit = z.infer<typeof SearchNoteHit>;
+
+export const SearchQuestionHit = z.object({
+  topic: TopicRef,
+  questionId: z.string(),
+  /** The block that asks it (a question block, or a case); null for a note indexed before this was recorded. */
+  block: z.string().nullable(),
+  section: z.string().nullable(),
+  /** The stem only: never options, answers or explanations. */
+  excerpt: z.string().max(SEARCH_EXCERPT_MAX + 2),
+  matches: z.array(MatchRange),
+  matchedBy: MatchedBy,
+});
+export type SearchQuestionHit = z.infer<typeof SearchQuestionHit>;
+
+/** Each section stands alone: one that fails never blanks the others. */
+const Section = <T extends z.ZodType>(item: T) =>
+  z.object({ state: z.enum(['ok', 'no_match', 'unavailable']), items: z.array(item), next: z.string().nullable() });
+
+export const SearchResponse = z.object({
+  /** Book searched, as the doctor knows it ("Harrison's 21e"); null when nothing is published for their specialty. */
+  book: z.string().nullable(),
+  /** True when the meaning leg was skipped (no model, timeout): results are by keywords only. */
+  degraded: z.boolean(),
+  notes: Section(SearchNoteHit).optional(),
+  questions: Section(SearchQuestionHit).optional(),
+  concepts: Section(z.never()).optional(),
+  saved: Section(z.never()).optional(),
+});
+export type SearchResponse = z.infer<typeof SearchResponse>;
+
 export const searchRoutes = {
+  quick: route({ method: 'POST', path: '/v1/search/quick', body: SearchQuickBody, response: SearchQuickResponse, auth: true }),
+  search: route({ method: 'POST', path: '/v1/search', body: SearchBody, response: SearchResponse, auth: true }),
   indexStatus: route({ method: 'GET', path: '/v1/admin/search/index', response: SearchIndexStatus, admin: true }),
   reindex: route({ method: 'POST', path: '/v1/admin/search/reindex', body: SearchReindexBody, response: SearchReindexResponse, admin: true }),
 } as const;

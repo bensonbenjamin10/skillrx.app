@@ -8,6 +8,7 @@ import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
 import { GOAL_HISTORY, PROFILES, REMINDER_AUDIENCE, REMINDERS } from './repository/profiles';
 import { DrizzleProfiles } from './repository/profiles.repository';
+import { DoctorStudyService } from './service/doctor-study.service';
 import { DoctorZoneService } from './service/doctor-zone.service';
 import { LibraryService } from './service/library.service';
 import { PlanSources } from './service/plan-sources.service';
@@ -18,13 +19,14 @@ import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
 
 /**
- * The part of the path context with no dependencies on other contexts: the profile store, the doctor's zone and which
- * topic is the taster. PathModule builds on it; the billing context imports it (the meter needs the zone and the
+ * The part of the path context that depends on no other context but the curriculum catalogue: the profile store, the
+ * doctor's zone and study (search's scope), and which topic is the taster. PathModule builds on it; the billing context imports it (the meter needs the zone and the
  * taster) without importing the planner, which reads learning, which asks billing before it records progress.
  */
 @Module({
-  providers: [TasterService, DoctorZoneService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }, { provide: REMINDER_AUDIENCE, useExisting: PROFILES }, ReminderAudienceService],
-  exports: [TasterService, DoctorZoneService, PROFILES, REMINDERS, GOAL_HISTORY, ReminderAudienceService],
+  imports: [CurriculumModule],
+  providers: [TasterService, DoctorZoneService, DoctorStudyService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }, { provide: REMINDER_AUDIENCE, useExisting: PROFILES }, ReminderAudienceService],
+  exports: [TasterService, DoctorZoneService, DoctorStudyService, PROFILES, REMINDERS, GOAL_HISTORY, ReminderAudienceService],
 })
 export class PathCoreModule {}
 

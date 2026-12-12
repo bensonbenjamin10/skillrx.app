@@ -28,6 +28,9 @@ import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
 import { SearchIndexer } from './service/search-indexer.service';
 import { SearchIndexService } from './service/search-index.service';
+import { SearchReadService } from './service/search-read.service';
+import { SEARCH_READS } from './repository/search-reads';
+import { DrizzleSearchReads } from './repository/search-reads.repository';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
@@ -46,12 +49,14 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     VideoService,
     SearchIndexer,
     SearchIndexService,
+    SearchReadService,
+    { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [AnswerKeyService, CardMaterialService, TopicMapService],
+  exports: [AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService],
 })
 export class ContentModule {}

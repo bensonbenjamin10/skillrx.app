@@ -8,5 +8,7 @@ note.
 - `h-ie-duke`: active lesson `b-ie-duke-lesson` (applying the Duke criteria). Video held: a short TEE clip of a mobile
   vegetation (under 90 s, creator captions) or a labelled TEE still; a vegetation is defined by moving with the leaflet.
   Waits for a clip a doctor has watched.
+  13 Dec 2026: skipped for now (Benson). Candidate: 8XLDciuXxfs, Fantastic Echocardiography, 68 s, TEE of an infected
+  mechanical mitral valve (vegetations and abscess), auto-generated captions only; it fits `b-ie-duke-lesson`'s case.
 - `h-ie-treat`: none. Regimens and surgical indications are tables and lists; nothing to see.
 - `h-ie-india`: none. Prophylaxis and RHD are decisions in prose.
