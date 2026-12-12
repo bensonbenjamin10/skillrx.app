@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ContentId, Sha256 } from './content-blocks';
 import { MediaSource } from './content-media';
 import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoPoster, VideoTranscript } from './media-video';
+import { ImportLessonBody, LessonIdParams, LessonRun, NoteLessonParams } from './media-lesson';
 import { route } from './route';
 
 /**
@@ -120,5 +121,7 @@ export const mediaRoutes = {
   importVideo: route({ method: 'PUT', path: `${admin}/videos/:id`, params: VideoIdParams, body: ImportVideoBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
   playVideo: route({ method: 'POST', path: '/v1/topics/:topic/videos/:id/play', params: NoteVideoParams, body: PlayVideoBody, response: VideoGrant, auth: true }),
   transcript: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/transcript', params: NoteVideoParams, response: VideoTranscript, auth: true }),
+  importLesson: route({ method: 'PUT', path: `${admin}/lessons/:id`, params: LessonIdParams, body: ImportLessonBody, response: AdminMedia, admin: true }),
+  runLesson: route({ method: 'POST', path: '/v1/topics/:topic/lessons/:id/run', params: NoteLessonParams, response: LessonRun, auth: true }),
   videoPoster: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/poster', params: NoteVideoParams, response: VideoPoster, auth: true }),
 } as const;

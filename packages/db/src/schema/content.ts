@@ -142,8 +142,9 @@ export const audit = content.table(
  * signed-off asset cannot change behind its pin: an entry's `sha256` never changes once set (a new file is a new id).
  *
  * `variants`: the stored sizes of an image, `[{ width, height, bytes, key }]` (WebP; keys `media/<sha256>/<width>.webp`).
- * `provenance`: the MediaSource it was imported under. `provider` and `provider_ref`: where a video or lesson plays
- * from (read only by its adapter); null for an image, which we serve ourselves.
+ * `provenance`: the MediaSource it was imported under. `provider` and `provider_ref`: where a video plays from (read only
+ * by its adapter). An active lesson has no provider; its `provider_ref` is its package contentHash, and its files are in
+ * our bucket under `active/<contentHash>/`. Both null for an image, which we serve ourselves.
  */
 export const media = content.table(
   'media',
@@ -172,5 +173,7 @@ export const media = content.table(
     check('media_status_ck', sql`${t.status} in ('ready', 'processing', 'unavailable')`),
     check('media_image_size_ck', sql`${t.kind} <> 'image' or (${t.width} > 0 and ${t.height} > 0)`),
     check('media_video_ck', sql`${t.kind} <> 'video' or (${t.provider} in ('youtube', 'cloudflare-stream', 'vimeo') and ${t.providerRef} is not null and ${t.title} is not null and ${t.durationSec} > 0)`),
+    // An active lesson plays from our bucket: no host, its package contentHash as the reference (ADR-0008 §6).
+    check('media_lesson_ck', sql`${t.kind} <> 'active-lesson' or (${t.provider} is null and ${t.providerRef} ~ '^[0-9a-f]{64}$' and ${t.title} is not null and ${t.durationSec} > 0)`),
   ],
 );
