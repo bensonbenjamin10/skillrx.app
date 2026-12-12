@@ -33,7 +33,7 @@ export const ReaderPanelOpen = createContext(false);
 export function useReaderLayout(panelOpen?: boolean): ReaderLayout {
   const { width, height } = useWindowDimensions();
   const inside = useContext(ReaderPanelOpen);
-  return readerLayoutFor(width, panelOpen ?? inside, height);
+  return readerLayoutFor(width, panelOpen ?? inside, height, Platform.OS === 'web');
 }
 
 /** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */

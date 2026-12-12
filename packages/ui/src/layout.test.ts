@@ -77,8 +77,10 @@ describe('reader frame', () => {
     expect(readerLayoutFor(390, false, 844).contentsDrawer).toBe(false);
   });
   it('a phone on its side gets no Contents drawer: there is no room for one under 600 tall (review M4)', () => {
-    expect(readerLayoutFor(852, false, 393).contentsDrawer).toBe(false);
-    expect(readerLayoutFor(932, false, 430).contentsDrawer).toBe(false);
+    expect(readerLayoutFor(852, false, 393, false).contentsDrawer).toBe(false);
+    expect(readerLayoutFor(932, false, 430, false).contentsDrawer).toBe(false);
+    // A short browser window is not a phone on its side: it keeps its Contents (review r2 N1).
+    expect(readerLayoutFor(852, false, 393, true).contentsDrawer).toBe(true);
   });
   it('the top bar keeps to the column, and ends before the buttons at the window edge (review H2)', () => {
     // Upright tablets: ✕ on the left, Aa and Contents on the right, each 44 with a 12 gap, 20 from the edge.

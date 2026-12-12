@@ -1,6 +1,6 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
-import { useReaderContents, useReaderLayout } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { READER_BAR, useReaderContents, useReaderLayout } from '@skillrx/ui';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
 
 interface Props {
@@ -46,7 +46,7 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
       </View>
       {phone ? null : <View style={styles.flex} />}
       {contents ? (
-        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} onPress={contents.open} style={styles.icon}>
+        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} {...(Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' as const } : null)} onPress={contents.open} style={styles.icon}>
           <View style={styles.list}>
             {[16, 16, 11].map((w, i) => (
               <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
@@ -64,7 +64,7 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1 },
   barPhone: { paddingTop: 4, paddingBottom: 8, paddingHorizontal: 8 },
-  barWide: { height: 64, paddingHorizontal: 20, gap: 12 },
+  barWide: { height: 64, paddingHorizontal: READER_BAR.pad, gap: READER_BAR.gap },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   x: { fontFamily: font.ui, fontSize: type.lead.size },
   aa: { fontFamily: font.heading, fontSize: type.body.size },

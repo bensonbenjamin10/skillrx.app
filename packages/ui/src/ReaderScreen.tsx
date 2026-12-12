@@ -84,40 +84,43 @@ function ReaderFrame({ children, background, header, strip, sections, panel, ove
   return (
     <ReaderContents.Provider value={contents}>
       <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
-        {header}
-        <View style={styles.row}>
-          {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
-          {rail ? (
-            <SectionsRail
-              width={sectionsRail}
-              flyout={sectionsFlyout}
-              open={railOpen}
-              onToggle={() => setRailOpen((o) => !o)}
-              onClose={() => setRailOpen(false)}
-              background={background}
-              edge={edge}
-              tint={muted}
-            >
-              {list}
-            </SectionsRail>
-          ) : null}
-          <View style={styles.fill}>
-            {strip}
-            <ScrollView
-              ref={(r) => {
-                if (scrollRef) scrollRef.current = r;
-              }}
-              style={styles.fill}
-              onScroll={onScroll}
-              scrollEventThrottle={64}
-              keyboardShouldPersistTaps="handled"
-              contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
-            >
-              <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
-            </ScrollView>
+        {/* While the drawer is open a screen reader stays in it: TalkBack does not honour a modal view (review r2 N2). */}
+        <View style={styles.fill} importantForAccessibility={drawerOpen ? 'no-hide-descendants' : 'auto'}>
+          {header}
+          <View style={styles.row}>
+            {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
+            {rail ? (
+              <SectionsRail
+                width={sectionsRail}
+                flyout={sectionsFlyout}
+                open={railOpen}
+                onToggle={() => setRailOpen((o) => !o)}
+                onClose={() => setRailOpen(false)}
+                background={background}
+                edge={edge}
+                tint={muted}
+              >
+                {list}
+              </SectionsRail>
+            ) : null}
+            <View style={styles.fill}>
+              {strip}
+              <ScrollView
+                ref={(r) => {
+                  if (scrollRef) scrollRef.current = r;
+                }}
+                style={styles.fill}
+                onScroll={onScroll}
+                scrollEventThrottle={64}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+              >
+                <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+              </ScrollView>
+            </View>
+            {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
+            {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
           </View>
-          {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
-          {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
         </View>
         {drawer ? (
           <ContentsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor}>

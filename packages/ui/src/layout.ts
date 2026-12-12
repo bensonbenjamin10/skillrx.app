@@ -155,8 +155,9 @@ export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 90
  * The reader's frame. `height` is the window's: held upright (taller than wide), a tablet or a browser window keeps the
  * note's full column, with no section list or panel beside it; Contents opens as a drawer and explanations as the sheet
  * (ADR-0013, device test 12 Dec: the section list took a fifth of an upright Galaxy Tab S9 Ultra). 0: width alone.
+ * `web`: only a device can be a phone on its side; a short browser window keeps its Contents.
  */
-export function readerLayoutFor(width: number, panelOpen = false, height = 0): ReaderLayout {
+export function readerLayoutFor(width: number, panelOpen = false, height = 0, web = true): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
@@ -186,7 +187,7 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0): R
   const contentWidth = Math.min(cap, available);
   const columnLeft = left + gutter + Math.max(0, (available - contentWidth) / 2);
   // A phone on its side (under 600 tall) keeps the phone's reader: no Contents drawer (ADR-0013 §2).
-  const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0 && !(height > 0 && height < TABLET_MIN_SIDE);
+  const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0 && !(!web && height > 0 && height < TABLET_MIN_SIDE);
   const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
   return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer) };
 }

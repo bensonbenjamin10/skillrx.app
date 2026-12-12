@@ -54,3 +54,9 @@ most of its area empty and takes width from the page.
   screen, and two navigations to learn.
 - **One island everywhere, the web included.** On a desktop a sidebar uses spare width well and suits a mouse; Benson
   may still ask for the island there.
+
+## Amended in review, before merge (12 Dec 2026)
+
+Two clauses changed after the first review of PR 48, before this ADR merged: §1 (the island's measures live in the
+layout seam and the strip sits below the page, replacing one strip-height number) and §2 (a browser window is judged by
+its width alone). The approved boards did not change.
