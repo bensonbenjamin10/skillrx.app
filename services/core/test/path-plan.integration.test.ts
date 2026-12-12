@@ -62,10 +62,15 @@ const finish = async (slug: string, last: string) => {
   await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: new Date().toISOString(), sentAt: new Date().toISOString() });
   expect((await call('POST', `/v1/learning/topics/${slug}/complete`, { readingSeconds: 14 * 60 })).status).toBe(200);
 };
-/** Moves the doctor's plan (and what they finished on it) `days` back, as if they had started then. */
+/**
+ * Moves the doctor's plan (and what they finished on it) `days` back, as if they had started then, with this run's
+ * notes signed off before that (a week only owes a note that was already published).
+ */
 const backdate = async (days: number) => {
   await sql`update learning.completions set completed_at = completed_at - make_interval(days => ${days}) where doctor_id = ${me}`;
   await sql`update path.profiles set completed_at = completed_at - make_interval(days => ${days}) where doctor_id = ${me}`;
+  await sql`update content.topic_versions set signed_off_at = signed_off_at - make_interval(days => ${days + 1})
+    where topic_id in (select id from content.topics where slug in (${CAP}, ${AKI}, ${DKA}))`;
 };
 const indiaDay = () => dateInZone(new Date(), 'Asia/Kolkata');
 

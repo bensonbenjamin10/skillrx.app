@@ -128,6 +128,24 @@ describe('the Path', () => {
     expect(rail(path('2026-12-23', all).out)).toEqual([[1, 'past', '5/5', 'fuo:read cap:read ie:read aki:read dka:read']]);
   });
 
+  it('a note published later does not reach back: the weeks with nothing to read stay off the rail, before and after it is read', () => {
+    const all = ['fuo', 'cap', 'ie', 'aki', 'dka'].map((s, n) => read(s, `2026-12-0${n + 1}`));
+    // A sixth note is signed off on 29 Dec (week 5); the schedule, laid again from 1 Dec, puts it in week 3.
+    const late = { ...topic('gbs'), reviewedAt: '2026-12-29T06:00:00.000Z' };
+    const grown: BookToc = { ...map, chapters: [...map.chapters, chapter(439, null, late)] };
+    expect(rail(path('2026-12-30', all, [], grown).out)).toEqual([
+      [1, 'past', '5/5', 'fuo:read cap:read ie:read aki:read dka:read'],
+      [5, 'here', '0/1', 'gbs:today'],
+    ]);
+    expect(rail(path('2026-12-30', [...all, read('gbs', '2026-12-30')], [], grown).out)).toEqual([
+      [1, 'past', '5/5', 'fuo:read cap:read ie:read aki:read dka:read'],
+      [5, 'here', '1/1', 'gbs:read'],
+    ]);
+    // The same note, there from the start and never read, is owed in the weeks it went unread.
+    const old: BookToc = { ...map, chapters: [...map.chapters, chapter(439, null, topic('gbs'))] };
+    expect(rail(path('2026-12-30', all, [], old).out).map((w) => `${w[0]} ${w[2]}`)).toEqual(['1 5/5', '3 0/0', '4 0/0', '5 0/1']);
+  });
+
   it('nothing published yet: no weeks, no parts, no line', () => {
     const { out } = path('2026-12-09', [], [], null);
     expect(out).toMatchObject({ status: 'noTopics', topicsTotal: 0, percent: 0, weeks: [], parts: [], line: null, finishBy: null });

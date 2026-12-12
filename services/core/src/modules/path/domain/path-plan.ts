@@ -93,10 +93,12 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
  * As on Today, this week counts its leftovers (unread topics the schedule placed in an earlier week) but does not list
  * them, other than the next read: a doctor back after a gap sees their next note and "+48 from earlier weeks", not a
  * wall of rows. A week with nothing in it is a step only when something was owed in it: a past week by whose end a
- * topic the schedule had placed was still unread. So a doctor who was ahead, or who has read everything, is never told
- * "Nothing read" for a week that asked nothing of them.
+ * topic the schedule had placed was still unread, and was already published (the schedule is laid again from the
+ * plan's first day when a note is published, so a new note alone would otherwise put "Nothing read" on every week the
+ * doctor had nothing to read in). So a doctor who was ahead, or who has read everything, is never told "Nothing read"
+ * for a week that asked nothing of them.
  */
-export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'finishedOn' | 'shelf'>): { weeks: PathWeek[]; before: number } {
+export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'map' | 'start' | 'week' | 'finishedOn' | 'shelf'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
   const todaySlug = todaySlugOf(p);
@@ -113,10 +115,14 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'fini
     const week = here.has(t.slug) ? i.week : t.done ? Math.min(i.week, Math.floor(daysBetween(i.start, read!) / 7) + 1) : Math.floor(t.day / 7) + 1;
     byWeek.set(week, [...(byWeek.get(week) ?? []), t]);
   }
-  // Something the schedule placed by the end of `week` was still unread when that week ended.
+  // The day each note's live version was signed off (UTC's date: within hours of the doctor's, and the rule below
+  // leans the doctor's way). A note with no date counts as always there.
+  const liveOn = new Map((i.map?.chapters ?? []).flatMap((c) => c.topics.map((t) => [t.slug, t.reviewedAt?.slice(0, 10) ?? ''] as const)));
+  // Something the schedule placed by the end of `week` was still unread when that week ended, and was published
+  // before that day.
   const owed = (week: number): boolean => {
     const end = addDays(i.start, week * 7 - 1);
-    return p.queue.some((t) => t.day >= 0 && t.day < week * 7 && (!t.done || (i.finishedOn.get(t.slug) ?? '') > end));
+    return p.queue.some((t) => t.day >= 0 && t.day < week * 7 && (liveOn.get(t.slug) ?? '') < end && (!t.done || (i.finishedOn.get(t.slug) ?? '') > end));
   };
   const weeks: PathWeek[] = [];
   for (let week = 1; week <= Math.max(i.week, ...byWeek.keys()); week += 1) {

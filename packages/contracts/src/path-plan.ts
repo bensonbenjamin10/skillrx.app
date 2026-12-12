@@ -35,7 +35,7 @@ export type PathNote = z.infer<typeof PathNote>;
  * weeks (other than the next read) are counted in `earlier` and not listed, as on Today ("+12 from earlier weeks").
  * An empty week is left out: one ahead, this week once everything is read, and a past week that owed nothing (the
  * doctor was ahead, or had read it all). A past week with nothing read in it is listed only when a topic the schedule
- * had placed by its end was still unread then.
+ * had placed by its end, and that was already published, was still unread then.
  */
 export const PathWeek = z.object({
   week: z.number().int().positive(),

@@ -65,6 +65,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
     <Pressable
       accessibilityRole={accessibilityRole}
       accessibilityState={state}
+      {...(expanded === undefined ? null : { 'aria-expanded': expanded })}
       accessibilityLabel={accessibilityLabel ?? (hint ? `${label}, ${hint}` : undefined)}
       accessibilityHint={accessibilityHint}
       testID={testID}

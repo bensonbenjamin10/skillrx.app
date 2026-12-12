@@ -203,7 +203,10 @@ and when they finish.
     the week it was read once this week is past.
   - `ahead` is the unread notes the schedule places there.
   - An empty week is a step only when something was owed in it: a past week by whose end a topic the schedule had
-    placed was still unread ("Nothing read"). A week that asked nothing (the doctor was ahead, or had read everything)
+    placed, and that was already published, was still unread ("Nothing read"). A note published later never reaches
+    back: the schedule is laid again from the plan's first day when one is, and without this every week the doctor
+    had nothing to read in would turn into "Nothing read". (A change of pace can still move an empty week on or off
+    the rail: the planner's rule, with the limit below.) A week that asked nothing (the doctor was ahead, or had read everything)
     is left out, as is an empty week ahead, and this week once everything is read. So after the last note the rail
     ends at the week it was read in, and does not grow by a "Nothing read" line each week.
   - KNOWN LIMIT, for the product seat: a doctor far behind has every unread topic in this week's count and no weeks
