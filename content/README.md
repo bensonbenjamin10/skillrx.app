@@ -15,11 +15,11 @@ imported as a draft and signed off by hash (`docs/domains/content.md`, D-19).
 | `medicine/acute-kidney-injury.json` | KDIGO 2012. |
 | `validate.ts` | Offline check of every topic against the import contract. |
 
-Each topic is one import document (`schemaVersion: 1`) written in our own words from the textbook and the named
+Each topic is one import document (`schemaVersion: 2`, ADR-0008; converted from v1 on 12 Dec 2026 with the same
+positional part ids the API gives the live v1 versions, `r1…`, `i1…`, `p1…`, `s1…`, so nothing anchored moves) written in our own words from the textbook and the named
 guidelines: typed blocks with level-1 sections and minutes, pearls, traps, India blocks, an algorithm, tables, a
 summary, 5–6 in-note questions with the five-tab explanation (some with "Still confused?" decks), warm-up ids and
-cards. Segments: resident, PG, MBBS. No figures yet (they need a verified `sha256` on an allowed host; images come
-later per the images SOP). Block-level page refs are left out until pages are verified. Level-1 heading text carries
+cards. Segments: resident, PG, MBBS. No media yet: the pilots are rewritten with media per `docs/agents/content-media.md` (ADR-0008 §12). Block-level page refs are left out until pages are verified. Level-1 heading text carries
 no number: the reader numbers sections. Drafting model: `claude-opus-5-5`; no review model has run yet.
 
 ## Validate

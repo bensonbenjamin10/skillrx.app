@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ENV, type Env } from '../../config/env';
 import { CurriculumModule } from '../curriculum';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
@@ -31,7 +30,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     BooksService,
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
-    { provide: DOCUMENT_SCHEMA, useFactory: (env: Env) => documentSchemaFor(env), inject: [ENV] },
+    { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
   exports: [AnswerKeyService, CardMaterialService, TopicMapService],
 })

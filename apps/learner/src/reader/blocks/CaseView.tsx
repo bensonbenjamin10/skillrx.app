@@ -21,7 +21,7 @@ export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageR
       <Text style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></Text>
       <Rich serif spans={block.presentation} style={text} />
       {block.steps.map((s, i) => (
-        <View key={i} style={[styles.step, { borderTopColor: t.border }]}>
+        <View key={s.id} style={[styles.step, { borderTopColor: t.border }]}>
           <Rich spans={s.prompt} style={[styles.prompt, { color: t.ink }]} />
           {s.questionId ? question(s.questionId) : null}
           {shown.has(i) ? (

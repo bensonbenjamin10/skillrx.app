@@ -5,6 +5,7 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../src/test-app';
+import { hashDocument } from '../src/modules/content/service/hash';
 
 // Review round 1 of R1-02: id stability at sign-off, stored-hash and rule re-checks, concurrency, malformed paths.
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -21,7 +22,6 @@ const doctorPhone = `+9192${run}`;
 const book = `review-book-${run}`;
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
 const A = '/v1/admin/content';
-const WIDE_HOST = 'assets.example.org';
 
 const doc = (topicSlug: string, edit: (d: Json) => void = () => undefined): Json => {
   const d = structuredClone(fixture);
@@ -32,7 +32,6 @@ const doc = (topicSlug: string, edit: (d: Json) => void = () => undefined): Json
 };
 
 let app: NestFastifyApplication;
-let wide: NestFastifyApplication;
 let sql: postgres.Sql;
 let admin = '';
 let doctor = '';
@@ -64,7 +63,6 @@ beforeAll(async () => {
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   const env = { DATABASE_URL: url, ADMIN_PHONES: [adminPhone] };
   app = await buildTestApp(env);
-  wide = await buildTestApp({ ...env, CONTENT_ASSET_HOSTS: ['upload.wikimedia.org', WIDE_HOST] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
   await call('PATCH', '/v1/me', { displayName: 'Review Admin' });
@@ -73,7 +71,6 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await app?.close();
-  await wide?.close();
   await sql?.end();
 });
 
@@ -154,23 +151,67 @@ describe('sign-off is of the bytes reviewed, under the rules in force', () => {
     expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).status).toBe(404);
   });
 
-  it('a stored note a tightened rule refuses is still served and shown, but cannot be signed off again', async () => {
-    const slug = `wide-${run}`;
-    const onWide = (d: Json) => {
-      d.blocks[7].url = `https://${WIDE_HOST}/figure.png`;
-    };
-    expect((await ship(doc(slug, onWide), {}, wide)).status).toBe(200);
-    expect((await call('POST', `${A}/import`, doc(slug, onWide))).json.error.issues).toEqual([{ path: 'blocks.7.url', message: expect.stringMatching(/not an allowed asset host/) }]);
-    const second = doc(slug, onWide);
-    second.topic.title = 'Second';
-    const v2 = await call('POST', `${A}/import`, second, admin, wide);
-    expect(v2.status).toBe(200);
-    // This server allows Wikimedia only. Reading and showing what is stored must not fail.
-    expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).status).toBe(200);
+  /** The fixture as schema version 1 stored it (before ADR-0008): parts without ids. */
+  const asV1 = (d: Json): Json => {
+    const v1 = structuredClone(d);
+    v1.schemaVersion = 1;
+    for (const b of v1.blocks as Json[]) {
+      if (b.type === 'table') b.rows = b.rows.map((r: Json) => r.cells);
+      if (b.type === 'list') b.items = b.items.map((x: Json) => x.text);
+      if (b.type === 'summary') b.points = b.points.map((x: Json) => x.text);
+      if (b.type === 'case') b.steps = b.steps.map(({ id: _id, ...rest }: Json) => rest);
+    }
+    return v1;
+  };
+  /** Rewrites a stored draft as v1 with its v1 hash, as a draft imported before the cut-over is stored. */
+  const storeAsV1 = async (slug: string): Promise<string> => {
+    const [row] = await sql<{ document: Json }[]>`select v.document from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${slug} and v.status = 'draft'`;
+    const v1 = asV1(row!.document);
+    const hash = hashDocument(v1 as never);
+    await sql`update content.topic_versions v set document = ${sql.json(v1)}, content_hash = ${hash}
+              from content.topics t where t.id = v.topic_id and t.slug = ${slug} and v.status = 'draft'`;
+    return hash;
+  };
+
+  it('a draft stored as v1 before the cut-over is shown and served as v2, and signed off under its stored hash', async () => {
+    const slug = `v1-${run}`;
+    await call('POST', `${A}/import`, doc(slug));
+    const hash = await storeAsV1(slug);
     const shown = await call('GET', `${A}/topics/${slug}/draft`);
-    expect([shown.status, shown.json.draft.document.blocks[7].url]).toEqual([200, `https://${WIDE_HOST}/figure.png`]);
-    const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: v2.json.draft.contentHash, note: 'Read it.' });
-    expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blocks.7.url' }] });
+    expect([shown.status, shown.json.draft.contentHash]).toEqual([200, hash]);
+    expect(shown.json.draft.document.blocks[2].rows[0].id).toBe('r1');
+    const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: hash, note: 'Read it.' });
+    expect(p.status).toBe(200);
+    const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
+    expect(read.status).toBe(200);
+    const table = read.json.blocks.find((b: Json) => b.type === 'table');
+    expect(table.rows.map((r: Json) => r.id)).toEqual(['r1', 'r2']);
+    // The doctor reads it through: position on an upgraded block, then finish.
+    const now = new Date().toISOString();
+    expect((await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: table.id, at: now, sentAt: now }, doctor)).status).toBe(200);
+    const last = read.json.blocks.at(-1).id as string;
+    expect((await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: now, sentAt: now }, doctor)).status).toBe(200);
+    expect((await call('POST', `/v1/learning/topics/${slug}/complete`, {}, doctor)).status).toBe(200);
+    // A v2 revision that keeps the positional ids keeps everything anchored; the stored v1 row is untouched.
+    expect((await ship(doc(slug, (d) => (d.topic.title = 'Revised as v2')))).status).toBe(200);
+    const [stored] = await sql<{ n: number }[]>`select count(*)::int as n from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${slug} and v.document->>'schemaVersion' = '1'`;
+    expect(stored!.n).toBe(1);
+  });
+
+  it('media cannot go live yet: a draft with a media slot or a picture is imported, but refused at sign-off', async () => {
+    const own = { origin: 'own', title: 'Ours', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-12' };
+    const image = { type: 'image', id: 'b-photo', kind: 'photo', asset: { sha256: 'a'.repeat(64), width: 1600, height: 1200 }, alt: 'A photo', source: own };
+    const slot = { type: 'media-slot', id: 'b-slot', wants: 'video', brief: 'Thirty seconds of the cycle', teaches: 'the cycle' };
+    for (const [slug, block, why] of [
+      [`slot-${run}`, slot, /media slot/],
+      [`photo-${run}`, image, /media library/],
+    ] as const) {
+      const imported = await call('POST', `${A}/import`, doc(slug, (d) => d.blocks.splice(8, 0, block)));
+      expect(imported.status).toBe(200);
+      const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
+      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blocks.8', message: expect.stringMatching(why) }] });
+      expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).status).toBe(404);
+    }
   });
 
   it('a replace identical to the live version is refused: there is nothing to review', async () => {

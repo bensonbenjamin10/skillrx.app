@@ -1,4 +1,4 @@
-import type { TopicDocument } from '@skillrx/contracts';
+import { mediaNotLiveYet, type TopicDocument } from '@skillrx/contracts';
 
 /**
  * The canonical text of a document: object keys sorted at every level, undefined left out, no whitespace. Two
@@ -77,3 +77,7 @@ export function removedIdIssues(removed: readonly string[], accepted: readonly s
   ].filter(Boolean);
   return [{ path: 'acceptRemovedBlockIds', message: `list exactly the removed block ids: ${parts.join('; ')}` }];
 }
+
+/** What publish refuses about media (`mediaNotLiveYet`, the one rule the admin connector's preview also runs). */
+export const publishMediaIssues = (doc: TopicDocument): StabilityIssue[] =>
+  mediaNotLiveYet(doc.blocks).map((m) => ({ path: `blocks.${m.index}`, message: m.message }));

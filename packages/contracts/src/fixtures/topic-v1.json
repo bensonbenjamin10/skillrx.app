@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "topic": {
+    "slug": "sample-fixture-topic",
+    "title": "Sample topic: how a fixture note is built",
+    "book": "sample-fixture-book",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      { "segment": "resident", "minutes": 12 },
+      { "segment": "pg", "minutes": 8 }
+    ]
+  },
+  "source": { "pages": { "from": 10, "to": 12 }, "guidelines": ["Sample Guideline 2026"] },
+  "drafting": { "model": "fixture-writer", "draftedAt": "2026-12-10T09:00:00.000Z", "reviewModel": "fixture-reviewer" },
+  "warmup": ["q-order"],
+  "blocks": [
+    { "type": "heading", "id": "h-what", "level": 1, "text": "1 · What a fixture is", "minutes": 4, "page": { "from": 10 } },
+    {
+      "type": "text",
+      "id": "b-definition",
+      "page": { "from": 10 },
+      "content": [
+        { "text": "A fixture is " },
+        { "text": "fixed sample data", "bold": true },
+        { "text": " that a test reads. It is linked to the " },
+        { "text": "sample concept", "concept": "sample-concept", "italic": true },
+        { "text": "." }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kinds",
+      "caption": "Kinds of sample data",
+      "columns": ["Kind", "Used for"],
+      "rows": [
+        ["Fixture", "Tests"],
+        ["Seed", [{ "text": "Local databases", "italic": true }]]
+      ]
+    },
+    { "type": "question", "id": "q-definition-check", "questionId": "q-definition" },
+    { "type": "pearl", "id": "b-pearl", "page": { "from": 11 }, "content": "Fixtures are read in order: the first block comes first." },
+    { "type": "trap", "id": "b-trap", "content": "Thinking a fixture is real content. It never is." },
+    { "type": "india", "id": "b-india", "content": "Where a local rule differs from the sample book, the note says so here.", "sources": ["Sample Guideline 2026"] },
+    {
+      "type": "figure",
+      "id": "b-figure",
+      "kind": "algorithm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sample-fixture-flow.png",
+      "sha256": "4d343a859f9cf84e615b49eb29cebcc36bb367c36b00699fa90825c44a7e76f9",
+      "alt": "Three boxes in a row: write, read, check",
+      "caption": "Write, then read, then check.",
+      "credit": "Drawn for this fixture"
+    },
+    { "type": "list", "id": "b-steps", "style": "number", "items": ["Write the fixture", "Read it in a test", "Check the result"] },
+    { "type": "mnemonic", "id": "b-mnemonic", "mnemonic": "WRC", "expansion": "Write, Read, Check", "segments": ["pg"] },
+    {
+      "type": "case",
+      "id": "b-case",
+      "title": "A test that reads a fixture",
+      "presentation": "A test opens the sample file.",
+      "steps": [{ "prompt": "What does it read first?", "questionId": "q-order", "reveal": "The first block." }]
+    },
+    { "type": "summary", "id": "b-summary", "points": ["A fixture is sample data.", "It is never real content."], "page": { "from": 12 } },
+    {
+      "type": "algorithm",
+      "id": "b-algorithm",
+      "title": "Is it a fixture?",
+      "nodes": [
+        { "id": "n-sample", "text": "Is it sample data?", "branches": [{ "label": "Yes", "to": "n-fixed" }, { "label": "No", "outcome": "Not a fixture: real content." }] },
+        { "id": "n-fixed", "text": "Is it fixed?", "branches": [{ "label": "Yes", "outcome": "A fixture." }, { "label": "No", "outcome": "Generated data, not a fixture." }] }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-definition",
+      "stem": "What is a fixture?",
+      "options": [
+        { "key": "A", "text": "Real content" },
+        { "key": "B", "text": "Fixed sample data" },
+        { "key": "C", "text": "A database" },
+        { "key": "D", "text": "A screen" }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": { "A": "It looks like content.", "C": "It is often stored like data.", "D": "Tests show results on screens." },
+        "whyRight": "A fixture is fixed sample data that a test reads.",
+        "memoryCues": ["Fixed + sample = fixture."],
+        "allOptions": { "A": "Never real.", "B": "Right.", "C": "A place, not the data.", "D": "Not data at all." },
+        "references": [{ "source": "Sample Textbook of Fixtures, ch. 1", "page": 10 }]
+      },
+      "difficulty": "easy",
+      "tags": ["fixtures"],
+      "teaches": ["b-definition"]
+    },
+    {
+      "id": "q-order",
+      "stem": "Which block does a test read first?",
+      "options": [
+        { "key": "A", "text": "The first" },
+        { "key": "B", "text": "The last" },
+        { "key": "C", "text": "A random one" }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": { "B": "The last one is freshest in mind.", "C": "Order can feel arbitrary." },
+        "whyRight": "Blocks are read in order.",
+        "memoryCues": ["First things first."],
+        "allOptions": { "A": "Right.", "B": "Read last.", "C": "Never random." }
+      },
+      "stillConfused": [
+        { "kind": "opener", "title": "Order matters", "body": "Blocks have an order." },
+        { "kind": "recap", "title": "Recap", "body": "The first block is read first." }
+      ],
+      "difficulty": "medium",
+      "teaches": ["b-pearl"]
+    }
+  ],
+  "cards": [
+    { "id": "c-pearl", "front": "Which block is read first?", "back": "The first block.", "sourceBlockId": "b-pearl", "kind": "auto" },
+    { "id": "c-mnemonic", "front": "WRC?", "back": "Write, Read, Check", "sourceBlockId": "b-mnemonic", "kind": "manual" }
+  ]
+}

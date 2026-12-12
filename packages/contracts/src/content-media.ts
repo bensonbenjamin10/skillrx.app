@@ -1,0 +1,125 @@
+import { z } from 'zod';
+import { type Obj, strictObject } from './schema-mode';
+
+/**
+ * The media blocks of a note (ADR-0008 §1 and §3, schema version 2): images, labelled images, video, Alpha active
+ * lessons, and the draft-only media slot. Defined once and built per mode by `defineBlocks` (./content-blocks).
+ * A document never holds a provider id or a URL for video or lessons: it holds our media library id pinned by its
+ * manifest hash, so the asset a doctor signed off cannot change behind the id.
+ */
+
+const ID = /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$|^[a-z0-9]$/;
+const Id = z.string().regex(ID, 'an id is 1–64 lowercase letters, digits or dashes, not starting or ending with a dash');
+const Hash = z.string().regex(/^[0-9a-f]{64}$/, 'a sha256 is 64 lowercase hex characters');
+const line = (max: number) => z.string().min(1).max(max);
+/** Seconds into a video. Two hours is far past the 30-minute budget, so a typo in minutes is caught by the budget. */
+export const Seconds = z.number().int().min(0).max(7200);
+
+/** Licences we accept. SkillRx is paid, so a non-commercial licence is never on this list (ADR-0008 §3). */
+export const MEDIA_LICENCES = ['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'youtube-embed'] as const;
+export const MEDIA_ORIGINS = ['licensed-book', 'open-licence', 'own', 'redrawn', 'commissioned', 'partner', 'youtube'] as const;
+
+/**
+ * The small objects links and media are made of, built per mode like every content schema (./schema-mode): strict for
+ * authoring, stripping unknown keys for reading, so a field added to one later never breaks an older reader.
+ */
+export function defineLinks(obj: Obj) {
+  /** An addressable place in a note: a block, or a part of one, written `block#part` ("ie-duke#row-major-1"). */
+  const Anchor = obj({ block: Id, part: Id.optional() });
+  /** A range of a video block in this note: a chapter, or from/to seconds (inside the video), or the whole video. */
+  const PlayRange = obj({ block: Id, chapter: Id.optional(), from: Seconds.optional(), to: Seconds.optional() });
+  /** A media library entry by our id, pinned by its manifest hash (image: the file's sha256). */
+  const MediaPin = obj({ id: Id, sha256: Hash });
+  /** Where a media block came from and under what licence. `credit` is the line learners see. */
+  const MediaSource = obj({
+    origin: z.enum(MEDIA_ORIGINS),
+    title: line(300),
+    author: line(200).optional(),
+    /** Where it came from (never where we serve it). */
+    from: z.url({ protocol: /^https$/, error: 'a source url is https' }).optional(),
+    licence: z.enum(MEDIA_LICENCES),
+    /** The legal team's agreement reference; required when `licence` is `agreement`. */
+    agreement: z.string().regex(/^[A-Z0-9-]{3,40}$/, 'an agreement reference is 3–40 capital letters, digits or dashes').optional(),
+    /** What a Decode-style redraw was drawn from; required when `origin` is `redrawn`. */
+    redrawnFrom: line(300).optional(),
+    page: z.number().int().positive().optional(),
+    credit: line(300),
+    retrievedAt: z.iso.date(),
+  });
+  return { Anchor, PlayRange, MediaPin, MediaSource };
+}
+export type Links = ReturnType<typeof defineLinks>;
+
+/** What a media slot asks for: the block that will replace it. */
+export const MEDIA_WANTS = ['image', 'labelled-image', 'video', 'active-lesson'] as const;
+
+/** The media blocks for one mode. `base` is every block's id, page and segments; `RichText` is that mode's text. */
+export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: Obj, base: B, RichText: R, links: Links) {
+  const { MediaPin, MediaSource } = links;
+  const block = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) => obj({ type: z.literal(type), ...base, ...shape });
+
+  /** What `image` and `labelled-image` share: our stored copy by hash, alt text, caption, source and licence. */
+  const picture = {
+    kind: z.enum(['photo', 'scan', 'micrograph', 'diagram', 'flowchart']),
+    asset: obj({ sha256: Hash, width: z.number().int().min(1).max(20_000), height: z.number().int().min(1).max(20_000) }),
+    alt: line(500),
+    /** Required when the meaning is in the shape (a diagram or flowchart): what a screen reader says instead. */
+    longDescription: RichText.optional(),
+    caption: RichText.optional(),
+    source: MediaSource,
+    zoom: z.boolean().default(true),
+    /** What listen mode says for it; else the caption, else the alt text. */
+    listen: line(400).optional(),
+  };
+
+  /** A photo, scan, micrograph, diagram or flowchart. */
+  const ImageBlock = block('image', picture);
+
+  /** A label on a picture: a point as a share of width (`x`) and height (`y`), its text, and an optional detail. */
+  const ImageLabel = obj({
+    id: Id,
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    text: line(120),
+    detail: RichText.optional(),
+    /** Make a recall card from it (default yes). */
+    card: z.boolean().default(true),
+  });
+  /** A picture with labels a doctor can hide and reveal one by one to test themselves. */
+  const LabelledImageBlock = block('labelled-image', { ...picture, labels: z.array(ImageLabel).min(1).max(30), selfTest: z.boolean().default(true) });
+
+  /** A chapter of a video, in seconds. */
+  const VideoChapter = obj({ id: Id, from: Seconds, to: Seconds, title: line(120) });
+  /** A hosted video by our media id. Captions, transcript, poster and the provider reference live in the library entry. */
+  const VideoBlock = block('video', {
+    title: line(200),
+    video: MediaPin,
+    durationSec: z.number().int().min(5).max(1800),
+    chapters: z.array(VideoChapter).max(20).default([]),
+    source: MediaSource,
+    /** Listen mode may play the sound alone (a talk, not a picture someone must see). */
+    audioStandsAlone: z.boolean().default(false),
+    listen: line(400).optional(),
+  });
+
+  /** An Alpha active lesson, imported as its signed package and pinned by the manifest's content hash (ADR-0008 §6). */
+  const ActiveLessonBlock = block('active-lesson', {
+    title: line(200),
+    lesson: MediaPin,
+    minutes: z.number().int().min(1).max(20),
+    /** Shown when the lesson cannot run (offline, an old device): it always teaches the same point in words. */
+    fallback: RichText,
+    source: MediaSource,
+  });
+
+  /** Drafts only: where a picture, video or lesson should go before the asset is ready. Publish refuses any. */
+  const MediaSlotBlock = block('media-slot', { wants: z.enum(MEDIA_WANTS), brief: line(600), teaches: line(200) });
+
+  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, ActiveLessonBlock, MediaSlotBlock };
+}
+
+/** The authoring (strict) links, for use outside a block schema. */
+export const { Anchor, PlayRange, MediaPin, MediaSource } = defineLinks(strictObject);
+export type Anchor = z.infer<typeof Anchor>;
+export type PlayRange = z.infer<typeof PlayRange>;
+export type MediaSource = z.infer<typeof MediaSource>;

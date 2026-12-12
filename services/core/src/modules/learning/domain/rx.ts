@@ -25,7 +25,7 @@ export const spansText = (spans: readonly Span[]): string => spans.map((s) => s.
 /** "p.1045" or "p.1045–1047"; null without a page. */
 export const pageLabel = (p: PageRef | undefined): string | null => (p ? (p.to && p.to !== p.from ? `p.${p.from}–${p.to}` : `p.${p.from}`) : null);
 
-/** A block as plain text for the model (figures by their caption and alt text; questions are not teaching text). */
+/** A block as plain text for the model (pictures by caption, alt text and labels; questions and media slots are not teaching text). */
 export function blockText(b: Block): string {
   const t = (s: readonly Span[]) => spansText(s);
   switch (b.type) {
@@ -40,13 +40,19 @@ export function blockText(b: Block): string {
     case 'mnemonic':
       return `${b.mnemonic}: ${t(b.expansion)}`;
     case 'list':
-      return b.items.map((i) => `- ${t(i)}`).join('\n');
+      return b.items.map((i) => `- ${t(i.text)}`).join('\n');
     case 'summary':
-      return b.points.map((i) => `- ${t(i)}`).join('\n');
+      return b.points.map((i) => `- ${t(i.text)}`).join('\n');
     case 'table':
-      return [b.caption, b.columns.join(' | '), ...b.rows.map((r) => r.map(t).join(' | '))].filter(Boolean).join('\n');
-    case 'figure':
+      return [b.caption, b.columns.join(' | '), ...b.rows.map((r) => r.cells.map(t).join(' | '))].filter(Boolean).join('\n');
+    case 'image':
       return [b.caption ? t(b.caption) : null, b.alt].filter(Boolean).join(' · ');
+    case 'labelled-image':
+      return [b.caption ? t(b.caption) : null, b.alt, ...b.labels.map((l) => l.text)].filter(Boolean).join(' · ');
+    case 'video':
+      return [b.title, b.listen].filter(Boolean).join(': ');
+    case 'active-lesson':
+      return `${b.title}: ${t(b.fallback)}`;
     case 'case':
       return [b.title, t(b.presentation), ...b.steps.map((s) => `${t(s.prompt)} ${t(s.reveal)}`)].filter(Boolean).join('\n');
     case 'algorithm':

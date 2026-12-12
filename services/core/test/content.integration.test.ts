@@ -188,7 +188,7 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
     const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
     expect(read.status).toBe(200);
     expect(read.json.version.number).toBe(1);
-    expect(read.json.blocks.map((b: Json) => b.type)).toEqual(['heading', 'text', 'table', 'question', 'pearl', 'trap', 'india', 'figure', 'list', 'mnemonic', 'case', 'summary', 'algorithm']);
+    expect(read.json.blocks.map((b: Json) => b.type)).toEqual(['heading', 'text', 'table', 'question', 'pearl', 'trap', 'india', 'text', 'list', 'mnemonic', 'case', 'summary', 'algorithm']);
     expect(read.json.questions).toHaveLength(2);
     expect(read.json.cards).toHaveLength(2);
     expect(read.json.warmup).toEqual(['q-order']);

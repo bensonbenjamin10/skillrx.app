@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "topic": {
     "slug": "fever-of-unknown-origin",
     "title": "Fever of unknown origin",
@@ -85,30 +85,42 @@
         "Think first of"
       ],
       "rows": [
-        [
-          "Classic",
-          "Any patient, not immunocompromised",
-          "3 weeks of illness and a complete first-line work-up",
-          "Infection (TB, abscess, endocarditis), lymphoma, Still's, GCA"
-        ],
-        [
-          "Nosocomial (healthcare-associated)",
-          "In hospital, with no infection present or incubating on admission",
-          "3 days of investigation, including at least 2 days of culture incubation",
-          "Line infection, C. difficile, drug fever, DVT/PE, sinusitis with nasal tubes, acalculous cholecystitis"
-        ],
-        [
-          "Neutropenic",
-          "Neutrophils below 500/µL (0.5 × 10⁹/L), or expected to fall below it",
-          "3 days of investigation, including at least 2 days of culture incubation",
-          "Bacteraemia, invasive fungal infection (Candida, Aspergillus), perianal infection"
-        ],
-        [
-          "HIV-associated",
-          "Confirmed HIV infection",
-          "Fever for over 4 weeks as an outpatient or over 3 days in hospital; then 3 days of investigation, including 2 days of culture incubation",
-          "TB and non-tuberculous mycobacteria, cryptococcus, histoplasmosis, CMV, lymphoma"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Classic",
+            "Any patient, not immunocompromised",
+            "3 weeks of illness and a complete first-line work-up",
+            "Infection (TB, abscess, endocarditis), lymphoma, Still's, GCA"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Nosocomial (healthcare-associated)",
+            "In hospital, with no infection present or incubating on admission",
+            "3 days of investigation, including at least 2 days of culture incubation",
+            "Line infection, C. difficile, drug fever, DVT/PE, sinusitis with nasal tubes, acalculous cholecystitis"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Neutropenic",
+            "Neutrophils below 500/µL (0.5 × 10⁹/L), or expected to fall below it",
+            "3 days of investigation, including at least 2 days of culture incubation",
+            "Bacteraemia, invasive fungal infection (Candida, Aspergillus), perianal infection"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "HIV-associated",
+            "Confirmed HIV infection",
+            "Fever for over 4 weeks as an outpatient or over 3 days in hospital; then 3 days of investigation, including 2 days of culture incubation",
+            "TB and non-tuberculous mycobacteria, cryptococcus, histoplasmosis, CMV, lymphoma"
+          ]
+        }
       ]
     },
     {
@@ -173,26 +185,38 @@
         "Clue to look for"
       ],
       "rows": [
-        [
-          "Infection",
-          "Extrapulmonary or miliary TB; abdominal, pelvic or dental abscess; culture-negative endocarditis; enteric fever; brucellosis; CMV or EBV",
-          "Weight loss, night sweats, choroid tubercles; new murmur; recent abdominal surgery; raw milk or livestock contact"
-        ],
-        [
-          "Cancer",
-          "Lymphoma (above all), renal cell carcinoma, hepatocellular carcinoma, leukaemia and myelodysplasia, atrial myxoma",
-          "Nodes, splenomegaly, raised LDH, haematuria, a tumour plop or embolic signs"
-        ],
-        [
-          "Inflammatory",
-          "Adult-onset Still's disease, giant cell arteritis and polymyalgia rheumatica, SLE, polyarteritis nodosa, sarcoidosis, inflammatory bowel disease",
-          "Young: rash, arthritis, sore throat, very high ferritin. Over 50: headache, jaw claudication, very high ESR"
-        ],
-        [
-          "Other",
-          "Drug fever, factitious fever, DVT and PE, subacute thyroiditis, haematoma, periodic fever syndromes",
-          "A new drug; a well patient with a high reading and a normal pulse; a tender thyroid"
-        ]
+        {
+          "id": "r1",
+          "cells": [
+            "Infection",
+            "Extrapulmonary or miliary TB; abdominal, pelvic or dental abscess; culture-negative endocarditis; enteric fever; brucellosis; CMV or EBV",
+            "Weight loss, night sweats, choroid tubercles; new murmur; recent abdominal surgery; raw milk or livestock contact"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Cancer",
+            "Lymphoma (above all), renal cell carcinoma, hepatocellular carcinoma, leukaemia and myelodysplasia, atrial myxoma",
+            "Nodes, splenomegaly, raised LDH, haematuria, a tumour plop or embolic signs"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Inflammatory",
+            "Adult-onset Still's disease, giant cell arteritis and polymyalgia rheumatica, SLE, polyarteritis nodosa, sarcoidosis, inflammatory bowel disease",
+            "Young: rash, arthritis, sore throat, very high ferritin. Over 50: headache, jaw claudication, very high ESR"
+          ]
+        },
+        {
+          "id": "r4",
+          "cells": [
+            "Other",
+            "Drug fever, factitious fever, DVT and PE, subacute thyroiditis, haematoma, periodic fever syndromes",
+            "A new drug; a well patient with a high reading and a normal pulse; a tender thyroid"
+          ]
+        }
       ]
     },
     {
@@ -389,11 +413,26 @@
       "id": "b-fuo-first-line",
       "style": "bullet",
       "items": [
-        "Blood: complete count with differential and platelets, ESR and CRP, electrolytes, creatinine, total protein and electrophoresis, liver enzymes, LDH, CK, ferritin",
-        "Immunology: ANA and rheumatoid factor",
-        "Microbiology: three sets of blood cultures, urinalysis and urine culture, HIV test",
-        "TB: tuberculin skin test or IGRA (in India a positive result shows only infection, which is common, not active disease, and a negative result does not exclude TB: send samples for NAAT and culture)",
-        "Imaging: chest X-ray and abdominal ultrasound"
+        {
+          "id": "i1",
+          "text": "Blood: complete count with differential and platelets, ESR and CRP, electrolytes, creatinine, total protein and electrophoresis, liver enzymes, LDH, CK, ferritin"
+        },
+        {
+          "id": "i2",
+          "text": "Immunology: ANA and rheumatoid factor"
+        },
+        {
+          "id": "i3",
+          "text": "Microbiology: three sets of blood cultures, urinalysis and urine culture, HIV test"
+        },
+        {
+          "id": "i4",
+          "text": "TB: tuberculin skin test or IGRA (in India a positive result shows only infection, which is common, not active disease, and a negative result does not exclude TB: send samples for NAAT and culture)"
+        },
+        {
+          "id": "i5",
+          "text": "Imaging: chest X-ray and abdominal ultrasound"
+        }
       ]
     },
     {
@@ -574,10 +613,22 @@
       "id": "b-fuo-empirical-list",
       "style": "bullet",
       "items": [
-        "Neutropenic fever, or a patient in septic shock: broad-spectrum antibiotics after cultures",
-        "Suspected culture-negative endocarditis: empirical endocarditis treatment after repeated cultures",
-        "Suspected miliary or disseminated TB in a deteriorating patient: anti-TB treatment after samples are sent",
-        "Suspected giant cell arteritis with visual symptoms: glucocorticoids at once, because blindness is the risk; the biopsy stays diagnostic for at least 1 to 2 weeks"
+        {
+          "id": "i1",
+          "text": "Neutropenic fever, or a patient in septic shock: broad-spectrum antibiotics after cultures"
+        },
+        {
+          "id": "i2",
+          "text": "Suspected culture-negative endocarditis: empirical endocarditis treatment after repeated cultures"
+        },
+        {
+          "id": "i3",
+          "text": "Suspected miliary or disseminated TB in a deteriorating patient: anti-TB treatment after samples are sent"
+        },
+        {
+          "id": "i4",
+          "text": "Suspected giant cell arteritis with visual symptoms: glucocorticoids at once, because blindness is the risk; the biopsy stays diagnostic for at least 1 to 2 weeks"
+        }
       ]
     },
     {
@@ -601,13 +652,34 @@
       "type": "summary",
       "id": "b-fuo-summary",
       "points": [
-        "Classic FUO: above 38.3 °C on two or more occasions, 3 weeks or more, not immunocompromised, no diagnosis after a defined first-line work-up.",
-        "Four causes: infection, cancer, inflammatory disease, other. In India, infection leads and TB is the commonest single cause.",
-        "Fever spikes + salmon rash + ferritin in the thousands: adult Still's, but only after lymphoma and infection are excluded.",
-        "Repeat the history and examination; follow clues, not panels.",
-        "Rule out malaria, enteric fever, scrub typhus, leptospirosis, brucellosis and melioidosis early. A single Widal diagnoses nothing.",
-        "PET-CT when there is no clue and ESR or CRP is raised; its job is to find a site to biopsy.",
-        "Treat blind only for neutropenia or shock, culture-negative endocarditis, deteriorating miliary TB, or GCA threatening sight."
+        {
+          "id": "p1",
+          "text": "Classic FUO: above 38.3 °C on two or more occasions, 3 weeks or more, not immunocompromised, no diagnosis after a defined first-line work-up."
+        },
+        {
+          "id": "p2",
+          "text": "Four causes: infection, cancer, inflammatory disease, other. In India, infection leads and TB is the commonest single cause."
+        },
+        {
+          "id": "p3",
+          "text": "Fever spikes + salmon rash + ferritin in the thousands: adult Still's, but only after lymphoma and infection are excluded."
+        },
+        {
+          "id": "p4",
+          "text": "Repeat the history and examination; follow clues, not panels."
+        },
+        {
+          "id": "p5",
+          "text": "Rule out malaria, enteric fever, scrub typhus, leptospirosis, brucellosis and melioidosis early. A single Widal diagnoses nothing."
+        },
+        {
+          "id": "p6",
+          "text": "PET-CT when there is no clue and ESR or CRP is raised; its job is to find a site to biopsy."
+        },
+        {
+          "id": "p7",
+          "text": "Treat blind only for neutropenia or shock, culture-negative endocarditis, deteriorating miliary TB, or GCA threatening sight."
+        }
       ]
     }
   ],

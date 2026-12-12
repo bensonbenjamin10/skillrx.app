@@ -3,6 +3,7 @@ import { Block, CONTENT_SCHEMA_VERSION, ContentId, PageRef, ReadRichText, RichTe
 import { type Obj, strictObject, stripObject } from './schema-mode';
 import { SegmentId } from './curriculum';
 import { warmupReturnIssues } from './warmup';
+import { mediaIssues } from './content-media-issues';
 
 /** Option keys, in the order shown. */
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
@@ -44,8 +45,18 @@ function defineParts(obj: Obj, RichText: typeof AuthoringRichText) {
     teaches: z.array(ContentId).min(1).max(10),
   });
 
-  /** A card for spaced recall. `auto`: made by the pipeline from a pearl, mnemonic or missed block; `manual`: written by an editor. */
-  const Card = obj({ id: ContentId, front: RichText, back: RichText, sourceBlockId: ContentId, kind: z.enum(['auto', 'manual']) });
+  /**
+   * A card for spaced recall. `auto`: made by the pipeline from a pearl, mnemonic or missed block; `manual`: written by
+   * an editor. `sourcePart`: the part of the source block it comes from (a table row, a label), when it is one.
+   */
+  const Card = obj({
+    id: ContentId,
+    front: RichText,
+    back: RichText,
+    sourceBlockId: ContentId,
+    sourcePart: ContentId.optional(),
+    kind: z.enum(['auto', 'manual']),
+  });
 
   /** Each segment the topic serves, with its estimated reading time at that depth (canon 07 part 8). */
   const TopicSegment = obj({ segment: SegmentId, minutes: z.number().int().min(1).max(240) });
@@ -107,30 +118,6 @@ export const TopicDocumentShape = z
 type Doc = z.infer<typeof TopicDocumentShape>;
 type Issue = { path: (string | number)[]; message: string };
 
-/**
- * Hosts a figure url may point at when the server sets none (CONTENT_ASSET_HOSTS). Wikimedia Commons first, because
- * the images SOP sources real images from Commons and PMC; our own asset host is added by env when it exists.
- */
-export const DEFAULT_CONTENT_ASSET_HOSTS: readonly string[] = ['upload.wikimedia.org'];
-
-/** Deployment-dependent rules: which hosts figures may load from. */
-export interface ContentRules {
-  assetHosts?: readonly string[];
-}
-
-/** Why a figure url is not allowed, or null. https is the block schema's check, so it is not reported twice. */
-const figureUrlProblem = (url: string, hosts: readonly string[]): string | null => {
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    return 'not a url';
-  }
-  if (u.protocol !== 'https:') return null;
-  if (u.port || u.username || u.password) return 'a figure url has no port or credentials';
-  return hosts.includes(u.hostname.toLowerCase()) ? null : `host "${u.hostname}" is not an allowed asset host (${hosts.join(', ')})`;
-};
-
 type AlgorithmBlockT = Extract<Doc['blocks'][number], { type: 'algorithm' }>;
 
 /** An algorithm is a tree: unique node ids, each branch goes to a node or ends in an outcome, no cycles, all reachable. */
@@ -171,12 +158,8 @@ const dupes = (ids: string[]): Set<string> => {
   return out;
 };
 
-/**
- * The cross-reference rules a per-field schema cannot say, and the deployment's asset hosts. Pure; exported for
- * tests. Paths point at the field to fix.
- */
-export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
-  const hosts = rules.assetHosts ?? DEFAULT_CONTENT_ASSET_HOSTS;
+/** The cross-reference rules a per-field schema cannot say. Pure; exported for tests. Paths point at the field to fix. */
+export function documentIssues(d: Doc): Issue[] {
   const out: Issue[] = [];
   const add = (path: Issue['path'], message: string) => out.push({ path, message });
   const blockIdx = new Map(d.blocks.map((b, i) => [b.id, i] as const));
@@ -197,16 +180,12 @@ export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
     b.segments?.forEach((s, j) => !segs.has(s) && add(['blocks', i, 'segments', j], `"${s}" is not one of the topic's segments`));
     if (b.type === 'table' && b.rowHeaders && b.columns.length < 2) add(['blocks', i, 'rowHeaders'], 'a table with row headers needs a column of values beside them');
     if (b.type === 'table')
-      b.rows.forEach((r, j) => r.length !== b.columns.length && add(['blocks', i, 'rows', j], `a row has ${r.length} cells; the table has ${b.columns.length} columns`));
+      b.rows.forEach((r, j) => r.cells.length !== b.columns.length && add(['blocks', i, 'rows', j, 'cells'], `a row has ${r.cells.length} cells; the table has ${b.columns.length} columns`));
     if (b.type === 'heading' && b.level !== 1 && b.minutes !== undefined) add(['blocks', i, 'minutes'], 'only a level-1 heading has minutes');
     // A section is the same for every depth: the reader's "In this note" and the first win's "5 sections read" count
     // the level-1 headings, so one shown to some segments only would be counted for a doctor who never sees it.
     if (b.type === 'heading' && b.level === 1 && b.segments !== undefined)
       add(['blocks', i, 'segments'], 'a level-1 heading (a section) is shown to every segment; put `segments` on the blocks under it');
-    if (b.type === 'figure') {
-      const problem = figureUrlProblem(b.url, hosts);
-      if (problem) add(['blocks', i, 'url'], problem);
-    }
     if (b.type === 'algorithm') algorithmIssues(b, ['blocks', i], add);
     if (b.type === 'case')
       b.steps.forEach((s, j) => s.questionId && !qIds.has(s.questionId) && add(['blocks', i, 'steps', j, 'questionId'], `no question "${s.questionId}" in this topic`));
@@ -243,16 +222,13 @@ export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
   // Rule L9: each warm-up question is asked again after the last block it teaches (one definition, ./warmup.ts).
   out.push(...warmupReturnIssues(d));
   d.cards.forEach((c, i) => !blockIdx.has(c.sourceBlockId) && add(['cards', i, 'sourceBlockId'], `no block "${c.sourceBlockId}" in this topic`));
+  mediaIssues(d, add);
   return out;
 }
 
-/** A topic document, field by field and cross-checked against these rules. The server builds it from its env. */
-export const topicDocument = (rules: ContentRules = {}) =>
-  TopicDocumentShape.superRefine((d, ctx) => {
-    for (const i of documentIssues(d, rules)) ctx.addIssue({ code: 'custom', path: i.path, message: i.message });
-  });
-
-/** A topic document with the default asset hosts. This is the import contract; the server runs topicDocument(env rules). */
-export const TopicDocument = topicDocument();
+/** A topic document, field by field and cross-checked against these rules. This is the import contract. */
+export const TopicDocument = TopicDocumentShape.superRefine((d, ctx) => {
+  for (const i of documentIssues(d)) ctx.addIssue({ code: 'custom', path: i.path, message: i.message });
+});
 export type TopicDocument = z.infer<typeof TopicDocument>;
 export type TopicDocumentInput = z.input<typeof TopicDocument>;

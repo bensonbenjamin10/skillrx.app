@@ -23,11 +23,11 @@ export function TableCards({ block }: { block: TableBlock }) {
   const [, ...heads] = block.columns;
   return (
     <View style={styles.list}>
-      {block.rows.map((r, j) => {
-        const [name, ...cells] = r;
-        const label = tableRowLabel(block.columns, r);
+      {block.rows.map((r) => {
+        const [name, ...cells] = r.cells;
+        const label = tableRowLabel(block.columns, r.cells);
         return (
-          <View key={j} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
             <View style={styles.body} {...UNREAD}>
               <Rich spans={name ?? []} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (

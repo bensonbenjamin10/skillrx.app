@@ -1,4 +1,4 @@
-import { type AdminTopicDetail, type BookList, type Me, UpsertBookBody, UpsertChapterBody, type ValidateResponse } from '@skillrx/contracts';
+import { type AdminTopicDetail, type BookList, type Me, mediaNotLiveYet, UpsertBookBody, UpsertChapterBody, type ValidateResponse } from '@skillrx/contracts';
 import { z } from 'zod';
 import { ApiCallError, type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -163,6 +163,9 @@ const publish = writeTool({
     const [d, me] = await Promise.all([getDraft(api, input.slug), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
     if (input.contentHash && input.contentHash !== d.draft.contentHash)
       throw new ToolRefusal('MCP_HASH_CHANGED', `The draft changed since that review: its hash is now ${d.draft.contentHash}. Review the current draft first.`);
+    const media = mediaNotLiveYet(d.draft.document.blocks);
+    if (media.length)
+      throw new ToolRefusal('MCP_MEDIA_NOT_READY', `This draft cannot be signed off yet: ${media.map((m) => m.message).join('; ')}.`);
     if (!me.publicName) throw new ToolRefusal('MCP_NO_REVIEWER_NAME', 'The trust line names you, and your account has no name yet. Set your name in the SkillRx app first.');
     const removed = d.changes.removed;
     const accepted = [...(input.acceptRemovedBlockIds ?? [])].sort();

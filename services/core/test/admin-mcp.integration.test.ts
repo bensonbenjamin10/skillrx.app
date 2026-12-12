@@ -210,6 +210,19 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect([live.status, live.json.trust.reviewedBy]).toEqual([200, 'Connector Admin']);
   });
 
+  it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {
+    const d = doc();
+    const mediaSlug = `${d.topic.slug}-media`;
+    d.topic.slug = mediaSlug;
+    d.blocks.splice(8, 0, { type: 'media-slot', id: 'b-slot', wants: 'video', brief: 'Thirty seconds of the cycle', teaches: 'the cycle' });
+    await change(conn.access, 'import_topic_draft', { document: d });
+    const draft = await tool(conn.access, 'get_topic_draft', { slug: mediaSlug });
+    expect(draft.structuredContent.view.facts).toEqual(expect.arrayContaining([{ label: 'Cannot be signed off yet', value: expect.stringMatching(/media slot/) }]));
+    const asked = await tool(conn.access, 'publish_topic', { slug: mediaSlug, note: 'Read in full' });
+    expect([asked.isError, asked.structuredContent.view.code]).toEqual([true, 'MCP_MEDIA_NOT_READY']);
+    expect(asked._meta?.['skillrx/cardKey']).toBeUndefined();
+  });
+
   it('withdraws only with the code from the card, which the model never sees; a wrong code cancels', async () => {
     const wrong = await tool(conn.access, 'withdraw_topic', { slug, reason: 'Testing the connector' });
     expect(wrong.structuredContent.view.needsCode).toBe(true);

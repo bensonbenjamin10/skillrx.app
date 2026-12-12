@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AdminTopicDetail, AuditList, PublishBody, TopicDocument } from '@skillrx/contracts';
+import { type AdminTopicDetail, type AuditList, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused } from '@skillrx/contracts';
 import type { z } from 'zod';
 import { issuesOf } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { DirectoryService } from '../../identity';
-import { blockIdChanges, keptIdIssues, removedIdIssues } from '../domain/document';
+import { blockIdChanges, keptIdIssues, publishMediaIssues, removedIdIssues } from '../domain/document';
 import { decidePublish, decideWithdraw, type PublishCheck } from '../domain/lifecycle';
 import { draftOf, lastPublishedOf } from '../domain/model';
 import { CATALOGUE, type Catalogue } from '../repository/catalogue';
@@ -84,8 +84,10 @@ export class PublishingService {
       log.error('CONTENT_HASH_MISMATCH', `topic ${slug} draft ${d.version}: the stored document does not match its hash`);
       throw new AppError('CONFLICT', `The stored draft (version ${d.version}) no longer matches the hash it was reviewed under. Replace it and review again.`);
     }
-    const parsed = this.schema.safeParse(stored);
+    const parsed = this.schema.safeParse(this.asV2(stored));
     if (!parsed.success) throw validationFailed(issuesOf(parsed.error));
+    const media = publishMediaIssues(parsed.data);
+    if (media.length) throw validationFailed(media);
     const r = await resolveDocument(this.catalogue, parsed.data);
     if (!r.ok) throw validationFailed(r.issues);
     const base = lastPublishedOf(s);
@@ -96,5 +98,21 @@ export class PublishingService {
     ];
     if (issues.length) throw validationFailed(issues);
     return { placement: r.placement, baseVersionId: base?.id ?? null };
+  }
+
+  /**
+   * A draft stored as v1 (imported before ADR-0008) is checked as v1 field by field, then upgraded and checked as v2.
+   * Its stored document and hash stay what the reviewer read; only the check sees the upgrade.
+   */
+  private asV2(stored: TopicDocument): unknown {
+    if ((stored as { schemaVersion?: unknown }).schemaVersion !== 1) return stored;
+    const v1 = TopicDocumentShapeV1.safeParse(stored);
+    if (!v1.success) throw validationFailed(issuesOf(v1.error));
+    try {
+      return upgradeV1(v1.data);
+    } catch (e) {
+      if (e instanceof UpgradeRefused) throw validationFailed([{ path: 'blocks', message: e.message }]);
+      throw e;
+    }
   }
 }

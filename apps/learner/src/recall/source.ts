@@ -26,7 +26,10 @@ const KIND: Partial<Record<Block['type'], string>> = {
   summary: 'Summary',
   case: 'Case',
   algorithm: 'Algorithm',
-  figure: 'Figure',
+  image: 'Picture',
+  'labelled-image': 'Labelled picture',
+  video: 'Video',
+  'active-lesson': 'Lesson',
 };
 
 const joined = (parts: ReadonlyArray<readonly Span[]>, sep = ' · '): Span[] => parts.flatMap((p, i) => (i ? [{ text: sep }, ...p] : [...p]));
@@ -45,18 +48,23 @@ function wordsOf(b: Block): Span[] {
     case 'mnemonic':
       return [{ text: `${b.mnemonic}: `, bold: true }, ...b.expansion];
     case 'list':
-      return joined(b.items);
+      return joined(b.items.map((i) => i.text));
     case 'summary':
-      return joined(b.points);
+      return joined(b.points.map((p) => p.text));
     case 'table':
       return [{ text: b.caption ?? b.columns.join(' · ') }];
-    case 'figure':
+    case 'image':
+    case 'labelled-image':
       return b.caption ?? [{ text: b.alt }];
+    case 'video':
+    case 'active-lesson':
+      return [{ text: b.title }];
     case 'case':
       return b.presentation;
     case 'algorithm':
       return [{ text: b.title ?? b.nodes[0]!.text }];
     case 'question':
+    case 'media-slot':
       return [];
   }
 }

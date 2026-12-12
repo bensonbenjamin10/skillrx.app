@@ -99,17 +99,28 @@ import ─► draft ──sign-off──► published (live) ──withdraw─�
   2 MiB on the three routes that take a whole document (validate, import, replace draft: the route's `bodyLimit` in
   the contract) and to 1 MiB everywhere else; a larger body is 413.
 - **The reader never fails on what was signed off.** `GET /v1/topics/:slug` and `GET …/draft` serve the stored document
-  in its field-by-field shape, without re-running the cross-checks, so a rule tightened after sign-off (an asset host
-  removed, say) does not turn a live note into a 500. Publish is where the current rules are enforced.
+  in its field-by-field shape, without re-running the cross-checks, so a rule tightened after sign-off does not turn a
+  live note into a 500. Publish is where the current rules are enforced.
+- **Schema version 2 (ADR-0008), and the versions stored before it.** Import takes v2 only. A version stored as v1 keeps
+  its document and its signed-off hash exactly; every read goes through `upgradeStored` (contracts,
+  `content-upgrade.ts`), which gives v1 parts positional ids (`r1…` rows, `i1…` list items, `p1…` summary points, `s1…`
+  case steps). The committed pack was converted with the same ids, so a v2 revision of a v1 topic keeps every part id. A
+  v1 draft signed off after the cut-over is checked as v1 field by field (`TopicDocumentShapeV1`), then upgraded and
+  checked as v2. v1 `figure` has no v2 equivalent: sign-off refuses it and reading shows its words as text; none was
+  ever stored outside tests.
+- **Media cannot go live yet.** A draft may hold media blocks and media slots; publish refuses both
+  (`publishMediaIssues`) until the media library (`content.media`, pins, the reader's media views) is built. Slots are
+  refused for good: they are a draft's plan.
 
 ## The import format (authoring spec)
 
-One JSON document per topic version, `schemaVersion: 1`. The pipeline writes it; an editor replaces it; the doctor
+One JSON document per topic version, `schemaVersion: 2`. The pipeline writes it; an editor replaces it; the doctor
 signs off its hash; the reader is served it. Check a document with `POST /v1/admin/content/validate` before importing.
+How to draft one is `docs/agents/content-drafting.md`; how to plan and source its media is `docs/agents/content-media.md`.
 
 ```jsonc
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "topic": {
     "slug": "fever-of-unknown-origin",          // the topic's id for good: lowercase, digits, dashes
     "title": "Fever of unknown origin",
@@ -128,21 +139,31 @@ signs off its hash; the reader is served it. Check a document with `POST /v1/adm
 }
 ```
 
-A complete, valid example using every block type (fictional, not medical content) is
-`services/core/test/fixtures/sample-topic.json`.
+A complete, valid example using every text block type (fictional, not medical content) is
+`services/core/test/fixtures/sample-topic.json`; the media blocks are exemplified in
+`packages/contracts/src/content-media.test.ts` and `docs/agents/content-media.md`.
 
 ### Rich text
 
 Wherever a block says *rich*, give either a plain string or a list of spans:
 `[{ "text": "Fever above " }, { "text": "38.3 °C", "bold": true }, { "text": "adult Still's", "concept": "adult-onset-stills", "italic": true }]`.
 `bold` and `italic` are `true` or left out. `concept` is a concept slug from the curriculum map (the peek card,
-R1-20); link sparingly, only what is worth a detour. No HTML or Markdown.
+R1-20); link sparingly, only what is worth a detour. Two more links (v2): `go` is a place in this note
+(`{ "block": "b-duke", "part": "r-major-1" }`: "see the Duke table"), and `play` is a range of a video block in this
+note (`{ "block": "b-murmur", "chapter": "c-early" }` or `{ "block": "b-murmur", "from": 40, "to": 70 }`, seconds). A
+span has at most one of `concept`, `go` and `play`; both must resolve in the document. No HTML or Markdown.
 
 ### Blocks
 
 Every block has `type`, an `id` and optionally `page` (`{ "from": 134 }` or `{ "from": 134, "to": 135 }`: shown as
 "H21 p.134", the book's `shortLabel` from the trust line) and `segments` (the depths that show it; left out, every
-segment the topic serves). These are the 13 block types; `schemaVersion` stays 1 (nothing real is published yet).
+segment the topic serves). These are the 17 block types of schema version 2.
+
+**Parts have ids** (ADR-0008 §2): table rows, list items, summary points, case steps, image labels and video chapters,
+like algorithm nodes. A part id is unique within its block and should be kept across versions, as block ids are:
+recall cards (`sourcePart`), search, listen mode, ink and Rx will point at `block#part`. Sign-off does not enforce part-id
+stability yet (`acceptRemovedPartIds`, ADR-0008 §2); it will with the first feature that anchors to a part. The five
+pilots keep the positional ids their live v1 versions are read with (`r1…`, `i1…`, `p1…`, `s1…`).
 
 | `type` | Fields | Use |
 | --- | --- | --- |
@@ -151,14 +172,24 @@ segment the topic serves). These are the 13 block types; `schemaVersion` stays 1
 | `pearl` | `content` (rich) | A high-yield pearl. Becomes a card. |
 | `trap` | `title`?, `content` (rich) | "Where people go wrong": why the wrong answer felt right. |
 | `india` | `content` (rich), `sources` (1–10) | "India vs the textbook": where Indian practice differs (NTEP, ICMR, cost). |
-| `table` | `caption`?, `rowHeaders`? (default false), `columns` (1–8), `rows` (each a list of rich cells, one per column) | `rowHeaders: true` says the first column names its row, so a phone may draw each row as a card titled by it; leave it off for independent columns (major vs minor criteria), which stay a grid that scrolls sideways (R4-01). A one-column table cannot have row headers. |
-| `figure` | `kind` (`image` · `diagram` · `algorithm`), `url` (https, an allowed asset host), `sha256` (of the image file, 64 lowercase hex), `alt`, `caption`? (rich), `credit` | Real images first; a redraw says so in `credit` ("Redrawn from Harrison's Fig. 20-1"). The hash pins the picture the reviewer saw. |
-| `list` | `style` (`bullet` · `number`), `items` (rich, 1–40) | |
+| `table` | `caption`?, `rowHeaders`? (default false), `columns` (1–8), `rows` (1–60, each `{ id, cells }`: rich cells, one per column) | `rowHeaders: true` says the first column names its row, so a phone may draw each row as a card titled by it; leave it off for independent columns (major vs minor criteria), which stay a grid that scrolls sideways (R4-01). A one-column table cannot have row headers. |
+| `list` | `style` (`bullet` · `number`), `items` (1–40, each `{ id, text }`, rich) | |
 | `mnemonic` | `mnemonic`, `expansion` (rich) | Becomes a card. |
-| `case` | `title`?, `presentation` (rich), `steps` (1–12: `prompt` rich, `questionId`?, `reveal` rich) | A case walked as a patient (case mode). |
+| `case` | `title`?, `presentation` (rich), `steps` (1–12: `id`, `prompt` rich, `questionId`?, `reveal` rich) | A case walked as a patient (case mode). |
 | `question` | `questionId` | An in-note question: shows that question here. |
-| `summary` | `points` (rich, 1–20) | |
+| `summary` | `points` (1–20, each `{ id, text }`, rich) | |
 | `algorithm` | `title`?, `nodes` (1–30: `id`, `text`, `branches` 1–6 of `{label, to}` or `{label, outcome}`) | A small decision tree the reader steps through, starting at the first node. |
+| `image` | `kind` (`photo` · `scan` · `micrograph` · `diagram` · `flowchart`), `asset` (`sha256`, `width`, `height` of our stored copy), `alt` (≤ 500), `longDescription`? (rich; required for a diagram or flowchart), `caption`? (rich), `source`, `zoom`? (default true), `listen`? | A picture. Not publishable yet (media library). |
+| `labelled-image` | an `image`'s fields + `labels` (1–30: `id`, `x`, `y` as shares 0–1 of width and height, `text` ≤ 120, `detail`? rich, `card`? default true), `selfTest`? (default true) | Labels a doctor hides and reveals to test themselves; each can become a card. |
+| `video` | `title`, `video` (`{ id, sha256 }`: our media library entry and its manifest hash), `durationSec` (5–1800), `chapters` (≤ 20: `id`, `from`, `to`, `title`), `source`, `audioStandsAlone`? , `listen`? | A hosted video (Stream, Vimeo or YouTube; the library entry says which). Never a URL. |
+| `active-lesson` | `title`, `lesson` (`{ id, sha256 }`: the signed Alpha package's content hash), `minutes` (1–20), `fallback` (rich), `source` | An Alpha active lesson (ADR-0008 §6). `fallback` teaches the same point in words. |
+| `media-slot` | `wants` (`image` · `labelled-image` · `video` · `active-lesson`), `brief` (≤ 600), `teaches` (≤ 200) | Drafts only: where media will go. Publish refuses it. |
+
+Every media block's `source`: `origin` (`licensed-book` · `open-licence` · `own` · `redrawn` · `commissioned` · `partner` ·
+`youtube`), `title`, `author`?, `from`? (https, where it came from), `licence` (`agreement` · `cc-by-4.0` · `cc-by-sa-4.0`
+· `cc0` · `public-domain` · `own` · `youtube-embed`), `agreement`? (required for `agreement`), `redrawnFrom`? (required
+for `redrawn`), `page`?, `credit` (the line learners see), `retrievedAt` (a date). No non-commercial licence exists on
+the list: SkillRx is paid.
 
 An `algorithm` block, for example (fictional):
 
@@ -201,7 +232,8 @@ end of that path); the tree has no loops and every node can be reached from the 
 
 ### Cards
 
-`{ "id": "c-…", "front": rich, "back": rich, "sourceBlockId": "b-…", "kind": "auto" | "manual" }`. `auto`: made by the
+`{ "id": "c-…", "front": rich, "back": rich, "sourceBlockId": "b-…", "sourcePart"?: "r-…", "kind": "auto" | "manual" }`.
+`sourcePart` names the part of the source block the card comes from (a table row, a label), when it is one. `auto`: made by the
 pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by an editor.
 
 ### Rules the importer enforces
@@ -217,10 +249,12 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
 4. **Retention, not recognition:** an in-note question sits after the block that teaches it, and never directly
    under it (aim for one or two blocks later).
 5. Every wrong option has a *why it felt right*; every option has an *all options* line; `correct` is an option.
-6. A table row has exactly one cell per column. A figure URL is https on an allowed asset host, with no port; it has
-   `sha256`, `alt` and `credit`. Allowed hosts are the server's `CONTENT_ASSET_HOSTS` (comma-separated hostnames,
-   matched exactly); unset, `upload.wikimedia.org` only, because the images SOP sources real images from Wikimedia
-   Commons first. Our own asset host is added there when it exists.
+6. A table row has exactly one cell per column. Part ids are unique within their block; `go`, `play` and a card's
+   `sourcePart` resolve; a span has one link at most.
+6b. Media (ADR-0008 §3, §5, §9): an `agreement` licence names its agreement; `youtube-embed` is exactly the licence of
+   a `video` whose origin is `youtube`; a redraw names what it was redrawn from; a diagram or flowchart has a long
+   description; chapters are in order, at least 5 s, inside the video; a topic has at most 16 pictures, 3 videos and
+   40 minutes of video.
 7. Only a level-1 heading has `minutes`, and a level-1 heading (a section) has no `segments`: every doctor sees the
    same sections, so "In this note" and the first win's "5 sections read" count alike at every depth. An algorithm is a
    tree (see above).

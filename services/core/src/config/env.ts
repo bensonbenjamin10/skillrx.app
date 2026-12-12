@@ -59,8 +59,8 @@ const Env = z.object({
     .transform((s) => s.split(',').map((p) => p.trim()).filter(Boolean))
     .pipe(z.array(z.string().regex(/^\+[1-9]\d{7,14}$/, 'ADMIN_PHONES lists E.164 phones, like +919812345678'))),
   /**
-   * Hosts a note's figure may load from: comma-separated hostnames, matched exactly. Empty: upload.wikimedia.org only
-   * (the images SOP sources real images from Wikimedia Commons first); add our own asset host when it exists.
+   * Our asset host for serving media variants once the media library is built (ADR-0008 §4): comma-separated
+   * hostnames. No check uses it today (v1 figures, which it gated, are gone in schema v2).
    */
   CONTENT_ASSET_HOSTS: z
     .string()

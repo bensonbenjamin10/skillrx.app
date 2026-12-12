@@ -21,9 +21,9 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
     <View style={[styles.list, summary && [styles.card, { backgroundColor: t.surface, borderColor: t.border }]]}>
       {summary ? <Text style={[styles.label, { color: t.muted }]}>Summary<PageRef label={pageRef} /></Text> : null}
       {items.map((item, i) => (
-        <View key={i} style={styles.item}>
+        <View key={item.id} style={styles.item}>
           <Text style={[text, styles.marker, { color: t.muted }]}>{numbered ? `${i + 1}.` : '•'}</Text>
-          <Rich serif={!summary} spans={item} style={[text, styles.flex]}>
+          <Rich serif={!summary} spans={item.text} style={[text, styles.flex]}>
             {!summary && i === items.length - 1 ? <PageRef label={pageRef} /> : null}
           </Rich>
         </View>

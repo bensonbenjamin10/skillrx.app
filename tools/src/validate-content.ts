@@ -1,20 +1,25 @@
 /**
  * Validates the content pack without a database: every topic JSON against the import contract
- * (TopicDocumentShape + documentIssues, i.e. TopicDocument with the default asset hosts), and book.json against
+ * (TopicDocumentShape + documentIssues: schema version 2, with the media, part-id, link, licence and budget rules of
+ * ADR-0008), and book.json against
  * the admin book/chapter bodies. Also checks each topic's chapter exists in book.json and its source pages lie
  * within that chapter's pages (rule 9, which the server checks at import against the stored chapter). Rule L9 (every
  * warm-up question is asked again after the last block it teaches) is part of documentIssues, so the server's import
  * and this validator run the same definition (`@skillrx/contracts` warmup.ts).
+ *
+ * Open media slots (a draft's plan for a picture, video or lesson not ready yet) are counted per topic and listed, but
+ * do not fail: a draft may hold them, and publish refuses them (ADR-0008 §11).
  *
  *   pnpm content:validate
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TopicDocument, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
+let openSlots = 0;
 const fail = (file: string, msg: string) => {
   failed++;
   process.stderr.write(`✗ ${file}: ${msg}` + "\n");
@@ -49,10 +54,16 @@ function checkSubject(dir: string, subject: string): number {
       if (p.from < ch.pages.from || (p.to ?? p.from) > to) fail(`${subject}/${f}`, `source.pages ${p.from}-${p.to ?? p.from} outside chapter pages ${ch.pages.from}-${to}`);
     }
     const words = JSON.stringify(d.blocks).split(/\s+/).length;
+    const media = d.blocks.filter((b) => (MEDIA_BLOCK_TYPES as readonly string[]).includes(b.type)).length;
+    const slots = mediaSlots(d);
     process.stdout.write(
-      `✓ ${f}: ${d.blocks.length} blocks, ${d.questions.length} questions, ${d.cards.length} cards, ` +
+      `✓ ${f}: ${d.blocks.length} blocks, ${d.questions.length} questions, ${d.cards.length} cards, ${media} media, ` +
         `segments ${d.topic.segments.map((s) => `${s.segment} ${s.minutes} min`).join(' / ')}, ~${words} words in blocks\n`,
     );
+    if (slots.length) {
+      openSlots += slots.length;
+      process.stdout.write(`  ${slots.length} open media slot(s), refused at sign-off: ${slots.join(', ')}\n`);
+    }
   }
   return files.length;
 }
@@ -73,4 +84,4 @@ if (failed) {
   process.stderr.write(`\n${failed} problem(s).` + "\n");
   process.exit(1);
 }
-process.stdout.write(`\nAll ${topics} topics and book.json valid.` + "\n");
+process.stdout.write(`\nAll ${topics} topics and book.json valid${openSlots ? `; ${openSlots} open media slot(s) to fill before sign-off` : ''}.` + "\n");
