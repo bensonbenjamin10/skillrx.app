@@ -14,6 +14,8 @@ import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, Search
 
 /** Medico's floor, to be tuned on the staging eval: a doctor asking about what no note covers gets nothing. */
 export const MEANING_FLOOR = 0.75;
+/** Cosine distance never passes 2: a floor that lets every embedded passage through (the admin probe). */
+const NO_FLOOR = 2;
 /** Quick pass: at most this many topics and as many sections. */
 const QUICK_EACH = 6;
 /** Candidates read per leg: enough for the deepest page; a preview needs only a few topics' worth. */
@@ -125,6 +127,20 @@ export class SearchReadService {
       .slice(0, limit);
     // Failed: a leg was tried and none answered, so "nothing found" would be a guess.
     return { hits, failed: kw === null && (!vector || mn === null) };
+  }
+
+  /**
+   * Both legs as they come, for the admin probe: keywords at the depth a doctor's search reads them, the meaning leg
+   * without its floor (every distance), `meaningRows` of them. Null: that leg failed, or (meaning) had no vector.
+   */
+  async legs(scope: SearchScope, q: string, vector: QueryVector | null, meaningRows: number): Promise<{ keyword: KeywordRow[] | null; meaning: MeaningRow[] | null }> {
+    const ts = terms(q);
+    const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
+    const [keyword, meaning] = await Promise.all([
+      all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
+      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, NO_FLOOR, meaningRows)) : Promise.resolve<MeaningRow[] | null>(null),
+    ]);
+    return { keyword, meaning };
   }
 
   private async section<T>(

@@ -92,20 +92,24 @@ export class McpToolbox {
   /** Admins only reach here (the controller re-reads the role), so the capability check is defence in depth. */
   visible(): AdminTool[] {
     const caps = new Set(capabilitiesFor('admin'));
-    return this.tools.filter((t) => caps.has(t.capability) && (t.tier === 'read' || this.config.writesEnabled));
+    return this.tools.filter((t) => caps.has(t.capability) && ((t.tier === 'read' && !t.spends) || this.config.writesEnabled));
   }
 
   listing(): McpToolListing[] {
     const tools = this.visible();
-    const listed: McpToolListing[] = tools.map((t) => ({
-      name: t.name,
-      title: t.title,
-      description: t.tier === 'read' ? t.description : `${t.description} This only PREVIEWS the change in a card; nothing changes until the admin confirms.`,
-      inputSchema: json(t.input),
-      // A write tool's call only prepares a preview; confirm_change is the write.
-      annotations: { title: t.title, readOnlyHint: true, destructiveHint: false, idempotentHint: t.tier === 'read', openWorldHint: false },
-      _meta: meta(t.tier === 'read' ? 'Reading SkillRx…' : 'Preparing a preview…', t.tier === 'read' ? 'Done' : 'Preview ready'),
-    }));
+    const listed: McpToolListing[] = tools.map((t) => {
+      // A tool that spends the admin's own allowance (ADR-0015) is a real action each time: never read-only, never repeatable.
+      const spends = t.tier === 'read' && !!t.spends;
+      return {
+        name: t.name,
+        title: t.title,
+        description: t.tier === 'read' ? t.description : `${t.description} This only PREVIEWS the change in a card; nothing changes until the admin confirms.`,
+        inputSchema: json(t.input),
+        // A write tool's call only prepares a preview; confirm_change is the write.
+        annotations: { title: t.title, readOnlyHint: !spends, destructiveHint: false, idempotentHint: t.tier === 'read' && !spends, openWorldHint: false },
+        _meta: meta(spends ? 'Running it for real…' : t.tier === 'read' ? 'Reading SkillRx…' : 'Preparing a preview…', t.tier === 'read' ? 'Done' : 'Preview ready'),
+      };
+    });
     if (tools.some((t) => t.tier !== 'read'))
       listed.push({
         name: CONFIRM_TOOL,

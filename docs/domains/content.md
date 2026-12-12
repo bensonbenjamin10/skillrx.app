@@ -172,6 +172,18 @@ through content's exported service (R1-23 part 3).
   failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
   loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.
   Connector tools `check_search_index` and `reindex_search` (a previewed change).
+  `POST /v1/admin/search/probe {q, specialtyId?, segment?}` (`SearchProbeService`, merge in
+  `domain/search-probe.ts`): one phrase against the index of note passages (question stems are not probed), leg by
+  leg, for tuning `MEANING_FLOOR`. One row per block, as a doctor's search has it: the 12 nearest blocks by meaning
+  (each by its nearest passage, no floor; 60 rows are read, since a table is a passage per row), then up to 12 blocks
+  only the words found. Each row has its cosine distance, its strongest keyword match (the keyword leg is read as
+  deep as a doctor's search reads it) and `shown`: a word match, or inside the floor. `shown` is the search's rule,
+  not a promise of the first page: a block can sit behind many strong word matches. No specialty named: the admin's
+  own study, through the `DOCTOR_STUDY` port; a specialty with no `segment` reads every depth, which no onboarded
+  doctor's search does (the reply says which depth was read). A specialty with nothing published answers
+  `book: null` and reads nothing. `embedded` (the model embedded the phrase), `meaningFailed` and `keywordFailed`
+  (a leg failed in the database) are told apart. Distances are never on a doctor's route. Connector tool
+  `probe_search`.
 - **Reads** (`SearchReadService`, exported for learning's search routes): every read takes a scope (specialty and
   depth); live versions only; keyword and meaning legs are read separately and merged keyword-first, one hit per block
   (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its
