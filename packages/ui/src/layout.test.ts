@@ -47,6 +47,12 @@ describe('reader frame', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
     // No room for the list at all: no rail either.
     expect(readerLayoutFor(960, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0 });
+    // Room for the list, but a rail beside the open panel would squeeze the column under its 600 measure: no rail.
+    expect(readerLayoutFor(1000, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, contentWidth: 600 });
+    expect(readerLayoutFor(1024, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, contentWidth: 600 });
+    // From 1042 the rail fits beside the panel and the column keeps its measure.
+    expect(readerLayoutFor(1042, true)).toMatchObject({ sectionsRail: 48, contentWidth: 600 });
+    expect(readerLayoutFor(1024)).toMatchObject({ sectionsWidth: 220, sectionsRail: 0, contentWidth: 600 });
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
   it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {

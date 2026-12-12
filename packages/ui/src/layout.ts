@@ -82,7 +82,8 @@ export interface ReaderLayout extends Layout {
   sectionsWidth: number;
   /**
    * On a tablet with room for the section list, while the panel is open the list collapses to a rail this wide, with
-   * one button that opens it over the column (round 4, B3-01): never hidden with no way back. 0 otherwise.
+   * one button that opens it over the column (round 4, B3-01). Only where the rail leaves the column its full measure
+   * (from 1042 wide on a tablet); narrower, there is no rail and closing the panel brings the list back. 0 otherwise.
    */
   sectionsRail: number;
   /** How wide the section list is when opened from the rail (its usual width). 0 where there is no rail. */
@@ -128,10 +129,13 @@ export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout 
   const open = panelOpen && panelWidth > 0;
   const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
   const sectionsWidth = roomForSections && (layoutClass === 'desktop' || !open) ? sizes.sections : 0;
-  const sectionsRail = roomForSections && sectionsWidth === 0 ? READER_ASIDES.rail : 0;
+  const cap = MAX_WIDTH.reader[layoutClass]!;
+  // The rail only where it costs the column nothing: beside the open panel it must leave the full measure (1000–1041
+  // wide it would not, and there is no gutter wide enough to hold it), so there the list waits for the panel to close.
+  const railFits = width - READER_ASIDES.rail - (open ? panelWidth : 0) - gutter * 2 >= cap;
+  const sectionsRail = roomForSections && sectionsWidth === 0 && railFits ? READER_ASIDES.rail : 0;
   const left = sectionsWidth + sectionsRail;
   const available = Math.max(0, width - left - (open ? panelWidth : 0) - gutter * 2);
-  const cap = MAX_WIDTH.reader[layoutClass]!;
   const contentWidth = Math.min(cap, available);
   const columnLeft = left + gutter + Math.max(0, (available - contentWidth) / 2);
   return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
