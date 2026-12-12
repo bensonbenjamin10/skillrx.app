@@ -48,7 +48,9 @@ print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first;
    CT, MRI, a rash, a fundus, a smear): an image model (GPT Image or Nano Banana Pro through Higgsfield), labels added
    in code if needed. `origin: "generated"`, `licence: "own"`, and a credit that says so: "Simulated teaching image,
    SkillRx". Never a patient's picture, never an unclothed child; if a correct one cannot be made, do not use it.
-   A correct-looking image of this kind that already exists may stay.
+   A correct-looking image of this kind that already exists may stay. A drawn or generated picture reaches the library
+   as bytes, `PUT /v1/admin/media/images/:id` with `data` (base64, up to 8 MB); `import_image` on the connector only
+   fetches urls from the open-licence hosts (ADR-0010).
 5. **Video:** our own recordings (Cloudflare Stream or Vimeo, `origin: "own"`) or a good public YouTube video
    (`origin: "youtube"`, `licence: "youtube-embed"`; played in YouTube's player, never downloaded or rehosted). Every
    video needs English captions and our own reviewed transcript in the library before it can go live.

@@ -59,8 +59,7 @@ Every `image`, `labelled-image`, `video` and `active-lesson` carries a `source`:
 a `video` from `youtube`, which plays in YouTube's player and is never rehosted), the agreement reference when the licence is
 an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners see, and when it was retrieved.
 
-*Amended 12 Dec 2026 (Benson: source pictures as Medico's figure SOP does):* origin `generated`, a simulated
-teaching image from an image model, licence `own`, its credit saying "Simulated" (`content-media.md` §2).
+*Extended by ADR-0010 (12 Dec 2026): origin `generated` for simulated teaching images.*
 
 - Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. The licence list is closed; adding one is a
   contracts change.
