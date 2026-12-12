@@ -42,6 +42,14 @@ export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, on
     ) : null;
   const buttons = (phase === 'right' ? [main] : [second, main]).filter(Boolean);
   if (!buttons.length) return null;
+  // A step a tap answers (pick) has no main action: its hint is a quiet link, never a lone full-width button that
+  // reads as the step's action (device test 12 Dec).
+  if (!main && hintLeft && !onShow)
+    return (
+      <View style={styles.alone}>
+        <Button label="Hint" variant="link" colors={c} onPress={onHint} />
+      </View>
+    );
   return (
     <View style={[styles.footer, { borderTopColor: t.border }]}>
       <ButtonRow>{buttons}</ButtonRow>
@@ -49,4 +57,4 @@ export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, on
   );
 }
 
-const styles = StyleSheet.create({ footer: { borderTopWidth: 1, paddingTop: 14 } });
+const styles = StyleSheet.create({ footer: { borderTopWidth: 1, paddingTop: 14 }, alone: { alignItems: 'flex-start' } });

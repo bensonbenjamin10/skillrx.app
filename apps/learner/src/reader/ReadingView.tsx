@@ -211,7 +211,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
         {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
       </View>
-      <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo}>
+      <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>
         {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}

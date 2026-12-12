@@ -46,6 +46,8 @@ export function usePosition(
   const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
   /** The scroll offset now (the doctor's last scroll, or where the reader last put it). */
   const y = useRef(0);
+  /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
+  const view = useRef(0);
   /**
    * A block held at its place on the screen while the column reflows (the explanation panel opening or closing moves
    * the column and re-wraps its lines): where its top was on screen, and until when to hold it (review M4).
@@ -194,6 +196,7 @@ export function usePosition(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
       y.current = contentOffset.y;
+      view.current = layoutMeasurement.height;
       // The doctor scrolling after the reader put the held block back: the hold ends there.
       if (anchor.current?.applied && isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) anchor.current = null;
       if (!moved.current) {
@@ -220,6 +223,21 @@ export function usePosition(
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
   }, [blockIds]);
 
+  /**
+   * Brings a block's foot into view when it grew under the fold (a lesson step's result and its Next step; device test
+   * 12 Dec), never past the block's own top. Nothing moves when the foot is already in view.
+   */
+  const revealEnd = useCallback((id: string, height: number) => {
+    const top = blockTop(blockIds, heights.current, id);
+    if (top === undefined || base.current === null || view.current <= 0) return;
+    const start = base.current + top;
+    const foot = start + height + 16;
+    if (foot <= y.current + view.current) return;
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: Math.max(0, Math.min(start - 12, foot - view.current)), animated: true });
+  }, [blockIds]);
+
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, revealEnd, keepInView, saveAt, saveHere };
 }

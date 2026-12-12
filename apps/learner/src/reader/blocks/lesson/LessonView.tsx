@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { View } from 'react-native';
 import { useLessonRuns } from './LessonRuns';
 import { LessonCard } from './LessonCard';
 import { LessonRunner } from './LessonRunner';
@@ -25,17 +26,27 @@ export function LessonView({ block, pageRef }: { block: Lesson; pageRef: string 
     }
     scrollTo?.(block.id);
   }, [at, running, block.id, scrollTo]);
+  // Within a step, the card growing (Check showed the result and Next step) brings its foot into view.
+  const shown = useRef({ at, height: 0 });
+  const revealEnd = runs?.revealEnd;
+  const onRunnerLayout = (height: number) => {
+    const grew = shown.current.at === at && height > shown.current.height + 1 && shown.current.height > 0;
+    shown.current = { at, height };
+    if (grew) revealEnd?.(block.id, height);
+  };
   if (running && block.steps.length)
     return (
-      <LessonRunner
-        lesson={block}
-        at={at}
-        onStop={() => setRunning(false)}
-        onDone={(i, o) => {
-          finishStep(i, o);
-          if (i === block.steps.length - 1) setRunning(false);
-        }}
-      />
+      <View onLayout={(e) => onRunnerLayout(e.nativeEvent.layout.height)}>
+        <LessonRunner
+          lesson={block}
+          at={at}
+          onStop={() => setRunning(false)}
+          onDone={(i, o) => {
+            finishStep(i, o);
+            if (i === block.steps.length - 1) setRunning(false);
+          }}
+        />
+      </View>
     );
   return (
     <LessonCard

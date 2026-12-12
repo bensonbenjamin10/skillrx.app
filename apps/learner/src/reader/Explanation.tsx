@@ -85,7 +85,8 @@ export function Explanation({ question: q, answer, misses, variant, showBlock, o
           </View>
         </>
       )}
-      <Button label="Keep reading" onPress={onClose} colors={readerButtons(t)} style={styles.keep} />
+      {/* In the sheet, "Keep reading" is pinned under the scrolling explanation (ExplanationSheet), never below the fold. */}
+      {variant === 'panel' ? <Button label="Keep reading" onPress={onClose} colors={readerButtons(t)} style={styles.keep} /> : null}
     </View>
   );
 }

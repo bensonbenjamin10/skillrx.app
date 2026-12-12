@@ -14,9 +14,13 @@ export const MIN_COLUMN = 96;
 
 const plain = (spans: readonly Span[]): string => spans.map((s) => s.text).join('');
 
-/** The longest unbreakable run in a text: words split at spaces, and after a hyphen or a slash. */
-export function longestWord(text: string): number {
-  return text.split(/\s+|(?<=[-/])/).reduce((m, w) => Math.max(m, w.length), 0);
+/**
+ * The longest unbreakable run in a text: words split at spaces, and after a hyphen or a slash where the renderer breaks
+ * there (`hyphenBreaks`: the browser does; Android's text layout does not reliably, and broke "Healthcare-associated"
+ * mid-word on the device test of 12 Dec, so in the apps a hyphenated compound counts as one word).
+ */
+export function longestWord(text: string, hyphenBreaks = true): number {
+  return text.split(hyphenBreaks ? /\s+|(?<=[-/])/ : /\s+/).reduce((m, w) => Math.max(m, w.length), 0);
 }
 
 export interface TableSizing {
@@ -32,6 +36,7 @@ export interface TableSizing {
  * sentences gets more room than one of names. When the words alone need more than `view`, the widths add up to more
  * than `view` and the table scrolls sideways. `fontScale` is the doctor's text size setting (the layout seam's
  * `useFontScale`): at an accessibility size the words are wider, and so are the columns, so none is broken mid-word.
+ * `hyphenBreaks`: whether the renderer wraps after a hyphen ({@link longestWord}).
  */
 export function tableColumns(
   columns: readonly string[],
@@ -40,10 +45,11 @@ export function tableColumns(
   bodySize: number,
   headSize: number,
   fontScale = 1,
+  hyphenBreaks = true,
 ): TableSizing {
   const mins = columns.map((head, i) => {
-    const body = rows.reduce((m, r) => Math.max(m, longestWord(plain(r[i] ?? []))), 0);
-    const need = Math.max(longestWord(head) * headSize, body * bodySize) * fontScale * EM_PER_CHAR + CELL_CHROME;
+    const body = rows.reduce((m, r) => Math.max(m, longestWord(plain(r[i] ?? []), hyphenBreaks)), 0);
+    const need = Math.max(longestWord(head, hyphenBreaks) * headSize, body * bodySize) * fontScale * EM_PER_CHAR + CELL_CHROME;
     return Math.max(MIN_COLUMN, Math.ceil(need));
   });
   const natural = mins.reduce((a, b) => a + b, 0);

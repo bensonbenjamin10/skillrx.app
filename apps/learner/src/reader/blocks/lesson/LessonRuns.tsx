@@ -10,6 +10,8 @@ export interface LessonRunsValue {
   keepReading: (blockId: string) => void;
   /** Bring a block's top back into view (a new step, or the lesson ending, changes the card's height). */
   scrollTo: (blockId: string) => void;
+  /** Bring a block's foot into view when it grew below the fold (a step's result and its Next step). */
+  revealEnd: (blockId: string, height: number) => void;
 }
 
 const Ctx = createContext<LessonRunsValue | null>(null);
@@ -22,11 +24,12 @@ export function LessonRuns({
   onLimit,
   keepReading,
   scrollTo,
+  revealEnd,
   children,
 }: Omit<LessonRunsValue, 'runs'> & { runs: readonly LessonRun[]; children: ReactNode }) {
   const value = useMemo(
-    () => ({ slug, runs: new Map(runs.map((r) => [r.blockId, r] as const)), onLimit, keepReading, scrollTo }),
-    [slug, runs, onLimit, keepReading, scrollTo],
+    () => ({ slug, runs: new Map(runs.map((r) => [r.blockId, r] as const)), onLimit, keepReading, scrollTo, revealEnd }),
+    [slug, runs, onLimit, keepReading, scrollTo, revealEnd],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
