@@ -144,19 +144,50 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
 /** The block types that hold media (ADR-0008 §1). */
 export const MEDIA_BLOCK_TYPES = ['image', 'labelled-image', 'video', 'active-lesson'] as const;
 
+/** The picture blocks: our stored copy, pinned by the file's sha256 and its size (ADR-0008 §4). */
+export const PICTURE_BLOCK_TYPES = ['image', 'labelled-image'] as const;
+
 /**
- * What sign-off refuses about media, one line per block (ADR-0008 §1, §11): a media slot is a draft's plan, never
- * something learners see; and media blocks need the media library (`content.media`, its pins and the reader's media
- * views), which is not built yet. The server's publish and the admin connector's preview use this one rule.
+ * The media block types learners can be shown today. A type joins this list in the same change that ships its reader
+ * view, so sign-off can never publish a block the app cannot draw. Empty until the picture views land (R1-28 part 2b).
  */
-export function mediaNotLiveYet(blocks: ReadonlyArray<{ id: string; type: string; wants?: string; teaches?: string }>): Array<{ index: number; message: string }> {
+export const MEDIA_LIVE_TYPES: readonly string[] = [];
+
+/** A picture's pin: the sha256 and pixel size of the original the doctor signed off. */
+export interface PictureAsset {
+  sha256: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * What sign-off refuses about media, one line per block (ADR-0008 §1, §4, §11): a media slot is a draft's plan, never
+ * something learners see; a picture must be in our media library, ready, at the pinned size (`held` answers that);
+ * and a media type goes live only once the reader can show it (`MEDIA_LIVE_TYPES`). The server's publish and the admin
+ * connector's preview use this one rule.
+ */
+export function mediaNotLiveYet(
+  blocks: ReadonlyArray<{ id: string; type: string; wants?: string; teaches?: string; asset?: PictureAsset }>,
+  held: (asset: PictureAsset) => boolean = () => false,
+): Array<{ index: number; message: string }> {
   const media = new Set<string>(MEDIA_BLOCK_TYPES);
+  const pictures = new Set<string>(PICTURE_BLOCK_TYPES);
   return blocks.flatMap((b, index) => {
     if (b.type === 'media-slot') return [{ index, message: `"${b.id}" is a media slot (${b.wants}: ${b.teaches}); replace it with the ${b.wants} or remove it before sign-off` }];
-    if (media.has(b.type)) return [{ index, message: `"${b.id}" is a ${b.type}; media cannot go live until the media library is built (ADR-0008 §4)` }];
+    if (!media.has(b.type)) return [];
+    if (pictures.has(b.type) && b.asset && !held(b.asset))
+      return [{ index, message: `"${b.id}" pins a picture (sha256 ${b.asset.sha256.slice(0, 12)}…, ${b.asset.width}×${b.asset.height}) that is not in the media library; import it first (import_image)` }];
+    if (!MEDIA_LIVE_TYPES.includes(b.type)) return [{ index, message: `"${b.id}" is a ${b.type} block; the app cannot show ${b.type} blocks yet, so it cannot go live (ADR-0008 §4)` }];
     return [];
   });
 }
+
+/** The pictures a document pins, for one library lookup before `mediaNotLiveYet`. */
+export const pictureAssets = (blocks: ReadonlyArray<{ type: string; asset?: PictureAsset }>): PictureAsset[] =>
+  blocks.filter((b) => (PICTURE_BLOCK_TYPES as readonly string[]).includes(b.type) && b.asset).map((b) => b.asset!);
+
+/** The key a held picture is looked up by. */
+export const pictureKey = (a: PictureAsset): string => `${a.sha256}:${a.width}x${a.height}`;
 
 /** Open media slots in a document: reported by `content:validate`, refused at publish, never failing a draft. */
 export const mediaSlots = (d: { blocks: ReadonlyArray<{ id: string; type: string }> }): string[] =>

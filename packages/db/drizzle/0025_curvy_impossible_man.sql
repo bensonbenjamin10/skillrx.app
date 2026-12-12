@@ -1,0 +1,21 @@
+CREATE TABLE "content"."media" (
+	"id" text PRIMARY KEY NOT NULL,
+	"kind" text NOT NULL,
+	"status" text NOT NULL,
+	"sha256" text NOT NULL,
+	"width" integer,
+	"height" integer,
+	"bytes" integer NOT NULL,
+	"content_type" text NOT NULL,
+	"variants" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"provenance" jsonb NOT NULL,
+	"provider" text,
+	"provider_ref" text,
+	"created_by" uuid NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "media_sha256_unique" UNIQUE("sha256"),
+	CONSTRAINT "media_kind_ck" CHECK ("content"."media"."kind" in ('image', 'video', 'active-lesson')),
+	CONSTRAINT "media_status_ck" CHECK ("content"."media"."status" in ('ready', 'processing', 'unavailable')),
+	CONSTRAINT "media_image_size_ck" CHECK ("content"."media"."kind" <> 'image' or ("content"."media"."width" > 0 and "content"."media"."height" > 0))
+);

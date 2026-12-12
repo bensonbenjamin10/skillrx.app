@@ -1,4 +1,4 @@
-import type { AdminDraft, AdminTopicSummary } from '@skillrx/contracts';
+import { type AdminDraft, type AdminMedia, type AdminTopicSummary, type PictureAsset, pictureKey } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 
@@ -42,4 +42,11 @@ export function capped(value: unknown, max = 150_000): unknown {
   const text = JSON.stringify(value);
   if (text.length <= max) return value;
   return { truncated: true, note: `cut to the first ${max} characters of ${text.length}`, text: text.slice(0, max) };
+}
+
+/** The pictures the media library holds ready, as a test for `mediaNotLiveYet` (the same rule publish runs). */
+export async function heldPictures(api: ApiCaller): Promise<(a: PictureAsset) => boolean> {
+  const { media } = await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: '/v1/admin/media' });
+  const held = new Set(media.filter((m) => m.kind === 'image' && m.status === 'ready').map((m) => pictureKey({ sha256: m.sha256, width: m.width ?? 0, height: m.height ?? 0 })));
+  return (a) => held.has(pictureKey(a));
 }

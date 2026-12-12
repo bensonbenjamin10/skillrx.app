@@ -25,6 +25,8 @@ export async function buildTestApp(
     RECALL_IN_TODAY: true, // the real default (env.ts): Today leads with recall
     DEV_CHECKOUT: false,
     GEMINI_MODEL: 'gemini-3.8-flash',
+    STORAGE_S3_REGION: 'auto',
+    STORAGE_S3_URL_STYLE: 'virtual-host',
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

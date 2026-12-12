@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminTopicDetail, type AuditList, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused } from '@skillrx/contracts';
+import { type AdminTopicDetail, type AuditList, pictureAssets, type PublishBody, type TopicDocument, TopicDocumentShapeV1, upgradeV1, UpgradeRefused } from '@skillrx/contracts';
 import type { z } from 'zod';
 import { issuesOf } from '../../../platform/contract';
 import { AppError } from '../../../platform/errors';
@@ -9,6 +9,7 @@ import { blockIdChanges, keptIdIssues, publishMediaIssues, removedIdIssues } fro
 import { decidePublish, decideWithdraw, type PublishCheck } from '../domain/lifecycle';
 import { draftOf, lastPublishedOf } from '../domain/model';
 import { CATALOGUE, type Catalogue } from '../repository/catalogue';
+import { MEDIA, type MediaLibrary } from '../repository/media';
 import { TOPICS, type Actor, type Topics } from '../repository/topics';
 import { hashDocument } from './hash';
 import { validationFailed } from './issues';
@@ -24,6 +25,7 @@ export class PublishingService {
     @Inject(CATALOGUE) private readonly catalogue: Catalogue,
     @Inject(DirectoryService) private readonly directory: DirectoryService,
     @Inject(DOCUMENT_SCHEMA) private readonly schema: DocumentSchema,
+    @Inject(MEDIA) private readonly media: MediaLibrary,
   ) {}
 
   async list() {
@@ -86,7 +88,7 @@ export class PublishingService {
     }
     const parsed = this.schema.safeParse(this.asV2(stored));
     if (!parsed.success) throw validationFailed(issuesOf(parsed.error));
-    const media = publishMediaIssues(parsed.data);
+    const media = publishMediaIssues(parsed.data, await this.media.heldPictures(pictureAssets(parsed.data.blocks)));
     if (media.length) throw validationFailed(media);
     const r = await resolveDocument(this.catalogue, parsed.data);
     if (!r.ok) throw validationFailed(r.issues);

@@ -1,4 +1,4 @@
-import { mediaNotLiveYet, type TopicDocument } from '@skillrx/contracts';
+import { mediaNotLiveYet, pictureKey, type TopicDocument } from '@skillrx/contracts';
 
 /**
  * The canonical text of a document: object keys sorted at every level, undefined left out, no whitespace. Two
@@ -78,6 +78,9 @@ export function removedIdIssues(removed: readonly string[], accepted: readonly s
   return [{ path: 'acceptRemovedBlockIds', message: `list exactly the removed block ids: ${parts.join('; ')}` }];
 }
 
-/** What publish refuses about media (`mediaNotLiveYet`, the one rule the admin connector's preview also runs). */
-export const publishMediaIssues = (doc: TopicDocument): StabilityIssue[] =>
-  mediaNotLiveYet(doc.blocks).map((m) => ({ path: `blocks.${m.index}`, message: m.message }));
+/**
+ * What publish refuses about media (`mediaNotLiveYet`, the one rule the admin connector's preview also runs). `held`:
+ * the pinned pictures the media library holds ready at their pinned size, as `pictureKey`s.
+ */
+export const publishMediaIssues = (doc: TopicDocument, held: ReadonlySet<string>): StabilityIssue[] =>
+  mediaNotLiveYet(doc.blocks, (a) => held.has(pictureKey(a))).map((m) => ({ path: `blocks.${m.index}`, message: m.message }));
