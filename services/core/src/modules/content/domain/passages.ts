@@ -13,7 +13,10 @@ export interface PassageDraft {
   kind: 'block' | 'question';
   /** The block id, or the question id for a question. */
   anchorId: string;
-  /** The part the passage starts at (a table row, the first list item or algorithm node of a group), when it is one. */
+  /**
+   * The part the passage starts at (a table row, the first list item or algorithm node of a group), when it is one.
+   * For a question: the block that asks it (its question block, or the case), so search can open the reader there.
+   */
   part: string | null;
   /** 0, 1, 2… within one anchor: a long block gives several passages. */
   seq: number;
@@ -158,7 +161,7 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
     const at = placed.get(q.id);
     const section = at ? (sections.get(at.id) ?? null) : null;
     splitText(spans(q.stem)).forEach((text, seq) =>
-      out.push({ kind: 'question', anchorId: q.id, part: null, seq, blockType: 'question', section, text, ...pages(at?.page), segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
+      out.push({ kind: 'question', anchorId: q.id, part: at?.id ?? null, seq, blockType: 'question', section, text, ...pages(at?.page), segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
     );
   }
   return out;
