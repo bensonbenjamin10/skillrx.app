@@ -1,5 +1,5 @@
 {
-  "id": "373613c3-4a3f-4bd9-8b37-0e30dc0af0d9",
+  "id": "e93c91a4-45bf-4075-b1a3-815ae90b8160",
   "prevId": "dce2e935-a6e0-497a-a96b-db5a31f3723a",
   "version": "7",
   "dialect": "postgresql",
@@ -2977,6 +2977,24 @@
           "primaryKey": false,
           "notNull": false
         },
+        "anchor_cell": {
+          "name": "anchor_cell",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_from": {
+          "name": "anchor_from",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anchor_to": {
+          "name": "anchor_to",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "parent_id": {
           "name": "parent_id",
           "type": "uuid",
@@ -3132,6 +3150,20 @@
           "primaryKey": false,
           "notNull": true
         },
+        "part": {
+          "name": "part",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "segment": {
+          "name": "segment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
         "suggestions": {
           "name": "suggestions",
           "type": "jsonb",
@@ -3149,12 +3181,14 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {
-        "rx_openers_topic_slug_topic_version_block_id_pk": {
-          "name": "rx_openers_topic_slug_topic_version_block_id_pk",
+        "rx_openers_topic_slug_topic_version_block_id_part_segment_pk": {
+          "name": "rx_openers_topic_slug_topic_version_block_id_part_segment_pk",
           "columns": [
             "topic_slug",
             "topic_version",
-            "block_id"
+            "block_id",
+            "part",
+            "segment"
           ]
         }
       },

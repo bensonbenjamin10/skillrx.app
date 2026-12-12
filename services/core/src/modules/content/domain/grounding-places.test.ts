@@ -1,6 +1,6 @@
 import type { Block, TopicDocument } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { checkFor, locate, mediaFacts, partTexts, visibleAt } from './grounding-places';
+import { checkFor, locate, mediaFacts, partOrder, partTexts, selectedLine, visibleAt } from './grounding-places';
 
 const b = (x: unknown) => x as Block;
 const text = b({ type: 'text', id: 'b-t', content: [{ text: 'A fixture is ' }, { text: 'fixed sample data', bold: true }, { text: ' that a test reads.' }] });
@@ -17,13 +17,51 @@ describe('where a quote sits in a block', () => {
     expect(locate(table, 'r2', 'Tests')).toEqual({ part: 'r1', cell: 1, range: [0, 5] });
     expect(locate(list, null, 'in a test')).toEqual({ part: 'i2', cell: null, range: [8, 17] });
   });
-  it('a quote that is not there, or none, lands on the preferred part without a range', () => {
+  it('a quote that is not there, or none, lands on the row of a table, and on the whole of any other block', () => {
     expect(locate(table, 'r2', 'not in the table')).toEqual({ part: 'r2', cell: null, range: null });
+    expect(locate(table, 'r2', null)).toEqual({ part: 'r2', cell: null, range: null });
     expect(locate(text, null, null)).toEqual({ part: null, cell: null, range: null });
     expect(locate(text, null, 'a.b (c)')).toEqual({ part: null, cell: null, range: null });
+    // A list's passage starts at its first item: words that are not found are not said to be in that item.
+    expect(locate(list, 'i1', 'nowhere in the list')).toEqual({ part: null, cell: null, range: null });
+  });
+  it('finds a quote copied with the passage\'s dressing: a list dash, joined items, a column name', () => {
+    expect(locate(list, 'i1', '- Read it in a test')).toEqual({ part: 'i2', cell: null, range: [0, 17] });
+    // A quote that runs over two items marks the first words that are really there, with their range.
+    expect(locate(list, 'i2', 'Write the fixture - Read it in a test')).toEqual({ part: 'i1', cell: null, range: [0, 17] });
+    expect(locate(table, 'r2', 'Kind: Seed; Used for: Local databases')).toEqual({ part: 'r2', cell: 1, range: [0, 15] });
+    expect(locate(table, 'r1', 'Used for: Tests')).toEqual({ part: 'r1', cell: 1, range: [0, 5] });
   });
   it('media blocks have no text to mark', () => {
     expect(partTexts(b({ type: 'video', id: 'v', title: 'TEE', durationSec: 372, chapters: [] }))).toEqual([]);
+  });
+});
+
+describe('the words a doctor selected, cut from the note', () => {
+  const film = b({ type: 'labelled-image', id: 'i', labels: [{ id: 'l-hf', text: 'Horizontal fissure', x: 0.1, y: 0.2 }] });
+  const story = b({ type: 'case', id: 'c', title: 'c', presentation: [{ text: 'A man with fever.' }], steps: [{ id: 's1', prompt: [{ text: 'What next?' }], reveal: [] }, { id: 's2', prompt: [{ text: 'And then?' }], reveal: [] }] });
+  const sel = (part: string | null = null, cell: number | null = null, range: [number, number] | null = null) => ({ part, cell, range });
+  it('a whole block has no line of its own; a part gives its text; a range its words', () => {
+    expect(selectedLine(text, sel())).toEqual({ ok: true, line: null });
+    expect(selectedLine(list, sel('i2'))).toEqual({ ok: true, line: 'Read it in a test' });
+    expect(selectedLine(table, sel('r2'))).toEqual({ ok: true, line: 'Seed · Local databases' });
+    expect(selectedLine(table, sel('r2', 1))).toEqual({ ok: true, line: 'Local databases' });
+    expect(selectedLine(table, sel('r2', 1, [0, 5]))).toEqual({ ok: true, line: 'Local' });
+    expect(selectedLine(text, sel(null, null, [13, 30]))).toEqual({ ok: true, line: 'fixed sample data' });
+    expect(selectedLine(film, sel('l-hf'))).toEqual({ ok: true, line: 'Horizontal fissure' });
+    expect(selectedLine(story, sel('s2'))).toEqual({ ok: true, line: null });
+  });
+  it('refuses a part, cell or range the block does not have', () => {
+    expect(selectedLine(list, sel('i9'))).toEqual({ ok: false });
+    expect(selectedLine(table, sel('r2', 5))).toEqual({ ok: false });
+    expect(selectedLine(table, sel('r2', null, [0, 3]))).toEqual({ ok: false });
+    expect(selectedLine(text, sel(null, null, [40, 400]))).toEqual({ ok: false });
+    expect(selectedLine(text, sel(null, null, [12, 13]))).toEqual({ ok: false });
+    expect(selectedLine(film, sel('l-none'))).toEqual({ ok: false });
+    expect(selectedLine(story, sel('s9'))).toEqual({ ok: false });
+  });
+  it('lists a block\'s parts in reading order, each once', () => {
+    expect([partOrder(table), partOrder(list), partOrder(text)]).toEqual([['r1', 'r2'], ['i1', 'i2'], []]);
   });
 });
 

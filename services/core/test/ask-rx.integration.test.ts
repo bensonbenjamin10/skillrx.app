@@ -155,6 +155,15 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     expect(sent.prompt).not.toMatch(/b-definition|b-kinds/);
     expect((await call('POST', R.openers.path, body)).json.suggestions).toHaveLength(2);
     expect(calls('ask.openers')).toBe(1);
+    // Made per line and per depth: another row of a table, and a doctor at another depth, get their own.
+    for (const part of ['r1', 'r2', 'r2']) expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-kinds', part } })).status).toBe(200);
+    expect(calls('ask.openers')).toBe(3);
+    expect(asked.at(-1)!.prompt).toContain('The exact words they selected in it (JSON string): "Seed · Local databases"');
+    const noDepth = await signIn(`+9184${run}`);
+    expect((await call('POST', R.openers.path, body, noDepth)).json.suggestions).toHaveLength(2);
+    expect(calls('ask.openers')).toBe(4);
+    expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-kinds', part: 'r9' } })).status).toBe(404);
+    expect((await call('GET', R.today.path)).json).toEqual({ left: RX_ASKS_PER_DAY, perDay: RX_ASKS_PER_DAY });
     // A line with no question that teaches it offers no check; a line that is not in the note, or not at this depth, is not found.
     expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-trap' } })).json.check).toBeNull();
     expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-nope' } })).status).toBe(404);
@@ -165,13 +174,10 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
   it('2. an ask returns "reading" at once, then the answer with numbered marks on the exact words', async () => {
     const { first, ask: a } = await answered({ ...onRow, question: 'How is a seed different from a fixture?' }, seedAnswer);
     firstId = a.askId;
-    expect(first.state).toBe('reading');
-    expect(first.answer).toBeNull();
+    expect([first.state, first.answer]).toEqual(['reading', null]);
     expect(first.reading[0]).toMatchObject({ topic: { slug }, what: 'table' });
     expect(first.left).toBe(RX_ASKS_PER_DAY - 1);
-    expect(a.state).toBe('answer');
-    expect(a.topic).toEqual({ slug, title: 'How a fixture note is built' });
-    expect(a.version).toBe(1);
+    expect([a.state, a.topic, a.version]).toEqual(['answer', { slug, title: 'How a fixture note is built' }, 1]);
     expect(a.answer.lead).toBe('A seed fills a local database; a fixture feeds a test.');
     // The quote's place: the row's second cell, and the bold words of the definition, as character ranges.
     expect(a.answer.marks).toEqual([
@@ -212,7 +218,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
       answer({
         lead: 'They differ in what reads them.',
         points: [{ text: 'A fixture is for tests.', passage: keyFor(p, 'Kind: Fixture'), quote: 'Tests', label: 'Fixture row' }],
-        compare: { columns: ['Fixture', 'Seed'], rows: [{ label: 'Used for', a: 'Tests', aPassage: keyFor(p, 'Kind: Fixture'), b: 'Local databases', bPassage: keyFor(p, 'Kind: Seed') }, { label: 'Kind', a: 'Sample data', aPassage: null, b: 'Sample data', bPassage: 'p999' }] },
+        compare: { columns: ['Fixture', 'Seed'], rows: [{ label: 'Used for', a: 'Tests', aPassage: keyFor(p, 'Kind: Fixture'), b: 'Local databases', bPassage: keyFor(p, 'Kind: Seed') }, { label: 'Kind', a: 'Sample data', aPassage: null, b: 'Sample data', bPassage: null }] },
       }),
     );
     const sent = asked.at(-1)!;
@@ -234,8 +240,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     const guess = await answered({ ...onRow, question: 'How many days does a seed last?' }, (p) =>
       answer({ lead: 'A seed lasts 45 days.', points: [{ text: 'Seeds expire after 45 days.', passage: keyFor(p, 'Seed'), quote: 'Seed', label: 'Seed row' }] }),
     );
-    expect(guess.ask.state).toBe('notInNote');
-    expect(guess.ask.answer).toBeNull();
+    expect([guess.ask.state, guess.ask.answer]).toEqual(['notInNote', null]);
     expect(guess.ask.notInNote).toEqual({ missing: 'I can\'t answer that from your notes without guessing.', says: null, sources: [] });
     const lacks = await answered({ ...onRow, question: 'Who invented fixtures?' }, (p) =>
       answer({ answerable: false, missing: 'Your notes do not say who invented fixtures.', says: 'They say a fixture is fixed sample data.', saysPassage: keyFor(p, 'fixed sample data') }),
@@ -283,18 +288,70 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     expect(says).toHaveLength(0);
   });
 
+  it('7b. Rx is told the exact words selected; a quote with the list\'s dash still marks the right item', async () => {
+    const tok = await resident(`+9183${run}`, 'general-medicine');
+    const item = await answered({ topic: slug, anchor: { block: 'b-steps', part: 'i2' }, question: 'Why this step?' }, (p) =>
+      answer({ lead: 'It is where the fixture is used.', points: [{ text: 'The test reads it.', passage: keyFor(p, 'Read it in a test'), quote: '- Read it in a test', label: 'The second step' }] }), tok);
+    expect(asked.at(-1)!.prompt).toContain('The exact words they selected in it (JSON string): "Read it in a test"');
+    expect(item.ask.answer.marks).toEqual([{ n: 1, block: 'b-steps', part: 'i2', cell: null, range: [0, 17], label: 'The second step' }]);
+    says.push('AI_TIMEOUT');
+    expect((await ask({ topic: slug, anchor: { block: 'b-definition', range: [13, 30] }, question: 'What does this mean?' }, tok)).status).toBe(200);
+    await app.get(AskRxService).idle();
+    expect(asked.at(-1)!.prompt).toContain('(JSON string): "fixed sample data"');
+    expect((await ask({ topic: slug, anchor: { block: 'b-definition', range: [13, 3000] }, question: 'What does this mean?' }, tok)).status).toBe(404);
+    expect((await ask({ topic: slug, anchor: { block: 'b-definition', range: [30, 13] }, question: 'What does this mean?' }, tok)).status).toBe(400);
+    // The doctor's own number is never confirmed back to them, and Rx's "not in your notes" brings no number of its own.
+    const yes = await answered({ ...onRow, question: 'Is the dose 650 mg for 9 days?' }, (p) =>
+      answer({ lead: 'Yes, the dose is 650 mg for 9 days.', points: [{ text: 'A seed is for local databases.', passage: keyFor(p, 'Seed'), quote: 'Local databases', label: 'Seed row' }] }), tok);
+    expect([yes.ask.state, yes.ask.notInNote.missing]).toEqual(['notInNote', 'I can\'t answer that from your notes without guessing.']);
+    const dose = await answered({ ...onRow, question: 'What dose?' }, () => answer({ answerable: false, missing: 'Your notes give no dose; it is usually 500 mg twice daily for 14 days.' }), tok);
+    expect(dose.ask.notInNote).toEqual({ missing: 'I can\'t answer that from your notes without guessing.', says: null, sources: [] });
+  });
+
+  it('7c. Stop ends an ask uncounted; "Try again" is a new ask, and a follow-up passes over a turn that failed', async () => {
+    const tok = await resident(`+9182${run}`, 'general-medicine');
+    let release = () => undefined as void;
+    gate = new Promise<void>((r) => (release = r));
+    says.push(seedAnswer);
+    const going = await ask({ ...onRow, question: 'How is a seed different from a fixture?' }, tok);
+    expect([going.json.ask.state, going.json.ask.left]).toEqual(['reading', RX_ASKS_PER_DAY - 1]);
+    const id = going.json.ask.askId as string;
+    const stopped = await call('POST', R.cancel.path.replace(':id', id), undefined, tok);
+    expect([stopped.status, stopped.json.ask.state, stopped.json.ask.left]).toEqual([200, 'unavailable', RX_ASKS_PER_DAY]);
+    release();
+    gate = null;
+    await app.get(AskRxService).idle();
+    // The answer that was being written is discarded; stopping again, or stopping an answered ask, changes nothing.
+    expect((await get(id, tok)).json.ask).toMatchObject({ state: 'unavailable', answer: null });
+    expect((await sql`select state, failure from learning.rx_asks where id = ${id}`)[0]).toMatchObject({ state: 'failed', failure: 'RX_CANCELLED' });
+    expect((await call('POST', R.cancel.path.replace(':id', id), undefined, tok)).json.ask.state).toBe('unavailable');
+    expect((await call('POST', R.cancel.path.replace(':id', id))).status).toBe(404);
+    // The same id again is the same stopped ask (no model call); a new id asks afresh, and may name the stopped one as its parent.
+    const before = calls('ask.rx');
+    const same = await call('POST', R.ask.path, { askId: id, ...onRow, question: 'How is a seed different from a fixture?' }, tok);
+    expect([same.json.ask.state, calls('ask.rx')]).toEqual(['unavailable', before]);
+    const first = await answered({ ...onRow, question: 'How is a seed different from a fixture?' }, seedAnswer, tok);
+    expect((await call('POST', R.cancel.path.replace(':id', first.ask.askId), undefined, tok)).json.ask.state).toBe('answer');
+    const failed = await answered({ ...onRow, parentId: first.ask.askId, question: 'And in production?' }, 'AI_TIMEOUT', tok);
+    expect(failed.ask.state).toBe('unavailable');
+    const next = await answered({ ...onRow, parentId: failed.ask.askId, question: 'And in production?' }, seedAnswer, tok);
+    expect(next.ask.state).toBe('answer');
+    const sent = asked.at(-1)!.prompt;
+    expect(sent).toContain('Earlier in this conversation');
+    expect(sent.match(/How is a seed different from a fixture\?/g)).toHaveLength(1);
+  });
+
   it('8. a doctor reports an answer once; a reviewer reads it without the doctor being named', async () => {
     const path = R.report.path.replace(':id', firstId);
     const r1 = await call('POST', path, { reason: 'The second line is wrong.' });
     expect(r1.status).toBe(200);
-    const r2 = await call('POST', path, { reason: 'Changed my mind.' });
-    expect(r2.json.reportedAt).toBe(r1.json.reportedAt);
+    expect((await call('POST', path, { reason: 'Changed my mind.' })).json.reportedAt).toBe(r1.json.reportedAt);
     expect((await get(firstId)).json.ask.reported).toBe(true);
     expect((await call('POST', R.report.path.replace(':id', randomUUID()), {})).status).toBe(404);
     expect((await call('GET', R.reports.path)).status).toBe(403);
     const list = await call('GET', `${R.reports.path}?limit=100`, undefined, admin);
     const mine = (list.json.reports as Json[]).find((x) => x.askId === firstId)!;
-    expect(mine).toMatchObject({ reason: 'The second line is wrong.', topic: slug, version: 1, block: 'b-kinds', question: 'How is a seed different from a fixture?', state: 'answer' });
+    expect(mine).toMatchObject({ reason: 'The second line is wrong.', topic: slug, version: 1, block: 'b-kinds', part: 'r2', question: 'How is a seed different from a fixture?', state: 'answer' });
     expect(mine.answer).toContain('A seed fills a local database');
     expect(JSON.stringify(mine)).not.toMatch(/doctor/i);
   });
@@ -305,6 +362,12 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     expect([a.state, a.noteChanged, a.answer.marks, a.check]).toEqual(['answer', true, [], null]);
     expect(a.answer.parts.map((p: Json) => p.mark)).toEqual([null, null]);
     expect(a.answer.lead).toBe('A seed fills a local database; a fixture feeds a test.');
+    // A withdrawn note: what Rx said from it is no longer shown at all.
+    expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'A reported error.' }, admin)).status).toBe(200);
+    expect((await get(firstId)).json.ask).toMatchObject({ state: 'unavailable', answer: null, notInNote: null, noteChanged: true, check: null });
+    expect((await ask({ ...onRow, question: 'Still there?' })).status).toBe(404);
+    await publish(doc(slug, 1, (d) => (block(d, 'b-pearl').content = `Fixtures for ${token} are read in order, always.`)));
+    expect((await get(firstId)).json.ask).toMatchObject({ state: 'answer', noteChanged: true });
   });
 
   it('10. thirty answers a day: asks sent at once never pass it, and then the day says so', async () => {

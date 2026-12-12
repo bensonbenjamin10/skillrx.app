@@ -1,12 +1,12 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
-import { routes, type RxAskResponse, type RxOpenersResponse, type RxReportResponse } from '@skillrx/contracts';
+import { routes, type RxAskResponse, type RxOpenersResponse, type RxReportResponse, type RxTodayResponse } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { AskRxService } from '../service/ask-rx.service';
 
 const r = routes.rxAsk;
 
-/** Ask Rx (R1-21): the opening questions for a selected line, an ask (answered in the background), its answer, a report. */
+/** Ask Rx (R1-21): the opening questions for a selected line, an ask (answered in the background), its answer, Stop, a report. */
 @Controller()
 @UseGuards(AuthGuard)
 export class AskRxController {
@@ -22,6 +22,17 @@ export class AskRxController {
   @HttpCode(200)
   async ask(@CurrentDoctor() doctorId: string, @Body() body: unknown): Promise<RxAskResponse> {
     return r.ask.response.parse(await this.rx.ask(doctorId, parseBody(r.ask.body, body)));
+  }
+
+  @Get(r.today.path)
+  async today(@CurrentDoctor() doctorId: string): Promise<RxTodayResponse> {
+    return r.today.response.parse(await this.rx.today(doctorId));
+  }
+
+  @Post(r.cancel.path)
+  @HttpCode(200)
+  async cancel(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<RxAskResponse> {
+    return r.cancel.response.parse(await this.rx.cancel(doctorId, parseParams(r.cancel.params, params).id));
   }
 
   @Get(r.get.path)

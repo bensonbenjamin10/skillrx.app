@@ -104,9 +104,10 @@ export class SearchReadService {
 
   /**
    * The passages of the doctor's notes that best match `q` (blocks only, merged keyword first), for Rx's grounding;
-   * `exceptTopic` leaves out the note Rx already holds whole. A failed leg only narrows the list.
+   * `exceptTopic` leaves out the note Rx already holds whole. A failed leg only narrows the list; `failed` says that
+   * no leg answered at all.
    */
-  async passages(scope: SearchScope, q: string, vector: QueryVector | null, limit: number, exceptTopic: string | null): Promise<PassageHit[]> {
+  async passages(scope: SearchScope, q: string, vector: QueryVector | null, limit: number, exceptTopic: string | null): Promise<{ hits: PassageHit[]; failed: boolean }> {
     const ts = terms(q);
     const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
     const [kw, mn] = await Promise.all([
@@ -115,13 +116,15 @@ export class SearchReadService {
     ]);
     const rows = new Map<string, PassageHit>();
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
-    return mergeHits(
+    const hits = mergeHits(
       (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, rank: r.rank })),
       (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
     )
       .map((m) => rows.get(m.key)!)
       .filter((h) => h.topicSlug !== exceptTopic)
       .slice(0, limit);
+    // Failed: a leg was tried and none answered, so "nothing found" would be a guess.
+    return { hits, failed: kw === null && (!vector || mn === null) };
   }
 
   private async section<T>(

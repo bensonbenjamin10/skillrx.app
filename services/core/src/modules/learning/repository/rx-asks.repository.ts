@@ -3,7 +3,7 @@ import type { DbHandle } from '@skillrx/db';
 import { rxAsks, rxOpeners } from '@skillrx/db/schema/learning';
 import { and, count, desc, eq, gt, inArray, isNotNull, lt, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { AskState, DayBudget, NewAsk, Reserved, RxAsks, StoredAsk } from './rx-asks';
+import type { AskState, DayBudget, NewAsk, OpenersKey, Reserved, RxAsks, StoredAsk } from './rx-asks';
 
 type Row = typeof rxAsks.$inferSelect;
 const toAsk = (r: Row): StoredAsk => ({ ...r, state: r.state as AskState, reading: r.reading as StoredAsk['reading'], reply: r.reply as StoredAsk['reply'] });
@@ -29,6 +29,8 @@ export class DrizzleRxAsks implements RxAsks {
       if (prior) return { kind: 'existing', ask: toAsk(prior) };
       await tx.delete(rxAsks).where(and(eq(rxAsks.doctorId, ask.doctorId), lt(rxAsks.createdAt, budget.purgeBefore)));
       if ((await counted(tx, ask.doctorId, ask.day, budget.staleBefore)) >= budget.max) return { kind: 'limited' };
+      const [tries] = await tx.select({ n: count() }).from(rxAsks).where(and(eq(rxAsks.doctorId, ask.doctorId), eq(rxAsks.day, ask.day)));
+      if (Number(tries?.n ?? 0) >= budget.attemptsMax) return { kind: 'limited' };
       // The id is the app's: another doctor's same id written between the read and here is `existing`, not an error.
       const [row] = await tx.insert(rxAsks).values({ ...ask, state: 'pending', createdAt: now }).onConflictDoNothing({ target: rxAsks.id }).returning();
       if (row) return { kind: 'reserved', ask: toAsk(row) };
@@ -55,6 +57,15 @@ export class DrizzleRxAsks implements RxAsks {
     return rows.length > 0;
   }
 
+  async cancel(id: string, doctorId: string, now: Date): Promise<StoredAsk | null> {
+    await this.db
+      .update(rxAsks)
+      .set({ state: 'failed', failure: 'RX_CANCELLED', answeredAt: now })
+      .where(and(eq(rxAsks.id, id), eq(rxAsks.doctorId, doctorId), eq(rxAsks.state, 'pending')));
+    const ask = await this.byId(id);
+    return ask && ask.doctorId === doctorId ? ask : null;
+  }
+
   async report(id: string, doctorId: string, reason: string | null, now: Date): Promise<Date | null> {
     const [r] = await this.db
       .update(rxAsks)
@@ -69,19 +80,18 @@ export class DrizzleRxAsks implements RxAsks {
     return rows.map(toAsk);
   }
 
-  async openers(topicSlug: string, topicVersion: number, blockId: string): Promise<string[] | null> {
-    const [r] = await this.db
-      .select({ suggestions: rxOpeners.suggestions })
-      .from(rxOpeners)
-      .where(and(eq(rxOpeners.topicSlug, topicSlug), eq(rxOpeners.topicVersion, topicVersion), eq(rxOpeners.blockId, blockId)))
-      .limit(1);
+  async openers(k: OpenersKey): Promise<string[] | null> {
+    const [r] = await this.db.select({ suggestions: rxOpeners.suggestions }).from(rxOpeners).where(sameLine(k)).limit(1);
     return r ? (r.suggestions as string[]) : null;
   }
 
-  async saveOpeners(topicSlug: string, topicVersion: number, blockId: string, suggestions: string[]): Promise<void> {
-    await this.db.insert(rxOpeners).values({ topicSlug, topicVersion, blockId, suggestions }).onConflictDoNothing();
+  async saveOpeners(k: OpenersKey, suggestions: string[]): Promise<void> {
+    await this.db.insert(rxOpeners).values({ ...k, suggestions }).onConflictDoNothing();
+    await this.db.delete(rxOpeners).where(and(eq(rxOpeners.topicSlug, k.topicSlug), lt(rxOpeners.topicVersion, k.topicVersion)));
   }
 }
+
+const sameLine = (k: OpenersKey) => and(eq(rxOpeners.topicSlug, k.topicSlug), eq(rxOpeners.topicVersion, k.topicVersion), eq(rxOpeners.blockId, k.blockId), eq(rxOpeners.part, k.part), eq(rxOpeners.segment, k.segment));
 
 async function counted(db: Reader, doctorId: string, day: string, staleBefore: Date): Promise<number> {
   const [r] = await db

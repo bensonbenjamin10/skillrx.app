@@ -8,6 +8,9 @@ CREATE TABLE "learning"."rx_asks" (
 	"topic_version" integer,
 	"anchor_block" text,
 	"anchor_part" text,
+	"anchor_cell" integer,
+	"anchor_from" integer,
+	"anchor_to" integer,
 	"parent_id" uuid,
 	"state" text DEFAULT 'pending' NOT NULL,
 	"failure" text,
@@ -29,9 +32,11 @@ CREATE TABLE "learning"."rx_openers" (
 	"topic_slug" text NOT NULL,
 	"topic_version" integer NOT NULL,
 	"block_id" text NOT NULL,
+	"part" text DEFAULT '' NOT NULL,
+	"segment" text DEFAULT '' NOT NULL,
 	"suggestions" jsonb NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "rx_openers_topic_slug_topic_version_block_id_pk" PRIMARY KEY("topic_slug","topic_version","block_id")
+	CONSTRAINT "rx_openers_topic_slug_topic_version_block_id_part_segment_pk" PRIMARY KEY("topic_slug","topic_version","block_id","part","segment")
 );
 --> statement-breakpoint
 CREATE INDEX "rx_asks_doctor_day_idx" ON "learning"."rx_asks" USING btree ("doctor_id","day");--> statement-breakpoint

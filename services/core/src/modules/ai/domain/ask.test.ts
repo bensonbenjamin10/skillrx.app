@@ -13,6 +13,10 @@ describe('ask prompt', () => {
     expect(out).toContain('<passage key="p1" note="Fever of unknown origin" section="Causes" selected="true">');
     expect(out).toContain('Items: [Horizontal fissure] [Right heart border]');
     expect(out.indexOf('JSON string')).toBeLessThan(out.indexOf('<passage key="p1"'));
+    expect(out).not.toContain('exact words');
+  });
+  it('gives the exact words selected, as JSON, when they are less than the passage', () => {
+    expect(askPrompt('Why?', [], passages, ' above "3,000" ')).toContain('asks about it. The exact words they selected in it (JSON string): "above \\"3,000\\"".');
   });
   it('drops empty passages and stops at the budget', () => {
     expect(fitAskPassages([p('p1', ' '), p('p2', 'a'.repeat(30)), p('p3', 'b'.repeat(30))], 40).map((x) => x.key)).toEqual(['p2']);
@@ -57,19 +61,27 @@ describe('what is kept of a reply', () => {
       askNext: ['What else raises it?'],
     });
   });
-  it('an answer with no point on a real passage, or a number its passages do not hold, is ungrounded', () => {
+  it('an answer with no point on a real passage, or none that quotes its passage, is ungrounded', () => {
     expect(keepAsk(reply({ lead: 'Yes.', points: [{ text: 'x', passage: 'p7', quote: '', label: '' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'no-citation' });
-    expect(keepAsk(reply({ lead: 'Above 5,000.', points: [{ text: 'Ferritin is high.', passage: 'p1', quote: 'Ferritin', label: 'x' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'number' });
-    // A number from the question itself, or from a passage it cites, is fine; one from a passage it does not cite is not.
-    expect(keepAsk(reply({ lead: 'Not 5,000.', points: [{ text: 'It is above 3,000.', passage: 'p1', quote: '', label: 'x' }] }), passages, 'Is it 5,000?').kind).toBe('answer');
-    expect(keepAsk(reply({ lead: 'Above 3,000.', points: [{ text: 'Night sweats.', passage: 'p2', quote: '', label: 'x' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'number' });
+    expect(keepAsk(reply({ lead: 'Yes.', points: [{ text: 'Ferritin is high.', passage: 'p1', quote: 'ferritin is sky high', label: 'x' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'no-citation' });
+    expect(keepAsk(reply({ lead: '', points: [{ text: 'Ferritin is high.', passage: 'p1', quote: 'Ferritin', label: 'x' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'no-citation' });
+  });
+  it('every number must be in the passage its line cites; the doctor\'s own number proves nothing', () => {
+    const point = { text: 'Ferritin is high.', passage: 'p1', quote: 'Ferritin', label: 'x' };
+    expect(keepAsk(reply({ lead: 'Above 5,000.', points: [point] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'number' });
+    expect(keepAsk(reply({ lead: 'Above 3,000.', points: [point] }), passages, 'q').kind).toBe('answer');
+    // "Is the dose 650 mg for 9 days?" must never come back as "Yes".
+    expect(keepAsk(reply({ lead: 'Yes, the dose is 650 mg for 9 days.', points: [point] }), passages, 'Is the dose 650 mg for 9 days?')).toEqual({ kind: 'ungrounded', why: 'number' });
+    // A line's number from another line's passage, and a number in the label drawn at the mark, are refused too.
+    expect(keepAsk(reply({ lead: 'High.', points: [point, { text: 'Lymphoma: above 3,000.', passage: 'p2', quote: 'night sweats', label: 'x' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'number' });
+    expect(keepAsk(reply({ lead: 'High.', points: [{ ...point, label: 'Give 750 mg daily' }] }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'number' });
   });
   it('keeps a comparison of two columns and at least two whole rows, and an item only as listed', () => {
     const kept = keepAsk(
       reply({
         lead: 'They differ.',
-        points: [{ text: 'Still disease has high ferritin.', passage: 'p1', quote: '', label: 'x' }],
-        compare: { columns: ['Still disease', 'Lymphoma'], rows: [{ label: 'Clue', a: 'Ferritin', aPassage: 'p1', b: 'Night sweats', bPassage: 'p2' }, { label: 'Weight', a: 'Stable', aPassage: 'p8', b: 'Loss', bPassage: null }, { label: '', a: 'x', aPassage: null, b: 'y', bPassage: null }] },
+        points: [{ text: 'Still disease has high ferritin.', passage: 'p1', quote: 'Ferritin', label: 'x' }],
+        compare: { columns: ['Still disease', 'Lymphoma'], rows: [{ label: 'Clue', a: 'Ferritin', aPassage: 'p1', b: 'Night sweats', bPassage: 'p2' }, { label: 'Weight', a: 'Stable', aPassage: null, b: 'Loss', bPassage: null }, { label: '', a: 'x', aPassage: null, b: 'y', bPassage: null }] },
         show: { passage: 'p3', item: 'horizontal fissure' },
       }),
       passages,
@@ -83,12 +95,23 @@ describe('what is kept of a reply', () => {
       ],
     });
     expect(kept.kind === 'answer' && kept.show).toEqual({ key: 'p3', item: 'Horizontal fissure' });
-    const one = keepAsk(reply({ lead: 'x', points: [{ text: 'y', passage: 'p1', quote: '', label: '' }], compare: { columns: ['a', 'b'], rows: [{ label: 'l', a: 'x', aPassage: null, b: 'y', bPassage: null }] }, show: { passage: 'p3', item: 'Left lung' } }), passages, 'q');
+    const one = keepAsk(reply({ lead: 'x', points: [{ text: 'y', passage: 'p1', quote: 'Ferritin', label: '' }], compare: { columns: ['a', 'b'], rows: [{ label: 'l', a: 'x', aPassage: null, b: 'y', bPassage: null }] }, show: { passage: 'p3', item: 'Left lung' } }), passages, 'q');
     expect(one.kind === 'answer' && [one.compare, one.show]).toEqual([null, null]);
+  });
+  it('a comparison that names a passage it was not given is dropped whole; a cell\'s number must be in its own passage', () => {
+    const point = { text: 'Still disease has high ferritin.', passage: 'p1', quote: 'Ferritin', label: 'x' };
+    const rows = [{ label: 'Clue', a: 'Ferritin', aPassage: 'p1', b: 'Night sweats', bPassage: 'p2' }, { label: 'Weight', a: 'Stable', aPassage: null, b: 'Loss', bPassage: null }];
+    const forged = keepAsk(reply({ lead: 'They differ.', points: [point], compare: { columns: ['A', 'B'], rows: [rows[0]!, { ...rows[1]!, aPassage: 'p8' }] } }), passages, 'q');
+    expect(forged.kind === 'answer' && forged.compare).toBeNull();
+    const wrong = keepAsk(reply({ lead: 'They differ.', points: [point], compare: { columns: ['A', 'B'], rows: [{ ...rows[0]!, b: 'Above 3,000' }, rows[1]!] } }), passages, 'q');
+    expect(wrong).toEqual({ kind: 'ungrounded', why: 'number' });
   });
   it('not answerable: says what is missing, and the nearest line only with a real passage and its own numbers', () => {
     expect(keepAsk(reply({ answerable: false, missing: 'The notes give no dose.', says: 'They give the ferritin clue.', saysPassage: 'p1' }), passages, 'q')).toEqual({ kind: 'notInNote', missing: 'The notes give no dose.', says: 'They give the ferritin clue.', key: 'p1' });
-    expect(keepAsk(reply({ answerable: false, missing: 'No dose.', says: 'They say 40 mg.', saysPassage: 'p1' }), passages, 'q')).toEqual({ kind: 'notInNote', missing: 'No dose.', says: null, key: null });
+    expect(keepAsk(reply({ answerable: false, missing: 'No dose.', says: 'They say 40 mg.', saysPassage: 'p1' }), passages, 'Is it 40 mg?')).toEqual({ kind: 'notInNote', missing: 'No dose.', says: null, key: null });
+    // What is missing may repeat the doctor's own number, never bring one of the model's.
+    expect(keepAsk(reply({ answerable: false, missing: 'Your notes do not say 40 mg.' }), passages, 'Is it 40 mg?')).toEqual({ kind: 'notInNote', missing: 'Your notes do not say 40 mg.', says: null, key: null });
+    expect(keepAsk(reply({ answerable: false, missing: 'Your notes give no dose; it is usually 500 mg twice daily for 14 days.' }), passages, 'What dose?')).toEqual({ kind: 'ungrounded', why: 'number' });
     expect(keepAsk(reply({ answerable: false, missing: 'No dose.', says: 'Something.', saysPassage: 'p9' }), passages, 'q')).toEqual({ kind: 'notInNote', missing: 'No dose.', says: null, key: null });
     expect(keepAsk(reply({ answerable: false }), passages, 'q')).toEqual({ kind: 'ungrounded', why: 'no-citation' });
   });

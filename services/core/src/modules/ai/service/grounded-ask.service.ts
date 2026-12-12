@@ -18,15 +18,15 @@ const AskReplySchema: z.ZodType<AskReply> = z.object({
     .nullable()
     .describe('only when the question is how two things differ; else null'),
   show: z.object({ passage: key, item: z.string().describe('one of that passage\'s Items, exactly as listed') }).nullable(),
-  askNext: z.array(z.string()).describe('two follow-up questions, at most 24 characters each'),
+  askNext: z.array(z.string()).describe('two follow-up questions, at most 20 characters each'),
   missing: z.string().describe('when not answerable: what the notes do not give; else empty'),
   says: z.string().describe('when not answerable: the nearest thing the notes do say; else empty'),
   saysPassage: key.nullable(),
 });
 const OpenersSchema = z.object({ questions: z.array(z.string()).describe('two short questions about the selected line') });
 
-/** The model's time for an answer; the app waits a little longer (contracts' RX_ANSWER_WAIT_MS). */
-export const ASK_TIMEOUT_MS = 10_000;
+/** The model's time for an answer (the boards' "Reading, up to 8 s"); the app waits a little longer (contracts' RX_ANSWER_WAIT_MS). */
+export const ASK_TIMEOUT_MS = 8_000;
 const OPENERS_TIMEOUT_MS = 5_000;
 
 export type AskResult = KeptAsk | { kind: 'failed'; code: AiFailureCode | 'AI_NO_PASSAGES' };
@@ -40,10 +40,10 @@ export type AskResult = KeptAsk | { kind: 'failed'; code: AiFailureCode | 'AI_NO
 export class GroundedAskService {
   constructor(@Inject(AiService) private readonly ai: AiService) {}
 
-  async ask(question: string, turns: readonly AskTurn[], passages: readonly AskPassage[]): Promise<AskResult> {
+  async ask(question: string, turns: readonly AskTurn[], passages: readonly AskPassage[], selectedLine: string | null = null): Promise<AskResult> {
     const fitted = fitAskPassages(passages);
     if (fitted.length === 0) return { kind: 'failed', code: 'AI_NO_PASSAGES' };
-    const reply = await this.ai.structured({ purpose: 'ask.rx', system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS });
+    const reply = await this.ai.structured({ purpose: 'ask.rx', system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted, selectedLine), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS });
     if (!reply.ok) return { kind: 'failed', code: reply.code };
     const kept = keepAsk(reply.value, fitted, question);
     if (kept.kind === 'ungrounded') log.warn('RX_ANSWER_UNGROUNDED', 'an answer was withheld: it did not rest on the passages', { why: kept.why });
@@ -51,10 +51,10 @@ export class GroundedAskService {
   }
 
   /** Two opening questions about the selected passage; empty when the model is slow or down (the sheet shows none). */
-  async openers(passages: readonly AskPassage[]): Promise<string[]> {
+  async openers(passages: readonly AskPassage[], selectedLine: string | null = null): Promise<string[]> {
     const fitted = fitAskPassages(passages, 8_000);
     if (!fitted.some((p) => p.selected)) return [];
-    const reply = await this.ai.structured({ purpose: 'ask.openers', system: OPENERS_SYSTEM, prompt: askPrompt('What would help with this line?', [], fitted), schema: OpenersSchema, timeoutMs: OPENERS_TIMEOUT_MS, effort: 'low' });
+    const reply = await this.ai.structured({ purpose: 'ask.openers', system: OPENERS_SYSTEM, prompt: askPrompt('What would help with this line?', [], fitted, selectedLine), schema: OpenersSchema, timeoutMs: OPENERS_TIMEOUT_MS, effort: 'low' });
     return reply.ok ? keepOpeners(reply.value.questions) : [];
   }
 }

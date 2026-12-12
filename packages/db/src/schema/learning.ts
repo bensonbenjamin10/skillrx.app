@@ -326,7 +326,8 @@ export const recallSessionNotes = learning.table(
  * A doctor's question to Rx (R1-21, ADR-0014 §6). The id is the app's, so a retry asks once. A row is reserved
  * `pending` under the doctor's lock before the model is called, which is what makes the daily count exact; `day` is the
  * doctor's reading day (their zone). `reply` holds the answer or the not-in-note reply as sent to the app, `reading`
- * what Rx read. `anchor_block`/`anchor_part` are the selected line; all null when asked from Search. Kept 90 days.
+ * what Rx read. `anchor_*` are the selected line (block, part, table cell, character range); all null when asked
+ * from Search. A doctor's rows older than 90 days are deleted when they next ask.
  */
 export const rxAsks = learning.table(
   'rx_asks',
@@ -340,6 +341,9 @@ export const rxAsks = learning.table(
     topicVersion: integer('topic_version'),
     anchorBlock: text('anchor_block'),
     anchorPart: text('anchor_part'),
+    anchorCell: integer('anchor_cell'),
+    anchorFrom: integer('anchor_from'),
+    anchorTo: integer('anchor_to'),
     parentId: uuid('parent_id'),
     state: text('state').notNull().default('pending'),
     failure: text('failure'),
@@ -363,8 +367,10 @@ export const rxAsks = learning.table(
 );
 
 /**
- * The two questions Rx offers when a doctor selects a line (board Rx2SuggestPhone): made once per block of a live
- * version and shared by every doctor, so opening the sheet costs a model call only the first time.
+ * The two questions Rx offers when a doctor selects a line (board Rx2SuggestPhone): made once per block or part
+ * (row, item, node; '' for the block) of a live version at a depth ('' for doctors with none), and shared by every
+ * doctor at that depth, so opening the sheet costs a model call only the first time. Older versions' rows go when a
+ * newer version's are saved.
  */
 export const rxOpeners = learning.table(
   'rx_openers',
@@ -372,8 +378,10 @@ export const rxOpeners = learning.table(
     topicSlug: text('topic_slug').notNull(),
     topicVersion: integer('topic_version').notNull(),
     blockId: text('block_id').notNull(),
+    part: text('part').notNull().default(''),
+    segment: text('segment').notNull().default(''),
     suggestions: jsonb('suggestions').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.topicSlug, t.topicVersion, t.blockId] })],
+  (t) => [primaryKey({ columns: [t.topicSlug, t.topicVersion, t.blockId, t.part, t.segment] })],
 );

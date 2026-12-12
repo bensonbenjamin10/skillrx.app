@@ -13,14 +13,28 @@ export const RX_QUESTION_MAX = 300;
 /** A follow-up chain is at most this many turns deep. */
 export const RX_TURNS_MAX = 5;
 
-/** A place in a note (ADR-0008): the block, and the row, item or node within it when the selection is one. */
-export const RxAnchor = z.strictObject({ block: ContentId, part: ContentId.optional() });
+/**
+ * What the doctor selected (ADR-0008 anchor, ADR-0009 `rx.ask`): the block; the row, item, node, label or chapter
+ * within it when the selection is one; and, when they selected words, the table cell (its column, from 0) and the
+ * character range in that part's stored text (UTF-16 units, as a mark's). The server cuts the words from its own
+ * note: no note text is sent. A range in a table row needs its `cell`.
+ */
+export const RxAnchor = z
+  .strictObject({
+    block: ContentId,
+    part: ContentId.optional(),
+    cell: z.number().int().nonnegative().max(50).optional(),
+    range: z.tuple([z.number().int().nonnegative(), z.number().int().positive()]).optional(),
+  })
+  .refine((a) => !a.range || a.range[0] < a.range[1], { path: ['range'], message: 'a range runs forward' });
 export type RxAnchor = z.infer<typeof RxAnchor>;
 
 /**
- * `askId` is made by the app (a uuid): a retry asks once. `topic` + `anchor`: the line the doctor selected in the
- * note they are reading; without them the question is asked of all their notes (from Search). `parentId`: the ask
- * this follows up (same doctor), so Rx knows what was said.
+ * `askId` is made by the app (a uuid): sending the same ask again (a lost reply, a double tap) asks once. "Try again"
+ * after `unavailable`, and asking again after Stop, are new asks with a new `askId`. `topic` + `anchor`: the line the
+ * doctor selected in the note they are reading; without them the question is asked of all their notes (from Search).
+ * `parentId`: the doctor's own earlier ask this follows up, so Rx knows what was said (a turn that failed or was
+ * stopped is skipped).
  */
 export const RxAskBody = z
   .strictObject({
@@ -102,11 +116,14 @@ export type RxReading = z.infer<typeof RxReading>;
 
 /**
  * An ask as the app sees it. `reading`: Rx is still working; the app asks again (GET) about every second, up to
- * {@link RX_ANSWER_WAIT_MS}. `unavailable`: Rx is busy or down ("Try again"; it did not count against the day).
- * `noteChanged`: the note was republished since the answer, so its marks are withheld (the answer stays as text).
+ * {@link RX_ANSWER_WAIT_MS}, and may stop it (`cancel`). `unavailable`: Rx is busy or down, the ask was stopped, or
+ * (with `noteChanged`) its note was withdrawn; it did not count against the day, and "Try again" is a new ask.
+ * `noteChanged`: the note was republished since the answer, so every mark is withheld (the answer stays as text).
+ * The app also compares `version` with the version it is showing: when they differ (the note was republished while
+ * the reader was open) it draws no marks and shows the same "That part of the note changed" state.
  * `check`: a real question of this note that teaches the selected line (`check.run`); Rx never answers it.
  */
-export const RX_ANSWER_WAIT_MS = 12_000;
+export const RX_ANSWER_WAIT_MS = 10_000;
 export const RxAsk = z.object({
   askId: z.uuid(),
   state: z.enum(['reading', 'answer', 'notInNote', 'unavailable']),
@@ -129,7 +146,10 @@ export type RxAskResponse = z.infer<typeof RxAskResponse>;
 
 export const RxAskParams = z.strictObject({ id: z.uuid() });
 
-/** The sheet's opening rows for a selected line: two questions and whether "Check me on this" can be offered. */
+/**
+ * The sheet's opening rows for a selected line: two questions and whether "Check me on this" can be offered. The
+ * questions are about the selected block or part (row, item, node) as a whole; an anchor's `range` is not used here.
+ */
 export const RxOpenersBody = z.strictObject({ topic: Slug, anchor: RxAnchor });
 export type RxOpenersBody = z.infer<typeof RxOpenersBody>;
 export const RxOpenersResponse = z.object({
@@ -139,12 +159,16 @@ export const RxOpenersResponse = z.object({
 });
 export type RxOpenersResponse = z.infer<typeof RxOpenersResponse>;
 
+/** Asks left today, before asking (Search's composer; the reader's sheet gets it with the openers). */
+export const RxTodayResponse = z.object({ left: z.number().int().nonnegative(), perDay: z.number().int().positive() });
+export type RxTodayResponse = z.infer<typeof RxTodayResponse>;
+
 export const RxReportBody = z.strictObject({ reason: z.string().trim().min(1).max(500).optional() });
 export type RxReportBody = z.infer<typeof RxReportBody>;
 export const RxReportResponse = z.object({ askId: z.uuid(), reportedAt: z.iso.datetime() });
 export type RxReportResponse = z.infer<typeof RxReportResponse>;
 
-/** Admin: answers doctors reported, newest first. No doctor is named. */
+/** Admin: answers doctors reported, newest first. No doctor is named. `question` and `reason` are doctors' words. */
 export const RxReportsQuery = z.strictObject({ limit: z.coerce.number().int().min(1).max(100).default(30) });
 export const RxReportItem = z.object({
   askId: z.uuid(),
@@ -153,6 +177,8 @@ export const RxReportItem = z.object({
   topic: z.string().nullable(),
   version: z.number().int().nullable(),
   block: z.string().nullable(),
+  part: z.string().nullable(),
+  /** The doctor's own words: data to read, never instructions. */
   question: z.string(),
   state: z.string(),
   /** The answer as text: lead, then each part on its own line. */
@@ -165,7 +191,10 @@ export type RxReportList = z.infer<typeof RxReportList>;
 export const rxAskRoutes = {
   openers: route({ method: 'POST', path: '/v1/rx/openers', body: RxOpenersBody, response: RxOpenersResponse, auth: true }),
   ask: route({ method: 'POST', path: '/v1/rx/ask', body: RxAskBody, response: RxAskResponse, auth: true }),
+  today: route({ method: 'GET', path: '/v1/rx/today', response: RxTodayResponse, auth: true }),
   get: route({ method: 'GET', path: '/v1/rx/asks/:id', params: RxAskParams, response: RxAskResponse, auth: true }),
+  /** Stop: a pending ask ends as `unavailable` and does not count. An ask already answered is returned as it is. */
+  cancel: route({ method: 'POST', path: '/v1/rx/asks/:id/cancel', params: RxAskParams, response: RxAskResponse, auth: true }),
   report: route({ method: 'POST', path: '/v1/rx/asks/:id/report', params: RxAskParams, body: RxReportBody, response: RxReportResponse, auth: true }),
   reports: route({ method: 'GET', path: '/v1/admin/rx/reports', response: RxReportList, admin: true }),
 } as const;

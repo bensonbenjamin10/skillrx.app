@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Block } from '@skillrx/contracts';
-import { checkFor, locate, type MediaFacts, mediaFacts, type Place, visibleAt } from '../domain/grounding-places';
+import { checkFor, locate, type MediaFacts, mediaFacts, partOrder, type Place, type Selection, selectedLine, visibleAt } from '../domain/grounding-places';
+import { liveOf } from '../domain/model';
 import { passagesOf } from '../domain/passages';
 import { TOPICS, type Topics } from '../repository/topics';
 import { type QueryVector, SearchReadService, type SearchScope } from './search-read.service';
@@ -33,6 +34,13 @@ export interface Grounding {
   /** The open note and the version answered from; null when asked of all notes. */
   topic: { slug: string; title: string; version: number } | null;
   passages: GroundingPassage[];
+  /**
+   * The exact words the doctor selected, when they are less than a whole passage (an item of a list, a cell, some
+   * words of a paragraph), cut from the note here; null for a whole block.
+   */
+  selectedLine: string | null;
+  /** The search for passages of the doctor's notes could not be run at all (not: it found nothing). */
+  searchFailed: boolean;
   check: { questionId: string; block: string } | null;
   /** The exact place of a quote in a block of the open note (for a mark); null: no such block. */
   place(block: string, part: string | null, quote: string | null): Place | null;
@@ -50,11 +58,11 @@ export class GroundingReadService {
     @Inject(SearchReadService) private readonly search: SearchReadService,
   ) {}
 
-  /** Null: the topic is not live, or the anchor is not a block this doctor is shown in it. */
-  async gather(scope: SearchScope, at: { topic: string; block: string | null; part: string | null } | null, question: string, vector: QueryVector | null): Promise<Grounding | null> {
+  /** Null: the topic is not live, or the anchor is not a block, part, cell or range this doctor is shown in it. */
+  async gather(scope: SearchScope, at: ({ topic: string; block: string | null } & Selection) | null, question: string, vector: QueryVector | null): Promise<Grounding | null> {
     if (!at) {
-      const hits = await this.search.passages(scope, question, vector, SEARCH_WIDE, null);
-      return { topic: null, passages: hits.map((h) => other(h)), check: null, place: () => null };
+      const found = await this.search.passages(scope, question, vector, SEARCH_WIDE, null);
+      return { topic: null, passages: found.hits.map((h) => other(h)), selectedLine: null, searchFailed: found.failed, check: null, place: () => null };
     }
     const live = await this.topics.live(at.topic);
     if (!live || !live.version.signOff) return null;
@@ -63,12 +71,13 @@ export class GroundingReadService {
     const shown = doc.blocks.filter((b) => visibleAt(b, scope.segment));
     const index = new Map(shown.map((b, i) => [b.id, i]));
     if (at.block !== null && !index.has(at.block)) return null;
+    const cut = at.block === null ? { ok: true as const, line: null } : selectedLine(blocks.get(at.block)!, at);
+    if (!cut.ok) return null;
     const topic = { slug: live.slug, title: doc.topic.title };
     const mine: GroundingPassage[] = passagesOf(doc)
       .filter((p) => p.kind === 'block' && index.has(p.anchorId))
-      .map((p) => ({ topic, open: true, block: p.anchorId, part: p.part, blockType: p.blockType, section: p.section, text: p.text, selected: p.anchorId === at.block && (!at.part || p.part === at.part), media: mediaFacts(blocks.get(p.anchorId)!) }));
-    // A selected row or item that starts no passage of its own (it sits inside a group): the whole block is the selection.
-    if (at.block !== null && !mine.some((p) => p.selected)) for (const p of mine) p.selected = p.block === at.block;
+      .map((p) => ({ topic, open: true, block: p.anchorId, part: p.part, blockType: p.blockType, section: p.section, text: p.text, selected: false, media: mediaFacts(blocks.get(p.anchorId)!) }));
+    if (at.block !== null) select(mine, blocks.get(at.block)!, at.part);
     const centre = at.block === null ? 0 : index.get(at.block)!;
     const near = (p: GroundingPassage) => Math.abs(index.get(p.block)! - centre);
     const ordered = at.block === null ? mine : [...mine.filter((p) => p.selected), ...mine.filter((p) => !p.selected && near(p) <= NEIGHBOURS), ...mine.filter((p) => !p.selected && near(p) > NEIGHBOURS)];
@@ -79,10 +88,13 @@ export class GroundingReadService {
       open.push(p);
       used += p.text.length;
     }
-    const others = (await this.search.passages(scope, question, vector, OTHER_NOTES, live.slug)).map((h) => other(h));
+    // The open note answers on its own: a failed search of the other notes only narrows what Rx reads.
+    const others = (await this.search.passages(scope, question, vector, OTHER_NOTES, live.slug)).hits.map((h) => other(h));
     return {
       topic: { ...topic, version: live.version.version },
       passages: [...open, ...others],
+      selectedLine: cut.line,
+      searchFailed: false,
       check: at.block === null ? null : checkFor(doc, at.block, scope.segment),
       place: (block, part, quote) => (blocks.has(block) ? locate(blocks.get(block)!, part, quote) : null),
     };
@@ -90,7 +102,7 @@ export class GroundingReadService {
 
   /** The live version's number, or null when the note is no longer live (an answer's marks are then withheld). */
   async liveVersion(slug: string): Promise<number | null> {
-    return (await this.topics.live(slug))?.version.version ?? null;
+    return liveOf(await this.topics.find(slug))?.version ?? null;
   }
 }
 
@@ -105,3 +117,18 @@ const other = (h: { topicSlug: string; topicTitle: string; anchorId: string; par
   selected: false,
   media: null,
 });
+
+/**
+ * Marks the passages of the selected block that hold the selection: the row's own passage; for a list, summary or
+ * algorithm (cut into groups that start at their first item) the group the item is in; otherwise every passage of
+ * the block.
+ */
+function select(passages: GroundingPassage[], block: Block, part: string | null): void {
+  const own = passages.filter((p) => p.block === block.id);
+  const order = partOrder(block);
+  const at = part === null ? -1 : order.indexOf(part);
+  let holder: GroundingPassage | null = null;
+  if (at >= 0) for (const p of own) if (p.part !== null && order.indexOf(p.part) >= 0 && order.indexOf(p.part) <= at) holder = p;
+  // A long row or group is cut into several passages that share its part: all of them are the selection.
+  for (const p of own) p.selected = holder === null || p.part === holder.part;
+}

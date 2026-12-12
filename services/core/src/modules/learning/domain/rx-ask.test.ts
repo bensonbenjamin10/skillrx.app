@@ -1,6 +1,6 @@
 import type { RxAnswer } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { askPassages, type KeptAnswer, MARKS_MAX, type PlaceOf, type ReadPassage, readingOf, replyText, toAnswer, toNotInNote, withheld } from './rx-ask';
+import { askPassages, COMPARE_MARKS_MAX, type KeptAnswer, MARKS_MAX, type PlaceOf, type ReadPassage, readingOf, replyText, toAnswer, toNotInNote, withheld } from './rx-ask';
 
 const cap = { slug: 'cap', title: 'Community-acquired pneumonia' };
 const ie = { slug: 'ie', title: 'Infective endocarditis' };
@@ -77,6 +77,13 @@ describe('the answer as sent', () => {
     expect(a.parts.slice(-2).map((x) => x.type === 'point' && x.mark)).toEqual([null, null]);
     const gone = toAnswer(kept({ points: [{ text: 'x', key: 'p1', quote: null, label: 'x' }] }), [p({ block: 'b-gone' })], place);
     expect([gone.marks, gone.sources.length]).toEqual([[], 1]);
+  });
+  it('a comparison takes only some of the marks, so the lines after it keep theirs', () => {
+    const rows = Array.from({ length: 5 }, (_, i) => ({ label: `Row ${i}`, cells: [{ text: 'a', key: 'p1' }, { text: 'b', key: 'p2' }] as [{ text: string; key: string | null }, { text: string; key: string | null }] }));
+    const wide: PlaceOf = (_b, part, quote) => ({ part: `${part}-${quote ?? Math.random()}`, cell: null, range: null });
+    const a = toAnswer(kept({ compare: { columns: ['A', 'B'], rows }, points: [{ text: 'So.', key: 'p2', quote: 'exact words', label: 'The rule' }] }), passages, wide);
+    expect(a.marks).toHaveLength(COMPARE_MARKS_MAX + 1);
+    expect(a.parts.at(-1)).toEqual({ type: 'point', text: 'So.', mark: COMPARE_MARKS_MAX + 1 });
   });
   it('a section-less passage is named by its note', () => {
     expect(toNotInNote({ missing: 'No dose.', says: 'It names the criteria.', key: 'p6' }, passages)).toEqual({ missing: 'No dose.', says: 'It names the criteria.', sources: [{ topic: ie, label: 'Infective endocarditis', block: 'b-top' }] });

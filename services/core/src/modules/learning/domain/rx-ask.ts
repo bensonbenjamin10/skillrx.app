@@ -40,6 +40,8 @@ export interface KeptAnswer {
 
 /** Most marks one answer draws in the note: more is noise, and the walk through them stays short. */
 export const MARKS_MAX = 6;
+/** Of those, the most a comparison's cells may take (whole rows), so the lines after it keep their exact marks. */
+export const COMPARE_MARKS_MAX = 4;
 export const READING_MAX = 4;
 
 /** The per-request key a passage goes to the model under. Block ids never reach it. */
@@ -111,7 +113,7 @@ export function toAnswer(kept: KeptAnswer, passages: readonly ReadPassage[], pla
   const numbered = new Map<string, number>();
   const cited: ReadPassage[] = [];
   /** The mark's number for a place in the open note; null for another note, an unknown block, or past the most marks. */
-  const mark = (key: string | null, quote: string | null, label: string): number | null => {
+  const mark = (key: string | null, quote: string | null, label: string, most = MARKS_MAX): number | null => {
     const p = key ? byKey.get(key) : undefined;
     if (!p) return null;
     cited.push(p);
@@ -121,7 +123,7 @@ export function toAnswer(kept: KeptAnswer, passages: readonly ReadPassage[], pla
     const id = `${p.block}|${at.part ?? ''}|${at.cell ?? ''}|${at.range?.join('-') ?? ''}`;
     const had = numbered.get(id);
     if (had) return had;
-    if (marks.length >= MARKS_MAX) return null;
+    if (marks.length >= most) return null;
     const n = marks.length + 1;
     marks.push({ n, block: p.block, part: at.part, cell: at.cell, range: at.range, label });
     numbered.set(id, n);
@@ -136,8 +138,8 @@ export function toAnswer(kept: KeptAnswer, passages: readonly ReadPassage[], pla
       rows: rows.map((r) => ({
         label: r.label,
         cells: [
-          { text: r.cells[0].text, mark: mark(r.cells[0].key, null, `${columns[0]}: ${r.label}`) },
-          { text: r.cells[1].text, mark: mark(r.cells[1].key, null, `${columns[1]}: ${r.label}`) },
+          { text: r.cells[0].text, mark: mark(r.cells[0].key, null, `${columns[0]}: ${r.label}`, COMPARE_MARKS_MAX) },
+          { text: r.cells[1].text, mark: mark(r.cells[1].key, null, `${columns[1]}: ${r.label}`, COMPARE_MARKS_MAX) },
         ],
       })),
     });

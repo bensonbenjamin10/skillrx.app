@@ -16,8 +16,8 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.card_reports` | `id`, `doctor_id`, `card_id`, `topic_slug`, `topic_version` (the topic's LIVE version when reported; the card's own creation version is on the card), `shown` (`live`: the live note's faces; `pinned`: the faces pinned when the card was made), `source_kind`, `source_id` (from the card), `reason` (≤ 500, optional), `created_at` | A doctor's report of a card (R1-07 revision 2). Unique per (doctor, card, live version): after a republish the card can be reported again; migrations 0022, 0023. The record a reviewer works from (canon 04 step 7; `GET /v1/admin/card-reports`); it changes nothing about the card. |
 | `learning.lesson_runs` | `doctor_id`, `topic_slug`, `block_id` (pk together), `topic_version`, `step_ids` (jsonb: the lesson's step ids in order when saved), `step_id`, `outcomes` (jsonb: step id → `first-try` · `after-hint` · `shown`), `finished_at`, `at`, `updated_at` | A doctor's run through one active lesson (ADR-0012 §3, migration 0029): the step reached, so Resume works on any device, and how each finished step went. A learning record, never a mark: the outcomes are the doctor's own account. Last write wins by `at` (server time), as for positions; "Run again" overwrites the row. The topic state leaves out a run whose lesson is gone or whose steps a later version changed or reordered, so the lesson starts again. `finished_at` is the server's time. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
-| `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
-| `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id` (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block of a live version and shared by every doctor. |
+| `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
+| `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
 each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports) and `0032` (Rx asks and openers), generated.
@@ -261,40 +261,67 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
 
 | Route | Behaviour |
 | --- | --- |
-| `POST /v1/rx/openers` `{topic, anchor: {block, part?}}` | The sheet's opening rows: `suggestions` (two questions, made by the model once per block of a live version, then read from `rx_openers`; empty while Rx is slow or down), `check` (a real question of this note whose `teaches` holds the block and that this doctor is shown: `{questionId, block}`, or null) and `left` (asks left today). Free: it never counts against the day. |
-| `POST /v1/rx/ask` `{askId, question, topic?, anchor?, parentId?}` | Asks (200). Returns `{ask}` in state `reading` with what Rx is reading; the answer is written in the background. `askId` is the app's uuid: the same id and body again is a replay (no second model call, no second count); the same id with a different body, or another doctor's id, is `CONFLICT`. No `topic`: asked of every note of the doctor's textbook (from Search). `parentId`: a follow-up; Rx is told up to 4 earlier turns of that chain. `RX_DAILY_LIMIT` (429) when the day's 30 are used. |
-| `GET /v1/rx/asks/:id` | The doctor's own ask: `state` `reading` (ask again in about a second, up to `RX_ANSWER_WAIT_MS`), `answer`, `notInNote`, or `unavailable` (Rx slow or down: "Try again"; not counted). |
+| `POST /v1/rx/openers` `{topic, anchor}` | The sheet's opening rows: `suggestions` (two questions about the selected block or part, made by the model once per line of a live version at a depth, then read from `rx_openers`; empty while Rx is slow or down), `check` (a real question of this note whose `teaches` holds the block and that this doctor is shown: `{questionId, block}`, or null) and `left` (asks left today). Free: it never counts against the day. The app shows the sheet at once and fills the rows in. |
+| `POST /v1/rx/ask` `{askId, question, topic?, anchor?, parentId?}` | Asks (200). Returns `{ask}` in state `reading` with what Rx is reading; the answer is written in the background. `askId` is the app's uuid: the same id and body again is a replay (no second model call, no second count), whatever state it is in; the same id with a different body, or another doctor's id, is `CONFLICT`. No `topic`: asked of every note of the doctor's textbook (from Search). `parentId`: a follow-up; Rx is told up to 4 earlier answered turns of that chain (a turn that failed or was stopped is passed over). `RX_DAILY_LIMIT` (429) when the day's 30 are used. |
+| `GET /v1/rx/asks/:id` | The doctor's own ask: `state` `reading` (ask again in about a second, up to `RX_ANSWER_WAIT_MS`, 10 s), `answer`, `notInNote`, or `unavailable` (Rx slow or down, the search could not run, or the ask was stopped; not counted). **"Try again" is a new ask with a new `askId`.** |
+| `POST /v1/rx/asks/:id/cancel` | Stop. A pending ask ends as `unavailable` (`RX_CANCELLED`) and does not count; the answer being written is discarded when it arrives. An ask already answered is returned unchanged. |
+| `GET /v1/rx/today` | `{left, perDay}`: asks left today, for Search's composer before anything is asked. |
 | `POST /v1/rx/asks/:id/report` `{reason?}` | Reports an answered ask, once (a second report keeps the first). |
-| `GET /v1/admin/rx/reports?limit=` | Admin: reported answers, newest first, as question, note, line, answer text and reason. No doctor is named. Connector tool `list_rx_reports`. |
+| `GET /v1/admin/rx/reports?limit=` | Admin: reported answers, newest first, as question, note, line (block and part), answer text and reason. No doctor is named. Connector tool `list_rx_reports`. |
 
+- **The anchor** (`RxAnchor`) is `{block, part?, cell?, range?}`: the block; the row, item, node, label or chapter;
+  and for selected words the table cell and the character range in that part's stored text. The app never sends note
+  text: the server cuts the words from its own note and tells the model the exact words selected. A part, cell or
+  range the block does not have is `NOT_FOUND`.
 - **What Rx reads** comes from content's `GroundingReadService`: the open note's live version at the doctor's depth
-  (the selected line first, then its neighbours, then the rest, up to 24k characters), plus up to 8 passages of their
-  other notes found by the same search as Search (12 when asked from Search). Never a question's options or a case's
-  reveals. The model sees per-request keys (`p1…pN`), never block ids; the question and earlier turns go as JSON.
+  (the passage holding the selection first, then its neighbours, then the rest, up to 24k characters), plus up to 8
+  passages of their other notes found by the same search as Search (12 when asked from Search). Never a question's
+  options or a case's reveals. The model sees per-request keys (`p1…pN`), never block ids; the question, the selected
+  words and earlier turns go as JSON.
 - **The answer is typed parts** (`RxAnswer`): a bold `lead`, then `compare` (two columns, rows of a label and two
   cells), `point` lines, and `label` (a label of the note's own labelled picture) or `clip` (a chapter of the note's
-  own video). `marks` are numbered 1…N in answer order (at most 6): block, part (row, item, node), table cell and the
-  character range of the words Rx quoted, counted in that part's stored text. A quote is kept only when it is in its
-  passage word for word; otherwise the mark is the whole part. Marks, labels and clips only ever point into the open
-  note; a line from another note becomes a `sources` chip (one per cited section, no pages). `askNext`: up to two
-  short follow-ups. The ADR-0009 actions an answer drives are `reader.highlight` (marks), `image.showLabel`,
-  `media.playRange`, `reader.open` (sources) and `check.run` (`check`).
-- **Never a guess.** Lines that cite no passage it was given are dropped; an answer with none left, or with a number
-  that is in no passage it cites (nor in the question), is replaced by a fixed "I can't answer that from your notes
-  without guessing" (`notInNote`; logged `RX_ANSWER_UNGROUNDED`). When the model says the notes do not answer, the
-  reply is what is missing and the nearest thing they do say, with its source.
+  own video). `marks` are numbered 1…N in answer order (at most 6, a comparison's cells at most 4 of them): block,
+  part (row, item, node), table cell and the character range of the words Rx quoted, counted in that part's stored
+  text. A quote copied with the passage's dressing (a list dash, "Column:") is found without it. A quote that cannot
+  be placed marks the row of a table, or the whole of any other block, without a range. Marks, labels and clips only
+  ever point into the open note; a line from another note becomes a `sources` chip (one per cited section, no
+  pages). `askNext`: up to two short follow-ups (the model is asked for 20 characters; 24 at most are kept). The
+  ADR-0009 actions an answer drives are `reader.highlight` (marks), `image.showLabel`, `media.playRange`,
+  `reader.open` (sources) and `check.run` (`check`).
+- **Never a guess** (ai's `keepAsk`). Lines that cite no passage it was given are dropped; an answer needs at least
+  one line whose quote is in its passage word for word. Every number a line (or the label at its mark, or a
+  comparison cell) writes must be in the passage that line cites; the lead's in a passage the answer cites. A number
+  the doctor typed proves nothing ("Is it 650 mg?" never comes back "Yes, 650 mg"). A comparison naming a passage it
+  was not given is dropped whole. Otherwise the reply is the fixed "I can't answer that from your notes without
+  guessing" (`notInNote`; logged `RX_ANSWER_UNGROUNDED`). When the model says the notes do not answer, the reply is
+  what is missing (it may repeat only the doctor's own numbers, or it too becomes the fixed line) and the nearest
+  thing the notes do say, with its source. Limits of the rule: number words in an answer ("three times daily") and
+  drug names are not checked.
 - **Thirty a day, for everyone** (`RX_ASKS_PER_DAY`; Benson, 13 Dec 2026), free and paid, by the doctor's reading day.
   Counted in the database under a per-doctor advisory lock (2201), so asks sent at once never pass it. Answers and
-  not-in-note replies count; a failed ask (`unavailable`) does not, nor one left `pending` past 30 s (its process
-  stopped: it is marked `RX_ABANDONED` on the next read). The reading meter is never asked: Rx is free with the note.
-  Cost guard besides: 10 asks and 30 openers a minute per doctor, per replica (`RATE_LIMITED`).
-- **A republished note.** An answer keeps the version it was made from. When the live version differs, `noteChanged`
-  is true: the answer stays as text, its marks are withheld, a label becomes its text, a clip is dropped and `check`
-  is null.
+  not-in-note replies count (also "Nothing in your notes covers that yet" from Search, which calls no model); a
+  failed or stopped ask (`unavailable`) does not, nor one left `pending` past 28 s (its process stopped: it is marked
+  `RX_ABANDONED` on the next read). Because failed and stopped asks are free, every ask of the day, whatever became of
+  it, is also counted: at 90 the day is used up too. The reading meter is never asked: Rx is free with the note
+  (Benson, 13 Dec). Cost guard besides: 10 asks and 30 openers a minute per doctor, per replica (`RATE_LIMITED`).
+- **Asked from Search and the search cannot run** (no leg answered, or the query could not be embedded and keywords
+  found nothing): `unavailable` (`RX_SEARCH_UNAVAILABLE`), not counted, never "nothing in your notes".
+- **A republished note.** An answer keeps the version it was made from (`version`). When the live version differs,
+  `noteChanged` is true: the answer stays as text, every mark is withheld (release 1 does not try to keep the marks
+  whose place survived), a label becomes its text, a clip is dropped and `check` is null. The app also compares
+  `version` with the version it is showing and treats a difference the same way (the note was republished while the
+  reader was open). **A withdrawn note:** what Rx said from it is no longer shown (`unavailable` with `noteChanged`).
 - **Any note the doctor can open** may be asked about (the reader does not gate by specialty either); only the search
   for passages of other notes is scoped to their textbook and depth.
+- **The model has 8 s** (`ASK_TIMEOUT_MS`, the boards' "Reading, up to 8 s"). Answers are written in process: a
+  restart mid-answer leaves the ask pending, which the next read turns into `unavailable`.
+- **Kept:** a doctor's asks older than 90 days are deleted when they next ask (a doctor who never asks again keeps
+  theirs until a purge job exists).
 - **Not built:** the step sketch part (it comes with the pen, R1-24), voice in and out, saving an answer as a card
-  (R1-22), concept links (R1-20), streaming. Copying is not offered in release 1 (Benson, 13 Dec).
+  (R1-22), concept links (R1-20), streaming, the contextual follow-ups after a Check me ("Why not lymphoma?"), a
+  `text` part (in the contract for later), a purge job, and reading a note's tail past 24k characters by search
+  (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Not yet done: a run against
+  the real model on staging (answer quality, how often the number check refuses a good answer, latency against 8 s).
 
 ## Clients
 

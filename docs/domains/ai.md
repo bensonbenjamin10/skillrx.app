@@ -49,15 +49,18 @@ boards are checked.
   and an answer only when the model says it is answerable, the text is not blank and at least one real passage is
   cited; otherwise `notInNote`. Answers are capped at 1,200 characters.
 
-- `GroundedAskService` (Ask Rx, R1-21): `ask(question, turns, passages)` answers in typed pieces from passages the
-  caller retrieved, each under a per-request key (`p1…pN`; the caller maps keys back to places and never sends a
-  block id). The reply is a lead, 1–4 points each on one passage with an exact quote and a short label, an optional
-  two-column comparison, an optional item to show (a picture's label, a video's chapter) and two follow-ups; or what
-  the notes do not give. Kept (`domain/ask.ts`): only points and cells on passages actually given; a quote only when
-  it is in its passage word for word; an answer only with a lead and at least one real point, and only when every
-  number it writes is in a passage it cites or in the question (digits, or a word up to twelve). Otherwise
-  `ungrounded` (logged `RX_ANSWER_UNGROUNDED`). 10 s at most (`ASK_TIMEOUT_MS`). `openers(passages)`: two short
-  questions about the selected passage (low effort, 5 s; empty on any failure).
+- `GroundedAskService` (Ask Rx, R1-21): `ask(question, turns, passages, selectedLine?)` answers in typed pieces from
+  passages the caller retrieved, each under a per-request key (`p1…pN`; the caller maps keys back to places and never
+  sends a block id). The reply is a lead, 1–4 points each on one passage with an exact quote and a short label, an
+  optional two-column comparison, an optional item to show (a picture's label, a video's chapter) and two follow-ups;
+  or what the notes do not give. Kept (`domain/ask.ts`, `keepAsk`): only points on passages actually given; a quote
+  only when it is in its passage word for word; an answer only with a lead and at least one point whose quote was
+  found. Numbers (digits, or a word up to twelve in the passage): a point and its label against its own passage, a
+  comparison cell against the passage it names, the lead against every passage the answer cites; never against the
+  question. A comparison naming a passage that was not given is dropped. The sentence on what is missing may repeat
+  only numbers from the question. Otherwise `ungrounded` (logged `RX_ANSWER_UNGROUNDED`). 8 s at most
+  (`ASK_TIMEOUT_MS`). `openers(passages, selectedLine?)`: two short questions about the selected passage (low effort,
+  5 s; empty on any failure).
 
 ## Typed failures
 
