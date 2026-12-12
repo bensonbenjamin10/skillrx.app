@@ -88,7 +88,8 @@ export class PublishingService {
     }
     const parsed = this.schema.safeParse(this.asV2(stored));
     if (!parsed.success) throw validationFailed(issuesOf(parsed.error));
-    const media = publishMediaIssues(parsed.data, await this.media.heldPictures(pictureAssets(parsed.data.blocks)));
+    const held = await this.media.heldPictures(pictureAssets(parsed.data.blocks).map((a) => a.sha256));
+    const media = publishMediaIssues(parsed.data, new Map(held.map((h) => [h.sha256, h])));
     if (media.length) throw validationFailed(media);
     const r = await resolveDocument(this.catalogue, parsed.data);
     if (!r.ok) throw validationFailed(r.issues);

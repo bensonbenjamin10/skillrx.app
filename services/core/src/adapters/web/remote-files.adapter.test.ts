@@ -30,6 +30,12 @@ describe('FetchRemoteFiles', () => {
     await expect(f.fetch(new URL('https://upload.wikimedia.org/a.png'), { maxBytes: 10, allowHost: allow })).rejects.toMatchObject({ code: 'REMOTE_TOO_LARGE' });
   });
 
+  it('a download that breaks off is UNAVAILABLE', async () => {
+    const broken = new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new Uint8Array([1])); c.error(new Error('reset')); } });
+    const f = new FetchRemoteFiles(fakeFetch({ 'https://upload.wikimedia.org/a.png': () => new Response(broken) }));
+    await expect(f.fetch(new URL('https://upload.wikimedia.org/a.png'), { maxBytes: 10, allowHost: allow })).rejects.toMatchObject({ code: 'REMOTE_UNAVAILABLE' });
+  });
+
   it('a 5xx is UNAVAILABLE, a 404 is REFUSED, a network error is UNAVAILABLE', async () => {
     const f = new FetchRemoteFiles(fakeFetch({
       'https://upload.wikimedia.org/5.png': () => new Response('x', { status: 503 }),

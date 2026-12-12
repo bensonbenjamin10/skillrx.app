@@ -7,6 +7,7 @@ export {
   IMAGE_TOOLS,
   type ImageInfo,
   type ImageTools,
+  ImageUnreadable,
   OBJECT_STORE,
   type ObjectStore,
   REMOTE_FILES,

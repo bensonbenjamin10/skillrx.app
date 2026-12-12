@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mediaNotLiveYet, pictureAssets, pictureKey } from './content-media-issues';
+import { type HeldPicture, mediaNotLiveYet, pictureAssets } from './content-media-issues';
 import { ImportImageBody, imagePath, imageVariantWidths, pickImageWidth } from './media';
 
 const source = { origin: 'open-licence', title: 'Janeway lesions', licence: 'cc-by-4.0', credit: 'A. Author, CC BY 4.0', retrievedAt: '2026-12-12' } as const;
@@ -42,9 +42,11 @@ describe('ImportImageBody', () => {
 describe('mediaNotLiveYet with the library', () => {
   const asset = { sha256: 'b'.repeat(64), width: 1600, height: 1200 };
   const blocks = [
-    { id: 'pic', type: 'image', asset },
+    { id: 'pic', type: 'image', asset, source },
     { id: 'txt', type: 'text' },
   ];
+  const held = (over: Partial<HeldPicture> = {}) => (sha: string): HeldPicture | undefined =>
+    sha === asset.sha256 ? { ...asset, licence: source.licence, credit: source.credit, tabletBytes: 200_000, ...over } : undefined;
 
   it('names a pinned picture the library does not hold', () => {
     const [m] = mediaNotLiveYet(blocks);
@@ -53,14 +55,22 @@ describe('mediaNotLiveYet with the library', () => {
   });
 
   it('still refuses a held picture while the app cannot show pictures', () => {
-    const held = new Set([pictureKey(asset)]);
-    const [m] = mediaNotLiveYet(blocks, (a) => held.has(pictureKey(a)));
-    expect(m!.message).toMatch(/cannot show image blocks yet/);
+    expect(mediaNotLiveYet(blocks, held()).map((m) => m.message)).toEqual([expect.stringMatching(/cannot show image blocks yet/)]);
   });
 
-  it('a picture held at another size is not held', () => {
-    const held = new Set([pictureKey({ ...asset, width: 800, height: 600 })]);
-    expect(mediaNotLiveYet(blocks, (a) => held.has(pictureKey(a)))[0]!.message).toMatch(/not in the media library/);
+  it('a picture held at another size says which size to pin', () => {
+    expect(mediaNotLiveYet(blocks, held({ width: 800, height: 600 }))[0]!.message).toMatch(/holds it at 800×600/);
+  });
+
+  it('the credit and licence must be the ones the picture was imported with', () => {
+    const ms = mediaNotLiveYet(blocks, held({ licence: 'cc-by-sa-4.0', credit: 'Someone else' })).map((m) => m.message);
+    expect(ms).toEqual(expect.arrayContaining([expect.stringMatching(/imported under cc-by-sa-4.0/), expect.stringMatching(/credit it was imported with/)]));
+  });
+
+  it('a topic over the offline picture budget is refused once, at the topic', () => {
+    const many = Array.from({ length: 3 }, (_, i) => ({ id: `p${i}`, type: 'image', asset: { ...asset, sha256: String(i).repeat(64) }, source }));
+    const big = (sha: string): HeldPicture => ({ sha256: sha, width: 1600, height: 1200, licence: source.licence, credit: source.credit, tabletBytes: 1.5 * 1024 * 1024 });
+    expect(mediaNotLiveYet(many, big).filter((m) => m.index === -1).map((m) => m.message)).toEqual([expect.stringMatching(/4\.5 MB at tablet width/)]);
   });
 
   it('lists the pictures a document pins', () => {

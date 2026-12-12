@@ -17,7 +17,7 @@ export class FetchRemoteFiles implements RemoteFiles {
       if (at.protocol !== 'https:' || !opts.allowHost(at.hostname)) throw new RemoteFileFailure('REMOTE_REFUSED', `${at.hostname} is not an allowed source`);
       let res: Response;
       try {
-        res = await this.fetchImpl(at, { redirect: 'manual', headers: { 'user-agent': 'SkillRx-media-import/1.0', accept: 'image/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+        res = await this.fetchImpl(at, { redirect: 'manual', headers: { 'user-agent': 'SkillRx-media-import/1.0 (https://skillrx.app; media library import)', accept: 'image/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
       } catch (e) {
         throw new RemoteFileFailure('REMOTE_UNAVAILABLE', `fetch failed: ${(e as Error).name}`);
       }
@@ -30,7 +30,12 @@ export class FetchRemoteFiles implements RemoteFiles {
       if (res.status >= 500 || res.status === 429) throw new RemoteFileFailure('REMOTE_UNAVAILABLE', `answered ${res.status}`);
       if (!res.ok || !res.body) throw new RemoteFileFailure('REMOTE_REFUSED', `answered ${res.status}`);
       if (Number(res.headers.get('content-length') ?? 0) > opts.maxBytes) throw new RemoteFileFailure('REMOTE_TOO_LARGE', 'larger than allowed');
-      return readCapped(res.body, opts.maxBytes);
+      try {
+        return await readCapped(res.body, opts.maxBytes);
+      } catch (e) {
+        if (e instanceof RemoteFileFailure) throw e;
+        throw new RemoteFileFailure('REMOTE_UNAVAILABLE', `the download broke off: ${(e as Error).name}`);
+      }
     }
     throw new RemoteFileFailure('REMOTE_REFUSED', 'too many redirects');
   }

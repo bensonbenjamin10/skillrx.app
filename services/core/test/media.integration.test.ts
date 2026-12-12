@@ -68,7 +68,7 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect(entry.variants.map((v: Json) => v.width)).toEqual([640, 1280, 1600]);
     expect((await call('GET', `/v1/admin/media/${id}`)).json.sha256).toBe(entry.sha256);
     expect((await call('GET', '/v1/admin/media')).json.media.some((m: Json) => m.id === id)).toBe(true);
-    const [a] = await sql<{ action: string }[]>`select action from content.audit where target = ${id}`;
+    const [a] = await sql<{ action: string }[]>`select action from content.audit where target = ${'media:' + id}`;
     expect(a!.action).toBe('media.import');
   });
 
@@ -105,21 +105,29 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect(r.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'url' }] });
   });
 
+  it('says which pinned files it holds, with the size and credit they were imported with', async () => {
+    const r = await call('POST', '/v1/admin/media/held', { sha256: [entry.sha256, 'd'.repeat(64)] });
+    expect(r.status).toBe(200);
+    expect(r.json.held).toEqual([{ sha256: entry.sha256, width: 1600, height: 1200, licence: 'cc-by-4.0', credit: source.credit, tabletBytes: entry.variants[1].bytes }]);
+    expect((await call('POST', '/v1/admin/media/held', { sha256: [] }, doctor)).status).toBe(403);
+  });
+
   it('sign-off checks the pin against the library, and still holds pictures back until the reader can show them', async () => {
     const image = (asset: Json) => ({ type: 'image', id: 'b-photo', kind: 'photo', asset, alt: 'Janeway lesions on a sole', source });
     for (const [slug, asset, why] of [
       [`held-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /cannot show image blocks yet/],
-      [`wrong-size-${run}`, { sha256: entry.sha256, width: 800, height: 600 }, /not in the media library/],
+      [`wrong-size-${run}`, { sha256: entry.sha256, width: 800, height: 600 }, /holds it at 1600×1200/],
       [`missing-${run}`, { sha256: 'e'.repeat(64), width: 1600, height: 1200 }, /not in the media library/],
+      [`credit-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /credit it was imported with/],
     ] as const) {
       const d = structuredClone(fixture);
       d.topic.slug = slug;
       d.topic.book = book;
-      d.blocks.splice(8, 0, image(asset));
+      d.blocks.splice(8, 0, slug.startsWith('credit-') ? { ...image(asset), source: { ...source, credit: 'Not the credit' } } : image(asset));
       const imported = await call('POST', '/v1/admin/content/import', d);
       expect(imported.status).toBe(200);
       const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
-      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blocks.8', message: expect.stringMatching(why) }] });
+      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: expect.arrayContaining([{ path: 'blocks.8', message: expect.stringMatching(why) }]) });
     }
   });
 });

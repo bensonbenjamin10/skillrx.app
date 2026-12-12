@@ -1,15 +1,17 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminMedia, IMAGE_MAX_BYTES, IMAGE_MIN_LONG_SIDE, type ImportImageBody, imageVariantWidths, type PictureAsset } from '@skillrx/contracts';
+import { type AdminMedia, type HeldPicture, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { IMPORT_HOSTS, importHostAllowed, type ImageVariant, type MediaRecord, originalKey, pictureSourceProblem, variantKey } from '../domain/media';
 import type { Actor } from '../domain/model';
 import { MEDIA, type MediaLibrary } from '../repository/media';
-import { IMAGE_TOOLS, type ImageTools, OBJECT_STORE, type ObjectStore, REMOTE_FILES, RemoteFileFailure, type RemoteFiles, type StoredObject } from './media-ports';
+import { IMAGE_TOOLS, type ImageTools, ImageUnreadable, OBJECT_STORE, type ObjectStore, REMOTE_FILES, RemoteFileFailure, type RemoteFiles, type StoredObject } from './media-ports';
 import { validationFailed } from './issues';
 
 const SHA = /^[0-9a-f]{64}$/;
+/** WebP quality steps for the tablet budget. */
+const QUALITY = [82, 72, 62] as const;
 
 export const toAdminMedia = (m: MediaRecord): AdminMedia => ({
   id: m.id,
@@ -52,19 +54,26 @@ export class MediaService {
     const same = await this.existing(id, sha256);
     if (same) return toAdminMedia(same);
 
+    const at = body.url ? 'url' : 'data';
     const info = await this.images.probe(bytes);
-    if (!info?.contentType) throw validationFailed([{ path: body.url ? 'url' : 'data', message: 'not a picture we can read; send a JPEG, PNG or WebP' }]);
+    if (!info?.contentType) throw validationFailed([{ path: at, message: 'not a picture we can read; send a JPEG, PNG or WebP' }]);
+    if (info.width * info.height > IMAGE_MAX_PIXELS)
+      throw validationFailed([{ path: at, message: `the picture is ${info.width}×${info.height}, more than ${IMAGE_MAX_PIXELS / 1_000_000} megapixels; send a smaller copy` }]);
     if (Math.max(info.width, info.height) < IMAGE_MIN_LONG_SIDE)
-      throw validationFailed([{ path: body.url ? 'url' : 'data', message: `the picture is ${info.width}×${info.height}; its long side must be at least ${IMAGE_MIN_LONG_SIDE} pixels to stay sharp on a tablet` }]);
+      throw validationFailed([{ path: at, message: `the picture is ${info.width}×${info.height}; its long side must be at least ${IMAGE_MIN_LONG_SIDE} pixels to stay sharp on a tablet` }]);
 
-    const variants: ImageVariant[] = [];
+    // Every size is made before anything is stored, so a file that cannot be decoded is refused and leaves nothing behind.
+    const sizes: Array<{ bytes: Uint8Array; width: number; height: number }> = [];
+    try {
+      for (const w of imageVariantWidths(info.width)) sizes.push(await this.sized(bytes, w));
+    } catch (e) {
+      if (!(e instanceof ImageUnreadable)) throw e;
+      throw validationFailed([{ path: at, message: 'the picture could not be decoded (it may be cut short or damaged); send the file again' }]);
+    }
+    const variants: ImageVariant[] = sizes.map((v) => ({ width: v.width, height: v.height, bytes: v.bytes.byteLength }));
     try {
       await store.put(originalKey(sha256), bytes, info.contentType);
-      for (const w of imageVariantWidths(info.width)) {
-        const v = await this.images.webp(bytes, w);
-        await store.put(variantKey(sha256, v.width), v.bytes, 'image/webp');
-        variants.push({ width: v.width, height: v.height, bytes: v.bytes.byteLength });
-      }
+      for (const v of sizes) await store.put(variantKey(sha256, v.width), v.bytes, 'image/webp');
     } catch (e) {
       log.error('MEDIA_STORE_FAILED', 'could not store a picture', { id, sha256, cause: (e as Error).name, error: (e as Error).message });
       throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not store the picture just now. Try again.');
@@ -95,16 +104,32 @@ export class MediaService {
     const m = await this.library.bySha(sha256);
     if (!m || m.kind !== 'image' || m.status !== 'ready' || !m.variants.some((v) => v.width === width)) return null;
     try {
-      return await this.store.get(variantKey(sha256, width));
+      const found = await this.store.get(variantKey(sha256, width));
+      if (!found) log.error('MEDIA_OBJECT_MISSING', 'a ready picture size is missing from the bucket', { id: m.id, sha256, width });
+      return found;
     } catch (e) {
       log.error('MEDIA_READ_FAILED', 'could not read a stored picture', { sha256, width, cause: (e as Error).name, error: (e as Error).message });
       throw new AppError('DEPENDENCY_UNAVAILABLE', 'The picture could not be loaded just now.');
     }
   }
 
-  /** Which pinned pictures the library holds ready at exactly the pinned size (publish and the connector's preview). */
-  heldPictures(assets: PictureAsset[]): Promise<Set<string>> {
-    return this.library.heldPictures(assets);
+  /** The ready pictures among these files, by sha256 (sign-off and the connector's preview). */
+  heldPictures(sha256s: string[]): Promise<HeldPicture[]> {
+    return this.library.heldPictures(sha256s);
+  }
+
+  /**
+   * One stored size. ADR-0008 §5: the tablet size (up to 1280 wide) weighs at most IMAGE_TABLET_BYTES, so quality steps
+   * down until it fits; a size that still does not fit at the lowest step is kept, logged, and left to the topic budget.
+   */
+  private async sized(bytes: Uint8Array, width: number) {
+    let v = await this.images.webp(bytes, width, QUALITY[0]!);
+    for (const q of QUALITY.slice(1)) {
+      if (v.width > 1280 || v.bytes.byteLength <= IMAGE_TABLET_BYTES) break;
+      v = await this.images.webp(bytes, width, q);
+    }
+    if (v.width <= 1280 && v.bytes.byteLength > IMAGE_TABLET_BYTES) log.warn('MEDIA_SIZE_HEAVY', 'a picture size is over the tablet budget', { width: v.width, bytes: v.bytes.byteLength });
+    return v;
   }
 
   /** The entry when this exact file is already under this id; CONFLICT when the id or the file is taken otherwise. */

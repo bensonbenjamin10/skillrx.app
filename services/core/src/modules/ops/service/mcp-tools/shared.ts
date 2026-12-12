@@ -1,4 +1,4 @@
-import { type AdminDraft, type AdminMedia, type AdminTopicSummary, type PictureAsset, pictureKey } from '@skillrx/contracts';
+import { type AdminDraft, type AdminTopicSummary, type HeldPicture, pictureAssets } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 
@@ -44,9 +44,11 @@ export function capped(value: unknown, max = 150_000): unknown {
   return { truncated: true, note: `cut to the first ${max} characters of ${text.length}`, text: text.slice(0, max) };
 }
 
-/** The pictures the media library holds ready, as a test for `mediaNotLiveYet` (the same rule publish runs). */
-export async function heldPictures(api: ApiCaller): Promise<(a: PictureAsset) => boolean> {
-  const { media } = await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: '/v1/admin/media' });
-  const held = new Set(media.filter((m) => m.kind === 'image' && m.status === 'ready').map((m) => pictureKey({ sha256: m.sha256, width: m.width ?? 0, height: m.height ?? 0 })));
-  return (a) => held.has(pictureKey(a));
+/** The media library's answer for a draft's pinned pictures, as a lookup for `mediaNotLiveYet` (the rule publish runs). */
+export async function heldPictures(api: ApiCaller, blocks: AdminDraft['draft']['document']['blocks']): Promise<(sha: string) => HeldPicture | undefined> {
+  const sha256 = [...new Set(pictureAssets(blocks).map((a) => a.sha256))];
+  if (!sha256.length) return () => undefined;
+  const { held } = await callJson<{ held: HeldPicture[] }>(api, { method: 'POST', path: '/v1/admin/media/held', body: { sha256 } });
+  const bySha = new Map(held.map((h) => [h.sha256, h]));
+  return (sha) => bySha.get(sha);
 }

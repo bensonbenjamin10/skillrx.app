@@ -9,7 +9,7 @@ import type { MediaSource } from '@skillrx/contracts';
  * Hosts an image may be imported from by url: open-licence sources with stable file urls. Anything else (a licensed
  * book's figure, our own drawing) comes in as bytes, under the licence the admin states.
  */
-export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'europepmc.org'] as const;
+export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'cdn.ncbi.nlm.nih.gov', 'europepmc.org'] as const;
 
 export const importHostAllowed = (host: string): boolean => (IMPORT_HOSTS as readonly string[]).includes(host.toLowerCase());
 
@@ -50,3 +50,10 @@ export function pictureSourceProblem(s: MediaSource): string | null {
   if (s.origin === 'redrawn' && !s.redrawnFrom) return 'a redrawn picture says what it was redrawn from';
   return null;
 }
+
+/** The weight of the size a tablet loads: the largest stored size no wider than 1280 (else the smallest). */
+export const tabletBytes = (variants: ImageVariant[]): number => {
+  const fit = variants.filter((v) => v.width <= 1280);
+  const pick = fit.length ? fit.reduce((a, b) => (b.width > a.width ? b : a)) : variants.reduce((a, b) => (b.width < a.width ? b : a), variants[0]!);
+  return pick?.bytes ?? 0;
+};

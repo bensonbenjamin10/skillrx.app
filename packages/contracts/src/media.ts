@@ -13,6 +13,10 @@ import { route } from './route';
 export const IMAGE_WIDTHS = [640, 1280, 1920] as const;
 /** An original narrower than this on its long side is refused: it would blur on a tablet. */
 export const IMAGE_MIN_LONG_SIDE = 640;
+/** The most pixels an original may have: past this it is a decompression bomb, not a figure. */
+export const IMAGE_MAX_PIXELS = 50_000_000;
+/** ADR-0008 §5: the size a tablet loads (1280 wide) weighs at most this much. */
+export const IMAGE_TABLET_BYTES = 350 * 1024;
 /** The largest original accepted (ADR-0008 §5). */
 export const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
 
@@ -71,6 +75,12 @@ export const AdminMedia = z.object({
 export type AdminMedia = z.infer<typeof AdminMedia>;
 export const AdminMediaList = z.object({ media: z.array(AdminMedia) });
 
+/** Which of these files the library holds as ready pictures (by sha256), for sign-off's check and its preview. */
+export const HeldPicturesBody = z.object({ sha256: z.array(Sha256).max(64) }).strict();
+export const HeldPicturesResponse = z.object({
+  held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), credit: z.string(), tabletBytes: z.number().int() })),
+});
+
 /** An import body may carry 8 MB as base64 (about 10.7 MiB) plus the source. */
 export const MEDIA_IMPORT_BODY_LIMIT = 12 * 1024 * 1024;
 
@@ -79,4 +89,5 @@ export const mediaRoutes = {
   importImage: route({ method: 'PUT', path: `${admin}/images/:id`, params: MediaIdParams, body: ImportImageBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
   list: route({ method: 'GET', path: admin, response: AdminMediaList, admin: true }),
   get: route({ method: 'GET', path: `${admin}/:id`, params: MediaIdParams, response: AdminMedia, admin: true }),
+  held: route({ method: 'POST', path: `${admin}/held`, body: HeldPicturesBody, response: HeldPicturesResponse, admin: true }),
 } as const;

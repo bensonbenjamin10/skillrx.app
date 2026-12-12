@@ -21,7 +21,7 @@ class FakeLibrary implements MediaLibrary {
     return true;
   }
   async list() { return [...this.rows.values()]; }
-  async heldPictures() { return new Set<string>(); }
+  async heldPictures() { return []; }
 }
 
 let library: FakeLibrary;
@@ -75,6 +75,14 @@ describe('MediaService.importImage', () => {
     await expect(svc().importImage('small', { data: (await png(600, 400)).toString('base64'), source }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
     await expect(svc().importImage('junk', { data: Buffer.from('not a picture').toString('base64'), source }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
     expect(store.objects.size).toBe(0);
+  });
+
+  it('a file cut short is refused as a picture, and nothing is stored', async () => {
+    const jpeg = await sharp({ create: { width: 1200, height: 900, channels: 3, background: { r: 1, g: 2, b: 3 } } }).jpeg().toBuffer();
+    const cut = jpeg.subarray(0, Math.floor(jpeg.length / 2));
+    await expect(svc().importImage('cut', { data: cut.toString('base64'), source }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED', message: expect.stringMatching(/could not be decoded/) });
+    expect(store.objects.size).toBe(0);
+    expect(library.rows.size).toBe(0);
   });
 
   it('refuses a licence a picture cannot carry', async () => {

@@ -160,7 +160,8 @@ const publish = writeTool({
     acceptRemovedBlockIds: z.array(z.string()).max(300).optional(),
   }),
   async prepare({ api }, input): Promise<PreparedChange> {
-    const [d, me, held] = await Promise.all([getDraft(api, input.slug), callJson<Me>(api, { method: 'GET', path: '/v1/me' }), heldPictures(api)]);
+    const [d, me] = await Promise.all([getDraft(api, input.slug), callJson<Me>(api, { method: 'GET', path: '/v1/me' })]);
+    const held = await heldPictures(api, d.draft.document.blocks);
     if (input.contentHash && input.contentHash !== d.draft.contentHash)
       throw new ToolRefusal('MCP_HASH_CHANGED', `The draft changed since that review: its hash is now ${d.draft.contentHash}. Review the current draft first.`);
     const media = mediaNotLiveYet(d.draft.document.blocks, held);

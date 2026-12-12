@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type PictureAsset, pictureKey } from '@skillrx/contracts';
+import type { HeldPicture } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { media } from '@skillrx/db/schema/content';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { ImageVariant, MediaKind, MediaRecord, MediaStatus } from '../domain/media';
+import { type ImageVariant, type MediaKind, type MediaRecord, type MediaStatus, tabletBytes } from '../domain/media';
 import { writeAudit } from './audit.repository';
 import type { MediaLibrary } from './media';
 import type { Actor } from './topics';
@@ -48,7 +48,7 @@ export class DrizzleMedia implements MediaLibrary {
         .onConflictDoNothing()
         .returning({ id: media.id });
       if (!inserted.length) return false;
-      await writeAudit(tx, actor, { action: 'media.import', target: r.id, version: null, detail: { kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, licence: r.provenance.licence } }, now);
+      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, licence: r.provenance.licence } }, now);
       return true;
     });
   }
@@ -58,12 +58,20 @@ export class DrizzleMedia implements MediaLibrary {
     return rows.map(toRecord);
   }
 
-  async heldPictures(assets: PictureAsset[]): Promise<Set<string>> {
-    if (!assets.length) return new Set();
+  async heldPictures(sha256s: string[]): Promise<HeldPicture[]> {
+    if (!sha256s.length) return [];
     const rows = await this.handle.db
-      .select({ sha256: media.sha256, width: media.width, height: media.height })
+      .select()
       .from(media)
-      .where(and(eq(media.kind, 'image'), eq(media.status, 'ready'), inArray(media.sha256, [...new Set(assets.map((a) => a.sha256))])));
-    return new Set(rows.map((r) => pictureKey({ sha256: r.sha256, width: r.width ?? 0, height: r.height ?? 0 })));
+      .where(and(eq(media.kind, 'image'), eq(media.status, 'ready'), inArray(media.sha256, [...new Set(sha256s)])));
+    return rows.map(toRecord).map((m) => ({
+      sha256: m.sha256,
+      width: m.width ?? 0,
+      height: m.height ?? 0,
+      licence: m.provenance.licence,
+      credit: m.provenance.credit,
+      tabletBytes: tabletBytes(m.variants),
+    }));
   }
 }
+

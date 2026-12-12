@@ -74,11 +74,11 @@ const Env = z.object({
    */
   STORAGE_S3_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
   STORAGE_S3_BUCKET: z.string().regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/, 'STORAGE_S3_BUCKET is a bucket name').optional(),
-  STORAGE_S3_REGION: z.string().min(1).default('auto'),
+  STORAGE_S3_REGION: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).default('auto')),
   STORAGE_S3_ACCESS_KEY_ID: z.string().optional(),
   STORAGE_S3_SECRET_ACCESS_KEY: z.string().optional(),
   /** How the bucket is addressed: `virtual-host` (https://<bucket>.<endpoint host>, Railway and R2) or `path`. */
-  STORAGE_S3_URL_STYLE: z.enum(['virtual-host', 'path']).default('virtual-host'),
+  STORAGE_S3_URL_STYLE: z.preprocess((v) => (v === '' ? undefined : v), z.enum(['virtual-host', 'path']).default('virtual-host')),
   /**
    * The admin connector for Claude and ChatGPT (ADR-0004). Off: /mcp, /oauth/* and the discovery documents are 404.
    * Writes is a second switch: off, the connector reads only (write tools are neither listed nor callable).
@@ -119,6 +119,7 @@ function problems(env: Env): string[] {
   const twilio = [env.TWILIO_ACCOUNT_SID, env.TWILIO_AUTH_TOKEN, env.TWILIO_VERIFY_SERVICE_SID];
   const out: string[] = [];
   const storage = [env.STORAGE_S3_ENDPOINT, env.STORAGE_S3_BUCKET, env.STORAGE_S3_ACCESS_KEY_ID, env.STORAGE_S3_SECRET_ACCESS_KEY];
+  if (env.STORAGE_S3_URL_STYLE === 'virtual-host' && env.STORAGE_S3_BUCKET?.includes('.')) out.push('STORAGE_S3_URL_STYLE (a bucket name with dots breaks https as a host name: use path)');
   if (storage.some(Boolean) && !storage.every(Boolean)) out.push('STORAGE_S3_ENDPOINT, STORAGE_S3_BUCKET, STORAGE_S3_ACCESS_KEY_ID, STORAGE_S3_SECRET_ACCESS_KEY (set all four or none)');
   if (twilio.some(Boolean) && !twilio.every(Boolean)) out.push('TWILIO_* (set all three or none)');
   if (env.APP_ENV !== 'local' && !twilio.every(Boolean)) out.push(`TWILIO_* (required in ${env.APP_ENV}: real WhatsApp codes only)`);

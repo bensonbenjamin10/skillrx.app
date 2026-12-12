@@ -71,7 +71,8 @@ const getTopicDraft = readTool({
   tier: 'read',
   input: z.object({ slug: Slug, includeDocument: z.boolean().optional() }),
   async run({ api }, { slug, includeDocument }) {
-    const [d, held] = await Promise.all([getDraft(api, slug), heldPictures(api)]);
+    const d = await getDraft(api, slug);
+    const held = await heldPictures(api, d.draft.document.blocks);
     const doc = d.draft.document;
     const media = mediaNotLiveYet(doc.blocks, held);
     return {

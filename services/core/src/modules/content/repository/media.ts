@@ -1,4 +1,4 @@
-import type { PictureAsset } from '@skillrx/contracts';
+import type { HeldPicture } from '@skillrx/contracts';
 import type { MediaRecord } from '../domain/media';
 import type { Actor } from './topics';
 
@@ -12,6 +12,6 @@ export interface MediaLibrary {
   create(r: Omit<MediaRecord, 'createdAt' | 'updatedAt'>, actor: Actor, now: Date): Promise<boolean>;
   /** Newest first. */
   list(limit: number): Promise<MediaRecord[]>;
-  /** Which of these pictures the library holds ready at exactly that size, as `pictureKey`s. */
-  heldPictures(assets: PictureAsset[]): Promise<Set<string>>;
+  /** The ready pictures among these files (by sha256), with the size, licence and credit they were imported with. */
+  heldPictures(sha256s: string[]): Promise<HeldPicture[]>;
 }

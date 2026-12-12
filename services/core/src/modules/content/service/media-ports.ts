@@ -41,10 +41,20 @@ export interface ImageInfo {
 }
 
 export interface ImageTools {
-  /** The picture's size and type; null when the bytes are not a picture it can read. */
+  /** The picture's size and type from its header (nothing decoded); null when the bytes are not a picture it can read. */
   probe(bytes: Uint8Array): Promise<ImageInfo | null>;
-  /** A WebP `width` pixels wide (never wider than the original), upright, without metadata. */
-  webp(bytes: Uint8Array, width: number): Promise<{ bytes: Uint8Array; width: number; height: number }>;
+  /**
+   * A WebP `width` pixels wide (never wider than the original), upright, without metadata, at `quality` (1–100).
+   * Throws `ImageUnreadable` when the file cannot be decoded (truncated, corrupt, too many pixels).
+   */
+  webp(bytes: Uint8Array, width: number, quality: number): Promise<{ bytes: Uint8Array; width: number; height: number }>;
+}
+
+export class ImageUnreadable extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ImageUnreadable';
+  }
 }
 
 /** Fetches an open-licence original over https. The service decides which hosts are allowed. */
