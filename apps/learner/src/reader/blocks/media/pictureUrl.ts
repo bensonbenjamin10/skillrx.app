@@ -1,4 +1,4 @@
-import { imagePath, pickImageWidth } from '@skillrx/contracts';
+import { pickImageWidth, picturePath } from '@skillrx/contracts';
 import { API_URL } from '../../../api';
 
 /** A picture's pin as a note holds it. */
@@ -10,10 +10,10 @@ export interface Asset {
 
 /**
  * The url of the stored size that covers a box `cssWidth` wide at the screen's `scale` (ADR-0008 §4): one rule with
- * the server, so the reader only ever asks for a size the library made.
+ * the server, so the reader only ever asks for a size the library made. `pass` is the doctor's picture pass.
  */
-export const pictureUrl = (asset: Asset, cssWidth: number, scale: number): string =>
-  `${API_URL}${imagePath(asset.sha256, pickImageWidth(asset.width, cssWidth, scale))}`;
+export const pictureUrl = (asset: Asset, cssWidth: number, scale: number, pass: string): string =>
+  `${API_URL}${picturePath(asset.sha256, pickImageWidth(asset.width, cssWidth, scale), pass)}`;
 
 /**
  * The box a picture is drawn in: the column's width (on phones also the mark lane), its height by the picture's shape;

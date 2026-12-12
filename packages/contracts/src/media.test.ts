@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { type HeldPicture, mediaNotLiveYet, pictureAssets } from './content-media-issues';
-import { ImportImageBody, imagePath, imageVariantWidths, pickImageWidth } from './media';
+import { ImportImageBody, imagePath, imageVariantWidths, pickImageWidth, picturePath } from './media';
 
 const source = { origin: 'open-licence', title: 'Janeway lesions', licence: 'cc-by-4.0', credit: 'A. Author, CC BY 4.0', retrievedAt: '2026-12-12' } as const;
 
@@ -22,6 +22,10 @@ describe('image sizes', () => {
 
   it('serves a size at a path named by the hash', () => {
     expect(imagePath('a'.repeat(64), 640)).toBe(`/media/${'a'.repeat(64)}/640.webp`);
+  });
+
+  it('carries the doctor\'s pass in the query, encoded', () => {
+    expect(picturePath('a'.repeat(64), 640, 'x.y+z')).toBe(`/media/${'a'.repeat(64)}/640.webp?p=x.y%2Bz`);
   });
 });
 

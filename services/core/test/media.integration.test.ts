@@ -72,15 +72,30 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect(a!.action).toBe('media.import');
   });
 
-  it('serves each size publicly at its hash path, immutable; unknown sizes and hashes are 404', async () => {
-    const r = await call('GET', `/media/${entry.sha256}/640.webp`, undefined, '');
+  it('serves each size to a signed-in doctor with a picture pass, private and immutable; unknown sizes and hashes are 404', async () => {
+    const issued = await call('GET', '/v1/media/pass', undefined, doctor);
+    expect(issued.status).toBe(200);
+    const pass = issued.json.pass as string;
+    expect(new Date(issued.json.expiresAt as string).getTime()).toBeGreaterThan(Date.now() + 23 * 3600_000);
+    expect((await call('GET', '/v1/media/pass', undefined, '')).status).toBe(401);
+    const at = (path: string, p: string) => call('GET', `${path}?p=${encodeURIComponent(p)}`, undefined, '');
+    const r = await at(`/media/${entry.sha256}/640.webp`, pass);
     expect(r.status).toBe(200);
     expect(r.headers['content-type']).toBe('image/webp');
-    expect(r.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+    expect(r.headers['cache-control']).toBe('private, max-age=31536000, immutable');
     expect(await sharp(r.raw).metadata()).toMatchObject({ format: 'webp', width: 640, height: 480 });
-    expect((await call('GET', `/media/${entry.sha256}/1920.webp`, undefined, '')).status).toBe(404);
-    expect((await call('GET', `/media/${'f'.repeat(64)}/640.webp`, undefined, '')).status).toBe(404);
-    expect((await call('GET', `/media/${entry.sha256}/original`, undefined, '')).status).toBe(404);
+    expect((await at(`/media/${entry.sha256}/1920.webp`, pass)).status).toBe(404);
+    expect((await at(`/media/${'f'.repeat(64)}/640.webp`, pass)).status).toBe(404);
+    expect((await at(`/media/${entry.sha256}/original`, pass)).status).toBe(404);
+  });
+
+  it('refuses a picture without a good pass, before saying whether it exists', async () => {
+    const path = `/media/${entry.sha256}/640.webp`;
+    expect((await call('GET', path, undefined, '')).status).toBe(401);
+    expect((await call('GET', `${path}?p=nonsense`, undefined, '')).status).toBe(401);
+    expect((await call('GET', `${path}?p=${encodeURIComponent(doctor)}`, undefined, '')).status).toBe(401);
+    expect((await call('GET', path, undefined, doctor)).status).toBe(401);
+    expect((await call('GET', `/media/${'f'.repeat(64)}/640.webp?p=x`, undefined, '')).status).toBe(401);
   });
 
   it('the same file again is a retry; another file under the id, or the file under a new id, is CONFLICT', async () => {

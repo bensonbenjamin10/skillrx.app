@@ -48,16 +48,18 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `PUT /v1/admin/media/images/:id` `{url \| data, source}` | admin | Imports a picture (R1-28): from an https `url` on Wikimedia Commons, PMC (including `cdn.ncbi.nlm.nih.gov`) or Europe PMC (redirects only within those hosts; at most 8 MB), or as base64 `data` (body up to 12 MiB). JPEG, PNG or WebP, long side at least 640 px, at most 50 megapixels. Every size is made before anything is stored, so a damaged file is `VALIDATION_FAILED` and leaves nothing behind. Stores the original and WebP sizes (each of 640, 1280, 1920 narrower than the original, then the original's width capped at 1920; never upscaled; EXIF orientation applied, metadata stripped; a size up to 1280 wide steps quality 82 → 72 → 62 to stay under 350 KB, ADR-0008 §5), then records it `ready` with an audit row (`media.import`). No bucket configured: `DEPENDENCY_UNAVAILABLE`. |
 | `GET /v1/admin/media` · `GET /v1/admin/media/:id` | admin | The library, newest first (200), or one entry. |
 | `POST /v1/admin/media/held` `{sha256: [...]}` (up to 64) | admin | The ready pictures among these files, with the size, licence, credit and tablet-size weight they were imported with. Sign-off and the connector's preview check a draft's pins with it. |
-| `GET /media/:sha256/:width.webp` | anyone | A stored size of a ready picture, public and `Cache-Control: public, max-age=31536000, immutable` (the path is the file's hash, so its bytes never change). Outside `/v1`: a file, not a JSON call; `imagePath()` in contracts builds it and `pickImageWidth()` picks the size. Unknown hash or size: 404. |
+| `GET /v1/media/pass` | doctor | The doctor's picture pass `{pass, expiresAt}`: `<doctorId>.<exp>.<HMAC>` keyed by `JWT_SECRET` (domain-separated from access tokens). One pass per 12-hour window, good for 24 hours past it, so picture urls stay stable and the device's cache keeps working. |
+| `GET /media/:sha256/:width.webp?p=<pass>` | doctor (by pass) | A stored size of a ready picture, for signed-in doctors only (Benson, 12 Dec). A picture tag cannot send the bearer token, so the pass rides in the url; no pass or a bad or expired one is 401, checked before the file is looked up so it never says whether a picture exists. `Cache-Control: private, max-age=31536000, immutable` (the path is the file's hash, so its bytes never change; `private` keeps it to the device). Outside `/v1`: a file, not a JSON call; `picturePath()` in contracts builds it and `pickImageWidth()` picks the size. Unknown hash or size: 404. |
 
 ### Pictures at sign-off (R1-28)
 
 Sign-off runs `mediaNotLiveYet` with the library's answer for the draft's pins: a picture must be held ready at the
 pinned size, credited under the licence and credit it was imported with, and the topic's pictures at tablet width must
 weigh at most 4 MB together (ADR-0008 §5). A media type is refused until it is in `MEDIA_LIVE_TYPES`, which a type joins
-in the same change that ships its reader view (pictures joined in part 2b; video and lessons have not). Whether picture sizes stay public by hash or move
-behind short-lived signed links for signed-in doctors is open with Benson (12 Dec); part 2b (PR 37) stays a draft,
-unmerged, until it is settled, so no picture goes live under a rule he has not chosen.
+in the same change that ships its reader view (pictures joined in part 2b; video and lessons have not). Pictures are
+for signed-in doctors only, through the picture pass above (Benson, 12 Dec, Decision Log). A pass outlives a sign-out
+by at most 36 hours; that is the price of a picture tag that cannot carry a bearer token, and the bytes it opens are
+note figures, not a doctor's data.
 
 ## Lifecycle and invariants
 

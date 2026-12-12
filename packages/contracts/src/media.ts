@@ -6,7 +6,8 @@ import { route } from './route';
 /**
  * The media library (ADR-0008 §4): admin imports and the shared rules for serving a picture. Images are ours: import
  * stores the original and WebP sizes in our bucket, content-addressed by the original's sha256, and the API serves
- * them at `/media/<sha256>/<width>.webp`, public and immutable (a hash path never changes what it returns).
+ * them at `/media/<sha256>/<width>.webp?p=<pass>` to signed-in doctors only (Benson, 12 Dec): the pass is a short-lived
+ * signed token from `GET /v1/media/pass`, because a picture tag cannot send the bearer token.
  */
 
 /** The widths an image is stored at, when the original is at least that wide. */
@@ -32,6 +33,20 @@ export function imageVariantWidths(width: number): number[] {
 
 /** The path a stored size is served at, under the API's base url. */
 export const imagePath = (sha256: string, width: number): string => `/media/${sha256}/${width}.webp`;
+
+/** The query parameter that carries a picture pass. */
+export const MEDIA_PASS_PARAM = 'p';
+
+/** The path and pass of a stored size: what a signed-in doctor's reader loads. */
+export const picturePath = (sha256: string, width: number, pass: string): string =>
+  `${imagePath(sha256, width)}?${MEDIA_PASS_PARAM}=${encodeURIComponent(pass)}`;
+
+/**
+ * A signed-in doctor's pass to load pictures. One pass is issued per 12-hour window and stays good for at least 24
+ * hours, so a picture's url stays the same for half a day and the device's cache keeps working.
+ */
+export const MediaPass = z.object({ pass: z.string().min(1), expiresAt: z.iso.datetime() });
+export type MediaPass = z.infer<typeof MediaPass>;
 
 /** The size to load for a box `cssWidth` wide at `scale` device pixels: the smallest that covers it, else the largest. */
 export function pickImageWidth(originalWidth: number, cssWidth: number, scale: number): number {
@@ -86,6 +101,7 @@ export const MEDIA_IMPORT_BODY_LIMIT = 12 * 1024 * 1024;
 
 const admin = '/v1/admin/media' as const;
 export const mediaRoutes = {
+  pass: route({ method: 'GET', path: '/v1/media/pass', response: MediaPass, auth: true }),
   importImage: route({ method: 'PUT', path: `${admin}/images/:id`, params: MediaIdParams, body: ImportImageBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
   list: route({ method: 'GET', path: admin, response: AdminMediaList, admin: true }),
   get: route({ method: 'GET', path: `${admin}/:id`, params: MediaIdParams, response: AdminMedia, admin: true }),

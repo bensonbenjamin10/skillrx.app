@@ -5,6 +5,7 @@ import { Image, PixelRatio, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
 import { PictureIcon } from './PictureIcon';
 import { type Asset, pictureBox, pictureUrl } from './pictureUrl';
+import { usePicturePass } from './usePicturePass';
 
 interface Props {
   asset: Asset;
@@ -22,9 +23,14 @@ interface Props {
  */
 export function PictureFrame({ asset, alt, width, maxHeight, overlay }: Props) {
   const t = useReaderTheme();
-  const [failed, setFailed] = useState(false);
+  const access = usePicturePass();
+  const [loadFailed, setFailed] = useState(false);
+  const failed = loadFailed || access.failed;
   // A picture that failed for want of a network loads again when the device is back.
-  useWhenBackOnline(() => setFailed(false), failed);
+  useWhenBackOnline(() => {
+    setFailed(false);
+    if (access.failed) access.retry();
+  }, failed);
   const box = pictureBox(asset, width, maxHeight);
   if (failed)
     return (
@@ -38,15 +44,18 @@ export function PictureFrame({ asset, alt, width, maxHeight, overlay }: Props) {
     );
   return (
     <View style={[box, styles.frame, { backgroundColor: t.panel, alignSelf: box.width < width ? 'center' : 'flex-start' }]}>
-      <Image
-        accessibilityRole="image"
-        source={{ uri: pictureUrl(asset, width, PixelRatio.get()) }}
-        style={box}
-        resizeMode="cover"
-        accessible
-        accessibilityLabel={alt}
-        onError={() => setFailed(true)}
-      />
+      {/* Until the pass is known the box holds its place in the picture's own size, so nothing below it moves. */}
+      {access.pass ? (
+        <Image
+          accessibilityRole="image"
+          source={{ uri: pictureUrl(asset, width, PixelRatio.get(), access.pass) }}
+          style={box}
+          resizeMode="cover"
+          accessible
+          accessibilityLabel={alt}
+          onError={() => setFailed(true)}
+        />
+      ) : null}
       {overlay}
     </View>
   );

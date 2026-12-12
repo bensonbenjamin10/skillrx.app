@@ -3,6 +3,7 @@ import { CurriculumModule } from '../curriculum';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminMediaController } from './http/admin-media.controller';
 import { MediaFilesController } from './http/media-files.controller';
+import { MediaPassController } from './http/media-pass.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
 import { ReaderController } from './http/reader.controller';
 import { CATALOGUE } from './repository/catalogue';
@@ -24,7 +25,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, and the media library. */
 @Module({
   imports: [CurriculumModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController],
+  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController],
   providers: [
     ReaderService,
     AnswerKeyService,
