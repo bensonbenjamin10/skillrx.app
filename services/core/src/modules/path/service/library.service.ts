@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { dateInZone, indiaToday, INDIA_TIME_ZONE, type LibraryResponse } from '@skillrx/contracts';
+import { dateInZone, daysBetween, indiaToday, INDIA_TIME_ZONE, type LibraryResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService, ShelfService } from '../../learning';
@@ -16,7 +16,7 @@ import { TasterService } from './taster.service';
  * The Library (R1-36): the live notes of a subject's textbook by the book's parts, with the doctor's state in each
  * (read, today, continue, new) and their own minutes. The same planner as Today lays the notes, so "today" and every
  * minute here are the ones Today shows. Reads the map through content's service and the doctor's states through
- * learning's; a fixed number of queries whatever the size of the book.
+ * learning's (asked only about this book's notes); a fixed number of queries whatever the size of the book.
  */
 @Injectable()
 export class LibraryService {
@@ -47,9 +47,12 @@ export class LibraryService {
     const tz = settings.timezone ?? INDIA_TIME_ZONE;
     const today = dateInZone(now, tz);
     const start = dateInZone(started, tz) < today ? dateInZone(started, tz) : today;
-    const [map, finished, shelf] = await Promise.all([this.sources.map(subject.id), this.progress.finished(doctorId), this.shelves.shelf(doctorId)]);
+    const [map, finished] = await Promise.all([this.sources.map(subject.id), this.progress.finished(doctorId)]);
+    const topics = topicsOf(map);
+    // Only this book's notes, with the finishes already read: nothing is asked of the database twice.
+    const shelf = await this.shelves.shelf(doctorId, { slugs: topics.map((t) => t.slug), finished });
     const laid = plan({
-      topics: topicsOf(map),
+      topics,
       tasterSlug: this.taster.slug(),
       segment: s.segment,
       dailyMinutes: s.dailyMinutes,
@@ -63,6 +66,7 @@ export class LibraryService {
         own,
         map,
         plan: laid,
+        week: Math.floor(Math.max(0, daysBetween(start, today)) / 7) + 1,
         shelf,
         elsewhere: map?.chapters.length ? null : await this.elsewhere(subject.id),
       }),

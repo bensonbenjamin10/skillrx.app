@@ -163,14 +163,22 @@ notes, saved places, first answers to the checks).
   subject) > `continue` (a saved place past the note's first block) > `new`.
 - `minutes` is the doctor's estimate for the whole note; `minutesLeft` is set for any unfinished note with a place past
   the first block (a `today` note keeps it), from the share of blocks still ahead, never under 1.
-- `planWeek`: the week of the plan an unfinished note falls in (`floor(day / 7) + 1`); null once read and in another
-  subject's book.
+- `planWeek`: the week of the plan an unfinished note falls in (`floor(day / 7) + 1`), never a week already past (a
+  note the doctor is behind on is this week's, as Today offers it); null once read and in another subject's book.
+- `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
+  still apply to the live version) and how many of those were right: the same three numbers as the first win's
+  summary, so a read note says "5 of 5 checks right" on both, and nothing about a score when none was answered.
 - `continue`: the unfinished, part-read note the doctor read in most recently.
 - A subject with nothing published returns `book: null`, no parts, and `elsewhere`: the pilot subject, when it has
   notes, to read meanwhile.
 
 The second repetition of Today's set-up (time zone, plan start, plan) lives in `LibraryService`; extract a shared plan
 service when the Path tab adds the third.
+
+Cost: a fixed number of queries whatever the size of the book. The doctor's finishes are read once and handed to
+`ShelfService`, and content is asked only about this book's notes the doctor touched. What still grows with the book
+is reading each live document for its sections and checks: before a book passes about 100 live notes, store sections
+and the check count on the version row at publish, and window the list in the app (LEDGER R1-36).
 
 ## Clients
 
@@ -182,18 +190,27 @@ service when the Path tab adds the third.
   wide; ADR-0013). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
 - `/library` (boards Library*, `src/library/*`): the Library tab. Header ("Harrison's 21e · your General Medicine
-  textbook · 5 notes"), the Continue card, then the parts with their notes (mark, title, "Today · about 12 min · 6
-  checks", "Ch 128 · pp 1027–1040"). One column (phone, an upright tablet): a tap opens the note. Two columns (a
-  tablet on its side, the web): the list beside a preview of the chosen note (its place in the book, time, sections as
-  a numbered list, reviewer and date in India time, Rx's line when it is today's topic) whose one button opens it; the
-  pane opens on today's topic, else the note to continue, else the first unread. States: loading shapes, offline strip
-  over the last list, "Couldn't load the library" with Try again, and "Your notes are on the way" with "Open
-  <subject>" (`GET /v1/library/:subject`) when the doctor's subject has none yet. It loads again on focus, on pull to
-  refresh and when the network returns.
-- The tabs (Today, Library; `AppNav`): a tab replaces the page it leaves with no slide (`app/_layout.tsx`), so tabs do
-  not pile up behind Back; Android's Back on the Library goes to Today. On the web each tab is a real link, the current
-  one `aria-current="page"`. A tab opened again in the same run of the app paints what it last showed and refreshes
-  quietly (`src/states/lastLoad.ts`: in memory, per doctor, never stored).
+  textbook · 5 notes"; on a phone "Harrison's 21e · 5 notes", one line), the Continue card, then the parts with their
+  notes (mark, title, "Today · about 12 min · 6 checks", "Ch 128 · pp 1027–1040"; a read note "Read · 5 of 5 checks
+  right", or "Read" when no check was answered). One column (phone, an upright tablet): a tap opens the note. Two
+  columns (a tablet on its side, the web): the frame's two panes (`AppScreen` `header` and `aside`): the head stays,
+  the list scrolls in its own column, and the preview of the chosen note stays in view beside it (its place in the
+  book, time, sections as a numbered list, reviewer and date in India time, Rx's line when it is today's topic). The
+  pane's one button opens the note, and so does pressing the chosen row again; choosing a row is read out (a live
+  title on the web, spoken in the apps). The pane opens on today's topic, else the note to continue, else the first
+  unread. States: loading shapes; a strip over the last list when offline ("Offline · last list") or when a reload
+  failed ("Couldn't refresh · last list"); "Couldn't load the library" with Try again; and "Your notes are on the way"
+  with "Open <subject>" (`GET /v1/library/:subject`) when the doctor's subject has none yet. The subject opened
+  meanwhile is remembered for this run of the app (`useMeanwhileSubject`), so the tab returns to it, with "Back to
+  your subject" under the header. State cards are at most 560 wide, centred (`STATE_PANEL_WIDTH`). It loads again on
+  focus, on pull to refresh and when the network returns.
+- The tabs (Today, Library; `AppNav`): in the apps a tab replaces the page it leaves with no slide
+  (`app/_layout.tsx`), so tabs do not pile up behind Back; Android's Back on the Library goes to Today. On the web
+  each tab is a real link, the current one `aria-current="page"`, and the browser's Back undoes a tab click
+  (`src/nav/useTabLink.ts`: a tab not behind the page is pushed; one already behind it is gone back to, so no tab is
+  mounted twice). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
+  the same run of the app paints what it last showed and refreshes quietly (`src/states/lastLoad.ts`: in memory, per
+  doctor, never stored; forgotten at sign-out and when a goal switch is saved).
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for
   residents), "Your goals" (the main goal; Change opens onboarding's goal rows, exam and date choices and daily-time

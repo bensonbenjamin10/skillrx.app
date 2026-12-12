@@ -206,6 +206,8 @@ const APP_MAX_WIDTH = 1160;
 export const APP_UPRIGHT_WIDTH = 760;
 /** The web's sidebar (two to four items need no more). */
 export const APP_SIDEBAR_WIDTH = 200;
+/** A state card (offline, a failure, nothing here yet) is never wider than this, centred where there is more room (board "States"). */
+export const STATE_PANEL_WIDTH = 560;
 /** Below this main-column width the cards stack in one column. */
 export const APP_TWO_COLUMNS_FROM = 720;
 

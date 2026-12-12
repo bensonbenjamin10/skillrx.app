@@ -121,6 +121,11 @@ case", no speculative abstraction. Extract on the third real repetition. The cle
 - One LEDGER item, one context, one branch off `origin/main`. Two agents never edit the same files.
 - Claim along the spine: if a spine step is missing, that step is the next item, whatever the LEDGER order says.
 - Builder ≠ reviewer. Schema changes serialize through `packages/db`.
+- **Merging (Benson's standing approval, 13 Dec 2026, Decision Log D-42).** A thread merges its own PR, by squash,
+  once a separate review by a different agent is done and its findings are fixed or recorded, and CI is green. No
+  approval card is needed. Merge `origin/main` into the branch first. One thread at a time merges learner-app screen
+  code. This covers merges only: a screen still needs its approved boards (rule 10), and publishing a note to learners
+  stays with Benson.
 - Report progress to the product seat at checkpoints (see the Drive *Product Seat handbook*).
 
 Order of authority: **ADR > CLAUDE.md > canon > domain spec > Drive notes > memory.**

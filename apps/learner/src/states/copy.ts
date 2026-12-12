@@ -63,5 +63,8 @@ export const offlineLibraryFor = (deviceReports: boolean) =>
   }) as const;
 export const OFFLINE_LIBRARY = offlineLibraryFor(DEVICE_REPORTS_NETWORK);
 
+/** A quiet refresh of the Library failed with a list on screen: the list is the last one loaded, and says so. */
+export const STALE_LIBRARY = { line: 'Couldn’t refresh · last list', action: 'Try again' } as const;
+
 /** "3 answers waiting to sync" (board "States", Offline · reading). */
 export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to sync`;

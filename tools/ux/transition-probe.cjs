@@ -1,5 +1,6 @@
 // UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from Welcome through sign-in,
-// onboarding, the taster, first win and Today, and prints, for each step, every frame where the page showed nothing
+// onboarding, the taster, first win and Today, then the tabs (Today, Library, a note and back), and prints, for each
+// step, every frame where the page showed nothing
 // (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads.
 //
 // Needs a built web app (expo export --platform web) served at WEB, and a local API with APP_ENV=local and the dev code
@@ -87,6 +88,29 @@ function probe() {
   await step('finish', () => p.getByRole('button', { name: 'Finish topic' }).click());
   await step('first-win', () => p.getByRole('button', { name: 'Not now' }).click());
   await step('reload-today', () => p.reload());
+  // The tabs (R1-36): Today → Library → Back → Library → a note → Back → Today. No blank frame, no page load, and
+  // the browser's Back after a tab click stays in SkillRx.
+  const tab = (name) => p.getByRole('link', { name, exact: true }).first();
+  const at = (path, what) => {
+    if (new URL(p.url()).pathname === path) return;
+    console.log(what.padEnd(12), 'EXPECTED', path, 'GOT', new URL(p.url()).pathname);
+    failed = true;
+  };
+  await step('library', () => tab('Library').click());
+  at('/library', 'library');
+  await step('tab-back', () => p.goBack());
+  at('/today', 'tab-back');
+  await step('library-2', () => tab('Library').click());
+  // Two columns: the pane's button opens the chosen note; one column: a row does.
+  const pane = p.getByRole('button', { name: /^(Start the topic|Continue reading|Read again): / });
+  const row = p.getByRole('button', { name: /Chapter \d+\./ });
+  if ((await pane.count()) + (await row.count()) > 0) {
+    await step('open-note', async () => ((await pane.count()) ? pane.first().click() : row.first().click()));
+    await step('note-back', () => p.goBack());
+    at('/library', 'note-back');
+  } else console.log('open-note'.padEnd(12), '(no notes listed for this doctor: skipped)');
+  await step('today-tab', () => tab('Today').click());
+  at('/today', 'today-tab');
   // The same doctor in a new browser: sign in goes straight to Today, never through Welcome after the code.
   const again = await browser.newContext({ viewport: { width: W, height: H }, timezoneId: 'Asia/Kolkata' });
   await again.addInitScript(probe);

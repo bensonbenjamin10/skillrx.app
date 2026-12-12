@@ -2,6 +2,7 @@ import { font, radius, space, type } from '@skillrx/tokens';
 import { useEffect } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
+import { STATE_PANEL_WIDTH } from './layout';
 import { type Announce, announceProps, paletteWith, spokenStatus, type StatePalette } from './states';
 
 const web = Platform.OS === 'web';
@@ -29,8 +30,9 @@ export interface StatePanelProps {
 
 /**
  * The one state card (board "States"): offline, an error with Try again, a payment pending or failed, notifications
- * off. A title, a quieter line, an optional status chip and up to two actions, each at least 44pt. Announced as it
- * appears, so a screen reader hears the change without hunting for it (`announceProps`).
+ * off. A title, a quieter line, an optional status chip and up to two actions, each at least 44pt; never wider than
+ * `STATE_PANEL_WIDTH`, centred where the page is. Announced as it appears, so a screen reader hears the change without
+ * hunting for it (`announceProps`).
  */
 export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true }: StatePanelProps) {
   const p = paletteWith(palette);
@@ -55,7 +57,8 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
           disabled={a.disabled}
           variant={a.kind === 'quiet' ? 'link' : a.kind === 'secondary' ? 'secondary' : 'primary'}
           style={a.kind === 'quiet' ? styles.quiet : undefined}
-          colors={{ accent: p.accent, onAccent: p.onAccent, text: a.kind === 'quiet' ? p.quiet : p.accent }}
+          // A way round is drawn quieter than the fix: a neutral outline with ink words (board "States").
+          colors={a.kind === 'secondary' ? { accent: p.outline, onAccent: p.onAccent, text: p.title } : { accent: p.accent, onAccent: p.onAccent, text: a.kind === 'quiet' ? p.quiet : p.accent }}
         />
       ))}
     </View>
@@ -64,7 +67,8 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
 
 const styles = StyleSheet.create({
   box: { gap: space.md },
-  framed: { padding: space.xxl, borderRadius: radius.xl, borderWidth: 1 },
+  // Never wider than the state column, centred where the page is (tablet, web): a card of words is not a banner.
+  framed: { width: '100%', maxWidth: STATE_PANEL_WIDTH, alignSelf: 'center', padding: space.xxl, borderRadius: radius.xl, borderWidth: 1 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   chip: { alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: radius.pill },

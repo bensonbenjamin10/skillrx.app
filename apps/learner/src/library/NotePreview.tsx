@@ -1,20 +1,26 @@
 import type { LibraryNote } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, RxMark } from '@skillrx/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { PREVIEW_ID } from './NoteRow';
 import { previewOf } from './view';
+
+const web = Platform.OS === 'web';
 
 /**
  * The note chosen in the list, beside it on two columns (boards "Library, tablet" and "Library, web"): where it sits
  * in the book, its time and checks, its sections as a plain numbered list, who reviewed it and when, Rx's line when it
- * is today's topic, and the one button that opens it.
+ * is today's topic, and the one button that opens it. On the web it is a named region whose title is read out when
+ * another row is chosen (the apps speak it from the screen), so choosing a row is never silent.
  */
 export function NotePreview({ note, part, onOpen }: { note: LibraryNote; part: string | null; onOpen: () => void }) {
   const p = previewOf(note, part);
   return (
-    <View style={styles.card}>
+    <View style={styles.card} {...(web ? { role: 'region' as const, 'aria-label': 'The chosen note', nativeID: PREVIEW_ID } : null)}>
       <Text style={styles.small}>{p.kicker}</Text>
-      <Text accessibilityRole="header" aria-level={2} style={styles.title}>{note.title}</Text>
+      <Text accessibilityRole="header" aria-level={2} style={styles.title} {...(web ? { 'aria-live': 'polite' as const } : null)}>
+        {note.title}
+      </Text>
       <Text style={styles.meta}>{p.meta}</Text>
       {note.sections.length ? (
         <View style={styles.sections}>

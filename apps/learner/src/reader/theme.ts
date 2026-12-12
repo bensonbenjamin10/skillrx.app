@@ -19,6 +19,7 @@ export const readerPalette = (t: ReaderTheme): Partial<StatePalette> => ({
   body: t.muted,
   accent: t.teal,
   onAccent: t.onAccent,
+  outline: t.control,
   chip: t.meter,
   quiet: t.secondary,
 });

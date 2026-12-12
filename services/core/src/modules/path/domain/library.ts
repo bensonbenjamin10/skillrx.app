@@ -8,6 +8,7 @@ export interface ShelfEntry {
   readFraction: number | null;
   /** When the doctor's place in the note was last saved; null when they never opened it. */
   placedAt: Date | null;
+  checksAnswered: number;
   checksRight: number;
 }
 
@@ -19,6 +20,8 @@ export interface LibraryInput {
   map: BookToc | null;
   /** The plan laid over the map's topics: each note's minutes at the doctor's depth and pace, and Today's topic. */
   plan: Plan;
+  /** The week of the plan today falls in (1 is its first week). */
+  week: number;
   shelf: readonly ShelfEntry[];
   elsewhere: Library['elsewhere'];
 }
@@ -34,7 +37,8 @@ export const minutesLeftAt = (minutes: number, fraction: number): number => Math
  * - `read` once finished; else `today` when it is the topic Today offers (own subject, plan `ready`); else `continue`
  *   when the doctor's saved place is past the first block; else `new`.
  * - `minutesLeft` for any unfinished note the doctor is part-way through (so a part-read `today` note has it too).
- * - `planWeek` for an unfinished note of the doctor's own subject: the week of the plan its day falls in.
+ * - `planWeek` for an unfinished note of the doctor's own subject: the week of the plan its day falls in, never one
+ *   already past (a note the doctor is behind on is this week's, as Today offers it).
  * - `continue` at the top: the part-read, unfinished note whose place was saved last.
  */
 export function libraryFrom(i: LibraryInput): Library {
@@ -60,9 +64,10 @@ export function libraryFrom(i: LibraryInput): Library {
         state: finished ? 'read' : t.slug === todaySlug ? 'today' : partWay ? 'continue' : 'new',
         minutes,
         minutesLeft: partWay ? minutesLeftAt(minutes, mine!.readFraction!) : null,
-        planWeek: i.own && !finished && laid && laid.day >= 0 ? Math.floor(laid.day / 7) + 1 : null,
+        planWeek: i.own && !finished && laid && laid.day >= 0 ? Math.max(i.week, Math.floor(laid.day / 7) + 1) : null,
         checks: t.checks,
-        checksRight: Math.min(t.checks, mine?.checksRight ?? 0),
+        checksAnswered: Math.min(t.checks, mine?.checksAnswered ?? 0),
+        checksRight: Math.min(t.checks, mine?.checksAnswered ?? 0, mine?.checksRight ?? 0),
         sections: t.sections,
         reviewedBy: t.reviewedBy,
         reviewedAt: t.reviewedAt,

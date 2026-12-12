@@ -15,5 +15,8 @@ export function keepLoad<T>(key: string, who: string | null | undefined, value: 
   if (who) kept.set(key, { who, value });
 }
 
-/** Test seam. */
+/**
+ * Forgets everything kept: at sign-out, and when a goal switch is saved (the subject, the plan and the book may all
+ * have changed, so no tab may paint the old ones first).
+ */
 export const forgetLoads = (): void => kept.clear();

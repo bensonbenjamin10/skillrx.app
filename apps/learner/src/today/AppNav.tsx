@@ -4,6 +4,7 @@ import type { AppNav as NavKind } from '@skillrx/ui';
 import { Link, router } from 'expo-router';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTabLink } from '../nav/useTabLink';
 import { NavIcon } from './NavIcon';
 
 const ITEMS = [
@@ -21,14 +22,15 @@ const web = Platform.OS === 'web';
  * The app's navigation (boards "Today", TodayIsland*, "Today, web"; ADR-0013): a tab bar on phones; on tablets the
  * floating island, a pill only as wide as its tabs, centred in its own strip below the page; on the web from 1200 wide a
  * sidebar with the brand. Path joins it when it is built; Live last (D-27). Me holds sign-out for now.
- * On the web it is a navigation landmark: each page a real link (the current one marked), Me a button that opens its
- * menu; in the apps a tab list. A tab replaces the page it leaves, without a slide, so the tabs never pile up behind
- * Back (`app/_layout.tsx`).
+ * On the web it is a navigation landmark: each page a real link (the current one marked) whose click Back undoes
+ * (`useTabLink`); Me a button that opens its menu. In the apps a tab list: a tab replaces the page it leaves, without
+ * a slide, so the tabs never pile up behind Back (`app/_layout.tsx`).
  */
 export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind; current: AppTab; onMe?: () => void; meOpen?: boolean }) {
   const wide = kind === 'sidebar';
   const island = kind === 'island';
   const { bottom } = useSafeAreaInsets();
+  const toTab = useTabLink();
   const items = ITEMS.map((it) => {
     // While Me's menu is open, Me is the active tab (round 2, A44).
     const active = it.key === (meOpen ? 'me' : current);
@@ -64,7 +66,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
     // On the web a page is a real link (open in a new tab, copy its address), marked when it is the page you are on.
     if (web)
       return (
-        <Link key={it.key} href={it.href} replace asChild>
+        <Link key={it.key} href={it.href} onPress={(e) => (here ? e.preventDefault() : toTab(it.key, it.href, e))} asChild>
           {/* One plain style object, not a list or a pressed-state function: the link hands it on as it is. */}
           <Pressable accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} style={shape}>
             {inside}

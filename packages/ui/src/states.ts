@@ -38,6 +38,8 @@ export interface StatePalette {
   body: string;
   accent: string;
   onAccent: string;
+  /** The outline of a secondary action (a way round, not the fix). */
+  outline: string;
   chip: string;
   quiet: string;
 }
@@ -49,6 +51,7 @@ export const APP_PALETTE: StatePalette = {
   body: color.muted,
   accent: color.teal,
   onAccent: color.onAccent,
+  outline: color.control,
   chip: color.stateChip,
   quiet: color.textSecondary,
 };

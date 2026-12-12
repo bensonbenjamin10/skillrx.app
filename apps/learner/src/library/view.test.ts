@@ -1,6 +1,6 @@
 import type { Library, LibraryNote } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { chapterLine, comingCopy, continueLine, firstPreview, headerLine, partCount, partOf, previewOf, rowLabel, statusLine } from './view';
+import { BACK_TO_OWN, chapterLine, comingCopy, continueLine, firstPreview, headerLine, meanwhileLine, partCount, partOf, previewOf, rowLabel, statusLine } from './view';
 
 const note = (over: Partial<LibraryNote> = {}): LibraryNote => ({
   slug: 'infective-endocarditis',
@@ -11,6 +11,7 @@ const note = (over: Partial<LibraryNote> = {}): LibraryNote => ({
   minutesLeft: null,
   planWeek: null,
   checks: 6,
+  checksAnswered: 0,
   checksRight: 0,
   sections: ['Who gets it, and with what', 'Diagnosis'],
   reviewedBy: 'Benson Benjamin, MD',
@@ -26,7 +27,7 @@ const library = (over: Partial<Library> = {}): Library => ({
   read: 1,
   continue: 'acute-kidney-injury',
   parts: [
-    { title: 'Infectious diseases', read: 1, notes: [note({ slug: 'cap', title: 'Community-acquired pneumonia', state: 'read', checksRight: 6 }), note({ state: 'today' })] },
+    { title: 'Infectious diseases', read: 1, notes: [note({ slug: 'cap', title: 'Community-acquired pneumonia', state: 'read', checksAnswered: 6, checksRight: 6 }), note({ state: 'today' })] },
     { title: null, read: 0, notes: [note({ slug: 'acute-kidney-injury', title: 'Acute kidney injury', state: 'continue', minutesLeft: 7, chapter: { number: 310, title: 'AKI', pages: { from: 2297 } } })] },
   ],
   elsewhere: null,
@@ -39,12 +40,26 @@ describe('the Library’s words', () => {
     expect(headerLine(library({ own: false, notes: 1 }))).toBe('Harrison’s 21e · Medicine · 1 note');
   });
 
+  it('on a phone the header is the book and the count alone, so it stays one line', () => {
+    expect(headerLine(library(), true)).toBe('Harrison’s 21e · 3 notes');
+    expect(headerLine(library({ own: false, notes: 1 }), true)).toBe('Harrison’s 21e · 1 note');
+  });
+
+  it('in a subject opened meanwhile, says so beside the way back', () => {
+    expect(meanwhileLine(library({ own: false }))).toBe('You’re in Medicine while your own subject’s notes are written.');
+    expect(BACK_TO_OWN).toBe('Back to your subject');
+  });
+
   it('counts a part’s read notes', () => {
     expect(partCount(library().parts[0]!)).toBe('1 of 2 read');
   });
 
   it('says where the doctor stands in each note', () => {
-    expect(statusLine(note({ state: 'read', checksRight: 5 }))).toEqual({ lead: null, rest: 'Read · 5 of 6 checks right' });
+    // A read note's score is out of the checks answered, as on the first win; none answered, no score.
+    expect(statusLine(note({ state: 'read', checksAnswered: 5, checksRight: 5 }))).toEqual({ lead: null, rest: 'Read · 5 of 5 checks right' });
+    expect(statusLine(note({ state: 'read', checksAnswered: 2, checksRight: 1 }))).toEqual({ lead: null, rest: 'Read · 1 of 2 checks right' });
+    expect(statusLine(note({ state: 'read', checksAnswered: 1, checksRight: 1 }))).toEqual({ lead: null, rest: 'Read · 1 of 1 check right' });
+    expect(statusLine(note({ state: 'read' }))).toEqual({ lead: null, rest: 'Read' });
     expect(statusLine(note({ state: 'read', checks: 0 }))).toEqual({ lead: null, rest: 'Read' });
     expect(statusLine(note({ state: 'today' }))).toEqual({ lead: 'Today', rest: 'about 12 min · 6 checks' });
     expect(statusLine(note({ state: 'today', minutesLeft: 4 }))).toEqual({ lead: 'Today', rest: '4 min left' });
@@ -89,7 +104,7 @@ describe('the Library’s words', () => {
     });
     expect(previewOf(note({ planWeek: 3 }), null).meta).toBe('Note · about 12 min · 6 checks');
     expect(previewOf(note({ state: 'continue', minutesLeft: 7 }), null)).toMatchObject({ kicker: 'Ch 128 · pp 1027–1040', meta: 'Note · 7 min left', rx: null, action: 'Continue reading' });
-    expect(previewOf(note({ state: 'read', checksRight: 6, reviewedBy: '' }), null)).toMatchObject({ meta: 'Note · read · 6 of 6 checks right', reviewed: null, action: 'Read again' });
+    expect(previewOf(note({ state: 'read', checksAnswered: 6, checksRight: 6, reviewedBy: '' }), null)).toMatchObject({ meta: 'Note · read · 6 of 6 checks right', reviewed: null, action: 'Read again' });
   });
 
   it('says notes are on the way, and offers the subject that has some', () => {

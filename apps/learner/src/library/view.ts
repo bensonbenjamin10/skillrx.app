@@ -10,20 +10,28 @@ const indiaDay = (iso: string): string => formatDayMonth(new Date(new Date(iso).
 
 const pages = (p: LibraryNote['chapter']['pages']): string => (p.to === undefined || p.to === p.from ? `p ${p.from}` : `pp ${p.from}–${p.to}`);
 
-/** "Harrison's 21e · your Medicine textbook · 5 notes"; another subject's book drops "your". */
-export function headerLine(l: Library): string {
+/**
+ * "Harrison's 21e · your Medicine textbook · 5 notes"; another subject's book drops "your". `short` (a phone): the
+ * book and the count alone, so the line stays one line.
+ */
+export function headerLine(l: Library, short = false): string {
   const notes = `${l.notes} ${l.notes === 1 ? 'note' : 'notes'}`;
   if (!l.book) return l.subject.textbook;
+  if (short) return `${l.subject.textbook} · ${notes}`;
   return `${l.subject.textbook} · ${l.own ? `your ${l.subject.name} textbook` : l.subject.name} · ${notes}`;
 }
 
 /** "· 1 of 2 read" beside a part's name. */
 export const partCount = (p: Library['parts'][number]): string => `${p.read} of ${p.notes.length} read`;
 
-/** A row's status line, as a bold lead (teal) and the rest: "**Today** · about 12 min · 6 checks". */
+/**
+ * A row's status line, as a bold lead (teal) and the rest: "**Today** · about 12 min · 6 checks". A read note says
+ * its score as the first win does, out of the checks the doctor answered ("5 of 5 checks right"), and nothing about
+ * checks when they answered none.
+ */
 export function statusLine(n: LibraryNote, withWeek = true): { lead: string | null; rest: string } {
   const checks = `${n.checks} ${n.checks === 1 ? 'check' : 'checks'}`;
-  if (n.state === 'read') return { lead: null, rest: n.checks ? `Read · ${n.checksRight} of ${n.checks} checks right` : 'Read' };
+  if (n.state === 'read') return { lead: null, rest: n.checksAnswered ? `Read · ${n.checksRight} of ${n.checksAnswered} ${n.checksAnswered === 1 ? 'check' : 'checks'} right` : 'Read' };
   const time = n.minutesLeft !== null ? `${n.minutesLeft} min left` : `about ${n.minutes} min`;
   if (n.state === 'today') return { lead: 'Today', rest: n.checks && n.minutesLeft === null ? `${time} · ${checks}` : time };
   if (n.state === 'continue') return { lead: 'Continue', rest: time };
@@ -33,6 +41,10 @@ export function statusLine(n: LibraryNote, withWeek = true): { lead: string | nu
 
 /** "Ch 126 · pp 1008–1020". */
 export const chapterLine = (n: LibraryNote): string => `Ch ${n.chapter.number} · ${pages(n.chapter.pages)}`;
+
+/** A subject opened while the doctor's own has no notes yet: the line that says so, beside the way back. */
+export const meanwhileLine = (l: Library): string => `You’re in ${l.subject.name} while your own subject’s notes are written.`;
+export const BACK_TO_OWN = 'Back to your subject';
 
 /** What a screen reader hears for a row: the title, where the doctor stands, the chapter. */
 export function rowLabel(n: LibraryNote): string {

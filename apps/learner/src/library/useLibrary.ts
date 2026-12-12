@@ -13,13 +13,15 @@ export interface LibraryData {
   name: string | null;
 }
 
-export type LibraryLoad = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: LibraryData };
+/** `stale`: the last reload failed with this list on screen, so it is the one from before. */
+export type LibraryLoad = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: LibraryData; stale?: boolean };
 
 /**
  * The Library as the server lists it: the doctor's own subject, or `subject` when they opened another one meanwhile.
  * Loads again on retry, on pull to refresh, each time the screen comes back into focus (back from a note: its state
  * has moved) and when the network returns, keeping what it shows until the new list arrives. Opened again in this run
- * of the app, it starts from what it last showed.
+ * of the app, it starts from what it last showed. `stale`: the last reload failed with a list on screen, so the list
+ * is the one from before and the screen says so until a reload succeeds.
  */
 export function useLibrary(subject: string | null) {
   const { client, doctor } = useSession();
@@ -49,7 +51,8 @@ export function useLibrary(subject: string | null) {
         keepLoad(key, who, data);
         setLoad({ state: 'ready', data });
       })
-      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? l : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
+      // A list on screen stays, marked as the last one; with none, the failure is the screen.
+      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? { ...l, stale: true } : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
       .finally(() => live && setRefreshing(false));
     return () => {
       live = false;
@@ -74,5 +77,5 @@ export function useLibrary(subject: string | null) {
     setAttempt((n) => n + 1);
   }, []);
   useWhenBackOnline(() => (load.state === 'ready' ? setAttempt((n) => n + 1) : retry()), load.state !== 'loading');
-  return { load, retry, refresh, refreshing };
+  return { load, retry, refresh, refreshing, stale: load.state === 'ready' && !!load.stale };
 }

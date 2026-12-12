@@ -12,6 +12,7 @@ import { TodayStates } from './TodayStates';
 import { useAppChrome } from './useAppChrome';
 import { useToday } from './useToday';
 import { todayView } from './view';
+import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
@@ -55,6 +56,7 @@ export function TodayScreen() {
   const name = load.state === 'ready' ? load.data.name : null;
   const ready = view.kind === 'ready' && load.state === 'ready' && !!load.data.today;
   // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
+  usePageTitle('Today');
   const { nav, sheets, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry);
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one

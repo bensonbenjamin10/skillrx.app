@@ -6,6 +6,9 @@ import { chapterLine, rowLabel, statusLine } from './view';
 
 const web = Platform.OS === 'web';
 
+/** The preview pane's id on the web, so each row can say which region it controls. */
+export const PREVIEW_ID = 'library-preview';
+
 interface Props {
   note: LibraryNote;
   /** Two columns: the row whose preview is open beside the list. Undefined on one column, where a tap opens the note. */
@@ -13,20 +16,27 @@ interface Props {
   onPress: () => void;
 }
 
+// What pressing a row beside the pane does: the web has no hint, so its label carries it.
+const HINT = { choose: 'Shows this note beside the list', open: 'Chosen. Press again to open the note' } as const;
+
 /**
  * One note in the Library's list (boards Library*): its mark, title, where the doctor stands ("Today · about 12 min ·
  * 6 checks") and its chapter. On one column a tap opens the note; beside the preview pane it chooses what the pane
- * shows, and the chosen row is tinted with a teal edge. A screen reader hears the row once, as one sentence.
+ * shows, and the chosen row is tinted with a teal edge; pressing the chosen row again opens the note, so a keyboard
+ * never has to walk the rest of the list to reach the pane's button. A screen reader hears the row once, as one
+ * sentence, with what pressing it will do.
  */
 export function NoteRow({ note, selected, onPress }: Props) {
   const s = statusLine(note);
   const picks = selected !== undefined;
+  const hint = picks ? (selected ? HINT.open : HINT.choose) : 'Opens the note';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={rowLabel(note)}
-      accessibilityHint={picks ? 'Shows this note beside the list' : 'Opens the note'}
+      accessibilityLabel={web && picks ? `${rowLabel(note)} ${hint}.` : rowLabel(note)}
+      accessibilityHint={hint}
       accessibilityState={web ? undefined : { selected: !!selected }}
+      {...(web && picks ? { 'aria-controls': PREVIEW_ID } : null)}
       {...(web && selected ? { 'aria-current': 'true' as const } : null)}
       onPress={onPress}
       style={({ pressed }) => [styles.row, selected && styles.selected, pressed && styles.pressed]}

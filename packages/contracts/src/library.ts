@@ -20,10 +20,17 @@ export const LibraryNote = z.object({
   minutes: z.number().int().positive(),
   /** Minutes left from the doctor's saved place; null unless they are past the note's first block and not finished. */
   minutesLeft: z.number().int().positive().nullable(),
-  /** The week of the doctor's plan an unfinished note falls in (1 is the plan's first week); null once read, and in another subject's book. */
+  /**
+   * The week of the doctor's plan an unfinished note falls in (1 is the plan's first week), never a week already
+   * past: a note the doctor is behind on is this week's. Null once read, and in another subject's book.
+   */
   planWeek: z.number().int().positive().nullable(),
-  /** Quick checks in the note, and how many of the doctor's first answers were right. */
+  /**
+   * Quick checks in the note; how many the doctor answered (first answers that still apply to the live version); and
+   * how many of those were right. The same three numbers as the first win's summary, so a note reads the same on both.
+   */
   checks: z.number().int().nonnegative(),
+  checksAnswered: z.number().int().nonnegative(),
   checksRight: z.number().int().nonnegative(),
   /** The note's sections, in order ("In this note"). */
   sections: z.array(z.string()),
