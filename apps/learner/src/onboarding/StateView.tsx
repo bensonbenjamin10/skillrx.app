@@ -16,7 +16,7 @@ export function StateView({ error, onRetry }: { error?: string | null; onRetry?:
       {error ? (
         <StatePanel
           announce={none ? 'status' : undefined}
-          title={none ? none.title : "Couldn't load this."}
+          title={none ? none.title : "Couldn’t load this"}
           body={none ? none.body : error}
           actions={onRetry ? [{ label: 'Try again', onPress: onRetry }] : []}
         />

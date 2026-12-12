@@ -1,5 +1,5 @@
 import { space } from '@skillrx/tokens';
-import { AppScreen, StatePanel, Toast, useAppLayout } from '@skillrx/ui';
+import { AppScreen, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -57,7 +57,7 @@ export function TodayScreen() {
   const hideFlash = useCallback(() => setFlash(null), []);
   const overlay = <Toast text={flash} onDone={hideFlash} />;
   const name = load.state === 'ready' ? load.data.name : null;
-  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} />;
+  const nav = (kind: Parameters<typeof AppNav>[0]['kind']) => <AppNav kind={kind} onMe={() => setMe(true)} meOpen={me} />;
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
   // history row), never in onboarding's step-by-step saves.
@@ -103,16 +103,16 @@ export function TodayScreen() {
   return (
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
-        {view.offline ? <StatePanel announce="status" title={OFFLINE_TODAY.title} body={OFFLINE_TODAY.body} /> : null}
+        {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
         <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={() => setSwitching(true)} />
         <View style={two ? styles.row : styles.stack}>
           <View style={two ? styles.main : undefined}>{main}</View>
+          {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
-            {lc === 'desktop' ? <PathCard today={today} web /> : <WeekCard today={today} layoutClass={lc} />}
-            {lc !== 'desktop' ? <PathCard today={today} web={false} /> : null}
+            <WeekCard today={today} layoutClass={lc} />
+            <PathCard today={today} />
           </View>
         </View>
-        {lc === 'desktop' ? <WeekCard today={today} layoutClass={lc} /> : null}
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
       </View>
       <MeMenu open={me} name={name} onClose={() => setMe(false)} onChangeGoal={() => setSwitching(true)} />

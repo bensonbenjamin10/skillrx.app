@@ -6,7 +6,7 @@ import { SignedInOnly } from '../src/onboarding/SignedInOnly';
 export default function FirstWin() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   return (
-    <SignedInOnly>
+    <SignedInOnly shell={{ kind: 'setup', step: 4 }}>
       <FirstWinScreen slug={String(slug ?? '')} />
     </SignedInOnly>
   );

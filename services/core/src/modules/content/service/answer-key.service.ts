@@ -8,8 +8,10 @@ export interface LiveAnswerKey {
   version: number;
   /** Every block id of the live version, in reading order. */
   blockIds: string[];
-  /** Every block's type, in the same order (the first win counts teaching blocks). */
+  /** Every block's type, in the same order. */
   blockTypes: string[];
+  /** The note's sections: its top-level headings, the list the reader shows as "In this note" (the first win counts them). */
+  sectionIds: string[];
   /**
    * The note's end: the last two blocks of the whole note, and the last two a doctor sees at each depth. A
    * reading position on one of these is a doctor who reached the end (learning's proof of reading before Finish).
@@ -59,6 +61,7 @@ export class AnswerKeyService {
       version: live.version.version,
       blockIds: d.blocks.map((b) => b.id),
       blockTypes: d.blocks.map((b) => b.type),
+      sectionIds: d.blocks.flatMap((b) => (b.type === 'heading' && b.level === 1 ? [b.id] : [])),
       endBlockIds: endBlocksOf(d.blocks),
       checkIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.questionId] : [])),
       checkBlockIds: d.blocks.flatMap((b) => (b.type === 'question' ? [b.id] : [])),

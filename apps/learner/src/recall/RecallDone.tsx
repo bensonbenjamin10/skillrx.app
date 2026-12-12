@@ -30,15 +30,16 @@ interface Props {
 export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, slips = null }: Props) {
   const title = useFocusWhen<ComponentRef<typeof Text>>(focus);
   // Nothing rated in today's session (every card held back): only the cards in the deck.
+  // A tile that would say 0 is left out (round 2, A52); short labels keep every tile on one line.
   const tiles = [
-    done.cards ? { value: String(done.firstTry), label: 'first try' } : null,
-    done.cards ? { value: String(done.secondTry), label: 'second try' } : null,
-    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'cards in your deck' },
+    done.cards && done.firstTry ? { value: String(done.firstTry), label: 'first try' } : null,
+    done.cards && done.secondTry ? { value: String(done.secondTry), label: 'second try' } : null,
+    { value: cardsInAll === null ? '–' : String(cardsInAll), label: 'in deck' },
   ].filter((t) => t !== null);
   return (
     <View style={[styles.box, wide && styles.boxWide]}>
       <View style={styles.head}>
-        <Text ref={title} accessibilityRole="header" {...FOCUSABLE_ON_WEB} style={[styles.title, NO_FOCUS_RING]}>Recall done.</Text>
+        <Text ref={title} accessibilityRole="header" {...FOCUSABLE_ON_WEB} style={[styles.title, NO_FOCUS_RING]}>Recall done</Text>
         <Text style={styles.line}>{done.line}</Text>
       </View>
       <View style={styles.row}>
@@ -57,7 +58,7 @@ export function RecallDone({ done, cardsInAll, waiting, wide, focus, onResend, s
       ) : null}
       {slips}
       {waiting > 0 ? (
-        <StatePanel announce="status" title={waitingRatings(waiting)} body="They're kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
+        <StatePanel announce="status" title={waitingRatings(waiting)} body="They’re kept on this device and sent by themselves; nothing is lost." actions={[{ label: 'Try again', onPress: onResend, kind: 'quiet' }]} />
       ) : null}
       <Text style={styles.where}>Recall never uses your reading minutes.</Text>
     </View>
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
   box: { paddingTop: 48, gap: 14 },
   boxWide: { paddingTop: space.xxxl },
   head: { gap: space.sm, paddingHorizontal: space.xs, marginBottom: 10 },
-  title: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   row: { flexDirection: 'row', gap: 10 },
   tile: { flex: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, padding: 14 },

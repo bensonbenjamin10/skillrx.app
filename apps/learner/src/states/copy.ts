@@ -5,19 +5,19 @@ import { DEVICE_REPORTS_NETWORK } from '../network/reported';
  * board's words promise more than release 1 does, the promise is narrowed and the change noted in docs/ledger/R1-11.md.
  */
 /**
- * SkillRx did not answer (review round 2): the app cannot tell an outage from a dropped network, so it names what
- * failed and asks the doctor to check, without telling them their network is down.
+ * SkillRx did not answer while the device has a network (round 2, A53): it names what failed, never "You're offline",
+ * and says the one thing the doctor worries about.
  */
 export const UNREACHABLE_COPY = {
-  title: "Can't reach SkillRx",
-  body: 'Check your connection and try again.',
+  title: "Can’t reach SkillRx right now",
+  body: "Nothing you’ve done is lost.",
   action: 'Try again',
 } as const;
 
 /** The device itself says it has no network (the web's browser): "You're offline" is then a fact. */
 const DEVICE_OFFLINE_COPY = {
-  title: "You're offline",
-  body: "Check your connection. Nothing you've done is lost.",
+  title: "You’re offline",
+  body: "Check your connection. Nothing you’ve done is lost.",
   action: 'Try again',
 } as const;
 
@@ -38,14 +38,19 @@ export const OFFLINE_TITLE = OFFLINE_COPY.title;
  */
 export const OFFLINE_READING = {
   title: OFFLINE_TITLE,
-  body: "This note stays open. Your answers sync when you're back; explanations need a connection.",
+  body: "This note stays open. Your answers sync when you’re back; explanations need a connection.",
 } as const;
 
-/** Offline on Today with a plan already on screen. */
-export const OFFLINE_TODAY = {
-  title: OFFLINE_TITLE,
-  body: "This is the plan you last loaded. Nothing you've done is lost; Today updates when you're back.",
-} as const;
+/**
+ * Offline on Today with a plan already on screen: one status line over it, not a card (round 2, A54). "Offline" only
+ * where the device reports it (web); where it is inferred (phone and tablet), it names what failed.
+ */
+export const offlineTodayFor = (deviceReports: boolean) =>
+  ({
+    line: deviceReports ? 'Offline · last plan' : 'Can’t reach SkillRx · last plan',
+    action: 'Try again',
+  }) as const;
+export const OFFLINE_TODAY = offlineTodayFor(DEVICE_REPORTS_NETWORK);
 
 /** "3 answers waiting to sync" (board "States", Offline · reading). */
 export const waitingLabel = (n: number): string => `${n} ${n === 1 ? 'answer' : 'answers'} waiting to sync`;

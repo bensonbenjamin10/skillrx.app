@@ -8,8 +8,8 @@ import { SessionStep } from './SessionStep';
 
 type Session = NonNullable<Today['session']>;
 
-/** How many of the note's sections a phone lists before "+N". */
-const PHONE_SECTIONS = 3;
+/** How many of the note's sections a phone lists before "+N": two short rows at most (round 2, A41). */
+const PHONE_SECTIONS = 2;
 
 interface Props {
   session: Session;
@@ -52,25 +52,27 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
   return (
     <View style={[styles.card, large && styles.cardLarge]}>
       <View style={styles.head}>
-        <Text style={[styles.kicker, large && styles.kickerLarge]}>Today's session</Text>
+        <Text style={[styles.kicker, large && styles.kickerLarge]}>Today’s session</Text>
         {steps.length > 1 ? <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text> : null}
       </View>
       <View>
         {firstDay && !session.recall && !doneRecall ? <Text style={styles.noRecall}>No recall yet. Cards start after your first topic.</Text> : null}
         {steps.map((s, i) => (
-          <SessionStep key={s.title} n={i + 1} title={s.title} line={s.line} now={i === now} done={s.done} last={i === steps.length - 1} large={large} />
+          <SessionStep key={s.title} n={steps.length > 1 ? i + 1 : null} title={s.title} line={s.line} now={i === now} done={s.done} last={i === steps.length - 1} large={large} />
         ))}
       </View>
       <View style={styles.foot}>
         {t.sections.length ? (
-          <View style={styles.chips}>
-            <Text style={styles.chipsLabel}>In today's note</Text>
-            {shownSections.map((s) => (
-              <Text key={s} style={styles.chip}>{s}</Text>
-            ))}
-            {moreSections > 0 ? (
-              <Text style={styles.chip} accessibilityLabel={`and ${moreSections} more`}>{`+${moreSections}`}</Text>
-            ) : null}
+          <View style={styles.sections}>
+            <Text style={styles.chipsLabel}>In today’s note</Text>
+            <View style={styles.chips}>
+              {shownSections.map((s) => (
+                <Text key={s} numberOfLines={1} style={[styles.chip, large ? null : styles.chipPhone]}>{s}</Text>
+              ))}
+              {moreSections > 0 ? (
+                <Text style={styles.chip} accessibilityLabel={`and ${moreSections} more`}>{`+${moreSections}`}</Text>
+              ) : null}
+            </View>
           </View>
         ) : null}
         <RxLine text={session.reason} large={large} />
@@ -81,8 +83,8 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 20, backgroundColor: color.ink, paddingTop: 18, paddingHorizontal: 18, paddingBottom: space.lg, gap: 10 },
-  cardLarge: { borderRadius: 22, padding: 26, gap: space.md },
+  card: { borderRadius: 20, backgroundColor: color.ink, padding: space.xl, gap: 10 },
+  cardLarge: { gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
   kickerLarge: { fontSize: type.label.size },
@@ -90,7 +92,9 @@ const styles = StyleSheet.create({
   minutesLarge: { fontSize: type.label.size },
   noRecall: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideText, paddingBottom: space.xs },
   foot: { borderTopWidth: 1, borderTopColor: color.sessionLine, paddingTop: 10, gap: 10 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' },
+  sections: { gap: 6 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
+  chipPhone: { maxWidth: '100%' },
   chipsLabel: { fontFamily: font.ui, fontSize: type.caption.size, color: color.asideText },
   chip: { fontFamily: font.ui, fontSize: type.caption.size, color: color.onAccent, backgroundColor: color.sessionChip, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 10, overflow: 'hidden' },
 });

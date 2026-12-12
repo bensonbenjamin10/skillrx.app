@@ -7,7 +7,7 @@ const plan = { active: true, plan: 'yearly', planName: 'Yearly', periodEnd: new 
 describe('subscribing', () => {
   it('the banner says the plan, and renews for a renewing store plan', () => {
     expect(dateLabel(plan.periodEnd)).toBe('10 Dec 2027');
-    expect(subscribedLines(plan)).toEqual({ title: "You're on Yearly. Everything is open.", detail: 'Same on your tablet and the web · renews 10 Dec 2027' });
+    expect(subscribedLines(plan)).toEqual({ title: "You’re on Yearly. Everything is open.", detail: 'Same on your tablet and the web · renews 10 Dec 2027' });
   });
   it('a web plan says when it is paid until; a cancelled store plan when it ends', () => {
     expect(subscribedLines({ ...plan, source: 'web', willRenew: false }).detail).toBe('Same on your tablet and the web · paid until 10 Dec 2027');
@@ -36,8 +36,8 @@ describe('subscribing', () => {
     expect(noticeFor({ kind: 'failed' })).toBe('failed');
     expect(noticeFor({ kind: 'storeActive' })).toBe('storeActive');
     for (const kind of ['idle', 'busy', 'done']) expect(noticeFor({ kind })).toBeNull();
-    expect(NOTICE_COPY.pending.title).toBe('Waiting for your UPI app to confirm.');
-    expect(NOTICE_COPY.failed.title).toBe("The payment didn't go through. You weren't charged.");
+    expect(NOTICE_COPY.pending.title).toBe('Waiting for your UPI app to confirm');
+    expect(NOTICE_COPY.failed.title).toBe("The payment didn’t go through. You weren’t charged.");
   });
 });
 
@@ -51,6 +51,6 @@ describe('store purchase copy (ADR-0007)', () => {
     expect(payLine(true, 'store', 'ios')).toMatch(/App Store/);
     expect(payLine(true, 'store', 'android')).toMatch(/Google Play/);
     expect(payLine(true, 'web', 'web')).toMatch(/UPI or card/);
-    expect(payLine(false, 'store', 'ios')).toMatch(/can't be bought in the app yet/);
+    expect(payLine(false, 'store', 'ios')).toMatch(/can’t be bought in the app yet/);
   });
 });

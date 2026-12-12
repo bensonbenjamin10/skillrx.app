@@ -20,25 +20,30 @@ const GUTTER: Record<LayoutClass, number> = { phone: 20, tablet: 32, desktop: 40
 /** Max content width. `null` = the full width between gutters. The reader keeps a comfortable measure. */
 const MAX_WIDTH: Record<ContentKind, Record<LayoutClass, number | null>> = {
   feed: { phone: null, tablet: 760, desktop: 1160 },
-  form: { phone: null, tablet: 520, desktop: 520 },
-  /** Onboarding: a form on phone and tablet, a conversation with Rx on web (board "Onboarding (web)"). */
-  chat: { phone: null, tablet: 520, desktop: 620 },
-  reader: { phone: null, tablet: 600, desktop: 620 },
+  /** Every pre-Today step (welcome, sign-in, setup, first win) shares one column width per class (round 3, A3-05). */
+  form: { phone: null, tablet: 520, desktop: 560 },
+  /** Onboarding's setup steps: the same column as sign-in, so nothing jumps between steps. */
+  chat: { phone: null, tablet: 520, desktop: 560 },
+  reader: { phone: null, tablet: 600, desktop: 680 },
   /** Daily recall's card (boards "Recall", "Recall, web"): a centred card on tablet and web. */
   recall: { phone: null, tablet: 680, desktop: 680 },
   /** Daily recall on a wide tablet (board "Recall, tablet"): the card's column and the source block beside it. */
-  recallSplit: { phone: null, tablet: 1084, desktop: 680 },
+  recallSplit: { phone: null, tablet: 1084, desktop: 1100 },
 };
 
 /**
- * Where a form or a conversation starts on tablet and web: top-aligned, this far below the top of its area (15% of the
- * window's height, at most 120), never centred, so a card that grows (an error, a new chat bubble) grows downward and
- * nothing above it moves. Phones start at the top.
+ * Where a form or a conversation starts on tablet and web: top-aligned, never centred, so a card that grows (an error, a
+ * new row) grows downward and nothing above it moves. Phones start at the top. A tablet in portrait starts `portrait`
+ * below the top of its area (96 with the scroll padding; round 2, A03); a tablet in landscape `landscape` (40 in all,
+ * so a step's main action stays above the fold at 834 tall; A13); the web at 15% of the window's height, at most 120.
  */
-export const FORM_TOP = { share: 0.15, max: 120 } as const;
+export const FORM_TOP = { share: 0.15, max: 120, portrait: 72, landscape: 16 } as const;
 
 export function formTopFor(width: number, height: number): number {
-  return layoutClassFor(width) === 'phone' ? 0 : Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
+  const layoutClass = layoutClassFor(width);
+  if (layoutClass === 'phone') return 0;
+  if (layoutClass === 'tablet') return height >= width ? FORM_TOP.portrait : FORM_TOP.landscape;
+  return Math.min(Math.round(height * FORM_TOP.share), FORM_TOP.max);
 }
 
 /** The side panel some wide screens show beside their column (sign-in on web). Desktop only. */
@@ -67,11 +72,24 @@ export function layoutFor(width: number, kind: ContentKind, aside = false): Layo
  * panel on the right when the window has room for them beside a comfortable column; on phones and narrow tablets the
  * note takes the whole width and explanations open as a bottom sheet. `markLane` is room left of the column for the
  * margin marks on phones (on wider windows the gutter holds them).
+ *
+ * Round 3 (A3-10, B3-01): no empty space is held for a panel that is not open. With the panel closed the column is
+ * centred in the room right of the section list; when it opens the column moves left to make room, and on a tablet
+ * the section list gives way to it (the web keeps both).
  */
 export interface ReaderLayout extends Layout {
+  /** The section list's width now: 0 where there is no room, or on a tablet while the panel is open. */
   sectionsWidth: number;
+  /** The panel's width where the window has room for one (whether or not it is open); 0: explanations open as a sheet. */
   panelWidth: number;
   markLane: number;
+  /**
+   * How wide a wide block (a table) may run, centred on the column: past the reading measure into the room between the
+   * side panels, at most {@link READER_TABLE}.maxWidth. The column's own width on phones.
+   */
+  wideWidth: number;
+  /** Where the column starts, from the window's left edge: the reader's top bar lines its title up with it (A21). */
+  columnLeft: number;
 }
 
 export const READER_ASIDES = {
@@ -83,22 +101,29 @@ export const READER_ASIDES = {
 } as const;
 
 /**
- * A note's table: below `minColumn` a column scrolls sideways rather than squeezing its words (wider on a phone, where
- * words wrap sooner); on a phone a table that runs on keeps its first column (the row names) `stickyColumn` wide and
- * still while the rest scrolls.
+ * A note's table (rounds 2 and 3, A15): its columns are sized by their words in the reader (no word is broken
+ * mid-word); on a phone a table of `cardsFrom` columns or more, or one whose words need more than the column, is drawn
+ * as one card per row instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
  */
-export const READER_TABLE = { minColumn: { phone: 168, wide: 120 }, stickyColumn: 116 } as const;
+export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
-export function readerLayoutFor(width: number): ReaderLayout {
+export function readerLayoutFor(width: number, panelOpen = false): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
-  if (layoutClass === 'phone') return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth: Math.max(0, width - gutter * 2 - 14) };
+  if (layoutClass === 'phone') {
+    const contentWidth = Math.max(0, width - gutter * 2 - 14);
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14 };
+  }
   const sizes = READER_ASIDES[layoutClass];
-  const sectionsWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections ? sizes.sections : 0;
   const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
-  const available = Math.max(0, width - sectionsWidth - panelWidth - gutter * 2);
+  const open = panelOpen && panelWidth > 0;
+  const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
+  const sectionsWidth = roomForSections && (layoutClass === 'desktop' || !open) ? sizes.sections : 0;
+  const available = Math.max(0, width - sectionsWidth - (open ? panelWidth : 0) - gutter * 2);
   const cap = MAX_WIDTH.reader[layoutClass]!;
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth: Math.min(cap, available) };
+  const contentWidth = Math.min(cap, available);
+  const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth: Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available)) };
 }
 
 /**
@@ -137,23 +162,31 @@ export function appLayoutFor(width: number): AppLayout {
 }
 
 /**
- * A card over the screen (board "Limit" on phones, "Plans, web" on wide screens): a bottom sheet the width of the
- * window on phones; a centred dialog on tablet and web, at most {@link DIALOG_MAX_WIDTH} wide with the gutter around it.
+ * THE card over the screen (round 3, A3-02): every sheet (Me, the switch, the plans, the explanation) takes its frame
+ * from here through the one `Sheet` primitive. On phones a bottom sheet the width of the window; on tablet (portrait
+ * and landscape) and the web never edge to edge but a centred card at most {@link SHEET_MAX_WIDTH} wide (the reader's
+ * column and a little), rounded on every corner, so its lines keep a readable measure.
  */
-export const DIALOG_MAX_WIDTH = 600;
+export const SHEET_MAX_WIDTH = 640;
+/** The card's inner side padding: the phone gutter on phones, a roomier one on the centred card. */
+const SHEET_GUTTER = { phone: 20, wide: 32 } as const;
 
-export interface DialogLayout {
+export interface SheetLayout {
   layoutClass: LayoutClass;
+  /** `sheet`: from the bottom edge, edge to edge (phones). `dialog`: a centred card (tablet and web). */
   kind: 'sheet' | 'dialog';
   width: number;
+  /** False on phones: the sheet runs edge to edge. */
+  centred: boolean;
+  /** The card's inner side padding. */
   gutter: number;
 }
 
-export function dialogLayoutFor(width: number): DialogLayout {
+export function sheetLayoutFor(width: number): SheetLayout {
   const layoutClass = layoutClassFor(width);
-  if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, gutter: 20 };
-  const gutter = GUTTER[layoutClass];
-  return { layoutClass, kind: 'dialog', width: Math.min(DIALOG_MAX_WIDTH, Math.max(0, width - gutter * 2)), gutter: 32 };
+  if (layoutClass === 'phone') return { layoutClass, kind: 'sheet', width, centred: false, gutter: SHEET_GUTTER.phone };
+  const w = Math.min(SHEET_MAX_WIDTH, Math.max(0, width - GUTTER[layoutClass] * 2));
+  return { layoutClass, kind: 'dialog', width: w, centred: true, gutter: SHEET_GUTTER.wide };
 }
 
 /**
@@ -165,6 +198,11 @@ export function dialogLayoutFor(width: number): DialogLayout {
  */
 export const RECALL_NOTE = { width: 300, gap: 32, minWidth: 180 } as const;
 export const RECALL_SOURCE = { width: 420, gap: 24, card: 640, minCard: 440 } as const;
+/**
+ * Daily recall on the web (round 3, A3-11): one centred 1100 grid, the card (620) and the note's source block (440)
+ * side by side, top-aligned, so the source reads at a full measure instead of a squeezed note in the margin.
+ */
+export const RECALL_WEB = { card: 620, source: 440, gap: 40, minCard: 520 } as const;
 /** Recall's top bar: its height under the safe area and its side inset (the ⋯ sits that far from the window's edge). */
 export const RECALL_BAR = { phone: { height: 48, inset: 8 }, wide: { height: 64, inset: 24 } } as const;
 /** The card's ⋯ menu: this wide at most, opening just under the bar at the ⋯. */
@@ -173,8 +211,10 @@ export const RECALL_MENU = { width: 260, gap: 4 } as const;
 export interface RecallLayout extends Layout {
   /** The note beside the card on the web (0: none), {@link RECALL_NOTE}.gap to the card's right. */
   noteWidth: number;
-  /** The note's source block beside the card on a tablet (0: none), {@link RECALL_SOURCE}.gap to the card's right. */
+  /** The note's source block beside the card on a tablet or the web (0: none), `sourceGap` to the card's right. */
   sourceWidth: number;
+  /** The gap between the card's column and the source block. */
+  sourceGap: number;
   /** The kind the screen's column takes: the card alone, or the card with the source block beside it. */
   screenKind: 'recall' | 'recallSplit';
   /** Phones pin the rating buttons under the screen; wider windows put them right under the card. */
@@ -190,13 +230,37 @@ export function recallLayoutFor(width: number): RecallLayout {
   const pinnedActions = l.layoutClass === 'phone';
   const bar = l.layoutClass === 'phone' ? RECALL_BAR.phone : RECALL_BAR.wide;
   const frame = { bar, menu: { top: bar.height + RECALL_MENU.gap, right: bar.inset, width: Math.min(RECALL_MENU.width, Math.max(0, width - bar.inset * 2)) } };
-  if (l.layoutClass === 'tablet') {
+  if (l.layoutClass !== 'phone') {
+    const s = l.layoutClass === 'tablet' ? { card: RECALL_SOURCE.card, source: RECALL_SOURCE.width, gap: RECALL_SOURCE.gap, minCard: RECALL_SOURCE.minCard } : RECALL_WEB;
     const split = layoutFor(width, 'recallSplit');
-    const card = split.contentWidth - RECALL_SOURCE.gap - RECALL_SOURCE.width;
-    if (card >= RECALL_SOURCE.minCard)
-      return { ...split, ...frame, contentWidth: Math.min(RECALL_SOURCE.card, card), noteWidth: 0, sourceWidth: RECALL_SOURCE.width, screenKind: 'recallSplit', pinnedActions };
+    const card = split.contentWidth - s.gap - s.source;
+    if (card >= s.minCard)
+      return { ...split, ...frame, contentWidth: Math.min(s.card, card), noteWidth: 0, sourceWidth: s.source, sourceGap: s.gap, screenKind: 'recallSplit', pinnedActions };
   }
   const side = (width - l.gutter * 2 - l.contentWidth) / 2 - RECALL_NOTE.gap;
   const noteWidth = l.layoutClass === 'desktop' && side >= RECALL_NOTE.minWidth ? Math.min(RECALL_NOTE.width, Math.floor(side)) : 0;
-  return { ...l, ...frame, noteWidth, sourceWidth: 0, screenKind: 'recall', pinnedActions };
+  return { ...l, ...frame, noteWidth, sourceWidth: 0, sourceGap: 0, screenKind: 'recall', pinnedActions };
+}
+
+/**
+ * Buttons side by side ("Show answer | Check answer", "Guessing | Sure"): below `stackBelow` wide a window stacks them,
+ * each the full width, so no label wraps to two lines and no type is shrunk (round 3, A3-08).
+ */
+export const BUTTON_ROW = { stackBelow: 360, gap: 10 } as const;
+
+export function buttonRowStacksAt(width: number): boolean {
+  return width < BUTTON_ROW.stackBelow;
+}
+
+/**
+ * Equal chips sharing one row (the four reminder times: "6:30 am", "1 pm", "9 pm", "Other…"): each needs room for its
+ * longest label on one line at the label size ("6:30 am" is about 56 wide in Inter 600 at 15) plus its side padding (8
+ * each side) and outline. So a phone's column holds one row of four from 360 wide; only a narrower phone (320) sits
+ * them two by two. Type is never shrunk to fit and a label never ends in "…" (round 2 A30, round 3 design question).
+ */
+export const CHIP_ROW = { gap: 8, minChip: 74 } as const;
+
+export function chipsPerRowFor(columnWidth: number, count: number): number {
+  const each = (columnWidth - CHIP_ROW.gap * (count - 1)) / count;
+  return each >= CHIP_ROW.minChip ? count : Math.min(count, 2);
 }

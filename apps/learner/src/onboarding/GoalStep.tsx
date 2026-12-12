@@ -1,11 +1,9 @@
 import type { DailyMinutes } from '@skillrx/contracts';
-import { useLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { deviceTimeZone } from '../first-win/reminder';
-import { GoalChat } from './GoalChat';
 import type { Editing } from './GoalEditor';
-import { GoalPhone } from './GoalPhone';
+import { GoalForm } from './GoalForm';
 import { OnboardingFrame } from './OnboardingFrame';
 import { StateView } from './StateView';
 import { useSession } from '../session/context';
@@ -19,14 +17,16 @@ import { useOnboarding } from './useOnboarding';
 export function GoalStep() {
   const { load, save, saving, saveError, retry } = useOnboarding();
   const { client } = useSession();
-  const desktop = useLayout('chat', true).layoutClass === 'desktop';
   const [editing, setEditing] = useState<Editing>(null);
   const [tapped, setTapped] = useState<DailyMinutes | null>(null);
   const [starting, setStarting] = useState(false);
 
+  // Back to where-you-stand: every answer is saved, so nothing on this step is lost by going back. Loading and error
+  // keep the same way out.
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
   if (load.state !== 'ready')
     return (
-      <OnboardingFrame step={2}>
+      <OnboardingFrame step={2} onBack={back}>
         <StateView error={load.state === 'error' ? load.message : null} onRetry={retry} />
       </OnboardingFrame>
     );
@@ -68,11 +68,9 @@ export function GoalStep() {
     starting,
     error: saveError,
   };
-  // Back to where-you-stand: every answer is saved, so nothing on this step is lost by going back.
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/onboarding/stage'));
   return (
     <OnboardingFrame step={2} onBack={starting ? undefined : back}>
-      {desktop ? <GoalChat {...props} /> : <GoalPhone {...props} />}
+      <GoalForm {...props} />
     </OnboardingFrame>
   );
 }

@@ -1,10 +1,13 @@
 import type { RecallCheck } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, Skeleton } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RX_COPY, type RxTurn, verdictTone } from './rx';
 
-/** Rx's check has something to show: the doctor sent an answer and Rx answered or gave way. */
+/**
+ * Rx's check has something to show: the doctor sent an answer and Rx answered or gave way (a first check's loading
+ * shape is the answer field's own, under the field).
+ */
 export const hasVerdict = (t: RxTurn): boolean => (t.phase === 'checked' || t.phase === 'unchecked' || (t.phase === 'checking' && t.again)) && !!t.sent;
 
 /**
@@ -20,7 +23,10 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
         {`${RX_COPY.youWrote} `}
         <Text style={styles.sent}>{`“${turn.sent}”`}</Text>
       </Text>
-      {c ? (
+      {turn.phase === 'checking' ? (
+        // Checking again: the shape of the verdict that is coming, never the "couldn't check" line (round 2, A50).
+        <Skeleton bones={[{ h: 14, w: '70%' }]} label="Rx is checking your answer" />
+      ) : c ? (
         <View style={styles.row}>
           <Text style={[styles.line, verdictTone(c.verdict) === 'right' ? styles.right : styles.miss]}>{c.line}</Text>
           {c.page ? (
@@ -32,9 +38,7 @@ export function RxVerdict({ turn, online, onOpenNote, onCheckAgain }: { turn: Rx
       ) : (
         <View style={styles.row}>
           <Text style={[styles.could, styles.grow]}>{RX_COPY.couldNot}</Text>
-          {turn.phase === 'checking' ? (
-            <Text style={styles.againText}>{RX_COPY.checking}</Text>
-          ) : online ? (
+          {online ? (
             <Button variant="link" label={RX_COPY.checkAgain} onPress={onCheckAgain} />
           ) : null}
         </View>
@@ -53,6 +57,6 @@ const styles = StyleSheet.create({
   miss: { color: color.amberText },
   page: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.tealText, backgroundColor: color.tealTint, borderRadius: 10, paddingVertical: 2, paddingHorizontal: space.sm, overflow: 'hidden' },
   grow: { flex: 1 },
-  againText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.teal },
-  could: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  // The same size as its inline "Check again" (A06).
+  could: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
 });

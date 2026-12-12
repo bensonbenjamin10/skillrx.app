@@ -7,7 +7,7 @@ const options: OnboardingOptions = {
     { id: 'pg', title: 'PG aspirant', subtitle: 'NEET PG', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
     { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam'] },
   ],
-  specialties: [{ id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison's 21e" }],
+  specialties: [{ id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison’s 21e" }],
   exams: [
     { id: 'neet-pg', name: 'NEET PG', segments: ['pg'], calendar: { kind: 'months', months: [8] }, status: 'usual', announcedDate: null },
     { id: 'exit-exam', name: 'Exit exam', segments: ['resident'], calendar: { kind: 'months', months: [5] }, status: 'usual', announcedDate: null },
@@ -17,7 +17,7 @@ const options: OnboardingOptions = {
 const preview = (daysLeft: number) => ({ monthsLeft: 1, daysLeft, rounds: 1, pathDoneBy: '2027-04-01', firstMock: '2027-01-03', roundsByMinutes: [], provisional: true });
 const saved = {
   segment: 'resident', residencyYear: 1, specialtyId: 'general-medicine', examId: 'exit-exam', targetDate: '2028-05-15', targetDateSetBy: 'calendar',
-  dailyMinutes: 30, textbook: "Harrison's 21e", step: 'done', completedAt: '2026-12-01T00:00:00.000Z', preview: preview(521), reminder: null, timezone: 'Asia/Kolkata',
+  dailyMinutes: 30, textbook: "Harrison’s 21e", step: 'done', completedAt: '2026-12-01T00:00:00.000Z', preview: preview(521), reminder: null, timezone: 'Asia/Kolkata',
 } as PathProfile;
 
 describe('the switch sheet', () => {
@@ -35,7 +35,7 @@ describe('the switch sheet', () => {
   it('names the goal as the board does', () => {
     expect(goalLine(options, saved)).toBe('MD General Medicine exit exam · May 2028');
     expect(goalLine(options, { segment: 'pg', specialtyId: null, examId: 'neet-pg', targetDate: '2027-08-18' })).toBe('NEET PG · Aug 2027');
-    expect(stageDetail(options, saved)).toBe('MD General Medicine, year 1');
+    expect(stageDetail(options, saved)).toBe('MD General Medicine · Year 1');
   });
   it('says what the switch changes from the server’s preview, and what stays', () => {
     const p = {
@@ -57,7 +57,7 @@ describe('the switch sheet', () => {
     expect(changeLines(saved, { ...p, topicsKept: 2, topicsElsewhere: 1 }).at(-1)).toBe('Your 2 finished topics stay finished, and 1 more stays in your history; your reading and cards always stay.');
     expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 3 }).at(-1)).toBe('Your 3 finished topics stay in your history; your reading and cards always stay.');
     expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 0 }).at(-1)).toBe('Your reading and cards always stay.');
-    expect(NO_CHANGE).toMatch(/^No change yet/);
+    expect(NO_CHANGE).toMatch(/^Pick a new stage or goal/);
   });
   it('a daily time change alone does not say the plan starts again', () => {
     const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: null, topicsKept: 1, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;

@@ -11,12 +11,12 @@ export function SendProblem({ onRetry, gone = false }: { onRetry: () => void; go
   const t = useReaderTheme();
   const online = useOnline();
   // The topic or question is no longer there (404): the pick cannot be saved, and is not sent again by itself.
-  if (gone) return <StatePanel title="Couldn't save your answer." body="This question has changed since you answered it." palette={readerPalette(t)} actions={[{ label: 'Try again', onPress: onRetry }]} />;
-  if (!online) return <StatePanel announce="status" title="Your pick is kept on this device." body="It's sent by itself when you're back." palette={readerPalette(t)} />;
+  if (gone) return <StatePanel title="Couldn’t save your answer" body="This question has changed since you answered it." palette={readerPalette(t)} actions={[{ label: 'Try again', onPress: onRetry }]} />;
+  if (!online) return <StatePanel announce="status" title="Your pick is kept on this device" body="It’s sent by itself when you’re back." palette={readerPalette(t)} />;
   return (
     <StatePanel
-      title="Couldn't save your answer."
-      body="Your pick is kept on this device. Try again, or it's sent the next time you open this note."
+      title="Couldn’t save your answer"
+      body="Your pick is kept on this device Try again, or it’s sent the next time you open this note."
       palette={readerPalette(t)}
       actions={[{ label: 'Try again', onPress: onRetry }]}
     />

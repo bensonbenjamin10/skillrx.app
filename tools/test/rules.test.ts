@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  checkAll, componentBudget, controllerRoutes, crossContext, deviceShape, typeScale, fileSize, layering, migrationsJournal, sha256, vendors,
+  checkAll, componentBudget, controllerRoutes, copyWords, crossContext, deviceShape, typeScale, fileSize, layering, migrationsJournal, sha256, vendors,
 } from '../src/rules.ts';
 
 const lines = (n: number) => Array.from({ length: n }, (_, i) => `const a${i} = ${i};`).join('\n') + '\n';
@@ -196,5 +196,41 @@ describe('type scale', () => {
     expect(typeScale({ path: 'apps/learner/src/x.tsx', text: 'fontSize: type.body.size' })).toHaveLength(0);
     expect(typeScale({ path: 'apps/learner/src/x.test.tsx', text: 'fontSize: 14' })).toHaveLength(0);
     expect(typeScale({ path: 'apps/console/app/x.tsx', text: 'fontSize: 14' })).toHaveLength(0);
+  });
+});
+
+describe('copy words (round 3, A3-09)', () => {
+  it('flags the retired "block" and three-dot ellipses in prose the doctor reads', () => {
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: '<Text>Quick check, a few blocks later: salmon rash?</Text>' })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Loading the block from your note';" })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Searching your notes...';" })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you\'ve done is lost";' })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you’ve done is lost";' })).toEqual([]);
+  });
+  it('leaves code alone: type names, imports, spreads, template expressions and comments', () => {
+    const code = "import { Rich } from './blocks/Rich';\nif (b.type === 'block') x = { ...s, k: 1 };\nconst t = `Case · ${block.title}`;\n// a block comment";
+    expect(copyWords({ path: 'apps/learner/src/W.tsx', text: code })).toEqual([]);
+    expect(copyWords({ path: 'services/core/src/x.ts', text: "const a = 'a few blocks later';" })).toEqual([]);
+  });
+  const W = (text: string) => copyWords({ path: 'apps/learner/src/W.tsx', text });
+  it('reads JSX as JSX: a count before a retired word, a template, and copy props', () => {
+    expect(W('const v = <Text>{n} blocks left</Text>;')).toHaveLength(1);
+    expect(W('const v = <Text>{`${n} blocks left`}</Text>;')).toHaveLength(1);
+    expect(W('const v = <Text>{busy ? "Loading..." : label}</Text>;')).toHaveLength(1);
+    expect(W('const v = <Button title="Loading..." />;')).toHaveLength(1);
+    expect(W('const v = <View accessibilityLabel={`${n} blocks`} />;')).toHaveLength(1);
+    expect(W('const v = <TextInput placeholder={"Search..."} />;')).toHaveLength(1);
+  });
+  it('catches a straight apostrophe after a template expression and in an escaped string with no space', () => {
+    expect(W("const a = `${name}'s path`;")).toHaveLength(1);
+    expect(W("const a = 'doctor\\'s';")).toHaveLength(1);
+    expect(W("const a = 'Loading...';")).toHaveLength(1);
+  });
+  it('raises no false positive on JSX-like comparisons, keys, case labels or module names', () => {
+    expect(W('const v = <View>{i > blocks.length ? 1 : i < 2}</View>;')).toEqual([]);
+    expect(W("const k = i > blocks.length ? 1 : i < 2;")).toEqual([]);
+    expect(W("switch (b.type) { case 'block': break; }\nconst x = { 'block': 1 }[k];\nconst ok = b.kind !== 'blocks';")).toEqual([]);
+    expect(W("import { a } from './blocks/a';\ntype T = 'block' | 'section';")).toEqual([]);
+    expect(W('const v = <BlockView key={b.id} block={b} style={styles.block} />;')).toEqual([]);
   });
 });

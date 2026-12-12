@@ -1,0 +1,58 @@
+import type { Block } from '@skillrx/contracts';
+import { font, radius, space, type } from '@skillrx/tokens';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useReaderTheme } from '../theme';
+import { Rich } from './Rich';
+import { tableRowLabel } from './tableLabel';
+
+type TableBlock = Extract<Block, { type: 'table' }>;
+
+/** Drawn, but not read: each card is read whole from {@link tableRowLabel}. */
+const UNREAD = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
+
+/** Read whole by a screen reader, but never a keyboard tab stop on the web: a card is not a control. */
+const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
+
+/**
+ * A table of three or more columns on a phone (fit-and-finish round 2, A15): one card per row, its name as the card's
+ * heading and every other column as a "column name: value" line under it, so nothing scrolls sideways and no word is
+ * broken. A screen reader hears each card once, whole, in the same order as the drawn table.
+ */
+export function TableCards({ block }: { block: TableBlock }) {
+  const t = useReaderTheme();
+  const [, ...heads] = block.columns;
+  return (
+    <View style={styles.list}>
+      {block.rows.map((r, j) => {
+        const [name, ...cells] = r;
+        const label = tableRowLabel(block.columns, r);
+        return (
+          <View key={j} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+            <View style={styles.body} {...UNREAD}>
+              <Rich spans={name ?? []} style={[styles.name, { color: t.ink }]} />
+              {cells.map((c, i) => (
+                <View key={i} style={styles.line}>
+                  <Text style={[styles.head, { color: t.muted }]}>{heads[i] ?? ''}</Text>
+                  <Rich spans={c} style={[styles.value, { color: t.ink }]} />
+                </View>
+              ))}
+            </View>
+            {Platform.OS === 'web' ? <Text style={styles.spoken}>{label}</Text> : null}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { gap: space.sm },
+  card: { borderWidth: 1, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: 14 },
+  body: { gap: space.sm },
+  name: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line },
+  line: { gap: 1 },
+  head: { fontFamily: font.uiMedium, fontSize: type.caption.size, lineHeight: type.caption.line },
+  value: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  /** The web's spoken card (a div's label alone is not read there): in the reading order, drawn as nothing. */
+  spoken: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', color: 'transparent' },
+});

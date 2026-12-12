@@ -10,7 +10,7 @@ import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { laterOf } from './position';
-import { blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
 import { SectionList } from './SectionList';
@@ -49,7 +49,8 @@ interface Props {
 export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props) {
   const { topic, state, segment } = data;
   const t = useReaderTheme();
-  const layout = useReaderLayout();
+  // Whether the window has room for the side panel at all (the same open or closed); the frame as drawn is below.
+  const panel = useReaderLayout(false).panelWidth > 0;
   const blocks = useMemo(() => visibleBlocks(topic, segment), [topic, segment]);
   const ids = useMemo(() => blocks.map((b) => b.id), [blocks]);
   const sections = useMemo(() => sectionsOf(blocks), [blocks]);
@@ -89,23 +90,33 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
   const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
-  const sectionNo = new Map(sections.map((s, i) => [s.blockId, i + 1] as const));
   const sectionMarks = sections.map((s, i) => {
     const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
     return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
   });
-  const panel = layout.panelWidth > 0;
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
   };
 
-  const answerInNote = useCallback(
-    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && setExplaining(qid)),
-    [answer],
+  // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
+  // screen through that, so the doctor's line does not jump (review M4). A sheet over the note moves nothing.
+  const { keepInView } = pos;
+  const explain = useCallback(
+    (qid: string | null, about: string | null) => {
+      const held = about ? askingBlock(blocks, about) : undefined;
+      if (panel && held) keepInView(held);
+      setExplaining(qid);
+    },
+    [blocks, keepInView, panel],
   );
-  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && setExplaining(qid)), [retry]);
+  const answerInNote = useCallback(
+    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && explain(qid, qid)),
+    [answer, explain],
+  );
+  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && explain(qid, qid)), [retry, explain]);
+  const closeExplanation = useCallback(() => explain(null, explaining), [explain, explaining]);
 
   const question = (qid: string) => {
     const q = questions.get(qid);
@@ -116,9 +127,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         question={q}
         answer={answers[answerKey('note', qid)]}
         backFromWarmup={warm?.status === 'done' && warm.correct === false}
+        seenInWarmup={warm?.status === 'done'}
         onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
         onRetry={() => retryInNote(qid)}
-        onExplain={() => setExplaining(qid)}
+        onExplain={() => explain(qid, qid)}
       />
     );
   };
@@ -135,9 +147,11 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         misses={misses[explained.id] ?? 0}
         variant={panel ? 'panel' : 'sheet'}
         showBlock={teaches ? { noun: blockNoun(blocks.find((b) => b.id === teaches)), go: () => { if (!panel) setExplaining(null); pos.scrollTo(teaches); } } : undefined}
-        onClose={() => setExplaining(null)}
+        onClose={closeExplanation}
       />
     ) : null;
+  // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
+  const layout = useReaderLayout(panel && !!explanation);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
@@ -150,7 +164,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       onScroll={onScroll}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} freeUsedUp={m.limit} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
           {offline ? (
@@ -166,7 +180,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
           {panel ? null : (
-            <ExplanationSheet open={!!explanation} onClose={() => setExplaining(null)}>
+            <ExplanationSheet open={!!explanation} onClose={closeExplanation}>
               {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
             </ExplanationSheet>
           )}
@@ -183,7 +197,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       </View>
       <View>
         {shown.map((b) => (
-          <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} section={sectionNo.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
+          <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </View>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}

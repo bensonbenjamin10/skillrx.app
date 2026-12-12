@@ -6,6 +6,7 @@ const key: AnswerKey = {
   version: 2,
   blockIds: ['b-1', 'b-2', 'b-3'],
   blockTypes: ['heading', 'text', 'text'],
+  sectionIds: [],
   endBlockIds: [],
   checkIds: [],
   checkBlockIds: [],

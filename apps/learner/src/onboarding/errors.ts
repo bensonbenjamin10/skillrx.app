@@ -12,7 +12,7 @@ export const noAnswerLine = (online: boolean = network.online()): string => (onl
 
 /** What a doctor sees when loading or saving an answer fails (board "States"). Branches on the typed code. */
 export function onboardingError(e: unknown, online: boolean = network.online()): string {
-  if (!(e instanceof ApiCallError)) return "Couldn't save that. Try again.";
+  if (!(e instanceof ApiCallError)) return "Couldn’t save that. Try again.";
   switch (e.code) {
     case 'NETWORK':
     case 'TIMEOUT':

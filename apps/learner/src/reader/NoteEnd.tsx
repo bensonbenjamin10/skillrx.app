@@ -16,9 +16,9 @@ export function NoteEnd({ finish, finishedBefore, onFinish }: { finish: FinishSt
       <Text style={[styles.text, { color: t.muted }]}>
         {failed
           ? finish.offline
-            ? "Couldn't reach SkillRx to mark this topic done. Check your connection and try again. Nothing you've done is lost."
-            : "Couldn't mark this topic done. Your place and answers are saved."
-          : "That's the note. Your place and answers are saved on every device you use."}
+            ? "Couldn’t reach SkillRx to mark this topic done. Check your connection and try again. Nothing you’ve done is lost."
+            : "Couldn’t mark this topic done. Your place and answers are saved."
+          : "That’s the note. Your place and answers are saved on every device you use."}
       </Text>
       <Button
         label={failed ? 'Try again' : finishedBefore ? 'Back to Today' : 'Finish topic'}

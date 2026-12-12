@@ -44,6 +44,14 @@ export function usePosition(
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
+  /** The scroll offset now (the doctor's last scroll, or where the reader last put it). */
+  const y = useRef(0);
+  /**
+   * A block held at its place on the screen while the column reflows (the explanation panel opening or closing moves
+   * the column and re-wraps its lines): where its top was on screen, and until when to hold it (review M4).
+   */
+  const anchor = useRef<{ id: string; screen: number; until: number; applied: boolean } | null>(null);
+  const anchorFrame = useRef<number | null>(null);
   /** Opened at a recall card: blocks up to this index are not saved (the doctor's stored place is further on). */
   const hold = useRef(holdUntilPast ? blockIds.indexOf(holdUntilPast) : -1);
   /** Whether `blockId` may be saved as the place now: past any hold, which then ends. */
@@ -103,8 +111,42 @@ export function usePosition(
       const top = target.current ? blockTop(blockIds, heights.current, target.current) : undefined;
       if (moved.current || base.current === null || top === undefined) return;
       expected.current = restoreOffset(base.current, top);
+      y.current = expected.current;
       scrollRef.current?.scrollTo({ y: expected.current, animated: false });
     });
+  }, [blockIds]);
+
+  /** Puts the held block back where it was on screen, with whatever layout has settled by the next frame. */
+  const reanchor = useCallback(() => {
+    const a = anchor.current;
+    if (!a) return;
+    if (Date.now() > a.until) {
+      anchor.current = null;
+      return;
+    }
+    if (anchorFrame.current !== null) cancelAnimationFrame(anchorFrame.current);
+    anchorFrame.current = requestAnimationFrame(() => {
+      anchorFrame.current = null;
+      const top = blockTop(blockIds, heights.current, a.id);
+      if (anchor.current !== a || base.current === null || top === undefined) return;
+      const to = Math.max(0, base.current + top - a.screen);
+      a.applied = true;
+      expected.current = to;
+      y.current = to;
+      scrollRef.current?.scrollTo({ y: to, animated: false });
+    });
+  }, [blockIds]);
+
+  /**
+   * Holds block `id` where it is on the screen through the reflow that is about to happen (call it before opening or
+   * closing the side panel), so the doctor's line does not jump: the question they answered stays in view, in place.
+   */
+  const keepInView = useCallback((id: string) => {
+    const top = blockTop(blockIds, heights.current, id);
+    if (top === undefined || base.current === null) return;
+    // The saved place is not put back over it: the doctor is working here now.
+    target.current = null;
+    anchor.current = { id, screen: base.current + top - y.current, until: Date.now() + 1200, applied: false };
   }, [blockIds]);
 
   // Leaving saves at once: closing the reader, hiding or leaving the tab, sending the app to the background.
@@ -123,6 +165,7 @@ export function usePosition(
   }, [flush]);
   useEffect(() => () => flush(), [flush]);
   useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
+  useEffect(() => () => void (anchorFrame.current !== null && cancelAnimationFrame(anchorFrame.current)), []);
 
   // Web fonts can land after the first layout and reflow every block; put the place back once they have.
   useEffect(() => {
@@ -138,16 +181,21 @@ export function usePosition(
   const onTopLayout = useCallback((height: number) => {
     base.current = height;
     restore();
-  }, [restore]);
+    reanchor();
+  }, [restore, reanchor]);
 
   const onBlockLayout = useCallback((id: string, height: number) => {
     heights.current.set(id, height);
     restore();
-  }, [restore]);
+    reanchor();
+  }, [restore, reanchor]);
 
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+      y.current = contentOffset.y;
+      // The doctor scrolling after the reader put the held block back: the hold ends there.
+      if (anchor.current?.applied && isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) anchor.current = null;
       if (!moved.current) {
         if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
         moved.current = true;
@@ -168,9 +216,10 @@ export function usePosition(
     const top = blockTop(blockIds, heights.current, id);
     if (top === undefined || base.current === null) return;
     moved.current = true;
+    anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated: true });
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, keepInView, saveAt, saveHere };
 }

@@ -2,14 +2,18 @@ import { color, font, radius, space, type } from '@skillrx/tokens';
 import { RxMark } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
-/** The five setup steps, in the order the doctor meets them (boards "Sign in (web)", "Onboarding (web)"). */
-export const SETUP_STEPS = ['Sign in with WhatsApp', 'Where you stand', 'Your goal and daily time', 'Your first topic', 'Reminder'] as const;
+/**
+ * The four setup steps after sign-in, in the order the doctor meets them, the same four the phone and tablet count
+ * ("Step 1 of 4"; round 2, A08). Sign-in is not a step: it is behind the doctor once these begin.
+ */
+export const SETUP_STEPS = ['Where you stand', 'Your goal', 'First topic', 'Reminder'] as const;
 
 /**
- * The dark side panel on web: what setting up involves, with the steps before `current` ticked. From the stage step
- * on it also shows what a note looks like (board "Onboarding (web)").
+ * The dark side panel on web: what setting up involves, with the steps before `current` (an index into SETUP_STEPS)
+ * ticked. On sign-in (`current` null) no step has begun. From the first step on it also shows what a note looks like
+ * (board "Onboarding (web)"). It stays through the first topic and the reminder.
  */
-export function SetupAside({ current }: { current: number }) {
+export function SetupAside({ current }: { current: number | null }) {
   return (
     <View style={styles.panel}>
       <View style={styles.brand}>
@@ -17,12 +21,12 @@ export function SetupAside({ current }: { current: number }) {
         <Text style={styles.name}>SkillRx</Text>
       </View>
       <View style={styles.intro}>
-        <Text accessibilityRole="header" style={styles.title}>Let's set up your path.</Text>
+        <Text accessibilityRole="header" style={styles.title}>Let’s set up your path.</Text>
         <Text style={styles.lede}>Two minutes, then your first topic. You can change any answer later.</Text>
       </View>
       <View style={styles.steps}>
         {SETUP_STEPS.map((s, i) => {
-          const state = i < current ? 'done' : i === current ? 'active' : 'next';
+          const state = current === null ? 'next' : i < current ? 'done' : i === current ? 'active' : 'next';
           return (
             <View key={s} style={styles.step} accessibilityLabel={`${s}${state === 'done' ? ', done' : state === 'active' ? ', current step' : ''}`}>
               <View style={[styles.dot, styles[state]]}>{state === 'done' ? <Text style={styles.tick}>✓</Text> : null}</View>
@@ -31,14 +35,14 @@ export function SetupAside({ current }: { current: number }) {
           );
         })}
       </View>
-      {current > 0 ? (
+      {current !== null ? (
         <>
           <View style={styles.fill} />
           <View style={styles.sample}>
             <Text style={styles.sampleLabel}>What your notes look like</Text>
             <View style={styles.pearl}>
               <Text style={styles.pearlLabel}>Pearl</Text>
-              <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still's.</Text>
+              <Text style={styles.pearlText}>Fever spikes + salmon rash + ferritin in the thousands: think adult Still’s.</Text>
             </View>
           </View>
         </>

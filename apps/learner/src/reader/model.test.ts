@@ -53,8 +53,8 @@ describe('the reader model', () => {
     expect([optionState('A', wrong, null, 'B'), optionState('B', wrong, null, 'B')]).toEqual(['wrongPick', 'answer']);
   });
   it('the explanation leads with why the pick felt right, only after a wrong pick', () => {
-    expect(tabsFor(q, 'A', false, true).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
-    expect(tabsFor(q, 'B', true, false).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
+    expect(tabsFor(q, false).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
+    expect(tabsFor(q, true).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
     expect(tabBody(q, 'pick', 'A')).toEqual([[{ text: 'felt' }]]);
   });
   it('answer ids are uuids', () => {
@@ -64,11 +64,11 @@ describe('the reader model', () => {
 
 describe('reader states', () => {
   it('says why a note did not open, and offers the way on', () => {
-    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You're offline", body: "Check your connection. Nothing you've done is lost.", retry: true });
-    expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn't available.", retry: false });
-    expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn't open this topic.", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
+    expect(readerFailureCopy({ kind: 'offline' })).toMatchObject({ title: "You’re offline", body: "Check your connection. Nothing you’ve done is lost.", retry: true });
+    expect(readerFailureCopy({ kind: 'notFound' })).toMatchObject({ title: "This topic isn’t available", retry: false });
+    expect(readerFailureCopy({ kind: 'other', cause: 'server', ref: 'abcd1234' })).toEqual({ title: "Couldn’t open this topic", body: 'Something went wrong on our side. Try again. (Ref abcd1234)', retry: true });
     // SkillRx not answering while the device has a network is not "offline" (review round 2).
-    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can't reach SkillRx", body: 'Check your connection and try again.', retry: true });
+    expect(readerFailureCopy({ kind: 'other', cause: 'unreachable', ref: null })).toEqual({ title: "Can’t reach SkillRx right now", body: "Nothing you’ve done is lost.", retry: true });
   });
 });
 

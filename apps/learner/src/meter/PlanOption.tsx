@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   on: { borderWidth: 2, borderColor: color.teal, backgroundColor: color.tealTint },
   off: { borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
   badge: { position: 'absolute', paddingVertical: 2, paddingHorizontal: 8, borderRadius: 8, backgroundColor: color.teal },
-  badgeRow: { top: -10, right: 14 },
+  badgeRow: { top: -10, left: 14 },
   badgeWide: { top: -11, left: 16 },
   badgeText: { fontFamily: font.uiSemibold, fontSize: type.small.size, color: color.onAccent },
   flex: { flex: 1, gap: 2 },

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Rich } from './blocks/Rich';
 import { ConfidenceButtons } from './ConfidenceButtons';
-import { OptionRow } from './OptionRow';
+import { ChoiceList } from './ChoiceList';
 import { optionState } from './options';
 import { SendProblem } from './SendProblem';
 import { useReaderTheme } from './theme';
@@ -15,6 +15,8 @@ interface Props {
   answer: Answer | undefined;
   /** The doctor missed this in the warm-up: it comes back here, after the block that teaches it (canon 07 part 4). */
   backFromWarmup: boolean;
+  /** The doctor answered this in the warm-up (right or wrong): the repeat says so, so it never reads as a duplicate (A3-20). */
+  seenInWarmup?: boolean;
   onAnswer: (chosen: OptionKey, confidence: Confidence) => void;
   onRetry: () => void;
   onExplain: () => void;
@@ -24,7 +26,7 @@ interface Props {
  * A quick check inside the note (boards "Taster", "Reader, tablet"): pick an option, say Sure or Guessing, and the
  * server's verdict colours the options and opens the explanation.
  */
-export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, onRetry, onExplain }: Props) {
+export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup = false, onAnswer, onRetry, onExplain }: Props) {
   const t = useReaderTheme();
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const done = answer?.status === 'done';
@@ -32,21 +34,17 @@ export function QuestionCard({ question: q, answer, backFromWarmup, onAnswer, on
   return (
     <View style={[styles.card, { borderColor: t.tealLine, backgroundColor: t.check }]}>
       <View style={styles.head}>
-        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : 'Quick check'}</Text>
+        <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : seenInWarmup ? 'Warm-up again · see if it stuck' : 'Quick check'}</Text>
         {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}</Text> : null}
       </View>
       <Rich spans={q.stem} style={[styles.stem, { color: t.ink }]} />
-      <View style={styles.options}>
-        {q.options.map((o) => (
-          <OptionRow key={o.key} k={o.key} text={o.text} state={optionState(o.key, answer, picked, q.correct)} onPress={open ? () => setPicked(o.key) : undefined} />
-        ))}
-      </View>
+      <ChoiceList options={q.options} stateOf={(k) => optionState(k, answer, picked, q.correct)} onPick={open ? setPicked : undefined} />
       {open && picked ? <ConfidenceButtons onAnswer={(c) => onAnswer(picked, c)} /> : null}
       {answer?.status === 'sending' ? <Text style={[styles.note, { color: t.muted }]}>Checking your answer…</Text> : null}
       {answer?.status === 'failed' ? <SendProblem onRetry={onRetry} gone={answer.gone} /> : null}
       {done ? (
         <Pressable accessibilityRole="button" onPress={onExplain} style={styles.link}>
-          <Text style={[styles.linkText, { color: t.tealText }]}>{answer.correct ? 'See why' : 'See why it’s ' + (answer.correctOption ?? q.correct)}</Text>
+          <Text style={[styles.linkText, { color: t.tealText }]}>{'See why it’s ' + (answer.correctOption ?? q.correct)}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -59,7 +57,6 @@ const styles = StyleSheet.create({
   label: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   stem: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
-  options: { gap: 6 },
   link: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size },
 });

@@ -5,6 +5,10 @@ import { blockFor, pageLabel } from '../reader/model';
 export interface SourceView {
   /** "Pearl · Infective endocarditis": the block's kind and its section. */
   label: string;
+  /** The section it sits in ("What counts as FUO"): the panel's heading (round 3, A3-16). */
+  section: string;
+  /** The block's kind ("Pearl"); null for plain note text. */
+  kind: string | null;
   /** "H21 p.1045", when the block names its page. */
   page: string | null;
   /** The block's words, as rich text. */
@@ -15,10 +19,10 @@ const KIND: Partial<Record<Block['type'], string>> = {
   pearl: 'Pearl',
   trap: 'Where people go wrong',
   mnemonic: 'Mnemonic',
-  text: 'From the note',
+  text: 'From your note',
   india: 'India vs the textbook',
   table: 'Table',
-  list: 'From the note',
+  list: 'From your note',
   summary: 'Summary',
   case: 'Case',
   algorithm: 'Algorithm',
@@ -72,7 +76,8 @@ export function sourceOf(topic: TopicRead, card: Pick<RecallCard, 'source'>): So
   if (!text.length) return null;
   const heading = topic.blocks.slice(0, at).reverse().find((x): x is Extract<Block, { type: 'heading' }> => x.type === 'heading' && x.level === 1);
   const section = heading ? heading.text.replace(/^\d+\s*·\s*/, '') : topic.topic.title;
-  return { label: `${KIND[b.type] ?? 'From the note'} · ${section}`, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
+  const kind = b.type === 'text' ? null : (KIND[b.type] ?? null);
+  return { label: `${KIND[b.type] ?? 'From your note'} · ${section}`, section, kind, page: pageLabel(topic.trust.book.shortLabel, b.page), text };
 }
 
 /** What the source block shows: still loading, the block, or none (the note no longer has it, or it could not be read). */

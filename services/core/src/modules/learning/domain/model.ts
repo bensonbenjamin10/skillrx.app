@@ -33,6 +33,8 @@ export interface AnswerKey {
   version: number;
   blockIds: string[];
   blockTypes: string[];
+  /** The note's sections (its top-level headings: the reader's "In this note"), content's `sectionIds`. */
+  sectionIds: string[];
   /** The blocks that count as the end of the note at some depth (content's `endBlockIds`). */
   endBlockIds: string[];
   checkIds: string[];

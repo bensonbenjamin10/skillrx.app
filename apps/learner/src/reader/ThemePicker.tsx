@@ -32,16 +32,18 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
                 accessibilityRole="menuitem"
                 accessibilityState={{ selected: on }}
                 onPress={() => onPick(c.id)}
-                style={[styles.chip, { backgroundColor: swatch.page, borderColor: on ? t.teal : t.sheetBorder, borderWidth: on ? 2 : 1 }]}
+                style={[styles.chip, { backgroundColor: on ? t.tealTint : t.sheet, borderColor: on ? t.teal : t.sheetBorder, borderWidth: on ? 2 : 1 }]}
               >
-                <Text style={[styles.chipText, { color: swatch.ink }, on && styles.on]}>{c.label}</Text>
+                {/* Every chip is drawn alike, with a small swatch of its page: a whole dark chip read as chosen (A23). */}
+                <View style={[styles.swatch, { backgroundColor: swatch.page, borderColor: swatch.ink }]} />
+                <Text style={[styles.chipText, { color: on ? t.tealText : t.ink }, on && styles.on]}>{on ? `✓ ${c.label}` : c.label}</Text>
               </Pressable>
             );
           })}
         </View>
         <Pressable accessibilityRole="menuitem" accessibilityState={{ selected: pref === 'auto' }} onPress={() => onPick('auto')} style={styles.auto}>
           <Text style={[styles.autoText, { color: pref === 'auto' ? t.tealText : t.muted }]}>
-            {pref === 'auto' ? '✓ ' : ''}Auto: follows your device's dark mode
+            {pref === 'auto' ? '✓ ' : ''}Auto (matches device)
           </Text>
         </Pressable>
       </View>
@@ -53,7 +55,8 @@ const styles = StyleSheet.create({
   menu: { position: 'absolute', right: 16, width: 240, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   label: { fontFamily: font.uiSemibold, fontSize: type.small.size },
   row: { flexDirection: 'row', gap: 6 },
-  chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, gap: 4 },
+  swatch: { width: 18, height: 18, borderRadius: 9, borderWidth: 1 },
   chipText: { fontFamily: font.ui, fontSize: type.caption.size },
   on: { fontFamily: font.uiSemibold },
   auto: { minHeight: touchTarget, justifyContent: 'center' },

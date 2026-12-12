@@ -28,7 +28,7 @@ export function DueCardsButton({ open, onLeave }: { open: boolean; onLeave: () =
     <Button
       variant="secondary"
       busy={starting}
-      label={starting ? 'Starting…' : `Do your ${due} due ${due === 1 ? 'card' : 'cards'} now · free`}
+      label={starting ? 'Starting…' : `Recall ${due} ${due === 1 ? 'card' : 'cards'} now · free`}
       onPress={() => {
         onLeave();
         void start();

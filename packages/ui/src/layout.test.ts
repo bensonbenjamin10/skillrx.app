@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor } from './layout';
+import { chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -13,18 +13,19 @@ describe('layout seam', () => {
   });
   it('keeps a comfortable reading measure on tablet and web', () => {
     expect(layoutFor(1194, 'reader').contentWidth).toBe(600);
-    expect(layoutFor(1440, 'reader').contentWidth).toBe(620);
+    expect(layoutFor(1440, 'reader').contentWidth).toBe(680);
   });
   it('never exceeds the window in a narrow split view', () => {
     expect(layoutFor(620, 'feed').contentWidth).toBe(620 - 64);
   });
   it('gives a side panel only on desktop, and takes it out of the column', () => {
     expect(layoutFor(1194, 'form', true).asideWidth).toBe(0);
-    expect(layoutFor(1440, 'form', true)).toMatchObject({ asideWidth: 480, contentWidth: 520 });
+    expect(layoutFor(1440, 'form', true)).toMatchObject({ asideWidth: 480, contentWidth: 560 });
     expect(layoutFor(1200, 'feed', true).contentWidth).toBe(1200 - 480 - 80);
   });
   it('gives the onboarding conversation a wider column on web only', () => {
-    expect(layoutFor(1440, 'chat', true).contentWidth).toBe(620);
+    // One column for sign-in and setup on the web: no jump between steps (A3-05).
+    expect(layoutFor(1440, 'chat', true).contentWidth).toBe(layoutFor(1440, 'form', true).contentWidth);
     expect(layoutFor(1194, 'chat', true).contentWidth).toBe(520);
   });
 });
@@ -33,15 +34,35 @@ describe('reader frame', () => {
   it('phone: the whole width, with a lane for margin marks; no side panels', () => {
     expect(readerLayoutFor(390)).toMatchObject({ layoutClass: 'phone', gutter: 20, markLane: 14, contentWidth: 336, sectionsWidth: 0, panelWidth: 0 });
   });
-  it('tablet landscape: sections and the explanation panel beside the column (board "Reader, tablet")', () => {
-    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 580 });
+  it('tablet landscape: sections beside a centred 600 column; an open panel takes the sections\' place (A3-10, B3-01)', () => {
+    expect(readerLayoutFor(1194)).toMatchObject({ layoutClass: 'tablet', sectionsWidth: 220, panelWidth: 330, contentWidth: 600 });
+    // Closed: the column is centred in the room right of the sections, equal margins either side.
+    const closed = readerLayoutFor(1194);
+    expect(closed.columnLeft - 220).toBe(1194 - closed.columnLeft - closed.contentWidth);
+    // Open: the section list gives way, the panel is beside the column.
+    expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 32 + (1194 - 330 - 64 - 600) / 2 });
   });
   it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
-  it('web: wider panels and the 620 measure (board "Reader, web")', () => {
-    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 620 });
+  it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {
+    expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 680, columnLeft: 280 + 40 + (1440 - 280 - 80 - 680) / 2 });
+    expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, contentWidth: 680, columnLeft: 280 + 40 + 10 });
+  });
+  it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
+    expect(readerLayoutFor(390).wideWidth).toBe(336);
+    expect(readerLayoutFor(834).wideWidth).toBe(760);
+    expect(readerLayoutFor(1194).wideWidth).toBe(760);
+    expect(readerLayoutFor(1194, true).wideWidth).toBe(760);
+    expect(readerLayoutFor(1440).wideWidth).toBe(900);
+    expect(readerLayoutFor(1440, true).wideWidth).toBe(700);
+    expect(readerLayoutFor(1920).wideWidth).toBe(900);
+  });
+  it('says where the column starts, for the top bar to line up with it (A21)', () => {
+    expect(readerLayoutFor(834).columnLeft).toBe(117);
+    expect(readerLayoutFor(1194).columnLeft).toBe(220 + 32 + 155);
+    expect(readerLayoutFor(1440).columnLeft).toBe(520);
   });
 });
 
@@ -62,25 +83,25 @@ describe('app frame (Today)', () => {
   });
 });
 
-describe('cards over the screen (plans)', () => {
-  it('phone: a bottom sheet the width of the window (board "Limit")', async () => {
-    const { dialogLayoutFor } = await import('./layout');
-    expect(dialogLayoutFor(390)).toMatchObject({ kind: 'sheet', width: 390, gutter: 20 });
+describe('cards over the screen (the one Sheet, A3-02)', () => {
+  it('phone: a bottom sheet the width of the window (board "Limit")', () => {
+    expect(sheetLayoutFor(390)).toEqual({ layoutClass: 'phone', kind: 'sheet', width: 390, centred: false, gutter: 20 });
+    expect(sheetLayoutFor(320).width).toBe(320);
   });
-  it('tablet and web: a centred dialog at most 600 wide (board "Plans, web")', async () => {
-    const { dialogLayoutFor } = await import('./layout');
-    expect(dialogLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 600, gutter: 32 });
-    expect(dialogLayoutFor(1440)).toMatchObject({ kind: 'dialog', width: 600 });
-    expect(dialogLayoutFor(620).width).toBe(556);
+  it('tablet portrait, tablet landscape and web: a centred card at most 640 wide', () => {
+    expect(sheetLayoutFor(834)).toEqual({ layoutClass: 'tablet', kind: 'dialog', width: 640, centred: true, gutter: 32 });
+    expect(sheetLayoutFor(1194)).toMatchObject({ kind: 'dialog', width: 640, centred: true });
+    expect(sheetLayoutFor(1440)).toEqual({ layoutClass: 'desktop', kind: 'dialog', width: 640, centred: true, gutter: 32 });
+    expect(sheetLayoutFor(640).width).toBe(576);
   });
 });
 
 describe('recall frame', () => {
   it('phone: the card the full width between gutters, rating buttons pinned under the screen (board "Recall")', () => {
-    expect(recallLayoutFor(390)).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0, noteWidth: 0, sourceWidth: 0, screenKind: 'recall', pinnedActions: true, bar: { height: 48, inset: 8 }, menu: { top: 52, right: 8, width: 260 } });
+    expect(recallLayoutFor(390)).toEqual({ layoutClass: 'phone', gutter: 20, contentWidth: 350, asideWidth: 0, noteWidth: 0, sourceWidth: 0, sourceGap: 0, screenKind: 'recall', pinnedActions: true, bar: { height: 48, inset: 8 }, menu: { top: 52, right: 8, width: 260 } });
   });
   it('wide tablet: the card column beside the source block, 640 + 24 + 420 (board "Recall, tablet")', () => {
-    expect(recallLayoutFor(1194)).toEqual({ layoutClass: 'tablet', gutter: 32, contentWidth: 640, asideWidth: 0, noteWidth: 0, sourceWidth: 420, screenKind: 'recallSplit', pinnedActions: false, bar: { height: 64, inset: 24 }, menu: { top: 68, right: 24, width: 260 } });
+    expect(recallLayoutFor(1194)).toEqual({ layoutClass: 'tablet', gutter: 32, contentWidth: 640, asideWidth: 0, noteWidth: 0, sourceWidth: 420, sourceGap: 24, screenKind: 'recallSplit', pinnedActions: false, bar: { height: 64, inset: 24 }, menu: { top: 68, right: 24, width: 260 } });
     // The ⋯ menu never runs off a very narrow window.
     expect(recallLayoutFor(240).menu.width).toBe(240 - 16);
     expect(layoutFor(1194, 'recallSplit').contentWidth).toBe(640 + 24 + 420);
@@ -91,19 +112,43 @@ describe('recall frame', () => {
     expect(recallLayoutFor(834)).toMatchObject({ layoutClass: 'tablet', contentWidth: 680, sourceWidth: 0, screenKind: 'recall' });
     expect(recallLayoutFor(744).contentWidth).toBe(744 - 64);
   });
-  it('web: a 680 card with the note beside it when there is room, never wider than the side', () => {
-    expect(recallLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', contentWidth: 680, noteWidth: 300 });
-    expect(recallLayoutFor(1200)).toMatchObject({ contentWidth: 680, noteWidth: Math.floor((1200 - 80 - 680) / 2 - 32) });
-    expect(recallLayoutFor(1194).noteWidth).toBe(0);
-    expect(recallLayoutFor(1440)).toMatchObject({ sourceWidth: 0, screenKind: 'recall' });
+  it('web: one centred 1100 grid, the 620 card beside the 440 source block (A3-11)', () => {
+    expect(recallLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', contentWidth: 620, sourceWidth: 440, sourceGap: 40, noteWidth: 0, screenKind: 'recallSplit' });
+    expect(layoutFor(1440, 'recallSplit').contentWidth).toBe(1100);
+    expect(recallLayoutFor(1200)).toMatchObject({ contentWidth: 620, sourceWidth: 440, screenKind: 'recallSplit' });
   });
 });
 
 describe('form top', () => {
-  it('top-aligns forms on tablet and web at min(15% of the height, 120); phones start at the top', async () => {
+  it('top-aligns forms: phones at the top, tablets close under it (portrait 72, landscape 16), web at min(15%, 120)', async () => {
     const { formTopFor } = await import('./layout');
     expect(formTopFor(390, 844)).toBe(0);
-    expect(formTopFor(834, 1194)).toBe(120);
-    expect(formTopFor(1194, 600)).toBe(90);
+    expect(formTopFor(834, 1194)).toBe(72);
+    expect(formTopFor(1194, 834)).toBe(16);
+    expect(formTopFor(1440, 900)).toBe(120);
+    expect(formTopFor(1280, 600)).toBe(90);
+  });
+});
+
+describe('equal chips in a row', () => {
+  it('keeps four equal chips in one row from a 360 phone up; two by two only below (a 320 phone)', () => {
+    const phone = (w: number) => chipsPerRowFor(layoutFor(w, 'form').contentWidth, 4);
+    expect(phone(320)).toBe(2);
+    expect(phone(359)).toBe(2);
+    expect(phone(360)).toBe(4);
+    expect(phone(390)).toBe(4);
+    expect(phone(430)).toBe(4);
+    expect(chipsPerRowFor(layoutFor(834, 'form').contentWidth - 64, 4)).toBe(4); // a tablet's carded column
+    expect(chipsPerRowFor(100, 2)).toBe(2);
+  });
+});
+
+describe('a row of buttons (A3-08)', () => {
+  it('stacks below 360 wide, never at a phone of 360 or more', async () => {
+    const { buttonRowStacksAt } = await import('./layout');
+    expect(buttonRowStacksAt(320)).toBe(true);
+    expect(buttonRowStacksAt(359)).toBe(true);
+    expect(buttonRowStacksAt(360)).toBe(false);
+    expect(buttonRowStacksAt(390)).toBe(false);
   });
 });

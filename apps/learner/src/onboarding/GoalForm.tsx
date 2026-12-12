@@ -3,14 +3,17 @@ import { Button, useLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { GoalEditor } from './GoalEditor';
 import { GoalRows, type GoalRow } from './GoalRows';
-import { dateNote, HEAVY_DAY, toggle, type GoalProps } from './goal';
-import { examLabel, roundsLine, specialtyLabel, timeQuestion } from './labels';
+import { toggle, type GoalProps } from './goal';
+import { examLabel, minutesLine, specialtyLabel, timeQuestion } from './labels';
 import { MinuteChips } from './MinuteChips';
 import { PreviewStrip } from './PreviewStrip';
 import { RxSays } from './RxSays';
 
-/** Spine steps 5–7 on phone and tablet (board "Goal"): the goal as editable rows, then the daily time and its preview. */
-export function GoalPhone(p: GoalProps) {
+/**
+ * Spine steps 5–7 (board "Goal"), the same form at every size (round 2, A08): the goal as editable rows, then the daily
+ * time and what it buys.
+ */
+export function GoalForm(p: GoalProps) {
   const { options, profile, editing, setEditing } = p;
   const phone = useLayout('chat', true).layoutClass === 'phone';
   const segment = options.segments.find((s) => s.id === profile.segment);
@@ -25,7 +28,6 @@ export function GoalPhone(p: GoalProps) {
       <Text accessibilityRole="header" style={styles.title}>Your goal</Text>
       <GoalRows rows={rows} />
       <GoalEditor editing={editing} options={options} profile={profile} onSpecialty={p.onSpecialty} onExam={p.onExam} onDate={p.onDate} />
-      <Text style={styles.note}>{dateNote(profile)}</Text>
       <View style={styles.ask}>
         <RxSays>{timeQuestion(profile.preview)}</RxSays>
       </View>
@@ -37,7 +39,7 @@ export function GoalPhone(p: GoalProps) {
           <View style={styles.preview}>
             <PreviewStrip preview={profile.preview} minutes={p.minutes} dim={p.saving} />
           </View>
-          <Text style={styles.line}>{`${roundsLine(profile.preview)} ${HEAVY_DAY}`}</Text>
+          <Text style={styles.line}>{minutesLine(profile.preview, p.minutes, profile.targetDate)}</Text>
         </>
       ) : null}
       <View style={phone ? styles.fill : styles.gap} />
@@ -50,8 +52,7 @@ export function GoalPhone(p: GoalProps) {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink, marginTop: 22, marginBottom: space.md },
-  note: { marginTop: 6, fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: 22, marginBottom: space.md },
   ask: { marginTop: 22 },
   chips: { marginTop: space.md },
   preview: { marginTop: space.md },

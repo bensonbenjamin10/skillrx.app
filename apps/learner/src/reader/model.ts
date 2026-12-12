@@ -89,6 +89,10 @@ export function newAttemptId(): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+/** The block that asks question `qid` in the note: its question block, or the case whose steps hold it. */
+export const askingBlock = (blocks: readonly Block[], qid: string): string | undefined =>
+  blocks.find((b) => (b.type === 'question' && b.questionId === qid) || (b.type === 'case' && b.steps.some((s) => s.questionId === qid)))?.id;
+
 /**
  * The block to open a note at for a recall card's source (R1-07 "Open in note"): a block card's own block; a written
  * card's source block; for a question, the first block that teaches it (where a wrong pick is sent back to), else where

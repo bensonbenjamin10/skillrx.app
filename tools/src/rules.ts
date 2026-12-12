@@ -1,21 +1,14 @@
 import { createHash } from 'node:crypto';
+import { copyWords } from './copy-lint.ts';
+import type { SourceFile, Violation } from './types.ts';
 
 /**
  * The CI-enforced rules of CLAUDE.md §3, as pure functions over (path, text) so they can be tested with fixtures.
  * A rule that blocks you is changed by an ADR, never by an exception here. The allowlist below is shrink-only.
  */
 
-export interface SourceFile {
-  /** repo-relative, forward slashes */
-  path: string;
-  text: string;
-}
-
-export interface Violation {
-  rule: string;
-  path: string;
-  message: string;
-}
+export type { SourceFile, Violation } from './types.ts';
+export { copyWords } from './copy-lint.ts';
 
 /** Shrink-only. Each entry names the rule, the file and the reason. Empty is the goal. */
 export const ALLOWLIST: ReadonlyArray<{ rule: string; path: string; reason: string }> = [];
@@ -264,7 +257,7 @@ export function resolveRel(fromPath: string, spec: string): string {
   return parts.join('/');
 }
 
-export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale];
+export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
   const all = [...files.flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];

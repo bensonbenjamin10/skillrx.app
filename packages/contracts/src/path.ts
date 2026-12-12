@@ -155,12 +155,32 @@ export const Today = z.object({
   progress: z.object({
     topicsDone: z.number().int().nonnegative(),
     topicsTotal: z.number().int().nonnegative(),
-    /** Whole percent of the live path's minutes finished. */
+    /**
+     * Whole percent of the path's topics finished: `topicsDone` of `topicsTotal`, so the bar and the count always agree
+     * (fit-and-finish round 2, A36).
+     */
     percent: z.number().int().min(0).max(100),
     week: z.number().int().positive(),
     weeks: z.number().int().positive(),
     /** The path's chapters in plan order with how much of each is done. */
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
+    /**
+     * This week of the plan, by note title in plan order, at most six rows (review M1). The week holds the topics the
+     * schedule placed in week `week` and those the doctor finished during it (finished ones stay listed), any unfinished
+     * one left from an earlier week, and the first unfinished topic wherever it sits (`now` while it is today's session;
+     * `next` on a `doneToday` day, when it is tomorrow's). Never the mock. Leftovers other than the next read are
+     * counted in `earlier`, not listed; when the week alone is longer than the card, the rest is counted in `more`.
+     */
+    topics: z.array(z.object({ title: z.string(), state: z.enum(['done', 'now', 'next']) })),
+    /** Unfinished topics left from earlier weeks that are not listed in `topics` ("+12 from earlier weeks"). */
+    earlier: z.number().int().nonnegative(),
+    /** Topics of this week not listed in `topics`, because the card shows six rows at most ("+3 more this week"). */
+    more: z.number().int().nonnegative(),
+    /**
+     * The whole week counted (`topics` plus `earlier` plus `more`): how many are done of how many it holds ("Week 2 of
+     * your plan: 1 of 5 topics", round 3, A36). `percent` is the path's (every published topic), never this week's.
+     */
+    thisWeek: z.object({ done: z.number().int().nonnegative(), total: z.number().int().nonnegative() }),
   }),
   /** Monday to Sunday of this week: whether the doctor read or answered anything that day. */
   week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean() })).length(7), streak: z.number().int().nonnegative() }),

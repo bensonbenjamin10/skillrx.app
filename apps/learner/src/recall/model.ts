@@ -197,13 +197,16 @@ export function inDays(n: number): string {
   return `in ${n} days`;
 }
 
-const FORGOT_HINT: Record<ForgotNext, string> = { again: 'again today', tomorrow: 'tomorrow', next: 'next recall' };
+const FORGOT_HINT: Record<ForgotNext, string> = { again: 'today', tomorrow: 'tomorrow', next: 'next recall' };
 
-/** The line under each rating button (board "Recall"); `forgot` from the same rule as the queue (`forgotNext`). */
+/**
+ * The line under each rating button (board "Recall"), short enough for a third of a 320 phone on one line ("today",
+ * "tomorrow", "3 days": round 3, A3-08); `forgot` from the same rule as the queue (`forgotNext`).
+ */
 export function ratingHint(rating: RecallRating, card: RecallCard, forgot: ForgotNext = 'again'): string {
   if (rating === 'forgot') return FORGOT_HINT[forgot];
   if (rating === 'hard') return 'tomorrow';
-  return inDays(card.gotItInDays);
+  return inDays(card.gotItInDays).replace(/^in /, '');
 }
 
 /** Why the card is here, on its chip: amber for a miss (amber means misses and traps), quiet for the note's cards. */
@@ -246,9 +249,9 @@ export interface DoneSummary {
 const backAfter = (rating: RecallRating): string => (rating === 'hard' ? 'tomorrow' : inDays(FIRST_GOT_IT_DAYS));
 
 function secondTryLine(n: number, only: Turn | undefined): string {
-  if (n > 1) return `${n} took a second try, so they're back within ${FIRST_GOT_IT_DAYS} days.`;
+  if (n > 1) return `${n} took a second try, so they’re back within ${FIRST_GOT_IT_DAYS} days.`;
   const name = only?.card ? cardName(only.card) : 'One card';
-  return `${name} took a second try, so it's back ${only ? backAfter(only.rating) : 'soon'}.`;
+  return `${name} took a second try, so it’s back ${only ? backAfter(only.rating) : 'soon'}.`;
 }
 
 /**
@@ -265,11 +268,11 @@ export function summary(r: RecallRun): DoneSummary {
   const second = runs.filter((x) => x[0]!.rating === 'forgot' && x[x.length - 1]!.rating !== 'forgot');
   const notYet = runs.filter((x) => x[x.length - 1]!.rating === 'forgot').length;
   const parts: string[] = [];
-  if (!cards) parts.push("You've rated today's cards. Each one comes back on its day.");
+  if (!cards) parts.push("You’ve rated today’s cards. Each one comes back on its day.");
   else if (!notYet) parts.push(cards === 1 ? '1 card remembered.' : cards === 2 ? 'Both cards remembered.' : `All ${cards} cards remembered.`);
   else parts.push(`${cards - notYet} of ${cards} cards remembered.`);
   if (second.length) parts.push(secondTryLine(second.length, second.length === 1 ? second[0]![second[0]!.length - 1] : undefined));
-  if (notYet) parts.push(notYet === 1 ? "The one that didn't is back tomorrow." : `The ${notYet} that didn't are back tomorrow.`);
+  if (notYet) parts.push(notYet === 1 ? "The one that didn’t is back tomorrow." : `The ${notYet} that didn’t are back tomorrow.`);
   const out = new Set(r.aside.map((a) => a.id));
   const best = r.given.filter((g) => g.rating === 'gotIt' && !out.has(g.card.id)).sort((a, b) => b.card.gotItInDays - a.card.gotItInDays)[0];
   const rx = best && best.card.gotItInDays >= 7 ? `${cardName(best.card)} came back again. It moves to ${inDays(best.card.gotItInDays).replace(/^in /, '')} from now.` : null;

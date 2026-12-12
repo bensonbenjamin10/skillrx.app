@@ -1,7 +1,7 @@
 import type { ComponentRef } from 'react';
 import type { RecallCard, RecallRating } from '@skillrx/contracts';
 import { color, font, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, ButtonRow } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { useLayoutEffect, useRef } from 'react';
 import { KeyCap } from './KeyCap';
@@ -9,7 +9,7 @@ import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
 import { ratingHint, type ForgotNext } from './model';
 import { RX_COPY } from './rx';
 
-/** Rx on these buttons (R1-26): a typed answer turns Show answer into Check my answer; after, Rx's suggestion is outlined. */
+/** Rx on these buttons (R1-26): a typed answer adds Check answer beside Show answer; after, Rx's suggestion is outlined. */
 export interface RxButtons {
   draft: boolean;
   checking: boolean;
@@ -18,6 +18,8 @@ export interface RxButtons {
   onCheck: () => void;
   onShow: () => void;
   suggested: RecallRating | null;
+  /** Rx was asked and could not check: no rating is filled, since a filled one would read as Rx's advice (A3-06). */
+  gaveWay: boolean;
 }
 
 /** A tap that began on the button in this place before the answer opened is not a rating (fix: review 11 Dec). */
@@ -54,12 +56,13 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
   const cap = (k: string, filled: boolean) => (keys ? <KeyCap k={k} tint={filled ? color.onAccent : color.tealText} /> : undefined);
   return (
     <View style={styles.box}>
-      <Text ref={ask} {...FOCUSABLE_ON_WEB} style={[styles.ask, NO_FOCUS_RING]}>{suggested ? RX_COPY.suggests(suggested) : revealed ? 'How did it go?' : 'Recall it first'}</Text>
+      <Text ref={ask} {...FOCUSABLE_ON_WEB} style={[styles.ask, NO_FOCUS_RING]}>{suggested ? RX_COPY.suggests(suggested) : revealed ? 'How did it go?' : ''}</Text>
       {revealed ? (
         <View style={styles.row}>
           {RATINGS.map((r) => {
-            // Rx's suggestion is the filled button; with none, Got it is, as on the approved board.
-            const main = suggested ? r.rating === suggested : r.rating === 'gotIt';
+            // Rx's suggestion is the filled button; when Rx could not check, none is; with no answer typed, Got it is, as
+            // on the approved board.
+            const main = suggested ? r.rating === suggested : rx?.gaveWay ? false : r.rating === 'gotIt';
             return (
               <Button
                 key={r.rating}
@@ -67,6 +70,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
                 hint={ratingHint(r.rating, card, forgot)}
                 variant={main ? 'primary' : 'secondary'}
                 icon={cap(r.key, main)}
+                compact
                 onPress={() => onRateNow(r.rating)}
                 style={styles.one}
               />
@@ -74,10 +78,11 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
           })}
         </View>
       ) : pair ? (
-        <View style={styles.row}>
-          <Button label={rx.both ? RX_COPY.justShow : RX_COPY.show} variant="secondary" icon={cap('Space', false)} onPress={show} style={styles.one} />
-          <Button label={rx.checking ? RX_COPY.checking : RX_COPY.check} busy={rx.checking} disabled={!rx.draft} onPress={rx.onCheck} style={styles.one} />
-        </View>
+        // Side by side, or stacked full width below 360 so neither label wraps (A3-08).
+        <ButtonRow>
+          <Button label={rx.both ? RX_COPY.justShow : RX_COPY.show} variant="secondary" icon={cap('Space', false)} onPress={show} />
+          <Button label={rx.checking ? RX_COPY.checking : RX_COPY.check} busy={rx.checking} disabled={!rx.draft} onPress={rx.onCheck} />
+        </ButtonRow>
       ) : (
         <Button label="Show answer" icon={cap('Space', true)} onPress={show} />
       )}
@@ -87,7 +92,8 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
 
 const styles = StyleSheet.create({
   box: { gap: 10 },
-  ask: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted, textAlign: 'center' },
+  // Kept as an empty line before the answer (round 2, A49: the field's label and hint already guide), so nothing moves.
+  ask: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, minHeight: type.caption.line, color: color.muted, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 10 },
   one: { flex: 1 },
 });

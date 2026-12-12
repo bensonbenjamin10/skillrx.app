@@ -4,11 +4,11 @@ import { canonicalTimeZone, INDIA_TIME_ZONE } from '@skillrx/contracts';
 export const QUICK_TIMES = ['06:30', '13:00', '21:00'] as const;
 export const DEFAULT_TIME = '21:00';
 
-/** "6:30 am", "1 pm", "9 pm" from "HH:MM". */
+/** "6:30 am", "1 pm", "9 pm" from "HH:MM"; the number and "am" never split across lines. */
 export function timeLabel(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number) as [number, number];
   const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+  return `${hour}${m ? `:${String(m).padStart(2, '0')}` : ''}\u00a0${h < 12 ? 'am' : 'pm'}`;
 }
 
 /** Moves "HH:MM" by `minutes`, wrapping round the day. */
@@ -33,9 +33,18 @@ export function deviceTimeZone(): string {
  */
 export function notificationsOffCopy(hasSettings: boolean): { title: string; body: string } {
   return {
-    title: "Notifications are off, so reminders can't reach you.",
+    title: "Notifications are off, so reminders can’t reach you",
     body: hasSettings
       ? 'Turn them on in Settings, or get your daily recall on WhatsApp instead.'
       : 'Allow them for this site in your browser settings, or get your daily recall on WhatsApp instead.',
   };
+}
+
+/**
+ * The lede says what is saved, never an unsaved choice as if it were: the saved time, or what Save will do with a
+ * pending change.
+ */
+export function reminderLede(saved: { time: string } | null, on: boolean, time: string): string {
+  if (on) return saved && saved.time === time ? `Rx reminds you at ${timeLabel(time)}.` : `Rx will remind you at ${timeLabel(time)}.`;
+  return saved ? 'Reminders will be off once you save.' : 'Reminders are off.';
 }

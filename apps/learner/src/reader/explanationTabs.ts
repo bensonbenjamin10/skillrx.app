@@ -9,16 +9,17 @@ export interface Tab {
 
 /**
  * The explanation's tabs (canon 07 part 2), in Medico's order. "Why your pick felt right" only after a wrong pick;
- * References only when there are some. Short labels on the phone sheet (board "Explain"), long in the side panel.
+ * References only when there are some. The same five short labels on the phone sheet and in the side panel (round 2,
+ * A16), so a tab is never clipped and never renamed by the window's size.
  */
-export function tabsFor(q: Question, chosen: OptionKey, correct: boolean, short: boolean): Tab[] {
+export function tabsFor(q: Question, correct: boolean): Tab[] {
   const right = q.correct;
   const tabs: Tab[] = [];
-  if (!correct) tabs.push({ id: 'pick', label: short ? 'Your pick' : `Why ${chosen} felt right` });
+  if (!correct) tabs.push({ id: 'pick', label: 'Your pick' });
   tabs.push({ id: 'right', label: `Why ${right}` });
-  tabs.push({ id: 'cue', label: short ? 'Clue' : 'Memory clue' });
-  tabs.push({ id: 'options', label: short ? 'Options' : 'All options' });
-  if (q.explanation.references.length) tabs.push({ id: 'refs', label: short ? 'Refs' : 'References' });
+  tabs.push({ id: 'cue', label: 'Clue' });
+  tabs.push({ id: 'options', label: 'Options' });
+  if (q.explanation.references.length) tabs.push({ id: 'refs', label: 'Refs' });
   return tabs;
 }
 

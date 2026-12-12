@@ -15,7 +15,7 @@ interface Props {
 }
 
 const ITEMS = [
-  { id: 'aside', label: 'Set this card aside', line: "It won't come back in recall." },
+  { id: 'aside', label: 'Set this card aside', line: "It won’t come back in recall." },
   { id: 'report', label: 'Report this card', line: 'Something in it looks wrong.' },
 ] as const;
 

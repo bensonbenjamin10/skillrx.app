@@ -11,15 +11,14 @@ interface Props {
   preview: Preview;
   /** A resident switching in has not said their year yet. */
   needsYear: boolean;
-  wide: boolean;
   onRetry: () => void;
 }
 
 /**
- * The grey note under the goals (board "Switch"): "No change yet…" until the doctor picks something, then what the
+ * The grey note under the goals (board "Switch"): "Pick a new stage or goal…" until the doctor picks something, then what the
  * server says the switch changes (weeks left, daily time, Today, what stays) and the path at that daily time.
  */
-export function ChangeNote({ saved, preview, needsYear, wide, onRetry }: Props) {
+export function ChangeNote({ saved, preview, needsYear, onRetry }: Props) {
   if (needsYear) return <Text style={styles.note}>Choose your year of residency to see what changes.</Text>;
   if (preview.state === 'error')
     return (
@@ -37,7 +36,7 @@ export function ChangeNote({ saved, preview, needsYear, wide, onRetry }: Props) 
       <View style={styles.box}>
         {changeLines(saved, p).map((l) => <Text key={l} style={styles.text}>{l}</Text>)}
       </View>
-      {p.profile.preview && p.profile.dailyMinutes ? <PreviewStrip preview={p.profile.preview} minutes={p.profile.dailyMinutes} wide={wide} /> : null}
+      {p.profile.preview && p.profile.dailyMinutes ? <PreviewStrip preview={p.profile.preview} minutes={p.profile.dailyMinutes} /> : null}
     </View>
   );
 }

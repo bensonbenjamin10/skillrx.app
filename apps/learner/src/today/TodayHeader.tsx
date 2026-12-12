@@ -3,7 +3,7 @@ import { color, font, space, type } from '@skillrx/tokens';
 import type { LayoutClass } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ChevronDown } from './ChevronDown';
-import { countdown, examPhrase, greeting, longDate } from './labels';
+import { countdown, examPhrase, greeting } from './labels';
 
 interface Props {
   today: Today;
@@ -31,13 +31,13 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
     </Pressable>
   ) : null;
 
-  // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line. Web puts the
-  // date before the greeting.
+  // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line. No date line on
+  // any size (round 2, A39).
   if (layoutClass !== 'phone')
     return (
       <View style={styles.row}>
         <View style={styles.fill}>
-          <Text style={layoutClass === 'desktop' ? styles.dateLine : styles.hello}>{layoutClass === 'desktop' ? `${longDate(today.date)} · ${hello}` : hello}</Text>
+          <Text style={styles.hello}>{hello}</Text>
           <View style={styles.inline}>
             <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
             <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
@@ -82,5 +82,4 @@ const styles = StyleSheet.create({
   bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, letterSpacing: -0.5, color: color.ink },
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
-  dateLine: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted, marginBottom: space.xs },
 });

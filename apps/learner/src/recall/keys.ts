@@ -7,6 +7,8 @@ export const RECALL_KEYS: Readonly<Record<string, RecallRating>> = { '1': 'forgo
 export function keyAction(key: string, revealed: boolean, plainKey: boolean): { kind: 'reveal' } | { kind: 'rate'; rating: RecallRating } | null {
   if (!plainKey) return null;
   if (!revealed) return key === ' ' || key === 'Enter' ? { kind: 'reveal' } : null;
+  // Once the answer is open, Space and Enter rate nothing: there is no default rating to take, and when Rx could not
+  // check no button is filled (A3-06), so only a rating's own key (or a press on its button) rates.
   const rating = Object.hasOwn(RECALL_KEYS, key) ? RECALL_KEYS[key] : undefined;
   return rating ? { kind: 'rate', rating } : null;
 }

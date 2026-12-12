@@ -21,6 +21,8 @@ describe('the source block beside a recall card (board "Recall, tablet")', () =>
   it('a block card: its own block, kind and section, page and words', () => {
     expect(sourceOf(topic, { source: { kind: 'block', id: 'b1' } })).toEqual({
       label: 'Pearl · Organisms',
+      section: 'Organisms',
+      kind: 'Pearl',
       page: 'H21 p.1045',
       text: [{ text: 'Any ' }, { text: 'S. gallolyticus', italic: true }, { text: ' bacteraemia earns a colonoscopy.' }],
     });

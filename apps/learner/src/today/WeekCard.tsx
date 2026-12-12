@@ -6,14 +6,14 @@ import { dayName } from './labels';
 
 /** This week (boards "Today", "Today, tablet", "Today, web"): a tick on each day the doctor read or answered something. */
 export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: LayoutClass }) {
-  const web = layoutClass === 'desktop';
   const size = layoutClass === 'phone' ? 26 : 30;
   const { streak } = today.week;
   return (
-    <View style={[styles.card, web && styles.cardWeb]}>
+    <View style={styles.card}>
       <View style={styles.head}>
         <Text accessibilityRole="header" style={styles.title}>This week</Text>
-        <Text style={styles.meta}>{[today.progress.topicsTotal ? `${today.progress.topicsDone} of ${today.progress.topicsTotal} topics` : '', streak > 1 ? `${streak}-day streak` : ''].filter(Boolean).join(' · ')}</Text>
+        {/* The topic count is the path's (one place, A36); the week says only its streak. */}
+        {streak > 1 ? <Text style={styles.meta}>{`${streak}-day streak`}</Text> : null}
       </View>
       <View style={styles.days}>
         {today.week.days.map((d) => {
@@ -33,11 +33,10 @@ export function WeekCard({ today, layoutClass }: { today: Today; layoutClass: La
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 16, paddingVertical: space.md, paddingHorizontal: 14, gap: 10 },
-  cardWeb: { borderRadius: 20, padding: space.xxl, gap: 14 },
+  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xl, gap: space.md },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
-  meta: { fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
+  meta: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   days: { flexDirection: 'row' },
   day: { flex: 1, alignItems: 'center', gap: 6 },
   letter: { fontFamily: font.ui, fontSize: type.small.size, color: color.muted },

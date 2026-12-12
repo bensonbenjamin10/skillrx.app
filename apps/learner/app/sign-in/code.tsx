@@ -1,9 +1,9 @@
 import { formatIndianMobile, type CodeChannel, type OnboardingStep } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button, useLayout } from '@skillrx/ui';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
+import { Button, FieldError } from '@skillrx/ui';
 import { type Href, Redirect, router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../../src/session/context';
 import { CODE_LENGTH, CodeCells } from '../../src/sign-in/CodeCells';
 import { CodeTools } from '../../src/sign-in/CodeTools';
@@ -42,7 +42,6 @@ export default function CodeEntry() {
   const start = useRef(pendingSignIn()).current;
   const { client, signedIn, status } = useSession();
   const { terms, reload } = useTerms();
-  const desktop = useLayout('form', true).layoutClass === 'desktop';
   const [channel, setChannel] = useState<CodeChannel>(start?.channel ?? 'whatsapp');
   const [alternatives, setAlternatives] = useState<CodeChannel[]>(start?.alternatives ?? []);
   const [left, restart] = useCountdown(start?.resendAfterSeconds ?? 0);
@@ -105,7 +104,7 @@ export default function CodeEntry() {
       await reload();
       setProblem({ kind: 'terms', message: 'Our terms changed since this screen opened. Read them, then continue.' });
     } catch {
-      setProblem({ kind: 'termsFailed', message: "We couldn't load the updated terms. Check your connection and try again." });
+      setProblem({ kind: 'termsFailed', message: "We couldn’t load the updated terms. Check your connection and try again." });
     }
   };
 
@@ -143,27 +142,26 @@ export default function CodeEntry() {
   const help = codeProblemHelp(shownProblem?.kind ?? '', left);
   return (
     <SignInFrame holdBack={busy}>
-      {desktop ? (
-        <View style={styles.doneBox}>
-          <Text style={styles.step}>Step 1 of 2 · done</Text>
-          <View style={styles.doneRow}>
-            <Text style={styles.doneText}>WhatsApp number <Text style={styles.doneNumber}>{shown}</Text></Text>
-            <Button variant="link" label="Change" onPress={changeNumber} disabled={busy} />
-          </View>
-          <Text style={[styles.step, styles.stepTwo]}>Step 2 of 2</Text>
-        </View>
-      ) : null}
       <Text accessibilityRole="header" style={styles.title}>Enter the code we sent {SENT_BY[channel]}</Text>
-      {desktop ? null : (
-        <View style={styles.sentRow}>
-          <Text style={styles.lede}>Sent to {shown}.</Text>
-          <Button variant="link" label="Change number" onPress={changeNumber} disabled={busy} />
-        </View>
-      )}
-      <CodeCells value={code} onChange={onChange} disabled={busy || locked} invalid={problem?.kind === 'invalid'} focusKey={focusKey} />
+      {/* One code screen at every size: no sign-in sub-stepper beside the setup rail (round 3, A3-04). */}
+      <View style={[styles.sentRow, styles.sent]}>
+        <Text style={styles.lede}>Sent to {shown}.</Text>
+        {/* A link at its line's size, at 600 (round 2, A06), with a 44-point target; muted while a call is out. */}
+        <Pressable
+          accessibilityRole="link"
+          accessibilityState={{ disabled: busy }}
+          disabled={busy}
+          onPress={changeNumber}
+          hitSlop={{ top: (touchTarget - type.label.line) / 2, bottom: (touchTarget - type.label.line) / 2, left: space.sm, right: space.sm }}
+        >
+          <Text style={[styles.lede, styles.inlineLink, busy ? styles.linkOff : null]}>Change number</Text>
+        </Pressable>
+      </View>
+      <CodeCells value={code} onChange={onChange} disabled={busy || locked} focusKey={focusKey} />
+      <Text style={styles.selfCheck}>It checks itself once all 6 digits are in.</Text>
       {shownProblem ? (
-        <View accessibilityRole="alert" style={[styles.problem, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.notice]}>
-          <Text style={[styles.problemText, (shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked)) && styles.noticeText]}>{shownProblem.message}</Text>
+        <View style={styles.problem}>
+          <FieldError message={shownProblem.message} tone={shownProblem.kind === 'other' || shownProblem.kind === 'sendRefused' || (shownProblem.kind === 'locked' && !locked) ? 'info' : 'error'} />
           {help.note ? <Text style={styles.helpText}>{help.note}</Text> : null}
           {help.sendNew ? (
             <Button label="Send a new code" variant={shownProblem.kind === 'invalid' ? 'secondary' : 'primary'} onPress={() => void resend()} disabled={busy} />
@@ -186,30 +184,22 @@ export default function CodeEntry() {
         onResend={(c) => void resend(c)}
       />
       <View style={styles.note}>
-        <TermsNote termsUrl={terms.url} lead="It checks itself once all 6 digits are in." />
+        <TermsNote termsUrl={terms.url} />
       </View>
     </SignInFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  doneBox: { gap: space.sm, marginBottom: space.xs },
-  step: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.muted },
-  stepTwo: { marginTop: 18 },
-  doneRow: {
-    flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface,
-    borderColor: color.border, borderWidth: 1, borderRadius: radius.md, paddingVertical: space.md, paddingHorizontal: space.lg,
-  },
-  doneText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  doneNumber: { fontFamily: font.heading, fontSize: type.lead.size, color: color.ink },
-  sentRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: space.xs, marginTop: 4 },
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, color: color.ink, marginTop: space.lg },
+  sent: { marginTop: 6 },
+  sentRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4 },
+  inlineLink: { fontFamily: font.uiSemibold, color: color.tealText },
+  linkOff: { color: color.muted },
+  selfCheck: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink, marginTop: space.lg },
   lede: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  problem: { marginTop: space.lg, gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: color.dangerTint },
-  problemText: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line, color: color.danger },
+  problem: { marginTop: space.md, gap: space.md },
   helpText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
-  notice: { backgroundColor: color.tealTint },
-  noticeText: { color: color.tealText },
   checking: { marginTop: space.md, fontFamily: font.ui, fontSize: type.caption.size, color: color.muted },
   note: { marginTop: 14 },
 });

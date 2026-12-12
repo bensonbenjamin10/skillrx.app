@@ -39,12 +39,12 @@ export function goalLine(o: OnboardingOptions, g: Pick<GoalSnapshot, 'segment' |
   return g.targetDate ? `${what} · ${formatMonthYear(g.targetDate)}` : what;
 }
 
-/** The selected stage card's subtitle adds the doctor's own detail: "… · MD General Medicine, year 1". */
+/** The selected stage card's own line under its subtitle: "MD General Medicine · Year 1". */
 export function stageDetail(o: OnboardingOptions, p: PathProfile): string | null {
   const s = o.specialties.find((x) => x.id === p.specialtyId);
   const spec = s ? (p.segment === 'resident' ? `${s.degree} ${s.name}` : s.name) : null;
-  const year = p.residencyYear ? `year ${p.residencyYear}` : null;
-  return [spec, year].filter(Boolean).join(', ') || null;
+  const year = p.residencyYear ? `Year ${p.residencyYear}` : null;
+  return [spec, year].filter(Boolean).join(' · ') || null;
 }
 
 const weeks = (days: number) => Math.floor(days / 7);
@@ -78,7 +78,7 @@ export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): strin
   const was = saved.preview?.daysLeft;
   if (now !== undefined) out.push(`Weeks left: ${weeks(now)}${was !== undefined && weeks(was) !== weeks(now) ? ` (was ${weeks(was)})` : ''}`);
   const m = p.profile.dailyMinutes;
-  if (m) out.push(`Daily time: ${minutesLabel(m, true)}${saved.dailyMinutes && saved.dailyMinutes !== m ? ` (was ${minutesLabel(saved.dailyMinutes, true)})` : ''}`);
+  if (m) out.push(`Daily time: ${minutesLabel(m)}${saved.dailyMinutes && saved.dailyMinutes !== m ? ` (was ${minutesLabel(saved.dailyMinutes)})` : ''}`);
   const t = p.today;
   const topic = t?.session?.topic ?? t?.next ?? null;
   if (t?.status === 'noTopics') out.push('Today: no notes are published for this goal yet.');
@@ -89,7 +89,7 @@ export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): strin
   return out;
 }
 
-export const NO_CHANGE = 'No change yet. Pick a new stage or goal to see what changes: weeks left, daily time and Today. Your reading and cards always stay.';
+export const NO_CHANGE = 'Pick a new stage or goal to see what changes. Your reading and cards stay.';
 
 /** "Earlier: Resident, MD General Medicine exit exam · May 2028 · 30 min a day · 1 topic finished · changed 11 Dec". */
 export function earlierLine(o: OnboardingOptions, c: GoalChange): string {

@@ -4,12 +4,14 @@ import { Button, Screen } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { ChannelRow } from '../first-win/ChannelRow';
 import { NotificationsOff } from '../first-win/NotificationsOff';
-import { DEFAULT_TIME, timeLabel } from '../first-win/reminder';
+import { DEFAULT_TIME, reminderLede } from '../first-win/reminder';
 import { ReminderChannels } from '../first-win/ReminderChannels';
 import { ReminderPicker } from '../first-win/ReminderPicker';
 import { useSaveReminder } from '../first-win/useSaveReminder';
 import { onboardingError } from '../onboarding/errors';
+import { FrameTop } from '../onboarding/FrameTop';
 import { StateView } from '../onboarding/StateView';
 import { useSession } from '../session/context';
 
@@ -29,8 +31,8 @@ export function ReminderScreen() {
   const [time, setTime] = useState(DEFAULT_TIME);
   const [whatsapp, setWhatsapp] = useState(false);
   const [pushOn, setPushOn] = useState(false);
-  // Which action is in flight: it shows the spinner; the others wait (disabled) until it answers.
-  const [doing, setDoing] = useState<'save' | 'off'>('save');
+  // The "Daily reminder" switch (round 2, A32): off, no time is chosen and Save turns the reminder off.
+  const [on, setOn] = useState(true);
 
   useEffect(() => {
     let live = true;
@@ -42,6 +44,7 @@ export function ReminderScreen() {
         setTime(r?.time ?? DEFAULT_TIME);
         setWhatsapp(r?.whatsapp ?? false);
         setPushOn(r ? r.push : pushSupported);
+        setOn(!!r);
         setLoad({ state: 'ready', reminder: r });
       })
       .catch((e: unknown) => live && setLoad({ state: 'failed', message: onboardingError(e) }));
@@ -57,8 +60,8 @@ export function ReminderScreen() {
   if (load.state !== 'ready')
     return (
       <Screen kind="form" card>
+        <FrameTop onBack={back} />
         <StateView error={load.state === 'failed' ? load.message : null} onRetry={retry} />
-        <Button label="Back" variant="link" onPress={back} />
       </Screen>
     );
 
@@ -68,40 +71,32 @@ export function ReminderScreen() {
       <View style={styles.footer}>
         {saving.state === 'failed' ? <Text style={styles.error} accessibilityRole="alert">{saving.message}</Text> : null}
         <Button
-          label={busy && doing === 'save' ? 'Saving…' : 'Save reminder'}
+          label={busy ? 'Saving…' : 'Save'}
           onPress={() => {
-            setDoing('save');
-            void save(time, { push: pushOn, whatsapp }).then((ok) => ok && back());
+            if (on) void save(time, { push: pushOn, whatsapp }).then((ok) => ok && back());
+            else if (load.reminder) void turnOff().then((ok) => ok && back());
+            else back();
           }}
-          busy={busy && doing === 'save'}
-          disabled={busy && doing !== 'save'}
+          busy={busy}
         />
-        {load.reminder ? (
-          <Button
-            label={busy && doing === 'off' ? 'Turning off…' : 'Turn off reminder'}
-            variant="link"
-            onPress={() => {
-              setDoing('off');
-              void turnOff().then((ok) => ok && back());
-            }}
-            busy={busy && doing === 'off'}
-            disabled={busy && doing !== 'off'}
-          />
-        ) : null}
         <Button label="Cancel" variant="link" onPress={back} disabled={busy} />
       </View>
     );
   return (
     <Screen kind="form" card footer={footer}>
+      <FrameTop onBack={busy ? undefined : back} />
       <Text accessibilityRole="header" style={styles.h1}>Your daily reminder</Text>
-      <Text style={styles.lede}>{load.reminder ? `Rx reminds you at ${timeLabel(load.reminder.time)}.` : 'Reminders are off.'}</Text>
+      <Text style={styles.lede}>{reminderLede(load.reminder, on, time)}</Text>
       {saving.state === 'notificationsOff' ? (
         <NotificationsOff onSettings={openSettings} onContinue={back} />
       ) : (
         <>
-          <Text accessibilityRole="header" style={styles.h2}>When should I remind you?</Text>
-          <ReminderPicker time={time} onTime={setTime} />
-          <ReminderChannels whatsapp={whatsapp} onWhatsapp={() => setWhatsapp((w) => !w)} pushOn={pushOn} onPush={() => setPushOn((p) => !p)} pushSupported={pushSupported} />
+          <View style={styles.toggle}>
+            <ChannelRow label="Daily reminder" checked={on} onToggle={() => setOn((v) => !v)} />
+          </View>
+          <Text accessibilityRole="header" style={[styles.h2, !on && styles.dim]}>When should I remind you?</Text>
+          <ReminderPicker time={time} onTime={setTime} disabled={!on} />
+          {on ? <ReminderChannels whatsapp={whatsapp} onWhatsapp={() => setWhatsapp((w) => !w)} pushOn={pushOn} onPush={() => setPushOn((p) => !p)} pushSupported={pushSupported} /> : null}
         </>
       )}
     </Screen>
@@ -109,9 +104,11 @@ export function ReminderScreen() {
 }
 
 const styles = StyleSheet.create({
-  h1: { marginTop: space.xxxl, fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3, color: color.ink },
+  h1: { marginTop: space.lg, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   h2: { marginTop: 26, fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
+  toggle: { marginTop: space.xl },
+  dim: { color: color.muted },
   footer: { gap: 6 },
   error: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.danger, textAlign: 'center' },
 });

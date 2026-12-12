@@ -1,5 +1,6 @@
+import { createContext, useContext } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { appLayoutFor, dialogLayoutFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, type AppLayout, type ContentKind, type DialogLayout, type Layout, type ReaderLayout, type RecallLayout } from './layout';
+import { appLayoutFor, buttonRowStacksAt, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -7,10 +8,24 @@ export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
   return layoutFor(width, kind, aside);
 }
 
-/** The note reader's frame for the current window: column, section list and explanation panel. */
-export function useReaderLayout(): ReaderLayout {
+/** Whether a row of buttons stacks in the current window (below 360 wide; see {@link buttonRowStacksAt}). */
+export function useButtonRowStacks(): boolean {
   const { width } = useWindowDimensions();
-  return readerLayoutFor(width);
+  return buttonRowStacksAt(width);
+}
+
+/** Whether the reader's explanation panel is open: set by `ReaderScreen` for everything inside it. */
+export const ReaderPanelOpen = createContext(false);
+
+/**
+ * The note reader's frame for the current window and whether its panel is open: inside `ReaderScreen`, as it says;
+ * outside it (the screen that renders `ReaderScreen`), pass `panelOpen` as that screen is about to render it, or the
+ * frame is the closed one while the panel is open (review M3).
+ */
+export function useReaderLayout(panelOpen?: boolean): ReaderLayout {
+  const { width } = useWindowDimensions();
+  const inside = useContext(ReaderPanelOpen);
+  return readerLayoutFor(width, panelOpen ?? inside);
 }
 
 /** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */
@@ -19,10 +34,19 @@ export function useAppLayout(): AppLayout {
   return appLayoutFor(width);
 }
 
-/** A card over the screen for the current window: a bottom sheet on phones, a centred dialog on tablet and web. */
-export function useDialogLayout(): DialogLayout {
+/** A card over the screen for the current window: a bottom sheet on phones, a centred card at most 640 wide on tablet and web. */
+export function useSheetLayout(): SheetLayout {
   const { width } = useWindowDimensions();
-  return dialogLayoutFor(width);
+  return sheetLayoutFor(width);
+}
+
+/**
+ * The doctor's text size setting as a multiplier of the type scale (1 by default; larger at accessibility sizes), read
+ * in the seam like the window: anything that estimates text width from the type scale scales it by this.
+ */
+export function useFontScale(): number {
+  const { fontScale } = useWindowDimensions();
+  return fontScale > 0 ? fontScale : 1;
 }
 
 /** Daily recall's frame for the current window: the card's column, the note beside it on the web, where the buttons go. */
@@ -43,4 +67,13 @@ export function useFormTop(): number {
  */
 export function hasFinePointer(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
+}
+
+/**
+ * How many equal chips share a row in the current window's column (see {@link chipsPerRowFor}). A tablet card's padding
+ * still leaves its column far wider than four chips need.
+ */
+export function useChipsPerRow(count: number, kind: ContentKind, aside = false): number {
+  const { width } = useWindowDimensions();
+  return chipsPerRowFor(layoutFor(width, kind, aside).contentWidth, count);
 }
