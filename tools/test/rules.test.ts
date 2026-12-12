@@ -95,6 +95,26 @@ describe('migrations', () => {
     ];
     expect(migrationsJournal(files).filter((v) => v.message.includes('journal')).map((v) => v.path)).toEqual(['packages/db/drizzle/0001_hand.sql']);
   });
+  it('allows a custom migration only when its whole text is an allowlisted CREATE EXTENSION (ADR-0014)', () => {
+    const snap = (id: string, tables: unknown) => JSON.stringify({ id, prevId: 'x', tables });
+    const files = (custom: string, generated = 'create table b ();') => {
+      const fs = [
+        { path: 'packages/db/drizzle/meta/_journal.json', text: JSON.stringify({ entries: [{ tag: '0000_a' }, { tag: '0001_ext' }, { tag: '0002_b' }] }) },
+        { path: 'packages/db/drizzle/meta/0000_snapshot.json', text: snap('a', { a: 1 }) },
+        { path: 'packages/db/drizzle/meta/0001_snapshot.json', text: snap('b', { a: 1 }) },
+        { path: 'packages/db/drizzle/meta/0002_snapshot.json', text: snap('c', { a: 1, b: 1 }) },
+        { path: 'packages/db/drizzle/0000_a.sql', text: 'create table a ();' },
+        { path: 'packages/db/drizzle/0001_ext.sql', text: custom },
+        { path: 'packages/db/drizzle/0002_b.sql', text: generated },
+      ];
+      fs.push({ path: 'packages/db/drizzle/checksums.json', text: JSON.stringify(Object.fromEntries(fs.filter((f) => f.path.endsWith('.sql')).map((f) => [f.path.replace(/^.*\//, ''), sha256(f.text)]))) });
+      return fs;
+    };
+    expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;\n'))).toHaveLength(0);
+    expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;\ndelete from identity.doctors;'))).toHaveLength(1);
+    expect(migrationsJournal(files('update content.topics set slug = 1;'))).toHaveLength(1);
+    expect(migrationsJournal(files('CREATE EXTENSION IF NOT EXISTS vector;', 'create extension pg_trgm; create table b ();'))).toHaveLength(1);
+  });
 });
 
 describe('checkAll', () => {

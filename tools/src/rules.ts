@@ -225,7 +225,7 @@ export function typeScale(f: SourceFile): Violation[] {
   return n ? [{ rule: 'type-scale', path: f.path, message: `${n} raw fontSize value(s); use type.<step>.size from @skillrx/tokens` }] : [];
 }
 
-/** Rule 6: migrations are generated, never hand-edited — every SQL file must be listed in the drizzle journal. */
+/** Rule 6: migrations are generated, never hand-edited — every SQL file must be listed in the drizzle journal (one allowlisted exception, below). */
 export function migrationsJournal(files: SourceFile[]): Violation[] {
   const journal = files.find((f) => f.path === 'packages/db/drizzle/meta/_journal.json');
   const sql = files.filter((f) => /^packages\/db\/drizzle\/[^/]+\.sql$/.test(f.path));
@@ -241,6 +241,38 @@ export function migrationsJournal(files: SourceFile[]): Violation[] {
     const name = f.path.replace(/^.*\//, '');
     if (recorded[name] !== sha256(f.text))
       out.push({ rule: 'migrations', path: f.path, message: 'SQL does not match its generated checksum (edited by hand?)' });
+  }
+  return [...out, ...customMigrations(files, sql)];
+}
+
+/**
+ * The one sanctioned exception to "generated, never hand-written" (ADR-0014): drizzle-kit cannot emit `CREATE
+ * EXTENSION`, so an extension is enabled by a drizzle custom migration whose ENTIRE text is one allowlisted statement.
+ * A custom migration is one whose schema snapshot equals the one before it (drizzle wrote no change); any other text
+ * in such a file fails, and so does an extension statement anywhere outside one.
+ */
+export const ALLOWED_CUSTOM_MIGRATIONS = new Set(['CREATE EXTENSION IF NOT EXISTS vector;']);
+
+/** JSON with object keys sorted, so two snapshots compare by content, not by the order drizzle wrote them in. */
+const canonical = (v: unknown): string =>
+  Array.isArray(v) ? `[${v.map(canonical).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(',')}}` : JSON.stringify(v);
+
+function customMigrations(files: SourceFile[], sql: SourceFile[]): Violation[] {
+  const snapshot = (n: number): string | null => {
+    const f = files.find((x) => x.path === `packages/db/drizzle/meta/${String(n).padStart(4, '0')}_snapshot.json`);
+    if (!f) return null;
+    const { id: _id, prevId: _prev, ...rest } = JSON.parse(f.text) as Record<string, unknown>;
+    return canonical(rest);
+  };
+  const out: Violation[] = [];
+  for (const f of sql) {
+    const n = Number(f.path.replace(/^.*\//, '').slice(0, 4));
+    const body = f.text.trim();
+    const custom = n > 0 && snapshot(n) !== null && snapshot(n) === snapshot(n - 1);
+    if (custom && !ALLOWED_CUSTOM_MIGRATIONS.has(body))
+      out.push({ rule: 'migrations', path: f.path, message: 'a custom (hand-written) migration may only be an allowlisted CREATE EXTENSION (ADR-0014)' });
+    if (!custom && /create\s+extension/i.test(body))
+      out.push({ rule: 'migrations', path: f.path, message: 'CREATE EXTENSION belongs in its own custom migration (ADR-0014)' });
   }
   return out;
 }
@@ -260,6 +292,8 @@ export function resolveRel(fromPath: string, spec: string): string {
 export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
-  const all = [...files.flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];
+  // Size budgets apply to source, not to generated JSON snapshots; the migration rule reads the snapshots.
+  const snapshot = (f: SourceFile) => f.path.endsWith('.json') && f.path.includes('/drizzle/meta/') && !f.path.endsWith('_journal.json');
+  const all = [...files.filter((f) => !snapshot(f)).flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];
   return all.filter((v) => !ALLOWLIST.some((a) => a.rule === v.rule && a.path === v.path));
 }

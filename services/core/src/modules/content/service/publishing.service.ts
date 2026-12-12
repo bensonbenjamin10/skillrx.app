@@ -15,6 +15,7 @@ import { hashDocument } from './hash';
 import { validationFailed } from './issues';
 import { resolveDocument } from './placement';
 import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
+import { SearchIndexer } from './search-indexer.service';
 import { toDetail, toSummary } from './wire';
 
 /** Admin: the doctor's sign-off that publishes a draft (D-19), withdrawal, and the views around them. */
@@ -26,6 +27,7 @@ export class PublishingService {
     @Inject(DirectoryService) private readonly directory: DirectoryService,
     @Inject(DOCUMENT_SCHEMA) private readonly schema: DocumentSchema,
     @Inject(MEDIA) private readonly media: MediaLibrary,
+    @Inject(SearchIndexer) private readonly indexer: SearchIndexer,
   ) {}
 
   async list() {
@@ -51,7 +53,11 @@ export class PublishingService {
     const sign = { contentHash: body.contentHash, note: body.note, signerId: actor.doctorId, reviewer, acceptedRemoved: body.acceptRemovedBlockIds ?? [] };
     const res = await this.topics.mutate(slug, (s) => decidePublish(s, slug, sign, check), actor, now);
     if (!res.ok) throw new AppError(res.refusal.code, res.refusal.message);
-    if (res.changed) log.info('CONTENT_PUBLISHED', `topic ${slug}`, { reviewer, signerId: actor.doctorId });
+    if (res.changed) {
+      log.info('CONTENT_PUBLISHED', `topic ${slug}`, { reviewer, signerId: actor.doctorId });
+      // Its passages went into the index with the publish; their vectors come with the next tick, started now.
+      this.indexer.nudge();
+    }
     return toDetail(res.state);
   }
 

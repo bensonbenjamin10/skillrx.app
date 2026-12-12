@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
+import { AiModule } from '../ai';
 import { CurriculumModule } from '../curriculum';
+import { AdminSearchController } from './http/admin-search.controller';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminMediaController } from './http/admin-media.controller';
 import { MediaFilesController } from './http/media-files.controller';
@@ -11,6 +13,8 @@ import { CATALOGUE } from './repository/catalogue';
 import { MEDIA } from './repository/media';
 import { DrizzleMedia } from './repository/media.repository';
 import { DrizzleCatalogue } from './repository/catalogue.repository';
+import { SEARCH_INDEX } from './repository/search-index';
+import { DrizzleSearchIndex } from './repository/search-index.repository';
 import { TOPICS } from './repository/topics';
 import { DrizzleTopics } from './repository/topics.repository';
 import { AnswerKeyService } from './service/answer-key.service';
@@ -22,12 +26,14 @@ import { VideoService } from './service/video.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
+import { SearchIndexer } from './service/search-indexer.service';
+import { SearchIndexService } from './service/search-index.service';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 
-/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, and the media library. */
+/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
 @Module({
-  imports: [CurriculumModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController],
+  imports: [CurriculumModule, AiModule],
+  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -38,7 +44,10 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     BooksService,
     MediaService,
     VideoService,
+    SearchIndexer,
+    SearchIndexService,
     { provide: TOPICS, useClass: DrizzleTopics },
+    { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },

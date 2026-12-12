@@ -28,6 +28,7 @@ export async function buildTestApp(
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
+    SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };
