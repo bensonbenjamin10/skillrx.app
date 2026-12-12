@@ -127,14 +127,14 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9186${run}`] }, [{ token: AI, value: fakeAi }]);
-  admin = await signIn(`+9186${run}`);
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+91986${run.slice(1)}`] }, [{ token: AI, value: fakeAi }]);
+  admin = await signIn(`+91986${run.slice(1)}`);
   await call('PATCH', '/v1/me', { displayName: 'Rx Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Ask Rx Textbook', edition: '1e', shortLabel: 'AR1', specialtyId: 'general-medicine' }, admin);
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Asking', pages: { from: 1, to: 50 } }, admin);
   await publish(doc(slug, 1, (d) => (block(d, 'b-pearl').content = `Fixtures for ${token} are read in order: the first block comes first.`)));
   await publish(doc(otherSlug, 2, (d) => (block(d, 'b-pearl').content = `A ${elsewhere} run keeps its fixtures in one folder.`)));
-  doctor = await resident(`+9187${run}`, 'general-medicine');
+  doctor = await resident(`+91987${run.slice(1)}`, 'general-medicine');
   await index();
 });
 afterAll(async () => {
@@ -159,7 +159,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     for (const part of ['r1', 'r2', 'r2']) expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-kinds', part } })).status).toBe(200);
     expect(calls('ask.openers')).toBe(3);
     expect(asked.at(-1)!.prompt).toContain('The exact words they selected in it (JSON string): "Seed · Local databases"');
-    const noDepth = await signIn(`+9184${run}`);
+    const noDepth = await signIn(`+91984${run.slice(1)}`);
     expect((await call('POST', R.openers.path, body, noDepth)).json.suggestions).toHaveLength(2);
     expect(calls('ask.openers')).toBe(4);
     expect((await call('POST', R.openers.path, { topic: slug, anchor: { block: 'b-kinds', part: 'r9' } })).status).toBe(404);
@@ -205,7 +205,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     expect([again.status, again.json.ask.state, again.json.ask.left]).toEqual([200, 'answer', RX_ASKS_PER_DAY - 1]);
     expect(calls('ask.rx')).toBe(before);
     expect((await call('POST', R.ask.path, { ...body, question: 'Something else?' })).json.error.code).toBe('CONFLICT');
-    const stranger = await resident(`+9188${run}`, 'general-medicine');
+    const stranger = await resident(`+91988${run.slice(1)}`, 'general-medicine');
     expect((await get(firstId, stranger)).status).toBe(404);
     expect((await call('POST', R.ask.path, body, stranger)).status).toBe(409);
     expect((await call('POST', R.ask.path, { askId: randomUUID(), question: 'x' })).status).toBe(400);
@@ -276,7 +276,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     expect([wide.ask.topic, wide.ask.version, wide.ask.answer.marks, wide.ask.check]).toEqual([null, null, [], null]);
     expect(wide.ask.answer.sources[0]).toMatchObject({ topic: { slug }, block: 'b-pearl' });
     // Another specialty's doctor has no such note: nothing is found, and the model is never asked.
-    const surgeon = await resident(`+9189${run}`, 'general-surgery');
+    const surgeon = await resident(`+91989${run.slice(1)}`, 'general-surgery');
     const before = calls('ask.rx');
     const none = await answered({ question: `${token}?` }, undefined, surgeon);
     expect(none.ask.notInNote.missing).toBe('Nothing in your notes covers that yet.');
@@ -289,7 +289,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
   });
 
   it('7b. Rx is told the exact words selected; a quote with the list\'s dash still marks the right item', async () => {
-    const tok = await resident(`+9183${run}`, 'general-medicine');
+    const tok = await resident(`+91983${run.slice(1)}`, 'general-medicine');
     const item = await answered({ topic: slug, anchor: { block: 'b-steps', part: 'i2' }, question: 'Why this step?' }, (p) =>
       answer({ lead: 'It is where the fixture is used.', points: [{ text: 'The test reads it.', passage: keyFor(p, 'Read it in a test'), quote: '- Read it in a test', label: 'The second step' }] }), tok);
     expect(asked.at(-1)!.prompt).toContain('The exact words they selected in it (JSON string): "Read it in a test"');
@@ -309,7 +309,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
   });
 
   it('7c. Stop ends an ask uncounted; "Try again" is a new ask, and a follow-up passes over a turn that failed', async () => {
-    const tok = await resident(`+9182${run}`, 'general-medicine');
+    const tok = await resident(`+91982${run.slice(1)}`, 'general-medicine');
     let release = () => undefined as void;
     gate = new Promise<void>((r) => (release = r));
     says.push(seedAnswer);
@@ -371,7 +371,7 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
   });
 
   it('10. thirty answers a day: asks sent at once never pass it, and then the day says so', async () => {
-    const tok = await resident(`+9185${run}`, 'general-medicine');
+    const tok = await resident(`+91985${run.slice(1)}`, 'general-medicine');
     const one = await answered({ topic: slug, anchor: { block: 'b-definition' }, question: 'What is a fixture?' }, (p) => answer({ lead: 'Fixed sample data.', points: [{ text: 'It is fixed sample data.', passage: keyFor(p, 'fixed sample data'), quote: 'fixed sample data', label: 'The definition' }] }), tok);
     expect(one.ask.state).toBe('answer');
     expect(one.ask.check).toEqual({ questionId: 'q-definition', block: 'q-definition-check' });

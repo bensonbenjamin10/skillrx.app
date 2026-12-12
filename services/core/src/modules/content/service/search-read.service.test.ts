@@ -3,7 +3,7 @@ import { type KeywordRow, type MeaningRow, SearchLegFailed, type SearchReads } f
 import { SearchReadService } from './search-read.service';
 
 const hit = (key: string, topicSlug: string) => ({ key, topicSlug, topicTitle: 'T', chapterNumber: 1, chapterTitle: 'C', kind: 'block' as const, anchorId: key, part: null, blockType: 'text', section: null, text: 'x', pageFrom: null, bookShortLabel: 'B' });
-const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, rank: 1 });
+const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, whole: true, rank: 1 });
 const mn = (key: string, topicSlug = 'a'): MeaningRow => ({ ...hit(key, topicSlug), distance: 0.3 });
 const reads = (keyword: () => Promise<KeywordRow[]>, meaning: () => Promise<MeaningRow[]>): SearchReads => ({ bookTitle: async () => null, quick: async () => [], keyword, meaning });
 const down = async () => {

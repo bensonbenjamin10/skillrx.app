@@ -12,8 +12,13 @@ import { mergeHits, preview } from '../domain/search-merge';
 import { allWordsQuery, anyWordQuery, excerpt, matchRanges, prefixQuery, quickRank, terms } from '../domain/search-text';
 import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope } from '../repository/search-reads';
 
-/** Medico's floor, to be tuned on the staging eval: a doctor asking about what no note covers gets nothing. */
-export const MEANING_FLOOR = 0.75;
+/**
+ * The relevance floor (cosine distance, gemini-embedding-001 at 768): a doctor asking about what no note covers gets
+ * nothing. Tuned on the staging eval of 13 Dec 2026 (project files skillrx/design/reviews/search-ask-staging-eval.md):
+ * the nearest block of 17 real phrases sat at 0.21 to 0.33, of 5 phrases no note covers at 0.41 to 0.48. Tune it again
+ * (the admin probe shows every distance) when the embedding model or the kind of notes changes.
+ */
+export const MEANING_FLOOR = 0.38;
 /** Cosine distance never passes 2: a floor that lets every embedded passage through (the admin probe). */
 const NO_FLOOR = 2;
 /** Quick pass: at most this many topics and as many sections. */
@@ -119,8 +124,9 @@ export class SearchReadService {
     const rows = new Map<string, PassageHit>();
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
     const hits = mergeHits(
-      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, rank: r.rank })),
+      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, whole: r.whole, rank: r.rank })),
       (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
+      mn !== null,
     )
       .map((m) => rows.get(m.key)!)
       .filter((h) => h.topicSlug !== exceptTopic)
@@ -130,15 +136,15 @@ export class SearchReadService {
   }
 
   /**
-   * Both legs as they come, for the admin probe: keywords at the depth a doctor's search reads them, the meaning leg
-   * without its floor (every distance), `meaningRows` of them. Null: that leg failed, or (meaning) had no vector.
+   * Both legs as they come, for the admin probe, each as deep as a doctor's search reads it; the meaning leg without
+   * its floor (every distance). Null: that leg failed, or (meaning) had no vector.
    */
-  async legs(scope: SearchScope, q: string, vector: QueryVector | null, meaningRows: number): Promise<{ keyword: KeywordRow[] | null; meaning: MeaningRow[] | null }> {
+  async legs(scope: SearchScope, q: string, vector: QueryVector | null): Promise<{ keyword: KeywordRow[] | null; meaning: MeaningRow[] | null }> {
     const ts = terms(q);
     const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
     const [keyword, meaning] = await Promise.all([
       all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
-      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, NO_FLOOR, meaningRows)) : Promise.resolve<MeaningRow[] | null>(null),
+      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, NO_FLOOR, CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
     ]);
     return { keyword, meaning };
   }
@@ -172,8 +178,9 @@ export class SearchReadService {
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
     // One hit per block: a long block's several passages count once, at their best.
     const merged = mergeHits(
-      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, rank: r.rank })),
+      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, whole: r.whole, rank: r.rank })),
       (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
+      mn !== null,
     ).map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
     if (!merged.length) return { state: 'no_match', items: [], next: null, meaningFailed };
     const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);

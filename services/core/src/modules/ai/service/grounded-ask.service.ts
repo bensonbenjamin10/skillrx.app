@@ -25,7 +25,11 @@ const AskReplySchema: z.ZodType<AskReply> = z.object({
 });
 const OpenersSchema = z.object({ questions: z.array(z.string()).describe('two short questions about the selected line') });
 
-/** The model's time for an answer (the boards' "Reading, up to 8 s"); the app waits a little longer (contracts' RX_ANSWER_WAIT_MS). */
+/**
+ * The model's time for an answer (the boards' "Reading, up to 8 s"); the app waits a little longer (contracts'
+ * RX_ANSWER_WAIT_MS). Asked at low effort: left on the model's default thinking, even a refusal took 7 to 8 s on
+ * staging and 6 of 8 real questions ran out of time (eval of 13 Dec 2026). The answer is checked here, not trusted.
+ */
 export const ASK_TIMEOUT_MS = 8_000;
 const OPENERS_TIMEOUT_MS = 5_000;
 
@@ -43,7 +47,7 @@ export class GroundedAskService {
   async ask(question: string, turns: readonly AskTurn[], passages: readonly AskPassage[], selectedLine: string | null = null): Promise<AskResult> {
     const fitted = fitAskPassages(passages);
     if (fitted.length === 0) return { kind: 'failed', code: 'AI_NO_PASSAGES' };
-    const reply = await this.ai.structured({ purpose: 'ask.rx', system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted, selectedLine), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS });
+    const reply = await this.ai.structured({ purpose: 'ask.rx', system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted, selectedLine), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS, effort: 'low' });
     if (!reply.ok) return { kind: 'failed', code: reply.code };
     const kept = keepAsk(reply.value, fitted, question);
     if (kept.kind === 'ungrounded') log.warn('RX_ANSWER_UNGROUNDED', 'an answer was withheld: it did not rest on the passages', { why: kept.why });

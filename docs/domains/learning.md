@@ -250,8 +250,11 @@ Rx's slips line and blocks to re-read under the tiles.
   `DOCTOR_STUDY` port (path's `DoctorStudyService`, bound in `app.module.ts`). The index is content's, read through
   its exported `SearchReadService`; learning never reads content's tables.
 - **Keyword first.** Strong keyword hits (every word exactly, ranked above every stem; MI is MI, never Mitral) →
-  meaning hits within cosine distance 0.75 (`MEANING_FLOOR`, to be tuned on the staging eval) → weak keyword hits (the
-  last word as a prefix, or some words). One hit per block. The doctor's text is never read as tsquery operators.
+  meaning hits within cosine distance 0.38 (`MEANING_FLOOR`; tuned on the staging eval of 13 Dec 2026, where real
+  phrases sat at 0.21 to 0.33 and phrases no note covers at 0.41 to 0.48) → weak keyword hits (every word, the last as
+  a prefix). A block with only some of the words counts on its own only while the meaning leg did not run (no model,
+  or the leg failed); when it ran, such a block must also be within the floor. One hit per block. The doctor's text is
+  never read as tsquery operators.
   Each leg runs under its own statement timeout (1.5 s keywords, 2.5 s meaning), at most 4 legs in flight per replica
   (a leg waiting over 1.5 s for a slot gives up); one failing leg narrows the answer, never fails it.
 - **One query embedding per search** through ai's `EmbeddingService` (2 s, cached 60 s, so paging does not embed
@@ -326,8 +329,9 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
 - **Not built:** the step sketch part (it comes with the pen, R1-24), voice in and out, saving an answer as a card
   (R1-22), concept links (R1-20), streaming, the contextual follow-ups after a Check me ("Why not lymphoma?"), a
   `text` part (in the contract for later), a purge job, and reading a note's tail past 24k characters by search
-  (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Not yet done: a run against
-  the real model on staging (answer quality, how often the number check refuses a good answer, latency against 8 s).
+  (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Staging run with
+  the real model, 13 Dec 2026 (project files `skillrx/design/reviews/search-ask-staging-eval.md`): the first run timed
+  out on 6 of 8 questions (the model was on its default thinking); the ask now runs at low effort.
 
 ## Clients
 

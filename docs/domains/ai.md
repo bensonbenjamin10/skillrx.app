@@ -59,7 +59,9 @@ boards are checked.
   comparison cell against the passage it names, the lead against every passage the answer cites; never against the
   question. A comparison naming a passage that was not given is dropped. The sentence on what is missing may repeat
   only numbers from the question. Otherwise `ungrounded` (logged `RX_ANSWER_UNGROUNDED`). 8 s at most
-  (`ASK_TIMEOUT_MS`). `openers(passages, selectedLine?)`: two short questions about the selected passage (low effort,
+  (`ASK_TIMEOUT_MS`), asked at low effort: on the model's default thinking even a refusal took 7 to 8 s on staging
+  (eval of 13 Dec 2026), and the answer is checked here whatever the model's effort. When no passage is about the
+  question's subject, the model is told to leave `says` empty (no source chip for an unrelated passage). `openers(passages, selectedLine?)`: two short questions about the selected passage (low effort,
   5 s; empty on any failure).
 
 ## Typed failures

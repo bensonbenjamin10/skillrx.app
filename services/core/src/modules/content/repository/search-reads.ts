@@ -31,6 +31,8 @@ export interface PassageHit {
 export interface KeywordRow extends PassageHit {
   /** Every word matched, exactly or by its stem. Prefix-only and some-words hits are weak. */
   strong: boolean;
+  /** Every word is there, the last at least as the start of a word. False: only some of the words. */
+  whole: boolean;
   /** Exact words rank above stems: ts rank, plus 1 when every word is there exactly. */
   rank: number;
 }

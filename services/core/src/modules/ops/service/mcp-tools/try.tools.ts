@@ -54,7 +54,7 @@ const probeSearch = readTool({
   name: 'probe_search',
   title: 'Probe search for one phrase',
   description:
-    'For tuning search: the note blocks nearest to a phrase by meaning, each with its distance (0 the same, 1 unrelated), whether its words matched too, and whether it passes a doctor’s search (a word match, or inside the distance floor), then blocks only the words found. Searches your own specialty’s notes at your own depth unless a specialty id (from list_onboarding_options) is given; give a segment with it, or every depth is read, which no onboarded doctor sees. Note passages only, not question stems. Doctors never see distances. Changes nothing. ' +
+    'For tuning search: the note blocks nearest to a phrase by meaning, each with its distance (0 the same, 1 unrelated), whether its words matched too, and whether it passes a doctor’s search (every word matched, or inside the distance floor; “some” of the words alone do not pass), then blocks only the words found. Searches your own specialty’s notes at your own depth unless a specialty id (from list_onboarding_options) is given; give a segment with it, or every depth is read, which no onboarded doctor sees. Note passages only, not question stems. Doctors never see distances. Changes nothing. ' +
     AS_DATA,
   capability: 'ops.read',
   tier: 'read',

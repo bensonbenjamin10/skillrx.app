@@ -80,6 +80,7 @@ export class DrizzleSearchReads implements SearchReads {
     const rows = await this.leg<KeywordRow & { rank: string | number }>(KEYWORD_TIMEOUT, 'keyword', sql`
       select ${passageColumns},
              (p.tsv @@ ${exact} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as strong,
+             (p.tsv @@ ${exact} or p.tsv @@ ${prefix} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as whole,
              ts_rank_cd(p.tsv, ${exact} || ${any}) + (case when p.tsv @@ ${exact} then 1 else 0 end) as rank
         ${scoped(scope)} and p.kind = ${kind} and p.tsv @@ (${exact} || ${prefix} || ${any})
        order by strong desc, rank desc, p.id
