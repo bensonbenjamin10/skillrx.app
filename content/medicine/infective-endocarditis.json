@@ -454,6 +454,154 @@
       "questionId": "q-ie-classify"
     },
     {
+      "type": "active-lesson",
+      "id": "b-ie-duke-lesson",
+      "title": "Duke criteria, step by step",
+      "minutes": 6,
+      "reason": "Applying the criteria to one patient teaches the counting rule better than reading the tables.",
+      "intro": "Sort one real case into major and minor criteria, then call it definite, possible or rejected.",
+      "case": "62-year-old with a prosthetic mitral valve, fever for 6 days.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each finding: major or minor criterion?",
+          "adds": [
+            {
+              "text": "Blood cultures: "
+            },
+            {
+              "text": "S. aureus",
+              "italic": true
+            },
+            {
+              "text": " in 2 of 2 sets. Janeway lesions on the soles."
+            }
+          ],
+          "hint": "Major criteria are about the organism and the valve itself.",
+          "why": "A typical organism in two separate cultures is major; a predisposition, fever and vascular signs are minor.",
+          "bins": [
+            {
+              "id": "bin-major",
+              "label": "Major"
+            },
+            {
+              "id": "bin-minor",
+              "label": "Minor"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-saureus",
+              "text": "S. aureus in 2 of 2 sets",
+              "bin": "bin-major",
+              "why": "A typical organism in two separate sets is a major criterion."
+            },
+            {
+              "id": "it-valve",
+              "text": "Prosthetic valve",
+              "bin": "bin-minor",
+              "why": "A prosthetic valve is a predisposition: minor."
+            },
+            {
+              "id": "it-fever",
+              "text": "Fever 38.6 °C",
+              "bin": "bin-minor",
+              "why": "Fever of 38 °C or more is minor."
+            },
+            {
+              "id": "it-janeway",
+              "text": "Janeway lesions on the soles",
+              "bin": "bin-minor",
+              "why": "Janeway lesions are a vascular sign: minor."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-echo",
+          "prompt": "Transthoracic echo is unclear. What next?",
+          "adds": "Transthoracic echo is unclear.",
+          "hint": "Think about what transthoracic echo misses on a prosthetic valve.",
+          "why": "With a prosthetic valve and S. aureus, go straight to TEE: it sees vegetations and abscesses that transthoracic echo misses.",
+          "options": [
+            {
+              "id": "op-repeat",
+              "text": "Repeat transthoracic echo in a week",
+              "why": "Transthoracic echo often misses vegetations on a prosthetic valve, and a week loses time you don’t have."
+            },
+            {
+              "id": "op-tee",
+              "text": "Transoesophageal echo now",
+              "right": true
+            },
+            {
+              "id": "op-mri",
+              "text": "Cardiac MRI",
+              "why": "MRI is not the next test for a suspected prosthetic valve vegetation; TEE is."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-count",
+          "prompt": "Count them: how many major and how many minor criteria now?",
+          "adds": "TEE: a 9 mm vegetation on the prosthetic mitral valve.",
+          "why": "Each finding counts once, in its own column.",
+          "answer": "2 major: a typical organism in 2 of 2 sets; a vegetation on TEE. 3 minor: a prosthetic valve, fever 38.6 °C, Janeway lesions."
+        },
+        {
+          "kind": "pick",
+          "id": "st-call",
+          "prompt": "Definite, possible or rejected?",
+          "why": "Two major criteria make it definite on their own.",
+          "options": [
+            {
+              "id": "op-definite",
+              "text": "Definite",
+              "right": true
+            },
+            {
+              "id": "op-possible",
+              "text": "Possible",
+              "why": "Possible is 1 major and 1 minor, or 3 minor; this patient has more."
+            },
+            {
+              "id": "op-rejected",
+              "text": "Rejected",
+              "why": "Nothing here offers another diagnosis or a quick resolution."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-first",
+          "prompt": "Suspected prosthetic valve endocarditis: put the first steps in order.",
+          "hint": "Cultures come before the first antibiotic dose.",
+          "why": "Cultures first, so the organism is known; then antibiotics without delay; then TEE and the team.",
+          "items": [
+            {
+              "id": "o-cultures",
+              "text": "Take 3 sets of blood cultures"
+            },
+            {
+              "id": "o-abx",
+              "text": "Start empirical IV antibiotics"
+            },
+            {
+              "id": "o-tee",
+              "text": "Transoesophageal echo"
+            },
+            {
+              "id": "o-team",
+              "text": "Refer to the endocarditis team"
+            }
+          ]
+        }
+      ],
+      "fallback": "Sort each finding, then add them up. Major: a typical organism in two separate blood cultures (S. aureus here), or a vegetation, abscess or new valve leak on imaging. Minor: a predisposition such as a prosthetic valve, fever of 38 °C or more, vascular or immunological signs. Definite: 2 major, 1 major and 3 minor, or 5 minor. Possible: 1 major and 1 minor, or 3 minor."
+    },
+    {
       "type": "heading",
       "id": "h-ie-treat",
       "level": 1,
