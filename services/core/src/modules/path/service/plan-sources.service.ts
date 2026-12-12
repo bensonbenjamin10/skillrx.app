@@ -1,8 +1,25 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { SegmentId } from '@skillrx/contracts';
+import type { BookToc, SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
 import { orderTopics, noteMinutes, type MapTopic } from '../domain/planner';
+
+/** A topic map's topics as the planner takes them. */
+export function topicsOf(map: BookToc | null): MapTopic[] {
+  if (!map) return [];
+  return map.chapters.flatMap((c) =>
+    c.topics.map((t) => ({
+      slug: t.slug,
+      title: t.title,
+      chapter: { number: c.number, title: c.title },
+      order: t.order,
+      highYield: t.highYield,
+      segments: t.segments,
+      sections: t.sections,
+      checks: t.checks,
+    })),
+  );
+}
 
 /**
  * The planner's inputs from other contexts: the live topic map of the doctor's textbook (content, through its
@@ -15,22 +32,14 @@ export class PlanSources {
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
   ) {}
 
+  /** The live topic map of the textbook the goal learns on; null when nothing is published for it. */
+  map(specialtyId: string | null): Promise<BookToc | null> {
+    return this.maps.liveMap(this.catalogue.learningSpecialtyId(specialtyId));
+  }
+
   /** The live topics of the textbook the goal learns on, with their chapters. Empty when none is published. */
   async topics(specialtyId: string | null): Promise<MapTopic[]> {
-    const map = await this.maps.liveMap(this.catalogue.learningSpecialtyId(specialtyId));
-    if (!map) return [];
-    return map.chapters.flatMap((c) =>
-      c.topics.map((t) => ({
-        slug: t.slug,
-        title: t.title,
-        chapter: { number: c.number, title: c.title },
-        order: t.order,
-        highYield: t.highYield,
-        segments: t.segments,
-        sections: t.sections,
-        checks: t.checks,
-      })),
-    );
+    return topicsOf(await this.map(specialtyId));
   }
 
   /**

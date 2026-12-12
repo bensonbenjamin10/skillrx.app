@@ -52,7 +52,7 @@ const upsertBook = writeTool({
 const upsertChapter = writeTool({
   name: 'upsert_chapter',
   title: 'Add or update a chapter',
-  description: 'Creates or updates a chapter of a book (number, title, page range). The book must exist.',
+  description: 'Creates or updates a chapter of a book (number, title, page range, and the part of the book it sits in, which the Library groups by). The book must exist. Leave part out to keep the one it has.',
   capability: 'content.write',
   tier: 'draft',
   input: UpsertChapterBody.extend({ book: Slug, number: z.number().int().min(1).max(999_999) }),
@@ -62,6 +62,7 @@ const upsertChapter = writeTool({
       facts: [
         { label: 'Title', value: body.title },
         { label: 'Pages', value: `${body.pages.from}${body.pages.to ? `–${body.pages.to}` : ''}` },
+        ...(body.part !== undefined ? [{ label: 'Part', value: body.part ?? 'None' }] : []),
       ],
       impact: 'The catalogue changes. Notes already live keep the chapter details they were signed off with.',
       warnings: [],

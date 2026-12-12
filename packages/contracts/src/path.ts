@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DailyMinutes, SegmentId } from './curriculum';
+import { libraryRoutes } from './library';
 import { route } from './route';
 
 /** Where a doctor resumes onboarding: the stage step, the goal step, or done (home). */
@@ -243,4 +244,5 @@ export const pathRoutes = {
   today: route({ method: 'GET', path: '/v1/today', response: TodayResponse, auth: true }),
   previewSwitch: route({ method: 'POST', path: '/v1/path/switch/preview', body: SwitchBody, response: SwitchPreviewResponse, auth: true }),
   goalHistory: route({ method: 'GET', path: '/v1/path/history', response: GoalHistoryResponse, auth: true }),
+  ...libraryRoutes,
 } as const;

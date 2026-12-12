@@ -2,12 +2,14 @@ import { Module } from '@nestjs/common';
 import { ContentModule } from '../content';
 import { CurriculumModule } from '../curriculum';
 import { LearningModule } from '../learning';
+import { LibraryController } from './http/library.controller';
 import { ProfileController } from './http/profile.controller';
 import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
 import { GOAL_HISTORY, PROFILES, REMINDER_AUDIENCE, REMINDERS } from './repository/profiles';
 import { DrizzleProfiles } from './repository/profiles.repository';
 import { DoctorZoneService } from './service/doctor-zone.service';
+import { LibraryService } from './service/library.service';
 import { PlanSources } from './service/plan-sources.service';
 import { ReminderAudienceService } from './service/reminder-audience.service';
 import { ProfileService } from './service/profile.service';
@@ -32,8 +34,8 @@ export class PathCoreModule {}
  */
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
-  controllers: [ProfileController, TodayController, SwitchController],
-  providers: [ProfileService, TodayService, PlanSources, SwitchService],
+  controllers: [ProfileController, TodayController, SwitchController, LibraryController],
+  providers: [ProfileService, TodayService, PlanSources, SwitchService, LibraryService],
   // Engagement's reminder reads Today and the reminder audience (R1-13).
   exports: [PathCoreModule, TodayService],
 })

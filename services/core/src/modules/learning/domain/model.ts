@@ -19,6 +19,9 @@ export interface StoredAttempt {
 
 export type NewAttempt = Omit<StoredAttempt, 'counted'>;
 
+/** A counted answer to an in-note question, as a reading state needs it (domain/shelf.ts). */
+export type CountedCheck = Pick<StoredAttempt, 'topicSlug' | 'questionId' | 'correct' | 'correctOption'>;
+
 export interface StoredPosition {
   blockId: string;
   topicVersion: number;

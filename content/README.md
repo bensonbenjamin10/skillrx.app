@@ -7,7 +7,7 @@ imported as a draft and signed off by hash (`docs/domains/content.md`, D-19).
 
 | File | What |
 | --- | --- |
-| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter carries a `verify` note: chapter numbers other than 20 and **all page ranges are unverified estimates** to be checked against the licensed copy before import. |
+| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter names its `part` of the book ("Infectious diseases"), which the Library groups by, and carries a `verify` note: chapter numbers other than 20 and **all page ranges are unverified estimates** to be checked against the licensed copy before import. |
 | `medicine/fever-of-unknown-origin.json` | **The taster** (Ch. 20). Carries the Welcome pearl and the "salmon rash, ferritin 8,000" quick check. |
 | `medicine/infective-endocarditis.json` | Duke-ISCID 2023, ESC 2023. |
 | `medicine/community-acquired-pneumonia.json` | ATS/IDSA 2019, ICS/NCCP 2012. |
