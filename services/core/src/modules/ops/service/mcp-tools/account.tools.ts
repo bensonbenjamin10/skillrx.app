@@ -83,7 +83,7 @@ const health = readTool({
 const checkAi = readTool({
   name: 'check_ai',
   title: 'Check Rx’s AI',
-  description: 'Whether Rx’s AI model (Gemini) answers on this SkillRx API: one tiny test call, kept for a minute. Says which model answered and how fast, or why it did not.',
+  description: 'Whether Rx’s AI model (Gemini) and search’s embedding model answer on this SkillRx API: one tiny test call each, kept for a minute. Says which models answered and how fast, or why not.',
   capability: 'ops.read',
   tier: 'read',
   input: z.object({}),
@@ -91,14 +91,15 @@ const checkAi = readTool({
     const p = await callJson<AiProbeResponse>(api, { method: 'GET', path: '/v1/admin/ai/probe' });
     const why = !p.configured ? 'No AI key is set on this deployment' : (p.code ?? 'unknown');
     return {
-      summary: p.ok ? `Rx's AI answered (${p.model}, ${p.latencyMs} ms).` : `Rx's AI did not answer: ${why}.`,
+      summary: `${p.ok ? `Rx's AI answered (${p.model}, ${p.latencyMs} ms).` : `Rx's AI did not answer: ${why}.`}${p.embed && !p.embed.ok ? ` Search's model did not answer: ${p.embed.code ?? 'unknown'}.` : ''}`,
       view: {
         kind: 'card',
         title: p.ok ? 'Rx’s AI answers' : 'Rx’s AI is not answering',
-        tone: p.ok ? 'good' : 'danger',
-        facts: p.ok
-          ? [{ label: 'Model', value: p.model ?? '—' }, { label: 'Answered in', value: `${p.latencyMs} ms` }]
-          : [{ label: 'Why', value: why }],
+        tone: !p.ok ? 'danger' : p.embed && !p.embed.ok ? 'warn' : 'good',
+        facts: [
+          ...(p.ok ? [{ label: 'Model', value: p.model ?? '—' }, { label: 'Answered in', value: `${p.latencyMs} ms` }] : [{ label: 'Why', value: why }]),
+          ...(p.embed ? [{ label: 'Search model', value: p.embed.ok ? `${p.embed.model ?? '—'}, ${p.embed.latencyMs} ms` : `not answering: ${p.embed.code ?? 'unknown'}` }] : []),
+        ],
       },
       data: p,
     };
