@@ -46,7 +46,7 @@ export function statusLine(n: Standing, withWeek = true): { lead: string | null;
 export const chapterLine = (n: LibraryNote): string => `Ch ${n.chapter.number} · ${pages(n.chapter.pages)}`;
 
 /** A subject opened while the doctor's own has no notes yet: the line that says so, beside the way back. */
-export const meanwhileLine = (l: Library): string => `You’re in ${l.subject.name} while your own subject’s notes are written.`;
+export const meanwhileLine = (subject: string): string => `You’re in ${subject} while your own subject’s notes are written.`;
 export const BACK_TO_OWN = 'Back to your subject';
 
 /** What a screen reader hears for a row: the title, where the doctor stands, the chapter. */

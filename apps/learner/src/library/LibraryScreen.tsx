@@ -29,7 +29,7 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
 export function LibraryScreen() {
   // Null: the doctor's own subject; set when they open another subject's notes meanwhile.
   const [subject, setSubject] = useMeanwhileSubject();
-  const { load, retry, refresh, refreshing, stale } = useLibrary(subject);
+  const { load, retry, refresh, refreshing, stale } = useLibrary(subject?.id ?? null);
   const online = useOnline();
   const layout = useAppLayout();
   const [picked, setPicked] = useState<string | null>(null);
@@ -57,9 +57,10 @@ export function LibraryScreen() {
         {listed ? <Text style={styles.sub}>{headerLine(listed, layout.layoutClass === 'phone')}</Text> : null}
         {/* The book's line, as a shape while loading, and its room in every other state (a failure, notes on the way), so the first card never moves. */}
         {listed ? null : <View style={load.state === 'loading' ? styles.subBone : styles.subRoom} />}
-        {listed && toOwn ? (
+        {/* In a subject opened meanwhile, in every state: the line stands while its list loads, so the list never drops under it. */}
+        {subject && toOwn ? (
           <View style={styles.meanwhile}>
-            <Text style={styles.sub}>{meanwhileLine(listed)}</Text>
+            <Text style={styles.sub}>{meanwhileLine(listed?.subject.name ?? subject.name)}</Text>
             <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
           </View>
         ) : null}
@@ -74,8 +75,7 @@ export function LibraryScreen() {
             failure={load.state === 'failed' ? load.failure : null}
             onRetry={retry}
             coming={library ?? undefined}
-            onElsewhere={library?.elsewhere ? () => setSubject(library.elsewhere!.id) : undefined}
-            onOwn={load.state === 'failed' ? toOwn : undefined}
+            onElsewhere={library?.elsewhere ? () => setSubject({ id: library.elsewhere!.id, name: library.elsewhere!.name }) : undefined}
           />
         </AppScreen>
         {sheets}

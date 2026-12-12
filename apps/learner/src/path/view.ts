@@ -55,8 +55,9 @@ export const weekLabel = (w: PathWeek): string => `${weekTitle(w).replace(' · '
  * This week's unread topics from earlier weeks, counted and not listed: "+3 more from earlier weeks, in the Library".
  * The line is a door to the Library, where every one of them is, so the count is never a dead end.
  */
-export const leftoverLine = (n: number): { count: string; door: string } => ({ count: `+${n} more from earlier weeks, in `, door: 'the Library' });
-export const leftoverLabel = (n: number): string => `${n} more ${n === 1 ? 'topic' : 'topics'} from earlier weeks, not listed here. Opens the Library`;
+export const leftoverLine = (n: number): { count: string; door: string } => ({ count: `+${n} more from earlier weeks, in `, door: 'the\u00A0Library' });
+/** The button's name is the words on it (a doctor using voice control says what they see); its role says it opens. */
+export const leftoverLabel = (n: number): string => `+${n} more from earlier weeks, in the Library`;
 
 /** What a screen reader hears for a note's row: the title and where the doctor stands. */
 export function noteLabel(n: PathNote): string {
@@ -100,6 +101,17 @@ export function stepsOf(p: PathPlan, all: boolean): Step[] {
   }
   if (mock) steps.push({ kind: 'mock', date: mock });
   return steps;
+}
+
+/** A step's mark on the rail. A week behind with nothing read is a small grey dot, never the ring of a week to come. */
+export type StepMark = 'read' | 'here' | 'open' | 'empty' | 'mock';
+export function markOf(s: Step): StepMark {
+  if (s.kind === 'mock') return 'mock';
+  if (s.kind === 'before') return 'read';
+  if (s.kind === 'earlier') return s.read ? 'read' : 'empty';
+  if (s.week.when === 'here') return 'here';
+  if (s.week.when === 'ahead') return 'open';
+  return s.week.read ? 'read' : 'empty';
 }
 
 export const beforeLine = (read: number): string => `${topics(read)} read`;

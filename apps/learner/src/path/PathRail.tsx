@@ -1,11 +1,11 @@
 import type { PathPlan } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PathNoteRow } from './PathNoteRow';
 import { RAIL_WIDTH, RailMark, type RailMarkKind } from './RailMark';
-import { beforeLine, earlierLine, earlierTitle, leftoverLabel, leftoverLine, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
+import { beforeLine, earlierLine, earlierTitle, leftoverLabel, leftoverLine, markOf, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
 
 interface Props {
   plan: PathPlan;
@@ -30,7 +30,6 @@ function RailStep({ mark, last, children }: { mark: RailMarkKind; last: boolean;
   );
 }
 
-// A week behind with nothing read is a small grey dot, never the ring of a week still to come.
 /** "+48 more from earlier weeks, in the Library": the count, and the way to the notes it counts (a button, as "Open the Library" is). */
 function Leftover({ n, onPress }: { n: number; onPress: () => void }) {
   const line = leftoverLine(n);
@@ -44,14 +43,6 @@ function Leftover({ n, onPress }: { n: number; onPress: () => void }) {
   );
 }
 
-const markOf = (s: Step): RailMarkKind => {
-  if (s.kind === 'mock') return 'mock';
-  if (s.kind === 'before') return 'read';
-  if (s.kind === 'earlier') return s.read ? 'read' : 'empty';
-  if (s.week.when === 'here') return 'here';
-  if (s.week.when === 'ahead') return 'open';
-  return s.week.read ? 'read' : 'empty';
-};
 const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : s.kind);
 
 /**
@@ -133,7 +124,7 @@ const styles = StyleSheet.create({
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   notes: { paddingTop: space.sm },
   // Level with the rows' words: past the row's mark and its gap. A touch target of its own.
-  leftover: { minHeight: 44, justifyContent: 'center', paddingLeft: 38, paddingRight: space.sm, borderRadius: radius.md },
+  leftover: { minHeight: touchTarget, justifyContent: 'center', paddingLeft: 38, paddingRight: space.sm, borderRadius: radius.md },
   leftoverText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   door: { fontFamily: font.uiSemibold, color: color.tealText },
   pressed: { opacity: 0.7 },

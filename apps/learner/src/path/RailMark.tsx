@@ -1,7 +1,8 @@
 import { color } from '@skillrx/tokens';
 import { StyleSheet, View } from 'react-native';
+import type { StepMark } from './view';
 
-export type RailMarkKind = 'read' | 'here' | 'open' | 'empty' | 'mock';
+export type RailMarkKind = StepMark;
 
 /**
  * A step's mark on the Path's rail (boards Path*): a week with reading in it a filled circle with a tick; this week a

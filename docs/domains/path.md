@@ -255,7 +255,7 @@ and when they finish.
   Today) and "Exit exam, May 2027 · 154 days to go"; the progress card ("2 of 5 topics read", a bar, "On pace" or a
   quiet "Catching up", Rx's line); then the rail of weeks: past weeks with what was read ("2 read · titles", or
   "Nothing read"), this week marked "You are here" with its notes as rows that open them (the Library's marks and
-  words) and "+48 from earlier weeks" for leftovers, the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
+  words) and "+48 more from earlier weeks, in the Library" for leftovers (it opens the Library), the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
   mock as a milestone. Past weeks older than the last two fold into "Weeks 1–4" with Show, which stays as their
   heading with Hide once open; topics read on an earlier plan lead the rail as "Before this plan". Two columns (a
   tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the progress

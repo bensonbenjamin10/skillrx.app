@@ -32,6 +32,36 @@ const path = (today: string, finished: Finished[] = [], shelf: ShelfEntry[] = []
 const read = (slug: string, date: string): Finished => ({ slug, date, readingSeconds: null });
 const rail = (o: ReturnType<typeof path>['out']) => o.weeks.map((w) => [w.week, w.when, `${w.read}/${w.total}`, `${w.notes.map((n) => `${n.slug}:${n.state}`).join(' ')}${w.earlier ? ` +${w.earlier}` : ''}`]);
 
+// What the Path's card and its weeks can never disagree on, over many plans (a seeded sweep: the same every run).
+describe('the Path, over many plans', () => {
+  it('counts the same topics in the card and the weeks, and leftovers always mean behind', () => {
+    let seed = 12345;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+    const int = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
+    const day = (n: number) => new Date(Date.parse(`${START}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+    let leftovers = 0;
+    for (let run = 0; run < 1500; run += 1) {
+      const chapters = Array.from({ length: int(0, 14) }, (_, c) => chapter(c + 1, rnd() < 0.5 ? null : `Part ${c % 3}`, ...Array.from({ length: int(1, 3) }, (_, k) => topic(`t${c}-${k}`, int(3, 60), rnd() < 0.5))));
+      const m: BookToc = { ...map, chapters };
+      const elapsed = rnd() < 0.15 ? 0 : int(0, 80);
+      const finished: Finished[] = chapters.flatMap((c) => c.topics).filter(() => rnd() < rnd()).map((t) => read(t.slug, day(int(rnd() < 0.2 ? -20 : 0, elapsed))));
+      const { out } = path(day(elapsed), finished, [], m);
+      const here = out.weeks.find((w) => w.when === 'here');
+      const where = `run ${run}, day ${elapsed}`;
+      expect(out.weeks.reduce((n, w) => n + w.total, out.before), where).toBe(out.topicsTotal);
+      expect(out.weeks.reduce((n, w) => n + w.read, out.before), where).toBe(out.topicsRead);
+      expect(out.weeks.every((w) => w.earlier === (w.when === 'here' ? w.total - w.notes.length : 0)), where).toBe(true);
+      if (here?.earlier) {
+        leftovers += 1;
+        // The leftovers and the next read were all placed before this week: at least that many behind, never "on pace".
+        expect([out.onPace, out.behind > here.earlier], where).toEqual([false, true]);
+      }
+      if (elapsed === 0) expect([out.onPace, out.behind, here?.earlier ?? 0], where).toEqual([null, 0, 0]);
+    }
+    expect(leftovers).toBeGreaterThan(100);
+  });
+});
+
 describe('the Path', () => {
   it('lays the whole plan by week from the day it started: this week, then the weeks ahead where the schedule puts each note', () => {
     const { out } = path('2026-12-01');

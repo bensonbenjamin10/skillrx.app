@@ -10,19 +10,20 @@ export interface StatusStripProps {
   action?: { label: string; onPress: () => void };
 }
 
-/** The strip's height: a touch target, so its link needs no room of its own. */
+/** The strip's least height: a touch target, so its link needs no room of its own. Longer words make it taller. */
 export const STATUS_STRIP_HEIGHT = 44;
 
 /**
- * A non-blocking status over content that is still there (round 2, A54): one 44-pt amber-tinted line, with at most one
- * link. Its words are whole sentences, so on a phone they may take a second line rather than be cut short. It reads as
- * status, never as content: no card, no title, nothing to dismiss. Announced politely.
+ * A non-blocking status over content that is still there (round 2, A54): one amber-tinted strip, 44 pt at least, with
+ * at most one link. Its words are whole sentences and are never cut short: on a narrow phone, or with large text, they
+ * take as many lines as they need and the strip grows. It reads as status, never as content: no card, no title,
+ * nothing to dismiss. Announced politely.
  */
 export function StatusStrip({ text, action }: StatusStripProps) {
   return (
     <View style={styles.strip} {...announceProps('status', Platform.OS === 'web')}>
       <View style={styles.dot} />
-      <Text style={styles.text} numberOfLines={2}>{text}</Text>
+      <Text style={styles.text}>{text}</Text>
       {action ? <Button variant="link" label={action.label} onPress={action.onPress} /> : null}
     </View>
   );

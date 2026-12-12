@@ -46,7 +46,7 @@ describe('the Library’s words', () => {
   });
 
   it('in a subject opened meanwhile, says so beside the way back', () => {
-    expect(meanwhileLine(library({ own: false }))).toBe('You’re in Medicine while your own subject’s notes are written.');
+    expect(meanwhileLine(library({ own: false }).subject.name)).toBe('You’re in Medicine while your own subject’s notes are written.');
     expect(BACK_TO_OWN).toBe('Back to your subject');
   });
 

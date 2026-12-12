@@ -82,7 +82,7 @@ export function PathScreen() {
     <>
       <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
-        <View style={[styles.stack, narrow ? styles.narrow : null]}>
+        <View style={[styles.stack, narrow ? styles.narrow : null, !laid && !loading ? styles.lift : null]}>
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
@@ -115,8 +115,9 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
-  // A state's card is the page's body (a wider gap under the head than the progress card's, which is in the head):
-  // the line's room less that difference, so the card starts exactly where the progress card does.
-  subRoom: { height: type.label.line - (space.xl - space.lg) },
+  subRoom: { height: type.label.line },
+  // A state's card is the page's body, a wider gap under the head than the progress card's (which is in the head):
+  // lifted by that difference, so it starts exactly where the progress card does.
+  lift: { marginTop: space.lg - space.xl },
   stack: { gap: space.lg },
 });
