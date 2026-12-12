@@ -160,8 +160,10 @@ Every block has `type`, an `id` and optionally `page` (`{ "from": 134 }` or `{ "
 segment the topic serves). These are the 17 block types of schema version 2.
 
 **Parts have ids** (ADR-0008 §2): table rows, list items, summary points, case steps, image labels and video chapters,
-like algorithm nodes. A part id is unique within its block and kept across versions, as block ids are: recall cards
-(`sourcePart`), search, listen mode, ink and Rx point at `block#part`.
+like algorithm nodes. A part id is unique within its block and should be kept across versions, as block ids are:
+recall cards (`sourcePart`), search, listen mode, ink and Rx will point at `block#part`. Sign-off does not enforce part-id
+stability yet (`acceptRemovedPartIds`, ADR-0008 §2); it will with the first feature that anchors to a part. The five
+pilots keep the positional ids their live v1 versions are read with (`r1…`, `i1…`, `p1…`, `s1…`).
 
 | `type` | Fields | Use |
 | --- | --- | --- |

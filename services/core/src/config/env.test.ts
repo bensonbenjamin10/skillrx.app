@@ -45,7 +45,7 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...base, ADMIN_PHONES: '9800000001' })).toThrow(/ADMIN_PHONES/);
   });
 
-  it('reads CONTENT_ASSET_HOSTS as lowercase hostnames; empty means the default list', () => {
+  it('reads CONTENT_ASSET_HOSTS as lowercase hostnames; empty means none', () => {
     expect(loadEnv(base).CONTENT_ASSET_HOSTS).toEqual([]);
     expect(loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'Upload.Wikimedia.org, assets.example.org,' }).CONTENT_ASSET_HOSTS).toEqual(['upload.wikimedia.org', 'assets.example.org']);
     expect(() => loadEnv({ ...base, CONTENT_ASSET_HOSTS: 'https://x.org' })).toThrow(/CONTENT_ASSET_HOSTS/);

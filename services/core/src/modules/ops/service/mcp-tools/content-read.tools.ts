@@ -1,4 +1,4 @@
-import type { AuditEntry, BookList, CardReportList, TopicRead, ValidateResponse } from '@skillrx/contracts';
+import { type AuditEntry, type BookList, type CardReportList, mediaNotLiveYet, type TopicRead, type ValidateResponse } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, readTool } from '../mcp-tool-types';
@@ -73,6 +73,7 @@ const getTopicDraft = readTool({
   async run({ api }, { slug, includeDocument }) {
     const d = await getDraft(api, slug);
     const doc = d.draft.document;
+    const media = mediaNotLiveYet(doc.blocks);
     return {
       summary: `Draft v${d.draft.version} of ${d.topic.title}, hash ${d.draft.contentHash}. Learners see: ${STATE_WORDS[d.topic.learnerState]}.`,
       view: {
@@ -85,6 +86,7 @@ const getTopicDraft = readTool({
           { label: 'Updated', value: when(d.draft.updatedAt) },
           { label: 'Contents', value: `${doc.blocks.length} blocks · ${doc.questions.length} questions · ${doc.cards.length} cards` },
           { label: 'Against live', value: changeLine(d.changes) },
+          ...(media.length ? [{ label: 'Cannot be signed off yet', value: `${media.length} media block(s) or slot(s): ${media.map((m) => m.message).join('; ')}` }] : []),
           { label: 'Source', value: `${d.topic.book} ch. ${doc.topic.chapter}, pp. ${doc.source.pages.from}${doc.source.pages.to ? `–${doc.source.pages.to}` : ''}; drafted by ${doc.drafting.model}` },
         ],
         table: { columns: ['Outline', 'Block'], rows: outline(doc) },

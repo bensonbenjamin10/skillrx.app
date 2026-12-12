@@ -186,6 +186,12 @@ describe('sign-off is of the bytes reviewed, under the rules in force', () => {
     expect(read.status).toBe(200);
     const table = read.json.blocks.find((b: Json) => b.type === 'table');
     expect(table.rows.map((r: Json) => r.id)).toEqual(['r1', 'r2']);
+    // The doctor reads it through: position on an upgraded block, then finish.
+    const now = new Date().toISOString();
+    expect((await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: table.id, at: now, sentAt: now }, doctor)).status).toBe(200);
+    const last = read.json.blocks.at(-1).id as string;
+    expect((await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: now, sentAt: now }, doctor)).status).toBe(200);
+    expect((await call('POST', `/v1/learning/topics/${slug}/complete`, {}, doctor)).status).toBe(200);
     // A v2 revision that keeps the positional ids keeps everything anchored; the stored v1 row is untouched.
     expect((await ship(doc(slug, (d) => (d.topic.title = 'Revised as v2')))).status).toBe(200);
     const [stored] = await sql<{ n: number }[]>`select count(*)::int as n from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${slug} and v.document->>'schemaVersion' = '1'`;

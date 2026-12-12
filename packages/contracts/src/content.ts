@@ -144,7 +144,8 @@ export type AdminTopicDetail = z.infer<typeof AdminTopicDetail>;
 export const BlockIdChanges = z.object({ kept: z.array(z.string()), added: z.array(z.string()), removed: z.array(z.string()) });
 
 /**
- * A draft as stored. `document` is the field-by-field shape, not re-cross-checked: a stored draft that a since
+ * A draft as stored, read as v2: a draft stored as v1 is shown upgraded (positional part ids), while `contentHash` stays
+ * the hash of the stored v1 document, the one a sign-off names. `document` is the field-by-field shape, not re-cross-checked: a stored draft that a since
  * tightened rule refuses is still shown (publish re-checks it and says what to fix).
  */
 export const AdminDraft = z.object({

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Obj } from './schema-mode';
+import { type Obj, strictObject } from './schema-mode';
 
 /**
  * The media blocks of a note (ADR-0008 §1 and §3, schema version 2): images, labelled images, video, Alpha active
@@ -15,23 +15,23 @@ const line = (max: number) => z.string().min(1).max(max);
 /** Seconds into a video. Two hours is far past the 30-minute budget, so a typo in minutes is caught by the budget. */
 export const Seconds = z.number().int().min(0).max(7200);
 
-/** An addressable place in a note: a block, or a part of one, written `block#part` ("ie-duke#row-major-1"). */
-export const Anchor = z.object({ block: Id, part: Id.optional() }).strict();
-export type Anchor = z.infer<typeof Anchor>;
-/** A range of a video block in this note: a chapter, or from/to seconds (both inside the video), or the whole video. */
-export const PlayRange = z.object({ block: Id, chapter: Id.optional(), from: Seconds.optional(), to: Seconds.optional() }).strict();
-export type PlayRange = z.infer<typeof PlayRange>;
-
-/** A media library entry by our id, pinned by its manifest hash (image: the file's sha256). */
-export const MediaPin = z.object({ id: Id, sha256: Hash }).strict();
-
 /** Licences we accept. SkillRx is paid, so a non-commercial licence is never on this list (ADR-0008 §3). */
 export const MEDIA_LICENCES = ['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'youtube-embed'] as const;
 export const MEDIA_ORIGINS = ['licensed-book', 'open-licence', 'own', 'redrawn', 'commissioned', 'partner', 'youtube'] as const;
 
-/** Where a media block came from and under what licence. `credit` is the line learners see. */
-export const MediaSource = z
-  .object({
+/**
+ * The small objects links and media are made of, built per mode like every content schema (./schema-mode): strict for
+ * authoring, stripping unknown keys for reading, so a field added to one later never breaks an older reader.
+ */
+export function defineLinks(obj: Obj) {
+  /** An addressable place in a note: a block, or a part of one, written `block#part` ("ie-duke#row-major-1"). */
+  const Anchor = obj({ block: Id, part: Id.optional() });
+  /** A range of a video block in this note: a chapter, or from/to seconds (inside the video), or the whole video. */
+  const PlayRange = obj({ block: Id, chapter: Id.optional(), from: Seconds.optional(), to: Seconds.optional() });
+  /** A media library entry by our id, pinned by its manifest hash (image: the file's sha256). */
+  const MediaPin = obj({ id: Id, sha256: Hash });
+  /** Where a media block came from and under what licence. `credit` is the line learners see. */
+  const MediaSource = obj({
     origin: z.enum(MEDIA_ORIGINS),
     title: line(300),
     author: line(200).optional(),
@@ -45,15 +45,17 @@ export const MediaSource = z
     page: z.number().int().positive().optional(),
     credit: line(300),
     retrievedAt: z.iso.date(),
-  })
-  .strict();
-export type MediaSource = z.infer<typeof MediaSource>;
+  });
+  return { Anchor, PlayRange, MediaPin, MediaSource };
+}
+export type Links = ReturnType<typeof defineLinks>;
 
 /** What a media slot asks for: the block that will replace it. */
 export const MEDIA_WANTS = ['image', 'labelled-image', 'video', 'active-lesson'] as const;
 
 /** The media blocks for one mode. `base` is every block's id, page and segments; `RichText` is that mode's text. */
-export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: Obj, base: B, RichText: R) {
+export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: Obj, base: B, RichText: R, links: Links) {
+  const { MediaPin, MediaSource } = links;
   const block = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) => obj({ type: z.literal(type), ...base, ...shape });
 
   /** What `image` and `labelled-image` share: our stored copy by hash, alt text, caption, source and licence. */
@@ -115,3 +117,9 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
 
   return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, ActiveLessonBlock, MediaSlotBlock };
 }
+
+/** The authoring (strict) links, for use outside a block schema. */
+export const { Anchor, PlayRange, MediaPin, MediaSource } = defineLinks(strictObject);
+export type Anchor = z.infer<typeof Anchor>;
+export type PlayRange = z.infer<typeof PlayRange>;
+export type MediaSource = z.infer<typeof MediaSource>;

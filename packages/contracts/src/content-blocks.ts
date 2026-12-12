@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { SegmentId } from './curriculum';
 import { type Obj, strictObject, stripObject } from './schema-mode';
-import { Anchor, defineMedia, PlayRange } from './content-media';
+import { defineLinks, defineMedia } from './content-media';
 
 /**
  * The typed blocks a topic note is made of (canon 07, part 1). Defined ONCE here: the importer validates against it
@@ -27,7 +27,8 @@ export const Sha256 = z.string().regex(/^[0-9a-f]{64}$/, 'a sha256 is 64 lowerca
  * The block schemas, built twice from this one set of definitions: strict for authoring (import, validate), and
  * stripping unknown keys for reading (see ./schema-mode).
  */
-function defineBlocks(obj: Obj) {
+function defineBlocks(obj: Obj, readsV1 = false) {
+  const links = defineLinks(obj);
   /**
    * One run of inline text. `concept` links the run to a concept (by slug) for the peek card (R1-20); the pipeline
    * builds those links from the curriculum map, never live.
@@ -38,9 +39,9 @@ function defineBlocks(obj: Obj) {
     italic: z.literal(true).optional(),
     concept: Slug.optional(),
     /** A place in this note (v2, ADR-0008 §2): "see the Duke table, row 3". */
-    go: Anchor.optional(),
+    go: links.Anchor.optional(),
     /** A range of a video in this note (v2): "watch the murmur, 0:40–1:10". At most one of concept, go and play. */
-    play: PlayRange.optional(),
+    play: links.PlayRange.optional(),
   });
 
   /** Rich inline text: a list of spans. A plain string is accepted on import as one unstyled span. */
@@ -87,6 +88,18 @@ function defineBlocks(obj: Obj) {
    * ("Infective · … · …"), so a phone may draw each row as a card titled by it. Leave it off when the columns are
    * independent lists (major and minor criteria): a card titled by one column would pair cells that are not a pair.
    */
+  /**
+   * Reading only (`readsV1`): a learner build may meet a core that still serves v1 parts (no ids) during a deploy, so
+   * the read schema gives a part without an id the positional id the API's upgrade gives it (`r1…`, `i1…`, `p1…`,
+   * `s1…`; ./content-upgrade). Authoring never does: import takes v2 only.
+   */
+  const parts = <S extends z.ZodType>(schema: S, prefix: string, key: string): S => {
+    if (!readsV1) return schema;
+    const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+    const up = (x: unknown, i: number) => (isObj(x) ? ('id' in x || key === 'cells' || key === 'text' ? x : { id: `${prefix}${i + 1}`, ...x }) : { id: `${prefix}${i + 1}`, [key]: x });
+    return z.preprocess((xs) => (Array.isArray(xs) ? xs.map(up) : xs), schema) as unknown as S;
+  };
+
   /** v2 gives every part an id (ADR-0008 §2): table rows, list items, summary points and case steps. */
   const Cells = z.array(RichText).min(1).max(8);
   const Item = obj({ id: ContentId, text: RichText });
@@ -94,10 +107,10 @@ function defineBlocks(obj: Obj) {
     caption: z.string().min(1).max(300).optional(),
     rowHeaders: z.boolean().optional(),
     columns: z.array(z.string().min(1).max(120)).min(1).max(8),
-    rows: z.array(obj({ id: ContentId, cells: Cells })).min(1).max(60),
+    rows: parts(z.array(obj({ id: ContentId, cells: Cells })).min(1).max(60), 'r', 'cells'),
   });
 
-  const ListBlock = block('list', { style: z.enum(['bullet', 'number']), items: z.array(Item).min(1).max(40) });
+  const ListBlock = block('list', { style: z.enum(['bullet', 'number']), items: parts(z.array(Item).min(1).max(40), 'i', 'text') });
   /** A mnemonic and what it stands for. Mnemonics become cards automatically. */
   const MnemonicBlock = block('mnemonic', { mnemonic: z.string().min(1).max(120), expansion: RichText });
   /**
@@ -110,7 +123,8 @@ function defineBlocks(obj: Obj) {
     steps: z
       .array(obj({ id: ContentId, prompt: RichText, questionId: ContentId.optional(), reveal: RichText }))
       .min(1)
-      .max(12),
+      .max(12)
+      .apply((steps) => parts(steps, 's', 'prompt')),
   });
   /** An in-note question: shows one of the topic's questions here. It must sit one or two blocks after what it tests. */
   const QuestionBlock = block('question', { questionId: ContentId });
@@ -128,8 +142,8 @@ function defineBlocks(obj: Obj) {
   });
   const AlgorithmBlock = block('algorithm', { title: z.string().min(1).max(200).optional(), nodes: z.array(AlgorithmNode).min(1).max(30) });
   /** The topic's summary points. */
-  const SummaryBlock = block('summary', { points: z.array(Item).min(1).max(20) });
-  const { ImageBlock, LabelledImageBlock, VideoBlock, ActiveLessonBlock, MediaSlotBlock } = defineMedia(obj, base, RichText);
+  const SummaryBlock = block('summary', { points: parts(z.array(Item).min(1).max(20), 'p', 'text') });
+  const { ImageBlock, LabelledImageBlock, VideoBlock, ActiveLessonBlock, MediaSlotBlock } = defineMedia(obj, base, RichText, links);
 
   const Block = z.discriminatedUnion('type', [
     HeadingBlock,
@@ -171,10 +185,7 @@ export type RichText = z.infer<typeof RichText>;
 export type PageRef = z.infer<typeof PageRef>;
 
 /** The same blocks for reading: an unknown key is dropped, never refused (TopicRead, recall cards). */
-export const { Span: ReadSpan, RichText: ReadRichText, PageRef: ReadPageRef, Block: ReadBlock } = defineBlocks(stripObject);
-
-/** The block types that hold media (ADR-0008 §1). Publish refuses a media-slot, and media the library does not hold ready. */
-export const MEDIA_BLOCK_TYPES = ['image', 'labelled-image', 'video', 'active-lesson'] as const;
+export const { Span: ReadSpan, RichText: ReadRichText, PageRef: ReadPageRef, Block: ReadBlock } = defineBlocks(stripObject, true);
 
 export type Block = z.infer<typeof Block>;
 export type BlockInput = z.input<typeof Block>;

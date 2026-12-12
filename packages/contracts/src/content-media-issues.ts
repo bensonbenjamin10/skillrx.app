@@ -108,6 +108,7 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
   const anchorProblem = (block: string, part: string | undefined): string | null => {
     if (!blocks.has(block)) return `no block "${block}" in this topic`;
     if (part !== undefined && !parts.get(block)!.has(part)) return `block "${block}" has no part "${part}"`;
+    if (blocks.get(block)!.type === 'media-slot') return `"${block}" is a media slot; link to the block that replaces it`;
     return null;
   };
 
@@ -127,7 +128,7 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
         if (play.chapter !== undefined && (play.from !== undefined || play.to !== undefined)) add([...path, 'play'], 'a play range is a chapter or from/to, not both');
         if (play.chapter !== undefined && !parts.get(play.block)!.has(play.chapter)) add([...path, 'play', 'chapter'], `video "${play.block}" has no chapter "${play.chapter}"`);
         const dur = v.durationSec as number;
-        if (play.from !== undefined && play.to !== undefined && play.to <= play.from) add([...path, 'play'], 'a play range ends after it starts');
+        if (play.to !== undefined && play.to <= (play.from ?? 0)) add([...path, 'play'], 'a play range ends after it starts');
         if ((play.to ?? 0) > dur || (play.from ?? 0) >= dur) add([...path, 'play'], `the range runs past the video's ${dur} s`);
       }
     }
@@ -137,6 +138,23 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
     if (c.sourcePart === undefined || !blocks.has(c.sourceBlockId)) return;
     const problem = anchorProblem(c.sourceBlockId, c.sourcePart);
     if (problem) add(['cards', i, 'sourcePart'], problem);
+  });
+}
+
+/** The block types that hold media (ADR-0008 §1). */
+export const MEDIA_BLOCK_TYPES = ['image', 'labelled-image', 'video', 'active-lesson'] as const;
+
+/**
+ * What sign-off refuses about media, one line per block (ADR-0008 §1, §11): a media slot is a draft's plan, never
+ * something learners see; and media blocks need the media library (`content.media`, its pins and the reader's media
+ * views), which is not built yet. The server's publish and the admin connector's preview use this one rule.
+ */
+export function mediaNotLiveYet(blocks: ReadonlyArray<{ id: string; type: string; wants?: string; teaches?: string }>): Array<{ index: number; message: string }> {
+  const media = new Set<string>(MEDIA_BLOCK_TYPES);
+  return blocks.flatMap((b, index) => {
+    if (b.type === 'media-slot') return [{ index, message: `"${b.id}" is a media slot (${b.wants}: ${b.teaches}); replace it with the ${b.wants} or remove it before sign-off` }];
+    if (media.has(b.type)) return [{ index, message: `"${b.id}" is a ${b.type}; media cannot go live until the media library is built (ADR-0008 §4)` }];
+    return [];
   });
 }
 

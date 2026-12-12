@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { mediaSlots, TopicDocument, TopicDocumentShapeV1, TopicRead, upgradeStored, upgradeV1, UpgradeRefused, type TopicDocumentInput } from './index';
+import { mediaSlots, ReadBlock, ReadSpan, TopicDocument, TopicDocumentShapeV1, TopicRead, upgradeStored, upgradeV1, UpgradeRefused, type TopicDocumentInput } from './index';
 
 /** A minimal valid v2 document (fictional, not medical content) that media blocks are added to. */
 const doc = (edit: (d: TopicDocumentInput) => void = () => undefined): unknown => {
@@ -83,6 +84,9 @@ describe('media blocks (ADR-0008)', () => {
     expect(paths(say({ play: { block: 'tb' } }))).toEqual(['blocks.0.content.0.play.block']);
     expect(paths(say({ play: { block: 'vd', chapter: 'c9' } }))).toEqual(['blocks.0.content.0.play.chapter']);
     expect(paths(say({ go: { block: 'tb' }, concept: 'x' }))).toEqual(['blocks.0.content.0']);
+    expect(paths(say({ play: { block: 'vd', to: 0 } }))).toEqual(['blocks.0.content.0.play']);
+    const slot = { type: 'media-slot', id: 'ms', wants: 'image', brief: 'b', teaches: 't' };
+    expect(paths(doc((d) => (d.blocks.push(slot as never), ((d.blocks[0] as { content: unknown }).content = [{ text: 'see', go: { block: 'ms' } }]))))).toEqual(['blocks.0.content.0.go']);
   });
 
   it("a card's source part is a part of its source block", () => {
@@ -125,6 +129,16 @@ describe('schema version 1 is read, upgraded, never authored', () => {
     expect(upgradeStored(up)).toBe(up);
   });
 
+  it('a real v1 document, frozen as stored before the cut-over, still parses, upgrades and passes v2', () => {
+    // fixtures/topic-v1.json is the test fixture exactly as v1 stored it (with a figure). If a v2 change breaks this,
+    // a stored v1 draft could no longer be signed off: fix the change, never the fixture.
+    const stored = JSON.parse(readFileSync(new URL('./fixtures/topic-v1.json', import.meta.url), 'utf8'));
+    const v1 = TopicDocumentShapeV1.parse(stored);
+    const withoutFigure = { ...v1, blocks: v1.blocks.filter((b) => b.type !== 'figure') };
+    expect(TopicDocument.safeParse(upgradeV1(withoutFigure)).success).toBe(true);
+    expect(upgradeStored(v1).blocks.find((b) => b.id === 'b-figure')?.type).toBe('text');
+  });
+
   it('a v1 figure cannot be upgraded (none was ever stored); v1 is refused on import', () => {
     const fig = { type: 'figure', id: 'f', kind: 'image', url: 'https://upload.wikimedia.org/a.png', sha256: 'a'.repeat(64), alt: 'a', credit: 'c' };
     expect(() => upgradeV1(TopicDocumentShapeV1.parse({ ...v1, blocks: [fig] }))).toThrow(UpgradeRefused);
@@ -146,5 +160,24 @@ describe('schema version 1 is read, upgraded, never authored', () => {
       cards: [],
     };
     expect(TopicRead.safeParse(wire).success).toBe(true);
+  });
+});
+
+describe('reads survive a deploy and later fields', () => {
+  it('a learner build reads parts a core still serves as v1, with the same positional ids the API upgrade gives', () => {
+    const table = ReadBlock.parse({ type: 'table', id: 't', columns: ['a'], rows: [[[{ text: '1' }]], [[{ text: '2' }]]] });
+    expect(table).toMatchObject({ rows: [{ id: 'r1', cells: [[{ text: '1' }]] }, { id: 'r2' }] });
+    expect(ReadBlock.parse({ type: 'list', id: 'l', style: 'bullet', items: [[{ text: 'x' }]] })).toMatchObject({ items: [{ id: 'i1', text: [{ text: 'x' }] }] });
+    expect(ReadBlock.parse({ type: 'summary', id: 's', points: [[{ text: 'x' }]] })).toMatchObject({ points: [{ id: 'p1' }] });
+    const kase = ReadBlock.parse({ type: 'case', id: 'c', presentation: [{ text: 'p' }], steps: [{ prompt: [{ text: 'a' }], reveal: [{ text: 'b' }] }] });
+    expect(kase).toMatchObject({ steps: [{ id: 's1' }] });
+    // v2 parts pass through untouched.
+    expect(ReadBlock.parse({ type: 'list', id: 'l', style: 'bullet', items: [{ id: 'i-x', text: [{ text: 'x' }] }] })).toMatchObject({ items: [{ id: 'i-x' }] });
+  });
+
+  it('a key added later to a link or a media source is dropped by a reader, never refused', () => {
+    expect(ReadSpan.parse({ text: 'x', go: { block: 'b', futureKey: 1 } })).toEqual({ text: 'x', go: { block: 'b' } });
+    const v = ReadBlock.parse({ ...video, video: { ...video.video, futureKey: 1 }, source: { ...own, futureKey: 1 } });
+    expect(JSON.stringify(v)).not.toContain('futureKey');
   });
 });

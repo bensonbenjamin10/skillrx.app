@@ -75,7 +75,7 @@ describe('reader states', () => {
 describe('opening a note at a recall card (R1-07 "Open in note")', () => {
   const t = {
     ...topic,
-    blocks: [...topic.blocks, { type: 'question', id: 'bq', questionId: 'q' }, { type: 'case', id: 'bc', presentation: [{ text: 'p' }], steps: [{ prompt: [{ text: 'x' }], questionId: 'q2', reveal: [{ text: 'r' }] }] }],
+    blocks: [...topic.blocks, { type: 'question', id: 'bq', questionId: 'q' }, { type: 'case', id: 'bc', presentation: [{ text: 'p' }], steps: [{ id: 's1', prompt: [{ text: 'x' }], questionId: 'q2', reveal: [{ text: 'r' }] }] }],
     questions: [q, { ...q, id: 'q2', teaches: ['gone'] }],
     cards: [{ id: 'c1', front: [{ text: 'f' }], back: [{ text: 'b' }], sourceBlockId: 'b2', kind: 'auto' }],
   } as unknown as TopicRead;

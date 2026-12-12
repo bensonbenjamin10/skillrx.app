@@ -41,8 +41,9 @@ retained, with Medico's questions inside the reading. One JSON document per topi
 7. **Depths:** `segments` on blocks that only some depths need (never on a level-1 heading); `topic.segments` with
    minutes per depth.
 8. **Ids:** every block and every part (table rows, list items, summary points, case steps, labels, chapters,
-   algorithm nodes) gets a stable, meaningful id (`b-duke`, `r-major-blood-cultures`). **Revising a topic keeps every
-   id it can**; a removed id must be accepted at sign-off. A changed question answer needs a new question id.
+   algorithm nodes) gets a stable id; new ones get meaningful ids (`b-duke`, `r-major-blood-cultures`). **Revising a
+   topic keeps every id it has**, including positional part ids like `r1` (the five pilots have them; do not rename
+   them). A removed block id must be accepted at sign-off. A changed question answer needs a new question id.
 9. **Links:** `concept` to a curriculum concept sparingly; `go` to a place in this note ("see the Duke table");
    `play` to a chapter or range of a video block in this note. One link per span.
 10. **Validate:** `pnpm content:validate` must pass. It lists open media slots; they are allowed in a draft and
