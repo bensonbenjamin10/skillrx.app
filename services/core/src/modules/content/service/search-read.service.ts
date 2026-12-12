@@ -22,7 +22,7 @@ const PREVIEW_CANDIDATES = 30;
 /** `all`'s preview: at most this many hits from one topic. */
 const PREVIEW_PER_TOPIC = 2;
 
-export type { SearchScope } from '../repository/search-reads';
+export type { PassageHit, SearchScope } from '../repository/search-reads';
 
 /** The query's vector, when the meaning leg can run: embedded by the caller through ai (one embedding per search). */
 export interface QueryVector {
@@ -100,6 +100,31 @@ export class SearchReadService {
       ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
       matchedBy,
     }));
+  }
+
+  /**
+   * The passages of the doctor's notes that best match `q` (blocks only, merged keyword first), for Rx's grounding;
+   * `exceptTopic` leaves out the note Rx already holds whole. A failed leg only narrows the list; `failed` says that
+   * no leg answered at all.
+   */
+  async passages(scope: SearchScope, q: string, vector: QueryVector | null, limit: number, exceptTopic: string | null): Promise<{ hits: PassageHit[]; failed: boolean }> {
+    const ts = terms(q);
+    const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
+    const [kw, mn] = await Promise.all([
+      all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, PREVIEW_CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
+      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, MEANING_FLOOR, PREVIEW_CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
+    ]);
+    const rows = new Map<string, PassageHit>();
+    for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
+    const hits = mergeHits(
+      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, rank: r.rank })),
+      (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
+    )
+      .map((m) => rows.get(m.key)!)
+      .filter((h) => h.topicSlug !== exceptTopic)
+      .slice(0, limit);
+    // Failed: a leg was tried and none answered, so "nothing found" would be a guess.
+    return { hits, failed: kw === null && (!vector || mn === null) };
   }
 
   private async section<T>(

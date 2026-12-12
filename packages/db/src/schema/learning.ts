@@ -321,3 +321,67 @@ export const recallSessionNotes = learning.table(
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.slips] })],
 );
+
+/**
+ * A doctor's question to Rx (R1-21, ADR-0014 §6). The id is the app's, so a retry asks once. A row is reserved
+ * `pending` under the doctor's lock before the model is called, which is what makes the daily count exact; `day` is the
+ * doctor's reading day (their zone). `reply` holds the answer or the not-in-note reply as sent to the app, `reading`
+ * what Rx read. `anchor_*` are the selected line (block, part, table cell, character range); all null when asked
+ * from Search. A doctor's rows older than 90 days are deleted when they next ask.
+ */
+export const rxAsks = learning.table(
+  'rx_asks',
+  {
+    id: uuid('id').primaryKey(),
+    doctorId: uuid('doctor_id').notNull(),
+    day: date('day').notNull(),
+    question: text('question').notNull(),
+    topicSlug: text('topic_slug'),
+    topicTitle: text('topic_title'),
+    topicVersion: integer('topic_version'),
+    anchorBlock: text('anchor_block'),
+    anchorPart: text('anchor_part'),
+    anchorCell: integer('anchor_cell'),
+    anchorFrom: integer('anchor_from'),
+    anchorTo: integer('anchor_to'),
+    parentId: uuid('parent_id'),
+    state: text('state').notNull().default('pending'),
+    failure: text('failure'),
+    reading: jsonb('reading').notNull().default(sql`'[]'::jsonb`),
+    reply: jsonb('reply'),
+    checkQuestionId: text('check_question_id'),
+    checkBlock: text('check_block'),
+    reportedAt: timestamp('reported_at', { withTimezone: true }),
+    reportReason: text('report_reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    answeredAt: timestamp('answered_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('rx_asks_doctor_day_idx').on(t.doctorId, t.day),
+    index('rx_asks_reported_idx').on(t.reportedAt).where(sql`${t.reportedAt} is not null`),
+    check('rx_asks_state_ck', sql`${t.state} in ('pending', 'answer', 'notInNote', 'failed')`),
+    check('rx_asks_question_ck', sql`char_length(${t.question}) between 1 and 300`),
+    check('rx_asks_report_reason_ck', sql`char_length(${t.reportReason}) <= 500`),
+    check('rx_asks_anchor_ck', sql`${t.anchorBlock} is null or ${t.topicSlug} is not null`),
+  ],
+);
+
+/**
+ * The two questions Rx offers when a doctor selects a line (board Rx2SuggestPhone): made once per block or part
+ * (row, item, node; '' for the block) of a live version at a depth ('' for doctors with none), and shared by every
+ * doctor at that depth, so opening the sheet costs a model call only the first time. Older versions' rows go when a
+ * newer version's are saved.
+ */
+export const rxOpeners = learning.table(
+  'rx_openers',
+  {
+    topicSlug: text('topic_slug').notNull(),
+    topicVersion: integer('topic_version').notNull(),
+    blockId: text('block_id').notNull(),
+    part: text('part').notNull().default(''),
+    segment: text('segment').notNull().default(''),
+    suggestions: jsonb('suggestions').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.topicSlug, t.topicVersion, t.blockId, t.part, t.segment] })],
+);

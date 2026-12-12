@@ -177,6 +177,15 @@ through content's exported service (R1-23 part 3).
   (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its
   question block, or the case), so a hit can open the reader there; rows written before this carry null until the
   note is republished.
+- **What Rx reads** (`GroundingReadService`, exported for learning's Ask Rx): `gather(scope, at, question, vector)`
+  returns the open note's live, signed-off version at the doctor's depth as passages (the index's own cut, so never
+  options or reveals), the passage holding the selection first, then passages of the doctor's other notes found by
+  the reads above (`SearchReadService.passages`, which also says when no leg answered: `searchFailed`);
+  `selectedLine`, the exact words of the selection cut from the block (a part's own text, or a cell and character
+  range in it); the `check` question for the selected block (a placed question whose `teaches` holds it); and
+  `place(block, part, quote)`: the part, table cell and character range of a quote in a block
+  (`domain/grounding-places.ts`). Null when the note is not live or the anchor is not a block, part, cell or range
+  this doctor is shown. `liveVersion(slug)` reads the version number without the document.
 
 ## The import format (authoring spec)
 
