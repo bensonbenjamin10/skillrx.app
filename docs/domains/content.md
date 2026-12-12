@@ -55,7 +55,7 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 Sign-off runs `mediaNotLiveYet` with the library's answer for the draft's pins: a picture must be held ready at the
 pinned size, credited under the licence and credit it was imported with, and the topic's pictures at tablet width must
 weigh at most 4 MB together (ADR-0008 §5). A media type is refused until it is in `MEDIA_LIVE_TYPES`, which a type joins
-in the same change that ships its reader view (pictures: part 2b). Whether picture sizes stay public by hash or move
+in the same change that ships its reader view (pictures joined in part 2b; video and lessons have not). Whether picture sizes stay public by hash or move
 behind short-lived signed links for signed-in doctors is open with Benson (12 Dec), and is settled before part 2b.
 
 ## Lifecycle and invariants

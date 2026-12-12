@@ -7,9 +7,10 @@ note from day one, not an attachment: a picture sits where it teaches.
 **Today:** a draft may hold media blocks and slots, and `content:validate` and import check them. Pictures go into
 the media library first: `import_image` on the admin connector (an open-licence url) or `PUT /v1/admin/media/images/:id`
 (a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (`list_media` shows
-them). Sign-off refuses a picture the library does not hold at that exact size, and refuses every media type until the
-reader can show it (`MEDIA_LIVE_TYPES`: pictures join with the reader's picture views, R1-28 part 2b; video and lessons
-after). Slots are always refused.
+them). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
+the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b;
+video and lessons after). Slots are always refused. A labelled image shows its `alt` as its title line above the
+picture, so keep that alt short ("TEE view, labelled") and put the detail in the caption.
 
 ## 1. Plan: does media teach this better than prose?
 

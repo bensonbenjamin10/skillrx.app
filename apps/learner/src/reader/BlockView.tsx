@@ -7,6 +7,8 @@ import { CaseView } from './blocks/CaseView';
 import { Heading } from './blocks/Heading';
 import { ListView } from './blocks/ListView';
 import { MarginMark } from './blocks/MarginMark';
+import { ImageView } from './blocks/media/ImageView';
+import { LabelledImageView } from './blocks/media/LabelledImageView';
 import { Prose } from './blocks/Prose';
 import { TableView } from './blocks/TableView';
 
@@ -53,10 +55,12 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
       return <AlgorithmView block={b} pageRef={pageRef} />;
     case 'question':
       return question(b.questionId);
-    // Media (ADR-0008) is refused at sign-off until the media library and these views are built and their boards
-    // approved, so a live note never holds one; a media slot is a draft's plan and never reaches a reader.
     case 'image':
+      return <ImageView block={b} pageRef={pageRef} />;
     case 'labelled-image':
+      return <LabelledImageView block={b} pageRef={pageRef} />;
+    // Video and lessons are refused at sign-off until their views ship (MEDIA_LIVE_TYPES), so a live note never holds
+    // one; a media slot is a draft's plan and never reaches a reader.
     case 'video':
     case 'active-lesson':
     case 'media-slot':

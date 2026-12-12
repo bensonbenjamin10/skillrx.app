@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest';
+import { pictureBox, pictureUrl } from './pictureUrl';
+
+const asset = { sha256: 'a'.repeat(64), width: 2400, height: 1600 };
+
+describe('pictureUrl', () => {
+  it('asks for the smallest stored size that covers the box at the screen scale', () => {
+    expect(pictureUrl(asset, 358, 3)).toMatch(new RegExp(`/media/${'a'.repeat(64)}/1280\\.webp$`));
+    expect(pictureUrl(asset, 300, 2)).toMatch(/\/640\.webp$/);
+    expect(pictureUrl(asset, 620, 2)).toMatch(/\/1280\.webp$/);
+    expect(pictureUrl(asset, 1200, 2)).toMatch(/\/1920\.webp$/);
+  });
+
+  it('keeps the picture\'s shape', () => {
+    expect(pictureBox(asset, 358)).toEqual({ width: 358, height: 239 });
+  });
+});

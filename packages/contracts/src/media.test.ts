@@ -54,8 +54,9 @@ describe('mediaNotLiveYet with the library', () => {
     expect(m!.message).toMatch(/not in the media library/);
   });
 
-  it('still refuses a held picture while the app cannot show pictures', () => {
-    expect(mediaNotLiveYet(blocks, held()).map((m) => m.message)).toEqual([expect.stringMatching(/cannot show image blocks yet/)]);
+  it('passes a held picture credited as imported; video and lessons still wait for their views', () => {
+    expect(mediaNotLiveYet(blocks, held())).toEqual([]);
+    expect(mediaNotLiveYet([{ id: 'v', type: 'video' }])[0]!.message).toMatch(/cannot show video blocks yet/);
   });
 
   it('a picture held at another size says which size to pin', () => {

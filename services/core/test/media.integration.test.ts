@@ -112,10 +112,23 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect((await call('POST', '/v1/admin/media/held', { sha256: [] }, doctor)).status).toBe(403);
   });
 
-  it('sign-off checks the pin against the library, and still holds pictures back until the reader can show them', async () => {
+  it('a note pinning a held picture, credited as imported, is signed off and a doctor reads the picture block', async () => {
+    const slug = `held-${run}`;
+    const d = structuredClone(fixture);
+    d.topic.slug = slug;
+    d.topic.book = book;
+    d.blocks.splice(8, 0, { type: 'image', id: 'b-photo', kind: 'photo', asset: { sha256: entry.sha256, width: 1600, height: 1200 }, alt: 'Janeway lesions on a sole', source });
+    const imported = await call('POST', '/v1/admin/content/import', d);
+    const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
+    expect(p.status, JSON.stringify(p.json)).toBe(200);
+    const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
+    expect(read.json.blocks[8]).toMatchObject({ type: 'image', asset: { sha256: entry.sha256, width: 1600, height: 1200 }, source: { credit: source.credit } });
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug = ${slug}`;
+  });
+
+  it('sign-off checks the pin against the library, refusing a picture it does not hold or credits differently', async () => {
     const image = (asset: Json) => ({ type: 'image', id: 'b-photo', kind: 'photo', asset, alt: 'Janeway lesions on a sole', source });
     for (const [slug, asset, why] of [
-      [`held-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /cannot show image blocks yet/],
       [`wrong-size-${run}`, { sha256: entry.sha256, width: 800, height: 600 }, /holds it at 1600×1200/],
       [`missing-${run}`, { sha256: 'e'.repeat(64), width: 1600, height: 1200 }, /not in the media library/],
       [`credit-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /credit it was imported with/],
