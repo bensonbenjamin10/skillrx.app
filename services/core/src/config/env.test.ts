@@ -5,6 +5,11 @@ const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_E
 const twilio = { TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 't', TWILIO_VERIFY_SERVICE_SID: 'VA1' };
 
 describe('loadEnv', () => {
+  it('reads empty active lesson settings as not set (as .env.example writes them), and refuses a short run secret', () => {
+    const env = loadEnv({ ...base, ACTIVE_LESSON_PUBLISHER_KEYS: '', ACTIVE_LESSON_RUN_SECRET: '', ACTIVE_LESSON_SOURCE_HOSTS: '' });
+    expect([env.ACTIVE_LESSON_PUBLISHER_KEYS, env.ACTIVE_LESSON_RUN_SECRET, env.ACTIVE_LESSON_SOURCE_HOSTS]).toEqual([undefined, undefined, []]);
+    expect(() => loadEnv({ ...base, ACTIVE_LESSON_RUN_SECRET: 'short' })).toThrow(/ACTIVE_LESSON_RUN_SECRET/);
+  });
   it('needs a JWT secret of at least 32 characters', () => {
     expect(() => loadEnv({ ...base, JWT_SECRET: 'short' })).toThrow(/JWT_SECRET/);
   });

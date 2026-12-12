@@ -126,7 +126,11 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
     listen: line(400).optional(),
   });
 
-  /** An Alpha active lesson, imported as its signed package and pinned by the manifest's content hash (ADR-0008 §6). */
+  /**
+   * An Alpha active lesson, imported as its signed package (ADR-0008 §6) and pinned by the sha256 of its signed manifest
+   * (which binds the files' contentHash, the tutor pack and the proof), so a re-signed tutor pack over the same files is a
+   * new pin.
+   */
   const ActiveLessonBlock = block('active-lesson', {
     title: line(200),
     lesson: MediaPin,

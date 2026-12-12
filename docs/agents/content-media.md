@@ -61,7 +61,13 @@ print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first;
    `import_video` on the connector (or `PUT /v1/admin/media/videos/:id`): the host's id, the exact length in seconds,
    the transcript, and the source; then pin the entry's `id` and `sha256` in the block's `video`. A corrected
    transcript is a new entry under a new id (a pin never changes).
-6. **Remove** a decorative picture; never add one.
+6. **Active lesson** (an Alpha lesson, ADR-0008 §6): only the content side's **signed** export, never a lesson we
+   write. Add it with `import_active_lesson` on the connector (or `PUT /v1/admin/media/lessons/:id`) from the export
+   folder's https url on an allowed host, with `origin: "partner"` and the agreement as licence; the server checks the
+   signature and every file. Pin the entry's `id` and `sha256` in the block's `lesson`, with `minutes` from
+   `list_media`, and write `fallback`: the same point in words, for when the lesson cannot run. Publish refuses an
+   active-lesson block until the reader can show it (R1-32 part B).
+7. **Remove** a decorative picture; never add one.
 
 Record where it came from (`from`, an https url), `title`, `author`, `retrievedAt`, and the `credit` line learners see
 ("Photo: J. Smith, CC BY 4.0, Wikimedia Commons").

@@ -1,0 +1,1 @@
+ALTER TABLE "content"."media" ADD CONSTRAINT "media_lesson_ck" CHECK ("content"."media"."kind" <> 'active-lesson' or ("content"."media"."provider" is null and "content"."media"."provider_ref" ~ '^[0-9a-f]{64}$' and "content"."media"."title" is not null and "content"."media"."duration_sec" > 0));
