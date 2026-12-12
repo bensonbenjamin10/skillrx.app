@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AiService } from './ai.service';
 import { EmbeddingService } from './embedding.service';
-import type { AiPort, AiReply } from './port';
-
-const embedOk = () => vi.fn().mockResolvedValue({ ok: true, vectors: [Array.from({ length: 768 }, () => 0.1)], model: 'gemini-embedding-001' });
-const probeOf = (port: AiPort | null) => new AiProbeService(new AiService(port), new EmbeddingService(port));
+import type { AiPort, AiReply, EmbedReply, EmbedRequest } from './port';
 import { AiProbeService } from './probe.service';
+
+/** A document and a query of the same words embed differently when the task type is honoured. */
+const embedOk = () => vi.fn(async (r: EmbedRequest): Promise<EmbedReply> => ({ ok: true, vectors: [Array.from({ length: 768 }, () => (r.task === 'query' ? 0.2 : 0.1))], model: 'gemini-embedding-001' }));
+const probeOf = (port: AiPort | null) => new AiProbeService(new AiService(port), new EmbeddingService(port));
 
 describe('AiProbeService', () => {
   it('says not configured without a port', async () => {
@@ -57,5 +58,23 @@ describe('AiProbeService', () => {
     release({ ok: true, text: '{"ok":true}', model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } });
     expect(await a).toEqual(await b);
     expect(port.generate).toHaveBeenCalledTimes(1);
+  });
+  it('keeps a result only 10 s when the search model failed, though Rx answered', async () => {
+    const port: AiPort & { generate: ReturnType<typeof vi.fn>; embed: ReturnType<typeof vi.fn> } = {
+      embed: vi.fn().mockResolvedValue({ ok: false, code: 'AI_TIMEOUT' }),
+      generate: vi.fn().mockResolvedValue({ ok: true, text: '{"ok":true}', model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } }),
+    };
+    const p = probeOf(port);
+    expect(await p.probe(0)).toMatchObject({ ok: true, embed: { ok: false, code: 'AI_TIMEOUT' } });
+    expect(port.embed.mock.calls[0]![0]).toMatchObject({ timeoutMs: 10_000 });
+    await p.probe(10_001);
+    expect(port.generate).toHaveBeenCalledTimes(2);
+  });
+  it('fails the search model when a query and a passage of the same words embed identically (task type ignored)', async () => {
+    const port: AiPort = {
+      embed: vi.fn().mockResolvedValue({ ok: true, vectors: [Array.from({ length: 768 }, () => 0.1)], model: 'e' }),
+      generate: vi.fn().mockResolvedValue({ ok: true, text: '{"ok":true}', model: 'm', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } }),
+    };
+    expect(await probeOf(port).probe(0)).toMatchObject({ ok: true, embed: { ok: false, code: 'AI_EMBED_TASK_IGNORED' } });
   });
 });

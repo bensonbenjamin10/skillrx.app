@@ -9,7 +9,7 @@ const adapter = (res: Response | Error) => {
     if (res instanceof Error) throw res;
     return res;
   });
-  return { f, a: new GeminiAdapter({ apiKey: 'k', model: 'gemini-3.8-flash' }, f as unknown as typeof fetch) };
+  return { f, a: new GeminiAdapter({ apiKey: 'k', model: 'gemini-3.8-flash', embedModel: 'gemini-embedding-001' }, f as unknown as typeof fetch) };
 };
 const answer = (parts: unknown[], finishReason = 'STOP') => ({
   candidates: [{ finishReason, content: { parts } }],
@@ -36,7 +36,7 @@ describe('GeminiAdapter', () => {
     await a.generate({ ...req, effort: 'low', timeoutMs: 3000 });
     expect(JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low' });
     const g25 = adapter(reply(200, answer([{ text: '{}' }])));
-    await new GeminiAdapter({ apiKey: 'k', model: 'gemini-2.5-flash' }, g25.f as unknown as typeof fetch).generate({ ...req, effort: 'low' });
+    await new GeminiAdapter({ apiKey: 'k', model: 'gemini-2.5-flash', embedModel: 'e' }, g25.f as unknown as typeof fetch).generate({ ...req, effort: 'low' });
     expect(JSON.parse((g25.f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).generationConfig.thinkingConfig).toEqual({ thinkingBudget: 512 });
     const timeout = Object.assign(new Error('timed out'), { name: 'TimeoutError' });
     expect(await adapter(timeout).a.generate(req)).toEqual({ ok: false, code: 'AI_TIMEOUT' });
@@ -44,7 +44,7 @@ describe('GeminiAdapter', () => {
   it('times out for real on a fetch that never answers', async () => {
     const never = ((_u: string, init: RequestInit) =>
       new Promise((_r, reject) => init.signal?.addEventListener('abort', () => reject(init.signal?.reason)))) as unknown as typeof fetch;
-    expect(await new GeminiAdapter({ apiKey: 'k', model: 'm' }, never).generate({ ...req, timeoutMs: 5 })).toEqual({ ok: false, code: 'AI_TIMEOUT' });
+    expect(await new GeminiAdapter({ apiKey: 'k', model: 'm', embedModel: 'e' }, never).generate({ ...req, timeoutMs: 5 })).toEqual({ ok: false, code: 'AI_TIMEOUT' });
   });
   it('drops thought parts and joins the rest', async () => {
     const { a } = adapter(reply(200, answer([{ text: 'thinking', thought: true }, { text: '{"a":' }, { text: '1}' }])));

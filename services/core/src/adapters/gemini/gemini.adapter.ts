@@ -30,11 +30,9 @@ export const thinkingFor = (model: string): Record<string, unknown> => (/^gemini
 export interface GeminiConfig {
   apiKey: string;
   model: string;
-  /** The embedding model (search); `gemini-embedding-001` unless the env names another. */
-  embedModel?: string;
+  /** The embedding model for search (env GEMINI_EMBED_MODEL, which holds the default). */
+  embedModel: string;
 }
-
-export const DEFAULT_EMBED_MODEL = 'gemini-embedding-001';
 
 export class GeminiAdapter implements AiPort {
   constructor(
@@ -43,7 +41,7 @@ export class GeminiAdapter implements AiPort {
   ) {}
 
   embed(req: EmbedRequest): Promise<EmbedReply> {
-    return geminiEmbed(this.fetchImpl, this.cfg.apiKey, this.cfg.embedModel ?? DEFAULT_EMBED_MODEL, req);
+    return geminiEmbed(this.fetchImpl, this.cfg.apiKey, this.cfg.embedModel, req);
   }
 
   async generate(req: AiRequest): Promise<AiReply> {

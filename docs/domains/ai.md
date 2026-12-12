@@ -30,9 +30,13 @@ boards are checked.
 ## Services
 
 - `EmbeddingService.documents(purpose, texts)`: passages to index, in batches of 100, all or nothing; logs `AI_EMBED`
-  (purpose, model, count, latency), never the text. `query(purpose, text)`: one doctor query, 2 s at most; the vector is
-  kept a minute by its normalised words (paging and the Rx answer reuse it); a failure pauses query embedding for 30 s
+  (purpose, model, count, latency), never the text. `query(purpose, text)`: one doctor query, embedded as typed (case kept:
+  IgA, ALL), only trimmed; 2 s at most; the vector is kept a minute (paging and the Rx answer reuse it) and identical
+  queries in flight share one call; an outage (timeout, unavailable, rate limited) pauses query embedding for 30 s
   (`AI_UNAVAILABLE` meanwhile, no call), so search falls back to keywords without waiting.
+- The probe embeds one passage and the same words as a query (10 s each): identical vectors mean the vendor ignored
+  the task type (search would quietly be worse), reported as `AI_EMBED_TASK_IGNORED`. A result is kept a minute only
+  when both models answered.
 
 - `AiService.structured({purpose, system, prompt, schema})`: the one way to ask. The zod schema goes to the model as
   JSON Schema (`$schema` dropped) and the reply is parsed and checked against it. Logs `AI_CALL` (purpose, model,

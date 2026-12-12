@@ -28,17 +28,34 @@ describe('EmbeddingService', () => {
     embed.mockResolvedValueOnce({ ok: true, vectors: Array.from({ length: 100 }, () => vec(1)), model: 'emb' }).mockResolvedValueOnce({ ok: false, code: 'AI_RATE_LIMITED' } as never);
     expect(await new EmbeddingService(port).documents('p', Array.from({ length: 150 }, () => 'x'))).toEqual({ ok: false, code: 'AI_RATE_LIMITED' });
   });
-  it('embeds a query once, short-timed, and reuses it for a minute by its normalised words', async () => {
+  it('embeds a query as typed (case kept), short-timed, and reuses it for a minute', async () => {
     const { port, embed } = portOf();
     const s = new EmbeddingService(port);
-    expect(await s.query('search.query', '  Salmon  Rash ', 0)).toMatchObject({ ok: true, model: 'emb' });
-    expect(embed.mock.calls[0]![0]).toMatchObject({ task: 'query', texts: ['salmon rash'], timeoutMs: 2000 });
-    await s.query('search.query', 'salmon rash', QUERY_CACHE_MS - 1);
+    expect(await s.query('search.query', '  IgA  nephropathy ', 0)).toMatchObject({ ok: true, model: 'emb' });
+    expect(embed.mock.calls[0]![0]).toMatchObject({ task: 'query', texts: ['IgA nephropathy'], timeoutMs: 2000 });
+    await s.query('search.query', 'IgA nephropathy', QUERY_CACHE_MS - 1);
     expect(embed).toHaveBeenCalledTimes(1);
-    await s.query('search.query', 'salmon rash', QUERY_CACHE_MS);
+    // Different case is a different query: ALL (the leukaemia) is not "all".
+    await s.query('search.query', 'iga nephropathy', 10);
     expect(embed).toHaveBeenCalledTimes(2);
+    await s.query('search.query', 'IgA nephropathy', QUERY_CACHE_MS + 1);
+    expect(embed).toHaveBeenCalledTimes(3);
   });
-  it('pauses query embedding for 30 s after a failure, so search goes keyword-only without waiting', async () => {
+  it('shares one call between identical queries asked at the same moment', async () => {
+    const { port, embed } = portOf();
+    const s = new EmbeddingService(port);
+    const [a, b] = await Promise.all([s.query('q', 'dka', 0), s.query('q', 'dka', 0)]);
+    expect(a).toEqual(b);
+    expect(embed).toHaveBeenCalledTimes(1);
+  });
+  it('does not pause for a refusal of one odd query', async () => {
+    const { port, embed } = portOf();
+    embed.mockResolvedValueOnce({ ok: false, code: 'AI_REJECTED' } as never);
+    const s = new EmbeddingService(port);
+    expect(await s.query('q', 'odd', 0)).toEqual({ ok: false, code: 'AI_REJECTED' });
+    expect(await s.query('q', 'fine', 1)).toMatchObject({ ok: true });
+  });
+  it('pauses query embedding for 30 s after an outage, so search goes keyword-only without waiting', async () => {
     const { port, embed } = portOf();
     embed.mockResolvedValueOnce({ ok: false, code: 'AI_TIMEOUT' } as never);
     const s = new EmbeddingService(port);

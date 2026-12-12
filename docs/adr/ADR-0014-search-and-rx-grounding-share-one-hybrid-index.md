@@ -1,6 +1,7 @@
 # ADR-0014 — Search and Rx's grounding share one hybrid index of the live notes
 
-- **Status:** Proposed (claude, 12 Dec 2026). Benson approves before the index (the pgvector migration) merges.
+- **Status:** Proposed (claude, 12 Dec 2026). Decision 1 (embeddings through `AiPort`) is in use from PR 49; Benson
+  approves the rest before the index (the pgvector migration) merges.
 - **Date:** 2026-12-12
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** canon 07 (Search, Ask about this), ADR-0001 (`AiPort`, Neon), ADR-0006 (in-process ticks), ADR-0008
@@ -40,8 +41,8 @@ follow that model, written fresh for typed blocks, with no Medico code.
    scope is a required argument of content's read; there is no unscoped query. Search meters nothing and shows a short
    excerpt; opening a result goes through the reader and its meter.
 6. **Rx answers only from passages the server retrieved.** The client sends anchors, never note text; the server cuts
-   the selection from its own live block. Passages reach the model under per-request keys, mapped back on the server
-   to topic, anchor, page and book. An answer is kept only when every citation is a passage it was given and every
+   the selection from its own live block. Passages reach the model under per-request keys (`p1…pN`), mapped back on
+   the server to topic, anchor, page and book; block ids never reach the model. An answer is kept only when every citation is a passage it was given and every
    number it writes appears in a cited passage; otherwise "not in your notes".
 
 ## Consequences
