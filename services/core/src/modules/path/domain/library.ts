@@ -34,6 +34,7 @@ export const minutesLeftAt = (minutes: number, fraction: number): number => Math
  * - `read` once finished; else `today` when it is the topic Today offers (own subject, plan `ready`); else `continue`
  *   when the doctor's saved place is past the first block; else `new`.
  * - `minutesLeft` for any unfinished note the doctor is part-way through (so a part-read `today` note has it too).
+ * - `planWeek` for an unfinished note of the doctor's own subject: the week of the plan its day falls in.
  * - `continue` at the top: the part-read, unfinished note whose place was saved last.
  */
 export function libraryFrom(i: LibraryInput): Library {
@@ -48,7 +49,8 @@ export function libraryFrom(i: LibraryInput): Library {
     const notes = parts.get(c.part) ?? [];
     for (const t of [...c.topics].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))) {
       const mine = shelf.get(t.slug);
-      const minutes = queued.get(t.slug)?.minutes ?? 1;
+      const laid = queued.get(t.slug);
+      const minutes = laid?.minutes ?? 1;
       const finished = !!mine?.finishedAt;
       const partWay = !finished && mine?.readFraction != null;
       notes.push({
@@ -58,6 +60,7 @@ export function libraryFrom(i: LibraryInput): Library {
         state: finished ? 'read' : t.slug === todaySlug ? 'today' : partWay ? 'continue' : 'new',
         minutes,
         minutesLeft: partWay ? minutesLeftAt(minutes, mine!.readFraction!) : null,
+        planWeek: i.own && !finished && laid && laid.day >= 0 ? Math.floor(laid.day / 7) + 1 : null,
         checks: t.checks,
         checksRight: Math.min(t.checks, mine?.checksRight ?? 0),
         sections: t.sections,

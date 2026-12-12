@@ -117,7 +117,7 @@ describe('a resident opens the Library: their book by its parts, and where they 
     expect((l.parts as Json[]).map((p) => [p.title, p.read, (p.notes as Json[]).map((n) => n.slug)])).toEqual([['Infectious diseases', 0, [CAP]], ['Kidney', 0, [AKI]]]);
     const n = notesOf(l);
     expect(n[CAP]).toMatchObject({ state: 'today', chapter: { number: 126, title: 'Pneumonia', pages: { from: 1008, to: 1020 } }, minutesLeft: null, checks: 6, checksRight: 0, reviewedBy: 'Library Admin' });
-    expect(n[AKI]).toMatchObject({ state: 'new', minutes: 14, minutesLeft: null, checks: 6 });
+    expect(n[AKI]).toMatchObject({ state: 'new', minutes: 14, minutesLeft: null, checks: 6, planWeek: 1 });
     expect(n[CAP]!.sections.length).toBeGreaterThan(2);
     expect(new Date(n[CAP]!.reviewedAt).getTime()).toBeGreaterThan(Date.now() - 60_000);
     // The same topic, the same minutes, as Today offers.
@@ -146,7 +146,7 @@ describe('a resident opens the Library: their book by its parts, and where they 
     expect(l).toMatchObject({ notes: 2, read: 1, continue: AKI });
     expect((l.parts as Json[]).map((p) => p.read)).toEqual([1, 0]);
     const n = notesOf(l);
-    expect(n[CAP]).toMatchObject({ state: 'read', checksRight: 1, minutesLeft: null });
+    expect(n[CAP]).toMatchObject({ state: 'read', checksRight: 1, minutesLeft: null, planWeek: null });
     // Both notes fit the 30-minute day, so the part-read one is now today's, and still says how much is left.
     expect(n[AKI]!.state).toBe('today');
     expect(n[AKI]!.minutesLeft).toBeGreaterThan(0);

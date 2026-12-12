@@ -26,7 +26,7 @@ describe('the Library', () => {
     expect(l).toMatchObject({ own: true, book: { slug: 'harrisons-21e', shortLabel: 'H21' }, notes: 4, read: 0, continue: null, elsewhere: null });
     expect(l.parts.map((p) => [p.title, p.notes.map((n) => n.slug)])).toEqual([['Cardinal manifestations', ['fuo']], ['Infectious diseases', ['cap', 'ie']], ['Kidney', ['aki']]]);
     expect(l.parts[1]!.notes[0]).toEqual({
-      slug: 'cap', title: 'Topic cap', chapter: { number: 126, title: 'Chapter 126', pages: { from: 1008, to: 1014 } }, state: 'new', minutes: 12, minutesLeft: null,
+      slug: 'cap', title: 'Topic cap', chapter: { number: 126, title: 'Chapter 126', pages: { from: 1008, to: 1014 } }, state: 'new', minutes: 12, minutesLeft: null, planWeek: 1,
       checks: 6, checksRight: 0, sections: ['One', 'Two'], reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-12T08:00:00.000Z',
     });
   });
@@ -37,7 +37,7 @@ describe('the Library', () => {
     expect(l).toMatchObject({ read: 1, continue: 'aki' });
     expect(l.parts.map((p) => p.read)).toEqual([1, 0, 0]);
     const notes = Object.fromEntries(l.parts.flatMap((p) => p.notes).map((n) => [n.slug, n]));
-    expect(notes.fuo).toMatchObject({ checksRight: 5, minutesLeft: null });
+    expect(notes.fuo).toMatchObject({ checksRight: 5, minutesLeft: null, planWeek: null });
     expect(notes.aki).toMatchObject({ minutes: 12, minutesLeft: 6 });
   });
   it('a part-read note that is today’s topic is today, and still says how much is left', () => {
@@ -55,6 +55,7 @@ describe('the Library', () => {
   });
   it('another subject’s book is never today’s, and a day already done offers no today', () => {
     expect(Object.values(states(lib([], [], false)))).not.toContain('today');
+    expect(lib([], [], false).parts.flatMap((p) => p.notes).every((n) => n.planWeek === null)).toBe(true);
     const done = libraryFrom({ subject, own: true, map, plan: laid(map, [{ slug: 'fuo', date: '2026-12-10', readingSeconds: 700 }, { slug: 'cap', date: '2026-12-10', readingSeconds: 700 }], '2026-12-10'), shelf: [], elsewhere: null });
     expect(Object.values(states(done))).not.toContain('today');
   });

@@ -20,6 +20,8 @@ export const LibraryNote = z.object({
   minutes: z.number().int().positive(),
   /** Minutes left from the doctor's saved place; null unless they are past the note's first block and not finished. */
   minutesLeft: z.number().int().positive().nullable(),
+  /** The week of the doctor's plan an unfinished note falls in (1 is the plan's first week); null once read, and in another subject's book. */
+  planWeek: z.number().int().positive().nullable(),
   /** Quick checks in the note, and how many of the doctor's first answers were right. */
   checks: z.number().int().nonnegative(),
   checksRight: z.number().int().nonnegative(),
