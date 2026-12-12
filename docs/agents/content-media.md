@@ -9,7 +9,7 @@ the media library first: `import_image` on the admin connector (an open-licence 
 (a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (`list_media` shows
 them). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
 the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b,
-video since R1-31, lessons after). A video block's `video` pin is the `{id, sha256}` that `list_media` gives; sign-off
+video since R1-31; active lessons are our own steps in the note, ADR-0012, and join with their reader view). A video block's `video` pin is the `{id, sha256}` that `list_media` gives; sign-off
 refuses it unless the library holds that entry ready on its host, the block's `durationSec` is within 2 seconds of the
 length the import recorded, and its `source` licence and credit are the import's. Slots are always refused. A labelled image may carry a short `title` (up to 80 characters, "TEE view,
 labelled") shown above the picture beside Test me; the `alt` stays the full description a screen reader speaks.
@@ -25,7 +25,7 @@ For every level-1 section, decide one of:
 | `image` | The finding is visual: a rash, a fundus, an ECG, a CT, a smear, a specimen; or a schematic makes a mechanism clear. |
 | `labelled-image` | The doctor must name parts: anatomy, an echo view, an X-ray's signs. Labels become recall cards and a self-test. |
 | `video` | Movement or sound: a murmur, a gait, a procedure, an echo loop. A range of a longer video is fine (`play` links, chapters). |
-| `active-lesson` | A crafted Alpha lesson exists for it (infective endocarditis has the first). |
+| `active-lesson` | Rarely, and not media: our own steps written in the note (ADR-0012, `content-drafting.md` step 4a). Doing it must teach better than reading it. |
 | nothing | Prose, a table or an algorithm teaches it. Decorative pictures are removed, never added. |
 
 When the asset is not ready, write a `media-slot` in its place:
@@ -61,13 +61,7 @@ print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first;
    `import_video` on the connector (or `PUT /v1/admin/media/videos/:id`): the host's id, the exact length in seconds,
    the transcript, and the source; then pin the entry's `id` and `sha256` in the block's `video`. A corrected
    transcript is a new entry under a new id (a pin never changes).
-6. **Active lesson** (an Alpha lesson, ADR-0008 §6): only the content side's **signed** export, never a lesson we
-   write. Add it with `import_active_lesson` on the connector (or `PUT /v1/admin/media/lessons/:id`) from the export
-   folder's https url on an allowed host, with `origin: "partner"` and the agreement as licence; the server checks the
-   signature and every file. Pin the entry's `id` and `sha256` in the block's `lesson`, with `minutes` from
-   `list_media`, and write `fallback`: the same point in words, for when the lesson cannot run. Publish refuses an
-   active-lesson block until the reader can show it (R1-32 part B).
-7. **Remove** a decorative picture; never add one.
+6. **Remove** a decorative picture; never add one.
 
 Record where it came from (`from`, an https url), `title`, `author`, `retrievedAt`, and the `credit` line learners see
 ("Photo: J. Smith, CC BY 4.0, Wikimedia Commons").
@@ -98,7 +92,7 @@ picture is redone, up to three rounds. Pictures that came from an image model ar
   only when the sound teaches without the picture. Link from the text with `play`.
 - **Budgets per topic:** ≤ 16 pictures, ≤ 3 videos, ≤ 40 minutes of video; the taster stays light (a labelled image
   and one short range).
-- Media blocks hold **our** ids and hashes (`asset.sha256`, `video`/`lesson` pins), never a provider id or a URL: the
+- Media blocks hold **our** ids and hashes (`asset.sha256`, `video` pins), never a provider id or a URL: the
   pipeline uploads the asset to the media library and writes the pin.
 
 ## 4. Example (fictional)

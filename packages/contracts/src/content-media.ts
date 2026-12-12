@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { type Obj, strictObject } from './schema-mode';
 
 /**
- * The media blocks of a note (ADR-0008 §1 and §3, schema version 2): images, labelled images, video, Alpha active
- * lessons, and the draft-only media slot. Defined once and built per mode by `defineBlocks` (./content-blocks).
- * A document never holds a provider id or a URL for video or lessons: it holds our media library id pinned by its
- * manifest hash, so the asset a doctor signed off cannot change behind the id.
+ * The media blocks of a note (ADR-0008 §1 and §3, schema version 2): images, labelled images, video, and the
+ * draft-only media slot. Defined once and built per mode by `defineBlocks` (./content-blocks). A document never holds a
+ * provider id or a URL for video: it holds our media library id pinned by its manifest hash, so the asset a doctor
+ * signed off cannot change behind the id. Active lessons are our own steps in the note (./content-lesson, ADR-0012).
  */
 
 const ID = /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$|^[a-z0-9]$/;
@@ -126,24 +126,10 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
     listen: line(400).optional(),
   });
 
-  /**
-   * An Alpha active lesson, imported as its signed package (ADR-0008 §6) and pinned by the sha256 of its signed manifest
-   * (which binds the files' contentHash, the tutor pack and the proof), so a re-signed tutor pack over the same files is a
-   * new pin.
-   */
-  const ActiveLessonBlock = block('active-lesson', {
-    title: line(200),
-    lesson: MediaPin,
-    minutes: z.number().int().min(1).max(20),
-    /** Shown when the lesson cannot run (offline, an old device): it always teaches the same point in words. */
-    fallback: RichText,
-    source: MediaSource,
-  });
-
   /** Drafts only: where a picture, video or lesson should go before the asset is ready. Publish refuses any. */
   const MediaSlotBlock = block('media-slot', { wants: z.enum(MEDIA_WANTS), brief: line(600), teaches: line(200) });
 
-  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, ActiveLessonBlock, MediaSlotBlock };
+  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, MediaSlotBlock };
 }
 
 /** The authoring (strict) links, for use outside a block schema. */

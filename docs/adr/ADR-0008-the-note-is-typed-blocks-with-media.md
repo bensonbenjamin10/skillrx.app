@@ -114,6 +114,9 @@ an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners 
 
 ### 6. Active lessons: import Alpha's signed package, not a live link
 
+> **Superseded by [ADR-0012](ADR-0012-lessons-are-our-own-steps-in-the-note.md)** (Benson, 12 Dec 2026): a lesson is our
+> own typed steps inside the note, drawn by our app. The text below is kept as history.
+
 An Alpha active lesson (Alpha ADR-0050) is a crafted lesson that runs as a **signed web package** (engine, script,
 voice with word timings, poster; a manifest binding every file's hash and a tutor pack of concept, misconceptions,
 per-moment hints and pointable targets; Ed25519-signed by a publisher key, today the Solvico content engine). It runs

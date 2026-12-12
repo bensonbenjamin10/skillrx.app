@@ -1,4 +1,4 @@
-import { type AdminMedia, ImportLessonBody, ImportVideoBody, MediaSource, needsPermission } from '@skillrx/contracts';
+import { type AdminMedia, ImportVideoBody, MediaSource, needsPermission } from '@skillrx/contracts';
 import { z } from 'zod';
 import { ApiCallError, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -9,28 +9,15 @@ const MediaId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/, 'a media i
 /** The licence as the list shows it, flagged when Benson must record the rights holder's permission. */
 const licenceCell = (licence: string): string => (needsPermission(licence) ? `${licence} (needs permission)` : licence);
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-/** A picture's size, a video's host and length, or a lesson's length and weight. */
+/** A picture's size, or a video's host and length. */
 const size = (m: AdminMedia): string =>
-  m.kind === 'video' && m.durationSec
-    ? `${m.provider ?? ''} ${clock(m.durationSec)}`.trim()
-    : m.kind === 'active-lesson' && m.durationSec
-      ? `lesson ${clock(m.durationSec)} · ${(m.bytes / 1048576).toFixed(1)} MB`
-      : m.width && m.height
-        ? `${m.width}×${m.height}`
-        : '—';
-/** What a note's block pins for this entry. */
-const pinOf = (m: AdminMedia) =>
-  m.kind === 'video'
-    ? { video: { id: m.id, sha256: m.sha256 }, provider: m.provider, durationSec: m.durationSec, title: m.title }
-    : m.kind === 'active-lesson'
-      ? { lesson: { id: m.id, sha256: m.sha256 }, minutes: Math.max(1, Math.ceil((m.durationSec ?? 60) / 60)), title: m.title }
-      : { asset: { sha256: m.sha256, width: m.width, height: m.height } };
+  m.kind === 'video' && m.durationSec ? `${m.provider ?? ''} ${clock(m.durationSec)}`.trim() : m.width && m.height ? `${m.width}×${m.height}` : '—';
 
 const listMedia = readTool({
   name: 'list_media',
   title: 'List the media library',
   description:
-    'Lists pictures, videos and active lessons in the media library, newest first: id, size or length, licence, credit and what a note pins. For a picture, copy its sha256, width and height into the image block\'s `asset`; for a video, its id and sha256 into the video block\'s `video`; for an active lesson, its id and sha256 into the active-lesson block\'s `lesson` (and its minutes).',
+    'Lists pictures and videos (and later lessons) in the media library, newest first: id, size or length, licence, credit and the sha256 a note pins. To use a picture in a note, copy its sha256, width and height into the image block\'s `asset`; for a video, its id and sha256 into the video block\'s `video` pin.',
   capability: 'content.read',
   tier: 'read',
   input: z.object({ kind: z.enum(['image', 'video', 'active-lesson']).optional() }),
@@ -44,7 +31,7 @@ const listMedia = readTool({
         table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), licenceCell(m.provenance.licence as string), m.provenance.credit as string, when(m.createdAt)]) },
         notes: ['A note pins a picture by its sha256 and size, so a picture can never change under a signed-off note.'],
       },
-      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, ...pinOf(m), licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), credit: m.provenance.credit })),
+      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, ...(m.kind === 'video' ? { video: { id: m.id, sha256: m.sha256 }, provider: m.provider, durationSec: m.durationSec, title: m.title } : { asset: { sha256: m.sha256, width: m.width, height: m.height } }), licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), credit: m.provenance.credit })),
     };
   },
 });
@@ -118,36 +105,4 @@ const importVideo = writeTool({
   },
 });
 
-const importLesson = writeTool({
-  name: 'import_active_lesson',
-  title: 'Add an active lesson to the media library',
-  description:
-    'Adds an Alpha active lesson under a new id from the content side\'s signed export folder at an https url on an allowed host (the folder holding manifest.json, tutor.json, proof.json, signature.json and package/). The server checks the signature against the publisher keys it trusts and every file against the signed manifest, then keeps its own copy. At most 12 MB and 20 minutes. The result gives the pin (id and sha256) for the note\'s active-lesson block. Learners see nothing until a note pins it and is signed off.',
-  capability: 'content.write',
-  tier: 'draft',
-  input: z.object({ id: MediaId, lesson: ImportLessonBody }),
-  async prepare({ api }, { id, lesson }): Promise<PreparedChange> {
-    try {
-      const was = await callJson<AdminMedia>(api, { method: 'GET', path: `${M}/${seg(id)}` });
-      throw new ToolRefusal('MCP_MEDIA_ID_TAKEN', `"${id}" is already in the library (${was.kind}, ${was.provenance.credit as string}). A media id never changes; choose a new id.`);
-    } catch (e) {
-      if (!(e instanceof ApiCallError && e.status === 404)) throw e;
-    }
-    return {
-      headline: `Add the active lesson at ${lesson.from} as ${id}`,
-      facts: [
-        { label: 'From', value: lesson.from },
-        { label: 'Title', value: lesson.source.title },
-        { label: 'Licence', value: lesson.source.licence },
-        { label: 'Credit', value: lesson.source.credit },
-      ],
-      impact: 'Copies a signed lesson into the library after checking its signature and every file. Learners see it only once a note pins it and a doctor signs that note off.',
-      warnings: needsPermission(lesson.source.licence) ? [`${lesson.source.licence} needs the rights holder's permission for SkillRx: record it before learners see this lesson.`] : [],
-      undo: null,
-      steps: [{ method: 'PUT', path: `${M}/lessons/${seg(id)}`, body: lesson, label: `Add ${id}` }],
-      after: { tool: 'list_media', args: { kind: 'active-lesson' } },
-    };
-  },
-});
-
-export const MEDIA_TOOLS: AdminTool[] = [listMedia, importImage, importVideo, importLesson];
+export const MEDIA_TOOLS: AdminTool[] = [listMedia, importImage, importVideo];

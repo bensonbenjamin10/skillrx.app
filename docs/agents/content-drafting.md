@@ -29,10 +29,20 @@ retained, with Medico's questions inside the reading. One JSON document per topi
    segment. A section teaches one thing.
 3. **Blocks in each section,** in reading order: `text` for a concept, `table` where rows compare, `algorithm` for a
    decision, `pearl`, `trap` ("where people go wrong"), `india`, `mnemonic`, `case`, `summary` at the end.
-4. **Media plan** for every section (`content-media.md`): would a picture, a labelled picture, a video range or an
-   Alpha active lesson teach this better than prose? Write the block, or a `media-slot` with a brief. Say "none" in
-   your notes when prose is best; the reviewer checks it.
-5. **Questions:** 5–6 in the note, each one or two blocks after the block that teaches it (never directly under it),
+4. **Media plan** for every section (`content-media.md`): would a picture, a labelled picture or a video range teach
+   this better than prose? Write the block, or a `media-slot` with a brief. Say "none" in your notes when prose is
+   best; the reviewer checks it.
+4a. **Active lesson** (ADR-0012), rarely: only where *doing* it teaches better than reading it (criteria you apply, a
+   decision you make, a sequence you must get right). Reading stays the core. Write an `active-lesson` block at the end
+   of the section it serves, never first in a note and never inside one argument: a `reason` (why a lesson and not
+   text; read by the review), an `intro` line, an optional `case`, a few steps of the four kinds (`sort`, `pick`,
+   `order`, `reveal`; each with a `prompt`, a `why`, optionally a `hint` and an `adds` line that unfolds the case;
+   every wrong pick and misplaced finding says why), and a `fallback` that teaches the same point in words. It never
+   adds a quiz on top of the section's questions and cards.
+4b. **Amounts follow the tuning,** `content/tuning.json`: lessons per topic, steps and minutes per lesson, questions
+   and cards per section. `pnpm content:validate` lists a topic outside it as advice; weigh it, and say in your notes
+   why when you keep it. The numbers are tuned as we make content, never fixed in code.
+5. **Questions:** in the note (the number per section follows the tuning), each one or two blocks after the block that teaches it (never directly under it),
    with all five explanation tabs: why each wrong pick felt right, why right, 1–5 memory cues, a line on every option,
    references. "Still confused?" decks (2–8 cards) for the hardest concepts. Up to 3 warm-up questions, each asked
    again in the note after the last block it teaches (rule L9).

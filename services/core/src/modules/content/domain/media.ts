@@ -26,7 +26,7 @@ export interface ImageVariant {
   bytes: number;
 }
 
-export type MediaKind = 'image' | 'video' | 'active-lesson';
+export type MediaKind = 'image' | 'video';
 export type MediaStatus = 'ready' | 'processing' | 'unavailable';
 
 export interface MediaRecord {

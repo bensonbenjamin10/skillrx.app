@@ -7,7 +7,6 @@ export * from './path';
 export * from './content';
 export * from './media';
 export * from './media-video';
-export * from './media-lesson';
 export * from './learning';
 export * from './recall';
 export * from './recall-rx';
@@ -17,7 +16,6 @@ export * from './checkout';
 export * from './dates';
 export * from './warmup';
 export * from './ai';
-export * from './active';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';

@@ -7,6 +7,8 @@ export * from './content-blocks';
 export * from './content-document';
 export * from './content-media';
 export * from './content-media-issues';
+export * from './content-lesson';
+export * from './authoring-tuning';
 export * from './content-v1';
 export * from './content-upgrade';
 
