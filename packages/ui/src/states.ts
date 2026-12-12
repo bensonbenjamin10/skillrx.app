@@ -22,6 +22,8 @@ export const BONES = {
   today: [{ h: 14, w: '50%' }, { h: 36, w: '40%', r: radius.sm }, { h: 260, r: radius.xxl }, { h: 90, r: radius.card }],
   /** The Library under its title: the Continue card and the list of notes (board "States", Library loading). */
   library: [{ h: 84, r: radius.xxl }, { h: 320, r: radius.xxl }],
+  /** The Path under its title: the progress card and the rail of weeks (board "States", Path loading). */
+  path: [{ h: 104, r: radius.xxl }, { h: 320, r: radius.xxl }],
   /** Daily recall: where you are, one card, the buttons under it (board "Recall"). */
   recall: [{ h: 14, w: '35%' }, { h: 240, r: radius.xxl }, { h: 56, r: radius.lg }],
   /** The actions under a screen while it decides which to show (Welcome's footer). */

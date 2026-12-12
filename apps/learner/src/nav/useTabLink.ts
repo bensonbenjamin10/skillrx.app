@@ -1,5 +1,6 @@
 import { router, useNavigation } from 'expo-router';
 import { useCallback } from 'react';
+import { Platform } from 'react-native';
 
 /** What a click on a link carries, as far as this needs it. */
 interface LinkClick {
@@ -11,6 +12,9 @@ interface LinkClick {
   preventDefault: () => void;
 }
 
+/** The tabs that are pages. */
+export type TabHref = '/today' | '/path' | '/library';
+
 /**
  * How a tab's link moves on the web. The tabs are pages of the root stack, so a plain link would either replace the
  * page (and Back would leave SkillRx) or pile a new copy of the tab on the stack with every click. So: a tab that is
@@ -19,7 +23,7 @@ interface LinkClick {
  * after opening a tab therefore returns to the page before, and no tab is ever mounted twice. A click with a modifier
  * key, or not the main button, is left to the browser (open in a new tab), on the current tab too.
  */
-export function useTabLink(): (tab: string, href: '/today' | '/library', e: LinkClick) => void {
+export function useTabLink(): (tab: string, href: TabHref, e: LinkClick) => void {
   const navigation = useNavigation();
   return useCallback(
     (tab, href, e) => {
@@ -34,4 +38,13 @@ export function useTabLink(): (tab: string, href: '/today' | '/library', e: Link
     },
     [navigation],
   );
+}
+
+/**
+ * Opens a tab from a button on a page ("Open the Library"): in the apps the tab replaces the page, as the tab bar
+ * does; on the web it moves as the tab's own link would.
+ */
+export function useOpenTab(): (tab: string, href: TabHref) => void {
+  const toTab = useTabLink();
+  return useCallback((tab, href) => (Platform.OS === 'web' ? toTab(tab, href, { preventDefault: () => undefined }) : router.replace(href)), [toTab]);
 }

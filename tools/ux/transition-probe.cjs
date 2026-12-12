@@ -1,5 +1,5 @@
 // UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from Welcome through sign-in,
-// onboarding, the taster, first win and Today, then the tabs (Today, Library, a note and back), and prints, for each
+// onboarding, the taster, first win and Today, then the tabs (Today, Library, Path, a note and back), and prints, for each
 // step, every frame where the page showed nothing
 // (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads.
 //
@@ -109,6 +109,15 @@ function probe() {
     await step('note-back', () => p.goBack());
     at('/library', 'note-back');
   } else console.log('open-note'.padEnd(12), '(no notes listed for this doctor: skipped)');
+  // The Path (R1-37): Library → Path → a note of this week → Back → Today.
+  await step('path', () => tab('Path').click());
+  at('/path', 'path');
+  const week = p.getByRole('button', { name: /\. (Today, |Continue, |About \d+ min)/ });
+  if (await week.count()) {
+    await step('path-note', () => week.first().click());
+    await step('path-back', () => p.goBack());
+    at('/path', 'path-back');
+  } else console.log('path-note'.padEnd(12), '(no unread note in this week: skipped)');
   await step('today-tab', () => tab('Today').click());
   at('/today', 'today-tab');
   // The same doctor in a new browser: sign in goes straight to Today, never through Welcome after the code.
