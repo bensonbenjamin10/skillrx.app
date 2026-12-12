@@ -54,19 +54,32 @@ export function PathScreen() {
   // left edge, so their right edges agree (board PathNoPartsTablet). The title's row stays the page's width.
   const narrow = two && !!laid && !aside;
   const strip = !plan ? null : !online ? OFFLINE_TODAY : stale ? STALE_PATH : null;
+  const title = <Text accessibilityRole="header" aria-level={1} style={[styles.title, styles.fill]}>Your path</Text>;
+  const chip = segment ? <StageChip segment={segment} onPress={openSwitch} /> : null;
+  // The exam's line; as a shape while loading, and its room in every other state (no path yet, a failure), so the first card never moves.
+  const line = plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : <View style={loading ? styles.subBone : styles.subRoom} />;
   const header = (
     <View style={styles.header}>
       {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
-      <View style={styles.head}>
-        <View style={styles.headRow}>
-          <Text accessibilityRole="header" aria-level={1} style={[styles.title, styles.fill]}>Your path</Text>
-          {segment ? <StageChip segment={segment} onPress={openSwitch} /> : null}
+      {phone ? (
+        <View style={styles.head}>
+          <View style={styles.headRow}>
+            {title}
+            {chip}
+          </View>
+          {/* Under the title's row, so a long exam name has the page's whole width before it wraps. */}
+          {line}
         </View>
-        {/* Under the title's row, so a long exam name has the page's whole width before it wraps. */}
-        {plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : null}
-        {/* The exam's line, as a shape while loading, and its room in every other state (no path yet, a failure), so the first card never moves. */}
-        {plan ? null : <View style={loading ? styles.subBone : styles.subRoom} />}
-      </View>
+      ) : (
+        // Wider, the chip sits beside the title and its line together, so the title starts at the page's top on every tab.
+        <View style={styles.headWide}>
+          <View style={[styles.head, styles.fill]}>
+            {title}
+            {line}
+          </View>
+          {chip}
+        </View>
+      )}
       {laid ? (
         <View style={narrow ? styles.narrow : null}>
           <PathSummary plan={laid} phone={phone} />
@@ -111,6 +124,7 @@ const styles = StyleSheet.create({
   head: { gap: space.xs },
   // As tall as the stage chip with or without it, so the line below never moves when the chip arrives.
   headRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  headWide: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   fill: { flex: 1 },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },

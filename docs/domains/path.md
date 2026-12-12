@@ -232,8 +232,8 @@ and when they finish.
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
 - `/today` is home: header with the countdown, the session card, the week and the path (phone stacked with a bottom
-  bar; tablet the floating tab island below the page, two columns only when wider than tall; web a sidebar from 1200
-  wide; ADR-0013). Loading, offline, error and retry states; it reloads quietly
+  bar; tablet and web the floating tab island below the page, two columns only when wider than tall; the web from 1200
+  wide in one shell 1200 wide with "Skip to content" and the shortcuts g then t, p, l, m; ADR-0013, ADR-0017). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
 - `/library` (boards Library*, `src/library/*`): the Library tab. Header ("Harrison's 21e · your General Medicine
   textbook · 5 notes"; on a phone "Harrison's 21e · 5 notes", one line), the Continue card, then the parts with their
