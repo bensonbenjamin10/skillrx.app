@@ -25,8 +25,11 @@ export const MEANING_FLOOR = 0.38;
  * Not measured on Ask Rx questions yet (the eval probed search phrases): tune it with them.
  */
 export const GROUNDING_FLOOR = 0.45;
-/** Passages of one block Rx is given at most, and characters of other notes in all (about 4k tokens). */
-const ROWS_A_BLOCK = 6;
+/**
+ * Passages of one block Rx is given at most, and characters of other notes in all (about 4k tokens). With the open
+ * note's 24,000 (grounding-read.service.ts) this stays within ai's ASK_PASSAGES_MAX_CHARS (40,000): raise them together.
+ */
+const ROWS_A_BLOCK = 8;
 const GROUNDING_CHARS = 16_000;
 /** Cosine distance never passes 2: a floor that lets every embedded passage through (the admin probe). */
 const NO_FLOOR = 2;
@@ -132,7 +135,10 @@ export class SearchReadService {
       all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, PREVIEW_CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
       vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, GROUNDING_FLOOR, PREVIEW_CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
     ]);
-    const found = [...(kw ?? []), ...(mn ?? [])].filter((r) => r.topicSlug !== exceptTopic);
+    // A block's rows in the order they earned their place: every word, then near in meaning, then some of the words
+    // (so the cap never drops the row that made the block qualify; PR 59 review M1).
+    const words = kw ?? [];
+    const found = [...words.filter((r) => r.whole), ...(mn ?? []), ...words.filter((r) => !r.whole)].filter((r) => r.topicSlug !== exceptTopic);
     const blocks = mergeHits(keywordHits(kw ?? [], vector?.model ?? null), (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })), mn !== null)
       .filter((m) => found.some((r) => r.key === m.key))
       .slice(0, limit);

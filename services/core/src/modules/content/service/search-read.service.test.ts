@@ -24,9 +24,15 @@ describe('passages for Rx (R1-21)', () => {
     const meaning = async () => [row(mn('table'), 'r2'), row(mn('table'), 'r3'), mn('m1')];
     const out = await new SearchReadService(reads(keyword, meaning)).passages(scope, 'prerenal intrinsic', vector, 2, null);
     expect(out.hits.map((h) => `${h.key}#${h.part}`)).toEqual(['table#r1', 'table#r2', 'table#r3', 'k2#null']);
-    // At most six rows of one block, and 16,000 characters in all: a long row past the budget is left out.
-    const many = async () => ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'].map((p) => row(kw('table'), p));
-    expect((await new SearchReadService(reads(many, async () => [])).passages(scope, 'x y', vector, 2, null)).hits).toHaveLength(6);
+    // At most eight rows of one block, and 16,000 characters in all: a long row past the budget is left out.
+    const parts = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9'];
+    const many = async () => parts.map((p) => row(kw('table'), p));
+    expect((await new SearchReadService(reads(many, async () => [])).passages(scope, 'x y', vector, 2, null)).hits).toHaveLength(8);
+    // A plain-words question: every keyword row holds only some of the words, and the block is there for the row
+    // the meaning leg found. That row comes first and is never the one the cap drops.
+    const someWords = async () => parts.map((p) => ({ ...row(kw('table'), p), strong: false, whole: false }));
+    const near = await new SearchReadService(reads(someWords, async () => [row(mn('table'), 'r9')])).passages(scope, 'x y', vector, 2, null);
+    expect(near.hits.map((h) => h.part)).toEqual(['r9', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7']);
     const long = async () => [row(kw('a'), 'r1', 'x'.repeat(9000)), row(kw('b'), 'r1', 'y'.repeat(9000)), row(kw('c'), 'r1', 'short')];
     expect((await new SearchReadService(reads(long, async () => [])).passages(scope, 'x y', vector, 3, null)).hits.map((h) => h.key)).toEqual(['a']);
   });

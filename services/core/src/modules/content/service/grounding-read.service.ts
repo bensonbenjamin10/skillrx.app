@@ -10,7 +10,7 @@ import { type QueryVector, SearchReadService, type SearchScope } from './search-
 const OPEN_NOTE_CHARS = 24_000;
 /** Blocks either side of the selected one that come before the rest of the note. */
 const NEIGHBOURS = 3;
-/** Passages from the doctor's other notes, found by the same search as Search. */
+/** Blocks of the doctor's other notes, found by the same search as Search (each with every row of it that was found). */
 const OTHER_NOTES = 8;
 const SEARCH_WIDE = 12;
 
