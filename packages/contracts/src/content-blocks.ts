@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SegmentId } from './curriculum';
 import { type Obj, strictObject, stripObject } from './schema-mode';
 import { defineLinks, defineMedia } from './content-media';
+import { defineLesson } from './content-lesson';
 
 /**
  * The typed blocks a topic note is made of (canon 07, part 1). Defined ONCE here: the importer validates against it
@@ -143,7 +144,8 @@ function defineBlocks(obj: Obj, readsV1 = false) {
   const AlgorithmBlock = block('algorithm', { title: z.string().min(1).max(200).optional(), nodes: z.array(AlgorithmNode).min(1).max(30) });
   /** The topic's summary points. */
   const SummaryBlock = block('summary', { points: parts(z.array(Item).min(1).max(20), 'p', 'text') });
-  const { ImageBlock, LabelledImageBlock, VideoBlock, ActiveLessonBlock, MediaSlotBlock } = defineMedia(obj, base, RichText, links);
+  const { ImageBlock, LabelledImageBlock, VideoBlock, MediaSlotBlock } = defineMedia(obj, base, RichText, links);
+  const { ActiveLessonBlock } = defineLesson(obj, base, RichText, readsV1);
 
   const Block = z.discriminatedUnion('type', [
     HeadingBlock,

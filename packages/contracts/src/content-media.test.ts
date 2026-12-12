@@ -39,9 +39,8 @@ const push = (b: unknown) => doc((d) => d.blocks.push(b as never));
 describe('media blocks (ADR-0008)', () => {
   it('accepts every media block and the draft-only slot', () => {
     const labelled = { ...image, type: 'labelled-image', id: 'li', labels: [{ id: 'l1', x: 0.2, y: 0.5, text: 'Vegetation' }] };
-    const lesson = { type: 'active-lesson', id: 'al', title: 'A lesson', lesson: { id: 'les-1', sha256: 'c'.repeat(64) }, minutes: 6, fallback: 'In words.', source: own };
     const slot = { type: 'media-slot', id: 'ms', wants: 'video', brief: 'A murmur, 30 s', teaches: 'what a regurgitant murmur sounds like' };
-    const d = doc((x) => x.blocks.push(image as never, labelled as never, video as never, lesson as never, slot as never));
+    const d = doc((x) => x.blocks.push(image as never, labelled as never, video as never, slot as never));
     expect(paths(d)).toEqual([]);
     const parsed = TopicDocument.parse(d);
     expect(parsed.blocks[3]).toMatchObject({ zoom: true, labels: [{ card: true }], selfTest: true });

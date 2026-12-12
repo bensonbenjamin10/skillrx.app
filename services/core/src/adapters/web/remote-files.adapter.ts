@@ -11,13 +11,13 @@ const MAX_REDIRECTS = 3;
 export class FetchRemoteFiles implements RemoteFiles {
   constructor(private readonly fetchImpl: typeof fetch = fetch) {}
 
-  async fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean; accept?: string }): Promise<Uint8Array> {
+  async fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean }): Promise<Uint8Array> {
     let at = url;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (at.protocol !== 'https:' || !opts.allowHost(at.hostname)) throw new RemoteFileFailure('REMOTE_REFUSED', `${at.hostname} is not an allowed source`);
       let res: Response;
       try {
-        res = await this.fetchImpl(at, { redirect: 'manual', headers: { 'user-agent': 'SkillRx-media-import/1.0 (https://skillrx.app; media library import)', accept: opts.accept ?? 'image/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+        res = await this.fetchImpl(at, { redirect: 'manual', headers: { 'user-agent': 'SkillRx-media-import/1.0 (https://skillrx.app; media library import)', accept: 'image/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
       } catch (e) {
         throw new RemoteFileFailure('REMOTE_UNAVAILABLE', `fetch failed: ${(e as Error).name}`);
       }

@@ -71,9 +71,6 @@ export class RemoteFileFailure extends Error {
 }
 
 export interface RemoteFiles {
-  /**
-   * The body of `url`, at most `maxBytes`; redirects are followed only to a host `allowHost` accepts. `accept` is the
-   * Accept header (default `image/*`, for picture imports).
-   */
-  fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean; accept?: string }): Promise<Uint8Array>;
+  /** The body of `url`, at most `maxBytes`; redirects are followed only to a host `allowHost` accepts. */
+  fetch(url: URL, opts: { maxBytes: number; allowHost: (host: string) => boolean }): Promise<Uint8Array>;
 }

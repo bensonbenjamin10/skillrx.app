@@ -20,7 +20,6 @@ export async function buildTestApp(
     JWT_SECRET: 'test-secret-test-secret-test-secret-0123',
     ADMIN_PHONES: [],
     CONTENT_ASSET_HOSTS: [],
-    ACTIVE_LESSON_SOURCE_HOSTS: [],
     ADMIN_MCP_ENABLED: false,
     ADMIN_MCP_WRITES_ENABLED: false,
     RECALL_IN_TODAY: true, // the real default (env.ts): Today leads with recall

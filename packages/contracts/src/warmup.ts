@@ -9,7 +9,7 @@
 
 interface WarmupDoc {
   warmup: readonly string[];
-  blocks: ReadonlyArray<{ id: string; type: string; questionId?: string; steps?: ReadonlyArray<{ questionId?: string }> }>;
+  blocks: ReadonlyArray<{ id: string; type: string; questionId?: string; steps?: ReadonlyArray<object> }>;
   questions: ReadonlyArray<{ id: string; teaches: readonly string[] }>;
 }
 
@@ -22,7 +22,7 @@ export interface WarmupPlace {
 }
 
 const asks = (b: WarmupDoc['blocks'][number], id: string): boolean =>
-  (b.type === 'question' && b.questionId === id) || (b.type === 'case' && (b.steps ?? []).some((s) => s.questionId === id));
+  (b.type === 'question' && b.questionId === id) || (b.type === 'case' && (b.steps ?? []).some((s) => (s as { questionId?: string }).questionId === id));
 
 /** Where each warm-up question comes back, in warm-up order. A question that teaches no block of the note has none. */
 export function warmupPlaces(d: WarmupDoc): WarmupPlace[] {

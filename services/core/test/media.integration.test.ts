@@ -158,4 +158,21 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
       expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: expect.arrayContaining([{ path: 'blocks.8', message: expect.stringMatching(why) }]) });
     }
   });
+
+  it('a note with an active lesson imports as a draft, but sign-off refuses it until the reader can run lessons (ADR-0012)', async () => {
+    const slug = `lesson-${run}`;
+    const d = structuredClone(fixture);
+    d.topic.slug = slug;
+    d.topic.book = book;
+    const lesson = {
+      type: 'active-lesson', id: 'b-lesson', title: 'Sort the shapes', minutes: 4, reason: 'Doing the sort teaches the rule.', intro: 'Sort one case.',
+      fallback: 'Round things are circles.',
+      steps: [{ kind: 'reveal', id: 'st-one', prompt: 'How many sides has a hexagon?', why: 'Hex is six.', answer: 'Six.' }],
+    };
+    d.blocks.splice(11, 0, lesson);
+    const imported = await call('POST', '/v1/admin/content/import', d);
+    expect(imported.status, JSON.stringify(imported.json)).toBe(200);
+    const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
+    expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: expect.arrayContaining([expect.objectContaining({ message: expect.stringMatching(/active-lesson block; the app cannot show/) })]) });
+  });
 });

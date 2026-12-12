@@ -4,19 +4,17 @@ import { parseBody, parseParams } from '../../../platform/contract';
 import { AdminGuard, CurrentDoctor } from '../../identity';
 import { MediaService } from '../service/media.service';
 import { VideoService } from '../service/video.service';
-import { ActiveLessonService } from '../service/active-lesson.service';
 import { actorOf } from './actor';
 
 const r = routes.media;
 
-/** Admin: the media library (ADR-0008 §4). Imports pictures, videos and active lessons; lists and shows entries; says which pinned files are held. */
+/** Admin: the media library (ADR-0008 §4). Imports pictures and videos; lists and shows entries; says which pinned files are held. */
 @Controller()
 @UseGuards(AdminGuard)
 export class AdminMediaController {
   constructor(
     @Inject(MediaService) private readonly media: MediaService,
     @Inject(VideoService) private readonly videos: VideoService,
-    @Inject(ActiveLessonService) private readonly lessons: ActiveLessonService,
   ) {}
 
   @Put(r.importImage.path)
@@ -29,12 +27,6 @@ export class AdminMediaController {
   async importVideo(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
     const p = parseParams(r.importVideo.params, params);
     return r.importVideo.response.parse(await this.videos.importVideo(p.id, parseBody(r.importVideo.body, body), actorOf(doctorId)));
-  }
-
-  @Put(r.importLesson.path)
-  async importLesson(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown) {
-    const p = parseParams(r.importLesson.params, params);
-    return r.importLesson.response.parse(await this.lessons.importLesson(p.id, parseBody(r.importLesson.body, body), actorOf(doctorId)));
   }
 
   @Get(r.list.path)

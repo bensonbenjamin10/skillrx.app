@@ -8,8 +8,9 @@ Books and images are licensed by Benson's legal team (D-13). The pipeline follow
    cards, in-note questions with per-option analysis, and trap blocks, through the AI port. Learners never see
    book pages. Per-run caps and cost logs. The brief is `docs/agents/content-drafting.md`, versioned with the
    contract (ADR-0008 §11): a schema change and its prompt change land in one PR.
-   **Media plan:** for each section the drafter says whether a picture, labelled picture, video range or Alpha active
-   lesson teaches it better than prose, and writes the block or a `media-slot` with a brief
+   **Media plan:** for each section the drafter says whether a picture, labelled picture or video range teaches it
+   better than prose, and writes the block or a `media-slot` with a brief; rarely, an active lesson of our own steps
+   where doing it teaches better than reading it (ADR-0012). Amounts follow `content/tuning.json`
    (`docs/agents/content-media.md`). Media is part of the note from day one, not an attachment.
 3. **Review:** a stronger model reviews every note, and its media plan (missing media where the book relies on a
    picture, decorative media, alt text that does not describe, labels that do not match); errors go back once with

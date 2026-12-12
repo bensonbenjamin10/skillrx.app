@@ -1,5 +1,9 @@
 # ADR-0008 — The note is a typed block model with media, native from day one
 
+> **Lessons superseded (12 Dec 2026):** everything here about active lessons as Alpha packages (§1 table row, §3, §4, §5,
+> §6, §12 and the draft `ActiveLessonBlock`) is replaced by [ADR-0012](ADR-0012-lessons-are-our-own-steps-in-the-note.md):
+> a lesson is our own typed steps inside the note. The rest of this ADR stands.
+
 - **Status:** Accepted (Benson approved the plan, 12 Dec 2026, 00:19 IST). Founder's answers recorded at the end (D-33); the rest keep their defaults until he answers.
 - **Date:** 2026-12-11
 - **Deciders:** Benson (product owner); claude (architecture)
@@ -113,6 +117,9 @@ an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners 
 | Document | unchanged: ≤ 300 blocks, 2 MiB body (media are references, never inline) |
 
 ### 6. Active lessons: import Alpha's signed package, not a live link
+
+> **Superseded by [ADR-0012](ADR-0012-lessons-are-our-own-steps-in-the-note.md)** (Benson, 12 Dec 2026): a lesson is our
+> own typed steps inside the note, drawn by our app. The text below is kept as history.
 
 An Alpha active lesson (Alpha ADR-0050) is a crafted lesson that runs as a **signed web package** (engine, script,
 voice with word timings, poster; a manifest binding every file's hash and a tutor pack of concept, misconceptions,

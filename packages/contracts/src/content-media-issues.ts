@@ -1,4 +1,5 @@
 import { noDerivatives, SIMULATED_CREDIT } from './content-media';
+import { lessonIssues, lessonPartIds } from './content-lesson';
 /**
  * The v2 cross-reference rules for parts, links and media (ADR-0008 §2, §3, §5, §9, §11) that a per-field schema
  * cannot say. Pure; `documentIssues` (./content-document) runs them. Paths point at the field to fix.
@@ -34,6 +35,7 @@ const PART_FIELDS: Readonly<Record<string, string>> = {
 };
 
 const partsOf = (b: Doc['blocks'][number]): Array<{ id: string }> => {
+  if (b.type === 'active-lesson') return lessonPartIds(b as Parameters<typeof lessonPartIds>[0]).map((id) => ({ id }));
   const f = PART_FIELDS[b.type];
   const xs = f ? (b[f] as Array<{ id?: unknown }> | undefined) : undefined;
   return (xs ?? []).filter((x): x is { id: string } => typeof x?.id === 'string');
@@ -80,6 +82,20 @@ function* spanLinks(value: unknown, path: Path): Generator<{ path: Path; span: R
   for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') yield* spanLinks(v, [...path, k]);
 }
 
+/**
+ * A lesson follows reading and closes its section (ADR-0012 §1a): never before the section's text, and nothing but its
+ * questions between it and the next section, the summary or the end.
+ */
+function lessonPlacement(blocks: ReadonlyArray<Record<string, unknown>>, i: number, add: Add): void {
+  const prev = blocks[i - 1];
+  if (!prev || prev.type === 'heading') add(['blocks', i], 'a lesson comes after the reading it practises, never first in a section');
+  for (let j = i + 1; j < blocks.length; j++) {
+    const b = blocks[j]!;
+    if ((b.type === 'heading' && b.level === 1) || b.type === 'summary') break;
+    if (b.type !== 'question') return add(['blocks', i], 'a lesson closes its section; move it after the section\'s reading (only its questions may follow)');
+  }
+}
+
 /** The v2 rules: part ids, anchors and play ranges, licences, chapters, alt text and the topic's media budget. */
 export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
   const blocks = new Map(d.blocks.map((b) => [b.id, b] as const));
@@ -96,6 +112,10 @@ export function mediaIssues(d: Doc & Record<string, unknown>, add: Add): void {
       partsOf(b).forEach((x, j) => (seen.has(x.id) ? add([...at, f, j, 'id'], `part id "${x.id}" is used more than once in this block`) : seen.add(x.id)));
     }
     sourceIssues(b, at, add);
+    if (b.type === 'active-lesson') {
+      lessonIssues(b as unknown as Parameters<typeof lessonIssues>[0], at, add);
+      lessonPlacement(d.blocks, i, add);
+    }
     if (b.type === 'image' || b.type === 'labelled-image') {
       images++;
       if ((b.kind === 'diagram' || b.kind === 'flowchart') && !b.longDescription)
@@ -156,7 +176,7 @@ export const PICTURE_BLOCK_TYPES = ['image', 'labelled-image'] as const;
 /**
  * The media block types learners can be shown today. A type joins this list in the same change that ships its reader
  * view, so sign-off can never publish a block the app cannot draw. Pictures since R1-28 part 2b, video since R1-31;
- * lessons join with their view.
+ * active lessons (our own steps, ADR-0012) join with their reader view.
  */
 export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image', 'video'];
 

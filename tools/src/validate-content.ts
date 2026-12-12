@@ -10,22 +10,26 @@
  * Open media slots (a draft's plan for a picture, video or lesson not ready yet) are counted per topic and listed, but
  * do not fail: a draft may hold them, and publish refuses them (ADR-0008 §11).
  *
+ * content/tuning.json is the authoring tuning (ADR-0012 §1a): how many lessons, steps, minutes, questions and cards a
+ * topic should carry. A topic outside it is listed as advice and never fails: the numbers are tuned as content is made.
+ *
  *   pnpm content:validate
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { AuthoringTuning, MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
 let openSlots = 0;
+let advice = 0;
 const fail = (file: string, msg: string) => {
   failed++;
   process.stderr.write(`✗ ${file}: ${msg}` + "\n");
 };
 
-function checkSubject(dir: string, subject: string): number {
+function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | undefined): number {
   type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; pages: { from: number; to?: number } }[] };
   const bookFile = JSON.parse(readFileSync(join(dir, 'book.json'), 'utf8')) as BookFile;
   const book = UpsertBookBody.safeParse(bookFile.book);
@@ -60,6 +64,10 @@ function checkSubject(dir: string, subject: string): number {
       `✓ ${f}: ${d.blocks.length} blocks, ${d.questions.length} questions, ${d.cards.length} cards, ${media} media, ` +
         `segments ${d.topic.segments.map((s) => `${s.segment} ${s.minutes} min`).join(' / ')}, ~${words} words in blocks\n`,
     );
+    for (const a of tuning ? tuningAdvice(d, tuning) : []) {
+      advice++;
+      process.stdout.write(`  tuning: ${a}\n`);
+    }
     if (slots.length) {
       openSlots += slots.length;
       process.stdout.write(`  ${slots.length} open media slot(s), refused at sign-off: ${slots.join(', ')}\n`);
@@ -71,17 +79,31 @@ function checkSubject(dir: string, subject: string): number {
 // Every JSON under content/ is exempt from the size budget (ADR-0003), so every one must be validated here:
 // content/<subject>/book.json plus its topics, and nothing anywhere else.
 const root = join(here, '../../content');
+function readTuning(): AuthoringTuning | undefined {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(join(root, 'tuning.json'), 'utf8'));
+  } catch (e) {
+    const missing = (e as NodeJS.ErrnoException).code === 'ENOENT';
+    fail('tuning.json', missing ? 'missing; the authoring tuning lives in content/tuning.json (ADR-0012 §1a)' : `is not valid JSON: ${(e as Error).message}`);
+    return undefined;
+  }
+  const r = AuthoringTuning.safeParse(raw);
+  if (!r.success) for (const i of r.error.issues) fail('tuning.json', `${i.path.join('.') || '(root)'}: ${i.message}`);
+  return r.success ? r.data : undefined;
+}
+const tuning = readTuning();
 let topics = 0;
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (entry.isDirectory()) {
     const sub = join(root, entry.name);
     for (const e of readdirSync(sub, { withFileTypes: true }))
       if (e.isDirectory()) fail(`${entry.name}/${e.name}`, 'nested folders are not validated; keep topics directly in the subject folder');
-    topics += checkSubject(sub, entry.name);
-  } else if (entry.name.endsWith('.json')) fail(entry.name, 'JSON must live in a subject folder with its book.json');
+    topics += checkSubject(sub, entry.name, tuning);
+  } else if (entry.name.endsWith('.json') && entry.name !== 'tuning.json') fail(entry.name, 'JSON must live in a subject folder with its book.json');
 }
 if (failed) {
   process.stderr.write(`\n${failed} problem(s).` + "\n");
   process.exit(1);
 }
-process.stdout.write(`\nAll ${topics} topics and book.json valid${openSlots ? `; ${openSlots} open media slot(s) to fill before sign-off` : ''}.` + "\n");
+process.stdout.write(`\nAll ${topics} topics and book.json valid${openSlots ? `; ${openSlots} open media slot(s) to fill before sign-off` : ''}${advice ? `; ${advice} tuning note(s) to weigh` : ''}.` + "\n");
