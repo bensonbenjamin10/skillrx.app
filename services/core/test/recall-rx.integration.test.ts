@@ -32,6 +32,7 @@ const asked: AiRequest[] = [];
 const replies: Record<string, unknown> = {};
 const ok = (v: unknown): AiReply => ({ ok: true, text: JSON.stringify(v), model: 'fake-model', usage: { inputTokens: 1, outputTokens: 1, thoughtTokens: 0 } });
 const fakeAi: AiPort = {
+  embed: async () => ({ ok: false, code: 'AI_NOT_CONFIGURED' }),
   generate: async (r) => {
     asked.push(r);
     const v = replies[r.purpose];

@@ -1,6 +1,6 @@
 /**
- * The AI port (ADR-0001: `AiPort`, Gemini today). The adapter sends one instruction and one prompt and returns the
- * model's text, constrained to a JSON schema. Parsing and checking that text is the service's job, never the vendor's,
+ * The AI port (ADR-0001: `AiPort`, Gemini today). `generate` sends one instruction and one prompt and returns the
+ * model's text, constrained to a JSON schema; `embed` turns texts into vectors for search. Parsing and checking that text is the service's job, never the vendor's,
  * so a swap of vendor changes one adapter and nothing above it.
  */
 export const AI = Symbol('AI');
@@ -40,6 +40,27 @@ export type AiFailureCode = 'AI_NOT_CONFIGURED' | 'AI_TIMEOUT' | 'AI_UNAVAILABLE
 
 export type AiReply = { ok: true; text: string; model: string; usage: AiUsage } | { ok: false; code: AiFailureCode };
 
+/** Every vector we store and compare has this many numbers (the search index's column is this size). */
+export const EMBED_DIMENSIONS = 768;
+/** The most texts one embed call takes; a longer list is split by EmbeddingService. */
+export const EMBED_BATCH_MAX = 100;
+
+export interface EmbedRequest {
+  /** What the vectors are for (`search.index`, `search.query`); logged, never the texts. */
+  purpose: string;
+  /** 1 to EMBED_BATCH_MAX texts. */
+  texts: readonly string[];
+  /** `document`: a passage to be found. `query`: what a doctor typed. Vendors embed the two differently. */
+  task: 'document' | 'query';
+  /** Give up after this long (default 25 s): `AI_TIMEOUT`. */
+  timeoutMs?: number;
+}
+
+/** One vector per text, in order, each EMBED_DIMENSIONS finite numbers (the adapter checks). */
+export type EmbedReply = { ok: true; vectors: number[][]; model: string } | { ok: false; code: AiFailureCode };
+
 export interface AiPort {
   generate(request: AiRequest): Promise<AiReply>;
+  /** Text to vectors for search (ADR: search and Rx's grounding share one index). */
+  embed(request: EmbedRequest): Promise<EmbedReply>;
 }

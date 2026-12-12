@@ -83,7 +83,7 @@ const health = readTool({
 const checkAi = readTool({
   name: 'check_ai',
   title: 'Check Rx’s AI',
-  description: 'Whether Rx’s AI model (Gemini) answers on this SkillRx API: one tiny test call, kept for a minute. Says which model answered and how fast, or why it did not.',
+  description: 'Whether Rx’s AI model (Gemini) and search’s embedding model answer on this SkillRx API: one tiny test call each, kept for a minute. Says which models answered and how fast, or why not.',
   capability: 'ops.read',
   tier: 'read',
   input: z.object({}),
@@ -96,9 +96,10 @@ const checkAi = readTool({
         kind: 'card',
         title: p.ok ? 'Rx’s AI answers' : 'Rx’s AI is not answering',
         tone: p.ok ? 'good' : 'danger',
-        facts: p.ok
-          ? [{ label: 'Model', value: p.model ?? '—' }, { label: 'Answered in', value: `${p.latencyMs} ms` }]
-          : [{ label: 'Why', value: why }],
+        facts: [
+          ...(p.ok ? [{ label: 'Model', value: p.model ?? '—' }, { label: 'Answered in', value: `${p.latencyMs} ms` }] : [{ label: 'Why', value: why }]),
+          ...(p.embed ? [{ label: 'Search model', value: p.embed.ok ? `${p.embed.model ?? '—'}, ${p.embed.latencyMs} ms` : `not answering: ${p.embed.code ?? 'unknown'}` }] : []),
+        ],
       },
       data: p,
     };

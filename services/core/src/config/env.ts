@@ -34,6 +34,8 @@ const Env = z.object({
   GEMINI_API_KEY: z.string().optional(),
   /** The Gemini model (https://ai.google.dev/gemini-api/docs/models). Change it here when Google retires one. */
   GEMINI_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_MODEL is a model code, like gemini-3.8-flash').default('gemini-3.8-flash'),
+  /** The embedding model for search (Gemini embeddings, 768 numbers per vector). Changing it re-embeds the index. */
+  GEMINI_EMBED_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_EMBED_MODEL is a model code, like gemini-embedding-001').default('gemini-embedding-001'),
   /**
    * Razorpay web checkout (R1-09, ADR-0005). Key id and secret together switch web checkout on; neither: checkout is
    * honestly unavailable. The webhook secret (set in Razorpay's dashboard) checks the webhook's signature; without it the

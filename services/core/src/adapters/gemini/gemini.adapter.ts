@@ -1,5 +1,7 @@
-import type { AiPort, AiReply, AiRequest } from '../../modules/ai';
+import type { AiPort, AiReply, AiRequest, EmbedReply, EmbedRequest } from '../../modules/ai';
 import { log } from '../../platform/log';
+import { geminiEmbed } from './gemini-embed';
+import { postGemini } from './gemini-http';
 
 /**
  * Gemini through its REST API (fetch, no SDK): POST /v1beta/models/{model}:generateContent with `x-goog-api-key`,
@@ -7,8 +9,6 @@ import { log } from '../../platform/log';
  * `responseJsonSchema`; `effort: low` sends `thinkingConfig.thinkingLevel: low` (Gemini 3). https://ai.google.dev/api/generate-content · https://ai.google.dev/gemini-api/docs/structured-output
  * Thought parts (`thought: true`) are not the answer and are dropped.
  */
-const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-const TIMEOUT_MS = 25_000;
 /** Finish reasons that mean the vendor withheld the reply. */
 const WITHHELD = new Set(['SAFETY', 'RECITATION', 'LANGUAGE', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'IMAGE_SAFETY', 'IMAGE_PROHIBITED_CONTENT', 'OTHER']);
 /** Finish reasons we know; any other is logged so a new one is noticed (the enum keeps growing). */
@@ -30,13 +30,21 @@ export const thinkingFor = (model: string): Record<string, unknown> => (/^gemini
 export interface GeminiConfig {
   apiKey: string;
   model: string;
+  /** The embedding model (search); `gemini-embedding-001` unless the env names another. */
+  embedModel?: string;
 }
+
+export const DEFAULT_EMBED_MODEL = 'gemini-embedding-001';
 
 export class GeminiAdapter implements AiPort {
   constructor(
     private readonly cfg: GeminiConfig,
     private readonly fetchImpl: typeof fetch = fetch,
   ) {}
+
+  embed(req: EmbedRequest): Promise<EmbedReply> {
+    return geminiEmbed(this.fetchImpl, this.cfg.apiKey, this.cfg.embedModel ?? DEFAULT_EMBED_MODEL, req);
+  }
 
   async generate(req: AiRequest): Promise<AiReply> {
     const body = {
@@ -50,35 +58,9 @@ export class GeminiAdapter implements AiPort {
         ...(req.effort ? { thinkingConfig: thinkingFor(this.cfg.model) } : {}),
       },
     };
-    let res: Response;
-    try {
-      res = await this.fetchImpl(`${BASE}/${encodeURIComponent(this.cfg.model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'x-goog-api-key': this.cfg.apiKey, 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(req.timeoutMs ?? TIMEOUT_MS),
-      });
-    } catch (e) {
-      const name = e instanceof Error ? e.name : 'unknown';
-      log.warn('GEMINI_UNREACHABLE', 'gemini unreachable', { purpose: req.purpose, error: name });
-      return { ok: false, code: name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_UNAVAILABLE' };
-    }
-    if (res.status !== 200) {
-      const err = (await res.json().catch(() => ({}))) as { error?: { status?: string; message?: string } };
-      // Google's message names the field it refused; it never echoes the key or the prompt.
-      log.warn('GEMINI_REFUSED_REQUEST', 'gemini answered an error', { purpose: req.purpose, status: res.status, vendorStatus: err.error?.status ?? null, vendorMessage: err.error?.message?.slice(0, 200) ?? null });
-      if (res.status === 429) return { ok: false, code: 'AI_RATE_LIMITED' };
-      if (res.status >= 500) return { ok: false, code: 'AI_UNAVAILABLE' };
-      return { ok: false, code: 'AI_REJECTED' };
-    }
-    let data: GeminiResponse | null;
-    try {
-      data = (await res.json()) as GeminiResponse;
-    } catch (e) {
-      // The timeout also covers reading the body.
-      return { ok: false, code: e instanceof Error && e.name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_BAD_OUTPUT' };
-    }
-    if (!data) return { ok: false, code: 'AI_BAD_OUTPUT' };
+    const res = await postGemini<GeminiResponse>(this.fetchImpl, this.cfg.apiKey, this.cfg.model, 'generateContent', body, req.purpose, req.timeoutMs);
+    if (!res.ok) return res;
+    const data = res.data;
     if (data.promptFeedback?.blockReason) {
       log.warn('GEMINI_PROMPT_BLOCKED', 'gemini blocked the prompt', { purpose: req.purpose, reason: data.promptFeedback.blockReason });
       return { ok: false, code: 'AI_REFUSED' };
