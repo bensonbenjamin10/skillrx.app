@@ -68,16 +68,18 @@ export function LibraryScreen() {
   );
   if (!listed)
     return (
-      <AppScreen nav={nav} header={header}>
-        <LibraryStates
-          failure={load.state === 'failed' ? load.failure : null}
-          onRetry={retry}
-          coming={library ?? undefined}
-          onElsewhere={library?.elsewhere ? () => setSubject(library.elsewhere!.id) : undefined}
-          onOwn={load.state === 'failed' ? toOwn : undefined}
-        />
+      <>
+        <AppScreen nav={nav} header={header}>
+          <LibraryStates
+            failure={load.state === 'failed' ? load.failure : null}
+            onRetry={retry}
+            coming={library ?? undefined}
+            onElsewhere={library?.elsewhere ? () => setSubject(library.elsewhere!.id) : undefined}
+            onOwn={load.state === 'failed' ? toOwn : undefined}
+          />
+        </AppScreen>
         {sheets}
-      </AppScreen>
+      </>
     );
 
   const two = layout.columns === 2;
@@ -90,20 +92,23 @@ export function LibraryScreen() {
     const chosen = findNote(listed, slug);
     if (chosen && Platform.OS !== 'web') AccessibilityInfo.announceForAccessibility(`Showing ${chosen.title} beside the list`);
   };
+  // The sheets sit outside the frame: the frame's panes change with the window, and an open sheet must not start again.
   return (
-    <AppScreen
-      nav={nav}
-      header={header}
-      aside={shown ? <NotePreview note={shown} part={partOf(listed, shown.slug)} onOpen={() => open(shown.slug)} /> : undefined}
-      refreshing={refreshing}
-      onRefresh={refresh}
-    >
-      <View style={styles.list}>
-        {carryOn ? <ContinueCard note={carryOn} library={listed} onPress={() => open(carryOn.slug)} /> : null}
-        <PartList library={listed} selected={two ? (shown?.slug ?? null) : undefined} onNote={two ? choose : open} />
-      </View>
+    <>
+      <AppScreen
+        nav={nav}
+        header={header}
+        aside={shown ? <NotePreview note={shown} part={partOf(listed, shown.slug)} onOpen={() => open(shown.slug)} /> : undefined}
+        refreshing={refreshing}
+        onRefresh={refresh}
+      >
+        <View style={styles.list}>
+          {carryOn ? <ContinueCard note={carryOn} library={listed} onPress={() => open(carryOn.slug)} /> : null}
+          <PartList library={listed} selected={two ? (shown?.slug ?? null) : undefined} onNote={two ? choose : open} />
+        </View>
+      </AppScreen>
       {sheets}
-    </AppScreen>
+    </>
   );
 }
 

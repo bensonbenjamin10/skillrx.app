@@ -26,22 +26,24 @@ export interface StatePanelProps {
   palette?: Partial<StatePalette>;
   /** False: no card of its own (inside a sheet or a card that already frames it). */
   framed?: boolean;
+  /** True inside a card or a reading column that already sets the measure: as wide as that column, not the state column. */
+  fill?: boolean;
 }
 
 /**
  * The one state card (board "States"): offline, an error with Try again, a payment pending or failed, notifications
  * off. A title, a quieter line, an optional status chip and up to two actions, each at least 44pt; never wider than
- * `STATE_PANEL_WIDTH`, centred where the page is. Announced as it appears, so a screen reader hears the change without
+ * `STATE_PANEL_WIDTH`, centred where the page is (unless it fills a column that sets its own measure). Announced as it appears, so a screen reader hears the change without
  * hunting for it (`announceProps`).
  */
-export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true }: StatePanelProps) {
+export function StatePanel({ title, body, chip, actions = [], announce = 'alert', palette, framed = true, fill = false }: StatePanelProps) {
   const p = paletteWith(palette);
   // Phone and tablet: a status is spoken politely as it appears or changes (the web uses role="status").
   useEffect(() => {
     if (!web && announce === 'status') AccessibilityInfo.announceForAccessibility(spokenStatus([title, body, chip]));
   }, [announce, title, body, chip]);
   return (
-    <View {...announceProps(announce, web)} style={[styles.box, framed && [styles.framed, { backgroundColor: p.surface, borderColor: p.border }]]}>
+    <View {...announceProps(announce, web)} style={[styles.box, framed && [styles.framed, !fill && styles.capped, { backgroundColor: p.surface, borderColor: p.border }]]}>
       <Text accessibilityRole="header" style={[styles.title, { color: p.title }]}>{title}</Text>
       {body ? <Text style={[styles.body, { color: p.body }]}>{body}</Text> : null}
       {chip ? (
@@ -67,8 +69,9 @@ export function StatePanel({ title, body, chip, actions = [], announce = 'alert'
 
 const styles = StyleSheet.create({
   box: { gap: space.md },
+  framed: { padding: space.xxl, borderRadius: radius.xl, borderWidth: 1 },
   // Never wider than the state column, centred where the page is (tablet, web): a card of words is not a banner.
-  framed: { width: '100%', maxWidth: STATE_PANEL_WIDTH, alignSelf: 'center', padding: space.xxl, borderRadius: radius.xl, borderWidth: 1 },
+  capped: { width: '100%', maxWidth: STATE_PANEL_WIDTH, alignSelf: 'center' },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   chip: { alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: radius.pill },

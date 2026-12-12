@@ -51,8 +51,9 @@ export function useLibrary(subject: string | null) {
         keepLoad(key, who, data);
         setLoad({ state: 'ready', data });
       })
-      // A list on screen stays, marked as the last one; with none, the failure is the screen.
-      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? { ...l, stale: true } : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
+      // A list on screen stays, marked as the last one (offline has its own strip, so only a failure with a network
+      // marks it); with none, the failure is the screen.
+      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? { ...l, stale: network.online() } : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
       .finally(() => live && setRefreshing(false));
     return () => {
       live = false;

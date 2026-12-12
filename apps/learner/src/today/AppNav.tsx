@@ -66,7 +66,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
     // On the web a page is a real link (open in a new tab, copy its address), marked when it is the page you are on.
     if (web)
       return (
-        <Link key={it.key} href={it.href} onPress={(e) => (here ? e.preventDefault() : toTab(it.key, it.href, e))} asChild>
+        <Link key={it.key} href={it.href} onPress={(e) => toTab(it.key, it.href, e)} asChild>
           {/* One plain style object, not a list or a pressed-state function: the link hands it on as it is. */}
           <Pressable accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} style={shape}>
             {inside}

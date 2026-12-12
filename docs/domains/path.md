@@ -193,9 +193,10 @@ and the check count on the version row at publish, and window the list in the ap
   textbook · 5 notes"; on a phone "Harrison's 21e · 5 notes", one line), the Continue card, then the parts with their
   notes (mark, title, "Today · about 12 min · 6 checks", "Ch 128 · pp 1027–1040"; a read note "Read · 5 of 5 checks
   right", or "Read" when no check was answered). One column (phone, an upright tablet): a tap opens the note. Two
-  columns (a tablet on its side, the web): the frame's two panes (`AppScreen` `header` and `aside`): the head stays,
-  the list scrolls in its own column, and the preview of the chosen note stays in view beside it (its place in the
-  book, time, sections as a numbered list, reviewer and date in India time, Rx's line when it is today's topic). The
+  columns (a tablet on its side, the web): the frame's two panes (`AppScreen` `header` and `aside`): the preview of
+  the chosen note stays in view beside the list (its place in the book, time, sections as a numbered list, reviewer
+  and date in India time, Rx's line when it is today's topic). In the apps the head stays and the list scrolls in its
+  own column; on the web the page scrolls as one and the pane sticks. The
   pane's one button opens the note, and so does pressing the chosen row again; choosing a row is read out (a live
   title on the web, spoken in the apps). The pane opens on today's topic, else the note to continue, else the first
   unread. States: loading shapes; a strip over the last list when offline ("Offline · last list") or when a reload
@@ -206,9 +207,10 @@ and the check count on the version row at publish, and window the list in the ap
   focus, on pull to refresh and when the network returns.
 - The tabs (Today, Library; `AppNav`): in the apps a tab replaces the page it leaves with no slide
   (`app/_layout.tsx`), so tabs do not pile up behind Back; Android's Back on the Library goes to Today. On the web
-  each tab is a real link, the current one `aria-current="page"`, and the browser's Back undoes a tab click
-  (`src/nav/useTabLink.ts`: a tab not behind the page is pushed; one already behind it is gone back to, so no tab is
-  mounted twice). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
+  each tab is a real link, the current one `aria-current="page"`. Opening a tab adds to the browser's history, so
+  Back returns to the page before; clicking a tab that is already behind the page goes back to it
+  (`src/nav/useTabLink.ts`), so no tab is mounted twice, and a second Back then leaves that page as it would have
+  before the visit (Today → Library → Today → Back leaves Today; a tab navigator would be the full fix). Each tab names the page in the browser ("Library · SkillRx", `usePageTitle`). A tab opened again in
   the same run of the app paints what it last showed and refreshes quietly (`src/states/lastLoad.ts`: in memory, per
   doctor, never stored; forgotten at sign-out and when a goal switch is saved).
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a

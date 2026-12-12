@@ -184,7 +184,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
           {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
           {offline ? (
             <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
-              <StatePanel announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
+              <StatePanel fill announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
             </View>
           ) : null}
         </>
