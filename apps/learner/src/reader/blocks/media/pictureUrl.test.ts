@@ -13,5 +13,6 @@ describe('pictureUrl', () => {
 
   it('keeps the picture\'s shape', () => {
     expect(pictureBox(asset, 358)).toEqual({ width: 358, height: 239 });
+    expect(pictureBox({ ...asset, width: 1000, height: 3000 }, 600, 750)).toEqual({ width: 250, height: 750 });
   });
 });

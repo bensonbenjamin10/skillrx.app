@@ -10,16 +10,18 @@ export interface SwitchProps {
   onValueChange?: (next: boolean) => void;
   disabled?: boolean;
   accessibilityLabel?: string;
+  /** Colours from a surface that is not the app frame (the reader's themes): on, off and thumb. Default: the app's. */
+  colors?: { on: string; off: string; thumb: string };
 }
 
 /**
  * The one switch (round 2, A33): drawn the same on phone, tablet and web at the platform size, teal when on. A row
  * that toggles as a whole draws it without `onValueChange` and is itself the `switch` for a screen reader.
  */
-export function Switch({ value, onValueChange, disabled, accessibilityLabel }: SwitchProps) {
+export function Switch({ value, onValueChange, disabled, accessibilityLabel, colors }: SwitchProps) {
   const track = (
-    <View style={[styles.track, { backgroundColor: value ? color.teal : color.control }, disabled && styles.off]}>
-      <View style={[styles.thumb, value ? styles.on : null]} />
+    <View style={[styles.track, { backgroundColor: value ? (colors?.on ?? color.teal) : (colors?.off ?? color.control) }, disabled && styles.off]}>
+      <View style={[styles.thumb, colors && { backgroundColor: colors.thumb }, value ? styles.on : null]} />
     </View>
   );
   if (!onValueChange)
@@ -29,7 +31,7 @@ export function Switch({ value, onValueChange, disabled, accessibilityLabel }: S
       </View>
     );
   return (
-    <Pressable accessibilityRole="switch" accessibilityLabel={accessibilityLabel} accessibilityState={{ checked: value, disabled: !!disabled }} disabled={disabled} onPress={() => onValueChange(!value)} hitSlop={7}>
+    <Pressable accessibilityRole="switch" accessibilityLabel={accessibilityLabel} accessibilityState={{ checked: value, disabled: !!disabled }} aria-checked={value} disabled={disabled} onPress={() => onValueChange(!value)} hitSlop={7}>
       {track}
     </Pressable>
   );

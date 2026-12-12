@@ -1,5 +1,5 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
 
 interface Props {
@@ -20,21 +20,28 @@ export function LabelLegend({ labels, shown, onReveal }: Props) {
             <Text style={[styles.n, { color: t.ink }]}>{i + 1}</Text>
           </View>
         );
-        return open ? (
-          <View key={l.id} style={[styles.row, { borderColor: t.control, backgroundColor: t.surface }]}>
+        // One pressable per row whether named or not, so revealing keeps the keyboard's focus on the row.
+        return (
+          <Pressable
+            key={l.id}
+            accessibilityRole="button"
+            accessibilityLabel={open ? `Label ${i + 1}, ${l.text}` : `Reveal label ${i + 1}`}
+            accessibilityState={{ disabled: open }}
+            disabled={open}
+            onPress={() => onReveal(l.id)}
+            style={[styles.row, !open && styles.hidden, { borderColor: open ? t.control : t.muted, backgroundColor: t.surface }]}
+          >
             {badge}
-            <Text style={[styles.text, { color: t.ink }]}>{l.text}</Text>
-          </View>
-        ) : (
-          <Pressable key={l.id} accessibilityRole="button" accessibilityLabel={`Reveal label ${i + 1}`} onPress={() => onReveal(l.id)} style={[styles.row, styles.hidden, { borderColor: t.muted, backgroundColor: t.surface }]}>
-            {badge}
-            <Text style={[styles.text, { color: t.muted }]}>Tap to reveal</Text>
+            <Text style={[styles.text, { color: open ? t.ink : t.muted }]}>{open ? l.text : REVEAL}</Text>
           </Pressable>
         );
       })}
     </View>
   );
 }
+
+/** The web's words for a pointer (boards "…, web"); touch says tap. */
+const REVEAL = Platform.OS === 'web' ? 'Reveal' : 'Tap to reveal';
 
 const styles = StyleSheet.create({
   list: { gap: 6 },

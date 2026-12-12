@@ -15,7 +15,10 @@ export function MediaCaption({ caption, credit, pageRef, inset }: { caption?: re
           <PageRef label={pageRef} />
         </Rich>
       ) : null}
-      <Text style={[styles.credit, { color: t.muted }]}>Credit: {credit}</Text>
+      <Text style={[styles.credit, { color: t.muted }]}>
+        Credit: {credit}
+        {caption ? null : <PageRef label={pageRef} />}
+      </Text>
     </View>
   );
 }

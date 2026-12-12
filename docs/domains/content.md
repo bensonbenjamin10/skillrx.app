@@ -56,7 +56,8 @@ Sign-off runs `mediaNotLiveYet` with the library's answer for the draft's pins: 
 pinned size, credited under the licence and credit it was imported with, and the topic's pictures at tablet width must
 weigh at most 4 MB together (ADR-0008 §5). A media type is refused until it is in `MEDIA_LIVE_TYPES`, which a type joins
 in the same change that ships its reader view (pictures joined in part 2b; video and lessons have not). Whether picture sizes stay public by hash or move
-behind short-lived signed links for signed-in doctors is open with Benson (12 Dec), and is settled before part 2b.
+behind short-lived signed links for signed-in doctors is open with Benson (12 Dec); part 2b (PR 37) stays a draft,
+unmerged, until it is settled, so no picture goes live under a rule he has not chosen.
 
 ## Lifecycle and invariants
 
@@ -192,8 +193,8 @@ pilots keep the positional ids their live v1 versions are read with (`r1…`, `i
 | `question` | `questionId` | An in-note question: shows that question here. |
 | `summary` | `points` (1–20, each `{ id, text }`, rich) | |
 | `algorithm` | `title`?, `nodes` (1–30: `id`, `text`, `branches` 1–6 of `{label, to}` or `{label, outcome}`) | A small decision tree the reader steps through, starting at the first node. |
-| `image` | `kind` (`photo` · `scan` · `micrograph` · `diagram` · `flowchart`), `asset` (`sha256`, `width`, `height` of our stored copy), `alt` (≤ 500), `longDescription`? (rich; required for a diagram or flowchart), `caption`? (rich), `source`, `zoom`? (default true), `listen`? | A picture. Not publishable yet (media library). |
-| `labelled-image` | an `image`'s fields + `labels` (1–30: `id`, `x`, `y` as shares 0–1 of width and height, `text` ≤ 120, `detail`? rich, `card`? default true), `selfTest`? (default true) | Labels a doctor hides and reveals to test themselves; each can become a card. |
+| `image` | `kind` (`photo` · `scan` · `micrograph` · `diagram` · `flowchart`), `asset` (`sha256`, `width`, `height` of our stored copy), `alt` (≤ 500), `longDescription`? (rich; required for a diagram or flowchart), `caption`? (rich), `source`, `zoom`? (default true; no effect until the zoom viewer's board is approved), `listen`? | A picture, publishable once the library holds it (R1-28/29). |
+| `labelled-image` | an `image`'s fields + `title`? (≤ 80, the line above the picture) + `labels` (1–30: `id`, `x`, `y` as shares 0–1 of width and height, `text` ≤ 120, `detail`? rich, `card`? default true), `selfTest`? (default true) | Labels a doctor hides and reveals to test themselves; each can become a card. |
 | `video` | `title`, `video` (`{ id, sha256 }`: our media library entry and its manifest hash), `durationSec` (5–1800), `chapters` (≤ 20: `id`, `from`, `to`, `title`), `source`, `audioStandsAlone`? , `listen`? | A hosted video (Stream, Vimeo or YouTube; the library entry says which). Never a URL. |
 | `active-lesson` | `title`, `lesson` (`{ id, sha256 }`: the signed Alpha package's content hash), `minutes` (1–20), `fallback` (rich), `source` | An Alpha active lesson (ADR-0008 §6). `fallback` teaches the same point in words. |
 | `media-slot` | `wants` (`image` · `labelled-image` · `video` · `active-lesson`), `brief` (≤ 600), `teaches` (≤ 200) | Drafts only: where media will go. Publish refuses it. |

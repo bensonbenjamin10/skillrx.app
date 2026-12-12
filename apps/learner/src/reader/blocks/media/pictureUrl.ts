@@ -15,5 +15,12 @@ export interface Asset {
 export const pictureUrl = (asset: Asset, cssWidth: number, scale: number): string =>
   `${API_URL}${imagePath(asset.sha256, pickImageWidth(asset.width, cssWidth, scale))}`;
 
-/** The box a picture is drawn in: the column's width (on phones also the mark lane), its height by the picture's shape. */
-export const pictureBox = (asset: Asset, width: number): { width: number; height: number } => ({ width, height: Math.round((width * asset.height) / asset.width) });
+/**
+ * The box a picture is drawn in: the column's width (on phones also the mark lane), its height by the picture's shape;
+ * a picture taller than `maxHeight` is drawn at that height and narrower, keeping its shape.
+ */
+export function pictureBox(asset: Asset, width: number, maxHeight = Infinity): { width: number; height: number } {
+  const height = Math.round((width * asset.height) / asset.width);
+  if (height <= maxHeight) return { width, height };
+  return { width: Math.round((maxHeight * asset.width) / asset.height), height: Math.round(maxHeight) };
+}
