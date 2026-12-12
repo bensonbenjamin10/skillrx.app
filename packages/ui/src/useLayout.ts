@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
@@ -31,15 +31,15 @@ export const ReaderPanelOpen = createContext(false);
  * frame is the closed one while the panel is open (review M3).
  */
 export function useReaderLayout(panelOpen?: boolean): ReaderLayout {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const inside = useContext(ReaderPanelOpen);
-  return readerLayoutFor(width, panelOpen ?? inside);
+  return readerLayoutFor(width, panelOpen ?? inside, height, Platform.OS === 'web');
 }
 
 /** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */
 export function useAppLayout(): AppLayout {
-  const { width } = useWindowDimensions();
-  return appLayoutFor(width);
+  const { width, height } = useWindowDimensions();
+  return appLayoutFor(width, height, Platform.OS === 'web');
 }
 
 /** A card over the screen for the current window: a bottom sheet on phones, a centred card at most 640 wide on tablet and web. */

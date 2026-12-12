@@ -2,7 +2,8 @@ import type { BlockMark, TopicRead } from '@skillrx/contracts';
 
 type TrustLine = TopicRead['trust'];
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useReaderLayout } from '@skillrx/ui';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Section } from './model';
 import { useReaderTheme } from './theme';
 import { TrustLineView } from './TrustLineView';
@@ -23,10 +24,12 @@ interface Props {
  */
 export function SectionList({ sections, current, marks, trust, onGo }: Props) {
   const t = useReaderTheme();
+  const drawer = useReaderLayout().contentsDrawer;
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={styles.list}>
-        <Text style={[styles.head, { color: t.muted }]}>In this note</Text>
+        {/* In the drawer (a tablet held upright) its own title, "Contents", says it. */}
+        {drawer ? null : <Text style={[styles.head, { color: t.muted }]}>In this note</Text>}
         {sections.map((s, i) => {
           const on = i === current;
           const done = i < current;
@@ -34,6 +37,7 @@ export function SectionList({ sections, current, marks, trust, onGo }: Props) {
             <Pressable
               key={s.blockId}
               accessibilityRole="button"
+              {...(on ? (Platform.OS === 'web' ? { 'aria-current': 'location' as const } : { accessibilityState: { selected: true } }) : null)}
               accessibilityLabel={`${s.title}${done ? ', done' : s.minutes ? `, ${s.minutes} minutes` : ''}`}
               onPress={() => onGo(s.blockId)}
               style={[styles.row, on && { backgroundColor: t.tealTint }]}

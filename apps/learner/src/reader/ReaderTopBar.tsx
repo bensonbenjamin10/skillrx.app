@@ -1,6 +1,6 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
-import { useReaderLayout } from '@skillrx/ui';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { READER_BAR, useReaderContents, useReaderLayout } from '@skillrx/ui';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
 
 interface Props {
@@ -23,10 +23,12 @@ const TIME_SLOT = 76;
  */
 export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }: Props) {
   const t = useReaderTheme();
-  const { layoutClass, columnLeft, contentWidth } = useReaderLayout();
+  const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
+  // A tablet held upright (ADR-0013): Contents opens the section list as a drawer, beside Aa.
+  const contents = useReaderContents();
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
-  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: columnLeft, width: contentWidth };
+  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: barLeft, width: barWidth };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
@@ -43,6 +45,15 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
         <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
       </View>
       {phone ? null : <View style={styles.flex} />}
+      {contents ? (
+        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} {...(Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' as const } : null)} onPress={contents.open} style={styles.icon}>
+          <View style={styles.list}>
+            {[16, 16, 11].map((w, i) => (
+              <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
+            ))}
+          </View>
+        </Pressable>
+      ) : null}
       <Pressable accessibilityRole="button" accessibilityLabel="Reading theme" onPress={onTheme} style={styles.icon}>
         <Text style={[styles.aa, { color: t.ink }]}>Aa</Text>
       </Pressable>
@@ -53,7 +64,7 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1 },
   barPhone: { paddingTop: 4, paddingBottom: 8, paddingHorizontal: 8 },
-  barWide: { height: 64, paddingHorizontal: 20, gap: 12 },
+  barWide: { height: 64, paddingHorizontal: READER_BAR.pad, gap: READER_BAR.gap },
   icon: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   x: { fontFamily: font.ui, fontSize: type.lead.size },
   aa: { fontFamily: font.heading, fontSize: type.body.size },
@@ -63,4 +74,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   track: { height: 3, borderRadius: 2 },
+  list: { gap: 4, alignItems: 'flex-start' },
+  listBar: { height: 2, borderRadius: 1 },
 });

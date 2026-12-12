@@ -1,6 +1,8 @@
-import { useEffect, useState, type ReactNode, type RefObject } from 'react';
+import { color } from '@skillrx/tokens';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
 import { SectionsRail } from './SectionsRail';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
@@ -37,6 +39,10 @@ export interface ReaderScreenProps {
   overlay?: ReactNode;
   /** Colour of the lines between the column and its side panels. */
   edge?: string;
+  /** The reading theme's scrim, behind the contents drawer. */
+  scrim?: string;
+  /** The reading theme's ink, for the drawer's title and ✕. */
+  ink?: string;
   scrollRef?: RefObject<Scroller | null>;
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }
@@ -54,54 +60,76 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, overlay, edge, muted, scrollRef, onScroll }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth } = useReaderLayout();
+function ReaderFrame({ children, background, header, strip, sections, panel, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
+  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
   const rail = sectionsRail > 0 && !!panel && !!sections;
   useEffect(() => {
     if (!rail) setRailOpen(false);
   }, [rail]);
-  const list = typeof sections === 'function' ? sections(() => setRailOpen(false)) : sections;
+  // Where the section list is not beside the column (a tablet held upright, ADR-0013): Contents opens it as a drawer.
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawer = contentsDrawer && !!sections;
+  useEffect(() => {
+    if (!drawer) setDrawerOpen(false);
+  }, [drawer]);
+  const anchor = useRef<ComponentRef<typeof View>>(null);
+  const contents = useMemo(() => (drawer ? { open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : null), [drawer, drawerOpen]);
+  const closeAll = useCallback(() => {
+    setRailOpen(false);
+    setDrawerOpen(false);
+  }, []);
+  const list = typeof sections === 'function' ? sections(closeAll) : sections;
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
-      {header}
-      <View style={styles.row}>
-        {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
-        {rail ? (
-          <SectionsRail
-            width={sectionsRail}
-            flyout={sectionsFlyout}
-            open={railOpen}
-            onToggle={() => setRailOpen((o) => !o)}
-            onClose={() => setRailOpen(false)}
-            background={background}
-            edge={edge}
-            tint={muted}
-          >
-            {list}
-          </SectionsRail>
-        ) : null}
-        <View style={styles.fill}>
-          {strip}
-          <ScrollView
-            ref={(r) => {
-              if (scrollRef) scrollRef.current = r;
-            }}
-            style={styles.fill}
-            onScroll={onScroll}
-            scrollEventThrottle={64}
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
-          >
-            <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
-          </ScrollView>
+    <ReaderContents.Provider value={contents}>
+      <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
+        {/* While the drawer is open a screen reader stays in it: TalkBack does not honour a modal view (review r2 N2). */}
+        <View style={styles.fill} importantForAccessibility={drawerOpen ? 'no-hide-descendants' : 'auto'}>
+          {header}
+          <View style={styles.row}>
+            {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
+            {rail ? (
+              <SectionsRail
+                width={sectionsRail}
+                flyout={sectionsFlyout}
+                open={railOpen}
+                onToggle={() => setRailOpen((o) => !o)}
+                onClose={() => setRailOpen(false)}
+                background={background}
+                edge={edge}
+                tint={muted}
+              >
+                {list}
+              </SectionsRail>
+            ) : null}
+            <View style={styles.fill}>
+              {strip}
+              <ScrollView
+                ref={(r) => {
+                  if (scrollRef) scrollRef.current = r;
+                }}
+                style={styles.fill}
+                onScroll={onScroll}
+                scrollEventThrottle={64}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+              >
+                <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+              </ScrollView>
+            </View>
+            {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
+            {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
+          </View>
         </View>
-        {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
-        {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
-      </View>
-      {overlay}
-    </SafeAreaView>
+        {drawer ? (
+          <ContentsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} background={background} scrim={scrim ?? color.scrim} edge={edge} ink={ink} anchor={anchor}>
+            {list}
+          </ContentsDrawer>
+        ) : null}
+        {overlay}
+      </SafeAreaView>
+    </ReaderContents.Provider>
   );
 }
 

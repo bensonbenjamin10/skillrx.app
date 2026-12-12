@@ -153,7 +153,8 @@ The reminder time is stored here and **sent by engagement** (R1-13, `docs/domain
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
 - `/today` is home: header with the countdown, the session card, the week and the path (phone stacked with a bottom
-  bar; tablet a rail and two columns; web a sidebar). Loading, offline, error and retry states; it reloads quietly
+  bar; tablet the floating tab island below the page, two columns only when wider than tall; web a sidebar from 1200
+  wide; ADR-0013). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
 - The switch (board "Switch"): Today's stage chip ("Resident ▾") and Me → "Change my goal" open a sheet on phones and a
   centred card on tablet and web (the one `Sheet` primitive). "Where do you stand now?" (the four stages, a year for

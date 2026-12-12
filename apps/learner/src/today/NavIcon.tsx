@@ -4,20 +4,22 @@ import { StyleSheet, View } from 'react-native';
  * The two navigation glyphs the app has so far, drawn as shapes (the boards' line icons): Today a sun, Me a person.
  * Decorative: the label beside them carries the meaning.
  */
-export function NavIcon({ kind, tint, bg }: { kind: 'today' | 'me'; tint: string; bg: string }) {
+export function NavIcon({ kind, tint, bg, bold = false }: { kind: 'today' | 'me'; tint: string; bg: string; bold?: boolean }) {
+  // The current tab's glyph is drawn heavier, so it does not rely on colour alone (ADR-0013).
+  const w = bold ? 2.4 : 1.8;
   if (kind === 'today')
     return (
       <View style={styles.box} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {[0, 45, 90, 135].map((deg) => (
-          <View key={deg} style={[styles.ray, { backgroundColor: tint, transform: [{ rotate: `${deg}deg` }] }]} />
+          <View key={deg} style={[styles.ray, { backgroundColor: tint, height: w, transform: [{ rotate: `${deg}deg` }] }]} />
         ))}
-        <View style={[styles.sunFill, { borderColor: tint, backgroundColor: bg }]} />
+        <View style={[styles.sunFill, { borderColor: tint, backgroundColor: bg, borderWidth: w }]} />
       </View>
     );
   return (
     <View style={styles.box} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.head, { borderColor: tint }]} />
-      <View style={[styles.body, { borderColor: tint }]} />
+      <View style={[styles.head, { borderColor: tint, borderWidth: w }]} />
+      <View style={[styles.body, { borderColor: tint, borderWidth: w, borderBottomWidth: 0 }]} />
     </View>
   );
 }
