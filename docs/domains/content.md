@@ -175,9 +175,11 @@ through content's exported service (R1-23 part 3).
   `POST /v1/admin/search/probe {q, specialtyId?, segment?}` (`SearchProbeService`, merge in
   `domain/search-probe.ts`): one phrase against the index of note passages (question stems are not probed), leg by
   leg, for tuning `MEANING_FLOOR`. One row per block, as a doctor's search has it: the 12 nearest blocks by meaning
-  (each by its nearest passage, no floor; 60 rows are read, since a table is a passage per row), then up to 12 blocks
-  only the words found. Each row has its cosine distance, its strongest keyword match (the keyword leg is read as
-  deep as a doctor's search reads it) and `shown`: a word match, or inside the floor. `shown` is the search's rule,
+  (each by its nearest passage, no floor; both legs are read as deep as a doctor's search reads them), then up to 12
+  blocks only the words found. Each row has its cosine distance, its best keyword match (`strong` every word, `weak`
+  every word with the last as a prefix, `some` only some of the words) and `shown`: every word matched, or inside the
+  floor; `some` alone passes only when the meaning leg did not run or the passage has no vector of the current model
+  (the merge's rule, `domain/search-merge.ts`, ADR-0016). `shown` is the search's rule,
   not a promise of the first page: a block can sit behind many strong word matches. No specialty named: the admin's
   own study, through the `DOCTOR_STUDY` port; a specialty with no `segment` reads every depth, which no onboarded
   doctor's search does (the reply says which depth was read). A specialty with nothing published answers
@@ -189,10 +191,12 @@ through content's exported service (R1-23 part 3).
   (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its
   question block, or the case), so a hit can open the reader there; rows written before this carry null until the
   note is republished.
-- **What Rx reads** (`GroundingReadService`, exported for learning's Ask Rx): `gather(scope, at, question, vector)`
+- **What Rx reads** (`GroundingReadService`, exported for learning's Ask Rx): `gather(scope, at, question, vector, orElse?)`
   returns the open note's live, signed-off version at the doctor's depth as passages (the index's own cut, so never
   options or reveals), the passage holding the selection first, then passages of the doctor's other notes found by
-  the reads above (`SearchReadService.passages`, which also says when no leg answered: `searchFailed`);
+  the reads above (`SearchReadService.passages`, at `GROUNDING_FLOOR` 0.45 where Search shows results at 0.38, and
+  which also says when no leg answered: `searchFailed`); asked of all notes with nothing found, `orElse` (the question
+  before a follow-up) is searched instead;
   `selectedLine`, the exact words of the selection cut from the block (a part's own text, or a cell and character
   range in it); the `check` question for the selected block (a placed question whose `teaches` holds it); and
   `place(block, part, quote)`: the part, table cell and character range of a quote in a block

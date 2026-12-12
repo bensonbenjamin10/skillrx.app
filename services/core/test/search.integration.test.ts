@@ -161,6 +161,15 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     const r = await search('pinkish eruption', 'notes');
     expect(r.json.notes.items[0]).toMatchObject({ topic: { slug }, anchor: { block: 'b-pearl' }, matchedBy: 'meaning', matches: [] });
     expect((await search(`qv${run}none`, 'notes')).json.notes).toMatchObject({ state: 'no_match', items: [] });
+    // Only some of the words, and not near in meaning: another subject that shares a word, so not a match...
+    expect((await search(`${token} qx${run}`, 'notes')).json.notes).toMatchObject({ state: 'no_match', items: [] });
+    // Every word, the last half typed (by its stem too): still a match while meaning runs.
+    expect((await search(`${token} cultur`, 'notes')).json.notes.items[0]).toMatchObject({ anchor: { block: 'b-pearl' }, matchedBy: 'keyword' });
+    // ...unless the model is down: then the words are all there is.
+    queryFails = true;
+    const wordsOnly = await search(`${token} qy${run}`, 'notes');
+    queryFails = false;
+    expect(wordsOnly.json.notes.items.length).toBeGreaterThan(0);
   });
 
   it('an exact word ranks above a longer word it starts (MI before Mitral)', async () => {
@@ -197,7 +206,7 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect((await probe({ q: 'p' })).status).toBe(400);
     const near = await probe({ q: 'pinkish eruption', specialtyId: 'general-medicine', segment: 'resident' });
     expect(near.status).toBe(200);
-    expect(near.json).toMatchObject({ specialtyId: 'general-medicine', segment: 'resident', book: expect.any(String), model: 'gemini-embedding-001', floor: 0.75, embedded: true, meaningFailed: false, keywordFailed: false });
+    expect(near.json).toMatchObject({ specialtyId: 'general-medicine', segment: 'resident', book: expect.any(String), model: 'gemini-embedding-001', floor: 0.38, embedded: true, meaningFailed: false, keywordFailed: false });
     expect(near.json.hits[0]).toMatchObject({ topic: slug, block: 'b-pearl', part: null, keyword: null, shown: true });
     expect(near.json.hits[0].distance).toBeLessThan(0.0001);
     // One row per block, however many passages a block has.
@@ -207,7 +216,7 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     const word = await probe({ q: exactWord, specialtyId: 'general-medicine', segment: 'resident' });
     const hits = word.json.hits as Json[];
     expect(hits.find((h) => h.topic === slug && h.block === 'b-pearl')).toMatchObject({ keyword: 'strong', shown: true });
-    expect(hits.some((h) => h.keyword === null && h.distance > 0.75 && h.shown === false)).toBe(true);
+    expect(hits.some((h) => h.keyword === null && h.distance > 0.38 && h.shown === false)).toBe(true);
     // A specialty with nothing published (or a mistyped id): said so, nothing read.
     expect((await probe({ q: exactWord, specialtyId: `none-${run}` })).json).toMatchObject({ book: null, embedded: false, hits: [] });
     // No specialty named: the admin's own study (here a surgery resident), never another book. No model: words only, said so.

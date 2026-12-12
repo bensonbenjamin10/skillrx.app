@@ -76,13 +76,17 @@ export class DrizzleSearchReads implements SearchReads {
     const prefix = sql`to_tsquery('simple', ${q.prefix})`;
     const stems = sql`plainto_tsquery('english', ${q.raw})`;
     const any = sql`to_tsquery('english', ${q.any})`;
-    // Exact words first (MI is MI, never Mitral), then every stem; a prefix or some words only are weak hits.
+    const prefixStems = sql`to_tsquery('english', ${q.prefix})`;
+    // Exact words first (MI is MI, never Mitral), then every stem: strong. `whole`: every word is there, the last at
+    // least as the start of a word (exact or by stem); anything less holds only some of the words. Every-word rows come
+    // before some-word rows, so the limit never cuts the first to keep the second.
     const rows = await this.leg<KeywordRow & { rank: string | number }>(KEYWORD_TIMEOUT, 'keyword', sql`
-      select ${passageColumns},
+      select ${passageColumns}, p.embed_model as "embedModel",
              (p.tsv @@ ${exact} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as strong,
+             (p.tsv @@ ${exact} or p.tsv @@ ${prefix} or (numnode(${stems}) > 0 and p.tsv @@ ${stems}) or (numnode(${prefixStems}) > 0 and p.tsv @@ ${prefixStems})) as whole,
              ts_rank_cd(p.tsv, ${exact} || ${any}) + (case when p.tsv @@ ${exact} then 1 else 0 end) as rank
         ${scoped(scope)} and p.kind = ${kind} and p.tsv @@ (${exact} || ${prefix} || ${any})
-       order by strong desc, rank desc, p.id
+       order by strong desc, whole desc, rank desc, p.id
        limit ${limit}`);
     return rows.map((r) => ({ ...r, rank: Number(r.rank) }));
   }

@@ -33,6 +33,7 @@ export class GroundedAnswerService {
       system: GROUNDED_SYSTEM,
       prompt: groundedPrompt(q, fitted),
       schema: GroundedReplySchema,
+      effort: 'low',
     });
     if (!reply.ok) return { kind: 'failed', code: reply.code };
     return { ...keepGrounded(reply.value, fitted), omitted: passages.length - fitted.length };

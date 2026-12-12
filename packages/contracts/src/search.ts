@@ -152,10 +152,11 @@ export const SearchProbeHit = z.object({
   excerpt: z.string(),
   /** Cosine distance of the phrase to the block's nearest passage (0 the same, 1 unrelated); null: the meaning leg did not read it. */
   distance: z.number().nullable(),
-  /** `strong`: every word matched (exactly or by stem). `weak`: some words, or the last as a prefix. null: no word match. */
-  keyword: z.enum(['strong', 'weak']).nullable(),
+  /** `strong`: every word matched (exactly or by stem). `weak`: every word, the last as a prefix. `some`: only some of the words. null: no word match. */
+  keyword: z.enum(['strong', 'weak', 'some']).nullable(),
   /**
-   * Passes a doctor's search: a word match, or a meaning hit within the floor. It may still sit beyond the pages a
+   * Passes a doctor's search: every word matched, or a meaning hit within the floor (a block with only some of the
+   * words passes on its own only when the meaning leg did not run). It may still sit beyond the pages a
    * doctor can reach (behind many strong word matches), and the `all` view shows only the first few.
    */
   shown: z.boolean(),
