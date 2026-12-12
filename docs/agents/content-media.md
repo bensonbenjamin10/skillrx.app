@@ -30,20 +30,44 @@ When the asset is not ready, write a `media-slot` in its place:
 `{ "type": "media-slot", "id": "b-ie-janeway-slot", "wants": "image", "brief": "Photo of Janeway lesions on the sole, open licence", "teaches": "what Janeway lesions look like" }`.
 A slot is a plan, never something a learner sees; sign-off refuses it.
 
-## 2. Source, in this order
+## 2. Source, in this order (the Medico picture SOP, Benson 12 Dec 2026)
 
-1. **Open-licence real images:** Wikimedia Commons, PMC open access. Licences we accept: `cc-by-4.0`, `cc-by-sa-4.0`
-   (with attribution), `cc0`, `public-domain`. **Never a non-commercial licence** (`-nc-`): SkillRx is paid.
+SkillRx sources pictures the way Medico's notes and mock papers already do (Drive: "SOP — PG notes correction to
+print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first; removal is the last resort.
+
+1. **Real images, open licence:** Wikimedia Commons, PMC open access, Europe PMC (`import_image` fetches from these by
+   url). Licences: `cc-by-4.0`, `cc-by-sa-4.0` (with attribution), `cc0`, `public-domain`. Non-commercial and
+   no-derivatives licences: see "Open" below.
 2. **The licensed book's own figures** only under an agreement the legal team holds (`licence: "agreement"`,
    `agreement: "<their reference>"`, D-13).
-3. **Redraw** a wrong, missing or unlicensable diagram as a Decode-style schematic (`origin: "redrawn"`,
-   `redrawnFrom: "Harrison's 21e Fig. 128-2"`, `licence: "own"`).
-4. **Video:** our own recordings (Cloudflare Stream or Vimeo, `origin: "own"`) or a good public YouTube video
+3. **Draw it in code** when the figure is a flowchart, pathway, graph, ECG strip or schematic, or a real diagram is
+   wrong: a Decode-style hand-drawn schematic (`origin: "redrawn"`, `redrawnFrom: "Harrison's 21e Fig. 128-2"`,
+   `licence: "own"`; or `origin: "own"` when drawn from nothing). Text in the picture is exact. No dashes or ≥ / ≤
+   glyphs in drawn text (they do not render).
+4. **Generate a simulated teaching image** when only a clinical picture will do and no real one can be had (an X-ray,
+   CT, MRI, a rash, a fundus, a smear): an image model (GPT Image or Nano Banana Pro through Higgsfield), labels added
+   in code if needed. `origin: "generated"`, `licence: "own"`, and a credit that says so: "Simulated teaching image,
+   SkillRx". Never a patient's picture, never an unclothed child; if a correct one cannot be made, do not use it.
+   A correct-looking image of this kind that already exists may stay. A drawn or generated picture reaches the library
+   as bytes, `PUT /v1/admin/media/images/:id` with `data` (base64, up to 8 MB); `import_image` on the connector only
+   fetches urls from the open-licence hosts (ADR-0010).
+5. **Video:** our own recordings (Cloudflare Stream or Vimeo, `origin: "own"`) or a good public YouTube video
    (`origin: "youtube"`, `licence: "youtube-embed"`; played in YouTube's player, never downloaded or rehosted). Every
    video needs English captions and our own reviewed transcript in the library before it can go live.
+6. **Remove** a decorative picture; never add one.
 
 Record where it came from (`from`, an https url), `title`, `author`, `retrievedAt`, and the `credit` line learners see
-("Photo: J. Smith, CC BY 4.0, Wikimedia Commons"). Every picture is checked on a contact sheet before review.
+("Photo: J. Smith, CC BY 4.0, Wikimedia Commons").
+
+**How the work runs** (as in the Medico SOP): at most 2 sourcing agents at once (Commons rate-limits a shared address);
+download with curl. **Look at every picture** on a contact sheet before review. Typical catches: left and right
+mislabelled, leader lines to the wrong structure, a caption claiming more than the picture shows, a micrograph too
+small to read or with an orphan leader line, text or a patient's name burned into a scan (crop it). Then a **separate
+checker** works the teaching point (or the question) from the picture alone and compares it with the note; a rejected
+picture is redone, up to three rounds. Pictures that came from an image model are listed for a clinician's look.
+
+**Open (Benson):** Medico keeps real images under non-commercial or no-derivatives licences and Benson handles the
+permissions. SkillRx's contract still refuses them (ADR-0008 §3) until he decides the same for SkillRx.
 
 ## 3. Write the block
 

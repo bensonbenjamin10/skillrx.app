@@ -1,3 +1,4 @@
+import { SIMULATED_CREDIT } from './content-media';
 /**
  * The v2 cross-reference rules for parts, links and media (ADR-0008 §2, §3, §5, §9, §11) that a per-field schema
  * cannot say. Pure; `documentIssues` (./content-document) runs them. Paths point at the field to fix.
@@ -11,6 +12,7 @@ interface Source {
   licence: string;
   agreement?: string;
   redrawnFrom?: string;
+  credit: string;
 }
 interface Doc {
   blocks: ReadonlyArray<{ id: string; type: string } & Record<string, unknown>>;
@@ -47,6 +49,8 @@ function sourceIssues(b: Doc['blocks'][number], at: Path, add: Add): void {
     add([...p, 'licence'], 'a YouTube video is played under youtube-embed, and youtube-embed is only for a YouTube video');
   if (s.licence === 'youtube-embed' && b.type !== 'video') add([...p, 'licence'], 'youtube-embed is only for a video block');
   if (s.origin === 'redrawn' && !s.redrawnFrom) add([...p, 'redrawnFrom'], 'a redrawn picture says what it was redrawn from');
+  if (s.origin === 'generated' && s.licence !== 'own') add([...p, 'licence'], 'a generated picture is our own (licence own)');
+  if (s.origin === 'generated' && !SIMULATED_CREDIT.test(s.credit)) add([...p, 'credit'], 'a generated picture\'s credit says "Simulated" (e.g. "Simulated teaching image, SkillRx")');
 }
 
 function videoIssues(b: Doc['blocks'][number], at: Path, add: Add): void {

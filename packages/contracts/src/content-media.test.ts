@@ -58,6 +58,12 @@ describe('media blocks (ADR-0008)', () => {
     expect(paths(push({ ...image, source: { ...own, origin: 'redrawn' } }))).toEqual(['blocks.2.source.redrawnFrom']);
   });
 
+  it('a generated picture is our own and its credit says it is simulated', () => {
+    expect(paths(push({ ...image, source: { ...own, origin: 'generated', credit: 'Simulated teaching image, SkillRx' } }))).toEqual([]);
+    expect(paths(push({ ...image, source: { ...own, origin: 'generated' } }))).toEqual(['blocks.2.source.credit']);
+    expect(paths(push({ ...image, source: { ...own, origin: 'generated', licence: 'cc0', credit: 'Simulated' } }))).toEqual(['blocks.2.source.licence']);
+  });
+
   it('a diagram carries a long description; label points are shares of the picture', () => {
     expect(paths(push({ ...image, kind: 'diagram' }))).toEqual(['blocks.2.longDescription']);
     expect(paths(push({ ...image, kind: 'diagram', longDescription: 'Arrows from A to B.' }))).toEqual([]);

@@ -17,7 +17,14 @@ export const Seconds = z.number().int().min(0).max(7200);
 
 /** Licences we accept. SkillRx is paid, so a non-commercial licence is never on this list (ADR-0008 §3). */
 export const MEDIA_LICENCES = ['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'youtube-embed'] as const;
-export const MEDIA_ORIGINS = ['licensed-book', 'open-licence', 'own', 'redrawn', 'commissioned', 'partner', 'youtube'] as const;
+/**
+ * `generated`: a simulated teaching image made with an image model (an X-ray, a rash, a smear), never a patient's, used
+ * when no real image can be had (Medico's figure SOP, Benson 5 Oct and 12 Dec 2026). Licence `own`; its credit says
+ * "Simulated" so a doctor never mistakes it for a real case.
+ */
+export const MEDIA_ORIGINS = ['licensed-book', 'open-licence', 'own', 'redrawn', 'generated', 'commissioned', 'partner', 'youtube'] as const;
+/** The word a generated picture's credit carries. */
+export const SIMULATED_CREDIT = /\bsimulated\b/i;
 
 /**
  * The small objects links and media are made of, built per mode like every content schema (./schema-mode): strict for

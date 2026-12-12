@@ -204,7 +204,7 @@ pilots keep the positional ids their live v1 versions are read with (`r1…`, `i
 | `active-lesson` | `title`, `lesson` (`{ id, sha256 }`: the signed Alpha package's content hash), `minutes` (1–20), `fallback` (rich), `source` | An Alpha active lesson (ADR-0008 §6). `fallback` teaches the same point in words. |
 | `media-slot` | `wants` (`image` · `labelled-image` · `video` · `active-lesson`), `brief` (≤ 600), `teaches` (≤ 200) | Drafts only: where media will go. Publish refuses it. |
 
-Every media block's `source`: `origin` (`licensed-book` · `open-licence` · `own` · `redrawn` · `commissioned` · `partner` ·
+Every media block's `source`: `origin` (`licensed-book` · `open-licence` · `own` · `redrawn` · `generated` (a simulated teaching image from an image model: licence `own`, credit says "Simulated") · `commissioned` · `partner` ·
 `youtube`), `title`, `author`?, `from`? (https, where it came from), `licence` (`agreement` · `cc-by-4.0` · `cc-by-sa-4.0`
 · `cc0` · `public-domain` · `own` · `youtube-embed`), `agreement`? (required for `agreement`), `redrawnFrom`? (required
 for `redrawn`), `page`?, `credit` (the line learners see), `retrievedAt` (a date). No non-commercial licence exists on
