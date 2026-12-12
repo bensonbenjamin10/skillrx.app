@@ -1,6 +1,8 @@
 import { Button, ButtonRow } from '@skillrx/ui';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { readerButtons, useReaderTheme } from '../../theme';
+import { useStepResult } from './stepResult';
 
 /** Where a step is: being answered, answered wrong (try again), or done (move on). */
 export type StepPhase = 'answering' | 'wrong' | 'right';
@@ -26,6 +28,10 @@ export interface StepFooterProps {
 export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, onNext, last }: StepFooterProps) {
   const t = useReaderTheme();
   const c = readerButtons(t);
+  const onResult = useStepResult();
+  useEffect(() => {
+    if (phase !== 'answering') onResult?.();
+  }, [phase, onResult]);
   // Once the answer can be shown, that comes first: a doctor stuck after two tries should not have to open a hint to find it.
   const second = onShow ? (
     <Button key="show" label="Show answer" variant="secondary" colors={c} onPress={onShow} />

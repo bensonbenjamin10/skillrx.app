@@ -7,6 +7,7 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AI, type AiPort, type AiReply, type AiRequest } from '../src/modules/ai';
 import { buildTestApp } from '../src/test-app';
+import { CHECK_TIMEOUT_MS } from '../src/modules/learning/service/recall-rx.service';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip. Only the model is a fake (the AI port).
 const url = process.env.TEST_DATABASE_URL;
@@ -112,7 +113,7 @@ describe('Rx in recall: a doctor types an answer, Rx checks it; the doctor still
     });
     // Rx was given the card, its source block and the doctor's earlier pick (their history), the answer as JSON, and a short wait.
     const q = asked.at(-1)!;
-    expect(q).toMatchObject({ timeoutMs: 3500, effort: 'low' });
+    expect(q).toMatchObject({ timeoutMs: CHECK_TIMEOUT_MS, effort: 'low' });
     expect(q.prompt).toContain('Question: What is a fixture?');
     expect(q.prompt).toContain('Source passage (p.10):');
     expect(q.prompt).toMatch(/Earlier wrong answers \(JSON, newest first\): \["[^"]+"\]/);

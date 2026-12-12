@@ -8,8 +8,8 @@ import type { RecallRun } from './model';
 
 export type Angle = NonNullable<RecallAngleResponse['angle']>;
 
-/** If Rx is slow (6 s; the board said 3, raised after the device test: a cold first check took 3.5 s) or down, the answer just shows with "Rx couldn't check this one". */
-export const RX_WAIT_MS = 6000;
+/** If Rx is slow (7.5 s; the board said 3, raised after the device test: a cold first check took 3.5 s) or down, the answer just shows with "Rx couldn't check this one". */
+export const RX_WAIT_MS = 7500;
 /** The longest answer the server takes (contracts: 300). */
 export const ANSWER_MAX = 300;
 

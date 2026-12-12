@@ -46,6 +46,16 @@ export function isDoctorsScroll(y: number, expected: number, contentHeight: numb
   return Math.abs(y - reachable) > 2;
 }
 
+/**
+ * Where to scroll so a block's foot is in view after it grew under the fold (a lesson step's result and its Next step):
+ * null when the foot is already in view; never backwards, so a card taller than the screen does not jump to its top.
+ */
+export function revealOffset(y: number, view: number, start: number, height: number, margin = 16): number | null {
+  const foot = start + height + margin;
+  if (view <= 0 || foot <= y + view) return null;
+  return Math.max(y, foot - view);
+}
+
 /** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */
 export function laterOf(ids: readonly string[], a: string | null, b: string | null): string | null {
   const ia = a ? ids.indexOf(a) : -1;

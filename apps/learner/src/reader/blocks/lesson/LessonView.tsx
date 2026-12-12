@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useLessonRuns } from './LessonRuns';
 import { LessonCard } from './LessonCard';
 import { LessonRunner } from './LessonRunner';
+import { StepResult } from './stepResult';
 import type { Lesson } from './lessonModel';
 import { useLessonRun } from './useLessonRun';
 
@@ -26,26 +27,42 @@ export function LessonView({ block, pageRef }: { block: Lesson; pageRef: string 
     }
     scrollTo?.(block.id);
   }, [at, running, block.id, scrollTo]);
-  // Within a step, the card growing (Check showed the result and Next step) brings its foot into view.
-  const shown = useRef({ at, height: 0 });
+  // A step showing its result (and Next step or Try again) brings the card's foot into view, once, at its new height:
+  // only then, never for a tap, a hint or a font settling mid-task (device test 12 Dec, review M1).
+  const height = useRef(0);
+  const pending = useRef(false);
   const revealEnd = runs?.revealEnd;
-  const onRunnerLayout = (height: number) => {
-    const grew = shown.current.at === at && height > shown.current.height + 1 && shown.current.height > 0;
-    shown.current = { at, height };
-    if (grew) revealEnd?.(block.id, height);
+  const reveal = useCallback(() => {
+    if (!pending.current) return;
+    pending.current = false;
+    revealEnd?.(block.id, height.current);
+  }, [revealEnd, block.id]);
+  const onResult = useCallback(() => {
+    pending.current = true;
+    setTimeout(reveal, 120);
+  }, [reveal]);
+  useEffect(() => {
+    pending.current = false;
+  }, [at, running]);
+  const onRunnerLayout = (h: number) => {
+    const grew = h > height.current + 1;
+    height.current = h;
+    if (grew && pending.current) reveal();
   };
   if (running && block.steps.length)
     return (
       <View onLayout={(e) => onRunnerLayout(e.nativeEvent.layout.height)}>
-        <LessonRunner
-          lesson={block}
-          at={at}
-          onStop={() => setRunning(false)}
-          onDone={(i, o) => {
-            finishStep(i, o);
-            if (i === block.steps.length - 1) setRunning(false);
-          }}
-        />
+        <StepResult.Provider value={onResult}>
+          <LessonRunner
+            lesson={block}
+            at={at}
+            onStop={() => setRunning(false)}
+            onDone={(i, o) => {
+              finishStep(i, o);
+              if (i === block.steps.length - 1) setRunning(false);
+            }}
+          />
+        </StepResult.Provider>
       </View>
     );
   return (

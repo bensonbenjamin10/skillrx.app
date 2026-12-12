@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, restoreOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, restoreOffset, revealOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 
@@ -229,13 +229,12 @@ export function usePosition(
    */
   const revealEnd = useCallback((id: string, height: number) => {
     const top = blockTop(blockIds, heights.current, id);
-    if (top === undefined || base.current === null || view.current <= 0) return;
-    const start = base.current + top;
-    const foot = start + height + 16;
-    if (foot <= y.current + view.current) return;
+    if (top === undefined || base.current === null) return;
+    const to = revealOffset(y.current, view.current, base.current + top, height);
+    if (to === null) return;
     moved.current = true;
     anchor.current = null;
-    scrollRef.current?.scrollTo({ y: Math.max(0, Math.min(start - 12, foot - view.current)), animated: true });
+    scrollRef.current?.scrollTo({ y: to, animated: true });
   }, [blockIds]);
 
   here.current = current;

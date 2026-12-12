@@ -40,10 +40,10 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
   const phone = l.kind === 'sheet';
   return (
     <Modal visible={open} transparent animationType={phone ? 'slide' : 'fade'} onRequestClose={onClose} onDismiss={onDismiss}>
-      {/* A field in the sheet (the reminder's "Other…" time, a search) stays above the keyboard: iOS pads the sheet up;
-          Android resizes the window itself; the web has no keyboard inset. */}
+      {/* A field in the sheet (the reminder's "Other…" time, a search) stays above the keyboard: the sheet is padded up on
+          iOS and on Android (edge to edge, the window no longer resizes for the keyboard); the web has no keyboard inset. */}
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'web' ? undefined : 'padding'}
         style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : styles.center]}
       >
         <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
