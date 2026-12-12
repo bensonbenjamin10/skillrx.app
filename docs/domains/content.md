@@ -195,7 +195,8 @@ through content's exported service (R1-23 part 3).
   returns the open note's live, signed-off version at the doctor's depth as passages (the index's own cut, so never
   options or reveals), the passage holding the selection first, then passages of the doctor's other notes found by
   the reads above (`SearchReadService.passages`, at `GROUNDING_FLOOR` 0.45 where Search shows results at 0.38, and
-  which also says when no leg answered: `searchFailed`); asked of all notes with nothing found, `orElse` (the question
+  which gives the best blocks with every passage of each that a leg found, at most 8 a block and 16,000 characters,
+  and also says when no leg answered: `searchFailed`); asked of all notes with nothing found, `orElse` (the question
   before a follow-up) is searched instead;
   `selectedLine`, the exact words of the selection cut from the block (a part's own text, or a cell and character
   range in it); the `check` question for the selected block (a placed question whose `teaches` holds it); and
