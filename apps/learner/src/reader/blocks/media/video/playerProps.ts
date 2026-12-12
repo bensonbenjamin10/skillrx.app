@@ -10,6 +10,8 @@ export interface PlayerProps {
   height: number;
   /** The video's title, for a screen reader. */
   title: string;
+  /** The stream could not be played (an expired link, a stream the browser cannot play, a host error). */
+  onError: () => void;
 }
 
 /**

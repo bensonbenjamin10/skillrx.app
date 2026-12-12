@@ -102,6 +102,7 @@ describe('mediaNotLiveYet with a pinned video', () => {
     expect(messages(undefined)).toEqual([expect.stringMatching(/not in the media library; import it first \(import_video\)/)]);
     expect(messages(held({ id: 'other' }))).toEqual([expect.stringMatching(/holds that manifest as other/)]);
     expect(messages(held({ status: 'processing' }))).toEqual([expect.stringMatching(/still processing/)]);
+    expect(messages(held({ status: 'unavailable' }))).toEqual([expect.stringMatching(/no longer available on its host/)]);
   });
 
   it('refuses a length, licence or credit that differs from the import', () => {

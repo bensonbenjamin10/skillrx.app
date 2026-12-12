@@ -10,10 +10,11 @@ import type { TranscriptState } from './useTranscript';
  */
 export function VideoTranscript({ state, toggle, inset, link = true }: { state: TranscriptState; toggle: () => void; inset: number; link?: boolean }) {
   const t = useReaderTheme();
-  const open = state.status !== 'closed';
+  const open = state.status === 'open' || state.status === 'loading';
+  // The button shows under our own videos always; under a YouTube video (opened from its meta line) once it is in use.
   return (
     <View style={{ paddingHorizontal: inset }}>
-      {link || open ? (
+      {link || state.status !== 'closed' ? (
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={toggle} style={styles.link}>
           <Text style={[styles.linkText, { color: t.tealText }]}>{open ? 'Hide the transcript' : 'Read the transcript'}</Text>
         </Pressable>

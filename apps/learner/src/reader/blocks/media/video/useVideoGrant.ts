@@ -1,9 +1,8 @@
 import type { VideoGrant } from '@skillrx/contracts';
 import { ApiCallError } from '@skillrx/api-client';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useOnline, useWhenBackOnline } from '../../../../network/useOnline';
-import { isNetworkError } from '../../../../states/failure';
+import { useCallback, useRef, useState } from 'react';
 import { useSession } from '../../../../session/context';
+import { isNetworkError } from '../../../../states/failure';
 import { linkFresh } from './videoTime';
 
 /**
@@ -15,49 +14,41 @@ export type GrantProblem = 'offline' | 'preparing' | 'failed';
 export interface VideoGrantState {
   grant: VideoGrant | null;
   problem: GrantProblem | null;
-  /** A grant whose stream link has a minute left: the one in hand, or a fresh one. */
+  /** The grant to play with: the one in hand while its stream link has a minute left, else a new one (null: see `problem`). */
   fresh: () => Promise<VideoGrant | null>;
-  retry: () => void;
+  /** The player could not use the grant (an expired link, a stream error): the next play asks for a new one. */
+  drop: () => void;
+  /** Playing failed for good: the poster says so, with Try again. */
+  fail: () => void;
 }
 
 /**
- * The play grant for a video in this note (R1-30): asked once when the block is drawn, since it carries the poster, and
- * again before playing when a signed stream link has run down. Asked again when the device is back online.
+ * The play grant for a video in this note (R1-30). Asked only when the doctor plays (the poster has its own call), so
+ * opening a note is never logged as watching; asked again when its signed stream link has run down.
  */
 export function useVideoGrant(topic: string, id: string): VideoGrantState {
   const { client } = useSession();
-  const online = useOnline();
   const [grant, setGrant] = useState<VideoGrant | null>(null);
   const [problem, setProblem] = useState<GrantProblem | null>(null);
-  const [attempt, setAttempt] = useState(0);
   const latest = useRef<VideoGrant | null>(null);
-  // Read when a call fails, so a change of network alone does not ask again (coming back online does, below).
-  const onlineNow = useRef(online);
-  onlineNow.current = online;
 
-  const ask = useCallback(async (): Promise<VideoGrant | null> => {
+  const fresh = useCallback(async (): Promise<VideoGrant | null> => {
+    const g = latest.current;
+    if (g && linkFresh(g.play.kind === 'youtube' ? null : g.play.expiresAt, Date.now())) return g;
     try {
-      const g = await client.media.playVideo({ topic, id }, {});
-      latest.current = g;
-      setGrant(g);
+      const next = await client.media.playVideo({ topic, id }, {});
+      latest.current = next;
+      setGrant(next);
       setProblem(null);
-      return g;
+      return next;
     } catch (e) {
-      setProblem(isNetworkError(e) && !onlineNow.current ? 'offline' : e instanceof ApiCallError && e.code === 'VIDEO_NOT_READY' ? 'preparing' : 'failed');
+      setProblem(isNetworkError(e) ? 'offline' : e instanceof ApiCallError && e.code === 'VIDEO_NOT_READY' ? 'preparing' : 'failed');
       return null;
     }
   }, [client, topic, id]);
-
-  useEffect(() => {
-    void ask();
-  }, [ask, attempt]);
-  useWhenBackOnline(() => setAttempt((n) => n + 1), problem === 'offline');
-
-  const fresh = useCallback(async () => {
-    const g = latest.current;
-    if (g && linkFresh(g.play.kind === 'youtube' ? null : g.play.expiresAt, Date.now())) return g;
-    return ask();
-  }, [ask]);
-  const retry = useCallback(() => setAttempt((n) => n + 1), []);
-  return { grant, problem, fresh, retry };
+  const drop = useCallback(() => {
+    latest.current = null;
+  }, []);
+  const fail = useCallback(() => setProblem('failed'), []);
+  return { grant, problem, fresh, drop, fail };
 }

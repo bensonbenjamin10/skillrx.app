@@ -14,7 +14,6 @@ interface Props {
   /** Why it cannot play now, said over the poster; tapping it tries again unless the device is offline. */
   problem: GrantProblem | null;
   onPlay: () => void;
-  onRetry: () => void;
 }
 
 const WORDS: Record<GrantProblem, string> = {
@@ -28,7 +27,7 @@ const WORDS: Record<GrantProblem, string> = {
  * (YouTube's red one, and its name, for a YouTube video) and the length in the corner. Offline it says it plays when
  * the device is online (board "Reader with media offline").
  */
-export function VideoPoster({ width, height, title, durationSec, poster, youtube, problem, onPlay, onRetry }: Props) {
+export function VideoPoster({ width, height, title, durationSec, poster, youtube, problem, onPlay }: Props) {
   const label = problem ? `${WORDS[problem]}. ${title}, ${clock(durationSec)}` : `Play the video: ${title}, ${clock(durationSec)}`;
   return (
     <Pressable
@@ -36,7 +35,7 @@ export function VideoPoster({ width, height, title, durationSec, poster, youtube
       accessibilityLabel={label}
       accessibilityState={{ disabled: problem === 'offline' }}
       disabled={problem === 'offline'}
-      onPress={problem ? onRetry : onPlay}
+      onPress={onPlay}
       style={[styles.box, { width, height }]}
     >
       {poster ? <Image source={{ uri: poster }} style={[styles.poster, { width, height }]} resizeMode="cover" accessible={false} /> : null}

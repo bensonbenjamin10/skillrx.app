@@ -87,11 +87,11 @@ export class DrizzleMedia implements MediaLibrary {
     const rows = await this.handle.db
       .select()
       .from(media)
-      .where(and(eq(media.kind, 'video'), inArray(media.status, ['ready', 'processing']), inArray(media.sha256, [...new Set(sha256s)])));
+      .where(and(eq(media.kind, 'video'), inArray(media.sha256, [...new Set(sha256s)])));
     return rows.map(toRecord).map((m) => ({
       id: m.id,
       sha256: m.sha256,
-      status: m.status === 'ready' ? ('ready' as const) : ('processing' as const),
+      status: m.status,
       durationSec: m.durationSec ?? 0,
       licence: m.provenance.licence,
       credit: m.provenance.credit,

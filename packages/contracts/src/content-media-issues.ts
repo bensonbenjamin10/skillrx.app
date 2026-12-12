@@ -182,7 +182,7 @@ export interface HeldPicture {
 export interface HeldVideo {
   id: string;
   sha256: string;
-  status: 'ready' | 'processing';
+  status: 'ready' | 'processing' | 'unavailable';
   durationSec: number;
   licence: string;
   credit: string;
@@ -222,6 +222,7 @@ function videoHeldIssues(b: MediaCheckBlock, h: HeldVideo | undefined): string[]
   const pin = b.video!;
   if (!h) return [`"${b.id}" pins a video (${pin.id}, sha256 ${pin.sha256.slice(0, 12)}…) that is not in the media library; import it first (import_video)`];
   if (h.id !== pin.id) return [`"${b.id}" pins the video as ${pin.id}; the library holds that manifest as ${h.id}`];
+  if (h.status === 'unavailable') return [`"${b.id}": video ${pin.id} is no longer available on its host; pin another or remove the block`];
   if (h.status !== 'ready') return [`"${b.id}": video ${pin.id} is still processing on its host; import it again once it is ready`];
   const out: string[] = [];
   if (b.durationSec !== undefined && Math.abs(b.durationSec - h.durationSec) > VIDEO_LENGTH_SLACK_SECONDS)

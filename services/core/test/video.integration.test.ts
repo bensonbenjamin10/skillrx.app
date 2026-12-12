@@ -120,11 +120,14 @@ describe('an admin pins a YouTube video and a doctor plays a range of it', () =>
     expect(grant.status).toBe(200);
     expect(grant.json).toMatchObject({ id, provider: 'youtube', durationSec: 258, start: 42, end: 90, play: { kind: 'youtube', videoId: 'abcdefghijk' } });
     expect(grant.json.play.embedUrl).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk\?.*start=42.*end=90/);
+    const poster = await call('GET', `/v1/topics/${slug}/videos/${id}/poster`, undefined, doctor);
+    expect([poster.status, poster.json.poster]).toEqual([200, 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg']);
     const t = await call('GET', `/v1/topics/${slug}/videos/${id}/transcript`, undefined, doctor);
     expect([t.status, t.json.text]).toEqual([200, transcript]);
     const other = `no-such-topic-${run}`;
     expect((await call('POST', `/v1/topics/${other}/videos/${id}/play`, {}, doctor)).status).toBe(404);
     expect((await call('GET', `/v1/topics/${other}/videos/${id}/transcript`, undefined, doctor)).status).toBe(404);
+    expect((await call('GET', `/v1/topics/${other}/videos/${id}/poster`, undefined, doctor)).status).toBe(404);
   });
   it('refuses a signed-out caller and a range that ends before it starts', async () => {
     expect((await call('POST', `/v1/topics/x/videos/${id}/play`, {}, '')).status).toBe(401);

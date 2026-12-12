@@ -155,3 +155,14 @@ describe('VideoService.play', () => {
     expect((await s.play('ie', 'mr-murmur', {}, actor.doctorId, new Date(t0.getTime() + 11 * 60_000))).id).toBe('mr-murmur');
   });
 });
+
+describe('VideoService.poster', () => {
+  it('answers the poster from a note without spending a play grant, and none while the host prepares it', async () => {
+    inNote(await svc().importVideo('mr-murmur', body, actor));
+    const s = svc();
+    const t0 = new Date('2026-12-12T12:00:00Z');
+    for (let i = 0; i < 60; i++) await s.play('ie', 'mr-murmur', {}, actor.doctorId, t0);
+    expect(await s.poster('ie', 'mr-murmur', actor.doctorId, t0)).toEqual({ id: 'mr-murmur', poster: 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg' });
+    await expect(s.poster('nope', 'mr-murmur', actor.doctorId, t0)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+});

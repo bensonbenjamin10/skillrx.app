@@ -1,7 +1,8 @@
 import type { Block } from '@skillrx/contracts';
 import { font, type } from '@skillrx/tokens';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useOnline } from '../../../../network/useOnline';
 import { useReaderTheme } from '../../../theme';
 import { PageRef } from '../../PageRef';
 import { usePictureWidth } from '../usePictureWidth';
@@ -12,6 +13,7 @@ import { VideoPoster } from './VideoPoster';
 import { VideoTranscript } from './VideoTranscript';
 import { useTranscript } from './useTranscript';
 import { useVideoGrant } from './useVideoGrant';
+import { useVideoPoster } from './useVideoPoster';
 import { clock, type PlayRange, rangeOf } from './videoTime';
 
 type VideoBlock = Extract<Block, { type: 'video' }>;
@@ -27,42 +29,61 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const topic = links?.topic ?? '';
   const { width, shift, inset } = usePictureWidth();
   const height = Math.round((width * 9) / 16);
-  const { grant, problem, fresh, retry } = useVideoGrant(topic, block.video.id);
+  const online = useOnline();
+  const poster = useVideoPoster(topic, block.video.id);
+  const g = useVideoGrant(topic, block.video.id);
   const transcript = useTranscript(topic, block.video.id);
   const [playing, setPlaying] = useState<{ range: PlayRange; n: number } | null>(null);
   const youtube = block.source.origin === 'youtube';
+  // Offline the video says it plays when online, whatever happened before (board "Reader with media offline").
+  const problem = online ? g.problem : 'offline';
 
+  // Only the latest tap plays (two quick taps never play the earlier range), and a failed stream is asked again once.
+  const tap = useRef(0);
+  const retried = useRef(false);
+  const { fresh, drop, fail } = g;
   const play = useCallback(
-    (range: PlayRange) => {
-      void fresh().then((g) => g && setPlaying((p) => ({ range, n: (p?.n ?? 0) + 1 })));
+    (range: PlayRange, again = false) => {
+      if (!again) retried.current = false;
+      const mine = ++tap.current;
+      void fresh().then((grant) => {
+        if (mine !== tap.current) return;
+        if (grant) setPlaying((p) => ({ range, n: (p?.n ?? 0) + 1 }));
+        else setPlaying(null);
+      });
     },
     [fresh],
   );
-  // A play link elsewhere in the note asks for this block by id.
+  const onPlayerError = useCallback(() => {
+    drop();
+    if (!retried.current && playing) {
+      retried.current = true;
+      play(playing.range, true);
+      return;
+    }
+    setPlaying(null);
+    fail();
+  }, [drop, fail, play, playing]);
+
+  // A play link elsewhere in the note asks for this block by id; only links tapped after the video was drawn count.
   const request = links?.request;
+  const seen = useRef(request?.n ?? 0);
   useEffect(() => {
-    if (request && request.link.block === block.id) play(rangeOf(request.link, block.chapters));
+    if (!request || request.n <= seen.current) return;
+    seen.current = request.n;
+    if (request.link.block === block.id) play(rangeOf(request.link, block.chapters));
   }, [request, block.id, block.chapters, play]);
 
   const length = clock(block.durationSec);
   const meta = youtube ? `${length} · ${block.source.author ? `${block.source.author} on YouTube` : 'On YouTube'} (may show ads) · ` : problem === 'offline' ? `Video · ${length}` : `Video · ${length} · captions and transcript`;
+  const open = transcript.state.status === 'open' || transcript.state.status === 'loading';
   return (
     <View style={[styles.figure, { marginLeft: shift }]}>
       <View style={[styles.frame, { width, height }]}>
-        {playing && grant ? (
-          <VideoPlayer grant={grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} />
+        {playing && g.grant ? (
+          <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} />
         ) : (
-          <VideoPoster
-            width={width}
-            height={height}
-            title={block.title}
-            durationSec={block.durationSec}
-            poster={grant?.poster ?? null}
-            youtube={youtube}
-            problem={problem}
-            onPlay={() => play({ start: 0, end: null })}
-            onRetry={retry}
-          />
+          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} onPlay={() => play({ start: 0, end: null })} />
         )}
       </View>
       <View style={[styles.head, { paddingHorizontal: inset }]}>
@@ -70,7 +91,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         <Text style={[styles.meta, { color: t.muted }]}>
           {meta}
           {youtube ? (
-            <Text accessibilityRole="button" onPress={transcript.toggle} style={[styles.inlineLink, { color: t.tealText }]}>
+            <Text accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={transcript.toggle} style={[styles.inlineLink, { color: t.tealText }]}>
               Transcript ›
             </Text>
           ) : null}
