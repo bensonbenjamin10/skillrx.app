@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { Block, CONTENT_SCHEMA_VERSION, ContentId, PageRef, RichText, Slug } from './content-blocks';
+import { Block, CONTENT_SCHEMA_VERSION, ContentId, PageRef, ReadRichText, RichText as AuthoringRichText, Slug } from './content-blocks';
+import { type Obj, strictObject, stripObject } from './schema-mode';
 import { SegmentId } from './curriculum';
 import { warmupReturnIssues } from './warmup';
 
@@ -7,55 +8,57 @@ import { warmupReturnIssues } from './warmup';
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
 export type OptionKey = z.infer<typeof OptionKey>;
 
-/** A citation on the References tab. */
-export const Reference = z.object({ source: z.string().min(1).max(300), page: z.number().int().positive().optional() }).strict();
+/** The question, card and segment schemas, built per mode from one set of definitions (see ./schema-mode). */
+function defineParts(obj: Obj, RichText: typeof AuthoringRichText) {
+  /** A citation on the References tab. */
+  const Reference = obj({ source: z.string().min(1).max(300), page: z.number().int().positive().optional() });
 
-/** One card of the "Still confused?" micro-deck (canon 07 part 5): a short lesson, then back to the same place. */
-export const MicroCard = z
-  .object({
+  /** One card of the "Still confused?" micro-deck (canon 07 part 5): a short lesson, then back to the same place. */
+  const MicroCard = obj({
     kind: z.enum(['opener', 'concept', 'compare', 'case', 'pearl', 'recap']),
     title: z.string().min(1).max(120),
     body: RichText,
-  })
-  .strict();
+  });
 
-/**
- * A question with Medico's tabbed explanation (canon 07 part 2). Tabs: why your pick felt right (one per WRONG
- * option), why the answer is right, memory cues, all options (one per option), references.
- */
-export const Question = z
-  .object({
+  /**
+   * A question with Medico's tabbed explanation (canon 07 part 2). Tabs: why your pick felt right (one per WRONG
+   * option), why the answer is right, memory cues, all options (one per option), references.
+   */
+  const Question = obj({
     id: ContentId,
     stem: RichText,
-    options: z.array(z.object({ key: OptionKey, text: RichText }).strict()).min(2).max(5),
+    options: z.array(obj({ key: OptionKey, text: RichText })).min(2).max(5),
     correct: OptionKey,
-    explanation: z
-      .object({
-        whyYourPickFeltRight: z.partialRecord(OptionKey, RichText),
-        whyRight: RichText,
-        memoryCues: z.array(RichText).min(1).max(5),
-        allOptions: z.partialRecord(OptionKey, RichText),
-        references: z.array(Reference).max(10).default([]),
-      })
-      .strict(),
+    explanation: obj({
+      whyYourPickFeltRight: z.partialRecord(OptionKey, RichText),
+      whyRight: RichText,
+      memoryCues: z.array(RichText).min(1).max(5),
+      allOptions: z.partialRecord(OptionKey, RichText),
+      references: z.array(Reference).max(10).default([]),
+    }),
     /** Up to 8 cards, offered after two misses on this concept. */
     stillConfused: z.array(MicroCard).min(2).max(8).optional(),
     difficulty: z.enum(['easy', 'medium', 'hard']),
     tags: z.array(z.string().min(1).max(60)).max(20).default([]),
     /** The blocks that teach this. A wrong pick links back to the first. */
     teaches: z.array(ContentId).min(1).max(10),
-  })
-  .strict();
-export type Question = z.infer<typeof Question>;
+  });
 
-/** A card for spaced recall. `auto`: made by the pipeline from a pearl, mnemonic or missed block; `manual`: written by an editor. */
-export const Card = z
-  .object({ id: ContentId, front: RichText, back: RichText, sourceBlockId: ContentId, kind: z.enum(['auto', 'manual']) })
-  .strict();
+  /** A card for spaced recall. `auto`: made by the pipeline from a pearl, mnemonic or missed block; `manual`: written by an editor. */
+  const Card = obj({ id: ContentId, front: RichText, back: RichText, sourceBlockId: ContentId, kind: z.enum(['auto', 'manual']) });
+
+  /** Each segment the topic serves, with its estimated reading time at that depth (canon 07 part 8). */
+  const TopicSegment = obj({ segment: SegmentId, minutes: z.number().int().min(1).max(240) });
+
+  return { Reference, MicroCard, Question, Card, TopicSegment };
+}
+
+export const { Reference, MicroCard, Question, Card, TopicSegment } = defineParts(strictObject, AuthoringRichText);
+export type Question = z.infer<typeof Question>;
 export type Card = z.infer<typeof Card>;
 
-/** Each segment the topic serves, with its estimated reading time at that depth (canon 07 part 8). */
-export const TopicSegment = z.object({ segment: SegmentId, minutes: z.number().int().min(1).max(240) }).strict();
+/** The same parts for reading: an unknown key is dropped, never refused (TopicRead). */
+export const { Question: ReadQuestion, Card: ReadCard, TopicSegment: ReadTopicSegment } = defineParts(stripObject, ReadRichText);
 
 /**
  * The canonical import format: one JSON document per topic version. It is what the pipeline writes, what an

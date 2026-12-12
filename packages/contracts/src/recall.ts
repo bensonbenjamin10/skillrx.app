@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ContentId, Slug, Span } from './content-blocks';
+import { ContentId, ReadSpan, Slug } from './content-blocks';
 import { OptionKey } from './content-document';
 import { route } from './route';
 
@@ -40,10 +40,10 @@ export const RecallCard = z.object({
   source: z.object({ kind: z.enum(['block', 'card', 'question']), id: ContentId }),
   /** The block type a block card came from (pearl, mnemonic, trap), else null. */
   blockType: z.string().nullable(),
-  front: z.array(Span),
-  back: z.array(Span),
+  front: z.array(ReadSpan),
+  back: z.array(ReadSpan),
   /** A question card: the option the doctor picked, its text, and whether they were sure. Null otherwise. */
-  youPicked: z.object({ option: OptionKey, text: z.array(Span), sure: z.boolean() }).nullable(),
+  youPicked: z.object({ option: OptionKey, text: z.array(ReadSpan), sure: z.boolean() }).nullable(),
   /** Days until the card comes back if the doctor rates it `gotIt` now (the next rung: 3, 7, 16 or 35), for "Got it · in 3 days". */
   gotItInDays: z.number().int().positive(),
 });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { Block, ContentId, PageRef, Slug } from './content-blocks';
-import { Card, Question, TopicDocument, TopicDocumentShape, TopicSegment } from './content-document';
+import { ContentId, PageRef, ReadBlock, ReadPageRef, Slug } from './content-blocks';
+import { ReadCard, ReadQuestion, ReadTopicSegment, TopicDocument, TopicDocumentShape } from './content-document';
 import { route } from './route';
 
 export * from './content-blocks';
@@ -31,21 +31,24 @@ const ChapterRef = z.object({ number: z.number().int(), title: z.string() });
 export const TrustLine = z.object({
   book: BookRef,
   chapter: ChapterRef,
-  pages: PageRef,
+  pages: ReadPageRef,
   guidelines: z.array(z.string()),
   reviewedBy: z.string(),
   reviewedAt: z.iso.datetime(),
 });
 
-/** A topic as the reader gets it: the live, signed-off version. Drafts never reach this route. */
+/**
+ * A topic as the reader gets it: the live, signed-off version. Drafts never reach this route. Built from the Read*
+ * schemas: a field added to a block later is dropped by an older build, never refused (docs/domains/content.md).
+ */
 export const TopicRead = z.object({
-  topic: z.object({ slug: Slug, title: z.string(), highYield: z.boolean(), segments: z.array(TopicSegment) }),
+  topic: z.object({ slug: Slug, title: z.string(), highYield: z.boolean(), segments: z.array(ReadTopicSegment) }),
   version: z.object({ number: z.number().int().positive(), publishedAt: z.iso.datetime() }),
   trust: TrustLine,
   warmup: z.array(z.string()),
-  blocks: z.array(Block),
-  questions: z.array(Question),
-  cards: z.array(Card),
+  blocks: z.array(ReadBlock),
+  questions: z.array(ReadQuestion),
+  cards: z.array(ReadCard),
 });
 export type TopicRead = z.infer<typeof TopicRead>;
 
@@ -58,14 +61,14 @@ export const BookToc = z.object({
   book: BookRef.extend({ specialtyId: z.string() }),
   chapters: z.array(
     ChapterRef.extend({
-      pages: PageRef,
+      pages: ReadPageRef,
       topics: z.array(
         z.object({
           slug: Slug,
           title: z.string(),
           order: z.number().int(),
           highYield: z.boolean(),
-          segments: z.array(TopicSegment),
+          segments: z.array(ReadTopicSegment),
           version: z.number().int(),
           /** The note's numbered sections (its level-1 headings), in order: "In today's note". */
           sections: z.array(z.string()),

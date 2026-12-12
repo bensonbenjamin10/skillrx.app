@@ -227,6 +227,18 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
 8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
 9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
 
+### Additive fields
+
+**Read schemas tolerate additive fields; authoring schemas are strict; core deploys before content using a new field
+is imported.** The block, question, card and segment schemas are defined once (`packages/contracts`,
+`content-blocks.ts` and `content-document.ts`) and built twice: strict for authoring (import, replace, validate,
+`content:validate`), where an unknown key is a mistake and is refused; and as the `Read*` variants for what a learner
+build parses (`TopicRead`, `BookToc` pages, recall card spans), where an unknown key is dropped. So an older app that
+meets a field it does not know (a table's `rowHeaders`) still renders the note, without it, instead of failing the
+whole response as `BAD_RESPONSE`. The order of a release that adds a field: the contract and core deploy first, then
+content using the field is imported and published, then the app that draws it ships. Removing or changing a field, or
+adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
+
 ## Clients
 
 - The reader (R1-04) renders `blocks` in order, shows a `question` block's question from `questions`, keeps the
