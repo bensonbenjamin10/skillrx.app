@@ -1,11 +1,11 @@
 import type { PathPlan } from '@skillrx/contracts';
-import { color, font, radius, space, type } from '@skillrx/tokens';
+import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PathNoteRow } from './PathNoteRow';
 import { RAIL_WIDTH, RailMark, type RailMarkKind } from './RailMark';
-import { beforeLine, earlierLine, earlierTitle, leftoverLabel, leftoverLine, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
+import { beforeLine, earlierLine, earlierTitle, leftoverLabel, leftoverLine, markOf, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
 
 interface Props {
   plan: PathPlan;
@@ -13,6 +13,8 @@ interface Props {
   all: boolean;
   onToggleAll: () => void;
   onNote: (slug: string) => void;
+  /** Opens the Library, where this week's leftovers that are not listed here are. */
+  onLibrary: () => void;
 }
 
 /** One step: its mark on the rail, the line down to the next step, and its words. */
@@ -28,8 +30,19 @@ function RailStep({ mark, last, children }: { mark: RailMarkKind; last: boolean;
   );
 }
 
-const markOf = (s: Step): RailMarkKind =>
-  s.kind === 'mock' ? 'mock' : s.kind === 'before' ? 'read' : s.kind === 'earlier' ? (s.read ? 'read' : 'open') : s.week.when === 'here' ? 'here' : s.week.when === 'past' && s.week.read ? 'read' : 'open';
+/** "+48 more from earlier weeks, in the Library": the count, and the way to the notes it counts (a button, as "Open the Library" is). */
+function Leftover({ n, onPress }: { n: number; onPress: () => void }) {
+  const line = leftoverLine(n);
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={leftoverLabel(n)} onPress={onPress} style={({ pressed }) => [styles.leftover, pressed && styles.pressed]}>
+      <Text style={styles.leftoverText}>
+        {line.count}
+        <Text style={styles.door}>{line.door}</Text>
+      </Text>
+    </Pressable>
+  );
+}
+
 const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : s.kind);
 
 /**
@@ -37,9 +50,10 @@ const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : 
  * with its notes to open, the weeks ahead with what is coming, and the first mock as a milestone. Weeks older than the
  * last two fold into one step until the doctor opens them (and folds them again), so this week is never far down the
  * page. Topics read on an earlier plan (before a switch of goal) lead the rail as one line. This week's leftovers from
- * earlier weeks, other than the next read, are one counted line, as on Today. Nothing to show: no card.
+ * earlier weeks, other than the next read, are one counted line that opens the Library, where they all are. Nothing to
+ * show: no card.
  */
-export function PathRail({ plan, all, onToggleAll, onNote }: Props) {
+export function PathRail({ plan, all, onToggleAll, onNote, onLibrary }: Props) {
   const steps = stepsOf(plan, all);
   if (!steps.length) return null;
   return (
@@ -66,7 +80,7 @@ export function PathRail({ plan, all, onToggleAll, onNote }: Props) {
                   {w.notes.map((n) => (
                     <PathNoteRow key={n.slug} note={n} onPress={() => onNote(n.slug)} />
                   ))}
-                  {w.earlier ? <Text accessibilityLabel={leftoverLabel(w.earlier)} style={styles.leftover}>{leftoverLine(w.earlier)}</Text> : null}
+                  {w.earlier ? <Leftover n={w.earlier} onPress={onLibrary} /> : null}
                 </View>
               ) : null}
             </RailStep>
@@ -109,7 +123,10 @@ const styles = StyleSheet.create({
   hereText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.tealText },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   notes: { paddingTop: space.sm },
-  // Level with the rows' words: past the row's mark and its gap.
-  leftover: { paddingLeft: 38, paddingVertical: space.sm, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  // Level with the rows' words: past the row's mark and its gap. A touch target of its own.
+  leftover: { minHeight: touchTarget, justifyContent: 'center', paddingLeft: 38, paddingRight: space.sm, borderRadius: radius.md },
+  leftoverText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  door: { fontFamily: font.uiSemibold, color: color.tealText },
+  pressed: { opacity: 0.7 },
   foldRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

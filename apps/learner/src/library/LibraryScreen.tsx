@@ -29,7 +29,7 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
 export function LibraryScreen() {
   // Null: the doctor's own subject; set when they open another subject's notes meanwhile.
   const [subject, setSubject] = useMeanwhileSubject();
-  const { load, retry, refresh, refreshing, stale } = useLibrary(subject);
+  const { load, retry, refresh, refreshing, stale } = useLibrary(subject?.id ?? null);
   const online = useOnline();
   const layout = useAppLayout();
   const [picked, setPicked] = useState<string | null>(null);
@@ -55,11 +55,12 @@ export function LibraryScreen() {
       <View style={styles.head}>
         <Text accessibilityRole="header" aria-level={1} style={styles.title}>Library</Text>
         {listed ? <Text style={styles.sub}>{headerLine(listed, layout.layoutClass === 'phone')}</Text> : null}
-        {/* The book's line, as a shape while loading, so the cards below sit where they will. */}
-        {load.state === 'loading' ? <View style={styles.subBone} /> : null}
-        {listed && toOwn ? (
+        {/* The book's line, as a shape while loading, and its room in every other state (a failure, notes on the way), so the first card never moves. */}
+        {listed ? null : <View style={load.state === 'loading' ? styles.subBone : styles.subRoom} />}
+        {/* In a subject opened meanwhile, in every state: the line stands while its list loads, so the list never drops under it. */}
+        {subject && toOwn ? (
           <View style={styles.meanwhile}>
-            <Text style={styles.sub}>{meanwhileLine(listed)}</Text>
+            <Text style={styles.sub}>{meanwhileLine(listed?.subject.name ?? subject.name)}</Text>
             <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
           </View>
         ) : null}
@@ -74,8 +75,7 @@ export function LibraryScreen() {
             failure={load.state === 'failed' ? load.failure : null}
             onRetry={retry}
             coming={library ?? undefined}
-            onElsewhere={library?.elsewhere ? () => setSubject(library.elsewhere!.id) : undefined}
-            onOwn={load.state === 'failed' ? toOwn : undefined}
+            onElsewhere={library?.elsewhere ? () => setSubject({ id: library.elsewhere!.id, name: library.elsewhere!.name }) : undefined}
           />
         </AppScreen>
         {sheets}
@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
+  subRoom: { height: type.label.line },
   // The line and its link sit on one row where there is room, and stack on a phone.
   meanwhile: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
   // The link's words line up with the text above it (the link pads its sides for its touch target).

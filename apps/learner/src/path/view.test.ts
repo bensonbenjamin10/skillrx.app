@@ -1,6 +1,6 @@
 import type { PathNote, PathPlan, PathWeek } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, leftoverLabel, leftoverLine, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
+import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, leftoverLabel, leftoverLine, markOf, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
 
 const note = (over: Partial<PathNote> = {}): PathNote => ({
   slug: 'infective-endocarditis',
@@ -89,9 +89,20 @@ describe('the Path’s words', () => {
     expect(weekLine(here!)).toBe('0 of 2 read');
     // Leftovers from earlier weeks are counted in the week's total and said in one line, not listed.
     expect(weekLine(week(3, 'here', [note()], { total: 5, earlier: 4 }))).toBe('0 of 5 read');
-    expect(leftoverLine(4)).toBe('+4 from earlier weeks');
-    expect(leftoverLabel(1)).toBe('1 more topic from earlier weeks, not listed here');
+    // The counted line is a door to the Library; its two last words never part, and its name is the words on it.
+    expect(leftoverLine(4)).toEqual({ count: '+4 more from earlier weeks, in ', door: 'the\u00A0Library' });
+    expect(leftoverLabel(1)).toBe('+1 more from earlier weeks, in the Library');
+    expect(leftoverLabel(48)).toBe('+48 more from earlier weeks, in the Library');
     expect(weekLine(ahead!)).toBe('1 topic · Diabetic ketoacidosis');
+  });
+
+  it('marks a week behind with nothing read as a dot, never the ring of a week to come', () => {
+    expect(markOf({ kind: 'week', week: week(1, 'past') })).toBe('empty');
+    expect(markOf({ kind: 'week', week: week(1, 'past', [note()], { read: 1, total: 1 }) })).toBe('read');
+    expect(markOf({ kind: 'week', week: week(2, 'here') })).toBe('here');
+    expect(markOf({ kind: 'week', week: week(3, 'ahead', [note()]) })).toBe('open');
+    expect([markOf({ kind: 'earlier', from: 1, to: 4, read: 0, open: false }), markOf({ kind: 'earlier', from: 1, to: 4, read: 2, open: true })]).toEqual(['empty', 'read']);
+    expect([markOf({ kind: 'before', read: 3 }), markOf({ kind: 'mock', date: '2027-01-03' })]).toEqual(['read', 'mock']);
   });
 
   it('reads a week and a note aloud as one sentence each', () => {

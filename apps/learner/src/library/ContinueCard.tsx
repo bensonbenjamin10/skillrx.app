@@ -1,5 +1,6 @@
 import type { Library, LibraryNote } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
+import { RowChevron } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { StateMark } from './StateMark';
 import { continueLine } from './view';
@@ -18,7 +19,7 @@ export function ContinueCard({ note, library, onPress }: { note: LibraryNote; li
         <Text style={styles.title}>{note.title}</Text>
         <Text style={styles.line}>{line}</Text>
       </View>
-      <Text style={styles.chevron} aria-hidden accessibilityElementsHidden importantForAccessibility="no">›</Text>
+      <RowChevron />
     </Pressable>
   );
 }
@@ -30,5 +31,4 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.tealText },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   line: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
-  chevron: { fontFamily: font.ui, fontSize: type.title.size, color: color.muted },
 });

@@ -6,6 +6,7 @@ export { ContentsDrawer, CONTENTS_DRAWER_WIDTH, ReaderContents, useReaderContent
 export { Button, type ButtonProps } from './Button';
 export { APP_BUTTON_COLORS, BUTTON_SIZE, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 export { RxMark, type RxMarkProps } from './RxMark';
+export { RowChevron } from './RowChevron';
 export { AppScreen, type AppScreenProps } from './AppScreen';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { Toast, TOAST_MS, type ToastProps } from './Toast';

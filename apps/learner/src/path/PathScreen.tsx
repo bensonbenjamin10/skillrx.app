@@ -50,6 +50,9 @@ export function PathScreen() {
   const laid = plan && plan.status !== 'noTopics' ? plan : null;
   // While loading, the shapes stand where the cards will: the progress card in the head, the parts beside the rail.
   const aside = laid && hasParts(laid) ? <PartsCard plan={laid} /> : loading && two ? <View style={[styles.bone, styles.partsBone]} /> : undefined;
+  // With no parts card on a wide window, the progress card and the weeks keep to one upright column at the page's
+  // left edge, so their right edges agree (board PathNoPartsTablet). The title's row stays the page's width.
+  const narrow = two && !!laid && !aside;
   const strip = !plan ? null : !online ? OFFLINE_TODAY : stale ? STALE_PATH : null;
   const header = (
     <View style={styles.header}>
@@ -61,10 +64,14 @@ export function PathScreen() {
         </View>
         {/* Under the title's row, so a long exam name has the page's whole width before it wraps. */}
         {plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : null}
-        {/* The exam's line, as a shape while loading, so the cards below sit where they will. */}
-        {loading ? <View style={styles.subBone} /> : null}
+        {/* The exam's line, as a shape while loading, and its room in every other state (no path yet, a failure), so the first card never moves. */}
+        {plan ? null : <View style={loading ? styles.subBone : styles.subRoom} />}
       </View>
-      {laid ? <PathSummary plan={laid} phone={phone} /> : null}
+      {laid ? (
+        <View style={narrow ? styles.narrow : null}>
+          <PathSummary plan={laid} phone={phone} />
+        </View>
+      ) : null}
       {loading ? <View style={[styles.bone, phone ? styles.summaryBonePhone : styles.summaryBone]} /> : null}
     </View>
   );
@@ -75,11 +82,11 @@ export function PathScreen() {
     <>
       <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
-        <View style={[styles.stack, two && laid && !aside ? styles.narrow : null]}>
+        <View style={[styles.stack, narrow ? styles.narrow : null, !laid && !loading ? styles.lift : null]}>
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
-              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} />
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} onLibrary={toLibrary} />
             </>
           ) : plan ? (
             <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />
@@ -108,5 +115,9 @@ const styles = StyleSheet.create({
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
+  subRoom: { height: type.label.line },
+  // A state's card is the page's body, a wider gap under the head than the progress card's (which is in the head):
+  // lifted by that difference, so it starts exactly where the progress card does.
+  lift: { marginTop: space.lg - space.xl },
   stack: { gap: space.lg },
 });

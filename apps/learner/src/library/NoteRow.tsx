@@ -1,5 +1,6 @@
 import type { LibraryNote } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
+import { RowChevron } from '@skillrx/ui';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { StateMark } from './StateMark';
 import { chapterLine, rowLabel, statusLine } from './view';
@@ -51,7 +52,7 @@ export function NoteRow({ note, selected, onPress }: Props) {
         </Text>
         <Text style={styles.chapter}>{chapterLine(note)}</Text>
       </View>
-      {picks ? null : <Text style={styles.chevron} aria-hidden accessibilityElementsHidden importantForAccessibility="no">›</Text>}
+      {picks ? null : <RowChevron />}
     </Pressable>
   );
 }
@@ -65,5 +66,4 @@ const styles = StyleSheet.create({
   status: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   lead: { fontFamily: font.uiSemibold, color: color.tealText },
   chapter: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
-  chevron: { fontFamily: font.ui, fontSize: type.title.size, color: color.muted },
 });
