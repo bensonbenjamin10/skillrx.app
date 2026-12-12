@@ -291,8 +291,9 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are 
   (the passage holding the selection first, then its neighbours, then the rest, up to 24k characters), plus up to 8
   passages of their other notes found by the same search as Search (12 when asked from Search), with a looser
   meaning floor than Search shows results at (`GROUNDING_FLOOR` 0.45, ADR-0016: a passage that is only near costs
-  nothing, since the answer must still cite it word for word). A follow-up asked from Search whose words find
-  nothing is read against what the question before it found. Never a question's options or a case's reveals. The model sees per-request keys (`p1…pN`), never block ids; the question, the selected
+  nothing, since the answer must still cite it word for word). Of each block found, Rx is given every passage a leg found (a table's rows
+  are passages of their own, and a comparison needs both rows), at most 6 a block and 16,000 characters. A follow-up
+  asked from Search whose words find nothing is read against what the question before it found. Never a question's options or a case's reveals. The model sees per-request keys (`p1…pN`), never block ids; the question, the selected
   words and earlier turns go as JSON.
 - **The answer is typed parts** (`RxAnswer`): a bold `lead`, then `compare` (two columns, rows of a label and two
   cells), `point` lines, and `label` (a label of the note's own labelled picture) or `clip` (a chapter of the note's

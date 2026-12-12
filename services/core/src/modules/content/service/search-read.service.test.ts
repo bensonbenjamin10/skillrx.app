@@ -18,6 +18,18 @@ describe('passages for Rx (R1-21)', () => {
     const out = await s.passages(scope, 'ferritin', vector, 5, 'open');
     expect([out.hits.map((h) => h.key), out.failed]).toEqual([['k1', 'm1'], false]);
   });
+  it('gives every row of a chosen block that a leg found, once each, within the caps (a comparison needs both rows)', async () => {
+    const row = <T extends { part: string | null; text: string }>(h: T, part: string, text = part): T => ({ ...h, part, text });
+    const keyword = async () => [row(kw('table'), 'r1'), kw('k2'), row(kw('table'), 'r2')];
+    const meaning = async () => [row(mn('table'), 'r2'), row(mn('table'), 'r3'), mn('m1')];
+    const out = await new SearchReadService(reads(keyword, meaning)).passages(scope, 'prerenal intrinsic', vector, 2, null);
+    expect(out.hits.map((h) => `${h.key}#${h.part}`)).toEqual(['table#r1', 'table#r2', 'table#r3', 'k2#null']);
+    // At most six rows of one block, and 16,000 characters in all: a long row past the budget is left out.
+    const many = async () => ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'].map((p) => row(kw('table'), p));
+    expect((await new SearchReadService(reads(many, async () => [])).passages(scope, 'x y', vector, 2, null)).hits).toHaveLength(6);
+    const long = async () => [row(kw('a'), 'r1', 'x'.repeat(9000)), row(kw('b'), 'r1', 'y'.repeat(9000)), row(kw('c'), 'r1', 'short')];
+    expect((await new SearchReadService(reads(long, async () => [])).passages(scope, 'x y', vector, 3, null)).hits.map((h) => h.key)).toEqual(['a']);
+  });
   it('one failed leg only narrows; no leg answering is "failed", never "nothing found"', async () => {
     expect(await new SearchReadService(reads(down, async () => [mn('m1')])).passages(scope, 'ferritin', vector, 5, null)).toMatchObject({ failed: false, hits: [{ key: 'm1' }] });
     expect(await new SearchReadService(reads(async () => [], down)).passages(scope, 'ferritin', vector, 5, null)).toEqual({ hits: [], failed: false });
