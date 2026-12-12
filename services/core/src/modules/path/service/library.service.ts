@@ -1,16 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { dateInZone, daysBetween, indiaToday, INDIA_TIME_ZONE, type LibraryResponse } from '@skillrx/contracts';
+import type { LibraryResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
-import { ProgressService, ShelfService } from '../../learning';
+import { ShelfService } from '../../learning';
 import { libraryFrom } from '../domain/library';
-import { plan } from '../domain/planner';
-import { current } from '../domain/profile';
-import { planStart } from '../domain/switch';
-import { PROFILES, REMINDERS, type Profiles, type Reminders } from '../repository/profiles';
+import { LaidPlanService } from './laid-plan.service';
 import { PlanSources, topicsOf } from './plan-sources.service';
-import { ProfileService } from './profile.service';
-import { TasterService } from './taster.service';
 
 /**
  * The Library (R1-36): the live notes of a subject's textbook by the book's parts, with the doctor's state in each
@@ -21,54 +16,36 @@ import { TasterService } from './taster.service';
 @Injectable()
 export class LibraryService {
   constructor(
-    @Inject(PROFILES) private readonly profiles: Profiles,
-    @Inject(REMINDERS) private readonly reminders: Reminders,
-    @Inject(ProfileService) private readonly profileService: ProfileService,
+    @Inject(LaidPlanService) private readonly plans: LaidPlanService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(PlanSources) private readonly sources: PlanSources,
-    @Inject(ProgressService) private readonly progress: ProgressService,
     @Inject(ShelfService) private readonly shelves: ShelfService,
-    @Inject(TasterService) private readonly taster: TasterService,
   ) {}
 
-  /** The doctor's own subject, or `subjectId` when they browse another. Null library: onboarding is not finished. */
+  /**
+   * The doctor's own subject, or `subjectId` when they browse another. Null library: onboarding is not finished, or
+   * the goal cannot be planned (the same doctors Today has no plan for, so the two never disagree).
+   */
   async library(doctorId: string, subjectId: string | null, now = new Date()): Promise<LibraryResponse> {
-    const [stored, settings] = await Promise.all([this.profiles.find(doctorId), this.reminders.settings(doctorId)]);
-    const started = stored?.completedAt ? planStart(stored) : null;
-    if (!stored || !started) return { library: null };
-    const s = current(stored, this.profileService.view, indiaToday(now));
-    if (!s.segment || !s.dailyMinutes) return { library: null };
+    const mine = await this.plans.saved(doctorId, now);
+    if (!mine) return { library: null };
 
-    const ownId = this.catalogue.learningSpecialtyId(s.specialtyId);
+    const ownId = this.catalogue.learningSpecialtyId(mine.goal.specialtyId);
     const subject = this.catalogue.specialty(subjectId ?? ownId);
     if (!subject) throw new AppError('NOT_FOUND', 'No such subject.');
-    const own = subject.id === ownId;
 
-    const tz = settings.timezone ?? INDIA_TIME_ZONE;
-    const today = dateInZone(now, tz);
-    const start = dateInZone(started, tz) < today ? dateInZone(started, tz) : today;
-    const [map, finished] = await Promise.all([this.sources.map(subject.id), this.progress.finished(doctorId)]);
-    const topics = topicsOf(map);
+    const laid = await this.plans.lay(doctorId, mine.goal, mine.when, subject.id);
     // Only this book's notes, with the finishes already read: nothing is asked of the database twice.
-    const shelf = await this.shelves.shelf(doctorId, { slugs: topics.map((t) => t.slug), finished });
-    const laid = plan({
-      topics,
-      tasterSlug: this.taster.slug(),
-      segment: s.segment,
-      dailyMinutes: s.dailyMinutes,
-      start,
-      today,
-      finished: finished.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, tz), readingSeconds: f.readingSeconds })),
-    });
+    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
     return {
       library: libraryFrom({
         subject: { id: subject.id, name: subject.name, textbook: subject.textbook },
-        own,
-        map,
-        plan: laid,
-        week: Math.floor(Math.max(0, daysBetween(start, today)) / 7) + 1,
+        own: subject.id === ownId,
+        map: laid.map,
+        plan: laid.plan,
+        week: mine.when.week,
         shelf,
-        elsewhere: map?.chapters.length ? null : await this.elsewhere(subject.id),
+        elsewhere: laid.map?.chapters.length ? null : await this.elsewhere(subject.id),
       }),
     };
   }
