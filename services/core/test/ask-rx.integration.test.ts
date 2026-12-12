@@ -267,17 +267,17 @@ describe('Ask Rx (R1-21): a doctor selects a line, asks, and Rx answers from the
     const { ask: a } = await answered({ ...onRow, question: `Where does a ${elsewhere} run keep fixtures?` }, (p) =>
       answer({ lead: 'In one folder.', points: [{ text: 'It keeps its fixtures in one folder.', passage: keyFor(p, elsewhere), quote: 'in one folder', label: 'Where they live' }] }),
     );
-    expect(a.answer.marks).toEqual([]);
-    expect(a.answer.parts).toEqual([{ type: 'point', text: 'It keeps its fixtures in one folder.', mark: null }]);
+    expect([a.answer.marks, a.answer.parts]).toEqual([[], [{ type: 'point', text: 'It keeps its fixtures in one folder.', mark: null }]]);
     expect(a.answer.sources).toEqual([{ topic: { slug: otherSlug, title: 'Other sample note' }, label: '1 · What a fixture is', block: 'b-pearl' }]);
-    const wide = await answered({ question: `${token}?` }, (p) =>
-      answer({ lead: 'The first block.', points: [{ text: 'Fixtures are read in order.', passage: keyFor(p, token), quote: 'read in order', label: 'Reading order' }] }),
-    );
+    const searcher = await resident(`+91981${run.slice(1)}`, 'general-medicine');
+    const wide = await answered({ question: `${token}?` }, (p) => answer({ lead: 'The first block.', points: [{ text: 'Fixtures are read in order.', passage: keyFor(p, token), quote: 'read in order', label: 'Reading order' }] }), searcher);
     expect([wide.ask.topic, wide.ask.version, wide.ask.answer.marks, wide.ask.check]).toEqual([null, null, [], null]);
     expect(wide.ask.answer.sources[0]).toMatchObject({ topic: { slug }, block: 'b-pearl' });
+    // A follow-up from Search whose joined words are near nothing is read against what the question before it found.
+    const next = await answered({ parentId: wide.ask.askId, question: `And qf${run}?` }, (p) => answer({ lead: 'Still first.', points: [{ text: 'Read in order.', passage: keyFor(p, token), quote: 'read in order', label: 'Order' }] }), searcher);
+    expect(next.ask.answer.lead).toBe('Still first.');
     // Another specialty's doctor has no such note: nothing is found, and the model is never asked.
-    const surgeon = await resident(`+91989${run.slice(1)}`, 'general-surgery');
-    const before = calls('ask.rx');
+    const [surgeon, before] = [await resident(`+91989${run.slice(1)}`, 'general-surgery'), calls('ask.rx')];
     const none = await answered({ question: `${token}?` }, undefined, surgeon);
     expect(none.ask.notInNote.missing).toBe('Nothing in your notes covers that yet.');
     expect(calls('ask.rx')).toBe(before);

@@ -3,7 +3,7 @@ import { type KeywordRow, type MeaningRow, SearchLegFailed, type SearchReads } f
 import { SearchReadService } from './search-read.service';
 
 const hit = (key: string, topicSlug: string) => ({ key, topicSlug, topicTitle: 'T', chapterNumber: 1, chapterTitle: 'C', kind: 'block' as const, anchorId: key, part: null, blockType: 'text', section: null, text: 'x', pageFrom: null, bookShortLabel: 'B' });
-const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, whole: true, rank: 1 });
+const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, whole: true, embedModel: 'm', rank: 1 });
 const mn = (key: string, topicSlug = 'a'): MeaningRow => ({ ...hit(key, topicSlug), distance: 0.3 });
 const reads = (keyword: () => Promise<KeywordRow[]>, meaning: () => Promise<MeaningRow[]>): SearchReads => ({ bookTitle: async () => null, quick: async () => [], keyword, meaning });
 const down = async () => {
@@ -28,3 +28,31 @@ describe('passages for Rx (R1-21)', () => {
     expect(await new SearchReadService(reads(down, down)).passages(scope, '', null, 5, null)).toEqual({ hits: [], failed: false });
   });
 });
+
+describe('some of the words (the staging eval, 13 Dec 2026)', () => {
+  const some = (key: string, embedModel: string | null = 'm'): KeywordRow => ({ ...kw(key), strong: false, whole: false, embedModel });
+  const keys = async (r: SearchReads, v: typeof vector | null = vector) => (await new SearchReadService(r).passages(scope, 'duke criteria', v, 5, null)).hits.map((h) => h.key);
+
+  it('count alone only while the meaning leg did not run, or for a passage it cannot read', async () => {
+    const keyword = async () => [kw('every'), some('some'), some('near'), some('no-vector', null), some('old-model', 'other')];
+    // The leg ran: a some-words block must also be near in meaning.
+    expect(await keys(reads(keyword, async () => [mn('near')]))).toEqual(['every', 'near', 'no-vector', 'old-model']);
+    // It failed, or there was no vector: the words are all there is.
+    expect(await keys(reads(keyword, down))).toEqual(['every', 'near', 'no-vector', 'old-model', 'some']);
+    expect(await keys(reads(keyword, down), null)).toEqual(['every', 'near', 'no-vector', 'old-model', 'some']);
+  });
+  it('Rx reads to its own looser floor; Search keeps the tight one', async () => {
+    const floors: number[] = [];
+    const r = reads(async () => [], async (...a: unknown[]) => (floors.push(a[4] as number), []));
+    const s = new SearchReadService(r);
+    await s.passages(scope, 'duke criteria', vector, 5, null);
+    await s.notes(scope, 'duke criteria', Promise.resolve(vector), { preview: true, offset: 0 });
+    expect(floors).toEqual([0.45, 0.38]);
+  });
+  it('question stems keep their some-words hits while the meaning leg runs', async () => {
+    const r = reads(async () => [some('stem')], async () => []);
+    expect((await new SearchReadService(r).questions(scope, 'duke criteria', Promise.resolve(vector), { preview: true, offset: 0 })).items).toHaveLength(1);
+    expect((await new SearchReadService(r).notes(scope, 'duke criteria', Promise.resolve(vector), { preview: true, offset: 0 })).items).toHaveLength(0);
+  });
+});
+

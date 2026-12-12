@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { probeHits } from './search-probe';
 
-const kw = (key: string, words: 'strong' | 'weak' | 'some', part = '') => ({ key, strong: words === 'strong', whole: words !== 'some', part });
+const kw = (key: string, words: 'strong' | 'weak' | 'some', part = '', unread = false) => ({ key, strong: words === 'strong', whole: words !== 'some', part, unread });
 const mn = (key: string, distance: number, part = '') => ({ key, distance, part });
 
 describe('probeHits: one row per block, as a doctor’s search has it', () => {
@@ -19,6 +19,8 @@ describe('probeHits: one row per block, as a doctor’s search has it', () => {
     const meaning = [mn('some-far', 0.5), mn('some-near', 0.3), mn('prefix-far', 0.6), mn('edge', 0.38), mn('out', 0.3801)];
     const pass = (hits: ReturnType<typeof probeHits>) => Object.fromEntries(hits.map((h) => [h.key, h.shown]));
     expect(pass(probeHits(keyword, meaning, 0.38, 12))).toEqual({ 'some-near': true, edge: true, out: false, 'some-far': false, 'prefix-far': true, 'some-unread': false });
+    // A passage with no vector yet cannot be near in meaning: its words alone still count.
+    expect(pass(probeHits([kw('new', 'some', '', true), kw('old', 'some')], meaning, 0.38, 12))).toMatchObject({ new: true, old: false });
     // The meaning leg did not run (null): keywords are all there is.
     expect(pass(probeHits(keyword, null, 0.38, 12))).toEqual({ 'some-far': true, 'some-near': true, 'prefix-far': true, 'some-unread': true });
   });

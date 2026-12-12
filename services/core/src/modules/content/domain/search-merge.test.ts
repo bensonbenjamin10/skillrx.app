@@ -34,6 +34,11 @@ describe('mergeHits (keyword first)', () => {
     // It did not (no model, or the leg failed): keywords are all there is, so some words still count.
     expect(mergeHits(keyword, [], false).map((m) => m.key)).toEqual(['strong-high', 'strong-low', 'some', 'weak', 'both-some']);
   });
+  it('a block with an every-word passage and a some-words passage is an every-word block, whichever comes first', () => {
+    const rows = [{ key: 'b', strong: false, whole: false, rank: 0.9 }, { key: 'b', strong: false, whole: true, rank: 0.1 }];
+    expect(mergeHits(rows, [], true)).toEqual([{ key: 'b', matchedBy: 'keyword' }]);
+    expect(mergeHits([...rows].reverse(), [], true)).toEqual([{ key: 'b', matchedBy: 'keyword' }]);
+  });
   it('is empty when neither leg found anything', () => {
     expect(mergeHits([], [])).toEqual([]);
   });

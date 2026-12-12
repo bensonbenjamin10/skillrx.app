@@ -163,6 +163,8 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect((await search(`qv${run}none`, 'notes')).json.notes).toMatchObject({ state: 'no_match', items: [] });
     // Only some of the words, and not near in meaning: another subject that shares a word, so not a match...
     expect((await search(`${token} qx${run}`, 'notes')).json.notes).toMatchObject({ state: 'no_match', items: [] });
+    // Every word, the last half typed (by its stem too): still a match while meaning runs.
+    expect((await search(`${token} cultur`, 'notes')).json.notes.items[0]).toMatchObject({ anchor: { block: 'b-pearl' }, matchedBy: 'keyword' });
     // ...unless the model is down: then the words are all there is.
     queryFails = true;
     const wordsOnly = await search(`${token} qy${run}`, 'notes');

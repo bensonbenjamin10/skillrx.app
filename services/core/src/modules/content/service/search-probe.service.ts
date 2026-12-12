@@ -35,7 +35,7 @@ export class SearchProbeService {
     if (book === null) return { ...head, book, embedded: false, meaningFailed: false, keywordFailed: false, hits: [] };
     const embedded = await this.embeddings.query('search.probe', b.q);
     const { keyword, meaning } = await this.reads.legs(scope, b.q, embedded.ok ? { vector: embedded.vector, model } : null);
-    const hits = probeHits(keyword ?? [], meaning, MEANING_FLOOR, EACH).map((h) => {
+    const hits = probeHits((keyword ?? []).map((r) => ({ ...r, unread: r.embedModel !== model })), meaning, MEANING_FLOOR, EACH).map((h) => {
       const flat = h.row.text.replace(/\s+/g, ' ').trim();
       return {
         topic: h.row.topicSlug,

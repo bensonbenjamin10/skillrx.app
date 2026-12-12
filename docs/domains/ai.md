@@ -41,7 +41,7 @@ boards are checked.
 - `AiService.structured({purpose, system, prompt, schema})`: the one way to ask. The zod schema goes to the model as
   JSON Schema (`$schema` dropped) and the reply is parsed and checked against it. Logs `AI_CALL` (purpose, model,
   latency, tokens) or the failure code; never the prompt or the reply. No retry: the caller decides.
-- `GroundedAnswerService.answer(question, passages)`: answers from passages the caller chose (the note's live blocks;
+- `GroundedAnswerService.answer(question, passages)` (asked at low effort, like Ask Rx): answers from passages the caller chose (the note's live blocks;
   the caller owns what the doctor may read). Passages carry `blockId`, text and page. Question 1–500 characters;
   the caller orders passages by priority (the block being read and its neighbours first); they are kept in that order
   up to 60k characters and the result says how many were `omitted`. The question goes first as a JSON string and the

@@ -19,6 +19,12 @@ import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, Search
  * (the admin probe shows every distance) when the embedding model or the kind of notes changes.
  */
 export const MEANING_FLOOR = 0.38;
+/**
+ * Rx's own, looser floor for the passages it is given: unlike Search, the model and the server's check of its answer
+ * stand behind it, so a near miss costs nothing and a good question just past the search floor is still read.
+ * Not measured on Ask Rx questions yet (the eval probed search phrases): tune it with them.
+ */
+export const GROUNDING_FLOOR = 0.45;
 /** Cosine distance never passes 2: a floor that lets every embedded passage through (the admin probe). */
 const NO_FLOOR = 2;
 /** Quick pass: at most this many topics and as many sections. */
@@ -119,15 +125,11 @@ export class SearchReadService {
     const [all, prefix, any] = [allWordsQuery(ts), prefixQuery(ts), anyWordQuery(ts)];
     const [kw, mn] = await Promise.all([
       all && prefix && any ? settle(this.reads.keyword(scope, 'block', { all, prefix, any, raw: q }, PREVIEW_CANDIDATES)) : Promise.resolve<KeywordRow[]>([]),
-      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, MEANING_FLOOR, PREVIEW_CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
+      vector ? settle(this.reads.meaning(scope, 'block', vector.vector, vector.model, GROUNDING_FLOOR, PREVIEW_CANDIDATES)) : Promise.resolve<MeaningRow[] | null>(null),
     ]);
     const rows = new Map<string, PassageHit>();
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
-    const hits = mergeHits(
-      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, whole: r.whole, rank: r.rank })),
-      (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
-      mn !== null,
-    )
+    const hits = mergeHits(keywordHits(kw ?? [], vector?.model ?? null), (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })), mn !== null)
       .map((m) => rows.get(m.key)!)
       .filter((h) => h.topicSlug !== exceptTopic)
       .slice(0, limit);
@@ -164,10 +166,12 @@ export class SearchReadService {
     const limit = page.preview ? PREVIEW_CANDIDATES : CANDIDATES;
     // Keywords start at once; meaning waits for the query's vector (embedded once, in parallel, by the caller).
     let hadVector = false;
+    let model: string | null = null;
     const [kw, mn] = await Promise.all([
       all && prefix && any ? settle(this.reads.keyword(scope, kind, { all, prefix, any, raw: q }, limit)) : Promise.resolve<KeywordRow[]>([]),
       vector.then((v) => {
         hadVector = v !== null;
+        model = v?.model ?? null;
         return v ? settle(this.reads.meaning(scope, kind, v.vector, v.model, MEANING_FLOOR, limit)) : Promise.resolve<MeaningRow[] | null>(null);
       }),
     ]);
@@ -177,11 +181,9 @@ export class SearchReadService {
     const rows = new Map<string, PassageHit>();
     for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
     // One hit per block: a long block's several passages count once, at their best.
-    const merged = mergeHits(
-      (kw ?? []).map((r) => ({ key: r.key, strong: r.strong, whole: r.whole, rank: r.rank })),
-      (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })),
-      mn !== null,
-    ).map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
+    // Question stems keep their some-word hits: a stem withholds the very word a doctor searches by (the diagnosis),
+    // and stems were not in the eval that set the rule.
+    const merged = mergeHits(keywordHits(kw ?? [], model), (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })), mn !== null && kind === 'block').map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
     if (!merged.length) return { state: 'no_match', items: [], next: null, meaningFailed };
     const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);
     const end = page.offset + SEARCH_PAGE;
@@ -189,6 +191,12 @@ export class SearchReadService {
     return { state: chosen.length ? 'ok' : 'no_match', items: chosen.map((m) => shape(m.hit, m.matchedBy, ts)), next, meaningFailed };
   }
 }
+
+/**
+ * Keyword rows for the merge. A passage with no vector of the model in use (just published, being re-embedded, or
+ * refused by the vendor) cannot be read by the meaning leg, so its words alone still count: it is treated as whole.
+ */
+const keywordHits = (rows: readonly KeywordRow[], model: string | null) => rows.map((r) => ({ key: r.key, strong: r.strong, whole: r.whole || (model !== null && r.embedModel !== model), rank: r.rank }));
 
 /** A leg's rows, or null when it failed (its section degrades; any other error is a bug and propagates). */
 async function settle<T>(p: Promise<T[]>): Promise<T[] | null> {

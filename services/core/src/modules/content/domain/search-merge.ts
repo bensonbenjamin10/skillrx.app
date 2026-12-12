@@ -30,7 +30,8 @@ export function mergeHits(keyword: readonly KeywordHit[], meaning: readonly Mean
   const kw = new Map<string, KeywordHit>();
   for (const h of keyword) {
     const had = kw.get(h.key);
-    if (!had || (h.strong && !had.strong) || (h.strong === had.strong && h.rank > had.rank)) kw.set(h.key, h);
+    const better = h.strong !== had?.strong ? h.strong : h.whole !== had?.whole ? h.whole : h.rank > (had?.rank ?? -Infinity);
+    if (!had || better) kw.set(h.key, h);
   }
   const mn = new Map<string, number>();
   for (const h of meaning) mn.set(h.key, Math.min(mn.get(h.key) ?? Infinity, h.distance));

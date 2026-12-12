@@ -61,7 +61,11 @@ export class AskRxService implements OnApplicationShutdown {
     // A follow-up ("and in children?") is searched with the question before it, or it finds nothing of its own.
     const words = turns.length ? `${turns.at(-1)!.question} ${body.question}` : body.question;
     const embedded = await this.embeddings.query('ask.rx', words, now.getTime());
-    const read = await this.grounding.gather(scope, at, words, embedded.ok ? { vector: embedded.vector, model: this.env.GEMINI_EMBED_MODEL } : null);
+    const vectorOf = (e: typeof embedded) => (e.ok ? { vector: e.vector, model: this.env.GEMINI_EMBED_MODEL } : null);
+    // From Search, the joined words can be near no passage at all: then Rx reads what the question before it found.
+    const before = !at && turns.length ? turns.at(-1)!.question : null;
+    const orElse = before === null ? null : { question: before, vector: vectorOf(await this.embeddings.query('ask.rx', before, now.getTime())) };
+    const read = await this.grounding.gather(scope, at, words, vectorOf(embedded), orElse);
     if (!read) throw new AppError('NOT_FOUND', 'That part of the note is not open for reading. Open the note and ask again.');
     const reserved = await this.asks.reserve(
       {

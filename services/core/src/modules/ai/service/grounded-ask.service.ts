@@ -20,7 +20,7 @@ const AskReplySchema: z.ZodType<AskReply> = z.object({
   show: z.object({ passage: key, item: z.string().describe('one of that passage\'s Items, exactly as listed') }).nullable(),
   askNext: z.array(z.string()).describe('two follow-up questions, at most 20 characters each'),
   missing: z.string().describe('when not answerable: what the notes do not give; else empty'),
-  says: z.string().describe('when not answerable: the nearest thing the notes do say; else empty'),
+  says: z.string().describe('when not answerable: the nearest thing the notes say about the same disease, drug or topic; empty when no passage is about it, and when answerable'),
   saysPassage: key.nullable(),
 });
 const OpenersSchema = z.object({ questions: z.array(z.string()).describe('two short questions about the selected line') });

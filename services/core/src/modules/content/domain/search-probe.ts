@@ -8,6 +8,8 @@ export interface ProbeKeywordRow {
   key: string;
   strong: boolean;
   whole: boolean;
+  /** The passage has no vector the meaning leg could read: its words alone still count (search-read's rule). */
+  unread: boolean;
 }
 /** `strong`: every word (exact or stem). `weak`: every word, the last as a prefix. `some`: only some of the words. */
 export type ProbeWords = 'strong' | 'weak' | 'some';
@@ -32,6 +34,7 @@ const RANK: Record<ProbeWords, number> = { strong: 0, weak: 1, some: 2 };
  */
 export function probeHits<K extends ProbeKeywordRow, M extends ProbeMeaningRow>(keyword: readonly K[], meaning: readonly M[] | null, floor: number, each: number): ProbeHit<K, M>[] {
   const words = new Map<string, { best: ProbeWords; row: K }>();
+  const unread = new Set(keyword.filter((r) => r.unread).map((r) => r.key));
   for (const r of keyword) {
     const kind: ProbeWords = r.strong ? 'strong' : r.whole ? 'weak' : 'some';
     const had = words.get(r.key);
@@ -46,7 +49,7 @@ export function probeHits<K extends ProbeKeywordRow, M extends ProbeMeaningRow>(
   const passes = (key: string): boolean => {
     const w = words.get(key)?.best;
     const d = nearest.get(key)?.distance;
-    return (d !== undefined && d <= floor) || w === 'strong' || w === 'weak' || (w === 'some' && meaning === null);
+    return (d !== undefined && d <= floor) || w === 'strong' || w === 'weak' || (w === 'some' && (meaning === null || unread.has(key)));
   };
   const near = [...nearest.values()]
     .sort((a, z) => a.distance - z.distance || a.key.localeCompare(z.key))
