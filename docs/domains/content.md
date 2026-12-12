@@ -207,8 +207,10 @@ pilots keep the positional ids their live v1 versions are read with (`r1…`, `i
 Every media block's `source`: `origin` (`licensed-book` · `open-licence` · `own` · `redrawn` · `generated` (a simulated teaching image from an image model: licence `own`, credit says "Simulated") · `commissioned` · `partner` ·
 `youtube`), `title`, `author`?, `from`? (https, where it came from), `licence` (`agreement` · `cc-by-4.0` · `cc-by-sa-4.0`
 · `cc0` · `public-domain` · `own` · `youtube-embed`), `agreement`? (required for `agreement`), `redrawnFrom`? (required
-for `redrawn`), `page`?, `credit` (the line learners see), `retrievedAt` (a date). No non-commercial licence exists on
-the list: SkillRx is paid.
+for `redrawn`), `page`?, `credit` (the line learners see), `retrievedAt` (a date). Also `cc-by-3.0`,
+`cc-by-sa-3.0` and the non-commercial and no-derivatives licences (`cc-by-nc`, `-nc-sa`, `-nd`, `-nc-nd`, 3.0 and 4.0):
+Benson obtains the rights holder's permission for each (ADR-0011); a no-derivatives source cannot be `redrawn` or
+`generated`.
 
 An `algorithm` block, for example (fictional):
 

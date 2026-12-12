@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { mediaSlots, ReadBlock, ReadSpan, TopicDocument, TopicDocumentShapeV1, TopicRead, upgradeStored, upgradeV1, UpgradeRefused, type TopicDocumentInput } from './index';
+import { mediaSlots, needsPermission, ReadBlock, ReadSpan, TopicDocument, TopicDocumentShapeV1, TopicRead, upgradeStored, upgradeV1, UpgradeRefused, type TopicDocumentInput } from './index';
 
 /** A minimal valid v2 document (fictional, not medical content) that media blocks are added to. */
 const doc = (edit: (d: TopicDocumentInput) => void = () => undefined): unknown => {
@@ -51,7 +51,9 @@ describe('media blocks (ADR-0008)', () => {
   it('licences: an agreement names it, YouTube only as youtube-embed on a video, a redraw names its original', () => {
     expect(paths(push({ ...image, source: { ...own, licence: 'agreement' } }))).toEqual(['blocks.2.source.agreement']);
     expect(paths(push({ ...image, source: { ...own, licence: 'agreement', agreement: 'LIC-2026-01' } }))).toEqual([]);
-    expect(paths(push({ ...image, source: { ...own, licence: 'cc-by-nc-4.0' } }))).toEqual(['blocks.2.source.licence']);
+    expect(paths(push({ ...image, source: { ...own, licence: 'cc-by-nc-4.0' } }))).toEqual([]);
+    expect(paths(push({ ...image, source: { ...own, origin: 'redrawn', redrawnFrom: 'Fig. 1', licence: 'cc-by-nd-4.0' } }))).toEqual(['blocks.2.source.licence']);
+    expect(paths(push({ ...image, source: { ...own, licence: 'cc-by-nc-2.0' } }))).toEqual(['blocks.2.source.licence']);
     expect(paths(push({ ...video, source: { ...own, origin: 'youtube' } }))).toEqual(['blocks.2.source.licence']);
     expect(paths(push({ ...video, source: { ...own, origin: 'youtube', licence: 'youtube-embed' } }))).toEqual([]);
     expect(paths(push({ ...image, source: { ...own, origin: 'youtube', licence: 'youtube-embed' } }))).toEqual(['blocks.2.source.licence']);
@@ -185,5 +187,12 @@ describe('reads survive a deploy and later fields', () => {
     expect(ReadSpan.parse({ text: 'x', go: { block: 'b', futureKey: 1 } })).toEqual({ text: 'x', go: { block: 'b' } });
     const v = ReadBlock.parse({ ...video, video: { ...video.video, futureKey: 1 }, source: { ...own, futureKey: 1 } });
     expect(JSON.stringify(v)).not.toContain('futureKey');
+  });
+});
+
+describe('licences that need permission', () => {
+  it('marks non-commercial and no-derivatives licences, and only those', () => {
+    expect(['cc-by-nc-4.0', 'cc-by-nc-sa-3.0', 'cc-by-nd-4.0', 'cc-by-nc-nd-4.0'].every(needsPermission)).toBe(true);
+    expect(['cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'agreement'].some(needsPermission)).toBe(false);
   });
 });

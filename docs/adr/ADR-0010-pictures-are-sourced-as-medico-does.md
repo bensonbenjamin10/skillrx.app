@@ -18,8 +18,7 @@ a contact sheet, a separate checker. Benson asked that SkillRx use the same syst
 - A new `source.origin`, `generated`: a simulated teaching image made with an image model (never a patient's picture).
   It is our own (`licence: "own"`) and its credit says "Simulated", so a doctor never takes it for a real case. The
   note validator and the library's import both refuse anything else.
-- Non-commercial and no-derivatives licences stay refused (ADR-0008 §3) until Benson decides otherwise; Medico keeps
-  them, and the question is with him.
+- Non-commercial and no-derivatives licences: decided in ADR-0011.
 
 ## Consequences
 

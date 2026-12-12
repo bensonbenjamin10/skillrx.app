@@ -36,8 +36,10 @@ SkillRx sources pictures the way Medico's notes and mock papers already do (Driv
 print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first; removal is the last resort.
 
 1. **Real images, open licence:** Wikimedia Commons, PMC open access, Europe PMC (`import_image` fetches from these by
-   url). Licences: `cc-by-4.0`, `cc-by-sa-4.0` (with attribution), `cc0`, `public-domain`. Non-commercial and
-   no-derivatives licences: see "Open" below.
+   url). Licences: `cc-by` and `cc-by-sa` (3.0, 4.0; with attribution), `cc0`, `public-domain`; and, as Medico does,
+   non-commercial and no-derivatives (`cc-by-nc`, `-nc-sa`, `-nd`, `-nc-nd`, 3.0 and 4.0): Benson obtains the
+   permission for each, and the library lists them as "needs permission" (ADR-0011). A no-derivatives picture is shown
+   as it is: never cropped, redrawn or generated from (labels drawn over it in the reader are fine).
 2. **The licensed book's own figures** only under an agreement the legal team holds (`licence: "agreement"`,
    `agreement: "<their reference>"`, D-13).
 3. **Draw it in code** when the figure is a flowchart, pathway, graph, ECG strip or schematic, or a real diagram is
@@ -66,8 +68,6 @@ small to read or with an orphan leader line, text or a patient's name burned int
 checker** works the teaching point (or the question) from the picture alone and compares it with the note; a rejected
 picture is redone, up to three rounds. Pictures that came from an image model are listed for a clinician's look.
 
-**Open (Benson):** Medico keeps real images under non-commercial or no-derivatives licences and Benson handles the
-permissions. SkillRx's contract still refuses them (ADR-0008 §3) until he decides the same for SkillRx.
 
 ## 3. Write the block
 

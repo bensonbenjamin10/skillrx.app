@@ -15,8 +15,19 @@ const line = (max: number) => z.string().min(1).max(max);
 /** Seconds into a video. Two hours is far past the 30-minute budget, so a typo in minutes is caught by the budget. */
 export const Seconds = z.number().int().min(0).max(7200);
 
-/** Licences we accept. SkillRx is paid, so a non-commercial licence is never on this list (ADR-0008 §3). */
-export const MEDIA_LICENCES = ['agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc0', 'public-domain', 'own', 'youtube-embed'] as const;
+/**
+ * Licences we accept (ADR-0008 §3, ADR-0011). Non-commercial and no-derivatives licences are accepted as Medico does:
+ * Benson obtains the permission for each (12 Dec 2026), and the library lists them as needing it.
+ */
+export const MEDIA_LICENCES = [
+  'agreement', 'cc-by-4.0', 'cc-by-sa-4.0', 'cc-by-3.0', 'cc-by-sa-3.0', 'cc0', 'public-domain', 'own', 'youtube-embed',
+  'cc-by-nc-4.0', 'cc-by-nc-sa-4.0', 'cc-by-nd-4.0', 'cc-by-nc-nd-4.0', 'cc-by-nc-3.0', 'cc-by-nc-sa-3.0', 'cc-by-nd-3.0', 'cc-by-nc-nd-3.0',
+] as const;
+export type MediaLicence = (typeof MEDIA_LICENCES)[number];
+/** A licence whose use in a paid product needs the rights holder's permission (non-commercial), recorded by Benson. */
+export const needsPermission = (licence: string): boolean => /^cc-by-(nc|nd|nc-sa|nc-nd)-/.test(licence);
+/** A no-derivatives licence: the picture is shown as it is, never redrawn, cropped or generated from. */
+export const noDerivatives = (licence: string): boolean => /-nd-/.test(licence);
 /**
  * `generated`: a simulated teaching image made with an image model (an X-ray, a rash, a smear), never a patient's, used
  * when no real image can be had (Medico's figure SOP, Benson 5 Oct and 12 Dec 2026). Licence `own`; its credit says
