@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useLayoutEffect, useRef } from 'react';
 import { KeyCap } from './KeyCap';
 import { FOCUSABLE_ON_WEB, NO_FOCUS_RING, useFocusWhen } from './focus';
-import { ratingHint, type ForgotNext } from './model';
+import { ratingHint, ratingVariant, type ForgotNext } from './model';
 import { RX_COPY } from './rx';
 
 /** Rx on these buttons (R1-26): a typed answer adds Check answer beside Show answer; after, Rx's suggestion is outlined. */
@@ -18,8 +18,6 @@ export interface RxButtons {
   onCheck: () => void;
   onShow: () => void;
   suggested: RecallRating | null;
-  /** Rx was asked and could not check: no rating is filled, since a filled one would read as Rx's advice (A3-06). */
-  gaveWay: boolean;
 }
 
 /** A tap that began on the button in this place before the answer opened is not a rating (fix: review 11 Dec). */
@@ -60,9 +58,7 @@ export function RatingButtons({ card, revealed, forgot, onReveal, onRate, rx, ke
       {revealed ? (
         <View style={styles.row}>
           {RATINGS.map((r) => {
-            // Rx's suggestion is the filled button; when Rx could not check, none is; with no answer typed, Got it is, as
-            // on the approved board.
-            const main = suggested ? r.rating === suggested : rx?.gaveWay ? false : r.rating === 'gotIt';
+            const main = ratingVariant(r.rating, suggested) === 'primary';
             return (
               <Button
                 key={r.rating}

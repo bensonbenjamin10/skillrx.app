@@ -1,6 +1,6 @@
 import type { RecallCard, RecallToday } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { applyKept, splitBack, cardName, chipOf, current, forgotNext, inDays, isDone, progress, rate, ratedCards, ratingHint, reveal, sessionIsToday, setAside, settle, startRun, summary, takeBack, unrecorded } from './model';
+import { applyKept, splitBack, cardName, chipOf, current, forgotNext, inDays, isDone, progress, rate, ratedCards, ratingHint, ratingVariant, reveal, sessionIsToday, setAside, settle, startRun, summary, takeBack, unrecorded } from './model';
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const card = (n: number, extra: Partial<RecallCard> = {}): RecallCard => ({
@@ -158,6 +158,14 @@ describe('recall words', () => {
     expect(ratingHint('gotIt', card(1))).toBe('3 days');
     expect(ratingHint('gotIt', card(1, { gotItInDays: 7 }))).toBe('a week');
     expect(inDays(16)).toBe('in 16 days');
+  });
+
+  it('only Rx’s suggestion is a filled button; a shown answer on a missed card fills none (A3-06)', () => {
+    expect(chipOf(card(1, { origin: 'missed', source: { kind: 'question', id: 'q' }, blockType: null })).label).toBe('Missed · a guess');
+    const all = (s: 'forgot' | 'hard' | 'gotIt' | null) => (['forgot', 'hard', 'gotIt'] as const).map((r) => ratingVariant(r, s));
+    expect(all(null)).toEqual(['secondary', 'secondary', 'secondary']);
+    expect(all('hard')).toEqual(['secondary', 'primary', 'secondary']);
+    expect(all('gotIt')).toEqual(['secondary', 'secondary', 'primary']);
   });
 
   it('the chip says why the card is here: amber for a miss or a trap, quiet for the note', () => {
