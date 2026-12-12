@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, Put, UseGuards } from '@nestjs/common';
-import { routes, type AttemptResponse, type CompletionResponse, type PositionResponse, type TopicLearningState, type TopicSummaryResponse } from '@skillrx/contracts';
+import { routes, type AttemptResponse, type CompletionResponse, type LessonRunResponse, type PositionResponse, type TopicLearningState, type TopicSummaryResponse } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { LearningService } from '../service/learning.service';
@@ -19,6 +19,12 @@ export class LearningController {
   @Get(r.topicState.path)
   async state(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<TopicLearningState> {
     return r.topicState.response.parse(await this.learning.state(doctorId, parseParams(r.topicState.params, params).slug));
+  }
+
+  @Put(r.putLessonRun.path)
+  async lessonRun(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown): Promise<LessonRunResponse> {
+    const { slug, blockId } = parseParams(r.putLessonRun.params, params);
+    return r.putLessonRun.response.parse(await this.learning.saveLessonRun(doctorId, slug, blockId, parseBody(r.putLessonRun.body, body)));
   }
 
   @Put(r.putPosition.path)

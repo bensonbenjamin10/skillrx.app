@@ -178,7 +178,7 @@ export const PICTURE_BLOCK_TYPES = ['image', 'labelled-image'] as const;
  * view, so sign-off can never publish a block the app cannot draw. Pictures since R1-28 part 2b, video since R1-31;
  * active lessons (our own steps, ADR-0012) join with their reader view.
  */
-export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image', 'video'];
+export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image', 'video', 'active-lesson'];
 
 /** A picture's pin: the sha256 and pixel size of the original the doctor signed off. */
 export interface PictureAsset {

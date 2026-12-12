@@ -8,6 +8,7 @@ export * from './content';
 export * from './media';
 export * from './media-video';
 export * from './learning';
+export * from './lesson-run';
 export * from './recall';
 export * from './recall-rx';
 export * from './messaging';

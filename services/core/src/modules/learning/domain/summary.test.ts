@@ -12,6 +12,7 @@ const key: AnswerKey = {
   checkBlockIds: ['b-qa', 'b-qb'],
   warmup: ['q-w'],
   warmupPlaces: [],
+  lessons: [],
   questions: [],
 };
 const a = (questionId: string, phase: 'note' | 'warmup', correct: boolean): StoredAttempt => ({

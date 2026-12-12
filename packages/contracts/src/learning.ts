@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { OptionKey } from './content-document';
+import { LessonRun, LessonRunParams, LessonRunResponse, PutLessonRunBody } from './lesson-run';
 import { route } from './route';
 
 /** Where an answer was given: the optional warm-up strip at the top of a topic, or the note (an in-note question or a case step). */
@@ -61,6 +62,8 @@ export const TopicLearningState = z.object({
    * case block with a step for it (the import contract requires one; null only on a version imported before it did).
    */
   warmupReturns: z.array(z.object({ questionId: ContentId, returnAfterBlockId: ContentId, inNoteBlockId: ContentId.nullable() })),
+  /** The doctor's runs through this note's active lessons (ADR-0012 §3), one per lesson they started. */
+  lessons: z.array(LessonRun).default([]),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
@@ -152,5 +155,6 @@ export const learningRoutes = {
   putPosition: route({ method: 'PUT', path: '/v1/learning/topics/:slug/position', params: SlugOnly, body: PutPositionBody, response: PositionResponse, auth: true }),
   postAttempt: route({ method: 'POST', path: '/v1/learning/topics/:slug/attempts', params: SlugOnly, body: PostAttemptBody, response: AttemptResponse, auth: true }),
   topicSummary: route({ method: 'GET', path: '/v1/learning/topics/:slug/summary', params: SlugOnly, response: TopicSummaryResponse, auth: true }),
+  putLessonRun: route({ method: 'PUT', path: '/v1/learning/topics/:slug/lessons/:blockId', params: LessonRunParams, body: PutLessonRunBody, response: LessonRunResponse, auth: true }),
   completeTopic: route({ method: 'POST', path: '/v1/learning/topics/:slug/complete', params: SlugOnly, body: CompleteTopicBody, response: CompletionResponse, auth: true }),
 } as const;

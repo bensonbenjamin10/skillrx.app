@@ -5,6 +5,7 @@ import { AlgorithmView } from './blocks/AlgorithmView';
 import { Callout } from './blocks/Callout';
 import { CaseView } from './blocks/CaseView';
 import { Heading } from './blocks/Heading';
+import { LessonView } from './blocks/lesson/LessonView';
 import { ListView } from './blocks/ListView';
 import { MarginMark } from './blocks/MarginMark';
 import { ImageView } from './blocks/media/ImageView';
@@ -62,9 +63,9 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
       return <LabelledImageView block={b} pageRef={pageRef} />;
     case 'video':
       return <VideoView block={b} pageRef={pageRef} />;
-    // Lessons are refused at sign-off until their view ships (MEDIA_LIVE_TYPES), so a live note never holds one; a
-    // media slot is a draft's plan and never reaches a reader.
     case 'active-lesson':
+      return <LessonView block={b} pageRef={pageRef} />;
+    // A media slot is a draft's plan and never reaches a reader.
     case 'media-slot':
       return null;
   }

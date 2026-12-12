@@ -11,6 +11,8 @@ import { DrizzleCardReports } from './repository/card-reports.repository';
 import { CARDS } from './repository/cards';
 import { DrizzleCards } from './repository/cards.repository';
 import { DrizzleAttempts } from './repository/attempts.repository';
+import { LESSON_RUNS } from './repository/lesson-runs';
+import { DrizzleLessonRuns } from './repository/lesson-runs.repository';
 import { POSITIONS } from './repository/positions';
 import { DrizzlePositions } from './repository/positions.repository';
 import { PROGRESS } from './repository/progress';
@@ -39,6 +41,7 @@ import { RecallService } from './service/recall.service';
     { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },
     { provide: POSITIONS, useClass: DrizzlePositions },
+    { provide: LESSON_RUNS, useClass: DrizzleLessonRuns },
     { provide: PROGRESS, useClass: DrizzleProgress },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
   ],

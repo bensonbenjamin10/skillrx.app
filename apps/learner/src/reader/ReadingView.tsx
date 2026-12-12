@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
+import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
@@ -83,6 +84,14 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
   const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
+  const { scrollTo } = pos;
+  const keepReading = useCallback(
+    (id: string) => {
+      const next = ids[ids.indexOf(id) + 1];
+      if (next) scrollTo(next);
+    },
+    [ids, scrollTo],
+  );
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
 
@@ -202,11 +211,11 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
         {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
         {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
       </View>
-      <View>
+      <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo}>
         {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
-      </View>
+      </LessonRuns>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
     </ReaderScreen>

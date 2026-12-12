@@ -29,6 +29,8 @@ export interface LiveAnswerKey {
    */
   warmupPlaces: WarmupPlace[];
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
+  /** The note's active lessons (ADR-0012) and their step ids in order, so a lesson run names real steps. */
+  lessons: Array<{ blockId: string; stepIds: string[] }>;
 }
 
 /** How many blocks from the end of a note count as "at the end". */
@@ -68,6 +70,7 @@ export class AnswerKeyService {
       warmup: d.warmup,
       warmupPlaces: warmupPlaces(d),
       questions: d.questions.map((q) => ({ id: q.id, options: q.options.map((o) => o.key), correct: q.correct, teaches: q.teaches })),
+      lessons: d.blocks.flatMap((b) => (b.type === 'active-lesson' ? [{ blockId: b.id, stepIds: b.steps.map((s) => s.id) }] : [])),
     };
   }
 }

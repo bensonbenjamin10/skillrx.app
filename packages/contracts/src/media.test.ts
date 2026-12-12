@@ -60,9 +60,9 @@ describe('mediaNotLiveYet with the library', () => {
     expect(m!.message).toMatch(/not in the media library/);
   });
 
-  it('passes a held picture credited as imported; lessons still wait for their view', () => {
+  it('passes a held picture credited as imported, and an active lesson (the reader draws it, ADR-0012)', () => {
     expect(mediaNotLiveYet(blocks, held())).toEqual([]);
-    expect(mediaNotLiveYet([{ id: 'l', type: 'active-lesson' }])[0]!.message).toMatch(/cannot show active-lesson blocks yet/);
+    expect(mediaNotLiveYet([{ id: 'l', type: 'active-lesson' }])).toEqual([]);
   });
 
   it('a picture held at another size says which size to pin', () => {
