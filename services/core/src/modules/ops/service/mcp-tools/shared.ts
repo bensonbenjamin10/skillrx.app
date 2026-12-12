@@ -1,4 +1,4 @@
-import { type AdminDraft, type AdminTopicSummary, type HeldPicture, pictureAssets } from '@skillrx/contracts';
+import { type AdminDraft, type AdminTopicSummary, type HeldPicture, type HeldVideo, type MediaHeld, pictureAssets, videoPins } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 
@@ -44,11 +44,12 @@ export function capped(value: unknown, max = 150_000): unknown {
   return { truncated: true, note: `cut to the first ${max} characters of ${text.length}`, text: text.slice(0, max) };
 }
 
-/** The media library's answer for a draft's pinned pictures, as a lookup for `mediaNotLiveYet` (the rule publish runs). */
-export async function heldPictures(api: ApiCaller, blocks: AdminDraft['draft']['document']['blocks']): Promise<(sha: string) => HeldPicture | undefined> {
-  const sha256 = [...new Set(pictureAssets(blocks).map((a) => a.sha256))];
-  if (!sha256.length) return () => undefined;
-  const { held } = await callJson<{ held: HeldPicture[] }>(api, { method: 'POST', path: '/v1/admin/media/held', body: { sha256 } });
-  const bySha = new Map(held.map((h) => [h.sha256, h]));
-  return (sha) => bySha.get(sha);
+/** The media library's answer for a draft's pinned pictures and videos, as the lookups for `mediaNotLiveYet` (the rule publish runs). */
+export async function heldMedia(api: ApiCaller, blocks: AdminDraft['draft']['document']['blocks']): Promise<MediaHeld> {
+  const sha256 = [...new Set([...pictureAssets(blocks).map((a) => a.sha256), ...videoPins(blocks).map((v) => v.sha256)])];
+  if (!sha256.length) return {};
+  const { held, videos = [] } = await callJson<{ held: HeldPicture[]; videos?: HeldVideo[] }>(api, { method: 'POST', path: '/v1/admin/media/held', body: { sha256 } });
+  const pictures = new Map(held.map((h) => [h.sha256, h]));
+  const byVideo = new Map(videos.map((h) => [h.sha256, h]));
+  return { picture: (sha) => pictures.get(sha), video: (sha) => byVideo.get(sha) };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type HeldPicture, mediaNotLiveYet, pictureAssets } from './content-media-issues';
+import { type HeldPicture, type HeldVideo, mediaNotLiveYet, pictureAssets, videoPins } from './content-media-issues';
 import { ImportImageBody, imagePath, imageVariantWidths, pickImageWidth, picturePath } from './media';
 
 const source = { origin: 'open-licence', title: 'Janeway lesions', licence: 'cc-by-4.0', credit: 'A. Author, CC BY 4.0', retrievedAt: '2026-12-12' } as const;
@@ -49,8 +49,10 @@ describe('mediaNotLiveYet with the library', () => {
     { id: 'pic', type: 'image', asset, source },
     { id: 'txt', type: 'text' },
   ];
-  const held = (over: Partial<HeldPicture> = {}) => (sha: string): HeldPicture | undefined =>
-    sha === asset.sha256 ? { ...asset, licence: source.licence, credit: source.credit, tabletBytes: 200_000, ...over } : undefined;
+  const held = (over: Partial<HeldPicture> = {}) => ({
+    picture: (sha: string): HeldPicture | undefined =>
+      sha === asset.sha256 ? { ...asset, licence: source.licence, credit: source.credit, tabletBytes: 200_000, ...over } : undefined,
+  });
 
   it('names a pinned picture the library does not hold', () => {
     const [m] = mediaNotLiveYet(blocks);
@@ -58,9 +60,9 @@ describe('mediaNotLiveYet with the library', () => {
     expect(m!.message).toMatch(/not in the media library/);
   });
 
-  it('passes a held picture credited as imported; video and lessons still wait for their views', () => {
+  it('passes a held picture credited as imported; lessons still wait for their view', () => {
     expect(mediaNotLiveYet(blocks, held())).toEqual([]);
-    expect(mediaNotLiveYet([{ id: 'v', type: 'video' }])[0]!.message).toMatch(/cannot show video blocks yet/);
+    expect(mediaNotLiveYet([{ id: 'l', type: 'active-lesson' }])[0]!.message).toMatch(/cannot show active-lesson blocks yet/);
   });
 
   it('a picture held at another size says which size to pin', () => {
@@ -75,10 +77,39 @@ describe('mediaNotLiveYet with the library', () => {
   it('a topic over the offline picture budget is refused once, at the topic', () => {
     const many = Array.from({ length: 3 }, (_, i) => ({ id: `p${i}`, type: 'image', asset: { ...asset, sha256: String(i).repeat(64) }, source }));
     const big = (sha: string): HeldPicture => ({ sha256: sha, width: 1600, height: 1200, licence: source.licence, credit: source.credit, tabletBytes: 1.5 * 1024 * 1024 });
-    expect(mediaNotLiveYet(many, big).filter((m) => m.index === -1).map((m) => m.message)).toEqual([expect.stringMatching(/4\.5 MB at tablet width/)]);
+    expect(mediaNotLiveYet(many, { picture: big }).filter((m) => m.index === -1).map((m) => m.message)).toEqual([expect.stringMatching(/4\.5 MB at tablet width/)]);
   });
 
   it('lists the pictures a document pins', () => {
     expect(pictureAssets([...blocks, { type: 'labelled-image', asset }])).toEqual([asset, asset]);
+  });
+});
+
+describe('mediaNotLiveYet with a pinned video', () => {
+  const pin = { id: 'ie-echo', sha256: 'c'.repeat(64) };
+  const video = { id: 'v', type: 'video', video: pin, durationSec: 372, source };
+  const held = (over: Partial<HeldVideo> = {}) => ({
+    video: (sha: string): HeldVideo | undefined =>
+      sha === pin.sha256 ? { id: pin.id, sha256: pin.sha256, status: 'ready', durationSec: 373, licence: source.licence, credit: source.credit, ...over } : undefined,
+  });
+  const messages = (h: ReturnType<typeof held> | undefined) => mediaNotLiveYet([video], h).map((m) => m.message);
+
+  it('passes a ready video of the same length (within 2 s), credited as imported', () => {
+    expect(messages(held())).toEqual([]);
+  });
+
+  it('refuses a video the library does not hold, holds under another id, or has still processing', () => {
+    expect(messages(undefined)).toEqual([expect.stringMatching(/not in the media library; import it first \(import_video\)/)]);
+    expect(messages(held({ id: 'other' }))).toEqual([expect.stringMatching(/holds that manifest as other/)]);
+    expect(messages(held({ status: 'processing' }))).toEqual([expect.stringMatching(/still processing/)]);
+  });
+
+  it('refuses a length, licence or credit that differs from the import', () => {
+    expect(messages(held({ durationSec: 380 }))).toEqual([expect.stringMatching(/runs 372 s; the library measured 380 s/)]);
+    expect(messages(held({ licence: 'own', credit: 'X' }))).toEqual([expect.stringMatching(/imported under own/), expect.stringMatching(/credit it was imported with is "X"/)]);
+  });
+
+  it('lists the videos a document pins', () => {
+    expect(videoPins([video, { type: 'image' }])).toEqual([pin]);
   });
 });

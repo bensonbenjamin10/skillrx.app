@@ -97,10 +97,14 @@ export const AdminMedia = z.object({
 export type AdminMedia = z.infer<typeof AdminMedia>;
 export const AdminMediaList = z.object({ media: z.array(AdminMedia) });
 
-/** Which of these files the library holds as ready pictures (by sha256), for sign-off's check and its preview. */
+/**
+ * Which of these hashes the library holds, for sign-off's check and its preview: `held` the ready pictures (by file
+ * sha256), `videos` the videos (by manifest sha256, ready or still processing on their host).
+ */
 export const HeldPicturesBody = z.object({ sha256: z.array(Sha256).max(64) }).strict();
 export const HeldPicturesResponse = z.object({
   held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), credit: z.string(), tabletBytes: z.number().int() })),
+  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing']), durationSec: z.number().int(), licence: z.string(), credit: z.string() })).default([]),
 });
 
 /** An import body may carry 8 MB as base64 (about 10.7 MiB) plus the source. */

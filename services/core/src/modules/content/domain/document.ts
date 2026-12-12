@@ -1,4 +1,4 @@
-import { type HeldPicture, mediaNotLiveYet, type TopicDocument } from '@skillrx/contracts';
+import { type HeldPicture, type HeldVideo, mediaNotLiveYet, type TopicDocument } from '@skillrx/contracts';
 
 /**
  * The canonical text of a document: object keys sorted at every level, undefined left out, no whitespace. Two
@@ -80,7 +80,14 @@ export function removedIdIssues(removed: readonly string[], accepted: readonly s
 
 /**
  * What publish refuses about media (`mediaNotLiveYet`, the one rule the admin connector's preview also runs). `held`:
- * the pinned files the media library holds as ready pictures, by sha256. A topic-wide problem points at `blocks`.
+ * the pinned files the media library holds as ready pictures, and the pinned videos it holds, each by sha256. A
+ * topic-wide problem points at `blocks`.
  */
-export const publishMediaIssues = (doc: TopicDocument, held: ReadonlyMap<string, HeldPicture>): StabilityIssue[] =>
-  mediaNotLiveYet(doc.blocks, (sha) => held.get(sha)).map((m) => ({ path: m.index < 0 ? 'blocks' : `blocks.${m.index}`, message: m.message }));
+export const publishMediaIssues = (
+  doc: TopicDocument,
+  held: { pictures: ReadonlyMap<string, HeldPicture>; videos: ReadonlyMap<string, HeldVideo> },
+): StabilityIssue[] =>
+  mediaNotLiveYet(doc.blocks, { picture: (sha) => held.pictures.get(sha), video: (sha) => held.videos.get(sha) }).map((m) => ({
+    path: m.index < 0 ? 'blocks' : `blocks.${m.index}`,
+    message: m.message,
+  }));

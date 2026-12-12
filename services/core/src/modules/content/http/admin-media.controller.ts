@@ -37,7 +37,9 @@ export class AdminMediaController {
   @Post(r.held.path)
   @HttpCode(200)
   async held(@Body() body: unknown) {
-    return r.held.response.parse({ held: await this.media.heldPictures(parseBody(r.held.body, body).sha256) });
+    const { sha256 } = parseBody(r.held.body, body);
+    const [held, videos] = await Promise.all([this.media.heldPictures(sha256), this.media.heldVideos(sha256)]);
+    return r.held.response.parse({ held, videos });
   }
 
   @Get(r.get.path)

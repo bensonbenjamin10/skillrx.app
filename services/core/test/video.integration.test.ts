@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
@@ -5,8 +6,8 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../src/test-app';
 
-// Videos in the media library (R1-30): an admin pins a YouTube video with our transcript; a signed-in doctor gets a
-// play grant for a range and reads the transcript. Real disposable Postgres; the in-memory bucket of APP_ENV=local.
+// Videos in the media library (R1-30) and in a note (R1-31): an admin pins a YouTube video with our transcript and signs
+// off a note that plays it; a signed-in doctor gets a play grant for a range and reads the transcript. Real disposable Postgres; the in-memory bucket of APP_ENV=local.
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
 
@@ -18,6 +19,9 @@ const adminPhone = `+9193${run}`;
 const doctorPhone = `+9194${run}`;
 const source = { origin: 'youtube', title: 'MR murmur', licence: 'youtube-embed', credit: 'Video: Heart Sounds on YouTube', from: 'https://www.youtube.com/watch?v=abcdefghijk', retrievedAt: '2026-12-12' };
 const transcript = `A pansystolic murmur heard best at the apex, radiating to the axilla (run ${run}).`;
+const book = `video-book-${run}`;
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+const A = '/v1/admin/content';
 const body = { provider: 'youtube', ref: 'abcdefghijk', title: 'MR murmur', durationSec: 258, transcript, captions: true, source };
 
 let app: NestFastifyApplication;
@@ -42,8 +46,15 @@ beforeAll(async () => {
   app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
+  await call('PATCH', '/v1/me', { displayName: 'Video Admin' });
+  await call('PUT', `${A}/books/${book}`, { title: 'Video Book', edition: '1e', shortLabel: 'VB1', specialtyId: 'general-medicine' });
+  await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Video chapter', pages: { from: 1, to: 50 } });
 });
 afterAll(async () => {
+  // This run's topics leave the map, so a later suite's taster and path plan over their own.
+  if (sql)
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.slug = ${book})`.catch(() => undefined);
   await app?.close();
   await sql?.end();
 });
@@ -72,12 +83,48 @@ describe('an admin pins a YouTube video and a doctor plays a range of it', () =>
     expect(r.status).toBe(503);
     expect(r.json.error.code).toBe('DEPENDENCY_UNAVAILABLE');
   });
-  it('plays and shows the transcript only through a live note that pins the video', async () => {
-    // Sign-off refuses video blocks until the reader's player ships (R1-30 part 2d), so no live note can pin one yet:
-    // every route answers as for a video the doctor cannot reach. The grant itself is covered in video.service.test.ts.
-    const slug = `no-such-topic-${run}`;
-    expect((await call('POST', `/v1/topics/${slug}/videos/${id}/play`, { start: 42, end: 90 }, doctor)).status).toBe(404);
-    expect((await call('GET', `/v1/topics/${slug}/videos/${id}/transcript`, undefined, doctor)).status).toBe(404);
+  /** A note with the video after its first text block, a play link to 0:42–1:30 in that text, as `pin` pins it. */
+  const note = (slug: string, pin: Json, durationSec = 258): Json => {
+    const d = structuredClone(fixture);
+    d.topic.slug = slug;
+    d.topic.book = book;
+    const at = d.blocks.findIndex((b: Json) => b.type === 'text');
+    d.blocks[at].content = [{ text: 'Listen for it at the apex. ' }, { text: 'Play 0:42–1:30', play: { block: 'b-murmur', from: 42, to: 90 } }];
+    d.blocks.splice(at + 1, 0, { type: 'video', id: 'b-murmur', title: 'MR murmur', video: pin, durationSec, chapters: [{ id: 'c-apex', from: 0, to: 42, title: 'At the apex' }], source });
+    return d;
+  };
+  const signOff = async (d: Json) => {
+    const imported = await call('POST', `${A}/import`, d);
+    expect(imported.status).toBe(200);
+    return call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Watched it.' });
+  };
+
+  it('sign-off refuses a note whose video is not the one in the library, or not as long', async () => {
+    const sha256 = (await call('PUT', `/v1/admin/media/videos/${id}`, body)).json.sha256 as string;
+    const held = await call('POST', '/v1/admin/media/held', { sha256: [sha256] });
+    expect(held.json.videos).toEqual([expect.objectContaining({ id, sha256, status: 'ready', durationSec: 258, licence: 'youtube-embed' })]);
+    for (const [slug, pin, len, why] of [
+      [`video-gone-${run}`, { id, sha256: 'f'.repeat(64) }, 258, /not in the media library/],
+      [`video-long-${run}`, { id, sha256 }, 300, /runs 300 s; the library measured 258 s/],
+    ] as const) {
+      const p = await signOff(note(slug, pin, len));
+      expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [expect.objectContaining({ message: expect.stringMatching(why) })] });
+    }
+  });
+
+  it('a live note that pins the video plays it and shows its transcript; any other note does not', async () => {
+    const sha256 = (await call('PUT', `/v1/admin/media/videos/${id}`, body)).json.sha256 as string;
+    const slug = `video-note-${run}`;
+    expect((await signOff(note(slug, { id, sha256 }))).status).toBe(200);
+    const grant = await call('POST', `/v1/topics/${slug}/videos/${id}/play`, { start: 42, end: 90 }, doctor);
+    expect(grant.status).toBe(200);
+    expect(grant.json).toMatchObject({ id, provider: 'youtube', durationSec: 258, start: 42, end: 90, play: { kind: 'youtube', videoId: 'abcdefghijk' } });
+    expect(grant.json.play.embedUrl).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk\?.*start=42.*end=90/);
+    const t = await call('GET', `/v1/topics/${slug}/videos/${id}/transcript`, undefined, doctor);
+    expect([t.status, t.json.text]).toEqual([200, transcript]);
+    const other = `no-such-topic-${run}`;
+    expect((await call('POST', `/v1/topics/${other}/videos/${id}/play`, {}, doctor)).status).toBe(404);
+    expect((await call('GET', `/v1/topics/${other}/videos/${id}/transcript`, undefined, doctor)).status).toBe(404);
   });
   it('refuses a signed-out caller and a range that ends before it starts', async () => {
     expect((await call('POST', `/v1/topics/x/videos/${id}/play`, {}, '')).status).toBe(401);

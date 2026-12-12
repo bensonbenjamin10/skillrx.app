@@ -155,9 +155,10 @@ export const PICTURE_BLOCK_TYPES = ['image', 'labelled-image'] as const;
 
 /**
  * The media block types learners can be shown today. A type joins this list in the same change that ships its reader
- * view, so sign-off can never publish a block the app cannot draw. Pictures since R1-28 part 2b; video and lessons join with their views.
+ * view, so sign-off can never publish a block the app cannot draw. Pictures since R1-28 part 2b, video since R1-31;
+ * lessons join with their view.
  */
-export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image'];
+export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image', 'video'];
 
 /** A picture's pin: the sha256 and pixel size of the original the doctor signed off. */
 export interface PictureAsset {
@@ -177,22 +178,72 @@ export interface HeldPicture {
   tabletBytes: number;
 }
 
+/** What the media library holds for a pinned video's manifest hash: our id, whether its host has it ready, its length and credit. */
+export interface HeldVideo {
+  id: string;
+  sha256: string;
+  status: 'ready' | 'processing';
+  durationSec: number;
+  licence: string;
+  credit: string;
+}
+
+/** The library lookups sign-off runs a document's pins against (each by sha256). Left out, nothing is held. */
+export interface MediaHeld {
+  picture?: (sha256: string) => HeldPicture | undefined;
+  video?: (sha256: string) => HeldVideo | undefined;
+}
+
+/** A video block may say it runs this many seconds more or less than the library measured (hosts round). */
+export const VIDEO_LENGTH_SLACK_SECONDS = 2;
+
 /** ADR-0008 §5: a topic's pictures at tablet width weigh at most this much (what offline keeps). */
 export const TOPIC_PICTURE_BYTES = 4 * 1024 * 1024;
 
 const mb = (n: number): string => `${(n / 1024 / 1024).toFixed(1)} MB`;
 
+/** The fields of a block that sign-off's media check reads. */
+export interface MediaCheckBlock {
+  id: string;
+  type: string;
+  wants?: string;
+  teaches?: string;
+  asset?: PictureAsset;
+  video?: { id: string; sha256: string };
+  durationSec?: number;
+  source?: { licence: string; credit: string };
+}
+
+/**
+ * A pinned video must be in our library under the same id, ready on its host, as long as the block says (within
+ * `VIDEO_LENGTH_SLACK_SECONDS`), and credited as it was imported. The play route checks the pin again on every play.
+ */
+function videoHeldIssues(b: MediaCheckBlock, h: HeldVideo | undefined): string[] {
+  const pin = b.video!;
+  if (!h) return [`"${b.id}" pins a video (${pin.id}, sha256 ${pin.sha256.slice(0, 12)}…) that is not in the media library; import it first (import_video)`];
+  if (h.id !== pin.id) return [`"${b.id}" pins the video as ${pin.id}; the library holds that manifest as ${h.id}`];
+  if (h.status !== 'ready') return [`"${b.id}": video ${pin.id} is still processing on its host; import it again once it is ready`];
+  const out: string[] = [];
+  if (b.durationSec !== undefined && Math.abs(b.durationSec - h.durationSec) > VIDEO_LENGTH_SLACK_SECONDS)
+    out.push(`"${b.id}" says the video runs ${b.durationSec} s; the library measured ${h.durationSec} s`);
+  if (b.source && b.source.licence !== h.licence) out.push(`"${b.id}" credits the video under ${b.source.licence}; it was imported under ${h.licence}`);
+  if (b.source && b.source.credit !== h.credit) out.push(`"${b.id}" credits the video as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
+  return out;
+}
+
 /**
  * What sign-off refuses about media (ADR-0008 §1, §3, §4, §5, §11), one line per problem with its block's index: a
  * media slot is a draft's plan, never something learners see; a picture must be in our media library, ready, at the
- * pinned size, and credited under the licence it was imported with (`held` looks the file up by sha256); the topic's
+ * pinned size, and credited under the licence it was imported with (`held.picture` looks the file up by sha256); a
+ * video likewise by its manifest hash (`held.video`, see `videoHeldIssues`); the topic's
  * pictures fit the offline budget; and a media type goes live only once the reader can show it (`MEDIA_LIVE_TYPES`).
  * The server's publish and the admin connector's preview use this one rule.
  */
 export function mediaNotLiveYet(
-  blocks: ReadonlyArray<{ id: string; type: string; wants?: string; teaches?: string; asset?: PictureAsset; source?: { licence: string; credit: string } }>,
-  held: (sha256: string) => HeldPicture | undefined = () => undefined,
+  blocks: ReadonlyArray<MediaCheckBlock>,
+  held: MediaHeld = {},
 ): Array<{ index: number; message: string }> {
+  const picture = held.picture ?? (() => undefined);
   const media = new Set<string>(MEDIA_BLOCK_TYPES);
   const pictures = new Set<string>(PICTURE_BLOCK_TYPES);
   const out: Array<{ index: number; message: string }> = [];
@@ -208,7 +259,7 @@ export function mediaNotLiveYet(
     if (!media.has(b.type)) return;
     if (pictures.has(b.type) && b.asset) {
       const a = b.asset;
-      const h = held(a.sha256);
+      const h = picture(a.sha256);
       if (!h) {
         add(`"${b.id}" pins a picture (sha256 ${a.sha256.slice(0, 12)}…) that is not in the media library; import it first (import_image)`);
         return;
@@ -221,6 +272,7 @@ export function mediaNotLiveYet(
       if (b.source && b.source.credit !== h.credit) add(`"${b.id}" credits the picture as "${b.source.credit}"; the credit it was imported with is "${h.credit}"`);
       weighed.set(a.sha256, h.tabletBytes);
     }
+    if (b.type === 'video' && b.video) videoHeldIssues(b, held.video?.(b.video.sha256)).forEach(add);
     if (!MEDIA_LIVE_TYPES.includes(b.type)) add(`"${b.id}" is a ${b.type} block; the app cannot show ${b.type} blocks yet, so it cannot go live (ADR-0008 §4)`);
   });
   const total = [...weighed.values()].reduce((x, y) => x + y, 0);
@@ -231,6 +283,10 @@ export function mediaNotLiveYet(
 /** The pictures a document pins, for one library lookup before `mediaNotLiveYet`. */
 export const pictureAssets = (blocks: ReadonlyArray<{ type: string; asset?: PictureAsset }>): PictureAsset[] =>
   blocks.filter((b) => (PICTURE_BLOCK_TYPES as readonly string[]).includes(b.type) && b.asset).map((b) => b.asset!);
+
+/** The videos a document pins, for the same lookup. */
+export const videoPins = (blocks: ReadonlyArray<{ type: string; video?: { id: string; sha256: string } }>): Array<{ id: string; sha256: string }> =>
+  blocks.filter((b) => b.type === 'video' && b.video).map((b) => b.video!);
 
 /** Open media slots in a document: reported by `content:validate`, refused at publish, never failing a draft. */
 export const mediaSlots = (d: { blocks: ReadonlyArray<{ id: string; type: string }> }): string[] =>

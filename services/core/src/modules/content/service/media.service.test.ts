@@ -23,6 +23,7 @@ class FakeLibrary implements MediaLibrary {
   async markReady() {}
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
+  async heldVideos() { return []; }
 }
 
 let library: FakeLibrary;

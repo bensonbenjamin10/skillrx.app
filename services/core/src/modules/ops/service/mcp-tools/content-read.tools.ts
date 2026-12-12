@@ -2,7 +2,7 @@ import { type AuditEntry, type BookList, type CardReportList, mediaNotLiveYet, t
 import { z } from 'zod';
 import { callJson, seg } from '../mcp-api';
 import { type AdminTool, readTool } from '../mcp-tool-types';
-import { capped, changeLine, getDraft, heldPictures, listTopics, outline, shortHash, Slug, STATE_WORDS, when } from './shared';
+import { capped, changeLine, getDraft, heldMedia, listTopics, outline, shortHash, Slug, STATE_WORDS, when } from './shared';
 
 const listBooks = readTool({
   name: 'list_books',
@@ -72,7 +72,7 @@ const getTopicDraft = readTool({
   input: z.object({ slug: Slug, includeDocument: z.boolean().optional() }),
   async run({ api }, { slug, includeDocument }) {
     const d = await getDraft(api, slug);
-    const held = await heldPictures(api, d.draft.document.blocks);
+    const held = await heldMedia(api, d.draft.document.blocks);
     const doc = d.draft.document;
     const media = mediaNotLiveYet(doc.blocks, held);
     return {

@@ -28,6 +28,7 @@ class FakeLibrary implements MediaLibrary {
   }
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
+  async heldVideos() { return []; }
 }
 
 /** A Stream-like host whose answers a test sets. */
