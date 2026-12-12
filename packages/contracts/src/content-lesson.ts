@@ -23,7 +23,6 @@ export type LessonStepKind = (typeof LESSON_STEP_KINDS)[number];
 
 /** How a doctor finished a step. A learning record for them and for recall, never a mark (ADR-0012 §3). */
 export const LESSON_OUTCOMES = ['first-try', 'after-hint', 'shown'] as const;
-export type LessonOutcome = (typeof LESSON_OUTCOMES)[number];
 
 /**
  * The lesson block for one mode. `base` is every block's id, page and segments; `RichText` is that mode's text.

@@ -34,6 +34,30 @@ export const positions = learning.table(
 );
 
 /**
+ * A doctor's run through one active lesson (ADR-0012 §3): the step reached, so Resume works on any device, and how each
+ * step went (first try, after a hint, or shown). A learning record, never a mark. One row per doctor and lesson block;
+ * "Run again" overwrites it. Last write wins by `at` (the device's time, put on the server's clock), like positions.
+ */
+export const lessonRuns = learning.table(
+  'lesson_runs',
+  {
+    doctorId: uuid('doctor_id').notNull(),
+    topicSlug: text('topic_slug').notNull(),
+    blockId: text('block_id').notNull(),
+    /** The topic version the run was saved in. */
+    topicVersion: integer('topic_version').notNull(),
+    /** The step the doctor is on (the last step once finished). */
+    stepId: text('step_id').notNull(),
+    /** Step id → `first-try` · `after-hint` · `shown`, for the steps finished so far. */
+    outcomes: jsonb('outcomes').$type<Record<string, string>>().notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    at: timestamp('at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ name: 'lesson_runs_pk', columns: [t.doctorId, t.topicSlug, t.blockId] })],
+);
+
+/**
  * Every answer a doctor gives to a topic's question, in the warm-up or in the note. `correct` is decided by the server
  * from the live, signed-off version, never taken from the app, and `correct_option` is the key it was graded against,
  * so a replay returns the verdict the doctor was given even after the question leaves the note. The first answer per

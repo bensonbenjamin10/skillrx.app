@@ -44,6 +44,18 @@ export interface AnswerKey {
   /** Rule L9: where each warm-up question comes back, and the block that asks it there (content's `warmupPlaces`). */
   warmupPlaces: Array<{ questionId: string; returnAfterBlockId: string; inNoteBlockId: string | null }>;
   questions: Array<{ id: string; options: OptionKey[]; correct: OptionKey; teaches: string[] }>;
+  /** The note's active lessons and their step ids (content's `lessons`). */
+  lessons: Array<{ blockId: string; stepIds: string[] }>;
+}
+
+/** A doctor's run through one active lesson, as stored (ADR-0012 §3). */
+export interface StoredLessonRun {
+  blockId: string;
+  topicVersion: number;
+  stepId: string;
+  outcomes: Record<string, string>;
+  finishedAt: Date | null;
+  at: Date;
 }
 
 /** A topic the doctor finished. */

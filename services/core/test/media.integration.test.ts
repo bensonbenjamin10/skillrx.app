@@ -159,7 +159,7 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     }
   });
 
-  it('a note with an active lesson imports as a draft, but sign-off refuses it until the reader can run lessons (ADR-0012)', async () => {
+  it('a doctor runs an active lesson: the run is saved, comes back with the note, and names only the lesson\'s steps (ADR-0012)', async () => {
     const slug = `lesson-${run}`;
     const d = structuredClone(fixture);
     d.topic.slug = slug;
@@ -167,12 +167,42 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     const lesson = {
       type: 'active-lesson', id: 'b-lesson', title: 'Sort the shapes', minutes: 4, reason: 'Doing the sort teaches the rule.', intro: 'Sort one case.',
       fallback: 'Round things are circles.',
-      steps: [{ kind: 'reveal', id: 'st-one', prompt: 'How many sides has a hexagon?', why: 'Hex is six.', answer: 'Six.' }],
+      steps: [
+        { kind: 'reveal', id: 'st-one', prompt: 'How many sides has a hexagon?', why: 'Hex is six.', answer: 'Six.' },
+        { kind: 'pick', id: 'st-two', prompt: 'Three sides?', why: 'Tri is three.', options: [{ id: 'op-tri', text: 'Triangle', right: true }, { id: 'op-sq', text: 'Square', why: 'Four sides.' }] },
+      ],
     };
     d.blocks.splice(11, 0, lesson);
     const imported = await call('POST', '/v1/admin/content/import', d);
     expect(imported.status, JSON.stringify(imported.json)).toBe(200);
     const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
-    expect(p.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: expect.arrayContaining([expect.objectContaining({ message: expect.stringMatching(/active-lesson block; the app cannot show/) })]) });
+    expect(p.status, JSON.stringify(p.json)).toBe(200);
+    const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
+    expect(read.json.blocks[11]).toMatchObject({ type: 'active-lesson', steps: [{ id: 'st-one' }, { id: 'st-two' }] });
+    expect((await call('GET', `/v1/learning/topics/${slug}/state`, undefined, doctor)).json.lessons).toEqual([]);
+
+    const t0 = new Date(Date.now() - 60_000).toISOString();
+    const save = (body: Json, at = new Date().toISOString()) => call('PUT', `/v1/learning/topics/${slug}/lessons/b-lesson`, { at, sentAt: new Date().toISOString(), ...body }, doctor);
+    const part = await save({ stepId: 'st-two', outcomes: { 'st-one': 'first-try' }, finished: false });
+    expect(part.status, JSON.stringify(part.json)).toBe(200);
+    expect(part.json.run).toEqual({ blockId: 'b-lesson', stepId: 'st-two', outcomes: { 'st-one': 'first-try' }, finishedAt: null });
+    // A save made a minute ago on another device, arriving late, changes nothing.
+    expect((await save({ stepId: 'st-one', outcomes: {}, finished: false }, t0)).json.run.stepId).toBe('st-two');
+    const done = await save({ stepId: 'st-two', outcomes: { 'st-one': 'first-try', 'st-two': 'after-hint' }, finished: true });
+    expect(done.json.run.finishedAt).not.toBeNull();
+    expect((await call('GET', `/v1/learning/topics/${slug}/state`, undefined, doctor)).json.lessons).toEqual([done.json.run]);
+
+    for (const [body, path] of [
+      [{ stepId: 'st-nine', outcomes: {}, finished: false }, 'stepId'],
+      [{ stepId: 'st-one', outcomes: { 'st-nine': 'shown' }, finished: false }, 'outcomes.st-nine'],
+      [{ stepId: 'st-two', outcomes: { 'st-one': 'shown' }, finished: true }, 'outcomes'],
+    ] as const) {
+      const bad = await save(body);
+      expect(bad.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path }] });
+    }
+    const notLesson = await call('PUT', `/v1/learning/topics/${slug}/lessons/b-summary`, { stepId: 'st-one', outcomes: {}, finished: false, at: t0, sentAt: t0 }, doctor);
+    expect(notLesson.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blockId' }] });
+    expect((await call('PUT', `/v1/learning/topics/${slug}/lessons/b-lesson`, { stepId: 'st-one', outcomes: {}, finished: false, at: t0, sentAt: t0 }, '')).status).toBe(401);
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug = ${slug}`;
   });
 });

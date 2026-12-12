@@ -1,14 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AttemptResponse, PositionResponse, PostAttemptBody, PutPositionBody, RecordedAttempt, TopicLearningState } from '@skillrx/contracts';
+import type { AttemptResponse, LessonOutcome, LessonRun, LessonRunResponse, PositionResponse, PostAttemptBody, PutLessonRunBody, PutPositionBody, RecordedAttempt, TopicLearningState } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { AnswerKeyService } from '../../content';
 import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domain/grading';
-import type { AnswerKey, StoredAttempt, StoredPosition } from '../domain/model';
+import { lessonRunProblem } from '../domain/lessons';
+import type { AnswerKey, StoredAttempt, StoredLessonRun, StoredPosition } from '../domain/model';
 import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
 import { advance, reachIn } from '../domain/reach';
 import { warmupReturns } from '../domain/warmup';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
+import { LESSON_RUNS, type LessonRuns } from '../repository/lesson-runs';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { READING_GATE, type ReadingGate } from '../../../platform/reading';
@@ -22,6 +24,12 @@ const toWire = (a: StoredAttempt): RecordedAttempt => ({
   correct: a.correct,
   counted: a.counted,
   answeredAt: a.answeredAt.toISOString(),
+});
+const runWire = (r: StoredLessonRun): LessonRun => ({
+  blockId: r.blockId,
+  stepId: r.stepId,
+  outcomes: r.outcomes as Record<string, LessonOutcome>,
+  finishedAt: r.finishedAt?.toISOString() ?? null,
 });
 const positionWire = (p: StoredPosition) => ({ blockId: p.blockId, version: p.topicVersion, at: p.at.toISOString() });
 /** The furthest block reached, as a block of the live note (null if none). */
@@ -44,15 +52,17 @@ export class LearningService {
     @Inject(PROGRESS) private readonly progress: Progress,
     @Inject(READING_GATE) private readonly access: ReadingGate,
     @Inject(CardsService) private readonly cards: CardsService,
+    @Inject(LESSON_RUNS) private readonly runs: LessonRuns,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses, finished] = await Promise.all([
+    const [position, counted, misses, finished, runs] = await Promise.all([
       this.positions.find(doctorId, slug),
       this.applying(doctorId, slug, key),
       this.attempts.misses(doctorId, slug),
       this.progress.completion(doctorId, slug),
+      this.runs.list(doctorId, slug),
     ]);
     return {
       slug,
@@ -65,7 +75,24 @@ export class LearningService {
       completedAt: finished?.completedAt.toISOString() ?? null,
       furthestBlockId: furthestOf(key, position),
       warmupReturns: warmupReturns(key, counted),
+      // A run whose lesson or steps a later version changed is no place to resume: the lesson starts again.
+      lessons: runs.filter((r) => !lessonRunProblem(key, r.blockId, { ...r, finished: false })).map(runWire),
     };
+  }
+
+  /**
+   * Save a doctor's run through an active lesson (ADR-0012 §3). A run counts as reading its note (D-39): it is metered
+   * like a reading place at the lesson's block, with no extra charge, and refused past the meter's stop (402).
+   */
+  async saveLessonRun(doctorId: string, slug: string, blockId: string, body: PutLessonRunBody, now = new Date()): Promise<LessonRunResponse> {
+    const key = await this.key(slug);
+    const problem = lessonRunProblem(key, blockId, body);
+    if (problem) throw new AppError('VALIDATION_FAILED', 'That is not a step of this lesson.', [problem]);
+    const position = await this.positions.find(doctorId, slug);
+    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId: blockId, furthestBlockId: furthestOf(key, position) }, now);
+    const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
+    const run = { blockId, topicVersion: key.version, stepId: body.stepId, outcomes: body.outcomes, finishedAt: body.finished ? at : null, at };
+    return { run: runWire(await this.runs.save(doctorId, slug, run, now)) };
   }
 
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
