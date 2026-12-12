@@ -1,10 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { AttemptResponse, LessonOutcome, LessonRun, LessonRunResponse, PositionResponse, PostAttemptBody, PutLessonRunBody, PutPositionBody, RecordedAttempt, TopicLearningState } from '@skillrx/contracts';
+import type {
+  AttemptResponse,
+  LessonOutcome,
+  LessonRun,
+  LessonRunResponse,
+  PositionResponse,
+  PostAttemptBody,
+  PutLessonRunBody,
+  PutPositionBody,
+  RecordedAttempt,
+  TopicLearningState,
+} from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { AnswerKeyService } from '../../content';
 import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domain/grading';
-import { lessonRunProblem } from '../domain/lessons';
+import { lessonRunProblem, runStillFits } from '../domain/lessons';
 import type { AnswerKey, StoredAttempt, StoredLessonRun, StoredPosition } from '../domain/model';
 import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
 import { advance, reachIn } from '../domain/reach';
@@ -76,7 +87,7 @@ export class LearningService {
       furthestBlockId: furthestOf(key, position),
       warmupReturns: warmupReturns(key, counted),
       // A run whose lesson or steps a later version changed is no place to resume: the lesson starts again.
-      lessons: runs.filter((r) => !lessonRunProblem(key, r.blockId, { ...r, finished: false })).map(runWire),
+      lessons: runs.filter((r) => runStillFits(key, r)).map(runWire),
     };
   }
 
@@ -91,17 +102,32 @@ export class LearningService {
     const position = await this.positions.find(doctorId, slug);
     await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId: blockId, furthestBlockId: furthestOf(key, position) }, now);
     const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
-    const run = { blockId, topicVersion: key.version, stepId: body.stepId, outcomes: body.outcomes, finishedAt: body.finished ? at : null, at };
+    const stepIds = key.lessons.find((l) => l.blockId === blockId)!.stepIds;
+    // When it finished is the server's own time: a device cannot backdate it.
+    const run = {
+      blockId,
+      topicVersion: key.version,
+      stepIds: [...stepIds],
+      stepId: body.stepId,
+      outcomes: body.outcomes,
+      finishedAt: body.finished ? now : null,
+      at,
+    };
     return { run: runWire(await this.runs.save(doctorId, slug, run, now)) };
   }
 
   async savePosition(doctorId: string, slug: string, body: PutPositionBody, now = new Date()): Promise<PositionResponse> {
     const key = await this.key(slug);
-    if (!key.blockIds.includes(body.blockId)) throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
+    if (!key.blockIds.includes(body.blockId))
+      throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
     // The meter charges the reading time since its cursor and, at the limit, refuses a place past the later of the
     // block where free time ran out and the furthest block reached: 402 METER_LIMIT, nothing written.
     const before = await this.positions.find(doctorId, slug);
-    const verdict = await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId: body.blockId, furthestBlockId: furthestOf(key, before) }, now);
+    const verdict = await this.access.record(
+      doctorId,
+      { topicSlug: slug, blockIds: key.blockIds, atBlockId: body.blockId, furthestBlockId: furthestOf(key, before) },
+      now,
+    );
     // Last write wins by when the block was seen in server time: each device's clock is corrected by its own skew.
     const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
     const saved = await this.positions.save(doctorId, slug, { blockId: body.blockId, topicVersion: key.version, at }, now);
@@ -118,7 +144,13 @@ export class LearningService {
     // its day, even if the question has since left the note.
     const stored = (await this.attempts.byId(body.attemptId)) ?? (await this.record(doctorId, slug, key, body, now));
     // The id is the app's: one already used by someone else, or for a different answer, is never adopted.
-    if (stored.doctorId !== doctorId || stored.topicSlug !== slug || stored.questionId !== body.questionId || stored.phase !== body.phase || stored.chosen !== body.chosen) {
+    if (
+      stored.doctorId !== doctorId ||
+      stored.topicSlug !== slug ||
+      stored.questionId !== body.questionId ||
+      stored.phase !== body.phase ||
+      stored.chosen !== body.chosen
+    ) {
       log.warn('LEARNING_ATTEMPT_ID_REUSED', 'an attempt id came back with a different answer');
       throw new AppError('CONFLICT', 'That answer id was already used for another answer.');
     }
@@ -137,7 +169,10 @@ export class LearningService {
     const atBlockId = answerBlock(key, body.phase, body.questionId);
     await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved) }, now);
     // A practice answer (the question already has its counted one) is bounded per doctor (domain/practice.ts).
-    if ((await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) && !practiceAllowed(await this.attempts.practiceSince(doctorId, practiceWindowStart(now)))) {
+    if (
+      (await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) &&
+      !practiceAllowed(await this.attempts.practiceSince(doctorId, practiceWindowStart(now)))
+    ) {
       log.warn('LEARNING_PRACTICE_RATE_LIMITED', 'too many practice answers in a short time');
       throw new AppError('RATE_LIMITED', 'That is a lot of practice in a few minutes. Take a short break and try again.');
     }

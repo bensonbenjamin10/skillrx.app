@@ -1,6 +1,7 @@
 import type { LessonOutcome } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { type ComponentRef, useEffect, useRef } from 'react';
+import { AccessibilityInfo, findNodeHandle, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
 import { LessonCase } from './LessonCase';
 import { caseLines, STEP_LABEL, type Lesson } from './lessonModel';
@@ -26,6 +27,13 @@ export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
   const step = lesson.steps[at]!;
   const last = at === lesson.steps.length - 1;
   const done = (o: LessonOutcome) => onDone(at, o);
+  const prompt = useRef<ComponentRef<typeof Text>>(null);
+  // A new step: move the screen reader to its question, and say where the doctor is.
+  useEffect(() => {
+    const node = Platform.OS === 'web' ? null : findNodeHandle(prompt.current);
+    if (node) AccessibilityInfo.setAccessibilityFocus(node);
+    AccessibilityInfo.announceForAccessibility(`Step ${at + 1} of ${lesson.steps.length}. ${step.prompt}`);
+  }, [at, lesson.steps.length, step.prompt]);
   return (
     <View accessibilityLabel="Active lesson, running" style={[styles.card, { borderColor: t.teal, backgroundColor: t.surface }]}>
       <View style={[styles.head, { borderBottomColor: t.border }]}>
@@ -34,7 +42,7 @@ export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
             <Text numberOfLines={1} style={[styles.title, { color: t.ink }]}>
               {lesson.title}
             </Text>
-            <Text accessibilityRole="text" accessibilityLiveRegion="polite" style={[styles.status, { color: t.muted }]}>
+            <Text style={[styles.status, { color: t.muted }]}>
               Step {at + 1} of {lesson.steps.length} · {STEP_LABEL[step.kind]}
             </Text>
           </View>
@@ -55,7 +63,7 @@ export function LessonRunner({ lesson, at, onDone, onStop }: Props) {
       </View>
       <View style={styles.body}>
         <LessonCase lines={caseLines(lesson, at)} />
-        <Text accessibilityRole="header" style={[styles.prompt, { color: t.ink }]}>
+        <Text ref={prompt} accessibilityRole="header" style={[styles.prompt, { color: t.ink }]}>
           {step.prompt}
         </Text>
         {step.kind === 'sort' ? <SortStepView key={step.id} step={step} last={last} onDone={done} /> : null}

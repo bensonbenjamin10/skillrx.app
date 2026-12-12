@@ -36,10 +36,11 @@ describe('lesson model', () => {
     expect(outcomeOf(3, true, true)).toBe('shown');
     expect(doneLine(steps, { s1: 'first-try', o1: 'first-try', r1: 'after-hint' })).toBe('3 steps: 2 on the first try, 1 on a later try.');
   });
-  it('resumes at the saved step, and starts again when finished or the step is gone', () => {
-    expect(resumeAt(steps, { blockId: 'b', stepId: 'o1', outcomes: {}, finishedAt: null })).toBe(1);
+  it('resumes at the first step with no outcome, and starts again when finished', () => {
+    expect(resumeAt(steps, { blockId: 'b', stepId: 'o1', outcomes: { s1: 'shown' }, finishedAt: null })).toBe(1);
+    // A step a republish added before the saved one is not skipped.
+    expect(resumeAt(steps, { blockId: 'b', stepId: 'r1', outcomes: { o1: 'shown' }, finishedAt: null })).toBe(0);
     expect(resumeAt(steps, { blockId: 'b', stepId: 'o1', outcomes: {}, finishedAt: '2026-12-12T00:00:00Z' })).toBe(0);
-    expect(resumeAt(steps, { blockId: 'b', stepId: 'gone', outcomes: {}, finishedAt: null })).toBe(0);
     expect(resumeAt(steps, undefined)).toBe(0);
   });
   it('unfolds the case one step at a time, marking the newest line', () => {

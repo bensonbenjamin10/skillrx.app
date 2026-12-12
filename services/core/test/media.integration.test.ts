@@ -203,6 +203,14 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     const notLesson = await call('PUT', `/v1/learning/topics/${slug}/lessons/b-summary`, { stepId: 'st-one', outcomes: {}, finished: false, at: t0, sentAt: t0 }, doctor);
     expect(notLesson.json.error).toMatchObject({ code: 'VALIDATION_FAILED', issues: [{ path: 'blockId' }] });
     expect((await call('PUT', `/v1/learning/topics/${slug}/lessons/b-lesson`, { stepId: 'st-one', outcomes: {}, finished: false, at: t0, sentAt: t0 }, '')).status).toBe(401);
+
+    // A later version that keeps the lesson but reorders its steps: the old run is no place to resume, so it is dropped.
+    lesson.steps.reverse();
+    const v2 = await call('POST', '/v1/admin/content/import', d);
+    expect(v2.status, JSON.stringify(v2.json)).toBe(200);
+    const p2 = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: v2.json.draft.contentHash, note: 'Steps reordered.' });
+    expect(p2.status, JSON.stringify(p2.json)).toBe(200);
+    expect((await call('GET', `/v1/learning/topics/${slug}/state`, undefined, doctor)).json.lessons).toEqual([]);
     await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug = ${slug}`;
   });
 });

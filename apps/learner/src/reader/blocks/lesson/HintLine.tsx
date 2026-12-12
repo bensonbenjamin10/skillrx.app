@@ -1,12 +1,14 @@
 import { font, type } from '@skillrx/tokens';
-import { StyleSheet, Text } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
 import { useReaderTheme } from '../../theme';
 
 /** The step's hint, once the doctor asked for it. */
 export function HintLine({ hint }: { hint: string }) {
   const t = useReaderTheme();
+  useEffect(() => AccessibilityInfo.announceForAccessibility(`Hint: ${hint}`), [hint]);
   return (
-    <Text accessibilityLiveRegion="polite" style={[styles.hint, { color: t.secondary }]}>
+    <Text style={[styles.hint, { color: t.secondary }]}>
       <Text style={styles.label}>Hint: </Text>
       {hint}
     </Text>

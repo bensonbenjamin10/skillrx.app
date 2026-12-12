@@ -71,7 +71,7 @@ export function SortStepView({ step, last, onDone }: StepProps<'sort'>) {
                   key={x.id}
                   text={plain(x.text)}
                   state={stateOf(x.id)}
-                  label={chosen && chosen !== x.id ? `Put it in ${b.label}` : `${x.text}, in ${b.label}`}
+                  label={chosen && chosen !== x.id ? `Put it in ${b.label}` : `${x.text}, in ${b.label}${stateOf(x.id) === 'wrong' ? ', the wrong box' : ''}`}
                   onPress={answering ? () => (chosen && chosen !== x.id ? put(b.id) : setChosen(chosen === x.id ? null : x.id)) : undefined}
                 />
               ))}

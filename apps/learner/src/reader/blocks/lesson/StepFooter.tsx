@@ -26,10 +26,11 @@ export interface StepFooterProps {
 export function StepFooter({ phase, hintLeft, onHint, check, onRetry, onShow, onNext, last }: StepFooterProps) {
   const t = useReaderTheme();
   const c = readerButtons(t);
-  const second = hintLeft ? (
-    <Button key="hint" label="Hint" variant="secondary" colors={c} onPress={onHint} />
-  ) : onShow ? (
+  // Once the answer can be shown, that comes first: a doctor stuck after two tries should not have to open a hint to find it.
+  const second = onShow ? (
     <Button key="show" label="Show answer" variant="secondary" colors={c} onPress={onShow} />
+  ) : hintLeft ? (
+    <Button key="hint" label="Hint" variant="secondary" colors={c} onPress={onHint} />
   ) : null;
   const main =
     phase === 'right' ? (

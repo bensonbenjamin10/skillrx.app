@@ -1,6 +1,7 @@
 import type { Span } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../../theme';
 import { Rich } from '../Rich';
 
@@ -11,11 +12,11 @@ import { Rich } from '../Rich';
 export function StepFeedback({ right, title, why }: { right: boolean; title: string; why: readonly Span[] | string | undefined }) {
   const t = useReaderTheme();
   const spans = typeof why === 'string' ? [{ text: why }] : why;
+  const said = `${title}. ${(spans ?? []).map((s) => s.text).join('')}`;
+  // A live region that appears already full is often not read (and iOS has none): say the verdict once it shows.
+  useEffect(() => AccessibilityInfo.announceForAccessibility(said), [said]);
   return (
-    <View
-      accessibilityLiveRegion="polite"
-      style={[styles.box, { backgroundColor: right ? t.tealTint : t.amberTint, borderColor: right ? t.tealLine : t.amber }]}
-    >
+    <View style={[styles.box, { backgroundColor: right ? t.tealTint : t.amberTint, borderColor: right ? t.tealLine : t.amber }]}>
       <Text accessibilityRole="header" style={[styles.title, { color: right ? t.tealText : t.amberText }]}>
         {title}
       </Text>

@@ -18,3 +18,13 @@ export function lessonRunProblem(
   if (run.finished && lesson.stepIds.some((id) => !(id in run.outcomes))) return { path: 'outcomes', message: 'a finished run has an outcome for every step' };
   return null;
 }
+
+/**
+ * Whether a stored run still fits the live note: its lesson is there with exactly the steps, in the order, it was saved
+ * against. A run from before a version that added, removed or reordered steps is dropped, so the lesson starts again
+ * rather than resuming at a step that now means something else. Pure.
+ */
+export function runStillFits(key: Pick<AnswerKey, 'lessons'>, run: { blockId: string; stepIds: readonly string[] }): boolean {
+  const lesson = key.lessons.find((l) => l.blockId === run.blockId);
+  return !!lesson && lesson.stepIds.length === run.stepIds.length && lesson.stepIds.every((id, i) => run.stepIds[i] === id);
+}

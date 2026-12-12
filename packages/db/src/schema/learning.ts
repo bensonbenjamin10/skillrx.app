@@ -46,6 +46,8 @@ export const lessonRuns = learning.table(
     blockId: text('block_id').notNull(),
     /** The topic version the run was saved in. */
     topicVersion: integer('topic_version').notNull(),
+    /** The lesson's step ids, in order, when the run was saved: a later version that changes them starts the run again. */
+    stepIds: jsonb('step_ids').$type<string[]>().notNull(),
     /** The step the doctor is on (the last step once finished). */
     stepId: text('step_id').notNull(),
     /** Step id → `first-try` · `after-hint` · `shown`, for the steps finished so far. */
@@ -88,7 +90,9 @@ export const attempts = learning.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex('attempts_counted_question_uq').on(t.doctorId, t.topicSlug, t.questionId, t.phase).where(sql`${t.counted}`),
+    uniqueIndex('attempts_counted_question_uq')
+      .on(t.doctorId, t.topicSlug, t.questionId, t.phase)
+      .where(sql`${t.counted}`),
     index('attempts_doctor_topic_idx').on(t.doctorId, t.topicSlug, t.answeredAt),
     check('attempts_phase_ck', sql`${t.phase} in ('warmup', 'note')`),
     check('attempts_confidence_ck', sql`${t.confidence} in ('sure', 'guess')`),

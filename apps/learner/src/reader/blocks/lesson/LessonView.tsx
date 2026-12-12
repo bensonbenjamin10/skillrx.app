@@ -51,6 +51,7 @@ export function LessonView({ block, pageRef }: { block: Lesson; pageRef: string 
       }}
       onResume={() => {
         resume();
+        setAsText(false);
         setRunning(true);
       }}
       onKeepReading={() => runs?.keepReading(block.id)}

@@ -28,13 +28,11 @@ export function doneLine(steps: readonly Step[], outcomes: LessonRun['outcomes']
   return `${steps.length} step${steps.length === 1 ? '' : 's'}: ${parts.join(', ')}.`;
 }
 
-/** Where a saved run resumes: its step's index, or the start if the step is gone or the run is finished. */
+/** Where a saved run resumes: the first step it has no outcome for (the start if finished or never begun). */
 export function resumeAt(steps: readonly Step[], run: LessonRun | undefined): number {
   if (!run || run.finishedAt) return 0;
-  return Math.max(
-    0,
-    steps.findIndex((s) => s.id === run.stepId),
-  );
+  const i = steps.findIndex((s) => !(s.id in run.outcomes));
+  return i < 0 ? steps.length - 1 : i;
 }
 
 /** The case as it stands at step `at`: the opening, then each line a step up to `at` added. The line step `at` adds is new. */

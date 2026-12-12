@@ -1,7 +1,7 @@
 import { Button, ButtonRow } from '@skillrx/ui';
 import { font, radius, type } from '@skillrx/tokens';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
 import { readerButtons, useReaderTheme } from '../../theme';
 import { Rich } from '../Rich';
 import { HintLine } from './HintLine';
@@ -21,7 +21,7 @@ export function RevealStepView({ step, onDone }: StepProps<'reveal'>) {
       {!open ? <Text style={[styles.say, { color: t.secondary }]}>Say it or think it, then show the answer.</Text> : null}
       {hinted && step.hint && !open ? <HintLine hint={step.hint} /> : null}
       {open ? (
-        <View accessibilityLiveRegion="polite" style={[styles.answer, { backgroundColor: t.tealTint, borderColor: t.tealLine }]}>
+        <View style={[styles.answer, { backgroundColor: t.tealTint, borderColor: t.tealLine }]}>
           <Text accessibilityRole="header" style={[styles.label, { color: t.tealText }]}>
             Answer
           </Text>
@@ -38,13 +38,23 @@ export function RevealStepView({ step, onDone }: StepProps<'reveal'>) {
               ]
             : [
                 ...(step.hint && !hinted ? [<Button key="hint" label="Hint" variant="secondary" colors={c} onPress={() => setHinted(true)} />] : []),
-                <Button key="show" label="Show the answer" colors={c} onPress={() => setOpen(true)} />,
+                <Button
+                  key="show"
+                  label="Show the answer"
+                  colors={c}
+                  onPress={() => {
+                    setOpen(true);
+                    AccessibilityInfo.announceForAccessibility(`Answer: ${spanText(step.answer)}`);
+                  }}
+                />,
               ]}
         </ButtonRow>
       </View>
     </View>
   );
 }
+
+const spanText = (s: ReadonlyArray<{ text: string }>) => s.map((x) => x.text).join('');
 
 const styles = StyleSheet.create({
   col: { gap: 14 },

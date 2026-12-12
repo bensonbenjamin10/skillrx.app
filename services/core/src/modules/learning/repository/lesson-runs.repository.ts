@@ -10,6 +10,7 @@ type Row = typeof lessonRuns.$inferSelect;
 const toRun = (r: Row): StoredLessonRun => ({
   blockId: r.blockId,
   topicVersion: r.topicVersion,
+  stepIds: r.stepIds,
   stepId: r.stepId,
   outcomes: r.outcomes,
   finishedAt: r.finishedAt,
@@ -31,7 +32,15 @@ export class DrizzleLessonRuns implements LessonRuns {
   async save(doctorId: string, topicSlug: string, r: StoredLessonRun, now: Date): Promise<StoredLessonRun> {
     // One statement, as for positions: insert, or overwrite only when this save is newer, so two devices cannot
     // interleave and a slow request from an old device changes nothing.
-    const values = { topicVersion: r.topicVersion, stepId: r.stepId, outcomes: r.outcomes, finishedAt: r.finishedAt, at: r.at, updatedAt: now };
+    const values = {
+      topicVersion: r.topicVersion,
+      stepIds: r.stepIds,
+      stepId: r.stepId,
+      outcomes: r.outcomes,
+      finishedAt: r.finishedAt,
+      at: r.at,
+      updatedAt: now,
+    };
     const [saved] = await this.handle.db
       .insert(lessonRuns)
       .values({ doctorId, topicSlug, blockId: r.blockId, ...values })

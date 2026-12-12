@@ -23,9 +23,16 @@ export function PickStepView({ step, last, onDone }: StepProps<'pick'>) {
   const stateOf = (id: string) => (tries.phase === 'right' && id === right.id ? 'right' : tries.phase === 'wrong' && id === picked ? 'wrong' : 'plain');
   return (
     <View style={styles.col}>
-      <View accessibilityRole="radiogroup" style={styles.options}>
+      <View style={styles.options}>
         {step.options.map((o) => (
-          <Chip key={o.id} text={plain(o.text)} state={stateOf(o.id)} label={o.text} onPress={tries.phase === 'answering' ? () => pick(o.id) : undefined} />
+          <Chip
+            key={o.id}
+            text={plain(o.text)}
+            state={stateOf(o.id)}
+            wrongMark="Not this one"
+            label={stateOf(o.id) === 'wrong' ? `${o.text}, not this one` : o.text}
+            onPress={tries.phase === 'answering' ? () => pick(o.id) : undefined}
+          />
         ))}
       </View>
       {tries.hinted && step.hint && tries.phase !== 'right' ? <HintLine hint={step.hint} /> : null}

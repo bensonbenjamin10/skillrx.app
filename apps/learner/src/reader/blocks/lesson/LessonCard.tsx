@@ -42,7 +42,8 @@ export function LessonCard({ lesson, run, pageRef, asText, onText, onStart, onRe
     <Button
       key="start"
       label={done ? 'Run again' : partWay ? 'Resume' : 'Start'}
-      colors={c} size="md"
+      colors={c}
+      size="md"
       variant={done ? 'secondary' : 'primary'}
       onPress={partWay ? onResume : onStart}
     />

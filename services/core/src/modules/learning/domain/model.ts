@@ -52,6 +52,8 @@ export interface AnswerKey {
 export interface StoredLessonRun {
   blockId: string;
   topicVersion: number;
+  /** The lesson's step ids, in order, as the run was saved. */
+  stepIds: string[];
   stepId: string;
   outcomes: Record<string, string>;
   finishedAt: Date | null;
