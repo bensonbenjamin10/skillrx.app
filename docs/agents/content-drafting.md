@@ -31,7 +31,7 @@ retained, with Medico's questions inside the reading. One JSON document per topi
    decision, `pearl`, `trap` ("where people go wrong"), `india`, `mnemonic`, `case`, `summary` at the end.
 4. **Media plan** for every section (`content-media.md`): would a picture, a labelled picture or a video range teach
    this better than prose? Write the block, or a `media-slot` with a brief. Say "none" in your notes when prose is
-   best; the reviewer checks it.
+   best, in the topic's media plan file `<slug>.media.md` (`content-media.md` §1); the reviewer checks it.
 4a. **Active lesson** (ADR-0012), rarely: only where *doing* it teaches better than reading it (criteria you apply, a
    decision you make, a sequence you must get right). Reading stays the core. Write an `active-lesson` block at the end
    of the section it serves, never first in a note and never inside one argument: a `reason` (why a lesson and not

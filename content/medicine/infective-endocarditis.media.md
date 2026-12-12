@@ -1,0 +1,12 @@
+# Media plan: infective endocarditis
+
+One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). Reviewed with the
+note.
+
+- `h-ie-who`: image, Janeway lesions on the palm, after the Osler/Janeway mnemonic. The painless macule vs the painful
+  node is recognised by eye. Planned (pilot media round, 12 Dec 2026).
+- `h-ie-duke`: active lesson `b-ie-duke-lesson` (applying the Duke criteria). Video held: a short TEE clip of a mobile
+  vegetation (under 90 s, creator captions) or a labelled TEE still; a vegetation is defined by moving with the leaflet.
+  Waits for a clip a doctor has watched.
+- `h-ie-treat`: none. Regimens and surgical indications are tables and lists; nothing to see.
+- `h-ie-india`: none. Prophylaxis and RHD are decisions in prose.

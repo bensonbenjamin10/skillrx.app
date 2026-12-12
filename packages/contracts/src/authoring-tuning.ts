@@ -7,7 +7,9 @@ import { z } from 'zod';
  * topic outside a range is reported as advice to weigh, not refused.
  *
  * A "section" is a level-1 heading and the blocks under it; blocks before the first one count with it. A lesson planned
- * as a media slot counts as a lesson, and a question asked by a case step counts as a question.
+ * as a media slot counts as a lesson, and a question asked by a case step counts as a question. Pictures (image and
+ * labelled image) and videos count written blocks and slots that want one; video minutes are each video's whole length,
+ * rounded up, because the reader plays a video block from the start (a `play` link is what plays a range).
  */
 const Range = z.strictObject({ min: z.number().int().min(0), max: z.number().int().min(0) }).refine((r) => r.min <= r.max, 'min is at most max');
 
@@ -17,11 +19,14 @@ export const AuthoringTuning = z.strictObject({
   lessonMinutes: Range,
   questionsPerSection: Range,
   cardsPerSection: Range,
+  picturesPerTopic: Range,
+  videosPerTopic: Range,
+  videoMinutesPerTopic: Range,
 });
 export type AuthoringTuning = z.infer<typeof AuthoringTuning>;
 
 interface TuningDoc {
-  blocks: ReadonlyArray<{ id: string; type: string; level?: number; steps?: readonly unknown[]; minutes?: number; wants?: string }>;
+  blocks: ReadonlyArray<{ id: string; type: string; level?: number; steps?: readonly unknown[]; minutes?: number; wants?: string; durationSec?: number }>;
   cards: ReadonlyArray<{ sourceBlockId: string }>;
 }
 
@@ -34,6 +39,14 @@ export function tuningAdvice(d: TuningDoc, t: AuthoringTuning): string[] {
   const lessons = d.blocks.filter((b) => b.type === 'active-lesson');
   const planned = lessons.length + d.blocks.filter((b) => b.type === 'media-slot' && b.wants === 'active-lesson').length;
   if (outside(planned, t.lessonsPerTopic)) out.push(`${planned} active lesson(s), written or planned; the tuning says ${range(t.lessonsPerTopic)} per topic`);
+  const isPicture = (type: string | undefined): boolean => type === 'image' || type === 'labelled-image';
+  const pictures = d.blocks.filter((b) => isPicture(b.type) || (b.type === 'media-slot' && isPicture(b.wants))).length;
+  if (outside(pictures, t.picturesPerTopic)) out.push(`${pictures} picture(s), written or planned; the tuning says ${range(t.picturesPerTopic)} per topic`);
+  const videos = d.blocks.filter((b) => b.type === 'video');
+  const plannedVideos = videos.length + d.blocks.filter((b) => b.type === 'media-slot' && b.wants === 'video').length;
+  if (outside(plannedVideos, t.videosPerTopic)) out.push(`${plannedVideos} video(s), written or planned; the tuning says ${range(t.videosPerTopic)} per topic`);
+  const videoMinutes = videos.reduce((n, b) => n + Math.ceil((b.durationSec ?? 0) / 60), 0);
+  if (outside(videoMinutes, t.videoMinutesPerTopic)) out.push(`${videoMinutes} min of video (whole lengths); the tuning says ${range(t.videoMinutesPerTopic)} per topic`);
   for (const b of lessons) {
     const steps = b.steps?.length ?? 0;
     if (outside(steps, t.stepsPerLesson)) out.push(`lesson "${b.id}" has ${steps} steps; the tuning says ${range(t.stepsPerLesson)}`);
