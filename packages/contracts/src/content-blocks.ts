@@ -72,9 +72,14 @@ export const PearlBlock = block('pearl', { content: RichText });
 export const TrapBlock = block('trap', { title: z.string().min(1).max(120).optional(), content: RichText });
 /** "India vs the textbook": where Indian practice differs (NTEP, ICMR, drug cost). Names its sources. */
 export const IndiaBlock = block('india', { content: RichText, sources: z.array(z.string().min(1).max(120)).min(1).max(10) });
-/** A table. Every row has exactly one cell per column. */
+/**
+ * A table. Every row has exactly one cell per column. `rowHeaders` (default false) says the first column names its row
+ * ("Infective · … · …"), so a phone may draw each row as a card titled by it. Leave it off when the columns are
+ * independent lists (major and minor criteria): a card titled by one column would pair cells that are not a pair.
+ */
 export const TableBlock = block('table', {
   caption: z.string().min(1).max(300).optional(),
+  rowHeaders: z.boolean().optional(),
   columns: z.array(z.string().min(1).max(120)).min(1).max(8),
   rows: z.array(z.array(RichText).min(1).max(8)).min(1).max(60),
 });

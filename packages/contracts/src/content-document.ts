@@ -192,6 +192,7 @@ export function documentIssues(d: Doc, rules: ContentRules = {}): Issue[] {
 
   d.blocks.forEach((b, i) => {
     b.segments?.forEach((s, j) => !segs.has(s) && add(['blocks', i, 'segments', j], `"${s}" is not one of the topic's segments`));
+    if (b.type === 'table' && b.rowHeaders && b.columns.length < 2) add(['blocks', i, 'rowHeaders'], 'a table with row headers needs a column of values beside them');
     if (b.type === 'table')
       b.rows.forEach((r, j) => r.length !== b.columns.length && add(['blocks', i, 'rows', j], `a row has ${r.length} cells; the table has ${b.columns.length} columns`));
     if (b.type === 'heading' && b.level !== 1 && b.minutes !== undefined) add(['blocks', i, 'minutes'], 'only a level-1 heading has minutes');

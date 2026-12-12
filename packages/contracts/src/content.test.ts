@@ -94,6 +94,9 @@ describe('topic document', () => {
   it('a table row has one cell per column; a figure is https with alt and credit; pages run forwards', () => {
     const table = { type: 'table' as const, id: 'tb', columns: ['a', 'b'], rows: [['1', '2'], ['3']] };
     expect(paths(doc((d) => d.blocks.push(table)))).toEqual(['blocks.3.rows.1']);
+    // Row headers (R4-01): optional, off by default; a one-column table has nothing beside them.
+    expect(issues(doc((d) => d.blocks.push({ ...table, rows: [['1', '2']], rowHeaders: true })))).toEqual([]);
+    expect(paths(doc((d) => d.blocks.push({ ...table, columns: ['a'], rows: [['1']], rowHeaders: true })))).toEqual(['blocks.3.rowHeaders']);
     const fig = { type: 'figure' as const, id: 'f', kind: 'image' as const, url: 'http://x.org/a.png', alt: 'a', credit: 'c', sha256: 'a'.repeat(64) };
     expect(paths(doc((d) => d.blocks.push(fig)))).toEqual(['blocks.3.url']);
     expect(paths(doc((d) => d.blocks.push({ ...fig, url: 'https://upload.wikimedia.org/a.png', sha256: 'nope' })))).toEqual(['blocks.3.sha256']);

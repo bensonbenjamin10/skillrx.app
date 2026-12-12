@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CELL_CHROME, EM_PER_CHAR, longestWord, MIN_COLUMN, tableColumns } from './tableColumns';
+import { CELL_CHROME, EM_PER_CHAR, longestWord, MIN_COLUMN, tableAsCards, tableColumns } from './tableColumns';
 
 const cell = (text: string) => [{ text }];
 
@@ -33,5 +33,21 @@ describe('a table sized by its words (round 3, A15)', () => {
     const at2 = tableColumns(['A', 'B'], rows, 200, 15, 13, 2);
     expect(at2.widths[0]).toBe(Math.ceil(17 * 15 * 2 * EM_PER_CHAR + CELL_CHROME));
     expect(at2.natural).toBeGreaterThan(at1.natural);
+  });
+});
+
+describe('row cards only for a table whose first column names its rows (round 4, R4-01)', () => {
+  const t = (extra: Partial<Parameters<typeof tableAsCards>[0]>) => tableAsCards({ rowHeaders: true, columns: 3, natural: 300, contentWidth: 336, phone: true, cardsFrom: 3, ...extra });
+  it('a phone draws row cards for a row-headed table of three columns, or two that do not fit', () => {
+    expect(t({})).toBe(true);
+    expect(t({ columns: 2, natural: 400, contentWidth: 266 })).toBe(true);
+    expect(t({ columns: 2, natural: 240 })).toBe(false);
+  });
+  it('independent columns (major vs minor criteria) stay a grid that scrolls, at every size', () => {
+    expect(t({ rowHeaders: undefined })).toBe(false);
+    expect(t({ rowHeaders: false, columns: 2, natural: 400, contentWidth: 266 })).toBe(false);
+  });
+  it('never on tablet or web', () => {
+    expect(t({ phone: false })).toBe(false);
   });
 });

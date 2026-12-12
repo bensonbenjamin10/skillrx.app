@@ -14,7 +14,7 @@ const UNREAD = { 'aria-hidden': true, accessibilityElementsHidden: true, importa
 const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
 
 /**
- * A table of three or more columns on a phone (fit-and-finish round 2, A15): one card per row, its name as the card's
+ * A table whose first column names its rows (`rowHeaders`), too wide for a phone (round 2 A15, round 4 R4-01): one card per row, its name as the card's
  * heading and every other column as a "column name: value" line under it, so nothing scrolls sideways and no word is
  * broken. A screen reader hears each card once, whole, in the same order as the drawn table.
  */

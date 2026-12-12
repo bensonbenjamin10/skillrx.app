@@ -151,7 +151,7 @@ segment the topic serves). These are the 13 block types; `schemaVersion` stays 1
 | `pearl` | `content` (rich) | A high-yield pearl. Becomes a card. |
 | `trap` | `title`?, `content` (rich) | "Where people go wrong": why the wrong answer felt right. |
 | `india` | `content` (rich), `sources` (1–10) | "India vs the textbook": where Indian practice differs (NTEP, ICMR, cost). |
-| `table` | `caption`?, `columns` (1–8), `rows` (each a list of rich cells, one per column) | |
+| `table` | `caption`?, `rowHeaders`? (default false), `columns` (1–8), `rows` (each a list of rich cells, one per column) | `rowHeaders: true` says the first column names its row, so a phone may draw each row as a card titled by it; leave it off for independent columns (major vs minor criteria), which stay a grid that scrolls sideways (R4-01). A one-column table cannot have row headers. |
 | `figure` | `kind` (`image` · `diagram` · `algorithm`), `url` (https, an allowed asset host), `sha256` (of the image file, 64 lowercase hex), `alt`, `caption`? (rich), `credit` | Real images first; a redraw says so in `credit` ("Redrawn from Harrison's Fig. 20-1"). The hash pins the picture the reviewer saw. |
 | `list` | `style` (`bullet` · `number`), `items` (rich, 1–40) | |
 | `mnemonic` | `mnemonic`, `expansion` (rich) | Becomes a card. |
