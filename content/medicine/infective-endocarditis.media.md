@@ -3,8 +3,8 @@
 One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). Reviewed with the
 note.
 
-- `h-ie-who`: image, Janeway lesions on the palm, after the Osler/Janeway mnemonic. The painless macule vs the painful
-  node is recognised by eye. Planned (pilot media round, 12 Dec 2026).
+- `h-ie-who`: image `b-ie-janeway-image`, Janeway lesions on the palm, after the Osler/Janeway mnemonic. The painless
+  macule vs the painful node is recognised by eye. Osler nodes not shown (the only open photo has henna on the hand). Light skin only: no open-licence photo on brown skin was found; swap one in when found.
 - `h-ie-duke`: active lesson `b-ie-duke-lesson` (applying the Duke criteria). Video held: a short TEE clip of a mobile
   vegetation (under 90 s, creator captions) or a labelled TEE still; a vegetation is defined by moving with the leaflet.
   Waits for a clip a doctor has watched.
