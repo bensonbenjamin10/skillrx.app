@@ -1,6 +1,7 @@
-import type { ReactNode, RefObject } from 'react';
+import { useEffect, useState, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { SectionsRail } from './SectionsRail';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** What the reader needs of its scroll view: to scroll to a place in the note. */
@@ -15,8 +16,13 @@ export interface ReaderScreenProps {
   background: string;
   /** Pinned above the note: the reader's top bar. */
   header?: ReactNode;
-  /** The section list, left of the column where the window has room (width from the seam). */
-  sections?: ReactNode;
+  /**
+   * The section list, left of the column where the window has room (width from the seam). On a tablet with the panel
+   * open it collapses to a rail; given as a function, it is told how to close the list opened from that rail (a pick).
+   */
+  sections?: ReactNode | ((close: () => void) => ReactNode);
+  /** The rail's contents icon, in the reading theme (a `readerTheme` token). */
+  muted?: string;
   /**
    * The explanation panel, right of the column where the window has room (width from the seam). Null until there is
    * something in it: the space stays open page, with no placeholder.
@@ -43,14 +49,25 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, sections, panel, overlay, edge, scrollRef, onScroll }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, panelWidth } = useReaderLayout();
+function ReaderFrame({ children, background, header, sections, panel, overlay, edge, muted, scrollRef, onScroll }: ReaderScreenProps) {
+  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
+  const [railOpen, setRailOpen] = useState(false);
+  const rail = sectionsRail > 0 && !!panel && !!sections;
+  useEffect(() => {
+    if (!rail) setRailOpen(false);
+  }, [rail]);
+  const list = typeof sections === 'function' ? sections(() => setRailOpen(false)) : sections;
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
       {header}
       <View style={styles.row}>
-        {sectionsWidth > 0 && sections ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{sections}</View> : null}
+        {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
+        {rail ? (
+          <SectionsRail width={sectionsRail} flyout={sectionsFlyout} open={railOpen} onToggle={() => setRailOpen((o) => !o)} background={background} edge={edge} tint={muted}>
+            {list}
+          </SectionsRail>
+        ) : null}
         <ScrollView
           ref={(r) => {
             if (scrollRef) scrollRef.current = r;

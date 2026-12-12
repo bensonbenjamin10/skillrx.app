@@ -39,22 +39,25 @@ describe('reader frame', () => {
     // Closed: the column is centred in the room right of the sections, equal margins either side.
     const closed = readerLayoutFor(1194);
     expect(closed.columnLeft - 220).toBe(1194 - closed.columnLeft - closed.contentWidth);
-    // Open: the section list gives way, the panel is beside the column.
-    expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 32 + (1194 - 330 - 64 - 600) / 2 });
+    // Open: the section list collapses to a 48 rail that opens it again (B3-01), the panel is beside the column.
+    expect(closed).toMatchObject({ sectionsRail: 0, sectionsFlyout: 0 });
+    expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 48, sectionsFlyout: 220, panelWidth: 330, contentWidth: 600, columnLeft: 48 + 32 + (1194 - 48 - 330 - 64 - 600) / 2 });
   });
   it('narrow tablets drop the section list, then the panel, and keep a comfortable column', () => {
     expect(readerLayoutFor(960)).toMatchObject({ sectionsWidth: 0, panelWidth: 330 });
+    // No room for the list at all: no rail either.
+    expect(readerLayoutFor(960, true)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0 });
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
   it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 680, columnLeft: 280 + 40 + (1440 - 280 - 80 - 680) / 2 });
-    expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, contentWidth: 680, columnLeft: 280 + 40 + 10 });
+    expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, sectionsRail: 0, contentWidth: 680, columnLeft: 280 + 40 + 10 });
   });
   it('a table may run past the measure into the room between the panels, at most 760 on tablet and 900 on web (A15)', () => {
     expect(readerLayoutFor(390).wideWidth).toBe(336);
     expect(readerLayoutFor(834).wideWidth).toBe(760);
     expect(readerLayoutFor(1194).wideWidth).toBe(760);
-    expect(readerLayoutFor(1194, true).wideWidth).toBe(760);
+    expect(readerLayoutFor(1194, true).wideWidth).toBe(1194 - 48 - 330 - 64);
     expect(readerLayoutFor(1440).wideWidth).toBe(900);
     expect(readerLayoutFor(1440, true).wideWidth).toBe(700);
     expect(readerLayoutFor(1920).wideWidth).toBe(900);
