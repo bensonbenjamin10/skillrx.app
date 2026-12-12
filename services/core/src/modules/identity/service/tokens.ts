@@ -6,6 +6,10 @@ import { ACCESS_TTL_SECONDS } from '../domain/policy';
 const b64url = (b: Buffer | string): string => Buffer.from(b).toString('base64url');
 const HEADER = b64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
 const ISSUER = 'skillrx';
+/** Picture passes are issued per window and stay good for a while past it (MediaPass in @skillrx/contracts). */
+export const MEDIA_PASS_WINDOW_SECONDS = 12 * 3600;
+export const MEDIA_PASS_GRACE_SECONDS = 24 * 3600;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /**
  * Access tokens are HS256 JWTs signed with JWT_SECRET; refresh tokens are 256 random bits, stored only as a hash.
@@ -42,6 +46,35 @@ export class TokenService {
     if (claims.iss !== ISSUER || claims.typ !== 'access' || typeof claims.sub !== 'string' || typeof claims.exp !== 'number') return null;
     if (claims.exp * 1000 <= now.getTime()) return null;
     return claims.sub;
+  }
+
+  /**
+   * A pass for loading pictures (`/media/...?p=`), which a picture tag cannot do with a bearer token: `<doctor>.<exp>.<sig>`.
+   * The same pass for a whole 12-hour window, so picture urls stay stable and cached; good for 24 hours past the window.
+   * Its HMAC is domain-separated from access tokens, so neither can stand in for the other.
+   */
+  signMediaPass(doctorId: string, now: Date): { pass: string; expiresAt: Date } {
+    const t = Math.floor(now.getTime() / 1000);
+    const exp = t - (t % MEDIA_PASS_WINDOW_SECONDS) + MEDIA_PASS_WINDOW_SECONDS + MEDIA_PASS_GRACE_SECONDS;
+    return { pass: `${doctorId}.${exp}.${this.mediaSig(doctorId, exp)}`, expiresAt: new Date(exp * 1000) };
+  }
+
+  /** The doctor id in a valid, unexpired picture pass, or null. */
+  verifyMediaPass(pass: string, now: Date): string | null {
+    const parts = pass.split('.');
+    if (parts.length !== 3) return null;
+    const [doctorId, expText, sig] = parts as [string, string, string];
+    if (!UUID.test(doctorId) || !/^[0-9]{1,12}$/.test(expText)) return null;
+    const exp = Number(expText);
+    // Compared as text, so only the one spelling of a signature is accepted (one pass, one url, one cache entry).
+    const expected = Buffer.from(this.mediaSig(doctorId, exp), 'utf8');
+    const given = Buffer.from(sig, 'utf8');
+    if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+    return exp * 1000 > now.getTime() ? doctorId : null;
+  }
+
+  private mediaSig(doctorId: string, exp: number): string {
+    return createHmac('sha256', this.key).update(`media-pass:${doctorId}:${exp}`).digest('base64url');
   }
 
   /** The first refresh token of a sign-in: random. */

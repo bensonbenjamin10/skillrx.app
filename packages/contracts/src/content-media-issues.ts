@@ -149,9 +149,9 @@ export const PICTURE_BLOCK_TYPES = ['image', 'labelled-image'] as const;
 
 /**
  * The media block types learners can be shown today. A type joins this list in the same change that ships its reader
- * view, so sign-off can never publish a block the app cannot draw. Empty until the picture views land (R1-28 part 2b).
+ * view, so sign-off can never publish a block the app cannot draw. Pictures since R1-28 part 2b; video and lessons join with their views.
  */
-export const MEDIA_LIVE_TYPES: readonly string[] = [];
+export const MEDIA_LIVE_TYPES: readonly string[] = ['image', 'labelled-image'];
 
 /** A picture's pin: the sha256 and pixel size of the original the doctor signed off. */
 export interface PictureAsset {

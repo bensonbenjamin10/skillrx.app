@@ -86,7 +86,13 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
     card: z.boolean().default(true),
   });
   /** A picture with labels a doctor can hide and reveal one by one to test themselves. */
-  const LabelledImageBlock = block('labelled-image', { ...picture, labels: z.array(ImageLabel).min(1).max(30), selfTest: z.boolean().default(true) });
+  const LabelledImageBlock = block('labelled-image', {
+    ...picture,
+    /** The short line above the picture ("TEE view, labelled"); without it the picture has no title row text. */
+    title: line(80).optional(),
+    labels: z.array(ImageLabel).min(1).max(30),
+    selfTest: z.boolean().default(true),
+  });
 
   /** A chapter of a video, in seconds. */
   const VideoChapter = obj({ id: Id, from: Seconds, to: Seconds, title: line(120) });

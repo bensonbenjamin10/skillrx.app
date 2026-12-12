@@ -72,15 +72,30 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect(a!.action).toBe('media.import');
   });
 
-  it('serves each size publicly at its hash path, immutable; unknown sizes and hashes are 404', async () => {
-    const r = await call('GET', `/media/${entry.sha256}/640.webp`, undefined, '');
+  it('serves each size to a signed-in doctor with a picture pass, private and immutable; unknown sizes and hashes are 404', async () => {
+    const issued = await call('GET', '/v1/media/pass', undefined, doctor);
+    expect(issued.status).toBe(200);
+    const pass = issued.json.pass as string;
+    expect(new Date(issued.json.expiresAt as string).getTime()).toBeGreaterThan(Date.now() + 23 * 3600_000);
+    expect((await call('GET', '/v1/media/pass', undefined, '')).status).toBe(401);
+    const at = (path: string, p: string) => call('GET', `${path}?p=${encodeURIComponent(p)}`, undefined, '');
+    const r = await at(`/media/${entry.sha256}/640.webp`, pass);
     expect(r.status).toBe(200);
     expect(r.headers['content-type']).toBe('image/webp');
-    expect(r.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+    expect(r.headers['cache-control']).toBe('private, max-age=31536000, immutable');
     expect(await sharp(r.raw).metadata()).toMatchObject({ format: 'webp', width: 640, height: 480 });
-    expect((await call('GET', `/media/${entry.sha256}/1920.webp`, undefined, '')).status).toBe(404);
-    expect((await call('GET', `/media/${'f'.repeat(64)}/640.webp`, undefined, '')).status).toBe(404);
-    expect((await call('GET', `/media/${entry.sha256}/original`, undefined, '')).status).toBe(404);
+    expect((await at(`/media/${entry.sha256}/1920.webp`, pass)).status).toBe(404);
+    expect((await at(`/media/${'f'.repeat(64)}/640.webp`, pass)).status).toBe(404);
+    expect((await at(`/media/${entry.sha256}/original`, pass)).status).toBe(404);
+  });
+
+  it('refuses a picture without a good pass, before saying whether it exists', async () => {
+    const path = `/media/${entry.sha256}/640.webp`;
+    expect((await call('GET', path, undefined, '')).status).toBe(401);
+    expect((await call('GET', `${path}?p=nonsense`, undefined, '')).status).toBe(401);
+    expect((await call('GET', `${path}?p=${encodeURIComponent(doctor)}`, undefined, '')).status).toBe(401);
+    expect((await call('GET', path, undefined, doctor)).status).toBe(401);
+    expect((await call('GET', `/media/${'f'.repeat(64)}/640.webp?p=x`, undefined, '')).status).toBe(401);
   });
 
   it('the same file again is a retry; another file under the id, or the file under a new id, is CONFLICT', async () => {
@@ -112,10 +127,23 @@ describe('an admin imports a picture and the reader can load its sizes', () => {
     expect((await call('POST', '/v1/admin/media/held', { sha256: [] }, doctor)).status).toBe(403);
   });
 
-  it('sign-off checks the pin against the library, and still holds pictures back until the reader can show them', async () => {
+  it('a note pinning a held picture, credited as imported, is signed off and a doctor reads the picture block', async () => {
+    const slug = `held-${run}`;
+    const d = structuredClone(fixture);
+    d.topic.slug = slug;
+    d.topic.book = book;
+    d.blocks.splice(8, 0, { type: 'image', id: 'b-photo', kind: 'photo', asset: { sha256: entry.sha256, width: 1600, height: 1200 }, alt: 'Janeway lesions on a sole', source });
+    const imported = await call('POST', '/v1/admin/content/import', d);
+    const p = await call('POST', `/v1/admin/content/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Read it.' });
+    expect(p.status, JSON.stringify(p.json)).toBe(200);
+    const read = await call('GET', `/v1/topics/${slug}`, undefined, doctor);
+    expect(read.json.blocks[8]).toMatchObject({ type: 'image', asset: { sha256: entry.sha256, width: 1600, height: 1200 }, source: { credit: source.credit } });
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug = ${slug}`;
+  });
+
+  it('sign-off checks the pin against the library, refusing a picture it does not hold or credits differently', async () => {
     const image = (asset: Json) => ({ type: 'image', id: 'b-photo', kind: 'photo', asset, alt: 'Janeway lesions on a sole', source });
     for (const [slug, asset, why] of [
-      [`held-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /cannot show image blocks yet/],
       [`wrong-size-${run}`, { sha256: entry.sha256, width: 800, height: 600 }, /holds it at 1600×1200/],
       [`missing-${run}`, { sha256: 'e'.repeat(64), width: 1600, height: 1200 }, /not in the media library/],
       [`credit-${run}`, { sha256: entry.sha256, width: 1600, height: 1200 }, /credit it was imported with/],
