@@ -1,7 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { aiProvider } from './adapters/ai.provider';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
-import { imageToolsProvider, objectStoreProvider, remoteFilesProvider } from './adapters/media.provider';
+import { imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
 import { pushProvider, whatsappProvider } from './adapters/messaging.provider';
 import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments.provider';
 import { verificationProvider } from './adapters/verification.provider';
@@ -44,6 +44,7 @@ export class AppModule {
         // The media library's bucket, image tools and open-licence fetch (content, ADR-0008 §4).
         objectStoreProvider,
         imageToolsProvider,
+        videoHostsProvider,
         remoteFilesProvider,
         // Ports across contexts bind here: learning asks billing's meter before it records progress; the meter asks
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
@@ -54,7 +55,7 @@ export class AppModule {
         // Sign-out (identity) forgets the install's push token (messaging) (platform/devices.ts).
         { provide: DEVICE_SIGN_OUT, useExisting: PushDevicesService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, DEVICE_SIGN_OUT],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT],
     };
   }
 }

@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -225,7 +225,7 @@ describe('an admin connects Claude and runs content work through it', () => {
   });
 
   it('lists the media library, and refuses to prepare an import under an id already taken', async () => {
-    const png = (await sharp({ create: { width: 900, height: 700, channels: 3, background: { r: Number(run) % 250, g: 7, b: 7 } } }).png().toBuffer()).toString('base64');
+    const png = (await sharp({ create: { width: 900, height: 700, channels: 3, background: { r: Number(run) % 250, g: Math.floor(Number(run) / 250) % 250, b: Math.floor(Number(run) / 62_500) % 250 } } }).png().toBuffer()).toString('base64');
     const id = `mcp-pic-${run}`;
     const source = { origin: 'own', title: 'Ours', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-12' };
     expect((await api('PUT', `/v1/admin/media/images/${id}`, { data: png, source }, adminJwt)).status).toBe(200);
@@ -235,6 +235,20 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(listed.structuredContent.view.table.rows.some((r: string[]) => r[0] === id)).toBe(true);
     const taken = await tool(conn.access, 'import_image', { id, url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/x.png', source });
     expect([taken.isError, taken.structuredContent.view.code]).toEqual([true, 'MCP_MEDIA_ID_TAKEN']);
+  });
+
+  it('adds a YouTube video through a preview, then lists its pin', async () => {
+    const id = `mcp-vid-${run}`;
+    const video = {
+      provider: 'youtube', ref: 'abcdefghij0', title: 'MR murmur', durationSec: 258, captions: true,
+      transcript: `A pansystolic murmur heard best at the apex, radiating to the axilla (run ${run}).`,
+      source: { origin: 'youtube', title: 'MR murmur', licence: 'youtube-embed', credit: 'Video: Heart Sounds on YouTube', from: 'https://www.youtube.com/watch?v=abcdefghij0', retrievedAt: '2026-12-12' },
+    };
+    await change(conn.access, 'import_video', { id, video });
+    const listed = await tool(conn.access, 'list_media', { kind: 'video' });
+    const rows = JSON.parse((listed.content[1].text as string).replace(/^[^[]*/, '')) as Json[];
+    expect(rows).toEqual(expect.arrayContaining([expect.objectContaining({ id, provider: 'youtube', durationSec: 258, video: expect.objectContaining({ id }) })]));
+    expect(listed.structuredContent.view.table.rows.find((r: string[]) => r[0] === id)?.[2]).toBe('youtube 4:18');
   });
 
   it('withdraws only with the code from the card, which the model never sees; a wrong code cancels', async () => {

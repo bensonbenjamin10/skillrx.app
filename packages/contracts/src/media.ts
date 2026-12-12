@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Sha256 } from './content-blocks';
 import { MediaSource } from './content-media';
+import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoTranscript } from './media-video';
 import { route } from './route';
 
 /**
@@ -84,6 +85,12 @@ export const AdminMedia = z.object({
   contentType: z.string(),
   variants: z.array(MediaVariant),
   provenance: z.record(z.string(), z.unknown()),
+  /** A video's host and the host's id; null for a picture. */
+  provider: z.enum(VIDEO_PROVIDERS).nullable(),
+  providerRef: z.string().nullable(),
+  /** A video's title and length; null for a picture. */
+  title: z.string().nullable(),
+  durationSec: z.number().int().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
@@ -106,4 +113,7 @@ export const mediaRoutes = {
   list: route({ method: 'GET', path: admin, response: AdminMediaList, admin: true }),
   get: route({ method: 'GET', path: `${admin}/:id`, params: MediaIdParams, response: AdminMedia, admin: true }),
   held: route({ method: 'POST', path: `${admin}/held`, body: HeldPicturesBody, response: HeldPicturesResponse, admin: true }),
+  importVideo: route({ method: 'PUT', path: `${admin}/videos/:id`, params: VideoIdParams, body: ImportVideoBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
+  playVideo: route({ method: 'POST', path: '/v1/topics/:topic/videos/:id/play', params: NoteVideoParams, body: PlayVideoBody, response: VideoGrant, auth: true }),
+  transcript: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/transcript', params: NoteVideoParams, response: VideoTranscript, auth: true }),
 } as const;

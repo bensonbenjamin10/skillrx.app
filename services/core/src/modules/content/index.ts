@@ -16,3 +16,4 @@ export {
   StorageFailure,
   type StoredObject,
 } from './service/media-ports';
+export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';

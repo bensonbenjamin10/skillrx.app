@@ -1,0 +1,3 @@
+ALTER TABLE "content"."media" ADD COLUMN "title" text;--> statement-breakpoint
+ALTER TABLE "content"."media" ADD COLUMN "duration_sec" integer;--> statement-breakpoint
+ALTER TABLE "content"."media" ADD CONSTRAINT "media_video_ck" CHECK ("content"."media"."kind" <> 'video' or ("content"."media"."provider" in ('youtube', 'cloudflare-stream', 'vimeo') and "content"."media"."provider_ref" is not null and "content"."media"."title" is not null and "content"."media"."duration_sec" > 0));

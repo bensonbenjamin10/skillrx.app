@@ -10,6 +10,8 @@ export interface MediaLibrary {
   bySha(sha256: string): Promise<MediaRecord | null>;
   /** Inserts a new entry with its audit row. False when the id or the sha256 is already taken (a race lost). */
   create(r: Omit<MediaRecord, 'createdAt' | 'updatedAt'>, actor: Actor, now: Date): Promise<boolean>;
+  /** A video the host has finished preparing: `processing` → `ready`. */
+  markReady(id: string, now: Date): Promise<void>;
   /** Newest first. */
   list(limit: number): Promise<MediaRecord[]>;
   /** The ready pictures among these files (by sha256), with the size, licence and credit they were imported with. */

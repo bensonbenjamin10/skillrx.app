@@ -24,6 +24,10 @@ export const toAdminMedia = (m: MediaRecord): AdminMedia => ({
   contentType: m.contentType,
   variants: m.variants,
   provenance: m.provenance,
+  provider: m.provider,
+  providerRef: m.providerRef,
+  title: m.title,
+  durationSec: m.durationSec,
   createdAt: m.createdAt.toISOString(),
   updatedAt: m.updatedAt.toISOString(),
 });
@@ -79,7 +83,7 @@ export class MediaService {
       throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not store the picture just now. Try again.');
     }
 
-    const record = { id, kind: 'image' as const, status: 'ready' as const, sha256, width: info.width, height: info.height, bytes: bytes.byteLength, contentType: info.contentType, variants, provenance: body.source };
+    const record = { id, kind: 'image' as const, status: 'ready' as const, sha256, width: info.width, height: info.height, bytes: bytes.byteLength, contentType: info.contentType, variants, provenance: body.source, provider: null, providerRef: null, title: null, durationSec: null };
     if (!(await this.library.create(record, actor, now))) {
       const raced = await this.existing(id, sha256);
       if (raced) return toAdminMedia(raced);

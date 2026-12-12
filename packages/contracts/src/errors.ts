@@ -43,6 +43,11 @@ export const ErrorCode = z.enum([
    * says the store plan already covers everything and where to manage it.
    */
   'STORE_PLAN_ACTIVE',
+  /**
+   * A video is still being prepared by its host (Stream encoding). The app shows the poster and "Video coming soon",
+   * and asks again later.
+   */
+  'VIDEO_NOT_READY',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);
