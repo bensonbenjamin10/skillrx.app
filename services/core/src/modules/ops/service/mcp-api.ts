@@ -6,6 +6,8 @@
 export interface ApiRequest {
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   path: string;
+  /** Query values, sent apart from the path (which never carries a query string) and encoded by the caller. */
+  query?: Record<string, string | number>;
   body?: unknown;
 }
 

@@ -20,6 +20,7 @@ export class InjectApiCaller implements ApiCaller {
     const res = await this.fastify.inject({
       method: req.method,
       url: req.path,
+      ...(req.query ? { query: Object.fromEntries(Object.entries(req.query).map(([k, v]) => [k, String(v)])) } : {}),
       headers: {
         authorization: `Bearer ${this.bearer}`,
         [TRACE_HEADER]: this.traceId,

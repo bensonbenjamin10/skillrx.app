@@ -161,7 +161,10 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(idx.structuredContent.view.facts.map((f: Json) => f.label)).toContain('Findable by meaning');
     const retry = await tool(conn.access, 'reindex_search', {});
     expect(retry.structuredContent.view.title).toMatch(/Retry refused passages for every note/);
-    expect((await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' })).isError).toBe(true);
+    const noTopic = await tool(conn.access, 'reindex_search', { topic: 'no-such-live-topic', mode: 'all' });
+    expect([noTopic.isError, noTopic.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Reported answers of Rx, read through the admin route with its limit as a query value.
+    expect((await tool(conn.access, 'list_rx_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported Rx answers');
     const me = await tool(conn.access, 'who_am_i');
     expect(me.structuredContent.view.facts.find((f: Json) => f.label === 'Trust line name').value).toBe('Connector Admin');
     expect(me.content[1].text).toContain(adminId);
@@ -215,6 +218,9 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect(pub.confirmed.structuredContent.view.title).toBe('Done');
     const live = await api('GET', `/v1/topics/${slug}`, undefined, doctorJwt);
     expect([live.status, live.json.trust.reviewedBy]).toEqual([200, 'Connector Admin']);
+    // One live note's index, by slug (a query value, never part of the path).
+    const one = await tool(conn.access, 'check_search_index', { topic: slug });
+    expect([one.isError ?? false, one.structuredContent.view.facts[0].label]).toEqual([false, 'Live notes indexed']);
   });
 
   it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {

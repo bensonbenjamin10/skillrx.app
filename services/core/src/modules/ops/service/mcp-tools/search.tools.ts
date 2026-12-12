@@ -14,7 +14,7 @@ const facts = (s: SearchIndexStatus) => [
 ];
 
 const statusOf = (api: Parameters<typeof callJson>[0], topic?: string) =>
-  callJson<SearchIndexStatus>(api, { method: 'GET', path: topic ? `/v1/admin/search/index?topic=${encodeURIComponent(topic)}` : '/v1/admin/search/index' });
+  callJson<SearchIndexStatus>(api, { method: 'GET', path: '/v1/admin/search/index', ...(topic ? { query: { topic } } : {}) });
 
 const checkIndex = readTool({
   name: 'check_search_index',
@@ -74,7 +74,7 @@ const listRxReports = readTool({
   tier: 'read',
   input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
   async run({ api }, { limit }) {
-    const { reports } = await callJson<RxReportList>(api, { method: 'GET', path: `/v1/admin/rx/reports?limit=${limit ?? 30}` });
+    const { reports } = await callJson<RxReportList>(api, { method: 'GET', path: '/v1/admin/rx/reports', query: { limit: limit ?? 30 } });
     return {
       summary: reports.length ? `${reports.length} reported answer${reports.length === 1 ? '' : 's'}, newest first.` : 'No answer of Rx has been reported.',
       view: {
