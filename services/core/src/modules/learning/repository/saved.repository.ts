@@ -2,14 +2,16 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { SavedKind, SavedLabelColour } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { savedItems, savedLabels } from '@skillrx/db/schema/learning';
-import { and, asc, count, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { ChangeResult, NewItem, NewLabelResult, RestoreResult, Saved, SaveResult, StoredItem, StoredLabel } from './saved';
+import type { ChangeResult, NewItem, NewLabelResult, RestoreItemResult, RestoreResult, Saved, SaveResult, StoredItem, StoredLabel } from './saved';
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's saved items and labels (the limits, and a label's use while it is deleted). */
 const SAVED_LOCK = 2301;
+/** How long a removed item can still be brought back. The board's Undo lasts seconds; a day covers a send that waited offline. */
+export const REMOVED_KEPT_MS = 24 * 60 * 60 * 1000;
 
 /** Kind and colour were checked by the contract (and by check constraints) before they were written. */
 const toItem = (r: typeof savedItems.$inferSelect): StoredItem => ({ ...r, kind: r.kind as SavedKind });
@@ -17,6 +19,9 @@ const toLabel = (r: typeof savedLabels.$inferSelect): StoredLabel => ({ ...r, co
 
 const mine = (doctorId: string) => eq(savedLabels.doctorId, doctorId);
 const inUse = (doctorId: string) => and(mine(doctorId), isNull(savedLabels.deletedAt));
+/** The doctor's items that are not removed: what is listed, counted and changed. */
+const kept = (doctorId: string) => and(eq(savedItems.doctorId, doctorId), isNull(savedItems.removedAt));
+const removed = (doctorId: string) => and(eq(savedItems.doctorId, doctorId), isNotNull(savedItems.removedAt));
 
 @Injectable()
 export class DrizzleSaved implements Saved {
@@ -30,12 +35,14 @@ export class DrizzleSaved implements Saved {
   private locked<T>(doctorId: string, work: (tx: Tx) => Promise<T>): Promise<T> {
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(${SAVED_LOCK}, hashtext(${doctorId}))`);
+      // Removed means removed: what was removed more than a day ago goes for good at the doctor's next write, an undo included.
+      await tx.delete(savedItems).where(and(removed(doctorId), lt(savedItems.removedAt, new Date(Date.now() - REMOVED_KEPT_MS))));
       return work(tx);
     });
   }
 
   async items(doctorId: string): Promise<StoredItem[]> {
-    const rows = await this.db.select().from(savedItems).where(eq(savedItems.doctorId, doctorId)).orderBy(desc(savedItems.createdAt), desc(savedItems.id));
+    const rows = await this.db.select().from(savedItems).where(kept(doctorId)).orderBy(desc(savedItems.createdAt), desc(savedItems.id));
     return rows.map(toItem);
   }
 
@@ -50,15 +57,16 @@ export class DrizzleSaved implements Saved {
       const [byId] = await tx.select().from(savedItems).where(eq(savedItems.id, item.id)).limit(1);
       if (byId && (byId.doctorId !== item.doctorId || byId.kind !== item.kind || byId.topicSlug !== item.topicSlug || byId.anchorId !== item.anchorId)) return { kind: 'conflict' };
       if (!(await labelUsable(tx, item.doctorId, item.labelId))) return { kind: 'label' };
-      const [prior] = byId ? [byId] : await tx.select().from(savedItems).where(sameAnchor).limit(1);
+      const [prior] = byId && !byId.removedAt ? [byId] : await tx.select().from(savedItems).where(and(sameAnchor, isNull(savedItems.removedAt))).limit(1);
       if (prior) {
         const { fromBlock, topicTitle, title, line, topicVersion } = item;
         const labelId = await labelAfter(tx, prior.labelId, item.labelId);
         const [row] = await tx.update(savedItems).set({ fromBlock, topicTitle, title, line, labelId, topicVersion, updatedAt: now }).where(eq(savedItems.id, prior.id)).returning();
         return { kind: 'saved', item: toItem(row!) };
       }
-      const [n] = await tx.select({ n: count() }).from(savedItems).where(eq(savedItems.doctorId, item.doctorId));
-      if (Number(n?.n ?? 0) >= max) return { kind: 'limit' };
+      if ((await itemsKept(tx, item.doctorId)) >= max) return { kind: 'limit' };
+      // Saving again what was removed is a new save, at the top of the list: the removed row in its way goes for good.
+      await tx.delete(savedItems).where(and(sameAnchor, isNotNull(savedItems.removedAt)));
       // The id is the app's: another doctor's same id written between the read and here (their lock, not ours) is a conflict.
       const [row] = await tx.insert(savedItems).values({ ...item, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: savedItems.id }).returning();
       return row ? { kind: 'saved', item: toItem(row) } : { kind: 'conflict' };
@@ -67,7 +75,7 @@ export class DrizzleSaved implements Saved {
 
   change(id: string, doctorId: string, patch: { labelId?: string | null; line?: string | null }, now: Date): Promise<ChangeResult> {
     return this.locked(doctorId, async (tx): Promise<ChangeResult> => {
-      const own = and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId));
+      const own = and(eq(savedItems.id, id), kept(doctorId));
       const [prior] = await tx.select({ id: savedItems.id, labelId: savedItems.labelId }).from(savedItems).where(own).limit(1);
       if (!prior) return { kind: 'absent' };
       if (patch.labelId !== undefined && !(await labelUsable(tx, doctorId, patch.labelId))) return { kind: 'label' };
@@ -78,9 +86,24 @@ export class DrizzleSaved implements Saved {
   }
 
   /** Under the lock too: a change or a save again of the same item never finds its row gone halfway. */
-  remove(id: string, doctorId: string): Promise<void> {
+  remove(id: string, doctorId: string, now: Date): Promise<void> {
     return this.locked(doctorId, async (tx) => {
-      await tx.delete(savedItems).where(and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId)));
+      const [item] = await tx.select({ id: savedItems.id }).from(savedItems).where(and(eq(savedItems.id, id), kept(doctorId))).limit(1);
+      if (!item) return;
+      // Only the last remove can be undone: the item removed before it goes for good.
+      await tx.delete(savedItems).where(removed(doctorId));
+      await tx.update(savedItems).set({ removedAt: now }).where(eq(savedItems.id, id));
+    });
+  }
+
+  restore(id: string, doctorId: string, max: number): Promise<RestoreItemResult> {
+    return this.locked(doctorId, async (tx): Promise<RestoreItemResult> => {
+      const [item] = await tx.select().from(savedItems).where(and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId))).limit(1);
+      if (!item) return { kind: 'absent' };
+      if (!item.removedAt) return { kind: 'restored', item: toItem(item) };
+      if ((await itemsKept(tx, doctorId)) >= max) return { kind: 'limit' };
+      const [row] = await tx.update(savedItems).set({ removedAt: null }).where(eq(savedItems.id, id)).returning();
+      return { kind: 'restored', item: toItem(row!) };
     });
   }
 
@@ -120,6 +143,11 @@ export class DrizzleSaved implements Saved {
       return { kind: 'label', label: toLabel(row!) };
     });
   }
+}
+
+async function itemsKept(tx: Tx, doctorId: string): Promise<number> {
+  const [r] = await tx.select({ n: count() }).from(savedItems).where(kept(doctorId));
+  return Number(r?.n ?? 0);
 }
 
 async function labelsInUse(tx: Tx, doctorId: string): Promise<number> {
