@@ -10,8 +10,8 @@ import { minutesOfDay, replay, weight, type DayMinutes } from './gap';
  * 2. Minutes: each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
  *    the doctor's reading pace once they have finished a note at a believable speed.
  * 3. Days: what is unread is laid end to end from today, a day holding the daily time (or the minutes the doctor set
- *    for that day: shorter, longer, or none on a day off); a topic longer than what is
- *    left of a day starts the next one, and what the doctor already read today counts against today's time first. So
+ *    for that day: shorter, longer, or none on a day off); a topic longer than what is left of a day starts the next
+ *    one, and what the doctor already read today counts against today's time first. So
  *    the plan is a catch-up plan whenever the doctor is behind, and moves in when they read ahead (D-46). A finished
  *    topic sits on the day it was finished; one finished before the plan started (an earlier plan, before a switch of
  *    stage or goal, R1-10) stays finished and takes no day.

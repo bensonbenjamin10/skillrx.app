@@ -227,6 +227,65 @@ every number:
        in about 3 ms (`dateInZone` and `readingDate` keep one formatter of each kind per time zone; before
        that it was 100 ms and 30 ms, review 4 L1).
 
+### Days of their own minutes, and something read first (Plan with Rx, the planner's part: R1-47)
+
+Plan with Rx lets a doctor set the minutes of particular days to come (a day off, a short night, a long Sunday) and
+choose one topic or one part of the book to read first. The planner can do both since R1-47. **Nothing fills these
+inputs yet** (the settings table and its routes are the next part), so no doctor's plan moves: with neither, the
+planner gives exactly what it gave before, which `equivalence.test.ts` holds against a kept copy of the planner as
+it was (`domain/testkit/one-number/`, main at f1c76f6; delete both with the first change that is meant to move a
+plan without settings).
+
+- **`PlanInput.set`**: the minutes of particular days by the doctor's date (a reading day, as every day of the plan
+  is), 0 for a day off, **days gone by included**. Every other day holds the daily time. `schedule` and `replay`
+  take the minutes of each day (`DayMinutes`: one number, or the day's own).
+- **A day gone by must be found at the minutes Today laid on it.** That is what keeps a past day's count from being
+  rewritten, so whoever fills `set` (the settings service) must keep it true: a doctor may change only days from
+  tomorrow on; a set day capped for a doctor with no plan is stored as capped on the day it is laid; and a change of
+  the daily time is recorded for the days before it. The planner itself knows nothing of entitlement or of the exam.
+- **Laying the days (rule 3):** a day off holds nothing and is passed over; a short day holds what fits, a long day
+  more. A topic that fills its day runs on through the days its minutes take, a day off among them not counted.
+- **Today:** `Plan.today` is `{ minutes, set, resumes }`: today's reading time, whether it differs from the daily
+  time, and on a day off the next day with reading time. On a day off nothing is laid on today and the status is
+  `dayOff`, whatever is read on it; `current` is the next unread topic. The order is `noTopics`, `pathDone`,
+  `dayOff`, `doneToday`, `ready`. **`dayOff` is not on the wire yet**: Today and the Path send it as `doneToday`
+  with the next topic (`wireStatus`, `today.ts`) until the contract and the app's boards take a day off.
+- **The count (rule 5), day by day at that day's minutes:**
+  - A day off asks nothing and counts for no note in hand. What is read on it is extra: the first topics read take
+    one owed topic off each (by the topic, whatever its length), and the rest is banked: a note that was in hand
+    for the rest of its days only, any other for its minutes.
+  - A short or long day is judged as any day, at its own minutes: what Today laid on it, what a read on it weighs
+    (`weight(m, c)`), what a banked day costs.
+  - A note longer than its day is counted in **minutes of days**: it is in hand while the minutes of the days it led
+    are short of its length, owed once after the day that reaches it, and finished early it saves the minutes of
+    the days it was still laid on. A note begun on a short day is still in hand the next morning. With one number
+    for every day these are the tests of before.
+  - A topic that is already owed is never the note in hand while it is no longer than the weight it was owed at,
+    so a run of short nights does not hide an owed note that is a little longer than a night (plan review, M3).
+  - What is read on the plan's first day is weighed at that day's minutes.
+- **`PlanInput.firsts`** (`domain/first.ts`): each choice of what to read first with the date it counts from (the
+  day after the doctor applied it), oldest first; an empty choice is a clear. The order on a day is a stable
+  partition: the taster, the chosen topics in path order, then the rest unchanged. **Every choice is kept**, and
+  each day gone by is replayed in the order the plan had on it, so choosing something first never re-judges the
+  past (without the history, followers themselves were shown behind in generated runs). On the day of the choice
+  what Today laid keeps its place, the chosen topics come next, and from the day after they lead. `Plan.queue`
+  keeps the path's order for what is read and takes what is unread in the plan's order.
+- **Held by tests** (`set-days.test.ts`, `set-days.cases.test.ts`, on the generated doctors of
+  `testkit/doctors.ts`: a strict follower, a by-the-clock reader and a skipper, with settings written over the
+  plan's days): a follower is never behind; no day gone by is re-judged by later reading, settings or reading
+  speed; the count never falls over a day with nothing read; with nothing read the count is what `schedule` had
+  finished by then (3,000 books over days off, short and long); and the fixed cases above. Each of 18 wrong builds
+  (the count at the daily time, long notes in days, no history of the choice, a day off paid through the bank
+  only, and the rest) makes a test fail.
+- KNOWN LIMITS, added:
+  - A note a minute longer than a short night takes the day after it too, however long that day is: `[16, 10, 10,
+    10]` over 15, 60, 30 lays the three tens on the third day. Today lays again each morning, so the doctor is not
+    misled on the day; the Path and the finish day can run a day late.
+  - A read is worth whole days of the day it was read on: a 20-minute note read ahead on a 15-minute night banks 30.
+  - After a choice of what to read first, a doctor who is already behind is asked the topics after the first N of
+    the new order (N the count), not after the very topics they owe: the count is of topics, not of which.
+  - No history of the daily time is in the planner itself; the settings service will keep one and pass it as `set`.
+
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
 doctor's pace (not the daily budget); `session.recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are still to rate. Today's top-level `recall` is the same count plus `answered` (ratings given in today's recall session), whatever the session holds: Today shows recall done (a tick) when `cards` is 0 and `answered` is not, and a doctor with no topic left today still reaches due cards from it ("Do your N due cards"); null when nothing is due and nothing was rated today. Both are null while `RECALL_IN_TODAY` is off; it is **on by default** since the Recall screens exist (R1-07), and kept as a switch so recall can be taken off Today (`false`); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield for the doctor's exam, or book order). `progress`
