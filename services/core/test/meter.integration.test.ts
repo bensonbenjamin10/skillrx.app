@@ -84,7 +84,7 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Meter Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook', edition: '1e', shortLabel: 'SF1', specialtyId: 'general-medicine' }, admin);
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } }, admin);
-  await call('PUT', `${A}/books/${book}/chapters/20`, { title: 'Fever of Unknown Origin', pages: { from: 134, to: 140 } }, admin);
+  await call('PUT', `${A}/books/${book}/chapters/20`, { title: 'Fever of Unknown Origin', pages: { from: 145, to: 151 } }, admin);
   const topic = structuredClone(fixture);
   topic.topic.slug = slug;
   topic.topic.book = book;

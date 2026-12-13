@@ -80,7 +80,7 @@ beforeAll(async () => {
   other = await signIn(otherPhone);
   await call('PATCH', '/v1/me', { displayName: 'Today Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Surgery fixture book', edition: '1e', shortLabel: 'SX1', specialtyId: 'general-surgery' }, admin);
-  for (const [n, title, from, to] of [[20, 'Fever of Unknown Origin', 134, 140], [128, 'Infective Endocarditis', 1027, 1040]] as const)
+  for (const [n, title, from, to] of [[20, 'Fever of Unknown Origin', 145, 151], [128, 'Infective Endocarditis', 1022, 1033]] as const)
     await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from, to } }, admin);
 });
 afterAll(async () => {

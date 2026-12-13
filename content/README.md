@@ -7,7 +7,8 @@ imported as a draft and signed off by hash (`docs/domains/content.md`, D-19).
 
 | File | What |
 | --- | --- |
-| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter names its `part` of the book ("Infectious diseases"), which the Library groups by, and carries a `verify` note: chapter numbers other than 20 and **all page ranges are unverified estimates** to be checked against the licensed copy before import. |
+| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter names its `part` of the book ("Infectious diseases"), which the Library groups by, and carries a `verify` note. Chapter numbers and pages come from the publisher's 21e contents (end = next chapter's start − 1); Benson checked the start pages against his print on 13 Dec 2026. DKA sits under ch 405, Complications. |
+| `medicine/harrisons-21e.contents.json` | The whole book's numbered contents (R1-61): 20 parts, their sections, 492 chapters with printed titles and start pages, the online-only items apart, its source and who checked it. Read by script from the publisher's contents PDF (script and PDF in the project files, `skillrx/content/harrisons-21e-contents/`). Checked by its own schema (server thread), so `content:validate` skips `*.contents.json`. |
 | `medicine/fever-of-unknown-origin.json` | **The taster** (Ch. 20). Carries the Welcome pearl and the "salmon rash, ferritin 8,000" quick check. |
 | `medicine/infective-endocarditis.json` | Duke-ISCID 2023, ESC 2023. |
 | `medicine/community-acquired-pneumonia.json` | ATS/IDSA 2019, ICS/NCCP 2012. |
@@ -19,7 +20,7 @@ Each topic is one import document (`schemaVersion: 2`, ADR-0008; converted from 
 positional part ids the API gives the live v1 versions, `r1…`, `i1…`, `p1…`, `s1…`, so nothing anchored moves) written in our own words from the textbook and the named
 guidelines: typed blocks with level-1 sections and minutes, pearls, traps, India blocks, an algorithm, tables, a
 summary, 5–6 in-note questions with the five-tab explanation (some with "Still confused?" decks), warm-up ids and
-cards. Segments: resident, PG, MBBS. Media is added per topic as planned in each `<slug>.media.md` (`docs/agents/content-media.md`; plan and reviews in the project files, `skillrx/design/reviews/pilot-media-plan*.md`): AKI has three pictures and a case lesson, IE a Janeway photo and CAP a labelled lobar X-ray (13 Dec 2026); an FUO picture and two short videos follow. Block-level page refs are left out until pages are verified. Level-1 heading text carries
+cards. Segments: resident, PG, MBBS. Media is added per topic as planned in each `<slug>.media.md` (`docs/agents/content-media.md`; plan and reviews in the project files, `skillrx/design/reviews/pilot-media-plan*.md`): AKI has three pictures and a case lesson, IE a Janeway photo and CAP a labelled lobar X-ray (13 Dec 2026); an FUO picture and two short videos follow. Block-level page refs are left out until each block's pages are checked in the print. Level-1 heading text carries
 no number: the reader numbers sections. Drafting model: `claude-opus-5-5`; no review model has run yet.
 
 ## Validate

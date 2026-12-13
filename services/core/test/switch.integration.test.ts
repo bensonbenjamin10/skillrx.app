@@ -1,5 +1,5 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { addDays, indiaToday, TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -113,7 +113,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
 
   it('previews a switch to PG aspirant with NEET PG on a date of their own: the new goal and Today, nothing saved', async () => {
     const before = { profile: await profile(), today: await today() };
-    const date = addDays(indiaToday(new Date()), 250);
+    const date = addDays(readingDate(new Date(), 'Asia/Kolkata'), 250);
     const p = await preview({ segment: 'pg', examId: 'neet-pg', targetDate: date, dailyMinutes: 45 });
     expect(p.status, JSON.stringify(p.json)).toBe(200);
     expect(p.json).toMatchObject({ changed: true, restarts: true, topicsKept: 1, topicsElsewhere: 0 });
@@ -130,7 +130,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
   });
 
   it('the preview refuses what onboarding refuses, and an unchanged goal is not a change', async () => {
-    const passed = await preview({ segment: 'pg', examId: 'neet-pg', targetDate: addDays(indiaToday(new Date()), -1) });
+    const passed = await preview({ segment: 'pg', examId: 'neet-pg', targetDate: addDays(readingDate(new Date(), 'Asia/Kolkata'), -1) });
     expect(passed.json.error).toMatchObject({ code: 'VALIDATION_FAILED', message: 'The exam date must be in the future.' });
     expect((await preview({ segment: 'pg', examId: 'exit-exam' })).json.error.message).toBe('Exit exam is not an exam for PG aspirant.');
     expect((await preview({ segment: 'resident', residencyYear: null })).json.error.message).toBe('Choose your year of residency.');
@@ -141,7 +141,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
   });
 
   it('confirms the switch: the goal is saved, Today re-plans, the taster stays finished, one history row', async () => {
-    const date = addDays(indiaToday(new Date()), 250);
+    const date = addDays(readingDate(new Date(), 'Asia/Kolkata'), 250);
     const finishedAt = (await call('GET', `${FUO}/state`)).json.completedAt;
     const completedAt = (await profile()).completedAt;
     const r = await call('PUT', '/v1/path/profile', { segment: 'pg', examId: 'neet-pg', targetDate: date, dailyMinutes: 45, complete: true });
@@ -192,7 +192,7 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
   });
 
   it('two switches at once both land, one after the other, and the history chains', async () => {
-    const date = addDays(indiaToday(new Date()), 300);
+    const date = addDays(readingDate(new Date(), 'Asia/Kolkata'), 300);
     const [a, b] = await Promise.all([
       call('PUT', '/v1/path/profile', { targetDate: date, dailyMinutes: 60, complete: true }),
       call('PUT', '/v1/path/profile', { examId: 'ini-cet', complete: true }),
