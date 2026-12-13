@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type ReaderLayout, type RecallLayout, type SheetLayout } from './layout';
-import { panelFitsFor } from './panel';
+import { besidePanelFor, panelFitsFor, type BesidePanel } from './panel';
 
 /** The layout for the current window. Re-renders on rotate and resize (iPad windows, browser windows). */
 export function useLayout(kind: ContentKind = 'feed', aside = false): Layout {
@@ -94,4 +94,10 @@ export function useChipsPerRow(count: number, kind: ContentKind, aside = false):
 export function usePanelFits(): boolean {
   const { width, height } = useWindowDimensions();
   return panelFitsFor(width, height, Platform.OS === 'web');
+}
+
+/** Where the web page stands beside a panel in the current window ({@link besidePanelFor}). */
+export function useBesidePanel(): BesidePanel {
+  const { width, height } = useWindowDimensions();
+  return besidePanelFor(width, appLayoutFor(width, height, Platform.OS === 'web').contentWidth);
 }

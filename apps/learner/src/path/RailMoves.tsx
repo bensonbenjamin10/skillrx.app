@@ -31,7 +31,7 @@ export function RailMoves({ moves, rest }: Props) {
 }
 
 const styles = StyleSheet.create({
-  box: { marginTop: space.sm, paddingHorizontal: space.md, paddingVertical: space.xs, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, backgroundColor: color.tealTint },
+  box: { marginTop: space.sm, paddingHorizontal: space.md, paddingVertical: space.xs, borderWidth: 1, borderColor: color.border, borderRadius: radius.card, backgroundColor: color.tealWash },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 36 },
   title: { flex: 1, minWidth: 0, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   was: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted, textDecorationLine: 'line-through' },

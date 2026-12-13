@@ -4,8 +4,8 @@ import { WEEKS_MAX_ENTRIES } from '@skillrx/contracts';
 import { color, font, type } from '@skillrx/tokens';
 import { Screen } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../../checkout/useSubscribe';
 import { leaveApplied } from '../../me/weeks/useWeeksWrite';
 import { PlansSheet } from '../../meter/PlansSheet';
@@ -36,6 +36,12 @@ export interface PlanPanelHost {
 
 export type Applying = { state: 'idle' } | { state: 'busy' } | { state: 'failed'; text: string; cause: 'offline' | 'moved' | 'stale' | 'other' | 'plans' };
 
+/** The browser tab's name on a screen of its own; beside the Path the page keeps its own (review L). */
+function ScreenTitle() {
+  usePageTitle('Plan with Rx');
+  return null;
+}
+
 /**
  * Plan with Rx (boards PlanAsk*, PlanPreviewPhone, PlanStates; D-53, D-67): three questions, then what would change,
  * then Apply. Rx only proposes; the doctor applies (ADR-0018). Every sentence is the server's preview; the app adds
@@ -43,16 +49,29 @@ export type Applying = { state: 'idle' } | { state: 'busy' } | { state: 'failed'
  * back to where she came from, which says "Your weeks are changed." with Undo.
  */
 export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: PlanPanelHost }) {
+  // Opened beside the Path, the panel takes the focus, named, so a keyboard and a screen reader land in it (review M3).
+  const region = useRef<ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    if (panel && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+  }, [panel]);
+  const flow = <PlanFlow start={start} panel={panel} />;
   return (
     <PlanInPanel.Provider value={!!panel}>
-      <PlanFlow start={start} panel={panel} />
+      {panel ? (
+        <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={styles.region}>
+          {flow}
+        </View>
+      ) : (
+        <>
+          <ScreenTitle />
+          {flow}
+        </>
+      )}
     </PlanInPanel.Provider>
   );
 }
 
 function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost }) {
-  // Beside the Path the page keeps its own title.
-  usePageTitle(panel ? 'Path' : 'Plan with Rx');
   const close = panel ? panel.onClose : leave;
   const { client } = useSession();
   const f = usePlanFlow(start);
@@ -70,6 +89,14 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   const options = f.weeks?.options ?? null;
   const anchor = f.load.state === 'ready' ? f.load.anchor : null;
   const grid = useMemo(() => (options ? daysGrid(options, shownWeeks, anchor) : []), [options, shownWeeks, anchor]);
+  // Escape closes the panel beside the Path, as ✕ does (review L), unless the plans sheet is over it.
+  useEffect(() => {
+    const doc = (globalThis as { document?: { addEventListener: (t: string, f: (e: { key: string }) => void) => void; removeEventListener: (t: string, f: (e: { key: string }) => void) => void } }).document;
+    if (!panel || Platform.OS !== 'web' || !doc || plans) return;
+    const onKey = (e: { key: string }) => e.key === 'Escape' && panel.onClose();
+    doc.addEventListener('keydown', onKey);
+    return () => doc.removeEventListener('keydown', onKey);
+  }, [panel, plans]);
   const plansSheet = <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />;
   // Beside the Path, the preview that is on screen marks the weeks it would change on the rail (board PlanTablet).
   const onRail = f.step === 'final' && f.preview.state === 'ready' && f.preview.fresh && f.preview.preview.changed ? f.preview.preview : null;
@@ -196,5 +223,6 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
 }
 
 const styles = StyleSheet.create({
+  region: { flex: 1, outlineStyle: 'none' } as object,
   lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
 });

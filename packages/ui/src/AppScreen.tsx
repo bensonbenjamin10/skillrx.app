@@ -6,7 +6,7 @@ import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
 import { SkipLink } from './SkipLink';
 import { APP_PANEL_WIDTH } from './panel';
-import { useAppLayout } from './useLayout';
+import { useAppLayout, useBesidePanel } from './useLayout';
 
 export interface AppScreenProps {
   children: ReactNode;
@@ -27,7 +27,8 @@ export interface AppScreenProps {
   overlay?: ReactNode;
   /**
    * A panel at the right, the window's full height (Plan with Rx beside the Path, boards PlanTablet and PlanWeb): the
-   * page and its island are laid out for the window less the panel. Only where `usePanelFits()`.
+   * page and its island are laid out for the window less the panel. Only where `usePanelFits()`. A page that can have
+   * one passes `null` while it is closed, so opening it never mounts the page again.
    */
   panel?: ReactNode;
 }
@@ -82,6 +83,9 @@ function useKeyboardUp(): boolean {
  */
 export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
+  // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
+  const beside = useBesidePanel();
+  const placed = web && !!panel;
   const keyboard = useKeyboardUp();
   const top = l.top;
   const pad = { paddingHorizontal: l.gutter, paddingTop: top };
@@ -129,7 +133,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       >
         {/* Always this slot, filled or not, so the page under it is never mounted again when the window changes shape. */}
         {inScroll ? (
-          <View style={l.navPinned ? pinned : null} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
+          <View style={[l.navPinned ? pinned : null, placed ? { paddingLeft: 2 * beside.islandShift } : null]} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
             {l.navPinned ? <View pointerEvents="none" style={fade} /> : null}
             {nav('island')}
           </View>
@@ -139,7 +143,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           ref={page}
           role={web ? 'main' : undefined}
           tabIndex={web ? -1 : undefined}
-          style={[styles.page, header ? styles.headed : null, { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
+          style={[styles.page, header ? styles.headed : null, placed ? { alignSelf: 'flex-start', marginLeft: beside.left, width: beside.width } : { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
         >
           {header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
@@ -176,15 +180,17 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       )}
     </PageFocus.Provider>
   );
-  // Only a page with a panel gets the row: every other screen's tree stays as it was (the web shell's island, its one
-  // [role=main] and the tab layers depend on it). The panel stands outside the page's main.
-  if (!panel) return screen;
+  // Only a page that can have a panel gets the row: every other screen's tree stays as it was (the web shell's island,
+  // its one [role=main] and the tab layers depend on it). The panel stands outside the page's main.
+  if (panel === undefined) return screen;
   return (
     <View style={[styles.root, styles.row]}>
       {screen}
-      <SafeAreaView style={styles.panel} edges={['top', 'right', 'bottom']}>
-        {panel}
-      </SafeAreaView>
+      {panel ? (
+        <SafeAreaView style={styles.panel} edges={['top', 'right', 'bottom']}>
+          {panel}
+        </SafeAreaView>
+      ) : null}
     </View>
   );
 }
