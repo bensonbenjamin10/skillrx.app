@@ -1,0 +1,48 @@
+/* Shared pieces of every section: the column, kickers, headings and the three buttons. */
+.wrap {
+  width: 100%;
+  padding-inline: var(--gutter-phone);
+  margin-inline: auto;
+}
+@media (min-width: 600px) { .wrap { padding-inline: var(--gutter-portrait); } }
+@media (min-width: 1024px) { .wrap { padding-inline: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); } }
+
+.kicker {
+  font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--teal-text);
+}
+.kickerOnInk { composes: kicker; color: var(--mint); }
+
+.h2 {
+  font-family: var(--font-head), sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -.015em;
+  color: var(--ink); text-wrap: balance; font-size: 28px;
+}
+@media (min-width: 600px) { .h2 { font-size: 36px; } }
+@media (min-width: 1024px) { .h2 { font-size: 40px; } }
+@media (min-width: 1280px) { .h2 { font-size: 44px; } }
+.h2OnInk { composes: h2; color: var(--surface); }
+@media (min-width: 600px) { .h2OnInk { font-size: 40px; } }
+@media (min-width: 1024px) { .h2OnInk { font-size: 44px; } }
+@media (min-width: 1280px) { .h2OnInk { font-size: 48px; } }
+
+.sub { font-size: 17px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 600px) { .sub { font-size: 18px; } }
+
+.section { padding-block: 48px; }
+@media (min-width: 600px) { .section { padding-block: 88px; } }
+@media (min-width: 1024px) { .section { padding-block: 96px; } }
+@media (min-width: 1280px) { .section { padding-block: 112px; } }
+
+.btn {
+  flex: 1 1 0; min-width: 0; height: 52px; padding: 0 20px; border-radius: 14px;
+  font-size: 16px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btnPrimary { composes: btn; background: var(--teal); color: var(--surface); border: 1px solid var(--teal); }
+.btnPrimary:hover { background: var(--teal-text); border-color: var(--teal-text); color: var(--surface); }
+.btnOutline { composes: btn; background: var(--surface); color: var(--ink); border: 1.5px solid var(--control); }
+.btnOutline:hover { border-color: var(--ink); color: var(--ink); }
+.btnOnInk { composes: btn; background: transparent; color: var(--surface); border: 1px solid var(--ghost-edge); }
+.btnOnInk:hover { border-color: var(--surface); color: var(--surface); }
+.btnRow { display: flex; gap: 12px; }

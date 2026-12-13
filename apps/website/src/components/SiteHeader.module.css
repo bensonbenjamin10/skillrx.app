@@ -1,0 +1,21 @@
+.header {
+  position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.bar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (min-width: 600px) { .bar { height: 76px; } }
+.nav { display: flex; align-items: center; gap: 20px; }
+@media (min-width: 1024px) { .nav { gap: 32px; } }
+.link, .signIn {
+  display: none; height: 44px; align-items: center; white-space: nowrap; text-decoration: none; font-size: 15px;
+}
+@media (min-width: 720px) { .link, .signIn { display: flex; } }
+.link { font-weight: 500; color: var(--text); }
+.link:hover { color: var(--ink); }
+.signIn { font-weight: 600; color: var(--ink); }
+.signIn:hover { color: var(--teal-text); }
+.start {
+  height: 44px; padding: 0 16px; border-radius: 12px; background: var(--teal); color: var(--surface);
+  font-size: 15px; font-weight: 600; display: flex; align-items: center; white-space: nowrap; text-decoration: none;
+}
+@media (min-width: 600px) { .start { padding: 0 20px; } }
+.start:hover { background: var(--teal-text); color: var(--surface); }

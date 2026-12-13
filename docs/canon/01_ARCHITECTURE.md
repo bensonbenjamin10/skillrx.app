@@ -5,6 +5,7 @@
 ```
 apps/learner      Expo + RN-Web: iOS, Android (phone and tablet), web
 apps/console      Next.js: content review, curriculum, plans, support
+apps/website      Next.js, server-rendered: the public site at skillrx.app; public API routes only (ADR-0020)
 services/core     NestJS on Fastify: the only API and the only DB client
 packages/db       Drizzle schema and generated migrations (single owner)
 packages/contracts  zod schemas for every /v1 route; the client-server seam
