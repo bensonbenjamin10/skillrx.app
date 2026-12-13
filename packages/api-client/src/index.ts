@@ -8,7 +8,10 @@ export class ApiCallError extends Error {
     message: string,
     readonly status: number,
     readonly traceId: string | null,
-    /** VALIDATION_FAILED on a structured body (a content import): each problem with its path. */
+    /**
+     * VALIDATION_FAILED on a structured body (a content import): each problem with its path. BAD_RESPONSE on a
+     * response that broke its contract: where it broke (`badResponseIssues`: paths and the kind of fault, never a value).
+     */
     readonly issues: ReadonlyArray<{ path: string; message: string }> = [],
     /** CODE_INVALID: tries left at the sign-in code ("2 tries left"); 0 means locked out for now. */
     readonly triesLeft: number | null = null,
@@ -34,6 +37,38 @@ export interface ClientOptions {
   headers?: Record<string, string>;
   /** `include` on the web, so the browser sends and keeps the httpOnly refresh cookie (path /v1/auth only). */
   credentials?: RequestCredentials;
+  /** Told of each response that broke its contract. Default: one console warning, `BAD_RESPONSE` and the report. */
+  onBadResponse?: (report: BadResponseReport) => void;
+}
+
+/** A response that did not match its contract: which route, and which fields. It carries no value from the response. */
+export interface BadResponseReport {
+  method: string;
+  /** The route's path as declared (`/v1/topics/:slug`), not as filled. */
+  path: string;
+  status: number;
+  traceId: string | null;
+  issues: ReadonlyArray<{ path: string; message: string }>;
+}
+
+const MAX_ISSUES = 10;
+/**
+ * Where a response broke its contract, for a log a person can act on: each field's path (list positions as `[]`, so
+ * a fault in every row is one line) and the kind of fault (zod's code, and the type the contract expects). Nothing
+ * of what the server sent is copied: a response can hold a doctor's own words.
+ */
+export function badResponseIssues(error: z.ZodError): Array<{ path: string; message: string }> {
+  const seen = new Set<string>();
+  const out: Array<{ path: string; message: string }> = [];
+  for (const issue of error.issues) {
+    const path = issue.path.map((p) => (typeof p === 'number' ? '[]' : String(p))).join('.') || '(root)';
+    const expected = 'expected' in issue && typeof issue.expected === 'string' ? `: expected ${issue.expected}` : '';
+    const message = `${issue.code}${expected}`;
+    if (seen.has(`${path} ${message}`)) continue;
+    seen.add(`${path} ${message}`);
+    if (out.length < MAX_ISSUES) out.push({ path, message });
+  }
+  return out;
 }
 
 type AnyRoute = Route<z.ZodType, z.ZodType | undefined, z.ZodType | undefined>;
@@ -79,7 +114,13 @@ export async function call<R extends AnyRoute>(
     throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId);
   }
   const parsed = r.response.safeParse(json);
-  if (!parsed.success) throw new ApiCallError('BAD_RESPONSE', 'response did not match its contract', res.status, traceId);
+  if (!parsed.success) {
+    const issues = badResponseIssues(parsed.error);
+    const report: BadResponseReport = { method: r.method, path: r.path, status: res.status, traceId, issues };
+    if (opts.onBadResponse) opts.onBadResponse(report);
+    else console.warn('BAD_RESPONSE', JSON.stringify(report));
+    throw new ApiCallError('BAD_RESPONSE', 'response did not match its contract', res.status, traceId, issues);
+  }
   return parsed.data as ResOf<R>;
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ApiCallError, createClient } from './index';
+import { z } from 'zod';
+import { ApiCallError, badResponseIssues, createClient, type BadResponseReport } from './index';
 
 const fakeFetch = (status: number, body: unknown, headers: Record<string, string> = {}) =>
   (async () => new Response(JSON.stringify(body), { status, headers })) as typeof fetch;
@@ -17,8 +18,40 @@ describe('api client', () => {
     await expect(c.ops.health()).rejects.toMatchObject({ code: 'DEPENDENCY_UNAVAILABLE', traceId: 't-1', status: 503 });
   });
   it('rejects a response that breaks its contract', async () => {
-    const c = createClient({ baseUrl: 'http://x', fetch: fakeFetch(200, { status: 'fine' }) });
+    const c = createClient({ baseUrl: 'http://x', fetch: fakeFetch(200, { status: 'fine' }), onBadResponse: () => undefined });
     await expect(c.ops.health()).rejects.toBeInstanceOf(ApiCallError);
+  });
+  it('names the route and the fields of a response that breaks its contract, and none of its values', async () => {
+    const reports: BadResponseReport[] = [];
+    const c = createClient({
+      baseUrl: 'http://x',
+      fetch: fakeFetch(200, { status: 'a-secret-value', database: 7 }, { 'x-trace-id': 't-9' }),
+      onBadResponse: (r) => reports.push(r),
+    });
+    const e = await c.ops.health().then(
+      () => null,
+      (x: unknown) => x as ApiCallError,
+    );
+    expect(e).toMatchObject({ code: 'BAD_RESPONSE', status: 200 });
+    expect(reports).toHaveLength(1);
+    expect(reports[0]).toMatchObject({ method: 'GET', path: '/v1/health', status: 200 });
+    const paths = reports[0]!.issues.map((i) => i.path);
+    expect(paths).toEqual(expect.arrayContaining(['status', 'database', 'version']));
+    expect(e!.issues).toEqual(reports[0]!.issues);
+    expect(JSON.stringify(reports[0])).not.toContain('a-secret-value');
+    expect(JSON.stringify(reports[0])).not.toContain('7');
+  });
+  it('says a fault in every row of a list once, and at most ten faults', () => {
+    const rows = z.object({ rows: z.array(z.object({ id: z.string(), n: z.number() })) });
+    const bad = rows.safeParse({ rows: Array.from({ length: 40 }, () => ({ id: 5, n: 'x' })) });
+    expect(bad.success).toBe(false);
+    expect(badResponseIssues(bad.error!)).toEqual([
+      { path: 'rows.[].id', message: 'invalid_type: expected string' },
+      { path: 'rows.[].n', message: 'invalid_type: expected number' },
+    ]);
+    const wide = z.object(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}`, z.string()])));
+    expect(badResponseIssues(wide.safeParse({}).error!)).toHaveLength(10);
+    expect(badResponseIssues(z.string().safeParse(3).error!)).toEqual([{ path: '(root)', message: 'invalid_type: expected string' }]);
   });
   it('sends the bearer token when signed in', async () => {
     let auth: string | null = null;

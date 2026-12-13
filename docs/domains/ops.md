@@ -160,6 +160,12 @@ does not serve.
 
 - Every response carries `x-trace-id`; a caller's id is kept only if it matches `[A-Za-z0-9-]{8,64}`.
 - Every failure is an `ApiError` with a typed `code` and the same trace id, and is logged as one JSON line with both.
+- A client that gets a response which breaks its contract (`BAD_RESPONSE` in `packages/api-client`) says which
+  route and which fields: one warning, `BAD_RESPONSE` and a JSON report (method, the route's declared path, status,
+  trace id, and up to ten `{ path, message }` with list positions as `[]` and zod's code, such as
+  `rows.[].id` / `invalid_type: expected string`). The same list is on the thrown `ApiCallError.issues`. Nothing of
+  what the server sent is copied, because a response can hold a doctor's own words. A host can take the report
+  itself with the client's `onBadResponse` option (R1-75).
 - Admin audit: until ops has its platform audit log, each context records its own admin writes in its own schema and
   serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`). Ops will gather them through
   those services, never by reading their tables.
