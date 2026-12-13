@@ -337,6 +337,7 @@ describe('an admin connects Claude and runs content work through it', () => {
       expect(names.filter((n) => /^(upsert|import|replace|discard|publish|withdraw|set_|confirm)/.test(n))).toEqual([]);
       const refused = await tool(conn.access, 'upsert_book', { slug: book, title: 'X', edition: '1e', shortLabel: 'X', specialtyId: 'general-medicine' }, readOnly);
       expect(refused.isError).toBe(true);
+      expect((await tool(conn.access, 'try_ask_rx', { question: 'What is a fixture?' }, readOnly)).isError).toBe(true);
       expect((await mcp(conn.access, 'tools/list', {}, off)).status).toBe(404);
       expect((await inject(off, { method: 'GET', url: '/.well-known/oauth-authorization-server' })).statusCode).toBe(404);
       expect((await mcp(conn.access, 'tools/list', {}, demoted)).status).toBe(401);

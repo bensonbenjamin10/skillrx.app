@@ -1,6 +1,8 @@
 # ADR-0015 — A connector tool may run the admin's own doctor action without a preview
 
-- **Status:** Proposed (claude, server stream, 2026-12-13; to be accepted by Benson)
+- **Status:** Accepted for `try_ask_rx` (Benson, 13 Dec 2026, 10:02 IST, on a decision card: "Allow it" to "Allow the admin
+  tool to ask Rx test questions without a confirm step each time?"; Decision Log D-48). Another tool of this kind is asked of
+  him again.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 
@@ -26,7 +28,8 @@ learner or another admin sees changes, and there is nothing to preview that the 
    among what the app can do.
 3. Like a write, it is **neither listed nor callable while writes are off**.
 4. The call log (ADR-0004 §8) records each call under the tool's own name.
-5. The first and only such tool is `try_ask_rx`. A new one needs a line in `docs/domains/ops.md` naming what it spends.
+5. The first and only such tool is `try_ask_rx`. A new one needs Benson's yes and a line in `docs/domains/ops.md` naming
+   what it spends.
    Anything that changes content, another doctor's data, money or entitlements stays a previewed write.
 
 ## Consequences
