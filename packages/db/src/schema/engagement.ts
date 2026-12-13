@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
-import { check, date, index, pgSchema, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { check, date, index, integer, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
-/** The engagement context owns this schema: Rx's daily reminder and, later, nudges. No other context reads it. */
+/** The engagement context owns this schema: Rx's daily reminder, the website's waitlist and, later, nudges. No other context reads it. */
 export const engagement = pgSchema('engagement');
 
 /**
@@ -37,5 +37,51 @@ export const reminders = engagement.table(
     uniqueIndex('reminders_doctor_day_uq').on(t.doctorId, t.readingDay),
     index('reminders_day_idx').on(t.readingDay),
     check('reminders_status_ck', sql`${t.status} in ('claimed', 'sending', 'sent', 'failed', 'skipped')`),
+  ],
+);
+
+/**
+ * The website's "Tell me when it opens" list (ADR-0022): one row per phone number and specialty. Not a doctor's row:
+ * a visitor with no account typed the number. `phone_key` is a keyed hash of the number (the key is the server's
+ * WAITLIST_KEY, fixed, so the same number always finds its row to be taken off); `phone_sealed` is the number itself,
+ * encrypted with the same secret (AES-256-GCM), read only to send the one message. `notified_at` is set when that
+ * message went; the row is deleted a little after, and every row is deleted 18 months after it was last asked for
+ * (joining again renews it), sent or not. The sealed number is bound to its `phone_key`, so it cannot be moved to
+ * another row.
+ */
+export const waitlist = engagement.table(
+  'waitlist',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    phoneKey: text('phone_key').notNull(),
+    phoneSealed: text('phone_sealed').notNull(),
+    /** curriculum's specialty id, without a foreign key (the catalogue lives in code). */
+    specialtyId: text('specialty_id').notNull(),
+    /** The date of the consent wording the visitor ticked (contracts `WaitlistConsentVersion`). */
+    consentVersion: date('consent_version', { mode: 'string' }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    notifiedAt: timestamp('notified_at', { withTimezone: true }),
+  },
+  (t) => [uniqueIndex('waitlist_phone_specialty_uq').on(t.phoneKey, t.specialtyId), index('waitlist_specialty_idx').on(t.specialtyId), index('waitlist_created_idx').on(t.createdAt)],
+);
+
+/**
+ * How many waitlist requests came in an India day: joins per network address (`address`) and in all (`all`), and
+ * leaves per address (`leave`, a separate share so a flood of joins never stops a number leaving). The list's
+ * only guard against a flood, since the website has no sign-in. `key` is a keyed hash whose key changes every day,
+ * never an address; for `all` it is empty. A day's rows are deleted once the day is over.
+ */
+export const waitlistCounts = engagement.table(
+  'waitlist_counts',
+  {
+    day: date('day').notNull(),
+    kind: text('kind').notNull(),
+    key: text('key').notNull(),
+    count: integer('count').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.day, t.kind, t.key] }),
+    check('waitlist_counts_kind_ck', sql`${t.kind} in ('address', 'all', 'leave')`),
+    check('waitlist_counts_count_ck', sql`${t.count} >= 0`),
   ],
 );

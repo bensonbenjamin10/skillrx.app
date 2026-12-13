@@ -26,6 +26,7 @@ import { VideoService } from './service/video.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
+import { VersionSummaryFill } from './service/version-summary-fill.service';
 import { SearchIndexer } from './service/search-indexer.service';
 import { SearchIndexService } from './service/search-index.service';
 import { SearchProbeService } from './service/search-probe.service';
@@ -46,6 +47,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     AnswerKeyService,
     CardMaterialService,
     TopicMapService,
+    VersionSummaryFill,
     DraftsService,
     PublishingService,
     BooksService,

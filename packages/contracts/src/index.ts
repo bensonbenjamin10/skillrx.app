@@ -9,6 +9,7 @@ export * from './path-plan';
 export * from './path-weeks';
 export * from './path-weeks-preview';
 export * from './content';
+export * from './book-contents';
 export * from './media';
 export * from './media-video';
 export * from './learning';
@@ -29,6 +30,7 @@ export * from './highlights';
 export * from './account';
 export * from './company';
 export * from './public-site';
+export * from './public-waitlist';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';

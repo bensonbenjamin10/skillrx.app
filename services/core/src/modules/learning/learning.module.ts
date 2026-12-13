@@ -26,7 +26,7 @@ import { RX_DEMO } from './repository/rx-demo';
 import { DrizzleRxDemo } from './repository/rx-demo.repository';
 import { AskDemoScheduler } from './service/ask-demo.scheduler';
 import { AskDemoService } from './service/ask-demo.service';
-import { WebsiteKeyGuard } from './http/website-key.guard';
+import { WebsiteKeyGuard } from '../../platform/website-key.guard';
 import { DrizzleRxAsks } from './repository/rx-asks.repository';
 import { AskRxService } from './service/ask-rx.service';
 import { DrizzleProgress } from './repository/progress.repository';

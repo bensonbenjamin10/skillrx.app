@@ -41,6 +41,10 @@ jobs:
       # CLAUDE.md §3: architecture rules, then types, lint and unit tests.
       - name: Rules (layering, cross-context, vendors, size budgets, device shape, migrations journal)
         run: pnpm rules
+      # The content pack: every topic against the import contract, the book's contents file against its rules and its
+      # recorded hash, and book.json's chapters against the contents (docs/domains/content.md).
+      - name: Content pack is valid
+        run: pnpm content:validate
       - run: pnpm turbo run typecheck lint test
 
       # Schema is code: the checked-in migrations must match the schema exactly.

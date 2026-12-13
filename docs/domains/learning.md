@@ -583,7 +583,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
 A visitor to skillrx.app, with no account, types a question about one line of one note and Rx answers it. This is the
 only public route that spends model calls, so everything about it is a limit. Contract:
 `packages/contracts/src/public-site.ts` (`ASK_DEMO`, `AskDemoBody`, `AskDemoResponse`, `routes.publicSite.askDemo`).
-Code: `http/ask-demo.controller.ts`, `http/website-key.guard.ts`, `service/ask-demo.service.ts`,
+Code: `http/ask-demo.controller.ts`, `platform/website-key.guard.ts` (shared with the waitlist, ADR-0022), `service/ask-demo.service.ts`,
 `service/ask-demo.scheduler.ts`, `domain/rx-demo.ts`, `repository/rx-demo*.ts`.
 
 | Route | Behaviour |

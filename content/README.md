@@ -7,8 +7,9 @@ imported as a draft and signed off by hash (`docs/domains/content.md`, D-19).
 
 | File | What |
 | --- | --- |
-| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter names its `part` of the book ("Infectious diseases"), which the Library groups by, and carries a `verify` note. Chapter numbers and pages come from the publisher's 21e contents (end = next chapter's start − 1); Benson checked the start pages against his print on 13 Dec 2026. DKA sits under ch 405, Complications. |
-| `medicine/harrisons-21e.contents.json` | The whole book's numbered contents (R1-61): 20 parts, their sections, 492 chapters with printed titles and start pages, the online-only items apart, its source and who checked it. Read by script from the publisher's contents PDF (script and PDF in the project files, `skillrx/content/harrisons-21e-contents/`). Checked by its own schema (server thread), so `content:validate` skips `*.contents.json`. |
+| `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter carries its title and `part` exactly as printed ("Infectious Diseases"), which the Library groups by, and a `verify` note; `content:validate` holds title, part and pages equal to the contents file's. Chapter numbers and pages come from the publisher's 21e contents (end = next chapter's start − 1); Benson checked the start pages against his print on 13 Dec 2026. DKA sits under ch 405, Complications. |
+| `medicine/harrisons-21e.contents.json` | The whole book's numbered contents (R1-61): 20 parts, their sections, 492 chapters with printed titles and start pages, the online-only items apart, its source and who checked it. Read by script from the publisher's contents PDF (script and PDF in the project files, `skillrx/content/harrisons-21e-contents/`). `content:validate` checks it against its schema and rules (`packages/contracts/src/book-contents.ts`: numbers with no gap, rising start pages, counts) and against the hash beside it. |
+| `medicine/harrisons-21e.contents.sha256` | The hash of the contents file as the server reads it. Change it in the same commit as the file (`content:validate` prints the new one); an admin confirms this hash when the contents are imported. |
 | `medicine/fever-of-unknown-origin.json` | **The taster** (Ch. 20). Carries the Welcome pearl and the "salmon rash, ferritin 8,000" quick check. |
 | `medicine/infective-endocarditis.json` | Duke-ISCID 2023, ESC 2023. |
 | `medicine/community-acquired-pneumonia.json` | ATS/IDSA 2019, ICS/NCCP 2012. |
@@ -32,13 +33,19 @@ cd /home/user/skillrx.app && pnpm content:validate
 It parses each topic with `TopicDocument` from `packages/contracts` (the field schema plus `documentIssues`: ids,
 references, question placement, explanations, algorithm trees) and `book.json` with `UpsertBookBody` /
 `UpsertChapterBody`, and checks each topic's chapter exists and its `source.pages` lie within the chapter's pages.
+The book's contents file is checked too (see the table above).
 The server-only checks (book and chapter rows exist, block-id stability against a published version) run at import.
 
 ## Import (admin, or the ops connector calling the same routes)
 
 1. `PUT /v1/admin/content/books/harrisons-21e` with `book.json`'s `book`.
-2. `PUT /v1/admin/content/books/harrisons-21e/chapters/<number>` with each chapter's `{title, pages}` (after
-   correcting the numbers and pages).
+2. The chapters: for a book with a contents file (Harrison's 21e), the whole book's parts, sections and chapters
+   are imported from that file in one confirmed step (the contents import, LEDGER R1-94), never chapter by chapter.
+   Until that import exists, and for a book with no contents file,
+   `PUT /v1/admin/content/books/<slug>/chapters/<number>` with the chapter's `{title, part, pages}` from `book.json`.
+   Take care when a chapter's `part` name changes on an environment doctors already use: a doctor's "read this part
+   first" choice (Plan with Rx) is kept by the part's name, so a renamed part silently drops it. Staging holds no
+   part names yet (14 Dec 2026), so the first save is safe; a later rename is the contents import's to warn about.
 3. `POST /v1/admin/content/validate` with a topic document (dry run), then `POST /v1/admin/content/import`.
 4. The reviewing doctor reads the draft (`GET …/topics/:slug/draft`) and signs off its `contentHash` with
    `POST …/topics/:slug/publish`.
