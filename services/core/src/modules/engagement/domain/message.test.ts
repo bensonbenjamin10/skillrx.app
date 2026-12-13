@@ -20,6 +20,11 @@ describe('the reminder’s words', () => {
     expect(workOf(today({ status: 'pathDone', session: null }))).toBeNull();
     expect(workOf(null)).toBeNull();
   });
+  it('a day the doctor set off asks nothing: no reminder, even with cards waiting; a short day is reminded as any day', () => {
+    const off = { minutes: 0, set: true, resumes: '2026-12-19' };
+    expect(workOf(today({ status: 'doneToday', session: null, day: off, recall: { cards: 6, minutes: 2, answered: 0 } }))).toBeNull();
+    expect(workOf(today({ day: { minutes: 15, set: true, resumes: null }, recall: { cards: 6, minutes: 2, answered: 0 } }))).toMatchObject({ cards: 6, topic: { title: 'Infective endocarditis' } });
+  });
   it('without a name it just says today; "Dr." typed as a name is not doubled', () => {
     expect(pushText(salutation(null), workOf(today({}))!).body).toBe('Today: Infective endocarditis · 18 min');
     expect(salutation('Dr.')).toBeNull();

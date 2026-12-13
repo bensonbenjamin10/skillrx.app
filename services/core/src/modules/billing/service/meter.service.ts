@@ -79,6 +79,11 @@ export class MeterService {
     return outcome.day;
   }
 
+  /** The free reading time of a day, in minutes. */
+  get freeMinutesPerDay(): number {
+    return this.config.meter.freeMinutesPerDay;
+  }
+
   async entitled(doctorId: string, now: Date): Promise<boolean> {
     return !!(await this.entitlements.active(doctorId, now));
   }

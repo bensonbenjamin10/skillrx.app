@@ -24,7 +24,7 @@ export function fileSize(f: SourceFile): Violation[] {
 }
 
 const isComponentFile = (p: string): boolean =>
-  p.endsWith('.tsx') && /^(apps\/(learner|console)|packages\/ui)\//.test(p) && !/\.test\.tsx$/.test(p);
+  p.endsWith('.tsx') && /^(apps\/(learner|console|website)|packages\/ui)\//.test(p) && !/\.test\.tsx$/.test(p);
 
 /** Rule 4: React component file ≤ 300 lines, one exported component per file. */
 export function componentBudget(f: SourceFile): Violation[] {

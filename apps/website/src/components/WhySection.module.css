@@ -1,0 +1,10 @@
+.section { background: var(--ink); }
+.stack { display: flex; flex-direction: column; gap: 32px; }
+@media (min-width: 600px) { .stack { gap: 48px; } }
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 600px) { .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+@media (min-width: 1280px) { .list { gap: 32px; } }
+.item { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-top: 18px; border-top: 2px solid var(--ink-rule); }
+.title { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--surface); }
+.text { font-size: 16px; line-height: 1.55; color: var(--on-ink); }
