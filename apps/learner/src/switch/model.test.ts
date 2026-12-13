@@ -59,11 +59,12 @@ describe('the switch sheet', () => {
     expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 0 }).at(-1)).toBe('Your reading and cards always stay.');
     expect(NO_CHANGE).toMatch(/^Pick a new stage or goal/);
   });
-  it('a day set off is not called today’s topic: the topic the plan picks up with is named as next', () => {
+  it('a day set off, or a day already done, is not called today’s topic: the topic the plan picks up with is named as next', () => {
     const off = { status: 'dayOff', session: null, next: { title: 'Infective endocarditis', minutes: 18 } };
     const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: off, topicsKept: 0, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;
     expect(changeLines(saved, p)).toContain('Today: a day off, as you planned. Next: Infective endocarditis, about 18 min');
     expect(changeLines(saved, { ...p, today: { ...off, next: null } } as unknown as SwitchPreviewResponse)).toContain('Today: a day off, as you planned.');
+    expect(changeLines(saved, { ...p, today: { ...off, status: 'doneToday' } } as unknown as SwitchPreviewResponse)).toContain('Today: all done. Next: Infective endocarditis, about 18 min');
   });
   it('a daily time change alone does not say the plan starts again', () => {
     const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: null, topicsKept: 1, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;

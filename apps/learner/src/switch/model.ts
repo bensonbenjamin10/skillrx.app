@@ -83,7 +83,8 @@ export function changeLines(saved: PathProfile, p: SwitchPreviewResponse): strin
   const topic = t?.session?.topic ?? t?.next ?? null;
   if (t?.status === 'noTopics') out.push('Today: no notes are published for this goal yet.');
   else if (t?.status === 'pathDone') out.push('Today: every published topic is finished.');
-  else if (t?.status === 'dayOff') out.push(`Today: a day off, as you planned.${topic ? ` Next: ${topic.title}, about ${topic.minutes} min` : ''}`);
+  else if (t?.status === 'dayOff' || t?.status === 'doneToday')
+    out.push(`Today: ${t.status === 'dayOff' ? 'a day off, as you planned' : 'all done'}.${topic ? ` Next: ${topic.title}, about ${topic.minutes} min` : ''}`);
   else if (topic) out.push(`Today: ${topic.title}, about ${topic.minutes} min`);
   out.push(p.restarts ? 'Your plan starts again from today.' : 'Same plan, same start: only the daily time changes.');
   out.push(keptLine(p.topicsKept, p.topicsElsewhere));
