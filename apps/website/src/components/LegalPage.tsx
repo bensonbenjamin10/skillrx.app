@@ -13,11 +13,11 @@ import ui from './ui.module.css';
  * whole (src/legal), under the site's header with "On this page" beside it. The caller sends the visitor to the app's
  * own page whenever the text could not be read whole, so this only ever shows a complete page.
  */
-export async function LegalPage({ config, source, now, doc }: { config: SiteConfig; source: PublicSource; now: Date; doc: LegalDoc }) {
+export async function LegalPage({ config, source, now, doc, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; doc: LegalDoc; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
-    <SiteShell links={links} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead kicker="Legal" title={doc.title} />
       <section className={styles.body}>
         <div className={`${ui.wrap} ${styles.columns}`}>
