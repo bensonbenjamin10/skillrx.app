@@ -39,14 +39,14 @@ export interface Erasures {
   /**
    * Records the request and ends every session of the doctor, in one transaction; `created: false` and nothing else
    * when a request already stands (it is answered as it is). Null when there is no such doctor and no request.
-   * Refresh tokens are deleted family by family under each family's lock, so a refresh in flight cannot leave a live
-   * token behind.
+   * Refresh tokens are deleted under every family's lock, so a refresh in flight ends first and its next token goes
+   * with the rest.
    */
   request(e: NewErasure): Promise<{ erasure: Erasure; created: boolean } | null>;
   /** Deletes the doctor's pending request, under its row lock: of a Keep and the start of the erasure, one wins. */
   keep(doctorId: string): Promise<Kept>;
-  /** Pending requests whose time has come, oldest first. */
-  due(now: Date, limit: number): Promise<Erasure[]>;
+  /** Pending requests whose time has come, oldest first, leaving out `except` (those this tick already tried). */
+  due(now: Date, limit: number, except?: readonly string[]): Promise<Erasure[]>;
   /**
    * Starts one erasure, in one transaction under the request's row lock: if `duties(phone)` says the account may not
    * go, nothing changes; else the request turns `erasing`, the sign-in logs of the number are deleted, and the

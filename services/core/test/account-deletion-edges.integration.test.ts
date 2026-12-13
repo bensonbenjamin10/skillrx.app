@@ -13,13 +13,14 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 
 /**
  * Delete my account, the cases beside the main walk (test/account-deletion.integration.test.ts): an admin, a Keep that
- * races the deletion, two processes ticking at once, and a server set to delete at once (R1-43, ADR-0019).
+ * races the deletion, two processes ticking at once, a refresh in flight, and a server set to delete at once (R1-43,
+ * ADR-0019).
  */
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 
 const CODE = '000000';
 const run = String(Date.now()).slice(-8);
-const phone = (n: number) => `+9194${n}${run.slice(1)}`;
+const phone = (n: number) => `+919${n < 10 ? 4 : 3}${n % 10}${run.slice(1)}`; // 940… to 949…, then 930…
 const DAY = 86_400_000;
 const MIN = 60_000;
 const ADMIN = phone(0);
@@ -99,7 +100,6 @@ describe('an admin account cannot be deleted while it holds the role', () => {
 
 describe('Keep my account against the clock', () => {
   it('a Keep that races the deletion ends kept or deleted, never half', async () => {
-    const outcomes = new Set<string>();
     for (let n = 2; n <= 6; n++) {
       const d = await signIn(phone(n));
       expect((await ask(d.access)).status).toBe(200);
@@ -108,9 +108,7 @@ describe('Keep my account against the clock', () => {
       const state = await stateOf(d.id);
       if (kept.status === 200) expect([kept.json, state, await exists(d.id)]).toEqual([{ kept: true }, undefined, true]);
       else expect([code(kept), state, await exists(d.id)]).toEqual([[410, 'ACCOUNT_DELETED'], 'erasing', false]);
-      outcomes.add(kept.status === 200 ? 'kept' : 'deleted');
     }
-    expect(outcomes.size).toBeGreaterThan(0);
   });
 
   it('two processes ticking at the same moment carry out a deletion once', async () => {
@@ -125,6 +123,55 @@ describe('Keep my account against the clock', () => {
     const erased = await logged(d.id, 'ACCOUNT_ERASED', () => Promise.all([tick(later(25)), tick(later(25), replica)]));
     expect(erased).toHaveLength(1);
     expect(await stateOf(d.id)).toBe('finished');
+  });
+});
+
+describe('a refresh in flight on another device (PR 73 review, M1)', () => {
+  /**
+   * Another device is half way through a refresh, as `DrizzleSessions.rotate` does it: its family's lock is held and
+   * the old token is spent. `meanwhile` starts while that stands; then the refresh writes its next token and ends.
+   */
+  const duringRefresh = async <T>(doctorId: string, meanwhile: () => Promise<T>): Promise<T> => {
+    const other = postgres(url, { max: 1, onnotice: () => undefined });
+    try {
+      const [t] = await sql`select id, family_id from identity.refresh_tokens where doctor_id = ${doctorId} and rotated_at is null limit 1`;
+      let running: Promise<T> | undefined;
+      await other.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(1003, hashtext(${t!.family_id as string}))`;
+        await tx`update identity.refresh_tokens set rotated_at = now() where id = ${t!.id as string}`;
+        running = meanwhile();
+        await new Promise((r) => setTimeout(r, 300)); // it has reached the lock it must wait for
+        await tx`insert into identity.refresh_tokens (doctor_id, family_id, token_hash, expires_at) values (${doctorId}, ${t!.family_id as string}, ${randomUUID()}, now() + interval '30 days')`;
+      });
+      return await running!;
+    } finally {
+      await other.end();
+    }
+  };
+  const tokens = async (id: string) => (await sql`select count(*)::int as n from identity.refresh_tokens where doctor_id = ${id}`)[0]!.n as number;
+
+  it('the ask waits for it and then ends that session too: neither gets an error', async () => {
+    const d = await signIn(phone(10));
+    const asked = await duringRefresh(d.id, () => ask(d.access));
+    expect(asked.status).toBe(200);
+    expect([await stateOf(d.id), await tokens(d.id)]).toEqual(['pending', 0]);
+  });
+
+  it('the deletion on the date waits for it and then goes on in the same tick', async () => {
+    const d = await signIn(phone(11));
+    expect((await ask(d.access)).status).toBe(200);
+    await signIn(phone(11)); // signed in again during the wait: a live token
+    const failed = await logged(d.id, 'ERASURE_BEGIN_FAILED', async () => {
+      const err = vi.spyOn(process.stderr, 'write');
+      try {
+        await duringRefresh(d.id, () => tick(later()));
+        expect(err.mock.calls.map((c) => String(c[0])).filter((l) => l.includes(d.id))).toEqual([]);
+      } finally {
+        err.mockRestore();
+      }
+    });
+    expect(failed).toEqual([]);
+    expect([await stateOf(d.id), await exists(d.id), await tokens(d.id)]).toEqual(['erasing', false, 0]);
   });
 });
 

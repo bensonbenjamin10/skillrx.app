@@ -1,7 +1,7 @@
 # ADR-0019 — A doctor deletes their own account, after a wait they can undo
 
-- **Status:** Proposed. Built and in effect on staging with the defaults below (the server stream's choice, so that
-  the stores' requirement does not wait); three points are Benson's to confirm, marked **(Benson)**. The boards' card
+- **Status:** Proposed. Built in PR 73 with the defaults below (the server stream's choice, so that the stores'
+  requirement does not wait); three points are Benson's to confirm, marked **(Benson)**. The boards' card
   (the Delete my account boards, 13 Dec 2026) asks the first of them.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
@@ -32,7 +32,8 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
    there is no way back, so the screen must then ask for a stronger confirm (the boards draw both). Nothing else in
    the server changes between the two; the app reads the number as `windowDays`.
 3. **The day is the doctor's own date.** The account is kept through the whole day before `dueOn` wherever the
-   doctor is: the deletion starts no earlier than `dueOn` 12:00 UTC.
+   doctor is: the deletion starts no earlier than `dueOn` 12:00 UTC (17:30 in India; in the zones 13 and 14 hours
+   ahead of UTC that is the early hours of the day after: late, never early).
 4. **Only a present duty blocks a deletion: the admin role.** An admin is refused (`ACCOUNT_HAS_DUTIES`) until the
    team takes the number off `ADMIN_PHONES`. What an admin did before (notes edited and signed off, media added, the
    audit trail, the connector's record of tool calls) is the service's record of who published what; it is kept and
@@ -48,8 +49,9 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
    paid-until day, before the doctor asks. A store subscription is the store's: we say that it keeps charging and
    how to cancel it there. A plan still running at the deletion is logged (`ERASED_WITH_PLAN`) so that a refund can
    still be decided by hand.
-8. **While a request is open** the account works as before, except: no reminders are sent, and no new plan can be
-   bought (`ACCOUNT_CLOSING`).
+8. **While a request is open** the account works as before, except: no reminders are sent, no new plan can be
+   bought (`ACCOUNT_CLOSING`), and a payment only authorised on an order opened earlier is not captured by us. The
+   delete screen names the plan whose money is at stake: a renewing store plan first, else a web plan.
 9. **The same number can sign up again** the minute the deletion begins. It is a new account with a new id and
    nothing of the old one; a store subscription the person still pays comes to it by the store's transfer (part 1).
 10. **No fresh WhatsApp code is asked for before the ask** in release 1: the doctor is signed in and the wait is the

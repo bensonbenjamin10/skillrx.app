@@ -1,6 +1,7 @@
 import { Inject, Injectable, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
 import { ENV, type Env } from '../../../config/env';
 import { log } from '../../../platform/log';
+import { pgCode } from '../../../platform/pg-code';
 import { runWithTrace } from '../../../platform/trace';
 import { AccountDeletionService } from './account-deletion.service';
 
@@ -44,7 +45,7 @@ export class AccountDeletionScheduler implements OnApplicationBootstrap, OnAppli
     if (this.running || this.stopped) return;
     this.running = this.deletion
       .tick(new Date())
-      .catch((e: unknown) => runWithTrace('erasures', () => log.error('ERASURE_TICK_FAILED', e instanceof Error ? e.name : 'unknown')))
+      .catch((e: unknown) => runWithTrace('erasures', () => log.error('ERASURE_TICK_FAILED', e instanceof Error ? e.name : 'unknown', { pg: pgCode(e) })))
       .finally(() => {
         this.running = null;
       });

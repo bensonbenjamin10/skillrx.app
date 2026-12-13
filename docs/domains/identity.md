@@ -61,7 +61,12 @@ it as `windowDays`.
 ### The request
 
 - `POST /v1/account/deletion {requestId}` records one row in `identity.erasures` and, in the same transaction,
-  deletes every refresh token of the doctor, family by family under each family's lock, so no device can refresh. The
+  deletes every refresh token of the doctor under every family's lock, so no device can refresh. **Lock order:** a
+  refresh takes its family's lock and then needs a key share on the doctor's row (the foreign key of its next
+  token). So the ask holds the doctor's row with a share lock only (enough to stop the deletion's delete, and it lets
+  that refresh through), and the deletion takes the family locks before it locks the doctor's row. A refresh in
+  flight on another device therefore ends first and neither side fails (PR 73 review, M1: `for update` on the
+  doctor's row before the family locks deadlocked). The
   web's refresh cookie is cleared with the answer (without the origin check of sign-out: the bearer token proved who
   asks, and a recorded request is never answered with a refusal). Access tokens already issued work for their
   15 minutes at most. Logged `ACCOUNT_DELETION_REQUESTED`.
@@ -69,7 +74,9 @@ it as `windowDays`.
   `erase_after` is `due_on` at 12:00 UTC: by then the day before has ended everywhere on earth, whatever the doctor's
   zone, a move or a clock change. So a doctor told "on 12 January" keeps the account through all of 11 January.
   `daysLeft` is `due_on` minus the local date now, never below 0 (the app's chip: 2 or more "N days left", 1 "Last
-  day to keep it", 0 "Last chance to keep it").
+  day to keep it", 0 "Last chance to keep it"). At the edges of the map: 12:00 UTC is 17:30 that day in India; in
+  the few zones 13 or 14 hours ahead of UTC it is already the early hours of the next day (late, never early); in
+  those 12 hours behind it is midnight as `due_on` begins, so "Last chance" is never seen there.
 - **One request at a time, and it answers the same.** The ask is `insert … on conflict do nothing`; a request that
   already stands is returned as it is, whatever `requestId` came with it, also once the deletion has started. So a
   retry of a lost answer gets the first answer. After Keep there is no row: asking again is a new request with a new
@@ -99,16 +106,18 @@ An in-process tick (`AccountDeletionScheduler`, every minute, first after 10 s; 
 on by default; `ACCOUNT_DELETION_TICK_ENABLED=false` turns it off and logs `ERASURE_TICK_OFF` (an error) at boot,
 because a request without its tick is a promise nobody keeps.
 
-1. **Begin**, for each `pending` request whose `erase_after` has come (50 a tick). In one transaction: the request
-   row and the doctor's row are locked; if the doctor is an admin now, the request is **held** (it stays `pending`,
+1. **Begin**, for each `pending` request whose `erase_after` has come (50 accounts a tick; a request that is held
+   or fails is stepped over within the tick, so it never takes the place of one that can start). In one transaction:
+   the request row, the doctor's refresh families and then the doctor's row are locked; if the doctor is an admin
+   now, the request is **held** (it stays `pending`,
    `ERASURE_HELD_FOR_DUTIES` is logged at most once an hour, and the next tick after the role is removed goes on);
    else the request becomes `erasing`, the doctor's `code_sends` and `code_checks` are deleted by phone, and the
    `doctors` row is deleted (its refresh tokens go with it). From this commit the number is free: the same person
    signing in again is a new doctor with a new id and nothing of the old account. Logged `ACCOUNT_ERASURE_BEGUN`.
 2. **First pass.** Every context's eraser runs, each in its own transaction (the port below). One that fails is
    logged (`ERASURE_PASS_FAILED`, with the context and the Postgres code) and the others go on.
-3. **Second pass, 20 minutes later.** An access token lives 15 minutes, so a phone could still write for the id
-   after step 1. The erasers run once more; rows found then are logged (`ERASURE_LATE_WRITES`). When every eraser
+3. **Second pass, 20 minutes later** (counted from the moment step 1 really ran, not from the tick's start). An
+   access token lives 15 minutes, so a phone could still write for the id after step 1. The erasers run once more; rows found then are logged (`ERASURE_LATE_WRITES`). When every eraser
    ran clean the request is `finished` (`ACCOUNT_ERASED`); else the next tick tries again, every minute, until it is.
 
 - **A plan still running** when the account goes is logged (`ERASED_WITH_PLAN`: source, store, renews, paid until).
@@ -127,11 +136,17 @@ because a request without its tick is a promise nobody keeps.
 - **What stays of the person in identity:** the `erasures` row (an id, dates, a state). No phone, no name.
 - Logs name the doctor's id, never the phone. Codes: `ACCOUNT_DELETION_REQUESTED`, `ACCOUNT_DELETION_KEPT`,
   `ACCOUNT_ERASURE_BEGUN`, `ACCOUNT_ERASED`, `ERASED_WITH_PLAN`, `ERASURE_HELD_FOR_DUTIES`, `ERASURE_LATE_WRITES`,
-  `ERASURE_BEGIN_FAILED`, `ERASURE_PASS_FAILED`, `ERASURE_TICK_OFF`.
+  `ERASURE_BEGIN_FAILED`, `ERASURE_PASS_FAILED`, `ERASURE_TICK_FAILED`, `ERASURE_TICK_OFF`.
+- **Known limits.** The tick's statement and idle limits are on the lock's own connection, not on the erasers'; a
+  tick that outlives 5 minutes loses its lock and fails, and the next goes on (every step is safe to run again).
+  Second passes that keep failing are tried again every minute, oldest first, 50 a tick: more than 50 failing at
+  once would hold later ones back, and each failure is an error in the log (`ERASURE_PASS_FAILED`).
 - **Tests on a real Postgres:** `test/account-deletion.integration.test.ts` walks one doctor from sign-up through
   reading, saving, asking Rx and paying, to the ask, sign-in again, Keep, the ask again, the day and the second
   pass, and then searches every table for her id, phone and name; `test/account-deletion-edges.integration.test.ts`
-  covers an admin, a doctor made admin during the wait, Keep racing the tick, two processes, and no wait.
+  covers an admin, a doctor made admin during the wait, Keep racing the tick, two processes, a refresh in flight on
+  another device (at the ask and on the day), and no wait. Both look only at their own doctors' rows, so they pass
+  again on a database that other runs have used.
 - **Not built:** the admin connector's tools to list requests and to start one for a doctor (part 3); the last
   message; deleting the customer at RevenueCat (needs its keys).
 

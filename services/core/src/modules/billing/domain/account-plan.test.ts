@@ -35,8 +35,19 @@ describe("the plan the delete screen speaks of", () => {
     expect(accountPlan([plan({ source: 'store', store: null, willRenew: true })], now)).toMatchObject({ source: 'store', store: null, willRenew: true });
   });
 
-  it("a grant is said as a grant, and is not stretched by a web plan that follows it", () => {
-    const rows = [plan({ source: 'grant', periodEnd: day(10) }), plan({ periodStart: day(10), periodEnd: day(40) })];
-    expect(accountPlan(rows, now)).toEqual({ plan: 'monthly', source: 'grant', store: null, willRenew: false, paidUntil: day(10) });
+  it('a grant alone is said as a grant', () => {
+    expect(accountPlan([plan({ source: 'grant', periodEnd: day(10) })], now)).toEqual({ plan: 'monthly', source: 'grant', store: null, willRenew: false, paidUntil: day(10) });
+  });
+
+  it('a web plan beside a longer grant, or waiting behind one, is the one named: its time is what is lost (PR 73 review, L2)', () => {
+    const beside = [plan({ source: 'grant', periodEnd: day(100) }), plan({ periodEnd: day(30) })];
+    expect(accountPlan(beside, now)).toEqual({ plan: 'monthly', source: 'web', store: null, willRenew: false, paidUntil: day(30) });
+    const behind = [plan({ source: 'grant', periodEnd: day(10) }), plan({ plan: 'yearly', periodStart: day(10), periodEnd: day(375) })];
+    expect(accountPlan(behind, now)).toEqual({ plan: 'yearly', source: 'web', store: null, willRenew: false, paidUntil: day(375) });
+  });
+
+  it('a web plan waiting behind a store plan that was cancelled is the one named', () => {
+    const rows = [plan({ source: 'store', store: 'app_store', status: 'cancelled', periodEnd: day(10) }), plan({ periodStart: day(10), periodEnd: day(40) })];
+    expect(accountPlan(rows, now)).toMatchObject({ source: 'web', paidUntil: day(40) });
   });
 });

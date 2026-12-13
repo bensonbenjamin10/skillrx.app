@@ -16,6 +16,8 @@ import { RolesService } from './roles.service';
 
 /** Accounts begun, and second passes run, in one tick. Deletions are rare; the rest wait a minute. */
 const MAX_PER_TICK = 50;
+/** Requests looked at in one tick, counting those held or failed. */
+const MAX_TRIED_PER_TICK = 500;
 /** A request held because the account is an admin's is logged this often, not every minute. */
 const HELD_LOG_EVERY_MS = 60 * 60_000;
 const GONE = 'This account has been deleted.';
@@ -111,12 +113,23 @@ export class AccountDeletionService {
     return runWithTrace(`erasures-${randomUUID()}`, async () => {
       const report: DeletionTick = { locked: false, begun: 0, held: 0, finished: 0, failed: 0 };
       const ran = await this.erasures.withTickLock(async () => {
-        for (const e of await this.erasures.due(now, MAX_PER_TICK)) {
-          const did = await this.begin(e, now).catch((err: unknown) => {
-            log.error('ERASURE_BEGIN_FAILED', 'a deletion could not start; the next tick tries again', { doctorId: e.doctorId, pg: pgCode(err) });
-            return 'failed' as const;
-          });
-          if (did !== 'not_due') report[did] += 1;
+        // `now` moves on with the tick, so "20 minutes after it began" is counted from when each one really began.
+        const started = Date.now();
+        const at = () => new Date(now.getTime() + Date.now() - started);
+        // A request that stays where it is (held for an admin, or failed) is stepped over, so it never takes the
+        // place of one that can start: the list is read again without those already tried.
+        const tried: string[] = [];
+        while (report.begun < MAX_PER_TICK && tried.length < MAX_TRIED_PER_TICK) {
+          const due = await this.erasures.due(now, MAX_PER_TICK - report.begun, tried);
+          if (!due.length) break;
+          for (const e of due) {
+            tried.push(e.doctorId);
+            const did = await this.begin(e, at()).catch((err: unknown) => {
+              log.error('ERASURE_BEGIN_FAILED', 'a deletion could not start; the next tick tries again', { doctorId: e.doctorId, pg: pgCode(err) });
+              return 'failed' as const;
+            });
+            if (did !== 'not_due') report[did] += 1;
+          }
         }
         for (const e of await this.erasures.awaitingSecondPass(new Date(now.getTime() - SECOND_PASS_AFTER_MS), MAX_PER_TICK)) {
           const pass = await this.pass(e.doctorId);
@@ -125,7 +138,7 @@ export class AccountDeletionService {
             report.failed += 1;
             continue;
           }
-          await this.erasures.finish(e.doctorId, now);
+          await this.erasures.finish(e.doctorId, at());
           report.finished += 1;
           log.info('ACCOUNT_ERASED', 'an account and its data are deleted', { doctorId: e.doctorId });
         }

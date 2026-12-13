@@ -183,7 +183,9 @@ describe('a doctor deletes their account', () => {
 
   it('8. she asks again; before the date nothing is deleted, whatever runs', async () => {
     expect(await ok(call('POST', '/v1/account/deletion', { requestId: randomUUID() }, back.access))).toMatchObject({ dueOn: first.dueOn });
-    expect(await deletion.tick(new Date(due.getTime() - 1))).toMatchObject({ locked: false, begun: 0, finished: 0 });
+    // The tick sees every request in the database, so each step looks at her own row, never at the tick's counts.
+    expect((await deletion.tick(new Date(due.getTime() - 1))).locked).toBe(false);
+    expect(await requestRow(asha.id)).toMatchObject({ state: 'pending' });
     expect((await ok(call('GET', '/v1/me', undefined, back.access))).id).toBe(asha.id);
   });
 
@@ -192,7 +194,8 @@ describe('a doctor deletes their account', () => {
     const report = await deletion.tick(due);
     const logged = out.mock.calls.map((c) => String(c[0])).join('');
     out.mockRestore();
-    expect(report).toMatchObject({ locked: false, begun: 1, held: 0, failed: 0 });
+    expect(report.locked).toBe(false);
+    expect(report.begun).toBeGreaterThanOrEqual(1);
     expect(logged).toContain('ERASED_WITH_PLAN');
     expect(logged).not.toContain(asha.phone);
     expect(await requestRow(asha.id)).toMatchObject({ state: 'erasing' });
@@ -214,11 +217,14 @@ describe('a doctor deletes their account', () => {
   it('11. a phone whose token still has minutes to live writes a row; the second pass removes it and finishes', async () => {
     await ok(call('POST', '/v1/messaging/devices', { platform: 'android', token: pushToken('late') }, back.access));
     expect(await mentions(asha.id)).toContain('messaging.push_devices');
-    expect(await deletion.tick(new Date(due.getTime() + 19 * MIN))).toMatchObject({ begun: 0, finished: 0 });
-    expect(await deletion.tick(new Date(due.getTime() + 21 * MIN))).toMatchObject({ begun: 0, finished: 1, failed: 0 });
+    await deletion.tick(new Date(due.getTime() + 19 * MIN));
+    expect(await requestRow(asha.id)).toMatchObject({ state: 'erasing' });
+    expect(await mentions(asha.id)).toContain('messaging.push_devices');
+    expect((await deletion.tick(new Date(due.getTime() + 21 * MIN))).finished).toBeGreaterThanOrEqual(1);
     expect((await mentions(asha.id)).filter((t) => !KEPT.includes(t))).toEqual([]);
     expect(await requestRow(asha.id)).toMatchObject({ state: 'finished' });
-    expect(await deletion.tick(new Date(due.getTime() + 60 * MIN))).toMatchObject({ begun: 0, finished: 0 });
+    await deletion.tick(new Date(due.getTime() + 60 * MIN));
+    expect(await requestRow(asha.id)).toMatchObject({ state: 'finished' });
   });
 
   it('12. the same number signs up as a new doctor, with nothing', async () => {

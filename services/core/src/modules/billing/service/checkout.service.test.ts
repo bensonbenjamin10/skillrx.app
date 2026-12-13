@@ -8,9 +8,10 @@ const DOCTOR = '6f1c2b3a-1111-4222-8333-444455556666';
 
 /**
  * An order of the doctor's, already settled by `pay_first`, and a gateway holding a second payment of it (authorised
- * unless `held` says otherwise). `alive: false`: the doctor's account no longer exists.
+ * unless `held` says otherwise). `alive: false`: the doctor's account no longer exists. `closing`: the doctor has
+ * asked to delete it and the day has not come.
  */
-function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = true, held: 'authorized' | 'captured' = 'authorized', granted: 'already' | 'already_other' | 'granted' = 'already') {
+function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = true, held: 'authorized' | 'captured' = 'authorized', granted: 'already' | 'already_other' | 'granted' = 'already', closing = false) {
   const calls: string[] = [];
   const answers = Array.isArray(alive) ? [...alive] : null;
   const order: StoredCheckout = { orderId: 'order_1', doctorId: DOCTOR, plan: 'monthly', amountPaise: 49_900, currency: 'INR', provider: 'dev', status, paymentId: 'pay_first', createdAt: new Date() };
@@ -27,7 +28,7 @@ function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = tr
     capture: async () => (calls.push('capture'), true),
     createOrder: async () => (calls.push('order'), { provider: 'dev', orderId: 'order_2', keyId: 'dev', scriptUrl: null, dev: null, amountPaise: 49_900, currency: 'INR' }),
   } as unknown as PaymentsPort;
-  return { s: new CheckoutService(store, billingConfig(undefined), gateway, { exists: async () => (answers ? (answers.shift() ?? false) : (alive as boolean)), closing: async () => false }), calls };
+  return { s: new CheckoutService(store, billingConfig(undefined), gateway, { exists: async () => (answers ? (answers.shift() ?? false) : (alive as boolean)), closing: async () => closing }), calls };
 }
 
 describe('one payment per order (review round 2, L1)', () => {
@@ -45,6 +46,24 @@ describe('one payment per order (review round 2, L1)', () => {
     const { s, calls } = setup('open');
     await s.verify(DOCTOR, { orderId: 'order_1', paymentId: 'pay_second', signature: 'sig' });
     expect(calls).toEqual(['capture', 'grant']);
+  });
+});
+
+describe('an account that is set to be deleted (PR 73 review, L1)', () => {
+  it('no new order is made', async () => {
+    const { s, calls } = setup('open', true, 'authorized', 'already', true);
+    await expect(s.start(DOCTOR, 'monthly')).rejects.toMatchObject({ code: 'ACCOUNT_CLOSING' });
+    expect(calls).toEqual([]);
+  });
+  it('a payment authorised on an order opened before the ask is not captured', async () => {
+    const { s, calls } = setup('open', true, 'authorized', 'already', true);
+    expect((await s.verify(DOCTOR, { orderId: 'order_1', paymentId: 'pay_second', signature: 'sig' })).entitlement.active).toBe(false);
+    expect(calls).toEqual([]);
+  });
+  it('one the gateway captured itself opens its plan: the money came, and the account can still be kept', async () => {
+    const { s, calls } = setup('open', true, 'captured', 'granted', true);
+    await s.verify(DOCTOR, { orderId: 'order_1', paymentId: 'pay_second', signature: 'sig' });
+    expect(calls).toEqual(['grant']);
   });
 });
 

@@ -102,6 +102,12 @@ export class CheckoutService {
       log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was authorised for an account that is gone; not captured', { orderId: c.orderId, paymentId, via, captured: false });
       return 'not_paid';
     }
+    if (held.status === 'authorized' && (await this.directory.closing(c.doctorId))) {
+      // The order was opened before the doctor asked to delete the account. Not captured while the request stands; if
+      // they keep the account, the status check captures it then (while the gateway still holds the authorisation).
+      log.warn('PAYMENT_FOR_CLOSING_ACCOUNT', 'a payment was authorised for an account set to be deleted; not captured', { orderId: c.orderId, paymentId, via });
+      return 'not_paid';
+    }
     if (held.status === 'authorized' && !(await gateway.capture({ paymentId, amountPaise: c.amountPaise, currency: c.currency }))) {
       log.warn('PAYMENT_CAPTURE_FAILED', 'authorised payment could not be captured yet', { via });
       await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });

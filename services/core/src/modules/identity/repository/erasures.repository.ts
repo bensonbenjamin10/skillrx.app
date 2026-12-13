@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { codeChecks, codeSends, doctors, erasures, refreshTokens } from '@skillrx/db/schema/identity';
-import { and, asc, eq, inArray, lte, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, lte, ne, notInArray, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Begin, Erasure, Erasures, Kept, NewErasure } from './erasures';
 import { FAMILY_LOCK } from './sessions.repository';
@@ -11,7 +11,11 @@ import { FAMILY_LOCK } from './sessions.repository';
  * 1401 (this); billing 1101–1102; content 1201; engagement 1301; learning 2101, 2201, 2301.
  */
 const TICK_LOCK = [1401, 1] as const;
-/** Limits on the lock's own connection, as the reminders tick sets them (engagement's reminders.repository.ts). */
+/**
+ * Limits on the lock's own connection, as the reminders tick sets them (engagement's reminders.repository.ts). They
+ * do not reach the erasers, which run on other connections: a tick that outlives the idle limit loses its lock and
+ * fails, and the next one goes on (every step is safe to run again).
+ */
 const LOCK_STATEMENT_TIMEOUT = '20s';
 const LOCK_IDLE_TIMEOUT = '300s';
 /** Doctor ids per `openAmong` query. */
@@ -27,6 +31,13 @@ const columns = {
   erasingSince: erasures.erasingSince,
 };
 const asErasure = (r: { [K in keyof Erasure]: K extends 'state' ? string : Erasure[K] }): Erasure => ({ ...r, state: r.state as Erasure['state'] });
+
+type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
+/** Takes the lock of every refresh family of the doctor, in one order, as a refresh and a sign-out take one. */
+async function lockFamilies(tx: Tx, doctorId: string): Promise<void> {
+  const families = await tx.selectDistinct({ familyId: refreshTokens.familyId }).from(refreshTokens).where(eq(refreshTokens.doctorId, doctorId)).orderBy(asc(refreshTokens.familyId));
+  for (const f of families) await tx.execute(sql`select pg_advisory_xact_lock(${FAMILY_LOCK}, hashtext(${f.familyId}))`);
+}
 
 @Injectable()
 export class DrizzleErasures implements Erasures {
@@ -51,12 +62,14 @@ export class DrizzleErasures implements Erasures {
 
   request(e: NewErasure): Promise<{ erasure: Erasure; created: boolean } | null> {
     return this.handle.db.transaction(async (tx) => {
-      // The doctor's row is locked first, as `begin` locks it: a request cannot be recorded for a row that is going.
-      const [doctor] = await tx.select({ id: doctors.id }).from(doctors).where(eq(doctors.id, e.doctorId)).for('update');
+      // The doctor's row is held against `begin`'s delete: a request cannot be recorded for a row that is going. A
+      // share lock, not `for update`: a refresh in flight holds its family's lock and then needs a key share on this
+      // row for its next token, and would deadlock with the family locks taken below (PR 73 review, M1).
+      const [doctor] = await tx.select({ id: doctors.id }).from(doctors).where(eq(doctors.id, e.doctorId)).for('share');
       const made = doctor ? await tx.insert(erasures).values(e).onConflictDoNothing().returning(columns) : [];
       if (made[0]) {
-        const families = await tx.selectDistinct({ familyId: refreshTokens.familyId }).from(refreshTokens).where(eq(refreshTokens.doctorId, e.doctorId)).orderBy(asc(refreshTokens.familyId));
-        for (const f of families) await tx.execute(sql`select pg_advisory_xact_lock(${FAMILY_LOCK}, hashtext(${f.familyId}))`);
+        // Under every family's lock, so a refresh in flight has ended and its next token is deleted with the rest.
+        await lockFamilies(tx, e.doctorId);
         await tx.delete(refreshTokens).where(eq(refreshTokens.doctorId, e.doctorId));
         return { erasure: asErasure(made[0]), created: true };
       }
@@ -72,8 +85,13 @@ export class DrizzleErasures implements Erasures {
     return (await this.find(doctorId)) ? 'gone' : 'none';
   }
 
-  async due(now: Date, limit: number): Promise<Erasure[]> {
-    const rows = await this.handle.db.select(columns).from(erasures).where(and(eq(erasures.state, 'pending'), lte(erasures.eraseAfter, now))).orderBy(asc(erasures.eraseAfter)).limit(limit);
+  async due(now: Date, limit: number, except: readonly string[] = []): Promise<Erasure[]> {
+    const rows = await this.handle.db
+      .select(columns)
+      .from(erasures)
+      .where(and(eq(erasures.state, 'pending'), lte(erasures.eraseAfter, now), except.length ? notInArray(erasures.doctorId, [...except]) : undefined))
+      .orderBy(asc(erasures.eraseAfter))
+      .limit(limit);
     return rows.map(asErasure);
   }
 
@@ -81,6 +99,9 @@ export class DrizzleErasures implements Erasures {
     return this.handle.db.transaction(async (tx): Promise<Begin> => {
       const [request] = await tx.select({ state: erasures.state, eraseAfter: erasures.eraseAfter }).from(erasures).where(eq(erasures.doctorId, doctorId)).for('update');
       if (!request || request.state !== 'pending' || request.eraseAfter > now) return 'not_due';
+      // The family locks come before the doctor's row, the order a refresh takes them in (its family, then a key share
+      // on the doctor for its next token): a refresh in flight ends first, and one that comes later finds no token.
+      await lockFamilies(tx, doctorId);
       const [doctor] = await tx.select({ phone: doctors.phoneE164 }).from(doctors).where(eq(doctors.id, doctorId)).for('update');
       if (doctor && duties(doctor.phone)) return 'held';
       await tx.update(erasures).set({ state: 'erasing', erasingSince: now }).where(eq(erasures.doctorId, doctorId));

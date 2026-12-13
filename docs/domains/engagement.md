@@ -88,7 +88,7 @@ Short, kind, no guilt, only what Today holds:
 ## Invariants
 
 - **Account deletion.** A doctor with an open request to delete the account gets no reminder: after step 1 the tick
-  asks identity which of the due doctors have one (`DirectoryService.closingAmong`, one read for the tick) and drops
+  asks identity which of the due doctors have one (`DirectoryService.closingAmong`, one read per 5000 doctors) and drops
   them **before** step 2, so nothing is claimed and no row is written for them. Keep my account brings the reminders
   back from the next tick. `EngagementEraser` (`platform/erasure.ts`) deletes the doctor's `reminders` rows on the
   day; engagement keeps nothing (`identity.md`, "Account deletion").
