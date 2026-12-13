@@ -1,8 +1,8 @@
 import type { WeeksPreview, WeeksWritten } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { APP_PANEL_WIDTH, APP_UPRIGHT_WIDTH, AppScreen, Sheet, StatePanel, StatusStrip, Toast, useAppLayout, usePanelFits, useSheetLayout } from '@skillrx/ui';
+import { APP_PANEL_WIDTH, APP_UPRIGHT_WIDTH, AppScreen, Sheet, StatePanel, StatusStrip, Toast, useAppLayout, usePanelPlace } from '@skillrx/ui';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTabBack } from '../library/useTabBack';
 import { TabHead } from '../nav/TabHead';
@@ -40,12 +40,17 @@ export function PathScreen() {
   const online = useOnline();
   // Plan with Rx beside the rail where a panel fits (boards PlanTablet, PlanWeb): opened by `?plan=1` on the address.
   const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string }>();
-  const beside = usePanelFits();
-  // An upright tablet: the same flow in a 640 sheet over the dimmed Path (board PlanPortrait, P6).
-  const sheetKind = useSheetLayout().kind;
-  const over = !beside && sheetKind !== 'sheet';
+  // An upright tablet or a narrow browser: the same flow in a 640 sheet over the dimmed Path (board PlanPortrait, P6);
+  // a phone, upright or on its side, opens it as its own screen.
+  const place = usePanelPlace();
+  const beside = place === 'panel';
+  const over = place === 'sheet';
   const planOpen = beside && q.plan === '1';
   const sheetOpen = over && q.plan === '1';
+  const start = startOf(q);
+  // The sheet keeps the start it opened with while it fades out, so it does not start again on its way out (review L1).
+  const sheetStart = useRef(start);
+  if (sheetOpen) sheetStart.current = start;
   const layout = useAppLayout(planOpen ? APP_PANEL_WIDTH : 0);
   const { doctor } = useSession();
   const openTab = useOpenTab();
@@ -151,7 +156,6 @@ export function PathScreen() {
     </View>
   );
   const toLibrary = () => openTab('library', '/library');
-  const start = startOf(q);
   // Always a panel slot on the Path (null when closed), so opening it never mounts the page again (review M3).
   const panel = planOpen ? <PlanWithRxScreen key={startKey(start)} start={start} panel={host} /> : null;
   const done = laid?.status === 'pathDone' ? doneCopy(laid) : null;
@@ -182,7 +186,8 @@ export function PathScreen() {
         </View>
       </AppScreen>
       <Sheet open={sheetOpen} onClose={host.onClose} closeLabel="Close Plan with Rx" accessibilityLabel="Plan with Rx" ownClose>
-        {sheetOpen ? <PlanWithRxScreen key={startKey(start)} start={start} panel={host} /> : null}
+        {/* The modal mounts it only while shown, and keeps it through the fade on close (P6 review L1). */}
+        <PlanWithRxScreen key={startKey(sheetStart.current)} start={sheetStart.current} panel={host} />
       </Sheet>
       {sheets}
     </>

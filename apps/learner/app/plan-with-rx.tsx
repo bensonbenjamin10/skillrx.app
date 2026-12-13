@@ -1,4 +1,4 @@
-import { usePanelFits, useSheetLayout } from '@skillrx/ui';
+import { usePanelPlace } from '@skillrx/ui';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { SignedInOnly } from '../src/onboarding/SignedInOnly';
 import { PlanWithRxScreen } from '../src/path/plan/PlanWithRxScreen';
@@ -13,10 +13,7 @@ export default function PlanWithRxRoute() {
   const q = useLocalSearchParams<StartQuery>();
   const start = startOf(q);
   // Beside the Path, or over it on an upright tablet (P6): the Path holds the flow.
-  const beside = usePanelFits();
-  const sheet = useSheetLayout();
-  const onPath = beside || sheet.kind !== 'sheet';
-  if (onPath) return <Redirect href={{ pathname: '/path', params: { ...startParams(start), back: '1' } }} />;
+  if (usePanelPlace() !== 'screen') return <Redirect href={{ pathname: '/path', params: { ...startParams(start), back: '1' } }} />;
   return (
     <SignedInOnly>
       <PlanWithRxScreen start={start} />

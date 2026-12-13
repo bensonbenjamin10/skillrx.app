@@ -27,7 +27,7 @@ import { QuestionRx } from './QuestionRx';
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/path'));
 const FIRST_WEEKS = 3;
 
-/** Plan with Rx in the panel beside the Path: how it closes, hands back an applied change, and shows its preview on the rail. */
+/** Plan with Rx on the Path, in the panel beside it or the sheet over it: how it closes, hands back an applied change, and shows its preview on the rail. */
 export interface PlanPanelHost {
   /** Beside the Path (a landscape tablet, the web) or in a sheet over it (an upright tablet). */
   place: 'panel' | 'sheet';
@@ -51,20 +51,19 @@ function ScreenTitle() {
  * back to where she came from, which says "Your weeks are changed." with Undo.
  */
 export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: PlanPanelHost }) {
-  // Opened beside the Path, the panel takes the focus, named, so a keyboard and a screen reader land in it (review M3).
+  // Opened beside the Path or in the sheet over it, the flow takes the focus, named, so a keyboard and a screen reader
+  // land in it (review M3; P6 review M1: the web's modal only traps focus at the next focus event).
   const region = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
-    if (panel?.place === 'panel' && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    if (panel && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
   }, [panel]);
   const flow = <PlanFlow start={start} panel={panel} />;
   return (
     <PlanInPanel.Provider value={panel ? panel.place : 'screen'}>
-      {panel?.place === 'panel' ? (
-        <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={styles.region}>
+      {panel ? (
+        <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={panel.place === 'panel' ? styles.region : styles.inSheet}>
           {flow}
         </View>
-      ) : panel ? (
-        flow
       ) : (
         <>
           <ScreenTitle />
@@ -228,5 +227,6 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
 
 const styles = StyleSheet.create({
   region: { flex: 1, outlineStyle: 'none' } as object,
+  inSheet: { flexShrink: 1, minHeight: 0, outlineStyle: 'none' } as object,
   lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
 });
