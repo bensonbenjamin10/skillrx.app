@@ -8,8 +8,8 @@ import type { BeatOutcome, MeterStore } from './meter';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
-/** Advisory-lock namespace for a doctor's meter (identity uses 1001–1003). */
-const METER_LOCK = 1101;
+/** Advisory-lock namespace for a doctor's meter (identity uses 1001–1003). The eraser takes it too. */
+export const METER_LOCK = 1101;
 
 const allowanceOf = (c: Conn, dayId: string) =>
   c.select({ total: sql<number>`coalesce(sum(${meterCredits.seconds}), 0)::int` }).from(meterCredits).where(eq(meterCredits.dayId, dayId));

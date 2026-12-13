@@ -13,7 +13,9 @@ export interface DoctorEraser {
   /**
    * Deletes every row this context holds about the doctor that is not kept on purpose, in one transaction. Safe to
    * run again, and for an id that holds nothing: the deletion runs it twice, the second time after the doctor's last
-   * access token has run out. Returns how many rows went.
+   * access token has run out. Returns how many rows it deleted itself (not those the database removes with them): a
+   * number above zero on the second run says a late write happened. Takes the context's own per-doctor locks, so a
+   * write from a token that still lives waits for it.
    */
   erase(doctorId: string): Promise<number>;
 }

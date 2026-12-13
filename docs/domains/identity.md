@@ -56,23 +56,28 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 
 - One eraser per context that keeps rows by doctor id, in its repository layer (`repository/eraser.repository.ts`),
   exported from the context's index and bound as the list `DOCTOR_ERASERS` in `app.module.ts`. Each deletes in one
-  transaction, returns how many rows went, and removes nothing when run again or for an id that holds nothing; they
-  run in any order.
+  transaction, returns how many rows it deleted itself (not those the database removes with them), and removes
+  nothing when run again or for an id that holds nothing; they run in any order.
+- **An eraser waits for the doctor's own writes.** A phone whose access token still has minutes to live can go on
+  reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its three
+  (reports, asks, saved), so such a write waits for the erasure instead of failing it (a beat landing between the
+  deletes would otherwise hold its day in place: PR 72 review, M1). What the write then adds is what the deletion's
+  second pass is for.
 - **What happens to every table is written down in `services/core/test/erasure.integration.test.ts`**, which names
   each table of the database as erased, kept (with the reason), an admin's own acts, identity's own, or nothing about
-  a doctor. A table that is not named there fails the test, so a new table cannot be added without the decision. The
-  test fills every such table for two doctors, erases one, and checks that her id is left only in what is kept and
-  that the other doctor lost nothing.
+  a doctor. A table that is not named there fails the test, and so does a new column in a table that stays, so
+  neither can be added without the decision. The test fills every such table for two doctors, erases one, and checks
+  that her id is left only in what is kept and that the other doctor lost nothing.
 
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
 | path | `profiles`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels | nothing |
-| billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. It holds the doctor's id and nothing else about the person (`billing.md`) |
+| billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
 | engagement | `reminders` | nothing |
 | messaging | `push_devices` | nothing |
-| ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and pending confirmations | `mcp_tool_calls`: what an admin did through the connector |
-| content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes |
+| ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a hash) |
+| content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
 **Not built yet (the next part):** the request, "Keep my account", the day, identity's own rows, and the tick that
 runs the erasers. Until then nothing calls an eraser.

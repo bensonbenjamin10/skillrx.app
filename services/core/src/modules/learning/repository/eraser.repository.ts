@@ -16,9 +16,12 @@ import {
   savedItems,
   savedLabels,
 } from '@skillrx/db/schema/learning';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { DoctorEraser } from '../../../platform/erasure';
+import { REPORT_LOCK } from './card-reports.repository';
+import { ASK_LOCK } from './rx-asks.repository';
+import { SAVED_LOCK } from './saved.repository';
 
 /**
  * Account deletion (platform/erasure.ts): everything the doctor did while learning. Places, lesson runs, answers and
@@ -26,7 +29,12 @@ import type { DoctorEraser } from '../../../platform/erasure';
  * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
  * saved and their labels (items first: an item points at its label). Learning keeps nothing about a doctor who is
  * gone; `rx_openers` holds no doctor.
+ *
+ * Under learning's three per-doctor locks, always in this order, so that a save, a report or an ask from a phone whose
+ * token still has minutes to live waits for the erasure and cannot deadlock with it (PR 72 review, L3). What such a
+ * write then adds is removed by the deletion's second pass.
  */
+const LOCKS = [REPORT_LOCK, ASK_LOCK, SAVED_LOCK] as const;
 const TABLES = [
   recallAnswers,
   recallChecks,
@@ -51,6 +59,7 @@ export class LearningEraser implements DoctorEraser {
 
   erase(doctorId: string): Promise<number> {
     return this.handle.db.transaction(async (tx) => {
+      for (const lock of LOCKS) await tx.execute(sql`select pg_advisory_xact_lock(${lock}, hashtext(${doctorId}))`);
       let gone = 0;
       for (const t of TABLES) gone += (await tx.delete(t).where(eq(t.doctorId, doctorId)).returning({ doctorId: t.doctorId })).length;
       return gone;
