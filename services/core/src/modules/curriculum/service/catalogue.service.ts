@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { OnboardingOptions } from '@skillrx/contracts';
 import { DAILY_MINUTES } from '@skillrx/contracts';
-import { EXAMS, PILOT_SPECIALTY_ID, SEGMENTS, SPECIALTIES, type ExamDef, type SegmentDef, type SpecialtyDef } from '../domain/catalogue';
+import { EXAMS, PILOT_SPECIALTY_ID, SEGMENTS, SPECIALTIES, subjectName, type ExamDef, type SegmentDef, type SpecialtyDef } from '../domain/catalogue';
 import { usualDate } from '../domain/calendar';
 
 /**
@@ -47,6 +47,11 @@ export class CatalogueService {
   /** The specialty a goal learns on: its own, or the pilot subject's for stages without one. */
   learningSpecialtyId(specialtyId: string | null): string {
     return this.specialty(specialtyId ?? PILOT_SPECIALTY_ID)?.id ?? PILOT_SPECIALTY_ID;
+  }
+
+  /** The subject a goal learns, as a sentence says it ("Medicine"): its specialty's, or the pilot subject's. */
+  subject(specialtyId: string | null): string {
+    return subjectName(this.specialty(this.learningSpecialtyId(specialtyId))!.name);
   }
 
   /** Minutes one pass through a specialty's notes is planned at, until the live notes add up to more. */

@@ -58,6 +58,9 @@ export const SPECIALTIES: readonly SpecialtyDef[] = [
 /** Stages without a specialty learn on the pilot subject: Medicine. */
 export const PILOT_SPECIALTY_ID = 'general-medicine';
 
+/** A specialty's name as a subject, for a sentence: "General Medicine" is "Medicine". The one place that rule lives. */
+export const subjectName = (name: string): string => name.replace(/^General /, '');
+
 /** Usual months, not announced dates (D-21 open). Rolling exams are booked any time. */
 export const EXAMS: readonly ExamDef[] = [
   { id: 'mbbs-prof', name: 'MBBS university exam', calendar: { kind: 'months', months: [6, 12] }, announcedDate: null },
