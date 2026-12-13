@@ -39,6 +39,11 @@ describe('mergeHits (keyword first)', () => {
     expect(mergeHits(rows, [], true)).toEqual([{ key: 'b', matchedBy: 'keyword' }]);
     expect(mergeHits([...rows].reverse(), [], true)).toEqual([{ key: 'b', matchedBy: 'keyword' }]);
   });
+  it('the some-words rule can be said hit by hit, for a merge of two kinds (Saved: blocks need the meaning leg, stems do not)', () => {
+    const some = (key: string, rank: number) => ({ key, strong: false, whole: false, rank });
+    const rows = [some('block', 0.9), some('stem', 0.5), { key: 'stem-every', strong: true, whole: true, rank: 0.1 }];
+    expect(mergeHits(rows, [], (key) => key === 'block').map((m) => m.key)).toEqual(['stem-every', 'stem']);
+  });
   it('is empty when neither leg found anything', () => {
     expect(mergeHits([], [])).toEqual([]);
   });

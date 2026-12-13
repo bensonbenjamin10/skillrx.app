@@ -258,7 +258,7 @@ Rx's slips line and blocks to re-read under the tiles.
 | Route | Behaviour |
 | --- | --- |
 | `POST /v1/search/quick` `{q}` (2–100 chars) | While the doctor types: topic titles and note headings containing the words, ranked whole title → starts with → every word starts a word → contains, at most 6 of each, with match ranges. Keywords only, no model. |
-| `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts`, `saved` (`unavailable` until R1-20 and R1-22). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`. Question hits: the stem only and the block that asks it. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
+| `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions`, `saved` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts` (`unavailable` until R1-20). `all` carries `notes`, `questions` and `concepts`, never `saved` (its rows would repeat the other two). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`. Question hits: the stem only and the block that asks it. Saved hits (below): either of the two, with `kind` `note` or `question`. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
 
 - **Scope before ranking.** The live notes of the books of the doctor's learning specialty (the planner's rule:
   their own, or the pilot subject's), at their depth (passages for another depth never appear). Read through the
@@ -282,6 +282,34 @@ Rx's slips line and blocks to re-read under the tiles.
 - **Meters nothing.** Opening a hit goes through the reader and its meter. Cost guard: 120 quick and 60 deep searches a
   minute per doctor, per replica (`RATE_LIMITED`).
 - **Words never in a URL** (both are POST), and never logged.
+- **Inside what the doctor saved** (`scope: 'saved'`, R1-22; the Saved chip on the SearchResults boards). The same
+  search, narrowed to the passages of the doctor's saved sections and the stems of their saved questions, in **one**
+  list, best first: a hit is `{ kind: 'note', …note hit }` or `{ kind: 'question', …question hit }` and opens as its
+  kind does. One hit per block, so one saved section can give several. `learning` reads the doctor's own items (the
+  `Saved` port) and hands content the pairs (topic, section id) and (topic, question id); content narrows each leg by
+  them (`search_passages.section_id`, see content's "Search index"). Rules:
+  - Nothing saved: `no_match` at once, with no model call. A kind with nothing saved runs no leg.
+  - The doctor's own line and label names are not searched: the app holds the whole list (at most 300) and filters it
+    on the device.
+  - **The doctor's textbook only**, as every search (ADR-0014 §5): an item saved in another specialty's book stays in
+    the Saved list and is not searched. `book` says which book was searched. To be settled by the product seat before
+    a second specialty's book goes live.
+  - Depth applies: a block of a saved section that is not for the doctor's depth is not found, as the reader does not
+    show it. A `changed` item (its heading gone, or made a sub-heading) matches nothing; a withdrawn note's items
+    match nothing; both come back when the note has them again.
+  - A question a saved section asks is found only if the doctor saved that question itself (a product question, sent
+    to the product seat). A saved question that a case asks in a later step is never a result: its stem is not in the
+    index, because it gives the reveal away.
+  - `unavailable` whenever "nothing found" would be a guess: a kind the doctor has saves of could not be searched and
+    the other found nothing. When the other found something, the list is sent with `partial: true` on the `saved`
+    section (it may be short); `degraded` keeps its one meaning, keywords only.
+  - A doctor whose saves are all in another specialty's book is answered `no_match` after a real search (one
+    embedding, up to four legs): the short-cut looks only at whether anything is saved. Left until the product seat
+    settles the point above.
+  - No total is sent, for any scope (the board's "Results · 4" has no number to draw from yet).
+  - After the deploy that added sections to the index, old passages wait for their section until the indexer has
+    filled them (50 notes a minute), and a saved search misses them until then; `sectionless` in the index status
+    shows what is left.
 
 ## Ask Rx (R1-21, ADR-0014 §6; boards "Ask Rx, richer")
 
@@ -430,7 +458,8 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   answers with a heading or a stem and nothing else, and asks no meter (recorded for the product seat: a save is not
   tied to the doctor's specialty or depth).
 - **Not built** (canon 07 names them; the approved Saved boards do not show them): saving any block, ink, "Practise
-  the saved questions", Rx's night-before sheet, saving an Rx answer as a card, and Search's `saved` scope (its own PR).
+  the saved questions", Rx's night-before sheet and saving an Rx answer as a card. Search's `saved` scope: see Search, "Inside what the
+  doctor saved".
 
 ## Clients
 

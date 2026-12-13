@@ -1,3 +1,4 @@
+import { SEARCH_CURSOR_MAX, SEARCH_PAGE } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { type KeywordRow, type MeaningRow, SearchLegFailed, type SearchReads } from '../repository/search-reads';
 import { SearchReadService } from './search-read.service';
@@ -71,6 +72,76 @@ describe('some of the words (the staging eval, 13 Dec 2026)', () => {
     const r = reads(async () => [some('stem')], async () => []);
     expect((await new SearchReadService(r).questions(scope, 'duke criteria', Promise.resolve(vector), { preview: true, offset: 0 })).items).toHaveLength(1);
     expect((await new SearchReadService(r).notes(scope, 'duke criteria', Promise.resolve(vector), { preview: true, offset: 0 })).items).toHaveLength(0);
+  });
+});
+
+describe('inside what a doctor saved (R1-22)', () => {
+  type Kind = 'block' | 'question';
+  const stem = <T extends object>(h: T): T => ({ ...h, kind: 'question' as const, blockType: 'question' });
+  const some = <T extends KeywordRow>(h: T): T => ({ ...h, strong: false, whole: false });
+  /** Each leg answers per kind, and what it was narrowed to is kept. */
+  const fake = (keyword: Record<Kind, () => Promise<KeywordRow[]>>, meaning: Record<Kind, () => Promise<MeaningRow[]>>) => {
+    const asked: Array<[string, Kind, unknown]> = [];
+    const r: SearchReads = {
+      bookTitle: async () => null,
+      quick: async () => [],
+      keyword: (_s, kind, _q, _l, within) => (asked.push(['keyword', kind, within]), keyword[kind]()),
+      meaning: (_s, kind, _v, _m, _f, _l, within) => (asked.push(['meaning', kind, within]), meaning[kind]()),
+    };
+    return { asked, s: new SearchReadService(r) };
+  };
+  const none = async () => [];
+  const sections = [{ slug: 'a', id: 'h1' }];
+  const questions = [{ slug: 'a', id: 'q1' }];
+  const saved = (s: SearchReadService, within: { sections: typeof sections; questions: typeof questions }, offset = 0) => s.saved(scope, 'duke criteria', Promise.resolve(vector), offset, within);
+
+  it('a kind with nothing saved runs no leg and is not a failure; nothing saved at all asks nothing', async () => {
+    const { asked, s } = fake({ block: async () => [kw('b1')], question: down }, { block: none, question: down });
+    expect(await saved(s, { sections, questions: [] })).toMatchObject({ state: 'ok', items: [{ kind: 'note', anchor: { block: 'b1' } }], meaningFailed: false, partial: false });
+    expect(asked).toEqual([['keyword', 'block', sections], ['meaning', 'block', sections]]);
+    // The same the other way round: only questions saved, and the block legs (down here) are never asked.
+    const q = fake({ block: down, question: async () => [stem(kw('q1'))] }, { block: down, question: none });
+    expect(await saved(q.s, { sections: [], questions })).toMatchObject({ state: 'ok', items: [{ kind: 'question', questionId: 'q1' }], meaningFailed: false, partial: false });
+    expect(q.asked.map((a) => a[1])).toEqual(['question', 'question']);
+    asked.length = 0;
+    expect(await saved(s, { sections: [], questions: [] })).toEqual({ state: 'no_match', items: [], next: null, meaningFailed: false, partial: false });
+    expect(asked).toEqual([]);
+  });
+  it('is one list of both kinds: a stem with every word comes before a block with only some, which needs the meaning leg', async () => {
+    const keyword = { block: async () => [some(kw('far')), some(kw('near'))], question: async () => [stem(kw('q-every')), stem(some(kw('q-some')))] };
+    const { s } = fake(keyword, { block: async () => [mn('near')], question: none });
+    const r = await saved(s, { sections, questions });
+    expect(r.items.map((i) => (i.kind === 'note' ? i.anchor.block : i.questionId))).toEqual(['q-every', 'near', 'q-some']);
+    expect(r.items.map((i) => i.kind)).toEqual(['question', 'note', 'question']);
+  });
+  it('never says "nothing" for a kind it could not search: unavailable, or a short list marked partial', async () => {
+    const blocksDown = { keyword: { block: down, question: none }, meaning: { block: down, question: none } };
+    expect(await saved(fake(blocksDown.keyword, blocksDown.meaning).s, { sections, questions })).toMatchObject({ state: 'unavailable', items: [] });
+    const oneFound = fake({ block: down, question: async () => [stem(kw('q1'))] }, { block: down, question: none });
+    expect(await saved(oneFound.s, { sections, questions })).toMatchObject({ state: 'ok', items: [{ kind: 'question', questionId: 'q1' }], partial: true, meaningFailed: true });
+    // Every kind answered and found nothing: that is a real "nothing".
+    expect(await saved(fake({ block: none, question: none }, { block: none, question: none }).s, { sections, questions })).toMatchObject({ state: 'no_match', partial: false });
+    // Only the keyword leg of one kind failed: its meaning leg answered, so the kind was searched.
+    expect(await saved(fake({ block: down, question: none }, { block: none, question: none }).s, { sections, questions })).toMatchObject({ state: 'no_match', partial: false, meaningFailed: false });
+  });
+  it('pages the joined list without repeats and stops at the deepest page', async () => {
+    const many = (n: number, k: Kind) => async () => Array.from({ length: n }, (_, i) => ({ ...(k === 'block' ? kw(`b${i}`) : stem(kw(`q${i}`))), rank: 1 - i / 1000 }));
+    const { s } = fake({ block: many(150, 'block'), question: many(150, 'question') }, { block: none, question: none });
+    const id = (i: { kind: string } & Record<string, unknown>) => (i.kind === 'note' ? (i.anchor as { block: string }).block : (i.questionId as string));
+    const seen = new Set<string>();
+    let offset: number | null = 0;
+    let pages = 0;
+    while (offset !== null) {
+      const r = await saved(s, { sections, questions }, offset);
+      for (const i of r.items) {
+        expect(seen.has(id(i))).toBe(false);
+        seen.add(id(i));
+      }
+      offset = r.next === null ? null : Number(r.next);
+      pages++;
+    }
+    expect(seen.size).toBe(SEARCH_CURSOR_MAX + SEARCH_PAGE);
+    expect(pages).toBe(SEARCH_CURSOR_MAX / SEARCH_PAGE + 1);
   });
 });
 

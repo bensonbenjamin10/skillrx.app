@@ -1,6 +1,6 @@
 import type { Block, TopicDocument } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { blockPieces, embedText, PASSAGE_MAX_CHARS, passagesOf, splitText } from './passages';
+import { blockPieces, embedText, PASSAGE_MAX_CHARS, passagesOf, sectionIds, splitText } from './passages';
 
 const s = (text: string) => [{ text }];
 const docOf = (blocks: unknown[], questions: unknown[] = []) => ({ topic: { title: 'Infective endocarditis' }, blocks, questions }) as unknown as TopicDocument;
@@ -92,5 +92,25 @@ describe('passagesOf', () => {
     expect(ps.find((p) => p.anchorId === 'c')!.text).toBe('Fever and a murmur\nA 40-year-old with fever.\nWhat first?');
     expect(ps.find((p) => p.anchorId === 'q1')).toMatchObject({ section: 'Cases', segments: ['resident'], pageFrom: 1050, pageTo: 1050 });
     expect(ps.find((p) => p.anchorId === 'q2')).toBeUndefined();
+  });
+});
+
+describe('a passage’s section (what Saved search narrows by)', () => {
+  const blocks = [
+    { type: 'text', id: 'open', content: s('Before any heading.') },
+    { type: 'heading', id: 'h1', level: 1, text: '1 · Diagnosis' },
+    { type: 'heading', id: 'h2', level: 2, text: 'Duke criteria' },
+    { type: 'table', id: 'tb', columns: ['Sign', 'Means'], rows: [{ id: 'r1', cells: [s('Roth spots'), s('Minor')] }, { id: 'r2', cells: [s('Osler nodes'), s('Minor')] }] },
+    { type: 'question', id: 'qb', questionId: 'q1' },
+    { type: 'heading', id: 'h3', level: 1, text: '2 · Treatment' },
+    { type: 'text', id: 't', content: s('Four to six weeks.') },
+  ];
+  it('is the level-1 heading above it, the heading itself included, and the opening before the first one', () => {
+    expect([...sectionIds(blocks)]).toEqual([['open', ''], ['h1', 'h1'], ['h2', 'h1'], ['tb', 'h1'], ['qb', 'h1'], ['h3', 'h3'], ['t', 'h3']]);
+  });
+  it('is on every block passage, the same for each row of a table; a question has none', () => {
+    const ps = passagesOf(docOf(blocks, [{ id: 'q1', stem: s('Which sign is major?'), options: [] }]));
+    const of = (anchor: string) => ps.filter((p) => p.anchorId === anchor).map((p) => p.sectionId);
+    expect([of('open'), of('h1'), of('h2'), of('tb'), of('t'), of('q1')]).toEqual([[''], ['h1'], ['h1'], ['h1', 'h1'], ['h3'], [null]]);
   });
 });

@@ -1,6 +1,7 @@
 import { Inject, Injectable, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
 import { ENV, type Env } from '../../../config/env';
 import { log } from '../../../platform/log';
+import { pgCode } from '../../../platform/pg-code';
 import { runWithTrace } from '../../../platform/trace';
 import { type AiFailureCode, EmbeddingService } from '../../ai';
 import { SEARCH_INDEX, type SearchIndex, type Unembedded } from '../repository/search-index';
@@ -12,6 +13,8 @@ const EMBED_PER_TICK = 200;
 const BATCH = 100;
 /** Live versions backfilled per tick at most. */
 const BACKFILL_PER_TICK = 5;
+/** Live versions whose passages get their sections per tick at most (one read and one update each; old rows only). */
+const FILL_PER_TICK = 50;
 /** After a vendor outage or refusal the indexer waits 2, 4, 8… ticks, at most 10, before it asks again. */
 const BACKOFF_MAX_TICKS = 10;
 const OUTAGE: ReadonlySet<AiFailureCode> = new Set(['AI_TIMEOUT', 'AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED']);
@@ -20,6 +23,8 @@ export const CANARY_TEXT = 'Search index check.';
 
 export interface TickResult {
   backfilled: number;
+  /** Passages given their section (rows written before sections were recorded). */
+  filled: number;
   embedded: number;
   failed: number;
   skipped: 'backoff' | 'no-key' | 'busy' | null;
@@ -34,8 +39,9 @@ class Halt extends Error {
 
 /**
  * The search index's upkeep (ADR-0014), in process like reminders (ADR-0006): each minute, index live versions that
- * have no passages (notes live before search existed, or published by a replica on older code), then embed passages
- * that have no vector of the current model. One replica runs a tick at a time, under the index's own advisory lock.
+ * have no passages (notes live before search existed, or published by a replica on older code), give old passages
+ * their section, then embed passages that have no vector of the current model. One replica runs a tick at a time,
+ * under the index's own advisory lock.
  *
  * A refused batch is checked against a canary text first. If the canary is refused too, nothing is wrong with the
  * passages: the indexer backs off and marks nothing, so a bad key or model never poisons the index. Otherwise the
@@ -92,7 +98,7 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
 
   /** One tick under the index's lock; another replica holding it means this one skips. */
   async tick(now: Date): Promise<TickResult> {
-    let result: TickResult = { backfilled: 0, embedded: 0, failed: 0, skipped: 'busy' };
+    let result: TickResult = { backfilled: 0, filled: 0, embedded: 0, failed: 0, skipped: 'busy' };
     await this.index.withTickLock(async () => {
       result = await this.work(now);
     });
@@ -100,15 +106,20 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
   }
 
   private async work(now: Date): Promise<TickResult> {
+    // One note that cannot be indexed or filled is logged and passed over: it never stops the others, or the embedding below.
     let backfilled = 0;
-    for (const v of await this.index.unindexed(BACKFILL_PER_TICK)) if (await this.index.backfill(v.slug, v.versionId)) backfilled++;
+    for (const v of await this.index.unindexed(BACKFILL_PER_TICK)) if (await this.each('SEARCH_INDEX_BACKFILL_FAILED', v.slug, () => this.index.backfill(v.slug, v.versionId))) backfilled++;
     if (backfilled) log.info('SEARCH_INDEX_BACKFILLED', 'indexed live notes that had no passages', { count: backfilled });
+    // Before the returns below: sections need no model, so a missing key or a vendor outage never holds them up.
+    let filled = 0;
+    for (const v of await this.index.sectionless(FILL_PER_TICK)) filled += (await this.each('SEARCH_INDEX_SECTION_FILL_FAILED', v.slug, () => this.index.fillSections(v.slug, v.versionId))) ?? 0;
+    if (filled) log.info('SEARCH_INDEX_SECTIONS_FILLED', 'gave passages written before sections were recorded their section', { count: filled });
     if (!this.embeddings.configured) {
       if (!this.noKeyLogged) log.info('SEARCH_INDEX_NO_KEY', 'no AI key: search runs on keywords; passages wait for vectors');
       this.noKeyLogged = true;
-      return { backfilled, embedded: 0, failed: 0, skipped: 'no-key' };
+      return { backfilled, filled, embedded: 0, failed: 0, skipped: 'no-key' };
     }
-    if (now.getTime() < this.pausedUntil) return { backfilled, embedded: 0, failed: 0, skipped: 'backoff' };
+    if (now.getTime() < this.pausedUntil) return { backfilled, filled, embedded: 0, failed: 0, skipped: 'backoff' };
     const model = this.env.GEMINI_EMBED_MODEL;
     const todo = await this.index.unembedded(model, EMBED_PER_TICK);
     let embedded = 0;
@@ -127,7 +138,17 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
       log.warn('SEARCH_INDEX_BACKOFF', 'the embedding model cannot embed now; waiting before the next try', { code: e.code, ticks: this.backoff });
     }
     if (embedded || failed) log.info('SEARCH_INDEX_EMBEDDED', 'embedded passages', { embedded, failed, model });
-    return { backfilled, embedded, failed, skipped: null };
+    return { backfilled, filled, embedded, failed, skipped: null };
+  }
+
+  /** One note's step; null when it threw (logged by its code, with the Postgres code only: a driver's message can carry note text). */
+  private async each<T>(code: string, slug: string, step: () => Promise<T>): Promise<T | null> {
+    try {
+      return await step();
+    } catch (e) {
+      log.warn(code, 'one note could not be indexed this tick; the others go on', { slug, pgCode: pgCode(e) });
+      return null;
+    }
   }
 
   /** One batch. A refusal is checked against the canary, then narrowed down by halves to the passages that cause it. */
