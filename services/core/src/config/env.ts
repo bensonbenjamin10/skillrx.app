@@ -121,6 +121,23 @@ const Env = z.object({
    * off and call the tick themselves.
    */
   ACCOUNT_DELETION_TICK_ENABLED: flagOn,
+  /**
+   * The website's Ask Rx demo (learning, ADR-0021). The secret the public website's server sends as `x-website-key`:
+   * 32 characters or more. Two may be listed (comma-separated) while the key is being changed. Unset: the demo route
+   * is switched off and answers 503. Set it only once the ADR's release conditions hold.
+   */
+  WEBSITE_API_KEY: z
+    .string()
+    .default('')
+    .transform((s) => s.split(',').map((k) => k.trim()).filter(Boolean))
+    .pipe(z.array(z.string().min(32, 'WEBSITE_API_KEY is 32 characters or more')).max(2, 'WEBSITE_API_KEY lists two keys at most')),
+  /** The most model calls the demo makes in an India day: its cost ceiling (500, Benson's choice, D-66). 0 answers nothing. */
+  ASK_DEMO_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(10_000).default(500)),
+  /**
+   * The demo's clock: on, this process deletes the demo's counts of days gone by, each hour. On by default and meant
+   * to stay on (the privacy text promises it); tests turn it off and call the purge themselves.
+   */
+  ASK_DEMO_PURGE_ENABLED: flagOn,
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

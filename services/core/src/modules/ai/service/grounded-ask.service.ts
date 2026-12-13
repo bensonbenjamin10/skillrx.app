@@ -44,10 +44,11 @@ export type AskResult = KeptAsk | { kind: 'failed'; code: AiFailureCode | 'AI_NO
 export class GroundedAskService {
   constructor(@Inject(AiService) private readonly ai: AiService) {}
 
-  async ask(question: string, turns: readonly AskTurn[], passages: readonly AskPassage[], selectedLine: string | null = null): Promise<AskResult> {
+  /** `purpose` names the call in the `AI_CALL` log, so the website demo's spend (ADR-0021) can be told from doctors' asks. */
+  async ask(question: string, turns: readonly AskTurn[], passages: readonly AskPassage[], selectedLine: string | null = null, purpose: 'ask.rx' | 'ask.demo' = 'ask.rx'): Promise<AskResult> {
     const fitted = fitAskPassages(passages);
     if (fitted.length === 0) return { kind: 'failed', code: 'AI_NO_PASSAGES' };
-    const reply = await this.ai.structured({ purpose: 'ask.rx', system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted, selectedLine), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS, effort: 'low' });
+    const reply = await this.ai.structured({ purpose, system: ASK_SYSTEM, prompt: askPrompt(question, turns, fitted, selectedLine), schema: AskReplySchema, timeoutMs: ASK_TIMEOUT_MS, effort: 'low' });
     if (!reply.ok) return { kind: 'failed', code: reply.code };
     const kept = keepAsk(reply.value, fitted, question);
     if (kept.kind === 'ungrounded') log.warn('RX_ANSWER_UNGROUNDED', 'an answer was withheld: it did not rest on the passages', { why: kept.why });

@@ -14,6 +14,9 @@ export class ApiCallError extends Error {
     readonly triesLeft: number | null = null,
     /** A lockout: seconds until the doctor may try again. */
     readonly retryAfterSeconds: number | null = null,
+    /** DEMO_LIMIT (the website's Ask Rx demo): answers the visitor has left today, and whose share ran out. */
+    readonly left: number | null = null,
+    readonly cap: 'visitor' | 'shared' | null = null,
   ) {
     super(message);
     this.name = 'ApiCallError';
@@ -71,7 +74,7 @@ export async function call<R extends AnyRoute>(
     const err = ApiError.safeParse(json);
     if (err.success) {
       const e = err.data.error;
-      throw new ApiCallError(e.code, e.message, res.status, e.traceId, e.issues ?? [], e.triesLeft ?? null, e.retryAfterSeconds ?? null);
+      throw new ApiCallError(e.code, e.message, res.status, e.traceId, e.issues ?? [], e.triesLeft ?? null, e.retryAfterSeconds ?? null, e.left ?? null, e.cap ?? null);
     }
     throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId);
   }
