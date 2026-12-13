@@ -74,6 +74,8 @@ Rules every screen and service follows:
 - **Explanations that remember you.** The explanation adds a line from the learner's own history (repeat
   confusions, confident misses) and links to a comparison.
 - **Listen mode.** A note read aloud with spoken quick checks; answers count the same as taps.
+- **Written "Rx", spoken "Rex".** The companion is written "Rx" everywhere in the product. Wherever audio says its
+  name (Listen, talking with Rx, a video), it is spoken "Rex", never spelled out as two letters (Benson, 13 Dec 2026).
 - **Later, foundations now:** night-before sheet (one page from the learner's misses before a mock or exam);
   case with Rx (Rx plays the patient, the learner takes the history and is graded); "on call today" 10-minute
   Today that keeps the streak.
