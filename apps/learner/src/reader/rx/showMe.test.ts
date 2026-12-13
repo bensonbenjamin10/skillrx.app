@@ -119,13 +119,16 @@ describe('Show me: the picture label or video part an answer points at', () => {
     expect(clip).toEqual({ kind: 'clip', block: 'b-echo', chapter: 'c2', from: 42, to: 90, text: 'Finding a vegetation, 0:42 to 1:30' });
     // Without a chapter the video's own title; a label whose picture is not shown keeps its words.
     expect(mediaStep([{ ...CLIP, chapter: null }], [])).toMatchObject({ chapter: null, text: 'Finding a vegetation on echo, 0:42 to 1:30' });
+    // A chapter the note's video does not have: the part is still its seconds, in that video.
+    const video = { type: 'video', id: 'b-echo', chapters: [{ id: 'c9', from: 0, to: 42, title: 'Other' }] } as unknown as Block;
+    expect(mediaStep([CLIP], [video])).toMatchObject({ block: 'b-echo', chapter: null, from: 42, to: 90 });
     expect(mediaStep([LABEL], [])).toMatchObject({ text: 'Horizontal fissure: the sharp lower border' });
     expect(mediaStep([{ type: 'text', text: 'Only words.' }], [FILM])).toBeNull();
   });
 
   it('is the whole show when the answer marked no lines: one step, named, with no switch', () => {
     const s = shown('t', [], false, label);
-    expect(stripOf(s)).toMatchObject({ line: 'Rx is showing you', text: 'Label 2, Horizontal fissure', walking: false, canMove: false, marks: false });
+    expect(stripOf(s)).toMatchObject({ line: 'Rx is showing you', text: 'Label 2, Horizontal fissure', walking: false, canMove: false, marks: true });
     const w = at(s);
     expect(stripOf(w)).toMatchObject({ line: 'Rx is showing you · 1 of 1', text: 'Label 2, Horizontal fissure', left: 'back', right: 'done' });
     expect(onMedia(w)).toBe(true);

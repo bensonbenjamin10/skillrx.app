@@ -53,7 +53,7 @@ export function LabelPins({ labels, width, height, shown, onPin, lit }: Props) {
         );
         if (on)
           return (
-            <View key={l.id} accessible accessibilityLabel={`Label ${i + 1}, ${l.text}. Rx is showing you this one.`} style={[styles.hit, styles.over, at]}>
+            <View key={l.id} accessible accessibilityRole="image" accessibilityLabel={`Label ${i + 1}, ${l.text}. Rx is showing you this one.`} style={[styles.hit, styles.over, at]}>
               {dot}
             </View>
           );

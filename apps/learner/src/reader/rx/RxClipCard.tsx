@@ -1,16 +1,18 @@
 import type { Block, RxPart } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useOnline } from '../../network/useOnline';
 import { CueChip } from '../blocks/media/video/CueChip';
 import { VideoPlayer } from '../blocks/media/video/VideoPlayer';
 import { VideoPoster } from '../blocks/media/video/VideoPoster';
+import { CARD } from '../blocks/media/video/nowPlaying';
 import { useVideoGrant } from '../blocks/media/video/useVideoGrant';
 import { useVideoPoster } from '../blocks/media/video/useVideoPoster';
 import { clock, type PlayRange } from '../blocks/media/video/videoTime';
 import { readerQuietButtons, useReaderTheme } from '../theme';
+import { RxNoteContext } from './RxNote';
 import { span } from './showMe';
 
 type Clip = Extract<RxPart, { type: 'clip' }>;
@@ -19,7 +21,8 @@ type VideoBlock = Extract<Block, { type: 'video' }>;
 /**
  * A video part of Rx's answer on a phone (boards Rx2VideoPhone, Rx2States2 "Video won't play"): the note's video as a
  * card in the conversation, set to play just the part that answers; "Whole video" plays it all. It plays here, in the
- * sheet, on the doctor's tap. When it cannot be loaded the card says so, and the answer's own lines say it in words.
+ * sheet, on the doctor's tap, and stops when another video of the note starts or a new question is asked. When it
+ * cannot be loaded the card says so, and the answer's own lines say it in words.
  */
 export function RxClipCard({ part, video, topic }: { part: Clip; video: VideoBlock; topic: string }) {
   const t = useReaderTheme();
@@ -36,21 +39,32 @@ export function RxClipCard({ part, video, topic }: { part: Clip; video: VideoBlo
   // Only the latest tap plays; a stream that fails is said, with Try again, never played on in silence.
   const tap = useRef(0);
   const { fresh, drop, fail } = g;
+  const now = useContext(RxNoteContext)?.playing;
+  const me = `${CARD}${useId()}`;
+  const halt = useCallback(() => {
+    tap.current += 1;
+    setPlaying(null);
+  }, []);
   const play = useCallback(
     (range: PlayRange) => {
       const mine = ++tap.current;
+      now?.claim(me, halt);
       void fresh().then((grant) => {
         if (mine !== tap.current) return;
         setPlaying((p) => (grant ? { range, n: (p?.n ?? 0) + 1 } : null));
+        if (!grant) now?.leave(me, true);
       });
     },
-    [fresh],
+    [fresh, now, me, halt],
   );
   const onError = useCallback(() => {
     drop();
     setPlaying(null);
+    now?.leave(me, true);
     fail();
-  }, [drop, fail]);
+  }, [drop, fail, now, me]);
+  const onPlaying = useCallback((on: boolean) => (on ? now?.claim(me, halt) : now?.leave(me)), [now, me, halt]);
+  useEffect(() => () => now?.forget(me), [now, me]);
 
   const when = span(part.from, part.to);
   const whole = playing !== null && playing.range.end === null;
@@ -65,7 +79,7 @@ export function RxClipCard({ part, video, topic }: { part: Clip; video: VideoBlo
       ) : width > 0 ? (
         <View style={[styles.frame, { width, height }]}>
           {playing && g.grant ? (
-            <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={part.title} onError={onError} />
+            <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={part.title} onError={onError} onPlaying={onPlaying} />
           ) : (
             <VideoPoster width={width} height={height} title={part.title} durationSec={part.durationSec} poster={poster} youtube={youtube} problem={problem} part={when} range={part} onPlay={() => play(answers)} />
           )}

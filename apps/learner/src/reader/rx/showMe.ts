@@ -28,7 +28,13 @@ export function mediaStep(parts: readonly RxPart[], blocks: readonly Block[]): M
       // A label written "Name: what it shows" is called by its name; the picture's own row says the rest.
       return { kind: 'label', block: p.block, label: p.label, text: i < 0 ? p.text : `Label ${i + 1}, ${p.text.split(': ')[0]}` };
     }
-    if (p.type === 'clip') return { kind: 'clip', block: p.block, chapter: p.chapter?.id ?? null, from: p.from, to: p.to, text: `${p.chapter?.title ?? p.title}, ${span(p.from, p.to)}` };
+    if (p.type === 'clip') {
+      // The part is its seconds: a chapter the note's video does not have (a later version) is only left unnamed.
+      const b = blocks.find((x) => x.id === p.block);
+      const lost = b?.type === 'video' && !!p.chapter && !b.chapters.some((c) => c.id === p.chapter!.id);
+      const chapter = lost ? null : (p.chapter?.id ?? null);
+      return { kind: 'clip', block: p.block, chapter, from: p.from, to: p.to, text: `${p.chapter?.title ?? p.title}, ${span(p.from, p.to)}` };
+    }
   }
   return null;
 }
@@ -103,7 +109,7 @@ export interface StripView {
   right: 'next' | 'done';
   /** "Let Rx move the screen" is offered: there is more than one step. */
   canMove: boolean;
-  /** Rx drew marks in the note: they go at the end. A lit label or a playing part is not a mark. */
+  /** Rx lit something in the note that goes at the end: its marks, or a picture's label. A playing video is not one. */
   marks: boolean;
 }
 
@@ -111,7 +117,7 @@ export interface StripView {
 export function stripOf(s: Show): StripView {
   const n = steps(s);
   const canMove = n > 1;
-  const marks = s.marks.length > 0;
+  const marks = s.marks.length > 0 || s.media?.kind === 'label';
   // One place is named; several are counted.
   if (s.step === null) return { line: 'Rx is showing you', text: n === 1 ? (s.marks[0]?.label ?? s.media!.text) : `${n} places from this answer`, walking: false, left: 'back', right: 'next', canMove, marks };
   const end = last(s);

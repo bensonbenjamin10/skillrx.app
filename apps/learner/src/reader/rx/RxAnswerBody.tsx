@@ -17,8 +17,8 @@ export interface AnswerMedia {
   step: MediaStep | null;
   /** On a phone the video is a card in the answer; beside the note it is one row, and the note's own player plays. */
   card: boolean;
-  /** The part was started in the note. */
-  playing: boolean;
+  /** The doctor started the part in the note from this answer (what the player is doing now, the row asks the note). */
+  cued: boolean;
   onPlay: () => void;
 }
 
@@ -49,7 +49,7 @@ export function RxAnswerBody({ answer, numbers, onNumber, media }: { answer: RxA
           );
         if (p.type === 'clip' && media?.step?.kind === 'clip') {
           const video = note?.blocks.find((b) => b.id === p.block);
-          if (!media.card) return <RxClipRow key={i} part={p} playing={media.playing} onPlay={media.onPlay} />;
+          if (!media.card) return <RxClipRow key={i} part={p} cued={media.cued} onPlay={media.onPlay} />;
           if (note && video?.type === 'video') return <RxClipCard key={i} part={p} video={video} topic={note.slug} />;
         }
         if (p.type === 'label' && media?.step?.kind === 'label') return null;

@@ -1,10 +1,10 @@
 import { ACTIONS, ActionOrigin, RX_AUTO_STEP_MS, RX_AUTO_STEPS_MAX, type Action, type ActionEvent, type ActionRefusal, type ImageShowLabel, type MediaPlayRange, type ReaderHighlight, type ReaderOpen, type RxAnchor } from '@skillrx/contracts';
 import type { PlaceKind, ReaderSurface } from './surface';
 
-/** The most events kept for one open note. The oldest go first, but never one whose mark or lit label is still on the note. */
+/** The most events kept for one open note. The oldest go first, but never one whose mark, lit label or playing video is still on the note. */
 const EVENTS_MAX = 200;
-/** The actions that leave something of Rx's drawn on the note until they are undone. */
-const DRAWN: ReadonlySet<string> = new Set(['reader.highlight', 'image.showLabel']);
+/** The actions that leave something of Rx's on the note until they are undone: a mark, a lit label, a video playing. */
+const DRAWN: ReadonlySet<string> = new Set(['reader.highlight', 'image.showLabel', 'media.playRange']);
 
 export interface Dispatcher {
   /** Why this action would be refused now, without running it; null when it would run. */
@@ -51,6 +51,8 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
     if (!def || !def.input.safeParse(action.input).success || !ActionOrigin.safeParse(origin).success) return 'ACTION_REFUSED_INPUT';
     // A mark by the doctor is their own highlight, which its own route will write; until then only Rx's overlay exists.
     if (def.class === 'mark' && origin.by === 'doctor') return 'ACTION_UNAVAILABLE';
+    // Rx never starts a video by itself (ADR-0009 section 6a): it plays on a step or a tap of the doctor's own.
+    if (action.name === 'media.playRange' && origin.by === 'rx' && origin.auto) return 'ACTION_UNAVAILABLE';
     if (action.name === 'reader.open' && elsewhere(action.input)) return null;
     const refused = placed(action.input.anchor);
     if (refused) return refused;
@@ -99,7 +101,7 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
   const record = (e: ActionEvent): ActionEvent => {
     events.push(e);
     if (events.length > EVENTS_MAX) {
-      // A mark or a lit label still drawn keeps its event, and with it the way to take it off again.
+      // A mark, a lit label or a video Rx started keeps its event while it is on, and with it the way to take it off.
       const old = events.findIndex((o) => !(DRAWN.has(o.action) && inverses.has(o.id)));
       inverses.delete(events.splice(Math.max(0, old), 1)[0]!.id);
     }

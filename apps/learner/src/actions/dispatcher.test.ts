@@ -154,11 +154,14 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(log).toEqual([]);
   });
 
-  it('counts a video Rx starts by itself as moving the screen', () => {
-    const { d, wait } = fake();
-    expect(d.dispatch(open('b2'), AUTO).result).toBe('done');
-    wait(1000);
-    expect(d.dispatch(play('b3', 42, 90), AUTO).code).toBe('ACTION_RATE_LIMITED');
+  it('never lets Rx start a video by itself: only on a step or a tap of the doctor\'s own', () => {
+    const { d, log } = fake();
+    expect(d.check(play('b3', 42, 90), AUTO)).toBe('ACTION_UNAVAILABLE');
+    expect(d.dispatch(play('b3', 42, 90), AUTO)).toMatchObject({ result: 'refused', code: 'ACTION_UNAVAILABLE' });
+    expect(log).toEqual([]);
+    // Bringing the video into view is still Rx's to do.
+    expect(d.dispatch(open('b3'), AUTO).result).toBe('done');
+    expect(d.dispatch(play('b3', 42, 90), RX).result).toBe('done');
   });
 
   it('lets Rx move the screen by itself at most once in 1.5 s; a tap is never held back', () => {
@@ -188,7 +191,8 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
   });
 
   it('keeps the way to take a mark off however many actions follow it', () => {
-    const { d, marks, labels, wait } = fake();
+    const { d, marks, labels, log, wait } = fake();
+    const playing = d.dispatch(play('b3', 42, 90), RX);
     const lit = d.dispatch(label('b2', 'l1'), RX);
     const drawn = d.dispatch(mark('b2', 1), RX);
     const first = d.dispatch(open('b2'), DOCTOR);
@@ -204,5 +208,8 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(marks.size).toBe(0);
     expect(d.undo(lit.id)).toMatchObject({ result: 'undone' });
     expect(labels.size).toBe(0);
+    // Nor the way to stop a video Rx started.
+    expect(d.undo(playing.id)).toMatchObject({ result: 'undone' });
+    expect(log.at(-1)).toBe('stop b3');
   });
 });

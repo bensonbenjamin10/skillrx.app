@@ -28,7 +28,7 @@ export function LabelLegend({ labels, shown, onReveal, lit }: Props) {
           <Pressable
             key={l.id}
             accessibilityRole="button"
-            accessibilityLabel={open ? `Label ${i + 1}, ${l.text}` : `Reveal label ${i + 1}`}
+            accessibilityLabel={open ? `Label ${i + 1}, ${l.text}${on ? '. Rx is showing you this one.' : ''}` : `Reveal label ${i + 1}`}
             accessibilityState={{ disabled: open }}
             disabled={open}
             onPress={() => onReveal(l.id)}

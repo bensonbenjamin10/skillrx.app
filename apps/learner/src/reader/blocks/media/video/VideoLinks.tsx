@@ -1,14 +1,11 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createNowPlaying, noteVideo, type NowPlaying } from './nowPlaying';
 import type { PlayLink } from './videoTime';
 
-/**
- * A play link tapped in the text, for the video block it names (which knows its chapters). `n` makes each new.
- * `stop`: the video of that block stops instead (Rx's range, when Rx is done showing it).
- */
+/** A play link tapped in the text, for the video block it names (which knows its chapters). `n` makes each new. */
 export interface PlayRequest {
   link: PlayLink;
   n: number;
-  stop?: boolean;
 }
 
 /** The note's play requests: kept by the reader, so its actions (`media.playRange`) and the links in the text share one path. */
@@ -16,8 +13,10 @@ export interface VideoLinkState {
   request: PlayRequest | null;
   /** Plays the part of a video block a link names, bringing the block into view first. */
   play: (link: PlayLink) => void;
-  /** Stops the video of a block, if it is playing. */
+  /** Stops the video of a block and takes it away, playing or paused. */
   stop: (block: string) => void;
+  /** The one video that plays in this note: every player in it claims this as it starts. */
+  playing: NowPlaying;
 }
 
 interface VideoLinks extends VideoLinkState {
@@ -36,8 +35,9 @@ export function useVideoLinkState(scrollTo: (block: string) => void): VideoLinkS
     },
     [scrollTo],
   );
-  const stop = useCallback((block: string) => setRequest((r) => ({ link: { block }, n: (r?.n ?? 0) + 1, stop: true })), []);
-  return useMemo(() => ({ request, play, stop }), [request, play, stop]);
+  const [playing] = useState(createNowPlaying);
+  const stop = useCallback((block: string) => playing.stop(noteVideo(block)), [playing]);
+  return useMemo(() => ({ request, play, stop, playing }), [request, play, stop, playing]);
 }
 
 /** The note's video links (ADR-0008 §2): a play link in the text plays its range in the video block it names. */

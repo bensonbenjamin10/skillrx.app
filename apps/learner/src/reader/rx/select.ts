@@ -32,6 +32,8 @@ export interface RxClipCue {
   chapter: string | null;
   from: number;
   to: number;
+  /** The doctor plays the part from the video itself: it plays as Rx's action (`media.playRange`), as from the answer. */
+  onPlay: () => void;
 }
 
 /** Set by the reader round the note. Outside it (a recall card, an explanation) text is not selectable for Ask Rx. */

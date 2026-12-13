@@ -40,7 +40,8 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
     setTesting(on);
   };
   const box = pictureBox(block.asset, width, maxHeight);
-  const named = block.labels.filter((l) => shown(l.id)).length;
+  // A label Rx lit is shown, not named: the count is the doctor's own.
+  const named = block.labels.filter((l) => !testing || revealed.has(l.id)).length;
   return (
     <View style={[styles.figure, { marginLeft: shift }]}>
       {block.title || block.selfTest ? (

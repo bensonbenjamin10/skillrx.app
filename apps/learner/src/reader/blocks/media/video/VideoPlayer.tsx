@@ -7,7 +7,7 @@ import { embedFor, type PlayRange } from './videoTime';
  * The player on the web (boards "Reader with media: video"): YouTube in its own embed (it may show its logo or ads), our
  * own recordings in the browser's player with its controls and captions. Plays `range` and stops once at its end.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, onError }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, onError, onPlaying }: PlayerProps) {
   const box = { width, height, border: 0, display: 'block', backgroundColor: '#000' } as const;
   if (grant.play.kind === 'youtube')
     return (
@@ -22,7 +22,7 @@ export function VideoPlayer({ grant, range, n, width, height, title, onError }: 
         style={box}
       />
     );
-  return <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} />;
+  return <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} onPlaying={onPlaying} />;
 }
 
 interface StreamProps {
@@ -34,10 +34,11 @@ interface StreamProps {
   title: string;
   style: object;
   onError: () => void;
+  onPlaying?: (on: boolean) => void;
 }
 
 /** HLS plays natively in Safari and recent Chrome; elsewhere it is the error path ("Couldn't load the video · Try again"). */
-function StreamPlayer({ url, hls, poster, range, n, title, style, onError }: StreamProps) {
+function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPlaying }: StreamProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const stop = useRef(createRangeStop()).current;
   // Each new request seeks to its start, plays, and arms its end; a re-render does neither.
@@ -59,5 +60,5 @@ function StreamPlayer({ url, hls, poster, range, n, title, style, onError }: Str
     const v = ref.current;
     if (v && stop.tick(v.currentTime)) v.pause();
   };
-  return <video ref={ref} src={url} poster={poster ?? undefined} aria-label={title} controls playsInline preload="metadata" onTimeUpdate={onTime} onError={onError} style={style} />;
+  return <video ref={ref} src={url} poster={poster ?? undefined} aria-label={title} controls playsInline preload="metadata" onTimeUpdate={onTime} onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onError={onError} style={style} />;
 }

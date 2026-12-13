@@ -12,9 +12,9 @@ import { embedFor, type PlayRange } from './videoTime';
  * as the web app's https page (the embed refuses a page without one), our own recordings in the system player with its
  * controls, captions and full screen. Plays `range` and stops once at its end.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, onError }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, onError, onPlaying }: PlayerProps) {
   if (grant.play.kind === 'youtube') return <TubePlayer embedUrl={grant.play.embedUrl} range={range} n={n} width={width} height={height} title={title} onError={onError} />;
-  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} />;
+  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} />;
 }
 
 interface Box {
@@ -54,7 +54,7 @@ function TubePlayer({ embedUrl, range, n, width, height, title, onError }: Box &
   );
 }
 
-function StreamPlayer({ url, range, n, width, height, title, onError }: Box & { url: string }) {
+function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying }: Box & { url: string; onPlaying?: (on: boolean) => void }) {
   const player = useVideoPlayer({ uri: url }, (p) => {
     p.timeUpdateEventInterval = 0.5;
   });
@@ -76,6 +76,7 @@ function StreamPlayer({ url, range, n, width, height, title, onError }: Box & { 
       player.play();
     }
   });
+  useEventListener(player, 'playingChange', ({ isPlaying }) => onPlaying?.(isPlaying));
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
     if (stop.tick(currentTime)) player.pause();
   });

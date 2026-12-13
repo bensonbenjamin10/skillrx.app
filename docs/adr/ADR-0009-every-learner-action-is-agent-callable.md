@@ -148,10 +148,11 @@ Rx's **Show me**, not recall's re-read chips:
   input yet (the table in section 1): nothing calls for one. `media.playRange` takes the video's anchor (the chapter as
   its part, when the range is one) and `from`/`to` in seconds; its inverse stops the video and leaves the screen where
   it is, because the doctor may have read on. A handler is refused with `ACTION_REFUSED_ANCHOR` when the place is not
-  a label or not a video. **Rx never starts a video by itself:** while Rx moves the screen its step at a video is a
-  `reader.open` that brings the video into view; `media.playRange` runs only on a step or a tap of the doctor's own
-  (origin `rx` without `auto`, or the doctor). A lit label counts as drawn: the event log never lets go of its inverse
-  while it is lit.
+  a label or not a video. **Rx never starts a video by itself:** the dispatcher refuses a `media.playRange` whose
+  origin is `rx` with `auto` (`ACTION_UNAVAILABLE`), whoever asks for it; while Rx moves the screen its step at a video
+  is a `reader.open` that brings the video into view, and the part plays only on a step or a tap of the doctor's own.
+  A lit label and a video Rx started count as drawn: the event log never lets go of their inverses while they are on.
+  One video plays in a note at a time (`nowPlaying.ts`): every player claims it as it starts, and the one before stops.
 
 ### 7. Content pipeline changes
 

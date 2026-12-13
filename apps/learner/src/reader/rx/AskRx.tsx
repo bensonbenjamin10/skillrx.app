@@ -114,7 +114,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
               now={now}
               wide={frame !== 'sheet'}
               marks={marksOf(turn).map((m) => m.n)}
-              media={{ step: mediaOf(turn), card: frame === 'sheet', playing: played === turn.askId, onPlay: () => onPlay(turn.askId) }}
+              media={{ step: mediaOf(turn), card: frame === 'sheet', cued: played === turn.askId, onPlay: () => onPlay(turn.askId) }}
               onShow={(n) => onShow(turn.askId, n)}
               onSource={(s) => onSource(s, turn.askId)}
               onRetry={onRetry}

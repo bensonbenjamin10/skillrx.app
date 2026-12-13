@@ -165,8 +165,9 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) 
     if (gone) stop();
   }, [gone, stop]);
 
-  // Beside the note, the marks of a new answer are drawn, and its label lit, as it arrives (once: Stop takes them off for good).
-  const answered = beside && lastTurn && (marksOf(lastTurn).length > 0 || mediaOf(lastTurn)) ? lastTurn.askId : null;
+  // Beside the note, the marks of a new answer are drawn, and its label lit, as it arrives (once: Stop takes them off
+  // for good). An answer that is only a part of a video shows nothing until the doctor plays it: nothing is lit.
+  const answered = beside && lastTurn && (marksOf(lastTurn).length > 0 || mediaOf(lastTurn)?.kind === 'label') ? lastTurn.askId : null;
   const offered = useRef<string | null>(null);
   useEffect(() => {
     if (!answered || offered.current === answered) return;

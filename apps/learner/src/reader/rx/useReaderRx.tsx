@@ -11,6 +11,7 @@ import { AskRxSheet } from './AskRxSheet';
 import { carry } from './carry';
 import { blockCopy, clearSelection, focusIn, partText, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
 import { RxBackBar, type Aside } from './RxBackBar';
+import { CARD } from '../blocks/media/video/nowPlaying';
 import { RxNoteContext } from './RxNote';
 import { RxShowFoot } from './RxShowFoot';
 import { RxStripWide } from './RxStripWide';
@@ -69,7 +70,12 @@ export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onRel
   const lit = litOf(show);
   // The part of the note's video Rx is showing: its player offers that part for as long as the show lasts.
   const media = show?.media ?? null;
-  const clip = useMemo<RxClipCue | null>(() => (media?.kind === 'clip' ? { block: media.block, chapter: media.chapter, from: media.from, to: media.to } : null), [media]);
+  const { play: playClip } = sm;
+  const shownTurn = show?.turn;
+  const clip = useMemo<RxClipCue | null>(
+    () => (media?.kind === 'clip' && shownTurn ? { block: media.block, chapter: media.chapter, from: media.from, to: media.to, onPlay: () => void playClip(shownTurn) } : null),
+    [media, shownTurn, playClip],
+  );
   const select = useMemo<RxSelect>(
     () => ({ store, asked, tint: t.tealTint, marks: actions.marks, labels: actions.labels, clip, lit, onMark, place: actions.place }),
     [store, asked, t.tealTint, actions.marks, actions.labels, clip, lit, onMark, actions.place],
@@ -201,7 +207,10 @@ export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onRel
   }, [store]);
 
   const c = rx.convo;
-  const note = useMemo(() => ({ slug, blocks }), [slug, blocks]);
+  const note = useMemo(() => ({ slug, blocks, playing: actions.playing }), [slug, blocks, actions.playing]);
+  // A new question: a video card of an earlier answer stops (it is out of sight; the note's own player is the doctor's).
+  const turnCount = c?.turns.length ?? 0;
+  useEffect(() => actions.playing.halt(CARD), [turnCount, actions.playing]);
   const surface = c ? (
     <RxNoteContext.Provider value={note}>
       <AskRx

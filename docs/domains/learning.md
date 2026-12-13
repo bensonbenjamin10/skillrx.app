@@ -556,16 +556,24 @@ most one `label` or `clip` part, and it points into the open note. It becomes th
 (`partInWords`), and is no step. **A label:** Rx lights it on the note's own picture through `image.showLabel` (a teal
 pin with a halo and an "Rx" tag; its legend row tinted), at once beside the note, at "Show me" on a phone; the strip
 names it ("Label 2, Horizontal fissure"); the step is a `reader.open` at the label. "Test me" does not hide a lit
-label. Done, Stop, a new question or closing Ask Rx un-lights it. **A video part:** on a phone the answer carries the
+label, and does not count it as named. Done, Stop, a new question or closing Ask Rx un-lights it. **A video part:** on a phone the answer carries the
 part as a card under its first line (the poster, the chip "Plays 0:42 to 1:30", the part drawn on a bar, the title,
 "Chapter 2 · 0:42 to 1:30 of 6:12", "Whole video") and it plays in the sheet with its own play grant; beside the note
 the answer carries a row, "Play in your note", and the note's own player plays the part in place (`media.playRange`)
-with the chip on it, pauses at the part's end, and offers "Whole video". "Show me" on a phone steps the sheet aside
-and plays the part in the note; one video plays at a time. Rx never starts a video by itself: with "Let Rx move the
-screen" on, its step at a video only brings it into view, and a step the doctor takes plays it. Stop, Done or closing
-Ask Rx stops the video. A grant that fails shows "The video won’t load right now. Here is the answer in words." and
-"Try again"; offline uses the video's own words. A show with no marks has no "Marks go when you finish." line.
-**Not built:** "Check me" and "More" (slice 5), "Keep them".
+with the chip on it, pauses at the part's end, and offers "Whole video". An answer that is only a video part shows no
+strip and lights nothing until the doctor plays it or taps "Show me". The row says what the note's player is doing
+("Playing in your note" only while it plays; "The video won’t load right now" when it could not, and a tap tries
+again). While the part is on offer, a tap on the note's own poster plays it as the same action, so Stop stops it;
+"Whole video" is the doctor's own play and is left alone by Stop unless Rx's part was played first. "Show me" on a
+phone steps the sheet aside and plays the part in the note. **One video plays at a time** (`video/nowPlaying.ts`):
+every player of the note, a block's own or a card in an answer, claims it as it starts and the one before stops; a
+new question stops a card that is playing. Rx never starts a video by itself: the dispatcher refuses it, and with
+"Let Rx move the screen" on, its step at a video only brings it into view; a step the doctor takes plays it. Stop,
+Done or closing Ask Rx stops the video. On a phone a grant that fails shows "The video won’t load right now. Here is
+the answer in words." and "Try again"; offline uses the video's own words. A show that only plays a video has no
+"Marks go when you finish." line. **Not built:** "Check me" and "More" (slice 5), "Keep them". **Known:** going back a
+step from the video leaves it playing; the zoom viewer does not show the lit label; a show is not laid out again when
+the window changes from wide to narrow; a lit legend row can sit under the strip on a short tablet on its side.
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place

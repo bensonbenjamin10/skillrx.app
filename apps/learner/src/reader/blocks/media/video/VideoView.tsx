@@ -9,6 +9,7 @@ import { PageRef } from '../../PageRef';
 import { CueChip } from './CueChip';
 import { usePictureWidth } from '../usePictureWidth';
 import { VideoChapters } from './VideoChapters';
+import { noteVideo } from './nowPlaying';
 import { useVideoLinks } from './VideoLinks';
 import { VideoPlayer } from './VideoPlayer';
 import { VideoPoster } from './VideoPoster';
@@ -42,20 +43,31 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const problem = online ? g.problem : 'offline';
 
   // Only the latest tap plays (two quick taps never play the earlier range), and a failed stream is asked again once.
+  // One video plays in a note at a time: this one claims that as it starts, and is stopped when another does.
   const tap = useRef(0);
   const retried = useRef(false);
   const { fresh, drop, fail } = g;
+  const now = links?.playing;
+  const me = noteVideo(block.id);
+  const halt = useCallback(() => {
+    tap.current += 1;
+    setPlaying(null);
+  }, []);
   const play = useCallback(
     (range: PlayRange, again = false) => {
       if (!again) retried.current = false;
       const mine = ++tap.current;
+      now?.claim(me, halt);
       void fresh().then((grant) => {
         if (mine !== tap.current) return;
         if (grant) setPlaying((p) => ({ range, n: (p?.n ?? 0) + 1 }));
-        else setPlaying(null);
+        else {
+          setPlaying(null);
+          now?.leave(me, true);
+        }
       });
     },
-    [fresh],
+    [fresh, now, me, halt],
   );
   const onPlayerError = useCallback(() => {
     drop();
@@ -65,8 +77,11 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
       return;
     }
     setPlaying(null);
+    now?.leave(me, true);
     fail();
-  }, [drop, fail, play, playing]);
+  }, [drop, fail, play, playing, now, me]);
+  const onPlaying = useCallback((on: boolean) => (on ? now?.claim(me, halt) : now?.leave(me)), [now, me, halt]);
+  useEffect(() => () => now?.forget(me), [now, me]);
 
   // A play link elsewhere in the note asks for this block by id; only links tapped after the video was drawn count.
   const request = links?.request;
@@ -74,15 +89,12 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   useEffect(() => {
     if (!request || request.n <= seen.current) return;
     seen.current = request.n;
-    if (request.link.block !== block.id) return;
-    if (request.stop) {
-      tap.current += 1;
-      setPlaying(null);
-    } else play(rangeOf(request.link, block.chapters));
+    if (request.link.block === block.id) play(rangeOf(request.link, block.chapters));
   }, [request, block.id, block.chapters, play]);
 
   // The part Rx's answer points at (boards Rx2VideoWeb, Rx2VideoPhone): the player offers that part, says so on the
-  // picture and under it, and "Whole video" plays it all. Rx never starts it: the doctor does.
+  // picture and under it, and "Whole video" plays it all. Rx never starts it: the doctor does, and the part is then
+  // played as Rx's own action (`cue.onPlay`), so that Stop stops it.
   const cue = useRxClip(block.id);
   const part = cue ? `${clock(cue.from)} to ${clock(cue.to)}` : null;
   const cueChapter = cue?.chapter ? block.chapters.findIndex((c) => c.id === cue.chapter) + 1 : 0;
@@ -96,9 +108,9 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
     <View style={[styles.figure, { marginLeft: shift }]}>
       <View style={[styles.frame, { width, height }]}>
         {playing && g.grant ? (
-          <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} />
+          <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} />
         ) : (
-          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} part={part} onPlay={() => play(cue ? { start: cue.from, end: cue.to } : { start: 0, end: null })} />
+          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} part={part} onPlay={() => (cue ? cue.onPlay() : play({ start: 0, end: null }))} />
         )}
         {onCue && part && !problem ? <CueChip part={part} youtube={youtube} /> : null}
       </View>

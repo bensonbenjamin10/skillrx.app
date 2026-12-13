@@ -7,6 +7,7 @@ import type { LitLabel, OverlayMark, ReaderSurface } from '../actions/surface';
 import { newAttemptId } from './model';
 import { kindOf } from './placeKind';
 import { markKey } from './rx/noteMarks';
+import type { NowPlaying } from './blocks/media/video/nowPlaying';
 
 /** A view as a ref holds it. */
 export type ViewNode = ComponentRef<typeof View>;
@@ -35,10 +36,12 @@ interface Args {
   scrollTo: (blockId: string) => void;
   scrollToY: (contentY: number) => void;
   /** The note's videos, as the play links in its text reach them. */
-  video: { play: (link: { block: string; from: number; to: number }) => void; stop: (block: string) => void };
+  video: { play: (link: { block: string; from: number; to: number }) => void; stop: (block: string) => void; playing: NowPlaying };
 }
 
 export interface ReaderActions {
+  /** The one video that plays in this note. */
+  playing: NowPlaying;
   dispatcher: Dispatcher;
   /** Rx's marks on the note's text, and the labels it has lit on its pictures: the overlay the note draws. */
   marks: readonly OverlayMark[];
@@ -92,5 +95,5 @@ export function useReaderActions(args: Args): ReaderActions {
     };
     return createDispatcher({ surface, now: Date.now, newId: newAttemptId });
   });
-  return { dispatcher, marks, labels, noteRef, place };
+  return { dispatcher, marks, labels, noteRef, place, playing: args.video.playing };
 }
