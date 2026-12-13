@@ -4,6 +4,9 @@ import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
 import { orderTopics, noteMinutes, type Finished, type MapTopic } from '../domain/planner';
 
+/** The moment a note was first published; NaN when there is none or it cannot be read. */
+const liveAt = (since: string | null | undefined): number => (since ? Date.parse(since) : Number.NaN);
+
 /** A topic map's topics as the planner takes them, each with the date (in `tz`, the doctor's zone) and the moment it was first published. */
 export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
@@ -17,8 +20,9 @@ export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
       segments: t.segments,
       sections: t.sections,
       checks: t.checks,
-      liveOn: t.liveSince ? dateInZone(new Date(t.liveSince), tz) : null,
-      liveAt: t.liveSince && Number.isFinite(Date.parse(t.liveSince)) ? Date.parse(t.liveSince) : null,
+      // A date that cannot be read counts as "always there".
+      liveOn: Number.isFinite(liveAt(t.liveSince)) ? dateInZone(new Date(liveAt(t.liveSince)), tz) : null,
+      liveAt: Number.isFinite(liveAt(t.liveSince)) ? liveAt(t.liveSince) : null,
     })),
   );
 }

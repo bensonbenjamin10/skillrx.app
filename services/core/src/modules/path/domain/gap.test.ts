@@ -108,9 +108,9 @@ describe('behind, replayed day by day', () => {
   });
 
   it('a long note at the head of the plan never lowers a gap that is there; the count waits the days the note takes (review 3 H2, review 4 M1)', () => {
-    // 15 minutes a day, nothing read. Three days in, a 50-minute note (four days) goes live at the head. A doctor who
-    // then does what Today shows is on that note for four days, and the planner cannot tell them from this one: the
-    // count stands still for those days, takes the note on its last, and goes on.
+    // 15 minutes a day, nothing read. On day 3 a 50-minute note (four days) goes live at the head. A doctor who then
+    // does what Today shows is on that note from the moment it is live, and the planner cannot tell them from this
+    // one: the count stands still on day 3 and the next three, takes the note on the last of its days, and goes on.
     const book = [topic(50, null, 3), ...Array.from({ length: 20 }, () => topic(15))];
     expect(count(book, 10, 15).behindAt).toEqual([1, 2, 3, 3, 3, 3, 3, 4, 5, 6]);
   });
@@ -142,6 +142,38 @@ describe('behind, replayed day by day', () => {
     // count is the same that evening and the next morning.
     const owedThenPaid = (next: number) => [topic(25), topic(50, 1), topic(next), topic(20)];
     for (const next of [5, 28]) expect(count(owedThenPaid(next), 2, 30).behindAt, `next ${next}`).toEqual([1, 0]);
+  });
+
+  it('never falls over a day with nothing read, whatever was read before and however long the notes are (review 4 M2)', () => {
+    const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const r = rng(seed);
+      const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
+      const days = 30;
+      // A third of the notes are longer than the daily time; half go live during the plan, at any hour.
+      const book: Topic[] = Array.from({ length: 40 }, () => {
+        const liveDay = r() < 0.5 ? -1 : Math.floor(r() * days);
+        return { m: r() < 0.3 ? daily + 1 + Math.floor(r() * daily * 2) : 4 + Math.floor(r() * (daily - 4)), liveDay, liveAt: liveDay < 0 ? null : liveDay * 24 + r() * 24, readDay: null, readAt: null };
+      });
+      // A doctor who reads on some days: the first unread notes there are, sometimes more than a day's worth.
+      const reading = new Set<number>();
+      for (let d = 0; d < days; d += 1) {
+        if (r() < 0.45) continue;
+        const hour = d * 24 + 6 + r() * 16;
+        const there = book.filter((t) => t.readDay === null && (t.liveDay < d || (t.liveDay === d && t.liveAt! <= hour)));
+        there.slice(0, 1 + Math.floor(r() * 4)).forEach((t, n) => Object.assign(t, { readDay: d, readAt: hour + n / 100 }));
+        if (there.length) reading.add(d);
+      }
+      const { behindAt } = count(book, days, daily);
+      for (let d = 1; d < days; d += 1) if (!reading.has(d)) expect(behindAt[d], `book ${seed}, day ${d}: ${behindAt.join(' ')}`).toBeGreaterThanOrEqual(behindAt[d - 1]!);
+    }
+  });
+
+  it('a note that goes live late in the day does not make a missed day cheaper (review 5 M1)', () => {
+    // 30 minutes a day, 10-minute notes, nothing read. A 25-minute note goes live at 23:00 every day at the head of
+    // the plan. Each day began with three 10-minute notes laid on it, and that is what it asked.
+    const late = Array.from({ length: 4 }, (_, d): Topic => ({ m: 25, liveDay: d, liveAt: d * 24 + 23, readDay: null, readAt: null }));
+    expect(count([...late, ...Array.from({ length: 40 }, () => topic(10))], 4, 30).behindAt).toEqual([3, 6, 9, 12]);
   });
 
   it('a day is done when the doctor read what Today laid on it as it began, though a quick read made Today offer more', () => {

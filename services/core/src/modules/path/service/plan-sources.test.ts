@@ -14,6 +14,10 @@ describe('what the planner is given: dates in the doctor’s zone, and the exact
     expect(always).toMatchObject({ slug: 'b', liveOn: null, liveAt: null });
   });
 
+  it('a publication date that cannot be read counts as always there, and does not stop the plan', () => {
+    expect(topicsOf(map([topic('a', 1, 'not a date')]), 'Asia/Kolkata')[0]).toMatchObject({ slug: 'a', liveOn: null, liveAt: null });
+  });
+
   it('a finish carries the doctor’s date and its moment', () => {
     const at = new Date('2026-12-01T20:00:00.000Z');
     expect(finishesOf([{ topicSlug: 'a', completedAt: at, readingSeconds: 600 }], 'Asia/Kolkata')).toEqual([{ slug: 'a', date: '2026-12-02', at: at.getTime(), readingSeconds: 600 }]);

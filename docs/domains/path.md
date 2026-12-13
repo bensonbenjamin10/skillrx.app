@@ -103,8 +103,10 @@ every number:
    doctor on that day. `behind` is how many topics those days asked for and the doctor has not made up; on pace when
    none, otherwise "catching up" (no alarm colour). `behindAt` keeps the count as it stood at the end of each day
    gone by (the Path's weeks use it). The count is in **topics**; minutes read ahead are kept beside it as a bank.
-   - **A day with nothing read owes the topics Today laid on it**, from the notes published before that day, at the
-     reading speed the doctor had that morning.
+   - **A day with nothing read owes the topics the plan it began with laid on it**, from the notes published before
+     that day, at the reading speed the doctor had that morning. A note that goes live later that day does not make
+     the missed day cheaper (review 5 M1); a plan Today showed later in the day counts only for a note longer than
+     the daily time that it put in hand (below).
    - **A day with reading is judged by the plans Today showed on it:** as the day began, after each read and at each
      publication, each with the notes published and the reading speed as they were at that moment (the exact times
      of finishes and of sign-offs are used). If the doctor read everything any one of them laid on the day, the day
@@ -123,16 +125,17 @@ every number:
    - **Reading ahead is banked** in minutes: what was read beyond a day's time, and the days saved on a long note
      finished sooner than it takes. A banked day (the daily time) pays for one whole day to come, which then asks
      nothing, today included; less than that pays for topics a day leaves undone, as far as it goes; and it pays
-     off what is owed, each owed topic once and at the reading time it was owed at, so the count does not move
-     overnight with nothing read (review 4 M2). So five days' reading done in one day asks nothing of the next
+     off what is owed, each owed topic once, the lightest first, at the plan time it was owed at (whole days for a
+     note longer than the daily time), so the count never falls over a day with nothing read (review 4 M2;
+     `gap.test.ts` holds it for 300 generated doctors). So five days' reading done in one day asks nothing of the next
      four, and no more than that.
    - **A note longer than the daily time takes days:** it is owed once, after the last of the days it takes. A day
      with nothing finished counts as one of its days only when that note led the plan all day; if another long note
      took the head of the plan part-way through the day, the doctor may have been on either and the day asks
      nothing. A long note at the head of the plan never lowers a count that is already there (review 3 H2).
-   - The count never exceeds the notes there to read, and with nothing read it is exactly what a plan laid on the
-     first day would have finished (`gap.test.ts` checks this against `schedule` for 100 books, long notes
-     included).
+   - The count never exceeds the notes there to read, and with nothing read and no note going live during the plan
+     it is exactly what a plan laid on the first day would have finished (`gap.test.ts` checks this against
+     `schedule` for 100 books, long notes included).
    - **A doctor who does what Today asks every day is never behind**, however the notes arrive, whatever their
      reading speed does and however long the notes are. "Does what Today asks" means: reads until Today no longer
      offers a topic for the day, and reads a note longer than the daily time for the days Today says it takes.
@@ -178,7 +181,16 @@ every number:
        nothing is not counted further behind on the days such a note takes: it is the note in hand, a doctor who
        does what Today shows finishes nothing on those days either, and the planner cannot tell the two apart. The
        note is owed once, on the last of its days, and the count goes on from there (a 14-minute note is such a
-       note for a slow reader on 15 minutes a day).
+       note for a slow reader on 15 minutes a day). The day such a note goes live asks nothing either, at whatever
+       hour, so a 90-minute note at 30 minutes a day holds the count for four days, not three (review 5 M1, the
+       long-note part: a doctor who looked after it went live was on it).
+     - **The reading speed is only as good as the app's report.** The server takes any sitting of 0.3 to 4 times a
+       note's time as a reading of the whole note; it is the app that sends a time only for a sitting begun at the
+       note's start. An app build from before R1-42 still sends the last sitting's time, and the app times a
+       sitting whose saved place it cannot find in the note (a note revised since) or could not save (offline).
+       No native build is out yet; before one is, the server should know where a sitting began (review 5 L1).
+     - Today's count is capped at the notes there to read, so near the end of a book it can rise with nothing read
+       when a note goes live (review 5 L4, older).
      - While a new long note takes the head of the plan every day, a doctor who reads nothing is not shown behind:
        doing what Today shows would finish nothing either, and the planner cannot tell the two apart
        (`gap.test.ts` keeps the case). The count starts once the notes stop coming.

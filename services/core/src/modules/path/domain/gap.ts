@@ -38,6 +38,9 @@ function* minutesOf<T>(topics: readonly T[], from: number, minutes: (t: T) => nu
 /** What a note weighs in plan time: its minutes, or for one longer than the daily time the whole days it takes. */
 const weight = (minutes: number, daily: number): number => (minutes <= daily ? minutes : Math.ceil(minutes / daily) * daily);
 
+/** Where the smallest number is; -1 for none. */
+const lightest = (weights: readonly number[]): number => weights.reduce((at, w, n) => (at < 0 || w < weights[at]! ? n : at), -1);
+
 /**
  * The count of topics behind after each day gone by (`behindAt`) and now (`behind`). `topics` are the plan's, in its
  * order; `minutesAt(day, at)` gives each note's reading time for the doctor as it was at that moment of that day
@@ -50,15 +53,15 @@ const weight = (minutes: number, daily: number): number => (minutes <= daily ? m
  *   any one of them laid on the day, the day is done; otherwise the fewest topics one of them left undone are owed.
  *   So a note published part-way through the day, or a quick read that makes Today offer one more, never adds to a
  *   day the doctor had done.
- * - **A day without reading** owes the topics Today laid on it, from the notes published before that day; of the
- *   plans Today showed on it, the one that asks the least.
+ * - **A day without reading** owes the topics the plan it began with laid on it, from the notes published before
+ *   that day. A plan Today showed later that day counts only for a long note it put in hand.
  * - **Once behind**, a day asks the topics that come after the ones already owed, as a plan laid on the first day
  *   would, and never more than Today itself showed from the first unread topic. Reading a day's time then keeps the
  *   count where it is; each topic read beyond it takes one off.
  * - **Reading ahead** is banked: the minutes of what was read beyond a day's time, and the days saved on a long
  *   note finished sooner than the days it was there to be read. A banked day (the daily time) pays for one whole day
  *   to come, today too, which then asks nothing; less than that pays for the topics a day leaves undone, as far as it
- *   goes; and it pays off what is owed, each owed topic once, at the weight it was owed at.
+ *   goes; and it pays off what is owed, each owed topic once, the lightest first, at the weight it was owed at.
  * - **A note longer than the daily time** takes days: it is owed once, after the last of the days it takes. While
  *   it leads the plan and is not yet due it is the note in hand, for a doctor who is behind as for one who is not. A
  *   day with nothing finished counts as one of its days only when that note led the plan all day; if another long
@@ -130,7 +133,7 @@ export function replay<T extends Replayed>(topics: readonly T[], days: number, d
     } else if (!today) {
       // Nothing finished. A long note not yet due at the head of the plan is the one in hand, behind or not;
       // otherwise the day asks the topics after the ones already owed.
-      const plans = moments(d, at).map((moment) => {
+      const shown = moments(d, at).map((moment) => {
         const list = unreadAt(d, moment);
         const first = list[0];
         const head = first && minutes(first) > daily && (led.get(first) ?? 0) < daysOf(first) ? first : list[skip];
@@ -138,8 +141,10 @@ export function replay<T extends Replayed>(topics: readonly T[], days: number, d
         const left = long ? ((led.get(long) ?? 0) + 1 >= daysOf(long) ? 1 : 0) : dayHolds(minutesOf(list, skip, minutes), daily);
         return { list, left, long };
       });
+      // The day asks what the plan it began with laid on it. A later plan of the day counts only for a long note it
+      // put in hand, so a note that goes live late does not make a missed day cheaper.
+      const plans = shown.filter((p, n) => n === 0 || p.long);
       for (const long of new Set(plans.flatMap((p) => (p.long ? [p.long] : [])))) had.set(long, (had.get(long) ?? 0) + 1);
-      // Of the plans Today showed that day, the day asks the least.
       const asked = plans.reduce((least, p) => (p.left < least.left ? p : least));
       if (!asked.long) leave(asked.list.slice(skip, skip + asked.left).map(minutes));
       else if (plans.every((p) => p.long === asked.long)) {
@@ -148,8 +153,8 @@ export function replay<T extends Replayed>(topics: readonly T[], days: number, d
         if (asked.left) debts.push(weight(minutes(asked.long), daily));
       }
     }
-    // The bank pays off what is owed, a whole topic at a time, at the weight that topic was owed at.
-    while (debts.length && bank >= debts[debts.length - 1]!) bank -= debts.pop()!;
+    // The bank pays off what is owed, a whole topic at a time and the lightest first, each at the weight it was owed at.
+    for (let n = lightest(debts); n >= 0 && bank >= debts[n]!; n = lightest(debts)) bank -= debts.splice(n, 1)[0]!;
     // The count never exceeds the notes there to read.
     debts.length = Math.min(debts.length, unreadAt(d, Number.POSITIVE_INFINITY).length);
     if (!today) behindAt.push(debts.length);
