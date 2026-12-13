@@ -137,8 +137,8 @@ Rx's **Show me**, not recall's re-read chips:
   13 Dec 2026) say "Marks go when you finish." with "Keep them" beside it, and Stop removes them. The boards are later
   and are what is built: Rx's marks go at Stop, Done, a new question or closing Ask Rx.
 - **Not built yet:** steps 2 to 5 above (the older callers onto `reader.open`, recall's chips as actions,
-  `learning.rx_actions` and its batched route, "What Rx did", Undo as a control); "Keep them" (waits for the highlights
-  route, R1-22); server-validated `actions` in Rx's replies (Show me builds its actions on the device from the
+  `learning.rx_actions` and its batched route, "What Rx did", Undo as a control); "Keep them" in the app (its routes are on the server:
+  `learning.md`, "Highlights", R1-50); server-validated `actions` in Rx's replies (Show me builds its actions on the device from the
   answer's `marks`, which the server has already validated against the version the doctor reads). LEDGER R1-49.
 - **Pausing.** A tap, a click or the wheel on the note pauses Rx's own stepping. Scrolling with the keyboard does not
   yet.

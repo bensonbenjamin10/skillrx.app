@@ -20,9 +20,11 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
 | `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
+| `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-50). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. Rows older than 30 days go at the doctor's next write. |
+| `learning.highlights` | `id`, `doctor_id`, `batch_id`, `n`, `topic_slug`, `topic_version`, `block`, `part`, `cell`, `range_start`, `range_end`, `print` (`v1:<hex>`; null without a range), `origin` (`doctor` · `rx`), `ask_id` (set exactly when `rx`), `label` (1–200, only with `rx`), `created_at`; unique per doctor, note and place; unique `(batch_id, n)` | A doctor's highlight in a note (R1-50): a place, never words. `print` is content's fingerprint of the words under a range when it was made. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels) and `0036` (`saved_items.removed_at`), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them), generated.
 
 ## Endpoints
 
@@ -52,6 +54,10 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 | `PATCH /v1/saved/labels/:id` `{name?, colour?}` | Renames or recolours: `{ label }`. |
 | `DELETE /v1/saved/labels/:id` | Deletes the label; what was in it stays saved: `{ removed: true }`. |
 | `POST /v1/saved/labels/:id/restore` | Undoes the delete just made: `{ label }`. |
+| `GET /v1/learning/topics/:slug/highlights` | `{ topic, version, highlights: [{ id, anchor, origin, askId, label, version, fits, at }], limit: 300 }`: the doctor's highlights in the note, in the order made, each judged against the live version. |
+| `PUT /v1/learning/highlights/batches/:batchId` `{topic, version, origin, marks: [{n, anchor, label?}]}` | Keeps 1 to 20 marks in one call (`batchId` is the app's uuid): `{ kept: [{ n, highlight, already }], dropped: [{ n, reason }] }`, always 200 for a well-formed call on a live note. 409 `CONFLICT`: the id was used for another call or by another doctor. |
+| `DELETE /v1/learning/highlights/batches/:batchId` | Undo of that call: `{ removed: n }`. |
+| `DELETE /v1/learning/highlights/:id` | Removes one: `{ removed: 0 \| 1 }`. |
 
 `GET …/state` also carries `completedAt` (null until finished).
 
@@ -68,8 +74,9 @@ note with the same right option). The Library is built from it; nothing here kno
 
 - **Account deletion.** `LearningEraser` (`platform/erasure.ts`) deletes everything learning holds by doctor id: places,
   lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, the cards
-  they reported, what they asked Rx (with Rx's answers and their reports of an answer), and what they saved with its
-  labels, under the three per-doctor locks (reports, asks, saved) so that a write arriving meanwhile waits. Learning
+  they reported, what they asked Rx (with Rx's answers and their reports of an answer), what they saved with its
+  labels, and their highlights with the calls that kept them, under the four per-doctor locks (reports, asks, saved,
+  highlights) so that a write arriving meanwhile waits. Learning
   keeps nothing about a doctor who is gone; `rx_openers` holds no doctor (`identity.md`, "Account
   deletion").
 
@@ -490,6 +497,71 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   the saved questions", Rx's night-before sheet and saving an Rx answer as a card. Search's `saved` scope: see Search, "Inside what the
   doctor saved".
 
+## Highlights (R1-50; ADR-0009 section 3; handoff "Ask Rx, richer" section 3)
+
+A doctor's own highlights in a note. The first caller is **"Keep them"** under an Ask Rx answer: Rx's marks are an
+overlay that goes when Rx is done, unless the doctor keeps them, and then they are the doctor's highlights "through
+the ordinary route, with `origin: rx` recorded" (ADR-0009). The doctor's own highlighter and My marks use the same
+routes when they are built. Flow: Ask Rx answers with three marks → "Keep them" → one
+`PUT /v1/learning/highlights/batches/:batchId` → the toast "3 marks kept." with Undo → Undo is
+`DELETE …/batches/:batchId` → on every later open of the note, on any device, `GET /v1/learning/topics/:slug/highlights`
+gives the places to draw → one is removed with `DELETE /v1/learning/highlights/:id`.
+(`domain/highlights.ts`, pure; `service/highlights.service.ts`; `repository/highlights*.ts`;
+`http/highlights.controller.ts`; contract `packages/contracts/src/highlights.ts`.)
+
+- **A highlight is a place, never words.** The block, the part (row, item, node), the table cell and a range of
+  UTF-16 units in that part's text, as `RxAnchor` has them. The app draws it over the note it already has. No note
+  text is kept or returned, nothing here is reading, and the meter is never asked (as Saved).
+- **Content judges a place** (`PlaceReadService`, exported by content): whether the live note has it (the rule a
+  selection for Ask Rx passes, `selectedLine`), and for a range a **print** of the words there (`v1:` + sha-256, 32
+  hex). Learning stores the print. There is **no depth check**: a place is the note's, as a save's is. (The server's
+  `visibleAt` and the reader's `visibleBlocks` disagree for a doctor whose segment the topic does not serve, whom
+  the reader shows every block; Ask Rx still has that fault, see "Known limits".)
+- **`fits`.** A highlight without a range (a whole block, row, cell, item, label, chapter or case step) fits for as
+  long as the live note has that place: an edit inside a list does not lose a mark on the list. A highlight with a
+  range fits while the same words are at the same place. One that does not fit is kept and listed with
+  `fits: false`; the app draws nothing for it.
+- **The version.** `version` in the call is the version on screen (for Rx's marks, the ask's). When it is not the
+  live version every mark is dropped with `noteChanged` and nothing is written: a range counts characters of a text
+  the server no longer serves. On the live version each mark is judged by itself; a place the note does not have is
+  dropped with `place`, and the rest are kept.
+- **Already there.** A place the doctor has highlighted, and that still fits, is not added again: the reply carries
+  the highlight that is there, `already: true` (it keeps its own origin), and undoing this call leaves it. A second
+  mark of one call on the same place is the first one's highlight. A highlight at that place that no longer fits is
+  replaced by the new mark: it was not drawn, and left there nothing new could be made at that place.
+- **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
+  writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
+  id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
+  up, so a retry never fails for a reason its first send did not have.
+- **Undo is final.** `DELETE …/batches/:batchId` removes what that call added and marks the call undone; sent before
+  the call has arrived it leaves a record, so the call then writes nothing. An undone call sent again answers
+  `{ kept: [], dropped: [] }`. Another doctor's id: nothing happens. Removal is outright: there is no restore.
+- **`origin: rx`.** `turn` must be the doctor's own ask about this note (400 `VALIDATION_FAILED` on `origin.turn`
+  otherwise). The marks are not compared with the answer's marks: the record is the doctor's own data. Rx's line
+  for a mark (`label`) is kept only with `origin: rx`, trimmed; an empty one is not kept.
+- **Limits.** 300 highlights in one note for one doctor (`HIGHLIGHTS_PER_TOPIC_MAX`), 20 marks a call. Never an
+  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights that
+  no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from). 60 keeps and
+  removals a minute for one doctor (`RATE_LIMITED`); an Undo is never refused for it.
+- **Concurrency.** Every keep and Undo of one doctor runs under their advisory lock (namespace 2401), so the limit,
+  "already there" and "sent before" are still true when the rows are written. Two devices: device 2 keeps the
+  places device 1 kept (`already`), device 1 then presses Undo, and they go on both.
+- **A republish between content's answer and the write** is harmless: the list judges against the live version.
+- Logs: `HIGHLIGHTS_KEPT` (origin and counts, no places), `HIGHLIGHTS_UNDONE`, `HIGHLIGHTS_CONFLICT`,
+  `HIGHLIGHTS_RATE_LIMITED`.
+- Tests: `domain/highlights.test.ts`, content's `service/place-read.service.test.ts` (the print is pinned),
+  `packages/contracts/src/highlights.test.ts`, and the narrative `test/highlights.integration.test.ts` on a real
+  Postgres; the erasure table map names both tables. 32 wrong builds each make a test fail.
+- **Known limits.** (1) A word added before a ranged highlight in its paragraph, in a later version, hides that
+  highlight (`fits: false`) until moved words are looked for; content keeps every version, so that can be built
+  without storing words. (2) No colour on a highlight (the boards give the highlighter none). (3) The list is per
+  note; My marks across notes is not built. (4) Ask Rx refuses a selection, and never marks a block, that
+  `visibleAt` hides from a doctor whose segment the topic does not serve, though the reader shows it: its own fix.
+- **For the app and design (not decided here).** The boards have one state for Keep them ("marks kept", toast
+  only). The wire can also say: some marks dropped, all dropped (`noteChanged`), `limit`, the note withdrawn (404),
+  every mark `already` (Undo then removes nothing), and for the doctor's own highlighter a reader left open over a
+  republish. Sent to the main build and the design thread, 13 Dec 2026.
+
 ## Clients
 
 The reader (`apps/learner/app/topic/[slug].tsx`, R1-04) loads the topic (`content`) and this state together; restores
@@ -543,8 +615,8 @@ is still there is not seen: its mark draws nothing), past the doctor's free limi
 (`ACTION_REFUSED_ACCESS`), Rx's own steps faster or more than the caps (`ACTION_RATE_LIMITED`), an input off the
 contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps the
 last 200 events and their inverses, and never lets go of a mark that is still drawn. Handlers reach the screen only through `ReaderSurface`
-(`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (needs the highlights route of
-R1-22), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
+(`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (its routes are on the server since R1-50,
+"Highlights" above; the app's part is not built), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
 callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
