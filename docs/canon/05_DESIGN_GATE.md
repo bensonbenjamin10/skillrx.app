@@ -14,3 +14,9 @@
    built web app at 390, 1194 and 1440 wide with `tools/ux/transition-probe.cjs`, which reports every blank frame,
    page reload and detour between steps. Any blank frame, reload or detour fails the review. The reviewer also looks at
    the frames for jumps, layout shift, stray focus, unreadable states and copy that does not match the board.
+8. **Every new board is reviewed twice before Benson sees it:** once by a separate reviewer and once by a separate
+   design (UI/UX) reviewer, over the rendered frames, with tablet upright frames included. Boards borrow patterns that
+   already work in our other apps (themedico, plan-alpha) rather than invent new ones (Benson, 11 and 12 Dec 2026).
+9. **One identity everywhere.** The Rx mark is a flat teal circle with white "Rx" set in Space Grotesk 700, the same
+   mark in the app and on the website. The mark itself is never a rounded square (D-58); the app icon is a teal tile
+   that carries the circle (D-60). How Rx is written and spoken: canon 07.
