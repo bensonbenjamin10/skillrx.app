@@ -110,7 +110,9 @@ guessed by trying; a missing one is refused without cancelling. Key and code are
    card shows the app, what it may do and the exact callback URL; Allow. `/connect-ai` also lists connections with
    Disconnect.
 3. **Importing a note pack** (`content/medicine/*.json`): attach or paste `content/medicine/book.json` and say
-   "create this book and its chapters" (`upsert_book`, `upsert_chapter` → confirm). Then for each topic file:
+   "create this book and its chapters" (`upsert_book`, `upsert_chapter` → confirm; a book that has a contents
+   file, `<book>.contents.json`, gets its chapters from the import of that file instead, LEDGER R1-94; a chapter's `part` name is not changed
+   where doctors already chose parts to read first, see `content/README.md`). Then for each topic file:
    "validate this topic" (`validate_topic`, fix any issues), "import it as a draft" (`import_topic_draft` → confirm).
    Learners see nothing yet.
 4. **Sign-off.** "Show me the draft of <slug>" (`get_topic_draft`: blocks, questions, cards and the content hash).

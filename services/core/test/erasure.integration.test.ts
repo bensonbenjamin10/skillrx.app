@@ -121,12 +121,14 @@ const TABLES: Record<string, Entry> = {
   'ops.mcp_tool_calls': kept('what an admin did through the connector: the audit trail, as content keeps its own', 'id doctor_id grant_id client_name tool tier phase outcome args_hash error_code duration_ms trace_id created_at', (d) => ({ doctor_id: d.id, grant_id: d.grant, client_name: 'Claude', tool: 'list_topics', tier: 'read', phase: 'read', outcome: 'ok', args_hash: 'h', duration_ms: 5, trace_id: `trace-${d.tag}` })),
 
   'content.books': stays('none', 'the textbooks', 'id slug title short_label edition specialty_id created_at updated_at'),
-  'content.chapters': stays('none', 'their chapters', 'id book_id number part title page_from page_to created_at updated_at'),
+  'content.book_parts': stays('none', "a book's numbered parts, as printed", 'id book_id number title created_at updated_at'),
+  'content.book_sections': stays('none', 'the numbered sections inside a part, as printed', 'id part_id number title created_at updated_at'),
+  'content.chapters': stays('none', 'their chapters', 'id book_id number part part_id section_id title page_from page_to created_at updated_at'),
   'content.topics': stays('none', 'the topics', 'id slug chapter_id sort_order live_version_id withdrawn_at created_at updated_at'),
   'content.topic_versions': stays(
     'staff',
     "who edited and who signed off a note (`edited_by`, `signed_off_by`), and the signer's public name as learners saw it (`reviewer_display`)",
-    'id topic_id version status schema_version document content_hash source_book_slug source_book_title source_book_short_label source_edition source_chapter_number source_chapter_title source_page_from source_page_to drafting_model drafted_at review_model edited_by signed_off_by self_reviewed reviewer_display sign_off_note signed_off_at withdrawn_at withdraw_reason created_at updated_at',
+    'id topic_id version status schema_version document content_hash source_book_slug source_book_title source_book_short_label source_edition source_chapter_number source_chapter_title source_page_from source_page_to drafting_model drafted_at review_model meta outline checks edited_by signed_off_by self_reviewed reviewer_display sign_off_note signed_off_at withdrawn_at withdraw_reason created_at updated_at',
   ),
   'content.audit': stays('staff', "the content audit trail: an admin's acts on a note or a file (`actor_id`)", 'id at actor_id action target version detail trace_id'),
   'content.media': stays('staff', 'who added a picture or a video (`created_by`)', 'id kind status sha256 width height bytes content_type variants provenance provider provider_ref title duration_sec created_by created_at updated_at'),
