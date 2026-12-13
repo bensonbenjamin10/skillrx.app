@@ -24,7 +24,7 @@ export function SetToDeleteScreen() {
   return (
     <Screen kind="form" card footer={done}>
       <BrandRow />
-      <Text ref={title} accessibilityRole="header" style={[styles.h1, NO_RING]} {...FOCUSABLE}>Your account is set to be deleted</Text>
+      <Text ref={title} accessibilityRole="header" style={[styles.h1, NO_RING]} {...FOCUSABLE}>{'Your account is set to\u00A0be\u00A0deleted'}</Text>
       <Text style={styles.lede}>
         It is deleted for good on <Text style={styles.strong}>{day}</Text>. You are signed out, and your reminders have stopped.
       </Text>
