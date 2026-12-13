@@ -1,7 +1,8 @@
 # ADR-0016 — A block with only some of the words must also be near in meaning
 
-- **Status:** Proposed (claude, server stream, 2026-12-13; to be accepted by Benson). In effect on staging as the
-  tuning ADR-0014 §4 asks for; the numbers stay tunable.
+- **Status:** Accepted (Benson, 13 Dec 2026, 10:26 IST, on a decision card: "Accept" to "Accept the search rule: a
+  result must hold every word or be close in meaning?"; Decision Log D-49). In effect on staging since PR 58; the
+  numbers stay tunable.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 

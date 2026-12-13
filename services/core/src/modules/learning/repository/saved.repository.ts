@@ -1,0 +1,131 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { SavedKind, SavedLabelColour } from '@skillrx/contracts';
+import type { DbHandle } from '@skillrx/db';
+import { savedItems, savedLabels } from '@skillrx/db/schema/learning';
+import { and, asc, count, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import type { ChangeResult, NewItem, NewLabelResult, RestoreResult, Saved, SaveResult, StoredItem, StoredLabel } from './saved';
+
+type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
+
+/** Advisory lock namespace for one doctor's saved items and labels (the limits, and a label's use while it is deleted). */
+const SAVED_LOCK = 2301;
+
+/** Kind and colour were checked by the contract (and by check constraints) before they were written. */
+const toItem = (r: typeof savedItems.$inferSelect): StoredItem => ({ ...r, kind: r.kind as SavedKind });
+const toLabel = (r: typeof savedLabels.$inferSelect): StoredLabel => ({ ...r, colour: r.colour as SavedLabelColour });
+
+const mine = (doctorId: string) => eq(savedLabels.doctorId, doctorId);
+const inUse = (doctorId: string) => and(mine(doctorId), isNull(savedLabels.deletedAt));
+
+@Injectable()
+export class DrizzleSaved implements Saved {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  private get db() {
+    return this.handle.db;
+  }
+
+  /** One doctor's writes run one at a time: what is counted or checked is still true when the row is written. */
+  private locked<T>(doctorId: string, work: (tx: Tx) => Promise<T>): Promise<T> {
+    return this.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(${SAVED_LOCK}, hashtext(${doctorId}))`);
+      return work(tx);
+    });
+  }
+
+  async items(doctorId: string): Promise<StoredItem[]> {
+    const rows = await this.db.select().from(savedItems).where(eq(savedItems.doctorId, doctorId)).orderBy(desc(savedItems.createdAt), desc(savedItems.id));
+    return rows.map(toItem);
+  }
+
+  async labels(doctorId: string): Promise<StoredLabel[]> {
+    const rows = await this.db.select().from(savedLabels).where(inUse(doctorId)).orderBy(asc(savedLabels.createdAt), asc(savedLabels.id));
+    return rows.map(toLabel);
+  }
+
+  save(item: NewItem, max: number, now: Date): Promise<SaveResult> {
+    return this.locked(item.doctorId, async (tx): Promise<SaveResult> => {
+      const sameAnchor = and(eq(savedItems.doctorId, item.doctorId), eq(savedItems.kind, item.kind), eq(savedItems.topicSlug, item.topicSlug), eq(savedItems.anchorId, item.anchorId));
+      const [byId] = await tx.select().from(savedItems).where(eq(savedItems.id, item.id)).limit(1);
+      if (byId && (byId.doctorId !== item.doctorId || byId.kind !== item.kind || byId.topicSlug !== item.topicSlug || byId.anchorId !== item.anchorId)) return { kind: 'conflict' };
+      if (!(await labelUsable(tx, item.doctorId, item.labelId))) return { kind: 'label' };
+      const [prior] = byId ? [byId] : await tx.select().from(savedItems).where(sameAnchor).limit(1);
+      if (prior) {
+        const { fromBlock, topicTitle, title, line, labelId, topicVersion } = item;
+        const [row] = await tx.update(savedItems).set({ fromBlock, topicTitle, title, line, labelId, topicVersion, updatedAt: now }).where(eq(savedItems.id, prior.id)).returning();
+        return { kind: 'saved', item: toItem(row!) };
+      }
+      const [n] = await tx.select({ n: count() }).from(savedItems).where(eq(savedItems.doctorId, item.doctorId));
+      if (Number(n?.n ?? 0) >= max) return { kind: 'limit' };
+      // The id is the app's: another doctor's same id written between the read and here (their lock, not ours) is a conflict.
+      const [row] = await tx.insert(savedItems).values({ ...item, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: savedItems.id }).returning();
+      return row ? { kind: 'saved', item: toItem(row) } : { kind: 'conflict' };
+    });
+  }
+
+  change(id: string, doctorId: string, patch: { labelId?: string | null; line?: string | null }, now: Date): Promise<ChangeResult> {
+    return this.locked(doctorId, async (tx): Promise<ChangeResult> => {
+      const own = and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId));
+      const [prior] = await tx.select({ id: savedItems.id }).from(savedItems).where(own).limit(1);
+      if (!prior) return { kind: 'absent' };
+      if (patch.labelId !== undefined && !(await labelUsable(tx, doctorId, patch.labelId))) return { kind: 'label' };
+      const set = { ...(patch.labelId !== undefined ? { labelId: patch.labelId } : {}), ...(patch.line !== undefined ? { line: patch.line } : {}), updatedAt: now };
+      const [row] = await tx.update(savedItems).set(set).where(own).returning();
+      return { kind: 'changed', item: toItem(row!) };
+    });
+  }
+
+  async remove(id: string, doctorId: string): Promise<void> {
+    await this.db.delete(savedItems).where(and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId)));
+  }
+
+  newLabel(label: Pick<StoredLabel, 'id' | 'doctorId' | 'name' | 'colour'>, max: number, now: Date): Promise<NewLabelResult> {
+    return this.locked(label.doctorId, async (tx): Promise<NewLabelResult> => {
+      const [prior] = await tx.select().from(savedLabels).where(eq(savedLabels.id, label.id)).limit(1);
+      if (prior) return prior.doctorId === label.doctorId && !prior.deletedAt ? { kind: 'label', label: toLabel(prior) } : { kind: 'conflict' };
+      if ((await labelsInUse(tx, label.doctorId)) >= max) return { kind: 'limit' };
+      const [row] = await tx.insert(savedLabels).values({ ...label, createdAt: now }).onConflictDoNothing({ target: savedLabels.id }).returning();
+      return row ? { kind: 'label', label: toLabel(row) } : { kind: 'conflict' };
+    });
+  }
+
+  async changeLabel(id: string, doctorId: string, patch: { name?: string; colour?: SavedLabelColour }): Promise<StoredLabel | null> {
+    const set = { ...(patch.name !== undefined ? { name: patch.name } : {}), ...(patch.colour !== undefined ? { colour: patch.colour } : {}) };
+    const [row] = await this.db.update(savedLabels).set(set).where(and(eq(savedLabels.id, id), inUse(doctorId))).returning();
+    return row ? toLabel(row) : null;
+  }
+
+  deleteLabel(id: string, doctorId: string, now: Date): Promise<void> {
+    return this.locked(doctorId, async (tx) => {
+      const [label] = await tx.select({ id: savedLabels.id }).from(savedLabels).where(and(eq(savedLabels.id, id), inUse(doctorId))).limit(1);
+      if (!label) return;
+      // Only the last delete can be undone: the label deleted before it goes for good, and the foreign key clears it from its items.
+      await tx.delete(savedLabels).where(and(mine(doctorId), isNotNull(savedLabels.deletedAt), ne(savedLabels.id, id)));
+      await tx.update(savedLabels).set({ deletedAt: now }).where(eq(savedLabels.id, id));
+    });
+  }
+
+  restoreLabel(id: string, doctorId: string, max: number): Promise<RestoreResult> {
+    return this.locked(doctorId, async (tx): Promise<RestoreResult> => {
+      const [label] = await tx.select().from(savedLabels).where(and(eq(savedLabels.id, id), mine(doctorId))).limit(1);
+      if (!label) return { kind: 'absent' };
+      if (!label.deletedAt) return { kind: 'label', label: toLabel(label) };
+      if ((await labelsInUse(tx, doctorId)) >= max) return { kind: 'limit' };
+      const [row] = await tx.update(savedLabels).set({ deletedAt: null }).where(eq(savedLabels.id, id)).returning();
+      return { kind: 'label', label: toLabel(row!) };
+    });
+  }
+}
+
+async function labelsInUse(tx: Tx, doctorId: string): Promise<number> {
+  const [r] = await tx.select({ n: count() }).from(savedLabels).where(inUse(doctorId));
+  return Number(r?.n ?? 0);
+}
+
+/** No label, or the caller's own label in use. */
+async function labelUsable(tx: Tx, doctorId: string, labelId: string | null): Promise<boolean> {
+  if (labelId === null) return true;
+  const [r] = await tx.select({ id: savedLabels.id }).from(savedLabels).where(and(eq(savedLabels.id, labelId), inUse(doctorId))).limit(1);
+  return !!r;
+}

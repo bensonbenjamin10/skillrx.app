@@ -19,4 +19,5 @@ export {
 } from './service/media-ports';
 export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';
 export { type Grounding, type GroundingPassage, GroundingReadService } from './service/grounding-read.service';
+export { type AnchorAnswer, type SavedAnchor, type SavedAsk, type SavedNow, SavedReadService } from './service/saved-read.service';
 export type { MediaFacts, Place } from './domain/grounding-places';

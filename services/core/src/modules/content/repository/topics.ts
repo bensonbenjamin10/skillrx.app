@@ -14,6 +14,22 @@ export interface NoteFacts {
   checks: Array<{ id: string; correct: string }>;
 }
 
+/** One saved thing asked about: a section by its level-1 heading's block id ('' is the note's opening) or a question by its id. */
+export interface SavedAsk {
+  slug: string;
+  kind: 'section' | 'question';
+  anchorId: string;
+}
+
+/**
+ * What a live note says of a saved thing today: the note's title, and `found`: the heading's text (a string) or the
+ * question's stem (its spans) as stored; null when the live note no longer has it. The opening is always there.
+ */
+export interface SavedFact extends SavedAsk {
+  topicTitle: string;
+  found: unknown;
+}
+
 /** The live version of a topic. The trust line comes from the version's provenance alone. */
 export interface LiveTopic {
   slug: string;
@@ -35,6 +51,11 @@ export interface Topics {
    * out in the database in one query (no document leaves it). A slug that is not live is left out.
    */
   noteFacts(asks: ReadonlyArray<{ slug: string; blockId: string | null }>): Promise<NoteFacts[]>;
+  /**
+   * For what a doctor saved: whether each live note still has the section or question, and its words now. Worked out
+   * in the database in one query (no document leaves it). A slug that is not live and signed off is left out.
+   */
+  savedFacts(asks: ReadonlyArray<SavedAsk>): Promise<SavedFact[]>;
   /** A version's document. */
   document(versionId: string): Promise<TopicDocument | null>;
   /** A version's stored document with the hash recorded beside it, read together (one row, one read). */

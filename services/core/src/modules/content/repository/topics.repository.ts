@@ -8,7 +8,7 @@ import type { Decision } from '../domain/lifecycle';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
 import { indexLiveVersion, unindexTopic } from './search-index.repository';
-import type { Actor, LiveTopic, MutateResult, NoteFacts, Topics } from './topics';
+import type { Actor, LiveTopic, MutateResult, NoteFacts, SavedAsk, SavedFact, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
 type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document'> & { title: string };
@@ -140,6 +140,22 @@ export class DrizzleTopics implements Topics {
       .innerJoin(topics, sql`${topics.slug} = a.slug`)
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
     return rows.map((r) => ({ slug: r.slug, blocks: Number(r.blocks), blockIndex: r.blockIndex === null ? null : Number(r.blockIndex), checks: r.checks }));
+  }
+
+  async savedFacts(asks: ReadonlyArray<SavedAsk>): Promise<SavedFact[]> {
+    if (!asks.length) return [];
+    const doc = topicVersions.document;
+    const asked = sql.join(asks.map((a) => sql`(${a.slug}::text, ${a.kind}::text, ${a.anchorId}::text)`), sql`, `);
+    const title = sql<string>`${doc}->'topic'->>'title'`;
+    const heading = sql`(select b->'text' from jsonb_array_elements(${doc}->'blocks') as b where b->>'id' = a.anchor_id and b->>'type' = 'heading' and b->>'level' = '1' limit 1)`;
+    const stem = sql`(select q->'stem' from jsonb_array_elements(${doc}->'questions') as q where q->>'id' = a.anchor_id limit 1)`;
+    const found = sql<unknown>`case when a.kind = 'question' then ${stem} when a.anchor_id = '' then to_jsonb(${title}) else ${heading} end`;
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, kind: sql<SavedAsk['kind']>`a.kind`, anchorId: sql<string>`a.anchor_id`, topicTitle: title, found })
+      .from(sql`(values ${asked}) as a(slug, kind, anchor_id)`)
+      .innerJoin(topics, sql`${topics.slug} = a.slug`)
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
+    return rows.map((r) => ({ ...r, found: r.found ?? null }));
   }
 
   /** A version's document as v2: a version stored as v1 is upgraded for reading, its stored row untouched (ADR-0008 §1). */

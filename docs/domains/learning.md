@@ -18,9 +18,11 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
+| `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
+| `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports) and `0032` (Rx asks and openers), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers) and `0034` (saved items and labels), generated.
 
 ## Endpoints
 
@@ -36,6 +38,19 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 
 | `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
 | `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
+
+Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers 200 with a body.
+
+| Route | Does |
+| --- | --- |
+| `GET /v1/saved` | `{ items, labels, limits: { labels: 4, items: 300 } }`: the doctor's saved items in notes that are live, newest first by first save, and their labels in use, oldest first. The app filters by label and kind, and counts. |
+| `PUT /v1/saved/items/:id` `{kind, topic, block \| questionId, labelId, line}` | Saves a section (`block`: any block in it) or a question; saving it again replaces its label and line. Returns `{ item }`. |
+| `PATCH /v1/saved/items/:id` `{labelId?, line?}` | Changes the label or the line (a blank line is none). Returns `{ item }`. |
+| `DELETE /v1/saved/items/:id` | Removes it: `{ removed: true }`, also when it was already gone. |
+| `POST /v1/saved/labels` `{id, name, colour}` | A new label: `{ label }`. |
+| `PATCH /v1/saved/labels/:id` `{name?, colour?}` | Renames or recolours: `{ label }`. |
+| `DELETE /v1/saved/labels/:id` | Deletes the label; what was in it stays saved: `{ removed: true }`. |
+| `POST /v1/saved/labels/:id/restore` | Undoes the delete just made: `{ label }`. |
 
 `GET …/state` also carries `completedAt` (null until finished).
 
@@ -341,6 +356,62 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens: see
   (today's notes are 11k to 17k). Copying is not offered in release 1 (Benson, 13 Dec). Staging run with
   the real model, 13 Dec 2026 (project files `skillrx/design/reviews/search-ask-staging-eval.md`): the first run timed
   out on 6 of 8 questions (the model was on its default thinking); the ask now runs at low effort.
+
+## Saved and labels (R1-22; boards SavedLibrary*, SavedSavePhone, SavedLabelsPhone, SavedStates)
+
+A doctor saves a **section** of a note or a **question**, gives it one of up to four labels of their own and an
+optional line, and finds it in Library › Saved. Flow: in the reader, Save on a selection → the sheet (label, line) →
+`PUT /v1/saved/items/:id` → Library › Saved reads `GET /v1/saved` → relabel or edit the line (`PATCH`) → remove
+(`DELETE`); labels are made, renamed, recoloured, deleted and restored from the labels sheet.
+
+- **A section** runs from a level-1 heading to the block before the next one; level-2 headings are inside it. Blocks
+  above the first level-1 heading are the note's opening (anchor `''`, titled as the note). One definition,
+  `sectionAt` in `packages/contracts/src/saved.ts`: the server saves with it, the app uses it for the sheet's line
+  before Save. The title is the heading without its number.
+- **No note text is served or kept.** The app draws the preview from the reader's own topic payload (as recall's
+  source view does), so nothing here is reading and the meter is never asked. A save keeps a title (a stem is cut at
+  300 on a word, with an ellipsis), the block the doctor selected in (`fromBlock`, where the app opens the note) and
+  the version it was read in.
+- **Standing** of a saved question: the doctor's latest counted answer to it in that note, warm-up or in the note
+  (`right` · `wrong`), else `notTried` (`domain/saved.ts`). Practice answers are never counted, so practising a saved
+  question right does not clear "Got it wrong" until practising saved questions is designed.
+- **The live note decides what is shown.** For the list, content's `SavedReadService.savedFacts` answers in one query
+  whether each live note still has the section or question and its words now: the live title while it does
+  (`state: ok`), the saved title when it no longer does (`state: changed`). Items of a note that is not live are kept
+  and left out of the list, and are back when it is live again. A write still answers for such an item, as `changed`.
+- **Limits are the server's:** 4 labels in use and 300 items a doctor (`LABEL_LIMIT`, `SAVED_LIMIT`, both 409), in
+  `contracts/saved.ts` and sent with the list as `limits`. Every write that counts or checks a label runs in one
+  transaction under the doctor's advisory lock (namespace 2301), so the limits hold for sends made at once. A guard
+  per doctor and replica refuses more than 60 item writes or 120 label writes a minute (`RATE_LIMITED`).
+- **Ids are the app's** (uuids), so a retry or a later sync is one row:
+
+| Call | Case | Answer |
+| --- | --- | --- |
+| `PUT` item | the caller's, same section or question | label, line, block and saved words replaced; first-saved time kept |
+| | the caller's, another section or question | `CONFLICT` |
+| | another doctor's id | `CONFLICT` |
+| | new id, the section or question already saved | that row replaced and returned with its own id |
+| | new id, nothing saved | counted under the lock; at 300 `SAVED_LIMIT` |
+| `PATCH` item | not the caller's, or absent | `NOT_FOUND` |
+| `DELETE` item or label | not there (or not the caller's) | `{ removed: true }`, nothing changes |
+| `POST` label | the caller's, in use | returned unchanged, before the count |
+| | the caller's, deleted · another doctor's id | `CONFLICT` |
+| | a fifth | `LABEL_LIMIT` |
+| `PATCH` label | not the caller's label in use | `NOT_FOUND` |
+| restore | would be a fifth | `LABEL_LIMIT`; not the caller's or gone for good: `NOT_FOUND`; in use: returned as it is |
+| any | `labelId` | the caller's own label in use, or null; else `VALIDATION_FAILED` |
+
+- **Deleting a label** leaves what was in it saved: its items keep the label underneath and read as unlabelled, and
+  come back under it when the delete is undone (`POST …/restore`). Only the last delete can be undone: deleting a
+  label removes the one deleted before it for good, and the foreign key then clears it from its items.
+- A save of a topic that is not live is `NOT_FOUND`; a block that is not in the live note is `VALIDATION_FAILED`; a
+  question that is not in it is `NOT_FOUND` (the same answers as a position save and an answer). There is no depth
+  check: a save holds no note text, and the app only offers what the doctor has on screen.
+- Saved items stay when a doctor switches specialty.
+- **For the app:** send one rename at a time per label (two sent at once land in either order) and never an empty
+  name. No board yet for: a `changed` row, saving a question (its sheet and preview), a title at the 300 cap.
+- **Not built** (canon 07 names them; the approved Saved boards do not show them): saving any block, ink, "Practise
+  the saved questions", Rx's night-before sheet, saving an Rx answer as a card, and Search's `saved` scope (its own PR).
 
 ## Clients
 

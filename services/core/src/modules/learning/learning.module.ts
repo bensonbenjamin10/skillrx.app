@@ -31,13 +31,19 @@ import { ReadingPlaceService } from './service/reading-place.service';
 import { ShelfService } from './service/shelf.service';
 import { RecallRxService } from './service/recall-rx.service';
 import { RecallService } from './service/recall.service';
+import { SavedLabelsController } from './http/saved-labels.controller';
+import { SavedController } from './http/saved.controller';
 import { SearchController } from './http/search.controller';
+import { SAVED } from './repository/saved';
+import { DrizzleSaved } from './repository/saved.repository';
+import { SavedLabelsService } from './service/saved-labels.service';
+import { SavedService } from './service/saved.service';
 import { SearchService } from './service/search.service';
 
-/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. */
+/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. Saved (R1-22) keeps a doctor's saved sections and questions and their labels, and reads where a save lands and whether the live note still has it through content's SavedReadService. */
 @Module({
   imports: [ContentModule, AiModule],
-  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AdminRxReportsController],
+  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AdminRxReportsController, SavedController, SavedLabelsController],
   providers: [
     LearningService,
     ProgressService,
@@ -48,6 +54,8 @@ import { SearchService } from './service/search.service';
     RecallRxService,
     SearchService,
     AskRxService,
+    SavedService,
+    SavedLabelsService,
     { provide: CARDS, useClass: DrizzleCards },
     { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },
@@ -56,6 +64,7 @@ import { SearchService } from './service/search.service';
     { provide: PROGRESS, useClass: DrizzleProgress },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },
+    { provide: SAVED, useClass: DrizzleSaved },
   ],
   exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService],
 })
