@@ -1,5 +1,6 @@
 import { COMPANY } from '@skillrx/contracts';
 import { sitePaths, type AppLinks } from '../config';
+import type { SitePage } from './SiteHeader';
 import styles from './SiteFooter.module.css';
 import ui from './ui.module.css';
 import { Wordmark } from './Wordmark';
@@ -9,7 +10,9 @@ import { Wordmark } from './Wordmark';
  * their texts are written. Terms and Privacy are the live pages at their fixed addresses. The line at the foot names
  * the legal entity from @skillrx/contracts (company.ts), the one place the company's facts live.
  */
-export function SiteFooter({ links, year, home }: { links: AppLinks; year: number; home: boolean }) {
+export function SiteFooter({ links, year, page }: { links: AppLinks; year: number; page: SitePage }) {
+  const home = page === 'home';
+  const here = { [sitePaths.plans]: 'plans', [sitePaths.app]: 'app', [sitePaths.contact]: 'contact' } as Record<string, SitePage>;
   const local = (href: string) => (home && href.startsWith('/#') ? href.slice(1) : href);
   const columns = [
     {
@@ -32,7 +35,14 @@ export function SiteFooter({ links, year, home }: { links: AppLinks; year: numbe
               <div key={c.title} className={styles.column}>
                 <p className={styles.columnTitle}>{c.title}</p>
                 {c.links.map(([label, href]) => (
-                  <a key={label} href={href} className={styles.link}>{label}</a>
+                  <a
+                    key={label}
+                    href={href}
+                    className={here[href] === page ? styles.current : styles.link}
+                    aria-current={here[href] === page ? 'page' : undefined}
+                  >
+                    {label}
+                  </a>
                 ))}
               </div>
             ))}

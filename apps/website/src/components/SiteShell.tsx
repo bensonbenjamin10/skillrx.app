@@ -11,7 +11,7 @@ export function SiteShell(props: { links: AppLinks; page: SitePage; freeMinutes:
       <a href="#main" className="skip">Skip to content</a>
       <SiteHeader links={links} page={page} freeMinutes={freeMinutes} />
       <main id="main" tabIndex={-1}>{children}</main>
-      <SiteFooter links={links} year={year} home={page === 'home'} />
+      <SiteFooter links={links} year={year} page={page} />
     </>
   );
 }

@@ -13,11 +13,11 @@ const NAV = [
 ] as const;
 
 const MENU = [
-  { label: 'Plan my reading', href: sitePaths.plan },
-  { label: 'Try Rx', href: sitePaths.tryRx },
-  { label: 'Plans', href: sitePaths.plans },
-  { label: 'Get the app', href: sitePaths.app },
-  { label: 'Contact and support', href: sitePaths.contact },
+  { label: 'Plan my reading', href: sitePaths.plan, page: null },
+  { label: 'Try Rx', href: sitePaths.tryRx, page: null },
+  { label: 'Plans', href: sitePaths.plans, page: 'plans' },
+  { label: 'Get the app', href: sitePaths.app, page: 'app' },
+  { label: 'Contact and support', href: sitePaths.contact, page: 'contact' },
 ] as const;
 
 /**
@@ -45,7 +45,7 @@ export function SiteHeader({ links, page, freeMinutes }: { links: AppLinks; page
           ))}
           <a href={links.signIn} className={styles.signIn}>Sign in</a>
           <a href={links.start} className={styles.start}>Start free</a>
-          <PhoneMenu links={MENU.map((m) => ({ ...m, href: local(m.href) }))} signIn={links.signIn} foot={foot} />
+          <PhoneMenu links={MENU.map((m) => ({ label: m.label, href: local(m.href), current: m.page === page }))} signIn={links.signIn} foot={foot} />
         </nav>
       </div>
     </header>
