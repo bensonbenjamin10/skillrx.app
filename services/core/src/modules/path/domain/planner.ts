@@ -1,5 +1,6 @@
-import { daysBetween, type SegmentId } from '@skillrx/contracts';
-import { replay, weight } from './gap';
+import { addDays, daysBetween, type SegmentId } from '@skillrx/contracts';
+import { orderWith, type FirstChoice } from './first';
+import { minutesOfDay, replay, weight, type DayMinutes } from './gap';
 
 /**
  * The planner (R1-06), pure. It is deliberately simple, so Rx can explain every number it shows
@@ -8,8 +9,9 @@ import { replay, weight } from './gap';
  * 1. Order: the taster first, then the high-yield topics in book order, then the rest in book order.
  * 2. Minutes: each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
  *    the doctor's reading pace once they have finished a note at a believable speed.
- * 3. Days: what is unread is laid end to end from today, a day holding the daily time; a topic longer than what is
- *    left of a day starts the next one, and what the doctor already read today counts against today's time first. So
+ * 3. Days: what is unread is laid end to end from today, a day holding the daily time (or the minutes the doctor set
+ *    for that day: shorter, longer, or none on a day off); a topic longer than what is left of a day starts the next
+ *    one, and what the doctor already read today counts against today's time first. So
  *    the plan is a catch-up plan whenever the doctor is behind, and moves in when they read ahead (D-46). A finished
  *    topic sits on the day it was finished; one finished before the plan started (an earlier plan, before a switch of
  *    stage or goal, R1-10) stays finished and takes no day.
@@ -102,22 +104,27 @@ export function paceOf(finished: readonly Finished[], bySlug: ReadonlyMap<string
 export const personalMinutes = (minutes: number, pace: number | null): number => Math.max(1, Math.round(minutes * (pace ?? 1)));
 
 /**
- * Step 3: the day (from 0, the first day laid) each topic falls on, and how many days the pass takes. `spent`: minutes
- * of the first day already used (what the doctor read today); a first day already full is left out, whatever it ran to.
+ * Step 3: the day (from 0, the first day laid) each topic falls on, and how many days the pass takes. `daily`: the
+ * minutes of each of those days (one number, or the day's own; a day off holds nothing and is passed over). `spent`:
+ * minutes of the first day already used (what the doctor read today); a first day already full is left out, whatever
+ * it ran to. A topic that fills its day runs on through the days its minutes take, days off not counted.
  */
-export function schedule(minutes: readonly number[], daily: number, spent = 0): { days: number[]; passDays: number } {
+export function schedule(minutes: readonly number[], daily: DayMinutes, spent = 0): { days: number[]; passDays: number } {
+  const cap = minutesOfDay(daily);
   const days: number[] = [];
-  let day = spent >= daily ? 1 : 0;
-  let used = spent >= daily ? 0 : spent;
+  let day = spent >= cap(0) ? 1 : 0;
+  let used = day ? 0 : spent;
   for (const m of minutes) {
-    if (used > 0 && used + m > daily) {
+    if (used > 0 && used + m > cap(day)) {
       day += 1;
       used = 0;
     }
+    // A day starts on a day with reading time.
+    while (used === 0 && cap(day) === 0) day += 1;
     days.push(day);
     used += m;
-    if (used >= daily) {
-      day += Math.ceil(used / daily);
+    if (used >= cap(day)) {
+      for (let left = used; left > 0; day += 1) left -= cap(day);
       used = 0;
     }
   }
@@ -133,9 +140,17 @@ export interface Plan {
   pace: number | null;
   /** Minutes of one pass at the doctor's depth and pace. */
   passMinutes: number;
-  /** What is today: a topic to read, today's topic already finished, nothing published, or every topic finished. */
-  status: 'ready' | 'doneToday' | 'noTopics' | 'pathDone';
-  /** The topic for today (`ready`) or tomorrow (`doneToday`). */
+  /**
+   * What is today: a topic to read, today's topic already finished, nothing published, every topic finished, or a day
+   * the doctor set off (`dayOff`, which comes before `doneToday`: a day off stays one whatever is read on it).
+   */
+  status: 'ready' | 'doneToday' | 'noTopics' | 'pathDone' | 'dayOff';
+  /**
+   * Today's reading time; `set` when it is not the daily time (the doctor set this day); on a day off, `resumes` is
+   * the next day with reading time.
+   */
+  today: { minutes: number; set: boolean; resumes: string | null };
+  /** The topic for today (`ready`), tomorrow (`doneToday`) or the day reading resumes (`dayOff`). */
   current: (MapTopic & { minutes: number; noteMinutes: number }) | null;
   /** Null on the path's first day. */
   onPace: boolean | null;
@@ -159,6 +174,13 @@ export interface PlanInput {
   start: string;
   today: string;
   finished: readonly Finished[];
+  /**
+   * Plan with Rx. The minutes of particular days, by the doctor's date (0: a day off), days gone by included: each
+   * must be what Today laid on that day, so only a day still to come may change. Absent: every day holds the daily time.
+   */
+  set?: ReadonlyMap<string, number>;
+  /** Plan with Rx. What the doctor chose to read first, as it stood from each date on (oldest first). */
+  firsts?: readonly FirstChoice[];
 }
 
 export function plan(i: PlanInput): Plan {
@@ -171,12 +193,29 @@ export function plan(i: PlanInput): Plan {
   const timed = ordered.map((t) => ({ ...t, noteMinutes: noteMinutes(t, i.segment), minutes: personalMinutes(noteMinutes(t, i.segment), pace) }));
   const read = (slug: string): string | undefined => finishedOn.get(slug);
   const dayRead = (on: string): number => Math.min(elapsed, daysBetween(i.start, on));
-  // The plan: what is unread, laid from today after what was read today.
-  const unread = timed.filter((t) => read(t.slug) === undefined);
+  // The minutes of day `d` of the plan, and the plan's order on it (the same topics every day).
+  // (A set day that is no number of minutes from 0 up is taken as an ordinary day.)
+  const setOn = (d: number): number => {
+    const m = i.set!.get(addDays(i.start, d));
+    return m !== undefined && Number.isFinite(m) && m >= 0 ? m : i.dailyMinutes;
+  };
+  const cap = i.set?.size ? setOn : (): number => i.dailyMinutes;
+  const fromToday = (n: number): number => cap(elapsed + n);
+  const orderOn = orderWith(timed, i.tasterSlug, i.firsts ?? [], (d) => addDays(i.start, d));
+  const isUnread = (t: { slug: string }): boolean => read(t.slug) === undefined;
   const spentToday = timed.filter((t) => read(t.slug) === i.today).reduce((sum, t) => sum + t.minutes, 0);
-  const ahead = schedule(unread.map((t) => t.minutes), i.dailyMinutes, spentToday);
+  // The plan: what is unread, laid from today after what was read today. On the day the doctor chose something to
+  // read first (it counts from tomorrow), what is laid on today keeps its place, as Today showed it.
+  const todays = orderOn(elapsed).filter(isUnread);
+  const tomorrows = orderOn(elapsed + 1);
+  const kept = tomorrows === orderOn(elapsed) ? null : new Set(todays.slice(0, schedule(todays.map((t) => t.minutes), fromToday, spentToday).days.filter((day) => day === 0).length));
+  const unread = kept ? [...kept, ...tomorrows.filter((t) => isUnread(t) && !kept.has(t))] : todays;
+  const ahead = schedule(unread.map((t) => t.minutes), fromToday, spentToday);
   const dayOf = new Map(unread.map((t, n) => [t.slug, elapsed + ahead.days[n]!] as const));
-  const queue = timed.map((t) => {
+  // The queue keeps the path's order for what is read, and takes what is unread in the plan's order.
+  const inPlanOrder = unread[Symbol.iterator]();
+  const queue = timed.map((at) => {
+    const t = isUnread(at) ? (inPlanOrder.next().value as (typeof timed)[number]) : at;
     const on = read(t.slug);
     const day = on === undefined ? dayOf.get(t.slug)! : on < i.start ? -1 : dayRead(on);
     return { ...t, day, done: on !== undefined };
@@ -202,21 +241,33 @@ export function plan(i: PlanInput): Plan {
   // The plan's first day asks nothing: it began part-way through (onboarding can end at night). The replay starts
   // on the day after, and what was read on the first day is read ahead of it.
   const firstDay = minutesOn(0, Number.POSITIVE_INFINITY);
-  const headStart = replayed.filter((t) => t.readDay === 0).reduce((sum, t) => sum + weight(firstDay(t), i.dailyMinutes), 0);
+  const headStart = replayed.filter((t) => t.readDay === 0).reduce((sum, t) => sum + weight(firstDay(t), cap(0) || i.dailyMinutes), 0);
   const later = replayed.filter((t) => t.readDay !== 0).map((t) => ({ ...t, liveDay: Math.max(-1, t.liveDay - 1), readDay: t.readDay === null ? null : t.readDay - 1 }));
-  const past = replay(later, elapsed - 1, i.dailyMinutes, (day, moment) => minutesOn(day + 1, moment), headStart);
+  // Each day gone by is judged at its own minutes and in the order the plan had on it.
+  const laterBySlug = new Map(later.map((t) => [t.slug, t] as const));
+  const orders = new Map<readonly unknown[], typeof later>();
+  const laterOn = (day: number): typeof later => {
+    const order = orderOn(day + 1);
+    if (!orders.has(order)) orders.set(order, order.flatMap((t) => laterBySlug.get(t.slug) ?? []));
+    return orders.get(order)!;
+  };
+  const past = replay(later, elapsed - 1, (day) => cap(day + 1), (day, moment) => minutesOn(day + 1, moment), headStart, i.firsts?.length ? laterOn : undefined, i.dailyMinutes);
   const behindAt = elapsed > 0 ? [0, ...past.behindAt] : [];
   const behind = past.behind;
   const dueLeft = queue.filter((t) => !t.done && t.day <= elapsed).length;
   const finishedCount = queue.filter((t) => t.done).length;
   const next = queue.find((t) => !t.done) ?? null;
   const finishedToday = [...finishedOn.values()].includes(i.today);
-  const status = !queue.length ? 'noTopics' : !next ? 'pathDone' : finishedToday && dueLeft === 0 ? 'doneToday' : 'ready';
+  const minutesToday = cap(elapsed);
+  const status = !queue.length ? 'noTopics' : !next ? 'pathDone' : minutesToday === 0 ? 'dayOff' : finishedToday && dueLeft === 0 ? 'doneToday' : 'ready';
+  let resumes = 1;
+  while (minutesToday === 0 && fromToday(resumes) === 0) resumes += 1;
   return {
     queue,
     pace,
     passMinutes: queue.reduce((s, t) => s + t.minutes, 0),
     status,
+    today: { minutes: minutesToday, set: minutesToday !== i.dailyMinutes, resumes: minutesToday === 0 ? addDays(i.today, resumes) : null },
     current: next,
     onPace: elapsed === 0 || !queue.length ? null : behind === 0,
     behind,

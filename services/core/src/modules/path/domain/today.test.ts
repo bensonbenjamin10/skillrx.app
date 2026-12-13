@@ -14,6 +14,13 @@ const input = (p = plan(base), extra = {}) => ({
 });
 
 describe('Today', () => {
+  it('a day the doctor set off is sent as a done day with the next topic, until the contract knows a day off', () => {
+    const off = plan({ ...base, set: new Map([['2026-12-10', 0]]) });
+    expect(off.status).toBe('dayOff');
+    const t = todayFrom(input(off));
+    expect(t).toMatchObject({ status: 'doneToday', session: null, next: { slug: 'fuo' } });
+  });
+
   it('day one: the taster as the one session, as long as its reading time, with the countdown and Rx’s reason', () => {
     const t = todayFrom(input());
     expect(t.status).toBe('ready');
