@@ -75,6 +75,12 @@ describe('behind, replayed over days of their own minutes', () => {
     expect(replay(book(2), 2, days(30, 30, 0, 30), flat).behind).toBe(2);
   });
 
+  it('a long note finished early saves the days it was still laid on, each at its own minutes', () => {
+    // 80 minutes over 30, 30, 15, 30: in hand on the first day, finished on the second. The 15 and the 30 are saved.
+    const book = [topic(80, 1), ...Array.from({ length: 20 }, () => topic(10))];
+    expect(replay(book, 5, days(30, 30, 15, 30, 30), flat).behindAt).toEqual([0, 0, 0, 0, 3]);
+  });
+
   it('a long note in hand that is finished on a day off banks the rest of its days, not its whole length (review of the plan, S3)', () => {
     // 80 minutes, in hand on two days of 30, finished on the third. Then nothing is read.
     const book = () => [topic(80, 2), ...Array.from({ length: 20 }, () => topic(10))];
@@ -129,6 +135,14 @@ describe('the plan, with set days', () => {
     expect(at(0, { set: new Map([[START, 0]]) })).toMatchObject({ status: 'dayOff', onPace: null, behindAt: [], today: { minutes: 0, resumes: dateOf(1) } });
     expect(at(1, { finished: [read('t0', 0)], set: new Map([[START, 0]]) })).toMatchObject({ status: 'ready', behind: 0, behindAt: [0] });
     expect(at(0, { set: new Map([[START, 15]]) })).toMatchObject({ status: 'ready', dueLeft: 1, today: { minutes: 15, set: true } });
+  });
+
+  it('what is read on the plan’s first day is weighed at that day’s minutes, as a read on any day is', () => {
+    // A 20-minute note read on a first day set to 15 took that day and the next: a day's time read ahead.
+    const book = [note('long', 1, true, 20), ...notes];
+    const next = (set?: Map<string, number>) => plan({ ...base, topics: book, today: dateOf(2), finished: [read('long', 0)], set }).behindAt;
+    expect(next(new Map([[START, 15]]))).toEqual([0, 0]);
+    expect(next()).toEqual([0, 1]);
   });
 
   it('a path that is finished, or has nothing published, says so on a day off too', () => {
