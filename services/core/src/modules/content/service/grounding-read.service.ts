@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Block } from '@skillrx/contracts';
-import { checkFor, locate, type MediaFacts, mediaFacts, partOrder, type Place, type Selection, selectedLine, visibleAt } from '../domain/grounding-places';
+import { checkFor, depthIn, locate, type MediaFacts, mediaFacts, partOrder, type Place, type Selection, selectedLine, visibleAt } from '../domain/grounding-places';
 import { liveOf } from '../domain/model';
 import { passagesOf } from '../domain/passages';
 import { TOPICS, type Topics } from '../repository/topics';
@@ -76,7 +76,10 @@ export class GroundingReadService {
     if (!live || !live.version.signOff) return null;
     const doc = live.document;
     const blocks = new Map<string, Block>(doc.blocks.map((b) => [b.id, b]));
-    const shown = doc.blocks.filter((b) => visibleAt(b, scope.segment));
+    // The depth in THIS note. The search of the other notes below keeps the doctor's own scope: each note there is
+    // cut by its own served segments, in the query.
+    const depth = depthIn(doc.topic.segments, scope.segment);
+    const shown = doc.blocks.filter((b) => visibleAt(b, depth));
     const index = new Map(shown.map((b, i) => [b.id, i]));
     if (at.block !== null && !index.has(at.block)) return null;
     const cut = at.block === null ? { ok: true as const, line: null } : selectedLine(blocks.get(at.block)!, at);
@@ -103,7 +106,7 @@ export class GroundingReadService {
       passages: [...open, ...others],
       selectedLine: cut.line,
       searchFailed: false,
-      check: at.block === null ? null : checkFor(doc, at.block, scope.segment),
+      check: at.block === null ? null : checkFor(doc, at.block, depth),
       place: (block, part, quote) => (blocks.has(block) ? locate(blocks.get(block)!, part, quote) : null),
     };
   }

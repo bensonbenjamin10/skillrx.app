@@ -19,6 +19,8 @@ const make = () => {
     backfill: step('backfill', true),
     sectionless: two,
     fillSections: step('fill', 7),
+    segmentless: two,
+    fillTopicSegments: step('depth', 4),
     unembedded: async () => (did.push('unembedded'), []),
   } as unknown as SearchIndex;
   const embeddings = { configured: true } as unknown as EmbeddingService;
@@ -26,9 +28,9 @@ const make = () => {
 };
 
 describe('the indexer’s tick', () => {
-  it('a note whose backfill or section fill throws is passed over: the other notes and the embedding go on', async () => {
+  it('a note whose backfill, section fill or depth fill throws is passed over: the other notes and the embedding go on', async () => {
     const { did, indexer } = make();
-    expect(await indexer.tick(new Date())).toEqual({ backfilled: 1, filled: 7, embedded: 0, failed: 0, skipped: null });
-    expect(did).toEqual(['backfill:b-good', 'fill:b-good', 'unembedded']);
+    expect(await indexer.tick(new Date())).toEqual({ backfilled: 1, filled: 7, depths: 4, embedded: 0, failed: 0, skipped: null });
+    expect(did).toEqual(['backfill:b-good', 'fill:b-good', 'depth:b-good', 'unembedded']);
   });
 });

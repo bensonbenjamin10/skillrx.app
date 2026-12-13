@@ -129,7 +129,7 @@ const TABLES: Record<string, Entry> = {
   'content.search_passages': stays(
     'none',
     'the search index of the notes',
-    'id topic_id version_id book_id kind anchor_id part seq block_type title section section_id text page_from page_to segments text_hash tsv embedding embed_model embedded_at embed_failures created_at',
+    'id topic_id version_id book_id kind anchor_id part seq block_type title section section_id text page_from page_to segments topic_segments text_hash tsv embedding embed_model embedded_at embed_failures created_at',
   ),
 };
 

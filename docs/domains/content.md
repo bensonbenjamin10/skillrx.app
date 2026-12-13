@@ -17,7 +17,7 @@ This page is the authoring guide; where it and the contract disagree, the contra
 | `content.topics` | `slug` (unique, for good), `chapter_id`, `sort_order`, `live_version_id`, `withdrawn_at` | Placement is the live version's, copied on publish (before the first publish, the draft's). `(id, live_version_id)` references `topic_versions (topic_id, id)`, so the live version is always one of the topic's own. |
 | `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason` | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
 | `content.media` | `id` (ours, for good), `kind` (`image` · `video`), `status` (`ready` · `processing` · `unavailable`), `sha256` (unique: the original file's), `width`, `height`, `bytes`, `content_type`, `variants` (jsonb `[{width, height, bytes}]`), `provenance` (the MediaSource it was imported under), `provider`, `provider_ref`, `created_by` | The media library (ADR-0008 §4, R1-28). An id never changes its file: the same file again is a retry, another file is `CONFLICT`. A note pins an image by `asset {sha256, width, height}`, so a signed-off picture cannot change behind its pin. Bytes live in the media bucket (`OBJECT_STORE`, the `ObjectStoragePort` of ADR-0001/0008; S3-compatible: a Railway bucket on staging, R2 or S3 by env only), keys `media/<sha256>/original` and `media/<sha256>/<width>.webp`. Migration `0025`. |
-| `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031` and `0035` (`section_id`). |
+| `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `topic_segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031`, `0035` (`section_id`) and `0040` (`topic_segments`). |
 | `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
 
 Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
@@ -166,6 +166,21 @@ through content's exported service (R1-23 part 3).
   embedding go on. Transition code: it can
   go once every deployment's index has been through one tick. The index status counts what still waits
   (`sectionless`).
+- **Depth, one rule (R1-52).** A doctor's depth in a note is their segment **when the note serves it**, else none:
+  a doctor whose segment the note does not serve reads every block of it (canon 07 part 8; the reader's
+  `visibleBlocks`). The server says it once, `depthIn` (`domain/grounding-places.ts`), and both readers of depth
+  follow it. Ask Rx's open note: `gather` cuts by `depthIn(doc.topic.segments, scope.segment)`, and so does "Check
+  me". Search (every leg: quick, keyword, meaning, inside Saved, Ask Rx's other notes, the probe): a passage carries
+  `topic_segments`, the segments its note serves, and the scope is `segments is null or $segment = any(segments) or
+  $segment <> all(topic_segments)`, so each note is cut by its own segments. Before this the server hid a
+  depth-tagged block from a doctor the note does not serve, while the reader showed it: Ask Rx refused a line they
+  could select, and Search never found it. Rows written before migration 0040 have no `topic_segments` (null: the
+  last term is null, so they keep the older, narrower rule) until the indexer's tick fills them (`segmentless`,
+  `fillTopicSegments`: every kind of row of the version, from its own document, under the topic's lock, 50 versions
+  a tick, before the "no key" and back-off returns; logs `SEARCH_INDEX_DEPTHS_FILLED`,
+  `SEARCH_INDEX_DEPTH_FILL_FAILED`). Its own pass, not the sections': the two "old row" tests differ. Transition
+  code, as the sections' fill. The index status counts what still waits (`segmentless`), and the admin's check calls
+  the index complete only when it is 0. The reader route itself serves every block; the app cuts.
 - **Written with the live version.** Publish writes the version's passages in its transaction, copies each vector from
   the topic's previous rows whose embedded text (`text_hash` = SHA-256 of "title — section" + text) is unchanged, and
   deletes the previous rows; withdraw deletes the topic's rows. Keyword search is right the moment a note goes live.
@@ -180,7 +195,7 @@ through content's exported service (R1-23 part 3).
   passage is found; that passage counts a failure and is left after 5 (`failing`; still found by keywords). An outage
   (timeout, unavailable, rate limited) or a refusal of everything backs off 2, 4, 8 up to 10 minutes. No key: passages
   wait quietly, search is keyword-only. A model change needs nothing: rows of another model are re-embedded in place.
-- **Admin.** `GET /v1/admin/search/index?topic=` (live and indexed notes, passages, embedded, waiting, failing, sectionless, model;
+- **Admin.** `GET /v1/admin/search/index?topic=` (live and indexed notes, passages, embedded, waiting, failing, sectionless, segmentless, model;
   for every note or one live note) and `POST /v1/admin/search/reindex {topic?, mode}`: `refused` (default) clears
   failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
   loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.
@@ -195,17 +210,18 @@ through content's exported service (R1-23 part 3).
   (the merge's rule, `domain/search-merge.ts`, ADR-0016). `shown` is the search's rule,
   not a promise of the first page: a block can sit behind many strong word matches. No specialty named: the admin's
   own study, through the `DOCTOR_STUDY` port; a specialty with no `segment` reads every depth, which no onboarded
-  doctor's search does (the reply says which depth was read). A specialty with nothing published answers
+  doctor's search does (the reply says which depth was read); with a segment, each note is read as that doctor's
+  reader shows it, so a note that does not serve the segment is read whole. A specialty with nothing published answers
   `book: null` and reads nothing. `embedded` (the model embedded the phrase), `meaningFailed` and `keywordFailed`
   (a leg failed in the database) are told apart. Distances are never on a doctor's route. Connector tool
   `probe_search`.
 - **Reads** (`SearchReadService`, exported for learning's search routes): every read takes a scope (specialty and
-  depth); live versions only; keyword and meaning legs are read separately and merged keyword-first, one hit per block
+  segment; the depth rule above); live versions only; keyword and meaning legs are read separately and merged keyword-first, one hit per block
   (`domain/search-merge.ts`, `domain/search-text.ts`). A question passage's `part` is the block that asks it (its
   question block, or the case), so a hit can open the reader there; rows written before this carry null until the
   note is republished.
 - **What Rx reads** (`GroundingReadService`, exported for learning's Ask Rx): `gather(scope, at, question, vector, orElse?)`
-  returns the open note's live, signed-off version at the doctor's depth as passages (the index's own cut, so never
+  returns the open note's live, signed-off version at the doctor's depth in that note (`depthIn`) as passages (the index's own cut, so never
   options or reveals), the passage holding the selection first, then passages of the doctor's other notes found by
   the reads above (`SearchReadService.passages`, at `GROUNDING_FLOOR` 0.45 where Search shows results at 0.38, and
   which gives the best blocks with every passage of each that a leg found, at most 8 a block and 16,000 characters,

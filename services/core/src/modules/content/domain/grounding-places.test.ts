@@ -1,6 +1,6 @@
 import type { Block, TopicDocument } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { checkFor, locate, mediaFacts, partOrder, partTexts, selectedLine, visibleAt } from './grounding-places';
+import { checkFor, depthIn, locate, mediaFacts, partOrder, partTexts, selectedLine, visibleAt } from './grounding-places';
 
 const b = (x: unknown) => x as Block;
 const text = b({ type: 'text', id: 'b-t', content: [{ text: 'A fixture is ' }, { text: 'fixed sample data', bold: true }, { text: ' that a test reads.' }] });
@@ -83,6 +83,13 @@ describe('check me, depth and media', () => {
   });
   it('a block with depths is shown only at those depths; a doctor with none sees all', () => {
     expect([visibleAt(doc.blocks[1]!, 'resident'), visibleAt(doc.blocks[1]!, 'pg'), visibleAt(doc.blocks[1]!, null), visibleAt(text, 'resident')]).toEqual([false, true, true, true]);
+  });
+  it('a doctor’s depth in a note is their segment when the note serves it, else none: they read every block, as the reader shows them', () => {
+    const served = [{ segment: 'resident' }, { segment: 'pg' }];
+    expect([depthIn(served, 'pg'), depthIn(served, 'practice'), depthIn(served, null), depthIn([], 'pg')]).toEqual(['pg', null, null, null]);
+    // The pg-only question: hidden from a resident (served, not named), shown to a doctor in practice (not served).
+    expect([visibleAt(doc.blocks[1]!, depthIn(served, 'resident')), visibleAt(doc.blocks[1]!, depthIn(served, 'practice'))]).toEqual([false, true]);
+    expect(checkFor(doc, 'b-t', depthIn(served, 'practice'))).toEqual({ questionId: 'q1', block: 'b-q-pg' });
   });
   it('gives a picture\'s labels and a video\'s chapters, numbered', () => {
     expect(mediaFacts(b({ type: 'labelled-image', id: 'i', labels: [{ id: 'l-hf', text: 'Horizontal fissure', x: 0.1, y: 0.2 }] }))).toEqual({ kind: 'labels', labels: [{ id: 'l-hf', text: 'Horizontal fissure' }] });

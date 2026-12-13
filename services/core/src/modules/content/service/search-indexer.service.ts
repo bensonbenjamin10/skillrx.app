@@ -25,6 +25,8 @@ export interface TickResult {
   backfilled: number;
   /** Passages given their section (rows written before sections were recorded). */
   filled: number;
+  /** Passages told which segments their note serves (rows written before that was recorded). */
+  depths: number;
   embedded: number;
   failed: number;
   skipped: 'backoff' | 'no-key' | 'busy' | null;
@@ -98,7 +100,7 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
 
   /** One tick under the index's lock; another replica holding it means this one skips. */
   async tick(now: Date): Promise<TickResult> {
-    let result: TickResult = { backfilled: 0, filled: 0, embedded: 0, failed: 0, skipped: 'busy' };
+    let result: TickResult = { backfilled: 0, filled: 0, depths: 0, embedded: 0, failed: 0, skipped: 'busy' };
     await this.index.withTickLock(async () => {
       result = await this.work(now);
     });
@@ -114,12 +116,15 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
     let filled = 0;
     for (const v of await this.index.sectionless(FILL_PER_TICK)) filled += (await this.each('SEARCH_INDEX_SECTION_FILL_FAILED', v.slug, () => this.index.fillSections(v.slug, v.versionId))) ?? 0;
     if (filled) log.info('SEARCH_INDEX_SECTIONS_FILLED', 'gave passages written before sections were recorded their section', { count: filled });
+    let depths = 0;
+    for (const v of await this.index.segmentless(FILL_PER_TICK)) depths += (await this.each('SEARCH_INDEX_DEPTH_FILL_FAILED', v.slug, () => this.index.fillTopicSegments(v.slug, v.versionId))) ?? 0;
+    if (depths) log.info('SEARCH_INDEX_DEPTHS_FILLED', 'told passages written before it was recorded which segments their note serves', { count: depths });
     if (!this.embeddings.configured) {
       if (!this.noKeyLogged) log.info('SEARCH_INDEX_NO_KEY', 'no AI key: search runs on keywords; passages wait for vectors');
       this.noKeyLogged = true;
-      return { backfilled, filled, embedded: 0, failed: 0, skipped: 'no-key' };
+      return { backfilled, filled, depths, embedded: 0, failed: 0, skipped: 'no-key' };
     }
-    if (now.getTime() < this.pausedUntil) return { backfilled, filled, embedded: 0, failed: 0, skipped: 'backoff' };
+    if (now.getTime() < this.pausedUntil) return { backfilled, filled, depths, embedded: 0, failed: 0, skipped: 'backoff' };
     const model = this.env.GEMINI_EMBED_MODEL;
     const todo = await this.index.unembedded(model, EMBED_PER_TICK);
     let embedded = 0;
@@ -138,7 +143,7 @@ export class SearchIndexer implements OnApplicationBootstrap, OnApplicationShutd
       log.warn('SEARCH_INDEX_BACKOFF', 'the embedding model cannot embed now; waiting before the next try', { code: e.code, ticks: this.backoff });
     }
     if (embedded || failed) log.info('SEARCH_INDEX_EMBEDDED', 'embedded passages', { embedded, failed, model });
-    return { backfilled, filled, embedded, failed, skipped: null };
+    return { backfilled, filled, depths, embedded, failed, skipped: null };
   }
 
   /** One note's step; null when it threw (logged by its code, with the Postgres code only: a driver's message can carry note text). */

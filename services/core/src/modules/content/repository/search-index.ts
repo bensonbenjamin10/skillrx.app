@@ -14,6 +14,8 @@ export interface IndexStatus {
   failing: number;
   /** Block passages with no section yet (written before sections were recorded): Saved search cannot find them. */
   sectionless: number;
+  /** Passages that do not yet know which segments their note serves: they are cut by the older, narrower depth rule. */
+  segmentless: number;
 }
 
 /** A live version that has no passages yet (published by a replica that did not index, or before search existed). */
@@ -44,6 +46,13 @@ export interface SearchIndex {
    * has been through one tick.
    */
   fillSections(slug: string, versionId: string): Promise<number>;
+  /** Live versions with a passage that does not yet know which segments its note serves. */
+  segmentless(limit: number): Promise<UnindexedVersion[]>;
+  /**
+   * Gives every such passage of the version its note's segments, from the version's own document, if it is still
+   * that topic's live version; the count of rows filled. Transition code, as `fillSections`.
+   */
+  fillTopicSegments(slug: string, versionId: string): Promise<number>;
   /** Clears the failures of refused passages (all, or one topic's), keeping every vector: the next ticks try them again. */
   retryRefused(slug: string | null): Promise<number>;
   /** Drops vectors and failures (all, or one topic's): meaning search loses them until they are embedded again. */
