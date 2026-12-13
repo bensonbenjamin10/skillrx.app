@@ -661,7 +661,7 @@ the answer in words." and "Try again"; offline uses the video's own words. A sho
 step from the video leaves it playing; the zoom viewer does not show the lit label; a show is not laid out again when
 the window changes from wide to narrow; a lit legend row can sit under the strip on a short tablet on its side.
 
-**Check me** (R1-53; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
+**Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected
 line (`check` on the openers and on an ask: the question's id and the block it sits at). The app asks the dispatcher
 first (`dispatcher.check`): the row "Check me on this" under the opening questions, and the button "Check me" beside
