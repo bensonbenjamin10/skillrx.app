@@ -799,7 +799,7 @@ of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 p
 yellow tab, what it is in bold and its name ("Row · Inflammatory", "Table · caption", "Trap · title") with Rx's line
 under it ("Rx: …"). A highlight the note no longer has is a dashed row: "Not shown. The note has changed here." (it
 still opens its block) or "Not shown. This part was removed from the note." (it opens nothing); a highlight in a part
-the note has for another depth than this doctor's reads "Not shown. This part is not in the note at your level." All
+the note has for another depth than this doctor's reads "Not shown. This part is not in the note for where you stand." All
 keep Rx's line and can be removed. **Remove is held, not sent:** while the toast offers Undo the highlight is off the screen and kept
 off through any listing (`HighlightList.hold`), and the server is told when the toast goes, when another mark is
 removed, when My marks closes or when the doctor leaves the note. So Undo is never a new keep, which the server could
