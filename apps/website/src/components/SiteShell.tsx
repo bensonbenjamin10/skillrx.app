@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { AppLinks } from '../config';
+import { sitePaths, type AppLinks } from '../config';
 import { ConsentFromRequest } from './ConsentFromRequest';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader, type SitePage } from './SiteHeader';
@@ -20,7 +20,7 @@ export function SiteShell(props: {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      {adMeasurement && <ConsentFromRequest privacy={links.privacy} />}
+      {adMeasurement && <ConsentFromRequest privacy={sitePaths.privacy} />}
       <SiteHeader links={links} page={page} freeMinutes={freeMinutes} />
       <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter links={links} year={year} page={page} cookieChoices={adMeasurement} />
