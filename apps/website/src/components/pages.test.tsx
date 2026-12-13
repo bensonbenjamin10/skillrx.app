@@ -21,7 +21,7 @@ const PLANS: PublicPlansResponse = {
 };
 type Page = (p: { config: SiteConfig; source: PublicSource; now: Date }) => Promise<ReactElement>;
 const render = async (page: Page, plans: PublicPlansResponse | null = PLANS) =>
-  renderToStaticMarkup(await page({ config, source: { plans: async () => plans }, now: new Date('2026-12-13T12:00:00Z') }));
+  renderToStaticMarkup(await page({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null }, now: new Date('2026-12-13T12:00:00Z') }));
 const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 describe('the Plans page', () => {
