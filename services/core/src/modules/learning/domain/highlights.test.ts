@@ -92,7 +92,7 @@ describe('the same call, told from another under the same id', () => {
     expect(bodyKey(again)).toBe(bodyKey(body()));
   });
   it('is another call with another note, version, origin, place, number or label', () => {
-    const others = [body({ topic: 'u' }), body({ version: 4 }), body({ origin: { by: 'doctor' } }), body({ marks: [{ n: 1, anchor: { block: 'b1', part: 'r2' } }] }), body({ marks: [{ n: 3, anchor: { block: 'b1', part: 'r1' }, label: 'The clue' }, { n: 2, anchor: { block: 'b2', range: [0, 4] } }] }), body({ marks: [{ n: 1, anchor: { block: 'b1', part: 'r1' }, label: 'Another' }, { n: 2, anchor: { block: 'b2', range: [0, 4] } }] })];
+    const others = [body({ topic: 'u' }), body({ version: 4 }), body({ origin: { by: 'doctor' } }), body({ marks: [{ n: 1, anchor: { block: 'b1', part: 'r2' }, label: 'The clue' }, { n: 2, anchor: { block: 'b2', range: [0, 4] } }] }), body({ marks: [{ n: 1, anchor: { block: 'b1', part: 'r1' }, label: 'The clue' }, { n: 2, anchor: { block: 'b2', range: [0, 5] } }] }), body({ marks: [{ n: 3, anchor: { block: 'b1', part: 'r1' }, label: 'The clue' }, { n: 2, anchor: { block: 'b2', range: [0, 4] } }] }), body({ marks: [{ n: 1, anchor: { block: 'b1', part: 'r1' }, label: 'Another' }, { n: 2, anchor: { block: 'b2', range: [0, 4] } }] })];
     const keys = new Set([bodyKey(body()), ...others.map(bodyKey)]);
     expect(keys.size).toBe(others.length + 1);
   });

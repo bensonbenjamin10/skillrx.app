@@ -184,6 +184,13 @@ describe("Highlights (R1-50): a doctor keeps Rx's marks as their own highlights,
     expect(x.json.kept[0].highlight.id).toBe(y.json.kept[0].highlight.id);
     expect((await ids()).length).toBe(3);
     expect((await remove(x.json.kept[0].highlight.id)).json).toEqual({ removed: 1 });
+    // The same call twice at once (a double tap): one call, answered twice.
+    const twice = randomUUID();
+    const [p, q] = await Promise.all([keep([{ n: 1, anchor: CELL }], {}, twice), keep([{ n: 1, anchor: CELL }], {}, twice)]);
+    expect([p.status, q.status]).toEqual([200, 200]);
+    expect(q.json).toEqual(p.json);
+    expect(p.json.kept[0].already).toBe(false);
+    expect((await undo(twice)).json).toEqual({ removed: 1 });
   });
 
   it('8. removes one; removing twice is not an error; a call sent again late does not bring it back', async () => {
