@@ -5,6 +5,7 @@ import { learning } from './learning-namespace';
 export { learning };
 // The context's second file (this one is at the size budget): saved items and labels. Read through this entry, like every learning table.
 export { savedItems, savedLabels } from './learning-saved';
+export { highlightBatches, highlights } from './learning-highlights';
 
 /**
  * Where a doctor is in a topic's note: the block at the top of their screen, synced across devices. One row per

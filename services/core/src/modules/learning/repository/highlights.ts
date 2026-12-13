@@ -1,0 +1,59 @@
+import type { MarkOutcome, Place, PlaceNow, StoredHighlight } from '../domain/highlights';
+
+/** One call that kept highlights, as stored. A tombstone (an Undo that arrived before its call) has no body or outcome. */
+export interface StoredBatch {
+  id: string;
+  doctorId: string;
+  topicSlug: string | null;
+  bodyHash: string | null;
+  outcome: MarkOutcome[] | null;
+  createdAt: Date;
+  undoneAt: Date | null;
+}
+
+/** A call to write: its marks in the order sent, each with what the live note has at its place. */
+export interface NewBatch {
+  id: string;
+  doctorId: string;
+  topicSlug: string;
+  topicVersion: number;
+  bodyHash: string;
+  origin: 'doctor' | 'rx';
+  askId: string | null;
+  marks: ReadonlyArray<{ n: number; place: Place; label: string | null }>;
+  /** Parallel to `marks`. Null: the call's version is not the live one, so every mark is dropped (`noteChanged`). */
+  now: readonly PlaceNow[] | null;
+  /** The doctor's highlights in this note that no longer fit: not counted against the limit. */
+  unfit: ReadonlySet<string>;
+  max: number;
+}
+
+/** `existing`: the id was used before (by anyone); the caller decides whether this is the same call again. */
+export type KeepResult = { kind: 'kept'; outcome: MarkOutcome[]; rows: StoredHighlight[] } | { kind: 'existing'; batch: StoredBatch } | { kind: 'conflict' };
+
+/**
+ * Port: a doctor's highlights and the calls that kept them (R1-50). Implemented by highlights.repository.ts. Every
+ * write runs under the doctor's own lock, so the limit, "already there" and "sent before" are still true when the
+ * rows are written.
+ */
+export interface Highlights {
+  /** The doctor's highlights in a note, in the order made. */
+  list(doctorId: string, topicSlug: string): Promise<StoredHighlight[]>;
+  /** These highlights, those of them that are the doctor's and still there. */
+  byIds(doctorId: string, ids: readonly string[]): Promise<StoredHighlight[]>;
+  batch(id: string): Promise<StoredBatch | null>;
+  /**
+   * Judges the call against what the doctor has in the note and writes it with its outcome, in one transaction: new
+   * highlights, a highlight that no longer fits replaced by the mark on its place, and the call's record. `conflict`:
+   * another doctor wrote the same id at the same moment.
+   */
+  keep(batch: NewBatch, now: Date): Promise<KeepResult>;
+  /**
+   * Undo of a call: its highlights go and the call is marked undone. An id never seen is recorded as undone, so the
+   * call writes nothing when it arrives. Another doctor's id: nothing happens. Returns how many highlights went.
+   */
+  undo(batchId: string, doctorId: string, now: Date): Promise<number>;
+  /** Removes one highlight of the doctor's; how many went (0 or 1). */
+  remove(id: string, doctorId: string): Promise<number>;
+}
+export const HIGHLIGHTS = Symbol('HIGHLIGHTS');
