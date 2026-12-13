@@ -1,6 +1,10 @@
 import { READER_ASIDES, useReaderLayout } from '@skillrx/ui';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { NoteToast, type NoteToastLine } from './NoteToast';
+import { focusNoteIfLost } from './rx/domSelection';
+
+/** The web: when a line goes with the keyboard in it, the keyboard goes back to the note. */
+const TO_NOTE = Platform.OS === 'web' ? focusNoteIfLost : undefined;
 
 /** The toast's edge from the screen's on a phone (board KeepSomePhone). */
 const PHONE_SIDE = 16;
@@ -22,7 +26,7 @@ interface Props {
 export function FootToast({ line, onDone, column, lift }: Props) {
   const { contentWidth, markLane } = useReaderLayout();
   const width = column ? { width: Math.min(contentWidth, READER_ASIDES.rxDock), maxWidth: '100%' as const } : { alignSelf: 'stretch' as const, marginLeft: PHONE_SIDE - markLane, marginRight: PHONE_SIDE };
-  return <NoteToast line={line} onDone={onDone} style={[styles.above, width, lift && styles.lift]} />;
+  return <NoteToast line={line} onDone={onDone} onLostKeys={TO_NOTE} style={[styles.above, width, lift && styles.lift]} />;
 }
 
 const styles = StyleSheet.create({

@@ -154,6 +154,23 @@ export function focusIfLost(id: string): void {
   if (!at || at === document.body) document.getElementById(id)?.focus();
 }
 
+/**
+ * The keyboard's place when what had it over the note has gone (a line whose action was taken from the keyboard, the
+ * save sheet): the note, so Tab goes on from the reading and the scroll keys still work. The note takes the keyboard
+ * only for that: it is no stop for a click once the keyboard has moved on. Does nothing while the keyboard is on something.
+ */
+export function focusNoteIfLost(): void {
+  const at = document.activeElement;
+  const note = document.querySelector<HTMLElement>(NOTE);
+  if (!note || (at && at !== document.body)) return;
+  if (!note.hasAttribute('tabindex')) {
+    note.setAttribute('tabindex', '-1');
+    note.style.outline = 'none';
+    note.addEventListener('blur', () => note.removeAttribute('tabindex'), { once: true });
+  }
+  note.focus({ preventScroll: true });
+}
+
 /** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */
 export function rememberFocus(): () => void {
   const from = document.activeElement;
@@ -182,13 +199,31 @@ export function watchWheel(node: unknown, onWheel: () => void): () => void {
   return () => el.removeEventListener('wheel', onWheel);
 }
 
+/** The name of the tint that stands in for a selection the browser has let go of (`holdSelectionTint`). */
+const HELD = 'rx-held';
+type Highlights = { set: (name: string, highlight: unknown) => void; delete: (name: string) => void };
+
 /**
  * The colour of selected text in the note (the browser's own blue otherwise): Rx's tint, as the apps show a selected
- * part (design pass on PR 63, M1). One rule on the page while the reader is open.
+ * part (design pass on PR 63, M1). The same tint for words that are held. The rules are on the page while the reader is open.
  */
 export function tintSelection(tint: string): () => void {
   const style = document.createElement('style');
-  style.textContent = `${NOTE} ::selection{background:${tint}}`;
+  style.textContent = `${NOTE} ::selection{background:${tint}} ::highlight(${HELD}){background-color:${tint}}`;
   document.head.appendChild(style);
   return () => style.remove();
+}
+
+/**
+ * Keeps the selected words tinted while something over the note takes the browser's selection from them (the save
+ * sheet: a tap or a field in it clears the page's selection). Returns what ends it. A browser without the CSS custom
+ * highlight API keeps its selection for as long as it does, as before.
+ */
+export function holdSelectionTint(): () => void {
+  const sel = window.getSelection();
+  const css = (globalThis as unknown as { CSS?: { highlights?: Highlights } }).CSS?.highlights;
+  const Make = (globalThis as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !css || !Make) return () => undefined;
+  css.set(HELD, new Make(sel.getRangeAt(0).cloneRange()));
+  return () => css.delete(HELD);
 }

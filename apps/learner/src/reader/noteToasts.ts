@@ -1,5 +1,9 @@
 import { useState } from 'react';
 
+/** A line's action takes no tap for this long after it comes: a second tap where the pill's button stood cannot hit it. */
+export const TOAST_GUARD_MS = 400;
+export const takesTap = (since: number, now: number): boolean => now - since >= TOAST_GUARD_MS;
+
 /** A line for the note's own floating slot, from something that has closed (My marks, after a removal that failed). */
 export interface SaidLine {
   lead: string;

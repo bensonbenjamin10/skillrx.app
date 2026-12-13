@@ -7,13 +7,16 @@
 export type PillWords = 'full' | 'short' | 'icons';
 
 /** The width of the pill's layer (the window on a phone) from which each form fits, at the system's own type size: the form's own width (381, 324) and 15 px clear each side. */
-export const PILL_FITS = { full: 411, short: 354 } as const;
+export const PILL_FITS = { full: 411, short: 354, saved: 359 } as const;
 
-/** `slot`: the width the pill's layer was laid out at (0: not yet); `fontScale`: the system's type size, 1 as set. */
-export function pillWords(slot: number, fontScale: number): PillWords {
+/**
+ * `slot`: the width the pill's layer was laid out at (0: not yet); `fontScale`: the system's type size, 1 as set.
+ * `saved`: the last action reads "Saved" (a little wider than "Save": 329 with 15 px clear each side).
+ */
+export function pillWords(slot: number, fontScale: number, saved = false): PillWords {
   if (slot <= 0) return 'short';
   const room = slot / Math.max(1, fontScale);
-  return room >= PILL_FITS.full ? 'full' : room >= PILL_FITS.short ? 'short' : 'icons';
+  return room >= PILL_FITS.full ? 'full' : room >= (saved ? PILL_FITS.saved : PILL_FITS.short) ? 'short' : 'icons';
 }
 
 /** The pill's actions in the order they stand. */
@@ -25,6 +28,8 @@ export const PILL_COPY: Record<PillActionKind, { name: string; words: Record<Pil
   highlight: { name: 'Highlight the selected text', words: { full: 'Highlight', short: 'Highlight', icons: null } },
   save: { name: 'Save this section', words: { full: 'Save section', short: 'Save', icons: null } },
 };
+/** The last action on a section that is saved already (rule 15 of the pill's Save and Highlight spec): one word at every width, the ribbon filled. */
+export const PILL_SAVED = { name: 'Saved. Change or remove', words: { full: 'Saved', short: 'Saved', icons: null } } as const;
 
 /** The action the arrow keys move to from `from` (the web's toolbar): it stops at the ends. */
 export const arrowTo = (count: number, from: number, key: string): number =>
