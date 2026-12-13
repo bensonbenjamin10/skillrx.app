@@ -2,10 +2,12 @@ import { appLinks, type SiteConfig } from '../config';
 import { SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
 import { FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
+import { faqPage } from '../seo/structured-data';
 import { AskDemo } from './AskDemo';
 import { ClosingCta } from './ClosingCta';
 import { Faq } from './Faq';
 import { Hero } from './Hero';
+import { JsonLd } from './JsonLd';
 import { PlansSection } from './PlansSection';
 import { SiteShell } from './SiteShell';
 import { WhySection } from './WhySection';
@@ -25,6 +27,7 @@ export async function HomePage({ config, source, now }: { config: SiteConfig; so
       <WhySection />
       <PlansSection plans={plans} start={links.start} />
       {freeMinutes !== null && <Faq items={FAQ} freeMinutes={freeMinutes} />}
+      {freeMinutes !== null && <JsonLd data={faqPage(FAQ, freeMinutes)} />}
       <ClosingCta start={links.start} freeMinutes={freeMinutes} />
     </SiteShell>
   );
