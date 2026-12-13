@@ -1,8 +1,9 @@
 import { ApiCallError } from '@skillrx/api-client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useSession } from '../../session/context';
 import { newAttemptId } from '../model';
-import { batchOf, faultOf, FAULTS, FLOAT, labelNumber, lineOf, replyOf, stateOf, toastOf, type Batch, type KeepLine, type KeepState } from './keep';
+import { allKept, batchOf, faultOf, FAULTS, FLOAT, lineOf, replyOf, sentLabel, shownState, stateOf, toastOf, type Batch, type KeepLine, type KeepState, type SentLabel } from './keep';
+import type { KeptMarks } from './kept';
 import type { Show } from './showMe';
 import type { HighlightList } from './useHighlights';
 
@@ -15,12 +16,17 @@ interface Undoable {
 }
 
 /** What floats over the foot of the note: the dark toast (what was kept), or the amber strip where Rx's strip is gone. */
-export type KeepFloating = { kind: 'toast'; text: string; undo: Undoable | null } | { kind: 'amber'; lead: string; text: string; undo: Undoable | null; stays: boolean };
+export type KeepFloating =
+  /** `keys`: the keep was asked from the keyboard, so the keyboard is put on Undo (the web). */
+  { kind: 'toast'; text: string; undo: Undoable | null; keys: boolean } | { kind: 'amber'; lead: string; text: string; undo: Undoable | null; stays: boolean };
 
 /** The strip's keep row: its line, and what its link does. */
 export interface KeepRow {
   line: KeepLine;
-  onLink: () => void;
+  /** `byKeys`: pressed from the keyboard (the web). */
+  onLink: (byKeys: boolean) => void;
+  /** The last press of the link, or of the toast's Undo, came from the keyboard: the row takes the keyboard back when the pressed control goes. */
+  keys: RefObject<boolean>;
 }
 
 interface Args {
@@ -31,6 +37,8 @@ interface Args {
   show: Show | null;
   online: boolean;
   list: HighlightList;
+  /** The doctor's highlights the note draws. */
+  kept: KeptMarks;
 }
 
 const failure = (e: unknown, online: boolean) => faultOf(e instanceof ApiCallError ? e : { code: 'BAD_RESPONSE', status: 0 }, online);
@@ -45,27 +53,39 @@ const TRIES = 3;
  * Rx is done with a keep still in doubt, the call is undone on the server, so one that arrives late keeps nothing and
  * "Not kept" stays true. Undo takes back only what its call added.
  */
-export function useKeep({ slug, version, show, online, list }: Args) {
+export function useKeep({ slug, version, show, online, list, kept }: Args) {
   const { client } = useSession();
-  const [state, setState] = useState<KeepState>({ at: 'offer' });
+  const [last, setState] = useState<KeepState>({ at: 'offer' });
+  // Marks kept from an earlier show of the same answer are kept still: the row says so, and does not offer them again.
+  const all = useMemo(() => !!show && allKept(show, [...kept.words, ...kept.whole, ...kept.labels].map((k) => k.anchor)), [show, kept]);
+  const state = shownState(last, all);
+  const keys = useRef(false);
   const [floating, setFloating] = useState<KeepFloating | null>(null);
   const turn = show?.turn ?? null;
   /** What the callbacks of a call read when it answers: the show then on screen, and whether the device is online. */
-  const now = useRef({ turn, online, state });
-  now.current = { turn, online, state };
+  const now = useRef({ turn, online, state: last });
+  now.current = { turn, online, state: last };
   /** The call for the show on screen: sent again by "Try again"; undone by the row's Undo. */
-  const job = useRef<{ batch: Batch; turn: string; labelN: number | null; undo: Undoable | null } | null>(null);
+  const job = useRef<{ batch: Batch; turn: string; label: SentLabel | null; undo: Undoable | null } | null>(null);
+  /** Calls in doubt whose withdrawal did not get through: sent again when the device is back online. */
+  const doubt = useRef(new Set<string>());
 
   /** Undoes a call on the server whose outcome is not known, so that it keeps nothing however late it arrives. */
   const bury = useCallback(
     (batchId: string, tries = TRIES) => {
       client.highlights.undo({ batchId }).then(
         (r) => r.removed > 0 && list.refresh(),
-        () => tries > 1 && setTimeout(() => bury(batchId, tries - 1), AGAIN_MS),
+        () => (tries > 1 ? setTimeout(() => bury(batchId, tries - 1), AGAIN_MS) : doubt.current.add(batchId)),
       );
     },
     [client, list],
   );
+  useEffect(() => {
+    if (!online) return;
+    const ids = [...doubt.current];
+    doubt.current.clear();
+    ids.forEach((id) => bury(id));
+  }, [online, bury]);
 
   const send = useCallback(
     (j: NonNullable<typeof job.current>) => {
@@ -78,8 +98,8 @@ export function useKeep({ slug, version, show, online, list }: Args) {
           if (r.kind === 'kept' || r.kind === 'had') list.add(r.highlights);
           j.undo = r.kind === 'kept' && r.added.length > 0 ? { batch: j.batch.id, added: r.added, turn: j.turn } : null;
           const toast = toastOf(r);
-          if (toast) setFloating({ kind: 'toast', text: toast.text, undo: toast.undo ? j.undo : null });
-          if (mine()) setState(stateOf(r, j.labelN));
+          if (toast) setFloating({ kind: 'toast', text: toast.text, undo: toast.undo ? j.undo : null, keys: keys.current && mine() });
+          if (mine()) setState(stateOf(r, j.label));
           // Rx was done before the answer came, and nothing was kept: its marks went with it.
           else if (r.kind === 'none') setFloating({ kind: 'amber', lead: FLOAT.notKept.lead, text: FAULTS[r.fault], undo: null, stays: false });
         },
@@ -96,12 +116,13 @@ export function useKeep({ slug, version, show, online, list }: Args) {
 
   const keep = useCallback(() => {
     if (!show || now.current.state.at === 'keeping') return;
-    job.current = { batch: batchOf(newAttemptId(), slug, version, show), turn: show.turn, labelN: labelNumber(show), undo: null };
+    job.current = { batch: batchOf(newAttemptId(), slug, version, show), turn: show.turn, label: sentLabel(show), undo: null };
     send(job.current);
   }, [show, slug, version, send]);
 
   const undo = useCallback(
-    (u: Undoable) => {
+    (u: Undoable, byKeys = false) => {
+      keys.current = byKeys;
       setFloating(null);
       const shown = () => now.current.turn === u.turn;
       client.highlights.undo({ batchId: u.batch }).then(
@@ -138,16 +159,20 @@ export function useKeep({ slug, version, show, online, list }: Args) {
   }, [turn, bury, list]);
 
   const line = lineOf(state);
-  const onLink = useCallback(() => {
-    const j = job.current;
-    if (line.link === 'keep') keep();
-    else if (line.link === 'again' && j) send(j);
-    else if (line.link === 'undo' && j?.undo) undo(j.undo);
-  }, [line.link, keep, send, undo]);
+  const onLink = useCallback(
+    (byKeys: boolean) => {
+      const j = job.current;
+      keys.current = byKeys;
+      if (line.link === 'keep') keep();
+      else if (line.link === 'again' && j) send(j);
+      else if (line.link === 'undo' && j?.undo) undo(j.undo, byKeys);
+    },
+    [line.link, keep, send, undo],
+  );
 
   return {
     /** The strip's last row, for a show that lit something that goes when Rx is done. */
-    row: { line, onLink } satisfies KeepRow,
+    row: { line, onLink, keys } satisfies KeepRow,
     floating,
     onFloatDone: useCallback(() => setFloating(null), []),
     onFloatUndo: undo,

@@ -29,7 +29,7 @@ export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onR
   if (!view.walking)
     return (
       <View style={[box, styles.places]}>
-        <RxStripWords line={view.line} text={view.text} oneLine />
+        <RxStripWords line={view.line} text={view.text} oneLine whole={!!view.marks && keep.line.amber} />
         {view.marks ? <KeepRow row={keep} shape="one" /> : null}
         {stop}
       </View>

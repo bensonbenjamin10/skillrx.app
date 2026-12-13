@@ -141,7 +141,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
-  const mine = useHighlights(slug, blocks);
+  const mine = useHighlights(slug, topic.version.number, blocks);
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains, kept: mine.kept, highlights: mine.list });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {

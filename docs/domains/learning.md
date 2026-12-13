@@ -674,20 +674,29 @@ strip's line, in amber, starting "Not kept", with the way out where "Keep them" 
 through every state. Every answer has a line (`lineOf`, pinned by `keep.test.ts`): some dropped (`place`, `limit`),
 none kept (the note is full, was updated, was taken down, the call refused), offline and a fault ("Try again", which
 sends the same id and body again, only after a failure with no answer), every mark already the doctor's ("These are
-already your highlights.", no toast), Undo failed ("Not undone. The marks are still kept." with Undo). Undo takes back
-only what that tap added (`DELETE` of the batch) and offers "Keep them" again. On the one-row strip (beside the note,
-before the walk) the quiet lines are said to a screen reader and not drawn: the link alone, then a quiet "Kept"; an
-amber line is drawn left of Stop, on two lines at most. When Rx is done before the answer comes, the toast (kept) or
-an amber strip for 6 seconds (not kept) stands above the bottom edge in the same slot, and a call left in doubt is
-withdrawn with the batch's `DELETE` (three tries); "Not undone" there stays, with Undo, until it works or the doctor
-leaves. **What a kept mark looks like** (`keptOf`, `cutSpans`, `ringsOn`): kept words are on the highlight yellow
+already your highlights.", no toast), Undo failed ("Not undone. The marks are still kept." with Undo). A lit picture
+label that was left out is named by its number on the picture ("Not kept: label 2. It goes when you finish.").
+Undo takes back only what that tap added (`DELETE` of the batch) and offers "Keep them" again. The row is read
+against the highlights the note draws (`shownState`): an answer shown again whose marks are all kept says "Kept marks
+stay when you finish." and offers nothing, and "already your highlights" gives way to the offer once an Undo has
+taken them back. On the one-row strip (beside the note, before the walk) the quiet lines are said to a screen reader
+and not drawn: the link alone, a grey "Keeping…" in its place while the call is out, then a quiet "Kept"; an amber
+line is drawn left of Stop, on two lines at most, and gives way before the strip's title, which is never cut. When
+Rx is done before the answer comes, the toast (kept) or an amber strip for 6 seconds (not kept) stands above the
+bottom edge in the same slot, and a call left in doubt is withdrawn with the batch's `DELETE` (three tries, and
+again when the device is back online); "Not undone" there stays, with Undo, until it works or the doctor leaves.
+**Keyboard and screen reader.** On the web a link pressed from the keyboard goes with the press, so the keyboard is
+put on the link that takes its place or on the row's line, and on the toast's Undo when the toast comes (its timer
+waits while the keyboard is in it). In the apps the toast waits 20 seconds while a screen reader is on, and the
+toast's and the row's lines are said one after the other. **What a kept mark looks like** (`keptOf`, `cutSpans`, `ringsOn`): kept words are on the highlight yellow
 (`keptWash`), under Rx's line and number while Rx shows them; a kept whole thing (a table row, a table, a list, a
 picture, a box) carries Rx's number on a yellow disc while Rx shows it, and when Rx is done a 20 px yellow tab with the
 highlighter's sign where the number stood (`KeptTab`; nothing inside the block is tinted); a kept picture label has a
 yellow ring on its pin and a yellow number in its legend row. The note's highlights are listed when it opens and
 again when Rx is done (`useHighlights`; a listing that was in flight while a keep landed is thrown away and asked
 again; one that failed is asked again when the connection is back); a highlight that no longer fits (`fits: false`)
-and one in a block the note no longer shows are not drawn. **Not built:** My marks (the note's own list, Remove with
+and one in a block the note no longer shows are not drawn, and a listing judged against another version than the one
+on screen (the note was republished while it was open) draws nothing over the older words. **Not built:** My marks (the note's own list, Remove with
 Undo, the tab as a button that opens it, and the "My marks" link beside "This note is full."), the doctor's own
 highlighter, a haptic on a failure, a spoken name for kept words, and highlights for a note read offline (they are
 not cached).

@@ -1,13 +1,13 @@
 import type { Highlight, KeepHighlightsResponse, RxMark } from '@skillrx/contracts';
 import { KeepHighlightsBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { batchOf, faultOf, lineOf, marksToKeep, namesOf, replyOf, spokenLine, stateOf, toastOf, type KeepState } from './keep';
+import { allKept, batchOf, faultOf, lineOf, marksToKeep, namesOf, replyOf, sentLabel, shownState, spokenLine, stateOf, toastOf, type KeepState } from './keep';
 import { shown, type MediaStep } from './showMe';
 
 const TURN = '6f1c1b9e-58f0-4f43-9f0b-0f0f6f1c1b9e';
 const BATCH = '0b7a6b00-58f0-4f43-9f0b-0f0f6f1c1b9e';
 const mark = (n: number, over: Partial<RxMark> = {}): RxMark => ({ n, block: `b-${n}`, part: null, cell: null, range: [0, 5], label: `Line ${n}`, ...over });
-const LABEL: MediaStep = { kind: 'label', block: 'b-xray', label: 'l2', text: 'Label 2, Horizontal fissure' };
+const LABEL: MediaStep = { kind: 'label', block: 'b-xray', label: 'l2', n: 2, text: 'Label 2, Horizontal fissure' };
 const show = (ns: number[], media: MediaStep | null = null) => shown(TURN, ns.map((n) => mark(n)), false, media);
 const hl = (n: number): Highlight => ({ id: `00000000-0000-4000-8000-00000000000${n}`, anchor: { block: `b-${n}`, range: [0, 5] }, origin: 'rx', askId: TURN, label: `Line ${n}`, version: 3, fits: true, at: '2026-12-13T10:00:00.000Z' });
 const res = (kept: Array<[number, boolean]>, dropped: Array<[number, 'place' | 'limit' | 'noteChanged']> = []): KeepHighlightsResponse => ({
@@ -16,7 +16,7 @@ const res = (kept: Array<[number, boolean]>, dropped: Array<[number, 'place' | '
 });
 const sent = (ns: number[]) => marksToKeep(show(ns));
 /** The row a reply leaves, for the marks sent. */
-const row = (ns: number[], r: KeepHighlightsResponse, labelN: number | null = null) => lineOf(stateOf(replyOf(ns.map((n) => ({ n, anchor: { block: `b-${n}` } })), r), labelN));
+const row = (ns: number[], r: KeepHighlightsResponse) => lineOf(stateOf(replyOf(ns.map((n) => ({ n, anchor: { block: `b-${n}` } })), r), null));
 
 describe('Keep them: what is sent', () => {
   it('sends Rx’s marks in the order of their numbers, each with its place and Rx’s line, as the server’s contract takes them', () => {
@@ -91,11 +91,35 @@ describe('Keep them: what an answer means (board KeepStatesAnswers)', () => {
     expect(replyOf(sent([1]), res([[7, false]], [[1, 'place']]))).toEqual({ kind: 'none', fault: 'refused' });
   });
 
-  it('the lit label has no number on screen: left out, it is named "the label"', () => {
-    const r = replyOf(marksToKeep(show([1, 2], LABEL)), res([[1, false]], [[2, 'place'], [3, 'place']]));
-    expect(stateOf(r, 3)).toEqual({ at: 'kept', left: [2], label: true, full: false });
-    expect(lineOf(stateOf(r, 3)).text).toBe('mark 2 and the label. They go when you finish.');
-    expect(namesOf([], true)).toBe('the label');
+  it('the lit label, left out, is named by its number on the picture; "the label" when the picture no longer has it', () => {
+    const s = show([1, 2], LABEL);
+    expect(sentLabel(s)).toEqual({ n: 3, name: 'label 2' });
+    const r = replyOf(marksToKeep(s), res([[1, false]], [[2, 'place'], [3, 'place']]));
+    expect(stateOf(r, sentLabel(s))).toEqual({ at: 'kept', left: [2], label: 'label 2', full: false });
+    expect(lineOf(stateOf(r, sentLabel(s))).text).toBe('mark 2 and label 2. They go when you finish.');
+    const only = replyOf(marksToKeep(s), res([[1, false], [2, false]], [[3, 'place']]));
+    expect(lineOf(stateOf(only, sentLabel(s)))).toMatchObject({ lead: 'Not kept:', text: 'label 2. It goes when you finish.' });
+    expect(sentLabel(show([1], { ...LABEL, n: null }))).toEqual({ n: 2, name: 'the label' });
+    expect(sentLabel(show([1, 2]))).toBeNull();
+    expect(namesOf([], 'the label')).toBe('the label');
+  });
+
+  it('a show whose marks are all kept already says so and offers nothing; one mark missing and it offers again', () => {
+    const s = show([1, 2], LABEL);
+    const anchors = marksToKeep(s).map((m) => m.anchor);
+    expect(allKept(s, anchors)).toBe(true);
+    expect(allKept(s, anchors.slice(1))).toBe(false);
+    expect(allKept(s, [...anchors.slice(0, 2), { block: 'b-xray', part: 'l1' }])).toBe(false);
+    // A range a character off is another place.
+    expect(allKept(show([3]), [{ block: 'b-3', range: [0, 6] }])).toBe(false);
+    expect(allKept(shown(TURN, [], false), [])).toBe(false);
+    expect(lineOf(shownState({ at: 'offer' }, true))).toMatchObject({ text: 'Kept marks stay when you finish.', link: null, done: true });
+    expect(shownState({ at: 'offer' }, false)).toEqual({ at: 'offer' });
+    // "Already your highlights" stops being true when an Undo takes them back.
+    expect(shownState({ at: 'had' }, false)).toEqual({ at: 'offer' });
+    expect(shownState({ at: 'had' }, true)).toEqual({ at: 'had' });
+    // A call in flight, a failure and "not undone" are never hidden.
+    for (const st of [{ at: 'keeping' }, { at: 'failed', fault: 'fault', again: true }, { at: 'notUndone' }] as KeepState[]) expect(shownState(st, true)).toEqual(st);
   });
 });
 
@@ -126,8 +150,8 @@ describe('Keep them: what a failure means (board KeepStatesFaults)', () => {
 
   it('no line is colour alone: every amber line starts "Not kept" or "Not undone"', () => {
     const states: KeepState[] = [
-      { at: 'kept', left: [3], label: false, full: false },
-      { at: 'kept', left: [2, 3], label: false, full: true },
+      { at: 'kept', left: [3], label: null, full: false },
+      { at: 'kept', left: [2, 3], label: null, full: true },
       { at: 'failed', fault: 'full', again: false },
       { at: 'failed', fault: 'offline', again: true },
       { at: 'notUndone' },

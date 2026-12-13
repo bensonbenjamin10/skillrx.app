@@ -74,7 +74,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
-  const keep = useKeep({ slug, version, show, online, list: highlights });
+  const keep = useKeep({ slug, version, show, online, list: highlights, kept });
   const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;

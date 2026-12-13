@@ -1,4 +1,4 @@
-import type { ErrorCode, Highlight, HighlightDrop, HighlightMark, KeepHighlightsBody, KeepHighlightsResponse } from '@skillrx/contracts';
+import type { ErrorCode, Highlight, HighlightDrop, HighlightMark, KeepHighlightsBody, KeepHighlightsResponse, RxAnchor } from '@skillrx/contracts';
 import { anchorOf, type Show } from './showMe';
 
 /**
@@ -16,8 +16,27 @@ export function marksToKeep(s: Show): HighlightMark[] {
   return [...marks, { n, anchor: { block: s.media.block, part: s.media.label }, label: s.media.text.slice(0, 200) }];
 }
 
-/** The number the lit label is sent under: it has none on screen. Null when the show lit no label. */
+/** The number the lit label is sent under: it is not one of Rx's marks. Null when the show lit no label. */
 export const labelNumber = (s: Show): number | null => (s.media?.kind === 'label' ? Math.max(0, ...s.marks.map((m) => m.n)) + 1 : null);
+
+/** The lit label of a show: the number it is sent under, and its name in a line ("label 2", its number on the picture; "the label" when the picture no longer has it). */
+export interface SentLabel {
+  n: number;
+  name: string;
+}
+export function sentLabel(s: Show): SentLabel | null {
+  const n = labelNumber(s);
+  if (s.media?.kind !== 'label' || n === null) return null;
+  return { n, name: s.media.n === null ? 'the label' : `label ${s.media.n}` };
+}
+
+const place = (a: RxAnchor): string => JSON.stringify([a.block, a.part ?? null, a.cell ?? null, a.range ?? null]);
+/** Every mark of the show is one of the doctor's highlights that the note draws: there is nothing left to keep. */
+export function allKept(s: Show, kept: readonly RxAnchor[]): boolean {
+  const have = new Set(kept.map(place));
+  const marks = marksToKeep(s);
+  return marks.length > 0 && marks.every((m) => have.has(place(m.anchor)));
+}
 
 /** One call: its id, and the body sent with it. "Try again" sends both again as they are. */
 export interface Batch {
@@ -70,8 +89,8 @@ export function faultOf(e: { code: ErrorCode | 'NETWORK' | 'TIMEOUT' | 'BAD_RESP
 export type KeepState =
   | { at: 'offer' }
   | { at: 'keeping' }
-  /** `left`: Rx's numbers that were not kept (`label`: the lit label is one of them); empty: every mark is kept. */
-  | { at: 'kept'; left: number[]; label: boolean; full: boolean }
+  /** `left`: Rx's numbers that were not kept (`label`: the lit label is one of them, by its name); empty: every mark is kept. */
+  | { at: 'kept'; left: number[]; label: string | null; full: boolean }
   | { at: 'had' }
   | { at: 'failed'; fault: KeepFault; again: boolean }
   | { at: 'notUndone' };
@@ -99,11 +118,11 @@ export const FAULTS: Record<KeepFault, string> = {
 
 const list = (words: readonly string[]): string => (words.length < 2 ? (words[0] ?? '') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`);
 
-/** "mark 3", "marks 2 and 3", "marks 2, 3 and 5"; the picture's label, which has no number on screen, is "the label". */
-export function namesOf(ns: readonly number[], label: boolean): string {
+/** "mark 3", "marks 2 and 3", "marks 2, 3 and 5"; the picture's label goes last, by its own name ("label 2"). */
+export function namesOf(ns: readonly number[], label: string | null): string {
   const numbers = [...ns].sort((a, b) => a - b).map(String);
   const marks = numbers.length === 0 ? [] : [`${numbers.length === 1 ? 'mark' : 'marks'} ${list(numbers)}`];
-  return list([...marks, ...(label ? ['the label'] : [])]);
+  return list([...marks, ...(label ? [label] : [])]);
 }
 
 /** The strip's last line, and the link that stands where "Keep them" stood. */
@@ -130,12 +149,23 @@ export function lineOf(s: KeepState): KeepLine {
 /** The line as it is read out. */
 export const spokenLine = (l: KeepLine): string => (l.lead ? `${l.lead} ${l.text}` : l.text);
 
-/** The state after an answer. `labelN`: the number the lit label was sent under, when there is one. */
-export function stateOf(r: Reply, labelN: number | null): KeepState {
+/**
+ * What the row shows: the state of the last call, read against the highlights the note draws. A show whose marks are
+ * all kept already (kept earlier, and shown again) says so and offers nothing; "already your highlights" is true only
+ * while they are.
+ */
+export function shownState(s: KeepState, all: boolean): KeepState {
+  if (all && s.at === 'offer') return { at: 'kept', left: [], label: null, full: false };
+  if (!all && s.at === 'had') return { at: 'offer' };
+  return s;
+}
+
+/** The state after an answer. `label`: the lit label that was sent, when there is one. */
+export function stateOf(r: Reply, label: SentLabel | null): KeepState {
   if (r.kind === 'undone') return { at: 'offer' };
   if (r.kind === 'had') return { at: 'had' };
   if (r.kind === 'none') return { at: 'failed', fault: r.fault, again: false };
-  return { at: 'kept', left: r.left.filter((n) => n !== labelN), label: labelN !== null && r.left.includes(labelN), full: r.full };
+  return { at: 'kept', left: r.left.filter((n) => n !== label?.n), label: label && r.left.includes(label.n) ? label.name : null, full: r.full };
 }
 
 /** The dark toast: how many were kept, "of" how many when some were not. Undo is offered when this call added at least one. */

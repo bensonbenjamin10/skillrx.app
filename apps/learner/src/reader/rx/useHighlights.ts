@@ -17,9 +17,11 @@ export interface HighlightList {
  * truth; an answer to "Keep them" and its Undo change the list on screen at once. A listing that was on its way while
  * one of those landed is thrown away and asked for again, so it cannot put back what was just taken off. A listing
  * that fails draws nothing new and is asked for again when the network is back. `blocks`: the blocks this doctor is
- * shown; `kept` is the highlights among them that the note draws (`keptOf`).
+ * shown; `kept` is the highlights among them that the note draws (`keptOf`). `version`: the note on screen. A highlight
+ * is a place in the live note: a listing judged against another version than the one on screen (the note was
+ * republished while it was open) is not drawn over the older words.
  */
-export function useHighlights(slug: string, blocks: readonly Block[]): { kept: KeptMarks; list: HighlightList } {
+export function useHighlights(slug: string, version: number, blocks: readonly Block[]): { kept: KeptMarks; list: HighlightList } {
   const { client } = useSession();
   const [highlights, setHighlights] = useState<readonly Highlight[]>([]);
   const [failed, setFailed] = useState(false);
@@ -30,12 +32,12 @@ export function useHighlights(slug: string, blocks: readonly Block[]): { kept: K
     client.highlights.list({ slug }).then(
       (r) => {
         setFailed(false);
-        if (changes.current === at) setHighlights(r.highlights);
+        if (changes.current === at) setHighlights(r.version === version ? r.highlights : []);
         else refresh();
       },
       () => setFailed(true),
     );
-  }, [client, slug]);
+  }, [client, slug, version]);
   useEffect(refresh, [refresh]);
   useWhenBackOnline(refresh, failed);
   const add = useCallback((more: readonly Highlight[]) => {
