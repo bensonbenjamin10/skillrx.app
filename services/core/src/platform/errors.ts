@@ -80,6 +80,8 @@ export class ErrorFilter implements ExceptionFilter {
     const details = exception instanceof AppError ? exception.details : undefined;
     const body: ApiError = { error: { code, message, traceId, ...(issues ? { issues } : {}), ...details } };
     if (details?.retryAfterSeconds) void reply.header('retry-after', String(details.retryAfterSeconds));
+    // A failure is never cached: a route may have named itself cacheable (`@Header`) before it failed.
+    void reply.header('cache-control', 'no-store');
     // Keep a framework 4xx's own status (413, 415, ...) while the code stays one of ours.
     const status = exception instanceof HttpException && code !== 'INTERNAL' ? exception.getStatus() : STATUS[code];
     void reply.status(status).send(body);

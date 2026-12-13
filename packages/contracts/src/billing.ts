@@ -99,6 +99,14 @@ export const PlansResponse = z.object({
 });
 export type PlansResponse = z.infer<typeof PlansResponse>;
 
+/**
+ * The plans as the public website shows them, with no sign-in: the configured prices and what a plan opens, also
+ * while checkout is not open (`checkoutAvailable: false`: the site shows the prices and offers no payment). It says
+ * nothing about any doctor and nothing about the stores.
+ */
+export const PublicPlansResponse = PlansResponse.omit({ storeAvailable: true });
+export type PublicPlansResponse = z.infer<typeof PublicPlansResponse>;
+
 const SlugOnly = z.object({ slug: Slug }).strict();
 
 export const billingRoutes = {
@@ -106,5 +114,7 @@ export const billingRoutes = {
   topicMeter: route({ method: 'GET', path: '/v1/meter/topics/:slug', params: SlugOnly, response: TopicMeterResponse, auth: true }),
   beat: route({ method: 'POST', path: '/v1/meter/consume', body: MeterBeatBody, response: TopicMeterResponse, auth: true }),
   plans: route({ method: 'GET', path: '/v1/plans', response: PlansResponse, auth: true }),
+  /** No sign-in: for the public website. May be cached for five minutes. */
+  publicPlans: route({ method: 'GET', path: '/v1/public/plans', response: PublicPlansResponse }),
   ...checkoutRoutes,
 } as const;

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { Plan, PlansResponse } from '@skillrx/contracts';
+import type { Plan, PlansResponse, PublicPlansResponse } from '@skillrx/contracts';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { PAYMENTS, STORE_ENTITLEMENTS, type PaymentsPort, type StoreEntitlementsPort } from './payments';
 
@@ -30,5 +30,11 @@ export class PlansService {
       storeAvailable: !!this.storeEvents,
       freeMinutesPerDay: this.config.meter.freeMinutesPerDay,
     };
+  }
+
+  /** The same plans for the public website: nothing about the stores (the site never offers a store purchase). */
+  publicPlans(): PublicPlansResponse {
+    const { storeAvailable: _store, ...open } = this.plans();
+    return open;
   }
 }
