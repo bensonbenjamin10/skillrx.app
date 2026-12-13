@@ -471,8 +471,10 @@ nothing about any doctor: only what the catalogue and the published notes show a
 - **A place not given takes the stage's default**: onboarding's default specialty and the stage's first exam, year 1
   for a stage with a year. The daily time defaults to 15 minutes, the approved board's example, where onboarding
   suggests 30 to a doctor who has signed up: both are meant, so neither is "fixed" to match the other.
-- **Today is the reading day in India** (it turns at 4 am, as Today's does): at 1 am "tonight" is still the evening
-  before. No sentence says so.
+- **Two days, as in the app.** The goal, and so the exam's usual date, is made on India's calendar day (it turns at
+  midnight), as a save of the goal is. The plan, the numbers and the day names are laid on the reading day in India
+  (it turns at 4 am), as Today's and the goal step's preview are: at 1 am "tonight" is still the evening before. No
+  sentence says so.
 - **Students and aspirants learn on the pilot subject**, so their card says "Medicine". A subject in a sentence is
   the specialty's short name (`subjectName` in the curriculum catalogue: "General Medicine" is "Medicine"); the
   options carry both. No public word names a textbook, and the options do not carry one.
@@ -494,14 +496,25 @@ nothing about any doctor: only what the catalogue and the published notes show a
 - **Cost, since anyone may call it** (`PublicPreviewService`). A choice the catalogue does not offer is refused
   before any read. A subject's live map is read at most once a minute (`PUBLIC_PREVIEW_HOLD_MS`) and each choice's
   plan is made at most once over that map; the catalogue offers 156 choices, so a flood costs at most that many
-  plans and three map reads a minute for each instance. A read that fails is not held. A note published now is in
-  the preview within a minute, and in the site within its own five. The free minutes the site's foot line needs
+  plans and three map reads a minute for each instance. A read that fails is an error for that visitor (`INTERNAL`;
+  the site shows its stored example) and is not held. A note published or withdrawn now shows in the preview within
+  a minute and in the site within its own five more; a card made just before 4 am may name its days from the
+  evening before for as long. Both are accepted. The free minutes the site's foot line needs
   come from `GET /v1/public/plans` (`freeMinutesPerDay`).
-- **Tests.** `domain/public-preview.test.ts` (19: the board's example word for word, every stage's default, every
-  exam's name, each word rule); `test/public-preview.integration.test.ts` (9, real Postgres: nothing published; the
-  options; the held map, then four notes laid at 15, 30 and 60 minutes; the same plan as a doctor who signs up;
-  1 am; the first plan and its defaults; students, a rolling exam, practice; the seven refusals and three 404s;
-  nothing written).
+- **Tests.** `domain/public-preview.test.ts` (19: every stage's default, the refusals, each word rule);
+  `service/public-preview.board.test.ts` (2: the board's example word for word, made by the planner from the five
+  pilot notes as written); `test/public-preview.integration.test.ts` (13, real Postgres, on the story's own clock:
+  nothing published; the options; every exam every stage offers, against the catalogue's list; the held map, then
+  four notes laid at 15, 30 and 60 minutes; a plan of its own for each year and exam; the same exam date, numbers,
+  first topic and order as a doctor who signs up at that moment; the taster first from the book's last chapter; a
+  failed read not held; ten seconds either side of 4 am, and 1 am on 16 Apr and 1 Jan; the first plan and its
+  defaults; students and practice; the seven refusals and three 404s; nothing written).
+- **Review** (a different agent, 13 Dec 2026; `pr91-public-preview-review.md` in design/reviews): no HIGH. Fixed:
+  the exam date was made on the reading day, so between midnight and 4 am it could differ from a sign-up's (M1);
+  four wrong builds no test caught (M2: no taster, a key without the exam, without the day, a failed read held);
+  two assertions that depended on the date or the suite's speed (L1); the exam names checked against the catalogue
+  and the board's example made by the planner (L2). Recorded: the staleness above (L3); a long subject name such
+  as "Obstetrics & Gynaecology" has no short form (N2, design's call); a failed read is `INTERNAL` (N4).
 
 ## Reminders and time zone
 

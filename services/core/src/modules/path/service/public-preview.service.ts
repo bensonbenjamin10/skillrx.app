@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { INDIA_TIME_ZONE, readingDate, type PublicPathPreview, type PublicPreviewOptions, type PublicPreviewParams } from '@skillrx/contracts';
+import { INDIA_TIME_ZONE, indiaToday, readingDate, type PublicPathPreview, type PublicPreviewOptions, type PublicPreviewParams } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { plan, type MapTopic } from '../domain/planner';
@@ -41,17 +41,18 @@ export class PublicPreviewService {
   ) {}
 
   async preview(params: PublicPreviewParams, now = new Date()): Promise<PublicPathPreview> {
-    // The reading day in India, as Today has it: "tonight" at 1 am is still yesterday's evening.
+    // Two days, as in the app. The goal (and so the exam's usual date) is made on India's calendar day, as a save of
+    // the goal is. The plan is laid on the reading day, as Today's is: "tonight" at 1 am is still yesterday's evening.
     const today = readingDate(now, INDIA_TIME_ZONE);
     const choice = choiceOf(params, this.profile.view);
     if (!choice.ok) throw new AppError('VALIDATION_FAILED', choice.message);
-    const goal = applyUpdate(null, choice.body, this.profile.view, today, now);
+    const goal = applyUpdate(null, choice.body, this.profile.view, indiaToday(now), now);
     if (!goal.ok) throw new AppError('VALIDATION_FAILED', goal.message);
     const { segment, specialtyId, residencyYear, examId, targetDate, dailyMinutes } = goal.state;
     if (!segment || !examId || !targetDate || !dailyMinutes) throw new AppError('INTERNAL', 'a finished goal lacks an answer');
 
     const held = this.live(specialtyId, now.getTime());
-    const key = [today, segment, specialtyId, residencyYear, examId, dailyMinutes].join('/');
+    const key = [today, segment, specialtyId, residencyYear, examId, targetDate, dailyMinutes].join('/');
     const made = held.plans.get(key);
     if (made) return made;
 

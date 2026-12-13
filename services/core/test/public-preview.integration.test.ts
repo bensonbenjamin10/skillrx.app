@@ -2,9 +2,13 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { addDays, readingDate, routes, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { dayLabel } from '../src/modules/path/domain/public-preview';
+import { PathPlanService } from '../src/modules/path/service/path-plan.service';
+import { PlanSources } from '../src/modules/path/service/plan-sources.service';
+import { ProfileService } from '../src/modules/path/service/profile.service';
 import { PUBLIC_PREVIEW_HOLD_MS, PublicPreviewService } from '../src/modules/path/service/public-preview.service';
+import { TodayService } from '../src/modules/path/service/today.service';
 import { buildTestApp } from '../src/test-app';
 import { pack, withoutPictures } from './fixtures/packs';
 
@@ -25,6 +29,7 @@ const CAP = 'community-acquired-pneumonia';
 const IE = 'infective-endocarditis';
 const AKI = 'acute-kidney-injury';
 const DKA = 'diabetic-ketoacidosis';
+const FUO = 'fever-of-unknown-origin';
 const P = routes.publicSite.pathPreview.path;
 const OB = `${P}/resident/obgyn/1/-/-`;
 
@@ -43,18 +48,41 @@ const signIn = async (p: string): Promise<string> => {
   await call('POST', '/v1/auth/start', { phone: p });
   return (await call('POST', '/v1/auth/verify', { phone: p, code: CODE, termsVersion: TERMS_VERSION })).json.accessToken as string;
 };
-const publish = async (name: string) => {
+const publish = async (name: string, chapter?: number) => {
   const d = withoutPictures(pack(name));
   d.topic.book = book;
+  if (chapter) d.topic.chapter = chapter;
   d.drafting.draftedAt = new Date().toISOString();
   const imported = await call('POST', `${A}/import`, d, admin);
   expect(imported.status, JSON.stringify(imported.json)).toBe(200);
   expect((await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin)).status).toBe(200);
 };
 const ob = (minutes = '-', residencyYear = '1') => ({ segment: 'resident', specialtyId: 'obgyn', residencyYear, examId: '-', minutes });
-/** The preview as it will read once the map held now has gone stale: `ms` from now. */
-const later = (ms = PUBLIC_PREVIEW_HOLD_MS + 1_000) => new Date(Date.now() + ms);
-const previewAt = (params: ReturnType<typeof ob>, at: Date) => app.get(PublicPreviewService).preview(params, at);
+const at5 = (segment: string, specialtyId = '-', residencyYear = '-', examId = '-', minutes = '-') => ({ segment, specialtyId, residencyYear, examId, minutes });
+/**
+ * The story's own clock, so nothing here depends on how fast the suite runs: it starts well ahead of the real time
+ * (past any map the routes held on the way) and only moves on. `soon`: a moment inside the minute a map is held;
+ * `stale`: the first moment after it.
+ */
+let clock = Date.now() + 10 * PUBLIC_PREVIEW_HOLD_MS;
+const soon = (ms = 5_000) => new Date((clock += ms));
+const stale = () => new Date((clock += PUBLIC_PREVIEW_HOLD_MS + 1_000));
+const previewAt = (params: ReturnType<typeof at5>, at: Date) => app.get(PublicPreviewService).preview(params, at);
+/** Each exam of the catalogue as the card's line says it. A new exam fails here until its words are decided. */
+const SAID: Record<string, string> = {
+  'mbbs-prof': 'to your MBBS university exam, usually',
+  'neet-pg': 'to NEET PG, usually',
+  'ini-cet': 'to INI-CET, usually',
+  'neet-ss': 'to NEET SS, usually',
+  'exit-exam': 'to your exit exam, usually',
+  'usmle-step1': 'to USMLE Step 1, if you sit it in',
+  'usmle-step2ck': 'to USMLE Step 2 CK, if you sit it in',
+  'usmle-step3': 'to USMLE Step 3, if you sit it in',
+  plab1: 'to PLAB 1, usually',
+  plab2: 'to PLAB 2, if you sit it in',
+  'amc-mcq': 'to AMC MCQ, if you sit it in',
+  'amc-clinical': 'to AMC clinical, if you sit it in',
+};
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -62,7 +90,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   await sql`update content.topics set live_version_id = null, withdrawn_at = now()
-    where slug in (${CAP}, ${IE}, ${AKI}, ${DKA})
+    where slug in (${CAP}, ${IE}, ${AKI}, ${DKA}, ${FUO})
        or chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'obgyn')`;
   app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
@@ -71,6 +99,8 @@ beforeAll(async () => {
   await call('PUT', `${A}/books/${book}`, { title: 'Obstetrics fixture book', edition: '1e', shortLabel: 'OB1', specialtyId: 'obgyn' }, admin);
   for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [404, 'Diabetes mellitus', null]] as const)
     expect((await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from: n * 7, to: n * 8 + 100 }, part }, admin)).status).toBe(200);
+  // A last chapter for the taster, whose pages are the pack's own.
+  expect((await call('PUT', `${A}/books/${book}/chapters/900`, { title: 'Fever', pages: { from: 100, to: 200 }, part: null }, admin)).status).toBe(200);
 });
 afterAll(async () => {
   await app?.close();
@@ -82,7 +112,6 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     const r = await call('GET', OB);
     expect(r.status, JSON.stringify(r.json)).toBe(200);
     expect(r.cache).toBe('public, max-age=300');
-    const T = readingDate(new Date(), 'Asia/Kolkata');
     expect(r.json.chosen).toEqual({ segment: 'resident', specialtyId: 'obgyn', residencyYear: 1, examId: 'exit-exam', dailyMinutes: 15, targetDate: expect.stringMatching(/^\d{4}-05-15$/) });
     expect(r.json).toMatchObject({
       summary: 'Resident · Obstetrics & Gynaecology · 1st year · 15 min',
@@ -95,7 +124,6 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     });
     expect(r.json.facts.map((f: Json) => f.label)).toEqual(['Once through Obstetrics & Gynaecology', 'First mock']);
     expect(r.json.preview.daysLeft).toBeGreaterThan(365);
-    expect(T <= r.json.preview.firstMock).toBe(true);
   });
 
   it('offers what onboarding offers, and never names a book', async () => {
@@ -112,11 +140,27 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect(JSON.stringify((await call('GET', OB)).json)).not.toMatch(/textbook|Williams|Harrison|Bailey/);
   });
 
-  it('holds a subject\'s map for a minute: notes published now are in the plan after that, laid as the planner lays them', async () => {
-    for (const name of [CAP, IE, AKI, DKA]) await publish(name);
-    expect((await call('GET', OB)).json.live.count).toBe(0);
+  it('every exam every stage offers reads as a doctor would say it', async () => {
+    const { options } = (await call('GET', P)).json;
+    expect((options.exams as Json[]).map((e) => e.id).sort()).toEqual(Object.keys(SAID).sort());
+    for (const stage of options.segments as Json[])
+      for (const examId of stage.examIds as string[]) {
+        const r = await call('GET', `${P}/${stage.id}/-/-/${examId}/-`);
+        expect([stage.id, examId, r.status]).toEqual([stage.id, examId, 200]);
+        expect(r.json.chosen).toMatchObject({ segment: stage.id, examId });
+        expect(r.json.toExam).toMatch(new RegExp(`^${SAID[examId]} [A-Z][a-z]{2} \\d{4}$`));
+        expect(r.json.toExam.endsWith(` ${r.json.chosen.targetDate.slice(0, 4)}`)).toBe(true);
+      }
+  });
 
-    const at = later();
+  it('holds a subject\'s map for a minute: notes published now are in the plan after that, laid as the planner lays them', async () => {
+    const empty = await previewAt(ob(), soon());
+    expect(empty.live.count).toBe(0);
+    for (const name of [CAP, IE, AKI, DKA]) await publish(name);
+    // Inside the minute: the map held, and the very answer made over it.
+    expect(await previewAt(ob(), soon())).toBe(empty);
+
+    const at = stale();
     const T = readingDate(at, 'Asia/Kolkata');
     const p = await previewAt(ob(), at);
     expect(p.tonight).toEqual({ title: 'Community-acquired pneumonia', minutes: 14 });
@@ -126,38 +170,78 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       { title: 'Diabetic ketoacidosis', date: addDays(T, 3), day: dayLabel(T, 3) },
     ]);
     expect(p.live).toEqual({ count: 4, line: '4 Obstetrics & Gynaecology notes are live now. Your plan uses the full course.' });
-    // The same answer, not a second one, while the map is held.
-    expect(await previewAt(ob(), new Date(at.getTime() + 5_000))).toBe(p);
 
     // 30 minutes: two notes fit tonight. 60: all four.
     const thirty = await previewAt(ob('30'), at);
     expect(thirty.summary).toBe('Resident · Obstetrics & Gynaecology · 1st year · 30 min');
     expect(thirty.upNext.map((t) => [t.title, t.day, t.date])).toEqual([['Infective endocarditis', 'Tonight', T], ['Acute kidney injury', dayLabel(T, 1), addDays(T, 1)], ['Diabetic ketoacidosis', dayLabel(T, 1), addDays(T, 1)]]);
     expect((await previewAt(ob('60'), at)).upNext.map((t) => t.day)).toEqual(['Tonight', 'Tonight', 'Tonight']);
-    // A resident in year 2 sits the exam a year sooner: the plan is its own.
-    const second = await previewAt(ob('-', '2'), at);
-    expect(Number(second.chosen.targetDate.slice(0, 4))).toBe(Number(p.chosen.targetDate.slice(0, 4)) - 1);
-    expect(second.summary).toBe('Resident · Obstetrics & Gynaecology · 2nd year · 15 min');
   });
 
-  it('is the plan a doctor gets: the same first topic and the same order as Today and the Path after signing up', async () => {
+  it('each choice has its own plan over the held map: another year, another exam', async () => {
+    const at = soon();
+    const first = await previewAt(ob(), at);
+    // A resident in year 2 sits the exit exam a year sooner.
+    const second = await previewAt(ob('-', '2'), at);
+    expect(Number(second.chosen.targetDate.slice(0, 4))).toBe(Number(first.chosen.targetDate.slice(0, 4)) - 1);
+    expect(second.summary).toBe('Resident · Obstetrics & Gynaecology · 2nd year · 15 min');
+    const ss = await previewAt(at5('resident', 'obgyn', '1', 'neet-ss'), at);
+    expect(ss.chosen.examId).toBe('neet-ss');
+    expect(ss.toExam).toMatch(/^to NEET SS, usually Dec \d{4}$/);
+    expect(ss.chosen.targetDate).not.toBe(first.chosen.targetDate);
+    expect((await previewAt(ob(), at)).toExam).toMatch(/^to your exit exam, usually May/);
+  });
+
+  it('is the plan a doctor gets: the same exam date, first topic and order as a doctor who signs up at that moment', async () => {
     const doctor = await signIn(doctorPhone);
-    await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, doctor);
-    await call('PUT', '/v1/path/profile', { dailyMinutes: 15, complete: true, timezone: 'Asia/Kolkata' }, doctor);
-    const today = (await call('GET', '/v1/today', undefined, doctor)).json.today as Json;
-    const plan = (await call('GET', '/v1/path/plan', undefined, doctor)).json.plan as Json;
-    const p = await previewAt(ob(), later(2 * PUBLIC_PREVIEW_HOLD_MS));
+    const id = (await call('GET', '/v1/me', undefined, doctor)).json.id as string;
+    const at = soon();
+    await app.get(ProfileService).update(id, { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, at);
+    const saved = (await app.get(ProfileService).update(id, { dailyMinutes: 15, complete: true, timezone: 'Asia/Kolkata' }, at)).profile!;
+    const today = (await app.get(TodayService).today(id, at)).today as Json;
+    const plan = (await app.get(PathPlanService).plan(id, at)).plan as Json;
+    const p = await previewAt(ob(), at);
+    expect(p.chosen.targetDate).toBe(saved.targetDate);
+    expect(p.preview).toEqual(saved.preview);
     expect(p.tonight?.title).toBe(today.session.topic.title);
     expect([p.tonight!.title, ...p.upNext.map((t) => t.title)]).toEqual((plan.weeks as Json[]).flatMap((w) => w.notes as Json[]).map((n) => n.title).slice(0, 4));
-    expect(p.chosen.targetDate).toBe((await call('GET', '/v1/path/profile', undefined, doctor)).json.profile.targetDate);
   });
 
-  it('"tonight" at 1 am is still yesterday\'s evening, as in the app', async () => {
-    const day = addDays(readingDate(new Date(), 'Asia/Kolkata'), 10);
-    const oneAm = new Date(`${day}T01:00:00+05:30`);
-    const p = await previewAt(ob(), oneAm);
-    expect(p.upNext[0]!.date).toBe(day);
-    expect((await previewAt(ob(), new Date(`${day}T04:00:00+05:30`))).upNext[0]!.date).toBe(addDays(day, 1));
+  it('the taster leads every plan it is in, wherever its chapter stands in the book', async () => {
+    await publish(FUO, 900);
+    const p = await previewAt(ob(), stale());
+    expect(p.tonight).toEqual({ title: 'Fever of unknown origin', minutes: 12 });
+    expect(p.upNext.map((t) => t.title)).toEqual(['Community-acquired pneumonia', 'Infective endocarditis', 'Acute kidney injury']);
+    expect(p.live.count).toBe(5);
+  });
+
+  it('a read of the map that fails is an error for that visitor and is not held: the next visitor reads again', async () => {
+    const read = vi.spyOn(app.get(PlanSources), 'topics').mockRejectedValueOnce(new Error('the database is away'));
+    const at = stale();
+    await expect(previewAt(ob(), at)).rejects.toThrow('the database is away');
+    expect((await previewAt(ob(), new Date(at.getTime() + 1_000))).live.count).toBe(5);
+    expect(read).toHaveBeenCalledTimes(2);
+    read.mockRestore();
+  });
+
+  it('two days, as in the app: "tonight" turns at 4 am, the exam\'s usual date at midnight', async () => {
+    // Ten seconds either side of 4 am, inside one held map: the plan made before is not the plan shown after.
+    const day = addDays(readingDate(new Date(clock), 'Asia/Kolkata'), 10);
+    const before = await previewAt(ob(), new Date(`${day}T03:59:50+05:30`));
+    const after = await previewAt(ob(), new Date(`${day}T04:00:10+05:30`));
+    expect(before.upNext[0]!.date).toBe(day);
+    expect(after.upNext[0]!.date).toBe(addDays(day, 1));
+
+    // 1 am on 16 Apr: 15 May is 29 days off, so a first-year's exit exam is the May two years on, as a save then gives.
+    const apr = await previewAt(ob(), new Date('2027-04-16T01:00:00+05:30'));
+    expect(apr.chosen.targetDate).toBe('2029-05-15');
+    expect(apr.toExam).toBe('to your exit exam, usually May 2029');
+    expect(apr.upNext[0]!.date).toBe('2027-04-16'); // the evening of the 15th still, so "tomorrow" is the 16th
+    // 1 am on 1 Jan: a rolling exam nine months on is October, not September.
+    const jan = await previewAt(at5('pg', '-', '-', 'usmle-step1', '45'), new Date('2027-01-01T01:00:00+05:30'));
+    expect(jan.chosen.targetDate).toBe('2027-10-15');
+    expect(jan.toExam).toBe('to USMLE Step 1, if you sit it in Oct 2027');
+    clock = new Date('2027-04-16T01:00:00+05:30').getTime();
   });
 
   it('the first plan is a first-year Medicine resident at 15 minutes; a place not given takes the stage\'s default', async () => {
@@ -172,20 +256,17 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect((await call('GET', P, undefined, admin)).json).toEqual(first.json);
   });
 
-  it('a student and an aspirant learn on Medicine, and their plan says so; a rolling exam has no usual month', async () => {
+  it('a student and an aspirant learn on Medicine, and their plan says so', async () => {
     const mbbs = (await call('GET', `${P}/mbbs/-/-/-/30`)).json;
     expect(mbbs.chosen).toMatchObject({ segment: 'mbbs', specialtyId: null, residencyYear: null, examId: 'mbbs-prof', dailyMinutes: 30 });
     expect(mbbs.summary).toBe('MBBS student · Medicine · 30 min');
-    expect(mbbs.toExam).toMatch(/^to your MBBS university exam, usually (Jun|Dec) \d{4}$/);
     expect(mbbs.facts[0].label).toMatch(/ through Medicine$/);
     expect(mbbs.live.line).toMatch(/Medicine note/);
     const step1 = (await call('GET', `${P}/pg/-/-/usmle-step1/45`)).json;
     expect(step1.summary).toBe('PG aspirant · Medicine · 45 min');
-    expect(step1.toExam).toMatch(/^to USMLE Step 1, if you sit it in [A-Z][a-z]{2} \d{4}$/);
     expect(step1.headline).toBe(`${step1.preview.monthsLeft} months`);
     expect([8, 9]).toContain(step1.preview.monthsLeft);
-    const practice = (await call('GET', `${P}/practice/general-surgery/-/-/-`)).json;
-    expect(practice.summary).toBe('Clinical practice · Surgery · 15 min');
+    expect((await call('GET', `${P}/practice/general-surgery/-/-/-`)).json.summary).toBe('Clinical practice · Surgery · 15 min');
   });
 
   it('refuses a choice onboarding would refuse, in its words, and a refusal is never cached', async () => {
