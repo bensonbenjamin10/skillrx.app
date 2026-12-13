@@ -37,3 +37,6 @@ export const readerButtons = (t: ReaderTheme): Partial<ButtonColors> => ({
   disabledFill: t.control,
   disabledText: t.muted,
 });
+
+/** A quiet outlined button in the reader (Ask Rx's Stop and "Back to answer"): the neutral outline and ink words of the boards. */
+export const readerQuietButtons = (t: ReaderTheme): Partial<ButtonColors> => ({ ...readerButtons(t), accent: t.control, text: t.ink });

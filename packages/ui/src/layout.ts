@@ -120,6 +120,14 @@ export interface ReaderLayout extends Layout {
    */
   barLeft: number;
   barWidth: number;
+  /**
+   * How Ask Rx opens in this window (boards "Ask Rx, richer"): the one `Sheet` on a phone and wherever a side panel has
+   * no room; the side panel ({@link READER_ASIDES}.rx wide) on a tablet on its side and the web; held upright, a card
+   * docked under the note, with no scrim, so the note stays in view above it.
+   */
+  rx: 'sheet' | 'panel' | 'dock';
+  /** The docked card's width where `rx` is `dock`; 0 otherwise. */
+  rxWidth: number;
 }
 
 /** The reader's top bar on tablet and web: its side padding, a button, and the gap between its parts. */
@@ -142,6 +150,12 @@ export const READER_ASIDES = {
   /** The collapsed section list on a tablet while the panel is open (board "Main"). */
   rail: 48,
   minWidthForPanel: 900,
+  /** Ask Rx beside the note: its panel's width, the narrowest window that gets it, and the docked card's width. */
+  rx: 440,
+  minWidthForRx: 1000,
+  rxDock: 640,
+  /** With Ask Rx open the web keeps its section list only where the column still has this much (from 1360 wide). */
+  rxMinColumn: 560,
 } as const;
 
 /**
@@ -157,12 +171,12 @@ export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 90
  * (ADR-0013, device test 12 Dec: the section list took a fifth of an upright Galaxy Tab S9 Ultra). 0: width alone.
  * `web`: only a device can be a phone on its side; a short browser window keeps its Contents.
  */
-export function readerLayoutFor(width: number, panelOpen = false, height = 0, web = true): ReaderLayout {
+export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false, height = 0, web = true): ReaderLayout {
   const layoutClass = layoutClassFor(width);
   const gutter = GUTTER[layoutClass];
   if (layoutClass === 'phone') {
     const contentWidth = Math.max(0, width - gutter * 2 - 14);
-    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth };
+    return { layoutClass, gutter, markLane: 14, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth: contentWidth, columnLeft: gutter + 14, contentsDrawer: false, barLeft: gutter + 14, barWidth: contentWidth, rx: 'sheet', rxWidth: 0 };
   }
   if (height > width) {
     const cap = MAX_WIDTH.reader[layoutClass]!;
@@ -170,14 +184,19 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0, we
     const contentWidth = Math.min(cap, available);
     const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
     const columnLeft = gutter + (available - contentWidth) / 2;
-    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true) };
+    return { layoutClass, gutter, markLane: 0, sectionsWidth: 0, sectionsRail: 0, sectionsFlyout: 0, panelWidth: 0, asideWidth: 0, contentWidth, wideWidth, columnLeft, contentsDrawer: true, ...readerBar(width, columnLeft, contentWidth, true), rx: 'dock', rxWidth: Math.min(READER_ASIDES.rxDock, available) };
   }
   const sizes = READER_ASIDES[layoutClass];
-  const panelWidth = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
-  const open = panelOpen && panelWidth > 0;
+  const rx = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForRx ? 'panel' : 'sheet';
+  // Ask Rx's panel is wider than the explanation's; a window with no room for it opens Ask Rx as the sheet instead.
+  const rxOpen = panelOpen === 'rx' && rx === 'panel';
+  const panelWidth = rxOpen ? READER_ASIDES.rx : layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForPanel ? sizes.panel : 0;
+  const open = (panelOpen === true || rxOpen) && panelWidth > 0;
   const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
-  const sectionsWidth = roomForSections && (layoutClass === 'desktop' || !open) ? sizes.sections : 0;
   const cap = MAX_WIDTH.reader[layoutClass]!;
+  // The web keeps its section list beside an open panel, unless Ask Rx would leave the column too narrow to read.
+  const keepsList = layoutClass === 'desktop' ? !rxOpen || width - sizes.sections - panelWidth - gutter * 2 >= READER_ASIDES.rxMinColumn : !open;
+  const sectionsWidth = roomForSections && keepsList ? sizes.sections : 0;
   // The rail only where it costs the column nothing: beside the open panel it must leave the full measure (1000–1041
   // wide it would not, and there is no gutter wide enough to hold it), so there the list waits for the panel to close.
   const railFits = width - READER_ASIDES.rail - (open ? panelWidth : 0) - gutter * 2 >= cap;
@@ -189,7 +208,7 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0, we
   // A phone on its side (under 600 tall) keeps the phone's reader: no Contents drawer (ADR-0013 §2).
   const contentsDrawer = sectionsWidth === 0 && sectionsRail === 0 && !(!web && height > 0 && height < TABLET_MIN_SIDE);
   const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer) };
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, sectionsRail, sectionsFlyout: sectionsRail ? sizes.sections : 0, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer), rx, rxWidth: 0 };
 }
 
 /**

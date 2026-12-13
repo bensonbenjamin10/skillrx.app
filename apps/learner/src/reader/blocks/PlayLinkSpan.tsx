@@ -16,7 +16,7 @@ export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLi
   if (!links) return <Text style={style}>{text}</Text>;
   const web = Platform.OS === 'web';
   return (
-    <Text accessibilityRole="link" accessibilityLabel={text} accessibilityHint="Plays this part of the video" onPress={() => links.play(link)} suppressHighlighting style={[...style, web ? reach : null]}>
+    <Text accessibilityRole="link" accessibilityLabel={text} accessibilityHint="Plays this part of the video" onPress={() => links.play(link)} suppressHighlighting style={[...style, web ? reach : null]} {...(web ? STORED(text) : null)}>
       <Text style={[{ fontFamily: font.uiSemibold, fontSize: type.label.size, color: t.tealText, backgroundColor: t.tealTint }, web ? chip : null]}>
         {web ? '► ' : ' ► '}
         {text.replace(/ /g, ' ')}
@@ -26,6 +26,8 @@ export function PlayLinkSpan({ text, link, style }: { text: string; link: PlayLi
   );
 }
 
+/** The chip draws other characters than the note stores: a selection for Ask Rx reads the stored text here (`domSelection.ts`). */
+const STORED = (text: string) => ({ dataSet: { rxtext: text } }) as object;
 // Web only (inline padding does not move the lines): the chip's own padding, and a clear 44-point tap area around it.
 const chip = { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 3, whiteSpace: 'nowrap' } as object;
 const reach = { paddingTop: 10, paddingBottom: 10, cursor: 'pointer' } as object;

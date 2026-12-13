@@ -14,6 +14,8 @@ import { laterOf } from './position';
 import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
+import { NOTE_MARK, RxSelectContext } from './rx/select';
+import { useReaderRx } from './rx/useReaderRx';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
@@ -41,6 +43,8 @@ interface Props {
   pref: ThemePref;
   onPref: (p: ThemePref) => void;
   onClose: () => void;
+  /** Loads the note again (Ask Rx's "Ask again on the new note"). */
+  onReload: () => void;
 }
 
 /**
@@ -48,7 +52,7 @@ interface Props {
  * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
  * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
  */
-export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props) {
+export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReload }: Props) {
   const { topic, state, segment } = data;
   const t = useReaderTheme();
   // Whether the window has room for the side panel at all (the same open or closed); the frame as drawn is below.
@@ -108,11 +112,29 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
+    rx.onScroll();
   };
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
   // screen through that, so the doctor's line does not jump (review M4). A sheet over the note moves nothing.
   const { keepInView } = pos;
+  // Ask Rx (R1-21) and the explanation share the side panel: opening one closes the other, the asked line held in place.
+  const onRxOpen = useCallback(
+    (block: string, beside: boolean) => {
+      if (!beside) return;
+      keepInView(block);
+      setExplaining(null);
+    },
+    [keepInView],
+  );
+  // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
+  const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
+  const rx = useReaderRx({ slug, version: topic.version.number, ids, scrollTo, onOpen: onRxOpen, onReload, covered: explains });
+  const { onTouch: rxTouch } = rx;
+  const touchedNote = useCallback(() => {
+    rxTouch();
+    return touched();
+  }, [rxTouch, touched]);
   const explain = useCallback(
     (qid: string | null, about: string | null) => {
       const held = about ? askingBlock(blocks, about) : undefined;
@@ -161,7 +183,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       />
     ) : null;
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
-  const layout = useReaderLayout(panel && !!explanation);
+  const rxBeside = explains ? null : rx.panel;
+  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
@@ -193,7 +216,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} />}
-      panel={panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null}
+      panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
+      panelKind={rxBeside ? 'rx' : undefined}
+      dock={rx.dock}
+      foot={rx.foot}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -203,11 +229,13 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
             </ExplanationSheet>
           )}
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
+          {rx.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
-      <View onStartShouldSetResponderCapture={touched}>
+      <RxSelectContext.Provider value={rx.select}>
+      <View onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
         {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
@@ -220,6 +248,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose }: Props
       </LessonRuns>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
+      </RxSelectContext.Provider>
     </ReaderScreen>
     </VideoLinksProvider>
   );
