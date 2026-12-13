@@ -55,7 +55,12 @@ export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: P
   // land in it (review M3; P6 review M1: the web's modal only traps focus at the next focus event).
   const region = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
-    if (panel && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    if (!panel || Platform.OS !== 'web') return;
+    const focus = () => (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    // In the sheet, after the modal has put its content in the page, or the modal's own trap takes it to the scrim.
+    if (panel.place === 'panel') return void focus();
+    const t = setTimeout(focus, 50);
+    return () => clearTimeout(t);
   }, [panel]);
   const flow = <PlanFlow start={start} panel={panel} />;
   return (
