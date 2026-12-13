@@ -7,20 +7,24 @@ import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
 import { AiModule } from './modules/ai';
-import { BillingModule, ReadingAccessService } from './modules/billing';
+import { BillingEraser, BillingModule, ReadingAccessService } from './modules/billing';
 import { ContentModule } from './modules/content';
-import { EngagementModule } from './modules/engagement';
+import { EngagementEraser, EngagementModule } from './modules/engagement';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
-import { LearningModule, ReadingPlaceService } from './modules/learning';
-import { MessagingModule, PushDevicesService } from './modules/messaging';
-import { OpsModule } from './modules/ops';
-import { DoctorStudyService, DoctorZoneService, PathModule } from './modules/path';
+import { LearningEraser, LearningModule, ReadingPlaceService } from './modules/learning';
+import { MessagingEraser, MessagingModule, PushDevicesService } from './modules/messaging';
+import { OpsEraser, OpsModule } from './modules/ops';
+import { DoctorStudyService, DoctorZoneService, PathEraser, PathModule } from './modules/path';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
+import { DOCTOR_ERASERS, type DoctorEraser } from './platform/erasure';
 import { READING_GATE, READING_PLACES } from './platform/reading';
 import { DOCTOR_STUDY } from './platform/study';
 import { DOCTOR_ZONES } from './platform/zones';
+
+/** The contexts' erasers, in the order an erasure runs them. */
+const ERASERS = [PathEraser, LearningEraser, BillingEraser, EngagementEraser, MessagingEraser, OpsEraser] as const;
 
 /** The composition root: every context module, and the env every provider reads. */
 @Module({})
@@ -57,8 +61,11 @@ export class AppModule {
         { provide: DOCTOR_STUDY, useExisting: DoctorStudyService },
         // Sign-out (identity) forgets the install's push token (messaging) (platform/devices.ts).
         { provide: DEVICE_SIGN_OUT, useExisting: PushDevicesService },
+        // Account deletion (platform/erasure.ts): one eraser per context that keeps rows by doctor id. Identity and
+        // content are not here: identity erases its own rows with the request, and content keeps an admin's acts.
+        { provide: DOCTOR_ERASERS, useFactory: (...erasers: DoctorEraser[]) => erasers, inject: [...ERASERS] },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS],
     };
   }
 }

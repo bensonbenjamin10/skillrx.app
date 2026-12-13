@@ -116,6 +116,10 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   `TRANSFER` moves a store plan between doctors: a store event never rewrites `doctor_id`, and a transfer sets the
   plan's `last_event_at` to the transfer's time, so an older event for the old doctor is `stale` (L3). Logged:
   `PAYMENT_ALREADY_SETTLED`.
+- **Account deletion, what billing erases.** `BillingEraser` (`platform/erasure.ts`) deletes the doctor's reading days
+  (`meter_days`) with their credits, beats and stops, under the meter's per-doctor lock so that a beat arriving
+  meanwhile waits instead of failing the erasure. `entitlements`, `checkouts` and `payment_events` are kept, as
+  the next bullet says (`identity.md`, "Account deletion").
 - **An account that is gone (account deletion, part 1).** An access token is checked without the database and lives 15
   minutes, an order can be paid long after it was opened, and a store goes on charging until the person cancels
   there. So billing asks identity (`DirectoryService.exists`) before it takes money or opens a plan:

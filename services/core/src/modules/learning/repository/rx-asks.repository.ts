@@ -9,7 +9,7 @@ type Row = typeof rxAsks.$inferSelect;
 const toAsk = (r: Row): StoredAsk => ({ ...r, state: r.state as AskState, reading: r.reading as StoredAsk['reading'], reply: r.reply as StoredAsk['reply'] });
 
 /** Advisory lock namespace for one doctor's asks to Rx (the daily limit). */
-const ASK_LOCK = 2201;
+export const ASK_LOCK = 2201;
 
 type Reader = Pick<DbHandle['db'], 'select'>;
 

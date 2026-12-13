@@ -133,6 +133,12 @@ does not serve.
 
 ## Invariants
 
+- **Account deletion.** `OpsEraser` (`platform/erasure.ts`) deletes what the connector holds for a doctor who once
+  connected it: their confirmations, grants (the database deletes a grant's retired refresh tokens with it) and
+  sign-in requests; and any admin's confirmation whose steps or result name the doctor (a `set_doctor_credentials`
+  preview holds their name and id, and the sweep below runs only when an admin previews something). `mcp_tool_calls` is kept as the record of what an admin did; its `grant_id` is cleared by the
+  database (`identity.md`, "Account deletion").
+
 - Every response carries `x-trace-id`; a caller's id is kept only if it matches `[A-Za-z0-9-]{8,64}`.
 - Every failure is an `ApiError` with a typed `code` and the same trace id, and is logged as one JSON line with both.
 - Admin audit: until ops has its platform audit log, each context records its own admin writes in its own schema and

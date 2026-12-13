@@ -11,7 +11,7 @@ type Row = typeof cardReports.$inferSelect;
 const toReport = (r: Row): StoredCardReport => ({ id: r.id, doctorId: r.doctorId, cardId: r.cardId, reason: r.reason, createdAt: r.createdAt });
 
 /** Advisory lock namespace for one doctor's card reports (the daily limit). */
-const REPORT_LOCK = 2101;
+export const REPORT_LOCK = 2101;
 
 @Injectable()
 export class DrizzleCardReports implements CardReports {
