@@ -33,14 +33,28 @@ export interface WeeksReader {
 }
 
 /**
- * The runs the Path's sentence names: each at the minutes it will be laid at (a run longer than the limit, at the
- * limit), without those laid at the daily time, which are ordinary days. Runs that then touch at the same minutes
- * are one.
+ * Whether a run is cut: longer than the doctor's limit, and not laid already. (A day ahead is laid only when the
+ * doctor's time zone moved back after Today laid it; its minutes are then the day's for good, as `laidMinutes` has it.)
  */
-function laidRuns(runs: readonly WeeksRun[], r: WeeksReader): LaidRun[] {
+function cutOf(s: StoredWeeks, r: WeeksReader): (run: WeeksRun) => boolean {
+  const limit = r.free?.limit ?? null;
+  if (limit === null) return () => false;
+  const laid = new Set(s.days.filter((d) => d.laid).map((d) => d.date));
+  return (run) => {
+    if (run.minutes <= limit) return false;
+    for (let d = run.from; d <= run.to; d = addDays(d, 1)) if (!laid.has(d)) return true;
+    return false;
+  };
+}
+
+/**
+ * The runs the Path's sentence names: each at the minutes it will be laid at (a cut run, at the limit), without
+ * those laid at the daily time, which are ordinary days. Runs that then touch at the same minutes are one.
+ */
+function laidRuns(runs: readonly WeeksRun[], r: WeeksReader, isCut: (run: WeeksRun) => boolean): LaidRun[] {
   const out: LaidRun[] = [];
   for (const run of runs) {
-    const minutes = r.free && run.minutes > r.free.limit ? r.free.limit : run.minutes;
+    const minutes = r.free && isCut(run) ? r.free.limit : run.minutes;
     if (minutes === r.dailyMinutes) continue;
     const last = out.at(-1);
     if (last && last.minutes === minutes && addDays(last.to, 1) === run.from) last.to = run.to;
@@ -67,12 +81,13 @@ export function yourWeeksOf(settings: WeeksSettings, s: StoredWeeks, topics: rea
   const from = s.firsts.at(-1)?.from ?? today;
   const first = standing && standing.unread > 0 ? { label: standing.label, from, line: from > today ? `Read first, from ${dayWord(from)}` : 'Read first' } : null;
   if (!settings.days.length && !first) return null;
-  const said = [...laidRuns(settings.days, r).map(phraseOf), ...(first ? [`${first.label} first`] : [])];
+  const isCut = cutOf(s, r);
+  const said = [...laidRuns(settings.days, r, isCut).map(phraseOf), ...(first ? [`${first.label} first`] : [])];
   const more = said.length - LINE_HOLDS;
   const line = said.length ? `Your weeks: ${said.slice(0, LINE_HOLDS).join(', ')}${more > 0 ? ` and ${more} more` : ''}` : null;
   const limit = r.free?.limit ?? null;
   const rows = settings.days.map((run) => {
-    const cut = limit !== null && run.minutes > limit;
+    const cut = isCut(run);
     return { ...run, label: runWord(run), value: valueOf(run), cut, note: cut ? `${limit} min for now.` : null };
   });
   return { line, rows, note: r.free && rows.some((row) => row.cut) ? minutesNote(r.free.limit, r.free.freeMinutesPerDay) : null, first };

@@ -301,7 +301,10 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
     const short = await put([...long(), { date: day(6), minutes: 15 }], null, 2, 'paid');
     expect(short.json).toMatchObject({ version: 3, yourWeeks: { line: `Your weeks: 15 min on ${dayWord(day(6))}` } });
     expect((await plan('paid')).yourWeeks.line).toBe(short.json.yourWeeks.line);
-    expect((await call('POST', `${W}/clear`, { version: 3 }, token.paid)).json).toMatchObject({ version: 4, settings: { days }, yourWeeks: { line: null, rows: [{ cut: true }, { cut: true }, { cut: true }] } });
+    const cleared = { version: 4, settings: { days }, yourWeeks: { line: null, rows: [{ cut: true }, { cut: true }, { cut: true }] } };
+    expect((await call('POST', `${W}/clear`, { version: 3 }, token.paid)).json).toMatchObject(cleared);
+    // The same Clear sent again (a retry) answers the same and changes nothing.
+    expect((await call('POST', `${W}/clear`, { version: 3 }, token.paid)).json).toMatchObject(cleared);
     // Her own Clear on a row in Me is a write without it. Undo puts the long day back, though she could not set it today.
     const without = await put(long().slice(1), null, 4, 'paid');
     expect(without.json).toMatchObject({ version: 5, settings: { days: days.slice(1) } });

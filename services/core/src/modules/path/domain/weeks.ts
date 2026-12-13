@@ -251,7 +251,8 @@ export const setAhead = (s: StoredWeeks, c: Pick<WeeksContext, 'today' | 'dailyM
  * does not take them; subscribing again brings them back, and the row's own Clear in Me takes one away.
  */
 export const daysClearLeaves = (s: StoredWeeks, c: WeeksContext): WeeksRun[] =>
-  runsOf(ahead(s, c).filter((d) => laidMinutes(d, c.limit) !== d.minutes && laidMinutes(d, c.limit) === c.dailyMinutes));
+  // A day ahead never holds the daily time as set (`ahead`), so one laid at the daily time is a cut one.
+  runsOf(ahead(s, c).filter((d) => laidMinutes(d, c.limit) === c.dailyMinutes));
 
 /** What is first today (a choice counts from its date), as its title and its topics; null: nothing, or it left the map. */
 export function firstToday(s: StoredWeeks, topics: readonly PathTopic[], today: string): { label: string; kind: WeeksFirst['kind']; slugs: ReadonlySet<string> } | null {

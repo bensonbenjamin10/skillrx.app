@@ -24,7 +24,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/path/plan` | bearer | `{ plan }` (R1-37): the doctor's whole plan by week, the map that Today is one day of: topics read of the path's, the pace, the day the rest finishes at the daily time, Rx's one line on it, the weeks (`past`, `here`, `ahead`) with their notes, the first mock, and the path by the book's part. Null until the profile is finished, and while the goal cannot be planned. Shape in `packages/contracts/src/path-plan.ts` (`PathPlan`). |
 | `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
-| `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears every set day from tomorrow on; what is first stays. |
+| `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
@@ -348,8 +348,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   drops a day the plan still judges.
 - **A body is the whole of it.** `settings: { days, first }` says every set day from tomorrow on (single dates or
   ranges, at most 12 entries, no date twice) and what is first. A date left out is cleared. Clearing one row is a
-  `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away and leaves
-  `first`; Undo is a `PUT` of `previous` with the new version. What `GET` and a write return as `settings` can be
+  `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away (all but
+  those cut to the daily time, see "A cut day") and leaves `first`; Undo is a `PUT` of `previous` with the new version. What `GET` and a write return as `settings` can be
   sent back as it is.
 - **A day set to the daily time is an ordinary day**: not kept, no row, `day.set` false. A kept day that comes to
   equal the daily time (the daily time changed) is hidden from the rows and dropped at the next write.
@@ -393,6 +393,15 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
     billing could not answer, that read is uncut: the rows are plain and the sentence names the set minutes; the
     next read agrees. `GET /v1/path/weeks` and the writes ask billing themselves, as before.
   - Subscribing again: the lines and the foot are gone at the next read; no toast.
+  - A Clear that changes nothing answers 200 with the version unchanged: the app must not say anything was
+    cleared then (`previous` equals `settings`).
+  - A day ahead that is laid already (the doctor's time zone moved back after Today laid it) is never cut: its
+    minutes are the day's for good, in the row, the sentence, the pace line and Clear alike.
+  - **For a release:** `yourWeeks.rows[]` is read loosely from this change on, so later row fields do not break an
+    older app. This change itself (new row keys under the older strict row, and a null `line`) would: an app built
+    before it answers `BAD_RESPONSE` on the Path and Your weeks for a doctor with a set day. No screen can set a
+    day yet and no store build exists, so core and the learner web ship together from main; once a store build is
+    out, a change like this needs the app first.
   - Free reading set above a daily time (30 free, 15 a day, a day set to 60; one setting, no release): the row
     says "30 min for now.", the sentence names "30 min on Sun 20 Dec", Today says a long day, and Clear takes
     that day with the rest, because the sentence it sits beside names it.

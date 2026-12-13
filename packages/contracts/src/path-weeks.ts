@@ -75,10 +75,13 @@ export type WeeksSettingsBody = z.input<typeof WeeksSettingsBody>;
  * cut, else null. `first`: the row above them; `label` is the topic's or the part's title, `line` is its small line
  * ("Read first, from Sun 13 Dec" while that day is ahead, then "Read first"). It is null once nothing unread is left
  * in it, though `settings.first` still names it until the next write.
+ *
+ * A row is read loosely (a key this build does not know is dropped, not refused), so the server can say more about a
+ * row without breaking an app built before it. (`WeeksRun` itself stays strict: it is also what a body sends.)
  */
 export const YourWeeks = z.object({
   line: z.string().nullable(),
-  rows: z.array(WeeksRun.extend({ label: z.string(), value: z.string(), cut: z.boolean(), note: z.string().nullable() })),
+  rows: z.array(z.object({ ...WeeksRun.shape, label: z.string(), value: z.string(), cut: z.boolean(), note: z.string().nullable() })),
   note: z.string().nullable(),
   first: z.object({ label: z.string(), from: z.iso.date(), line: z.string() }).nullable(),
 });

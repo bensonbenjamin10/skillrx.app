@@ -106,6 +106,14 @@ describe('a day set longer than free reading allows (set on a subscription that 
     const w = cut({ ...hers, firsts: [], days: [sunday] }, null)!;
     expect(w).toMatchObject({ line: 'Your weeks: 60 min on Sun 20 Dec', rows: [{ cut: false, note: null }], note: null });
   });
+  it('a day ahead that Today already laid (her time zone moved back) is never cut: its minutes are the day’s for good', () => {
+    const w = cut({ ...hers, firsts: [], days: [{ date: '2026-12-13', minutes: 60, laid: true }, sunday] })!;
+    expect(w.rows.map((r) => `${r.label}: ${r.value}, ${r.cut}, ${r.note}`)).toEqual(['Sun 13 Dec: 60 min, false, null', 'Sun 20 Dec: 60 min, true, 30 min for now.']);
+    expect(w.line).toBe('Your weeks: 60 min on Sun 13 Dec');
+    // A run with one day still to be laid is cut as a whole: what will happen to it is not yet fixed.
+    const run = cut({ ...hers, firsts: [], days: [{ date: '2026-12-13', minutes: 60, laid: true }, { date: '2026-12-14', minutes: 60 }] })!;
+    expect([run.rows.map((r) => r.cut), run.line]).toEqual([[true], null]);
+  });
   it('free reading longer than her daily time (30 free, 15 a day): the sentence names the minutes the day is laid at', () => {
     const generous: FreeLimit = { limit: 30, freeMinutesPerDay: 30 };
     const w = cut({ ...hers, firsts: [], days: [{ date: '2026-12-19', minutes: 45 }, sunday, { date: '2026-12-21', minutes: 30 }] }, generous, 15)!;
