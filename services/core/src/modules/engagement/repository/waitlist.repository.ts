@@ -28,7 +28,7 @@ export class DrizzleWaitlist implements WaitlistStore {
   async take(day: string, addressKey: string, caps: { address: number; all: number }): Promise<WaitlistTake> {
     try {
       return await this.db.transaction(async (tx) => {
-        const raise = async (kind: 'address' | 'all', key: string, cap: number): Promise<void> => {
+        const raise = async (kind: 'address' | 'all', key: string, cap: number): Promise<number> => {
           if (cap < 1) throw new Over(kind);
           const [row] = await tx
             .insert(waitlistCounts)
@@ -36,10 +36,10 @@ export class DrizzleWaitlist implements WaitlistStore {
             .onConflictDoUpdate({ target: [waitlistCounts.day, waitlistCounts.kind, waitlistCounts.key], set: { count: sql`${waitlistCounts.count} + 1` }, setWhere: lt(waitlistCounts.count, cap) })
             .returning({ count: waitlistCounts.count });
           if (!row) throw new Over(kind);
+          return row.count;
         };
         await raise('address', addressKey, caps.address);
-        await raise('all', '', caps.all);
-        return { ok: true as const };
+        return { ok: true as const, all: await raise('all', '', caps.all) };
       });
     } catch (e) {
       if (e instanceof Over) return { ok: false, cap: e.cap };
@@ -47,8 +47,21 @@ export class DrizzleWaitlist implements WaitlistStore {
     }
   }
 
-  async join(entry: { phoneKey: string; phoneSealed: string; specialtyId: string }): Promise<void> {
-    await this.db.insert(waitlist).values(entry).onConflictDoNothing({ target: [waitlist.phoneKey, waitlist.specialtyId] });
+  async takeLeave(day: string, addressKey: string, cap: number): Promise<WaitlistTake> {
+    if (cap < 1) return { ok: false, cap: 'address' };
+    const [row] = await this.db
+      .insert(waitlistCounts)
+      .values({ day, kind: 'leave', key: addressKey, count: 1 })
+      .onConflictDoUpdate({ target: [waitlistCounts.day, waitlistCounts.kind, waitlistCounts.key], set: { count: sql`${waitlistCounts.count} + 1` }, setWhere: lt(waitlistCounts.count, cap) })
+      .returning({ count: waitlistCounts.count });
+    return row ? { ok: true, all: null } : { ok: false, cap: 'address' };
+  }
+
+  async join(entry: { phoneKey: string; phoneSealed: string; specialtyId: string; consentVersion: string }, now: Date): Promise<void> {
+    await this.db
+      .insert(waitlist)
+      .values({ ...entry, createdAt: now })
+      .onConflictDoUpdate({ target: [waitlist.phoneKey, waitlist.specialtyId], set: { phoneSealed: entry.phoneSealed, consentVersion: entry.consentVersion, createdAt: now, notifiedAt: null } });
   }
 
   async leave(phoneKey: string): Promise<number> {

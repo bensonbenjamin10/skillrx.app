@@ -14,14 +14,19 @@ describe("the waitlist's sealer", () => {
     expect(a).not.toBe(b);
     expect(a).not.toContain('9812345678');
     expect(a.startsWith('v1.')).toBe(true);
-    expect([sealer.open(a), sealer.open(b)]).toEqual([PHONE, PHONE]);
-    expect(new AesGcmPhoneSealer(OTHER).open(a)).toBeNull();
+    const key = sealer.find(PHONE);
+    expect([sealer.open(a, key), sealer.open(b, key)]).toEqual([PHONE, PHONE]);
+    expect(new AesGcmPhoneSealer(OTHER).open(a, new AesGcmPhoneSealer(OTHER).find(PHONE))).toBeNull();
+  });
+
+  it("opens only under its own row's hash, so a sealed value moved to another row reads nothing", () => {
+    expect(sealer.open(sealer.seal(PHONE), sealer.find('+919812345679'))).toBeNull();
   });
 
   it('reads nothing from a damaged or foreign value', () => {
     const sealed = sealer.seal(PHONE);
     const flipped = `${sealed.slice(0, -2)}${sealed.at(-2) === 'A' ? 'B' : 'A'}${sealed.at(-1)}`;
-    for (const bad of [flipped, sealed.replace('v1.', 'v2.'), 'v1.', 'v1.AAAA', '', PHONE]) expect(sealer.open(bad), bad).toBeNull();
+    for (const bad of [flipped, sealed.replace('v1.', 'v2.'), 'v1.', 'v1.AAAA', '', PHONE]) expect(sealer.open(bad, sealer.find(PHONE)), bad).toBeNull();
   });
 
   it('finds a number by the same hash every time, a hash that differs by number and by key and holds no digits', () => {

@@ -3,6 +3,7 @@ CREATE TABLE "engagement"."waitlist" (
 	"phone_key" text NOT NULL,
 	"phone_sealed" text NOT NULL,
 	"specialty_id" text NOT NULL,
+	"consent_version" date NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"notified_at" timestamp with time zone
 );
@@ -13,7 +14,7 @@ CREATE TABLE "engagement"."waitlist_counts" (
 	"key" text NOT NULL,
 	"count" integer NOT NULL,
 	CONSTRAINT "waitlist_counts_day_kind_key_pk" PRIMARY KEY("day","kind","key"),
-	CONSTRAINT "waitlist_counts_kind_ck" CHECK ("engagement"."waitlist_counts"."kind" in ('address', 'all')),
+	CONSTRAINT "waitlist_counts_kind_ck" CHECK ("engagement"."waitlist_counts"."kind" in ('address', 'all', 'leave')),
 	CONSTRAINT "waitlist_counts_count_ck" CHECK ("engagement"."waitlist_counts"."count" >= 0)
 );
 --> statement-breakpoint

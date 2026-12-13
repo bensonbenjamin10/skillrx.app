@@ -1,5 +1,5 @@
 {
-  "id": "f6746dfe-70cc-43cb-9f5a-b34b411cc6ba",
+  "id": "91ec1aef-3c44-4189-831b-9071ceae78bb",
   "prevId": "40a93f49-5d08-48c8-abd7-11b926afab51",
   "version": "7",
   "dialect": "postgresql",
@@ -5778,6 +5778,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "consent_version": {
+          "name": "consent_version",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -5898,7 +5904,7 @@
       "checkConstraints": {
         "waitlist_counts_kind_ck": {
           "name": "waitlist_counts_kind_ck",
-          "value": "\"engagement\".\"waitlist_counts\".\"kind\" in ('address', 'all')"
+          "value": "\"engagement\".\"waitlist_counts\".\"kind\" in ('address', 'all', 'leave')"
         },
         "waitlist_counts_count_ck": {
           "name": "waitlist_counts_count_ck",

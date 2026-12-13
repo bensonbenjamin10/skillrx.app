@@ -14,14 +14,22 @@ export const WaitlistPhone = z.string().regex(/^\+91[6-9]\d{9}$/, 'an Indian mob
 const Address = z.union([z.ipv4(), z.ipv6()]);
 
 /**
+ * The date of the consent line's wording the visitor ticked (the site's copy names it), kept with the number so what
+ * they agreed to can be shown later. A new wording gets a new date; the server keeps whatever date the site sends.
+ */
+export const WaitlistConsentVersion = z.iso.date();
+
+/**
  * `specialtyId`: a specialty the catalogue offers (anything else is VALIDATION_FAILED); the site shows the form only for one whose notes are not live yet.
- * `consent` must be true: the visitor ticked "Send me one WhatsApp message when it opens" themselves. `ip` is the
+ * `consent` must be true: the visitor ticked "Send me one WhatsApp message when it opens" themselves, in the wording
+ * of `consentVersion`. `ip` is the
  * visitor's address as the site's trusted proxy hop wrote it; without it nothing is kept (RATE_LIMITED).
  */
 export const WaitlistJoinBody = z.strictObject({
   phone: WaitlistPhone,
   specialtyId: z.string().regex(/^[a-z0-9-]{1,40}$/, 'a lower-case id'),
   consent: z.literal(true),
+  consentVersion: WaitlistConsentVersion,
   ip: Address.optional(),
 });
 export type WaitlistJoinBody = z.infer<typeof WaitlistJoinBody>;

@@ -120,9 +120,11 @@ export const publicSiteRoutes = {
   askDemo: route({ method: 'POST', path: '/v1/public/ask-demo', body: AskDemoBody, response: AskDemoResponse }),
   /**
    * "Tell me when it opens" (ADR-0022). Needs `WEBSITE_KEY_HEADER`. Never cached. DEPENDENCY_UNAVAILABLE while the list
-   * is switched off; RATE_LIMITED (with `retryAfterSeconds`) once an address's or the day's share is used.
+   * is switched off; RATE_LIMITED (with `retryAfterSeconds`, and `cap`: `visitor` for this
+   * address's share, `shared` for the day's) once an address's or the
+   * day's share is used.
    */
   waitlistJoin: route({ method: 'POST', path: '/v1/public/waitlist', body: WaitlistJoinBody, response: WaitlistResponse }),
-  /** Takes a number off every list. Same key, switch and shares as joining. */
+  /** Takes a number off every list. Same key and switch as joining; leaves have their own, larger share per address. */
   waitlistLeave: route({ method: 'POST', path: '/v1/public/waitlist/leave', body: WaitlistLeaveBody, response: WaitlistResponse }),
 } as const;

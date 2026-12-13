@@ -3,9 +3,13 @@
  * the India day turns.
  */
 
-/** Requests (joins and leaves together) one network address (an IPv4 address or an IPv6 /48) may make in an India day. */
+/** Joins one network address (an IPv4 address or an IPv6 /48) may make in an India day. Kept low: nothing checks the number is the visitor's own. */
 export const WAITLIST_PER_ADDRESS = 10;
-/** A listed number is deleted this many days after it was listed, whether or not its specialty opened (about 18 months). */
+/** Leaves one address may make in an India day: a share of their own, so a flood of joins never stops a number leaving. */
+export const WAITLIST_LEAVES_PER_ADDRESS = 30;
+/** The share of the day's joins at which the log first says the list is filling fast (a flood shows here first). */
+export const nearlyFull = (perDay: number): number => Math.ceil(perDay * 0.8);
+/** A listed number is deleted this many days after it was last asked for (joining again renews it), opened or not (about 18 months). */
 export const WAITLIST_KEEP_DAYS = 548;
 /** A number whose one message went is deleted this many days after (time to see a failed send in the log). */
 export const WAITLIST_SENT_KEEP_DAYS = 7;

@@ -96,7 +96,7 @@ export const ApiError = z.object({
     triesLeft: z.number().int().nonnegative().optional(),
     /** A lockout (RATE_LIMITED, or CODE_INVALID with no tries left): seconds until it may try again. */
     retryAfterSeconds: z.number().int().positive().optional(),
-    /** DEMO_LIMIT: answers the visitor has left today, and whose share ran out. */
+    /** DEMO_LIMIT: answers the visitor has left today, and whose share ran out (also the waitlist's RATE_LIMITED, ADR-0022). */
     left: z.number().int().nonnegative().optional(),
     cap: z.enum(['visitor', 'shared']).optional(),
   }),

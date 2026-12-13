@@ -45,7 +45,9 @@ export const reminders = engagement.table(
  * a visitor with no account typed the number. `phone_key` is a keyed hash of the number (the key is the server's
  * WAITLIST_KEY, fixed, so the same number always finds its row to be taken off); `phone_sealed` is the number itself,
  * encrypted with the same secret (AES-256-GCM), read only to send the one message. `notified_at` is set when that
- * message went; the row is deleted a little after, and every row is deleted 18 months after it was made, sent or not.
+ * message went; the row is deleted a little after, and every row is deleted 18 months after it was last asked for
+ * (joining again renews it), sent or not. The sealed number is bound to its `phone_key`, so it cannot be moved to
+ * another row.
  */
 export const waitlist = engagement.table(
   'waitlist',
@@ -55,6 +57,8 @@ export const waitlist = engagement.table(
     phoneSealed: text('phone_sealed').notNull(),
     /** curriculum's specialty id, without a foreign key (the catalogue lives in code). */
     specialtyId: text('specialty_id').notNull(),
+    /** The date of the consent wording the visitor ticked (contracts `WaitlistConsentVersion`). */
+    consentVersion: date('consent_version', { mode: 'string' }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     notifiedAt: timestamp('notified_at', { withTimezone: true }),
   },
@@ -62,7 +66,8 @@ export const waitlist = engagement.table(
 );
 
 /**
- * How many waitlist requests (joins and leaves) came in an India day, per network address and in all: the list's
+ * How many waitlist requests came in an India day: joins per network address (`address`) and in all (`all`), and
+ * leaves per address (`leave`, a separate share so a flood of joins never stops a number leaving). The list's
  * only guard against a flood, since the website has no sign-in. `key` is a keyed hash whose key changes every day,
  * never an address; for `all` it is empty. A day's rows are deleted once the day is over.
  */
@@ -76,7 +81,7 @@ export const waitlistCounts = engagement.table(
   },
   (t) => [
     primaryKey({ columns: [t.day, t.kind, t.key] }),
-    check('waitlist_counts_kind_ck', sql`${t.kind} in ('address', 'all')`),
+    check('waitlist_counts_kind_ck', sql`${t.kind} in ('address', 'all', 'leave')`),
     check('waitlist_counts_count_ck', sql`${t.count} >= 0`),
   ],
 );

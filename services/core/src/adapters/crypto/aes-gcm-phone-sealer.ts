@@ -9,7 +9,8 @@ const TAG = 16;
 /**
  * The waitlist's numbers at rest (ADR-0022): AES-256-GCM with a random 12-byte nonce per number, and HMAC-SHA-256 for
  * the hash a number is found by. Both keys are derived from the one WAITLIST_KEY (HKDF-SHA-256, a label each), so a
- * hash never reveals anything about the encryption key. A sealed value is `v1.` + base64url(nonce | tag | ciphertext).
+ * hash never reveals anything about the encryption key. The number's hash is the cipher's associated data, so a
+ * sealed value only opens under its own row's hash. A sealed value is `v1.` + base64url(nonce | tag | ciphertext).
  */
 export class AesGcmPhoneSealer implements PhoneSealer {
   private readonly findKey: Buffer;
@@ -29,18 +30,18 @@ export class AesGcmPhoneSealer implements PhoneSealer {
   seal(phone: string): string {
     const iv = randomBytes(IV);
     const cipher = createCipheriv('aes-256-gcm', this.sealKey, iv);
-    cipher.setAAD(AAD);
+    cipher.setAAD(Buffer.concat([AAD, Buffer.from(this.find(phone))]));
     const body = Buffer.concat([cipher.update(phone, 'utf8'), cipher.final()]);
     return PREFIX + Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64url');
   }
 
-  open(sealed: string): string | null {
+  open(sealed: string, phoneKey: string): string | null {
     if (!sealed.startsWith(PREFIX)) return null;
     const raw = Buffer.from(sealed.slice(PREFIX.length), 'base64url');
     if (raw.length <= IV + TAG) return null;
     try {
       const decipher = createDecipheriv('aes-256-gcm', this.sealKey, raw.subarray(0, IV));
-      decipher.setAAD(AAD);
+      decipher.setAAD(Buffer.concat([AAD, Buffer.from(phoneKey)]));
       decipher.setAuthTag(raw.subarray(IV, IV + TAG));
       return Buffer.concat([decipher.update(raw.subarray(IV + TAG)), decipher.final()]).toString('utf8');
     } catch {

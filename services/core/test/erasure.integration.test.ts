@@ -109,7 +109,7 @@ const TABLES: Record<string, Entry> = {
   'billing.payment_events': kept("the gateway's and the stores' events: ids, amounts and dates, never the person", 'id provider event_id type doctor_id ref outcome payload received_at', (d) => ({ provider: 'razorpay', event_id: `evt_${d.tag}`, type: 'payment.captured', doctor_id: d.id, ref: `order_${d.tag}`, outcome: 'granted', payload: j({ event: 'payment.captured', amount: 49_900 }) })),
 
   'engagement.reminders': erased('the reminders sent to them', (d) => ({ doctor_id: d.id, reading_day: '2026-12-13', due_at: NOW })),
-  'engagement.waitlist': stays('none', "the website's \"Tell me when it opens\" list (ADR-0022): numbers typed by visitors with no account, sealed, never linked to a doctor; a number leaves from the site", 'id phone_key phone_sealed specialty_id created_at notified_at'),
+  'engagement.waitlist': stays('none', "the website's \"Tell me when it opens\" list (ADR-0022): numbers typed by visitors with no account, sealed, never linked to a doctor; a number leaves from the site", 'id phone_key phone_sealed specialty_id consent_version created_at notified_at'),
   'engagement.waitlist_counts': stays('none', "the website waitlist's counts for a day (ADR-0022): under hashes, deleted once the day is over", 'day kind key count'),
   'messaging.push_devices': erased("their installs' push tokens", (d) => ({ doctor_id: d.id, platform: 'android', token: `ExponentPushToken[${d.tag}]` })),
 
