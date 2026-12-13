@@ -97,7 +97,7 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Preview Admin' }, admin);
   before = await rows();
   await call('PUT', `${A}/books/${book}`, { title: 'Obstetrics fixture book', edition: '1e', shortLabel: 'OB1', specialtyId: 'obgyn' }, admin);
-  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [404, 'Diabetes mellitus', null]] as const)
+  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [405, 'Diabetes mellitus', null]] as const)
     expect((await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from: n * 7, to: n * 8 + 100 }, part }, admin)).status).toBe(200);
   // A last chapter for the taster, whose pages are the pack's own.
   expect((await call('PUT', `${A}/books/${book}/chapters/900`, { title: 'Fever', pages: { from: 100, to: 200 }, part: null }, admin)).status).toBe(200);

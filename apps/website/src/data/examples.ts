@@ -1,7 +1,8 @@
 import type { RxAnswer } from '@skillrx/contracts';
 
 /**
- * The two stored examples the home page shows until the public plan preview and Ask Rx demo routes exist. Both are
+ * The two stored examples. The plan is the hero's fallback while the public plan preview cannot be read; the answer is
+ * the Ask Rx demo's first answer. Both are
  * real output, never hand-written (website content review, round 3, findings 1 and 2):
  *
  * - The plan is what the planner (services/core path/domain/preview.ts) gives a first-year Medicine resident reading
@@ -16,7 +17,8 @@ export interface PlanView {
   headline: string; // "17 months"
   toExam: string; // "to your exit exam, usually May 2028"
   facts: ReadonlyArray<{ label: string; value: string }>;
-  tonight: string;
+  /** Null while nothing is live for the subject: the card then shows no Tonight and no Up next. */
+  tonight: string | null;
   upNext: ReadonlyArray<{ title: string; day: string }>;
   live: string; // "5 Medicine notes are live now. Your plan uses the full course."
 }
