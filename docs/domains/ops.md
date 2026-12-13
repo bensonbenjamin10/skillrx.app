@@ -162,10 +162,16 @@ does not serve.
 - Every failure is an `ApiError` with a typed `code` and the same trace id, and is logged as one JSON line with both.
 - A client that gets a response which breaks its contract (`BAD_RESPONSE` in `packages/api-client`) says which
   route and which fields: one warning, `BAD_RESPONSE` and a JSON report (method, the route's declared path, status,
-  trace id, and up to ten `{ path, message }` with list positions as `[]` and zod's code, such as
-  `rows.[].id` / `invalid_type: expected string`). The same list is on the thrown `ApiCallError.issues`. Nothing of
-  what the server sent is copied, because a response can hold a doctor's own words. A host can take the report
-  itself with the client's `onBadResponse` option (R1-75).
+  trace id, `json`, and up to ten `{ path, message }`). A path is the contract's own field names, with list
+  positions as `[]` and any key the server sent (a record's key) as `{}`; a message is zod's code and what the
+  contract wanted (`rows.[].id` / `invalid_type: expected string`, `at` / `invalid_format: datetime`); a fault
+  inside a union is named by the member that came closest. The same list is on the thrown `ApiCallError.issues`.
+  No value, no key the server chose and none of zod's own messages is copied, because a response can hold a
+  doctor's own words. An error that is not ours is reported the same way: a page from the host in front of the API
+  (`json: false`), or an error code this build does not know (`error.code` / `invalid_value`). A host can take the
+  report itself with the client's `onBadResponse` option; if that throws, the warning is written and the caller
+  still gets `BAD_RESPONSE`. The learner app does not send these anywhere yet: a release build on a phone keeps
+  them on the device (R1-75).
 - Admin audit: until ops has its platform audit log, each context records its own admin writes in its own schema and
   serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`). Ops will gather them through
   those services, never by reading their tables.

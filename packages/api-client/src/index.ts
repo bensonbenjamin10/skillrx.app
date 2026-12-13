@@ -48,27 +48,66 @@ export interface BadResponseReport {
   path: string;
   status: number;
   traceId: string | null;
+  /** False: the body was not JSON at all (an error page from the host, an empty body). */
+  json: boolean;
   issues: ReadonlyArray<{ path: string; message: string }>;
 }
 
 const MAX_ISSUES = 10;
+/** A field's name as a contract writes it. Anything else in a path is a key the server sent (a record's key). */
+const FIELD = /^[A-Za-z_$][\w$]{0,39}$/;
+interface LooseIssue {
+  code?: string;
+  path: ReadonlyArray<PropertyKey>;
+  expected?: unknown;
+  format?: unknown;
+  origin?: unknown;
+  errors?: unknown;
+}
+/** What the contract wanted there, from the contract alone: the type, the format, or what was too big or too small. */
+function wanted(i: LooseIssue): string {
+  if (i.code === 'invalid_type' && typeof i.expected === 'string') return `: expected ${i.expected}`;
+  if (i.code === 'invalid_format' && typeof i.format === 'string') return `: ${i.format}`;
+  if ((i.code === 'too_big' || i.code === 'too_small') && typeof i.origin === 'string') return `: ${i.origin}`;
+  return '';
+}
 /**
- * Where a response broke its contract, for a log a person can act on: each field's path (list positions as `[]`, so
- * a fault in every row is one line) and the kind of fault (zod's code, and the type the contract expects). Nothing
- * of what the server sent is copied: a response can hold a doctor's own words.
+ * Where a response broke its contract, for a log a person can act on: each field's path and the kind of fault (zod's
+ * code, and what the contract wanted). List positions are `[]`, so a fault in every row is one line. A key that is
+ * not a field's name (a record's key, which the server sent) is `{}`. A fault inside a union is named by the member
+ * that came closest. At most ten. Nothing of what the server sent is copied, neither a value nor zod's own message:
+ * a response can hold a doctor's own words.
  */
-export function badResponseIssues(error: z.ZodError): Array<{ path: string; message: string }> {
+export function badResponseIssues(error: { issues: ReadonlyArray<LooseIssue> }): Array<{ path: string; message: string }> {
   const seen = new Set<string>();
   const out: Array<{ path: string; message: string }> = [];
-  for (const issue of error.issues) {
-    const path = issue.path.map((p) => (typeof p === 'number' ? '[]' : String(p))).join('.') || '(root)';
-    const expected = 'expected' in issue && typeof issue.expected === 'string' ? `: expected ${issue.expected}` : '';
-    const message = `${issue.code}${expected}`;
-    if (seen.has(`${path} ${message}`)) continue;
-    seen.add(`${path} ${message}`);
-    if (out.length < MAX_ISSUES) out.push({ path, message });
-  }
+  const walk = (issues: ReadonlyArray<LooseIssue>, under: readonly string[]) => {
+    for (const issue of issues) {
+      const at = [...under, ...issue.path.map((p) => (typeof p === 'number' ? '[]' : typeof p === 'string' && FIELD.test(p) ? p : '{}'))];
+      const members = issue.code === 'invalid_union' && Array.isArray(issue.errors) ? (issue.errors as LooseIssue[][]).filter((m) => Array.isArray(m) && m.length > 0) : [];
+      if (members.length > 0) {
+        walk(members.reduce((least, m) => (m.length < least.length ? m : least)), at);
+        continue;
+      }
+      const path = at.join('.') || '(root)';
+      const message = `${issue.code ?? 'invalid'}${wanted(issue)}`;
+      if (seen.has(`${path} ${message}`)) continue;
+      seen.add(`${path} ${message}`);
+      if (out.length < MAX_ISSUES) out.push({ path, message });
+    }
+  };
+  walk(error.issues, []);
   return out;
+}
+
+/** Says a bad response once: to the host if it asked, or as one warning. A host that throws does not change what the caller gets. */
+function report(opts: ClientOptions, r: BadResponseReport): void {
+  try {
+    if (opts.onBadResponse) opts.onBadResponse(r);
+    else console.warn('BAD_RESPONSE', JSON.stringify(r));
+  } catch {
+    console.warn('BAD_RESPONSE', JSON.stringify(r));
+  }
 }
 
 type AnyRoute = Route<z.ZodType, z.ZodType | undefined, z.ZodType | undefined>;
@@ -104,21 +143,26 @@ export async function call<R extends AnyRoute>(
     throw new ApiCallError(timedOut ? 'TIMEOUT' : 'NETWORK', e instanceof Error ? e.message : 'network error', 0, null);
   }
   const traceId = res.headers.get(TRACE_HEADER);
-  const json: unknown = await res.json().catch(() => null);
+  let isJson = true;
+  const json: unknown = await res.json().catch(() => {
+    isJson = false;
+    return null;
+  });
   if (!res.ok) {
     const err = ApiError.safeParse(json);
     if (err.success) {
       const e = err.data.error;
       throw new ApiCallError(e.code, e.message, res.status, e.traceId, e.issues ?? [], e.triesLeft ?? null, e.retryAfterSeconds ?? null, e.left ?? null, e.cap ?? null);
     }
-    throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId);
+    // Not an error of ours: a page from the host in front of the API, or an error code this build does not know.
+    const issues = isJson ? badResponseIssues(err.error) : [];
+    report(opts, { method: r.method, path: r.path, status: res.status, traceId, json: isJson, issues });
+    throw new ApiCallError('BAD_RESPONSE', `HTTP ${res.status}`, res.status, traceId, issues);
   }
   const parsed = r.response.safeParse(json);
   if (!parsed.success) {
-    const issues = badResponseIssues(parsed.error);
-    const report: BadResponseReport = { method: r.method, path: r.path, status: res.status, traceId, issues };
-    if (opts.onBadResponse) opts.onBadResponse(report);
-    else console.warn('BAD_RESPONSE', JSON.stringify(report));
+    const issues = isJson ? badResponseIssues(parsed.error) : [];
+    report(opts, { method: r.method, path: r.path, status: res.status, traceId, json: isJson, issues });
     throw new ApiCallError('BAD_RESPONSE', 'response did not match its contract', res.status, traceId, issues);
   }
   return parsed.data as ResOf<R>;

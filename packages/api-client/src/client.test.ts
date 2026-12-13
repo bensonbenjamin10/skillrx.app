@@ -53,6 +53,64 @@ describe('api client', () => {
     expect(badResponseIssues(wide.safeParse({}).error!)).toHaveLength(10);
     expect(badResponseIssues(z.string().safeParse(3).error!)).toEqual([{ path: '(root)', message: 'invalid_type: expected string' }]);
   });
+  it('copies nothing the server sent: not a key it does not know, a record key, zod’s message, or a refinement’s', () => {
+    // An unknown key: zod's own message names it, so a build that logged messages would fail here.
+    const strict = z.strictObject({ a: z.string() }).safeParse({ a: 'x', SECRET_KEY: 1 });
+    expect(badResponseIssues(strict.error!)).toEqual([{ path: '(root)', message: 'unrecognized_keys' }]);
+    // A record's key is the server's data (here a phone number): it is `{}` in the path.
+    const byPhone = z.object({ m: z.record(z.string(), z.number()) }).safeParse({ m: { '+919876543210': 'x', 'free text key': 'y' } });
+    expect(badResponseIssues(byPhone.error!)).toEqual([{ path: 'm.{}', message: 'invalid_type: expected number' }]);
+    // A refinement's message, and a custom issue's `expected`, can be built from the value.
+    const refined = z
+      .object({ token: z.string() })
+      .superRefine((v, ctx) => ctx.addIssue({ code: 'custom', message: `bad ${v.token}`, path: ['token'], expected: v.token } as never))
+      .safeParse({ token: 'TOKEN123' });
+    const said = badResponseIssues(refined.error!);
+    expect(said).toEqual([{ path: 'token', message: 'custom' }]);
+    for (const out of [strict, byPhone, refined]) {
+      const text = JSON.stringify(badResponseIssues(out.error!));
+      for (const secret of ['SECRET_KEY', '919876543210', 'free text', 'TOKEN123']) expect(text).not.toContain(secret);
+    }
+  });
+  it('names the field inside a union, by the member that came closest, and what a format or a size wanted', () => {
+    const u = z.object({ a: z.union([z.object({ kind: z.literal('x'), n: z.number() }), z.object({ kind: z.literal('y'), s: z.string(), t: z.string(), w: z.string() })]) });
+    expect(badResponseIssues(u.safeParse({ a: { kind: 'x', n: 'no' } }).error!)).toEqual([{ path: 'a.n', message: 'invalid_type: expected number' }]);
+    const f = z.object({ at: z.iso.datetime(), name: z.string().min(2), list: z.array(z.string()).max(1) });
+    expect(badResponseIssues(f.safeParse({ at: 'yesterday', name: 'a', list: ['a', 'b'] }).error!)).toEqual([
+      { path: 'at', message: 'invalid_format: datetime' },
+      { path: 'name', message: 'too_small: string' },
+      { path: 'list', message: 'too_big: array' },
+    ]);
+  });
+  it('reports an error that is not ours: a page from the host, and an error code this build does not know', async () => {
+    const reports: BadResponseReport[] = [];
+    const page = (async () => new Response('<html>502 Bad Gateway</html>', { status: 502 })) as typeof fetch;
+    await expect(createClient({ baseUrl: 'http://x', fetch: page, onBadResponse: (r) => reports.push(r) }).ops.health()).rejects.toMatchObject({ code: 'BAD_RESPONSE', status: 502 });
+    expect(reports[0]).toEqual({ method: 'GET', path: '/v1/health', status: 502, traceId: null, json: false, issues: [] });
+    const newer = createClient({ baseUrl: 'http://x', fetch: fakeFetch(409, { error: { code: 'A_CODE_FROM_NEXT_YEAR', message: 'm', traceId: 't-2' } }), onBadResponse: (r) => reports.push(r) });
+    await expect(newer.ops.health()).rejects.toMatchObject({ code: 'BAD_RESPONSE', status: 409 });
+    expect(reports[1]).toMatchObject({ status: 409, json: true, issues: [{ path: 'error.code', message: 'invalid_value' }] });
+    expect(JSON.stringify(reports[1])).not.toContain('A_CODE_FROM_NEXT_YEAR');
+  });
+  it('still throws its own error when the host’s report handler throws', async () => {
+    const c = createClient({
+      baseUrl: 'http://x',
+      fetch: fakeFetch(200, { status: 'fine' }),
+      onBadResponse: () => {
+        throw new Error('the host’s logger broke');
+      },
+    });
+    const warn = console.warn;
+    const warned: unknown[][] = [];
+    console.warn = (...a: unknown[]) => void warned.push(a);
+    try {
+      await expect(c.ops.health()).rejects.toMatchObject({ code: 'BAD_RESPONSE' });
+    } finally {
+      console.warn = warn;
+    }
+    expect(warned).toHaveLength(1);
+    expect(warned[0]![0]).toBe('BAD_RESPONSE');
+  });
   it('sends the bearer token when signed in', async () => {
     let auth: string | null = null;
     const f = (async (_u: string, init: RequestInit) => {
