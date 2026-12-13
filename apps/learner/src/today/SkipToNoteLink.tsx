@@ -18,7 +18,7 @@ interface Props {
  * link's default teal is close to invisible on the ink, so the card's own quiet teal is passed. From the keyboard on
  * the web its box shows the 2-point ring in the same teal (the pattern `ShortcutsRow` has).
  */
-export function SkipLink({ onPress, disabled }: Props) {
+export function SkipToNoteLink({ onPress, disabled }: Props) {
   const [ring, setRing] = useState(false);
   // Focus on the link reaches its box on the web; a tap or a click is not a reason for a ring.
   const focus = {

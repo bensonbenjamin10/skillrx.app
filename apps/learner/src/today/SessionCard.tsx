@@ -6,7 +6,7 @@ import type { SkipOffer } from '../meter/model';
 import { topicLine } from './labels';
 import { RxLine } from './RxLine';
 import { SessionStep } from './SessionStep';
-import { SkipLink } from './SkipLink';
+import { SkipToNoteLink } from './SkipToNoteLink';
 
 type Session = NonNullable<Today['session']>;
 
@@ -86,7 +86,7 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
         <RxLine text={session.reason} large={large} />
       </View>
       <Button variant="onDark" label={start.label} busy={startingRecall && !!session.recall} onPress={start.press} />
-      {skips && skip === 'offered' ? <SkipLink onPress={onStart} disabled={startingRecall} /> : null}
+      {skips && skip === 'offered' ? <SkipToNoteLink onPress={onStart} disabled={startingRecall} /> : null}
       {skips && skip === 'waiting' ? <View style={styles.skipRoom} /> : null}
     </View>
   );

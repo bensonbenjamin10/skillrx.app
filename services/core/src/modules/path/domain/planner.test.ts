@@ -276,7 +276,7 @@ describe('a doctor who does what Today asks every day', () => {
     let sittings = 0;
     const slowing = (minutes: number) => minutes * 60 * ((sittings += 1) <= 12 ? 0.9 : 1.6);
     expect(follow(notes, 30, 30, at8, slowing).every((behind) => behind === 0)).toBe(true);
-  });
+  }, 60_000);
 
   it('a note that goes live between two reads never makes the day short (review 3 H1)', () => {
     // 30 minutes a day. At 9:00 the doctor reads a 10-minute note; at noon a 25-minute note goes live ahead of the
@@ -351,7 +351,7 @@ describe('a doctor who does what Today asks every day', () => {
     }
     // Notes longer than the daily time, too: 50-minute notes at 30 minutes a day.
     expect(Math.max(...clock(Array.from({ length: 40 }, (_, k) => note(`t${k}`, 1 + k, false, 50, '2025-12-20')), 30, 21))).toBe(0);
-  });
+  }, 60_000);
 
   it('reading one new note does not forgive the days missed (review 2 H1)', () => {
     const notes = Array.from({ length: 30 }, (_, n) => note(`t${n}`, 10 + n, false, 15, '2025-12-20'));

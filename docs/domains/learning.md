@@ -548,7 +548,7 @@ keys and "Today's recall" beside the card (`recallLayoutFor` in the layout seam)
 card offers "Do your N due cards"; the limit sheet offers "Do your N due cards now · free" (recall is never metered). The
 first win shows "N cards made" (`GET /v1/cards/count`) and that recall starts tomorrow from them.
 
-**Skipping recall** (R1-46, D-52; boards TodaySkip*; `src/today/SkipLink.tsx`, `SessionCard.tsx`, `skipOffer` in
+**Skipping recall** (R1-46, D-52; boards TodaySkip*; `src/today/SkipToNoteLink.tsx`, `SessionCard.tsx`, `skipOffer` in
 `src/meter/model.ts`). Recall is what Today asks for first, and it is not a gate: while cards are due, "Skip to the
 note" under "Start with recall" opens today's note exactly as "Start the topic" does. Nothing is sent and nothing is
 asked; no route, table or contract knows a skip. The cards stay due: back on Today the card is unchanged, and once the
@@ -557,7 +557,12 @@ the next note). The link shows only when there is something to skip and the note
 read with free reading left, a plan, or a note that is never metered (the taster). At the limit there is no link (the
 note would only open on its stop; recall stays, because recall is free), and none when the meter could not be read.
 While the meter's first read is out, the card keeps the link's room, so the link arrives without moving the cards
-below it. While "Starting…" shows the link is disabled. The steps are never tappable. On the web the link is the next
+below it. Back on Today the last answer is kept while the new read is out, unless free time may have run out since
+(`meterHolds`: free time falls no faster than the clock, so a meter with less left than the time gone by is not
+trusted): then the link gives way to its room until the new read answers, so a doctor who read to the limit in the
+note is not offered the link again. Two movements remain, each once: the room closes when the new read says the limit
+is reached or cannot be read, and the card grows when a meter that could not be read is read on a later visit. While
+"Starting…" shows the link is disabled. The steps are never tappable. On the web the link is the next
 keyboard stop after Start and shows the card's 2-point teal ring. Not there: the link's hint ("Opens today's note. Your
 recall cards stay due.") reaches screen readers on phones and tablets only; the web has the visible words alone.
 

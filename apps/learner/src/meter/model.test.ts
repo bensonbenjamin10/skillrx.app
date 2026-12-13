@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, headStartOffered, skipOffer, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, freeResetLabel } from './model';
+import { clockLabel, headStartOffered, meterHolds, skipOffer, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, freeResetLabel } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -80,6 +80,23 @@ describe("Today’s meter", () => {
     expect(skipOffer(true, { state: 'limit' }, false)).toBe('none');
     expect(skipOffer(true, { state: 'limit' }, true)).toBe('offered');
     for (const s of ['free', 'lastFive', 'unlimited', 'exempt'] as const) expect(skipOffer(true, { state: s }, false)).toBe('offered');
+  });
+  it('back on Today, trusts the last meter only while it cannot have changed its answer', () => {
+    const now = Date.parse('2026-12-13T10:00:00Z');
+    const m = (state: 'free' | 'lastFive' | 'limit' | 'unlimited' | 'exempt', remainingSeconds: number, resetsAt: string | null = '2026-12-14T00:30:00Z') => ({ state, remainingSeconds, resetsAt });
+    // Ten free minutes left: a doctor back within ten minutes cannot have used them up; one back later may have.
+    expect(meterHolds(m('free', 600), 599_000, now)).toBe(true);
+    expect(meterHolds(m('free', 600), 600_000, now)).toBe(false);
+    expect(meterHolds(m('lastFive', 40), 39_000, now)).toBe(true);
+    expect(meterHolds(m('lastFive', 40), 3_600_000, now)).toBe(false);
+    // The limit holds until free reading is back.
+    expect(meterHolds(m('limit', 0), 3_600_000, now)).toBe(true);
+    expect(meterHolds(m('limit', 0, '2026-12-13T09:59:59Z'), 60_000, now)).toBe(false);
+    expect(meterHolds(m('limit', 0, null), 60_000, now)).toBe(true);
+    // A plan and a note never metered hold; a meter that could not be read showed nothing.
+    expect(meterHolds(m('unlimited', 0), 86_400_000, now)).toBe(true);
+    expect(meterHolds(m('exempt', 0), 86_400_000, now)).toBe(true);
+    expect(meterHolds(null, 86_400_000, now)).toBe(true);
   });
 });
 

@@ -104,6 +104,20 @@ export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !
  * without moving anything, and is never shown and then taken away.
  */
 export type SkipOffer = 'offered' | 'waiting' | 'none';
+
+/**
+ * Back on Today, whether the meter read `ageMs` ago still says what the next read will about free reading being left.
+ * Free time falls no faster than the clock, so a meter with more left than the time gone by holds, and Today keeps
+ * showing what it showed; with less, the limit may have been reached in the note (a free doctor who skipped to it),
+ * and the link waits for the new read: a doctor is never offered a link that the next moment takes away. A limit
+ * holds until its reset, a plan holds, and a meter that could not be read showed nothing to take away.
+ */
+export function meterHolds(m: Pick<Meter, 'state' | 'remainingSeconds' | 'resetsAt'> | null, ageMs: number, now: number): boolean {
+  if (m === null) return true;
+  if (m.state === 'limit') return m.resetsAt === null || Date.parse(m.resetsAt) > now;
+  if (m.state === 'free' || m.state === 'lastFive') return ageMs < m.remainingSeconds * 1000;
+  return true;
+}
 export function skipOffer(settled: boolean, m: Pick<Meter, 'state'> | null, taster: boolean): SkipOffer {
   if (!settled) return 'waiting';
   return m !== null && (taster || m.state !== 'limit') ? 'offered' : 'none';
