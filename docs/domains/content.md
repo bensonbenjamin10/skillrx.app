@@ -416,6 +416,13 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   which learning's proof of reading checks before a first Finish, and `checkBlockIds`, the block showing each in-note
   check (where the meter places an answer). Billing's meter reads the same key for the note's block order. Neither
   reads content's tables (`learning.md`, `billing.md`).
+- Learning's Saved (R1-22) reads through `SavedReadService` (content's index), two reads and no more:
+  `anchorFor(slug, { block } | { questionId })` for a save (the section that holds the block, by its level-1 heading,
+  `''` for the note's opening; or the question; with the title or stem as one line of plain text cut at 300, the
+  note's title and live version; `none` when the topic is not live, `absent` when the live note has no such block or
+  question) and `savedFacts(asks)` for the list (one query worked out in the database, as `noteFacts`: for each note
+  that is live and signed off, whether the section's heading or the question is still there and its words now; a
+  note that is not live is left out). Titles and stems only: no note text crosses this seam, and never a draft.
 - Learning's cards (R1-07) read a live topic's title, blocks, questions and written cards through
   `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables, and
   which of a doctor's card topics are live through `CardMaterialService.liveSlugs(slugs)` (one query, the same rule:

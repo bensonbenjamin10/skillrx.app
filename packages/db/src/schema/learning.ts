@@ -1,8 +1,10 @@
 import { sql } from 'drizzle-orm';
-import { bigserial, boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { bigserial, boolean, check, date, index, integer, jsonb, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { learning } from './learning-namespace';
 
-/** The learning context owns this schema. No other context reads these tables (CLAUDE.md §2). */
-export const learning = pgSchema('learning');
+export { learning };
+// The context's second file (this one is at the size budget): saved items and labels. Read through this entry, like every learning table.
+export { savedItems, savedLabels } from './learning-saved';
 
 /**
  * Where a doctor is in a topic's note: the block at the top of their screen, synced across devices. One row per

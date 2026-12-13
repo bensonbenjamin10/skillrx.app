@@ -28,6 +28,10 @@ export const ErrorCode = z.enum([
   'RATE_LIMITED',
   /** Today's Rx answers are used up (RX_ASKS_PER_DAY). The app says when Rx is back; reading is not affected. */
   'RX_DAILY_LIMIT',
+  /** The doctor already has the most labels (SAVED_LABELS_MAX). They delete one to add another. */
+  'LABEL_LIMIT',
+  /** The doctor already has the most saved items (SAVED_ITEMS_MAX). They remove one to save another. */
+  'SAVED_LIMIT',
   /**
    * A recall card that is held back and cannot be rated: its topic is not live (withdrawn), the doctor suspended it, or a
    * corrected answer key retired it. The app drops the card from the session and moves on.
