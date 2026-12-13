@@ -6,6 +6,7 @@ import { afterRoom, allKept, batchOf, faultOf, FAULTS, FLOAT, lineOf, replyOf, s
 import type { NoteToasts } from '../noteToasts';
 import type { KeptMarks } from './kept';
 import type { Show } from './showMe';
+import { useBury } from './useBury';
 import type { HighlightList } from './useHighlights';
 
 /** A call of "Keep them" that can still be undone: its id, and the highlights it added. */
@@ -49,9 +50,6 @@ interface Args {
 }
 
 const failure = (e: unknown, online: boolean) => faultOf(e instanceof ApiCallError ? e : { code: 'BAD_RESPONSE', status: 0 }, online);
-/** How long after a refused tombstone it is sent again, and how often at most. */
-const AGAIN_MS = 5000;
-const TRIES = 3;
 
 /**
  * "Keep them" (boards KeepSomePhone, KeepStatesAnswers, KeepStatesFaults; rules in `keep.ts`): one call keeps the marks
@@ -88,25 +86,8 @@ export function useKeep({ slug, version, show, online, list, kept, freed, toasts
   now.current = { turn, online, state: last };
   /** The call for the show on screen: sent again by "Try again"; undone by the row's Undo. */
   const job = useRef<{ batch: Batch; turn: string; label: SentLabel | null; undo: Undoable | null } | null>(null);
-  /** Calls in doubt whose withdrawal did not get through: sent again when the device is back online. */
-  const doubt = useRef(new Set<string>());
-
   /** Undoes a call on the server whose outcome is not known, so that it keeps nothing however late it arrives. */
-  const bury = useCallback(
-    (batchId: string, tries = TRIES) => {
-      client.highlights.undo({ batchId }).then(
-        (r) => r.removed > 0 && list.refresh(),
-        () => (tries > 1 ? setTimeout(() => bury(batchId, tries - 1), AGAIN_MS) : doubt.current.add(batchId)),
-      );
-    },
-    [client, list],
-  );
-  useEffect(() => {
-    if (!online) return;
-    const ids = [...doubt.current];
-    doubt.current.clear();
-    ids.forEach((id) => bury(id));
-  }, [online, bury]);
+  const bury = useBury(list, online);
 
   const send = useCallback(
     (j: NonNullable<typeof job.current>) => {

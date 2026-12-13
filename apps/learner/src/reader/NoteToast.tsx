@@ -71,8 +71,9 @@ export function NoteToast({ line, onDone, style }: Props) {
     setHovered(false);
     setFocused(false);
   }, [line]);
+  // A move, not an enter: a toast that comes up under a pointer at rest (where the pill's button was) is not being pointed at.
   const hold = WEB
-    ? ({ onPointerEnter: () => setHovered(true), onPointerLeave: () => setHovered(false), onFocus: () => setFocused(true), onBlur: () => setFocused(false) } as object)
+    ? ({ onPointerMove: () => setHovered(true), onPointerLeave: () => setHovered(false), onFocus: () => setFocused(true), onBlur: () => setFocused(false) } as object)
     : null;
   const amber = line?.kind === 'amber';
   const action = line?.action;

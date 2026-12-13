@@ -1,12 +1,15 @@
-import { font, radius, type } from '@skillrx/tokens';
-import { READER_PILL, RxMark } from '@skillrx/ui';
+import { radius } from '@skillrx/tokens';
+import { READER_PILL, useFontScale } from '@skillrx/ui';
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react';
-import { AccessibilityInfo, Animated, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
-import { pickedKey, type Picked } from './anchor';
-import { watchSelecting } from './domSelection';
+import { pickedKey, type Picked } from '../rx/anchor';
+import { watchSelecting } from '../rx/domSelection';
+import type { SelectionStore } from '../rx/selectionStore';
+import { PillAction } from './PillAction';
+import { pillWords } from './pillFit';
+import { watchArrows } from './pillKeys';
 import { selectionInSight, type Span } from './pillSight';
-import type { SelectionStore } from './selectionStore';
 
 const WEB = Platform.OS === 'web';
 /** The pill: 52 tall with 4 px inside; it rises 8 px and fades in over 150 ms. */
@@ -15,21 +18,18 @@ const PILL_ID = 'rx-selection-pill';
 /** 0 6px 20px in the theme's own shade. Given with the colour, in one style: the web makes one shadow of the four. */
 const SHADOW = { shadowOpacity: 1, shadowRadius: 20, shadowOffset: { width: 0, height: 6 } } as const;
 /** Said to a screen reader when the pill comes: nothing else tells it the pill is there. */
-const SAID = WEB ? 'Ask Rx is ready for the selected text. Press Tab to reach it.' : 'Ask Rx is ready for the selected text.';
+const SAID = WEB ? 'Ask Rx, Highlight and Save are ready for the selected text. Press Tab to reach them.' : 'Ask Rx, Highlight and Save are ready for the selected text.';
 /** A press on the pill must not take the browser's selection away before the press lands. */
 const KEEPS_SELECTION = WEB ? { onMouseDown: (e: { preventDefault(): void }) => e.preventDefault() } : null;
-
-/** Whether the focus came from the keyboard (the web): a mouse click focuses too, and needs no ring. */
-const fromKeyboard = (e: { target?: unknown }): boolean => {
-  const el = e.target as { matches?: (selector: string) => boolean } | null;
-  return WEB && !!el?.matches?.(':focus-visible');
-};
 
 interface Props {
   store: SelectionStore;
   /** The selection Ask Rx is already open on: no pill for it. */
   quiet: string | null;
   onAsk: (picked: Picked) => void;
+  /** `byKeys`: pressed from the keyboard (the web), so what answers puts the keyboard on its own action. */
+  onHighlight: (picked: Picked, byKeys: boolean) => void;
+  onSave: (picked: Picked) => void;
   /** The view the note scrolls in changed size: the selection has moved and is read again. */
   onResize: () => void;
   /** Esc: the selection is let go. */
@@ -37,24 +37,23 @@ interface Props {
 }
 
 /**
- * What can be done with the selected words (Decision Log D-63): one dark pill docked at the foot of the note, in the
- * reader's pill slot, the same place at every size, so it never lands on the lines round the selection and never
- * meets the system's own selection menu. Each action is a mark and a word; Ask Rx is led by the Rx mark. For now Ask
- * Rx alone (Highlight and Save section join the same pill when they exist; no Copy, the note is licensed text). It
- * waits while a selection is being dragged, rises when the doctor lets go, and goes at once when the selection does or
- * is scrolled out of sight. While it holds one action the whole pill is that action: the pointer and the press lighten
- * all of it, with no shape inside (a shape round a single action reads as a button in a frame). It alone draws again
- * as the selection moves.
+ * What can be done with the selected words (Decision Log D-63, boards D-65): one dark pill docked at the foot of the
+ * note, in the reader's pill slot, the same place at every size, so it never lands on the lines round the selection and
+ * never meets the system's own selection menu. Ask Rx leads, with the Rx mark; after one divider, Highlight and Save
+ * section (no Copy: the note is licensed text). It waits while a selection is being dragged, rises when the doctor
+ * lets go, and goes at once when the selection does or is scrolled out of sight. Its words give way to the room it has
+ * (`pillFit`). On the web it is a toolbar: Tab reaches it, the arrow keys move along it. It alone draws again as the
+ * selection moves.
  */
-export function SelectionBar({ store, quiet, onAsk, onResize, onClear }: Props) {
+export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, onResize, onClear }: Props) {
   const t = useReaderTheme();
   const sel = useSyncExternalStore(store.subscribe, store.get, () => null);
   const layer = useRef<ComponentRef<typeof View>>(null);
   /** The note's view in the window, as last laid out. */
   const [view, setView] = useState<Span | null>(null);
+  const [slot, setSlot] = useState(0);
+  const words = pillWords(slot, useFontScale());
   const [dragging, setDragging] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [ring, setRing] = useState(false);
   const [still, setStill] = useState(false);
   // No pill for a selection scrolled out of sight (under the top bar or past the foot): it would act on unseen words.
   const shown = sel && selectionInSight(sel.at, view, READER_PILL.rest) && !dragging && pickedKey(sel.picked.anchor) !== quiet ? sel : null;
@@ -79,17 +78,16 @@ export function SelectionBar({ store, quiet, onAsk, onResize, onClear }: Props) 
   useEffect(() => (WEB ? watchSelecting(PILL_ID, { dragging: setDragging, escape: onClear }) : undefined), [onClear]);
   useEffect(() => {
     if (up && !WEB) AccessibilityInfo.announceForAccessibility(SAID);
-    if (up) return;
-    setRing(false);
-    setHovered(false);
   }, [up]);
+  useEffect(() => (WEB && up ? watchArrows(PILL_ID) : undefined), [up]);
   return (
     <View
       ref={layer}
       collapsable={false}
       pointerEvents="box-none"
       style={styles.layer}
-      onLayout={() => {
+      onLayout={(e) => {
+        setSlot(e.nativeEvent.layout.width);
         layer.current?.measureInWindow((_x, y, _width, height) => setView({ top: y, bottom: y + height }));
         onResize();
       }}
@@ -107,19 +105,10 @@ export function SelectionBar({ store, quiet, onAsk, onResize, onClear }: Props) 
           {...KEEPS_SELECTION}
           style={[styles.pill, { backgroundColor: t.float, borderColor: t.floatEdge, shadowColor: t.floatShadow, ...SHADOW, opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [still ? 0 : PILL.rise, 0] }) }] }]}
         >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Ask Rx about the selected text"
-            onPress={() => onAsk(shown.picked)}
-            onHoverIn={() => setHovered(true)}
-            onHoverOut={() => setHovered(false)}
-            onFocus={(e) => setRing(fromKeyboard(e))}
-            onBlur={() => setRing(false)}
-            style={({ pressed }) => [styles.ask, pressed ? { backgroundColor: t.floatPressed } : hovered ? { backgroundColor: t.floatLit } : null, ring && styles.ring, ring && ({ outlineColor: t.onFloat } as ViewStyle)]}
-          >
-            <RxMark size={28} tint={t.teal} onTint={t.onAccent} />
-            <Text style={[styles.askText, { color: t.onFloat }]}>Ask Rx</Text>
-          </Pressable>
+          <PillAction kind="ask" words={words} onPress={() => onAsk(shown.picked)} />
+          <View style={[styles.divider, { backgroundColor: t.onFloat }]} />
+          <PillAction kind="highlight" words={words} onPress={(byKeys) => onHighlight(shown.picked, byKeys)} />
+          <PillAction kind="save" words={words} onPress={() => onSave(shown.picked)} />
         </Animated.View>
       ) : null}
     </View>
@@ -131,17 +120,7 @@ const styles = StyleSheet.create({
   layer: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' },
   // Not seen, only said.
   said: { position: 'absolute', width: 1, height: 1, overflow: 'hidden' },
-  pill: {
-    height: PILL.height,
-    borderWidth: 1,
-    borderRadius: radius.pill,
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    elevation: 10,
-  },
-  // The pill's one action fills it. The mark is a circle in a round end: 8 px inside the pill's 4, as far from the end as from the top.
-  ask: { paddingLeft: PILL.pad + 8, paddingRight: PILL.pad + 14, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  askText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
-  // The keyboard's ring: 2 px, where the action's own edge is, 4 px inside the pill.
-  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -(PILL.pad + 2) } as ViewStyle,
+  pill: { height: PILL.height, padding: PILL.pad - 1, borderWidth: 1, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', elevation: 10 },
+  // One divider after Ask Rx: 1 px by 20, white at 22%, 4 px clear each side.
+  divider: { width: 1, height: 20, marginHorizontal: 4, opacity: 0.22 },
 });

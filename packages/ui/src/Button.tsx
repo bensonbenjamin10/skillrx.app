@@ -66,6 +66,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
       accessibilityRole={accessibilityRole}
       accessibilityState={state}
       {...(expanded === undefined ? null : { 'aria-expanded': expanded })}
+      {...(accessibilityRole === 'radio' ? { 'aria-checked': !!selected } : null)}
       accessibilityLabel={accessibilityLabel ?? (hint ? `${label}, ${hint}` : undefined)}
       accessibilityHint={accessibilityHint}
       testID={testID}

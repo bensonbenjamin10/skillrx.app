@@ -671,12 +671,11 @@ Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts`
 one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
 sending a word of the note: on the web from the browser's selection (`domSelection.ts`; a run drawn differently from
 its stored text carries the stored text), in the apps by a long press on the whole part. What can be done with the
-selection is on one dark pill docked at the foot of the note (`SelectionBar`, in the reader's pill slot,
+selection is on one dark pill docked at the foot of the note (`pill/SelectionPill`, in the reader's pill slot,
 `READER_PILL` in the layout seam; D-63, which replaced the bar that floated above the words): centred on the note's
 column, 30 px above the screen's bottom edge, or 12 px above whatever is docked under the note (Rx's strip, the docked
-card), the same at every size. Each action is a mark and a word; Ask Rx is led by the circle Rx mark (D-58), and is the
-only action until Highlight and Save section are built; while it holds one action the whole pill is that action (the
-pointer and the press lighten all of it). On the web the pill waits while the selection is being dragged and rises
+card), the same at every size. Each action is a mark and a word: Ask Rx, led by the circle Rx mark (D-58), then one
+divider, then Highlight and Save section (D-65; below). On the web the pill waits while the selection is being dragged and rises
 when the doctor lets go; it goes when the selection does, when every selected word is scrolled out of sight, and on
 Esc (which lets the selection go while the keyboard is on the page, in the note or on the pill; Esc in a menu, a
 sheet or the top bar is that thing's own). Tab from a selection goes to the pill first, and a screen reader is told
@@ -826,8 +825,42 @@ closed while its toast is up (the toast waits while the pointer or the keyboard 
 time; a failure of the removal sent as the doctor leaves the note is not said; a highlight on a block type with no
 name here (a question) reads "The note has changed here". **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
 typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
-highlighter, My marks across notes, and the new reader layout the boards draw round it (one Contents button, the
-list that gives way).
+highlighter of the pen (Highlight in the selection pill is built, below), My marks across notes, and the new reader
+layout the boards draw round it (one Contents button, the list that gives way).
+
+**Highlight and Save section in the selection pill** (R1-72; D-63, D-65; boards AskRxSelectPhone and its states,
+SavedSavePhone, SavedStates; rules `design/reviews/ask-rx-selection-bar/spec.md` 6, 7, 19, 23, 25 and
+`design/reviews/saved-more-states/spec.md` 2, 3, 5, 10, 11; `reader/pill/*`, `reader/marks/highlighter.ts`,
+`useHighlighter.ts`, `apps/learner/src/saved/*`). Flow: a doctor selects words in the note → the pill offers Ask Rx,
+Highlight and Save section → **Highlight** sends the selection as the doctor's own highlight
+(`PUT /v1/learning/highlights/batches/:batchId`, `origin: doctor`), the words turn yellow when the server says they are
+kept, and a dark line says "Highlighted." with Undo for about 6 seconds (Undo is the batch's `DELETE`) → **Save
+section** opens "Save this section" for the section the selection is in (`sectionAt`): what is saved (`Section · the
+note` over the section's name), the doctor's labels as chips, their own line, Save (`PUT /v1/saved/items/:id`); a
+section saved already opens as "Your saved section" with Remove (`DELETE`, then "Removed from Saved." with Undo,
+`POST …/restore`) and Save changes (`PATCH`). Both actions let go of the selection as they are taken, so what answers
+stands alone where the pill was. **The pill's words** give way to the room (`pillFit.ts`): "Save section" where the
+pill fits with 8 px to spare (a 412 window), "Save" on narrower phones, Highlight and Save as icons alone at about 320
+or with very large system type; names for a screen reader never shorten. On the web it is a toolbar named "Selected
+text": Tab reaches it, the arrow keys, Home and End move along it. **What was not highlighted** is said on the amber
+line in the same place: "Not saved. This note is full." with "My marks", "Not saved. This note was updated." with
+"Reload", "Not saved. You’re offline.", "Not saved. Something went wrong." (a call with no answer is undone on the
+server, `useBury`, so a late arrival keeps nothing), "Not saved. This can’t be saved."; an Undo that fails says "Not
+undone. The highlight is still there." and keeps its Undo until it works. **The save sheet** (`saved/SaveSheet`, the
+house `Sheet`: a bottom sheet on a phone, the centred card on a tablet and the web, in the reading theme's colours)
+reads `GET /v1/saved` as it opens (labels, and whether this section is saved); a doctor with no label is offered
+"Night before", "Ward round" and "Confusing", each made (`POST /v1/saved/labels`) only when something is saved under
+it; every call keeps its id, so "Try again" is a replay. States: loading (two placeholders, Save off), labels not
+read ("Couldn’t load your labels." with Try again), save failed ("Couldn’t save. Your label and line are kept." with
+Try again), 300 saved (the grey line, "Not now"), the note changed under the doctor (`NOT_FOUND`: the amber strip and
+Close), remove failed ("Couldn’t remove it. It is still saved."). One toast at a time in the reader (`noteToasts.ts`);
+a toast under a pointer at rest is not held (it counts a pointer only once it moves on it). **Not built yet, approved
+14 Dec 2026** (`design/reviews/save-highlight-pill/spec.md`; LEDGER R1-73): naming a new label in the sheet, the
+suggestions' hollow dot and line, "Saved to" with the label's name and "Open Saved", the pill reading "Saved" on a
+saved section, Highlight turning yellow at once, and "Already highlighted." with Remove. Until then the line after
+Save reads "Saved." or "Changes saved.", and words already highlighted answer "Already highlighted." with no action.
+Library › Saved (the list, the labels screen, an opened item) is the second builder's, under `src/library`, on these
+pieces.
 
 **Answers with a picture or a video** (R1-50; ADR-0009 section 6a; boards Rx2PicturePhone, Rx2PictureTablet,
 Rx2VideoPhone, Rx2VideoWeb, Rx2States2; `reader/rx/showMe.ts` `mediaStep`, `RxClipCard`, `RxClipRow`,
