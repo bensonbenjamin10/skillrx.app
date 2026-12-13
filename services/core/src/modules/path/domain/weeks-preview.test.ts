@@ -365,6 +365,9 @@ describe('what the preview refuses, and how much it holds', () => {
     // Two a day: no more than the cap, whatever the four weeks hold.
     const two = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { ...book, dailyMinutes: 30 });
     expect([two.moves.length, two.movesSummary!.count, two.movesSummary!.more]).toEqual([WEEKS_MOVES_LISTED, 476, '436 more after Mon 4 Jan']);
+    // Three a day: the cap stops within Tue 29 Dec, so the rest are "from" that day, not after it.
+    const three = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { ...book, dailyMinutes: 45 });
+    expect([three.moves.at(-1)!.to, three.movesSummary!.more]).toEqual(['2026-12-29', '435 more from Tue 29 Dec']);
     // A day off every Sunday for ten weeks changes ten weeks: eight are shown, from this one on.
     const sundays = see({ days: Array.from({ length: 10 }, (_, n) => ({ date: addDays('2026-12-13', 7 * n), minutes: 0 as const })), first: null }, {}, book);
     expect(sundays.afterWeeks.map((w) => w.week)).toEqual(Array.from({ length: WEEKS_AFTER_WEEKS }, (_, n) => n + 2));
