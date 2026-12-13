@@ -264,17 +264,16 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
 - **What the settings service owed is built** (R1-55, "Your weeks" below): `set` only up to the exam date; `firsts`
   oldest first with a part resolved to its topics' slugs; the Library browsing another subject passes no `firsts`;
   the switch preview keeps the days and drops what was chosen first; engagement sends nothing on a day off; Rx's
-  reason and the Path's pace line have words for a chosen topic and for set days. Still open: `dayOff` on the wire
-  (below), and the preview route.
+  reason and the Path's pace line have words for a chosen topic and for set days. `dayOff` is on the wire since
+  R1-141. Still open: the preview route.
 - **Laying the days (rule 3):** a day off holds nothing and is passed over; a short day holds what fits, a long day
   more. A topic that fills its day runs on through the days its minutes take, a day off among them not counted.
 - **Today:** `Plan.today` is `{ minutes, set, resumes }`: today's reading time, whether it differs from the daily
   time, and on a day off the next day with reading time. On a day off nothing is laid on today and the status is
   `dayOff`, whatever is read on it; `current` is the next unread topic. The order is `noTopics`, `pathDone`,
-  `dayOff`, `doneToday`, `ready`. **`dayOff` is not on the wire yet**: Today and the Path send it as `doneToday`
-  with the next topic (`wireStatus`, `today.ts`), and Today's `day.minutes` is 0. The flip belongs with the app's
-  day-off card (boards approved, D-53), in one PR: add `dayOff` to the status enums of `Today` and `PathPlan`,
-  delete `wireStatus`, and send `next` for `dayOff` too. No doctor can set a day before the app's sheet ships.
+  `dayOff`, `doneToday`, `ready`. Today and the Path send `dayOff` as it is (R1-141, D-53), with `next` the topic
+  the plan picks up with on `day.resumes` (the app's head start), and Today's `day.minutes` is 0. The app shows the
+  day card "A day off, as you planned", the short/long-day kicker and the week's rest mark.
 - **The count (rule 5), day by day at that day's minutes:**
   - A day off asks nothing and counts for no note in hand. What is read on it is extra: the first topics read take
     one owed topic off each (by the topic, whatever its length), and the rest is banked: a note that was in hand
