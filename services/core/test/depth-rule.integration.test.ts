@@ -6,6 +6,7 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AI, type AiPort } from '../src/modules/ai';
+import { SEARCH_INDEX, type SearchIndex } from '../src/modules/content/repository/search-index';
 import { INDEX_TICK_MS, SearchIndexer } from '../src/modules/content/service/search-indexer.service';
 import { AskRxService } from '../src/modules/learning/service/ask-rx.service';
 import { buildTestApp } from '../src/test-app';
@@ -175,6 +176,8 @@ describe('one depth rule: Search and Ask Rx show a doctor what the reader shows 
     expect((await tick()).depths).toBeGreaterThanOrEqual(before.n);
     expect(await rows()).toEqual(before);
     expect((await status()).segmentless).toBe(0);
+    // Filled once: the tick's own search for versions to fill no longer finds this note (it would come back every minute).
+    expect((await app.get<SearchIndex>(SEARCH_INDEX).segmentless(10_000)).map((v) => v.slug)).not.toContain(slug);
     expect(await notes(`${token} deeply`, doctors.practice)).toContain(DEEP);
     expect(await notes(`${token} deeply`, doctors.resident)).not.toContain(DEEP);
   });
