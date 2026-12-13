@@ -17,7 +17,7 @@ const PLANS: PublicPlansResponse = {
 };
 
 const render = async (plans: PublicPlansResponse | null) =>
-  renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => null }, now: new Date('2026-12-13T12:00:00Z') }));
+  renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null }, now: new Date('2026-12-13T12:00:00Z') }));
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('the home page', () => {
@@ -71,7 +71,7 @@ describe('the plans section at its edges', () => {
 
 describe('the live plan card', () => {
   const renderWith = async (preview: PublicPathPreview | null, plans: PublicPlansResponse | null = PLANS) =>
-    text(renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => preview }, now: new Date('2026-12-13T12:00:00Z') })));
+    text(renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => preview, pathPreviewFor: async () => preview }, now: new Date('2026-12-13T12:00:00Z') })));
 
   it('shows the server plan as "Your plan", with its answers to change', async () => {
     const t = await renderWith(PREVIEW);

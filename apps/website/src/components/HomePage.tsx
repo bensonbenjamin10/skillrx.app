@@ -16,7 +16,7 @@ import { WhySection } from './WhySection';
  */
 export async function HomePage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
   const links = appLinks(config.appUrl);
-  const [plans, preview] = await Promise.all([source.plans(), source.pathPreview(null)]);
+  const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
   const freeMinutes = freeMinutesOf(plans);
   return (
     <SiteShell links={links} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>

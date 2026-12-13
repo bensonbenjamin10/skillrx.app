@@ -23,7 +23,10 @@ for the bundle. Stores also forbid the native app from linking to web prices.
 2. **No credential, no database, one seam.** The site reads only the API's public routes (`/v1/public/*`), only on its
    own server, only through `@skillrx/api-client`, only cached when it is a GET, behind one port (`PublicSource`, `apps/website/src/data`) so a page
    never calls `fetch` itself and a test hands it a fake. A public read may be cached for five minutes. A read that
-   fails renders that section's own fallback, never an error page.
+   fails renders that section's own fallback, never an error page. One part of a page changes in the browser, the
+   plan card (R1-110, 13 Dec 2026): it calls only the site's own `/plan-preview/...` route, through one client
+   adapter (`src/data/preview-client.ts`); that route checks the choice against the preview's own options and reads
+   the API through the same port. The browser never calls the API.
 3. **The site claims only what is live.** Prices and plan benefits come from `GET /v1/public/plans`; a button that
    cannot work (checkout closed) is not shown. Until the public plan preview and the capped Ask Rx demo routes exist,
    the hero shows a stored real plan titled "Example plan" (the planner's output for one doctor on 13 Dec 2026) and

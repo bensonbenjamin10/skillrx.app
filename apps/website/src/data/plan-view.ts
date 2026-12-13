@@ -1,5 +1,14 @@
-import { NOT_GIVEN, type PublicPathPreview, type PublicPreviewParams } from '@skillrx/contracts';
+import type { PublicPathPreview, PublicPreviewParams } from '@skillrx/contracts';
 import type { PlanView } from './examples';
+
+/**
+ * "Not given" in a path of the preview: the contracts' NOT_GIVEN, repeated here so the browser's script does not pull
+ * in the contracts package (a test checks they agree).
+ */
+export const NOT_GIVEN = '-';
+
+/** A summary with its separators and "15 min" kept on one line each (design pass, finding 7). */
+export const unbroken = (s: string) => s.replace(/ · /g, '\u00a0· ').replace(/(\d+) min\b/g, '$1\u00a0min');
 
 /** The server's plan as the card shows it: every sentence is the server's (docs/domains/path.md, "The public preview"). */
 export const toPlanView = (p: PublicPathPreview): PlanView => ({

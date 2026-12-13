@@ -1,5 +1,8 @@
 import type { PublicPathPreview, PublicPlansResponse, PublicPreviewParams } from '@skillrx/contracts';
 
+/** A visitor's choice the API refused (VALIDATION_FAILED): theirs, not an outage. */
+export const REFUSED = 'refused' as const;
+
 /**
  * What the home page reads from the API, as one port (ADR-0020). The page never calls fetch itself: `apiSource` is
  * the adapter over @skillrx/api-client, and tests hand the page a fake. Every read can fail; the page then renders
@@ -10,8 +13,10 @@ import type { PublicPathPreview, PublicPlansResponse, PublicPreviewParams } from
  */
 export interface PublicSource {
   plans(): Promise<PublicPlansResponse | null>;
-  /** The plan for one choice, or the default choice (null). Null when the API cannot give it: the card falls back. */
-  pathPreview(choice: PublicPreviewParams | null): Promise<PublicPathPreview | null>;
+  /** The default plan. Null when the API cannot give one (or the last one is too old): the card falls back to the example. */
+  pathPreview(): Promise<PublicPathPreview | null>;
+  /** The plan for a visitor's choice; REFUSED when the catalogue does not offer it; null when the API cannot answer. */
+  pathPreviewFor(choice: PublicPreviewParams): Promise<PublicPathPreview | typeof REFUSED | null>;
 }
 
 /** The free daily reading, or null when the API is down or the server gives none: pages then word it without a number. */
