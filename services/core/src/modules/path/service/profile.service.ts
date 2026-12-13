@@ -6,6 +6,8 @@ import { ProgressService } from '../../learning';
 import { previewFor } from '../domain/preview';
 import { applyUpdate, current, stepOf, type CatalogueView, type ProfileState } from '../domain/profile';
 import { NOT_FINISHED, switchOf } from '../domain/switch';
+import { afterSwitch, withDailyWas } from '../domain/weeks';
+import type { WeeksEffect } from '../repository/plan-settings';
 import { PROFILES, REMINDERS, type Profiles, type Reminders, type ReminderSettings } from '../repository/profiles';
 import { PlanSources } from './plan-sources.service';
 
@@ -53,17 +55,36 @@ export class ProfileService {
       async (stored) => {
         const u = applyUpdate(stored, body, this.view, today, now);
         if (!u.ok) return { ok: false as const, refusal: u.message };
-        const sw = switchOf(stored && current(stored, this.view, today), u.state);
-        if (!sw) return { ok: true as const, state: u.state };
+        const before = stored && current(stored, this.view, today);
+        const sw = switchOf(before, u.state);
+        const weeks = before?.completedAt ? await this.weeksEffect(doctorId, before, u.state, sw !== null, timezone ?? null, now) : null;
+        if (!sw) return { ok: true as const, state: u.state, weeks };
         const finished = await this.progress.finished(doctorId);
         const topicsFinished = finished.filter((f) => f.completedAt >= sw.since).length;
-        return { ok: true as const, state: u.state, change: { from: sw.from, to: sw.to, topicsFinished } };
+        return { ok: true as const, state: u.state, change: { from: sw.from, to: sw.to, topicsFinished }, weeks };
       },
       now,
     );
     if (!r.ok) throw new AppError('VALIDATION_FAILED', r.refusal);
     if (timezone) await this.reminders.setTimezone(doctorId, timezone, now);
     return { profile: await this.toWire(r.state, await this.reminders.settings(doctorId), now) };
+  }
+
+  /**
+   * What a finished doctor's save does to their "Your weeks" settings (ADR-0018), on their reading day: a new daily
+   * time is recorded as it was for the days gone by, so those days are judged by what Today asked on them; a switch
+   * drops what was first and the set days after the new exam date. Either moves the version, so a change to the
+   * weeks shown before the save cannot land after it, and forgets the settings kept for Undo: the version they
+   * belonged to is gone. Null: the save changes neither.
+   */
+  private async weeksEffect(doctorId: string, before: ProfileState, after: ProfileState, switched: boolean, zone: string | null, now: Date): Promise<WeeksEffect | null> {
+    const dailyWas = before.dailyMinutes && after.dailyMinutes !== before.dailyMinutes ? before.dailyMinutes : null;
+    if (!switched && !dailyWas) return null;
+    const day = readingDate(now, zone ?? (await this.reminders.settings(doctorId)).timezone ?? INDIA_TIME_ZONE);
+    return (kept) => {
+      const recorded = dailyWas ? withDailyWas(kept, day, dailyWas) : kept;
+      return switched ? afterSwitch(recorded, day, after.targetDate ?? day) : { ...recorded, previous: null, version: recorded.version + 1 };
+    };
   }
 
   /**

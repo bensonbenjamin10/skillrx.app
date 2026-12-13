@@ -220,7 +220,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
 | identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
-| path | `profiles`, `goal_changes` | nothing |
+| path | `profiles`, `plan_settings`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
 | engagement | `reminders` | nothing |

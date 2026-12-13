@@ -30,6 +30,8 @@ export interface PlanDates {
   start: string;
   /** The week of the plan today falls in (1 is its first week). */
   week: number;
+  /** The moment these dates were read at. */
+  at: Date;
 }
 
 export function planDates(planStartedAt: Date, timezone: string | null, now: Date): PlanDates {
@@ -39,5 +41,5 @@ export function planDates(planStartedAt: Date, timezone: string | null, now: Dat
   const today = readingDate(now, tz);
   const started = readingDate(planStartedAt, tz);
   const start = started < today ? started : today;
-  return { tz, today, start, week: Math.floor(Math.max(0, daysBetween(start, today)) / 7) + 1 };
+  return { tz, today, start, week: Math.floor(Math.max(0, daysBetween(start, today)) / 7) + 1, at: now };
 }

@@ -12,9 +12,12 @@ export interface DayWork {
   topic: { title: string; minutes: number } | null;
 }
 
-/** Today's work, or null when the doctor is done for today (or has no Today): no reminder then. */
+/**
+ * Today's work, or null when the doctor is done for today (or has no Today): no reminder then. Nor on a day the
+ * doctor set off (Your weeks): cards may wait, but nothing is asked that day.
+ */
 export function workOf(today: Today | null): DayWork | null {
-  if (!today) return null;
+  if (!today || today.day?.minutes === 0) return null;
   const cards = today.recall?.cards ?? 0;
   const topic = today.status === 'ready' && today.session ? { title: today.session.topic.title, minutes: today.session.topic.minutes } : null;
   if (!cards && !topic) return null;
