@@ -132,6 +132,24 @@ function expand(days: WeeksSettingsBody['days'], first: string, last: string): {
   return { ok: true, days: out };
 }
 
+/**
+ * The days a body says that can still be set (tomorrow to the last day of the window), a date each, in date order;
+ * `twice`: the first date it says twice. What a preview reads a proposal by.
+ */
+export function saidAhead(days: WeeksSettingsBody['days'], c: Pick<WeeksContext, 'today' | 'exam'>): { ok: true; days: Map<string, number> } | { ok: false; twice: string } {
+  const { from, to } = windowOf(c);
+  const said = expand(days, from, to);
+  if (!said.ok) return said;
+  return { ok: true, days: new Map([...said.days].filter(([date]) => date <= to).sort(([a], [b]) => a.localeCompare(b))) };
+}
+
+/**
+ * Whether free reading refuses these minutes on a date: above the limit, and above what the day holds now and what
+ * it held before the doctor's last write (a kept longer day may stay or come down, and an Undo may put one back).
+ */
+export const overLimit = (s: StoredWeeks, date: string, minutes: number, limit: number | null): boolean =>
+  limit !== null && minutes > limit && minutes > Math.max(s.days.find((d) => d.date === date)?.minutes ?? 0, heldBefore(s, date));
+
 export type DaysRefusal = { code: 'VALIDATION_FAILED' | 'NEEDS_SUBSCRIPTION'; message: string };
 
 /**
@@ -146,7 +164,6 @@ export function daysAfter(s: StoredWeeks, body: WeeksSettingsBody['days'], c: We
   const { to } = windowOf(c);
   const said = expand(body, addDays(c.today, -LOOK_BACK_DAYS), to);
   if (!said.ok) return { ok: false, refusal: { code: 'VALIDATION_FAILED', message: `days: ${said.twice} is said twice` } };
-  const kept = new Map(s.days.map((d) => [d.date, d.minutes] as const));
   const skipped: string[] = [];
   const yearAgo = addDays(c.today, -KEEP_DAYS);
   const since = c.start < yearAgo ? c.start : yearAgo;
@@ -157,7 +174,7 @@ export function daysAfter(s: StoredWeeks, body: WeeksSettingsBody['days'], c: We
       continue;
     }
     if (date > to) return { ok: false, refusal: { code: 'VALIDATION_FAILED', message: `days: ${date} is after ${to}, the last day that can be set` } };
-    if (c.limit !== null && minutes > c.limit && minutes > Math.max(kept.get(date) ?? 0, heldBefore(s, date)))
+    if (overLimit(s, date, minutes, c.limit))
       return { ok: false, refusal: { code: 'NEEDS_SUBSCRIPTION', message: `A day longer than ${c.limit} min needs a subscription.` } };
     if (minutes !== c.dailyMinutes) next.push({ date, minutes });
   }
