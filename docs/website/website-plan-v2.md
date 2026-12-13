@@ -4,7 +4,7 @@
 answered below; "R#" marks where). Benson read this plan on 13 Dec 2026 ("liked the plan", 18:01 IST) and it is the
 plan [ADR-0020](../adr/ADR-0020-the-public-website-is-its-own-next-app.md) builds on.
 
-This is the plan as approved. Decisions taken since are in the Decision Log (Drive, "01 Plan & Decisions"), not here:
+This is the plan as approved, with two notes added on 14 Dec 2026 (marked "added 14 Dec"). Decisions taken since are in the Decision Log (Drive, "01 Plan & Decisions"), not here:
 D-58 and D-60 (identity and the round 3 home page), D-61 (no doctor names), D-62 (skillrx.app for the site,
 app.skillrx.app for the app), D-66 (the Ask Rx demo cap), D-71 (launch pages and demo states), D-72 (cookie consent and
 privacy text), D-73 (the explainer film, W1b). The Drive copy is the doc "SkillRx public website: plan and decisions".
@@ -55,7 +55,7 @@ done stays off the page. On 13 Dec 2026 that meant:
 | --- | --- | --- |
 | A plan to your exam date, Today, recall | built | yes |
 | Ask Rx about a line, answered only from your notes, with the section | built (R1-40) | yes |
-| Fall behind and the plan re-lays from today (D-46) | in build (R1-42) | only once merged |
+| Fall behind and the plan re-lays from today (D-46) | in build (R1-42; done since) | only once merged |
 | Rx checks your typed recall answer | in review (R1-26) | only once merged |
 | Rx highlights the line and plays the video range on screen (ADR-0009) | mostly not built | no ("coming" at most) |
 | Pen, Listen, live classes | not built | no |
@@ -91,7 +91,7 @@ forgotten. **Name rule:** always written "Rx", always spoken "Rex".
 | Refunds and cancellation | /refunds | Web plans and store plans |
 | Shipping and delivery | /delivery | Razorpay asks even for digital plans: access opens at once, on every device |
 | Delete my account | /delete-account | Published only once deletion exists (R4, section 8) |
-| Get the app | /app | Web now; store badges once listed |
+| Get the app | /app (built as /get-the-app, R1-59) | Web now; store badges once listed |
 | Not found | /404 | |
 
 **W1b, the full story:** How it works (/how-it-works), How notes are made (/notes), the explainer film, and the try-it
@@ -124,7 +124,7 @@ lays the path to the exam date; tonight is one topic, 18 minutes; Ask Rx about a
 two minutes of recall on the walk to the ward. Each beat is only what has shipped when it is made (re-planning goes in
 once D-46 merges). Captions write "Rx", the voice says "Rex". Muted until tapped, a poster that reads on its own, a
 transcript, lazy-loaded. Drawn by us; any generated frame is redrawn, and the tool's commercial terms are checked; no
-real hospital or college marks. Script and storyboard come to Benson before production. (LEDGER R1-116.)
+real hospital or college marks. Script and storyboard come to Benson before production. (Added 14 Dec: Benson asked for the film; LEDGER R1-116.)
 
 ### Try-it block (W1b, only if decision 3 allows)
 
@@ -170,7 +170,7 @@ the app. Options B (app under a path on one host) and C (site at www.) were reje
 
 Decisions: (1) domain, option A (decided, D-62); (2) naming Harrison's on the site (legal); (3) note text on the open
 web; (4) who stands behind SkillRx (no doctor names, D-61); (5) light only; (6) measurement (D-68, D-72); (7) the USP
-line; (8) the explainer film: go ahead with a script and storyboard for W1b (Benson asked for it 14 Dec 2026; D-73).
+line; (8) the explainer film: go ahead with a script and storyboard for W1b (added 14 Dec: Benson asked for it; D-73).
 
 To supply: legal entity, address, GSTIN, support email and WhatsApp, Grievance Officer; terms, privacy, refund and
 delivery text; when the store apps are expected; launch market and pricing (D-20).
