@@ -103,14 +103,17 @@ Breadth items (below the line) start only when the spine is walkable end to end.
 - **Re-import the five Medicine topics with `rowHeaders` (round 4, R4-01; R1-03):** re-import and publish each with sign-off once core with the tolerant read schema is deployed (`docs/domains/content.md`, "Additive fields"). Until then tables on phones scroll rather than show row cards.
 - Deferred review items recorded in the rows above are accepted.
 
-## Decisions and standing items (Benson, 12 and 13 Dec 2026; Decision Log D-32 to D-62)
+## Decisions and standing items (Benson, 12 to 14 Dec 2026; Decision Log D-32 to D-69)
 
 The Decision Log (Drive) holds the full wording of each; this list is what a builder must not miss.
 
 - **Merging:** each stream merges its own PR once a separate review is done and CI is green, with no approval card
   (D-42; full rule: CLAUDE.md section 7). Publishing notes to learners stays with Benson. Staging is a demo: media
   goes in without his check; he checks correctness before production (D-44).
-- **Parallel streams (13 Dec):** the main build is the only stream merging learner-app screen code; the server stream
+- **Parallel streams (D-69):** learner-app screen code is merged by folder ownership. The main build owns
+  `apps/learner/src/reader/**` and the reader frame in `packages/ui` (`ReaderScreen`, `Sheet`, `ContentsDrawer`); the
+  second builder ("Build Me, Plan and Library screens", R1-140 to R1-159) owns `apps/learner/src/{me,path,today,library}/**`
+  and their `apps/learner/app` routes; every other learner folder stays with the main build. The server stream
   owns `services/core` work for Rx, Search, Saved, Plan with Rx and account deletion; the website stream owns
   `apps/website`; design and website planning write no app code.
 - **Boards:** every new board gets a separate reviewer and a separate design (UI/UX) reviewer before Benson sees it,
