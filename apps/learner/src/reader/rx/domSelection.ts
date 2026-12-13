@@ -145,6 +145,24 @@ export function focusIn(id: string): void {
   if (el && !el.contains(document.activeElement)) el.focus();
 }
 
+/**
+ * The keyboard's place when the thing it was on has gone from the page (a row that was removed, a toast that left):
+ * the element `id`, so its Esc and Tab still work. Does nothing while the keyboard is on something.
+ */
+export function focusIfLost(id: string): void {
+  const at = document.activeElement;
+  if (!at || at === document.body) document.getElementById(id)?.focus();
+}
+
+/** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */
+export function rememberFocus(): () => void {
+  const from = document.activeElement;
+  return () => {
+    const at = document.activeElement;
+    if (from instanceof HTMLElement && from.isConnected && (!at || at === document.body)) from.focus();
+  };
+}
+
 /** The words of a part as the page holds them (for the quote when Ask Rx reopens on a reloaded note); '' if it is not there. */
 export function partText(a: { block: string; part?: string; cell?: number }): string {
   const all = Array.from(document.querySelectorAll<HTMLElement>(PART));

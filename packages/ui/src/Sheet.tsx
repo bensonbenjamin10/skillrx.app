@@ -27,6 +27,8 @@ export interface SheetProps {
   onDismiss?: () => void;
   /** The content draws the ✕ itself, beside its own title (Ask Rx's header): the sheet draws none and leaves no room for one. */
   ownClose?: boolean;
+  /** A phone's sheet is as tall as a sheet may be whatever is in it (My marks: a list that grows and shrinks under the hand). */
+  tall?: boolean;
   children: ReactNode;
 }
 
@@ -36,7 +38,7 @@ export interface SheetProps {
  * the safe area under a phone's sheet and the card's padding; the content lays itself out inside (a ScrollView may
  * fill it: the card never grows past 90% of the window). No sheet sizes itself.
  */
-export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, children }: SheetProps) {
+export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, tall, children }: SheetProps) {
   const l = useSheetLayout();
   const { bottom } = useSafeAreaInsets();
   const phone = l.kind === 'sheet';
@@ -56,6 +58,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
             phone ? styles.sheet : styles.card,
             { width: l.width, backgroundColor: colors.surface, paddingHorizontal: l.gutter, paddingBottom: phone ? space.xl + bottom : space.xxl },
             ownClose && !phone ? styles.ownClose : null,
+            tall && phone ? styles.tall : null,
           ]}
         >
           {phone ? (
@@ -87,6 +90,7 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   ownClose: { paddingTop: space.xl },
+  tall: { height: '90%' },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3 },
 });

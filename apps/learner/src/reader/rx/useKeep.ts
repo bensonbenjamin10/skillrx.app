@@ -2,7 +2,8 @@ import { ApiCallError } from '@skillrx/api-client';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useSession } from '../../session/context';
 import { newAttemptId } from '../model';
-import { allKept, batchOf, faultOf, FAULTS, FLOAT, lineOf, replyOf, sentLabel, shownState, stateOf, toastOf, type Batch, type KeepLine, type KeepState, type SentLabel } from './keep';
+import { afterRoom, allKept, batchOf, faultOf, FAULTS, FLOAT, lineOf, replyOf, sentLabel, shownState, stateOf, toastOf, type Batch, type KeepLine, type KeepState, type SentLabel } from './keep';
+import type { NoteToasts } from '../noteToasts';
 import type { KeptMarks } from './kept';
 import type { Show } from './showMe';
 import type { HighlightList } from './useHighlights';
@@ -39,6 +40,12 @@ interface Args {
   list: HighlightList;
   /** The doctor's highlights the note draws. */
   kept: KeptMarks;
+  /** How many removals in My marks the server has taken since the note opened. */
+  freed: number;
+  /** The reader's toasts: one at a time, and this slot says what My marks could not once it closed. */
+  toasts: NoteToasts;
+  /** Opens My marks (the row's link when the note is full). */
+  onMarks: () => void;
 }
 
 const failure = (e: unknown, online: boolean) => faultOf(e instanceof ApiCallError ? e : { code: 'BAD_RESPONSE', status: 0 }, online);
@@ -53,14 +60,28 @@ const TRIES = 3;
  * Rx is done with a keep still in doubt, the call is undone on the server, so one that arrives late keeps nothing and
  * "Not kept" stays true. Undo takes back only what its call added.
  */
-export function useKeep({ slug, version, show, online, list, kept }: Args) {
+export function useKeep({ slug, version, show, online, list, kept, freed, toasts, onMarks }: Args) {
   const { client } = useSession();
   const [last, setState] = useState<KeepState>({ at: 'offer' });
   // Marks kept from an earlier show of the same answer are kept still: the row says so, and does not offer them again.
   const all = useMemo(() => !!show && allKept(show, [...kept.words, ...kept.whole, ...kept.labels].map((k) => k.anchor)), [show, kept]);
   const state = shownState(last, all);
+  // A mark removed in My marks, once the server has taken the removal, makes room: a row that said the note is full offers "Keep them" again.
+  useEffect(() => {
+    if (freed > 0) setState(afterRoom);
+  }, [freed]);
   const keys = useRef(false);
-  const [floating, setFloating] = useState<KeepFloating | null>(null);
+  const [floating, setFloat] = useState<KeepFloating | null>(null);
+  /** Another toast took the slot: this one goes, and what it said stays done. A line that waits for its Undo ("Not undone") stays. */
+  const yieldSlot = useCallback(() => setFloat((f) => (f?.kind === 'amber' && f.stays ? f : null)), []);
+  const setFloating = useCallback(
+    (f: KeepFloating | null) => {
+      if (f) toasts.take(yieldSlot);
+      setFloat(f);
+    },
+    [toasts, yieldSlot],
+  );
+  useEffect(() => toasts.listen((line) => setFloating({ kind: 'amber', ...line, undo: null, stays: false })), [toasts, setFloating]);
   const turn = show?.turn ?? null;
   /** What the callbacks of a call read when it answers: the show then on screen, and whether the device is online. */
   const now = useRef({ turn, online, state: last });
@@ -166,15 +187,16 @@ export function useKeep({ slug, version, show, online, list, kept }: Args) {
       if (line.link === 'keep') keep();
       else if (line.link === 'again' && j) send(j);
       else if (line.link === 'undo' && j?.undo) undo(j.undo, byKeys);
+      else if (line.link === 'marks') onMarks();
     },
-    [line.link, keep, send, undo],
+    [line.link, keep, send, undo, onMarks],
   );
 
   return {
     /** The strip's last row, for a show that lit something that goes when Rx is done. */
     row: { line, onLink, keys } satisfies KeepRow,
     floating,
-    onFloatDone: useCallback(() => setFloating(null), []),
+    onFloatDone: useCallback(() => setFloating(null), [setFloating]),
     onFloatUndo: undo,
   };
 }
