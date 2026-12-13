@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { makeNoteToasts as fresh } from './noteToasts';
+import { makeNoteToasts as fresh, takesTap } from './noteToasts';
 
 describe('the reader shows one toast at a time', () => {
   it('a new toast tells the one standing to go, once', () => {
@@ -31,5 +31,13 @@ describe('the reader shows one toast at a time', () => {
     stop();
     t.say({ lead: 'Not removed.', text: 'You’re offline.' });
     expect(hear).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a line’s action', () => {
+  it('takes no tap in its first 400 ms: the second tap of a double tap on the pill cannot undo what the first did', () => {
+    expect(takesTap(1000, 1000)).toBe(false);
+    expect(takesTap(1000, 1399)).toBe(false);
+    expect(takesTap(1000, 1400)).toBe(true);
   });
 });
