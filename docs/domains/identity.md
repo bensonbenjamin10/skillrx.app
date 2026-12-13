@@ -318,10 +318,14 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   `CODE_EXPIRED` (ask for a new one).
 - `termsVersion` must equal the server's `TERMS_VERSION`, or verify returns `TERMS_OUTDATED` (409) before the code is
   checked. An installed app then fetches `GET /v1/terms`, shows them, and retries.
-- **Where the terms and the privacy policy are read.** `https://skillrx.app/terms/<version>` and
-  `https://skillrx.app/privacy`, plain HTML pages served by the learner web's own server (`apps/learner/serve.mjs`,
-  listed in `apps/learner/legal-pages.json`, files in `apps/learner/public/legal/`), never the app shell. Installed
-  apps keep these addresses for good, so an address in that list never moves and an old terms version keeps its
+- **Where the terms and the privacy policy are read.** The text has one copy, in `apps/learner/public/legal/`
+  (listed in `apps/learner/legal-pages.json`). The learner web's own server serves each file as a plain HTML page at
+  `/terms/<version>` and `/privacy` (`apps/learner/serve.mjs`), never the app shell. Since the domain move (13 Dec
+  2026) `skillrx.app` is the public website: it lays the same text out in its legal layout at those addresses,
+  fetching the app's file for each request (`apps/website/src/legal`, R1-114), and sends the visitor to the app's own
+  page whenever it cannot read the file whole. A change to these files must still pass
+  `apps/website/src/legal/parse.test.ts` (the site's reader takes only the tags and links it knows). Installed apps
+  keep these addresses for good, so an address in that list never moves and an old terms version keeps its
   page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). **Both pages are
   placeholders today** (R1-45): they say the text is not published yet, and are marked `noindex`. The text comes from
   Benson or a reviewed draft (website plan v2, section 9); until it is in, a doctor who signs up accepts terms they

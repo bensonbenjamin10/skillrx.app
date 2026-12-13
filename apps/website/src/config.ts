@@ -1,3 +1,5 @@
+import { TERMS_VERSION } from '@skillrx/contracts';
+
 /**
  * The site's settings, read on the server only. One is a secret, the demo's key; it never reaches the browser.
  *
@@ -92,6 +94,6 @@ export const sitePaths = {
   app: '/get-the-app',
   contact: '/contact',
   /** The legal pages, laid out by the site from the app's own text (src/legal); the terms keep their versioned address. */
-  terms: '/terms/2026-12-10',
+  terms: `/terms/${TERMS_VERSION}`,
   privacy: '/privacy',
 } as const;

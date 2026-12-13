@@ -37,3 +37,19 @@ describe('reading the app’s legal pages', () => {
     expect(parseLegal(page('<h2>1. A</h2><p><a href="http://x.org">W</a></p>'))).toBeNull();
   });
 });
+
+describe('the reader’s edges', () => {
+  it('gives every section an id clear of the site’s own, and numbers repeats', () => {
+    const d = parseLegal(page('<h2>1. Main</h2><p>a</p><h2>7. Main</h2><p>b</p>'))!;
+    expect(d.sections.map((s) => s.id)).toEqual(['s-main', 's-main-2']);
+  });
+
+  it('refuses headings with markup, bad character references, and reads robots in any order', () => {
+    expect(parseLegal(page('<h2 onclick="x()">A</h2><p>a</p>'))).toBeNull();
+    expect(parseLegal(page('<h2>A<a href="/privacy">b</a></h2><p>a</p>'))).toBeNull();
+    expect(parseLegal(page('<h2>A</h2><p>&#99999999;</p>'))).toBeNull();
+    expect(parseLegal(page('<h2>A</h2><p>&#0;</p>'))).toBeNull();
+    const html = '<html><head><meta content="noindex" name="robots"></head><body><main><h1>T</h1><h2>A</h2><p>a</p></main></body></html>';
+    expect(parseLegal(html)!.noindex).toBe(true);
+  });
+});

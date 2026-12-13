@@ -16,20 +16,35 @@ const TIMEOUT_MS = 2500;
  * visitor to the app's own page. One request per page view, shared by the metadata and the page (React cache).
  */
 export const legalDoc = cache(async (appUrl: string, siteUrl: string, file: string): Promise<LegalDoc | null> => {
-  let base: URL;
-  try {
-    base = new URL(appUrl);
-  } catch {
+  const started = Date.now();
+  const fail = (code: string) => {
+    console.warn(`website.legal_unavailable code=${code} file=${file} ms=${Date.now() - started}`);
     return null;
-  }
+  };
+  const base = appOrigin(appUrl, siteUrl);
   // The site must never read its own pages for this: that would loop.
-  if (base.origin === new URL(siteUrl).origin) return null;
+  if (!base) return fail('CONFIG');
+  let res: Response;
   try {
-    const res = await fetch(new URL(file, base), { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (!res.ok || !(res.headers.get('content-type') ?? '').includes('text/html')) return null;
-    return parseLegal(await res.text());
+    res = await fetch(new URL(file, base), { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch (e) {
+    return fail(e instanceof Error && e.name === 'TimeoutError' ? 'TIMEOUT' : 'NETWORK');
+  }
+  if (!res.ok) return fail(`HTTP_${res.status}`);
+  if (!(res.headers.get('content-type') ?? '').includes('text/html')) return fail('TYPE');
+  const doc = parseLegal(await res.text().catch(() => ''));
+  return doc ?? fail('PARSE');
+});
+
+/** The app's origin when it is an absolute http(s) address other than the site's own; null otherwise. */
+export function appOrigin(appUrl: string, siteUrl: string, requestHost?: string | null): string | null {
+  try {
+    const app = new URL(appUrl);
+    if (app.protocol !== 'https:' && app.protocol !== 'http:') return null;
+    if (app.origin === new URL(siteUrl).origin) return null;
+    if (requestHost && app.host === requestHost) return null;
+    return app.origin;
   } catch {
-    console.warn('website.legal_unavailable');
     return null;
   }
-});
+}

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { LegalPage } from '../components/LegalPage';
 import { readConfig } from '../config';
 import { apiSource } from '../data/api-source';
 import { pageMetadata } from '../seo/metadata';
-import { legalDoc } from './source';
+import { appOrigin, legalDoc } from './source';
 
 const DESCRIPTION: Record<string, string> = {
   '/privacy': 'What SkillRx collects, why, who else sees it, and what you can do about it.',
@@ -24,8 +25,10 @@ export async function legalPage(path: string, file: string, missing: 'app' | 'no
   const config = readConfig();
   const doc = await legalDoc(config.appUrl, config.siteUrl, file);
   if (!doc) {
-    if (missing === 'notFound') notFound();
-    redirect(`${config.appUrl.replace(/\/$/, '')}${path}`);
+    // Only to an app that is not this site: a missing or wrong SKILLRX_APP_URL must never send a visitor round in a loop.
+    const app = missing === 'app' ? appOrigin(config.appUrl, config.siteUrl, (await headers()).get('host')) : null;
+    if (!app) notFound();
+    redirect(`${app}${path}`);
   }
   return <LegalPage config={config} source={apiSource(config.apiUrl)} now={new Date()} doc={doc} />;
 }

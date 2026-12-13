@@ -21,19 +21,39 @@ export function LegalToc({ sections }: { sections: { id: string; heading: string
       { rootMargin: '-80px 0px -55% 0px' },
     );
     els.forEach((e) => watch.observe(e));
-    return () => watch.disconnect();
+    // At the foot of the page the last sections can never reach the top: mark the last one there.
+    const atEnd = () => {
+      const last = sections[sections.length - 1];
+      if (last && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) setCurrent(last.id);
+    };
+    window.addEventListener('scroll', atEnd, { passive: true });
+    return () => {
+      watch.disconnect();
+      window.removeEventListener('scroll', atEnd);
+    };
   }, [sections]);
+
+  const pick = (id: string, fold?: HTMLDetailsElement | null) => {
+    setCurrent(id);
+    if (fold) fold.open = false;
+  };
 
   const links = (mark: boolean) =>
     sections.map((s) => (
-      <a key={s.id} href={`#${s.id}`} className={mark && s.id === current ? styles.tocCurrent : styles.tocLink} aria-current={mark && s.id === current ? 'location' : undefined}>
+      <a
+        key={s.id}
+        href={`#${s.id}`}
+        className={mark && s.id === current ? styles.tocCurrent : styles.tocLink}
+        aria-current={mark && s.id === current ? 'location' : undefined}
+        onClick={(e) => pick(s.id, mark ? null : e.currentTarget.closest('details'))}
+      >
         {s.heading}
       </a>
     ));
   return (
     <>
-      <nav aria-label="On this page" className={styles.toc}>
-        <p className={styles.tocTitle}>On this page</p>
+      <nav aria-labelledby="legal-toc-title" className={styles.toc}>
+        <p id="legal-toc-title" className={styles.tocTitle}>On this page</p>
         {links(true)}
       </nav>
       <details className={styles.tocFold}>

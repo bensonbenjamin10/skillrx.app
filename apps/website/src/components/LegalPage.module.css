@@ -7,11 +7,13 @@
 @media (min-width: 1024px) { .columns { flex-direction: row; align-items: flex-start; gap: 80px; } }
 .text { flex: 1 1 auto; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 16px; }
 .meta { font-size: 15px; line-height: 1.5; color: var(--muted); }
-.section { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; scroll-margin-top: 100px; }
-.h2 { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink); scroll-margin-top: 100px; }
+.section { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; scroll-margin-top: 96px; }
+.h2 { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink); scroll-margin-top: 96px; }
 @media (min-width: 600px) { .h2 { font-size: 22px; } }
 .p { font-size: 16px; line-height: 1.65; color: var(--text); overflow-wrap: anywhere; }
-.ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.65; color: var(--text); }
+.ul { margin: 0; padding-left: 22px; list-style: disc; font-size: 16px; line-height: 1.65; color: var(--text); }
+.ul li + li { margin-top: 6px; }
+.ul li::marker { color: var(--muted); }
 .p strong, .ul strong { color: var(--ink); font-weight: 600; }
 .p a, .ul a { color: var(--teal-text); font-weight: 600; }
 .p code, .ul code { font-size: .92em; }
@@ -21,7 +23,10 @@
 /* "On this page": beside the text from tablet sideways, a fold above it below that. */
 .toc { display: none; }
 @media (min-width: 1024px) {
-  .toc { display: flex; flex-direction: column; flex: none; width: 260px; position: sticky; top: 100px; }
+  .toc {
+    display: flex; flex-direction: column; flex: none; width: 260px; position: sticky; top: 100px;
+    max-height: calc(100vh - 124px); overflow-y: auto; overscroll-behavior: contain;
+  }
   .tocFold { display: none; }
 }
 .tocTitle { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

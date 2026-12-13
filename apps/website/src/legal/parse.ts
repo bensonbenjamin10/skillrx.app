@@ -27,7 +27,11 @@ const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"'
 const decode = (s: string): string | null => {
   let bad = false;
   const out = s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (_m, e: string) => {
-    if (e[0] === '#') return String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1)));
+    if (e[0] === '#') {
+      const cp = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+      if (!(cp > 0 && cp <= 0x10ffff) || (cp >= 0xd800 && cp <= 0xdfff)) { bad = true; return ''; }
+      return String.fromCodePoint(cp);
+    }
     const v = ENTITIES[e.toLowerCase()];
     if (v === undefined) bad = true;
     return v ?? '';
@@ -136,10 +140,17 @@ function block(n: Node): Block | 'skip' | null {
   return null;
 }
 
-const slug = (heading: string, i: number) => {
-  const s = heading.toLowerCase().replace(/^\d+\.\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return s ? `${s}` : `section-${i + 1}`;
+/** "s-" keeps a section's id clear of the site's own (main, plan, try-rx); a repeated heading gets -2, -3. */
+const slug = (heading: string, taken: Set<string>) => {
+  const base = `s-${heading.toLowerCase().replace(/^\d+\.\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'}`;
+  let id = base;
+  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+  taken.add(id);
+  return id;
 };
+/** Plain text only, with no attributes beyond the ones named: a heading or the version line holds nothing else. */
+const plain = (n: Exclude<Node, string>, attrs: string[]): string | null =>
+  only(n.attrs, attrs) && n.children.every((c) => typeof c === 'string') ? squash(text(n.children)) : null;
 
 export function parseLegal(html: string): LegalDoc | null {
   const nodes = tree(html);
@@ -148,15 +159,25 @@ export function parseLegal(html: string): LegalDoc | null {
   let meta: string | null = null;
   const lead: Block[] = [];
   const sections: LegalSection[] = [];
+  const taken = new Set<string>();
   for (const n of nodes) {
     if (typeof n === 'string') { if (n.trim()) return null; continue; }
     if (n.tag === 'a' && /\bbrand\b/.test(n.attrs.class ?? '')) continue; // the app page's own "SkillRx" link
-    if (n.tag === 'h1') { if (title !== null || sections.length) return null; title = squash(text(n.children)); continue; }
-    if (n.tag === 'p' && /\bmeta\b/.test(n.attrs.class ?? '') && meta === null && !sections.length) { meta = squash(text(n.children)); continue; }
+    if (n.tag === 'h1') {
+      if (title !== null || sections.length) return null;
+      title = plain(n, []);
+      if (!title) return null;
+      continue;
+    }
+    if (n.tag === 'p' && /\bmeta\b/.test(n.attrs.class ?? '') && meta === null && !sections.length) {
+      meta = plain(n, ['class']);
+      if (meta === null) return null;
+      continue;
+    }
     if (n.tag === 'h2') {
-      const heading = squash(text(n.children));
+      const heading = plain(n, []);
       if (!heading || title === null) return null;
-      sections.push({ id: slug(heading, sections.length), heading, blocks: [] });
+      sections.push({ id: slug(heading, taken), heading, blocks: [] });
       continue;
     }
     const b = block(n);
@@ -165,7 +186,7 @@ export function parseLegal(html: string): LegalDoc | null {
     (sections.length ? sections[sections.length - 1]!.blocks : lead).push(b);
   }
   if (!title || !sections.length || sections.some((s) => !s.blocks.length)) return null;
-  if (new Set(sections.map((s) => s.id)).size !== sections.length) return null;
-  const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+  // Any order of attributes; a robots line inside a comment still counts, which only ever keeps a page out of search.
+  const noindex = /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*noindex)[^>]*>/i.test(html);
   return { title, meta, lead, sections, noindex };
 }
