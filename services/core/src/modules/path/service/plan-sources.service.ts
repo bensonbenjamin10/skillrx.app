@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { readingDate, type BookToc, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
-import { orderTopics, noteMinutes, type Finished, type MapTopic } from '../domain/planner';
+import { noteMinutes, type Finished, type MapTopic } from '../domain/planner';
 
 /** The moment a note was first published; NaN when there is none or it cannot be read. */
 const liveAt = (since: string | null | undefined): number => (since ? Date.parse(since) : Number.NaN);
@@ -32,6 +32,12 @@ export function finishesOf(rows: ReadonlyArray<{ topicSlug: string; completedAt:
   return rows.map((f) => ({ slug: f.topicSlug, date: readingDate(f.completedAt, tz), at: f.completedAt.getTime(), readingSeconds: f.readingSeconds }));
 }
 
+/** One pass over `topics` at a stage's depth, or the `planned` pass while the live notes add up to less (`provisional`). */
+export function passOf(topics: readonly MapTopic[], segment: SegmentId, planned: number): { minutes: number; provisional: boolean } {
+  const live = topics.reduce((s, t) => s + noteMinutes(t, segment), 0);
+  return live >= planned ? { minutes: live, provisional: false } : { minutes: planned, provisional: true };
+}
+
 /**
  * The planner's inputs from other contexts: the live topic map of the doctor's textbook (content, through its
  * exported service) and the curriculum's planned pass. Never another context's tables.
@@ -58,8 +64,6 @@ export class PlanSources {
    * pass while the published notes add up to less (then `provisional`).
    */
   async pass(specialtyId: string | null, segment: SegmentId): Promise<{ minutes: number; provisional: boolean }> {
-    const live = orderTopics(await this.topics(specialtyId), null).reduce((s, t) => s + noteMinutes(t, segment), 0);
-    const planned = this.catalogue.plannedPassMinutes(specialtyId);
-    return live >= planned ? { minutes: live, provisional: false } : { minutes: planned, provisional: true };
+    return passOf(await this.topics(specialtyId), segment, this.catalogue.plannedPassMinutes(specialtyId));
   }
 }

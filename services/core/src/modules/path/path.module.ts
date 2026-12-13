@@ -5,6 +5,7 @@ import { LearningModule } from '../learning';
 import { LibraryController } from './http/library.controller';
 import { PathPlanController } from './http/path-plan.controller';
 import { ProfileController } from './http/profile.controller';
+import { PublicPreviewController } from './http/public-preview.controller';
 import { SwitchController } from './http/switch.controller';
 import { TodayController } from './http/today.controller';
 import { WeeksController } from './http/weeks.controller';
@@ -20,6 +21,7 @@ import { PathPlanService } from './service/path-plan.service';
 import { PlanSources } from './service/plan-sources.service';
 import { ReminderAudienceService } from './service/reminder-audience.service';
 import { ProfileService } from './service/profile.service';
+import { PublicPreviewService } from './service/public-preview.service';
 import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
@@ -44,8 +46,8 @@ export class PathCoreModule {}
  */
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
-  controllers: [ProfileController, TodayController, SwitchController, LibraryController, PathPlanController, WeeksController],
-  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, PathPlanService, WeeksService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
+  controllers: [ProfileController, TodayController, SwitchController, LibraryController, PathPlanController, WeeksController, PublicPreviewController],
+  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, PathPlanService, WeeksService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
   // Engagement's reminder reads Today and the reminder audience (R1-13).
   exports: [PathCoreModule, TodayService],
 })
