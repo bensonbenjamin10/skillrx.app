@@ -144,7 +144,7 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
   a docked card) and put Highlight, Save section and the pen's lasso actions in the same pill (D-65).
 - **Library at full-book scale:** the 26 boards and decisions D1 to D9 approved (D-64). Harrison's 21e contents are in
   the repo (R1-61: 20 parts, 492 chapters, 21st edition only, Benson checked 25 chapters, DKA under chapter 405;
-  chapter 492's last page is still open).
+  chapter 492's last page is not needed, Benson 14 Dec).
 - **Website Ask Rx demo:** a visitor who is not signed in may type 3 questions a day, up to 500 answers a day across the
   site, on one fixed paragraph of the FUO note (D-66, ADR-0021, R1-90); the route stays off until its key is set.
 - **Plan with Rx, cut day:** a day set longer than free reading allows after a subscription ends is laid at the limit;
