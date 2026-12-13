@@ -276,9 +276,10 @@ describe('the minutes of each day, as the planner takes them', () => {
     // Set to 60 while on a plan; the plan lapsed and she did not open the app on 8 Dec.
     const s = kept({ days: [{ date: '2026-12-08', minutes: 60 }, { date: '2026-12-09', minutes: 60, laid: true }, { date: '2026-12-10', minutes: 15 }, { date: '2026-12-11', minutes: 30 }] });
     expect([...minutesByDate(s, at).set]).toEqual([['2026-12-09', 60], ['2026-12-10', 15], ['2026-12-11', 30]]);
-    // "Longer" is against the daily time as it was on that day: 45 until 10 Dec, so 8 Dec at 45 was an ordinary day's worth.
-    const was = kept({ dailyHistory: [{ until: '2026-12-10', minutes: 45 }], days: [{ date: '2026-12-08', minutes: 45 }, { date: '2026-12-09', minutes: 60 }] });
-    expect(['2026-12-08', '2026-12-09', '2026-12-10'].map((d) => minutesByDate(was, at).set.get(d))).toEqual([45, 45, undefined]);
+    // "Longer" is against the daily time as it was on that day: it was 60 until 10 Dec, so 8 Dec at 45 was a short
+    // day and counts as set; 9 Dec, set to nothing, holds the 60 of then.
+    const was = kept({ dailyHistory: [{ until: '2026-12-10', minutes: 60 }], days: [{ date: '2026-12-08', minutes: 45 }] });
+    expect(['2026-12-08', '2026-12-09', '2026-12-10'].map((d) => minutesByDate(was, at).set.get(d))).toEqual([45, 60, undefined]);
   });
   it('a day of other minutes between today and the finish changes when the plan ends; one after it, or gone by, does not', () => {
     const s = kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-20', minutes: 15 }, { date: '2026-12-22', minutes: 30 }] });
