@@ -1,7 +1,8 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { CloseButton, RxMark, Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { FadingPart } from './FadingPart';
 
 interface Props {
   /** "Plan with Rx" over the questions; the preview has its own title instead. */
@@ -29,9 +30,7 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
   const fits = useLayout('form').layoutClass !== 'phone';
   const body = fits ? (
     <>
-      <ScrollView style={styles.part} contentContainerStyle={styles.partInner} keyboardShouldPersistTaps="handled">
-        {children}
-      </ScrollView>
+      <FadingPart>{children}</FadingPart>
       {below ? <View style={styles.below}>{below}</View> : null}
     </>
   ) : (
@@ -64,8 +63,6 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingRight: 52, marginBottom: space.md },
   title: { flex: 1, fontFamily: font.heading, fontSize: type.lead.size, lineHeight: type.lead.line, color: color.ink },
   big: { fontSize: type.title.size, lineHeight: type.title.line },
-  part: { flexShrink: 1, minHeight: 0, marginHorizontal: -4 },
-  partInner: { paddingHorizontal: 4 },
   below: { marginTop: space.lg },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginBottom: space.lg },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.control },
