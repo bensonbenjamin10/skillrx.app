@@ -2,6 +2,7 @@ import { font, radius, type } from '@skillrx/tokens';
 import { BUTTON_ROW, Button, ButtonRow, Switch } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
+import { KeepRow } from './KeepRow';
 import type { StripActions } from './RxStrip';
 import { RxStripWords } from './RxStripWords';
 import type { StripView } from './showMe';
@@ -16,18 +17,20 @@ interface Props extends StripActions {
 
 /**
  * Rx's strip where the answer is beside or under the note (boards Rx2AnswerTablet, Rx2ShowTablet, Rx2AnswerPortrait).
- * Before the walk it is one row: that Rx is showing its marks, how many, and Stop. Walking, two rows: the step with
- * Back | Next step (Pause or Resume while Rx moves the screen; Done on the last) and Stop, then the switch that lets Rx
- * move the screen and that the marks go when it finishes. Back steps back here: the answer never left the screen.
+ * Before the walk it is one row: that Rx is showing its marks, how many, "Keep them" and Stop. Walking, two rows: the
+ * step with Back | Next step (Pause or Resume while Rx moves the screen; Done on the last) and Stop, then the switch
+ * that lets Rx move the screen and that the marks go when it finishes, with "Keep them" (`KeepRow`). Back steps back
+ * here: the answer never left the screen.
  */
-export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onResume, onMoving }: Props) {
+export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onResume, onMoving, keep }: Props) {
   const t = useReaderTheme();
   const box = [styles.box, { backgroundColor: t.sheet, borderColor: t.sheetBorder }];
   const stop = <Button variant="secondary" size="md" label="Stop" accessibilityLabel="Stop: Rx stops showing" onPress={onStop} colors={readerQuietButtons(t)} style={styles.stop} />;
   if (!view.walking)
     return (
       <View style={[box, styles.places]}>
-        <RxStripWords line={view.line} text={view.text} oneLine />
+        <RxStripWords line={view.line} text={view.text} oneLine whole={!!view.marks && keep.line.amber} />
+        {view.marks ? <KeepRow row={keep} shape="one" /> : null}
         {stop}
       </View>
     );
@@ -52,7 +55,7 @@ export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onR
               <Switch value={moving} onValueChange={onMoving} accessibilityLabel="Let Rx move the screen" colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
             </>
           ) : null}
-          {view.marks ? <Text style={[styles.goes, { color: t.muted }]}>Marks go when you finish.</Text> : null}
+          {view.marks ? <KeepRow row={keep} shape="wide" /> : null}
         </View>
       ) : null}
     </View>
@@ -76,5 +79,4 @@ const styles = StyleSheet.create({
   stop: { flexGrow: 0, alignSelf: 'center' },
   second: { minHeight: 44, borderTopWidth: 1, paddingTop: 4 },
   moveText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
-  goes: { flex: 1, textAlign: 'right', fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

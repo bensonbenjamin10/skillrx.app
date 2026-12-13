@@ -12,9 +12,10 @@ export const RX_STRIP_ID = 'rx-strip';
 
 /**
  * The label of the note's picture, or the part of its video, that an answer points at: the walk's last step, after the
- * marks. `text`: the strip's line for it ("Label 2, Horizontal fissure", "Finding a vegetation, 0:42 to 1:30").
+ * marks. `text`: the strip's line for it ("Label 2, Horizontal fissure", "Finding a vegetation, 0:42 to 1:30"). `n`: the
+ * label's number on the picture; null when the picture no longer has it.
  */
-export type MediaStep = { kind: 'label'; block: string; label: string; text: string } | { kind: 'clip'; block: string; chapter: string | null; from: number; to: number; text: string };
+export type MediaStep = { kind: 'label'; block: string; label: string; n: number | null; text: string } | { kind: 'clip'; block: string; chapter: string | null; from: number; to: number; text: string };
 
 /** "0:42 to 1:30". */
 export const span = (from: number, to: number): string => `${clock(from)} to ${clock(to)}`;
@@ -26,7 +27,7 @@ export function mediaStep(parts: readonly RxPart[], blocks: readonly Block[]): M
       const b = blocks.find((x) => x.id === p.block);
       const i = b?.type === 'labelled-image' ? b.labels.findIndex((l) => l.id === p.label) : -1;
       // A label written "Name: what it shows" is called by its name; the picture's own row says the rest.
-      return { kind: 'label', block: p.block, label: p.label, text: i < 0 ? p.text : `Label ${i + 1}, ${p.text.split(': ')[0]}` };
+      return { kind: 'label', block: p.block, label: p.label, n: i < 0 ? null : i + 1, text: i < 0 ? p.text : `Label ${i + 1}, ${p.text.split(': ')[0]}` };
     }
     if (p.type === 'clip') {
       // The part is its seconds: a chapter the note's video does not have (a later version) is only left unnamed.

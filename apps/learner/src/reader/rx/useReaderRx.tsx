@@ -1,15 +1,15 @@
 import type { Block, RxSource } from '@skillrx/contracts';
 import { useReaderLayout } from '@skillrx/ui';
-import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { useOnline } from '../../network/useOnline';
 import { useReaderTheme } from '../theme';
 import { anchorKey, pickedKey, type Picked } from './anchor';
 import { ASK_RX_ID, AskRx } from './AskRx';
+import { KeepFloat } from './KeepFloat';
+import type { KeptMarks } from './kept';
 import { AskRxSheet } from './AskRxSheet';
-import { carry } from './carry';
-import { blockCopy, clearSelection, focusIn, partText, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
+import { blockCopy, clearSelection, focusIn, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
 import { RxBackBar, type Aside } from './RxBackBar';
 import { CARD } from '../blocks/media/video/nowPlaying';
 import { RxNoteContext } from './RxNote';
@@ -19,7 +19,10 @@ import type { RxClipCue, RxSelect } from './select';
 import { SelectionBar } from './SelectionBar';
 import { createSelectionStore } from './selectionStore';
 import { litOf, RX_STRIP_ID, stripOf, wordsAt } from './showMe';
+import { useAskAgain } from './useAskAgain';
 import { useAskRx } from './useAskRx';
+import type { HighlightList } from './useHighlights';
+import { useKeep } from './useKeep';
 import { useRxChecks, type CheckData } from './useRxChecks';
 import { useShowMe } from './useShowMe';
 import type { ReaderActions } from '../useReaderActions';
@@ -44,6 +47,9 @@ interface Args {
   onReload: () => void;
   /** Something else has Ask Rx's place beside the note for now (an explanation): the conversation is kept, unseen. */
   covered: boolean;
+  /** The doctor's own highlights in this note, as the note draws them, and the list "Keep them" adds to. */
+  kept: KeptMarks;
+  highlights: HighlightList;
 }
 
 /**
@@ -52,7 +58,7 @@ interface Args {
  * strip that walks the doctor through them. The reader places what this returns and tells it of scrolls and touches;
  * it keeps the reader's own render out of the selection's way. Whatever moves the note here is an action (ADR-0009).
  */
-export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered }: Args) {
+export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered, kept, highlights }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
@@ -68,6 +74,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
+  const keep = useKeep({ slug, version, show, online, list: highlights, kept });
   const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;
@@ -83,8 +90,8 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
     [media, shownTurn, playClip],
   );
   const select = useMemo<RxSelect>(
-    () => ({ store, asked, tint: t.tealTint, marks: actions.marks, rings: actions.rings, labels: actions.labels, clip, lit, onMark, place: actions.place }),
-    [store, asked, t.tealTint, actions.marks, actions.rings, actions.labels, clip, lit, onMark, actions.place],
+    () => ({ store, asked, tint: t.tealTint, marks: actions.marks, rings: actions.rings, labels: actions.labels, kept, clip, lit, onMark, place: actions.place }),
+    [store, asked, t.tealTint, actions.marks, actions.rings, actions.labels, kept, clip, lit, onMark, actions.place],
   );
   // A phone's sheet steps aside for the walk. When the walk has ended (Done, Stop) the bar that brings the answer back
   // names the question it answers; the marks, and so the step's words, are gone.
@@ -141,26 +148,8 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
     clearSelection();
   }, [closeRx, stopShow, store]);
 
-  // "Ask again on the new note": the question and its part wait while the note loads again (opened at that block), then
-  // open here with the question in the composer. The whole part: the words selected before may have moved.
   const asking = rx.convo;
-  const reload = useCallback(() => {
-    const last = asking?.turns[asking.turns.length - 1];
-    if (asking && last) {
-      const { block, part, cell } = asking.picked.anchor;
-      carry.put({ slug, anchor: { block, part, cell }, question: last.question });
-      router.setParams({ at: block });
-    }
-    close();
-    onReload();
-  }, [asking, slug, close, onReload]);
-  const carried = useRef(false);
-  useEffect(() => {
-    if (carried.current) return;
-    carried.current = true;
-    const c = carry.take(slug);
-    if (c && ids.includes(c.anchor.block)) openRx({ anchor: c.anchor, quote: partText(c.anchor) }, c.question);
-  }, [slug, ids, openRx]);
+  const reload = useAskAgain({ slug, ids, asking, open: openRx, close, onReload });
 
   // The web: Esc closes Ask Rx beside the note while the keyboard is in it (the sheet closes itself).
   const beside = WEB && !!asking && frame !== 'sheet' && !covered;
@@ -259,7 +248,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   }, [barAfterWalk]);
   /** A phone's sheet has gone: the web's keyboard goes to what took its place under the note (the strip, or the bar), not nowhere. */
   const stripTakesKeys = useCallback(() => void setTimeout(() => focusIn(RX_STRIP_ID), 0), []);
-  const strip = { onBack: frame === 'panel' ? sm.back : backToAnswer, onNext: sm.next, onStop: endShow, onPause: sm.pause, onResume: sm.resume, onMoving: sm.setMoving };
+  const strip = { onBack: frame === 'panel' ? sm.back : backToAnswer, onNext: sm.next, onStop: endShow, onPause: sm.pause, onResume: sm.resume, onMoving: sm.setMoving, keep: keep.row };
   // Beside the note the strip is there while the marks are; over or under it, only for the walk (the answer steps aside).
   const showFoot = show && (frame === 'panel' || walking) ? <RxShowFoot show={show} frame={frame} {...strip} /> : null;
 
@@ -282,8 +271,13 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
           {surface}
         </AskRxSheet>
       ) : null,
-    /** Over the foot of the note: what can be done with the selected words. */
-    pill: <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} onClear={letGo} />,
+    /** Over the foot of the note: what can be done with the selected words and, under it, what "Keep them" kept. */
+    pill: (
+      <>
+        <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} onClear={letGo} />
+        <KeepFloat floating={keep.floating} onDone={keep.onFloatDone} onUndo={keep.onFloatUndo} column={frame !== 'sheet'} lift={frame !== 'sheet' && !!showFoot} />
+      </>
+    ),
     close,
     /** The note scrolled: the selection is read again, so its pill goes when the words leave the view and comes back with them. */
     onScroll: reread,

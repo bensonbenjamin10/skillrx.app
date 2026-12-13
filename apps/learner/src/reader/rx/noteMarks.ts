@@ -1,6 +1,7 @@
 import type { RxAnchor, Span } from '@skillrx/contracts';
 import type { OverlayMark } from '../../actions/surface';
 import type { PartAnchor } from './anchor';
+import type { Kept } from './kept';
 
 /**
  * Rx's marks as the note draws them (boards Rx2ShowPhone, Rx2AnswerTablet, RxBlockStates). Words keep the line; whole
@@ -19,12 +20,21 @@ export interface PartMark {
   range: [number, number] | null;
 }
 
-/** A mark on a whole thing, as its ring draws it. `on`: the step Rx is on (the ring); otherwise only its outlined number. */
+/**
+ * A mark on a whole thing, as its ring draws it. `on`: the step Rx is on (the ring); otherwise only its outlined number.
+ * `kept`: the doctor has kept this place, so Rx's number stands on their yellow. `n` {@link TAB}: no mark of Rx's is
+ * here, only the doctor's own highlight, drawn as its tab where the number would stand (`rx`: kept from Rx).
+ */
 export interface RingMark {
   n: number;
   key: string;
   on: boolean;
+  kept?: boolean;
+  rx?: boolean;
 }
+
+/** The `n` of a kept whole thing that Rx is not marking now. */
+export const TAB = 0;
 
 /** One name for a mark's place and words: where it is in the note (the mark says where that is on screen). */
 export const markKey = (a: RxAnchor): string => `${a.block}|${a.part ?? ''}|${a.cell ?? ''}|${a.range ? a.range.join('-') : ''}`;
@@ -52,12 +62,15 @@ export function splitMarks(marks: readonly OverlayMark[], typeOf: (block: string
 
 /**
  * The marks on the whole thing at `place` (a block, or a row of a table), in the order of their numbers. One ring at a
- * time: only the step Rx is on is `on`; before the walk starts (`lit` null) every one waits.
+ * time: only the step Rx is on is `on`; before the walk starts (`lit` null) every one waits. Where the doctor has kept
+ * the place (`kept`), Rx's numbers say so; with no mark of Rx's there, the one entry is the doctor's tab.
  */
-export function ringsOn(place: { block: string; part?: string }, whole: readonly OverlayMark[], lit: number | null): RingMark[] {
-  return whole
-    .flatMap((m) => (m.n !== null && m.anchor.block === place.block && (m.anchor.part ?? '') === (place.part ?? '') ? [{ n: m.n, key: markKey(m.anchor), on: lit === m.n }] : []))
+export function ringsOn(place: { block: string; part?: string }, whole: readonly OverlayMark[], lit: number | null, kept: readonly Kept[] = []): RingMark[] {
+  const mine = kept.find((k) => k.anchor.block === place.block && (k.anchor.part ?? '') === (place.part ?? ''));
+  const rx = whole
+    .flatMap((m) => (m.n !== null && m.anchor.block === place.block && (m.anchor.part ?? '') === (place.part ?? '') ? [{ n: m.n, key: markKey(m.anchor), on: lit === m.n, ...(mine ? { kept: true } : {}) }] : []))
     .sort((x, y) => x.n - y.n);
+  return rx.length > 0 || !mine ? rx : [{ n: TAB, key: markKey(mine.anchor), on: false, kept: true, rx: mine.rx }];
 }
 
 /**
@@ -68,7 +81,8 @@ export function tableRings(table: readonly RingMark[], rows: ReadonlyMap<string,
   const lost = [...rows].filter(([id]) => !ids.includes(id));
   if (lost.length === 0) return { table, rows };
   return {
-    table: [...table, ...lost.flatMap(([, marks]) => marks)].sort((x, y) => x.n - y.n),
+    // Only Rx's marks move to the table: a tab says the doctor kept that row, and the table is not it.
+    table: [...table, ...lost.flatMap(([, marks]) => marks.filter((m) => m.n !== TAB))].sort((x, y) => x.n - y.n),
     rows: new Map([...rows].filter(([id]) => ids.includes(id))),
   };
 }
@@ -84,10 +98,12 @@ export function marksOn(anchor: PartAnchor, marks: readonly OverlayMark[], lit: 
   return out.sort((x, y) => x.n - y.n);
 }
 
-/** A stretch of a part's runs, and the marks of Rx's that hold it (none: plain text). */
+/** A stretch of a part's runs, the marks of Rx's that hold it (none: plain text), and whether the doctor has kept it. */
 export interface Piece {
   spans: Span[];
   text: string;
+  /** These words are in one of the doctor's highlights: they are drawn on the yellow wash, under any mark of Rx's. */
+  kept: boolean;
   /** Every mark these words are in, in the order of their numbers. Marks may overlap: a quote inside a marked cell. */
   marks: PartMark[];
   /** The marks whose number is drawn before these words: the ones that begin here. */
@@ -98,16 +114,18 @@ export interface Piece {
  * A part's runs cut wherever one of its marks begins or ends (ranges count UTF-16 units of the runs' text joined, as
  * the server counts them). Every character of the part is in exactly one piece, in order, and every mark that holds
  * words of this text is in at least one piece and has its number drawn once, where it begins: the walk has a step for
- * each mark, so each must be there to light. A mark that holds no words of this text is left out.
+ * each mark, so each must be there to light. A mark that holds no words of this text is left out. `kept`: the doctor's
+ * highlights on this part (`keptOn`); the runs are cut at their edges too.
  */
-export function cutSpans(spans: readonly Span[], marks: readonly PartMark[]): Piece[] {
+export function cutSpans(spans: readonly Span[], marks: readonly PartMark[], kept: ReadonlyArray<[number, number] | null> = []): Piece[] {
   const total = spans.reduce((n, s) => n + s.text.length, 0);
   const clamp = (i: number) => Math.max(0, Math.min(total, i));
   const ranges = marks
     .map((mark) => ({ mark, from: mark.range ? clamp(mark.range[0]) : 0, to: mark.range ? clamp(mark.range[1]) : total }))
     .filter((r) => r.to > r.from)
     .sort((a, b) => a.mark.n - b.mark.n);
-  const cuts = [...new Set([0, total, ...ranges.flatMap((r) => [r.from, r.to])])].sort((a, b) => a - b);
+  const mine = kept.map((r) => ({ from: r ? clamp(r[0]) : 0, to: r ? clamp(r[1]) : total })).filter((r) => r.to > r.from);
+  const cuts = [...new Set([0, total, ...[...ranges, ...mine].flatMap((r) => [r.from, r.to])])].sort((a, b) => a - b);
   const pieces: Piece[] = [];
   for (let i = 0; i + 1 < cuts.length; i++) {
     const from = cuts[i]!;
@@ -121,7 +139,7 @@ export function cutSpans(spans: readonly Span[], marks: readonly PartMark[]): Pi
       at += s.text.length;
     }
     const held = ranges.filter((r) => r.from <= from && r.to >= to);
-    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), marks: held.map((r) => r.mark), starts: held.filter((r) => r.from === from).map((r) => r.mark) });
+    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), kept: mine.some((r) => r.from <= from && r.to >= to), marks: held.map((r) => r.mark), starts: held.filter((r) => r.from === from).map((r) => r.mark) });
   }
   return pieces;
 }
