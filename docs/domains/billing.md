@@ -96,11 +96,14 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   learning state are never refused): reading already open is never taken away, and the note's full payload is served
   for offline reading (R1-04), so what the server holds back is progress — positions, answers and with them finishes
   — not text a modified client already has.
-- Two ports, owned by neither context (`services/core/src/platform/reading.ts`), bound in `app.module.ts`:
+- Three ports, owned by no context (`services/core/src/platform/reading.ts`), bound in `app.module.ts`:
   `READING_GATE` (learning asks before it records progress; billing's `ReadingAccessService` charges and answers,
-  telling learning whether the doctor is metered) and `READING_PLACES` (billing asks learning's `ReadingPlaceService`
-  for the furthest block reached, to cap a beat's stop). Neither context imports the other; billing reads path's core
-  module (zone, taster) and content's `AnswerKeyService` (block order).
+  telling learning whether the doctor is metered), `READING_PLACES` (billing asks learning's `ReadingPlaceService`
+  for the furthest block reached, to cap a beat's stop) and `READING_ALLOWANCE` (path asks `ReadingAccessService`
+  what a doctor may read in a day: `{ entitled, freeMinutesPerDay }`. "Your weeks", ADR-0018, uses it so a doctor on
+  free reading cannot set a day longer than they can read, and such a day is laid at their limit: `path.md`, "Your
+  weeks"). No context imports another for these; billing reads path's core module (zone, taster) and content's
+  `AnswerKeyService` (block order).
 - Logged: `METER_LIMIT_REACHED` (a beat used up the day), `METER_LIMIT` (a refusal), `METER_BEAT_ID_REUSED`.
 - **Subscribing (R1-09, ADR-0005).** Nothing is granted on the app's word: only a signature checked with our secret
   (the checkout's result or the gateway's webhook) or the gateway's own record of the order. An order is granted once:

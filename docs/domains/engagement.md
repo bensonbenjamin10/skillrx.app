@@ -54,6 +54,8 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    missed reminder beats a doubled one).
 4. **Something to do?** The doctor's real Today (path's `TodayService.today(doctorId, now)`): its topic when `status`
    is `ready`, and recall cards still to rate (`recall.cards`). Neither: `skipped NOTHING_TO_DO`, nothing sent.
+   A day the doctor set off (Your weeks, ADR-0018: Today's `day.minutes` is 0) is the same: nothing is asked that
+   day, so nothing is sent, even with cards waiting.
 5. **Send on the chosen channels.** Push only when the doctor chose it (and messaging finds a device); WhatsApp only
    when chosen (to the doctor's phone from identity's `DirectoryService.contactOf`). Reminder off (path clears the time
    and channels) means the doctor is never listed.

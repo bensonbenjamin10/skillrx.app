@@ -8,6 +8,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | --- | --- | --- |
 | `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `reminder_set_at` (when the time or zone was last set: a reminder due before it is not sent, so a time set after it passed today starts tomorrow; migration 0021), `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
 | `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read once from the database's clock after the lock (`clock_timestamp()`) and used for `plan_started_at` too, so concurrent switches are ordered as applied and chain, and the plan starts exactly when the history says it changed. Index `(doctor_id, changed_at)`. Generated migration 0013. |
+| `path.plan_settings` | `doctor_id` uuid pk, `days` jsonb, `firsts` jsonb, `daily_history` jsonb, `previous` jsonb null, `version` int, `changed_at` | "Your weeks" (ADR-0018, migration 0041): one row per doctor who ever set a day or chose what to read first. `days` `[{ date, minutes }]` in date order (0 is a day off; days gone by stay, those older than a year go at the next write). `firsts` `[{ from, first }]` oldest first: every choice of what to read first with the date it counts from (`first`: a topic's slug, a part's title, or null for a clear); the last 120. `daily_history` `[{ until, minutes }]`: the daily time as it was before each change. `previous`: the settings before the doctor's last write (Undo, and the answer to a write sent twice). `version` counts the doctor's writes, changes of the daily time and switches. No foreign key; every write takes the profile's row lock first. The json is checked on read: a row that does not read is laid as no settings and logged `WEEKS_ROW_UNREADABLE`. |
 
 ## Endpoints
 
@@ -21,11 +22,15 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/today` | bearer | `{ today }`: null until the profile is finished (the app sends the doctor to the goal step). Shape in `packages/contracts/src/path.ts` (`Today`). |
 | `GET /v1/library` · `GET /v1/library/:subject` | bearer | `{ library }` (R1-36): the live notes of one subject's textbook, grouped by the book's parts in book order, with the doctor's state in each. Without a subject it is the subject the doctor's goal learns on (`own: true`); with one, that subject's (an unknown one is `NOT_FOUND`). Null until the profile is finished. Shape in `packages/contracts/src/library.ts` (`Library`). |
 | `GET /v1/path/plan` | bearer | `{ plan }` (R1-37): the doctor's whole plan by week, the map that Today is one day of: topics read of the path's, the pace, the day the rest finishes at the daily time, Rx's one line on it, the weeks (`past`, `here`, `ahead`) with their notes, the first mock, and the path by the book's part. Null until the profile is finished, and while the goal cannot be planned. Shape in `packages/contracts/src/path-plan.ts` (`PathPlan`). |
+| `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
+| `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
+| `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears every set day from tomorrow on; what is first stays. |
 
 ## Invariants
 
-- **Account deletion.** `PathEraser` (`platform/erasure.ts`) deletes the doctor's `profiles` row and their
-  `goal_changes`; path keeps nothing (`identity.md`, "Account deletion").
+- **Account deletion.** `PathEraser` (`platform/erasure.ts`) deletes the doctor's `profiles` row, their
+  `plan_settings` and their `goal_changes`; path keeps nothing (`identity.md`, "Account deletion"). The profile goes
+  first: a save of the goal and a write of the settings take its row lock before they touch the other two.
 
 - **A save is applied under the row's lock** (`select … for update` in one transaction), so two devices saving
   different answers at once both land. Two *first* saves race on the insert: it is `on conflict do nothing`, and the
@@ -239,11 +244,10 @@ every number:
 ### Days of their own minutes, and something read first (Plan with Rx, the planner's part: R1-47)
 
 Plan with Rx lets a doctor set the minutes of particular days to come (a day off, a short night, a long Sunday) and
-choose one topic or one part of the book to read first. The planner can do both since R1-47. **Nothing fills these
-inputs yet** (the settings table and its routes are the next part), so no doctor's plan moves: with neither, the
-planner gives exactly what it gave before, which `equivalence.test.ts` holds against a kept copy of the planner as
-it was (`domain/testkit/one-number/`, main at f1c76f6; delete both with the first change that is meant to move a
-plan without settings).
+choose one topic or one part of the book to read first. The planner can do both since R1-47, and the settings
+("Your weeks", below; R1-54) fill these inputs. With neither set, the planner gives exactly what it gave before,
+which `equivalence.test.ts` holds against a kept copy of the planner as it was (`domain/testkit/one-number/`, main
+at f1c76f6; delete both with the first change that is meant to move a plan without settings).
 
 - **`PlanInput.set`**: the minutes of particular days by the doctor's date (a reading day, as every day of the plan
   is), 0 for a day off, **days gone by included**. Every other day holds the daily time. `schedule` and `replay`
@@ -256,23 +260,20 @@ plan without settings).
 - **A day is judged by nothing that comes after it.** The count of a day uses the minutes of the days up to it and
   no later day's (the days a long note still had to run after it was finished are counted at the daily time). So a
   setting for a day to come moves neither a day gone by nor today's count (review of PR 78, H2).
-- **What the settings service owes** (the next part; none of it is built):
-  - `set` only up to the exam date, pruned when the exam moves; `firsts` oldest first, never pruned, an entry with
-    the same `from` replacing the last; a part resolved to its topics' slugs.
-  - The Library browsing another subject passes no `firsts`; the switch preview keeps the days and drops what was
-    chosen first; the preview route lays with the proposed choice from tomorrow.
-  - **`set` must not be filled before the contract and the app take `dayOff`.** Until then a day off reads "All done
-    for today" with "Tomorrow: …" (wrong after the first of several days off), and a reminder still goes out for due
-    cards. With it: engagement's `workOf` sends nothing on a day off; Rx's reason on Today gets words for a chosen
-    topic (it would say "High-yield topics come first; with those done, X is next" of a topic chosen ahead of
-    them); and the Path's "At 30 min a day you finish by …" gets words for a plan with set days.
+- **What the settings service owed is built** (R1-54, "Your weeks" below): `set` only up to the exam date; `firsts`
+  oldest first with a part resolved to its topics' slugs; the Library browsing another subject passes no `firsts`;
+  the switch preview keeps the days and drops what was chosen first; engagement sends nothing on a day off; Rx's
+  reason and the Path's pace line have words for a chosen topic and for set days. Still open: `dayOff` on the wire
+  (below), and the preview route.
 - **Laying the days (rule 3):** a day off holds nothing and is passed over; a short day holds what fits, a long day
   more. A topic that fills its day runs on through the days its minutes take, a day off among them not counted.
 - **Today:** `Plan.today` is `{ minutes, set, resumes }`: today's reading time, whether it differs from the daily
   time, and on a day off the next day with reading time. On a day off nothing is laid on today and the status is
   `dayOff`, whatever is read on it; `current` is the next unread topic. The order is `noTopics`, `pathDone`,
   `dayOff`, `doneToday`, `ready`. **`dayOff` is not on the wire yet**: Today and the Path send it as `doneToday`
-  with the next topic (`wireStatus`, `today.ts`) until the contract and the app's boards take a day off.
+  with the next topic (`wireStatus`, `today.ts`), and Today's `day.minutes` is 0. The flip belongs with the app's
+  day-off card (boards approved, D-53), in one PR: add `dayOff` to the status enums of `Today` and `PathPlan`,
+  delete `wireStatus`, and send `next` for `dayOff` too. No doctor can set a day before the app's sheet ships.
 - **The count (rule 5), day by day at that day's minutes:**
   - A day off asks nothing and counts for no note in hand. What is read on it is extra: the first topics read take
     one owed topic off each (by the topic, whatever its length), and the rest is banked: a note that was in hand
@@ -311,7 +312,8 @@ plan without settings).
   - A read is worth whole days of the day it was read on: a 20-minute note read ahead on a 15-minute night banks 30.
   - After a choice of what to read first, a doctor who is already behind is asked the topics after the first N of
     the new order (N the count), not after the very topics they owe: the count is of topics, not of which.
-  - No history of the daily time is in the planner itself; the settings service will keep one and pass it as `set`.
+  - No history of the daily time is in the planner itself; the settings keep one (`daily_history`) and pass it as
+    `set`. It starts with R1-54: a change of the daily time made before it is not known.
   - The days a long note finished early is credited for are counted at the daily time once they lie after the
     finish, whatever those days are set to (a day off after it counts as a day; the price of judging no day by
     what comes after it).
@@ -326,6 +328,82 @@ doctor's pace (not the daily budget); `session.recall` is learning's recall step
 counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). It lists no topics: the week's list is the Path's (`GET /v1/path/plan`), and `topics`, `earlier`, `more` and `thisWeek` left the contract with the catch-up plan (R1-42; they had no reader in the app since R1-41). At every size Today's card (board TodayPhoneShortPath, R1-41) shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
+
+## Your weeks (Plan with Rx, the settings: ADR-0018, R1-54)
+
+**The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
+first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
+→ the Path says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
+Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing changes until the doctor applies.
+
+`domain/weeks.ts` (the rules), `domain/weeks-view.ts` (the words), `service/weeks.service.ts`,
+`repository/plan-settings*.ts`. `LaidPlanService.lay` reads the settings once for every screen.
+
+- **Today is the server's.** A write speaks of the days from tomorrow on (the doctor's reading day, which turns at
+  4 am), up to 92 days ahead and never past the exam date. A date on or before today in a body is left as it is
+  kept and named in `skipped`, never refused, so an Undo after the day turns still goes through (dates more than a
+  month back are not even named). So a day gone by is always found at the minutes Today laid on it.
+- **A body is the whole of it.** `settings: { days, first }` says every set day from tomorrow on (single dates or
+  ranges, at most 12 entries, no date twice) and what is first. A date left out is cleared. Clearing one row is a
+  `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away and leaves
+  `first`; Undo is a `PUT` of `previous` with the new version. What `GET` and a write return as `settings` can be
+  sent back as it is.
+- **A day set to the daily time is an ordinary day**: not kept, no row, `day.set` false. A kept day that comes to
+  equal the daily time (the daily time changed) is hidden from the rows and dropped at the next write.
+- **The version.** A write names the version it was shown. Another version: `409 PLAN_CHANGED`, unless it is the
+  very write that made the current version, sent again (the same settings, one version back): that answers 200 with
+  the same answer. A write that changes nothing writes nothing and the version stays. The version also moves with a
+  change of the daily time and with a switch, so a change shown before either cannot land after it.
+- **What is first** is one unread topic, or a part of the book with something unread (`first.kind`: `topic` by slug,
+  `part` by the part's title as the Path's `parts` gives it). A new choice that is already read, or no longer in the
+  live map, is `409 WEEKS_STALE`; the choice already made is not checked again. It counts from tomorrow: what is
+  laid on today keeps its place. Every choice is kept with its date (`firsts`), a second one on the same day
+  replacing the first. Its row goes by itself once nothing unread is left in it (`yourWeeks.first` null), though
+  `settings.first` names it until the next write. Today's reason for a chosen topic: "You asked to read Kidney
+  first." (a part), "You asked to read this first." (one topic).
+- **Free reading (hard rule 7).** `READING_ALLOWANCE` (`platform/reading.ts`, bound to billing) says whether the
+  doctor is entitled and the free minutes of a day. A doctor who is not may lower a day or set it off, and raise one
+  to at most `max(free minutes, daily time)` (`freeLimit`); above it: `402 NEEDS_SUBSCRIPTION`. `options.minutes`
+  marks each choice `allowed`, and `options.note` is the line under them ("45 and 60 min need a subscription.";
+  with free reading at 0, "Reading more needs a subscription."). **A lapse:** a longer day set while entitled stays
+  in the settings (and may stay through later writes, though not be raised again); it is laid at the limit while
+  the doctor is not entitled, and on the day itself the limit is written as that day's minutes (the first laying of
+  that day, under the lock), so a purchase at noon leaves the day as the morning showed it.
+- **A switch, and a new daily time** (`ProfileService.weeksEffect`, applied in the save's own transaction, under the
+  same lock). A switch keeps the set days up to the new exam date and drops what was first from that day on. A new
+  daily time is recorded as it was for the days before today (`daily_history`), so those days are judged at what
+  Today asked on them. The switch preview lays the same way without keeping anything.
+- **Today** carries `day: { minutes, set, resumes }` (`resumes` null when no reading day is left before the exam),
+  and `week.days[].off` for every day set off, gone by or ahead. **The streak** passes over a day off that was not
+  read on, and counts one that was (D-53). A day off still sends `recall`. No reminder goes out on it
+  (engagement's `workOf`).
+- **The Path** carries `yourWeeks` (with the `version` a Clear sends). Its pace line reads "With your new weeks you
+  finish all 48 by 26 Dec, the day before your first mock." while a day of other minutes lies between today and
+  the finish; else "At 30 min a day …". One day before is "the day before" in both.
+- **Words** (`weeks-view.ts`): dates as weekday, day, month, no year. The Path's sentence holds two things, then
+  "and N more". A row: label "Tue 15 to Thu 17 Dec", value "15 min a day" ("15 min" for one day, "Off"). The first
+  row's small line: "Read first, from Sun 13 Dec" while that day is ahead, then "Read first".
+- **Locks.** Every write of the settings (a doctor's write, the day's limit, a goal save) holds the profile's row
+  lock (`select … for update`), so they apply one after another; `PlanSettings.update` writes nothing for a doctor
+  with no profile (an account being deleted).
+- Logged: `WEEKS_CHANGED` (version, how many runs, the kind of first; never the dates' reasons), `WEEKS_WRITE_REFUSED`
+  (the code), `WEEKS_ROW_UNREADABLE`.
+- **Held by tests:** `weeks.test.ts`, `weeks-view.test.ts`, `today.test.ts` (the day, the rest marks, the streak),
+  and the narrative `test/weeks.integration.test.ts`: a resident sets tomorrow off, 15 min the day after and Kidney
+  first; the Path moves at once; the same Apply sent twice; the refusals; two devices at once; the day off (nothing
+  asked, no reminder, the rest mark); the short day (one topic, the chosen part first, never behind for the day
+  off, the streak kept) beside a doctor who set nothing; Clear and Undo; a new daily time and a switch; a
+  subscriber's long day, the lapse, and buying again.
+- **Departures from the plan, checked by the design thread (13 Dec):** the sentences above stand; the Path's pace
+  line keeps the built date form ("26 Dec"), the weekday form stays inside the Plan with Rx conversation; Clear of
+  everything is `POST …/clear` (routes carry no query string); a body's past dates are skipped, not refused (no
+  `dayPassed` refusal). For the app: an Undo that comes back with `skipped` must not claim everything is back.
+- KNOWN LIMITS:
+  - A plan that lapses in the middle of a long day cuts that day to the limit from then on (the morning showed
+    more). Reading is never taken away; the count judges the day at the limit.
+  - The settings keep the last 120 choices of what is first and changes of the daily time; older ones drop out.
+  - Not built yet: the preview route (what moves, the new finish, `fits`), `PathWeek.set`, `PathNote.on`, Rx
+    reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
 
 ## The taster (spine step 8)
 
