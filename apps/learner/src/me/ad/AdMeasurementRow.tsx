@@ -8,8 +8,10 @@ import { AD_TITLE, meRowLine } from './copy';
 import { keepAdMeasurement, useLastAdMeasurement } from './lastRead';
 
 /**
- * Me's "Ad measurement" row (boards AdOnMePhone, AdOnMeWeb; spec rule 12), with the account's value as last read. Me
- * reads it again each time it opens; until the server keeps a choice (null) there is no row. `onOpen` closes Me first.
+ * Me's "Ad measurement" row (boards AdOnMePhone, AdOnMeWeb; spec rule 12), with the account's value as last read
+ * (kept when the app reads the account at sign-in and on start). Me reads it again each time it opens; before the
+ * first read the row keeps its place with an empty line, so the rows under it never move (review M4). A server that
+ * keeps no choice yet (null) shows no row.
  */
 export function AdMeasurementRow({ onOpen }: { onOpen: () => void }) {
   const { client, doctor } = useSession();
@@ -26,12 +28,12 @@ export function AdMeasurementRow({ onOpen }: { onOpen: () => void }) {
       live = false;
     };
   }, [client, id]);
-  if (!value) return null;
+  if (value === null) return null;
   return (
     <>
       <MenuRow
         label={AD_TITLE}
-        detail={meRowLine(value.allowed)}
+        detail={value ? meRowLine(value.allowed) : '\u00a0'}
         onPress={() => {
           onOpen();
           router.push('/ad-measurement');

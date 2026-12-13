@@ -14,6 +14,7 @@ export const AD_NOTICE_VERSION = '2026-12-14';
  * What the sign-in screens send with the code (server rule 2). `allowed`: the notice's switch; `touched`: whether she
  * moved it; `notice`: the version she was shown; `app`: the app's version. A new account takes `allowed`; an account
  * that exists only ever takes `false` from sign-in; an older build sends nothing, and a new account then starts off.
+ * Not strict: a key a newer build adds is dropped by an older server, never a refused sign-in.
  */
 export const AdMeasurementAtSignIn = z
   .object({
@@ -21,8 +22,7 @@ export const AdMeasurementAtSignIn = z
     touched: z.boolean(),
     notice: z.string().min(1).max(40),
     app: z.string().min(1).max(40),
-  })
-  .strict();
+  });
 export type AdMeasurementAtSignIn = z.infer<typeof AdMeasurementAtSignIn>;
 
 /**
@@ -36,7 +36,7 @@ export type AdMeasurement = z.infer<typeof AdMeasurement>;
  * Me's switch: the value itself, never a flip; the same value twice is not an error (server rule 4). `notice`: the
  * version she was shown, kept in the add-only history with every change.
  */
-export const SetAdMeasurementBody = z.object({ allowed: z.boolean(), notice: z.string().min(1).max(40) }).strict();
+export const SetAdMeasurementBody = z.object({ allowed: z.boolean(), notice: z.string().min(1).max(40) });
 export type SetAdMeasurementBody = z.infer<typeof SetAdMeasurementBody>;
 
 /** What the session and refresh answers carry beside the tokens (server rule 3); missing from a server one deploy behind. */

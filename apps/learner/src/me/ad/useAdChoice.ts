@@ -9,6 +9,9 @@ import { keepAdMeasurement } from './lastRead';
 type Load = { state: 'loading' } | { state: 'failed'; message: string } | { state: 'ready'; value: AdMeasurement };
 
 /** The server keeps no choice yet (one deploy behind): the screen says it cannot load, as Reminder does. */
+/** When to read the value again after a save that got no answer. */
+const REREAD_MS = [0, 3000, 10_000, 30_000];
+
 const NOT_YET = 'Ad measurement can’t be changed here yet. Try again later.';
 
 /**
@@ -45,37 +48,54 @@ export function useAdChoice() {
     setAttempt((n) => n + 1);
   }, []);
 
+  // Each tap is numbered: an answer or a re-read for an older tap never overwrites a newer one (review M2).
+  const seq = useRef(0);
+  const reread = useCallback(
+    async (mine: number, wanted: boolean, take: (v: AdMeasurement, l: SwitchLine) => void) => {
+      for (const wait of REREAD_MS) {
+        await new Promise((r) => setTimeout(r, wait));
+        if (mine !== seq.current) return;
+        try {
+          const v = (await client.identity.me()).adMeasurement;
+          if (v) take(v, v.allowed === wanted ? 'saved' : 'offline');
+          return;
+        } catch {
+          // Still no connection: try again after the next wait.
+        }
+      }
+    },
+    [client],
+  );
+
   const toggle = useCallback(async () => {
     if (load.state !== 'ready' || saving.current) return;
     const was = load.value;
     const next = { ...was, allowed: !was.allowed };
+    const mine = ++seq.current;
     saving.current = true;
     setLoad({ state: 'ready', value: next });
     setLine('saving');
+    const take = (v: AdMeasurement, l: SwitchLine) => {
+      if (mine !== seq.current) return;
+      setLoad({ state: 'ready', value: v });
+      if (id) keepAdMeasurement(id, v);
+      setLine(l);
+    };
     try {
-      const saved = await client.adMeasurement.set({ allowed: next.allowed, notice: AD_NOTICE_VERSION });
-      setLoad({ state: 'ready', value: saved });
-      if (id) keepAdMeasurement(id, saved);
-      setLine('saved');
+      take(await client.adMeasurement.set({ allowed: next.allowed, notice: AD_NOTICE_VERSION }), 'saved');
     } catch (e) {
       const lost = e instanceof ApiCallError && (e.code === 'NETWORK' || e.code === 'TIMEOUT');
-      setLoad({ state: 'ready', value: was });
-      setLine(lost ? 'offline' : 'failed');
-      // A save that timed out may have gone through: read the value again when it can.
-      if (lost)
-        void client.identity
-          .me()
-          .then((me) => {
-            const v = me.adMeasurement;
-            if (!v) return;
-            setLoad({ state: 'ready', value: v });
-            if (id) keepAdMeasurement(id, v);
-          })
-          .catch(() => undefined);
+      if (mine === seq.current) {
+        setLoad({ state: 'ready', value: was });
+        setLine(lost ? 'offline' : 'failed');
+      }
+      // A save that timed out may have gone through: read the value again, a few times while the connection is
+      // down; if it did go through, the line says so instead of asking her to try again.
+      if (lost) void reread(mine, next.allowed, take);
     } finally {
       saving.current = false;
     }
-  }, [client, id, load]);
+  }, [client, id, load, reread]);
 
   return { load, line, busy: line === 'saving', retry, toggle };
 }

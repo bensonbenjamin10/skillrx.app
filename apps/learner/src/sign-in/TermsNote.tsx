@@ -8,10 +8,11 @@ import { PRIVACY_URL } from './useTerms';
  * verify will send; "See what is shared, or turn it off" opens the ad measurement notice. What she agrees to and that
  * link come first, so both are in view above a phone's keyboard. Once she has turned it off the line says so.
  */
-export function TermsNote({ termsUrl, lead, onNotice }: { termsUrl: string; lead?: string; onNotice: () => void }) {
+export function TermsNote({ termsUrl, lead, onNotice, disabled }: { termsUrl: string; lead?: string; onNotice: () => void; disabled?: boolean }) {
   const { allowed } = useSignInChoice();
   const notice = (
-    <Text accessibilityRole="link" style={styles.link} onPress={onNotice}>
+    // While the code is being checked the choice is already on its way: the notice cannot change it then (review M1).
+    <Text accessibilityRole="link" accessibilityState={{ disabled: !!disabled }} style={[styles.link, disabled && styles.off]} onPress={disabled ? undefined : onNotice}>
       {allowed ? 'See what is shared, or turn it off' : 'See what is shared, or turn it on'}
     </Text>
   );
@@ -38,4 +39,5 @@ export function TermsNote({ termsUrl, lead, onNotice }: { termsUrl: string; lead
 const styles = StyleSheet.create({
   text: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   link: { color: color.tealText, textDecorationLine: 'underline' },
+  off: { color: color.muted },
 });

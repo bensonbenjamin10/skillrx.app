@@ -87,7 +87,7 @@ export default function CodeEntry() {
       // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
       const back = takeAfterSignIn();
       // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
-      const [step] = await Promise.all([stepHref(primeOnboarding(client, session.doctor.id)), adToastAfterSignIn(client, session.doctor.isNew, ad.allowed)]);
+      const [step] = await Promise.all([stepHref(primeOnboarding(client, session.doctor.id)), adToastAfterSignIn(client, session, ad.allowed)]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.
       leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
     } catch (e) {
@@ -200,7 +200,7 @@ export default function CodeEntry() {
         onResend={(c) => void resend(c)}
       />
       <View style={styles.note}>
-        <TermsNote termsUrl={terms.url} onNotice={() => setNotice(true)} />
+        <TermsNote termsUrl={terms.url} onNotice={() => setNotice(true)} disabled={doing?.kind === 'verify' || leaving.current} />
       </View>
       <AdNotice
         open={notice}

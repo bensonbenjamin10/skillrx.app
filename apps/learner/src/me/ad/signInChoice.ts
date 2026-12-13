@@ -1,6 +1,5 @@
 import { AD_NOTICE_VERSION, type AdMeasurementAtSignIn } from '@skillrx/contracts';
 import { useSyncExternalStore } from 'react';
-import { Platform } from 'react-native';
 
 /**
  * The notice's switch during sign-in (spec rule 8): her choice survives "Change number", the SMS route, a resent code
@@ -16,9 +15,13 @@ const KEY = 'skillrx.signin.adMeasurement.v1';
 const START: SignInChoice = { allowed: true, touched: false };
 const listeners = new Set<() => void>();
 let kept: SignInChoice | null = null;
+/** Tests only: forget what this module holds in memory, as a reload does. */
+export const forgetForTest = (): void => {
+  kept = null;
+};
 
+// Only a browser has sessionStorage; the apps keep the choice in memory.
 const storage = (): Storage | null => {
-  if (Platform.OS !== 'web') return null;
   try {
     return globalThis.sessionStorage ?? null;
   } catch {
