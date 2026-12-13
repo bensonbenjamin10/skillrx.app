@@ -13,15 +13,60 @@ This page is the authoring guide; where it and the contract disagree, the contra
 | Table | Holds | Notes |
 | --- | --- | --- |
 | `content.books` | `slug` (unique), `title`, `edition`, `short_label`, `specialty_id` | `specialty_id` is a curriculum catalogue id, checked by the service (no cross-context key). `short_label` is how page refs name the book ("H21" in "H21 p.134"). |
-| `content.chapters` | `book_id`, `number` (unique per book), `title`, `part`, `page_from`, `page_to` | `part` (nullable): the part of the book the chapter sits in ("Infectious diseases"); the Library groups by it (R1-36). Set through `PUT …/chapters/:number` (connector `upsert_chapter`): left out keeps it, `null` clears it. |
+| `content.book_parts` | `book_id`, `number` (unique per book, from 1), `title` as printed | A numbered part of the book (R1-93). Written only by the import of the book's contents file (R1-94), never one at a time. `(id, book_id)` is unique so a chapter's key can hold its part to its own book. |
+| `content.book_sections` | `part_id`, `number` (unique per part, from 1), `title` as printed | A numbered section inside a part; half of Harrison's parts have none. `(id, part_id)` is unique for the chapter's key. |
+| `content.chapters` | `book_id`, `number` (unique per book), `title`, `part`, `part_id`, `section_id`, `page_from`, `page_to` | `part_id`, `section_id` (nullable): the numbered part and section, null until the book's contents are imported. `(part_id, book_id)` references `book_parts (id, book_id)` and `(section_id, part_id)` references `book_sections (id, part_id)`, with a check that a section never stands without its part (a composite key with a null in it is not checked). `part` (nullable text): the part's name, which the Library of R1-36, the Path and Your weeks group by; set through `PUT …/chapters/:number` (connector `upsert_chapter`: left out keeps it, `null` clears it), and by the contents import, which writes the printed name. It goes once those read `part_id`; a stored "first" of kind part names its part by this text and must be re-keyed by part number first. `page_to` null: open-ended (the book's last chapter). |
 | `content.topics` | `slug` (unique, for good), `chapter_id`, `sort_order`, `live_version_id`, `withdrawn_at` | Placement is the live version's, copied on publish (before the first publish, the draft's). `(id, live_version_id)` references `topic_versions (topic_id, id)`, so the live version is always one of the topic's own. |
-| `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason` | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
+| `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason`, the summary (`meta`, `outline`, `checks`) | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
 | `content.media` | `id` (ours, for good), `kind` (`image` · `video`), `status` (`ready` · `processing` · `unavailable`), `sha256` (unique: the original file's), `width`, `height`, `bytes`, `content_type`, `variants` (jsonb `[{width, height, bytes}]`), `provenance` (the MediaSource it was imported under), `provider`, `provider_ref`, `created_by` | The media library (ADR-0008 §4, R1-28). An id never changes its file: the same file again is a retry, another file is `CONFLICT`. A note pins an image by `asset {sha256, width, height}`, so a signed-off picture cannot change behind its pin. Bytes live in the media bucket (`OBJECT_STORE`, the `ObjectStoragePort` of ADR-0001/0008; S3-compatible: a Railway bucket on staging, R2 or S3 by env only), keys `media/<sha256>/original` and `media/<sha256>/<width>.webp`. Migration `0025`. |
 | `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `topic_segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031`, `0035` (`section_id`) and `0040` (`topic_segments`). |
 | `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
 
 Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
 key; a separate migration because the generator orders a foreign key before the unique key it needs), all generated.
+
+### A version's summary (R1-93)
+
+Lists (the book's map for Today, the Path and the Library) need three things of every live note: its `topic` object
+(title, high yield, segments), its numbered sections (the level-1 headings, in order) and how many quick checks it
+has. They are stored beside the document in `meta`, `outline` and `checks`, written whenever the document is written,
+so a book of 500 notes is listed without opening 500 documents. One function defines them (`summaryOf`,
+`domain/version-summary.ts`); there is no SQL copy of it.
+
+- A version written before the columns existed has nulls. The map's reader (`Catalogue.toc`) derives the summary of
+  such a live row from its document with the same function and stores it, once (`CONTENT_VERSION_SUMMARY_FILLED`); a
+  failed store is logged (`CONTENT_VERSION_SUMMARY_FILL_FAILED`) and the read still answers. When staging and
+  production hold no live row without a summary, this branch goes.
+- Nothing but the write of a document sets them: a test or a repair that edits `document` by SQL must set them to null
+  in the same statement, or the lists go on reading the old summary.
+
+### The book's contents file (R1-61, R1-93)
+
+`content/<subject>/<book>.contents.json` holds a book's numbered contents as printed: every part, the sections inside
+a part (or its chapters, when it has no sections), every chapter with its number, printed title and start page. It is
+read by a script from the publisher's contents and checked by a person, never typed from a summary. Its schema and
+rules are pure functions in `packages/contracts/src/book-contents.ts` (the learner app imports that package, so
+nothing there uses a Node module):
+
+- `BookContentsFile`: the schema. A part holds sections or chapters, one of the two; a part's name is 120 characters
+  at most (a part can be chosen "first" in Your weeks, which names it by its title); online-only items are listed
+  apart and are not imported.
+- `contentsIssues(file)`: parts numbered 1, 2, 3… with no gap; sections the same inside a part; chapters the same
+  across the whole book; start pages rise (no two chapters start on one page); an `endPage`, where given, is not
+  before the chapter's start nor after the next chapter's start; `counts` says what the file holds; no stray spaces.
+- `contentsChapters(file)`: every chapter with its part number, its section number (null in a part with no sections)
+  and its pages. A chapter ends where the file says (`endPage`) or else on the page before the next chapter starts;
+  the book's last chapter is open-ended (`page_to` null) unless the file says otherwise. A derived end can be a page
+  short where a chapter ends on the page the next begins: the fix is that chapter's `endPage` in the file.
+- `canonicalContents(file)`: the string whose SHA-256 names the file (slug, parts, sections, chapters; not the notes
+  about its source and who checked it). The server (`hashContents`) and `pnpm content:validate` hash the same string.
+
+`pnpm content:validate` (CI) checks the file against all of this, holds its hash equal to the one recorded beside it
+in `<book>.contents.sha256` (the file and its hash change in one reviewed commit; the hash is what an admin confirms
+at import), and holds `book.json`'s chapters to the file: printed title, printed part name, pages.
+
+Harrison's 21e: 20 parts, 58 sections in 10 of them, 492 chapters, 35 online-only items; chapter 492 is open-ended
+(Benson, 14 Dec 2026: its last page is not needed).
 
 ## Endpoints
 

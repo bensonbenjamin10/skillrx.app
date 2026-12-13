@@ -1,10 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, count, desc, eq, gt, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
+import type { TopicDocument, TopicDocumentV1 } from '@skillrx/contracts';
+import { and, asc, count, desc, eq, gt, inArray, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
+import { log } from '../../../platform/log';
 import type { BookRecord, ChapterRecord } from '../domain/model';
+import { summaryOf, type VersionSummary } from '../domain/version-summary';
 import { writeAudit } from './audit.repository';
 import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
@@ -105,18 +108,16 @@ export class DrizzleCatalogue implements Catalogue {
     const book = await this.book(bookSlug);
     if (!book) return null;
     const chs = await this.handle.db.select(chapterCols).from(chapters).where(eq(chapters.bookId, book.id)).orderBy(asc(chapters.number));
-    // Only the topic's metadata is read out of the live document, never the whole note.
-    const meta = sql<{ title: string; highYield: boolean; segments: TocTopic['segments'] }>`${topicVersions.document}->'topic'`;
-    // The numbered sections (level-1 headings) and the number of quick checks, for Today; computed in the database.
-    const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
-    const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
+    // Each live note's summary (title, depth, sections, checks) is read from its own columns, never from the document.
     const rows = await this.handle.db
-      .select({ id: topics.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
+      .select({ id: topics.id, versionId: topicVersions.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta: topicVersions.meta, outline: topicVersions.outline, checks: topicVersions.checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
       .where(eq(chapters.bookId, book.id))
       .orderBy(asc(topics.sortOrder), asc(topics.slug));
+    const derived = await this.summariesFor(rows.filter((r) => r.meta === null || r.outline === null || r.checks === null).map((r) => r.versionId));
+    const summary = (r: (typeof rows)[number]): VersionSummary => derived.get(r.versionId) ?? { meta: r.meta as VersionSummary['meta'], outline: r.outline as string[], checks: r.checks! };
     // How long each note has been there to read: its first sign-off since it was last withdrawn, whatever was revised
     // since. (A withdrawn note was not there; publishing it again starts it afresh.)
     const w = alias(topicVersions, 'w');
@@ -139,13 +140,32 @@ export class DrizzleCatalogue implements Catalogue {
       .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published'), or(isNull(withdrawn.at), gt(topicVersions.signedOffAt, withdrawn.at))))
       .groupBy(topicVersions.topicId);
     const liveSince = new Map(firsts.map((f) => [f.topicId, f.at] as const));
-    const chaptersOut = chs.map((c) => ({
-      ...c,
-      topics: rows
-        .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null })),
-    }));
-    return { book, chapters: chaptersOut };
+    const byChapter = new Map<string, TocTopic[]>();
+    for (const r of rows) {
+      const s = summary(r);
+      const t: TocTopic = { slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null };
+      byChapter.set(r.chapterId, [...(byChapter.get(r.chapterId) ?? []), t]);
+    }
+    return { book, chapters: chs.map((c) => ({ ...c, topics: byChapter.get(c.id) ?? [] })) };
+  }
+
+  /**
+   * The summaries of versions written before the summary columns existed: derived from their documents by the one
+   * function that defines them, and stored, so each such row is read this way once. A failed write is logged and the
+   * read still answers; another reader storing the same row first is no harm (the value is the same).
+   */
+  private async summariesFor(versionIds: string[]): Promise<Map<string, VersionSummary>> {
+    const out = new Map<string, VersionSummary>();
+    if (!versionIds.length) return out;
+    const docs = await this.handle.db.select({ id: topicVersions.id, document: topicVersions.document }).from(topicVersions).where(inArray(topicVersions.id, versionIds));
+    for (const d of docs) out.set(d.id, summaryOf(d.document as TopicDocument | TopicDocumentV1));
+    try {
+      for (const [id, s] of out) await this.handle.db.update(topicVersions).set(s).where(eq(topicVersions.id, id));
+      log.info('CONTENT_VERSION_SUMMARY_FILLED', 'stored the summary of versions written before it was kept', { count: out.size });
+    } catch (e) {
+      log.warn('CONTENT_VERSION_SUMMARY_FILL_FAILED', e instanceof Error ? e.message : String(e), { count: out.size });
+    }
+    return out;
   }
 
   async audit(limit: number): Promise<AuditRecord[]> {

@@ -5,6 +5,7 @@ import { books, chapters, topics, topicVersions } from '@skillrx/db/schema/conte
 import { and, asc, desc, eq, getTableColumns, inArray, isNotNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Decision } from '../domain/lifecycle';
+import { summaryOf } from '../domain/version-summary';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
 import { indexLiveVersion, unindexTopic } from './search-index.repository';
@@ -59,6 +60,8 @@ const draftValues = (d: Extract<Decision, { kind: 'createDraft' }>['draft'], act
   status: 'draft',
   schemaVersion: d.document.schemaVersion,
   document: d.document,
+  // What lists read of the document without opening it, written with it (R1-93).
+  ...summaryOf(d.document),
   contentHash: d.contentHash,
   sourceBookSlug: d.provenance.bookSlug,
   sourceBookTitle: d.provenance.bookTitle,
