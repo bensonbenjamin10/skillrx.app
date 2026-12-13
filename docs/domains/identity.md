@@ -156,7 +156,8 @@ because a request without its tick is a promise nobody keeps.
   new one."; the code is spent, and the next sign-in starts a new account), refresh answers `UNAUTHENTICATED`.
   Never a 500.
 - **No message is sent when the deletion is done**: there is no approved template yet, and the doctor can no longer
-  sign in to be told in the app. The row keeps `request_id` and `finished_at` so that a receipt can be added. This is
+  sign in to be told in the app. The row keeps `request_id` and `finished_at` for the receipt Benson chose (D-55): the
+  device that asked shows "Your account has been deleted" once, through a small route with no sign-in. Not built yet;
   a release condition (ADR-0019).
 - **What stays of the person in identity:** the `erasures` row (an id, dates, a state). No phone, no name.
 - Logs name the doctor's id, never the phone. Codes: `ACCOUNT_DELETION_REQUESTED`, `ACCOUNT_DELETION_KEPT`,
@@ -175,9 +176,9 @@ because a request without its tick is a promise nobody keeps.
 - `test/admin-account-deletion.integration.test.ts` walks the admin's door: the four admin routes, and the three
   tools through `/mcp` with the card's key and, with no wait, its typed code; it then reads the connector's tables
   for anything of a doctor deleted that way.
-- **Not built:** the confirmation that a deletion is complete (ADR-0019, Benson's choice: a last message needs a
-  template, a notice on the device needs a small receipt route); deleting the customer at RevenueCat (needs its
-  keys).
+- **Not built:** the confirmation that a deletion is complete (ADR-0019; Benson chose the notice on the device that
+  asked, D-55, which needs a small receipt route; a last message waits for a template); deleting the customer at
+  RevenueCat (needs its keys).
 
 ### What each context erases
 
