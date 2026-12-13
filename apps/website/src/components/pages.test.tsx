@@ -86,9 +86,29 @@ describe('every page', () => {
     async (_, page) => {
       const html = await render(page);
       expect(text(html)).toContain(`© 2026 ${COMPANY.legalName}`);
-      expect(html).toContain('href="https://app.test/terms/2026-12-10"');
+      expect(html).toContain('href="/terms/2026-12-10"');
+      expect(html).toContain('href="/privacy"');
       expect(html).not.toMatch(/Refunds|Shipping|\bRex\b/);
       expect(text(html)).toContain('15 minutes free every day. No card.');
     },
   );
+});
+
+describe('a legal page', () => {
+  it('lays out the app’s terms whole: the title, the version line, every section in “On this page”', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const { parseLegal } = await import('../legal/parse');
+    const { LegalPage } = await import('./LegalPage');
+    const doc = parseLegal(readFileSync(resolve(__dirname, '../../../learner/public/legal/terms-2026-12-10.html'), 'utf8'))!;
+    const html = await render((p) => LegalPage({ ...p, doc }));
+    const t = text(html);
+    expect(t).toContain('Terms of use');
+    expect(t).toContain('Version 2026-12-10');
+    for (const s of doc.sections) {
+      expect(html).toContain(`id="${s.id}"`);
+      expect(html).toContain(`href="#${s.id}"`);
+    }
+    expect(html.match(/<h1/g)).toHaveLength(1);
+  });
 });

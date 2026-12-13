@@ -5,8 +5,8 @@ const APP = 'https://app.skillrx.app';
 
 describe('appRedirect', () => {
   it('sends the app\'s old addresses on to the app, path and query kept', () => {
-    expect(appRedirect('/terms/2026-12-10', '', APP)).toBe('https://app.skillrx.app/terms/2026-12-10');
-    expect(appRedirect('/privacy', '', APP)).toBe('https://app.skillrx.app/privacy');
+    expect(appRedirect('/legal/privacy.html', '', APP)).toBe('https://app.skillrx.app/legal/privacy.html');
+    for (const p of ['/terms/2026-12-10', '/privacy']) expect(appRedirect(p, '', APP)).toBeNull();
     expect(appRedirect('/today', '?from=reminder', APP)).toBe('https://app.skillrx.app/today?from=reminder');
     expect(appRedirect('/connect-ai', '?request=abc', APP)).toBe('https://app.skillrx.app/connect-ai?request=abc');
     expect(appRedirect('/delete-account', '', APP)).toBe('https://app.skillrx.app/delete-account');
