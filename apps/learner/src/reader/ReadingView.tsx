@@ -16,6 +16,7 @@ import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
 import { NOTE_MARK, RxSelectContext } from './rx/select';
 import { useReaderRx } from './rx/useReaderRx';
+import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
@@ -133,8 +134,13 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
   const videoLinks = useVideoLinkState(scrollTo);
-  const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, scrollTo, scrollToY: pos.scrollToY, video: videoLinks });
-  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, onOpen: onRxOpen, onReload, covered: explains });
+  const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, video: videoLinks });
+  // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
+  const checks = useMemo<CheckData>(
+    () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
+    [questions, answers, answer, retry],
+  );
+  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();

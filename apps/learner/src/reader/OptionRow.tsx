@@ -28,6 +28,7 @@ export function OptionRow({ k, text, state, onPress, half }: { k: OptionKey; tex
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked, disabled: answered || !onPress }}
+      aria-checked={checked}
       disabled={answered || !onPress}
       onPress={onPress}
       style={({ pressed }) => [styles.row, half && styles.half, box, pressed && styles.pressed]}

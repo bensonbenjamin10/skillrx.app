@@ -19,7 +19,7 @@ const ask = (over: Partial<RxAsk> = {}): RxAsk => ({
   ...over,
 });
 const turn = (over: Partial<Turn> = {}): Turn => ({ askId: 'a1', question: 'How do I tell them apart?', ask: ask(), failure: null, startedAt: 0, ...over });
-const convo = (turns: Turn[], draft = ''): Conversation => ({ picked: { anchor: { block: 'b1' }, quote: 'Ferritin' }, openers: [], turns, draft, spent: false });
+const convo = (turns: Turn[], draft = ''): Conversation => ({ picked: { anchor: { block: 'b1' }, quote: 'Ferritin' }, openers: [], check: null, turns, checks: [], draft, spent: false });
 
 describe('what a turn shows', () => {
   it('reads until the server answers', () => {

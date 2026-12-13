@@ -6,7 +6,7 @@ import { RxAnchor } from './rx-ask';
  * The learner's actions, defined once (ADR-0009 §1): a doctor's tap and Rx reach the reader only through these, by the
  * app's one dispatcher (`apps/learner/src/actions`). Each has a version (a changed input is a new version; old ones
  * stay readable in the log), a class that decides what Rx may do with it, and an input that names its place by anchor.
- * The registry grows with the reader: concept peek, ink and checks join it as they are built.
+ * The registry grows with the reader: concept peek and ink join it as they are built.
  */
 export const ACTION_CLASSES = ['view', 'mark', 'prompt', 'ask'] as const;
 /** `view` changes only the screen; `mark` writes the doctor's own data; `prompt` asks the doctor to act; `ask` calls Rx. */
@@ -48,11 +48,20 @@ export const MediaPlayRange = z
   .refine((i) => !i.anchor.range && i.anchor.cell === undefined, { path: ['anchor'], message: 'a video is named by its block, and a chapter' });
 export type MediaPlayRange = z.infer<typeof MediaPlayRange>;
 
+/**
+ * Put a question of this note in front of the doctor, in Ask Rx's conversation ("Check me"). `anchor`: where the
+ * question sits in the note (its block), or the line it is asked about. Rx only opens it: answering is the doctor's
+ * own tap through the ordinary answer route, and is not an action. Undone by closing the check while it is unanswered.
+ */
+export const CheckRun = z.strictObject({ questionId: ContentId, anchor: RxAnchor }).refine((i) => !i.anchor.range, { path: ['anchor'], message: 'a check is about a block or a part, not words' });
+export type CheckRun = z.infer<typeof CheckRun>;
+
 export const ACTIONS = {
   'reader.open': { version: 1, class: 'view', input: ReaderOpen },
   'reader.highlight': { version: 1, class: 'mark', input: ReaderHighlight },
   'image.showLabel': { version: 1, class: 'view', input: ImageShowLabel },
   'media.playRange': { version: 1, class: 'view', input: MediaPlayRange },
+  'check.run': { version: 1, class: 'prompt', input: CheckRun },
 } as const satisfies Record<string, { version: number; class: ActionClass; input: z.ZodType }>;
 export type ActionName = keyof typeof ACTIONS;
 export const ACTION_NAMES = Object.keys(ACTIONS) as ActionName[];

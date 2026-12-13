@@ -27,7 +27,8 @@ export const answerKey = (phase: AttemptPhase, questionId: string): string => `$
  * The doctor's answers in this topic. A pick that got no answer from the server is kept on the device for this doctor
  * (`waitingStore`), so it outlives a closed note or a restarted app; it is resent with its own attempt id (recorded
  * once) when the note opens and when the device is back online, picks waiting from other topics included. A refusal at
- * the meter's limit is not a failure: the pick is dropped and `onLimit` shows the limit and the plans.
+ * the meter's limit is not a failure: the pick is dropped and `onLimit` shows the limit and the plans. `answer` takes
+ * the attempt's id when the caller must know it ("Check me" follows its own pick).
  */
 export function useAnswers(slug: string, initial: TopicLearningState, onLimit: () => void) {
   const { client, doctor } = useSession();
@@ -43,6 +44,8 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
   const [misses, setMisses] = useState<Record<string, number>>(initial.misses);
   const answersNow = useRef(answers);
   answersNow.current = answers;
+  /** The last answer the server graded, by question, while a newer pick is on its way. */
+  const graded = useRef(new Map<string, Answer>());
 
   const sync = useMemo(() => {
     const here = (w: Waiting) => w.slug === slug;
@@ -54,7 +57,15 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
     const pick = (w: Waiting): Answer => ({ attemptId: w.attemptId, chosen: w.chosen, confidence: w.confidence, answeredAt: w.answeredAt, status: 'sending' });
     return answerSync({
       post: (s, body) => client.learning.postAttempt({ slug: s }, body),
-      sending: (w) => here(w) && put(w, pick(w)),
+      sending: (w) => {
+        if (!here(w)) return;
+        // A question answered before can be answered again ("Check me"): if this pick is refused at the limit, the
+        // answer the server already graded shows again, rather than none.
+        const k = answerKey(w.phase, w.questionId);
+        const before = answersNow.current[k];
+        if (before?.status === 'done' && before.attemptId !== w.attemptId) graded.current.set(k, before);
+        put(w, pick(w));
+      },
       settled: (w, o: Outcome, r) => {
         if (!here(w)) return;
         // A practice retry is shown as answered; the server's counted answer decides the marks.
@@ -62,7 +73,7 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
           put(w, { ...pick(w), status: 'done', correct: r.attempt.correct, correctOption: r.correctOption });
           setMarks(r.marks);
           setMisses((m) => ({ ...m, [w.questionId]: r.misses }));
-        } else if (o === 'limit') put(w, null);
+        } else if (o === 'limit') put(w, graded.current.get(answerKey(w.phase, w.questionId)) ?? null);
         else put(w, { ...pick(w), status: 'failed', gone: o === 'gone' });
       },
       keep: (w) => doctorId && void waitingStore.update(doctorId, (q) => withWaiting(q, w)),
@@ -85,8 +96,8 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
   );
 
   const answer = useCallback(
-    async (phase: AttemptPhase, questionId: string, chosen: OptionKey, confidence: Confidence) =>
-      (await sync.sendOne(waitingOf(phase, questionId, { attemptId: newAttemptId(), chosen, confidence, status: 'sending', answeredAt: new Date().toISOString() }))) === 'done',
+    async (phase: AttemptPhase, questionId: string, chosen: OptionKey, confidence: Confidence, attemptId: string = newAttemptId()) =>
+      (await sync.sendOne(waitingOf(phase, questionId, { attemptId, chosen, confidence, status: 'sending', answeredAt: new Date().toISOString() }))) === 'done',
     [sync, waitingOf],
   );
 
