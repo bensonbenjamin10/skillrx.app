@@ -1,6 +1,6 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { describe, expect, it } from 'vitest';
-import { clockLabel, headStartOffered, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, freeResetLabel } from './model';
+import { clockLabel, headStartOffered, skipOffer, limitEndLine, isMeterLimit, minutesLeftOf, readableIndex, readTodayMeter, rupees, showsMeter, todayLine, whenBack, freeResetLabel } from './model';
 
 const ids = ['h', 'b1', 'b2', 'b3', 'b4'];
 const meter = { allowanceSeconds: 900, usedSeconds: 900, remainingSeconds: 0, lastMinutesSeconds: 300, resetsAt: null, timezone: 'Asia/Kolkata' };
@@ -69,6 +69,17 @@ describe("Today’s meter", () => {
     expect(headStartOffered(null)).toBe(false);
     expect(headStartOffered({ state: 'limit' })).toBe(false);
     for (const s of ['free', 'lastFive', 'unlimited', 'exempt'] as const) expect(headStartOffered({ state: s })).toBe(true);
+  });
+  it('offers the way past recall only when the note would open: the meter known, and free reading left or a note that is never metered', () => {
+    // The first read is still out: the link's room is kept, whatever is known.
+    expect(skipOffer(false, null, false)).toBe('waiting');
+    expect(skipOffer(false, { state: 'free' }, false)).toBe('waiting');
+    // The meter could not be read: nothing is offered, for the taster too.
+    expect(skipOffer(true, null, false)).toBe('none');
+    expect(skipOffer(true, null, true)).toBe('none');
+    expect(skipOffer(true, { state: 'limit' }, false)).toBe('none');
+    expect(skipOffer(true, { state: 'limit' }, true)).toBe('offered');
+    for (const s of ['free', 'lastFive', 'unlimited', 'exempt'] as const) expect(skipOffer(true, { state: s }, false)).toBe('offered');
   });
 });
 

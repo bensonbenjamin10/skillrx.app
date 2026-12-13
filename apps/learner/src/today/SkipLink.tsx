@@ -1,0 +1,47 @@
+import { color, radius } from '@skillrx/tokens';
+import { Button } from '@skillrx/ui';
+import { useState } from 'react';
+import { Platform, StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
+
+// The box's own outline is the ring: the browser's is not drawn inside it.
+const NO_WEB_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as ViewStyle) : null;
+
+interface Props {
+  onPress: () => void;
+  /** Start was pressed and recall is loading: the same words, muted, and no tap. */
+  disabled: boolean;
+}
+
+/**
+ * Today's quiet way past recall (boards TodaySkip*, D-52): the house link on the ink card, "Skip to the note", under
+ * "Start with recall". It opens today's note as "Start the topic" does; nothing is sent and the cards stay due. The
+ * link's default teal is close to invisible on the ink, so the card's own quiet teal is passed. From the keyboard on
+ * the web its box shows the 2-point ring in the same teal (the pattern `ShortcutsRow` has).
+ */
+export function SkipLink({ onPress, disabled }: Props) {
+  const [ring, setRing] = useState(false);
+  // Focus on the link reaches its box on the web; a tap or a click is not a reason for a ring.
+  const focus = {
+    onFocus: (e: { target: unknown }) => setRing(!!(e.target as { matches?: (selector: string) => boolean }).matches?.(':focus-visible')),
+    onBlur: () => setRing(false),
+  } as unknown as ViewProps;
+  return (
+    <View {...focus} style={[styles.box, ring && styles.ring]}>
+      <Button
+        variant="link"
+        label="Skip to the note"
+        accessibilityHint="Opens today’s note. Your recall cards stay due."
+        onPress={onPress}
+        disabled={disabled}
+        colors={{ text: color.asideActive, disabledText: color.asideMuted }}
+        style={NO_WEB_OUTLINE}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // The box hugs the link, centred under Start, so the ring is the link's own size.
+  box: { alignSelf: 'center', borderRadius: radius.sm },
+  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.asideActive } as ViewStyle,
+});

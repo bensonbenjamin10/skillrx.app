@@ -227,6 +227,12 @@ describe('a doctor who does what Today asks every day', () => {
     return mornings;
   };
   const at8 = () => [8];
+  /**
+   * These runs are long and never wait on anything, and a test that never waits holds the worker: the runner cannot
+   * hear from it, and past a minute it fails the whole run though every test passed (CI, PR 76). So each book ends
+   * with a pause that lets the worker answer.
+   */
+  const breathe = () => new Promise<void>((resolve) => setImmediate(resolve));
 
   it('is never behind when twenty high-yield notes are published at once, ahead of everything in the order (review 1 H1)', () => {
     // Ten 15-minute notes there from the start, read one a day. On day 10 twenty high-yield notes go live: at 6:00,
@@ -237,8 +243,9 @@ describe('a doctor who does what Today asks every day', () => {
     }
   });
 
-  it('is never behind, however the notes arrive: 200 books, notes published at any hour over forty days, at every daily time', () => {
-    for (let seed = 1; seed <= 200; seed += 1) {
+  // 200 books, in four tests so that none runs close to its time limit on a slow machine.
+  it.each([[1, 50], [51, 100], [101, 150], [151, 200]])('is never behind, however the notes arrive: books %i to %i, notes published at any hour over forty days, at every daily time', async (from, to) => {
+    for (let seed = from; seed <= to; seed += 1) {
       const r = rng(seed);
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
       const notes = Array.from({ length: 5 + Math.floor(r() * 40) }, (_, k) =>
@@ -248,10 +255,11 @@ describe('a doctor who does what Today asks every day', () => {
       const hours = Array.from({ length: 70 }, () => [1 + Math.floor(r() * 7), 9 + Math.floor(r() * 6), 16 + Math.floor(r() * 8)]);
       expect(Math.max(...follow(notes, daily, 70, (d) => hours[d]!.slice(0, 1))), `book ${seed}, one look`).toBe(0);
       expect(Math.max(...follow(notes, daily, 70, (d) => hours[d]!)), `book ${seed}, three looks`).toBe(0);
+      await breathe();
     }
   }, 60_000);
 
-  it('is never behind, whatever their reading speed does: fast one week, slow the next (review 2 H2)', () => {
+  it('is never behind, whatever their reading speed does: fast one week, slow the next (review 2 H2)', async () => {
     for (let seed = 1; seed <= 60; seed += 1) {
       const r = rng(seed);
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
@@ -261,6 +269,7 @@ describe('a doctor who does what Today asks every day', () => {
       // Every sitting is timed, at anything from half the note's time to twice it.
       const seconds = (minutes: number) => Math.round(minutes * 60 * (0.5 + r() * 1.5));
       expect(Math.max(...follow(notes, daily, 60, () => [8, 19], seconds)), `book ${seed}`).toBe(0);
+      await breathe();
     }
     // The case from the review: 16-minute notes at 30 a day, read fast for a while (two a day), then slowly (one a day).
     const notes = Array.from({ length: 40 }, (_, n) => note(`t${n}`, 1 + n, true, 16, '2025-12-20'));
@@ -276,7 +285,7 @@ describe('a doctor who does what Today asks every day', () => {
     expect(follow(notes, 30, 40, () => [9, 13]).every((behind) => behind === 0)).toBe(true);
   });
 
-  it('is never behind with notes longer than the daily time, read over the days Today says they take (review 4 M4)', () => {
+  it('is never behind with notes longer than the daily time, read over the days Today says they take (review 4 M4)', async () => {
     for (let seed = 1; seed <= 100; seed += 1) {
       const r = rng(seed);
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
@@ -303,10 +312,11 @@ describe('a doctor who does what Today asks every day', () => {
           if (c.minutes > daily) break;
         }
       }
+      await breathe();
     }
   }, 60_000);
 
-  it('is never behind reading by the clock at the notes’ own speed, a note left half read carried to the next day (review 4 H1)', () => {
+  it('is never behind reading by the clock at the notes’ own speed, a note left half read carried to the next day (review 4 H1)', async () => {
     // The doctor reads for exactly the daily time, always the note Today offers, and stops where the time runs out.
     // The app times a note only when it was read in one sitting from its start, so a note read in two is not timed.
     const clock = (notes: MapTopic[], daily: number, days: number): number[] => {
@@ -337,6 +347,7 @@ describe('a doctor who does what Today asks every day', () => {
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
       const notes = Array.from({ length: 60 }, (_, k) => note(`t${k}`, 1 + k, r() < 0.3, 6 + Math.floor(r() * 9), '2025-12-20'));
       expect(Math.max(...clock(notes, daily, 40)), `book ${seed}`).toBe(0);
+      await breathe();
     }
     // Notes longer than the daily time, too: 50-minute notes at 30 minutes a day.
     expect(Math.max(...clock(Array.from({ length: 40 }, (_, k) => note(`t${k}`, 1 + k, false, 50, '2025-12-20')), 30, 21))).toBe(0);

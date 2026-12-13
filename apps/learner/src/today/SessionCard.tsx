@@ -1,10 +1,12 @@
 import type { Today } from '@skillrx/contracts';
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, type LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import type { SkipOffer } from '../meter/model';
 import { topicLine } from './labels';
 import { RxLine } from './RxLine';
 import { SessionStep } from './SessionStep';
+import { SkipLink } from './SkipLink';
 
 type Session = NonNullable<Today['session']>;
 
@@ -21,6 +23,8 @@ interface Props {
   /** Start with recall: the session loads, then the recall screen opens (R1-07). */
   onStartRecall: () => void;
   startingRecall: boolean;
+  /** The way past recall: offered when the note can be opened now; its room kept while that is not yet known. */
+  skip: SkipOffer;
 }
 
 /**
@@ -28,9 +32,11 @@ interface Props {
  * recall then the topic then questions, each with its time, Rx's reason, and one Start. Recall (R1-07) leads while
  * cards are still to rate (Start opens it) and shows a tick once today's are done (Start opens the topic); the
  * question set appears when the server sends one. The note's sections show on every size ("In today's note", three and
- * "+N" on phones), and Start is the card's full width.
+ * "+N" on phones), and Start is the card's full width. While recall leads, a quiet link under Start, "Skip to the
+ * note" (boards TodaySkip*, D-52), opens the note at once; the cards stay due. The steps are never tappable: the two
+ * doors are Start and the link.
  */
-export function SessionCard({ session, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall }: Props) {
+export function SessionCard({ session, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall, skip }: Props) {
   const large = layoutClass !== 'phone';
   const t = session.topic;
   const doneRecall = !session.recall && !!recall && recall.answered > 0;
@@ -49,8 +55,10 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
   // Phones show the first three of the note's sections and how many more, so the card stays one screen tall.
   const shownSections = large ? t.sections : t.sections.slice(0, PHONE_SECTIONS);
   const moreSections = t.sections.length - shownSections.length;
+  // There is something to skip, and somewhere to go (or that is not yet known, and the link's room is kept).
+  const skips = !!session.recall && skip !== 'none';
   return (
-    <View style={[styles.card, large && styles.cardLarge]}>
+    <View style={[styles.card, large && styles.cardLarge, skips && styles.cardSkip]}>
       <View style={styles.head}>
         <Text style={[styles.kicker, large && styles.kickerLarge]}>Today’s session</Text>
         {steps.length > 1 ? <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text> : null}
@@ -78,6 +86,8 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
         <RxLine text={session.reason} large={large} />
       </View>
       <Button variant="onDark" label={start.label} busy={startingRecall && !!session.recall} onPress={start.press} />
+      {skips && skip === 'offered' ? <SkipLink onPress={onStart} disabled={startingRecall} /> : null}
+      {skips && skip === 'waiting' ? <View style={styles.skipRoom} /> : null}
     </View>
   );
 }
@@ -85,6 +95,9 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
 const styles = StyleSheet.create({
   card: { borderRadius: 20, backgroundColor: color.ink, padding: space.xl, gap: 10 },
   cardLarge: { gap: space.md },
+  // The link's own box ends the card, as "See your whole path" ends the path card.
+  cardSkip: { paddingBottom: space.sm },
+  skipRoom: { height: touchTarget },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
   kickerLarge: { fontSize: type.label.size },
