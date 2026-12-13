@@ -6,7 +6,7 @@ import { RxAnchor } from './rx-ask';
  * The learner's actions, defined once (ADR-0009 §1): a doctor's tap and Rx reach the reader only through these, by the
  * app's one dispatcher (`apps/learner/src/actions`). Each has a version (a changed input is a new version; old ones
  * stay readable in the log), a class that decides what Rx may do with it, and an input that names its place by anchor.
- * The registry grows with the reader: concept peek, play a range, show a label, ink and checks join it as they are built.
+ * The registry grows with the reader: concept peek, ink and checks join it as they are built.
  */
 export const ACTION_CLASSES = ['view', 'mark', 'prompt', 'ask'] as const;
 /** `view` changes only the screen; `mark` writes the doctor's own data; `prompt` asks the doctor to act; `ask` calls Rx. */
@@ -30,9 +30,29 @@ export type ReaderOpen = z.infer<typeof ReaderOpen>;
 export const ReaderHighlight = z.strictObject({ anchor: RxAnchor, n: z.number().int().min(1).max(99).optional(), label: z.string().max(200).optional() });
 export type ReaderHighlight = z.infer<typeof ReaderHighlight>;
 
+/**
+ * Light one label of a labelled picture, on the note's own picture (never a second one): the anchor's block is the
+ * picture and its `part` the label. A label hidden while the doctor tests themselves is shown for as long as it is
+ * lit. It moves nothing: `reader.open` brings the picture into view. Undone by the label going back to how it was.
+ */
+export const ImageShowLabel = z.strictObject({ anchor: RxAnchor }).refine((i) => !!i.anchor.part && !i.anchor.range && i.anchor.cell === undefined, { path: ['anchor'], message: 'a label is a part of its picture' });
+export type ImageShowLabel = z.infer<typeof ImageShowLabel>;
+
+/**
+ * Play a part of a video of the note in the note's own player, in place, bringing it into view: `from` to `to`, in
+ * seconds (a chapter's own range when the anchor's `part` names one). Undone by the video stopping.
+ */
+export const MediaPlayRange = z
+  .strictObject({ anchor: RxAnchor, from: z.number().int().nonnegative(), to: z.number().int().positive() })
+  .refine((i) => i.from < i.to, { path: ['to'], message: 'a range runs forward' })
+  .refine((i) => !i.anchor.range && i.anchor.cell === undefined, { path: ['anchor'], message: 'a video is named by its block, and a chapter' });
+export type MediaPlayRange = z.infer<typeof MediaPlayRange>;
+
 export const ACTIONS = {
   'reader.open': { version: 1, class: 'view', input: ReaderOpen },
   'reader.highlight': { version: 1, class: 'mark', input: ReaderHighlight },
+  'image.showLabel': { version: 1, class: 'view', input: ImageShowLabel },
+  'media.playRange': { version: 1, class: 'view', input: MediaPlayRange },
 } as const satisfies Record<string, { version: number; class: ActionClass; input: z.ZodType }>;
 export type ActionName = keyof typeof ACTIONS;
 export const ACTION_NAMES = Object.keys(ACTIONS) as ActionName[];

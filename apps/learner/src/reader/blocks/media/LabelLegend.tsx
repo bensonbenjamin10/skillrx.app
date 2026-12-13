@@ -6,18 +6,21 @@ interface Props {
   labels: ReadonlyArray<{ id: string; text: string }>;
   shown: (id: string) => boolean;
   onReveal: (id: string) => void;
+  /** The label Rx is showing: its row wears Rx's tint and line, and its number Rx's teal. */
+  lit?: string | null;
 }
 
 /** The labels as rows under the picture: named, or "Tap to reveal" on a dashed row while the doctor tests themselves. */
-export function LabelLegend({ labels, shown, onReveal }: Props) {
+export function LabelLegend({ labels, shown, onReveal, lit }: Props) {
   const t = useReaderTheme();
   return (
     <View style={styles.list}>
       {labels.map((l, i) => {
         const open = shown(l.id);
+        const on = lit === l.id;
         const badge = (
-          <View style={[styles.badge, { backgroundColor: t.meter }]}>
-            <Text style={[styles.n, { color: t.ink }]}>{i + 1}</Text>
+          <View style={[styles.badge, { backgroundColor: on ? t.teal : t.meter }]}>
+            <Text style={[styles.n, { color: on ? t.onAccent : t.ink }]}>{i + 1}</Text>
           </View>
         );
         // One pressable per row whether named or not, so revealing keeps the keyboard's focus on the row.
@@ -25,14 +28,14 @@ export function LabelLegend({ labels, shown, onReveal }: Props) {
           <Pressable
             key={l.id}
             accessibilityRole="button"
-            accessibilityLabel={open ? `Label ${i + 1}, ${l.text}` : `Reveal label ${i + 1}`}
+            accessibilityLabel={open ? `Label ${i + 1}, ${l.text}${on ? '. Rx is showing you this one.' : ''}` : `Reveal label ${i + 1}`}
             accessibilityState={{ disabled: open }}
             disabled={open}
             onPress={() => onReveal(l.id)}
-            style={[styles.row, !open && styles.hidden, { borderColor: open ? t.control : t.muted, backgroundColor: t.surface }]}
+            style={[styles.row, !open && styles.hidden, { borderColor: open ? t.control : t.muted, backgroundColor: t.surface }, on && { borderColor: t.teal, backgroundColor: t.tealTint }, on && styles.lit]}
           >
             {badge}
-            <Text style={[styles.text, { color: open ? t.ink : t.muted }]}>{open ? l.text : REVEAL}</Text>
+            <Text style={[styles.text, { color: open ? t.ink : t.muted }, on && styles.litText]}>{open ? l.text : REVEAL}</Text>
           </Pressable>
         );
       })}
@@ -47,6 +50,9 @@ const styles = StyleSheet.create({
   list: { gap: 6 },
   row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 8, borderWidth: 1, borderRadius: radius.md - 2 },
   hidden: { borderStyle: 'dashed' },
+  // The thicker line takes its half point from the padding, so the row's words do not move when Rx lights it.
+  lit: { borderWidth: 1.5, paddingHorizontal: 7.5 },
+  litText: { fontFamily: font.uiSemibold },
   badge: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   n: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, paddingVertical: 10 },

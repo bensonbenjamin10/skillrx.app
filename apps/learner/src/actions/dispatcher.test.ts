@@ -1,17 +1,21 @@
 import type { Action, ActionOrigin, ActionPlace, RxAnchor } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { createDispatcher } from './dispatcher';
-import type { Found, OverlayMark, ReaderSurface } from './surface';
+import type { Found, LitLabel, OverlayMark, ReaderSurface } from './surface';
 
 const TURN = '7b0d7d4e-52a5-4d53-9f0c-0d1f0a3f6c11';
 const RX: ActionOrigin = { by: 'rx', turn: TURN };
 const AUTO: ActionOrigin = { by: 'rx', turn: TURN, auto: true };
 const DOCTOR: ActionOrigin = { by: 'doctor' };
 
-/** A reader that only writes down what it was asked to do: blocks b1…b4, of which b4 is past the meter's limit. */
+/**
+ * A reader that only writes down what it was asked to do: blocks b1…b4, of which b4 is past the meter's limit. b2 is a
+ * labelled picture with labels l1 and l2, b3 a video with chapter c2.
+ */
 function fake() {
   const log: string[] = [];
   const marks = new Map<string, OverlayMark>();
+  const labels = new Map<string, LitLabel>();
   let at: ActionPlace | null = { block: 'b1' };
   const surface: ReaderSurface = {
     topic: () => 'fever-of-unknown-origin',
@@ -27,14 +31,21 @@ function fake() {
     },
     drawMark: (m) => void marks.set(m.id, m),
     clearMark: (id) => void marks.delete(id),
+    kind: (p) => (p.block === 'b2' && (p.part === 'l1' || p.part === 'l2') ? 'label' : p.block === 'b3' && (!p.part || p.part === 'c2') ? 'video' : 'other'),
+    showLabel: (l) => void labels.set(l.id, l),
+    hideLabel: (id) => void labels.delete(id),
+    playRange: (block, from, to) => void log.push(`play ${block} ${from}-${to}`),
+    stopVideo: (block) => void log.push(`stop ${block}`),
   };
   let clock = Date.parse('2026-12-13T12:00:00.000Z');
   let n = 0;
   const d = createDispatcher({ surface, now: () => clock, newId: () => `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}` });
-  return { d, log, marks, wait: (ms: number) => (clock += ms), setPlace: (p: ActionPlace | null) => (at = p) };
+  return { d, log, marks, labels, wait: (ms: number) => (clock += ms), setPlace: (p: ActionPlace | null) => (at = p) };
 }
 
 const open = (block: string, part?: string, topic?: string): Action => ({ name: 'reader.open', input: { anchor: { block, ...(part ? { part } : {}) }, ...(topic ? { topic } : {}) } });
+const label = (block: string, part?: string): Action => ({ name: 'image.showLabel', input: { anchor: { block, ...(part ? { part } : {}) } } });
+const play = (block: string, from: number, to: number, part?: string): Action => ({ name: 'media.playRange', input: { anchor: { block, ...(part ? { part } : {}) }, from, to } });
 const mark = (block: string, n: number, range?: [number, number]): Action => ({ name: 'reader.highlight', input: { anchor: { block, ...(range ? { range } : {}) }, n, label: `Mark ${n}` } });
 
 describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
@@ -105,6 +116,54 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(marks.size).toBe(0);
   });
 
+  it('lights a label on the note’s own picture, and puts it back by undoing its event', () => {
+    const { d, labels, log } = fake();
+    const e = d.dispatch(label('b2', 'l2'), RX);
+    expect(e).toMatchObject({ action: 'image.showLabel', result: 'done', anchor: { block: 'b2', part: 'l2' } });
+    expect([...labels.values()]).toEqual([{ id: e.id, block: 'b2', label: 'l2' }]);
+    // Lighting a label moves nothing: bringing the picture into view is `reader.open`.
+    expect(log).toEqual([]);
+    expect(d.undo(e.id)).toMatchObject({ result: 'undone' });
+    expect(labels.size).toBe(0);
+  });
+
+  it('refuses a label that is not one of that picture’s, and a picture the doctor may not see', () => {
+    const { d, labels } = fake();
+    expect(d.dispatch(label('b2', 'l9'), RX).code).toBe('ACTION_REFUSED_ANCHOR');
+    expect(d.dispatch(label('b3', 'l1'), RX).code).toBe('ACTION_REFUSED_ANCHOR');
+    expect(d.dispatch(label('b2'), RX).code).toBe('ACTION_REFUSED_INPUT');
+    expect(d.dispatch(label('b4', 'l1'), RX).code).toBe('ACTION_REFUSED_ACCESS');
+    expect(labels.size).toBe(0);
+  });
+
+  it('plays a range in the note’s own video, for a tap and for Rx alike, and stops it on undo', () => {
+    const { d, log } = fake();
+    const e = d.dispatch(play('b3', 42, 90, 'c2'), RX);
+    expect(e).toMatchObject({ action: 'media.playRange', result: 'done' });
+    expect(d.dispatch(play('b3', 0, 30), DOCTOR).result).toBe('done');
+    expect(d.undo(e.id)).toMatchObject({ result: 'undone' });
+    expect(log).toEqual(['play b3 42-90', 'play b3 0-30', 'stop b3']);
+  });
+
+  it('plays nothing that is not a video here, and no range that runs backwards', () => {
+    const { d, log } = fake();
+    expect(d.dispatch(play('b2', 0, 30), RX).code).toBe('ACTION_REFUSED_ANCHOR');
+    expect(d.dispatch(play('b3', 0, 30, 'c9'), RX).code).toBe('ACTION_REFUSED_ANCHOR');
+    expect(d.dispatch(play('b3', 90, 42), RX).code).toBe('ACTION_REFUSED_INPUT');
+    expect(d.dispatch(play('b4', 0, 30), RX).code).toBe('ACTION_REFUSED_ACCESS');
+    expect(log).toEqual([]);
+  });
+
+  it('never lets Rx start a video by itself: only on a step or a tap of the doctor\'s own', () => {
+    const { d, log } = fake();
+    expect(d.check(play('b3', 42, 90), AUTO)).toBe('ACTION_UNAVAILABLE');
+    expect(d.dispatch(play('b3', 42, 90), AUTO)).toMatchObject({ result: 'refused', code: 'ACTION_UNAVAILABLE' });
+    expect(log).toEqual([]);
+    // Bringing the video into view is still Rx's to do.
+    expect(d.dispatch(open('b3'), AUTO).result).toBe('done');
+    expect(d.dispatch(play('b3', 42, 90), RX).result).toBe('done');
+  });
+
   it('lets Rx move the screen by itself at most once in 1.5 s; a tap is never held back', () => {
     const { d, log, wait } = fake();
     expect(d.dispatch(open('b2'), AUTO).result).toBe('done');
@@ -132,7 +191,9 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
   });
 
   it('keeps the way to take a mark off however many actions follow it', () => {
-    const { d, marks, wait } = fake();
+    const { d, marks, labels, log, wait } = fake();
+    const playing = d.dispatch(play('b3', 42, 90), RX);
+    const lit = d.dispatch(label('b2', 'l1'), RX);
     const drawn = d.dispatch(mark('b2', 1), RX);
     const first = d.dispatch(open('b2'), DOCTOR);
     for (let i = 0; i < 300; i++) {
@@ -145,5 +206,10 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(marks.size).toBe(1);
     expect(d.undo(drawn.id)).toMatchObject({ result: 'undone' });
     expect(marks.size).toBe(0);
+    expect(d.undo(lit.id)).toMatchObject({ result: 'undone' });
+    expect(labels.size).toBe(0);
+    // Nor the way to stop a video Rx started.
+    expect(d.undo(playing.id)).toMatchObject({ result: 'undone' });
+    expect(log.at(-1)).toBe('stop b3');
   });
 });

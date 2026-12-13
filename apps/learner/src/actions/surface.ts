@@ -12,6 +12,16 @@ export interface OverlayMark {
   label: string | null;
 }
 
+export type PlaceKind = 'label' | 'video' | 'other';
+
+/** A label Rx has lit on a labelled picture. */
+export interface LitLabel {
+  /** The event that lit it: undoing that event puts the label back as it was. */
+  id: string;
+  block: string;
+  label: string;
+}
+
 /**
  * What an action may do to the reader (ADR-0009 §2): the handlers know only this, the reading view implements it, and
  * tests drive the dispatcher with a fake. It grows with the actions (a panel, the stage, a check); nothing is here
@@ -29,4 +39,12 @@ export interface ReaderSurface {
   openNote(topic: string, block: string): () => void;
   drawMark(mark: OverlayMark): void;
   clearMark(id: string): void;
+  /** What a place is, for the actions that fit only one kind: a label of a labelled picture, a video (or a chapter of it), or anything else. */
+  kind(place: ActionPlace): PlaceKind;
+  /** Lights a label on the note's own picture (and shows it, if the doctor is testing themselves), until `hideLabel(id)`. */
+  showLabel(lit: LitLabel): void;
+  hideLabel(id: string): void;
+  /** Plays seconds `from` to `to` of a video of this note in its own player, bringing it into view. */
+  playRange(block: string, from: number, to: number): void;
+  stopVideo(block: string): void;
 }
