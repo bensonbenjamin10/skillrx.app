@@ -54,7 +54,8 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 
 `benefits` (one list for the app's plans sheet and the website) names only what a doctor gets today: unlimited notes
 and questions, every explanation, and phone, tablet and web. Mocks and live sessions join the list when they ship.
-Ask Rx is never on it: it is free for every doctor within its daily count (D-45). The final wording is Benson's.
+Ask Rx is never on it: it is free for every doctor within its daily count (Benson, 13 Dec 2026; `learning.md`,
+Ask Rx). The final wording is Benson's.
 
 **Beats, and progress the server charges itself.** The position save is learning's (last write wins, debounced,
 sent on scroll); reading time is billing's and must be counted whether or not the doctor scrolls past a block. The
