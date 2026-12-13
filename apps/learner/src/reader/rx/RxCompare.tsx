@@ -12,7 +12,7 @@ const HYPHENS = WEB ? ({ hyphens: 'auto' } as unknown as TextStyle) : null;
  * A comparison Rx built from the note (board Rx2AnswerPhone): two column heads, rows of a label and two cells; a cell
  * can carry the number of the line it came from. A quarter for the labels, the rest shared equally. Read row by row.
  */
-export function RxCompare({ part, numbers }: { part: Extract<RxPart, { type: 'compare' }>; numbers: boolean }) {
+export function RxCompare({ part, numbers, onNumber }: { part: Extract<RxPart, { type: 'compare' }>; numbers: boolean; onNumber?: (n: number) => (() => void) | undefined }) {
   const t = useReaderTheme();
   const edge = { borderColor: t.border };
   return (
@@ -34,7 +34,8 @@ export function RxCompare({ part, numbers }: { part: Extract<RxPart, { type: 'co
           <Text role={WEB ? 'rowheader' : undefined} style={[styles.label, styles.name, HYPHENS, { color: t.muted }]}>{r.label}</Text>
           {r.cells.map((c, i) => (
             <Text key={i} role={WEB ? 'cell' : undefined} style={[styles.cell, styles.text, HYPHENS, { color: t.ink }]}>
-              {numbers && c.mark ? <RxNumber n={c.mark} /> : null}
+              {numbers && c.mark ? <RxNumber n={c.mark} onPress={onNumber?.(c.mark)} /> : null}
+              {numbers && c.mark ? ' ' : null}
               {c.text}
             </Text>
           ))}

@@ -24,6 +24,7 @@ import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { usePosition } from './usePosition';
+import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { WarmupStrip } from './WarmupStrip';
 import { VideoLinksProvider } from './blocks/media/video/VideoLinks';
@@ -131,7 +132,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   );
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
-  const rx = useReaderRx({ slug, version: topic.version.number, ids, scrollTo, onOpen: onRxOpen, onReload, covered: explains });
+  const actions = useReaderActions({ slug, ids, readable: m.readable, current: pos.current, scrollTo, scrollToY: pos.scrollToY });
+  const rx = useReaderRx({ slug, version: topic.version.number, ids, actions, onOpen: onRxOpen, onReload, covered: explains });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -237,7 +239,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       }
     >
       <RxSelectContext.Provider value={rx.select}>
-      <View onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
+      <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
         {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}

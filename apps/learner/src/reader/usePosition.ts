@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, restoreOffset, revealOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, markLine, restoreOffset, revealOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 
@@ -224,6 +224,16 @@ export function usePosition(
   }, [blockIds]);
 
   /**
+   * Scrolls so a point `contentY` below the top of the note's content (one of Rx's marks, measured on screen) sits a
+   * quarter of the way down the view: the doctor moving, as a jump to a block is.
+   */
+  const scrollToY = useCallback((contentY: number) => {
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
+  }, []);
+
+  /**
    * Brings a block's foot into view when it grew under the fold (a lesson step's result and its Next step; device test
    * 12 Dec), never past the block's own top. Nothing moves when the foot is already in view.
    */
@@ -238,5 +248,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, revealEnd, keepInView, saveAt, saveHere };
 }

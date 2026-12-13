@@ -28,14 +28,27 @@ export function tightRange(text: string, start: number, end: number): [number, n
   return e > s ? [s, e] : null;
 }
 
+const WORD = /[\p{L}\p{N}’'-]/u;
+const inWord = (text: string, i: number): boolean => i > 0 && i < text.length && WORD.test(text[i - 1]!) && WORD.test(text[i]!);
+
+/** A range grown outward to whole words: a selection that starts or ends inside a word takes the word (design pass on PR 63, M2). */
+export function wholeWords(text: string, [start, end]: [number, number]): [number, number] {
+  let s = start;
+  let e = end;
+  while (inWord(text, s)) s--;
+  while (inWord(text, e)) e++;
+  return [s, e];
+}
+
 /**
  * The selection of `text[start, end)` in a part, as the server takes it (`RxAnchor`): the range counts UTF-16 units of
  * the part's stored text, and is left out when the whole part was selected. Null when only spaces were selected.
  */
 export function pickedFrom(a: PartAnchor, text: string, start = 0, end = text.length): Picked | null {
-  const r = tightRange(text, start, end);
+  const tight = tightRange(text, start, end);
   const whole = tightRange(text, 0, text.length);
-  if (!r || !whole) return null;
+  if (!tight || !whole) return null;
+  const r = wholeWords(text, tight);
   const all = r[0] <= whole[0] && r[1] >= whole[1];
   return {
     anchor: { block: a.block, ...(a.part ? { part: a.part } : {}), ...(a.cell === undefined ? {} : { cell: a.cell }), ...(all ? {} : { range: r }) },

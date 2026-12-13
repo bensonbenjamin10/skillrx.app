@@ -2,7 +2,9 @@ import type { Span } from '@skillrx/contracts';
 import { font } from '@skillrx/tokens';
 import { Text, type StyleProp, type TextStyle } from 'react-native';
 import type { PartAnchor } from '../rx/anchor';
-import { useAnchorProps } from '../rx/select';
+import { cutSpans } from '../rx/noteMarks';
+import { RxMarked } from '../rx/RxMarked';
+import { useAnchorProps, usePartMarks } from '../rx/select';
 import { useReaderTheme } from '../theme';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
@@ -11,17 +13,19 @@ import { PlayLinkSpan } from './PlayLinkSpan';
  * card it will open is R1-20, and a link that does nothing is worse than none. A play run plays part of a video. `serif` is note prose (Source Serif), otherwise
  * the UI face. `spanStyle` goes on every run (each run is its own element on the web, so a wrap rule must reach it).
  * `anchor`: these runs are a part of the note Ask Rx can be asked about; they are then held in one element of their
- * own, apart from `children` (a page ref is not the note's text).
+ * own, apart from `children` (a page ref is not the note's text). Where Rx marked words of the part, its runs are cut
+ * there and the marked ones drawn as Rx's mark (`RxMarked`).
  */
 export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; children?: React.ReactNode }) {
   const t = useReaderTheme();
   const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
-  const runs = spans.map((s, i) =>
+  const marks = usePartMarks(anchor);
+  const run = (s: Span, key: string | number) =>
     s.play ? (
-      <PlayLinkSpan key={i} text={s.text} link={s.play} style={[spanStyle as object]} />
+      <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />
     ) : (
       <Text
-        key={i}
+        key={key}
         style={[
           spanStyle,
           s.bold && { fontFamily: serif ? font.noteSemibold : font.uiSemibold },
@@ -31,8 +35,11 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
       >
         {s.text}
       </Text>
-    ),
-  );
+    );
+  const runs =
+    marks.length === 0
+      ? spans.map(run)
+      : cutSpans(spans, marks).map((p, i) => (p.mark ? <RxMarked key={i} mark={p.mark} text={p.text}>{p.spans.map(run)}</RxMarked> : p.spans.map((s, j) => run(s, `${i}.${j}`))));
   return (
     <Text style={style}>
       {part ? <Text {...part}>{runs}</Text> : runs}

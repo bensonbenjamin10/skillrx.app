@@ -107,3 +107,22 @@ export function partText(a: { block: string; part?: string; cell?: number }): st
 export function clearSelection(): void {
   if (typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
 }
+
+/** The doctor turning the wheel over `node` (the note): scrolling by hand, which no touch tells of on the web. */
+export function watchWheel(node: unknown, onWheel: () => void): () => void {
+  const el = node as HTMLElement | null;
+  if (!el?.addEventListener) return () => undefined;
+  el.addEventListener('wheel', onWheel, { passive: true });
+  return () => el.removeEventListener('wheel', onWheel);
+}
+
+/**
+ * The colour of selected text in the note (the browser's own blue otherwise): Rx's tint, as the apps show a selected
+ * part (design pass on PR 63, M1). One rule on the page while the reader is open.
+ */
+export function tintSelection(tint: string): () => void {
+  const style = document.createElement('style');
+  style.textContent = `${NOTE} ::selection{background:${tint}}`;
+  document.head.appendChild(style);
+  return () => style.remove();
+}

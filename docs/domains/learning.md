@@ -513,6 +513,30 @@ changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440
 no count and decides no limit: the field goes off when the server's `left` is 0 as a conversation opens, and
 `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 
+**Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
+`useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
+answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
+the mark's number (`RxMarked`, `RxNoteNumber`; a mark on a whole row puts its number in the first cell, a mark on a
+whole table, list or picture puts it above the block). Flow (doctor): the answer arrives → beside the note (panel)
+and under it (docked card) the marks are in the note at once with a one-row strip, "Rx is showing you · N places from
+this answer · Stop"; on a phone the sheet covers the note and its header says "N marks in your note · tap a number" →
+"Show me" under the answer, a number in the answer, or a number in the note starts the walk at that mark → the strip
+"Rx is showing you · n of N", the step's label, Stop, `Back to answer | Next step` (`Back` beside the note; `Done` on
+the last step) → each step is a `reader.open` through the dispatcher: the note scrolls the mark's own number to the
+reading line (a quarter of the way down the view, `markLine`), the step's mark is lit, the others keep a quiet line
+and an outlined number → Done, Stop, a new question or closing Ask Rx removes the marks ("Marks go when you finish.").
+With "Let Rx move the screen" on (hidden for one mark; off by default; remembered while the note is open) Rx takes a
+step every `RX_AUTO_STEP_MS`, at most `RX_AUTO_STEPS_MAX`, with origin `rx` + `auto`, and `Pause | Next step`; a tap,
+a click or the wheel on the note pauses it ("Paused · n of N", `Resume`). A phone's source chip into the same note
+steps the sheet aside and shows the marks without a walk. The dispatcher (`createDispatcher`) checks every action
+against the registry, refuses a place that is gone (`ACTION_REFUSED_ANCHOR`), past the doctor's free limit
+(`ACTION_REFUSED_ACCESS`), Rx's own steps faster or more than the caps (`ACTION_RATE_LIMITED`), an input off the
+contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps each
+event (the last 200) and each action's inverse. Handlers reach the screen only through `ReaderSurface`
+(`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (needs the highlights route of
+R1-22), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
+callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.
+
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place
 ("Starting…") and opens `/recall` with the first card already there (under Start a quiet link, "Skip to the note",

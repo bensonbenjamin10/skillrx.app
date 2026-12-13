@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset, revealOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, READ_LINE, restoreOffset, revealOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -72,5 +72,14 @@ describe('a lesson step\u2019s result brought into view (device test, 12 Dec)', 
     // A short note: only its first block counts as the start.
     expect(beginsAtStart(ids, 'a')).toBe(true);
     expect(beginsAtStart(ids, 'b')).toBe(false);
+  });
+});
+
+describe('markLine: where one of Rx’s marks is put on screen', () => {
+  it('a quarter of the way down the view, within sensible ends; the reading line while the view is unknown', () => {
+    expect(markLine(600)).toBe(150);
+    expect(markLine(200)).toBe(72);
+    expect(markLine(1400)).toBe(200);
+    expect(markLine(0)).toBe(READ_LINE);
   });
 });
