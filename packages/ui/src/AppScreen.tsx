@@ -30,7 +30,11 @@ const web = Platform.OS === 'web';
 
 /** The room under a page's last block. */
 const PAGE_END = 32;
-/** The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. */
+/**
+ * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has there. A
+ * pane whose own content can give way shrinks to that (the Library's preview keeps its button in view); any other
+ * scrolls by itself.
+ */
 const stuck = (top: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - PAGE_END, overflowY: 'auto' } : null) });
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };

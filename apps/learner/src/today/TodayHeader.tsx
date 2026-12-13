@@ -4,6 +4,7 @@ import type { LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { countdown, examPhrase, greeting } from './labels';
 import { StageChip } from './StageChip';
+import { TabHead } from '../nav/TabHead';
 
 interface Props {
   today: Today;
@@ -26,21 +27,18 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
   const pace = paceWord(today.onPace);
   const chip = segment ? <StageChip segment={segment} onPress={onSwitch} /> : null;
 
-  // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line. No date line on
-  // any size (round 2, A39).
+  // Tablet and web: the same words as the phone ("520 days to your exit exam, May 2028"), on one line, in the head
+  // every tab shares. No date line on any size (round 2, A39).
   if (layoutClass !== 'phone')
     return (
-      <View style={styles.row}>
-        <View style={styles.fill}>
-          <Text style={styles.hello}>{hello}</Text>
-          <View style={styles.inline}>
-            <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
-            <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
-            {pace ? <Text style={[styles.paceTablet, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
-          </View>
+      <TabHead end={chip}>
+        <Text style={[styles.hello, styles.helloWide]}>{hello}</Text>
+        <View style={styles.inline}>
+          <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
+          <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
+          {pace ? <Text style={[styles.paceTablet, !today.onPace && styles.paceQuiet]}>{pace}</Text> : null}
         </View>
-        {chip}
-      </View>
+      </TabHead>
     );
 
   return (
@@ -61,7 +59,6 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-end', gap: space.lg },
   fill: { flex: 1 },
   helloRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.xs },
   hello: { fontFamily: font.ui, fontSize: type.label.size, color: color.textSecondary },
@@ -71,7 +68,9 @@ const styles = StyleSheet.create({
   pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   paceQuiet: { color: color.muted },
   to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, letterSpacing: -0.5, color: color.ink },
+  // The wide head's two lines have set heights, so the head is as tall in the apps as on the web (`TabHead`).
+  helloWide: { lineHeight: type.label.line },
+  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
 });

@@ -24,7 +24,7 @@ export function PathSummary({ plan, phone }: { plan: PathPlan; phone: boolean })
           <Text style={styles.count}>{count}</Text>
           {`  ${words}`}
         </Text>
-        <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel="Topics read" accessibilityValue={{ min: 0, max: 100, now: plan.percent }}>
+        <View style={styles.track} role="progressbar" aria-label="Topics read" aria-valuemin={0} aria-valuemax={100} aria-valuenow={plan.percent}>
           <View style={[styles.fill, { width: `${plan.percent}%` }]} />
         </View>
         {phone ? null : chip}
