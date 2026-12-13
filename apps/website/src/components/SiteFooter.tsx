@@ -23,7 +23,7 @@ export function SiteFooter(props: { links: AppLinks; year: number; page: SitePag
       links: [['Plan my reading', local(sitePaths.plan)], ['Try Rx', local(sitePaths.tryRx)], ['Plans', sitePaths.plans], ['Get the app', sitePaths.app]],
     },
     { title: 'Help', links: [['Contact and support', sitePaths.contact], ['Sign in', links.signIn]] },
-    { title: 'Legal', links: [['Terms', links.terms], ['Privacy', links.privacy]] },
+    { title: 'Legal', links: [['Terms', sitePaths.terms], ['Privacy', sitePaths.privacy]] },
   ] as const;
   return (
     <footer className={styles.footer}>

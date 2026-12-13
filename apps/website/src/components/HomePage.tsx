@@ -1,4 +1,4 @@
-import { appLinks, type SiteConfig } from '../config';
+import { appLinks, sitePaths, type SiteConfig } from '../config';
 import { SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
 import { FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
@@ -27,7 +27,7 @@ export async function HomePage({ config, source, now }: { config: SiteConfig; so
         note={SAMPLE_NOTE}
         question={SAMPLE_QUESTION}
         answer={SAMPLE_ANSWER}
-        live={config.websiteKey && config.apiUrl ? { start: links.start, privacy: links.privacy } : null}
+        live={config.websiteKey && config.apiUrl ? { start: links.start, privacy: sitePaths.privacy } : null}
       />
       <WhySection />
       <PlansSection plans={plans} start={links.start} />
