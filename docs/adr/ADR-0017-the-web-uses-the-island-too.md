@@ -27,8 +27,10 @@ conditions are the rules below.
    window's edge, with its head 28 from the top (`APP_WEB_SHELL` in the layout seam). A title does not move sideways or
    down between tabs. Narrower browser windows keep the tablet's measures.
 3. **The page scrolls as one; the island keeps its own strip.** The strip is opaque, 82 tall, and the last block of the
-   page's scroller, held at its foot (`position: sticky`): the page ends above it and fades out over its last 12
-   points, so no line is cut by it; the wheel scrolls the page from over it; the scrollbar runs the window's height.
+   page's scroller, held at its foot (`position: sticky`): the page passes behind it unseen and fades out over the 12
+   points above it, so a line is never cut hard at its edge; the scroller counts the strip's room as out of view
+   (`scroll-padding`), so a control the keyboard reaches and a page of Page Down both stop above it; the wheel scrolls
+   the page from over it; the scrollbar runs the window's height.
    Under 520 tall (a short window, or one zoomed to 200%) the strip is not held: it ends the page and scrolls with it,
    at the window's foot when the page is shorter than the window.
 4. **A keyboard reaches the tabs first.** The navigation comes first in the page's source, after "Skip to content",
@@ -57,11 +59,13 @@ conditions are the rules below.
   clicks the page or tabs into it (the focus is on the document, which does not scroll; the same is true of every page
   of the stack and is older than this decision). The shortcuts are letter keys with no switch to turn them off and no
   hint on screen that they exist (WCAG 2.1.4): a switch in Me and a hint need boards, and are the product seat's call.
-  `aria-keyshortcuts` is not set, because it cannot say a sequence. In a window under 520 tall, tabbing from "Skip to
+  `aria-keyshortcuts` is not set, because it cannot say a sequence. Where scrollbars take room (Windows, Linux) a
+  page that scrolls sits about 7 points left of one that does not; not measured, older than this decision. In a window under 520 tall, tabbing from "Skip to
   content" through the tabs scrolls to the page's end, where they are drawn, and back.
 
 ## Alternatives considered
 
 - **Keep the sidebar on the web.** Two navigations to learn, and five different left edges for five pages.
 - **The island floating over the page.** Content scrolls under it and lines are cut by it; the strip costs the same
-  height without either.
+  height without either. (What is built holds an opaque strip, not a floating pill: nothing shows beside or through
+  the island, and the page fades out above the strip.)

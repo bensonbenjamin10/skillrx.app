@@ -11,15 +11,18 @@ const PAGES: Record<string, { tab: string; href: TabHref }> = { t: { tab: 'today
 /** How long "g" waits for its letter. */
 export const CHORD_MS = 1500;
 
-/** Keys that are held with another and type nothing by themselves: they neither start a shortcut nor drop its "g". */
-const HELD = ['shift', 'capslock', 'control', 'alt', 'altgraph', 'meta'];
+/**
+ * Keys that are held with another and type nothing by themselves: they neither start a shortcut nor drop its "g".
+ * (Ctrl, Alt and ⌘ never get here: a press of theirs is not the tabs' to read, and drops it.)
+ */
+const HELD = ['shift', 'capslock'];
 
 /**
- * The letter a key press stands for: what it types, or, on a keyboard whose layout types no Latin letter there (Greek,
- * Cyrillic, Devanagari), the letter printed on that key of a US board (`code`, "KeyG").
+ * The letter a key press stands for: what it types, or, where the layout types a letter of another script there (Greek,
+ * Cyrillic, Devanagari), the letter printed on that key of a US board (`code`, "KeyG"). A comma or a digit stays itself.
  */
 export function letterOf(key: string, code = ''): string {
-  if (key.length !== 1 || /[a-z]/i.test(key)) return key.toLowerCase();
+  if (key.length !== 1 || key.charCodeAt(0) < 128 || !/^\p{L}$/u.test(key)) return key.toLowerCase();
   const printed = /^Key([A-Z])$/.exec(code);
   return printed?.[1] ? printed[1].toLowerCase() : key.toLowerCase();
 }
@@ -101,15 +104,20 @@ export function useTabShortcuts(onMe?: () => void): void {
  * (ADR-0017). Not on the page a browser first loads, where nothing has been pressed yet: there Tab still starts at
  * "Skip to content" and the tabs.
  */
+// Whether the doctor has pressed anything yet, for browsers that do not say (`navigator.userActivation`).
+let acted = false;
+if (Platform.OS === 'web' && typeof document !== 'undefined')
+  for (const kind of ['keydown', 'pointerdown']) document.addEventListener(kind, () => void (acted = true), { capture: true, once: true });
+
 export function useFocusPageOnArrival(): void {
   const navigation = useNavigation();
   const focusPage = usePageFocus();
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof navigator === 'undefined') return;
     const arrive = () => {
-      const acted = (navigator as { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === true;
+      const pressed = (navigator as { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? acted;
       // Once the page is drawn in front: a page still behind another cannot take the focus.
-      if (acted) requestAnimationFrame(focusPage);
+      if (pressed) requestAnimationFrame(focusPage);
     };
     // A page opened for the first time is in front before this listens.
     if (navigation.isFocused()) arrive();

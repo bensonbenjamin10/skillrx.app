@@ -23,7 +23,7 @@ describe('the tabs\u2019 two-key shortcuts (ADR-0017)', () => {
   });
   it('Shift and the other held keys neither start a shortcut nor drop its "g"', async () => {
     const { chordStep, letterOf } = await import('./useTabShortcuts');
-    for (const held of ['Shift', 'CapsLock', 'Control', 'Alt', 'AltGraph', 'Meta']) {
+    for (const held of ['Shift', 'CapsLock']) {
       expect(chordStep(1000, held, 1200)).toEqual({ armedAt: 1000, open: null });
       expect(chordStep(0, held, 1200)).toEqual({ armedAt: 0, open: null });
     }
@@ -41,6 +41,9 @@ describe('the tabs\u2019 two-key shortcuts (ADR-0017)', () => {
     expect(letterOf('\u0437', 'KeyP')).toBe('p');
     // Dvorak types "p" on the key printed "R": what is typed wins.
     expect(letterOf('p', 'KeyR')).toBe('p');
+    // A comma on the key printed "M" (a French board) is a comma, not Me.
+    expect(letterOf(',', 'KeyM')).toBe(',');
+    expect(letterOf('\u00e9', 'Digit2')).toBe('\u00e9');
     // Keys that are not letters stay themselves.
     expect(letterOf('Shift', 'ShiftLeft')).toBe('shift');
     expect(letterOf('1', 'Digit1')).toBe('1');

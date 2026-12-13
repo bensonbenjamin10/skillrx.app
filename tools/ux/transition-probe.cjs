@@ -106,7 +106,8 @@ function probe() {
   // it. Not tried (and said so) where the page fits its window.
   const scroller = () =>
     p.evaluate(() => {
-      let e = [...document.querySelectorAll('main, [role="main"]')].pop();
+      // The page in front: the pages behind it stay in the document, not drawn.
+      let e = [...document.querySelectorAll('main, [role="main"]')].filter((m) => m.getClientRects().length && getComputedStyle(m).visibility !== 'hidden').pop();
       while (e && !/auto|scroll/.test(getComputedStyle(e).overflowY)) e = e.parentElement;
       return e ? { top: e.scrollTop, more: e.scrollHeight - e.clientHeight } : null;
     });

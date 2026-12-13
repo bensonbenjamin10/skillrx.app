@@ -22,7 +22,7 @@ export interface AppScreenProps {
   /** Pull to refresh, where the platform has it. */
   refreshing?: boolean;
   onRefresh?: () => void;
-  /** Drawn over the main column's scrolling area, above the tab bar (a `Toast`); it takes no touches outside itself. */
+  /** Drawn over the main column's scrolling area, above the tab bar and the web's held island (a `Toast`); it takes no touches outside itself. */
   overlay?: ReactNode;
 }
 
@@ -34,6 +34,8 @@ const PAGE_END = 32;
 const stuck = (top: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - PAGE_END, overflowY: 'auto' } : null) });
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
+/** Focus lands on the page from "Skip to content" and when a tab opens: the page itself shows no ring. */
+const quiet: object = { outlineStyle: 'none' };
 /** The page fades out over its last few points above the held island, never cut through a line (boards *WebIslandShort). */
 const FADE = 12;
 const fade: object = { position: 'absolute', left: 0, right: 0, top: -FADE, height: FADE, backgroundImage: `linear-gradient(to bottom, transparent, ${color.frame})` };
@@ -55,17 +57,18 @@ function useKeyboardUp(): boolean {
 
 /**
  * The signed-in app's screens (Today, Path, Library): safe area, navigation, gutters and the main column's width are
- * inherited from the layout seam, never re-decided by a screen. On a tablet and the web the floating island sits in its
- * own strip below the page (ADR-0013), so nothing scrolls under it; it steps aside while the keyboard is up. A page
+ * inherited from the layout seam, never re-decided by a screen. On a tablet the floating island sits in its own strip
+ * below the page (ADR-0013), so nothing scrolls under it; it steps aside while the keyboard is up. A page
  * with a second pane (`aside`) gets two panes on two columns: in the apps the list scrolls in its own column beside a
  * pane that stays put; on the web the page scrolls as one and the pane sticks in view.
  *
  * On the web the navigation comes first in the page's source, after "Skip to content", so a keyboard reaches the tabs
  * before the page's links and not after every one of them; it is drawn at the foot all the same. The web's island is
  * the last block of the page's own scroller, held at its foot (ADR-0017): the wheel scrolls the page from over it, and
- * the scrollbar runs the window's height. In a short browser window it is not held: it ends the page and scrolls with
- * it (`navPinned`). Focus sent to the page ("Skip to content", a tab opened) lands inside the scroller, so the keys
- * that scroll keep working.
+ * the scrollbar runs the window's height. Its strip is opaque, the page fades out above it, and the scroller counts the
+ * strip's room as out of view, so a control the keyboard reaches is never left behind it. In a short browser window it
+ * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
+ * opened) lands inside the scroller, so the keys that scroll keep working.
  */
 export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay }: AppScreenProps) {
   const l = useAppLayout();
@@ -75,8 +78,13 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   // The web's island: the scroller's last block, first in its source (a column drawn from the foot up).
   const inScroll = web && l.nav === 'island';
   const page = useRef<ComponentRef<typeof View>>(null);
-  // The page keeps its place: a browser would otherwise scroll what it focuses into view.
-  const focusPage = useCallback(() => (page.current as { focus(o?: { preventScroll: boolean }): void } | null)?.focus({ preventScroll: true }), []);
+  // The page keeps its place (a browser would otherwise scroll what it focuses into view), and a control inside it
+  // that already has the focus keeps it.
+  const focusPage = useCallback(() => {
+    const el = page.current as { contains(node: unknown): boolean; focus(o: { preventScroll: boolean }): void } | null;
+    const held = (globalThis as { document?: { activeElement: unknown } }).document?.activeElement;
+    if (el && !(held && el.contains(held))) el.focus({ preventScroll: true });
+  }, []);
   const refresh = onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={color.teal} /> : undefined;
   const two = aside !== undefined && l.columns === 2;
   // The web's page scroller's height: what a pane that stays in view may take before it scrolls by itself.
@@ -103,7 +111,8 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       </View>
     ) : (
       <ScrollView
-        style={styles.fill}
+        // The held island's room is out of view to the browser: what it scrolls to, and a page of Page Down, stop above it.
+        style={[styles.fill, under ? ({ scrollPaddingBottom: under } as object) : null]}
         contentContainerStyle={inScroll ? [styles.footUp, styles.apart, { paddingTop: top }] : [styles.scroll, pad]}
         refreshControl={refresh}
         onLayout={web ? (e) => setRoom(e.nativeEvent.layout.height) : undefined}
@@ -120,7 +129,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           ref={page}
           role={web ? 'main' : undefined}
           tabIndex={web ? -1 : undefined}
-          style={[styles.page, header ? styles.headed : null, { width: l.contentWidth }, web ? styles.quiet : null, inScroll ? styles.ended : null]}
+          style={[styles.page, header ? styles.headed : null, { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
         >
           {header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
@@ -165,8 +174,6 @@ const styles = StyleSheet.create({
   footUp: { flexDirection: 'column-reverse', justifyContent: 'flex-end' },
   // The scroller's content with the island in it: the page at the top, the island at the foot of a window it does not fill.
   apart: { flexGrow: 1, justifyContent: 'space-between' },
-  // Focus lands here from "Skip to content" and when a tab opens: the page itself needs no ring.
-  quiet: { outlineWidth: 0 },
   // The room under the page, above the island in the same scroller.
   ended: { marginBottom: PAGE_END },
   fill: { flex: 1 },
