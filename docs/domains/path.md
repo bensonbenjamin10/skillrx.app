@@ -486,6 +486,13 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   2 takes the server's `variants` (each choice's line and settings); question 3 sets `first`; the preview at `final`
   is what Apply sends (`settings`, `version`). Nothing acts on an answer to an earlier body. `PLAN_CHANGED` builds the
   change afresh over the new settings (question 2 again); `WEEKS_STALE` sends her back to question 3.
+  Where a panel fits beside the page (a landscape tablet, the web), the same flow opens in a panel at the right of the
+  Path (`/path?plan=1`, with `from`/`to` or `first`); while its preview is open the rail marks the weeks in
+  `afterWeeks` "Preview" ("Would be N topics") and lists the first `moves` in the week they leave. A week ahead with
+  `set` says it in place of its titles, marked "Changed".
+  Where the panel does not fit but the window is not a phone (an upright tablet, a narrow browser), it opens in the
+  shared sheet over the dimmed Path, its top held still from step to step (`panelPlaceFor`); a phone, upright or on its
+  side, keeps the screen of its own.
 
 ## The preview of a change (Plan with Rx, R1-92; ADR-0018)
 

@@ -238,3 +238,41 @@ describe('the web session lives in an httpOnly cookie', () => {
     expect((await call('/v1/auth/sign-out', { refreshToken: r.json.refreshToken }, { ip: B })).json).toEqual({ ok: true });
   });
 });
+
+describe("the website's sign-in hint (SESSION_HINT_DOMAIN)", () => {
+  const phone = `+9193${run}`;
+  let plain: NestFastifyApplication;
+  const all = (r: { headers: Record<string, unknown> }) => [r.headers['set-cookie']].flat().filter(Boolean) as string[];
+  const hint = (r: { headers: Record<string, unknown> }) => all(r).find((c) => c.startsWith('skillrx_session_hint=')) ?? null;
+  beforeAll(async () => {
+    plain = app;
+    app = await buildTestApp({ DATABASE_URL: url, CORS_ORIGINS: WEB, SESSION_HINT_DOMAIN: 'skillrx.app' });
+  });
+  afterAll(async () => {
+    await app.close();
+    app = plain;
+  });
+
+  it('is set beside the refresh cookie on a web sign-in and refresh, and cleared with it on sign-out', async () => {
+    await start(phone, C);
+    const v = await verify(phone, CODE, { ip: C, web: true });
+    expect(all(v)).toHaveLength(2);
+    expect(hint(v)).toBe('skillrx_session_hint=1; Max-Age=2592000; Domain=skillrx.app; Path=/; HttpOnly; Secure; SameSite=Lax');
+    const r = await call('/v1/auth/refresh', {}, { web: true, cookie: jar(v.cookie), ip: C });
+    expect(hint(r)).toMatch(/^skillrx_session_hint=1;/);
+    const out = await call('/v1/auth/sign-out', {}, { web: true, cookie: jar(r.cookie), ip: C });
+    expect(hint(out)).toMatch(/^skillrx_session_hint=; Max-Age=0; Domain=skillrx\.app; Path=\//);
+  });
+
+  it('is cleared when a web tab comes back with no refresh cookie at all', async () => {
+    const r = await call('/v1/auth/refresh', {}, { web: true, ip: C });
+    expect(r.status).toBe(401);
+    expect(hint(r)).toMatch(/^skillrx_session_hint=; Max-Age=0;/);
+  });
+
+  it('is never sent to a native app', async () => {
+    await start(phone, D);
+    const v = await verify(phone, CODE, { ip: D });
+    expect(all(v)).toHaveLength(0);
+  });
+});

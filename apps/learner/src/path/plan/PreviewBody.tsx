@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ChevronDown } from '../../today/ChevronDown';
 import { lastWordsTogether } from '../../today/labels';
 import { ClockMark } from './ClockMark';
+import { usePlanInPanel } from './inPanel';
 
 /** The moves listed before the fold (`WEEKS_MOVES_SHOWN`). */
 const SHOWN = 3;
@@ -17,6 +18,8 @@ const SHOWN = 3;
  */
 export function PreviewBody({ preview }: { preview: WeeksPreview }) {
   const [open, setOpen] = useState(false);
+  // Beside the Path the moves are marked on the rail; the panel says how many and where (board PlanTablet).
+  const onRail = usePlanInPanel() && !!preview.movesSummary;
   const shown = open ? preview.moves : preview.moves.slice(0, SHOWN);
   const fold = preview.movesSummary?.rest ?? null;
   return (
@@ -39,7 +42,12 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           ))}
         </View>
       ) : null}
-      {preview.changed && preview.moves.length ? (
+      {preview.changed && preview.moves.length && onRail ? (
+        <View>
+          <Text style={styles.head}>What moves</Text>
+          <Text style={styles.railLine}>{`${preview.movesSummary?.line ?? ""}. They’re marked on your path, beside this panel.`}</Text>
+        </View>
+      ) : preview.changed && preview.moves.length ? (
         <View>
           <Text style={styles.head}>What moves</Text>
           {shown.map((m, i) => (
@@ -102,5 +110,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   foldText: { paddingTop: space.sm, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   noteRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  railLine: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   note: { flex: 1, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });
