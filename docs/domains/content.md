@@ -357,7 +357,8 @@ How to draft one is `docs/agents/content-drafting.md`; how to plan and source it
     "chapter": 20,                              // a chapter number in that book (PUT it first)
     "order": 1,                                 // position in the chapter
     "highYield": true,
-    "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }]
+    "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }],
+    "aliases": ["FUO", "PUO"]                   // optional: other names a doctor types in the Library's Find (rule 10)
   },
   "source": { "pages": { "from": 134, "to": 140 }, "guidelines": ["ICMR 2024", "NTEP 2025"] },
   "drafting": { "model": "gemini-2.5-pro", "draftedAt": "2026-12-10T09:00:00Z", "reviewModel": "gemini-2.5-pro" },
@@ -522,6 +523,12 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
    tree (see above).
 8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
 9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
+10. `topic.aliases` (optional, R1-95): up to 12 other names for the note, each 1 to 60 characters: abbreviations
+    ("AKI"), eponyms, old names. They are what the Library's Find matches besides the title and the printed chapter
+    name, so they are judged as Find reads them (`foldForFind`: case, accents and punctuation set aside): no stray
+    spaces, a letter or digit in each, no two that read the same, and none that is only the title again. They are part
+    of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
+    moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 
 ### Additive fields
 

@@ -713,6 +713,66 @@ Cost: a fixed number of queries whatever the size of the book. The doctor's fini
 is reading each live document for its sections and checks: before a book passes about 100 live notes, store sections
 and the check count on the version row at publish, and window the list in the app (LEDGER R1-36).
 
+## The Library at full-book scale (R1-95; boards and rules approved 13 Dec 2026, D-64)
+
+Actor: a doctor with the whole of Harrison's in front of them (20 parts, 492 chapters, 500 notes in time) who wants
+to open a part, see every chapter in it, and find one chapter fast by name, abbreviation, number or page.
+
+**Part a (contracts only, nothing served yet).** The screens are written against these; the routes join `routes` and
+are served with part b, and until then the old `/v1/library` pair is the Library.
+
+| Route (part b) | Answer | What it is |
+| --- | --- | --- |
+| `GET /v1/library/subjects/:subject/home` | `LibraryHome` | The parts in book order with their counts; Continue; Today's topic and its part; "Where you stand"; `contentsHash` |
+| `GET /v1/library/subjects/:subject/parts/:number` | `LibraryPart` | One part: its sections, every chapter with or without notes, the notes as rows; a chapter with no note names the nearest note |
+| `GET /v1/library/subjects/:subject/contents` | `LibraryContents` | What Find needs of the book, the same for every doctor, named by `hash` |
+| `GET /v1/library/subjects/:subject/states` | `LibraryStates` | The doctor's state and minutes in every live note |
+
+`:subject` is a specialty id, or `own` for the subject the doctor's goal learns on (the route contract has no query
+strings). Part `0` stands for the chapters that sit in no part (a book whose contents were never imported). Each
+answer is null until onboarding is finished, as `/v1/library` is. Shapes: `packages/contracts/src/library-book.ts`.
+
+- **Counts** (`LibraryCounts`, on the book, each part and each section): `notes`, `read`, `highYield`,
+  `highYieldRead`, `chapters`, `chaptersWithNotes`. "To read" is `notes - read`; with High yield on,
+  `highYield - highYieldRead`. The filter chips need nothing more from the server.
+- **A note row** (`LibraryNoteRow`) is the Library's note plus `highYield`, `aliases`, `part` and `section`.
+- **The contents are static.** They carry nothing of the doctor's, so the app keeps them and asks again only when
+  `home.contentsHash` differs from the `hash` it holds. The doctor's states are a separate, small answer, read when
+  Find opens.
+- **No dead ends** (rule 4): a chapter with no note carries the nearest note, by `nearestChapters`: the nearest
+  chapter by number in the same part that has a live note (the one before wins a tie); if the part has none, the
+  nearest in the book; null when the book has none.
+
+### Find (`findInLibrary`, `packages/contracts/src/library-find.ts`, pure)
+
+One rule, run by the app over the contents it holds (so Find answers as a doctor types, with no request, and works
+offline) and by the admin tool on the server (part b), so the two always agree. There is no server Find route.
+
+What is typed and what the book prints are folded the same way (`foldForFind`, `library-fold.ts`): lower case; accents
+removed; apostrophes deleted, so "alzheimers" is "Alzheimer’s"; every other dash and punctuation mark a space. Then,
+in this order:
+
+- nothing or one letter: `empty`.
+- `part 5`: the part, then its sections.
+- `p 2300`, `pp 2300`, `page 2300`: the chapter whose pages hold it. The book's last chapter, whose last page is not
+  known, holds every page from its first.
+- `310`, `ch 310`, `chapter 310`: the chapter with that number, then the chapters whose number starts with the digits,
+  in order (`13` gives 13, then 130 to 139). Bare digits past the last chapter are read as a page.
+- anything else is words: every word typed must begin a word of ONE name. Matched: a note's title, each alias, a
+  chapter's printed name, a section's and a part's name. Answered as the parts; the sections in book order; then rows
+  grouped by part, the part with the most rows first (ties in book order), and inside a part best first (the title
+  begins with what was typed; the title; an alias; the printed chapter name), then by chapter number.
+
+A chapter with live notes is listed as those notes, a chapter with none as itself. A note found by an alias says
+which (`also`: "Also called AKI"); a note found only through its printed chapter name says so (`inChapter`: "In Ch 130
+· Infectious Arthritis"). A chapter or note whose own name matches is listed even when its section matched too; rows
+inside a matched section that do not match are not. `{ part }` limits Find to one part (the field opened from a
+part's head). "Three each" and "Show all" are the screen's, over the ordered rows. `findMarks(text, query)` gives the
+ranges of a name to highlight, on the words as printed.
+
+Tested on the real contents of Harrison's 21e (`library-find.test.ts`): alzheimers, bells palsy, sjogren, hodgkin,
+c difficile, guillain barre, 310, 13, 3, p 2300, part 5, AKI by alias, infection (11 sections; part 5 first), fungal.
+
 ## The Path (R1-37, `domain/path-plan.ts`, pure)
 
 Actor: a doctor who wants to see the whole of their plan: how far along they are, what this week holds, what is coming,
