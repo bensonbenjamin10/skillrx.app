@@ -8,7 +8,7 @@ import { planDates, plannable, type PlanDates, type PlannableGoal } from '../dom
 import { plan, type Finished, type MapTopic, type Plan } from '../domain/planner';
 import { current, type ProfileState } from '../domain/profile';
 import { planStart } from '../domain/switch';
-import { afterSwitch, choicesOf, freeLimit, minutesByDate, withDailyWas, withToday, type PathTopic, type StoredWeeks, type WeeksContext } from '../domain/weeks';
+import { afterSwitch, choicesOf, freeLimit, freeOf, minutesByDate, withDailyWas, withToday, type FreeLimit, type PathTopic, type StoredWeeks, type WeeksContext } from '../domain/weeks';
 import { PLAN_SETTINGS, type PlanSettings } from '../repository/plan-settings';
 import { PROFILES, REMINDERS, type Profiles, type ReminderSettings, type Reminders } from '../repository/profiles';
 import { finishesOf, PlanSources, topicsOf } from './plan-sources.service';
@@ -32,8 +32,12 @@ export interface LaidPlan {
   /** The same finishes on the doctor's dates, as the planner takes them. */
   done: Finished[];
   plan: Plan;
-  /** The doctor's "Your weeks" settings the plan was laid over, and the map's topics as "first" sees them. */
-  weeks: { kept: StoredWeeks; topics: PathTopic[] };
+  /**
+   * The doctor's "Your weeks" settings the plan was laid over, the map's topics as "first" sees them, and the free
+   * reading limit the plan was cut at (null: no day was cut by one: none is longer than the daily time, the doctor
+   * is entitled, or billing could not answer).
+   */
+  weeks: { kept: StoredWeeks; topics: PathTopic[]; free: FreeLimit | null };
 }
 
 /**
@@ -107,7 +111,7 @@ export class LaidPlanService {
     // Billing is asked only when a day from today on is set longer than the daily time and is not laid yet: nothing
     // else can be cut. If it cannot answer, the plan is laid uncut and today is not kept, so the next reading decides.
     const long = kept.days.some((d) => d.date >= when.today && !d.laid && d.minutes > goal.dailyMinutes);
-    const limit = long ? await this.context(doctorId, goal, when).then((c) => ({ is: c.limit }), () => null) : { is: null };
+    const limit = long ? await this.context(doctorId, goal, when).then((c) => ({ is: c.limit, free: freeOf(c) }), () => null) : { is: null, free: null };
     if (!limit) log.error('WEEKS_ALLOWANCE_UNAVAILABLE', 'the reading allowance could not be read; the plan is laid without the free reading limit');
     const { set, pin } = minutesByDate(kept, { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit: limit ? limit.is : null, start: when.start });
     if (pin !== null && limit && !preview) kept = (await this.keepToday(doctorId, when, pin)) ?? kept;
@@ -124,7 +128,7 @@ export class LaidPlanService {
       set,
       firsts: own ? choicesOf(kept.firsts, pathTopics) : [],
     });
-    return { map, topics, finished, done, plan: laid, weeks: { kept, topics: pathTopics } };
+    return { map, topics, finished, done, plan: laid, weeks: { kept, topics: pathTopics, free: limit ? limit.free : null } };
   }
 
   /** Keeps today as laid at `minutes` unless it is laid already (decided again under the lock), and returns the settings. */

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { RxAnswer } from '@skillrx/contracts';
+import { ASK_DEMO, RxAnswer } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { SAMPLE_ANSWER, SAMPLE_NOTE } from './examples';
 
@@ -18,6 +18,13 @@ describe('the stored examples are real, word for word', () => {
     expect(shown).toBe(spans.map((s) => s.text).join(''));
     expect(spans.find((s) => s.bold)?.text).toBe(SAMPLE_NOTE.selected.bold);
     expect(SAMPLE_NOTE.selected.text).toContain(SAMPLE_NOTE.selected.bold);
+  });
+
+  it('the selected line is the one the demo route answers about (ADR-0021: it answers 503 if they differ)', () => {
+    expect(SAMPLE_NOTE.selected.text).toBe(ASK_DEMO.selected);
+    expect(ASK_DEMO.block).toBe('b-fuo-stills-detail');
+    const text = (block(ASK_DEMO.block).content as Span[]).map((s) => s.text).join('');
+    expect(text.slice(ASK_DEMO.range[0], ASK_DEMO.range[1])).toBe(ASK_DEMO.selected);
   });
 
   it('the trap box is the first sentence of b-fuo-stills-trap, under its own title', () => {
