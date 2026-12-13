@@ -20,6 +20,11 @@ export const SearchIndexStatus = z.object({
   failing: z.number().int().nonnegative(),
   /** Note passages with no section recorded yet (rows from before sections were recorded): Saved search misses them until the indexer's next tick. */
   sectionless: z.number().int().nonnegative(),
+  /**
+   * Passages that do not yet know which segments their note serves (rows from before that was recorded): a doctor of
+   * a segment the note does not serve misses its depth-tagged blocks in search until the indexer's next tick.
+   */
+  segmentless: z.number().int().nonnegative(),
 });
 export type SearchIndexStatus = z.infer<typeof SearchIndexStatus>;
 

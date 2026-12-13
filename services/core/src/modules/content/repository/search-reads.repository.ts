@@ -21,13 +21,18 @@ const passageColumns = sql`
   c.number as "chapterNumber", c.title as "chapterTitle", p.kind, p.anchor_id as "anchorId", p.part,
   p.block_type as "blockType", p.section, p.text, p.page_from as "pageFrom", b.short_label as "bookShortLabel"`;
 
-/** Live versions only, the doctor's specialty's books, their depth: the scope comes before any ranking. */
+/**
+ * Live versions only, the doctor's specialty's books, their depth: the scope comes before any ranking. The depth is
+ * the reader's rule (`depthIn`): a passage of a block that names segments is for those, and for a doctor whose
+ * segment its note does not serve. A row with no `topic_segments` yet (null, so the last term is null) keeps the
+ * older, narrower rule until the indexer fills it.
+ */
 const scoped = (s: SearchScope) => sql`
   from content.search_passages p
   join content.topics t on t.id = p.topic_id and t.live_version_id = p.version_id
   join content.books b on b.id = p.book_id and b.specialty_id = ${s.specialtyId}
   join content.chapters c on c.id = t.chapter_id
-  where ${s.segment ? sql`(p.segments is null or ${s.segment} = any(p.segments))` : sql`true`}`;
+  where ${s.segment ? sql`(p.segments is null or ${s.segment} = any(p.segments) or ${s.segment} <> all(p.topic_segments))` : sql`true`}`;
 
 /**
  * Only what the doctor saved, when `within` is given: a block passage by its section, a question by its own id. The
