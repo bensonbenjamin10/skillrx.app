@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { ringOfBox } from '../../rx/ring';
 import { RxRing } from '../../rx/RxRing';
-import { useRings, useRxLabel } from '../../rx/select';
+import { useKeptLabels, useRings, useRxLabel } from '../../rx/select';
 import { useReaderTheme } from '../../theme';
 import { LabelLegend } from './LabelLegend';
 import { LabelPins } from './LabelPins';
@@ -37,6 +37,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
   // The label Rx is showing is seen even while the doctor tests themselves, for as long as Rx shows it (`image.showLabel`).
   const lit = useRxLabel(block.id);
   const rings = useRings(block.id);
+  const kept = useKeptLabels(block.id);
   const shown = (id: string) => !testing || revealed.has(id) || id === lit;
   const reveal = (id: string) => setRevealed((r) => new Set(r).add(id));
   const toggle = (on: boolean) => {
@@ -68,7 +69,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         alt={block.alt}
         width={width}
         maxHeight={maxHeight}
-        overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} lit={lit} />}
+        overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} lit={lit} kept={kept} />}
         onZoom={() => setZoomed(true)}
         zoomCorner={chipCorner(block.labels, box)}
         around={<RxRing marks={rings} shape={ringOfBox(radius.lg)} />}
@@ -78,7 +79,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
           {named === block.labels.length ? `All ${named} named.` : `${named} of ${block.labels.length} named. ${CHECK}`}
         </Text>
       ) : null}
-      <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} lit={lit} />
+      <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} lit={lit} kept={kept} />
       <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
       <ZoomViewer
         open={zoomed}

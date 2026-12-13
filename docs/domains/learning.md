@@ -738,9 +738,49 @@ is still there is not seen: its mark draws nothing), past the doctor's free limi
 (`ACTION_REFUSED_ACCESS`), Rx's own steps faster or more than the caps (`ACTION_RATE_LIMITED`), an input off the
 contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps the
 last 200 events and their inverses, and never lets go of a mark that is still drawn. Handlers reach the screen only through `ReaderSurface`
-(`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (its routes are on the server since R1-51,
-"Highlights" above; the app's part is not built), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
-callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.
+(`useReaderActions.ts` implements it for the reading view). **Not built:** sending Rx's events to the server
+(`learning.rx_actions`), "What Rx did", Undo as a control, and the older callers of the note's scroll (R1-49). On the
+web a selection is cut to whole words (`wholeWords`), and tinted teal.
+
+**Keep them** (R1-70; D-59; boards KeepSomePhone, KeepSomePortrait, KeepSomeTablet, KeepSomeWeb, KeepAllWeb,
+KeepStatesAnswers, KeepStatesFaults, KeepLook; `keep.ts`, `kept.ts`, `useKeep`, `useHighlights`, `KeepRow`,
+`KeepFloat`, `KeptTab`; the wire is "Highlights" above). While Rx's marks are in the note the strip's last line reads
+"Marks go when you finish." with "Keep them". The tap sends every mark Rx is showing, in Rx's number order, as one
+call with a new batch id and `origin: rx` (`marksToKeep`; a lit picture label goes too, numbered after the marks), and
+the line reads "Keeping your marks…". Nothing turns yellow on the tap: the kept marks are drawn when the server
+answers. What was kept is said by a dark toast 12 px above the strip, as wide as the strip, with Undo for 6 seconds
+("3 marks kept.", "2 of 3 marks kept."; the count is the marks the reply kept, of the marks sent; Undo is offered when
+at least one was new; the timer waits while the pointer or the keyboard is on it). What was not kept is said on the
+strip's line, in amber, starting "Not kept", with the way out where "Keep them" stood, and the row keeps its height
+through every state. Every answer has a line (`lineOf`, pinned by `keep.test.ts`): some dropped (`place`, `limit`),
+none kept (the note is full, was updated, was taken down, the call refused), offline and a fault ("Try again", which
+sends the same id and body again, only after a failure with no answer), every mark already the doctor's ("These are
+already your highlights.", no toast), Undo failed ("Not undone. The marks are still kept." with Undo). A lit picture
+label that was left out is named by its number on the picture ("Not kept: label 2. It goes when you finish.").
+Undo takes back only what that tap added (`DELETE` of the batch) and offers "Keep them" again. The row is read
+against the highlights the note draws (`shownState`): an answer shown again whose marks are all kept says "Kept marks
+stay when you finish." and offers nothing, and "already your highlights" gives way to the offer once an Undo has
+taken them back. On the one-row strip (beside the note, before the walk) the quiet lines are said to a screen reader
+and not drawn: the link alone, a grey "Keeping…" in its place while the call is out, then a quiet "Kept"; an amber
+line is drawn left of Stop, on two lines at most, and gives way before the strip's title, which is never cut. When
+Rx is done before the answer comes, the toast (kept) or an amber strip for 6 seconds (not kept) stands above the
+bottom edge in the same slot, and a call left in doubt is withdrawn with the batch's `DELETE` (three tries, and
+again when the device is back online); "Not undone" there stays, with Undo, until it works or the doctor leaves.
+**Keyboard and screen reader.** On the web a link pressed from the keyboard goes with the press, so the keyboard is
+put on the link that takes its place or on the row's line, and on the toast's Undo when the toast comes (its timer
+waits while the keyboard is in it). In the apps the toast waits 20 seconds while a screen reader is on, and the
+toast's and the row's lines are said one after the other. **What a kept mark looks like** (`keptOf`, `cutSpans`, `ringsOn`): kept words are on the highlight yellow
+(`keptWash`), under Rx's line and number while Rx shows them; a kept whole thing (a table row, a table, a list, a
+picture, a box) carries Rx's number on a yellow disc while Rx shows it, and when Rx is done a 20 px yellow tab with the
+highlighter's sign where the number stood (`KeptTab`; nothing inside the block is tinted); a kept picture label has a
+yellow ring on its pin and a yellow number in its legend row. The note's highlights are listed when it opens and
+again when Rx is done (`useHighlights`; a listing that was in flight while a keep landed is thrown away and asked
+again; one that failed is asked again when the connection is back); a highlight that no longer fits (`fits: false`)
+and one in a block the note no longer shows are not drawn, and a listing judged against another version than the one
+on screen (the note was republished while it was open) draws nothing over the older words. **Not built:** My marks (the note's own list, Remove with
+Undo, the tab as a button that opens it, and the "My marks" link beside "This note is full."), the doctor's own
+highlighter, a haptic on a failure, a spoken name for kept words, and highlights for a note read offline (they are
+not cached).
 
 **Answers with a picture or a video** (R1-50; ADR-0009 section 6a; boards Rx2PicturePhone, Rx2PictureTablet,
 Rx2VideoPhone, Rx2VideoWeb, Rx2States2; `reader/rx/showMe.ts` `mediaStep`, `RxClipCard`, `RxClipRow`,

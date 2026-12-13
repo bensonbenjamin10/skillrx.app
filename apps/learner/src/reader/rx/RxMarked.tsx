@@ -17,14 +17,15 @@ const WEB_LINE = { textDecorationThickness: 2, textUnderlineOffset: 4, textDecor
  * the tint of the line below it, wherever a mark wraps). Android cannot colour an underline apart from its text, and a
  * line in the text's colour reads as the doctor's own emphasis, so there the number and the tint carry the mark. On the
  * web the run carries its stored words in `data-rxtext`, so a selection in it is read whole and the numbers are not
- * counted (`domSelection.ts`).
+ * counted (`domSelection.ts`). `kept`: the doctor has kept these words, so they are on the doctor's yellow, with Rx's
+ * line and number still over it until Rx is done (board KeepSomePhone).
  */
-export function RxMarked({ marks, starts, text, children }: { marks: readonly PartMark[]; starts: readonly PartMark[]; text: string; children: ReactNode }) {
+export function RxMarked({ marks, starts, text, kept, children }: { marks: readonly PartMark[]; starts: readonly PartMark[]; text: string; kept?: boolean; children: ReactNode }) {
   const t = useReaderTheme();
   const line: TextStyle | null = LINED ? { textDecorationLine: 'underline', textDecorationColor: marks.some((m) => m.on) ? t.teal : t.tealLine } : null;
   const stored = WEB ? ({ dataSet: { rxtext: text } } as TextProps) : null;
   return (
-    <Text {...stored} style={[line, line && WEB ? WEB_LINE : null, marks.some((m) => m.on) ? { backgroundColor: t.tealTint } : null]}>
+    <Text {...stored} style={[line, line && WEB ? WEB_LINE : null, kept ? { backgroundColor: t.keptWash } : marks.some((m) => m.on) ? { backgroundColor: t.tealTint } : null]}>
       {starts.map((m) => (
         <Fragment key={m.n}>
           <RxNoteNumber mark={m} />{' '}
