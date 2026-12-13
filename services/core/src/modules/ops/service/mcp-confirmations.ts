@@ -141,7 +141,7 @@ export class ChangeExecutor {
       throw new ToolRefusal(
         row.tier === 'live' ? 'MCP_CONFIRM_ON_CARD' : 'MCP_TYPED_CODE_NEEDED',
         row.tier === 'live'
-          ? 'Learners will see this change, so only the admin can confirm it: with the button on the card, or by typing the code the card shows. You cannot confirm it for them.'
+          ? 'Only the admin can confirm this change: with the button on the card, or by typing the code the card shows. You cannot confirm it for them.'
           : 'This cannot be undone, so the admin types the code the card shows. You cannot confirm it for them.',
       );
     if (key && row.cardKeyHash !== null && sha256(`${input.confirmationId}:card:${key}`) === row.cardKeyHash) return;

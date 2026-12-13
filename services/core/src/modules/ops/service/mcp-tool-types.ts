@@ -45,6 +45,8 @@ export interface PreparedChange {
   steps: ChangeStep[];
   /** Overrides the tool's tier for this change. */
   tier?: ChangeTier;
+  /** The card's line under its title, in place of the tier's usual one (which speaks of learners and notes). */
+  tierLabel?: string;
   /** After commit, the read tool and arguments whose card shows the result. */
   after?: { tool: string; args: Record<string, unknown> };
 }

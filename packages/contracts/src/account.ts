@@ -67,6 +67,58 @@ export type RequestDeletionResponse = z.infer<typeof RequestDeletionResponse>;
 export const KeepAccountResponse = z.object({ kept: z.literal(true) });
 export type KeepAccountResponse = z.infer<typeof KeepAccountResponse>;
 
+/**
+ * Admin (the connector's tools, ADR-0004): deletions asked for, and one started or withdrawn for a doctor who asked
+ * the team from their own number. The same wait and the same rules as the doctor's own ask.
+ */
+
+/**
+ * Admin: find the account by its number, as typed (any spacing; India's 10 digits, or + or 00 and the country code).
+ * In the body, never a URL. The server judges the number: one that is not a mobile number answers VALIDATION_FAILED.
+ */
+export const AdminDeletionPreviewBody = z.object({ phone: z.string().trim().min(1).max(40) }).strict();
+export type AdminDeletionPreviewBody = z.infer<typeof AdminDeletionPreviewBody>;
+
+/** Admin: who the number belongs to and what a deletion would mean, before anything is recorded. */
+export const AdminDeletionPreview = z.object({
+  doctorId: z.uuid(),
+  displayName: z.string().nullable(),
+  /** The last four digits of the number, so the card can say which account without printing the number. */
+  phoneLast4: z.string(),
+  deletion: AccountDeletion,
+  /** Who made the request that stands (`deletion.request`): the doctor in the app, or an admin for them. Null with no request. */
+  requestedBy: z.enum(['doctor', 'admin']).nullable(),
+});
+export type AdminDeletionPreview = z.infer<typeof AdminDeletionPreview>;
+
+export const AdminErasure = z.object({
+  doctorId: z.uuid(),
+  /** While the account still exists: the name the doctor set and the number's last four digits. Null once deleted. */
+  doctor: z.object({ displayName: z.string().nullable(), phoneLast4: z.string() }).nullable(),
+  requestedAt: z.iso.datetime(),
+  requestedBy: z.enum(['doctor', 'admin']),
+  dueOn: Day,
+  /**
+   * `pending`: waiting for its date. `held`: the date has come but the account is an admin's (remove the role).
+   * `stuck`: the date passed 10 minutes ago and the deletion has not started (the tick is off or failing: see the
+   * log, `ERASURE_TICK_OFF`, `ERASURE_TICK_FAILED`, `ERASURE_BEGIN_FAILED`). `erasing`: deleted, the second pass
+   * still to come. `overdue`: the second pass is 10 minutes late (`ERASURE_PASS_FAILED` names the context, or the
+   * tick is not running). `finished`: done.
+   */
+  state: z.enum(['pending', 'held', 'stuck', 'erasing', 'overdue', 'finished']),
+  finishedAt: z.iso.datetime().nullable(),
+});
+export type AdminErasure = z.infer<typeof AdminErasure>;
+
+/**
+ * Admin: every open request, earliest date first, then those finished in the last 30 days, latest first. At most 200
+ * rows; `more` says the list was cut there.
+ */
+export const AdminErasures = z.object({ windowDays: z.number().int().nonnegative(), erasures: z.array(AdminErasure), more: z.boolean() });
+export type AdminErasures = z.infer<typeof AdminErasures>;
+
+const DoctorIdParams = z.object({ id: z.uuid() });
+
 export const accountRoutes = {
   /** Gone already (an old token in its last minutes): ACCOUNT_DELETED. */
   deletion: route({ method: 'GET', path: '/v1/account/deletion', response: AccountDeletion, auth: true }),
@@ -78,4 +130,15 @@ export const accountRoutes = {
   requestDeletion: route({ method: 'POST', path: '/v1/account/deletion', body: RequestDeletionBody, response: RequestDeletionResponse, auth: true }),
   /** Cancels the request: `{ kept: true }`, also when there was none. Once the deletion has started: ACCOUNT_DELETED, and the app signs out to Welcome. */
   keepAccount: route({ method: 'POST', path: '/v1/account/deletion/keep', response: KeepAccountResponse, auth: true }),
+  /** Admin: the requests on record. */
+  adminErasures: route({ method: 'GET', path: '/v1/admin/account-deletions', response: AdminErasures, admin: true }),
+  /** Admin: the account behind a number and what deleting it would mean. No account has it: NOT_FOUND. */
+  adminPreview: route({ method: 'POST', path: '/v1/admin/account-deletions/preview', body: AdminDeletionPreviewBody, response: AdminDeletionPreview, admin: true }),
+  /** Admin: the doctor's ask, made for them (recorded as the admin's). The same answers as the doctor's own route. */
+  adminRequest: route({ method: 'POST', path: '/v1/admin/doctors/:id/deletion', params: DoctorIdParams, body: RequestDeletionBody, response: RequestDeletionResponse, admin: true }),
+  /**
+   * Admin: withdraws a request that an admin made and that is still waiting. A request the doctor made in the app is
+   * theirs alone to withdraw: CONFLICT. Once the deletion has started: ACCOUNT_DELETED.
+   */
+  adminKeep: route({ method: 'POST', path: '/v1/admin/doctors/:id/deletion/keep', params: DoctorIdParams, response: KeepAccountResponse, admin: true }),
 } as const;

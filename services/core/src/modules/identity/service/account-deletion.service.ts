@@ -78,30 +78,45 @@ export class AccountDeletionService {
   /**
    * The ask. A request that already stands is answered as it is, whoever asks and with whatever id: each tap of
    * "Delete my account" after a Keep is a new request with a new date, and a retry of a lost answer gets the first.
+   * `by`: an admin makes the ask for a doctor who asked the team (the connector's tool); the same rules, recorded as
+   * the admin's.
    */
-  async ask(doctorId: string, requestId: string, now = new Date()): Promise<RequestDeletionResponse> {
+  async ask(doctorId: string, requestId: string, now = new Date(), by: { adminId: string } | null = null): Promise<RequestDeletionResponse> {
+    const none = () => (by ? new AppError('NOT_FOUND', 'No such doctor.') : new AppError('UNAUTHENTICATED', ENDED));
     const standing = await this.erasures.find(doctorId);
     if (standing) return answer(standing);
     const doctor = await this.accounts.findById(doctorId);
-    if (!doctor) throw new AppError('UNAUTHENTICATED', ENDED);
+    if (!doctor) throw none();
     if (this.roles.roleOfPhone(doctor.phoneE164) === 'admin')
       throw new AppError('ACCOUNT_HAS_DUTIES', 'An admin account cannot be deleted here. Ask the SkillRx team to remove its admin role first.');
     const due = dueOf(now, await this.zones.zoneOf(doctorId), this.windowDays);
-    const made = await this.erasures.request({ doctorId, requestId, requestedAt: now, ...due, requestedBy: 'doctor', adminId: null });
-    if (!made) throw new AppError('UNAUTHENTICATED', ENDED);
-    if (made.created) log.info('ACCOUNT_DELETION_REQUESTED', 'a doctor asked to delete their account; every session is ended', { doctorId, dueOn: made.erasure.dueOn, windowDays: this.windowDays });
+    const made = await this.erasures.request({ doctorId, requestId, requestedAt: now, ...due, requestedBy: by ? 'admin' : 'doctor', adminId: by?.adminId ?? null });
+    if (!made) throw none();
+    if (made.created)
+      log.info('ACCOUNT_DELETION_REQUESTED', by ? 'an admin asked to delete a doctor\'s account; every session is ended' : 'a doctor asked to delete their account; every session is ended', {
+        doctorId,
+        dueOn: made.erasure.dueOn,
+        windowDays: this.windowDays,
+        ...(by ? { adminId: by.adminId } : {}),
+      });
     // With no window the deletion starts in this call. If it fails here, the tick carries it out within a minute.
     if (made.created && this.windowDays === 0)
       await this.begin(made.erasure, now).catch((e: unknown) => log.error('ERASURE_BEGIN_FAILED', 'the deletion could not start with the request; the tick will', { doctorId, pg: pgCode(e) }));
     return answer(made.erasure);
   }
 
-  /** Keep my account. Also fine when there was no request. Once the deletion has started there is nothing to keep. */
-  async keep(doctorId: string): Promise<{ kept: true }> {
-    const kept = await this.erasures.keep(doctorId);
+  /**
+   * Keep my account. Also fine when there was no request. Once the deletion has started there is nothing to keep.
+   * `by`: an admin withdraws a request an admin made; the doctor's own request is refused (CONFLICT).
+   */
+  async keep(doctorId: string, by: { adminId: string } | null = null): Promise<{ kept: true }> {
+    // An admin withdraws only what an admin asked for: a request the doctor made in the app is their own consent, and
+    // an admin undoing it would leave them with an account they believe is going (PR 74 review, M1).
+    const kept = await this.erasures.keep(doctorId, by ? 'admin' : undefined);
+    if (kept === 'theirs') throw new AppError('CONFLICT', 'The doctor asked for this in the app. Only they can keep the account: they sign in and tap “Keep my account”.');
     if (kept === 'gone') throw new AppError('ACCOUNT_DELETED', GONE);
-    if (kept === 'none' && !(await this.accounts.findById(doctorId))) throw new AppError('UNAUTHENTICATED', ENDED);
-    if (kept === 'kept') log.info('ACCOUNT_DELETION_KEPT', 'a doctor kept their account; the request is withdrawn', { doctorId });
+    if (kept === 'none' && !(await this.accounts.findById(doctorId))) throw by ? new AppError('NOT_FOUND', 'No such doctor.') : new AppError('UNAUTHENTICATED', ENDED);
+    if (kept === 'kept') log.info('ACCOUNT_DELETION_KEPT', by ? 'an admin withdrew the request to delete a doctor\'s account' : 'a doctor kept their account; the request is withdrawn', { doctorId, ...(by ? { adminId: by.adminId } : {}) });
     return { kept: true };
   }
 

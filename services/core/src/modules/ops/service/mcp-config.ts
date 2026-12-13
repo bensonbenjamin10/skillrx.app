@@ -1,4 +1,5 @@
 import type { Env } from '../../../config/env';
+import { argsKeyFrom } from './mcp-crypto';
 
 /** The connector's settings, read once from the env at boot (ADR-0004). */
 export interface McpConfig {
@@ -11,6 +12,8 @@ export interface McpConfig {
   /** Only on a local API (APP_ENV=local) are http://localhost callbacks allowed, so MCP Inspector can connect. Never on staging. */
   allowLocalRedirects: boolean;
   appEnv: Env['APP_ENV'];
+  /** The key of the call log's argument hashes (mcp-crypto.ts). */
+  argsKey: string;
 }
 
 export const MCP_CONFIG = Symbol('MCP_CONFIG');
@@ -24,4 +27,5 @@ export const mcpConfigFrom = (env: Env): McpConfig => ({
   learnerWebUrl: origin(env.LEARNER_WEB_URL) ?? 'http://localhost:8081',
   allowLocalRedirects: env.APP_ENV === 'local',
   appEnv: env.APP_ENV,
+  argsKey: argsKeyFrom(env.JWT_SECRET),
 });

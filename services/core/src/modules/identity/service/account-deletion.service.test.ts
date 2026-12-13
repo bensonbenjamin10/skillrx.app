@@ -7,7 +7,7 @@ import { AccountDeletionService } from './account-deletion.service';
 import type { RolesService } from './roles.service';
 
 const now = new Date('2027-01-12T12:00:00Z');
-const request = (doctorId: string): Erasure => ({ doctorId, requestId: 'r', requestedAt: new Date('2026-12-13T08:00:00Z'), dueOn: '2027-01-12', eraseAfter: now, state: 'pending', erasingSince: null });
+const request = (doctorId: string): Erasure => ({ doctorId, requestId: 'r', requestedAt: new Date('2026-12-13T08:00:00Z'), dueOn: '2027-01-12', eraseAfter: now, state: 'pending', erasingSince: null, requestedBy: 'doctor', finishedAt: null });
 
 /** A tick over requests that are all due: those in `held` belong to admins and stay where they are. */
 function setup(ids: readonly string[], held: ReadonlySet<string>) {
