@@ -38,7 +38,7 @@ export function askEnd(e: unknown, sent: boolean, wouldBeDueOn: string, online: 
  * that was lost is given again as the first was (the server records one request).
  */
 export function useDeleteAccount() {
-  const { client } = useSession();
+  const { client, signOut } = useSession();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [asking, setAsking] = useState(false);
@@ -51,11 +51,16 @@ export function useDeleteAccount() {
     client.account
       .deletion()
       .then((deletion) => live && setLoad({ state: 'ready', deletion }))
-      .catch((e: unknown) => live && setLoad({ state: 'failed', message: onboardingError(e) }));
+      .catch((e: unknown) => {
+        if (!live) return;
+        // Already deleted (a token in its last minutes): nothing to ask; sign out to Welcome.
+        if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut().catch(() => undefined);
+        else setLoad({ state: 'failed', message: onboardingError(e) });
+      });
     return () => {
       live = false;
     };
-  }, [client, attempt]);
+  }, [client, attempt, signOut]);
 
   const retry = useCallback(() => {
     setLoad({ state: 'loading' });

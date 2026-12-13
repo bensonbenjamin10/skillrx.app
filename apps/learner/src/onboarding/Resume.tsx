@@ -2,6 +2,7 @@ import { color, font, space, type } from '@skillrx/tokens';
 import { BONES, Button, Skeleton } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
+import { useHoldRead } from '../me/deletion/useHold';
 import { useSession } from '../session/context';
 import { hrefFor } from './resume';
 import { useOnboarding } from './useOnboarding';
@@ -15,10 +16,12 @@ export function Resume() {
   const { load, retry } = useOnboarding();
   // A finished doctor always lands home, even when a retired stage reads as no stage: Today sends them to the switch.
   const p = load.state === 'ready' ? load.data.profile : null;
-  // An open request to delete the account comes before setup (D-55, rule 8).
-  if (load.state === 'ready' && load.data.me.deletion) return <Redirect href="/keep-account" />;
-  if (load.state === 'ready') return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
-  if (load.state === 'loading') return <Skeleton bones={BONES.actions} label="Loading your path" />;
+  // An open request to delete the account comes before setup (D-55, rule 8): the hold as last read, never the
+  // onboarding cache (which keeps the me() of sign-in, also after Keep).
+  const { hold, failed } = useHoldRead();
+  if (hold) return <Redirect href="/keep-account" />;
+  if (load.state === 'ready' && (hold === null || failed)) return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
+  if (load.state !== 'error') return <Skeleton bones={BONES.actions} label="Loading your path" />;
   return (
     <View style={styles.box} accessibilityRole="alert">
       <Text style={styles.text}>{load.message}</Text>

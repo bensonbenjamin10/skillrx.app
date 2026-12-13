@@ -2,6 +2,7 @@ import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Screen } from '@skillrx/ui';
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
+import { noAnswerLine } from '../../onboarding/errors';
 import { StateView } from '../../onboarding/StateView';
 import { BrandRow } from './BrandRow';
 import { useKeepAccount } from './useKeepAccount';
@@ -13,13 +14,13 @@ import { daysLeftChip, spellDay, spellMoment } from './words';
  * out" leaves it standing. Nothing else in the app opens while the request stands (the gate in SignedInOnly).
  */
 export function KeepAccountScreen() {
-  const { request, keep, keeping, problem, leave, leaving } = useKeepAccount();
+  const { request, readFailed, retryRead, keep, keeping, problem, leave, leaving } = useKeepAccount();
   // Not held (kept on another device, or opened by hand): the doctor's own step.
   if (request === null) return <Redirect href="/" />;
   if (request === undefined)
     return (
       <Screen kind="form" card>
-        <StateView />
+        <StateView error={readFailed ? noAnswerLine() : null} onRetry={retryRead} />
       </Screen>
     );
   const footer = (
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
   h1: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, letterSpacing: -0.3, color: color.ink },
   lede: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
   strong: { fontFamily: font.uiSemibold, color: color.ink },
-  chip: { alignSelf: 'flex-start', marginTop: space.lg, paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1, borderColor: color.border },
+  chip: { alignSelf: 'flex-start', marginTop: space.lg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: color.control },
   chipText: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, color: color.textSecondary },
   body: { marginTop: space.lg, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   footer: { gap: 6 },

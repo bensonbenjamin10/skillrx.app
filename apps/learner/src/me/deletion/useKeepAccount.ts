@@ -6,8 +6,11 @@ import { primeOnboarding } from '../../onboarding/useOnboarding';
 import { useSession } from '../../session/context';
 import { leaveFlash } from '../../states/flash';
 import { noteHold } from './hold';
-import { useHold } from './useHold';
+import { useHoldRead } from './useHold';
 import { KEPT_TOAST } from './words';
+
+/** How long Keep waits for the doctor's step before leaving it to Welcome (as sign-in does). */
+const PRIME_WAIT_MS = 3000;
 
 export const KEEP_FAILED = 'That did not go through. Nothing is deleted yet.';
 
@@ -18,7 +21,7 @@ export const KEEP_FAILED = 'That did not go through. Nothing is deleted yet.';
  */
 export function useKeepAccount() {
   const { client, doctor, signOut } = useSession();
-  const request = useHold();
+  const { hold: request, failed: readFailed, retry: retryRead } = useHoldRead();
   const [keeping, setKeeping] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -39,9 +42,11 @@ export function useKeepAccount() {
       return;
     }
     // Where the doctor belongs, read before leaving, so they land there with its data and never pass through Welcome.
-    const step = await primeOnboarding(client, doctor.id).catch(() => null);
+    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), PRIME_WAIT_MS));
+    const step = await Promise.race([primeOnboarding(client, doctor.id).catch(() => null), timeout]);
     const to: Href = step ? hrefFor(step) : '/';
-    if (to === '/today') leaveFlash(KEPT_TOAST);
+    // Welcome works the step out when the read was slow, and may well land on Today: the line waits there too.
+    if (to === '/today' || to === '/') leaveFlash(KEPT_TOAST);
     noteHold(doctor.id, null);
     router.replace(to);
   };
@@ -51,5 +56,5 @@ export function useKeepAccount() {
     void signOut().catch(() => setLeaving(false));
   };
 
-  return { request: keeping && request === null ? last.current : request, keep, keeping, problem, leave, leaving };
+  return { request: keeping && request === null ? last.current : request, readFailed, retryRead, keep, keeping, problem, leave, leaving };
 }

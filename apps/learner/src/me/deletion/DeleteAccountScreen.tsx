@@ -12,7 +12,8 @@ import { PlanNotice } from './PlanNotice';
 import { useDeleteAccount } from './useDeleteAccount';
 import { ADMIN_STRIP, askLede, askPlanNote, changeMindLine, DELETED_LINES, KEPT_LINE, setPlanStrip } from './words';
 
-const back = () => (router.canGoBack() ? router.back() : router.replace('/today'));
+// No history (the web address): Welcome, which sends the doctor to their own step; never Today before setup.
+const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
 /**
  * Me → Delete my account (boards DeleteAsk*, DeleteStates; D-55, ADR-0019): says what happens before any button, then
@@ -65,10 +66,10 @@ export function DeleteAccountScreen() {
   );
   return (
     <Screen kind="form" card footer={footer} pinFooter={false}>
-      <FrameTop onBack={asking ? undefined : back} backDisabled={asking} brand />
+      <FrameTop onBack={back} backDisabled={asking} brand />
       <Text accessibilityRole="header" style={styles.h1}>Delete your account?</Text>
       <Text style={styles.lede}>{askLede(deletion.windowDays, dueOn)}</Text>
-      <PlanNotice note={askPlanNote(deletion.plan)} />
+      <PlanNotice note={askPlanNote(deletion.plan)} store={deletion.plan?.store ?? null} />
       <Group title="What is deleted" lines={DELETED_LINES} />
       <Group title="What we keep" text={KEPT_LINE} />
       <Group title="If you change your mind" text={changeMindLine(dueOn)} />

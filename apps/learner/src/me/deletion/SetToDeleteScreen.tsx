@@ -5,6 +5,7 @@ import { StyleSheet, Text } from 'react-native';
 import { BrandRow } from './BrandRow';
 import { Group } from './Group';
 import { setToDeleteNow } from './hold';
+import { FOCUSABLE, NO_RING, useFocusOnArrival } from './useFocusOnArrival';
 import { PlanNotice } from './PlanNotice';
 import { changeMindLine, spellDay } from './words';
 
@@ -16,17 +17,18 @@ import { changeMindLine, spellDay } from './words';
  */
 export function SetToDeleteScreen() {
   const s = setToDeleteNow();
+  const title = useFocusOnArrival();
   if (!s) return <Redirect href="/" />;
   const day = spellDay(s.dueOn);
   const done = <Button label="Done" onPress={() => router.replace('/')} />;
   return (
     <Screen kind="form" card footer={done}>
       <BrandRow />
-      <Text accessibilityRole="header" style={styles.h1}>Your account is set to be deleted</Text>
+      <Text ref={title} accessibilityRole="header" style={[styles.h1, NO_RING]} {...FOCUSABLE}>Your account is set to be deleted</Text>
       <Text style={styles.lede}>
         It is deleted for good on <Text style={styles.strong}>{day}</Text>. You are signed out, and your reminders have stopped.
       </Text>
-      <PlanNotice note={s.planStrip ? { kind: 'strip', text: s.planStrip } : null} />
+      <PlanNotice note={s.planStrip ? { kind: 'strip', text: s.planStrip } : null} store={s.store} />
       <Group title="If you change your mind" text={changeMindLine(s.dueOn)} />
       <Group title={`After ${day}`} text="You can start again with the same number. It will be a new account." />
     </Screen>

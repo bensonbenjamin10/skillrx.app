@@ -21,7 +21,7 @@ export function Group({ title, text, lines }: { title: string; text?: string; li
 }
 
 const styles = StyleSheet.create({
-  group: { marginTop: space.xl, gap: space.xs },
+  group: { marginTop: space.xxl, gap: space.xs },
   title: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },
   text: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   line: { flexDirection: 'row', gap: space.sm },
