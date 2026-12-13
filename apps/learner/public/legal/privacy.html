@@ -3,36 +3,113 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- PLACEHOLDER: the legal text is not written yet. Kept out of search results until it is. When the text
-         arrives, replace the note below with it and remove the robots line. This address never moves: installed
-         apps link to it (apps/learner/legal-pages.json). -->
+    <!-- The privacy policy. Adapted from Medico's (themedico.app/privacy) for what SkillRx does. This address never
+         moves: installed apps link to it (apps/learner/legal-pages.json). Any new vendor that receives a doctor's
+         data, any new kind of data kept, or a change to what deletion keeps (docs/domains/identity.md, "What each
+         context erases") must change this page in the SAME change. Company and support facts must match
+         packages/contracts/src/company.ts (src/legalPages.test.ts checks). Kept out of search results until Benson
+         confirms the facts flagged in LEDGER R1-58; then remove the robots line. -->
     <meta name="robots" content="noindex" />
     <title>Privacy policy · SkillRx</title>
     <style>
       /* Colours are the tokens' own (packages/tokens: frame, ink, muted, tealText, tealTint, tealLine, teal). */
       html { background: #f6f7f9; }
       body { margin: 0; font: 17px/1.6 Georgia, 'Times New Roman', serif; color: #0f1b2d; }
-      main { max-width: 680px; margin: 0 auto; padding: 28px 24px 72px; }
+      main, footer { max-width: 680px; margin: 0 auto; padding: 28px 24px 0; }
       .ui { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
       .brand { font-size: 15px; font-weight: 600; line-height: 1.2; color: #075e52; text-decoration: none; }
-      h1 { font-size: 30px; line-height: 1.2; margin: 16px 0 28px; }
-      .note { background: #e7f3f1; border: 1px solid #9fd3ca; border-radius: 12px; padding: 16px 18px; }
-      .note p { margin: 0; }
+      h1 { font-size: 30px; line-height: 1.2; margin: 16px 0 6px; }
+      h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+      .meta { font-size: 14px; line-height: 1.4; color: #5f677a; margin: 0 0 20px; }
+      .intro { margin: 0 0 8px; }
+      p, li { overflow-wrap: anywhere; }
+      ul { padding-left: 22px; }
+      li { margin: 4px 0; }
+      code { font-size: 15px; }
       a { color: #075e52; }
       a:focus-visible { outline: 2px solid #0b7a6b; outline-offset: 2px; }
       /* Links a thumb can hit: 44 px tall. */
       .brand, footer a { display: inline-block; padding: 13px 0; }
-      footer { margin-top: 28px; font-size: 14px; line-height: 1.5; color: #5f677a; }
+      footer { padding-top: 36px; padding-bottom: 72px; font-size: 14px; line-height: 1.5; color: #5f677a; }
     </style>
   </head>
   <body>
     <main>
       <a class="brand ui" href="/">SkillRx</a>
       <h1>Privacy policy</h1>
-      <div class="note" role="note">
-        <p>The text of the privacy policy is not published yet. It is being prepared and will appear on this page, at this same address.</p>
-      </div>
-      <footer class="ui"><a href="/terms/2026-12-10">Terms of use</a> · <a href="/">Back to SkillRx</a></footer>
+      <p class="meta ui">Last updated 13 December 2026 · SkillRx is operated by THRISSUR MEDPG PRIVATE LIMITED</p>
+      <p class="intro">What we collect, why, who else sees it, and what you can do about it, in plain words.</p>
+
+      <h2>1. What we collect</h2>
+      <p>We collect what you give us and what SkillRx needs to work:</p>
+      <ul>
+        <li><strong>Your mobile number.</strong> It is how you sign in: we send a one-time code by WhatsApp or SMS. There is no password, and we never see or store the code.</li>
+        <li><strong>Your profile:</strong> your name, your stage (MBBS student, PG aspirant, resident or practising doctor) and residency year, your goal, specialty, target exam and its date, and how many minutes a day you want to read.</li>
+        <li><strong>Your study:</strong> where you are in each note, the questions you answer and whether you were sure, the topics you finish, your cards and recall, your highlights, what you save and its labels, errors you report, your daily reading time, and your plan.</li>
+        <li><strong>What you ask Rx:</strong> your question, the passage you selected, and Rx's answer, kept for 90 days so you can see them again. What you type in Search is used to find results and is not kept with your account.</li>
+        <li><strong>Reminders:</strong> the time and time zone you choose, and, if you allow app notifications, your device's notification token.</li>
+        <li><strong>Payments:</strong> which plan you bought, when, for how much, and the payment's ids from Razorpay or the store. We never see or store your card, bank or UPI details.</li>
+        <li><strong>Sign-in safety and faults:</strong> when a code was sent to or checked for a number, and the network address it came from, kept for 30 days so strangers cannot lock you out; and logs of requests, which carry your account id but not your name or number, to find and fix faults.</li>
+      </ul>
+      <p>Your study record is the product working: your plan, Today and your recall are built from it. It stays yours.</p>
+
+      <h2>2. How we use it</h2>
+      <ul>
+        <li>To run SkillRx and keep your place, progress and plan the same on your phone, tablet and the web</li>
+        <li>To plan your study: what to read today, and which cards to recall on which day</li>
+        <li>To answer what you ask Rx, and to find what you search for</li>
+        <li>To meter free reading and open the plan you paid for</li>
+        <li>To send the reminders you chose, and messages about your account, plan and data</li>
+        <li>To answer you when you write to us</li>
+        <li>To keep the service secure and to find and fix faults</li>
+      </ul>
+      <p>We do not use your data for advertising, and we do not sell it.</p>
+
+      <h2>3. Who else processes it</h2>
+      <p>These services handle data for us, only for the purposes above:</p>
+      <ul>
+        <li><strong>Twilio</strong> sends your sign-in code by WhatsApp or SMS, and the WhatsApp reminders you choose. It receives your mobile number and the message, which for a reminder includes your name.</li>
+        <li><strong>Google (Gemini API)</strong> writes Rx's answers and matches your searches. It receives your question or search and the passages of the note it is asked about, not your name or number.</li>
+        <li><strong>Razorpay</strong> takes payments on the website. It receives what a payment needs, and our id for your account.</li>
+        <li><strong>Apple (App Store), Google (Google Play) and RevenueCat</strong> handle plans bought in the app. RevenueCat receives our id for your account and the store's purchase records.</li>
+        <li><strong>Expo</strong> delivers app notifications to your device, using its notification token.</li>
+        <li><strong>Neon</strong> (database) and <strong>Railway</strong> (servers and file storage) host SkillRx. Our database is in Singapore.</li>
+        <li><strong>Cloudflare, Vimeo and YouTube</strong> serve the videos in notes. When you play one, the video service receives your device's network address and what it needs to play the video; YouTube videos play in its privacy-enhanced mode.</li>
+      </ul>
+      <p>Several of these services process data outside India, including in Singapore and the United States. We may also disclose data when the law requires it.</p>
+
+      <h2>4. In the app and on this website</h2>
+      <p>SkillRx loads no analytics, advertising or session-recording scripts, in the app or on skillrx.app. To keep you signed in on the web we set one cookie, <code>skillrx_refresh</code>, that scripts on the page cannot read and that is sent only to SkillRx's sign-in service; signing out deletes it. The app keeps your session in your device's secure storage, and your reading theme, and answers waiting to be sent when you are offline, on your device.</p>
+
+      <h2>5. Security</h2>
+      <p>Data is encrypted in transit with TLS. Access to production data is limited to the people who need it to run the service. Every access, meter and plan check is made on our servers, never trusted from your device.</p>
+
+      <h2>6. Your rights</h2>
+      <p>You can change your goal, stage, exam, date and daily time in the app (Me) at any time. To get a summary of your data, to correct anything you cannot change in the app (such as your name), to withdraw your consent, or to name someone to act for you if you die or cannot act yourself, write to <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a> and we will act on it. Withdrawing consent means deleting your account, since SkillRx cannot run without the data above.</p>
+      <p>You can turn reminders off in the app (Me → Reminder), and app notifications in your device's settings.</p>
+
+      <h2>7. Deleting your account</h2>
+      <p>To delete your account, use Me → Delete my account in the app, where your version has it, or write to <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a> with the mobile number you signed in with; we confirm the request with you on that number before acting. You are signed out on every device at once. Your account is deleted 30 days later; until then you can sign in and choose to keep it.</p>
+      <p>When it is deleted, your name, number, profile, study record, cards, highlights, saved items, what you asked Rx, your reminders and your notification tokens are deleted. This cannot be undone. You can sign up again with the same number, as a new account.</p>
+      <p>A few records stay:</p>
+      <ul>
+        <li>The record of payments (amounts, dates, plan, and the payment's ids), for tax, accounting and refunds. We will set and publish how long it is kept. It no longer carries your name or number, but it keeps a random account id that Razorpay or the store also holds, so it is not fully anonymous.</li>
+        <li>A record that a deletion was asked for and done, with its dates, and our request logs until they expire.</li>
+        <li>If you reviewed or edited notes for SkillRx: your name as it appeared on the notes you signed, and the record of those changes.</li>
+      </ul>
+      <p>A plan bought through the App Store or Google Play is not cancelled by deleting your account: cancel it in your store account so you are not charged again.</p>
+
+      <h2>8. Children</h2>
+      <p>SkillRx is for doctors and medical students aged 18 or over. We do not knowingly collect data about anyone younger.</p>
+
+      <h2>9. Changes to this policy</h2>
+      <p>If we change what we collect or who receives it, we update this page and its date first, and tell you in the app when the change is significant.</p>
+
+      <h2>10. Contact and grievances</h2>
+      <p>Questions about this policy or your data: <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a>. Complaints go to our Grievance Officer, Safiya Salam, at <a href="mailto:safiya@medpg.org">safiya@medpg.org</a>, Monday to Saturday, 10 am to 6 pm IST; we acknowledge every complaint within 48 hours and resolve it within one month. If you are not satisfied, you may complain to the Data Protection Board of India.</p>
+      <p>THRISSUR MEDPG PRIVATE LIMITED, 69/1584-a1, Srm Road, Near Nirmala Shishu Bhavan Kaloor, Kochi, Kerala 682018, India.</p>
+
     </main>
+    <footer class="ui"><a href="/terms/2026-12-10">Terms of use</a> · <a href="/">Back to SkillRx</a></footer>
   </body>
 </html>
