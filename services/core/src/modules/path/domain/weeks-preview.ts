@@ -77,7 +77,7 @@ export function shiftsOf(before: Plan, after: Plan): Shift[] {
   return after.queue
     .flatMap((t): Shift[] => {
       const from = was.get(t.slug);
-      return t.done || from === undefined || from === t.day ? [] : [{ slug: t.slug, title: t.title, from, to: t.day }];
+      return from === undefined || from === t.day ? [] : [{ slug: t.slug, title: t.title, from, to: t.day }];
     })
     .sort((a, b) => a.to - b.to);
 }
@@ -151,7 +151,7 @@ function toldOf(w: PreviewWorld, l: Laid, step: WeeksPreviewStep, those: readonl
   const c = w.context;
   const minutes = byDate(l.settings.days);
   const on = new Map<string, number>();
-  for (const t of l.plan.queue) if (!t.done) on.set(addDays(c.start, t.day), (on.get(addDays(c.start, t.day)) ?? 0) + 1);
+  for (const t of l.plan.queue) on.set(addDays(c.start, t.day), (on.get(addDays(c.start, t.day)) ?? 0) + 1);
   return {
     step,
     kind: l.kind,

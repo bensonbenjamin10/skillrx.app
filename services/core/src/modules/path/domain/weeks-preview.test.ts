@@ -102,6 +102,12 @@ describe('the preview of a change, on the boards’ own example', () => {
     expect([p.movesSummary!.line, p.movesSummary!.rest, p.effect.finishAfter]).toEqual(['6 topics move a day', '3 later topics move a day', '2026-12-25']);
   });
 
+  it('only the doctor’s own word "nights" makes them nights', () => {
+    const days = [{ from: '2026-12-15', to: '2026-12-17' }];
+    expect(see(NIGHTS, { days, occasion: 'nights' }).line).toMatch(/^On those 3 nights you read one topic each\./);
+    expect(see(NIGHTS, { days, occasion: 'posting' }).line).toMatch(/^On those 3 days you read one topic each\./);
+  });
+
   it('is what Apply would keep: the same decision as a write, laid by the same planner', () => {
     const w = world();
     const p = seen(previewOf(ask(NIGHTS), w));
@@ -170,6 +176,10 @@ describe('the guided questions', () => {
     expect(first.line).toBe('You’d read Neurology first, from Sun 13 Dec. Your 3 short days stay as they are.');
     expect(see({ days: [{ date: '2026-12-18', minutes: 0 }], first: null }, { step: 'first' }).line).toBe('No change to the order. Your day off stays as it is.');
     expect(see({ days: [], first: null }, { step: 'first' }).line).toBe('No change to the order.');
+    expect(see({ days: [], first: { kind: 'part', title: 'Neurology' } }, { step: 'first' }).line).toBe('You’d read Neurology first, from Sun 13 Dec.');
+    // Free reading is said at this question too.
+    const free = { dailyMinutes: 15, limit: 15, minutes: MINUTES.map(() => 12) };
+    expect(see({ days: [{ date: '2026-12-19', minutes: 30 }], first: null }, { step: 'first' }, free).line).toBe('Free reading is 15 min a day, so 30 min on that day needs a subscription. Your plan stays at 15 min a day.');
   });
 });
 
@@ -203,9 +213,17 @@ describe('when nothing would change, or it cannot fit', () => {
     expect(p.effect.tiles[0]).toEqual({ label: 'Path done', was: null, value: 'Thu 24 Dec', note: 'Unchanged' });
   });
 
+  it('the day the path ends on is not free: a day off there moves its topics', () => {
+    const last = see({ days: [{ date: '2026-12-24', minutes: 0 }], first: null });
+    expect(last).toMatchObject({ changed: true, reason: null, effect: { finishBefore: '2026-12-24', finishAfter: '2026-12-25' } });
+    expect(see({ days: [{ date: '2026-12-25', minutes: 0 }], first: null })).toMatchObject({ changed: false, reason: 'afterPathEnds' });
+  });
+
   it('the settings as they are already', () => {
     const kept: StoredWeeks = { ...NO_WEEKS, days: [15, 16, 17].map((d) => ({ date: `2026-12-${d}`, minutes: 15 })), version: 4 };
     expect(see(NIGHTS, {}, { kept })).toMatchObject({ changed: false, reason: 'same', version: 4, line: 'Your weeks are like that already. Your plan stays as it is.' });
+    // A day gone by in the body is named even so.
+    expect(see({ ...NIGHTS, days: [{ date: '2026-12-11', minutes: 0 }, ...NIGHTS.days] }, {}, { kept })).toMatchObject({ reason: 'same', skipped: ['2026-12-11'] });
   });
 
   it('no reading from 15 to 31 Dec ends after the first mock: the board’s choice, with 15 min instead', () => {
@@ -250,6 +268,17 @@ describe('when nothing would change, or it cannot fit', () => {
     expect(p.line).toBe('You don’t read on those 3 days. The rest move 3 days later, and you still finish before your exit exam.');
   });
 
+  it('a path that already ends after its exam is not asked to choose either', () => {
+    const p = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { exam: '2026-12-20' });
+    expect([p.effect.finishBefore, p.effect.fits, p.alternative]).toEqual(['2026-12-24', 'afterExam', null]);
+  });
+
+  it('the other way changes only the days off: a longer day in the same proposal stays', () => {
+    const p = see({ days: [{ date: '2026-12-14', minutes: 45 }, { from: '2026-12-15', to: '2026-12-31', minutes: 0 }], first: null });
+    expect(p.alternative!.settings.days).toEqual([{ from: '2026-12-14', to: '2026-12-14', minutes: 45 }, { from: '2026-12-15', to: '2026-12-31', minutes: 15 }]);
+    expect(p.alternative!.line).toMatch(/^With 15 min on those days /);
+  });
+
   it('days off that carry the finish past the exam offer 15 min too, against the exam', () => {
     const p = see({ days: [{ from: '2026-12-13', to: '2026-12-22', minutes: 0 }], first: null }, {}, { exam: '2026-12-30' });
     expect(p.effect).toMatchObject({ firstMock: '2026-12-27', finishBefore: '2026-12-24', finishAfter: '2027-01-03', fits: 'afterExam' });
@@ -263,6 +292,11 @@ describe('what the preview refuses, and how much it holds', () => {
     expect(previewOf(ask({ days: [{ date: '2027-05-01', minutes: 0 }], first: null }), world())).toMatchObject({ ok: false, code: 'VALIDATION_FAILED' });
     expect(previewOf(ask({ days: [{ date: '2026-12-15', minutes: 0 }, { from: '2026-12-14', to: '2026-12-16', minutes: 15 }], first: null }), world())).toMatchObject({ ok: false, code: 'VALIDATION_FAILED' });
     expect(previewOf(ask({ days: [], first: null }, { days: [{ date: '2026-12-15' }, { from: '2026-12-14', to: '2026-12-16' }] }), world())).toEqual({ ok: false, code: 'VALIDATION_FAILED', message: 'days: 2026-12-15 is said twice' });
+  });
+
+  it('days asked about past the last day that can be set are not among "those days"', () => {
+    const p = see({ days: [], first: null }, { step: 'days', days: [{ from: '2026-12-29', to: '2027-01-02' }] }, { exam: '2026-12-30' });
+    expect(p.days).toEqual({ count: 2, label: 'Tue 29 and Wed 30 Dec' });
   });
 
   it('a day on or before today in the body is left alone and named, as a write names it', () => {
@@ -284,7 +318,9 @@ describe('what the preview refuses, and how much it holds', () => {
     // Two a day: no more than the cap, whatever the four weeks hold.
     const two = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { ...book, dailyMinutes: 30 });
     expect([two.moves.length, two.movesSummary!.count, two.movesSummary!.more]).toEqual([WEEKS_MOVES_LISTED, 476, '436 more after Mon 4 Jan']);
-    expect(p.afterWeeks.length).toBeLessThanOrEqual(WEEKS_AFTER_WEEKS);
+    // A day off every Sunday for ten weeks changes ten weeks: eight are shown, from this one on.
+    const sundays = see({ days: Array.from({ length: 10 }, (_, n) => ({ date: addDays('2026-12-13', 7 * n), minutes: 0 as const })), first: null }, {}, book);
+    expect(sundays.afterWeeks.map((w) => w.week)).toEqual(Array.from({ length: WEEKS_AFTER_WEEKS }, (_, n) => n + 2));
     expect(JSON.stringify(p).length).toBeLessThan(12_000);
     // A finish ten months off or more is said with its year.
     expect(p.variants![0]!.line).toMatch(/^No reading on those 3 days\. You’d finish all 500 by \w{3} \d+ \w{3} 2028, after your exit exam on Sat 15 May\.$/);

@@ -37,6 +37,8 @@ describe('days by name', () => {
     expect(daysLabel(weekends.slice(0, 4))).toBe('Sat 19, Sun 20, Sat 26 and Sun 27 Dec');
     expect(daysLabel(weekends)).toBe('Sat 19, Sun 20, Sat 26 Dec and 3 more days');
     expect(daysLabel([...weekends.slice(0, 3), '2027-01-09', '2027-01-16'])).toBe('Sat 19, Sun 20, Sat 26 Dec and 2 more days');
+    // The days left are counted day by day, a run among them too.
+    expect(daysLabel(['2026-12-13', '2026-12-15', '2026-12-17', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-26'])).toBe('Sun 13, Tue 15, Thu 17 Dec and 6 more days');
   });
   it('a day far off carries its year, from 300 days ahead', () => {
     expect([dayFar('2027-01-10', TODAY), dayFar('2027-10-07', TODAY), dayFar('2027-10-08', TODAY), dayFar('2028-04-02', TODAY)]).toEqual(['Sun 10 Jan', 'Thu 7 Oct', 'Fri 8 Oct 2027', 'Sun 2 Apr 2028']);
@@ -52,6 +54,7 @@ describe('how far the topics move', () => {
     expect(movesLine({ count: 5, min: 2, max: 2 })).toBe('5 topics move 2 days later');
     expect(movesLine({ count: 5, min: 1, max: 5 })).toBe('5 topics move up to 5 days later');
     expect(movesLine({ count: 5, min: 2, max: 3 })).toBe('5 topics move up to 3 days later');
+    expect(movesLine({ count: 5, min: 1, max: 3 })).toBe('5 topics move up to 3 days later');
     expect(movesLine({ count: 4, min: -1, max: -1 })).toBe('4 topics move a day earlier');
     expect(movesLine({ count: 4, min: -2, max: -1 })).toBe('4 topics move a day or two earlier');
     expect(movesLine({ count: 4, min: -6, max: -3 })).toBe('4 topics move up to 6 days earlier');
@@ -105,6 +108,8 @@ describe('Rx’s sentence, case by case', () => {
     expect(q2({ those: ['2026-12-15'], minutes: [15], laid: [1] })).toBe('One topic on that day.');
     expect(q2({ those: ['2026-12-15'], minutes: [0], laid: [0] })).toBe('No reading on that day.');
     expect(q2({ those: [], minutes: [], laid: [] })).toBe('You’d finish all 48 by Sat 26 Dec, the day before your first mock.');
+    const few = (total: number) => lineOf(told({ step: 'minutes', those: [], minutes: [], laid: [], finish: { ...finish, total } }));
+    expect([few(2), few(1)]).toEqual(['You’d finish both topics by Sat 26 Dec, the day before your first mock.', 'You’d finish your topic by Sat 26 Dec, the day before your first mock.']);
   });
   it('the preview: the same, in its own voice, and "nights" only when the doctor said nights', () => {
     const p = (t: Partial<Told>) => lineOf(told(t))!.split(' The rest')[0];
@@ -113,6 +118,8 @@ describe('Rx’s sentence, case by case', () => {
     expect(p({ laid: [1, 0, 1] })).toBe('On those 3 days you read 2 topics.');
     expect(p({ laid: [0, 0, 0] })).toBe('No new topic starts on those 3 days.');
     expect(p({ those: ['2026-12-15'], minutes: [15], laid: [1], noun: 'night' })).toBe('On that night you read one topic.');
+    // With no day to speak of there is no "rest": the topics are counted.
+    expect(lineOf(told({ those: [], minutes: [], laid: [], changedDays: [] }))).toBe('19 topics move a day or two, and you still finish before your first mock.');
     expect(lineOf(told({ shifts: null }))).toBe('On those 3 days you read one topic each. No topic moves, and you still finish before your first mock.');
     expect(lineOf(told({ shifts: { count: 1, min: 1, max: 1 } }))).toBe('On those 3 days you read one topic each. 1 topic moves a day, and you still finish before your first mock.');
     expect(lineOf(told({ shifts: { count: 9, min: -2, max: -1 } }))).toBe('On those 3 days you read one topic each. The rest move a day or two earlier, and you still finish before your first mock.');
