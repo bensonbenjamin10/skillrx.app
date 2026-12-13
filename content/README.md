@@ -43,6 +43,9 @@ The server-only checks (book and chapter rows exist, block-id stability against 
    are imported from that file in one confirmed step (the contents import, LEDGER R1-94), never chapter by chapter.
    Until that import exists, and for a book with no contents file,
    `PUT /v1/admin/content/books/<slug>/chapters/<number>` with the chapter's `{title, part, pages}` from `book.json`.
+   Take care when a chapter's `part` name changes on an environment doctors already use: a doctor's "read this part
+   first" choice (Plan with Rx) is kept by the part's name, so a renamed part silently drops it. Staging holds no
+   part names yet (14 Dec 2026), so the first save is safe; a later rename is the contents import's to warn about.
 3. `POST /v1/admin/content/validate` with a topic document (dry run), then `POST /v1/admin/content/import`.
 4. The reviewing doctor reads the draft (`GET …/topics/:slug/draft`) and signs off its `contentHash` with
    `POST …/topics/:slug/publish`.

@@ -34,9 +34,15 @@ so a book of 500 notes is listed without opening 500 documents. One function def
 `domain/version-summary.ts`); there is no SQL copy of it.
 
 - A version written before the columns existed has nulls. The map's reader (`Catalogue.toc`) derives the summary of
-  such a live row from its document with the same function and stores it, once (`CONTENT_VERSION_SUMMARY_FILLED`); a
-  failed store is logged (`CONTENT_VERSION_SUMMARY_FILL_FAILED`) and the read still answers. When staging and
-  production hold no live row without a summary, this branch goes.
+  such a live row from its document with the same function and writes nothing: a read never changes a row.
+- The stored fill is `VersionSummaryFill` (`service/version-summary-fill.service.ts`): a few seconds after the API
+  starts it stores the summary of every version, of ANY status, that has none (a draft or a withdrawn version can be
+  published later, so live rows alone are not enough), oldest first, in batches of 50 under an advisory lock so two
+  instances never fill at once, and logs `CONTENT_VERSION_SUMMARY_FILLED` with the count
+  (`CONTENT_VERSION_SUMMARY_FILL_FAILED` on an error; the next start tries again). It writes `meta`, `outline` and
+  `checks` only, never the document, so it is the one write a published row takes after publish.
+- The fill and the reader's derive branch go when the fill logs a count of 0 at start-up on every environment (no row
+  of any status is left without a summary).
 - Nothing but the write of a document sets them: a test or a repair that edits `document` by SQL must set them to null
   in the same statement, or the lists go on reading the old summary.
 

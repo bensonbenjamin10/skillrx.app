@@ -45,8 +45,13 @@ type BookFile = { slug: string; book: unknown; chapters: { number: number; title
 /** The book's contents file, if it has one, and book.json's chapters against it. */
 function checkContents(dir: string, subject: string, bookFile: BookFile): void {
   const name = `${bookFile.slug}.contents.json`;
+  const hashName = `${bookFile.slug}.contents.sha256`;
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.contents.json') && f !== name)) fail(`${subject}/${f}`, `is not the contents of this folder's book (${name})`);
-  if (!existsSync(join(dir, name))) return;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.sha256') && f !== hashName)) fail(`${subject}/${f}`, `is not the hash of this folder's contents file (${hashName})`);
+  if (!existsSync(join(dir, name))) {
+    if (existsSync(join(dir, hashName))) fail(`${subject}/${hashName}`, `there is no ${name} for it to be the hash of`);
+    return;
+  }
   const at = `${subject}/${name}`;
   const r = BookContentsFile.safeParse(JSON.parse(readFileSync(join(dir, name), 'utf8')));
   if (!r.success) {
@@ -60,9 +65,9 @@ function checkContents(dir: string, subject: string, bookFile: BookFile): void {
   if (issues.length) return;
 
   const hash = createHash('sha256').update(canonicalContents(file)).digest('hex');
-  const hashFile = join(dir, `${bookFile.slug}.contents.sha256`);
+  const hashFile = join(dir, hashName);
   const recorded = existsSync(hashFile) ? readFileSync(hashFile, 'utf8').trim() : null;
-  if (recorded !== hash) fail(at, `its hash is ${hash}; ${bookFile.slug}.contents.sha256 ${recorded === null ? 'is missing' : `says ${recorded}`}. Record the new hash in the same commit as the change.`);
+  if (recorded !== hash) fail(at, `its hash is ${hash}; ${hashName} ${recorded === null ? 'is missing' : `says ${recorded}`}. Record the new hash in the same commit as the change.`);
 
   const rows = new Map(contentsChapters(file).map((c) => [c.number, c] as const));
   const partTitle = new Map(file.parts.map((p) => [p.number, p.title] as const));

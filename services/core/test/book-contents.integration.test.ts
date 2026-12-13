@@ -4,6 +4,7 @@ import { TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { VersionSummaryFill } from '../src/modules/content/service/version-summary-fill.service';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -83,14 +84,15 @@ describe('the book as data: parts, sections and what a list reads of a note (R1-
     await place({ part_id: null });
   });
 
-  it("a note's summary is stored with its document, and a row from before the columns is read the same and stored once", async () => {
+  it("a note's summary is stored with its document; a version from before the columns reads the same, and the fill stores it, drafts too", async () => {
     const doc = structuredClone(fixture);
     doc.topic.slug = slug;
     doc.topic.book = book;
     const draft = await call('POST', `${A}/import`, doc);
     expect(draft.status).toBe(200);
-    const stored = () => sql<{ meta: Json | null; outline: string[] | null; checks: number | null }[]>`
-      select v.meta, v.outline, v.checks from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${slug}`;
+    const stored = (of = slug) => sql<{ meta: Json | null; outline: string[] | null; checks: number | null }[]>`
+      select v.meta, v.outline, v.checks from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${of}`;
+    const forget = (of: string) => sql`update content.topic_versions v set meta = null, outline = null, checks = null from content.topics t where t.id = v.topic_id and t.slug = ${of}`;
     const summary = { meta: doc.topic, outline: ['1 · What a fixture is'], checks: 1 };
     expect(await stored()).toEqual([summary]);
 
@@ -107,10 +109,28 @@ describe('the book as data: parts, sections and what a list reads of a note (R1-
     expect(first).toHaveLength(1);
     expect(first[0]!.topics).toEqual([expect.objectContaining({ slug, title: 'Sample topic, corrected', highYield: true, segments: doc.topic.segments, sections: summary.outline, checks: 1, version: 1 })]);
 
-    // A version written before the columns existed has none: the list reads the same, and stores them as it does.
-    await sql`update content.topic_versions v set meta = null, outline = null, checks = null from content.topics t where t.id = v.topic_id and t.slug = ${slug}`;
+    // A live version and a draft written before the columns existed have none.
+    const old = structuredClone(doc);
+    old.topic.slug = `${slug}-old`;
+    old.topic.order = 2;
+    const oldDraft = await call('POST', `${A}/import`, old);
+    await forget(slug);
+    await forget(old.topic.slug);
+    // The list reads the live one the same, from its document, and writes nothing.
     expect(await toc()).toEqual(first);
+    expect(await stored()).toEqual([{ meta: null, outline: null, checks: null }]);
+    // The fill stores both, the draft included: signed off later, it goes live as it is.
+    const fill = app.get(VersionSummaryFill);
+    expect(await fill.run()).toBeGreaterThanOrEqual(2);
     expect(await stored()).toEqual([{ ...summary, meta: next.topic }]);
+    expect(await stored(old.topic.slug)).toEqual([{ ...summary, meta: old.topic }]);
+    expect(await sql`select 1 from content.topic_versions where meta is null or outline is null or checks is null`).toHaveLength(0);
+    expect(await fill.run()).toBe(0);
     expect(await toc()).toEqual(first);
+    expect((await call('POST', `${A}/topics/${old.topic.slug}/publish`, { contentHash: oldDraft.json.draft.contentHash, note: 'Read it.' })).status).toBe(200);
+    expect((await toc())[0]!.topics.map((t: Json) => [t.slug, t.sections, t.checks])).toEqual([
+      [slug, summary.outline, 1],
+      [old.topic.slug, summary.outline, 1],
+    ]);
   });
 });

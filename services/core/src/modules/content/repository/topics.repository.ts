@@ -12,7 +12,7 @@ import { indexLiveVersion, unindexTopic } from './search-index.repository';
 import type { Actor, LiveTopic, MutateResult, NoteFacts, SavedAsk, SavedFact, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
-type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document'> & { title: string };
+type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document' | 'meta' | 'outline' | 'checks'> & { title: string };
 
 const topicCols = {
   id: topics.id,
@@ -24,7 +24,8 @@ const topicCols = {
   liveVersionId: topics.liveVersionId,
   withdrawnAt: topics.withdrawnAt,
 };
-const { document: _document, ...versionTable } = getTableColumns(topicVersions);
+// A version's header: neither its document nor the summary lists read of it.
+const { document: _document, meta: _meta, outline: _outline, checks: _checks, ...versionTable } = getTableColumns(topicVersions);
 const versionCols = { ...versionTable, title: sql<string>`${topicVersions.document}->'topic'->>'title'` };
 
 const toVersion = (r: VersionRow): VersionRecord => ({

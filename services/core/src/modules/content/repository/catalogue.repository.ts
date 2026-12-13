@@ -5,12 +5,14 @@ import type { TopicDocument, TopicDocumentV1 } from '@skillrx/contracts';
 import { and, asc, count, desc, eq, gt, inArray, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
-import { log } from '../../../platform/log';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { summaryOf, type VersionSummary } from '../domain/version-summary';
 import { writeAudit } from './audit.repository';
 import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
+
+/** One instance at a time stores the summaries of old versions. */
+const FILL_LOCK = [1202, 1] as const;
 
 const bookCols = {
   id: books.id,
@@ -143,29 +145,38 @@ export class DrizzleCatalogue implements Catalogue {
     const byChapter = new Map<string, TocTopic[]>();
     for (const r of rows) {
       const s = summary(r);
-      const t: TocTopic = { slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null };
-      byChapter.set(r.chapterId, [...(byChapter.get(r.chapterId) ?? []), t]);
+      const list = byChapter.get(r.chapterId) ?? [];
+      if (!list.length) byChapter.set(r.chapterId, list);
+      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null });
     }
     return { book, chapters: chs.map((c) => ({ ...c, topics: byChapter.get(c.id) ?? [] })) };
   }
 
   /**
-   * The summaries of versions written before the summary columns existed: derived from their documents by the one
-   * function that defines them, and stored, so each such row is read this way once. A failed write is logged and the
-   * read still answers; another reader storing the same row first is no harm (the value is the same).
+   * The summaries of versions written before the summary columns existed, derived from their documents by the one
+   * function that defines them. Nothing is written here: {@link fillSummaries} stores them, and until it has, a read
+   * answers this way.
    */
   private async summariesFor(versionIds: string[]): Promise<Map<string, VersionSummary>> {
-    const out = new Map<string, VersionSummary>();
-    if (!versionIds.length) return out;
+    if (!versionIds.length) return new Map();
     const docs = await this.handle.db.select({ id: topicVersions.id, document: topicVersions.document }).from(topicVersions).where(inArray(topicVersions.id, versionIds));
-    for (const d of docs) out.set(d.id, summaryOf(d.document as TopicDocument | TopicDocumentV1));
-    try {
-      for (const [id, s] of out) await this.handle.db.update(topicVersions).set(s).where(eq(topicVersions.id, id));
-      log.info('CONTENT_VERSION_SUMMARY_FILLED', 'stored the summary of versions written before it was kept', { count: out.size });
-    } catch (e) {
-      log.warn('CONTENT_VERSION_SUMMARY_FILL_FAILED', e instanceof Error ? e.message : String(e), { count: out.size });
-    }
-    return out;
+    return new Map(docs.map((d) => [d.id, summaryOf(d.document as TopicDocument | TopicDocumentV1)] as const));
+  }
+
+  async fillSummaries(limit: number): Promise<number | null> {
+    return this.handle.db.transaction(async (tx) => {
+      const [row] = (await tx.execute(sql`select pg_try_advisory_xact_lock(${FILL_LOCK[0]}, ${FILL_LOCK[1]}) as got`)) as unknown as [{ got: boolean }];
+      if (!row?.got) return null;
+      const todo = await tx
+        .select({ id: topicVersions.id, document: topicVersions.document })
+        .from(topicVersions)
+        .where(or(isNull(topicVersions.meta), isNull(topicVersions.outline), isNull(topicVersions.checks)))
+        .orderBy(asc(topicVersions.createdAt), asc(topicVersions.id))
+        .limit(limit);
+      // `updated_at` is left alone: the version itself did not change.
+      for (const v of todo) await tx.update(topicVersions).set(summaryOf(v.document as TopicDocument | TopicDocumentV1)).where(eq(topicVersions.id, v.id));
+      return todo.length;
+    });
   }
 
   async audit(limit: number): Promise<AuditRecord[]> {
