@@ -20,7 +20,7 @@ export function TermsNote({ termsUrl, lead, onNotice, disabled }: { termsUrl: st
     <Text style={styles.text}>
       {lead ? `${lead} ` : ''}By continuing you agree to the{' '}
       <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(termsUrl)}>Terms</Text> and{' '}
-      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>Privacy policy</Text>
+      <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{'Privacy\u00a0policy'}</Text>
       {allowed ? (
         <>
           , and to ad measurement: SkillRx tells Meta and Google when you sign up, finish your first note, pay or get a refund. {notice}. Your

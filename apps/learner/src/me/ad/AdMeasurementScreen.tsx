@@ -23,13 +23,13 @@ export function AdMeasurementScreen() {
   if (load.state !== 'ready')
     return (
       <Screen kind="form" card>
-        <FrameTop onBack={back} />
+        <FrameTop onBack={back} brand />
         <StateView error={load.state === 'failed' ? load.message : null} onRetry={retry} />
       </Screen>
     );
   return (
     <Screen kind="form" card>
-      <FrameTop onBack={back} />
+      <FrameTop onBack={back} brand />
       <Text accessibilityRole="header" style={styles.h1}>{AD_TITLE}</Text>
       <Text style={styles.lede}>{meLede(load.value.firstNoteDone)}</Text>
       <View style={styles.switch}>

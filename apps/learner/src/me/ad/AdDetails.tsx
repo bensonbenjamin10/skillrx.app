@@ -20,7 +20,7 @@ export function AdDetails({ where }: { where: 'notice' | 'me' }) {
       <Text style={[styles.body, styles.never]}>{NEVER_TEXT}</Text>
       <Text style={styles.foot}>
         {footFor(where)}{' '}
-        <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>Privacy policy</Text>.
+        <Text accessibilityRole="link" style={styles.link} onPress={() => void Linking.openURL(PRIVACY_URL)}>{'Privacy\u00a0policy'}</Text>.
       </Text>
     </View>
   );
