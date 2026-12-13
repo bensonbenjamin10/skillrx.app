@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AttemptPhase, Confidence, OptionKey } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { attempts } from '@skillrx/db/schema/learning';
-import { and, asc, count, eq, gte } from 'drizzle-orm';
+import { and, asc, count, eq, gte, inArray } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
+import type { CountedAnswer, CountedCheck, NewAttempt, StoredAttempt } from '../domain/model';
 import type { Attempts } from './attempts';
 
 type Row = typeof attempts.$inferSelect;
@@ -61,6 +61,14 @@ export class DrizzleAttempts implements Attempts {
       .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, correctOption: attempts.correctOption })
       .from(attempts)
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), eq(attempts.phase, 'note'))) as Promise<CountedCheck[]>;
+  }
+
+  async countedIn(doctorId: string, topicSlugs: readonly string[]): Promise<CountedAnswer[]> {
+    if (!topicSlugs.length) return [];
+    return this.handle.db
+      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, answeredAt: attempts.answeredAt })
+      .from(attempts)
+      .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])));
   }
 
   async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {

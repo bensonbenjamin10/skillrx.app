@@ -3,7 +3,7 @@ export { ContentModule } from './content.module';
 export { AnswerKeyService, type LiveAnswerKey, type NoteFacts } from './service/answer-key.service';
 export { TopicMapService } from './service/topic-map.service';
 export { CardMaterialService, type CardMaterial } from './service/card-material.service';
-export { MEANING_FLOOR, type QueryVector, SearchReadService, type SearchScope, type SectionResult } from './service/search-read.service';
+export { MEANING_FLOOR, type QueryVector, type SavedWithin, SearchReadService, type SearchScope, type SectionResult } from './service/search-read.service';
 export {
   IMAGE_TOOLS,
   type ImageInfo,
@@ -19,4 +19,5 @@ export {
 } from './service/media-ports';
 export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';
 export { type Grounding, type GroundingPassage, GroundingReadService } from './service/grounding-read.service';
+export { type AnchorAnswer, type SavedAnchor, type SavedAsk, type SavedNow, SavedReadService } from './service/saved-read.service';
 export type { MediaFacts, Place } from './domain/grounding-places';

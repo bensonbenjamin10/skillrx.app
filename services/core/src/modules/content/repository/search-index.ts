@@ -12,6 +12,8 @@ export interface IndexStatus {
   embedded: number;
   waiting: number;
   failing: number;
+  /** Block passages with no section yet (written before sections were recorded): Saved search cannot find them. */
+  sectionless: number;
 }
 
 /** A live version that has no passages yet (published by a replica that did not index, or before search existed). */
@@ -34,6 +36,14 @@ export interface SearchIndex {
   unindexed(limit: number): Promise<UnindexedVersion[]>;
   /** Writes the live version's passages if it still has none and is still live (the backfill). */
   backfill(slug: string, versionId: string): Promise<boolean>;
+  /** Live versions with a block passage that has no section yet (rows written before sections were recorded). */
+  sectionless(limit: number): Promise<UnindexedVersion[]>;
+  /**
+   * Gives every such passage of the version its section, from the version's own document, if it is still that
+   * topic's live version; the count of rows filled. Words and vectors are untouched. Transition code: it can go once every deployment's index
+   * has been through one tick.
+   */
+  fillSections(slug: string, versionId: string): Promise<number>;
   /** Clears the failures of refused passages (all, or one topic's), keeping every vector: the next ticks try them again. */
   retryRefused(slug: string | null): Promise<number>;
   /** Drops vectors and failures (all, or one topic's): meaning search loses them until they are embedded again. */

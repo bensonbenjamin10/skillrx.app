@@ -1,4 +1,4 @@
-// One file per context. Each context owns its Postgres schema.
+// One entry per context; each context owns its Postgres schema. (learning's entry re-exports its second file, learning-saved.)
 export * from './identity';
 export * from './path';
 export * from './content';

@@ -10,6 +10,12 @@ export interface SearchScope {
   segment: SegmentId | null;
 }
 
+/**
+ * Narrows a leg to what a doctor saved, inside their scope: for block passages, pairs of a topic and a section id
+ * ('' the note's opening); for question passages, pairs of a topic and a question id. An empty list finds nothing.
+ */
+export type Within = ReadonlyArray<{ slug: string; id: string }>;
+
 /** One passage of a live note, with what a result needs to name it and open it. */
 export interface PassageHit {
   /** topic id + kind + anchor: one hit per block (or question) across the legs. */
@@ -75,8 +81,8 @@ export interface SearchReads {
   bookTitle(specialtyId: string): Promise<string | null>;
   /** Topic titles and headings containing `contains` (lowercased), best first (whole, starts with, earliest), at most `limit` of each. */
   quick(scope: SearchScope, contains: string, limit: number): Promise<QuickRow[]>;
-  keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number): Promise<KeywordRow[]>;
+  keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number, within?: Within): Promise<KeywordRow[]>;
   /** Passages with a vector of `model` within `floor` cosine distance of `vector`, nearest first. */
-  meaning(scope: SearchScope, kind: 'block' | 'question', vector: readonly number[], model: string, floor: number, limit: number): Promise<MeaningRow[]>;
+  meaning(scope: SearchScope, kind: 'block' | 'question', vector: readonly number[], model: string, floor: number, limit: number, within?: Within): Promise<MeaningRow[]>;
 }
 export const SEARCH_READS = Symbol('SEARCH_READS');

@@ -18,6 +18,8 @@ export const SearchIndexStatus = z.object({
   waiting: z.number().int().nonnegative(),
   /** Passages the vendor refused several times; left until an admin retries them. */
   failing: z.number().int().nonnegative(),
+  /** Note passages with no section recorded yet (rows from before sections were recorded): Saved search misses them until the indexer's next tick. */
+  sectionless: z.number().int().nonnegative(),
 });
 export type SearchIndexStatus = z.infer<typeof SearchIndexStatus>;
 
@@ -71,7 +73,11 @@ export const SearchQuickResponse = z.object({
 });
 export type SearchQuickResponse = z.infer<typeof SearchQuickResponse>;
 
-/** `concepts` and `saved` answer `unavailable` until concept links (R1-20) and saves (R1-22) exist. */
+/**
+ * `saved`: inside what the doctor saved (the passages of their saved sections, the stems of their saved questions).
+ * `all` previews notes and questions only: saved hits would repeat them. `concepts` answers `unavailable` until
+ * concept links (R1-20) exist.
+ */
 export const SearchScope = z.enum(['all', 'notes', 'questions', 'concepts', 'saved']);
 export type SearchScope = z.infer<typeof SearchScope>;
 
@@ -112,6 +118,13 @@ export const SearchQuestionHit = z.object({
 });
 export type SearchQuestionHit = z.infer<typeof SearchQuestionHit>;
 
+/**
+ * A hit inside what the doctor saved: a passage of a saved section (`note`; one hit per block, so a section can give
+ * several), or a saved question's stem. Each reads and opens as its kind does under Notes and Questions.
+ */
+export const SearchSavedHit = z.discriminatedUnion('kind', [SearchNoteHit.extend({ kind: z.literal('note') }), SearchQuestionHit.extend({ kind: z.literal('question') })]);
+export type SearchSavedHit = z.infer<typeof SearchSavedHit>;
+
 /** Each section stands alone: one that fails never blanks the others. */
 const Section = <T extends z.ZodType>(item: T) =>
   z.object({ state: z.enum(['ok', 'no_match', 'unavailable']), items: z.array(item), next: z.string().nullable() });
@@ -124,7 +137,11 @@ export const SearchResponse = z.object({
   notes: Section(SearchNoteHit).optional(),
   questions: Section(SearchQuestionHit).optional(),
   concepts: Section(z.never()).optional(),
-  saved: Section(z.never()).optional(),
+  /**
+   * Only for `scope: 'saved'`: one list, best first, of both kinds. `partial`: one kind (the saved sections, or the
+   * saved questions) could not be searched just now while the other found something, so the list may be short.
+   */
+  saved: Section(SearchSavedHit).extend({ partial: z.boolean() }).optional(),
 });
 export type SearchResponse = z.infer<typeof SearchResponse>;
 

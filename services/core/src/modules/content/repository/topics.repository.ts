@@ -8,7 +8,7 @@ import type { Decision } from '../domain/lifecycle';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
 import { indexLiveVersion, unindexTopic } from './search-index.repository';
-import type { Actor, LiveTopic, MutateResult, NoteFacts, Topics } from './topics';
+import type { Actor, LiveTopic, MutateResult, NoteFacts, SavedAsk, SavedFact, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
 type VersionRow = Omit<typeof topicVersions.$inferSelect, 'document'> & { title: string };
@@ -140,6 +140,35 @@ export class DrizzleTopics implements Topics {
       .innerJoin(topics, sql`${topics.slug} = a.slug`)
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
     return rows.map((r) => ({ slug: r.slug, blocks: Number(r.blocks), blockIndex: r.blockIndex === null ? null : Number(r.blockIndex), checks: r.checks }));
+  }
+
+  async savedFacts(asks: ReadonlyArray<SavedAsk>): Promise<SavedFact[]> {
+    if (!asks.length) return [];
+    // One row a note, however many of its sections and questions are asked about: each document is opened once.
+    const bySlug = new Map<string, { section: Set<string>; question: Set<string> }>();
+    for (const a of asks) {
+      const ids = bySlug.get(a.slug) ?? { section: new Set<string>(), question: new Set<string>() };
+      ids[a.kind].add(a.anchorId);
+      bySlug.set(a.slug, ids);
+    }
+    const doc = topicVersions.document;
+    const asked = sql.join([...bySlug].map(([slug, ids]) => sql`(${slug}::text, ${JSON.stringify([...ids.section])}::jsonb, ${JSON.stringify([...ids.question])}::jsonb)`), sql`, `);
+    const headings = sql<Record<string, unknown>>`coalesce((select jsonb_object_agg(b->>'id', b->'text') from jsonb_array_elements(${doc}->'blocks') as b where b->>'type' = 'heading' and b->>'level' = '1' and b->>'id' in (select jsonb_array_elements_text(a.sections))), '{}'::jsonb)`;
+    const stems = sql<Record<string, unknown>>`coalesce((select jsonb_object_agg(q->>'id', q->'stem') from jsonb_array_elements(${doc}->'questions') as q where q->>'id' in (select jsonb_array_elements_text(a.questions))), '{}'::jsonb)`;
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, topicTitle: sql<string>`${doc}->'topic'->>'title'`, headings, stems })
+      .from(sql`(values ${asked}) as a(slug, sections, questions)`)
+      .innerJoin(topics, sql`${topics.slug} = a.slug`)
+      .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published'), isNotNull(topicVersions.signedOffAt)));
+    const live = new Map(rows.map((r) => [r.slug, r]));
+    return asks.flatMap((a) => {
+      const note = live.get(a.slug);
+      if (!note) return [];
+      // The opening is not a block: it is there as long as the note is, under the note's title.
+      const from = a.kind === 'question' ? note.stems : note.headings;
+      const found = a.kind === 'section' && a.anchorId === '' ? note.topicTitle : Object.hasOwn(from, a.anchorId) ? from[a.anchorId] : null;
+      return [{ ...a, topicTitle: note.topicTitle, found: found ?? null }];
+    });
   }
 
   /** A version's document as v2: a version stored as v1 is upgraded for reading, its stored row untouched (ADR-0008 §1). */

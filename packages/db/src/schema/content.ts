@@ -205,6 +205,11 @@ export const searchPassages = content.table(
     /** The topic's title, for the text that is embedded and for results. */
     title: text('title').notNull(),
     section: text('section'),
+    /**
+     * A block passage: the id of the level-1 heading whose section holds its block ('' for the note's opening), as a
+     * doctor saves a section. Null: a question (found by its own id), or a row written before this was recorded.
+     */
+    sectionId: text('section_id'),
     text: text('text').notNull(),
     pageFrom: integer('page_from'),
     pageTo: integer('page_to'),
