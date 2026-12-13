@@ -1,4 +1,4 @@
-import { siteColor, siteLayout } from '@skillrx/tokens';
+import { siteColor, siteLayout, siteShadow } from '@skillrx/tokens';
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
@@ -10,6 +10,7 @@ const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 export function tokenCss(): string {
   const vars = [
     ...Object.entries(siteColor).map(([k, v]) => `--${kebab(k)}:${v}`),
+    ...Object.entries(siteShadow).map(([k, v]) => `--shadow-${kebab(k)}:${v}`),
     `--content:${siteLayout.content}px`,
     `--gutter-phone:${siteLayout.gutterPhone}px`,
     `--gutter-portrait:${siteLayout.gutterPortrait}px`,

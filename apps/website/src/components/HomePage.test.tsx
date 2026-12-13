@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { SiteConfig } from '../config';
 import { HomePage } from './HomePage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'year', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Paid once for a year' },
@@ -56,5 +56,14 @@ describe('the home page', () => {
     const hrefs = [...(await render(PLANS)).matchAll(/href="([^"]+)"/g)].map((m) => m[1]!);
     for (const h of hrefs) expect(h).toMatch(/^(\/|#(main|plan|try-rx|plans)$|https:\/\/app\.test\/)/);
     for (const id of ['plan', 'try-rx', 'plans']) expect(await render(PLANS)).toContain(`id="${id}"`);
+  });
+});
+
+describe('the plans section at its edges', () => {
+  it('a server with no free minutes says free reading without a number; a month-only server still shows its plan', async () => {
+    const t = text(await render({ ...PLANS, freeMinutesPerDay: 0, plans: [PLANS.plans[1]!] }));
+    expect(t).toContain('Free reading every day');
+    expect(t).not.toContain('0 minutes');
+    expect(t).toContain('₹499 a month');
   });
 });

@@ -25,3 +25,6 @@ button { font: inherit; }
   background: var(--ink); color: var(--surface); font-weight: 600; text-decoration: none;
 }
 .skip:focus { top: 12px; color: var(--surface); }
+main:focus { outline: none; }
+/* On the dark sections the teal ring is too faint: the ring turns mint there. */
+[data-tone="ink"] :focus-visible { outline-color: var(--mint); }

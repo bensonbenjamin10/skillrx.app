@@ -169,4 +169,4 @@ export const type = {
   small: { size: 12, line: 16 },
 } as const;
 
-export { siteColor, siteBreakpoint, siteLayout } from './site';
+export { siteColor, siteBreakpoint, siteLayout, siteShadow } from './site';

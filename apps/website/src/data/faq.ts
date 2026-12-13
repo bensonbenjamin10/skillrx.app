@@ -1,3 +1,5 @@
+import { RX_ASKS_PER_DAY } from '@skillrx/contracts';
+
 /**
  * The questions on the home page. Only a question whose answer Benson has approved is listed: the boards drew six
  * questions with one answer ("Is SkillRx free?"); answers 2 to 6 are still being written (thread "Plan the SkillRx
@@ -15,6 +17,6 @@ export const FAQ: readonly FaqItem[] = [
     id: 'free',
     question: 'Is SkillRx free?',
     answer: ({ freeMinutes }) =>
-      `Yes. Every day you get ${freeMinutes} minutes of reading, your path and recall, and 30 answers from Rx. A plan removes the daily reading limit.`,
+      `Yes. Every day you get ${freeMinutes} minutes of reading, your path and recall, and ${RX_ASKS_PER_DAY} answers from Rx. A plan removes the daily reading limit.`,
   },
 ];

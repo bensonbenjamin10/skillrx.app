@@ -34,7 +34,7 @@ export function PlanCard({ plan, example, start }: { plan: PlanView; example: bo
           </p>
         </div>
       </div>
-      <ul className={styles.next} aria-label="Up next">
+      <ul role="list" className={styles.next} aria-label="Up next">
         {plan.upNext.map((t) => (
           <li key={t.title} className={styles.row}>
             <span className={styles.rowTitle}>{t.title}</span>

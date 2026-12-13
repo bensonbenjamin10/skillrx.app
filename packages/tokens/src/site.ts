@@ -1,7 +1,7 @@
 /**
  * The public website's tokens (apps/website), from the approved home page boards (canvas "SkillRx website mockup",
  * version 1797173737-18ad, approved by Benson 13 Dec 2026, 21:19 IST). The site shares the app's teal, ink and page;
- * these are the colours and sizes only the site uses. The site turns them into CSS variables (apps/website/app/tokens.ts).
+ * these are the colours and sizes only the site uses. The site turns them into CSS variables (apps/website/src/tokens-css.ts).
  */
 export const siteColor = {
   ink: '#0F1B2D', // headings, the dark sections and the plan result
@@ -13,7 +13,7 @@ export const siteColor = {
   surface: '#FFFFFF',
   teal: '#0B7A6B', // the Rx circle, primary buttons, ticks
   tealText: '#075E52', // kickers and teal words on white
-  tealTint: '#E7F3F0', // "From your note" chips
+  tealTint: '#E7F3F1', // the app's tealTint // "From your note" chips
   focusRing: 'rgba(11,122,107,.15)', // the ring around a focused field
   mint: '#9BE3D6', // teal words on ink ("Tonight:", "Rx" in the name, kickers on ink)
   onInk: '#C9D2DE', // body copy on ink
@@ -29,8 +29,15 @@ export const siteColor = {
   danger: '#B42318',
 } as const;
 
-/** Breakpoints of the boards: phone 390, tablet upright 834, tablet sideways 1194, web 1440. */
-export const siteBreakpoint = { portrait: 600, tablet: 1024, wide: 1280 } as const;
+/** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */
+export const siteBreakpoint = { portrait: 600, nav: 720, tablet: 1024, wide: 1280 } as const;
+
+/** Shadows of the boards: a card over the page (the plan, Rx's answer) and a quiet card (a plan offer). */
+export const siteShadow = {
+  lifted: '0 30px 60px -30px rgba(15,27,45,.25), 0 8px 20px -10px rgba(15,27,45,.12)',
+  liftedSoft: '0 30px 60px -30px rgba(15,27,45,.25)',
+  quiet: '0 1px 2px rgba(16,24,40,.05), 0 4px 12px -4px rgba(16,24,40,.06)',
+} as const;
 
 /** The widest content column (1440 board: 120 px each side) and the side gutters below it. */
 export const siteLayout = { content: 1200, gutterPhone: 20, gutterPortrait: 48, gutterTablet: 57 } as const;

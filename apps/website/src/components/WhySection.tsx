@@ -10,7 +10,7 @@ const REASONS = [
 
 export function WhySection() {
   return (
-    <section aria-labelledby="why-title" className={`${ui.section} ${styles.section}`}>
+    <section aria-labelledby="why-title" data-tone="ink" className={`${ui.section} ${styles.section}`}>
       <div className={`${ui.wrap} ${styles.stack}`}>
         <div className={styles.head}>
           <p className={ui.kickerOnInk}>
@@ -18,7 +18,7 @@ export function WhySection() {
           </p>
           <h2 id="why-title" className={ui.h2OnInk}>One note a night, and Rx to read it with.</h2>
         </div>
-        <ul className={styles.list}>
+        <ul role="list" className={styles.list}>
           {REASONS.map((r) => (
             <li key={r.title} className={styles.item}>
               <h3 className={styles.title}>{r.title}</h3>

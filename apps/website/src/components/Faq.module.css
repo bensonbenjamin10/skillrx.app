@@ -1,10 +1,11 @@
 .section { background: var(--paper); }
 .split { display: flex; flex-direction: column; gap: 24px; }
 @media (min-width: 1024px) { .split { flex-direction: row; justify-content: space-between; gap: 40px; } }
-.head { display: flex; flex-direction: column; gap: 12px; }
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
 @media (min-width: 1024px) { .head { max-width: 320px; } }
 .list { border-bottom: 1px solid var(--line); }
-@media (min-width: 1024px) { .list { flex: 1 1 0; max-width: 800px; } }
+@media (min-width: 1024px) { .list { flex: 0 1 680px; } }
+@media (min-width: 1280px) { .list { flex-basis: 800px; } }
 .item { border-top: 1px solid var(--line); }
 .question {
   list-style: none; cursor: pointer; min-height: 64px; padding: 16px 0; display: flex; align-items: center;

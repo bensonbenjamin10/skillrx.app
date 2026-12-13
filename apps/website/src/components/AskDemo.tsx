@@ -1,4 +1,4 @@
-import type { RxAnswer } from '@skillrx/contracts';
+import { RX_ASKS_PER_DAY, type RxAnswer } from '@skillrx/contracts';
 import type { SampleNote } from '../data/examples';
 import { AnswerCard } from './AnswerCard';
 import styles from './AskDemo.module.css';
@@ -23,7 +23,7 @@ export function AskDemo({ note, question, answer }: { note: SampleNote; question
           <NoteCard note={note} />
           <AnswerCard question={question} answer={answer} />
         </div>
-        <p className={styles.foot}>In the app, 30 answers a day, free.</p>
+        <p className={styles.foot}>In the app, {RX_ASKS_PER_DAY} answers a day, free.</p>
       </div>
     </section>
   );

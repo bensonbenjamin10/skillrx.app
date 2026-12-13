@@ -26,7 +26,7 @@ export function PlanOffer({ name, brand = false, price, per, note, lines, action
         </p>
         <p className={styles.note}>{note}</p>
       </div>
-      <ul className={styles.lines}>
+      <ul role="list" className={styles.lines}>
         {lines.map((l) => (
           <li key={l} className={styles.line}>
             <Icon name="check" className={styles.tick} />

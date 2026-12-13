@@ -1,18 +1,15 @@
 .card {
   flex: none; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
   padding: 20px; display: flex; flex-direction: column; gap: 16px;
-  box-shadow: 0 30px 60px -30px rgba(15, 27, 45, .25), 0 8px 20px -10px rgba(15, 27, 45, .12);
+  box-shadow: var(--shadow-lifted);
 }
 @media (min-width: 600px) { .card { padding: 28px; } }
-@media (min-width: 1024px) { .card { width: 480px; } }
+@media (min-width: 1024px) { .card { width: clamp(400px, 40vw, 480px); } }
 @media (min-width: 1280px) { .card { width: 520px; } }
 
 .head { display: flex; flex-direction: column; gap: 10px; }
 .title { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--ink); }
-.summary {
-  padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line);
-  font-size: 14px; line-height: 1.4; color: var(--text);
-}
+.summary { font-size: 14px; line-height: 1.4; color: var(--muted); }
 
 .result { border-radius: 16px; background: var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .big { display: flex; flex-direction: column; gap: 2px; }

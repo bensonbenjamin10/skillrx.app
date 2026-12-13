@@ -13,12 +13,14 @@ const widths = new Set(Object.values(siteBreakpoint).flatMap((w) => [`min-width:
 
 describe('stylesheets', () => {
   it.each(all.map((f) => [f.slice(root.length + 1), f]))('%s uses only the boards’ breakpoints and token colours', (_n, f) => {
-    const css = readFileSync(f, 'utf8');
-    for (const m of css.matchAll(/@media\s*\(([^)]+)\)/g)) {
-      if (m[1]!.includes('prefers-reduced-motion')) continue;
-      expect(widths.has(m[1]!.trim())).toBe(true);
-    }
-    // Colours come from the tokens (var(--…)); a hex value in a stylesheet would drift from @skillrx/tokens.
-    expect(css.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).toEqual([]);
+    const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    // Every condition of every media query: a width must be a breakpoint of the boards.
+    for (const m of css.matchAll(/@media([^{]+)\{/g))
+      for (const c of m[1]!.matchAll(/\(([^)]+)\)/g)) {
+        if (c[1]!.includes('prefers-reduced-motion')) continue;
+        expect(widths, `${c[1]} in ${f}`).toContain(c[1]!.trim());
+      }
+    // Colours and shadows come from the tokens (var(--…)), never a raw hex or rgb value.
+    expect(css.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g) ?? []).toEqual([]);
   });
 });
