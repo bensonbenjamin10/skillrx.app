@@ -1,8 +1,8 @@
 import { addDays, daysBetween, formatDayMonth, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
-import { schedule, type Plan } from './planner';
+import { inTime, type Plan } from './planner';
 import { firstMockFrom } from './preview';
-import { examWord, weekSet } from './today';
+import { examWord } from './today';
 
 export interface PathPlanInput {
   /** The plan laid over the live notes of the doctor's textbook (the same one Today reads). */
@@ -15,8 +15,6 @@ export interface PathPlanInput {
   week: number;
   exam: { id: string; name: string; date: string };
   dailyMinutes: DailyMinutes;
-  /** The date (the doctor's) each finished topic was finished on, by slug. */
-  finishedOn: ReadonlyMap<string, string>;
   /** The doctor's state in the notes they touched (learning's shelf). */
   shelf: readonly ShelfEntry[];
 }
@@ -40,15 +38,10 @@ export function span(days: number): string {
 const dayOf = (iso: string, today: string): string => formatDayMonth(iso, iso.slice(0, 4) !== today.slice(0, 4));
 
 /**
- * The day the last unread topic falls on when what is left is laid from today at the daily time (from tomorrow once
- * today's reading is done). It moves with the doctor: reading ahead brings it in, a gap pushes it out. Null: none left.
+ * The day the last unread topic ends on in the plan, which lays what is left from today at the daily time (after what
+ * was read today). It moves with the doctor: reading ahead brings it in, a gap pushes it out. Null: none left.
  */
-export function finishBy(p: Plan, today: string, dailyMinutes: number): string | null {
-  const left = p.queue.filter((t) => !t.done);
-  if (!left.length) return null;
-  const { passDays } = schedule(left.map((t) => t.minutes), dailyMinutes);
-  return addDays(p.status === 'doneToday' ? addDays(today, 1) : today, passDays - 1);
-}
+export const finishBy = (p: Plan, start: string): string | null => (p.finishDay === null ? null : addDays(start, p.finishDay));
 
 /**
  * Rx's one line on the pace: the daily time, when the reading ends at it, and what that date is ahead of (the first
@@ -86,43 +79,35 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
 }
 
 /**
- * The plan's weeks (see `PathWeek` in the contracts): this week is exactly the set Today counts; a topic read outside
- * it sits in the week the doctor read it; an unread one ahead sits where the schedule puts it. A topic read on an
- * earlier plan (before the last switch) is in no week: counted in `before`.
+ * The plan's weeks (see `PathWeek` in the contracts), by each topic's day in the plan: a topic that was read sits in
+ * the week the doctor read it, an unread one in the week the plan lays it in from today. So no week before this one
+ * holds anything unread, and this week holds what was read in it and what is laid on its days still to come. A topic
+ * read on an earlier plan (before the last switch) is in no week: counted in `before`.
  *
- * As on Today, this week counts its leftovers (unread topics the schedule placed in an earlier week) but does not list
- * them, other than the next read: a doctor back after a gap sees their next note and "+48 from earlier weeks", not a
- * wall of rows. A week with nothing in it is a step only when something was owed in it: a past week by whose end a
- * topic the schedule had placed was still unread, and was already published (the schedule is laid again from the
- * plan's first day when a note is published, so a new note alone would otherwise put "Nothing read" on every week the
- * doctor had nothing to read in). So a doctor who was ahead, or who has read everything, is never told "Nothing read"
- * for a week that asked nothing of them.
+ * A week with nothing in it is a step only when something was owed in it: a past week by whose end a topic the
+ * first-day schedule had placed (its `slot`) was still unread, and had been published in time for it. So a doctor who
+ * was ahead, or who has read everything, or whose note was published later, is never told "Nothing read" for a week
+ * that asked nothing of them.
  */
-export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'map' | 'start' | 'week' | 'finishedOn' | 'shelf'>): { weeks: PathWeek[]; before: number } {
+export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shelf'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
   const todaySlug = todaySlugOf(p);
-  const first = p.queue.find((t) => !t.done);
-  const here = new Set(weekSet(p, i.week, i.start, i.finishedOn).map((t) => t.slug));
   const byWeek = new Map<number, Plan['queue']>();
   let before = 0;
   for (const t of p.queue) {
-    const read = i.finishedOn.get(t.slug);
-    if (!here.has(t.slug) && t.done && (read === undefined || read < i.start)) {
+    if (t.day < 0) {
       before += 1;
       continue;
     }
-    const week = here.has(t.slug) ? i.week : t.done ? Math.min(i.week, Math.floor(daysBetween(i.start, read!) / 7) + 1) : Math.floor(t.day / 7) + 1;
+    const week = Math.floor(t.day / 7) + 1;
     byWeek.set(week, [...(byWeek.get(week) ?? []), t]);
   }
-  // The day each note's live version was signed off (UTC's date: within hours of the doctor's, and the rule below
-  // leans the doctor's way). A note with no date counts as always there.
-  const liveOn = new Map((i.map?.chapters ?? []).flatMap((c) => c.topics.map((t) => [t.slug, t.reviewedAt?.slice(0, 10) ?? ''] as const)));
-  // Something the schedule placed by the end of `week` was still unread when that week ended, and was published
-  // before that day.
+  // Something the first-day schedule placed by the end of `week`, published in time for its slot, was still unread
+  // when that week ended.
   const owed = (week: number): boolean => {
-    const end = addDays(i.start, week * 7 - 1);
-    return p.queue.some((t) => t.day >= 0 && t.day < week * 7 && (liveOn.get(t.slug) ?? '') < end && (!t.done || (i.finishedOn.get(t.slug) ?? '') > end));
+    const last = week * 7 - 1;
+    return p.queue.some((t) => t.slot <= last && inTime(t, i.start) && (!t.done || t.day > last));
   };
   const weeks: PathWeek[] = [];
   for (let week = 1; week <= Math.max(i.week, ...byWeek.keys()); week += 1) {
@@ -131,8 +116,6 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'map' | 'start' | 'week'
     // week once everything is read, nor a past week that owed nothing.
     if (!topics.length && (week >= i.week || !owed(week))) continue;
     const from = addDays(i.start, (week - 1) * 7);
-    const leftover = (t: Plan['queue'][number]): boolean => week === i.week && !t.done && t.day < (i.week - 1) * 7 && t !== first;
-    const notes: PathNote[] = topics.filter((t) => !leftover(t)).map((t) => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug) }));
     weeks.push({
       week,
       from,
@@ -140,8 +123,7 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'map' | 'start' | 'week'
       when: week < i.week ? 'past' : week === i.week ? 'here' : 'ahead',
       read: topics.filter((t) => t.done).length,
       total: topics.length,
-      earlier: topics.length - notes.length,
-      notes,
+      notes: topics.map((t): PathNote => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug) })),
     });
   }
   return { weeks, before };
@@ -152,7 +134,7 @@ export function pathPlanFrom(i: PathPlanInput): PathPlan {
   const p = i.plan;
   const mock = firstMockFrom(i.start, i.exam.date);
   const firstMock = mock > i.today && mock < i.exam.date ? mock : null;
-  const by = finishBy(p, i.today, i.dailyMinutes);
+  const by = finishBy(p, i.start);
   const behind = p.onPace === false ? p.behind : 0;
   const { weeks, before } = p.queue.length ? weeksOf(i) : { weeks: [], before: 0 };
   return {

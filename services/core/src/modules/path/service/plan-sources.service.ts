@@ -17,6 +17,7 @@ export function topicsOf(map: BookToc | null): MapTopic[] {
       segments: t.segments,
       sections: t.sections,
       checks: t.checks,
+      liveOn: t.reviewedAt?.slice(0, 10) ?? null,
     })),
   );
 }

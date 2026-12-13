@@ -31,8 +31,7 @@ export class PathPlanService {
         week: mine.when.week,
         exam: { ...mine.goal.exam, date: mine.goal.targetDate },
         dailyMinutes: mine.goal.dailyMinutes,
-        finishedOn: new Map(laid.done.map((f) => [f.slug, f.date] as const)),
-        shelf,
+          shelf,
       }),
     };
   }

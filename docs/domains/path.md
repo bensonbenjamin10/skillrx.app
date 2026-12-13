@@ -57,8 +57,8 @@ the goal before (as it stands today, so a stale calendar date moved on is not a 
 
 - **Unchanged** (or onboarding not finished): nothing else happens. Onboarding's step-by-step saves never write history.
 - **Daily time only** (stage, year, specialty, exam and date unchanged): not a switch. The time is saved and the same
-  plan is re-laid at it from its own start (`plan_started_at` untouched, no history row), so a doctor who is behind
-  stays behind: flipping 30 → 45 → 30 minutes cannot reset the pace.
+  plan is measured at it from its own start (`plan_started_at` untouched, no history row), so a doctor who is behind
+  stays behind: flipping 30 → 45 → 30 minutes cannot reset the pace. What is unread is laid from today at the new time.
 - **Changed** (stage, year, specialty, exam or date, with or without the daily time): a switch. Under the lock the
   service counts the topics finished on the plan being left (learning's `ProgressService`), then the repository reads
   the database's clock once and sets `plan_started_at` to it and writes a `path.goal_changes` row (`from`, `to`,
@@ -86,22 +86,33 @@ every number:
 2. **Minutes:** each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
    the doctor's **pace** once they have finished a note in one believable sitting (30%–400% of its minutes). Pace is
    their time over the notes' time, rounded to 0.05 and kept within 0.6–1.6.
-3. **Days:** topics are laid end to end from the day the plan started (`plan_started_at`, the last switch, else
-   `completed_at`; in the doctor's time zone), a day holding the daily time; a topic longer than what is left of a day
-   starts the next one. A topic finished before that day (on an earlier plan) stays finished and takes no day.
-4. **Today:** every topic the schedule placed on or before today is today's work, so a 60-minute day can hold several
-   12-minute topics. Today offers the first unfinished topic. It is `doneToday` only when something was finished today
-   **and** no unfinished topic is due by today; then the next topic is offered as an optional head start. With nothing
-   finished today it stays `ready` with the next topic, even for a doctor ahead of the plan.
-5. **Pace line:** on pace when no topic the schedule placed before today is unfinished (`behind` = how many are);
-   otherwise "catching up" (no alarm colour), and Rx's reason says "N topics behind", a count of topics Today itself
-   offers next. A doctor who did exactly what Today asked is on pace the next day. (A new pace re-lays the schedule;
-   pace is bounded and rounded to 0.05 so that rarely moves a topic.)
+3. **Days (a catch-up plan, D-46):** what is unread is laid end to end **from today**, a day holding the daily time; a
+   topic longer than what is left of a day starts the next one, and what the doctor already read today counts against
+   today's time first (a day already full is left out, so the next unread topic is tomorrow's). So a doctor who falls
+   behind is asked for one day's reading today, not for everything they missed, and one who reads ahead sees the plan
+   move in. A finished topic sits on the day it was finished (`day`, counted from the day the plan started:
+   `plan_started_at`, the last switch, else `completed_at`; in the doctor's time zone). A topic finished before that
+   day (on an earlier plan) stays finished and takes no day.
+4. **Today:** the unread topics laid on today are today's work, so a 60-minute day can hold several 12-minute topics.
+   Today offers the first of them. It is `doneToday` only when something was finished today **and** none of them is
+   left; then the next topic (tomorrow's) is offered as an optional head start. With nothing finished today it stays
+   `ready` with the next topic, even for a doctor ahead of the plan; a doctor who read less than the daily time today
+   stays `ready` until today's time is used.
+5. **Pace line:** the yardstick is the same topics laid once from the plan's first day (each topic's `slot`; a topic
+   read before the plan has none). On pace when no unread topic's slot is before today (`behind` = how many are);
+   otherwise "catching up" (no alarm colour), and Rx's reason says "N topics behind". Catching up takes as long as
+   the reading does: a doctor three topics behind who reads today's two is done for the day and one behind. A note
+   published after the day of its slot is never counted (`inTime`): the plan never gave the doctor a day for it, so a
+   new note does not put a doctor who had read everything a topic behind. (A new pace or a new note re-lays the
+   yardstick; pace is bounded and rounded to 0.05 so that rarely moves a topic.)
+   - KNOWN LIMIT: "published" is the day the note's live version was signed off, so a note that is revised and
+     published again counts from its latest sign-off. Counting from its first publication needs content to say when
+     that was.
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
 doctor's pace (not the daily budget); `session.recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are still to rate. Today's top-level `recall` is the same count plus `answered` (ratings given in today's recall session), whatever the session holds: Today shows recall done (a tick) when `cards` is 0 and `answered` is not, and a doctor with no topic left today still reaches due cards from it ("Do your N due cards"); null when nothing is due and nothing was rated today. Both are null while `RECALL_IN_TODAY` is off; it is **on by default** since the Recall screens exist (R1-07), and kept as a switch so recall can be taken off Today (`false`); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield for the doctor's exam, or book order). `progress`
-counts the path's topics done and its percent (every published topic; never a week's), and lists this week of the plan by note title (`topics`: every topic the schedule placed in week `week` and every topic the doctor finished during that plan-week — by the date they finished it, so finishing a leftover never shrinks the week — any unfinished one left from an earlier week, and the first unfinished topic wherever it sits — `now` when it is today's session, `next` on a `doneToday` day, when it is tomorrow's — never the mock), at most six rows: the leftovers other than the next read are one count (`earlier`, "+12 from earlier weeks") and a week longer than the card is a window around the next read with the rest counted (`more`, "+3 more this week"); `thisWeek` `{done, total}` counts the whole week (round 3, A36; review M1, M2). At every size Today's card draws none of the week's list (board TodayPhoneShortPath, R1-41; `topics`, `earlier`, `more` and `thisWeek` have no reader in the app and leave with the planner's catch-up change): it shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
+counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). It lists no topics: the week's list is the Path's (`GET /v1/path/plan`), and `topics`, `earlier`, `more` and `thisWeek` left the contract with the catch-up plan (R1-42; they had no reader in the app since R1-41). At every size Today's card (board TodayPhoneShortPath, R1-41) shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
 
@@ -164,8 +175,8 @@ notes, saved places, first answers to the checks).
   subject) > `continue` (a saved place past the note's first block) > `new`.
 - `minutes` is the doctor's estimate for the whole note; `minutesLeft` is set for any unfinished note with a place past
   the first block (a `today` note keeps it), from the share of blocks still ahead, never under 1.
-- `planWeek`: the week of the plan an unfinished note falls in (`floor(day / 7) + 1`), never a week already past (a
-  note the doctor is behind on is this week's, as Today offers it); null once read and in another subject's book.
+- `planWeek`: the week of the plan an unfinished note is laid in from today (`floor(day / 7) + 1`, the Path's week for
+  it), so never a week already past; null once read and in another subject's book.
 - `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
   still apply to the live version) and how many of those were right: the same three numbers as the first win's
   summary, so a read note says "5 of 5 checks right" on both, and nothing about a score when none was answered.
@@ -192,34 +203,25 @@ and when they finish.
 `pathPlanFrom`. Nothing is stored: the plan is laid on every read, so a note published an hour ago is on it.
 
 - **Weeks.** Week 1 starts the day the plan started; `week` is the one today falls in.
-  - `here` is exactly the set Today counts ("Week 2 of your plan: 1 of 5 topics", `weekSet`): the notes the schedule
-    places in this week (read or not), those finished during it, any unread one left from an earlier week, and the next
-    unread note wherever it sits. Today and the Path can never disagree on this week.
-    Its leftovers from earlier weeks, other than the next read, are counted (`earlier`, the same number as Today's)
-    and not listed: a doctor back after a gap sees their next note, not a wall of rows. The Path says it as "+48 more
-    from earlier weeks, in the Library", a line that opens the Library, where every one of them is.
-  - `past` is what the doctor read that week, by the date they finished it. Never what the schedule asked of it: the
-    schedule is laid again whenever a note is published or the pace changes. One exception follows from this week
-    being Today's: a note read early that the schedule places in this week counts in this week while it lasts, and in
-    the week it was read once this week is past.
-  - `ahead` is the unread notes the schedule places there.
-  - An empty week is a step only when something was owed in it: a past week by whose end a topic the schedule had
-    placed, and that was already published, was still unread ("Nothing read"). A note published later never reaches
-    back: the schedule is laid again from the plan's first day when one is, and without this every week the doctor
-    had nothing to read in would turn into "Nothing read". (A change of pace can still move an empty week on or off
-    the rail: the planner's rule, with the limit below.) A week that asked nothing (the doctor was ahead, or had read everything)
-    is left out, as is an empty week ahead, and this week once everything is read. So after the last note the rail
-    ends at the week it was read in, and does not grow by a "Nothing read" line each week.
-  - KNOWN LIMIT, for the product seat: a doctor far behind has every unread topic in this week's count and no weeks
-    ahead, while Rx's line gives the day they finish at their pace. Laying the rail's weeks ahead from that same
-    catch-up schedule would make the two agree; it changes what "this week" means on Today too, so it is a decision,
-    not a fix (LEDGER R1-37).
+  - A week holds the topics whose `day` falls in it: the ones the doctor read that week (by the date they finished
+    them) and the unread ones laid there from today. So a `past` week is what was read in it, `ahead` is what is
+    still to read there, and `here` is both: what was read this week and what is left of it at the daily time. A
+    doctor back after a gap sees a week they can do and real weeks after it, not every missed topic in this one
+    (before D-46 the rail counted them as "+48 more from earlier weeks"; that line and `earlier` are gone).
+  - Reading ahead pulls the weeks in: a note read early counts in the week it was read, and what follows moves up.
+  - An empty week is a step only when something was owed in it: a past week by whose end a topic the first-day
+    schedule had placed (its `slot`), and that was published in time for that day (`inTime`), was still unread
+    ("Nothing read"). A note published later never reaches back, so a week the doctor had nothing to read in does
+    not turn into "Nothing read". (A change of pace can still move an empty week on or off the rail: it re-lays the
+    yardstick.) A week that asked nothing (the doctor was ahead, or had read everything) is left out, as is an empty
+    week ahead, and this week once everything is read. So after the last note the rail ends at the week it was read
+    in, and does not grow by a "Nothing read" line each week.
 - `before`: topics read on an earlier plan (before the last switch of stage or goal). Read, counted in `topicsRead`,
   and in no week of this plan.
 - A note carries the Library's standing (`standing`: `state`, `minutes`, `minutesLeft`, the three check numbers), so a
   note reads the same on Today, the Library and the Path.
-- `finishBy`: the day the last unread topic falls on when the rest is laid from today (tomorrow once today's is done)
-  at the daily time. `line` is Rx's one sentence on it, built by the server from those numbers ("At 30 min a day you
+- `finishBy`: the day the reading ends when what is unread is laid from today (the planner's `finishDay`: the same
+  schedule the rail's weeks come from, so Rx's line and the rail agree). `line` is Rx's one sentence on it, built by the server from those numbers ("At 30 min a day you
   finish all 5 by 21 Dec, two weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
   it closes on the first mock while that is ahead, else the exam). A gap under two weeks is said in weeks only within
   a day of a whole one (13 days is "two weeks", 11 days is "11 days"). No model writes it.
@@ -272,7 +274,7 @@ and when they finish.
   Today) and "Exit exam, May 2027 · 154 days to go"; the progress card ("2 of 5 topics read", a bar, "On pace" or a
   quiet "Catching up", Rx's line); then the rail of weeks: past weeks with what was read ("2 read · titles", or
   "Nothing read"), this week marked "You are here" with its notes as rows that open them (the Library's marks and
-  words) and "+48 more from earlier weeks, in the Library" for leftovers (it opens the Library), the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
+  words), the weeks ahead ("1 topic · Diabetic ketoacidosis") and the first
   mock as a milestone. Past weeks older than the last two fold into "Weeks 1–4" with Show, which stays as their
   heading with Hide once open; topics read on an earlier plan lead the rail as "Before this plan". Two columns (a
   tablet on its side, the web): "By part of the book" beside the rail, once a part is named; with none the progress

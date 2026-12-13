@@ -55,12 +55,12 @@ const plan = async (token = doctor) => {
   expect(r.status, JSON.stringify(r.json)).toBe(200);
   return r.json.plan as Json;
 };
-const today = async () => (await call('GET', '/v1/today')).json.today as Json;
+const today = async (token = doctor) => (await call('GET', '/v1/today', undefined, token)).json.today as Json;
 const library = async () => Object.fromEntries((((await call('GET', '/v1/library')).json.library.parts as Json[]).flatMap((p) => p.notes as Json[])).map((n) => [n.slug, n])) as Record<string, Json>;
-const rail = (p: Json) => (p.weeks as Json[]).map((w) => [w.week, w.when, `${w.read}/${w.total}`, `${(w.notes as Json[]).map((n) => `${n.slug}:${n.state}`).join(' ')}${w.earlier ? ` +${w.earlier}` : ''}`]);
-const finish = async (slug: string, last: string) => {
-  await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: new Date().toISOString(), sentAt: new Date().toISOString() });
-  expect((await call('POST', `/v1/learning/topics/${slug}/complete`, { readingSeconds: 14 * 60 })).status).toBe(200);
+const rail = (p: Json) => (p.weeks as Json[]).map((w) => [w.week, w.when, `${w.read}/${w.total}`, (w.notes as Json[]).map((n) => `${n.slug}:${n.state}`).join(' ')]);
+const finish = async (slug: string, last: string, token = doctor) => {
+  await call('PUT', `/v1/learning/topics/${slug}/position`, { blockId: last, at: new Date().toISOString(), sentAt: new Date().toISOString() }, token);
+  expect((await call('POST', `/v1/learning/topics/${slug}/complete`, { readingSeconds: 14 * 60 }, token)).status).toBe(200);
 };
 /**
  * Moves the doctor's plan (and what they finished on it) `days` back, as if they had started then, with this run's
@@ -128,10 +128,10 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     expect(p.firstMock > p.finishBy).toBe(true);
     expect(p.line).toMatch(new RegExp(`^At 30 min a day you finish all 3 by ${formatDayMonth(p.finishBy, p.finishBy.slice(0, 4) !== indiaDay().slice(0, 4))}, (about )?[a-z]+ (weeks?|months?) before your first mock\\.$`));
     expect(p.parts).toEqual([{ title: 'Infectious diseases', read: 0, total: 1 }, { title: 'Kidney', read: 0, total: 1 }, { title: null, read: 0, total: 1 }]);
-    // The same topic, the same week count and the same states as Today and the Library show.
+    // The same topic, the same count and the same states as Today and the Library show.
     const t = await today();
     expect(t.session.topic).toMatchObject({ slug: CAP, minutes: 14 });
-    expect(t.progress.thisWeek).toEqual({ done: 0, total: 3 });
+    expect(t.progress).toMatchObject({ topicsDone: 0, topicsTotal: 3, week: 1 });
     const l = await library();
     for (const n of p.weeks[0].notes as Json[]) expect(l[n.slug]).toMatchObject({ state: n.state, minutes: n.minutes, minutesLeft: n.minutesLeft, planWeek: 1 });
   });
@@ -151,20 +151,21 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     expect(rail(p)).toEqual([[1, 'here', '1/3', `${CAP}:read ${AKI}:today ${DKA}:new`]]);
     expect(p.weeks[0].notes[1].minutesLeft).toBeGreaterThan(0);
     expect(p.parts[0]).toEqual({ title: 'Infectious diseases', read: 1, total: 1 });
-    expect((await today()).progress.thisWeek).toEqual({ done: 1, total: 3 });
+    expect((await today()).progress).toMatchObject({ topicsDone: 1, topicsTotal: 3 });
   });
 
-  it('fifteen days on with two notes unread: two weeks past, this week holds the next read and counts the other, and Rx names the gap', async () => {
+  it('fifteen days on with two notes unread: two weeks past, the two notes laid again from today, and Rx names the gap', async () => {
     await backdate(15);
     const p = await plan();
     expect(p).toMatchObject({ status: 'ready', week: 3, onPace: false, behind: 2, topicsRead: 1 });
-    expect(rail(p)).toEqual([[1, 'past', '1/1', `${CAP}:read`], [2, 'past', '0/0', ''], [3, 'here', '0/2', `${AKI}:today +1`]]);
+    expect(rail(p)).toEqual([[1, 'past', '1/1', `${CAP}:read`], [2, 'past', '0/0', ''], [3, 'here', '0/2', `${AKI}:today ${DKA}:new`]]);
     expect(p.weeks.map((w: Json) => w.from)).toEqual([addDays(indiaDay(), -15), addDays(indiaDay(), -8), addDays(indiaDay(), -1)]);
     expect(p.line).toMatch(/^You are 2 topics behind the plan\. At 30 min a day you finish all 3 by /);
     expect(p.finishBy).toBe(indiaDay());
     const t = await today();
-    expect(t.progress).toMatchObject({ week: 3, thisWeek: { done: 0, total: 2 }, earlier: 1 });
-    expect(t.onPace).toBe(false);
+    expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 1, topicsTotal: 3 } });
+    expect(t.session.topic.slug).toBe(AKI);
+    expect(t.session.reason).toMatch(/You are 2 topics behind the plan; this one closes the gap\.$/);
     // The Library says the same week for the notes still to read.
     const l = await library();
     expect([l[AKI]!.planWeek, l[DKA]!.planWeek]).toEqual([3, 3]);
@@ -194,6 +195,38 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const p = await plan(other);
     expect(p).toMatchObject({ status: 'ready', topicsRead: 0, topicsTotal: 3, before: 0 });
     expect(rail(p)).toEqual([[1, 'here', '0/3', `${CAP}:today ${AKI}:new ${DKA}:new`]]);
+  });
+
+  it('back after fifteen days with nothing read: Today asks for one day of reading, the Path lays real weeks from today, and the day can be finished', async () => {
+    // The other doctor's plan started fifteen days ago (their own row, by their own id); the notes were signed off before that.
+    const them = (await call('GET', '/v1/me', undefined, other)).json.id as string;
+    await sql`update path.profiles set completed_at = completed_at - make_interval(days => 15) where doctor_id = ${them}`;
+    const p = await plan(other);
+    expect(p).toMatchObject({ status: 'ready', week: 3, onPace: false, behind: 3, topicsRead: 0, topicsTotal: 3 });
+    // Nothing is piled into the weeks that passed: two notes fit today's 30 minutes, the third is tomorrow's.
+    expect(rail(p)).toEqual([[1, 'past', '0/0', ''], [2, 'past', '0/0', ''], [3, 'here', '0/3', `${CAP}:today ${AKI}:new ${DKA}:new`]]);
+    expect(p.finishBy).toBe(addDays(indiaDay(), 1));
+    expect(p.line).toMatch(/^You are 3 topics behind the plan\. At 30 min a day you finish all 3 by /);
+    const t = await today(other);
+    expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 0, topicsTotal: 3 } });
+    expect(t.session.topic.slug).toBe(CAP);
+    expect(t.session.reason).toMatch(/You are 3 topics behind the plan; this one closes the gap\.$/);
+
+    // One note read: today's time is not used up, so the next one is still today's.
+    await finish(CAP, 'b-cap-summary', other);
+    const mid = await today(other);
+    expect(mid).toMatchObject({ status: 'ready', onPace: false });
+    expect(mid.session.topic.slug).toBe(AKI);
+    expect((await plan(other)).behind).toBe(2);
+
+    // Today's time read: the day is done although the doctor is still one note behind the first plan, and that note is tomorrow's.
+    await finish(AKI, 'b-aki-summary', other);
+    const done = await today(other);
+    expect(done).toMatchObject({ status: 'doneToday', onPace: false, progress: { week: 3, topicsDone: 2, topicsTotal: 3 } });
+    const after = await plan(other);
+    expect(after).toMatchObject({ status: 'doneToday', behind: 1, topicsRead: 2 });
+    expect(rail(after)).toEqual([[1, 'past', '0/0', ''], [2, 'past', '0/0', ''], [3, 'here', '2/3', `${CAP}:read ${AKI}:read ${DKA}:new`]]);
+    expect(after.finishBy).toBe(addDays(indiaDay(), 1));
   });
 
   it('a goal that can no longer be planned has no Path, no Library and no Today alike', async () => {

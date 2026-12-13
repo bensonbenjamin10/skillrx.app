@@ -17,8 +17,8 @@ const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "H
 const laid = (m: BookToc | null, finished: Array<{ slug: string; date: string; readingSeconds: number | null }> = [], today = '2026-12-12') =>
   plan({ topics: topicsOf(m), tasterSlug: 'fuo', segment: 'resident', dailyMinutes: 30, start: '2026-12-10', today, finished });
 const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
-const lib = (shelf: ShelfEntry[] = [], finished: Parameters<typeof laid>[1] = [], own = true, week = 1) =>
-  libraryFrom({ subject, own, map, plan: laid(map, finished), week, shelf, elsewhere: null });
+const lib = (shelf: ShelfEntry[] = [], finished: Parameters<typeof laid>[1] = [], own = true, today?: string) =>
+  libraryFrom({ subject, own, map, plan: laid(map, finished, today), shelf, elsewhere: null });
 const states = (l: ReturnType<typeof lib>) => Object.fromEntries(l.parts.flatMap((p) => p.notes).map((n) => [n.slug, n.state]));
 
 describe('the Library', () => {
@@ -57,7 +57,7 @@ describe('the Library', () => {
   it('another subject’s book is never today’s, and a day already done offers no today', () => {
     expect(Object.values(states(lib([], [], false)))).not.toContain('today');
     expect(lib([], [], false).parts.flatMap((p) => p.notes).every((n) => n.planWeek === null)).toBe(true);
-    const done = libraryFrom({ subject, own: true, map, plan: laid(map, [{ slug: 'fuo', date: '2026-12-10', readingSeconds: 700 }, { slug: 'cap', date: '2026-12-10', readingSeconds: 700 }], '2026-12-10'), week: 1, shelf: [], elsewhere: null });
+    const done = libraryFrom({ subject, own: true, map, plan: laid(map, [{ slug: 'fuo', date: '2026-12-10', readingSeconds: 700 }, { slug: 'cap', date: '2026-12-10', readingSeconds: 700 }], '2026-12-10'), shelf: [], elsewhere: null });
     expect(Object.values(states(done))).not.toContain('today');
   });
   it('checks: right is never more than answered, and neither more than the note holds now', () => {
@@ -68,28 +68,30 @@ describe('the Library', () => {
     expect(of({ checksAnswered: 9, checksRight: 8 })).toMatchObject({ checksAnswered: 6, checksRight: 6 });
     expect(of({ checksAnswered: 1, checksRight: 3 })).toMatchObject({ checksAnswered: 1, checksRight: 1 });
   });
-  it('a note the doctor is behind on is this week’s, never a week already past', () => {
-    const weeks = (week: number) => Object.fromEntries(lib([], [], true, week).parts.flatMap((p) => p.notes).map((n) => [n.slug, n.planWeek]));
-    expect(weeks(1)).toEqual({ fuo: 1, cap: 1, ie: 1, aki: 1 });
-    expect(weeks(3)).toEqual({ fuo: 3, cap: 3, ie: 3, aki: 3 });
+  it('a note the doctor is behind on is laid from today, never in a week already past', () => {
+    const weeks = (today: string) => Object.fromEntries(lib([], [], true, today).parts.flatMap((p) => p.notes).map((n) => [n.slug, n.planWeek]));
+    expect(weeks('2026-12-12')).toEqual({ fuo: 1, cap: 1, ie: 1, aki: 1 });
+    // Day 16 (week 3) with nothing read: two today, two tomorrow.
+    expect(weeks('2026-12-26')).toEqual({ fuo: 3, cap: 3, ie: 3, aki: 3 });
   });
-  it('the next unread note is this week’s wherever the schedule put it, as Today counts it and the Path lists it', () => {
-    // Four 12-minute notes at 5 minutes a day fall on days 0, 3, 6 and 9: the fourth is week 2's.
+  it('an unread note’s week is the one the plan lays it in from today, as the Path lists it', () => {
+    // Day 2 with nothing read: four 12-minute notes at 5 minutes a day fall on days 2, 5, 8 and 11.
     const slow = (finished: NonNullable<Parameters<typeof laid>[1]>) => plan({ topics: topicsOf(map), tasterSlug: 'fuo', segment: 'resident', dailyMinutes: 5, start: '2026-12-10', today: '2026-12-12', finished });
     const weeks = (finished: NonNullable<Parameters<typeof laid>[1]>) =>
-      Object.fromEntries(libraryFrom({ subject, own: true, map, plan: slow(finished), week: 1, shelf: [], elsewhere: null }).parts.flatMap((p) => p.notes).map((n) => [n.slug, n.planWeek]));
-    expect(weeks([])).toEqual({ fuo: 1, cap: 1, ie: 1, aki: 2 });
+      Object.fromEntries(libraryFrom({ subject, own: true, map, plan: slow(finished), shelf: [], elsewhere: null }).parts.flatMap((p) => p.notes).map((n) => [n.slug, n.planWeek]));
+    expect(weeks([])).toEqual({ fuo: 1, cap: 1, ie: 2, aki: 2 });
+    // Three read yesterday: the last one moves up to today.
     const done = ['fuo', 'cap', 'ie'].map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }));
     expect(weeks(done).aki).toBe(1);
   });
   it('chapters with no part set make one untitled group, last', () => {
     const m: BookToc = { ...map, chapters: [chapter(5, null, topic('a')), chapter(20, 'Cardinal manifestations', topic('fuo')), chapter(400, null, topic('z'))] };
-    const l = libraryFrom({ subject, own: true, map: m, plan: laid(m), week: 1, shelf: [], elsewhere: null });
+    const l = libraryFrom({ subject, own: true, map: m, plan: laid(m), shelf: [], elsewhere: null });
     expect(l.parts.map((p) => [p.title, p.notes.map((n) => n.slug)])).toEqual([['Cardinal manifestations', ['fuo']], [null, ['a', 'z']]]);
   });
   it('nothing published for the subject: an empty Library that names where there are notes meanwhile', () => {
     const elsewhere = { id: 'general-medicine', name: 'General Medicine', notes: 5 };
-    const l = libraryFrom({ subject: { id: 'obgyn', name: 'Obstetrics & Gynaecology', textbook: 'Williams Obstetrics 26e' }, own: true, map: null, plan: laid(null), week: 1, shelf: [], elsewhere });
+    const l = libraryFrom({ subject: { id: 'obgyn', name: 'Obstetrics & Gynaecology', textbook: 'Williams Obstetrics 26e' }, own: true, map: null, plan: laid(null), shelf: [], elsewhere });
     expect(l).toEqual({ subject: { id: 'obgyn', name: 'Obstetrics & Gynaecology', textbook: 'Williams Obstetrics 26e' }, own: true, book: null, notes: 0, read: 0, continue: null, parts: [], elsewhere });
   });
   it('minutes left: never under a minute, never more than the note', () => {

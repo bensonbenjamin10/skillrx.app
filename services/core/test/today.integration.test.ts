@@ -216,7 +216,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(rows[0]!.doctor_id).toBe((await call('GET', '/v1/me', undefined, other)).json.id);
   });
 
-  it('back on Today: done for today, tomorrow’s topic offered, progress and this week counted', async () => {
+  it('back on Today: done for today, tomorrow’s topic offered, progress counted', async () => {
     const t = await today();
     expect(t.status).toBe('doneToday');
     expect(t.session).toBeNull();
@@ -224,8 +224,6 @@ describe('a resident goes from onboarding through the taster and the first win t
     expect(t.next.minutes).toBe(18); // 15 minutes on a 12-minute note: a 1.25 pace
     expect(t.firstDay).toBe(false);
     expect(t.progress).toMatchObject({ topicsDone: 1, topicsTotal: 2, percent: 50 });
-    // The finished topic stays on the path list by its note title (A36); tomorrow's topic is next, not now.
-    expect(t.progress.topics.map((x: Json) => x.state)).toEqual(['done', 'next']);
     expect(t.progress.chapters.map((c: Json) => [c.number, c.done, c.total])).toEqual([[20, 1, 1], [128, 0, 1]]);
     expect(t.week.days.find((d: Json) => d.date === t.date).active).toBe(true);
     expect(t.week.streak).toBe(1);
