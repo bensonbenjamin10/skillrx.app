@@ -15,6 +15,7 @@ import { useCountdown } from '../../src/sign-in/useCountdown';
 import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
+import { holdFor } from '../../src/me/deletion/hold';
 
 type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'sendRefused' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
@@ -75,7 +76,9 @@ export default function CodeEntry() {
       // A page that sent the doctor here (the /connect-ai consent page) gets them back. Otherwise go straight to their
       // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
       const back = takeAfterSignIn();
-      leaveSignIn(back ? (back as Href) : await stepHref(primeOnboarding(client, session.doctor.id)));
+      const step = await stepHref(primeOnboarding(client, session.doctor.id));
+      // An open request to delete this account comes before anything else, even a page that sent the doctor here.
+      leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
     } catch (e) {
       leaving.current = false;
       const lock = lockoutSeconds(e);

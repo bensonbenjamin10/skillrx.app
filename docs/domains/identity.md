@@ -229,6 +229,21 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`, `delete_doctor_account`, `keep_doctor_account`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a keyed hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
+
+### In the app (R1-140, boards "Delete my account", D-55)
+
+- **Me → Delete my account** (ink row, above Sign out) opens `/delete-account`: what happens and the date, the
+  doctor's plan first, what is deleted and kept, then one red button and "Not now". No second confirm. One `requestId`
+  per open of the screen, reused on every retry. A doctor still in setup has no Me: the leave box on the first setup
+  step and Welcome's failure box carry the same link. Signed out on the web, `/delete-account` goes to sign-in and
+  comes back (the address Google Play asks for).
+- **After the ask** the app shows `/account-set-to-delete` (the date, carried in memory from the answer; no session)
+  and then forgets the session as any sign-out does. "Not signed in" on a retry after an ask was sent counts as done.
+- **The hold.** While `me.deletion` is set, `SignedInOnly` sends every signed-in route to `/keep-account` ("Keep your
+  account?": Keep, or Sign out). Sign-in and Welcome's resume note the hold from the `/v1/me` they already read and go
+  there directly; any other screen reads `/v1/me` once per run of the app and moves there when it says so. Keep goes on
+  to the doctor's own step, with a toast on Today.
+- Not built yet: the "Your account has been deleted" notice on the device that asked (needs its server route).
 ## Admins
 
 Identity decides who is an admin. `ADMIN_PHONES` is a comma-separated list of E.164 phones, read and validated at

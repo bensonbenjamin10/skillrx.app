@@ -10,6 +10,11 @@ interface Props {
   backLabel?: string;
   /** Drawn beside ← on phones and under the brand row elsewhere: the step bar. */
   children?: ReactNode;
+  /**
+   * Show the SkillRx mark and name beside ← on the web too, for a card with no side panel to carry the brand (Delete
+   * my account: Google Play asks that the page names the app). Tablets always show it.
+   */
+  brand?: boolean;
 }
 
 /**
@@ -17,7 +22,7 @@ interface Props {
  * size. Phones: ← then the step bar in one row. Tablet: the card's brand row, ← first, the step bar under it. Web: ←
  * at the column's top left (the brand is in the side panel), the step bar under it.
  */
-export function FrameTop({ onBack, backDisabled, backLabel, children }: Props) {
+export function FrameTop({ onBack, backDisabled, backLabel, children, brand }: Props) {
   const { layoutClass } = useLayout('form', true);
   const back = onBack ? <BackButton onPress={onBack} disabled={backDisabled} accessibilityLabel={backLabel} /> : <View style={styles.slot} />;
   if (layoutClass === 'phone')
@@ -32,7 +37,7 @@ export function FrameTop({ onBack, backDisabled, backLabel, children }: Props) {
       <View style={styles.row}>
         {/* No ← (the first win): the brand starts at the card's edge, not after an empty slot (A3-17). */}
         {onBack ? back : null}
-        {layoutClass === 'tablet' ? (
+        {layoutClass === 'tablet' || brand ? (
           <View style={styles.brand}>
             <RxMark size={32} />
             <Text style={styles.name}>SkillRx</Text>
