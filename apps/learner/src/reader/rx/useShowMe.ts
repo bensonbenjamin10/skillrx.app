@@ -2,10 +2,12 @@ import { RX_AUTO_STEP_MS, type Block, type RxMark } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatcher } from '../../actions/dispatcher';
 import { viewOf, type Conversation, type Turn } from './conversation';
-import { at, back, byRx, held, highlightOf, lightOf, mediaAction, mediaStep, next, pause, playOf, resume, setMoving, shown, stepAction, stepsItself, type MediaStep, type Show } from './showMe';
+import { at, back, byRx, held, highlightOf, lightOf, mediaAction, mediaStep, next, onMedia, pause, playOf, resume, setMoving, shown, stepAction, stepsItself, type MediaStep, type Show } from './showMe';
 
 /** A little over the least the dispatcher allows between Rx's own moves, so a timer that fires early is not refused. */
 const STEP_MS = RX_AUTO_STEP_MS + 50;
+/** Long enough for the note to be laid out again after its frame changes. */
+const RELAID_MS = 400;
 
 interface Args {
   dispatcher: Dispatcher;
@@ -15,6 +17,8 @@ interface Args {
   blocks: readonly Block[];
   /** Ask Rx is beside or under the note (not a sheet over it): Rx's marks are drawn as soon as it answers. */
   beside: boolean;
+  /** Whether the note's own player of that video block is playing now. */
+  playing: (block: string) => boolean;
 }
 
 /**
@@ -23,14 +27,20 @@ interface Args {
  * overlay, a picture's label is lit by `image.showLabel`, each step is a `reader.open` (a part of a video, on the
  * doctor's tap, a `media.playRange`), and ending the show undoes what it drew and stops the video. A mark, label or
  * video the doctor may not see (a block not shown to them, or past the meter's limit) is refused there and left out.
+ * A step away from the video (Back to a mark) stops it, as the note moves away from it; a step onto a part that is
+ * already playing only brings it into view.
  */
-export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) {
+export function useShowMe({ dispatcher, convo, version, blocks, beside, playing }: Args) {
   const [show, setShow] = useState<Show | null>(null);
   const cur = useRef<Show | null>(null);
   /** "Let Rx move the screen", as the doctor last left it while this note is open. */
   const moving = useRef(false);
   /** The events that drew the marks and lit the label now on the note, and that started its video: Stop undoes each. */
   const drawn = useRef<string[]>([]);
+  /** Those of them that started the video. */
+  const plays = useRef<string[]>([]);
+  const isPlaying = useRef(playing);
+  isPlaying.current = playing;
   /** The turn whose video part Rx has started in the note, until the show ends. */
   const [played, setPlayed] = useState<string | null>(null);
   /** Counts every step taken, so the same step asked for again is shown again. */
@@ -66,9 +76,19 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) 
   const stop = useCallback(() => {
     drawn.current.forEach((id) => dispatcher.undo(id));
     drawn.current = [];
+    plays.current = [];
     setPlayed(null);
     put(null);
   }, [dispatcher, put]);
+  /** The video Rx started is stopped; the marks and the lit label stay. */
+  const unplay = useCallback(() => {
+    if (plays.current.length === 0) return;
+    const ids = plays.current;
+    plays.current = [];
+    ids.forEach((id) => dispatcher.undo(id));
+    drawn.current = drawn.current.filter((id) => !ids.includes(id));
+    setPlayed(null);
+  }, [dispatcher]);
 
   /** Draws a turn's marks and lights its label (taking off any others); the show, or null when there is nothing to show. */
   const reveal = useCallback(
@@ -117,19 +137,46 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) 
     [dispatcher, reveal, step],
   );
 
+  // The frame changes under a show (a tablet is turned, a window resized). A sheet covers the note, so what was only
+  // drawn or playing beside it ends, and the answer in the sheet offers it again. A walk goes on in the new frame: its
+  // step is brought into view again, and a part of a video is not started again for that.
+  const again = useRef(false);
+  const was = useRef(beside);
+  useEffect(() => {
+    if (was.current === beside) return;
+    was.current = beside;
+    const s = cur.current;
+    if (!s) return;
+    if (s.step === null) {
+      if (!beside) stop();
+      return;
+    }
+    // After the note has been laid out at its new width: a step taken sooner would go to where the words were.
+    setTimeout(() => {
+      if (cur.current === null || cur.current.step === null) return;
+      again.current = true;
+      setStepped((n) => n + 1);
+    }, RELAID_MS);
+  }, [beside, stop]);
+
   // The step Rx is on is brought into view, after the note has drawn it lit: by Rx itself when Rx took the step. A
   // step the dispatcher refuses moves nothing, so Rx stops stepping by itself there instead of walking on unseen.
   useEffect(() => {
     const s = cur.current;
-    const action = s ? stepAction(s) : null;
+    const view = again.current;
+    again.current = false;
+    if (s && s.step !== null && !onMedia(s)) unplay();
+    const clip = s && onMedia(s) && s.media?.kind === 'clip' ? s.media : null;
+    const action = s ? stepAction(s, view || (!!clip && plays.current.length > 0 && isPlaying.current(clip.block))) : null;
     if (!s || !action) return;
-    const e = dispatcher.dispatch(action, byRx(s.turn, s.auto));
+    const e = dispatcher.dispatch(action, byRx(s.turn, s.auto && !view));
     if (e.result === 'refused' && cur.current === s) put(held(s));
     else if (e.result === 'done' && action.name === 'media.playRange') {
       drawn.current.push(e.id);
+      plays.current.push(e.id);
       setPlayed(s.turn);
     }
-  }, [stepped, dispatcher, put]);
+  }, [stepped, dispatcher, put, unplay]);
 
   /**
    * "Play in your note", beside the note: the part of the note's video a turn's answer points at plays in place, on
@@ -142,6 +189,7 @@ export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) 
       const e = dispatcher.dispatch(playOf(s.media), byRx(turnId));
       if (e.result !== 'done') return false;
       drawn.current.push(e.id);
+      plays.current.push(e.id);
       setPlayed(turnId);
       return true;
     },

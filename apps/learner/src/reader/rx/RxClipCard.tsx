@@ -113,10 +113,11 @@ const styles = StyleSheet.create({
   wontTitle: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, textAlign: 'center' },
   wontLine: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, textAlign: 'center' },
   again: { alignSelf: 'flex-start' },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // "Whole video" sits on the title's first line, however many lines the title takes (the design pass on PR 81, L5).
+  meta: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   words: { flex: 1, minWidth: 0, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: 20 },
   line: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: 17 },
-  whole: { minHeight: touchTarget, justifyContent: 'center', paddingLeft: 8 },
+  whole: { minHeight: touchTarget, justifyContent: 'flex-start', paddingLeft: 8 },
   wholeText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
 });
