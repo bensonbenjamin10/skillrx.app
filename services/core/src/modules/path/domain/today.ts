@@ -1,6 +1,6 @@
 import { addDays, daysBetween, monthsBetween, weekday, type DailyMinutes, type Reminder, type Today, type TodayTopic } from '@skillrx/contracts';
 import type { MapTopic, Plan } from './planner';
-import { firstMockFrom } from './preview';
+import { firstMockAhead } from './preview';
 
 type Timed = MapTopic & { minutes: number; noteMinutes: number };
 /** What the doctor asked to read first, in force today (Your weeks): a part of the book by its title, or one topic. */
@@ -99,7 +99,6 @@ export function todayFrom(i: TodayInput): Today {
   const p = i.plan;
   const elapsed = Math.max(0, daysBetween(i.start, i.today));
   const week = Math.floor(elapsed / 7) + 1;
-  const mock = firstMockFrom(i.start, i.exam.date);
   const topic = p.status === 'ready' && p.current ? p.current : null;
   // The session's recall step: only while cards are still to rate. Today's `recall` also says when it is done.
   const toRate = i.recall && i.recall.cards > 0 ? { cards: i.recall.cards, minutes: i.recall.minutes } : null;
@@ -138,7 +137,7 @@ export function todayFrom(i: TodayInput): Today {
     // On a day off: what was read today was read ahead ("You read ahead today.", D-53).
     readAhead: p.status === 'dayOff' && p.finishedToday,
     day: { ...p.today, resumes: p.today.resumes && p.today.resumes <= i.exam.date ? p.today.resumes : null },
-    firstMock: mock > i.today && mock < i.exam.date ? mock : null,
+    firstMock: firstMockAhead(i.start, i.today, i.exam.date),
     reminder: i.reminder,
   };
 }
