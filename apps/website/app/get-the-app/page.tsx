@@ -3,6 +3,7 @@ import { GetAppPage } from '../../src/components/GetAppPage';
 import { readConfig } from '../../src/config';
 import { apiSource } from '../../src/data/api-source';
 import { pageMetadata } from '../../src/seo/metadata';
+import { signedInHint } from '../../src/session-hint';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/get-the-app',
 });
 
-export default function Page() {
+export default async function Page() {
   const config = readConfig();
-  return <GetAppPage config={config} source={apiSource(config.apiUrl)} now={new Date()} />;
+  return <GetAppPage config={config} source={apiSource(config.apiUrl)} now={new Date()} signedIn={await signedInHint()} />;
 }

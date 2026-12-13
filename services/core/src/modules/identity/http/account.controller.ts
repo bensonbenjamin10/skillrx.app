@@ -16,7 +16,7 @@ export class AccountController {
   private readonly web: WebSession;
   constructor(
     @Inject(AccountDeletionService) private readonly deletion: AccountDeletionService,
-    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE'>,
+    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'SESSION_HINT_DOMAIN'>,
   ) {
     this.web = new WebSession(env);
   }

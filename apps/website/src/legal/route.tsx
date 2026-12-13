@@ -6,6 +6,7 @@ import { readConfig } from '../config';
 import { apiSource } from '../data/api-source';
 import { pageMetadata } from '../seo/metadata';
 import { appOrigin, legalDoc } from './source';
+import { signedInHint } from '../session-hint';
 
 const DESCRIPTION: Record<string, string> = {
   '/privacy': 'What SkillRx collects, why, who else sees it, and what you can do about it.',
@@ -30,5 +31,5 @@ export async function legalPage(path: string, file: string, missing: 'app' | 'no
     if (!app) notFound();
     redirect(`${app}${path}`);
   }
-  return <LegalPage config={config} source={apiSource(config.apiUrl)} now={new Date()} doc={doc} />;
+  return <LegalPage config={config} source={apiSource(config.apiUrl)} now={new Date()} doc={doc} signedIn={await signedInHint()} />;
 }

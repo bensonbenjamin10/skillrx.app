@@ -1,4 +1,4 @@
-import { CLIENT_HEADER, WEB_CLIENT, routes, type Session } from '@skillrx/contracts';
+import { CLIENT_HEADER, SESSION_HINT_COOKIE, WEB_CLIENT, routes, type Session } from '@skillrx/contracts';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
@@ -20,9 +20,11 @@ const PATH = '/v1/auth';
 export class WebSession {
   private readonly origins: string[];
   private readonly sameSite: string;
-  constructor(env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE'>) {
+  private readonly hintDomain: string | null;
+  constructor(env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'SESSION_HINT_DOMAIN'>) {
     this.origins = allowedOrigins(env.CORS_ORIGINS);
     this.sameSite = { none: 'None', lax: 'Lax', strict: 'Strict' }[env.AUTH_COOKIE_SAMESITE];
+    this.hintDomain = env.SESSION_HINT_DOMAIN ?? null;
   }
 
   /** True when the request asked for the cookie; throws FORBIDDEN when it asked from an origin we do not serve. */
@@ -44,11 +46,25 @@ export class WebSession {
   }
 
   set(reply: FastifyReply, token: string): void {
-    void reply.header('set-cookie', this.cookie(token, REFRESH_TTL_SECONDS));
+    this.send(reply, this.cookie(token, REFRESH_TTL_SECONDS), this.hint('1', REFRESH_TTL_SECONDS));
   }
 
   clear(reply: FastifyReply): void {
-    void reply.header('set-cookie', this.cookie('', 0));
+    this.send(reply, this.cookie('', 0), this.hint('', 0));
+  }
+
+  private send(reply: FastifyReply, refresh: string, hint: string | null): void {
+    void reply.header('set-cookie', hint ? [refresh, hint] : refresh);
+  }
+
+  /**
+   * The website's hint (`SESSION_HINT_COOKIE`), for the whole site when SESSION_HINT_DOMAIN is set: no token, lives as
+   * long as the refresh cookie, httpOnly (only the site's server reads it). Lax, since the site's pages read it on a
+   * top-level visit.
+   */
+  private hint(value: string, maxAge: number): string | null {
+    if (!this.hintDomain) return null;
+    return `${SESSION_HINT_COOKIE}=${value}; Max-Age=${maxAge}; Domain=${this.hintDomain}; Path=/; HttpOnly; Secure; SameSite=Lax`;
   }
 
   private cookie(value: string, maxAge: number): string {

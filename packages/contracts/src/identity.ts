@@ -63,6 +63,12 @@ export type DoctorSummary = z.infer<typeof DoctorSummary>;
  */
 export const CLIENT_HEADER = 'x-skillrx-client';
 export const WEB_CLIENT = 'web';
+/**
+ * A harmless cookie, value `1`, that the API sets beside the web refresh cookie for the whole site (`Domain` from
+ * core's SESSION_HINT_DOMAIN), and clears with it. It holds no token: it only lets the public website's header offer
+ * "Open SkillRx" instead of Sign in and Start free (website plan v2, section 7). Never a reason to redirect.
+ */
+export const SESSION_HINT_COOKIE = 'skillrx_session_hint';
 
 /** A signed-in session: a short access token and a rotating refresh token. */
 export const Session = z.object({

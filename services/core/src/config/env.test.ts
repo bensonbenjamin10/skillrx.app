@@ -97,6 +97,11 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '-1' })).toThrow(/ASK_DEMO_PER_DAY/);
     expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '20000' })).toThrow(/ASK_DEMO_PER_DAY/);
   });
+  it("takes an empty SESSION_HINT_DOMAIN as no hint, and refuses one that is not a host name", () => {
+    expect(loadEnv({ ...base, SESSION_HINT_DOMAIN: '' }).SESSION_HINT_DOMAIN).toBeUndefined();
+    expect(loadEnv({ ...base, SESSION_HINT_DOMAIN: 'skillrx.app' }).SESSION_HINT_DOMAIN).toBe('skillrx.app');
+    expect(() => loadEnv({ ...base, SESSION_HINT_DOMAIN: 'https://skillrx.app' })).toThrow(/SESSION_HINT_DOMAIN/);
+  });
   it("keeps the website's waitlist off unless it has its own key and the site's key", () => {
     const key = Buffer.alloc(32, 1).toString('base64');
     const site = 'k'.repeat(40);

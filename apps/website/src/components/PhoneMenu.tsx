@@ -8,7 +8,8 @@ import ui from './ui.module.css';
 
 interface Props {
   links: readonly { label: string; href: string; current: boolean }[];
-  signIn: string;
+  /** Null when signed in on this browser: the header's "Open SkillRx" is the way on, so the menu has no foot. */
+  signIn: string | null;
   foot: string;
 }
 
@@ -96,12 +97,14 @@ export function PhoneMenu({ links, signIn, foot }: Props) {
             </a>
           ))}
         </nav>
-        <div className={styles.foot}>
-          <div className={ui.btnRow}>
-            <a href={signIn} className={ui.btnOutline}>Sign in</a>
+        {signIn && (
+          <div className={styles.foot}>
+            <div className={ui.btnRow}>
+              <a href={signIn} className={ui.btnOutline}>Sign in</a>
+            </div>
+            <p className={styles.note}>{foot}</p>
           </div>
-          <p className={styles.note}>{foot}</p>
-        </div>
+        )}
       </div>
     </>
   );

@@ -6,7 +6,7 @@ import { statusLine } from '../library/view';
  * number and date is the server's; nothing here counts, schedules or decides.
  */
 
-const topics = (n: number): string => `${n} ${n === 1 ? 'topic' : 'topics'}`;
+export const topics = (n: number): string => `${n} ${n === 1 ? 'topic' : 'topics'}`;
 
 /** "Exit exam, May 2027 · 154 days to go"; on the day "today"; once the date has passed "was on 5 Dec" (never "today"). */
 export function headerLine(p: PathPlan): string {
@@ -45,7 +45,9 @@ export const weekTitle = (w: PathWeek): string => `Week ${w.week} · ${dateRange
 export function weekLine(w: PathWeek): string {
   if (w.when === 'past') return w.read ? `${w.read} read · ${titlesOf(w.notes)}` : 'Nothing read';
   if (w.when === 'here') return `${w.read} of ${w.total} read`;
-  return `${topics(w.total)} · ${titlesOf(w.notes)}`;
+  // A week with days she set says them instead of its titles (board PlanAppliedPhone: "11 topics · 15 min on Tue 15 to Thu 17 Dec").
+  const titles = titlesOf(w.notes);
+  return w.set ? `${topics(w.total)} · ${w.set}` : titles ? `${topics(w.total)} · ${titles}` : topics(w.total);
 }
 
 /** What a screen reader hears for a week's heading. */

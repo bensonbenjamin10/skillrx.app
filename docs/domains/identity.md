@@ -345,6 +345,11 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   cross-site fetch that does needs a preflight CORS refuses) and an `Origin` in `CORS_ORIGINS`, else `FORBIDDEN`.
   CORS allows credentials for those exact origins only (`*` fails boot). A cookie that no longer works is cleared.
   Native apps never send the header: body tokens, unchanged.
+- The website's hint: with `SESSION_HINT_DOMAIN` set (`skillrx.app`), every set and clear of the refresh cookie also
+  sets or clears `skillrx_session_hint=1` (`Domain=skillrx.app; Path=/; HttpOnly; Secure; SameSite=Lax`, same 30
+  days). It holds no token and grants nothing: the public website's server reads it only to offer "Open SkillRx" in
+  its header instead of Sign in and Start free (boards SignedWeb, SignedPhone). It never redirects; a hint that
+  outlived its session only means the app asks the doctor to sign in.
 - Cross-site today: learner web and core are two `*.up.railway.app` hosts, and that suffix is on the Public Suffix
   List, so each is its own site and the cookie is third-party (hence `SameSite=None`). Browsers that block
   third-party cookies (Safari, Firefox strict, Chrome with the setting) drop it. The app then falls back to a
