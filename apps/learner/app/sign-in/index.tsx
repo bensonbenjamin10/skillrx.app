@@ -4,6 +4,7 @@ import { Button, FieldError } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { AdNotice } from '../../src/me/ad/AdNotice';
 import { useSession } from '../../src/session/context';
 import { isCode, signInError } from '../../src/sign-in/errors';
 import { setPendingSignIn } from '../../src/sign-in/pending';
@@ -20,6 +21,7 @@ export default function PhoneEntry() {
   const [number, setNumber] = useState('');
   const [busy, setBusy] = useState<CodeChannel | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState(false);
   useEffect(() => setPendingSignIn(null), []); // a fresh start: an old, unfinished code screen can't be reopened
 
   if (status === 'signedIn') return <Redirect href="/" />;
@@ -68,7 +70,8 @@ export default function PhoneEntry() {
           disabled={busy === 'whatsapp'}
         />
       </View>
-      <TermsNote termsUrl={terms.url} />
+      <TermsNote termsUrl={terms.url} onNotice={() => setNotice(true)} />
+      <AdNotice open={notice} onClose={() => setNotice(false)} />
     </SignInFrame>
   );
 }
