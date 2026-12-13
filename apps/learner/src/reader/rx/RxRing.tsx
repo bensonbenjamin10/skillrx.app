@@ -24,14 +24,16 @@ export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: Ri
   const t = useReaderTheme();
   const place = useContext(RxSelectContext)?.place;
   const ref = useRef<ViewNode | null>(null);
-  // Every mark on one whole thing has the same name: its place.
-  const key = marks[0]?.key;
+  // Marks on one whole thing have the same name, its place; a mark moved here from a row the table lost keeps its own.
+  const keys = [...new Set(marks.map((m) => m.key))].join('\n');
   const { lead } = shape;
   useEffect(() => {
-    if (!place || !key) return;
-    place(key, () => boxOf(ref).then((b) => (b ? { ...b, lead } : null)));
-    return () => place(key, null);
-  }, [place, key, lead]);
+    if (!place || !keys) return;
+    const names = keys.split('\n');
+    const measure = () => boxOf(ref).then((b) => (b ? { ...b, lead } : null));
+    names.forEach((k) => place(k, measure));
+    return () => names.forEach((k) => place(k, null));
+  }, [place, keys, lead]);
   if (marks.length === 0) return null;
   const corner = shape.numberY <= RING_LINE;
   return (

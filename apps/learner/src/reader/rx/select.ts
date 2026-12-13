@@ -105,7 +105,6 @@ export function useRings(block: string, part?: string): readonly RingMark[] {
 
 const NO_ROWS: ReadonlyMap<string, readonly RingMark[]> = new Map();
 
-/** The rows of the table `block` that Rx marked whole, each with its marks. */
 /** Whether Rx's ring is lit on this block now: round the block itself, or round one of its rows. */
 export function useRingLit(block: string): boolean {
   const c = useContext(RxSelectContext);
@@ -113,6 +112,7 @@ export function useRingLit(block: string): boolean {
   return lit !== null && !!c?.rings?.some((m) => m.anchor.block === block && m.n === lit);
 }
 
+/** The rows of the table `block` that Rx marked whole, each with its marks. */
 export function useRowRings(block: string): ReadonlyMap<string, readonly RingMark[]> {
   const c = useContext(RxSelectContext);
   const rings = c?.rings;
