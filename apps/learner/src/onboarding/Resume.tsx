@@ -1,6 +1,6 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { BONES, Button, Skeleton } from '@skillrx/ui';
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 import { hrefFor } from './resume';
@@ -15,6 +15,8 @@ export function Resume() {
   const { load, retry } = useOnboarding();
   // A finished doctor always lands home, even when a retired stage reads as no stage: Today sends them to the switch.
   const p = load.state === 'ready' ? load.data.profile : null;
+  // An open request to delete the account comes before setup (D-55, rule 8).
+  if (load.state === 'ready' && load.data.me.deletion) return <Redirect href="/keep-account" />;
   if (load.state === 'ready') return <Redirect href={hrefFor(p?.completedAt ? 'done' : (p?.step ?? 'stage'))} />;
   if (load.state === 'loading') return <Skeleton bones={BONES.actions} label="Loading your path" />;
   return (
@@ -22,6 +24,7 @@ export function Resume() {
       <Text style={styles.text}>{load.message}</Text>
       <Button label="Try again" onPress={retry} />
       <Button label="Sign out" variant="link" onPress={() => void signOut()} />
+      <Button label="Delete my account" variant="link" onPress={() => router.push('/delete-account')} />
     </View>
   );
 }

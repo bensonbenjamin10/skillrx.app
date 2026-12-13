@@ -3,20 +3,26 @@ import { BONES, Skeleton, useLayout } from '@skillrx/ui';
 import { Redirect } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useHold } from '../me/deletion/useHold';
 import { useSession } from '../session/context';
 import { Unreachable, type UnreachableShell } from '../states/Unreachable';
 
 /**
  * Onboarding and home are for a signed-in doctor; a signed-out visitor goes to Welcome. Loading shows shapes, not a
- * spinner; no answer from SkillRx shows the offline state in place.
+ * spinner; no answer from SkillRx shows the offline state in place. `held`: the one screen a doctor with an open request
+ * to delete their account may see (every other one sends them there).
  */
-export function SignedInOnly({ children, shell }: { children: ReactNode; shell?: UnreachableShell }) {
+export function SignedInOnly({ children, shell, held }: { children: ReactNode; shell?: UnreachableShell; held?: boolean }) {
   const { status } = useSession();
+  // A doctor who asked to delete their account sees only "Keep your account?" until they keep it or sign out (D-55,
+  // rule 8). Not read yet in this run: the screen goes on, and moves there once the read says so.
+  const hold = useHold();
   // The column's width and gutters come from the layout seam (a form's), never a width of its own.
   const { gutter, contentWidth } = useLayout('form');
   if (status === 'signedOut') return <Redirect href="/" />;
   // SkillRx did not answer: stay here with the offline state, never Welcome (a signed-in doctor is not sent away).
   if (status === 'unreachable') return <Unreachable shell={shell} />;
+  if (hold && !held) return <Redirect href="/keep-account" />;
   if (status === 'loading')
     return (
       <View style={[styles.frame, { paddingHorizontal: gutter }]}>
