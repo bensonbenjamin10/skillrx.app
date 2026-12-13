@@ -95,6 +95,13 @@ describe('the preview of a change, on the boards’ own example', () => {
     ]);
   });
 
+  it('a week whose topics stay but whose days change is shown too', () => {
+    // Off on Tue 22 Dec: the last six topics each move a day, all inside week 4.
+    const p = see({ days: [{ date: '2026-12-22', minutes: 0 }], first: null });
+    expect(p.afterWeeks).toEqual([{ week: 4, from: '2026-12-22', to: '2026-12-28', total: 6, set: 'off on Tue 22 Dec' }]);
+    expect([p.movesSummary!.line, p.movesSummary!.rest, p.effect.finishAfter]).toEqual(['6 topics move a day', '3 later topics move a day', '2026-12-25']);
+  });
+
   it('is what Apply would keep: the same decision as a write, laid by the same planner', () => {
     const w = world();
     const p = seen(previewOf(ask(NIGHTS), w));
@@ -147,6 +154,11 @@ describe('the guided questions', () => {
     const asked = see({ days: [{ from: '2026-12-19', to: '2026-12-20', minutes: 30 }], first: null }, {}, { dailyMinutes: 15, limit: 15, minutes: MINUTES.map(() => 12) });
     expect(asked).toMatchObject({ changed: false, reason: 'needsSubscription', needsSubscription: { minutes: 30 }, settings: { days: [], first: null }, moves: [], alternative: null });
     expect(asked.line).toBe('Free reading is 15 min a day, so 30 min on those 2 days needs a subscription. Your plan stays at 15 min a day.');
+    // A day kept longer from a subscription that ended may stay in the proposal: only the new one is over.
+    const lapsed: StoredWeeks = { ...NO_WEEKS, days: [{ date: '2026-12-20', minutes: 60 }], version: 2 };
+    const more = see({ days: [{ date: '2026-12-20', minutes: 60 }, { date: '2026-12-22', minutes: 45 }], first: null }, {}, { limit: 30, kept: lapsed });
+    expect(more).toMatchObject({ reason: 'needsSubscription', needsSubscription: { minutes: 45 }, days: { count: 1, label: 'Tue 22 Dec' } });
+    expect(see({ days: [{ date: '2026-12-20', minutes: 60 }, { date: '2026-12-22', minutes: 15 }], first: null }, {}, { limit: 30, kept: lapsed })).toMatchObject({ changed: true, needsSubscription: null });
     // Free reading shorter than the daily time: the limit is the daily time, and the lead about free reading is left out.
     const longer = see({ days: [{ date: '2026-12-19', minutes: 45 }], first: null }, {}, { limit: 30, freeMinutesPerDay: 15 });
     expect(longer.line).toBe('45 min on that day needs a subscription. Your plan stays at 30 min a day.');
@@ -169,6 +181,11 @@ describe('what is first, in the preview', () => {
     expect(p.days).toBeNull();
     // Neurology's first topic is tomorrow's now.
     expect(p.moves[0]).toMatchObject({ slug: 't38', to: '2026-12-13' });
+  });
+  it('a topic that is next anyway can still be asked first: it is a change to apply, though nothing moves', () => {
+    const p = see({ days: [], first: { kind: 'topic', slug: 't24' } });
+    expect(p).toMatchObject({ changed: true, reason: null, moves: [], movesSummary: null, settings: { first: { kind: 'topic', slug: 't24' } } });
+    expect(p.line).toBe('You read Topic 24 first, from Sun 13 Dec. No topic moves, and you still finish before your first mock.');
   });
   it('clearing it says so; a topic already read is refused as a write would refuse it', () => {
     const kept: StoredWeeks = { ...NO_WEEKS, firsts: [{ from: '2026-12-10', first: { kind: 'part', title: 'Neurology' } }], version: 1 };
@@ -205,6 +222,24 @@ describe('when nothing would change, or it cannot fit', () => {
     expect(p.days).toEqual({ count: 17, label: 'Tue 15 to Thu 31 Dec' });
     // The guided questions ask one thing at a time: the choice is the preview's alone.
     expect(see(off, { step: 'minutes' }).alternative).toBeNull();
+  });
+
+  it('the other way is offered only when it is one: days off, a daily time above 15 min, and 15 min ending sooner', () => {
+    // Short days that carry the finish past the mock are not days off.
+    const short = see({ days: [{ from: '2026-12-13', to: '2026-12-26', minutes: 15 }], first: null });
+    expect([short.effect.fits, short.alternative]).toEqual(['afterMock', null]);
+    // At 15 min a day, 15 min on those days is no change at all.
+    const slow = { dailyMinutes: 15, minutes: MINUTES.slice(0, 34) };
+    const off = see({ days: [{ from: '2026-12-13', to: '2026-12-20', minutes: 0 }], first: null }, {}, slow);
+    expect([off.effect.finishBefore, off.effect.fits, off.alternative]).toEqual(['2026-12-23', 'afterMock', null]);
+    // Topics of a whole day each, one day off: at 15 min that day half a topic is still left over at the end, so it
+    // ends no sooner and is not offered.
+    const whole = { minutes: MINUTES.map(() => 30), exam: '2027-01-06' };
+    const none = see({ days: [{ date: '2026-12-13', minutes: 0 }], first: null }, {}, whole);
+    expect([none.effect.finishBefore, none.effect.finishAfter, none.effect.fits, none.alternative]).toEqual(['2027-01-06', '2027-01-07', 'afterExam', null]);
+    // Three such days off: 15 min on each ends a day sooner, on the exam's day, and that is offered.
+    const three = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { ...whole, exam: '2027-01-08' });
+    expect([three.effect.finishAfter, three.alternative?.effect.finishAfter, three.alternative?.effect.fits]).toEqual(['2027-01-09', '2027-01-08', 'onExam']);
   });
 
   it('a path that already runs past its first mock is not asked to choose, and is read against the exam', () => {

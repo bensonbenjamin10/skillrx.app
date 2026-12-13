@@ -84,6 +84,7 @@ describe('where the finish falls', () => {
     expect(close('2026-12-27')).toBe('you finish on the day of your first mock.');
     expect(close('2027-01-10')).toBe('you finish after your first mock, on Sun 10 Jan.');
     expect(close('2026-12-25', '2027-01-05')).toBe('you finish before your first mock.');
+    expect(close('2026-12-25', '2026-12-27')).toBe('you finish before your first mock.');
     expect(close('2027-03-02', '2027-03-01')).toBe('you still finish before your exit exam.');
     expect(close('2027-05-15')).toBe('you finish on the day of your exit exam.');
     expect(close('2027-06-01')).toBe('you finish after your exit exam, on Tue 1 Jun.');

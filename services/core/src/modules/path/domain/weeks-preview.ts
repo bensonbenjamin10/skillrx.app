@@ -123,8 +123,9 @@ function layOne(w: PreviewWorld, body: WeeksSettingsBody): Laid | Refusal {
   const plan = w.lay(decided.write);
   const shifts = shiftsOf(w.before, plan);
   const end = finishBy(w.before, c.start);
-  // Days that lie after the last unread topic move nothing: the plan stays as it is, and there is nothing to apply.
-  const free = first.change === 'none' && !shifts.length && plan.finishDay === w.before.finishDay && changedDays.every((d) => end === null || d > end);
+  // Days that lie after the last unread topic move nothing (the plan up to there is laid as before): the plan stays
+  // as it is, and there is nothing to apply.
+  const free = first.change === 'none' && changedDays.every((d) => end === null || d > end);
   return { kind: free ? 'afterPathEnds' : 'changed', settings: decided.settings, skipped: decided.skipped, stored: decided.write, plan, shifts, changedDays, first, over: null };
 }
 
