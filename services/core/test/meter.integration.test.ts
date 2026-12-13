@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { routes, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -110,6 +110,19 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
     const plans = (await call('GET', '/v1/plans')).json;
     expect(plans.plans.map((p: Json) => [p.id, p.priceInr])).toEqual([['yearly', 3999], ['monthly', 499]]);
     expect(plans).toMatchObject({ checkoutAvailable: false, storeAvailable: false, freeMinutesPerDay: 15 });
+  });
+
+  it('the public website reads the same prices with no sign-in, also while checkout is not open, and may cache them', async () => {
+    const signedIn = (await call('GET', '/v1/plans')).json;
+    const res = await app.getHttpAdapter().getInstance().inject({ method: 'GET', url: routes.billing.publicPlans.path });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['cache-control']).toBe('public, max-age=300');
+    const { storeAvailable: _store, ...open } = signedIn;
+    expect(res.json()).toEqual(open);
+    expect(res.json()).toMatchObject({ checkoutAvailable: false, benefits: expect.any(Array) });
+    // A token changes nothing, and only GET is served.
+    expect((await call('GET', routes.billing.publicPlans.path)).json).toEqual(open);
+    expect((await call('POST', routes.billing.publicPlans.path, {}, '')).status).toBe(404);
   });
 
   it('reads the taster for 20 minutes: unmetered', async () => {

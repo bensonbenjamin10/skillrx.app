@@ -18,6 +18,14 @@ describe('plans', () => {
     const storeEvents = {} as StoreEntitlementsPort;
     expect(new PlansService(billingConfig(undefined), null, storeEvents).plans()).toMatchObject({ checkoutAvailable: false, storeAvailable: true });
   });
+  it('the public website gets the same prices and benefits, and nothing about the stores', () => {
+    const service = new PlansService(billingConfig(undefined), null, {} as StoreEntitlementsPort);
+    const { storeAvailable, ...rest } = service.plans();
+    expect(storeAvailable).toBe(true);
+    expect(service.publicPlans()).toEqual(rest);
+    expect(service.publicPlans()).not.toHaveProperty('storeAvailable');
+    expect(JSON.stringify(service.publicPlans())).not.toContain('skillrx_yearly');
+  });
   it('spread the price per month and per day', () => {
     expect(spread(3999, 'year')).toEqual({ perMonthInr: 333, perDayInr: 11 });
     expect(spread(499, 'month')).toEqual({ perMonthInr: 499, perDayInr: 17 });

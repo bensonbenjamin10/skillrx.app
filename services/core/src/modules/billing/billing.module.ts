@@ -5,6 +5,7 @@ import { PathCoreModule } from '../path';
 import { BILLING_CONFIG, billingConfig } from './service/config';
 import { BillingWebhooksController, CheckoutController } from './http/checkout.controller';
 import { MeterController } from './http/meter.controller';
+import { PublicPlansController } from './http/public-plans.controller';
 import { ENTITLEMENTS } from './repository/entitlements';
 import { DrizzleEntitlements } from './repository/entitlements.repository';
 import { METER_STORE } from './repository/meter';
@@ -23,7 +24,7 @@ import { WebhooksService } from './service/webhooks.service';
  */
 @Module({
   imports: [PathCoreModule, ContentModule],
-  controllers: [MeterController, CheckoutController, BillingWebhooksController],
+  controllers: [MeterController, PublicPlansController, CheckoutController, BillingWebhooksController],
   providers: [
     MeterService,
     PlansService,
