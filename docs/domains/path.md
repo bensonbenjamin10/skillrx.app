@@ -58,8 +58,8 @@ the goal before (as it stands today, so a stale calendar date moved on is not a 
 - **Unchanged** (or onboarding not finished): nothing else happens. Onboarding's step-by-step saves never write history.
 - **Daily time only** (stage, year, specialty, exam and date unchanged): not a switch. The time is saved, the plan
   keeps its start (`plan_started_at` untouched, no history row) and what is unread is laid from today at the new time.
-  The pace is then measured at the new time from the plan's start, so the count of topics behind moves with it (see
-  the planner's known limits).
+  Every day gone by is then judged at the new time, so the count of topics behind moves with it (see the planner's
+  known limits).
 - **Changed** (stage, year, specialty, exam or date, with or without the daily time): a switch. Under the lock the
   service counts the topics finished on the plan being left (learning's `ProgressService`), then the repository reads
   the database's clock once and sets `plan_started_at` to it and writes a `path.goal_changes` row (`from`, `to`,
@@ -99,34 +99,55 @@ every number:
    left; then the next topic (tomorrow's) is offered as an optional head start. With nothing finished today it stays
    `ready` with the next topic, even for a doctor ahead of the plan; a doctor who read less than the daily time today
    stays `ready` until today's time is used.
-5. **Pace line:** the yardstick (`yardstick`) is a doctor reading the daily time every day from the plan's first day.
-   It starts from the doctor's own reading: what they read, in the order they read it, laid as early as the daily
-   time allows; then the unread topics at the same rate, always the first in order that is already published. Each
-   topic's `slot` is the day the yardstick finishes it (a topic read before the plan has none). `behind` counts the
-   unread topics it would have finished by yesterday; on pace when none, otherwise "catching up" (no alarm colour).
-   - **A doctor who does what Today asks every day is never behind**, however the notes arrive: the yardstick is
-     their own reading, and a note is asked of them only from the day after it was first published (on the day
-     itself the yardstick reads no further, since whether the doctor saw the note that day depends on the hour).
-     `planner.test.ts` runs 200 books with notes arriving over forty days to hold this (review H1 on PR 67).
-   - A doctor who misses days is behind by what those days held, and reading ahead is banked: five days' reading
-     done in one day asks nothing of the next four.
+5. **Pace line:** each day gone by is judged as it stood then (`gapOf`, `domain/gap.ts`), and the sum is the **gap**,
+   in minutes. `behind` is how many of the next unread topics the gap holds in full; on pace when none, otherwise
+   "catching up" (no alarm colour). `behindAt` keeps the same count for the end of each day gone by (the Path's
+   weeks use it).
+   - **A day asks what Today would have laid on it:** the daily time from the notes that were unread that morning
+     and already published, after the ones the days before had asked. A note is asked from the day after it was
+     first published; on the day itself the day asks the lesser of the two plans, with the note and without (whether
+     the doctor saw it that day depends on the hour).
+   - **What the doctor read that day comes off**, wherever the note sits in the order and however new it is. So
+     reading one note takes one note off the gap and no more (review 2 H1 on PR 67: an earlier yardstick forgave a
+     whole gap for one fresh note).
+   - **Each day uses the reading speed the doctor had that day** (the slower of the pace the day began with and the
+     pace it ended with), so a doctor who speeds up or slows down is not judged for it afterwards (review 2 H2).
+   - **Reading ahead is banked**, a whole day for a day: while a day's time is banked the next day is paid from it
+     and asks nothing, so five days' reading done in one day asks nothing of the next four, and no more than that.
+   - **A note longer than the daily time takes days:** while it leads the plan it is in hand and its days ask
+     nothing yet; on the last of the days it takes all of it is asked, and finishing it counts for all of them. A
+     newly published note that takes its place part-way does not make a gap of the half-read one.
+   - The gap never exceeds what was there to read, and with nothing read it is exactly what a plan laid on the first
+     day would have finished (`gap.test.ts` checks this against `schedule` for 100 books, long notes included).
+   - **A doctor who does what Today asks every day is never behind**, however the notes arrive, whatever their
+     reading speed does and however long the notes are. `planner.test.ts` runs 200 books with notes arriving over
+     forty days, and 60 more with every sitting timed at half to twice the note's time, to hold this (reviews 1 and
+     2 on PR 67); the same doctors were also run with notes up to four days long.
    - Catching up takes as long as the reading does. A doctor three topics behind who reads today's two is done for
-     the day and one behind; one who reads exactly the daily time each day stays the same number behind until the
+     the day and still behind; one who reads exactly the daily time each day stays the same number behind until the
      path's last topics, and Rx's line gives the day the reading ends.
-   - "First published" is the topic's first sign-off (`liveSince` on content's map), in the doctor's time zone, so a
-     revised note does not move.
+   - "First published" is the topic's first sign-off since it was last withdrawn (`liveSince` on content's map), in
+     the doctor's time zone, so a revised note does not move and a note that was withdrawn and published again asks
+     nothing of the days it was gone. A date that cannot be read counts as "always there".
    - Rx's reason on Today: "You are 1 topic behind the plan; this one closes the gap." for a gap of one, else "You
-     are N topics behind the plan; each one you read narrows the gap." (review M3: the older sentence promised that
-     one read closes any gap).
+     are N topics behind the plan; each one you read narrows the gap." (review 1 M3: the older sentence promised
+     that one read closes any gap).
    - KNOWN LIMITS:
-     - The yardstick is laid on every read at today's daily time and pace; no history of either is kept. Raising the
-       daily time makes the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and
-       lowering it shrinks a gap. A reading pace slower than the notes' own time stretches the yardstick; a faster
-       one never tightens it (it uses the note's own minutes at least). Fixing the first needs the days the daily
-       time changed on (a row per change, as `path.goal_changes` keeps for a switch).
-     - A note longer than the daily time is read over several days, and the planner sees only finishes: Today stays
-       `ready` on those days, the day the reading ends moves out by a day each day until the note is finished, and
-       a newly published note that takes its place part-way can read as one topic behind for a day.
+     - No history of the daily time is kept: every day gone by is judged at today's daily time. Raising it makes
+       the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and lowering it shrinks a
+       gap. Fixing this needs the days the daily time changed on (a row per change, as `path.goal_changes` keeps
+       for a switch).
+     - The gap is kept in minutes at the speed of the day that made it, and counted in topics at today's speed, so
+       for a doctor who is behind the count can move by one when their reading speed changes. It never makes a
+       doctor who follows Today behind.
+     - A note that is withdrawn after a doctor read it leaves the plan, and so does their finish of it: the days it
+       paid for are then unpaid, and the doctor can read as behind. Fixing this needs content to list a book's
+       withdrawn topics so their finishes still count.
+     - The planner sees only finishes, never a half-read note. A note longer than the daily time keeps Today
+       `ready` on the days it takes, and the day the reading ends moves out by a day each day until it is
+       finished. A note published in the middle of a doctor's reading day, ahead of what they were about to read
+       and too long for what is left of the day, can leave a gap smaller than one topic (never shown as behind on
+       its own).
      - "All done for today" can turn back into a topic to read when a head start gives the first believable reading
        time and the estimate for every note shrinks (older than the catch-up plan).
 
@@ -230,10 +251,11 @@ and when they finish.
     doctor back after a gap sees a week they can do and real weeks after it, not every missed topic in this one
     (before D-46 the rail counted them as "+48 more from earlier weeks"; that line and `earlier` are gone).
   - Reading ahead pulls the weeks in: a note read early counts in the week it was read, and what follows moves up.
-  - An empty week is a step only when something was owed in it: a past week by whose end the yardstick had finished
-    more topics (their `slot`s) than the doctor had read ("Nothing read"). A note published later never reaches
-    back, so a week the doctor had nothing to read in does not turn into "Nothing read". (A change of daily time or
-    pace can still move an empty week on or off the rail: it re-lays the yardstick.) A week that asked nothing (the
+  - An empty week is a step only when something was owed in it: a past week at whose end the doctor was behind
+    (`behindAt` on its last day) and in which nothing was read ("Nothing read"). A note published later never reaches
+    back, so a week the doctor had nothing to read in does not turn into "Nothing read", and reading one note later
+    does not take the line off the weeks that were missed. (A change of daily time can still move an empty week on or
+    off the rail: every day is judged at today's daily time.) A week that asked nothing (the
     doctor was ahead, or had read everything) is left out, as is an empty week ahead, and this week once everything
     is read. So after the last note the rail ends at the week it was read in, and does not grow by a "Nothing read"
     line each week.

@@ -84,9 +84,9 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
  * holds anything unread, and this week holds what was read in it and what is laid on its days still to come. A topic
  * read on an earlier plan (before the last switch) is in no week: counted in `before`.
  *
- * A week with nothing in it is a step only when something was owed in it: a past week by whose end the yardstick (each
- * topic's `slot`) had read more topics than the doctor had. So a doctor who was ahead, or who has read everything, or
- * whose notes were published later, is never told "Nothing read" for a week that asked nothing of them.
+ * A week with nothing in it is a step only when something was owed in it: a past week at whose end the doctor was a
+ * topic or more behind (the planner's `behindAt`). So a doctor who was ahead, or who has read everything, or whose
+ * notes were published later, is never told "Nothing read" for a week that asked nothing of them.
  */
 export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shelf'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
@@ -102,11 +102,8 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shel
     const week = Math.floor(t.day / 7) + 1;
     byWeek.set(week, [...(byWeek.get(week) ?? []), t]);
   }
-  // By the end of `week` the yardstick had read more topics than the doctor had.
-  const owed = (week: number): boolean => {
-    const last = week * 7 - 1;
-    return p.queue.filter((t) => t.slot >= 0 && t.slot <= last).length > p.queue.filter((t) => t.done && t.day >= 0 && t.day <= last).length;
-  };
+  // When `week` ended, the days gone by had asked for a topic the doctor had not read.
+  const owed = (week: number): boolean => (p.behindAt[week * 7 - 1] ?? 0) > 0;
   const weeks: PathWeek[] = [];
   for (let week = 1; week <= Math.max(i.week, ...byWeek.keys()); week += 1) {
     const topics = byWeek.get(week) ?? [];

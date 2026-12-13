@@ -129,7 +129,7 @@ export const Today = z.object({
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative(), monthsLeft: z.number().int().nonnegative() }),
   dailyMinutes: DailyMinutes,
-  /** False while the plan would have finished an unread topic by yesterday; null before the plan has a day behind it. */
+  /** False while the days gone by have asked for a topic the doctor has not read; null before the plan has a day behind it. */
   onPace: z.boolean().nullable(),
   session: z
     .object({

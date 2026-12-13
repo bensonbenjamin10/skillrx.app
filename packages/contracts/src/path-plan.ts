@@ -57,9 +57,9 @@ export const PathPlan = z.object({
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative() }),
   dailyMinutes: DailyMinutes,
-  /** False while the plan would have finished an unread topic by yesterday (`behind`); null before the plan has a day behind it. */
+  /** False while the days gone by have asked for a topic the doctor has not read (`behind`); null before the plan has a day behind it. */
   onPace: z.boolean().nullable(),
-  /** Unread topics the plan would have finished by yesterday at the daily time, from the doctor's own reading (0 when on pace). */
+  /** How many of the next unread topics the days gone by asked for and the doctor has not read (0 when on pace). */
   behind: z.number().int().nonnegative(),
   topicsRead: z.number().int().nonnegative(),
   topicsTotal: z.number().int().nonnegative(),

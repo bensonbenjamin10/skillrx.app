@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from '@skillrx/contracts';
-import { noteMinutes, orderTopics, paceOf, plan, schedule, yardstick, type Finished, type MapTopic } from './planner';
+import { noteMinutes, orderTopics, paceOf, plan, schedule, type Finished, type MapTopic } from './planner';
 
 const t = (slug: string, chapter: number, order: number, highYield: boolean, minutes = 12): MapTopic => ({
   slug,
@@ -115,7 +115,6 @@ describe('planner', () => {
   it('a doctor who is behind gets a catch-up plan: what is unread is laid again from today (D-46)', () => {
     // Three days in with nothing read, at 30 minutes a day: two topics today, two tomorrow, one the day after.
     const p = plan({ ...base, today: '2026-12-13' });
-    expect(p.queue.map((x) => x.slot)).toEqual([0, 0, 1, 1, 2]); // the yardstick: the daily time from the first day
     expect(p.queue.map((x) => x.day)).toEqual([3, 3, 4, 4, 5]); // the plan: laid from today
     expect(p).toMatchObject({ status: 'ready', behind: 5, dueLeft: 2, finishDay: 5 });
     // Today's two read: today is done, though three are still behind the plan.
@@ -146,22 +145,28 @@ describe('planner', () => {
     const late = { ...t('sepsis', 21, 1, true, 12), liveOn: '2026-12-19' };
     const p = plan({ ...base, topics: [...map, late], finished: all, today: '2026-12-20' });
     // Asked of the doctor from the day after it was published: today. So it is today's, and nobody is behind.
-    expect(p.queue.find((x) => x.slug === 'sepsis')).toMatchObject({ slot: 10, day: 10, done: false });
+    expect(p.queue.find((x) => x.slug === 'sepsis')).toMatchObject({ day: 10, done: false });
     expect(p).toMatchObject({ status: 'ready', onPace: true, behind: 0, dueLeft: 1 });
     expect(p.current?.slug).toBe('sepsis');
     // Left unread, it is a gap the next day.
     expect(plan({ ...base, topics: [...map, late], finished: all, today: '2026-12-21' })).toMatchObject({ onPace: false, behind: 1 });
     // The same note, there before the plan started and never read, has been a gap since the reading the doctor did
     // ran out: five topics are three days of reading.
-    const early = plan({ ...base, topics: [...map, { ...late, liveOn: '2026-12-01' }], finished: all, today: '2026-12-20' });
-    expect(early.queue.find((x) => x.slug === 'sepsis')?.slot).toBe(2);
-    expect(early).toMatchObject({ onPace: false, behind: 1 });
+    const early = (today: string) => plan({ ...base, topics: [...map, { ...late, liveOn: '2026-12-01' }], finished: all, today });
+    expect(early('2026-12-12')).toMatchObject({ onPace: true, behind: 0 });
+    expect(early('2026-12-14')).toMatchObject({ onPace: false, behind: 1 });
+    expect(early('2026-12-20')).toMatchObject({ onPace: false, behind: 1 });
+    // A date that cannot be read is a note that was always there, not a planner that never answers.
+    expect(plan({ ...base, topics: [...map, { ...late, liveOn: 'soon' }], finished: all, today: '2026-12-20' })).toMatchObject({ onPace: false, behind: 1 });
   });
 
-  it('a topic read on an earlier plan takes no day and no slot', () => {
-    const p = plan({ ...base, start: '2026-12-10', finished: [{ slug: 'fuo', date: '2026-12-01', readingSeconds: null }] });
-    expect(p.queue[0]).toMatchObject({ slug: 'fuo', done: true, day: -1, slot: -1 });
-    expect(p.queue.slice(1).map((x) => x.slot)).toEqual([0, 0, 1, 1]);
+  it('a topic read on an earlier plan takes no day and is asked of no day', () => {
+    const before = [{ slug: 'fuo', date: '2026-12-01', readingSeconds: null }];
+    const p = plan({ ...base, start: '2026-12-10', finished: before });
+    expect(p.queue[0]).toMatchObject({ slug: 'fuo', done: true, day: -1 });
+    expect(p.queue.slice(1).map((x) => x.day)).toEqual([0, 0, 1, 1]);
+    // Three days on with nothing more read: the four others are the gap, the old one is not.
+    expect(plan({ ...base, finished: before, today: '2026-12-13' })).toMatchObject({ behind: 4, finishedCount: 1 });
   });
 
   it('nothing published is noTopics; everything finished is pathDone', () => {
@@ -177,40 +182,16 @@ describe('planner', () => {
   });
 });
 
-describe('the yardstick', () => {
-  const there = (minutes: number[]) => minutes.map((m) => ({ minutes: m, from: 0 }));
-
-  it('with nothing read and every note there from the start, is the daily time from the first day; a long note counts on the day it ends', () => {
-    expect(yardstick([], there([12, 14, 14, 13, 14]), 30).unread).toEqual([0, 0, 1, 1, 2]);
-    expect(yardstick([], there([45, 10]), 30).unread).toEqual([1, 2]);
-  });
-
-  it('starts from the doctor’s own reading: what was read ahead is banked, what follows is asked a day’s time at a time', () => {
-    // Four 14-minute notes read (two days of reading at 30 minutes), then the unread ones from day 2.
-    expect(yardstick(there([14, 14, 14, 14]), there([14, 14, 14]), 30)).toEqual({ read: [0, 0, 1, 1], unread: [2, 2, 3] });
-  });
-
-  it('a note is asked from the day after it was published, and holds nothing back that was already there', () => {
-    // The first in order is published on day 4 (asked from day 5); the two behind it were there from the start.
-    expect(yardstick([], [{ minutes: 14, from: 5 }, { minutes: 14, from: 0 }, { minutes: 14, from: 0 }], 15).unread).toEqual([5, 0, 1]);
-    // Nothing to read until a note is published: the days between ask nothing.
-    expect(yardstick(there([14]), [{ minutes: 14, from: 9 }], 15)).toEqual({ read: [0], unread: [9] });
-    // On the day a note is published the yardstick reads no further: the doctor may have been offered it that day.
-    expect(yardstick([], [{ minutes: 14, from: 1 }, { minutes: 10, from: 0 }, { minutes: 5, from: 0 }], 15).unread).toEqual([1, 2, 2]);
-  });
-
-  it('what the doctor read is never placed before the note was there', () => {
-    expect(yardstick([{ minutes: 14, from: 0 }, { minutes: 14, from: 6 }], there([14]), 15)).toEqual({ read: [0, 6], unread: [7] });
-  });
-});
-
 describe('a doctor who does what Today asks every day', () => {
   // A small deterministic generator: the runs are the same every time.
   const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   const START = '2026-01-01';
   const note = (slug: string, chapter: number, highYield: boolean, minutes: number, liveOn: string): MapTopic => ({ ...t(slug, chapter, 1, highYield, minutes), segments: [{ segment: 'resident', minutes }], liveOn });
-  /** Reads what Today offers until Today says the day is done. `sees`: whether a note published on `today` is seen that day. */
-  const follow = (notes: MapTopic[], daily: number, days: number, sees: 'thatDay' | 'nextDay'): number[] => {
+  /**
+   * Reads what Today offers until Today says the day is done. `sees`: whether a note published on `today` is seen that
+   * day. `seconds`: how long a sitting on a note of so many minutes took (null: not timed).
+   */
+  const follow = (notes: MapTopic[], daily: number, days: number, sees: 'thatDay' | 'nextDay', seconds: (minutes: number) => number | null = () => null): number[] => {
     const finished: Finished[] = [];
     const mornings: number[] = [];
     for (let d = 0; d < days; d += 1) {
@@ -220,7 +201,7 @@ describe('a doctor who does what Today asks every day', () => {
       let p = lay();
       mornings.push(p.behind);
       for (let guard = 0; p.status === 'ready' && guard < 60; guard += 1) {
-        finished.push({ slug: p.current!.slug, date: today, readingSeconds: null });
+        finished.push({ slug: p.current!.slug, date: today, readingSeconds: seconds(p.current!.noteMinutes) });
         p = lay();
       }
     }
@@ -244,6 +225,41 @@ describe('a doctor who does what Today asks every day', () => {
       );
       for (const sees of ['thatDay', 'nextDay'] as const) expect(Math.max(...follow(notes, daily, 70, sees)), `book ${seed}, ${sees}`).toBe(0);
     }
+  });
+
+  it('is never behind, whatever their reading speed does: fast one week, slow the next (review 2 H2)', () => {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const r = rng(seed);
+      const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
+      const notes = Array.from({ length: 20 + Math.floor(r() * 40) }, (_, k) =>
+        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * 10), r() < 0.5 ? '2025-12-28' : addDays(START, Math.floor(r() * 30))),
+      );
+      // Every sitting is timed, at anything from half the note's time to twice it.
+      const seconds = (minutes: number) => Math.round(minutes * 60 * (0.5 + r() * 1.5));
+      for (const sees of ['thatDay', 'nextDay'] as const) expect(Math.max(...follow(notes, daily, 60, sees, seconds)), `book ${seed}, ${sees}`).toBe(0);
+    }
+    // The case from the review: 16-minute notes at 30 a day, read fast for a while (two a day), then slowly (one a day).
+    const notes = Array.from({ length: 40 }, (_, n) => note(`t${n}`, 1 + n, true, 16, '2025-12-20'));
+    let sittings = 0;
+    const slowing = (minutes: number) => minutes * 60 * ((sittings += 1) <= 12 ? 0.9 : 1.6);
+    expect(follow(notes, 30, 30, 'thatDay', slowing).every((behind) => behind === 0)).toBe(true);
+  });
+
+  it('reading one new note does not forgive the days missed (review 2 H1)', () => {
+    const notes = Array.from({ length: 30 }, (_, n) => note(`t${n}`, 10 + n, false, 15, '2025-12-20'));
+    const fresh = note('fresh', 1, true, 15, addDays(START, 20));
+    const at = (finished: Finished[]) => plan({ topics: [...notes, fresh], tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, 20), finished });
+    expect(at([]).behind).toBe(20);
+    expect(at([{ slug: 'fresh', date: addDays(START, 20), readingSeconds: null }]).behind).toBe(19);
+  });
+
+  it('reading ahead buys the days it covers, and no more', () => {
+    const notes = Array.from({ length: 12 }, (_, n) => note(`t${n}`, 1 + n, true, 15, '2025-12-20'));
+    // Ten notes on the first day at 30 minutes a day: five days of reading.
+    const finished = notes.slice(0, 10).map((n) => ({ slug: n.slug, date: START, readingSeconds: null }));
+    const on = (day: number) => plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: 30, start: START, today: addDays(START, day), finished });
+    expect(on(5)).toMatchObject({ onPace: true, behind: 0 });
+    expect(on(6)).toMatchObject({ onPace: false, behind: 2 });
   });
 
   it('and a doctor who misses days is behind by what those days held', () => {

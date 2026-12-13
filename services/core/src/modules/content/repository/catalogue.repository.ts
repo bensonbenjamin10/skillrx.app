@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, count, desc, eq, isNotNull, min, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { writeAudit } from './audit.repository';
@@ -116,13 +117,17 @@ export class DrizzleCatalogue implements Catalogue {
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
       .where(eq(chapters.bookId, book.id))
       .orderBy(asc(topics.sortOrder), asc(topics.slug));
-    // Each topic's first sign-off: how long its note has been there to read, whatever was revised since.
+    // How long each note has been there to read: its first sign-off since it was last withdrawn, whatever was revised
+    // since. (A withdrawn note was not there; publishing it again starts it afresh.)
+    const w = alias(topicVersions, 'w');
+    const withdrawn = this.handle.db.select({ topicId: w.topicId, at: max(w.withdrawnAt).as('at') }).from(w).groupBy(w.topicId).as('withdrawn');
     const firsts = await this.handle.db
       .select({ topicId: topicVersions.topicId, at: min(topicVersions.signedOffAt) })
       .from(topicVersions)
       .innerJoin(topics, eq(topics.id, topicVersions.topicId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
-      .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published')))
+      .leftJoin(withdrawn, eq(withdrawn.topicId, topicVersions.topicId))
+      .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published'), or(isNull(withdrawn.at), gt(topicVersions.signedOffAt, withdrawn.at))))
       .groupBy(topicVersions.topicId);
     const liveSince = new Map(firsts.map((f) => [f.topicId, f.at] as const));
     const chaptersOut = chs.map((c) => ({

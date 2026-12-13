@@ -231,13 +231,22 @@ describe('withdrawal, paths and keys', () => {
   it('withdrawing while a draft exists keeps the draft; its sign-off brings the topic back', async () => {
     const slug = `withdraw-${run}`;
     await ship(doc(slug));
+    const inToc = async () => ((await call('GET', `/v1/books/${book}/toc`, undefined, doctor)).json.chapters as Array<{ topics: Array<{ slug: string; liveSince: string; reviewedAt: string }> }>).flatMap((c) => c.topics).find((t) => t.slug === slug);
+    const first = (await inToc())!;
+    expect(first.liveSince).toBe(first.reviewedAt);
     const draft = await call('POST', `${A}/import`, doc(slug, (d) => (d.blocks[4].content = 'Corrected pearl.')));
     const w = await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'An error in the pearl.' });
+    expect(await inToc()).toBeUndefined();
     expect(w.json.topic).toMatchObject({ learnerState: 'withdrawn', live: null, draft: { version: 2 } });
     expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).status).toBe(404);
     expect((await call('GET', `${A}/topics/${slug}/draft`)).json.changes).toMatchObject({ removed: [] });
     const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: draft.json.draft.contentHash, note: 'Fixed.' });
     expect(p.json.topic).toMatchObject({ learnerState: 'live', live: { version: 2 } });
+    // Back after a withdrawal, the note is there to read from this sign-off, not from its first one (the planner
+    // asks nothing of the days it was gone).
+    const back = (await inToc())!;
+    expect(back.liveSince).toBe(back.reviewedAt);
+    expect(back.liveSince > first.liveSince).toBe(true);
     expect((await call('GET', `/v1/topics/${slug}`, undefined, doctor)).json.trust).toMatchObject({
       book: { shortLabel: 'RB2', title: 'Review Book', edition: '2e' },
       chapter: { number: 1, title: 'Review chapter' },
