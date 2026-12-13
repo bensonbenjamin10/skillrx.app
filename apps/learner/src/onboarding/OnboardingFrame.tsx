@@ -1,6 +1,7 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Screen, useLayout } from '@skillrx/ui';
-import type { ReactNode } from 'react';
+import { Screen, Toast, useLayout } from '@skillrx/ui';
+import { type ReactNode, useEffect, useState } from 'react';
+import { takeFlash } from '../states/flash';
 import { StyleSheet, Text, View } from 'react-native';
 import { FrameTop } from './FrameTop';
 import { SETUP_STEPS, SetupAside } from './SetupAside';
@@ -25,8 +26,11 @@ interface Props {
 export function OnboardingFrame({ step, onBack, children, footer, pinFooter }: Props) {
   const total = SETUP_STEPS.length;
   const rail = useLayout('chat', true).asideWidth > 0;
+  // A line left for the first screen the doctor lands on ("Your account is kept…" after Keep my account): taken once.
+  const [flash, setFlash] = useState<string | null>(null);
+  useEffect(() => setFlash(takeFlash()), []);
   return (
-    <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer} pinFooter={pinFooter}>
+    <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer} pinFooter={pinFooter} overlay={<Toast text={flash} onDone={() => setFlash(null)} />}>
       <FrameTop onBack={onBack}>
         {rail ? null : <View style={styles.progress} accessibilityRole="progressbar" accessibilityLabel={`Step ${step} of ${total}`}>
           <View style={styles.track}>

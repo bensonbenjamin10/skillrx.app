@@ -1,10 +1,12 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, useAppLayout } from '@skillrx/ui';
+import { APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTabBack } from '../library/useTabBack';
 import { TabHead } from '../nav/TabHead';
+import { pathClearedToast } from '../me/weeks/edit';
+import { useWeeksWrite } from '../me/weeks/useWeeksWrite';
 import { useOpenTab } from '../nav/useTabLink';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
@@ -39,6 +41,8 @@ export function PathScreen() {
   const { nav, sheets, openSwitch } = useAppChrome('path', data?.name ?? null, retry);
   useTabBack();
   usePageTitle('Path');
+  // Clear on the progress card: the plan is read again after it (and after its Undo), so the pace line follows.
+  const weeks = useWeeksWrite(refresh);
 
   // Onboarding is not finished: Today decides where the doctor goes.
   if (data && !data.plan && !data.finished) return <Redirect href="/today" />;
@@ -82,7 +86,12 @@ export function PathScreen() {
       )}
       {laid ? (
         <View style={narrow ? styles.narrow : null}>
-          <PathSummary plan={laid} phone={phone} />
+          <PathSummary
+            plan={laid}
+            phone={phone}
+            clearing={weeks.busy}
+            onClearWeeks={laid.yourWeeks ? () => void weeks.clear(laid.yourWeeks!.version, (changed) => pathClearedToast(laid.dailyMinutes, changed)) : undefined}
+          />
         </View>
       ) : null}
       {loading ? <View style={[styles.bone, phone ? styles.summaryBonePhone : styles.summaryBone]} /> : null}
@@ -93,7 +102,14 @@ export function PathScreen() {
   // The sheets sit outside the frame: the frame's panes change with the window, and an open sheet must not start again.
   return (
     <>
-      <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
+      <AppScreen
+        nav={nav}
+        header={header}
+        aside={aside}
+        refreshing={plan ? refreshing : undefined}
+        onRefresh={plan ? refresh : undefined}
+        overlay={<Toast text={weeks.toast?.text ?? null} action={weeks.toast?.undo ? { label: 'Undo', onPress: weeks.toast.undo } : undefined} onDone={weeks.dismiss} />}
+      >
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
         <View style={[styles.stack, narrow ? styles.narrow : null, phone && !laid && !loading ? styles.lift : null]}>
           {laid ? (
