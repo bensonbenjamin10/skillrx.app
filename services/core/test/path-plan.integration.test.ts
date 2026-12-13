@@ -90,7 +90,7 @@ beforeAll(async () => {
   me = (await call('GET', '/v1/me')).json.id as string;
   await call('PATCH', '/v1/me', { displayName: 'Path Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Obstetrics fixture book', edition: '1e', shortLabel: 'OB1', specialtyId: 'obgyn' }, admin);
-  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [310, 'Acute kidney injury', 'Kidney'], [404, 'Diabetes mellitus', null]] as const)
+  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [310, 'Acute kidney injury', 'Kidney'], [405, 'Diabetes mellitus', null]] as const)
     expect((await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from: n * 7, to: n * 8 + 100 }, part }, admin)).status).toBe(200);
 });
 afterAll(async () => {

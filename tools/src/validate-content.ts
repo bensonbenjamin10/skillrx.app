@@ -43,7 +43,8 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
     if (!r.success) fail(`${subject}/book.json`, `chapter ${c.number}: ${JSON.stringify(r.error.issues)}`);
   }
 
-  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'book.json').sort();
+  // `<book>.contents.json` is the book's numbered contents (R1-61), checked by its own schema in packages/contracts.
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'book.json' && !f.endsWith('.contents.json')).sort();
   for (const f of files) {
     const raw: unknown = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const r = TopicDocument.safeParse(raw);
