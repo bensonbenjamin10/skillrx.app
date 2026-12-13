@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
+import { audit, bookParts, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
 import type { TopicDocument, TopicDocumentV1 } from '@skillrx/contracts';
 import { and, asc, count, desc, eq, gt, inArray, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
@@ -70,8 +70,12 @@ export class DrizzleCatalogue implements Catalogue {
 
   async upsertChapter(bookSlug: string, number: number, { part, ...c }: { title: string; pageFrom: number; pageTo: number | null; part?: string | null }, actor: Actor, now: Date) {
     return this.handle.db.transaction(async (tx) => {
-      const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).limit(1);
+      // The book's lock is shared with other chapter saves and waits for a contents import (which takes it whole).
+      const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).for('share').limit(1);
       if (!book) return null;
+      // A book whose contents were imported has parts: its chapters change with its contents file, all at once.
+      const [imported] = await tx.select({ id: bookParts.id }).from(bookParts).where(eq(bookParts.bookId, book.id)).limit(1);
+      if (imported) return 'imported' as const;
       const ins = await tx
         .insert(chapters)
         .values({ bookId: book.id, number, ...c, part: part ?? null, createdAt: now, updatedAt: now })

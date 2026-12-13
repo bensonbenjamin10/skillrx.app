@@ -1,4 +1,4 @@
-import { type AdminTopicDetail, type BookList, type Me, mediaNotLiveYet, UpsertBookBody, UpsertChapterBody, type ValidateResponse } from '@skillrx/contracts';
+import { type AdminTopicDetail, type BookList, type Me, mediaNotLiveYet, type StoredBookContents, UpsertBookBody, UpsertChapterBody, type ValidateResponse } from '@skillrx/contracts';
 import { z } from 'zod';
 import { ApiCallError, type ApiCaller, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -52,11 +52,18 @@ const upsertBook = writeTool({
 const upsertChapter = writeTool({
   name: 'upsert_chapter',
   title: 'Add or update a chapter',
-  description: 'Creates or updates a chapter of a book (number, title, page range, and the part of the book it sits in, which the Library groups by). The book must exist. Leave part out to keep the one it has.',
+  description: 'Creates or updates a chapter of a book (number, title, page range, and the part of the book it sits in, which the Library groups by). The book must exist. Leave part out to keep the one it has. Not for a book whose contents were imported from its contents file: its chapters change only with import_book_contents.',
   capability: 'content.write',
   tier: 'draft',
   input: UpsertChapterBody.extend({ book: Slug, number: z.number().int().min(1).max(999_999) }),
-  async prepare(_ctx, { book, number, ...body }): Promise<PreparedChange> {
+  async prepare({ api }, { book, number, ...body }): Promise<PreparedChange> {
+    // A book whose contents were imported has numbered parts: the route would refuse, so no card is offered.
+    const stored = await callJson<StoredBookContents>(api, { method: 'GET', path: `${A}/books/${seg(book)}/contents` }).catch((e: unknown) => {
+      if (e instanceof ApiCallError && e.status === 404) throw new ToolRefusal('MCP_NO_BOOK', `There is no book "${book}". Add it with upsert_book first.`);
+      throw e;
+    });
+    if (stored.parts.length)
+      throw new ToolRefusal('MCP_BOOK_IMPORTED', `The chapters of ${book} come from its contents file. Change the file in the repository and import it with import_book_contents.`);
     return {
       headline: `Save chapter ${number} of ${book}`,
       facts: [

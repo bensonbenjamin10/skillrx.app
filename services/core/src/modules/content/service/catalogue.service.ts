@@ -23,6 +23,7 @@ export class BooksService {
   async upsertChapter(bookSlug: string, number: number, body: UpsertChapterBody, actor: Actor, now = new Date()) {
     const r = await this.catalogue.upsertChapter(bookSlug, number, { title: body.title, pageFrom: body.pages.from, pageTo: body.pages.to ?? null, ...(body.part !== undefined ? { part: body.part } : {}) }, actor, now);
     if (!r) throw new AppError('NOT_FOUND', `No book "${bookSlug}". PUT it first.`);
+    if (r === 'imported') throw new AppError('CONFLICT', `The chapters of "${bookSlug}" come from its contents file. Change the file and import the book’s contents again.`);
     const c = r.chapter;
     return { book: bookSlug, number: c.number, title: c.title, part: c.part, pages: { from: c.pageFrom, ...(c.pageTo !== null ? { to: c.pageTo } : {}) }, updatedAt: c.updatedAt.toISOString() };
   }

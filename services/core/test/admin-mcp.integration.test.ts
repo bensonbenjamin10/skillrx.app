@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { BookContentsFile, canonicalContents, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import sharp from 'sharp';
@@ -235,6 +235,41 @@ describe('an admin connects Claude and runs content work through it', () => {
     // One live note's index, by slug (a query value, never part of the path).
     const one = await tool(conn.access, 'check_search_index', { topic: slug });
     expect([one.isError ?? false, one.structuredContent.view.facts[0].label]).toEqual([false, 'Live notes indexed']);
+  });
+
+  it('imports a book’s contents only for the hash recorded beside the file, on the admin’s card; its chapters then change only there', async () => {
+    const shelf = `mcp-shelf-${run}`;
+    await change(conn.access, 'upsert_book', { slug: shelf, title: 'Shelf Book', edition: '1e', shortLabel: 'SH1', specialtyId: 'general-medicine' });
+    await change(conn.access, 'upsert_chapter', { book: shelf, number: 2, title: 'two', pages: { from: 9, to: 30 } });
+    const section = { number: 1, title: 'Basics', chapters: [{ number: 1, title: 'One', startPage: 1 }, { number: 2, title: 'Two', startPage: 11 }] };
+    const file = { schema: 1, slug: shelf, counts: { parts: 2, chapters: 3 }, source: { file: 'shelf.pdf' }, verification: { by: 'Dr Shelf' }, parts: [{ number: 1, title: 'Foundations', sections: [section] }, { number: 2, title: 'Practice', chapters: [{ number: 3, title: 'Three', startPage: 21 }] }] };
+    const hash = createHash('sha256').update(canonicalContents(BookContentsFile.parse(file))).digest('hex');
+    // A retyped file (one name differs) does not hash to the recorded hash; a broken one names its rule; neither gets a card.
+    const retyped = await tool(conn.access, 'import_book_contents', { file: { ...file, parts: [{ ...file.parts[0], title: 'Foundation' }, file.parts[1]] }, hash });
+    expect([retyped.isError, retyped.structuredContent.view.code, retyped._meta?.['skillrx/cardKey']]).toEqual([true, 'MCP_HASH_CHANGED', undefined]);
+    const broken = await tool(conn.access, 'import_book_contents', { file: { ...file, counts: { parts: 2, chapters: 4 } }, hash });
+    expect([broken.isError, broken.structuredContent.view.code]).toEqual([true, 'MCP_CONTENTS_INVALID']);
+    expect(JSON.stringify(broken.content)).toContain('counts.chapters');
+    // Learners will see it: the model's confirm alone is refused; the card's button imports it.
+    const asked = await tool(conn.access, 'import_book_contents', { file, hash });
+    expect(asked.structuredContent.view).toMatchObject({ kind: 'confirm', tier: 'live' });
+    expect(asked.structuredContent.view.facts).toEqual(expect.arrayContaining([{ label: 'File hash', value: hash }, { label: 'Checked against the print by', value: 'Dr Shelf' }, { label: 'Chapters', value: '3 (2 new, 1 changed)' }]));
+    const modelOnly = await tool(conn.access, 'confirm_change', { confirmationId: asked.structuredContent.view.confirmationId });
+    expect([modelOnly.isError, modelOnly.structuredContent.view.code]).toEqual([true, 'MCP_CONFIRM_ON_CARD']);
+    expect((await tool(conn.access, 'get_book_contents', { book: shelf })).structuredContent.view.subtitle).toBe('Contents never imported');
+    const done = await tool(conn.access, 'confirm_change', { confirmationId: asked.structuredContent.view.confirmationId, ...cardButton(asked._meta) });
+    expect(done.structuredContent.view.title).toBe('Done');
+    const shown = (await tool(conn.access, 'get_book_contents', { book: shelf })).structuredContent.view;
+    expect(shown.table.rows).toEqual([['1', 'Foundations', '1', '2'], ['2', 'Practice', '—', '1']]);
+    expect(shown.subtitle).toContain(hash.slice(0, 12));
+    const part = (await tool(conn.access, 'get_book_contents', { book: shelf, part: 1 })).structuredContent.view;
+    expect(part.table.rows).toEqual([['1', 'One', 'pp. 1–10', '1', '—'], ['2', 'Two', 'pp. 11–20', '1', '—']]);
+    // The same file again: nothing to confirm. A chapter saved on its own: refused before any card.
+    const again = await tool(conn.access, 'import_book_contents', { file, hash });
+    expect([again.isError, again.structuredContent.view.code]).toEqual([true, 'MCP_NOTHING_TO_CHANGE']);
+    const byHand = await tool(conn.access, 'upsert_chapter', { book: shelf, number: 2, title: 'By hand', pages: { from: 1, to: 2 } });
+    expect([byHand.isError, byHand.structuredContent.view.code]).toEqual([true, 'MCP_BOOK_IMPORTED']);
+    expect((await tool(conn.access, 'get_book_contents', { book: shelf, part: 1 })).structuredContent.view.table.rows[1][1]).toBe('Two');
   });
 
   it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {

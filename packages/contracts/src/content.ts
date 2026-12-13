@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { ContentId, PageRef, ReadBlock, ReadPageRef, Slug } from './content-blocks';
 import { ReadCard, ReadQuestion, ReadTopicSegment, TopicDocument, TopicDocumentShape } from './content-document';
+import { BookContentsFile } from './book-contents';
+import { ContentsImportBody, ContentsImportResult, ContentsPreview, StoredBookContents } from './book-contents-import';
 import { route } from './route';
 
 export * from './content-blocks';
@@ -219,6 +221,15 @@ export const contentRoutes = {
 
   upsertBook: route({ method: 'PUT', path: `${admin}/books/:slug`, params: SlugParams, body: UpsertBookBody, response: AdminBook, admin: true }),
   upsertChapter: route({ method: 'PUT', path: `${admin}/books/:slug/chapters/:number`, params: ChapterParams, body: UpsertChapterBody, response: AdminChapter, admin: true }),
+  /** The book's contents as stored: parts, sections, every chapter. */
+  bookContents: route({ method: 'GET', path: `${admin}/books/:slug/contents`, params: SlugParams, response: StoredBookContents, admin: true }),
+  /** What importing this contents file would change. Writes nothing. */
+  previewContents: route({ method: 'POST', path: `${admin}/books/:slug/contents/preview`, params: SlugParams, body: BookContentsFile, response: ContentsPreview, admin: true, bodyLimit: CONTENT_DOCUMENT_BODY_LIMIT }),
+  /**
+   * Imports the file, in one transaction. `409 CONFLICT` when `hash` is not this file's, or when the stored contents
+   * are no longer the ones the preview answered `base` for: preview again.
+   */
+  importContents: route({ method: 'PUT', path: `${admin}/books/:slug/contents`, params: SlugParams, body: ContentsImportBody, response: ContentsImportResult, admin: true, bodyLimit: CONTENT_DOCUMENT_BODY_LIMIT }),
   listTopics: route({ method: 'GET', path: `${admin}/topics`, response: AdminTopicList, admin: true }),
   audit: route({ method: 'GET', path: `${admin}/audit`, response: AuditList, admin: true }),
 
