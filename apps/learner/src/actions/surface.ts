@@ -22,6 +22,21 @@ export interface LitLabel {
   label: string;
 }
 
+/** A question of the note put in front of the doctor in Ask Rx's conversation. */
+export interface OpenCheck {
+  /** The event that opened it: undoing that event closes it, while it is unanswered. */
+  id: string;
+  questionId: string;
+  /** The turn of Rx's whose answer offered it; null when the doctor asked for it themselves. */
+  turn: string | null;
+}
+
+/** Where an opened check goes: Ask Rx's conversation, while it is open (`useRxChecks`). */
+export interface CheckPort {
+  open(check: OpenCheck): void;
+  close(id: string): void;
+}
+
 /**
  * What an action may do to the reader (ADR-0009 §2): the handlers know only this, the reading view implements it, and
  * tests drive the dispatcher with a fake. It grows with the actions (a panel, the stage, a check); nothing is here
@@ -47,4 +62,9 @@ export interface ReaderSurface {
   /** Plays seconds `from` to `to` of a video of this note in its own player, bringing it into view. */
   playRange(block: string, from: number, to: number): void;
   stopVideo(block: string): void;
+  /** Whether the note, as this doctor is shown it, has this question. */
+  hasQuestion(questionId: string): boolean;
+  /** Puts the question in front of the doctor, to answer by their own tap; `closeCheck(id)` takes it away while it is unanswered. */
+  openCheck(check: OpenCheck): void;
+  closeCheck(id: string): void;
 }

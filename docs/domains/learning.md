@@ -657,9 +657,42 @@ new question stops a card that is playing. Rx never starts a video by itself: th
 "Let Rx move the screen" on, its step at a video only brings it into view; a step the doctor takes plays it. Stop,
 Done or closing Ask Rx stops the video. On a phone a grant that fails shows "The video won’t load right now. Here is
 the answer in words." and "Try again"; offline uses the video's own words. A show that only plays a video has no
-"Marks go when you finish." line. **Not built:** "Check me" and "More" (slice 5), "Keep them". **Known:** going back a
+"Marks go when you finish." line. **Not built:** "More" under an answer (it waits for a board of the open menu), "Keep them". **Known:** going back a
 step from the video leaves it playing; the zoom viewer does not show the lit label; a show is not laid out again when
 the window changes from wide to narrow; a lit legend row can sit under the strip on a short tablet on its side.
+
+**Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
+`reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected
+line (`check` on the openers and on an ask: the question's id and the block it sits at). The app asks the dispatcher
+first (`dispatcher.check`): the row "Check me on this" under the opening questions, and the button "Check me" beside
+"Show me" under an answer, are there only when the note has that question where this doctor may read it now. A tap
+ends whatever Rx is showing in the note (as Stop does), then dispatches `check.run` (by the doctor from the opening
+row; by Rx, with its turn, from an answer), which reaches the conversation through the reader's `checkPort`: the
+doctor's side says what they tapped, then the question is a card as wide as the conversation, placed by when it was
+opened (`itemsOf` orders turns and checks by time, so a card never moves under a later question). It costs no Rx
+answer and is offered even when the day's 30 are used (the limit line then stays under the card). **Rx never answers
+it.** The doctor picks, says Guessing or Sure as for any question (canon 07), and the pick goes by the note's own
+answer route (`useAnswers`, phase `note`) with an attempt id the card keeps (`Check.mine`): the meter, the marks, the
+misses and the waiting-on-the-device rules are the note's. A card shows only what became of its own pick
+(`ownAnswer`), and keeps its verdict (`Check.result`) when the same question is answered again in another card or in
+the note; so it opens fresh whatever was answered before. Right: "Right. {option}." with the note's "why it is
+right". Wrong: "Not quite. Have another look, or see why." with **Why?** and **Try again**, and the right option is
+not marked in the card. "Why?" marks it and gives the note's line for the doctor's pick and its "why it is right", in
+the same card; "Try again" is the same question afresh (a practice retry: the server's counted answer decides the
+marks). Asked for again while unanswered, the earlier card goes. As a card opens, and as its verdict lands, the
+keyboard and the screen reader are put on it, and a verdict out of sight is scrolled up under the option above it.
+The line the doctor asked about stays lit in the note until a question is sent. "Ask next" is not shown after a
+check (the server sends none for one). Undoing the action closes a check that was never answered (no control undoes
+it yet, R1-49). A pick refused at the free limit puts back the answer the server graded before, in the note's card
+too. **Known:** the note's own card for the same question shows the latest answer as it always does, so after a
+wrong pick in a check it marks the right option and offers "See why" before the doctor taps "Why?" (left as it is,
+design's call 13 Dec: a check is asked beside the open note, whose own lines give the answer anyway; a closed-book
+check would mean covering the note, and a board); a pick made while another pick of the same question is still on its
+way is not sent, and the card stays open for a second tap; more than 30 practice answers in ten minutes are refused
+by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
+arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their
+letters, as everywhere a question is asked; Space does not pick an option on the web, only Enter (every question);
+`check.run` dispatched with Ask Rx closed is recorded as done and opens nothing (only Ask Rx dispatches it today).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place

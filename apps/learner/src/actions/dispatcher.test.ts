@@ -1,7 +1,7 @@
 import type { Action, ActionOrigin, ActionPlace, RxAnchor } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { createDispatcher } from './dispatcher';
-import type { Found, LitLabel, OverlayMark, ReaderSurface } from './surface';
+import type { Found, LitLabel, OpenCheck, OverlayMark, ReaderSurface } from './surface';
 
 const TURN = '7b0d7d4e-52a5-4d53-9f0c-0d1f0a3f6c11';
 const RX: ActionOrigin = { by: 'rx', turn: TURN };
@@ -10,12 +10,13 @@ const DOCTOR: ActionOrigin = { by: 'doctor' };
 
 /**
  * A reader that only writes down what it was asked to do: blocks b1…b4, of which b4 is past the meter's limit. b2 is a
- * labelled picture with labels l1 and l2, b3 a video with chapter c2.
+ * labelled picture with labels l1 and l2, b3 a video with chapter c2. The note has one question, q1.
  */
 function fake() {
   const log: string[] = [];
   const marks = new Map<string, OverlayMark>();
   const labels = new Map<string, LitLabel>();
+  const checks = new Map<string, OpenCheck>();
   let at: ActionPlace | null = { block: 'b1' };
   const surface: ReaderSurface = {
     topic: () => 'fever-of-unknown-origin',
@@ -36,11 +37,14 @@ function fake() {
     hideLabel: (id) => void labels.delete(id),
     playRange: (block, from, to) => void log.push(`play ${block} ${from}-${to}`),
     stopVideo: (block) => void log.push(`stop ${block}`),
+    hasQuestion: (id) => id === 'q1',
+    openCheck: (c) => void checks.set(c.id, c),
+    closeCheck: (id) => void checks.delete(id),
   };
   let clock = Date.parse('2026-12-13T12:00:00.000Z');
   let n = 0;
   const d = createDispatcher({ surface, now: () => clock, newId: () => `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}` });
-  return { d, log, marks, labels, wait: (ms: number) => (clock += ms), setPlace: (p: ActionPlace | null) => (at = p) };
+  return { d, log, marks, labels, checks, wait: (ms: number) => (clock += ms), setPlace: (p: ActionPlace | null) => (at = p) };
 }
 
 const open = (block: string, part?: string, topic?: string): Action => ({ name: 'reader.open', input: { anchor: { block, ...(part ? { part } : {}) }, ...(topic ? { topic } : {}) } });
@@ -211,5 +215,26 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     // Nor the way to stop a video Rx started.
     expect(d.undo(playing.id)).toMatchObject({ result: 'undone' });
     expect(log.at(-1)).toBe('stop b3');
+  });
+
+  it('puts a question of the note in front of the doctor, for a tap and for Rx alike, and closes it on undo', () => {
+    const { d, checks } = fake();
+    const check = (questionId: string, block = 'b1'): Action => ({ name: 'check.run', input: { questionId, anchor: { block } } });
+    const e = d.dispatch(check('q1'), RX);
+    expect(e).toMatchObject({ action: 'check.run', result: 'done', anchor: { block: 'b1' } });
+    expect([...checks.values()]).toEqual([{ id: e.id, questionId: 'q1', turn: RX.turn }]);
+    const own = d.dispatch(check('q1'), DOCTOR);
+    expect(own.result).toBe('done');
+    expect(checks.get(own.id)).toEqual({ id: own.id, questionId: 'q1', turn: null });
+    expect(d.undo(e.id)?.result).toBe('undone');
+    expect(checks.has(e.id)).toBe(false);
+    expect(checks.size).toBe(1);
+  });
+
+  it('refuses a check on a question the note does not have, or one that sits past the limit', () => {
+    const { d, checks } = fake();
+    expect(d.dispatch({ name: 'check.run', input: { questionId: 'q9', anchor: { block: 'b1' } } }, RX)).toMatchObject({ result: 'refused', code: 'ACTION_REFUSED_ANCHOR' });
+    expect(d.dispatch({ name: 'check.run', input: { questionId: 'q1', anchor: { block: 'b4' } } }, RX)).toMatchObject({ result: 'refused', code: 'ACTION_REFUSED_ACCESS' });
+    expect(checks.size).toBe(0);
   });
 });

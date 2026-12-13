@@ -20,10 +20,12 @@ import { SelectionBar } from './SelectionBar';
 import { createSelectionStore } from './selectionStore';
 import { litOf, RX_STRIP_ID, stripOf, wordsAt } from './showMe';
 import { useAskRx } from './useAskRx';
+import { useRxChecks, type CheckData } from './useRxChecks';
 import { useShowMe } from './useShowMe';
 import type { ReaderActions } from '../useReaderActions';
 
 const WEB = Platform.OS === 'web';
+const NONE: readonly never[] = [];
 
 interface Args {
   slug: string;
@@ -34,6 +36,8 @@ interface Args {
   ids: readonly string[];
   /** The note's actions (ADR-0009): every move of the screen and every mark of Rx's goes through its dispatcher. */
   actions: ReaderActions;
+  /** The note's questions and the doctor's answers, for "Check me". */
+  checks: CheckData;
   /** Ask Rx is about to open on this block (`beside`: as the side panel, which moves the column). */
   onOpen: (blockId: string, beside: boolean) => void;
   /** Loads the note again ("Ask again on the new note"). */
@@ -48,14 +52,15 @@ interface Args {
  * strip that walks the doctor through them. The reader places what this returns and tells it of scrolls and touches;
  * it keeps the reader's own render out of the selection's way. Whatever moves the note here is an action (ADR-0009).
  */
-export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onReload, covered }: Args) {
+export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
   const [store] = useState(createSelectionStore);
   const rx = useAskRx(slug);
   // The part Ask Rx opened on stays tinted until the question is sent: after that the quote in the conversation says
-  // it, and a tint left in the note would read as one of Rx's marks without a number.
+  // it, and a tint left in the note would read as one of Rx's marks without a number. A check opened before any
+  // question leaves it lit: it is the line the doctor is being checked on (board Rx2CheckTablet).
   const unasked = !!rx.convo && rx.convo.turns.length === 0;
   const asked = rx.convo && unasked ? anchorKey(rx.convo.picked.anchor) : null;
   // A phone's sheet steps aside while the doctor looks at a section an answer came from: its name, until they go back.
@@ -63,6 +68,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onRel
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
+  const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;
   /** A number of Rx's in the note was tapped: that step, of the answer on show. */
@@ -229,6 +235,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onRel
         onPlay={sm.play}
         onShow={startShow}
         onSource={go}
+        checks={checks}
         onReload={reload}
         onClose={close}
       />

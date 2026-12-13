@@ -1,5 +1,6 @@
 import type { RxAsk, RxPart } from '@skillrx/contracts';
 import type { Picked } from './anchor';
+import type { Check } from './checks';
 
 /**
  * One conversation with Rx about a selected line (boards "Ask Rx, richer"): the turns, what each shows, and what the
@@ -22,7 +23,11 @@ export interface Conversation {
   picked: Picked;
   /** The opening questions; null while they are on their way. */
   openers: string[] | null;
+  /** A question of the note that teaches the selected line ("Check me on this"); null: none to offer. */
+  check: { questionId: string; block: string | null } | null;
   turns: Turn[];
+  /** The checks opened in this conversation, among the turns (`checks.ts`). */
+  checks: Check[];
   draft: string;
   /** The server said, as the conversation opened, that the day's answers are used (`left` 0). */
   spent: boolean;
@@ -89,7 +94,7 @@ export function composerOf(c: Conversation, noteVersion: number, online: boolean
   return {
     value: kept ? last!.question : c.draft,
     disabled: !online || kept || view === 'changed' || view === 'reading' || c.spent,
-    placeholder: c.turns.some(answered) ? 'Ask a follow-up…' : 'Ask about this…',
+    placeholder: c.turns.some(answered) || c.checks.length > 0 ? 'Ask a follow-up…' : 'Ask about this…',
   };
 }
 

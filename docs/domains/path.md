@@ -245,7 +245,7 @@ every number:
 
 Plan with Rx lets a doctor set the minutes of particular days to come (a day off, a short night, a long Sunday) and
 choose one topic or one part of the book to read first. The planner can do both since R1-47, and the settings
-("Your weeks", below; R1-54) fill these inputs. With neither set, the planner gives exactly what it gave before,
+("Your weeks", below; R1-55) fill these inputs. With neither set, the planner gives exactly what it gave before,
 which `equivalence.test.ts` holds against a kept copy of the planner as it was (`domain/testkit/one-number/`, main
 at f1c76f6; delete both with the first change that is meant to move a plan without settings).
 
@@ -260,7 +260,7 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
 - **A day is judged by nothing that comes after it.** The count of a day uses the minutes of the days up to it and
   no later day's (the days a long note still had to run after it was finished are counted at the daily time). So a
   setting for a day to come moves neither a day gone by nor today's count (review of PR 78, H2).
-- **What the settings service owed is built** (R1-54, "Your weeks" below): `set` only up to the exam date; `firsts`
+- **What the settings service owed is built** (R1-55, "Your weeks" below): `set` only up to the exam date; `firsts`
   oldest first with a part resolved to its topics' slugs; the Library browsing another subject passes no `firsts`;
   the switch preview keeps the days and drops what was chosen first; engagement sends nothing on a day off; Rx's
   reason and the Path's pace line have words for a chosen topic and for set days. Still open: `dayOff` on the wire
@@ -313,7 +313,7 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
   - After a choice of what to read first, a doctor who is already behind is asked the topics after the first N of
     the new order (N the count), not after the very topics they owe: the count is of topics, not of which.
   - No history of the daily time is in the planner itself; the settings keep one (`daily_history`) and pass it as
-    `set`. It starts with R1-54: a change of the daily time made before it is not known.
+    `set`. It starts with R1-55: a change of the daily time made before it is not known.
   - The days a long note finished early is credited for are counted at the daily time once they lie after the
     finish, whatever those days are set to (a day off after it counts as a day; the price of judging no day by
     what comes after it).
@@ -329,7 +329,7 @@ counts the path's topics done and its percent (every published topic; never a we
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
 break Today) and the streak; `firstMock` comes from the preview rule below.
 
-## Your weeks (Plan with Rx, the settings: ADR-0018, R1-54)
+## Your weeks (Plan with Rx, the settings: ADR-0018, R1-55)
 
 **The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
 first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
