@@ -136,8 +136,9 @@ export const savedRoutes = {
   /**
    * Undo of the remove just made (the toast "Removed from Saved." with Undo): the item comes back as it was, with its
    * line, label and first-saved time, also when the note no longer has it (`changed`). Only the item removed last can
-   * come back, and not once its section or question was saved again: then 404 NOT_FOUND. An item that is not removed
-   * is returned as it is. At the limit: 409 SAVED_LIMIT. Until then a removed item keeps its id: a `PATCH` to it is
+   * come back, for a day, and not once its section or question was saved again: then 404 NOT_FOUND (saved again under
+   * this same id: 200 with that new save, which has none of the old line or label). An item that is not removed is
+   * returned as it is. At the limit: 409 SAVED_LIMIT. Until then a removed item keeps its id: a `PATCH` to it is
    * NOT_FOUND, and its id sent with a `PUT` for something else is CONFLICT.
    */
   restore: route({ method: 'POST', path: '/v1/saved/items/:id/restore', params: Id, response: SavedItemResponse, auth: true }),

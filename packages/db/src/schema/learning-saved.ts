@@ -31,8 +31,8 @@ export const savedLabels = learning.table(
  * anchor: saving it again changes its label and line. `title` and `topic_title` are as they were when saved (shown
  * when the live note no longer has the anchor); no note text is kept. `topic_slug` is content's slug, carried without
  * a foreign key: contexts never join each other's tables. Removing an item sets `removed_at`, so the remove can be
- * undone (boards SavedMoreStatesRemove): only the item removed last is kept that way, and saving its section or
- * question again replaces it. A removed row is never listed, counted or searched.
+ * undone (boards SavedMoreStatesRemove): only the item removed last is kept that way, for a day, and saving its section
+ * or question again replaces it. A removed row is never listed, counted or searched.
  */
 export const savedItems = learning.table(
   'saved_items',

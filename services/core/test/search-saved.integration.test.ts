@@ -156,6 +156,11 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
     expect(secret.length).toBeGreaterThan(4);
     for (const words of secret) expect(JSON.stringify(r.json)).not.toContain(words);
     expect(r.json.saved.partial).toBe(false);
+    // A removed item is searched no more; the undo of the remove brings it back into the search.
+    expect((await remove(q)).status).toBe(200);
+    expect(await found(asked)).toEqual([]);
+    expect((await call('POST', routes.saved.restore.path.replace(':id', q))).status).toBe(200);
+    expect((await search(asked)).json.saved.items).toHaveLength(1);
     expect((await remove(q)).status).toBe(200);
     expect(await found(asked)).toEqual([]);
   });

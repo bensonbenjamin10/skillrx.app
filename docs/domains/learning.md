@@ -19,7 +19,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
-| `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most); never listed, counted, changed or searched. |
+| `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
 each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels) and `0036` (`saved_items.removed_at`), generated.
@@ -433,9 +433,9 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
 | | the id of an item the caller removed, same section or question | a new save: new first-saved time, nothing of the removed one carried |
 | | the id of an item the caller removed, another section or question | `CONFLICT` (the removed item keeps its id) |
 | `PATCH` item | not the caller's, absent or removed | `NOT_FOUND` |
-| restore item | removed | back as it was; at 300 `SAVED_LIMIT` |
+| restore item | removed, within a day | back as it was; at 300 `SAVED_LIMIT` |
 | | not removed | returned as it is |
-| | not the caller's, never saved, or gone for good | `NOT_FOUND` |
+| | not the caller's, never saved, removed more than a day ago, or gone for good | `NOT_FOUND` |
 | `DELETE` item or label | not there (or not the caller's) | `{ removed: true }`, nothing changes |
 | `POST` label | the caller's, in use | returned unchanged, before the count |
 | | the caller's, deleted · another doctor's id | `CONFLICT` |
@@ -448,8 +448,8 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   come back under it when the delete is undone (`POST …/restore`), also when an item was changed or saved again with
   no label meanwhile (that is how it showed; only another label replaces the one underneath). Only the last delete can be undone: deleting a
   label removes the one deleted before it for good, and the foreign key then clears it from its items.
-- **Removing an item can be undone** (boards SavedMoreStatesRemove: the toast "Removed from Saved." with Undo; the
-  boards were approved on 13 Dec 2026). `DELETE` keeps the row with `removed_at` set; from then on it is not listed,
+- **Removing an item can be undone** (boards SavedMoreStatesRemove: the toast "Removed from Saved." with Undo;
+  approved by Benson on 13 Dec 2026, 12:39 IST, "Approve all" on the Saved-states card). `DELETE` keeps the row with `removed_at` set; from then on it is not listed,
   counted in the 300, changed (`PATCH` is `NOT_FOUND`) or searched. `POST …/items/:id/restore` brings it back as it
   was: its id, line, label, saved words and first-saved time, so it returns to its old place in the list. The note is
   not asked, so an item the note no longer has comes back too (`changed`), which a second `PUT` could not do. Only
@@ -457,7 +457,13 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   removed row at most. Saving the same section or question again is a new save (new first-saved time, top of the
   list) and ends the undo. A removed item whose label was deleted meanwhile comes back unlabelled, and under the
   label if that delete is undone. At 300 saved an undo is `SAVED_LIMIT` (the same count as a save, without items of
-  notes that are not live). The removed row has no time limit of its own: it goes with the doctor's next remove.
+  notes that are not live; an undo of an item whose own note is not live is refused there too, although it would
+  show nothing more: rare, and recorded). **An undo works for a day** (`REMOVED_KEPT_MS`): every write under the
+  doctor's lock (a save, change, remove or undo of an item; a new, deleted or restored label) first deletes what was
+  removed more than a day ago, so a late undo is `NOT_FOUND`. A doctor who never writes to Saved again keeps that one
+  row until then: account deletion must clear it with the rest. An undo sent for an id that was since saved again
+  for the same section or question answers that new save (200), without the old line or label. No board yet says
+  what the app shows when an undo is refused (`NOT_FOUND`, `SAVED_LIMIT`).
 - A save of a topic that is not live is `NOT_FOUND`; a block that is not in the live note is `VALIDATION_FAILED`; a
   question that is not in it is `NOT_FOUND` (the same answers as a position save and an answer). There is no depth
   check: a save holds no note text, and the app only offers what the doctor has on screen.
@@ -469,7 +475,7 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   in another section), send a new id, and offer to remove a `changed` row. `fromBlock` is as it was at the save and is
   not checked against the live note: open the note there only while `sectionAt(blocks, fromBlock)` is still the
   item's `anchor`, otherwise at the anchor. The boards for a `changed` row, saving a question, a long title, `hidden` items and Remove
-  with Undo are approved (13 Dec 2026; project files `skillrx/design/reviews/saved-more-states/spec.md`). Undo is
+  with Undo are approved (13 Dec 2026, 12:39 IST; rules in project files `skillrx/design/reviews/saved-more-states/spec.md`). Undo is
   `POST …/restore`, never a second `PUT`. A saved item carries the standing, not the option the doctor picked.
 - A signed-in doctor can save in any live note, as they can open any live note (`GET /v1/topics/:slug`): a save
   answers with a heading or a stem and nothing else, and asks no meter (recorded for the product seat: a save is not

@@ -136,6 +136,8 @@ describe('Saved (R1-22): a remove can be undone, and the item is back as it was'
     const at = (await rows()).find((r) => r.id === opening.id)!.removed_at as Date;
     expect((await remove(opening.id)).json).toEqual({ removed: true });
     expect((await rows()).find((r) => r.id === opening.id)!.removed_at).toEqual(at);
+    // A remove of something that is not saved clears nothing: the undo is still there.
+    expect((await remove(randomUUID())).json).toEqual({ removed: true });
     expect((await undo(opening.id)).json.item).toEqual(opening);
   });
 
@@ -170,6 +172,7 @@ describe('Saved (R1-22): a remove can be undone, and the item is back as it was'
     const same = (await section('b-kinds', {}, fresh)).json.item;
     expect(same).toMatchObject({ id: fresh, line: null, fromBlock: 'b-kinds' });
     expect(Date.parse(same.savedAt)).toBeGreaterThan(Date.parse(again.savedAt));
+    expect((await undo(fresh)).json.item).toEqual(same); // a late undo of that id answers the new save, not the old line
     // A removed item keeps its id: sent for something else it is refused, and the undo is still there.
     await remove(fresh);
     expect(code(await section('b-steps', {}, fresh))).toBe('CONFLICT');
@@ -214,6 +217,9 @@ describe('Saved (R1-22): a remove can be undone, and the item is back as it was'
     await remove(last.id, tok);
     expect((await section('b-steps', {}, randomUUID(), tok)).status).toBe(200); // the removed one takes no room
     expect(code(await undo(last.id, tok))).toBe('SAVED_LIMIT');
+    // Saving the removed one again is refused at the limit too, and that refusal does not end the undo.
+    expect(code(await section('b-open', {}, randomUUID(), tok))).toBe('SAVED_LIMIT');
+    expect((await rows(id)).filter((r) => r.removed_at).map((r) => r.id)).toEqual([last.id]);
     expect((await list(tok)).items).toHaveLength(SAVED_ITEMS_MAX);
     // Room is made without a remove (which would end the undo): one item's note is no longer live, so it does not count.
     await sql`update learning.saved_items set topic_slug = ${`gone-${run}`} where doctor_id = ${id} and anchor_id = 'q-old-1'`;
@@ -222,28 +228,51 @@ describe('Saved (R1-22): a remove can be undone, and the item is back as it was'
     expect((await list(tok)).items).toHaveLength(SAVED_ITEMS_MAX);
   });
 
-  it('9. an undo that meets a save again or another remove ends as one or the other, never an error', async () => {
+  it('9. an undo works for a day: what was removed longer ago is gone for good at the doctor\u2019s next write', async () => {
+    await remove(use.id);
+    await sql`update learning.saved_items set removed_at = now() - interval '23 hours' where id = ${use.id}`;
+    expect((await undo(use.id)).json.item).toMatchObject({ id: use.id });
+    await remove(use.id);
+    await sql`update learning.saved_items set removed_at = now() - interval '25 hours' where id = ${use.id}`;
+    expect(await ids(other)).toBeDefined(); // a read, or another doctor's write, clears nothing
+    expect((await rows()).map((r) => r.id)).toContain(use.id);
+    expect(code(await undo(use.id))).toBe('NOT_FOUND');
+    expect((await rows()).map((r) => r.id)).not.toContain(use.id);
+    // Any write of the doctor clears it, a label's too.
+    await remove(opening.id);
+    await sql`update learning.saved_items set removed_at = now() - interval '2 days' where id = ${opening.id}`;
+    expect((await call('PATCH', label(exam), { colour: 'teal' })).status).toBe(200);
+    expect((await rows()).map((r) => r.id)).toContain(opening.id); // a rename or recolour takes no lock: not a clearing write
+    expect((await call('PATCH', item(what.id), { line: 'still mine' })).status).toBe(200);
+    expect((await rows()).map((r) => r.id)).not.toContain(opening.id);
+  });
+
+  it('10. an undo that meets a save again or another remove ends as one or the other, never an error', async () => {
     const repo = app.get<Saved>(SAVED);
     const who = (await call('GET', '/v1/me', undefined, other)).json.id as string;
     const base = { doctorId: who, kind: 'section' as const, topicSlug: slug, anchorId: 'h-what', fromBlock: 'b-kinds', topicTitle: TITLE, title: 'What a fixture is', line: null, labelId: null, topicVersion: 1 };
+    await sql`delete from learning.saved_items where doctor_id = ${who}`;
     const ends = new Set<string>();
     for (let i = 0; i < 60; i++) {
-      const [id, next] = [randomUUID(), randomUUID()];
+      const [id, next, bystander] = [randomUUID(), randomUUID(), randomUUID()];
       await repo.save({ ...base, id }, SAVED_ITEMS_MAX, new Date());
+      await repo.save({ ...base, id: bystander, anchorId: 'h-use', title: 'How a fixture is used' }, SAVED_ITEMS_MAX, new Date());
       await repo.remove(id, who, new Date());
-      const [back, met] = await Promise.all([
-        repo.restore(id, who, SAVED_ITEMS_MAX),
-        i % 2 ? repo.save({ ...base, id: next, line: 'again' }, SAVED_ITEMS_MAX, new Date()) : repo.remove((await ids(other))[0]!, who, new Date()),
-      ]);
-      ends.add(back.kind);
-      if (met) expect(met.kind).toBe('saved');
-      // Whichever came first, the section is saved at most once and at most one removed row is kept.
+      const [back, met] = await Promise.all([repo.restore(id, who, SAVED_ITEMS_MAX), i % 2 ? repo.save({ ...base, id: next, line: 'again' }, SAVED_ITEMS_MAX, new Date()) : repo.remove(bystander, who, new Date())]);
+      ends.add(`${i % 2 ? 'save' : 'remove'}:${back.kind}`);
       const now = await rows(who);
-      expect(now.filter((r) => !r.removed_at && (r.id === id || r.id === next)).length).toBeLessThanOrEqual(1);
-      expect(now.filter((r) => r.removed_at).length).toBeLessThanOrEqual(1);
-      await sql`delete from learning.saved_items where doctor_id = ${who} and anchor_id = 'h-what'`;
-      if (!(await ids(other)).length) await repo.save({ ...base, id: randomUUID(), anchorId: 'h-use', title: 'How a fixture is used' }, SAVED_ITEMS_MAX, new Date());
+      const keptIds = now.filter((r) => !r.removed_at).map((r) => r.id).sort();
+      const removedIds = now.filter((r) => r.removed_at).map((r) => r.id);
+      if (met) {
+        // The undo first: the save again lands on the item that came back. The save first: the removed one is gone, the undo finds nothing.
+        expect(met).toMatchObject({ kind: 'saved', item: { id: back.kind === 'restored' ? id : next, line: 'again' } });
+        expect([keptIds, removedIds]).toEqual([[bystander, back.kind === 'restored' ? id : next].sort(), []]);
+      } else {
+        // The other remove always ends as the one removed row; the first item is back only if its undo came first.
+        expect([keptIds, removedIds]).toEqual([back.kind === 'restored' ? [id] : [], [bystander]]);
+      }
+      await sql`delete from learning.saved_items where doctor_id = ${who}`;
     }
-    expect([...ends].every((k) => ['restored', 'absent'].includes(k))).toBe(true);
+    expect([...ends].every((k) => /^(save|remove):(restored|absent)$/.test(k))).toBe(true);
   });
 });

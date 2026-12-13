@@ -68,7 +68,8 @@ export interface Saved {
   remove(id: string, doctorId: string, now: Date): Promise<void>;
   /**
    * Undoes the remove: the item is back with its line, label, words and first-saved time (one that is not removed is
-   * returned as it is). `limit`: `max` items are saved already.
+   * returned as it is). `limit`: `max` items are saved already. `absent` also when it was removed more than a day
+   * ago: every write of the doctor clears such a row first.
    */
   restore(id: string, doctorId: string, max: number): Promise<RestoreItemResult>;
   /** The id already the caller's label in use: returned unchanged, before the count. A new one at `max`: `limit`. */

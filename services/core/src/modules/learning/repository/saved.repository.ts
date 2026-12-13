@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { SavedKind, SavedLabelColour } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { savedItems, savedLabels } from '@skillrx/db/schema/learning';
-import { and, asc, count, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ChangeResult, NewItem, NewLabelResult, RestoreItemResult, RestoreResult, Saved, SaveResult, StoredItem, StoredLabel } from './saved';
 
@@ -10,6 +10,8 @@ type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's saved items and labels (the limits, and a label's use while it is deleted). */
 const SAVED_LOCK = 2301;
+/** How long a removed item can still be brought back. The board's Undo lasts seconds; a day covers a send that waited offline. */
+export const REMOVED_KEPT_MS = 24 * 60 * 60 * 1000;
 
 /** Kind and colour were checked by the contract (and by check constraints) before they were written. */
 const toItem = (r: typeof savedItems.$inferSelect): StoredItem => ({ ...r, kind: r.kind as SavedKind });
@@ -33,6 +35,8 @@ export class DrizzleSaved implements Saved {
   private locked<T>(doctorId: string, work: (tx: Tx) => Promise<T>): Promise<T> {
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(${SAVED_LOCK}, hashtext(${doctorId}))`);
+      // Removed means removed: what was removed more than a day ago goes for good at the doctor's next write, an undo included.
+      await tx.delete(savedItems).where(and(removed(doctorId), lt(savedItems.removedAt, new Date(Date.now() - REMOVED_KEPT_MS))));
       return work(tx);
     });
   }
