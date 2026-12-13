@@ -193,8 +193,8 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
   transaction, returns how many rows it deleted itself (not those the database removes with them), and removes
   nothing when run again or for an id that holds nothing; they run in any order.
 - **An eraser waits for the doctor's own writes.** A phone whose access token still has minutes to live can go on
-  reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its three
-  (reports, asks, saved), so such a write waits for the erasure instead of failing it (a beat landing between the
+  reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its four
+  (reports, asks, saved, highlights), so such a write waits for the erasure instead of failing it (a beat landing between the
   deletes would otherwise hold its day in place: PR 72 review, M1). What the write then adds is what the deletion's
   second pass is for.
 - **What happens to every table is written down in `services/core/test/erasure.integration.test.ts`**, which names
@@ -207,7 +207,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | --- | --- | --- |
 | identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
 | path | `profiles`, `goal_changes` | nothing |
-| learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels | nothing |
+| learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
 | engagement | `reminders` | nothing |
 | messaging | `push_devices` | nothing |

@@ -120,6 +120,18 @@ export function selectedLine(b: Block, sel: Selection): { ok: true; line: string
   return line ? { ok: true, line } : { ok: false };
 }
 
+/**
+ * A place a doctor's highlight sits on (R1-51), judged as a selection is. `ok: false`: the block has no such part,
+ * cell or range. `words`: the words under a range, which the service fingerprints so a later version can be asked
+ * whether it still has them there; null without a range (a whole block, row, item, label or step is its own place:
+ * it is there for as long as the note has it, whatever is edited inside it).
+ */
+export function placeWords(b: Block, sel: Selection): { ok: true; words: string | null } | { ok: false } {
+  const cut = selectedLine(b, sel);
+  if (!cut.ok) return { ok: false };
+  return { ok: true, words: sel.range === null ? null : cut.line };
+}
+
 /** The ids of a block's text parts, in reading order (rows, items, points, nodes). */
 export const partOrder = (b: Block): string[] => [...new Set(partTexts(b).map((p) => p.part).filter((x): x is string => x !== null))];
 
