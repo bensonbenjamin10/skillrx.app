@@ -26,10 +26,10 @@ export function readableIndex(ids: readonly string[], m: Pick<TopicMeter, 'state
 /** "5 min" of free reading left, rounding up: a doctor with 10 s left still has "1 min". */
 export const minutesLeftOf = (remainingSeconds: number): number => Math.max(0, Math.ceil(remainingSeconds / 60));
 
-/** A space that never breaks a line: "6 am" stays on one line. */
+/** A space that never breaks a line: "4 am" stays on one line. */
 export const NBSP = '\u00a0';
 
-/** "6 am", "6:30 am", "12 pm" on this device's clock; the number and "am" never split across lines. */
+/** "4 am", "6:30 am", "12 pm" on this device's clock; the number and "am" never split across lines. */
 export function clockLabel(d: Date): string {
   const h = d.getHours();
   const m = d.getMinutes();
@@ -37,7 +37,7 @@ export function clockLabel(d: Date): string {
   return `${hour12}${m ? `:${String(m).padStart(2, '0')}` : ''}${NBSP}${h < 12 ? 'am' : 'pm'}`;
 }
 
-/** When free time comes back: "tomorrow at 6 am", "today at 6 am", or a date for anything further. */
+/** When free time comes back: "tomorrow at 4 am", "today at 4 am", or a date for anything further. */
 export function whenBack(resetsAt: string | null, now: Date): string | null {
   if (!resetsAt) return null;
   const at = new Date(resetsAt);
@@ -50,7 +50,7 @@ export function whenBack(resetsAt: string | null, now: Date): string | null {
 
 /**
  * The one sentence for when free reading comes back (round 2, A37), the same on Today, in the plans and where a note
- * stops: "Free reading is back tomorrow at 6 am" ("today at 6 am" only between midnight and the reset).
+ * stops: "Free reading is back tomorrow at 4 am" ("today at 4 am" only between midnight and the reset).
  */
 export function freeResetLabel(resetsAt: string | null, now: Date): string {
   const back = whenBack(resetsAt, now);
@@ -125,7 +125,7 @@ export function skipOffer(settled: boolean, m: Pick<Meter, 'state'> | null, tast
 
 /**
  * The line where a note stops at the limit. A note with nothing open says when it opens again from the meter's reset
- * ("…with free reading today at 6 am" between midnight and the reset, "tomorrow at 6 am" after it), never assuming
+ * ("…with free reading today at 4 am" between midnight and the reset, "tomorrow at 4 am" after it), never assuming
  * tomorrow.
  */
 export function limitEndLine(nothingOpen: boolean, resetsAt: string | null, now: Date): string {

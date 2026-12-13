@@ -97,11 +97,11 @@ every number:
    move in. A finished topic sits on the day it was finished (`day`, counted from the day the plan started:
    `plan_started_at`, the last switch, else `completed_at`). A topic finished before that day (on an earlier plan)
    stays finished and takes no day.
-   **The plan's day is the doctor's reading day** (`readingDate`, `packages/contracts`): it turns at 6 am in their
+   **The plan's day is the doctor's reading day** (`readingDate`, `packages/contracts`): it turns at 4 am in their
    time zone, as the meter's, recall's and the reminder's do, so reading that runs past midnight belongs to the
    evening it began in (R1-44; review 4 H2 on PR 67). Today's `date`, the day a plan started, the day a note went
    live, the day a topic was finished and the dots of the week strip (`ProgressService.activeDates`) are all cut
-   this way. A doctor who reads at 1 am sees yesterday's Today, still open, until 6.
+   this way. A doctor who reads at 1 am sees yesterday's Today, still open, until 4.
 4. **Today:** the unread topics laid on today are today's work, so a 60-minute day can hold several 12-minute topics.
    Today offers the first of them. It is `doneToday` only when something was finished today **and** none of them is
    left; then the next topic (tomorrow's) is offered as an optional head start. With nothing finished today it stays
@@ -173,17 +173,18 @@ every number:
        the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and lowering it shrinks a
        gap. Fixing this needs the days the daily time changed on (a row per change, as `path.goal_changes` keeps
        for a switch).
-     - **A doctor who reads across 6 am every morning is shown behind** (review of PR 75, H1; open, Benson's
-       choice). Opening Today at 05:50 at 30 minutes a day with 14-minute notes, both notes end after 6:00 and
-       count for the new day; the next morning at 05:50 Today says "All done for today", the doctor reads nothing,
-       and that day passes unread: 2 topics behind every second day, though they did what Today said at every
-       look. It is the fault R1-44 fixed for the reader past midnight, moved to the hour the day now turns at
-       (before R1-44 this doctor was level and the night reader was not). The ways out: turn the day at an hour
-       fewer doctors read through (4 am), for the meter, recall and the reminder too; or never turn the day in
-       the middle of a sitting.
-     - The exam's "days to go" counts reading days for a date the doctor set, so before 6 am on the day of the
+     - **A doctor who reads across the hour the day turns, every day, is shown behind** (review of PR 75, H1).
+       With the day turning at 6 am, opening Today at 05:50 at 30 minutes a day with 14-minute notes, both notes
+       ended after 6:00 and counted for the new day; the next morning Today said "All done for today", the doctor
+       read nothing, and that day passed unread: 2 topics behind every second day, though they did what Today said
+       at every look. Benson chose to turn the day at **4 am** for the plan, the meter, recall and the reminder
+       (13 Dec 2026, D-56): the dawn reader, 5:50 to 6:20, is in one day. Any hard cut keeps the fault at its own
+       hour, so a doctor who reads from 3:50 to 4:20 every night has it now; far fewer do. The way to end it for
+       everyone is never to turn the day in the middle of a sitting, which needs Today's own "today" and the count
+       to follow the sitting (not built).
+     - The exam's "days to go" counts reading days for a date the doctor set, so before 4 am on the day of the
        exam it still says 1 day to go. A date Rx set from the calendar moves on to the next sitting at midnight in
-       India, as before (`freshen`), while Today still shows the evening's day until 6.
+       India, as before (`freshen`), while Today still shows the evening's day until 4.
      - The Switch history says when a goal was changed by the calendar date ("changed 5 Dec" for a change at 1 am),
        though the plan it started counts from the evening's reading day.
      - The planner sees only finished notes, never a half-read one. A note longer than the daily time keeps Today

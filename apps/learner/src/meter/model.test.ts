@@ -44,9 +44,9 @@ describe('the reader and the meter', () => {
   it("Today’s line: minutes left, used up, nothing with a plan", () => {
     const now = new Date(2026, 11, 11, 21, 0);
     expect(todayLine({ ...meter, state: 'free', usedSeconds: 720, remainingSeconds: 180 }, now)).toBe('3 min free today');
-    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, now)).toBe('Free reading is back tomorrow at 6\u00a0am');
-    // Before 6 am the same reset is today's.
-    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 6, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe('Free reading is back today at 6\u00a0am');
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 4, 0).toISOString() }, now)).toBe('Free reading is back tomorrow at 4\u00a0am');
+    // Before 4 am the same reset is today's.
+    expect(todayLine({ ...meter, state: 'limit', resetsAt: new Date(2026, 11, 12, 4, 0).toISOString() }, new Date(2026, 11, 12, 2, 0))).toBe('Free reading is back today at 4\u00a0am');
     expect(todayLine({ ...meter, state: 'unlimited' }, now)).toBeNull();
   });
 });
@@ -101,12 +101,12 @@ describe("Today’s meter", () => {
 });
 
 describe('where a note stops at the limit', () => {
-  it('says when free reading comes back from the reset, today before 6 am and tomorrow after', () => {
-    const sixToday = new Date(2026, 11, 12, 6, 0).toISOString();
-    const sixTomorrow = new Date(2026, 11, 13, 6, 0).toISOString();
-    expect(limitEndLine(true, sixToday, new Date(2026, 11, 12, 1, 30))).toBe('Free reading is back today at 6\u00a0am. This note opens then.');
-    expect(limitEndLine(true, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('Free reading is back tomorrow at 6\u00a0am. This note opens then.');
+  it('says when free reading comes back from the reset, today before 4 am and tomorrow after', () => {
+    const fourToday = new Date(2026, 11, 12, 4, 0).toISOString();
+    const fourTomorrow = new Date(2026, 11, 13, 4, 0).toISOString();
+    expect(limitEndLine(true, fourToday, new Date(2026, 11, 12, 1, 30))).toBe('Free reading is back today at 4\u00a0am. This note opens then.');
+    expect(limitEndLine(true, fourTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('Free reading is back tomorrow at 4\u00a0am. This note opens then.');
     expect(limitEndLine(true, null, new Date())).toBe('Free reading comes back when your daily free time resets. This note opens then.');
-    expect(limitEndLine(false, sixTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('You finished this section. Free reading is back tomorrow at 6\u00a0am.');
+    expect(limitEndLine(false, fourTomorrow, new Date(2026, 11, 12, 22, 0))).toBe('You finished this section. Free reading is back tomorrow at 4\u00a0am.');
   });
 });

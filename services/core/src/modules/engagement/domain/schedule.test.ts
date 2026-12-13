@@ -18,9 +18,11 @@ describe('wallClockInstant', () => {
 });
 
 describe('reminderInstant', () => {
-  it('a time before 6 am belongs to the night that ends the reading day', () => {
-    expect(reminderInstant('2026-12-11', '05:30', 'Asia/Kolkata').toISOString()).toBe('2026-12-12T00:00:00.000Z');
-    expect(reminderInstant('2026-12-11', '06:00', 'Asia/Kolkata').toISOString()).toBe('2026-12-11T00:30:00.000Z');
+  it('a time before 4 am belongs to the night that ends the reading day', () => {
+    expect(reminderInstant('2026-12-11', '03:30', 'Asia/Kolkata').toISOString()).toBe('2026-12-11T22:00:00.000Z');
+    expect(reminderInstant('2026-12-11', '04:00', 'Asia/Kolkata').toISOString()).toBe('2026-12-10T22:30:00.000Z');
+    // A reminder set for dawn is that morning's own: 5:30 am on the 11th.
+    expect(reminderInstant('2026-12-11', '05:30', 'Asia/Kolkata').toISOString()).toBe('2026-12-11T00:00:00.000Z');
   });
 });
 
@@ -42,9 +44,9 @@ describe('dueReminder', () => {
   it('late at night: 11:30 pm is still due at 1 am, on the reading day that began the evening before', () => {
     expect(dueReminder(at('2026-12-11T19:30:00Z'), '23:30', 'Asia/Kolkata')).toEqual({ readingDay: '2026-12-11', dueAt: at('2026-12-11T18:00:00Z') });
   });
-  it('the late window never crosses into the next reading day (6 am)', () => {
-    expect(dueReminder(at('2026-12-12T00:05:00Z'), '05:30', 'Asia/Kolkata')?.readingDay).toBe('2026-12-11');
-    expect(dueReminder(at('2026-12-12T00:35:00Z'), '05:30', 'Asia/Kolkata')).toBeNull();
+  it('the late window never crosses into the next reading day (4 am)', () => {
+    expect(dueReminder(at('2026-12-11T22:05:00Z'), '03:30', 'Asia/Kolkata')?.readingDay).toBe('2026-12-11');
+    expect(dueReminder(at('2026-12-11T22:35:00Z'), '03:30', 'Asia/Kolkata')).toBeNull();
   });
   it('a missed window (server down) is sent up to two hours late, never later', () => {
     const dueAt = at('2026-12-11T15:30:00Z').getTime();

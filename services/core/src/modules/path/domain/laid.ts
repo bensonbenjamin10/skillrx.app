@@ -24,7 +24,7 @@ export function plannable(s: ProfileState, exam: { id: string; name: string } | 
 export interface PlanDates {
   /** The doctor's time zone: their device's (sent when onboarding finished, and with the reminder), else India's. */
   tz: string;
-  /** The doctor's reading day today (it turns at 6 am in their zone). */
+  /** The doctor's reading day today (it turns at 4 am in their zone). */
   today: string;
   /** The reading day the plan in force started on; never after today. */
   start: string;
@@ -34,7 +34,7 @@ export interface PlanDates {
 
 export function planDates(planStartedAt: Date, timezone: string | null, now: Date): PlanDates {
   const tz = timezone ?? INDIA_TIME_ZONE;
-  // The plan's day is the reading day, which turns at 6 am as the meter's and recall's do: reading past midnight
+  // The plan's day is the reading day, which turns at 4 am as the meter's and recall's do: reading past midnight
   // belongs to the evening it began in.
   const today = readingDate(now, tz);
   const started = readingDate(planStartedAt, tz);

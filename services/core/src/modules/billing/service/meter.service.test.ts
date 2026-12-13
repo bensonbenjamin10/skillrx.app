@@ -64,11 +64,11 @@ async function read(meter: MeterService, slug: string, from: number, minutes: nu
 }
 
 describe('the meter', () => {
-  it('a fresh day: 15 free minutes, nothing used, free; it comes back at 6 am IST', async () => {
+  it('a fresh day: 15 free minutes, nothing used, free; it comes back at 4 am IST', async () => {
     const { meter } = setup();
     const m = await meter.meter(DOC, at(0));
     expect(m).toMatchObject({ state: 'free', allowanceSeconds: 900, usedSeconds: 0, remainingSeconds: 900, lastMinutesSeconds: 300, timezone: 'Asia/Kolkata' });
-    expect(m.resetsAt).toBe('2026-12-12T00:30:00.000Z');
+    expect(m.resetsAt).toBe('2026-12-11T22:30:00.000Z');
   });
 
   it('the taster is exempt: its beats count nothing', async () => {
@@ -160,8 +160,8 @@ describe('reading access at the limit', () => {
 
   it('the first charge of a day counts from no earlier than the day’s start (L3)', async () => {
     const { meter } = setup();
-    // 6:00:20 am IST: 20 s into the day.
-    const m = await meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'b2', seconds: 60 }, new Date('2026-12-11T00:30:20Z'));
+    // 4:00:20 am IST: 20 s into the day.
+    const m = await meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'b2', seconds: 60 }, new Date('2026-12-10T22:30:20Z'));
     expect(m.usedSeconds).toBe(20);
   });
 

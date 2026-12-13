@@ -131,7 +131,7 @@ export const completions = learning.table(
  * nothing, except that a stronger reason (a confident miss after a guess) raises its `priority` (0 strongest:
  * sureWrong, missed, guessed, note). `front` and `back` are pinned rich text as made from `topic_version`; the service
  * re-derives them from the live note while the source is still in it. `step` indexes the interval ladder (1, 3, 7, 16,
- * 35 days); `due_on` is the doctor's reading day (6 am in their zone) it is next due. A question card also pins the
+ * 35 days); `due_on` is the doctor's reading day (4 am in their zone) it is next due. A question card also pins the
  * answer key it was made against (`correct_option`, `option_keys`) and the picked option's text, so a later change of
  * the key is noticed: the live text is shown only while the key matches, and a card whose pick the new key makes right
  * is retired (`retired_at`). `suspended_at`: the doctor set the card aside (owner's route); it is never asked meanwhile.

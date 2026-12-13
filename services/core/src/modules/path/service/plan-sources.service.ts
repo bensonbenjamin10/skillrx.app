@@ -7,7 +7,7 @@ import { orderTopics, noteMinutes, type Finished, type MapTopic } from '../domai
 /** The moment a note was first published; NaN when there is none or it cannot be read. */
 const liveAt = (since: string | null | undefined): number => (since ? Date.parse(since) : Number.NaN);
 
-/** A topic map's topics as the planner takes them, each with the reading day (in `tz`, the doctor's zone; it turns at 6 am) and the moment it was first published. */
+/** A topic map's topics as the planner takes them, each with the reading day (in `tz`, the doctor's zone; it turns at 4 am) and the moment it was first published. */
 export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
   return map.chapters.flatMap((c) =>

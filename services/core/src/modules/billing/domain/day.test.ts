@@ -60,6 +60,16 @@ describe('reading days', () => {
     expect(credits).toBeLessThanOrEqual(Math.ceil(hours / MIN_DAY_HOURS));
   });
 
+  it('when the hour the day turns at changes (6 am to 4 am, D-56), the open day runs to its own end and the next is 22 hours', () => {
+    // A day opened under the 6 am rule: 06:00 on the 11th to 06:00 on the 12th, IST.
+    const last = { startsAt: new Date('2026-12-11T00:30:00Z'), endsAt: new Date('2026-12-12T00:30:00Z') };
+    // 06:10 on the 12th, now with 4 am: the new day starts where the last ended, never before, and ends at 4 am.
+    const d = nextDay(new Date('2026-12-12T00:40:00Z'), 'Asia/Kolkata', 4, last);
+    expect(d.localDate).toBe('2026-12-12');
+    expect(d.startsAt.toISOString()).toBe('2026-12-12T00:30:00.000Z');
+    expect(d.endsAt.toISOString()).toBe('2026-12-12T22:30:00.000Z');
+  });
+
   it('a zone change an hour before the new zone’s 6 am runs on to the following 6 am', () => {
     // India's day ended at 00:30Z; the doctor is now in New York (6 am EST = 11:00Z), at 10:00Z.
     const last = dayAt(new Date('2026-12-10T10:00:00Z'), 'Asia/Kolkata', 6);

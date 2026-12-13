@@ -58,7 +58,7 @@ export class DrizzleProgress implements Progress {
         union all select ${bucket(positions.updatedAt)} from ${positions} where ${positions.doctorId} = ${doctorId} and ${within(positions.updatedAt)}
         union all select ${bucket(completions.completedAt)} from ${completions} where ${completions.doctorId} = ${doctorId} and ${within(completions.completedAt)}
       ) as buckets`);
-    // Reading days (they turn at 6 am, on a 15-minute boundary in every zone), as the plan and the meter count them.
+    // Reading days (they turn at 4 am, on a 15-minute boundary in every zone), as the plan and the meter count them.
     const days = new Set([...rows].map((r) => readingDate(new Date(r.b), tz)));
     return [...days].filter((d) => d >= from && d <= to).sort();
   }

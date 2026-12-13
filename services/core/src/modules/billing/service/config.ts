@@ -3,8 +3,8 @@ import { z } from 'zod';
 
 /**
  * The meter and the plans, as data (Benson, 11 Dec 2026): 15 free minutes of reading a day, the meter shown in the
- * last 5, the reading day starting at 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at
- * 6 am"), and two plans at placeholder prices. Changed by a commit (reviewed like code) or, for the free minutes, by
+ * last 5, the reading day starting at 4 am in the doctor's zone (4 am, D-56; board "Limit": "free time comes back tomorrow at
+ * 6 am", worded by the app from `resetsAt`), and two plans at placeholder prices. Changed by a commit (reviewed like code) or, for the free minutes, by
  * the FREE_READING_MINUTES env var; never by a constant inside the logic. Each day's allowance is written to the
  * credit ledger when the day opens, so a change applies from the next day and never rewrites one already counted.
  */

@@ -13,7 +13,7 @@ import { addDays, DAY_START_HOUR, readingDate, type RecallRating } from '@skillr
 
 /** Days between reviews, by rung. A card's `step` indexes this. */
 export const LADDER: readonly number[] = [1, 3, 7, 16, 35];
-/** A reading day starts at 6 am in the doctor's zone: the same day as the meter's (billing.md). Shared with the app. */
+/** A reading day starts at 4 am in the doctor's zone: the same day as the meter's (billing.md). Shared with the app. */
 export { DAY_START_HOUR, readingDate };
 /** About 20 seconds a card: 8 cards are a 3-minute recall. */
 export const SECONDS_PER_CARD = 20;

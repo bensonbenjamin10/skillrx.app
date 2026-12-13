@@ -29,8 +29,8 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    wall-clock minutes over the last two hours, plus any minutes the clocks jumped over in that window (the
    spring-forward hour, so a 02:30 reminder on that night is found at all). The rule (`dueTimes` / `planDue`) runs
    once per zone and distinct time, never per doctor (thousands share 21:00; Intl formatters are made once per zone):
-   the zone's reading day at `now` (contracts `readingDate`, the day turns at 6 am), the reminder's instant that day
-   (a time before 6 am falls on the next calendar date: it belongs to the night that ends the reading day; across
+   the zone's reading day at `now` (contracts `readingDate`, the day turns at 4 am), the reminder's instant that day
+   (a time before 4 am falls on the next calendar date: it belongs to the night that ends the reading day; across
    daylight saving a time the clocks skip is read on the old offset, so New York's 02:30 on the spring-forward night
    fires at 03:30 EDT, and a doubled time fires the first time), and due when that instant passed less than **2
    hours** ago. So a missed minute (server down, deploy) is sent late, at most 2 hours, and never after the reading day
@@ -70,8 +70,8 @@ killed; it is not set from code.
 
 ### One reading day
 
-Reminders, recall, the meter and Today's plan all count days by the **reading day**, which turns at **6 am** in the
-doctor's zone (contracts `readingDate`; the plan since R1-44): a 23:30 reminder, the recall cards still due at 1 am
+Reminders, recall, the meter and Today's plan all count days by the **reading day**, which turns at **4 am** in the
+doctor's zone (contracts `readingDate`, `DAY_START_HOUR`; the plan since R1-44; 4 am since 13 Dec 2026, D-56, 6 am before): a 23:30 reminder, the recall cards still due at 1 am
 and the topics Today lays all belong to the evening before. The reminder reads Today at the moment it is sent, so its
 words always match what Today shows.
 
