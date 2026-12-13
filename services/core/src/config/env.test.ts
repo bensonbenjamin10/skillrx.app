@@ -97,4 +97,13 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '-1' })).toThrow(/ASK_DEMO_PER_DAY/);
     expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '20000' })).toThrow(/ASK_DEMO_PER_DAY/);
   });
+  it("keeps the website's waitlist off unless it has its own key and the site's key", () => {
+    const key = Buffer.alloc(32, 1).toString('base64');
+    const site = 'k'.repeat(40);
+    expect(loadEnv(base).WAITLIST_ENABLED).toBe(false);
+    expect(() => loadEnv({ ...base, WAITLIST_ENABLED: 'true', WEBSITE_API_KEY: site })).toThrow(/WAITLIST_KEY/);
+    expect(() => loadEnv({ ...base, WAITLIST_ENABLED: 'true', WAITLIST_KEY: key })).toThrow(/WEBSITE_API_KEY/);
+    expect(() => loadEnv({ ...base, WAITLIST_KEY: 'too-short' })).toThrow(/WAITLIST_KEY/);
+    expect(loadEnv({ ...base, WAITLIST_ENABLED: 'true', WAITLIST_KEY: key, WEBSITE_API_KEY: site }).WAITLIST_ENABLED).toBe(true);
+  });
 });

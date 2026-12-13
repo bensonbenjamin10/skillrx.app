@@ -138,6 +138,21 @@ const Env = z.object({
    * to stay on (the privacy text promises it); tests turn it off and call the purge themselves.
    */
   ASK_DEMO_PURGE_ENABLED: flagOn,
+  /**
+   * The website's "Tell me when it opens" list (engagement, ADR-0022). Off by default: on, the site's server may add a
+   * visitor's number to a specialty's list. Needs WAITLIST_KEY and WEBSITE_API_KEY. Turn on only once Benson has
+   * answered on the ADR and the privacy policy says what the list keeps.
+   */
+  WAITLIST_ENABLED: flag,
+  /**
+   * The list's own secret: 32 random bytes, base64 (44 characters). It encrypts each number at rest and keys the hash
+   * a number is found by. Fixed: changed, every number already listed is lost to the list (ADR-0022).
+   */
+  WAITLIST_KEY: z.string().regex(/^[A-Za-z0-9+/]{43}=$/, 'WAITLIST_KEY is 32 random bytes in base64 (openssl rand -base64 32)').optional(),
+  /** Requests (joins and leaves) the list takes in an India day, in all. */
+  WAITLIST_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(100_000).default(1000)),
+  /** The list's clock: each hour, deletes counts of days gone by and rows past their keeping time. On by default; tests turn it off. */
+  WAITLIST_PURGE_ENABLED: flagOn,
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */
@@ -181,6 +196,7 @@ function problems(env: Env): string[] {
   }
   if (env.REMINDERS_ENABLED && env.APP_ENV !== 'local' && !env.LEARNER_WEB_URL)
     out.push('LEARNER_WEB_URL (required when REMINDERS_ENABLED is on outside local: the reminder links to <LEARNER_WEB_URL>/today)');
+  if (env.WAITLIST_ENABLED && (!env.WAITLIST_KEY || env.WEBSITE_API_KEY.length === 0)) out.push('WAITLIST_KEY, WEBSITE_API_KEY (required when WAITLIST_ENABLED is on)');
   return out;
 }
 

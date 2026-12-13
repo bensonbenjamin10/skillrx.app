@@ -50,6 +50,12 @@ export interface Catalogue {
   books(): Promise<Array<BookRecord & { liveTopics: number }>>;
   /** A book's chapters, each with its live topics in order; null when there is no such book. */
   toc(bookSlug: string): Promise<{ book: BookRecord; chapters: Array<ChapterRecord & { topics: TocTopic[] }> } | null>;
+  /**
+   * Stores the summary (`meta`, `outline`, `checks`) of up to `limit` versions that have none, of any status, oldest
+   * first, derived from their documents by `summaryOf`. Answers how many it stored; null when another instance is
+   * doing this now.
+   */
+  fillSummaries(limit: number): Promise<number | null>;
   /** The newest audit rows first. */
   audit(limit: number): Promise<AuditRecord[]>;
 }

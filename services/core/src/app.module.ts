@@ -3,6 +3,7 @@ import { aiProvider } from './adapters/ai.provider';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
 import { imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
 import { pushProvider, whatsappProvider } from './adapters/messaging.provider';
+import { phoneSealerProvider } from './adapters/phone-sealer.provider';
 import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments.provider';
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
@@ -45,6 +46,8 @@ export class AppModule {
         // Reminder delivery (messaging, R1-13): Expo push always; Twilio WhatsApp when configured, else null.
         pushProvider,
         whatsappProvider,
+        // The website's waitlist keeps numbers sealed (engagement, ADR-0022): AES-GCM when WAITLIST_KEY is set, else null.
+        phoneSealerProvider,
         // Rx's model (ai): Gemini when keyed, else null (AI_NOT_CONFIGURED).
         aiProvider,
         // The media library's bucket, image tools and open-licence fetch (content, ADR-0008 §4).
@@ -70,7 +73,7 @@ export class AppModule {
         // The delete screen (identity) shows the doctor's plan, which billing keeps (platform/account-plan.ts).
         { provide: ACCOUNT_PLAN, useExisting: AccountPlanService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
     };
   }
 }
