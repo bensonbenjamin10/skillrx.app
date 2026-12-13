@@ -21,7 +21,7 @@ export async function PlansPage({ config, source, now }: { config: SiteConfig; s
   const freeMinutes = freeMinutesOf(plans);
   const free = freeMinutes ? `Read ${freeMinutes} minutes a day for free` : 'Read every day for free';
   return (
-    <SiteShell links={links} page="plans" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} adMeasurement={config.adMeasurement} page="plans" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead kicker="Plans" title="Start free. Pay for more time." sub={`${free}, for as long as you like. A plan takes the daily limit away.`} />
       <PageSection tone="paper" flush>
         <PlanChoices plans={plans} freeMinutes={freeMinutes} start={links.start} />

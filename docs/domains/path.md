@@ -475,6 +475,14 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
   - Not built yet: Rx reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
+- **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
+  "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
+  day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
+  `note` as a third line, and the card's foot (`yourWeeks.note`) with "See plans ›" while any row is cut. The Path
+  shows `yourWeeks.line` under Rx's line with its Clear (`clear`), only while the line is set; a Clear whose answer
+  keeps the version says "Nothing was cleared." with no Undo. Every write has an Undo that sends `previous` at the
+  new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change and the guided questions come with the
+  preview route (R1-143).
 
 ## The preview of a change (Plan with Rx, R1-92; ADR-0018)
 

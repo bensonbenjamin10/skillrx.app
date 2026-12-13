@@ -60,5 +60,5 @@ function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPla
     const v = ref.current;
     if (v && stop.tick(v.currentTime)) v.pause();
   };
-  return <video ref={ref} src={url} poster={poster ?? undefined} aria-label={title} controls playsInline preload="metadata" onTimeUpdate={onTime} onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onError={onError} style={style} />;
+  return <video ref={ref} src={url} poster={poster ?? undefined} aria-label={title} controls controlsList="nodownload" disablePictureInPicture playsInline preload="metadata" onTimeUpdate={onTime} onPlay={() => onPlaying?.(true)} onPause={() => onPlaying?.(false)} onError={onError} style={style} />;
 }

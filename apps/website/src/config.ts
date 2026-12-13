@@ -12,6 +12,10 @@
  *   the stored answer with no field. Set on Railway only, never in the repo.
  * - SKILLRX_CLIENT_IP_HEADER: the header the site's trusted proxy writes the visitor's address into, which the browser
  *   cannot set (Railway's edge: `x-real-ip`, the default). "none" sends no address, so the demo answers nothing.
+ * - SKILLRX_AD_MEASUREMENT: "on" shows the cookie banner, the Cookie choices panel and its footer link (consent boards,
+ *   approved by Benson 14 Dec 2026, 00:45 IST). Leave it off until all three hold: the privacy text that names Meta and
+ *   Google is live, the app's Me → Ad measurement exists, and the ad accounts are set up. No tag loads either way
+ *   until a visitor allows it (src/consent.ts).
  *
  * In production both URLs are required: `/healthz` fails while one is missing, so a deploy without them never goes
  * live. Locally they default to the dev servers.
@@ -26,6 +30,8 @@ export interface SiteConfig {
   websiteKey: string | null;
   /** The trusted header with the visitor's address, lower case; null for none. */
   clientIpHeader: string | null;
+  /** The consent banner, panel and footer link are shown (SKILLRX_AD_MEASUREMENT=on). */
+  adMeasurement: boolean;
   /** Settings that are missing or not an http(s) address; empty when the site is set up. */
   problems: readonly string[];
 }
@@ -59,6 +65,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     siteUrl: origin(env.SKILLRX_SITE_URL) ?? (local ? 'http://localhost:3002' : 'https://skillrx.app'),
     websiteKey: env.WEBSITE_API_KEY?.trim() || null,
     clientIpHeader: ipHeader(env.SKILLRX_CLIENT_IP_HEADER),
+    adMeasurement: env.SKILLRX_AD_MEASUREMENT === 'on',
     problems,
   };
 }

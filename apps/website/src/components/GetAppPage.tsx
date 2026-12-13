@@ -21,7 +21,7 @@ export async function GetAppPage({ config, source, now }: { config: SiteConfig; 
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
-    <SiteShell links={links} page="app" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} adMeasurement={config.adMeasurement} page="app" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead
         kicker="Get the app"
         title={<><BrandName /> on your phone, tablet and computer.</>}
