@@ -89,13 +89,13 @@ describe('a resident opens the Library: their book by its parts, and where they 
 
   it('an admin sets each chapter’s part of the book; a later save that leaves the part out keeps it, null clears it', async () => {
     const put = (n: number, body: Json) => call('PUT', `${A}/books/${book}/chapters/${n}`, body, admin);
-    expect((await put(126, { title: 'Pneumonia', pages: { from: 1008, to: 1020 }, part: 'Infectious diseases' })).json).toMatchObject({ number: 126, part: 'Infectious diseases' });
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 } })).json).toMatchObject({ number: 310, part: null });
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 }, part: 'Kidney' })).json.part).toBe('Kidney');
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 } })).json.part).toBe('Kidney');
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 }, part: null })).json.part).toBeNull();
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 }, part: '  ' })).status).toBe(400);
-    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2297, to: 2310 }, part: 'Kidney' })).json.part).toBe('Kidney');
+    expect((await put(126, { title: 'Pneumonia', pages: { from: 1009, to: 1019 }, part: 'Infectious diseases' })).json).toMatchObject({ number: 126, part: 'Infectious diseases' });
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 } })).json).toMatchObject({ number: 310, part: null });
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 }, part: 'Kidney' })).json.part).toBe('Kidney');
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 } })).json.part).toBe('Kidney');
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 }, part: null })).json.part).toBeNull();
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 }, part: '  ' })).status).toBe(400);
+    expect((await put(310, { title: 'Acute kidney injury', pages: { from: 2296, to: 2308 }, part: 'Kidney' })).json.part).toBe('Kidney');
   });
 
   it('onboards an Obstetrics resident; with nothing published, the Library is honestly empty', async () => {
@@ -115,7 +115,7 @@ describe('a resident opens the Library: their book by its parts, and where they 
     expect(l).toMatchObject({ own: true, book: { slug: book, shortLabel: 'OB1' }, notes: 2, read: 0, continue: null, elsewhere: null });
     expect((l.parts as Json[]).map((p) => [p.title, p.read, (p.notes as Json[]).map((n) => n.slug)])).toEqual([['Infectious diseases', 0, [CAP]], ['Kidney', 0, [AKI]]]);
     const n = notesOf(l);
-    expect(n[CAP]).toMatchObject({ state: 'today', chapter: { number: 126, title: 'Pneumonia', pages: { from: 1008, to: 1020 } }, minutesLeft: null, checks: 6, checksAnswered: 0, checksRight: 0, reviewedBy: 'Library Admin' });
+    expect(n[CAP]).toMatchObject({ state: 'today', chapter: { number: 126, title: 'Pneumonia', pages: { from: 1009, to: 1019 } }, minutesLeft: null, checks: 6, checksAnswered: 0, checksRight: 0, reviewedBy: 'Library Admin' });
     expect(n[AKI]).toMatchObject({ state: 'new', minutes: 14, minutesLeft: null, checks: 6, planWeek: 1 });
     expect(n[CAP]!.sections.length).toBeGreaterThan(2);
     expect(new Date(n[CAP]!.reviewedAt).getTime()).toBeGreaterThan(Date.now() - 60_000);
@@ -170,7 +170,7 @@ describe('a resident opens the Library: their book by its parts, and where they 
   });
 
   it('a chapter with no part set sits in an untitled group, last', async () => {
-    await call('PUT', `${A}/books/${book}/chapters/126`, { title: 'Pneumonia', pages: { from: 1008, to: 1020 }, part: null }, admin);
+    await call('PUT', `${A}/books/${book}/chapters/126`, { title: 'Pneumonia', pages: { from: 1009, to: 1019 }, part: null }, admin);
     expect(((await library()).parts as Json[]).map((p) => p.title)).toEqual(['Kidney', null]);
   });
 });
