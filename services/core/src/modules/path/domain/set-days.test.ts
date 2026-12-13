@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { replay, type Replayed } from './gap';
 import { schedule } from './planner';
-import { book, dateOf, fell, note, rewritten, rng, walk, written, type Kind, type Settings } from './testkit/doctors';
+import { book, breathe, dateOf, fell, LONG_RUN, note, rewritten, rng, walk, written, type Kind, type Settings } from './testkit/doctors';
 
 /**
  * Plan with Rx: a day can be set shorter, longer or off, and the doctor can choose what to read first. The planner's
@@ -27,26 +27,33 @@ function doctor(seed: number, kind: Kind, long: boolean) {
 describe('with set days and a topic or part chosen first', () => {
   for (const long of [false, true]) {
     const notes = long ? 'notes up to four days long' : 'short notes';
-    it(`a doctor who reads all Today offers, nothing on a day off, is never behind (${notes})`, () => {
-      for (let seed = 1; seed <= 60; seed += 1) expect(Math.max(...doctor(seed, 'strict', long).mornings), `seed ${seed}`).toBe(0);
-    });
+    it(`a doctor who reads all Today offers, nothing on a day off, is never behind (${notes})`, async () => {
+      for (let seed = 1; seed <= 60; seed += 1) {
+        expect(Math.max(...doctor(seed, 'strict', long).mornings), `seed ${seed}`).toBe(0);
+        await breathe();
+      }
+    }, LONG_RUN);
 
-    it(`nor is one who reads exactly the day's minutes, a half-read note carried over (${notes})`, () => {
-      for (let seed = 1; seed <= 60; seed += 1) expect(Math.max(...doctor(seed, 'clock', long).mornings), `seed ${seed}`).toBe(0);
-    });
+    it(`nor is one who reads exactly the day's minutes, a half-read note carried over (${notes})`, async () => {
+      for (let seed = 1; seed <= 60; seed += 1) {
+        expect(Math.max(...doctor(seed, 'clock', long).mornings), `seed ${seed}`).toBe(0);
+        await breathe();
+      }
+    }, LONG_RUN);
 
-    it(`no day gone by is ever re-judged: not by later reading, later settings or a later reading speed; and the count never falls over a day with nothing read (${notes})`, () => {
+    it(`no day gone by is ever re-judged: not by later reading, later settings or a later reading speed; and the count never falls over a day with nothing read (${notes})`, async () => {
       for (let seed = 1; seed <= 50; seed += 1) {
         for (const kind of ['strict', 'clock', 'skip'] as Kind[]) {
           const w = doctor(seed, kind, long);
           expect(rewritten(w), `seed ${seed}, ${kind}`).toBeNull();
           expect(fell(w), `seed ${seed}, ${kind}`).toBeNull();
         }
+        await breathe();
       }
-    });
+    }, LONG_RUN);
   }
 
-  it('holds for the doctors the boards draw: long notes with every third day off; notes a little longer than a run of short nights; days off, short and long at random', () => {
+  it('holds for the doctors the boards draw: long notes with every third day off; notes a little longer than a run of short nights; days off, short and long at random', async () => {
     for (let seed = 1; seed <= 20; seed += 1) {
       const r = rng(seed);
       const kinds: Array<[() => number, (day: number) => number | undefined]> = [
@@ -69,10 +76,11 @@ describe('with set days and a topic or part chosen first', () => {
           expect(fell(w), `doctors ${n}, seed ${seed}, ${kind}`).toBeNull();
         }
       });
+      await breathe();
     }
-  });
+  }, LONG_RUN);
 
-  it('a day is judged at the minutes Today laid on it: a follower whose longer days are capped while they have no plan, and stored as capped, is never behind (review of the plan, M1)', () => {
+  it('a day is judged at the minutes Today laid on it: a follower whose longer days are capped while they have no plan, and stored as capped, is never behind (review of the plan, M1)', async () => {
     // What the server will do (Plan with Rx, the settings service): from today on, a day set above the free limit is
     // laid at the limit for a doctor with no plan, and today's capped minutes are stored. So each day gone by keeps
     // what Today showed on it, whatever the doctor is entitled to later.
@@ -92,8 +100,9 @@ describe('with set days and a topic or part chosen first', () => {
         expect(Math.max(...w.mornings), `seed ${seed}, ${kind}`).toBe(0);
         expect(rewritten(w), `seed ${seed}, ${kind}`).toBeNull();
       }
+      await breathe();
     }
-  });
+  }, LONG_RUN);
 });
 
 describe('the count against the plan, with set days', () => {

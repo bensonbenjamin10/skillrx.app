@@ -68,6 +68,9 @@ describe('behind, replayed over days of their own minutes', () => {
     expect(at(4)).toEqual([2, 4, 0, 2]);
     // A fifth is read ahead: it pays for one of the two the next day asks.
     expect(at(5)).toEqual([2, 4, 0, 1]);
+    // By the topic, not by its minutes: a 5-minute note read on the day off takes a 15-minute topic off.
+    const short = [...Array.from({ length: 4 }, () => topic(15)), topic(5, 2), ...Array.from({ length: 20 }, () => topic(15))];
+    expect(replay(short, 3, days(30, 30, 0, 30), flat).behindAt).toEqual([2, 4, 3]);
     // Today being the day off, they come off at once.
     expect(replay(book(2), 2, days(30, 30, 0, 30), flat).behind).toBe(2);
   });

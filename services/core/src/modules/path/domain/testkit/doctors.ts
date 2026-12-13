@@ -13,6 +13,14 @@ export const START = '2026-01-01';
 export const dateOf = (day: number): string => addDays(START, day);
 export const moment = (date: string, hour: number): number => Date.parse(`${date}T00:00:00Z`) + hour * 3_600_000;
 
+/**
+ * A long run of generated doctors never waits on anything, and a test that never waits holds its worker: the runner
+ * cannot hear from it, and past a minute it fails the whole run though every test passed (CI, PR 76). So each doctor
+ * ends with this pause, and such a test carries its own time limit.
+ */
+export const breathe = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+export const LONG_RUN = 60_000;
+
 /** A note of `minutes`, published on `liveOn` at `hour` (by default long before the plan). */
 export const note = (slug: string, chapter: number, highYield: boolean, minutes: number, liveOn = '2025-12-20', hour = 6): MapTopic => ({
   slug,

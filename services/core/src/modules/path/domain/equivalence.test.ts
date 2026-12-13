@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { replay, type Replayed } from './gap';
 import { plan, schedule } from './planner';
-import { book, NONE, rng, walk, type Kind } from './testkit/doctors';
+import { book, breathe, LONG_RUN, NONE, rng, walk, type Kind } from './testkit/doctors';
 import { replay as replayBefore } from './testkit/one-number/gap';
 import { plan as planBefore, schedule as scheduleBefore } from './testkit/one-number/planner';
 
@@ -63,7 +63,7 @@ describe('with no set days and nothing chosen first, the planner is what it was'
     expect(replayBefore([a!, b!, c!], 2, 30, at).behindAt).toEqual([0, 2]);
   });
 
-  it('plan: every plan shown to generated doctors (a follower, a by-the-clock reader, a skipper) is the same, field for field', () => {
+  it('plan: every plan shown to generated doctors (a follower, a by-the-clock reader, a skipper) is the same, field for field', async () => {
     for (let seed = 1; seed <= 40; seed += 1) {
       for (const kind of ['strict', 'clock', 'skip'] as Kind[]) {
         const r = rng(seed * 7 + kind.length);
@@ -80,7 +80,8 @@ describe('with no set days and nothing chosen first, the planner is what it was'
           // The same with the fields left out, as the product calls it today.
           expect(plan(input)).toEqual(s.plan);
         }
+        await breathe();
       }
     }
-  });
+  }, LONG_RUN);
 });
