@@ -102,6 +102,7 @@ export function TodayScreen() {
       onRefresh={refreshAll}
       onStartRecall={recall.start}
       startingRecall={recall.starting}
+      onYourWeeks={() => router.push('/your-weeks')}
     />
   );
   const two = layout.columns === 2;

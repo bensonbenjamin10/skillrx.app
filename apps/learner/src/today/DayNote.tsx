@@ -4,6 +4,7 @@ import { Button, ButtonRow, type LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { dayOffWords } from './dayOff';
 import { RxLine } from './RxLine';
+import { SkipToNoteLink } from './SkipToNoteLink';
 
 /** An outlined button on the ink card: a quiet line around white words (#66768E, 3.7:1 on ink; D-53). */
 const ON_INK = { accent: color.inkOutline, surface: 'transparent', text: color.onAccent } as const;
@@ -27,6 +28,8 @@ interface Props {
   /** Cards still due today (R1-07): recall is reached from here when no topic is left. */
   onStartRecall: () => void;
   startingRecall: boolean;
+  /** A day off: opens Me → Your weeks. */
+  onYourWeeks: () => void;
 }
 
 /**
@@ -35,7 +38,7 @@ interface Props {
  * nothing published yet for the doctor's textbook, every live topic finished, or a day off as planned. Cards still
  * due today keep their way in. In the session card's own frame, so its words start on the same line as every card.
  */
-export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefresh, onStartRecall, startingRecall }: Props) {
+export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefresh, onStartRecall, startingRecall, onYourWeeks }: Props) {
   const large = layoutClass !== 'phone';
   if (today.status === 'dayOff') {
     const w = dayOffWords(today, offered);
@@ -53,6 +56,8 @@ export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefr
         <Text style={styles.body}>{w.body}</Text>
         {w.rx ? <RxLine large={large} text={w.rx} /> : null}
         {offers.length === 2 ? <ButtonRow>{offers}</ButtonRow> : offers}
+        {/* Always shown, so the card is never only two lines; today itself is set only from tomorrow on (D-53 rule 1). */}
+        <SkipToNoteLink label="Your weeks ›" hint="Opens Your weeks, where days are set." onPress={onYourWeeks} disabled={false} />
       </View>
     );
   }
