@@ -23,7 +23,7 @@ export function ListView({ block, pageRef }: { block: ListLike; pageRef: string 
       {items.map((item, i) => (
         <View key={item.id} style={styles.item}>
           <Text style={[text, styles.marker, { color: t.muted }]}>{numbered ? `${i + 1}.` : '•'}</Text>
-          <Rich serif={!summary} spans={item.text} style={[text, styles.flex]}>
+          <Rich serif={!summary} spans={item.text} anchor={{ block: block.id, part: item.id }} style={[text, styles.flex]}>
             {!summary && i === items.length - 1 ? <PageRef label={pageRef} /> : null}
           </Rich>
         </View>

@@ -19,21 +19,21 @@ export function Callout({ block, pageRef }: { block: CalloutBlock; pageRef: stri
       return (
         <View style={[styles.rule, { borderLeftColor: t.teal }]}>
           <Text style={[styles.label, { color: t.tealText }]}>Pearl<PageRef label={pageRef} /></Text>
-          <Rich spans={block.content} style={text} />
+          <Rich spans={block.content} style={text} anchor={{ block: block.id }} />
         </View>
       );
     case 'trap':
       return (
         <View style={[styles.box, styles.rule, { backgroundColor: t.amberTint, borderLeftColor: t.amber }]}>
           <Text style={[styles.label, { color: t.amberText }]}>{block.title ?? 'Where people go wrong'}<PageRef label={pageRef} /></Text>
-          <Rich spans={block.content} style={text} />
+          <Rich spans={block.content} style={text} anchor={{ block: block.id }} />
         </View>
       );
     case 'india':
       return (
         <View style={[styles.box, { backgroundColor: t.indiaTint }]}>
           <Text style={[styles.label, { color: t.india }]}>India vs the textbook<PageRef label={pageRef} /></Text>
-          <Rich spans={block.content} style={[text, { fontSize: type.label.size, lineHeight: type.label.line, color: t.body }]}>
+          <Rich spans={block.content} anchor={{ block: block.id }} style={[text, { fontSize: type.label.size, lineHeight: type.label.line, color: t.body }]}>
             <PageRef label={block.sources.join(' · ')} />
           </Rich>
         </View>
@@ -43,7 +43,7 @@ export function Callout({ block, pageRef }: { block: CalloutBlock; pageRef: stri
         <View style={[styles.rule, { borderLeftColor: t.teal }]}>
           <Text style={[styles.label, { color: t.tealText }]}>Mnemonic<PageRef label={pageRef} /></Text>
           <Text style={[styles.mnemonic, { color: t.ink }]}>{block.mnemonic}</Text>
-          <Rich spans={block.expansion} style={text} />
+          <Rich spans={block.expansion} style={text} anchor={{ block: block.id }} />
         </View>
       );
   }

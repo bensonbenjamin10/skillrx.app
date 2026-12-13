@@ -29,11 +29,11 @@ export function TableCards({ block }: { block: TableBlock }) {
         return (
           <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
             <View style={styles.body} {...UNREAD}>
-              <Rich spans={name ?? []} style={[styles.name, { color: t.ink }]} />
+              <Rich spans={name ?? []} anchor={{ block: block.id, part: r.id, cell: 0 }} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (
                 <View key={i} style={styles.line}>
                   <Text style={[styles.head, { color: t.muted }]}>{heads[i] ?? ''}</Text>
-                  <Rich spans={c} style={[styles.value, { color: t.ink }]} />
+                  <Rich spans={c} anchor={{ block: block.id, part: r.id, cell: i + 1 }} style={[styles.value, { color: t.ink }]} />
                 </View>
               ))}
             </View>

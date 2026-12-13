@@ -75,7 +75,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
               <View key={r.id} style={styles.row}>
                 {r.cells.map((c, i) => (
                   <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
-                    <Rich spans={c} spanStyle={WHOLE_WORDS} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
+                    <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                   </View>
                 ))}
               </View>

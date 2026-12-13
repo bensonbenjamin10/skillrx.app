@@ -19,10 +19,10 @@ export function CaseView({ block, pageRef, question }: { block: CaseBlock; pageR
   return (
     <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
       <Text style={[styles.label, { color: t.muted }]}>{block.title ? `Case · ${block.title}` : 'Case'}<PageRef label={pageRef} /></Text>
-      <Rich serif spans={block.presentation} style={text} />
+      <Rich serif spans={block.presentation} style={text} anchor={{ block: block.id }} />
       {block.steps.map((s, i) => (
         <View key={s.id} style={[styles.step, { borderTopColor: t.border }]}>
-          <Rich spans={s.prompt} style={[styles.prompt, { color: t.ink }]} />
+          <Rich spans={s.prompt} anchor={i === 0 ? { block: block.id, part: s.id } : undefined} style={[styles.prompt, { color: t.ink }]} />
           {s.questionId ? question(s.questionId) : null}
           {shown.has(i) ? (
             <View style={[styles.reveal, { backgroundColor: t.panel }]}>

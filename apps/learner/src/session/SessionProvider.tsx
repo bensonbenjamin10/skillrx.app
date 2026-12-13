@@ -5,6 +5,7 @@ import { API_URL } from '../api';
 import { store } from '../checkout/store/store';
 import { network } from '../network/status';
 import { push } from '../push/device';
+import { carry } from '../reader/rx/carry';
 import { forgetLoads } from '../states/lastLoad';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
 import { owedSignOut } from './owedSignOut';
@@ -82,8 +83,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const owed = await manager.signOut(token);
     if (owed) await owedSignOut.save(owed);
     forgetSignedOutDoctor();
-    // What the tabs last showed is this doctor's: gone with the session.
+    // What the tabs last showed is this doctor's: gone with the session. So is a question waiting for its note to reload.
     forgetLoads();
+    carry.drop();
     setDoctor(null);
     setStatus('signedOut');
   }, [manager]);

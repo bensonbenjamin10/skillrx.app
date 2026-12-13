@@ -40,7 +40,7 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
     case 'heading':
       return <Heading block={b} pageRef={pageRef} />;
     case 'text':
-      return <Prose spans={b.content} pageRef={pageRef} />;
+      return <Prose spans={b.content} pageRef={pageRef} anchor={{ block: b.id }} />;
     case 'pearl':
     case 'trap':
     case 'india':

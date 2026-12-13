@@ -1,0 +1,109 @@
+import { pickedFrom } from './anchor';
+import type { SelectionAt } from './selectionStore';
+
+/**
+ * The browser's own text selection, read as a place in the note (web only; the apps use `domSelection.native.ts`).
+ * Each part of the note that can be asked about is one element marked `data-rxb` (its block), `data-rxp` (row, item or
+ * node) and `data-rxc` (table cell); its children are the part's runs in order, so a run's place in the stored text is
+ * the length of the runs before it. A run drawn with other characters than it stores (a play link's chip) carries its
+ * stored text in `data-rxtext` and is selected whole.
+ */
+const PART = '[data-rxb]';
+/** The note itself (set on its column by the reader): none of its text is copied or dragged, anchored or not. */
+const NOTE = '[data-rxnote]';
+
+const element = (n: Node | null): Element | null => (!n ? null : n.nodeType === 1 ? (n as Element) : n.parentElement);
+const partOf = (n: Node | null): HTMLElement | null => element(n)?.closest<HTMLElement>(PART) ?? null;
+const stored = (n: Node): string | undefined => (n.nodeType === 1 ? (n as HTMLElement).dataset.rxtext : undefined);
+const textOf = (n: Node): string => stored(n) ?? n.textContent ?? '';
+
+/** How many characters of the part's stored text come before a point of the selection inside it. */
+function offsetIn(part: HTMLElement, node: Node, offset: number, end: boolean): number {
+  const kids = Array.from(part.childNodes);
+  if (node === part) return kids.slice(0, offset).reduce((n, k) => n + textOf(k).length, 0);
+  let run: Node = node;
+  while (run.parentNode && run.parentNode !== part) run = run.parentNode;
+  const before = kids.slice(0, kids.indexOf(run as ChildNode)).reduce((n, k) => n + textOf(k).length, 0);
+  const whole = stored(run);
+  if (whole !== undefined) return before + (end ? whole.length : 0);
+  const r = document.createRange();
+  r.selectNodeContents(run);
+  r.setEnd(node, offset);
+  return before + r.toString().length;
+}
+
+/**
+ * The selection as a part of the note and a range in it, and where it is in the window. A selection that runs over
+ * several parts is taken in the part it starts in, to that part's end. Null: nothing selected, or nothing of a note.
+ */
+export function readSelection(): SelectionAt | null {
+  const sel = typeof window === 'undefined' ? null : window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+  const range = sel.getRangeAt(0);
+  const first = partOf(range.startContainer);
+  const last = partOf(range.endContainer);
+  const part = first ?? last;
+  if (!part) return null;
+  const text = Array.from(part.childNodes).map(textOf).join('');
+  const start = first === part ? offsetIn(part, range.startContainer, range.startOffset, false) : 0;
+  const end = last === part ? offsetIn(part, range.endContainer, range.endOffset, true) : text.length;
+  const { rxb, rxp, rxc } = part.dataset;
+  const picked = pickedFrom({ block: rxb ?? '', part: rxp || undefined, cell: rxc ? Number(rxc) : undefined }, text, start, end);
+  const box = range.getBoundingClientRect();
+  if (!picked || (box.width === 0 && box.height === 0)) return null;
+  return { picked, at: { x: box.left + box.width / 2, top: box.top, bottom: box.bottom } };
+}
+
+export function watchSelection(onChange: () => void): () => void {
+  document.addEventListener('selectionchange', onChange);
+  return () => document.removeEventListener('selectionchange', onChange);
+}
+
+/**
+ * No copying of a note's text in release 1 (the note is licensed textbook content; Benson, 13 Dec 2026): selecting is
+ * for Ask Rx. A copy or a drag that holds any of the note is stopped; everything else on the page (the doctor's own
+ * question, Rx's answer) copies as usual.
+ */
+export function blockCopy(): () => void {
+  const inNote = (n: Node | null) => !!element(n)?.closest(NOTE);
+  const stop = (e: Event) => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    const range = sel.getRangeAt(0);
+    const around = element(range.commonAncestorContainer);
+    if (inNote(range.startContainer) || inNote(range.endContainer) || (around && Array.from(around.querySelectorAll(NOTE)).some((p) => range.intersectsNode(p)))) e.preventDefault();
+  };
+  const events = ['copy', 'cut', 'dragstart'] as const;
+  events.forEach((name) => document.addEventListener(name, stop));
+  return () => events.forEach((name) => document.removeEventListener(name, stop));
+}
+
+/**
+ * Esc closes Ask Rx beside the note only while the keyboard is inside the element `id` (the panel or the docked card).
+ * Esc anywhere else is that thing's own: a menu, an explanation, the contents, the note, another screen. (A text field
+ * keeps its keys to itself on the web, so the composer closes on Esc by its own handler.)
+ */
+export function watchEscape(id: string, onEscape: () => void): () => void {
+  const key = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && !e.defaultPrevented && !!document.getElementById(id)?.contains(document.activeElement)) onEscape();
+  };
+  document.addEventListener('keydown', key);
+  return () => document.removeEventListener('keydown', key);
+}
+
+/** Puts the keyboard on the element `id` (Ask Rx while Rx reads and the field is away), unless it is already inside. */
+export function focusIn(id: string): void {
+  const el = document.getElementById(id);
+  if (el && !el.contains(document.activeElement)) el.focus();
+}
+
+/** The words of a part as the page holds them (for the quote when Ask Rx reopens on a reloaded note); '' if it is not there. */
+export function partText(a: { block: string; part?: string; cell?: number }): string {
+  const all = Array.from(document.querySelectorAll<HTMLElement>(PART));
+  const el = all.find((e) => e.dataset.rxb === a.block && (e.dataset.rxp ?? '') === (a.part ?? '') && (e.dataset.rxc ?? '') === (a.cell === undefined ? '' : String(a.cell)));
+  return el ? Array.from(el.childNodes).map(textOf).join('').trim() : '';
+}
+
+export function clearSelection(): void {
+  if (typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
+}

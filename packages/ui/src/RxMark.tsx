@@ -1,31 +1,68 @@
 import { color, font } from '@skillrx/tokens';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
 
 export interface RxMarkProps {
-  /** 24: inline beside a line Rx says. 32: the brand mark and Rx's chat bubbles. */
-  size?: 24 | 32;
+  /** 24: inline beside a line Rx says. 28: beside Rx's answer in a conversation. 32: the brand mark and Ask Rx's header. */
+  size?: 24 | 28 | 32;
   /** Keep the space but draw nothing (a follow-up bubble keeps its indent). */
   hidden?: boolean;
+  /**
+   * `reading`: an arc turns round the mark once every 1.2 s while Rx reads (board Rx2Presence); still where the doctor
+   * asked for less motion. The words beside the mark always say the state too.
+   */
+  state?: 'idle' | 'reading';
+  /** The mark's colours where it is not on the app's own surfaces (the reader's themes). */
+  tint?: string;
+  onTint?: string;
 }
 
-const SIZE = { 24: { radius: 7, font: 10 }, 32: { radius: 10, font: 12 } } as const;
+const SIZE = { 24: { radius: 7, font: 10 }, 28: { radius: 8, font: 11 }, 32: { radius: 10, font: 12 } } as const;
+const RING = 5;
+const TURN_MS = 1200;
 
-/** The teal Rx mark: one drawing, two sizes, everywhere Rx appears. Decorative: the words beside it say who speaks. */
-export function RxMark({ size = 24, hidden }: RxMarkProps) {
+/** The teal Rx mark: one drawing, three sizes, everywhere Rx appears. Decorative: the words beside it say who speaks. */
+export function RxMark({ size = 24, hidden, state = 'idle', tint = color.teal, onTint = color.onAccent }: RxMarkProps) {
   const s = SIZE[size];
+  const reading = state === 'reading' && !hidden;
+  const turn = useRef(new Animated.Value(0)).current;
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then((on) => live && setStill(on));
+    return () => {
+      live = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!reading || still) return;
+    const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: TURN_MS, easing: Easing.linear, useNativeDriver: Platform.OS !== 'web' }));
+    loop.start();
+    return () => {
+      loop.stop();
+      turn.setValue(0);
+    };
+  }, [reading, still, turn]);
   return (
-    <View
-      accessible={false}
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.mark, { width: size, height: size, borderRadius: s.radius }, hidden && styles.hidden]}
-    >
-      {hidden ? null : <Text style={[styles.text, { fontSize: s.font }]}>Rx</Text>}
+    <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: size, height: size }}>
+      {reading ? (
+        <Animated.View
+          style={[
+            styles.ring,
+            { borderRadius: size / 2 + RING, borderColor: tint, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] },
+          ]}
+        />
+      ) : null}
+      <View style={[styles.mark, { width: size, height: size, borderRadius: s.radius, backgroundColor: hidden ? 'transparent' : tint }]}>
+        {hidden ? null : <Text style={[styles.text, { fontSize: s.font, color: onTint }]}>Rx</Text>}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  mark: { backgroundColor: color.teal, alignItems: 'center', justifyContent: 'center' },
-  hidden: { backgroundColor: 'transparent' },
-  text: { color: color.onAccent, fontFamily: font.headingBold },
+  mark: { alignItems: 'center', justifyContent: 'center' },
+  // An arc of a circle round the mark: two of the ring's four sides are drawn, so its turning shows.
+  ring: { position: 'absolute', top: -RING, right: -RING, bottom: -RING, left: -RING, borderWidth: 2, borderLeftColor: 'transparent', borderBottomColor: 'transparent', opacity: 0.9 },
+  text: { fontFamily: font.headingBold },
 });
