@@ -2,6 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { PathPlanResponse } from '@skillrx/contracts';
 import { ShelfService } from '../../learning';
 import { pathPlanFrom } from '../domain/path-plan';
+import { setAhead, settingsOf } from '../domain/weeks';
+import { yourWeeksOf } from '../domain/weeks-view';
 import { LaidPlanService } from './laid-plan.service';
 
 /**
@@ -22,6 +24,9 @@ export class PathPlanService {
     if (!mine) return { plan: null };
     const laid = await this.plans.lay(doctorId, mine.goal, mine.when);
     const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
+    const { kept, topics } = laid.weeks;
+    const days = { today: mine.when.today, exam: mine.goal.targetDate, dailyMinutes: mine.goal.dailyMinutes };
+    const yours = yourWeeksOf(settingsOf(kept, days), kept, topics, mine.when.today);
     return {
       plan: pathPlanFrom({
         plan: laid.plan,
@@ -32,6 +37,8 @@ export class PathPlanService {
         exam: { ...mine.goal.exam, date: mine.goal.targetDate },
         dailyMinutes: mine.goal.dailyMinutes,
         shelf,
+        yourWeeks: yours && { ...yours, version: kept.version },
+        setAhead: (finishBy) => setAhead(kept, days, finishBy),
       }),
     };
   }

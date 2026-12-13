@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import type { ReadingGate, ReadingStep, ReadingVerdict } from '../../../platform/reading';
+import type { Allowance, ReadingAllowance, ReadingGate, ReadingStep, ReadingVerdict } from '../../../platform/reading';
 import { mayRecordAt, remaining, stopIndex } from '../domain/meter';
 import { MeterService } from './meter.service';
 
@@ -15,7 +15,7 @@ import { MeterService } from './meter.service';
  * doctor had reached. The topic itself still opens: what the doctor already read is never taken away.
  */
 @Injectable()
-export class ReadingAccessService implements ReadingGate {
+export class ReadingAccessService implements ReadingGate, ReadingAllowance {
   constructor(@Inject(MeterService) private readonly meter: MeterService) {}
 
   async record(doctorId: string, step: ReadingStep, now = new Date()): Promise<ReadingVerdict> {
@@ -32,5 +32,10 @@ export class ReadingAccessService implements ReadingGate {
     if (mayRecordAt(at, stopHere, furthest >= 0 ? furthest : null)) return { metered: true };
     log.info('METER_LIMIT', 'refused progress past the block where free reading ran out');
     throw new AppError('METER_LIMIT', "Today's free reading is used up. Your place is saved.");
+  }
+
+  /** What the doctor may read in a day (READING_ALLOWANCE: path's "Your weeks" asks before a day is set longer). */
+  async allowance(doctorId: string, now = new Date()): Promise<Allowance> {
+    return { entitled: await this.meter.entitled(doctorId, now), freeMinutesPerDay: this.meter.freeMinutesPerDay };
   }
 }

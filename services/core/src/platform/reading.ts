@@ -1,7 +1,7 @@
 /**
- * Ports between learning and billing (spine step 12), owned by neither so neither imports the other. Both are bound at
- * the composition root (`app.module.ts`): READING_GATE to billing's ReadingAccessService, READING_PLACES to learning's
- * ReadingPlaceService.
+ * Ports between learning, path and billing (spine step 12), owned by none of them so none imports another. All are
+ * bound at the composition root (`app.module.ts`): READING_GATE and READING_ALLOWANCE to billing's
+ * ReadingAccessService, READING_PLACES to learning's ReadingPlaceService.
  */
 
 /** What learning tells the gate about a save or an answer it is about to record. */
@@ -35,3 +35,18 @@ export interface ReadingPlaces {
   furthestBlockId(doctorId: string, topicSlug: string, blockIds: readonly string[]): Promise<string | null>;
 }
 export const READING_PLACES = Symbol('READING_PLACES');
+
+/** How much a doctor may read in a day: everything (a plan), or the free reading time. */
+export interface Allowance {
+  entitled: boolean;
+  freeMinutesPerDay: number;
+}
+
+/**
+ * Port: the doctor's reading allowance now. Path asks it so that a doctor on free reading cannot set a day longer
+ * than they can read (Your weeks, ADR-0018), and so that such a day is laid at what they can read.
+ */
+export interface ReadingAllowance {
+  allowance(doctorId: string, now?: Date): Promise<Allowance>;
+}
+export const READING_ALLOWANCE = Symbol('READING_ALLOWANCE');

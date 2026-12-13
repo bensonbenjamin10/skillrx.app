@@ -48,7 +48,7 @@ export class SwitchService {
     const start = restarts ? now : planStart(stored)!;
     const [profile, plan] = await Promise.all([
       this.profileService.toWire(u.state, settings, now),
-      this.todayService.todayFor(doctorId, u.state, start, settings, now),
+      this.todayService.todayFor(doctorId, u.state, start, settings, now, { restarts, dailyWas: before.dailyMinutes !== u.state.dailyMinutes ? before.dailyMinutes : null }),
     ]);
     // Every finish stays; those on the new goal's textbook count on its path, the rest stay in the doctor's history.
     const onPath = new Set(topics.map((t) => t.slug));

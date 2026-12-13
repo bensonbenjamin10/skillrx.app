@@ -1,12 +1,15 @@
 import type { GoalChange, Reminder } from '@skillrx/contracts';
 import type { ProfileState } from '../domain/profile';
 import type { GoalChangeRecord } from '../domain/switch';
+import type { WeeksEffect } from './plan-settings';
 
 /**
  * A save's outcome as `change` decides it: the next state, or a refusal. With `change` (a switch), the repository
  * also starts the plan again (`planStartedAt`) and records the switch, both at one moment of the database's clock.
+ * With `weeks`, it applies that to the doctor's "Your weeks" settings in the same transaction (a change of the daily
+ * time is recorded for the days gone by; a switch drops what was first).
  */
-export type ProfileChange<E> = { ok: true; state: ProfileState; change?: GoalChangeRecord | null } | { ok: false; refusal: E };
+export type ProfileChange<E> = { ok: true; state: ProfileState; change?: GoalChangeRecord | null; weeks?: WeeksEffect | null } | { ok: false; refusal: E };
 
 /** Port: the doctor's learning profile. Implemented by profiles.repository.ts. */
 export interface Profiles {
