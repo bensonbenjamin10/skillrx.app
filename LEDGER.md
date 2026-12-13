@@ -165,6 +165,8 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
   facts now on the terms and privacy pages (operator, grievance officer, 7-day refund, 18+, whether doctors accept a
   new terms version).
 - Launch prices and whether GST is included.
+- Film go-ahead: the 30-second whiteboard explainer film is parked, not dropped. It is website phase W1b, after launch,
+  and was taken off the home page in round 3; a script and storyboard come next (Rx written "Rx", spoken "Rex").
 - Publishing `ie-diagnosis-complications` (Diagnosing IE) once its media slots are filled or removed.
 - The last page of Harrison's 21e chapter 492.
 - A lawyer's read of the ad measurement notice and privacy text before production (D-68).
