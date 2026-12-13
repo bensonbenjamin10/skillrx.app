@@ -1,6 +1,7 @@
 import type { Me, OnboardingOptions, OnboardingStep, PathProfile, UpdatePathProfileBody } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession, type SessionValue } from '../session/context';
+import { noteHold } from '../me/deletion/hold';
 import { forgetOnSignOut } from '../session/signedOut';
 import { onboardingError } from './errors';
 
@@ -32,6 +33,7 @@ export async function primeOnboarding(client: SessionValue['client'], doctorId: 
   ]);
   if (me.id !== doctorId) return null; // not this doctor's answers: keep nothing, let Welcome sort it out
   cache = { doctorId, data: { options, profile, me } };
+  noteHold(doctorId, me.deletion);
   return profile?.completedAt ? 'done' : (profile?.step ?? 'stage');
 }
 
@@ -64,6 +66,7 @@ export function useOnboarding() {
         if (!live) return;
         const data = { options, profile, me };
         cache = { doctorId, data };
+        noteHold(doctorId, me.deletion);
         setLoad({ state: 'ready', data });
       })
       .catch((e: unknown) => live && setLoad({ state: 'error', message: onboardingError(e) }));
