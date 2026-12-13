@@ -27,7 +27,7 @@ function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = tr
     capture: async () => (calls.push('capture'), true),
     createOrder: async () => (calls.push('order'), { provider: 'dev', orderId: 'order_2', keyId: 'dev', scriptUrl: null, dev: null, amountPaise: 49_900, currency: 'INR' }),
   } as unknown as PaymentsPort;
-  return { s: new CheckoutService(store, billingConfig(undefined), gateway, { exists: async () => (answers ? (answers.shift() ?? false) : (alive as boolean)) }), calls };
+  return { s: new CheckoutService(store, billingConfig(undefined), gateway, { exists: async () => (answers ? (answers.shift() ?? false) : (alive as boolean)), closing: async () => false }), calls };
 }
 
 describe('one payment per order (review round 2, L1)', () => {

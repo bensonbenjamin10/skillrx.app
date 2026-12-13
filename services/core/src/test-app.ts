@@ -29,6 +29,8 @@ export async function buildTestApp(
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
     SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
+    ACCOUNT_DELETION_WINDOW_DAYS: 30,
+    ACCOUNT_DELETION_TICK_ENABLED: false, // tests call AccountDeletionService.tick(now) themselves
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

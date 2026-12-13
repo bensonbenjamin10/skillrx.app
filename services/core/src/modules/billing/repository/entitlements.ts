@@ -1,4 +1,5 @@
 import type { PlanPeriod } from '@skillrx/contracts';
+import type { PaidPlan } from '../domain/account-plan';
 import type { ActiveEntitlement } from '../domain/model';
 import type { EventSummary, StoreEvent } from '../domain/subscription';
 
@@ -51,6 +52,8 @@ export interface Entitlements {
    * A plan bought to start after another is not open before it starts (review L6).
    */
   active(doctorId: string, now: Date): Promise<ActiveEntitlement | null>;
+  /** Every plan of the doctor that is paid for and not over at `now`: running, or bought to start later. */
+  paidAhead(doctorId: string, now: Date): Promise<PaidPlan[]>;
   /** True when a store plan is open now and will renew (a web purchase would pay twice, review L7). */
   renewingStore(doctorId: string, now: Date): Promise<boolean>;
 

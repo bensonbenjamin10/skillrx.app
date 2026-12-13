@@ -4,6 +4,7 @@ import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { firstNameOf, publicNameOf } from '../domain/public-name';
 import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts';
+import { ERASURES, type Erasures } from '../repository/erasures';
 
 /**
  * Who a doctor is in public. Other contexts ask here (never identity's tables): content names a note's reviewer from
@@ -11,7 +12,10 @@ import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts'
  */
 @Injectable()
 export class DirectoryService {
-  constructor(@Inject(ACCOUNTS) private readonly accounts: Accounts) {}
+  constructor(
+    @Inject(ACCOUNTS) private readonly accounts: Accounts,
+    @Inject(ERASURES) private readonly erasures: Erasures,
+  ) {}
 
   /**
    * True while a doctor with this id has an account; false for an id that never was one, and once the account is
@@ -19,6 +23,19 @@ export class DirectoryService {
    */
   async exists(doctorId: string): Promise<boolean> {
     return (await this.accounts.findById(doctorId)) !== null;
+  }
+
+  /**
+   * True while the doctor has asked to delete their account and it is not finished (`account-deletion.service.ts`).
+   * Billing sells nothing to such an account.
+   */
+  async closing(doctorId: string): Promise<boolean> {
+    return (await this.erasures.openAmong([doctorId])).has(doctorId);
+  }
+
+  /** Which of these doctors have asked to delete their account. Engagement sends them no reminder meanwhile. */
+  closingAmong(doctorIds: readonly string[]): Promise<Set<string>> {
+    return this.erasures.openAmong(doctorIds);
   }
 
   /** The doctor's public name ("A. Rao, MD"); null when there is no such doctor or they have no display name yet. */

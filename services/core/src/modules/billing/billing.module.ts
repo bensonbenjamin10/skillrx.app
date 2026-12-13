@@ -10,6 +10,7 @@ import { ENTITLEMENTS } from './repository/entitlements';
 import { DrizzleEntitlements } from './repository/entitlements.repository';
 import { METER_STORE } from './repository/meter';
 import { DrizzleMeterStore } from './repository/meter.repository';
+import { AccountPlanService } from './service/account-plan.service';
 import { CheckoutService } from './service/checkout.service';
 import { MeterService } from './service/meter.service';
 import { PlansService } from './service/plans.service';
@@ -36,7 +37,8 @@ import { BillingEraser } from './repository/eraser.repository';
     { provide: METER_STORE, useClass: DrizzleMeterStore },
     { provide: ENTITLEMENTS, useClass: DrizzleEntitlements },
     BillingEraser,
+    AccountPlanService,
   ],
-  exports: [ReadingAccessService, BillingEraser],
+  exports: [ReadingAccessService, BillingEraser, AccountPlanService],
 })
 export class BillingModule {}

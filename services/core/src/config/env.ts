@@ -110,6 +110,17 @@ const Env = z.object({
    * and passages waiting for their vectors. On by default; tests turn it off and call the indexer's tick themselves.
    */
   SEARCH_INDEXER_ENABLED: flagOn,
+  /**
+   * Delete my account (identity, R1-43, ADR-0019): days between a doctor's request and the deletion, during which
+   * they can keep the account. 30 as the boards draw it; 0 deletes at once (and then there is no "Keep my account").
+   */
+  ACCOUNT_DELETION_WINDOW_DAYS: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(90).default(30)),
+  /**
+   * The deletion clock: on, this process checks every minute for requests whose date has come and deletes those
+   * accounts. On by default and meant to stay on (a request nobody carries out is a broken promise); tests turn it
+   * off and call the tick themselves.
+   */
+  ACCOUNT_DELETION_TICK_ENABLED: flagOn,
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

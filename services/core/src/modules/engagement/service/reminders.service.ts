@@ -107,7 +107,11 @@ export class RemindersService {
   private async run(now: Date, report: TickReport, stop?: AbortSignal): Promise<void> {
     const started = Date.now();
     const staleBefore = new Date(now.getTime() - STALE_CLAIM_MS);
-    const due = await this.findDue(now);
+    // A doctor who asked to delete their account gets nothing while the request stands (R1-43): dropped before
+    // anything is claimed, so that a Keep later the same day still gets that day's reminder.
+    const found = await this.findDue(now);
+    const closing = await this.directory.closingAmong([...new Set(found.map((d) => d.sub.doctorId))]);
+    const due = found.filter((d) => !closing.has(d.sub.doctorId));
     const handled = await this.store.handled(due.map((d) => ({ doctorId: d.sub.doctorId, readingDay: d.readingDay })), staleBefore);
     const todo = due.filter((d) => !handled.has(pairKey(d.sub.doctorId, d.readingDay))).sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime());
     report.due = todo.length;

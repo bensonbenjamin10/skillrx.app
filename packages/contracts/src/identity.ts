@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { route } from './route';
+import { DeletionRequest } from './account';
 import { ExpoPushToken } from './messaging';
 
 /** A phone number in E.164: a plus, a country code, and the number. The app formats it before sending. */
@@ -107,6 +108,12 @@ export const Me = z.object({
   publicName: z.string().nullable(),
   termsVersion: z.string().nullable(),
   role: Role,
+  /**
+   * An open request to delete this account (contracts/account.ts), else null. While it is set the app shows only
+   * "Keep your account?" (Keep, or Sign out), before any other screen. Read as null when the answer has no such field,
+   * so an app built with this contract still opens against a server one deploy behind.
+   */
+  deletion: DeletionRequest.nullable().default(null),
 });
 export type Me = z.infer<typeof Me>;
 

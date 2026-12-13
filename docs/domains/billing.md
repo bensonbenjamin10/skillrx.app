@@ -148,7 +148,15 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   Rows of `payment_events` written before this held the vendor's body. None exists outside a developer's machine
   (staging held 0 rows on 13 Dec 2026, counted before and again at this change's deploy, and there is no production
   yet), so nothing is rewritten.
-  Left for part 2: an account that ends with a plan still running (the screen says so before the doctor asks).
+- **An account that is closing (account deletion, part 2).** While a request to delete the account is open,
+  `POST /v1/billing/checkout` answers `ACCOUNT_CLOSING` (409), "This account is set to be deleted. Keep the account to
+  buy a plan." (`DirectoryService.closing`, asked after the check that the doctor exists). A plan already running
+  works until the day. The delete screen says what happens to it before the doctor asks: identity reads the running
+  plan through the `ACCOUNT_PLAN` port (`platform/account-plan.ts`, bound to `AccountPlanService`), which answers one
+  plan from the paid rows that run now or later (`domain/account-plan.ts`): a store plan that is running and renews
+  wins, since it is the one the person must cancel in the store; else the running plan that lasts longest; web plans
+  queued one after another are one answer with the last paid-until day. A plan still running when the account goes is
+  logged by identity (`ERASED_WITH_PLAN`). Time left on a web plan is not refunded (ADR-0019).
 - Ports, bound at the composition root (`adapters/payments.provider.ts`): `PAYMENTS` (Razorpay when `RAZORPAY_KEY_ID`
   and `RAZORPAY_KEY_SECRET` are set, placeholders counting as unset; the local dev gateway with `DEV_CHECKOUT=true` and
   `APP_ENV=local`; else null) and `STORE_ENTITLEMENTS` (RevenueCat when `REVENUECAT_WEBHOOK_SECRET` is set; else null and

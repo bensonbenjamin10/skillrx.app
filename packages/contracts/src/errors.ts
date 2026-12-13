@@ -54,6 +54,15 @@ export const ErrorCode = z.enum([
    * and asks again later.
    */
   'VIDEO_NOT_READY',
+  /**
+   * Delete my account, asked by an account that holds the admin role now. Nothing changed. The screen says: "An admin
+   * account cannot be deleted here. Ask the SkillRx team to remove its admin role first."
+   */
+  'ACCOUNT_HAS_DUTIES',
+  /** The account's deletion has started or is done (an old token in its last minutes). The app signs out to Welcome. */
+  'ACCOUNT_DELETED',
+  /** A purchase while a request to delete the account is open. The doctor keeps the account first. */
+  'ACCOUNT_CLOSING',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

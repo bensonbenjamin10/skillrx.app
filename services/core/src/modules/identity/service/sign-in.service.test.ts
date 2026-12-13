@@ -25,7 +25,11 @@ interface Opts {
   busy?: boolean;
   /** Recording the vendor's verdict fails. */
   settleFails?: boolean;
+  /** The doctor's row went (the account's deletion ran) before a refresh token could be written for it. */
+  doctorGone?: boolean;
 }
+/** What the driver throws for a foreign key with no parent row, as drizzle wraps it. */
+const gone = () => new Error('Failed query', { cause: Object.assign(new Error('violates foreign key constraint'), { code: '23503' }) });
 function setup(opts: Opts = {}) {
   const started: CodeChannel[] = [];
   const revoked: string[] = [];
@@ -69,8 +73,8 @@ function setup(opts: Opts = {}) {
     purgeCodeLog: async (before) => { purgedBefore = before; return 3; },
   };
   const sessions: Sessions = {
-    issue: async () => undefined,
-    rotate: async () => opts.rotate ?? { kind: 'invalid' },
+    issue: async () => { if (opts.doctorGone) throw gone(); },
+    rotate: async () => { if (opts.doctorGone) throw gone(); return opts.rotate ?? { kind: 'invalid' }; },
     revokeFamily: async (f) => { revoked.push(f); },
     revokeFamilyOf: async () => null,
     liveSuccessor: async () => null,
@@ -190,5 +194,9 @@ describe('SignInService.verify and refresh', () => {
     const s = setup({ rotate: { kind: 'reused', familyId: 'f1', rotatedAt: new Date('2026-12-10T10:00:00Z') } });
     await expect(s.svc.refresh('x'.repeat(43), new Date('2026-12-10T10:05:00Z'))).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
     expect(s.revoked).toEqual(['f1']);
+  });
+  it('a sign-in or a refresh that loses the race with the account\'s deletion is refused, never a 500', async () => {
+    await expect(setup({ doctorGone: true }).svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });
+    await expect(setup({ doctorGone: true }).svc.refresh('x'.repeat(43), now)).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
   });
 });
