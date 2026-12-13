@@ -66,6 +66,19 @@ const KEEP_DAYS = 366;
 /** The most a doctor on free reading may raise a day to: their daily time, or the free reading time when that is longer. */
 export const freeLimit = (freeMinutesPerDay: number, dailyMinutes: number): number => Math.max(freeMinutesPerDay, dailyMinutes);
 
+/** A doctor's free reading limit, as the words of "Your weeks" need it; null: no limit holds (or billing was not asked). */
+export interface FreeLimit {
+  limit: number;
+  freeMinutesPerDay: number;
+}
+export const freeOf = (c: { limit: number | null; freeMinutesPerDay: number }): FreeLimit | null => (c.limit === null ? null : { limit: c.limit, freeMinutesPerDay: c.freeMinutesPerDay });
+
+/**
+ * The minutes a set day is laid at: its own, or the doctor's limit while it is longer than that and not laid yet
+ * (a day set on a subscription that then ended). Such a day is **cut**: by its state, not its history.
+ */
+export const laidMinutes = (d: SetDay, limit: number | null): number => (!d.laid && limit !== null && d.minutes > limit ? limit : d.minutes);
+
 /** The first and the last day that can be set: from tomorrow, `WEEKS_AHEAD_DAYS` ahead at most, never past the exam. */
 export function windowOf(c: Pick<WeeksContext, 'today' | 'exam'>): { from: string; to: string } {
   const far = addDays(c.today, WEEKS_AHEAD_DAYS);
@@ -213,7 +226,7 @@ export function minutesByDate(s: StoredWeeks, c: WeeksContext): { set: Map<strin
       if (d.laid || d.minutes <= dailyOn(d.date)) set.set(d.date, d.minutes);
       continue;
     }
-    const minutes = !d.laid && c.limit !== null && d.minutes > c.limit ? c.limit : d.minutes;
+    const minutes = laidMinutes(d, c.limit);
     if (d.date === c.today && !d.laid && d.minutes > c.dailyMinutes) pin = minutes;
     set.set(d.date, minutes);
   }
@@ -226,9 +239,19 @@ export const withToday = (s: StoredWeeks, today: string, minutes: number): Store
   days: [...s.days.filter((d) => d.date !== today), { date: today, minutes, laid: true as const }].sort((a, b) => a.date.localeCompare(b.date)),
 });
 
-/** Whether a day from today to `until` holds other minutes than the daily time: the plan's finish is not the daily time's alone. */
-export const setAhead = (s: StoredWeeks, c: Pick<WeeksContext, 'today' | 'dailyMinutes'>, until: string): boolean =>
-  s.days.some((d) => d.date >= c.today && d.date <= until && d.minutes !== c.dailyMinutes);
+/**
+ * Whether a day from today to `until` is laid at other minutes than the daily time: the plan's finish is not the
+ * daily time's alone. A day cut to the daily time is an ordinary day here.
+ */
+export const setAhead = (s: StoredWeeks, c: Pick<WeeksContext, 'today' | 'dailyMinutes' | 'limit'>, until: string): boolean =>
+  s.days.some((d) => d.date >= c.today && d.date <= until && laidMinutes(d, c.limit) !== c.dailyMinutes);
+
+/**
+ * The set days a Clear leaves: those cut to the daily time. The Path's sentence does not count them, so its Clear
+ * does not take them; subscribing again brings them back, and the row's own Clear in Me takes one away.
+ */
+export const daysClearLeaves = (s: StoredWeeks, c: WeeksContext): WeeksRun[] =>
+  runsOf(ahead(s, c).filter((d) => laidMinutes(d, c.limit) !== d.minutes && laidMinutes(d, c.limit) === c.dailyMinutes));
 
 /** What is first today (a choice counts from its date), as its title and its topics; null: nothing, or it left the map. */
 export function firstToday(s: StoredWeeks, topics: readonly PathTopic[], today: string): { label: string; kind: WeeksFirst['kind']; slugs: ReadonlySet<string> } | null {

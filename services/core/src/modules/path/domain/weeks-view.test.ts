@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NO_WEEKS, settingsOf, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
+import { NO_WEEKS, settingsOf, type FreeLimit, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
 import { dayWord, minutesNote, optionsOf, runWord, yourWeeksOf } from './weeks-view';
 
 // The boards' doctor: on Sat 12 Dec she set Neurology first, Tue 15 to Thu 17 Dec at 15 min, and Fri 18 Dec off.
@@ -23,7 +23,8 @@ const hers: StoredWeeks = {
   firsts: [{ from: '2026-12-13', first: { kind: 'part', title: 'Neurology' } }],
   version: 1,
 };
-const yours = (s: StoredWeeks, today = c.today, t = topics) => yourWeeksOf(settingsOf(s, { ...c, today }), s, t, today);
+const yours = (s: StoredWeeks, today = c.today, t = topics, free: FreeLimit | null = null, dailyMinutes = c.dailyMinutes) =>
+  yourWeeksOf(settingsOf(s, { ...c, today, dailyMinutes }), s, t, { today, dailyMinutes, free });
 
 describe('dates as a doctor reads them', () => {
   it('weekday, day, month, no year; a run names its month once when it stays in one', () => {
@@ -39,9 +40,10 @@ describe('Your weeks, as the Path and Me show it', () => {
     expect(yours(hers)).toEqual({
       line: 'Your weeks: 15 min on Tue 15 to Thu 17 Dec, off on Fri 18 Dec and 1 more',
       rows: [
-        { from: '2026-12-15', to: '2026-12-17', minutes: 15, label: 'Tue 15 to Thu 17 Dec', value: '15 min a day' },
-        { from: '2026-12-18', to: '2026-12-18', minutes: 0, label: 'Fri 18 Dec', value: 'Off' },
+        { from: '2026-12-15', to: '2026-12-17', minutes: 15, label: 'Tue 15 to Thu 17 Dec', value: '15 min a day', cut: false, note: null },
+        { from: '2026-12-18', to: '2026-12-18', minutes: 0, label: 'Fri 18 Dec', value: 'Off', cut: false, note: null },
       ],
+      note: null,
       first: { label: 'Neurology', from: '2026-12-13', line: 'Read first, from Sun 13 Dec' },
     });
   });
@@ -69,6 +71,48 @@ describe('Your weeks, as the Path and Me show it', () => {
   });
   it('nothing set is nothing shown', () => {
     expect(yours(NO_WEEKS)).toBeNull();
+  });
+});
+
+describe('a day set longer than free reading allows (set on a subscription that then ended)', () => {
+  // The boards' doctor again: 30 min a day, 15 free minutes, so her limit is her daily time.
+  const free: FreeLimit = { limit: 30, freeMinutesPerDay: 15 };
+  const sunday = { date: '2026-12-20', minutes: 60 };
+  const cut = (s: StoredWeeks, f: FreeLimit | null = free, daily = 30) => yours(s, c.today, topics, f, daily);
+  it('Me keeps what she set and adds what it is for now; the card’s foot says why, once', () => {
+    const w = cut({ ...hers, days: [...hers.days, sunday] })!;
+    expect(w.rows.at(-1)).toEqual({ from: '2026-12-20', to: '2026-12-20', minutes: 60, label: 'Sun 20 Dec', value: '60 min', cut: true, note: '30 min for now.' });
+    expect(w.rows.slice(0, 2).map((r) => [r.cut, r.note])).toEqual([[false, null], [false, null]]);
+    expect(w.note).toBe('45 and 60 min need a subscription.');
+  });
+  it('the Path says only what will happen: a day laid at the daily time is not named and not counted', () => {
+    expect(cut({ ...hers, days: [...hers.days, sunday] })!.line).toBe('Your weeks: 15 min on Tue 15 to Thu 17 Dec, off on Fri 18 Dec and 1 more');
+    expect(cut({ ...hers, firsts: [], days: [...hers.days, sunday] })!.line).toBe('Your weeks: 15 min on Tue 15 to Thu 17 Dec, off on Fri 18 Dec');
+    expect(cut({ ...hers, days: [sunday] })!.line).toBe('Your weeks: Neurology first');
+  });
+  it('with nothing left to name there is no sentence, and Me still has the row', () => {
+    const w = cut({ ...hers, firsts: [], days: [sunday] })!;
+    expect([w.line, w.rows.map((r) => r.note), w.note]).toEqual([null, ['30 min for now.'], '45 and 60 min need a subscription.']);
+  });
+  it('a run gets its line once; two rows cut each have theirs; on a 45 min daily time only 60 is cut', () => {
+    const run = cut({ ...hers, firsts: [], days: [{ date: '2026-12-20', minutes: 45 }, { date: '2026-12-21', minutes: 45 }, { date: '2026-12-23', minutes: 60 }] })!;
+    expect(run.rows.map((r) => `${r.label}: ${r.value}, ${r.note}`)).toEqual(['Sun 20 to Mon 21 Dec: 45 min a day, 30 min for now.', 'Wed 23 Dec: 60 min, 30 min for now.']);
+    expect(run.line).toBeNull();
+    const at45 = cut({ ...hers, firsts: [], days: [{ date: '2026-12-20', minutes: 30 }, { date: '2026-12-21', minutes: 60 }] }, { limit: 45, freeMinutesPerDay: 15 }, 45)!;
+    expect(at45.rows.map((r) => [r.value, r.cut, r.note])).toEqual([['30 min', false, null], ['60 min', true, '45 min for now.']]);
+    expect([at45.line, at45.note]).toEqual(['Your weeks: 30 min on Sun 20 Dec', '60 min needs a subscription.']);
+  });
+  it('she subscribes again, or billing could not say: every row is plain and the sentence names what she set', () => {
+    const w = cut({ ...hers, firsts: [], days: [sunday] }, null)!;
+    expect(w).toMatchObject({ line: 'Your weeks: 60 min on Sun 20 Dec', rows: [{ cut: false, note: null }], note: null });
+  });
+  it('free reading longer than her daily time (30 free, 15 a day): the sentence names the minutes the day is laid at', () => {
+    const generous: FreeLimit = { limit: 30, freeMinutesPerDay: 30 };
+    const w = cut({ ...hers, firsts: [], days: [{ date: '2026-12-19', minutes: 45 }, sunday, { date: '2026-12-21', minutes: 30 }] }, generous, 15)!;
+    // Three rows as she set them; laid, they are one run of 30 min days.
+    expect(w.rows.map((r) => `${r.value}, ${r.note}`)).toEqual(['45 min, 30 min for now.', '60 min, 30 min for now.', '30 min, null']);
+    expect([w.line, w.note]).toEqual(['Your weeks: 30 min on Sat 19 to Mon 21 Dec', '45 and 60 min need a subscription.']);
+    expect(cut({ ...hers, firsts: [], days: [sunday] }, { limit: 15, freeMinutesPerDay: 0 }, 15)!.note).toBe('Reading more needs a subscription.');
   });
 });
 

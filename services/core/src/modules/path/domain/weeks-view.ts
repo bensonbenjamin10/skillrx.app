@@ -1,5 +1,5 @@
-import { formatDayMonth, WEEK_MINUTES, weekday, type DailyMinutes, type WeeksOptions, type WeeksRun, type WeeksSettings, type YourWeeks } from '@skillrx/contracts';
-import { firstNow, standingOf, windowOf, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
+import { addDays, formatDayMonth, WEEK_MINUTES, weekday, type DailyMinutes, type WeeksOptions, type WeeksRun, type WeeksSettings, type YourWeeks } from '@skillrx/contracts';
+import { firstNow, standingOf, windowOf, type FreeLimit, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
 
 /**
  * "Your weeks" as the doctor reads it, pure: every word the Path, Me and the guided questions show of the settings.
@@ -20,8 +20,34 @@ export function runWord(r: Pick<WeeksRun, 'from' | 'to'>): string {
 
 /** A row's value: "Off", "15 min" for one day, "15 min a day" for a run. */
 const valueOf = (r: WeeksRun): string => (r.minutes === 0 ? 'Off' : r.from === r.to ? `${r.minutes} min` : `${r.minutes} min a day`);
+/** A run of days at the minutes they will be laid at (a free reading limit need not be one of the choices). */
+type LaidRun = { from: string; to: string; minutes: number };
 /** A run inside the Path's sentence: "15 min on Tue 15 to Thu 17 Dec", "off on Fri 18 Dec". */
-const phraseOf = (r: WeeksRun): string => `${r.minutes === 0 ? 'off' : `${r.minutes} min`} on ${runWord(r)}`;
+const phraseOf = (r: LaidRun): string => `${r.minutes === 0 ? 'off' : `${r.minutes} min`} on ${runWord(r)}`;
+
+/** Who reads the words: their reading day, their daily time, and their free reading limit when one holds. */
+export interface WeeksReader {
+  today: string;
+  dailyMinutes: number;
+  free: FreeLimit | null;
+}
+
+/**
+ * The runs the Path's sentence names: each at the minutes it will be laid at (a run longer than the limit, at the
+ * limit), without those laid at the daily time, which are ordinary days. Runs that then touch at the same minutes
+ * are one.
+ */
+function laidRuns(runs: readonly WeeksRun[], r: WeeksReader): LaidRun[] {
+  const out: LaidRun[] = [];
+  for (const run of runs) {
+    const minutes = r.free && run.minutes > r.free.limit ? r.free.limit : run.minutes;
+    if (minutes === r.dailyMinutes) continue;
+    const last = out.at(-1);
+    if (last && last.minutes === minutes && addDays(last.to, 1) === run.from) last.to = run.to;
+    else out.push({ from: run.from, to: run.to, minutes });
+  }
+  return out;
+}
 
 /** The Path's sentence holds this many things, then "and N more". */
 const LINE_HOLDS = 2;
@@ -29,17 +55,27 @@ const LINE_HOLDS = 2;
 /**
  * What the Path and Me show (`YourWeeks`): the set days from tomorrow on as rows, and the row for what is first while
  * something unread is left in it. Null when there is neither.
+ *
+ * Me says what the doctor set, and what it is for now; the Path says only what will happen (design rule, D-67). So
+ * a row keeps its set minutes and, when it is cut, adds "30 min for now."; the sentence names days at their laid
+ * minutes and is null when nothing is left to name.
  */
-export function yourWeeksOf(settings: WeeksSettings, s: StoredWeeks, topics: readonly PathTopic[], today: string): YourWeeks | null {
+export function yourWeeksOf(settings: WeeksSettings, s: StoredWeeks, topics: readonly PathTopic[], r: WeeksReader): YourWeeks | null {
+  const today = r.today;
   const chosen = firstNow(s);
   const standing = chosen ? standingOf(chosen, topics) : null;
   const from = s.firsts.at(-1)?.from ?? today;
   const first = standing && standing.unread > 0 ? { label: standing.label, from, line: from > today ? `Read first, from ${dayWord(from)}` : 'Read first' } : null;
   if (!settings.days.length && !first) return null;
-  const said = [...settings.days.map(phraseOf), ...(first ? [`${first.label} first`] : [])];
+  const said = [...laidRuns(settings.days, r).map(phraseOf), ...(first ? [`${first.label} first`] : [])];
   const more = said.length - LINE_HOLDS;
-  const line = `Your weeks: ${said.slice(0, LINE_HOLDS).join(', ')}${more > 0 ? ` and ${more} more` : ''}`;
-  return { line, rows: settings.days.map((r) => ({ ...r, label: runWord(r), value: valueOf(r) })), first };
+  const line = said.length ? `Your weeks: ${said.slice(0, LINE_HOLDS).join(', ')}${more > 0 ? ` and ${more} more` : ''}` : null;
+  const limit = r.free?.limit ?? null;
+  const rows = settings.days.map((run) => {
+    const cut = limit !== null && run.minutes > limit;
+    return { ...run, label: runWord(run), value: valueOf(run), cut, note: cut ? `${limit} min for now.` : null };
+  });
+  return { line, rows, note: r.free && rows.some((row) => row.cut) ? minutesNote(r.free.limit, r.free.freeMinutesPerDay) : null, first };
 }
 
 /** "45 min", "45 and 60 min", "30, 45 and 60 min". */
