@@ -5,8 +5,9 @@ import { DEMO_TIMEOUT_MS, type DemoReply } from './demo-reply';
  * Past 15 s, or on any failure, the card says Rx can't answer right now. Shape check only: the site's server has
  * already checked the API's answer against the contract.
  */
-export async function askRx(question: string, fetchImpl: typeof fetch = fetch): Promise<DemoReply> {
+export async function askRx(question: string, signal?: AbortSignal, fetchImpl: typeof fetch = fetch): Promise<DemoReply> {
   const ctrl = new AbortController();
+  signal?.addEventListener('abort', () => ctrl.abort());
   const timer = setTimeout(() => ctrl.abort(), DEMO_TIMEOUT_MS);
   try {
     const res = await fetchImpl('/ask-demo', {

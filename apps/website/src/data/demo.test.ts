@@ -5,7 +5,7 @@ import { clientIp, newVisitor, visitorFrom } from '../demo-request';
 import { askRx } from './ask-client';
 import { askAnswer } from './ask-route';
 import { askDemoVia } from './ask-source';
-import { ask, askNextOf, busy, settle, startThread } from './demo-thread';
+import { ask, busy, settle, startThread } from './demo-thread';
 import { SAMPLE_ANSWER } from './examples';
 import type { PublicSource } from './source';
 
@@ -20,13 +20,10 @@ describe('the demo thread', () => {
   it('starts on the stored answer with the full share, and takes every count from the server', () => {
     let t = startThread('q0', SAMPLE_ANSWER, 3);
     expect(t.left).toBe(3);
-    expect(askNextOf(t)).toEqual(SAMPLE_ANSWER.askNext);
     const a = ask(t, 'q1');
     expect(busy(a.thread)).toBe(true);
-    expect(askNextOf(a.thread)).toEqual([]);
     t = settle(a.thread, a.id, { kind: 'notInNote', notInNote, left: 2 });
     expect(t.left).toBe(2);
-    expect(askNextOf(t)).toEqual(SAMPLE_ANSWER.askNext);
   });
   it('keeps the count when Rx cannot answer, and asks that turn again in place', () => {
     const a = ask(startThread('q0', SAMPLE_ANSWER, 3), 'q1');
@@ -41,7 +38,6 @@ describe('the demo thread', () => {
     const t = settle(a.thread, a.id, { kind: 'limit', cap: 'shared', left: 3 });
     expect(t.turns).toHaveLength(1);
     expect(t.limit).toBe('shared');
-    expect(askNextOf(t)).toEqual([]);
   });
 });
 
@@ -52,7 +48,7 @@ describe('the demo adapter', () => {
     expect(await askDemoVia('https://api.test', null, make as never)(body)).toEqual({ kind: 'unavailable' });
     expect(make).not.toHaveBeenCalled();
     expect(await askDemoVia('https://api.test', 'k3y', make as never)(body)).toEqual({ kind: 'notInNote', notInNote, left: 1 });
-    expect(make).toHaveBeenCalledWith(expect.objectContaining({ headers: { [WEBSITE_KEY_HEADER]: 'k3y' }, timeoutMs: 15_000 }));
+    expect(make).toHaveBeenCalledWith(expect.objectContaining({ headers: { [WEBSITE_KEY_HEADER]: 'k3y' }, timeoutMs: 14_000 }));
   });
   it('turns a limit into whose share ran out, and every other failure into "can’t answer", never logging the question', async () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -104,13 +100,13 @@ describe('the browser’s demo client', () => {
   it('asks the site’s own route and gives up after 15 seconds', async () => {
     const f = vi.fn(async (_u: string, init: RequestInit) => new Promise<Response>((_r, reject) => init.signal!.addEventListener('abort', () => reject(new Error('aborted')))));
     vi.useFakeTimers();
-    const p = askRx('q?', f as never);
+    const p = askRx('q?', undefined, f as never);
     await vi.advanceTimersByTimeAsync(15_000);
     expect(await p).toEqual({ kind: 'unavailable' });
     expect(f.mock.calls[0]![0]).toBe('/ask-demo');
   });
   it('accepts only a reply of a known kind', async () => {
-    expect(await askRx('q?', (async () => Response.json({ kind: 'hack' })) as never)).toEqual({ kind: 'unavailable' });
-    expect(await askRx('q?', (async () => Response.json({ kind: 'limit', cap: 'visitor', left: 0 })) as never)).toEqual({ kind: 'limit', cap: 'visitor', left: 0 });
+    expect(await askRx('q?', undefined, (async () => Response.json({ kind: 'hack' })) as never)).toEqual({ kind: 'unavailable' });
+    expect(await askRx('q?', undefined, (async () => Response.json({ kind: 'limit', cap: 'visitor', left: 0 })) as never)).toEqual({ kind: 'limit', cap: 'visitor', left: 0 });
   });
 });

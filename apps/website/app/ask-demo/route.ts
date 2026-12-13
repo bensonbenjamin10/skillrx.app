@@ -3,7 +3,7 @@ import { readConfig } from '../../src/config';
 import { apiSource } from '../../src/data/api-source';
 import { askAnswer } from '../../src/data/ask-route';
 import { DEMO_COOKIE_MAX_AGE_S } from '../../src/data/demo-reply';
-import { clientIp, DEMO_COOKIE, newVisitor, visitorFrom } from '../../src/demo-request';
+import { clientIp, DEMO_COOKIE, newVisitor, readJson, sameSite, visitorFrom } from '../../src/demo-request';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,12 +15,16 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const config = readConfig();
   if (!config.websiteKey || !config.apiUrl) return Response.json({ kind: 'unavailable' }, { status: 200, headers: NO_STORE });
+  const h = await headers();
+  if (!sameSite(h, config.siteUrl)) return Response.json({ error: 'FORBIDDEN' }, { status: 403, headers: NO_STORE });
+  const raw = await readJson(req);
   const jar = await cookies();
-  const visitor = visitorFrom(jar.get(DEMO_COOKIE)?.value) ?? newVisitor();
-  const raw: unknown = await req.json().catch(() => null);
-  const ip = clientIp(await headers(), config.clientIpHeader);
-  const { status, body } = await askAnswer(raw, { visitor, ip }, apiSource(config.apiUrl, undefined, config.websiteKey));
-  jar.set(DEMO_COOKIE, visitor, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/ask-demo', maxAge: DEMO_COOKIE_MAX_AGE_S });
+  const known = visitorFrom(jar.get(DEMO_COOKIE)?.value);
+  const visitor = known ?? newVisitor();
+  const { status, body } = await askAnswer(raw, { visitor, ip: clientIp(h, config.clientIpHeader) }, apiSource(config.apiUrl, undefined, config.websiteKey));
+  // Set once, when the id is new: its 2 days never slide (ADR-0021; review of PR 101, M2). A refused body makes none.
+  if (!known && status === 200)
+    jar.set(DEMO_COOKIE, visitor, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/ask-demo', maxAge: DEMO_COOKIE_MAX_AGE_S });
   return Response.json(body, { status, headers: NO_STORE });
 }
 

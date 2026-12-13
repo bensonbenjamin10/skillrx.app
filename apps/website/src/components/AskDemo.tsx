@@ -1,4 +1,4 @@
-import { ASK_DEMO, RX_ASKS_PER_DAY, type RxAnswer } from '@skillrx/contracts';
+import { ASK_DEMO, RX_ASKS_PER_DAY, RX_QUESTION_MAX, type RxAnswer } from '@skillrx/contracts';
 import type { SampleNote } from '../data/examples';
 import { AnswerCard } from './AnswerCard';
 import { DemoCard } from './DemoCard';
@@ -26,7 +26,15 @@ export function AskDemo({ note, question, answer, live }: { note: SampleNote; qu
         <div className={styles.pair}>
           <NoteCard note={note} />
           {live ? (
-            <DemoCard question={question} answer={answer} perVisitor={ASK_DEMO.perVisitor} start={live.start} privacy={live.privacy} />
+            <DemoCard
+              question={question}
+              answer={answer}
+              perVisitor={ASK_DEMO.perVisitor}
+              appPerDay={RX_ASKS_PER_DAY}
+              maxLength={RX_QUESTION_MAX}
+              start={live.start}
+              privacy={live.privacy}
+            />
           ) : (
             <AnswerCard question={question} answer={answer} />
           )}

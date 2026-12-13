@@ -28,6 +28,10 @@ export const siteColor = {
   trapText: '#7A5300',
   slotLine: '#E7C66B', // the dashed edge of a fact Benson still has to supply (amber slot)
   danger: '#B42318',
+  fieldLocked: '#F6F7F9', // the Ask Rx field while Rx answers (board DemoWeb, state 1)
+  fieldLockedEdge: '#D0D5DD',
+  skeleton: '#D9DDE3', // the bars while Rx reads
+  tealTrack: 'rgba(11,122,107,.15)', // the track under the mark's reading arc
 } as const;
 
 /** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */

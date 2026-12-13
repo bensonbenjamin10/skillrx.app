@@ -39,13 +39,3 @@ export function settle(t: Thread, id: number, reply: DemoReply): Thread {
   const turns = t.turns.map((x) => (x.id === id ? { ...x, reply } : x));
   return reply.kind === 'unavailable' ? { ...t, turns } : { ...t, turns, left: reply.left };
 }
-
-/** Rx's two follow-ups, from the latest answer that has them; none while Rx is answering or after a limit. */
-export function askNextOf(t: Thread): readonly string[] {
-  if (busy(t) || t.limit) return [];
-  for (let i = t.turns.length - 1; i >= 0; i--) {
-    const r = t.turns[i]!.reply;
-    if (r !== 'pending' && r.kind === 'answer' && r.answer.askNext.length > 0) return r.answer.askNext;
-  }
-  return [];
-}

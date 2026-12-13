@@ -2,6 +2,9 @@ import { ApiCallError, createClient, type SkillRxClient } from '@skillrx/api-cli
 import { WEBSITE_KEY_HEADER, type AskDemoBody } from '@skillrx/contracts';
 import { DEMO_TIMEOUT_MS, type DemoReply } from './demo-reply';
 
+/** The site's server gives up a second before the browser does, so a late answer is never charged unseen (review L2). */
+const API_TIMEOUT_MS = DEMO_TIMEOUT_MS - 1_000;
+
 type MakeClient = (opts: Parameters<typeof createClient>[0]) => Pick<SkillRxClient, 'publicSite'>;
 
 const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in e ? String((e as { code: unknown }).code) : 'UNKNOWN');
@@ -14,7 +17,7 @@ const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in 
 export function askDemoVia(apiUrl: string | null, key: string | null, make: MakeClient = createClient) {
   return async (body: AskDemoBody): Promise<DemoReply> => {
     if (!apiUrl || !key) return { kind: 'unavailable' };
-    const client = make({ baseUrl: apiUrl, timeoutMs: DEMO_TIMEOUT_MS, headers: { [WEBSITE_KEY_HEADER]: key } });
+    const client = make({ baseUrl: apiUrl, timeoutMs: API_TIMEOUT_MS, headers: { [WEBSITE_KEY_HEADER]: key } });
     try {
       const r = await client.publicSite.askDemo(body);
       if (r.state === 'answer' && r.answer) return { kind: 'answer', answer: r.answer, left: r.left };
