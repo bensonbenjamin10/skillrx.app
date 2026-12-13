@@ -3,13 +3,15 @@ import { font, radius, type } from '@skillrx/tokens';
 import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
-import { RxCaptionMarks } from '../rx/RxCaptionMarks';
-import { useLitRows } from '../rx/select';
+import { ringOfRow, ringOfTable } from '../rx/ring';
+import { RxRing } from '../rx/RxRing';
+import { useRings, useRowRings } from '../rx/select';
 import { useReaderTheme } from '../theme';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 import { TableCards } from './TableCards';
 import { tableAsCards, tableColumns } from './tableColumns';
+import { useRowBoxes } from './useRowBoxes';
 
 type TableBlock = Extract<Block, { type: 'table' }>;
 
@@ -24,7 +26,9 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
  * {@link tableAsCards}); a table of independent columns stays a grid (R4-01), its first column no bolder than the rest. Elsewhere it is a grid
  * whose columns are sized by their words ({@link tableColumns}): it may run past the reading measure, centred on the
  * column, up to the seam's `wideWidth`, and no word is ever broken mid-word. A table wider still scrolls sideways and
- * says so: a fade at the right edge and "Swipe for more ›" until its last column is in view.
+ * says so: a fade at the right edge and "Swipe for more ›" until its last column is in view. Where Rx marked the whole
+ * table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone, RxBlockRowTablet): round the table and its title
+ * line; round a row on the row's own lines, 3 px outside the frame. Nothing inside the table changes.
  */
 export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
   const t = useReaderTheme();
@@ -47,50 +51,61 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   };
   const cell = [styles.cell, { borderColor: t.border }];
   const text = [{ fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: t.ink }, WHOLE_WORDS];
-  // A row, or the whole table, that Rx's lit mark holds wears its tint (no line under the words: `PartMark.plain`).
-  const lit = useLitRows(block.id);
-  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}><RxCaptionMarks block={block} />{block.caption}<PageRef label={pageRef} /></Text> : null;
+  const whole = useRings(block.id);
+  const rowRings = useRowRings(block.id);
+  const rows = useRowBoxes(block.rows, rowRings.size > 0);
+  const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption)} /> : null;
+  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
   if (cards)
     return (
       <View style={styles.wrap}>
         {caption}
-        <TableCards block={block} lit={lit} />
+        <TableCards block={block} rings={rowRings} />
+        {tableRing}
       </View>
     );
+  const nameLine = type.label.line * scale;
   return (
     <View style={[styles.wrap, { width: view, marginLeft: -(view - contentWidth) / 2 }]}>
-      {caption}
-      <View>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={runsOn}
-          onScroll={runsOn ? onScroll : undefined}
-          scrollEventThrottle={64}
-          accessibilityHint={runsOn ? 'Scroll sideways for more columns' : undefined}
-          style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}
-        >
-          <View style={{ width }}>
-            <View style={styles.row}>
-              {block.columns.map((c, i) => (
-                <Text key={i} style={[cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
-              ))}
-            </View>
-            {block.rows.map((r, j) => (
-              <View key={r.id} style={styles.row}>
-                {r.cells.map((c, i) => (
-                  <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom, (lit.all || lit.rows.has(r.id)) && { backgroundColor: t.tealTint }]}>
-                    <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
-                  </View>
+      <View style={styles.wrap}>
+        {caption}
+        <View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={runsOn}
+            onScroll={runsOn ? onScroll : undefined}
+            scrollEventThrottle={64}
+            accessibilityHint={runsOn ? 'Scroll sideways for more columns' : undefined}
+            style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}
+          >
+            <View style={{ width }}>
+              <View style={styles.row} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
+                {block.columns.map((c, i) => (
+                  <Text key={i} style={[cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
                 ))}
               </View>
-            ))}
-          </View>
-        </ScrollView>
-        {runsOn && !atEnd ? (
-          <View pointerEvents="none" style={styles.fade}>
-            {FADE.map((o) => <View key={o} style={[styles.fadeStep, { backgroundColor: t.surface, opacity: o }]} />)}
-          </View>
-        ) : null}
+              {block.rows.map((r, j) => (
+                <View key={r.id} style={styles.row} onLayout={(e) => rows.onRow(r.id, e.nativeEvent.layout.height)}>
+                  {r.cells.map((c, i) => (
+                    <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                      <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
+                    </View>
+                  ))}
+                </View>
+              ))}
+            </View>
+          </ScrollView>
+          {runsOn && !atEnd ? (
+            <View pointerEvents="none" style={styles.fade}>
+              {FADE.map((o) => <View key={o} style={[styles.fadeStep, { backgroundColor: t.surface, opacity: o }]} />)}
+            </View>
+          ) : null}
+          {[...rowRings].map(([id, marks]) => {
+            const box = rows.boxOf(id);
+            return box ? <RxRing key={id} marks={marks} shape={ringOfRow({ ...box, last: id === block.rows[block.rows.length - 1]?.id, runsOn, pad: styles.cell.paddingVertical, nameLine })} /> : null;
+          })}
+        </View>
+        {tableRing}
       </View>
       {runsOn && !atEnd ? <Text style={[styles.more, { color: t.muted }]} aria-hidden>Swipe for more ›</Text> : null}
     </View>

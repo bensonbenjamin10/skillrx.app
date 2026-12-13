@@ -12,7 +12,7 @@ import { ImageView } from './blocks/media/ImageView';
 import { LabelledImageView } from './blocks/media/LabelledImageView';
 import { VideoView } from './blocks/media/video/VideoView';
 import { Prose } from './blocks/Prose';
-import { RxBlockMarks } from './rx/RxBlockMarks';
+import { RxBlockRing } from './rx/RxBlockRing';
 import { TableView } from './blocks/TableView';
 
 interface Props {
@@ -31,8 +31,11 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   return (
     <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
       <MarginMark mark={mark} />
-      <RxBlockMarks block={b} />
-      {render(b, pageRef, question)}
+      {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
+      <View>
+        {render(b, pageRef, question)}
+        <RxBlockRing block={b} />
+      </View>
     </View>
   );
 }

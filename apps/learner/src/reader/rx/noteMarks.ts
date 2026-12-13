@@ -3,61 +3,70 @@ import type { OverlayMark } from '../../actions/surface';
 import type { PartAnchor } from './anchor';
 
 /**
- * Rx's marks as the note draws them (boards Rx2ShowPhone, Rx2AnswerTablet). A mark names words of one part (a range),
- * a whole part, a whole table row or a whole block; each text part of the note asks which marks fall on it. Pure.
+ * Rx's marks as the note draws them (boards Rx2ShowPhone, Rx2AnswerTablet, RxBlockStates). Words keep the line; whole
+ * things get a ring. A mark on words (a phrase, a sentence, a paragraph, the text of one table cell or list item) is
+ * drawn by the text part it falls on; a mark on a whole thing (a table row, a whole table, a list, a picture, a box)
+ * changes nothing inside it: a ring is drawn round it, with the number on the ring. Pure.
  */
 
-/** A mark as one part draws it. `range` null: the whole of this part. `badge`: the number is drawn here. */
+/** A mark on words, as one part draws it. `range` null: the whole of this part. */
 export interface PartMark {
   n: number;
-  /** `markKey` of the mark itself, whichever part draws its number. */
+  /** `markKey` of the mark. */
   key: string;
   /** Lit (the step Rx is on, or every mark before the walk starts); otherwise drawn quietly. */
   on: boolean;
-  badge: boolean;
   range: [number, number] | null;
-  /**
-   * The mark is on a whole table row or a whole block, and this part is only one piece of it: its words get no line
-   * under them (a table of underlined cells reads as a table of links); lit, they are tinted, and the number says the rest.
-   */
-  plain: boolean;
 }
 
-/** One name for a mark's place and words: where its number is in the note (`RxMarked` says where that is on screen). */
+/** A mark on a whole thing, as its ring draws it. `on`: the step Rx is on (the ring); otherwise only its outlined number. */
+export interface RingMark {
+  n: number;
+  key: string;
+  on: boolean;
+}
+
+/** One name for a mark's place and words: where it is in the note (the mark says where that is on screen). */
 export const markKey = (a: RxAnchor): string => `${a.block}|${a.part ?? ''}|${a.cell ?? ''}|${a.range ? a.range.join('-') : ''}`;
 
-/** Block types whose own text is one part: a whole-block mark is drawn on that text, number and all. */
-const OWN_TEXT = new Set(['heading', 'text', 'pearl', 'trap', 'india', 'mnemonic', 'case']);
+/** Blocks that are words when Rx marks the whole of them: a paragraph, a heading. Any other block marked whole is a whole thing. */
+const WORDS = new Set(['heading', 'text']);
 
-/** The marks on a whole block that has no text of its own to carry the number (a table, a list, a picture): the block wears it. */
-export function blockMarks(block: { id: string; type: string }, marks: readonly OverlayMark[], lit: number | null): PartMark[] {
-  if (OWN_TEXT.has(block.type)) return [];
-  return marks.flatMap((m) => (m.n !== null && m.anchor.block === block.id && !m.anchor.part && !m.anchor.range ? [{ n: m.n, key: markKey(m.anchor), on: lit === null || lit === m.n, badge: true, range: null, plain: true }] : []));
+/**
+ * Whether a mark is on a whole thing: a whole block that is not a paragraph or a heading, or a whole row of a table.
+ * Words of a part, one table cell, a list item or another named part are words. `type`: the type of the mark's block
+ * (undefined: not a block this doctor is shown, so nothing draws it either way).
+ */
+export function isWhole(a: RxAnchor, type: string | undefined): boolean {
+  if (a.range || a.cell !== undefined || type === undefined) return false;
+  return a.part ? type === 'table' : !WORDS.has(type);
 }
 
-/** The block carries the number of a mark on the whole of it in its own caption line, not in a row above it. */
-export const captionCarries = (block: { type: string; caption?: unknown }): boolean => block.type === 'table' && !!block.caption;
-
-/** The rows of a table that a lit mark of Rx's holds whole: each row marked by itself, or every row (`all`) when the table is. */
-export function litRows(blockId: string, marks: readonly OverlayMark[], lit: number | null): { all: boolean; rows: ReadonlySet<string> } {
-  const on = marks.filter((m) => m.n !== null && m.anchor.block === blockId && !m.anchor.range && m.anchor.cell === undefined && (lit === null || lit === m.n));
-  return { all: on.some((m) => !m.anchor.part), rows: new Set(on.flatMap((m) => (m.anchor.part ? [m.anchor.part] : []))) };
+/** Rx's marks apart: those on words, which the note's text draws, and those on whole things, which get the ring. */
+export function splitMarks(marks: readonly OverlayMark[], typeOf: (block: string) => string | undefined): { words: OverlayMark[]; whole: OverlayMark[] } {
+  const words: OverlayMark[] = [];
+  const whole: OverlayMark[] = [];
+  for (const m of marks) (isWhole(m.anchor, typeOf(m.anchor.block)) ? whole : words).push(m);
+  return { words, whole };
 }
 
 /**
- * The marks that fall on the part at `anchor`, in the order of their numbers: its own words; all of it when the mark
- * is its whole table row (the row's first cell carries the number) or its whole block.
+ * The marks on the whole thing at `place` (a block, or a row of a table), in the order of their numbers. One ring at a
+ * time: only the step Rx is on is `on`; before the walk starts (`lit` null) every one waits.
  */
+export function ringsOn(place: { block: string; part?: string }, whole: readonly OverlayMark[], lit: number | null): RingMark[] {
+  return whole
+    .flatMap((m) => (m.n !== null && m.anchor.block === place.block && (m.anchor.part ?? '') === (place.part ?? '') ? [{ n: m.n, key: markKey(m.anchor), on: lit === m.n }] : []))
+    .sort((x, y) => x.n - y.n);
+}
+
+/** The marks on words that fall on the part at `anchor` (the same block, part and cell), in the order of their numbers. */
 export function marksOn(anchor: PartAnchor, marks: readonly OverlayMark[], lit: number | null): PartMark[] {
   const out: PartMark[] = [];
   for (const m of marks) {
     const a = m.anchor;
-    if (m.n === null || a.block !== anchor.block) continue;
-    const head = { n: m.n, key: markKey(a), on: lit === null || lit === m.n };
-    const samePart = (a.part ?? '') === (anchor.part ?? '');
-    if (samePart && a.cell === anchor.cell) out.push({ ...head, badge: true, range: a.range ?? null, plain: false });
-    else if (samePart && a.cell === undefined && !a.range) out.push({ ...head, badge: anchor.cell === 0, range: null, plain: true });
-    else if (!a.part && !a.range && anchor.part) out.push({ ...head, badge: false, range: null, plain: true });
+    if (m.n === null || a.block !== anchor.block || (a.part ?? '') !== (anchor.part ?? '') || a.cell !== anchor.cell) continue;
+    out.push({ n: m.n, key: markKey(a), on: lit === null || lit === m.n, range: a.range ?? null });
   }
   return out.sort((x, y) => x.n - y.n);
 }
@@ -99,7 +108,7 @@ export function cutSpans(spans: readonly Span[], marks: readonly PartMark[]): Pi
       at += s.text.length;
     }
     const held = ranges.filter((r) => r.from <= from && r.to >= to);
-    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), marks: held.map((r) => r.mark), starts: held.filter((r) => r.from === from && r.mark.badge).map((r) => r.mark) });
+    pieces.push({ spans: cut, text: cut.map((s) => s.text).join(''), marks: held.map((r) => r.mark), starts: held.filter((r) => r.from === from).map((r) => r.mark) });
   }
   return pieces;
 }

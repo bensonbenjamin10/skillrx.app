@@ -57,6 +57,8 @@ export interface ReaderScreenProps {
   ink?: string;
   scrollRef?: RefObject<Scroller | null>;
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /** The height of the view the note scrolls in (between the bar and whatever is docked under the note), as it is laid out. */
+  onViewHeight?: (height: number) => void;
 }
 
 /**
@@ -72,7 +74,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
@@ -123,6 +125,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
                 }}
                 style={styles.fill}
                 onScroll={onScroll}
+                onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                 scrollEventThrottle={64}
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}

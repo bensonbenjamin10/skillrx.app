@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, markLine, restoreOffset, revealOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, markLine, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 
@@ -234,6 +234,21 @@ export function usePosition(
   }, []);
 
   /**
+   * Rx shows a whole thing (its ring's box, `contentY` below the top of the note's content): nothing moves when it is
+   * already in view; otherwise its top comes under the bar (`wholeOffset`).
+   */
+  const showWhole = useCallback((contentY: number, height: number, lead: number) => {
+    const to = wholeOffset(y.current, view.current, contentY, height, lead);
+    if (to === null) return;
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: to, animated: true });
+  }, []);
+
+  /** The height of the view the note scrolls in, known before the first scroll. */
+  const onViewHeight = useCallback((height: number) => void (view.current = height), []);
+
+  /**
    * Brings a block's foot into view when it grew under the fold (a lesson step's result and its Next step; device test
    * 12 Dec), never past the block's own top. Nothing moves when the foot is already in view.
    */
@@ -248,5 +263,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

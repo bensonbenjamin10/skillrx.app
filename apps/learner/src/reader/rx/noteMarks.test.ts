@@ -1,55 +1,86 @@
 import type { Span } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import type { OverlayMark } from '../../actions/surface';
-import { blockMarks, captionCarries, cutSpans, litRows, markKey, marksOn } from './noteMarks';
+import { cutSpans, isWhole, markKey, marksOn, ringsOn, splitMarks } from './noteMarks';
 
 const mark = (n: number, anchor: OverlayMark['anchor']): OverlayMark => ({ id: `e${n}`, anchor, n, label: `Mark ${n}` });
 const spans: Span[] = [{ text: 'Fever spikes, ' }, { text: 'salmon rash', bold: true }, { text: ' and high ferritin.' }];
 /** Each piece as `[numbers drawn here]{marks holding it}words`. */
 const words = (ps: ReturnType<typeof cutSpans>) => ps.map((p) => `${p.starts.map((m) => `[${m.n}]`).join('')}${p.marks.length > 0 ? `{${p.marks.map((m) => m.n).join(',')}}` : ''}${p.text}`);
 
-describe('marksOn: which of Rx’s marks a part of the note draws', () => {
-  const marks = [
-    mark(1, { block: 'b-text', range: [14, 25] }),
-    mark(2, { block: 'b-table', part: 'r2', cell: 2, range: [0, 5] }),
-    mark(3, { block: 'b-table', part: 'r3' }),
-    mark(4, { block: 'b-list' }),
-    mark(5, { block: 'b-list', part: 'i2' }),
-  ];
+const TYPES: Record<string, string> = { 'b-text': 'text', 'b-head': 'heading', 'b-table': 'table', 'b-list': 'list', 'b-trap': 'trap', 'b-pic': 'labelled-image' };
+const typeOf = (id: string) => TYPES[id];
+
+describe('words keep the line, whole things get a ring (board RxBlockStates)', () => {
+  it('words: a range, one table cell, a list item, a whole paragraph or heading', () => {
+    expect(isWhole({ block: 'b-text', range: [14, 25] }, 'text')).toBe(false);
+    expect(isWhole({ block: 'b-table', part: 'r2', cell: 2 }, 'table')).toBe(false);
+    expect(isWhole({ block: 'b-table', part: 'r2', cell: 2, range: [0, 5] }, 'table')).toBe(false);
+    expect(isWhole({ block: 'b-list', part: 'i2' }, 'list')).toBe(false);
+    expect(isWhole({ block: 'b-text' }, 'text')).toBe(false);
+    expect(isWhole({ block: 'b-head' }, 'heading')).toBe(false);
+    expect(isWhole({ block: 'b-trap', range: [0, 9] }, 'trap')).toBe(false);
+  });
+
+  it('whole things: a table row, a whole table, a list, a picture, a box', () => {
+    expect(isWhole({ block: 'b-table', part: 'r3' }, 'table')).toBe(true);
+    for (const type of ['table', 'list', 'summary', 'image', 'labelled-image', 'video', 'trap', 'pearl', 'india', 'mnemonic', 'case', 'algorithm', 'question', 'active-lesson']) expect(isWhole({ block: 'b' }, type)).toBe(true);
+  });
+
+  it('a mark on a block this doctor is not shown is neither drawn as a ring nor lost', () => {
+    expect(isWhole({ block: 'b-gone' }, undefined)).toBe(false);
+  });
+
+  it('splits Rx’s marks, keeping every one', () => {
+    const marks = [mark(1, { block: 'b-text', range: [14, 25] }), mark(2, { block: 'b-table', part: 'r2', cell: 2, range: [0, 5] }), mark(3, { block: 'b-trap', range: [0, 9] }), mark(4, { block: 'b-table', part: 'r3' }), mark(5, { block: 'b-table' })];
+    const { words: w, whole } = splitMarks(marks, typeOf);
+    expect(w.map((m) => m.n)).toEqual([1, 2, 3]);
+    expect(whole.map((m) => m.n)).toEqual([4, 5]);
+  });
+});
+
+describe('ringsOn: the marks on one whole thing', () => {
+  const whole = [mark(5, { block: 'b-table' }), mark(4, { block: 'b-table', part: 'r3' }), mark(6, { block: 'b-list' }), mark(7, { block: 'b-table', part: 'r3' })];
+
+  it('a row has its own marks, the table its own (one inside the other, each keeps its place)', () => {
+    expect(ringsOn({ block: 'b-table', part: 'r3' }, whole, 4)).toEqual([{ n: 4, key: 'b-table|r3||', on: true }, { n: 7, key: 'b-table|r3||', on: false }]);
+    expect(ringsOn({ block: 'b-table' }, whole, 4)).toEqual([{ n: 5, key: 'b-table|||', on: false }]);
+    expect(ringsOn({ block: 'b-table', part: 'r1' }, whole, 4)).toEqual([]);
+    expect(ringsOn({ block: 'b-other' }, whole, 4)).toEqual([]);
+  });
+
+  it('one ring at a time: only the step Rx is on; before the walk starts every whole thing waits', () => {
+    expect(whole.flatMap((m) => ringsOn({ block: m.anchor.block, part: m.anchor.part }, [m], 5)).filter((r) => r.on).map((r) => r.n)).toEqual([5]);
+    expect(whole.flatMap((m) => ringsOn({ block: m.anchor.block, part: m.anchor.part }, [m], null)).some((r) => r.on)).toBe(false);
+  });
+});
+
+describe('marksOn: which of Rx’s marks on words a part of the note draws', () => {
+  const marks = [mark(1, { block: 'b-text', range: [14, 25] }), mark(2, { block: 'b-table', part: 'r2', cell: 2, range: [0, 5] }), mark(5, { block: 'b-list', part: 'i2' }), mark(6, { block: 'b-table', part: 'r2', cell: 0 })];
 
   it('its own words, with the number', () => {
-    expect(marksOn({ block: 'b-text' }, marks, null)).toEqual([{ n: 1, key: 'b-text|||14-25', on: true, badge: true, range: [14, 25], plain: false }]);
-    expect(marksOn({ block: 'b-table', part: 'r2', cell: 2 }, marks, null)).toMatchObject([{ n: 2, key: 'b-table|r2|2|0-5', badge: true, range: [0, 5] }]);
+    expect(marksOn({ block: 'b-text' }, marks, null)).toEqual([{ n: 1, key: 'b-text|||14-25', on: true, range: [14, 25] }]);
+    expect(marksOn({ block: 'b-table', part: 'r2', cell: 2 }, marks, null)).toMatchObject([{ n: 2, key: 'b-table|r2|2|0-5', range: [0, 5] }]);
     expect(marksOn({ block: 'b-table', part: 'r2', cell: 1 }, marks, null)).toEqual([]);
     expect(marksOn({ block: 'b-other' }, marks, null)).toEqual([]);
   });
 
-  it('a whole table row: every cell, the number on the first', () => {
-    expect(marksOn({ block: 'b-table', part: 'r3', cell: 0 }, marks, null)).toMatchObject([{ n: 3, key: 'b-table|r3||', on: true, badge: true, range: null, plain: true }]);
-    expect(marksOn({ block: 'b-table', part: 'r3', cell: 1 }, marks, null)).toMatchObject([{ n: 3, key: 'b-table|r3||', badge: false, range: null, plain: true }]);
+  it('the whole of a part: a list item, the text of one table cell', () => {
+    expect(marksOn({ block: 'b-list', part: 'i2' }, marks, null)).toMatchObject([{ n: 5, range: null }]);
+    expect(marksOn({ block: 'b-list', part: 'i1' }, marks, null)).toEqual([]);
+    expect(marksOn({ block: 'b-table', part: 'r2', cell: 0 }, marks, null)).toMatchObject([{ n: 6, range: null }]);
   });
 
-  it('a whole block: every part of it, the number left to the block; a part’s own mark keeps its number', () => {
-    expect(marksOn({ block: 'b-list', part: 'i1' }, marks, null)).toMatchObject([{ n: 4, badge: false, range: null }]);
-    expect(marksOn({ block: 'b-list', part: 'i2' }, marks, null).map((m) => [m.n, m.badge, m.plain])).toEqual([[4, false, true], [5, true, false]]);
-    expect(blockMarks({ id: 'b-list', type: 'list' }, marks, null)).toMatchObject([{ n: 4, key: 'b-list|||', on: true, badge: true, range: null }]);
-    expect(blockMarks({ id: 'b-text', type: 'text' }, [mark(6, { block: 'b-text' })], null)).toEqual([]);
-    expect(blockMarks({ id: 'b-table', type: 'table' }, marks, null)).toEqual([]);
+  it('a part inside a whole thing Rx marked draws nothing of that mark: the ring says it', () => {
+    const { words: w } = splitMarks([mark(3, { block: 'b-table', part: 'r3' }), mark(4, { block: 'b-list' })], typeOf);
+    expect(marksOn({ block: 'b-table', part: 'r3', cell: 0 }, w, null)).toEqual([]);
+    expect(marksOn({ block: 'b-list', part: 'i1' }, w, null)).toEqual([]);
   });
 
-  it('a table’s rows that a lit mark holds whole wear the tint; a mark on words of a cell tints no row', () => {
-    expect([...litRows('b-table', marks, null).rows]).toEqual(['r3']);
-    expect(litRows('b-table', marks, 2)).toEqual({ all: false, rows: new Set() });
-    expect(litRows('b-table', [...marks, mark(6, { block: 'b-table' })], 6)).toEqual({ all: true, rows: new Set() });
-    expect(litRows('b-other', marks, null)).toEqual({ all: false, rows: new Set() });
-    expect(captionCarries({ type: 'table', caption: 'The four kinds' })).toBe(true);
-    expect(captionCarries({ type: 'table', caption: null })).toBe(false);
-    expect(captionCarries({ type: 'list' })).toBe(false);
-  });
-
-  it('while Rx walks, only the step it is on is lit', () => {
+  it('while Rx walks, only the step it is on is lit; before the walk every mark on words is', () => {
     expect(marksOn({ block: 'b-text' }, marks, 2)[0]!.on).toBe(false);
     expect(marksOn({ block: 'b-text' }, marks, 1)[0]!.on).toBe(true);
+    expect(marksOn({ block: 'b-text' }, marks, null)[0]!.on).toBe(true);
   });
 
   it('names a mark by its place and words', () => {
@@ -59,7 +90,7 @@ describe('marksOn: which of Rx’s marks a part of the note draws', () => {
 });
 
 describe('cutSpans: a part’s runs, cut where the marks are', () => {
-  const m = (n: number, range: [number, number] | null, more: { badge?: boolean; plain?: boolean } = {}) => ({ n, key: `k${n}`, on: true, badge: true, range, plain: false, ...more });
+  const m = (n: number, range: [number, number] | null) => ({ n, key: `k${n}`, on: true, range });
 
   it('cuts inside and across runs, keeping each run’s own look and every character once', () => {
     const pieces = cutSpans(spans, [m(1, [6, 20])]);
@@ -92,10 +123,6 @@ describe('cutSpans: a part’s runs, cut where the marks are', () => {
         expect(pieces.some((p) => p.marks.includes(mk))).toBe(true);
       }
     }
-  });
-
-  it('a cell of a marked row draws the row’s number only where the row says (its first cell)', () => {
-    expect(words(cutSpans(spans, [m(4, null, { badge: false, plain: true })]))).toEqual(['{4}Fever spikes, salmon rash and high ferritin.']);
   });
 
   it('a range past the text is cut to it; one with no words of this text draws nothing', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, READ_LINE, restoreOffset, revealOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -81,5 +81,31 @@ describe('markLine: where one of Rx’s marks is put on screen', () => {
     expect(markLine(200)).toBe(72);
     expect(markLine(1400)).toBe(200);
     expect(markLine(0)).toBe(READ_LINE);
+  });
+});
+
+describe('wholeOffset: where the page goes when Rx shows a whole thing (board RxBlockTablePhone, rule 9)', () => {
+  it('does not move when the ring, number and all, is already in view', () => {
+    expect(wholeOffset(1000, 600, 1100, 300, 5)).toBeNull();
+    expect(wholeOffset(1000, 600, 1010, 590, 5)).toBeNull();
+  });
+
+  it('brings the block’s own top 40 px under the top of the view when any of it is out of view', () => {
+    // Below the fold.
+    expect(wholeOffset(1000, 600, 1500, 300, 5)).toBe(1465);
+    // Above the view, or its number cut off by the bar.
+    expect(wholeOffset(1000, 600, 700, 200, 5)).toBe(665);
+    expect(wholeOffset(1000, 600, 1004, 200, 5)).toBe(969);
+    // A table's ring clears its title line by 12 px: the title, not the ring, sits 40 px under the bar.
+    expect(wholeOffset(0, 600, 900, 300, 12)).toBe(872);
+  });
+
+  it('a block taller than the view shows its top; never above the start of the note', () => {
+    expect(wholeOffset(1000, 600, 1100, 900, 5)).toBe(1065);
+    expect(wholeOffset(300, 600, 20, 900, 5)).toBe(0);
+  });
+
+  it('the view not measured yet: it goes to the block', () => {
+    expect(wholeOffset(0, 0, 500, 100, 5)).toBe(465);
   });
 });

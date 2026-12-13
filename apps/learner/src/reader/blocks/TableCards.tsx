@@ -1,6 +1,10 @@
 import type { Block } from '@skillrx/contracts';
 import { font, radius, space, type } from '@skillrx/tokens';
+import { useFontScale } from '@skillrx/ui';
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import type { RingMark } from '../rx/noteMarks';
+import { ringOfCard } from '../rx/ring';
+import { RxRing } from '../rx/RxRing';
 import { useReaderTheme } from '../theme';
 import { Rich } from './Rich';
 import { tableRowLabel } from './tableLabel';
@@ -16,11 +20,13 @@ const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
 /**
  * A table whose first column names its rows (`rowHeaders`), too wide for a phone (round 2 A15, round 4 R4-01): one card per row, its name as the card's
  * heading and every other column as a "column name: value" line under it, so nothing scrolls sideways and no word is
- * broken. A screen reader hears each card once, whole, in the same order as the drawn table. `lit`: the rows Rx's lit
- * mark holds whole; their cards wear its tint.
+ * broken. A screen reader hears each card once, whole, in the same order as the drawn table. `rings`: the rows Rx
+ * marked whole; each such card gets Rx's ring, in the gap between cards, with its number beside the row's name
+ * (board RxBlockRowPhone).
  */
-export function TableCards({ block, lit }: { block: TableBlock; lit: { all: boolean; rows: ReadonlySet<string> } }) {
+export function TableCards({ block, rings }: { block: TableBlock; rings: ReadonlyMap<string, readonly RingMark[]> }) {
   const t = useReaderTheme();
+  const ring = ringOfCard(styles.card.paddingVertical, type.body.line * useFontScale());
   const [, ...heads] = block.columns;
   return (
     <View style={styles.list}>
@@ -28,7 +34,7 @@ export function TableCards({ block, lit }: { block: TableBlock; lit: { all: bool
         const [name, ...cells] = r.cells;
         const label = tableRowLabel(block.columns, r.cells);
         return (
-          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: lit.all || lit.rows.has(r.id) ? t.tealTint : t.surface }]}>
+          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
             <View style={styles.body} {...UNREAD}>
               <Rich spans={name ?? []} anchor={{ block: block.id, part: r.id, cell: 0 }} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (
@@ -39,6 +45,7 @@ export function TableCards({ block, lit }: { block: TableBlock; lit: { all: bool
               ))}
             </View>
             {Platform.OS === 'web' ? <Text style={styles.spoken}>{label}</Text> : null}
+            {rings.has(r.id) ? <RxRing marks={rings.get(r.id)!} shape={ring} /> : null}
           </View>
         );
       })}
