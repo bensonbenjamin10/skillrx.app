@@ -5,6 +5,7 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { workOf } from '../src/modules/engagement/domain/message';
 import { PathPlanService } from '../src/modules/path/service/path-plan.service';
+import { SwitchService } from '../src/modules/path/service/switch.service';
 import { TodayService } from '../src/modules/path/service/today.service';
 import { buildTestApp } from '../src/test-app';
 import { pack, withoutPictures } from './fixtures/packs';
@@ -208,6 +209,11 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(p).toMatchObject({ onPace: true, behind: 0 });
     // Her path from that day: Kidney, then the rest in the book's order.
     expect(order(p).filter((s) => s !== CAP)).toEqual([AKI, IE, DKA]);
+    // What a change of goal would do, asked on that day: another daily time keeps the short day and what is first;
+    // a switch (a new exam date) keeps the short day and drops what was first, so the book's order is back.
+    const preview = (body: Json) => app.get(SwitchService).preview(id.meera!, body, on(2));
+    expect((await preview({ dailyMinutes: 45 })).today).toMatchObject({ dailyMinutes: 45, session: { topic: { slug: AKI } }, day: { minutes: 15, set: true } });
+    expect((await preview({ targetDate: day(200) })).today).toMatchObject({ session: { topic: { slug: IE } }, day: { minutes: 15, set: true } });
     // The doctor beside her read the same and set nothing: yesterday asked her for a topic, and her run is over.
     const plain = await todayOn(2, 'plain');
     expect(plain).toMatchObject({ onPace: false, week: { streak: 0 } });
