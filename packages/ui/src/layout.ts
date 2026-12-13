@@ -193,19 +193,26 @@ export function readerLayoutFor(width: number, panelOpen = false, height = 0, we
 }
 
 /**
- * The signed-in app's frame (boards "Today", TodayIsland*, ADR-0013): a tab bar under the screen on phones; on tablets,
- * in both orientations, the floating island (a pill as wide as its tabs, in its own strip below the page); on the web
- * from 1200 wide a sidebar. One column, or two side by side only when the window is wider than tall and there is room
- * for both at a readable width.
+ * The signed-in app's frame (boards "Today", TodayIsland*, *WebIsland*, ADR-0013): a tab bar under the screen on
+ * phones; everywhere else, tablets in both orientations and the web from 600 wide, the floating island (a pill as wide
+ * as its tabs, in its own strip below the page). One column, or two side by side only when the window is wider than
+ * tall and there is room for both at a readable width.
  */
-export type AppNav = 'bar' | 'island' | 'sidebar';
+export type AppNav = 'bar' | 'island';
 
 const APP_GUTTER: Record<LayoutClass, number> = { phone: 16, tablet: 40, desktop: 40 };
 const APP_MAX_WIDTH = 1160;
+/** The page's top padding under the safe area: a phone's, and a tablet's. */
+const APP_TOP = { phone: 12, tablet: 40 } as const;
+/**
+ * The web's one shell from 1200 wide (boards *WebIsland*): every tab's page is at most `width` wide and centred, never
+ * closer than `gutter` to the window's edge, with its head `top` from the top, so a title never moves between tabs.
+ * Under `unpinBelow` tall (a short window, or one zoomed to 200%) the island's strip is not pinned: it ends the page
+ * and scrolls with it, so the page keeps the window's height.
+ */
+export const APP_WEB_SHELL = { width: 1200, gutter: 48, top: 28, unpinBelow: 520 } as const;
 /** A window held upright (taller than wide) is one column, at most this wide (boards TodayIslandPortrait, TodayIslandLarge). */
 export const APP_UPRIGHT_WIDTH = 760;
-/** The web's sidebar (two to four items need no more). */
-export const APP_SIDEBAR_WIDTH = 200;
 /** A state card (offline, a failure, nothing here yet) is never wider than this, centred where there is more room (board "States"). */
 export const STATE_PANEL_WIDTH = 560;
 /** Below this main-column width the cards stack in one column. */
@@ -213,40 +220,45 @@ export const APP_TWO_COLUMNS_FROM = 720;
 
 /**
  * The tab island's measures (board TodayIsland*), owned here: a tab's least width and height, the pill's padding and
- * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom. The strip sits below
- * the page, so nothing floating needs to clear it.
+ * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom (`stripPad`; a browser
+ * window has no safe area, so the web's strip has its own, `webStrip`: 82 tall with the pill, which is 61 with a tab's
+ * glyph and label). In the apps the strip sits below the page, so nothing floating needs to clear it; on the web it is
+ * held at the foot of the page's scroller, and `AppScreen` keeps what floats over the page above it.
  */
-export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8 } as const;
+export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 } } as const;
 
 export interface AppLayout extends Layout {
   nav: AppNav;
-  /** The sidebar's width beside the main column; 0 for the bar and the island, which sit below it. */
-  navWidth: number;
+  /** The page's top padding, under the safe area. */
+  top: number;
+  /** The navigation stays at the window's foot while the page scrolls. False: it ends the page (a short browser window). */
+  navPinned: boolean;
   columns: 1 | 2;
 }
 
 /**
- * The app frame for a window `width` × `height` (0: as wide as tall). `web`: the sidebar is the web's alone; phone and
- * tablet apps never get it, however wide (a Galaxy Tab S9 Ultra on its side is about 1,690 wide). And only a device
- * can be a phone on its side: a browser window is judged by its width alone (a 1280 × 590 laptop window is a desktop).
+ * The app frame for a window `width` × `height` (0: as wide as tall). `web`: only a device can be a phone on its side,
+ * so a browser window is judged by its width alone (a 1280 × 590 laptop window is a desktop); from 1200 wide it takes
+ * the web's shell ({@link APP_WEB_SHELL}), and a short one lets its island scroll with the page.
  */
 export function appLayoutFor(width: number, height = 0, web = true): AppLayout {
   const tall = height > 0 && !web ? height : TABLET_MIN_SIDE;
   const phoneShaped = width < TABLET_MIN_SIDE || tall < TABLET_MIN_SIDE;
   const layoutClass: LayoutClass = phoneShaped ? 'phone' : layoutClassFor(width);
-  const nav: AppNav = phoneShaped ? 'bar' : web && layoutClass === 'desktop' ? 'sidebar' : 'island';
-  const navWidth = nav === 'sidebar' ? APP_SIDEBAR_WIDTH : 0;
-  const gutter = APP_GUTTER[layoutClass];
+  const nav: AppNav = phoneShaped ? 'bar' : 'island';
+  const shell = web && layoutClass === 'desktop';
+  const gutter = shell ? APP_WEB_SHELL.gutter : APP_GUTTER[layoutClass];
   const upright = !phoneShaped && height > width;
-  const cap = upright ? APP_UPRIGHT_WIDTH : APP_MAX_WIDTH;
-  const contentWidth = Math.min(cap, Math.max(0, width - navWidth - gutter * 2));
+  const cap = upright ? APP_UPRIGHT_WIDTH : shell ? APP_WEB_SHELL.width : APP_MAX_WIDTH;
+  const contentWidth = Math.min(cap, Math.max(0, width - gutter * 2));
   return {
     layoutClass,
     gutter,
     asideWidth: 0,
-    navWidth,
     contentWidth,
     nav,
+    top: phoneShaped ? APP_TOP.phone : shell ? APP_WEB_SHELL.top : APP_TOP.tablet,
+    navPinned: !(web && nav === 'island' && height > 0 && height < APP_WEB_SHELL.unpinBelow),
     columns: !phoneShaped && !upright && contentWidth >= APP_TWO_COLUMNS_FROM ? 2 : 1,
   };
 }

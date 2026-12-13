@@ -1,7 +1,8 @@
 // UX pass helper (docs/canon/05_DESIGN_GATE.md item 7). Walks the learner web app from Welcome through sign-in,
 // onboarding, the taster, first win and Today, then the tabs (Today, Library, Path, a note and back), and prints, for each
 // step, every frame where the page showed nothing
-// (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads.
+// (BLANK), only a loading skeleton (SKELETON), or Welcome when it wasn't asked for, plus page reloads. On the Library it
+// also presses Page Down, once as the tab opens and once after a click on the page: the page must move (ADR-0017).
 //
 // Needs a built web app (expo export --platform web) served at WEB, and a local API with APP_ENV=local and the dev code
 // 000000 listing WEB in CORS_ORIGINS. Playwright comes from the cloud image: NODE_PATH=$(npm root -g).
@@ -101,6 +102,37 @@ function probe() {
   await step('tab-back', () => p.goBack());
   at('/today', 'tab-back');
   await step('library-2', () => tab('Library').click());
+  // Scroll keys (ADR-0017): the page in front scrolls from the keyboard as soon as a tab opens it, and after a click on
+  // it. Not tried (and said so) where the page fits its window.
+  const scroller = () =>
+    p.evaluate(() => {
+      // The page in front: the pages behind it stay in the document, not drawn.
+      let e = [...document.querySelectorAll('main, [role="main"]')].filter((m) => m.getClientRects().length && getComputedStyle(m).visibility !== 'hidden').pop();
+      while (e && !/auto|scroll/.test(getComputedStyle(e).overflowY)) e = e.parentElement;
+      return e ? { top: e.scrollTop, more: e.scrollHeight - e.clientHeight } : null;
+    });
+  const keysScroll = async (name, before) => {
+    const from = await scroller();
+    if (!from || from.more < 40) return console.log(name.padEnd(12), '(the page fits its window: not tried)');
+    await before();
+    await p.keyboard.press('PageDown');
+    await p.waitForTimeout(400);
+    const to = await scroller();
+    if (to && to.top > from.top) console.log(name.padEnd(12), 'Page Down moved the page by', Math.round(to.top - from.top));
+    else {
+      console.log(name.padEnd(12), 'PAGE DOWN DID NOT MOVE THE PAGE');
+      failed = true;
+    }
+    await p.keyboard.press('Home');
+    await p.waitForTimeout(300);
+  };
+  // In a lower window, so a new doctor's short Library is still taller than it (560: the island stays held).
+  await p.setViewportSize({ width: W, height: Math.min(H, 560) });
+  await p.waitForTimeout(300);
+  await keysScroll('keys-arrive', async () => undefined);
+  await keysScroll('keys-click', () => p.getByRole('heading', { level: 1 }).last().click());
+  await p.setViewportSize({ width: W, height: H });
+  await p.waitForTimeout(300);
   // Two columns: the pane's button opens the chosen note; one column: a row does.
   const pane = p.getByRole('button', { name: /^(Start the topic|Continue reading|Read again): / });
   const row = p.getByRole('button', { name: /Chapter \d+\./ });

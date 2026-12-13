@@ -3,6 +3,7 @@
 - **Status:** Accepted (Benson, 12 Dec 2026, 23:28 IST: boards TodayIsland*, ReaderPortrait*, Path*, Library*, canvas rev 10)
 - **Date:** 2026-12-12
 - **Deciders:** Benson (product owner); claude (architecture)
+- **Superseded in part:** §1's web clause (the sidebar from 1,200 wide) by [ADR-0017](ADR-0017-the-web-uses-the-island-too.md), 13 Dec 2026: the web uses the island too.
 - **Related:** CLAUDE.md §3 rule 9 (device shape is inherited), canon 05 (design gate), Medico ADR-0033 (the island by
   form factor), device test 12 Dec (`/mnt/project-files/skillrx/design/reviews/device-test-2026-12-12.md`)
 

@@ -8,6 +8,7 @@ export { APP_BUTTON_COLORS, BUTTON_SIZE, type ButtonColors, type ButtonSize, typ
 export { RxMark, type RxMarkProps } from './RxMark';
 export { RowChevron } from './RowChevron';
 export { AppScreen, type AppScreenProps } from './AppScreen';
+export { usePageFocus } from './pageFocus';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { Toast, TOAST_MS, type ToastProps } from './Toast';
 export { StatePanel, type StateAction, type StatePanelProps } from './StatePanel';
