@@ -14,11 +14,11 @@ const PAGES = [
 ] as const;
 
 /** Page not found (boards NotFoundWeb, NotFoundTablet, NotFoundUpright, NotFoundPhone; approved 13 Dec 2026, 22:41 IST). */
-export async function NotFoundPage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
+export async function NotFoundPage({ config, source, now, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
-    <SiteShell links={links} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <section className={styles.band}>
         <div className={`${ui.wrap} ${styles.inner}`}>
           <span className={styles.markPhone}><RxMark size={48} /></span>

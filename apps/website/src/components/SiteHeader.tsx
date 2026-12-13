@@ -23,9 +23,11 @@ const MENU = [
 /**
  * The header (boards Main and the launch pages). From the nav width it shows the pages, Sign in and Start free, with
  * the page you are on marked; below it, Start free and the phone menu. On the home page the section links stay
- * same-page anchors, so they scroll without a reload.
+ * same-page anchors, so they scroll without a reload. Signed in on this browser (boards SignedWeb, SignedPhone): one
+ * "Open SkillRx" in place of Sign in and Start free, at every width, and the phone menu has no sign-in foot. Never a
+ * redirect.
  */
-export function SiteHeader({ links, page, freeMinutes }: { links: AppLinks; page: SitePage; freeMinutes: number | null }) {
+export function SiteHeader({ links, page, freeMinutes, signedIn = false }: { links: AppLinks; page: SitePage; freeMinutes: number | null; signedIn?: boolean }) {
   const local = (href: string) => (page === 'home' && href.startsWith('/#') ? href.slice(1) : href);
   const foot = freeMinutes ? `${freeMinutes} minutes free every day. No card.` : 'Free every day. No card.';
   return (
@@ -43,9 +45,15 @@ export function SiteHeader({ links, page, freeMinutes }: { links: AppLinks; page
               {n.label}
             </a>
           ))}
-          <a href={links.signIn} className={styles.signIn}>Sign in</a>
-          <a href={links.start} className={styles.start}>Start free</a>
-          <PhoneMenu links={MENU.map((m) => ({ label: m.label, href: local(m.href), current: m.page === page }))} signIn={links.signIn} foot={foot} />
+          {signedIn ? (
+            <a href={links.open} className={styles.start}>Open SkillRx</a>
+          ) : (
+            <>
+              <a href={links.signIn} className={styles.signIn}>Sign in</a>
+              <a href={links.start} className={styles.start}>Start free</a>
+            </>
+          )}
+          <PhoneMenu links={MENU.map((m) => ({ label: m.label, href: local(m.href), current: m.page === page }))} signIn={signedIn ? null : links.signIn} foot={foot} />
         </nav>
       </div>
     </header>

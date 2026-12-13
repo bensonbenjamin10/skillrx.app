@@ -16,12 +16,12 @@ import { WhySection } from './WhySection';
  * The home page (boards Main, HomeTablet, HomePortrait, HomePhone; approved by Benson 13 Dec 2026, 21:19 IST). It
  * composes only: every section is its own component, and every read goes through the PublicSource port.
  */
-export async function HomePage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
+export async function HomePage({ config, source, now, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
   const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
   const freeMinutes = freeMinutesOf(plans);
   return (
-    <SiteShell links={links} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
       <AskDemo
         note={SAMPLE_NOTE}
