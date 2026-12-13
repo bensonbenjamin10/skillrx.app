@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { ReadPageRef, Slug } from './content-blocks';
+import { canonicalString } from './book-contents';
+import { Slug } from './content-blocks';
 import { Library, LibraryNote, NoteState } from './library';
 import { route } from './route';
 
@@ -13,8 +14,12 @@ import { route } from './route';
  *   every doctor and change only when a note is published ({@link LibraryContents}, kept by its `hash`), joined to
  *   the doctor's own states ({@link LibraryStates}).
  *
- * A part numbered 0 stands for the chapters that sit in no part (a book whose contents were never imported).
+ * A part numbered 0 stands for the chapters that sit in no part (a book whose contents were never imported). Where
+ * parts are listed (Home, a part's switcher) it comes last, and only when some chapter sits in no part.
  * Names are the book's own, as printed; a note's title is ours.
+ *
+ * The book is the one with live notes, as in the Library today: a subject whose book has its contents but no note
+ * published yet answers `book: null` on Home, and its other three routes are NOT_FOUND.
  */
 
 const Count = z.number().int().nonnegative();
@@ -37,13 +42,16 @@ export const LibraryCounts = z.object({
 });
 export type LibraryCounts = z.infer<typeof LibraryCounts>;
 
-/** A live note as the full-book Library lists it: the Library's note, and where it sits in the book. */
+/**
+ * A live note as the full-book Library lists it: the Library's note, and where it sits in the book. `part` and
+ * `section` are the book's numbers; the inherited `sections` are the note's own headings ("In this note").
+ */
 export const LibraryNoteRow = LibraryNote.extend({
   highYield: z.boolean(),
   /** Other names a doctor may type for it (abbreviations, eponyms, old names), set at sign-off. Often empty. */
   aliases: z.array(z.string()),
   part: PartNumber,
-  /** Null in a part that has no sections. */
+  /** The book's section the note's chapter sits in; null in a part that has no sections. */
   section: SectionNumber.nullable(),
 });
 export type LibraryNoteRow = z.infer<typeof LibraryNoteRow>;
@@ -51,6 +59,15 @@ export type LibraryNoteRow = z.infer<typeof LibraryNoteRow>;
 const SubjectRef = Library.shape.subject;
 const BookRef = Library.shape.book.unwrap();
 const PartRef = z.object({ number: PartNumber, /** Null only for part 0. */ title: z.string().nullable() });
+
+/**
+ * A chapter's pages in the book. `to` equals `from` for a chapter one page long; it is null ONLY when the chapter's
+ * last page is not known (the book's last chapter), which then holds every page from its first.
+ */
+export const ChapterPages = z
+  .object({ from: z.number().int().positive(), to: z.number().int().positive().nullable() })
+  .refine((p) => p.to === null || p.to >= p.from, { message: 'a chapter ends on or after its first page', path: ['to'] });
+export type ChapterPages = z.infer<typeof ChapterPages>;
 
 /**
  * Home: the book's parts in book order, each with its counts, and where the doctor stands.
@@ -63,24 +80,28 @@ export const LibraryHome = z.object({
   own: z.boolean(),
   book: BookRef.nullable(),
   elsewhere: Library.shape.elsewhere,
-  /** The `hash` of this book's {@link LibraryContents} now. The app fetches the contents again only when it differs. */
+  /**
+   * The `hash` of this book's {@link LibraryContents} now; null exactly when `book` is. The app fetches the contents
+   * again only when it differs from the `hash` it holds.
+   */
   contentsHash: z.string().nullable(),
   counts: LibraryCounts,
   /** The note to carry on with: the unfinished note the doctor read in most recently. Null when there is none. */
   continue: LibraryNoteRow.nullable(),
   /** Today's topic and the part that holds it. Null in another subject's book, and when Today offers no topic. */
   today: z.object({ slug: Slug, title: z.string(), part: PartNumber }).nullable(),
-  /** Every part, even one with no notes yet. Part 0 is listed (last) only when some chapter sits in no part. */
-  parts: z.array(PartRef.extend({ ...LibraryCounts.shape, /** Today's topic is in this part. */ today: z.boolean() })),
+  /** Every part in book order, even one with no notes yet. */
+  parts: z.array(PartRef.extend({ counts: LibraryCounts, /** Today's topic is in this part. */ today: z.boolean() })),
   /**
-   * "Where you stand": every high-yield note not started (state `new`), in the order the doctor's plan reaches them
-   * (book order in another subject's book), and the first three as rows.
+   * "Where you stand": every high-yield note not started (state `new`), in the order the doctor's plan reaches them,
+   * then those it never reaches, in book order (book order throughout in another subject's book); and the first
+   * three as rows. "Show all" lists the rest from the contents and states the app holds.
    */
   stand: z.object({ slugs: z.array(Slug), first: z.array(LibraryNoteRow).max(3) }),
 });
 export type LibraryHome = z.infer<typeof LibraryHome>;
 
-/** A chapter with no note yet points at the nearest note, so it is never a dead end (rule 4). */
+/** A chapter with no note yet points at the nearest note (`nearestNotes`, ./library-find), so it is never a dead end (rule 4). */
 export const NearestNote = z.object({
   slug: Slug,
   title: z.string(),
@@ -98,14 +119,17 @@ export const LibraryPart = z.object({
   subject: SubjectRef,
   own: z.boolean(),
   book: BookRef,
-  part: PartRef.extend(LibraryCounts.shape),
+  number: PartNumber,
+  /** Null only for part 0. */
+  title: z.string().nullable(),
+  counts: LibraryCounts,
   /** Today's topic when it is in this part, with its section (null in a part with no sections). */
   today: z.object({ slug: Slug, title: z.string(), section: SectionNumber.nullable() }).nullable(),
   sections: z.array(
     z.object({
       number: SectionNumber,
       title: z.string(),
-      ...LibraryCounts.shape,
+      counts: LibraryCounts,
       /** The section's first and last chapter numbers ("Ch 126–141"). */
       from: z.number().int(),
       to: z.number().int(),
@@ -115,8 +139,7 @@ export const LibraryPart = z.object({
     z.object({
       number: z.number().int(),
       title: z.string(),
-      /** `to` is left out for the book's last chapter when its last page is not known. */
-      pages: ReadPageRef,
+      pages: ChapterPages,
       section: SectionNumber.nullable(),
       /** The chapter's live notes in order; empty for a chapter with no note yet. */
       notes: z.array(LibraryNoteRow),
@@ -124,17 +147,22 @@ export const LibraryPart = z.object({
       nearest: NearestNote.nullable(),
     }),
   ),
-  /** Every part of the book, by number and name: the head's part switcher. */
-  parts: z.array(PartRef),
+  /** Every part of the book in book order, with how much of it is read: the head's part switcher. */
+  parts: z.array(PartRef.extend({ notes: Count, read: Count })),
 });
 export type LibraryPart = z.infer<typeof LibraryPart>;
 
 /**
  * What Find needs of a book, lean enough to keep on the device (about 130 KB at 500 notes). The SAME for every
- * doctor: it carries nothing of theirs, and `hash` names it (it changes when the contents are imported again or a
- * note is published, withdrawn or renamed).
+ * doctor: it carries nothing of theirs. `hash` is the SHA-256 (hex) of {@link canonicalLibraryContents}: it covers
+ * every other field, so whatever changes what Find answers (an import, a note published, withdrawn or renamed, an
+ * alias, a nearest note) changes it, and nothing else does.
+ *
+ * Checked as a whole: chapter numbers rise, a slug is used once, every note's chapter is among the chapters, the
+ * notes are in book order, and only the last chapter may have no last page. Hold it as it came (never change it in
+ * place): `findInLibrary` indexes each contents object once.
  */
-export const LibraryContents = z.object({
+const LibraryContentsShape = z.object({
   hash: z.string(),
   book: BookRef,
   /** The numbered parts in book order (part 0 is never listed here; a chapter may still say `part: 0`). */
@@ -152,8 +180,8 @@ export const LibraryContents = z.object({
       title: z.string(),
       part: PartNumber,
       section: SectionNumber.nullable(),
-      pages: ReadPageRef,
-      /** For a chapter with no live note: the slug of the nearest note (see `nearestNote`, ./library-find). */
+      pages: ChapterPages,
+      /** For a chapter with no live note: the slug of the nearest note (`nearestNotes`, ./library-find). Else null. */
       nearest: Slug.nullable(),
     }),
   ),
@@ -169,9 +197,36 @@ export const LibraryContents = z.object({
     }),
   ),
 });
+export const LibraryContents = LibraryContentsShape.superRefine((c, ctx) => {
+  const say = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
+  const place = new Map<number, number>();
+  c.chapters.forEach((ch, i) => {
+    if (i > 0 && ch.number <= c.chapters[i - 1]!.number) say(['chapters', i, 'number'], 'chapter numbers rise through the book');
+    if (ch.pages.to === null && i !== c.chapters.length - 1) say(['chapters', i, 'pages', 'to'], 'only the last chapter may have no last page');
+    place.set(ch.number, i);
+  });
+  const slugs = new Set<string>();
+  c.notes.forEach((n, i) => {
+    if (slugs.has(n.slug)) say(['notes', i, 'slug'], `"${n.slug}" is listed twice`);
+    slugs.add(n.slug);
+    if (!place.has(n.chapter)) say(['notes', i, 'chapter'], `chapter ${n.chapter} is not among the chapters`);
+    else if (i > 0 && place.get(n.chapter)! < (place.get(c.notes[i - 1]!.chapter) ?? -1)) say(['notes', i], 'notes are in book order');
+  });
+});
 export type LibraryContents = z.infer<typeof LibraryContents>;
 
-/** The doctor's own state and time in every live note of the book: what a Find row adds to the contents. */
+/** The string whose SHA-256 is a contents answer's `hash`: every field but `hash`, keys sorted, no spaces. */
+export const canonicalLibraryContents = (contents: Omit<LibraryContents, 'hash'> & { hash?: string }): string => {
+  const rest: Record<string, unknown> = { ...contents };
+  delete rest.hash;
+  return canonicalString(rest);
+};
+
+/**
+ * The doctor's own state, time and score in every live note of the book: what a Find row adds to the contents.
+ * Read when Find opens. A note the contents hold and this does not (published between the two reads) is shown as
+ * `new` with no minutes until the states are read again; a slug the contents do not hold is ignored.
+ */
 export const LibraryStates = z.object({
   notes: z.array(
     z.object({
@@ -179,6 +234,9 @@ export const LibraryStates = z.object({
       state: NoteState,
       minutes: z.number().int().positive(),
       minutesLeft: z.number().int().positive().nullable(),
+      /** As on the note's row: quick checks answered, and how many of those were right ("4 of 5 right"). */
+      checksAnswered: Count,
+      checksRight: Count,
     }),
   ),
 });
@@ -197,7 +255,10 @@ export type LibraryStatesResponse = z.infer<typeof LibraryStatesResponse>;
 /** `own`: the subject the doctor's goal learns on. Otherwise a specialty id. */
 export const LIBRARY_OWN_SUBJECT = 'own';
 export const LibraryBookParams = z.object({ subject: z.string().trim().min(1).max(60) }).strict();
-export const LibraryPartParams = z.object({ subject: z.string().trim().min(1).max(60), number: z.coerce.number().int().min(0).max(999) }).strict();
+/** A part number in a path: digits only, no sign, exponent, spaces or leading zero ("0", "5", "20"). */
+export const LibraryPartParams = z
+  .object({ subject: z.string().trim().min(1).max(60), number: z.string().regex(/^(0|[1-9]\d{0,2})$/).transform(Number) })
+  .strict();
 
 /**
  * The four routes of the full-book Library. Declared here so the screens can be written against them; they join

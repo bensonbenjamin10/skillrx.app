@@ -97,8 +97,9 @@ export const TopicDocumentShape = z
         /**
          * Other names a doctor may type to find this note in the Library: abbreviations ("AKI"), eponyms, old names.
          * Not the title again, nor the printed chapter name (Find reads both already). Signed off with the note.
+         * Left out when there are none (an empty list is refused, so one meaning has one hash).
          */
-        aliases: z.array(z.string().min(1).max(TOPIC_ALIAS_MAX)).max(TOPIC_ALIASES_MAX).optional(),
+        aliases: z.array(z.string().min(1).max(TOPIC_ALIAS_MAX)).min(1).max(TOPIC_ALIASES_MAX).optional(),
       })
       .strict(),
     source: z

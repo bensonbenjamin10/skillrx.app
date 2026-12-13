@@ -25,7 +25,8 @@ describe('a note’s other names (aliases)', () => {
 
   it('are kept as written', () => {
     expect(TopicDocument.parse(doc(['AKI', 'Acute renal failure'])).topic.aliases).toEqual(['AKI', 'Acute renal failure']);
-    expect(issues(doc([]))).toEqual([]);
+    // None is said by leaving the key out: an empty list would be the same note under another hash.
+    expect(issues(doc([]))).toHaveLength(1);
   });
 
   it('twelve at most, sixty characters each', () => {
@@ -45,6 +46,7 @@ describe('a note’s other names (aliases)', () => {
     expect(issues(doc([' AKI']))).toEqual(['topic.aliases.0: stray spaces in the alias']);
     expect(issues(doc(['acute  renal']))).toEqual(['topic.aliases.0: stray spaces in the alias']);
     expect(issues(doc(['—']))).toEqual(['topic.aliases.0: an alias needs a letter or a digit']);
+    expect(issues(doc(['😀']))).toEqual(['topic.aliases.0: an alias needs a letter or a digit']);
   });
 
   it('do not reach the reader: an older build and a newer one read the same note', () => {

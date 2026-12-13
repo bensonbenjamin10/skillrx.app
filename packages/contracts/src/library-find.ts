@@ -16,12 +16,17 @@ import type { LibraryContents } from './library-book';
  * - anything else is `words`: every word typed must begin a word of the thing matched. Matched are a note's title
  *   and each of its aliases, a chapter's printed name, a section's and a part's name. Answered as: the parts; the
  *   sections (book order); then rows grouped by part, the part with the most rows first (ties in book order), and
- *   inside a part best first (title begins with what was typed, title, alias, printed chapter name), then by
- *   chapter number.
+ *   inside a part best first, then by chapter number. Best first is: the note's title begins with what was typed;
+ *   the title matches; an alias matches; the printed chapter name matches. A chapter with no note is found only by
+ *   its printed name, so it comes after the notes found by their own names, in book order.
  *
  * A chapter with live notes is listed as those notes; a chapter with none as itself. A chapter or note whose own
  * name matches is listed even when its section matched too; rows inside a matched section that do not match are not.
  * Grouping "three each" and "Show all" are the screen's, over these ordered rows.
+ *
+ * The folded names of a book are indexed once for each contents object, on its first use: hold the contents as they
+ * came, never change them in place, and call `findInLibrary(contents, '')` when they arrive to pay for the index
+ * before the first keystroke.
  */
 export const FoundRow = z.discriminatedUnion('kind', [
   z.object({
@@ -90,7 +95,8 @@ interface ChapterIx {
   part: number;
   section: number | null;
   from: number;
-  to: number | undefined;
+  /** Null: the last page is not known (the book's last chapter), so it holds every page from its first. */
+  to: number | null;
   title: Name;
   notes: NoteIx[];
 }
@@ -106,7 +112,7 @@ const name = (s: string): Name => {
   return { text, words: text === '' ? [] : text.split(' ') };
 };
 
-/** The folded names of a book, built once for each contents object the app holds (a keystroke folds only itself). */
+/** Built once for each contents object the app holds (a keystroke folds only itself). */
 const indexes = new WeakMap<LibraryContents, Index>();
 function indexOf(contents: LibraryContents): Index {
   const had = indexes.get(contents);
@@ -145,8 +151,10 @@ function byWords(ix: Index, text: string, words: string[], inPart: (part: number
   for (const c of ix.chapters) {
     if (!inPart(c.part)) continue;
     const chapterMatches = matches(c.title, words);
+    // Found through the printed chapter name: after every note found by its own names, in book order.
+    const byChapter = 3;
     if (!c.notes.length) {
-      if (chapterMatches) put(c.part, { row: { kind: 'chapter', chapter: c.number, part: c.part }, rank: c.title.text.startsWith(text) ? 0 : 1, chapter: c.number, seq: 0 });
+      if (chapterMatches) put(c.part, { row: { kind: 'chapter', chapter: c.number, part: c.part }, rank: byChapter, chapter: c.number, seq: 0 });
       continue;
     }
     for (const n of c.notes) {
@@ -154,7 +162,7 @@ function byWords(ix: Index, text: string, words: string[], inPart: (part: number
       const alias = n.aliases.find((a) => matches(a, words));
       if (matches(n.title, words)) put(c.part, { row: { ...base, also: null, inChapter: false }, rank: n.title.text.startsWith(text) ? 0 : 1, chapter: c.number, seq: n.seq });
       else if (alias) put(c.part, { row: { ...base, also: alias.as, inChapter: false }, rank: 2, chapter: c.number, seq: n.seq });
-      else if (chapterMatches) put(c.part, { row: { ...base, also: null, inChapter: true }, rank: 3, chapter: c.number, seq: n.seq });
+      else if (chapterMatches) put(c.part, { row: { ...base, also: null, inChapter: true }, rank: byChapter, chapter: c.number, seq: n.seq });
     }
   }
 
@@ -190,8 +198,7 @@ export function findInLibrary(contents: LibraryContents, query: string, options:
     }
     case 'page': {
       const page = a.n;
-      // The book's last chapter may have no known last page: it then holds every page from its first.
-      const holds = ix.chapters.filter((c) => inPart(c.part) && c.from <= page && (c.to === undefined || page <= c.to));
+      const holds = ix.chapters.filter((c) => inPart(c.part) && c.from <= page && (c.to === null || page <= c.to));
       return { ...nothing('page', page), rows: holds.flatMap(rowsOf) };
     }
     case 'number': {
@@ -250,5 +257,22 @@ export function nearestChapters(chapters: ReadonlyArray<{ number: number; part: 
     if (withNotes.has(c.number)) continue;
     out.set(c.number, nearest(c.number, lit.filter((x) => x.part === c.part)) ?? nearest(c.number, lit));
   }
+  return out;
+}
+
+/**
+ * The note a chapter with no live note sends a doctor to (`nearest` in the contents and on a part's chapter): the
+ * nearest chapter by {@link nearestChapters}, and of its notes the one closest in reading order: its LAST note when
+ * that chapter comes before, its FIRST when it comes after. `notes` are in book order. Null when the book has none.
+ */
+export function nearestNotes(chapters: ReadonlyArray<{ number: number; part: number }>, notes: ReadonlyArray<{ slug: string; chapter: number }>): Map<number, string | null> {
+  const first = new Map<number, string>();
+  const last = new Map<number, string>();
+  for (const n of notes) {
+    if (!first.has(n.chapter)) first.set(n.chapter, n.slug);
+    last.set(n.chapter, n.slug);
+  }
+  const out = new Map<number, string | null>();
+  for (const [chapter, to] of nearestChapters(chapters, new Set(first.keys()))) out.set(chapter, to === null ? null : (to < chapter ? last : first).get(to)!);
   return out;
 }

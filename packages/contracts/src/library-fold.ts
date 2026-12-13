@@ -4,9 +4,10 @@
  * "Alzheimer’s".
  *
  * - lower case;
- * - accents removed (a small table for the letters medical names carry, then Unicode's own decomposition);
- * - apostrophes deleted (’ ' ʼ ‘), so a possessive reads as one word;
- * - every other dash and punctuation mark becomes a space, and spaces are collapsed.
+ * - accents removed: a table for the letters medical names carry, then Unicode's own decomposition where the runtime
+ *   has it (Node and Hermes both do). Without it, a Latin letter outside the table stays as it is;
+ * - apostrophes deleted (’ ' ʼ ‘ ´ `), so a possessive reads as one word;
+ * - every other dash, punctuation mark and symbol becomes a space, and spaces are collapsed.
  *
  * Pure and free of Node modules: the learner app runs it on the device, the server runs it in the admin tool, and
  * the topic validator uses it to refuse two aliases that fold to the same words.
@@ -24,26 +25,40 @@ const TABLE: Record<string, string> = {
   ř: 'r', ś: 's', š: 's', ş: 's', ť: 't', ţ: 't',
   ù: 'u', ú: 'u', û: 'u', ü: 'u', ū: 'u', ů: 'u', ű: 'u',
   ý: 'y', ÿ: 'y', ź: 'z', ž: 'z', ż: 'z',
+  ς: 'σ', ﬀ: 'ff', ﬁ: 'fi', ﬂ: 'fl', ﬃ: 'ffi', ﬄ: 'ffl',
 };
 
-const APOSTROPHES = new Set(["'", '’', 'ʼ', '‘']);
-const MARKS = /[̀-ͯ]/g;
+const APOSTROPHES = new Set(["'", '\u2019', '\u02bc', '\u2018', '\u00b4', '`']);
+const MARKS = /[\u0300-\u036f]/g;
+
+/** Letters and digits past ASCII are kept; everything else there is a break between words. */
+function isLetter(code: number): boolean {
+  if (code < 0xc0) return false; // Latin-1 punctuation and symbols (and anything ASCII that is not a letter or digit)
+  if (code === 0xd7 || code === 0xf7) return false; // × ÷
+  if (code >= 0x2000 && code <= 0x2bff) return false; // punctuation, arrows, mathematical and technical symbols
+  if (code >= 0x3000 && code <= 0x303f) return false; // CJK punctuation
+  if (code >= 0xfe00 && code <= 0xfe0f) return false; // variation selectors
+  if (code >= 0xff00 && code <= 0xff65) return false; // full-width punctuation (its letters and digits are mapped first)
+  if (code >= 0x1f000) return false; // pictures
+  return true;
+}
 
 /** One character of the original as Find reads it: letters and digits, '' (deleted) or ' ' (a break between words). */
 function foldChar(ch: string): string {
   if (APOSTROPHES.has(ch)) return '';
-  const lower = ch.toLowerCase();
+  const wide = ch.codePointAt(0)!;
+  // Full-width letters and digits ("３１０") are the ASCII ones.
+  const lower = (wide >= 0xff10 && wide <= 0xff5a ? String.fromCharCode(wide - 0xfee0) : ch).toLowerCase();
   let plain = '';
   for (const c of lower) plain += TABLE[c] ?? c;
-  // A runtime with no `normalize` still folds every letter in the table above.
-  if (typeof plain.normalize === 'function') plain = plain.normalize('NFD').replace(MARKS, '');
+  if (typeof plain.normalize === 'function') plain = plain.normalize('NFD');
+  // A combining mark is dropped, never a break: "Sjögren" typed as o + ¨ is still one word.
+  plain = plain.replace(MARKS, '');
   let out = '';
   for (const c of plain) {
     const code = c.codePointAt(0)!;
     const ascii = (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
-    // Past Latin (Greek "β", and so on) a letter is kept as it is; the punctuation block is a break like any other.
-    const other = code >= 0x370 && !(code >= 0x2000 && code <= 0x206f) && !(code >= 0x3000 && code <= 0x303f);
-    out += ascii || other ? c : ' ';
+    out += ascii || isLetter(code) ? c : ' ';
   }
   return out;
 }

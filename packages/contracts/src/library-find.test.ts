@@ -1,87 +1,18 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { BookContentsFile, contentsChapters } from './book-contents';
-import { LibraryContents, LibraryPartParams } from './library-book';
-import { findInLibrary, findMarks, LibraryFound, nearestChapters, type FoundRow } from './library-find';
-import { foldForFind, foldWithMap } from './library-fold';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const file = BookContentsFile.parse(JSON.parse(readFileSync(join(here, '../../../content/medicine/harrisons-21e.contents.json'), 'utf8')));
-
-/** A few notes on the real book (titles are ours, as on the boards; none is medical content). */
-const NOTES: Array<{ slug: string; title: string; chapter: number; aliases?: string[] }> = [
-  { slug: 'fever-of-unknown-origin', title: 'Fever of unknown origin', chapter: 20, aliases: ['FUO', 'PUO'] },
-  { slug: 'community-acquired-pneumonia', title: 'Community-acquired pneumonia', chapter: 126 },
-  { slug: 'hospital-acquired-pneumonia', title: 'Hospital-acquired pneumonia', chapter: 126 },
-  { slug: 'infective-endocarditis', title: 'Infective endocarditis', chapter: 128 },
-  { slug: 'septic-arthritis', title: 'Septic arthritis', chapter: 130 },
-  { slug: 'c-difficile-infection', title: 'C. difficile infection', chapter: 134 },
-  { slug: 'staphylococcal-infections', title: 'Staphylococcal infections', chapter: 147 },
-  { slug: 'streptococcal-infections', title: 'Streptococcal infections', chapter: 148 },
-  { slug: 'acute-kidney-injury', title: 'Acute kidney injury', chapter: 310, aliases: ['AKI', 'Acute renal failure'] },
-  { slug: 'diabetic-ketoacidosis', title: 'Diabetic ketoacidosis', chapter: 405, aliases: ['DKA'] },
-];
-
-/** The contents answer for the real file with those notes, built as the server will build it. */
-const contents = ((): LibraryContents => {
-  const rows = contentsChapters(file);
-  const withNotes = new Set(NOTES.map((n) => n.chapter));
-  const near = nearestChapters(rows, withNotes);
-  return LibraryContents.parse({
-    hash: 'test',
-    book: { slug: file.slug, title: "Harrison's Principles of Internal Medicine", edition: '21st edition', shortLabel: "Harrison's 21e" },
-    parts: file.parts.map((p) => ({
-      number: p.number,
-      title: p.title,
-      sections: (p.sections ?? []).map((s) => ({ number: s.number, title: s.title, from: s.chapters[0]!.number, to: s.chapters[s.chapters.length - 1]!.number })),
-    })),
-    chapters: rows.map((c) => {
-      const to = near.get(c.number);
-      return {
-        number: c.number,
-        title: c.title,
-        part: c.part,
-        section: c.section,
-        pages: { from: c.pageFrom, ...(c.pageTo === null ? {} : { to: c.pageTo }) },
-        nearest: to == null ? null : NOTES.find((n) => n.chapter === to)!.slug,
-      };
-    }),
-    notes: NOTES.map((n) => ({ slug: n.slug, title: n.title, chapter: n.chapter, aliases: n.aliases ?? [], highYield: true, checks: 3 })),
-  });
-})();
+import { contents21e as contents, contentsOf, file21e, NOTES } from './fixtures/library-21e';
+import { findInLibrary, findMarks, LibraryFound, nearestChapters, nearestNotes, type FoundRow } from './library-find';
+import { foldForFind } from './library-fold';
 
 const find = (q: string, part?: number) => LibraryFound.parse(findInLibrary(contents, q, part === undefined ? {} : { part }));
 const label = (r: FoundRow) => (r.kind === 'note' ? r.slug : `ch${r.chapter}`);
 const labels = (q: string, part?: number) => find(q, part).rows.map(label);
 
-describe('folding what a doctor types', () => {
-  it('drops case, accents and apostrophes, and turns dashes and punctuation into spaces', () => {
-    expect(foldForFind('Guillain-Barré  Syndrome')).toBe('guillain barre syndrome');
-    expect(foldForFind('Alzheimer’s Disease')).toBe('alzheimers disease');
-    expect(foldForFind("Bell's palsy")).toBe('bells palsy');
-    expect(foldForFind('Sjögren’s Syndrome')).toBe('sjogrens syndrome');
-    expect(foldForFind('Health Care–Associated Infections')).toBe('health care associated infections');
-    expect(foldForFind(' C. difficile, (CDI) ')).toBe('c difficile cdi');
-    expect(foldForFind('Weißes Ærø')).toBe('weisses aero');
-    expect(foldForFind('β-Thalassemia')).toBe('β thalassemia');
-    expect(foldForFind('—’')).toBe('');
-  });
-
-  it('keeps the way back to the original', () => {
-    const f = foldWithMap('Über–Ärzte');
-    expect(f.text).toBe('uber arzte');
-    expect(f.at).toHaveLength(f.text.length);
-    expect('Über–Ärzte'.slice(f.at[5]!, f.end[9]!)).toBe('Ärzte');
-  });
-});
-
 describe('Find in the Library, on Harrison’s 21e as printed', () => {
   it('the fixture is the whole book', () => {
     expect(contents.chapters).toHaveLength(492);
     expect(contents.parts).toHaveLength(20);
-    expect(contents.chapters[491]!.pages.to).toBeUndefined();
+    expect(contents.chapters[491]!.pages.to).toBeNull();
+    expect(file21e.counts.chapters).toBe(492);
   });
 
   it('nothing typed, or one letter, finds nothing', () => {
@@ -92,7 +23,8 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     expect(labels('310')).toEqual(['acute-kidney-injury']);
     for (const q of ['ch310', 'ch 310', 'Ch. 310', 'chapter 310']) expect(find(q)).toEqual(find('310'));
     expect(find('310').kind).toBe('number');
-    expect(labels('13')).toEqual(['ch13', 'septic-arthritis', 'ch131', 'ch132', 'ch133', 'c-difficile-infection', 'ch135', 'ch136', 'ch137', 'ch138', 'ch139']);
+    expect(labels('13')).toEqual(['ch13', 'septic-arthritis', 'ch131', 'ch132', 'ch133', 'c-difficile-infection', 'ch135', 'ch136', 'ch137', 'acute-meningitis', 'ch139']);
+    expect(labels('013')).toEqual(labels('13'));
     const three = labels('3');
     expect(three.slice(0, 12)).toEqual(['ch3', 'ch30', 'ch31', 'ch32', 'ch33', 'ch34', 'ch35', 'ch36', 'ch37', 'ch38', 'ch39', 'ch300']);
     expect(three).toHaveLength(1 + 10 + 100);
@@ -109,6 +41,11 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     for (const q of ['p2300', 'pp 2300', 'page 2300', 'P. 2300', '2300']) expect(find(q)).toEqual(page);
     expect(labels('p 1651')).toEqual(['ch211']);
     expect(labels('p 1650')).toEqual(['ch210']);
+    // Harrison's has chapters one page long (43, 101, 173…): each holds its own page and no other.
+    const one = contents.chapters[42]!;
+    expect(one.pages.to).toBe(one.pages.from);
+    expect(labels(`p ${one.pages.from}`)).toEqual(['ch43']);
+    expect(labels(`p ${one.pages.from + 1}`)).toEqual(['ch44']);
     // The last chapter's last page is not known: it holds every page from its first.
     expect(labels('p 3851')).toEqual(['ch492']);
     expect(labels('page 9000')).toEqual(['ch492']);
@@ -134,19 +71,25 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     expect(labels('sjogren')).toEqual(['ch361']);
     expect(labels('guillain barre')).toEqual(['ch447']);
     expect(labels('Guillain-Barré')).toEqual(['ch447']);
-    // "Hodgkin’s Lymphoma" begins with what was typed, so it is ahead of "Non-Hodgkin’s Lymphoma".
-    expect(labels('hodgkin')).toEqual(['ch109', 'ch108']);
-    expect(labels('hodgkins')).toEqual(['ch109', 'ch108']);
+    // Chapters with no note are in book order: “Non-Hodgkin’s Lymphoma” (108), then “Hodgkin’s Lymphoma” (109).
+    expect(labels('hodgkin')).toEqual(['ch108', 'ch109']);
+    expect(labels('alzheimer´s')).toEqual(['ch431']);
+    expect(labels('guillain−barre')).toEqual(['ch447']);
+    expect(find('３１０')).toEqual(find('310'));
+    expect(labels('hodgkins')).toEqual(['ch108', 'ch109']);
   });
 
   it('a note is found by its title, by an alias, or through its printed chapter name', () => {
     expect(find('c difficile').rows).toEqual([{ kind: 'note', slug: 'c-difficile-infection', chapter: 134, part: 5, also: null, inChapter: false }]);
     expect(find('AKI').rows).toEqual([{ kind: 'note', slug: 'acute-kidney-injury', chapter: 310, part: 9, also: 'AKI', inChapter: false }]);
-    // A name that matches is ahead of an alias that matches (chapter 313's printed name holds "renal failure").
+    // A note found by an alias is ahead of a chapter with no note (chapter 313's printed name holds "renal failure").
     expect(find('renal fail').rows).toEqual([
-      { kind: 'chapter', chapter: 313, part: 9 },
       { kind: 'note', slug: 'acute-kidney-injury', chapter: 310, part: 9, also: 'Acute renal failure', inChapter: false },
+      { kind: 'chapter', chapter: 313, part: 9 },
     ]);
+    // "mening": the note "Acute meningitis" first, then the chapters with no note, in book order.
+    expect(labels('mening').slice(0, 3)).toEqual(['acute-meningitis', 'ch139', 'ch155']);
+    expect(labels('meningoc')).toEqual(['ch155']);
     // The note is "Septic arthritis"; the book prints "Infectious Arthritis". The row says where it was found.
     expect(find('infectious arthritis').rows).toEqual([{ kind: 'note', slug: 'septic-arthritis', chapter: 130, part: 5, also: null, inChapter: true }]);
     expect(find('septic arth').rows).toEqual([{ kind: 'note', slug: 'septic-arthritis', chapter: 130, part: 5, also: null, inChapter: false }]);
@@ -165,12 +108,12 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     expect(parts).toEqual([5, 2, 4]);
     const five = f.rows.filter((r) => r.part === 5);
     expect(five.length).toBeGreaterThan(50);
-    // Inside part 5: names that begin with "infection" first, then the rest, each run in chapter order.
-    const begins = (r: FoundRow) => (r.kind === 'chapter' ? foldForFind(contents.chapters[r.chapter - 1]!.title).startsWith('infection') : false);
-    const firstRest = five.findIndex((r) => !begins(r));
-    expect(firstRest).toBeGreaterThan(0);
-    expect(five.slice(firstRest).some(begins)).toBe(false);
-    for (const run of [five.slice(0, firstRest), five.slice(firstRest)]) expect(run.map((r) => r.chapter)).toEqual([...run.map((r) => r.chapter)].sort((a, b) => a - b));
+    // Inside part 5, as the "infection" board: the notes found by their own titles first, in chapter order; then the
+    // chapters with no note, found through their printed names, in book order.
+    expect(five.slice(0, 3).map(label)).toEqual(['c-difficile-infection', 'staphylococcal-infections', 'streptococcal-infections']);
+    const rest = five.slice(3);
+    expect(rest.every((r) => r.kind === 'chapter')).toBe(true);
+    expect(rest.map((r) => r.chapter)).toEqual([...rest.map((r) => r.chapter)].sort((x, y) => x - y));
     expect(five.map(label)).toEqual(expect.arrayContaining(['c-difficile-infection', 'staphylococcal-infections', 'streptococcal-infections']));
     // A chapter with a note is listed as the note, never twice.
     expect(five.map(label)).not.toContain('ch134');
@@ -194,16 +137,50 @@ describe('Find in the Library, on Harrison’s 21e as printed', () => {
     expect(new Set(find('infection', 4).rows.map((r) => r.part))).toEqual(new Set([4]));
     expect(find('infectious diseases', 5).parts).toEqual([]);
     expect(labels('310', 5)).toEqual([]);
-    expect(labels('13', 5)).toEqual(['septic-arthritis', 'ch131', 'ch132', 'ch133', 'c-difficile-infection', 'ch135', 'ch136', 'ch137', 'ch138', 'ch139']);
+    expect(labels('13', 5)).toEqual(['septic-arthritis', 'ch131', 'ch132', 'ch133', 'c-difficile-infection', 'ch135', 'ch136', 'ch137', 'acute-meningitis', 'ch139']);
+    // Bare digits past the last chapter are a page inside a part too.
+    expect(find('1040', 5)).toMatchObject({ kind: 'page', page: 1040 });
+    expect(labels('1040', 5)).toEqual(['septic-arthritis']);
+    // A part the book does not have, or part 0 in a book that has parts, answers nothing.
+    expect(find('infection', 99).rows).toEqual([]);
+    expect(find('infection', 0)).toMatchObject({ parts: [], sections: [], rows: [] });
     expect(labels('p 2300', 5)).toEqual([]);
     expect(find('part 5', 5).parts).toEqual([5]);
     expect(find('part 5', 4).parts).toEqual([]);
   });
 
-  it('is fast enough to run on every keystroke', () => {
+  it('a book with no parts (never imported): every chapter is in part 0, and Find still answers', () => {
+    const flat = contentsOf(NOTES, file21e, (raw) => {
+      raw.parts = [];
+      for (const c of raw.chapters) Object.assign(c, { part: 0, section: null });
+    });
+    const f = findInLibrary(flat, 'infection');
+    expect(f.parts).toEqual([]);
+    expect(f.sections).toEqual([]);
+    expect(new Set(f.rows.map((r) => r.part))).toEqual(new Set([0]));
+    expect(f.rows.slice(0, 3).map(label)).toEqual(['c-difficile-infection', 'staphylococcal-infections', 'streptococcal-infections']);
+    expect(findInLibrary(flat, 'part 5')).toMatchObject({ kind: 'part', parts: [] });
+    expect(findInLibrary(flat, '310', { part: 0 }).rows.map(label)).toEqual(['acute-kidney-injury']);
+  });
+
+  it('a book with no notes: every chapter answers as itself, and none has a nearest note', () => {
+    const bare = contentsOf([]);
+    expect(findInLibrary(bare, '310').rows).toEqual([{ kind: 'chapter', chapter: 310, part: 9 }]);
+    expect(findInLibrary(bare, 'aki').rows).toEqual([]);
+    expect(bare.chapters.every((c) => c.nearest === null)).toBe(true);
+  });
+
+  it('at 500 notes with 12 other names each: the index and 200 finds, well inside what a keystroke allows', () => {
+    const many = contentsOf(
+      file21e.parts.flatMap((p) => (p.sections ?? [{ chapters: p.chapters ?? [] }]).flatMap((s) => s.chapters)).flatMap((c) =>
+        [0, 1].slice(0, c.number <= 8 ? 2 : 1).map((k) => ({ slug: `n-${c.number}-${k}`, title: `${c.title} ${k ? 'in practice' : ''}`.trim(), chapter: c.number, aliases: Array.from({ length: 12 }, (_, i) => `other name ${c.number} ${k} ${i}`) })),
+      ),
+    );
+    expect(many.notes).toHaveLength(500);
     const t = performance.now();
-    for (let i = 0; i < 200; i++) findInLibrary(contents, ['infection', 'a', 'acute k', '13', 'p 2300'][i % 5]!);
-    expect(performance.now() - t).toBeLessThan(1000);
+    findInLibrary(many, '');
+    for (let i = 0; i < 200; i++) findInLibrary(many, ['infection', 'an', 'acute k', '13', 'p 2300', 'other name 31'][i % 6]!);
+    expect(performance.now() - t).toBeLessThan(1500);
   });
 });
 
@@ -215,6 +192,28 @@ describe('where the match shows in a name', () => {
     expect(shown('Guillain-Barré Syndrome and Other Immune-Mediated Neuropathies', 'barre guil')).toEqual(['Guil', 'Barré']);
     expect(shown('C. difficile infection', 'c diff')).toEqual(['C', 'diff']);
     expect(shown('Infections', 'inf infection')).toEqual(['Infection']);
+    expect(shown('Weiße Straße', 'strass')).toEqual(['Straß']);
+  });
+  it('whatever is typed, the marks are ranges of the original, in order, apart, and never inside a character', () => {
+    // A fixed pseudo-random walk over letters that fold oddly (two letters from one, marks, pairs, apostrophes).
+    let seed = 7;
+    const next = (n: number) => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n;
+    const bits = ['a', 'b', 'Inf', 'ß', 'İ', 'é', 'e\u0301', 'ö', '’', "'", '-', '–', ' ', '  ', '.', 'ﬁ', '😀', '𝒜', 'β', '３', 'Æ', 'x'];
+    for (let round = 0; round < 3000; round++) {
+      const text = Array.from({ length: 1 + next(14) }, () => bits[next(bits.length)]!).join('');
+      const words = foldForFind(text).split(' ').filter(Boolean);
+      if (!words.length) continue;
+      const typed = Array.from({ length: 1 + next(2) }, () => words[next(words.length)]!).map((w) => w.slice(0, 1 + next(w.length))).join(' ');
+      let end = 0;
+      for (const [a, b] of findMarks(text, typed)) {
+        expect(a).toBeGreaterThanOrEqual(end);
+        expect(b).toBeGreaterThan(a);
+        expect(b).toBeLessThanOrEqual(text.length);
+        // Never between the two halves of a pair.
+        for (const at of [a, b]) expect(at === text.length || !(text.charCodeAt(at) >= 0xdc00 && text.charCodeAt(at) <= 0xdfff)).toBe(true);
+        end = b;
+      }
+    }
   });
   it('marks nothing for a number, a page, a part or a name that does not match', () => {
     expect(findMarks('Acute Kidney Injury', '310')).toEqual([]);
@@ -238,18 +237,21 @@ describe('the nearest note for a chapter with none', () => {
   it('null when the book has no note', () => {
     expect([...nearestChapters(chapters, new Set()).values()].every((v) => v === null)).toBe(true);
   });
+  it('of that chapter’s notes, the closest in reading order: its last when it comes before, its first when after', () => {
+    const notes = [{ slug: 'a1', chapter: 3 }, { slug: 'a2', chapter: 3 }, { slug: 'b1', chapter: 8 }, { slug: 'b2', chapter: 8 }];
+    const near = nearestNotes(chapters, notes);
+    expect(near.get(4)).toBe('a2');
+    expect(near.get(2)).toBe('a1');
+    expect(near.get(7)).toBe('b1');
+    expect(near.has(3)).toBe(false);
+    expect([...nearestNotes(chapters, []).values()].every((v) => v === null)).toBe(true);
+  });
   it('on the real book: chapter 211 is sent to the nearest note in Infectious Diseases', () => {
     expect(contents.chapters[210]!.nearest).toBe('streptococcal-infections');
     expect(contents.chapters[309]!.nearest).toBeNull();
     expect(contents.chapters[310]!.nearest).toBe('acute-kidney-injury');
-  });
-});
-
-describe('the part route reads its number from the path', () => {
-  it('"5" is 5, and 0 is the chapters with no part', () => {
-    expect(LibraryPartParams.parse({ subject: 'own', number: '5' })).toEqual({ subject: 'own', number: 5 });
-    expect(LibraryPartParams.parse({ subject: 'medicine', number: '0' }).number).toBe(0);
-    expect(LibraryPartParams.safeParse({ subject: 'own', number: 'five' }).success).toBe(false);
-    expect(LibraryPartParams.safeParse({ subject: 'own', number: '1.5' }).success).toBe(false);
+    // Chapter 127 follows chapter 126, which has two notes: the second is the one just before it.
+    expect(contents.chapters[126]!.nearest).toBe('hospital-acquired-pneumonia');
+    expect(contents.chapters[124]!.nearest).toBe('community-acquired-pneumonia');
   });
 });

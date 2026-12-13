@@ -526,7 +526,8 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
 10. `topic.aliases` (optional, R1-95): up to 12 other names for the note, each 1 to 60 characters: abbreviations
     ("AKI"), eponyms, old names. They are what the Library's Find matches besides the title and the printed chapter
     name, so they are judged as Find reads them (`foldForFind`: case, accents and punctuation set aside): no stray
-    spaces, a letter or digit in each, no two that read the same, and none that is only the title again. They are part
+    spaces, a letter or digit in each, no two that read the same, and none that is only the title again. Leave the key
+    out when there are none (an empty list is refused, so one meaning has one hash). They are part
     of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
     moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 
