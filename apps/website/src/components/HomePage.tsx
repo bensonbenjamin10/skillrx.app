@@ -23,7 +23,12 @@ export async function HomePage({ config, source, now }: { config: SiteConfig; so
   return (
     <SiteShell links={links} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
-      <AskDemo note={SAMPLE_NOTE} question={SAMPLE_QUESTION} answer={SAMPLE_ANSWER} />
+      <AskDemo
+        note={SAMPLE_NOTE}
+        question={SAMPLE_QUESTION}
+        answer={SAMPLE_ANSWER}
+        live={config.websiteKey && config.apiUrl ? { start: links.start, privacy: links.privacy } : null}
+      />
       <WhySection />
       <PlansSection plans={plans} start={links.start} />
       {freeMinutes !== null && <Faq items={FAQ} freeMinutes={freeMinutes} />}

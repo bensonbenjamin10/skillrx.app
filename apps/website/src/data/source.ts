@@ -1,4 +1,5 @@
-import type { PublicPathPreview, PublicPlansResponse, PublicPreviewParams } from '@skillrx/contracts';
+import type { AskDemoBody, PublicPathPreview, PublicPlansResponse, PublicPreviewParams } from '@skillrx/contracts';
+import type { DemoReply } from './demo-reply';
 
 /** A visitor's choice the API refused (VALIDATION_FAILED): theirs, not an outage. */
 export const REFUSED = 'refused' as const;
@@ -8,8 +9,7 @@ export const REFUSED = 'refused' as const;
  * the adapter over @skillrx/api-client, and tests hand the page a fake. Every read can fail; the page then renders
  * the section's own fallback and never a blank or a stack trace.
  *
- * The capped Ask Rx demo joins this port when its route is on (thread "Build Rx, Search and Saved server side"); until
- * then the demo shows the stored answer.
+ * The Ask Rx demo is the one write: never cached, sent with the site's key on its own client (ADR-0021).
  */
 export interface PublicSource {
   plans(): Promise<PublicPlansResponse | null>;
@@ -17,6 +17,8 @@ export interface PublicSource {
   pathPreview(): Promise<PublicPathPreview | null>;
   /** The plan for a visitor's choice; REFUSED when the catalogue does not offer it; null when the API cannot answer. */
   pathPreviewFor(choice: PublicPreviewParams): Promise<PublicPathPreview | typeof REFUSED | null>;
+  /** A visitor's question about the demo paragraph. Never throws: a failure is `unavailable`. */
+  askDemo(body: AskDemoBody): Promise<DemoReply>;
 }
 
 /** The free daily reading, or null when the API is down or the server gives none: pages then word it without a number. */

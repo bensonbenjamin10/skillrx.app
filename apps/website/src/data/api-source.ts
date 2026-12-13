@@ -1,5 +1,6 @@
 import { createClient } from '@skillrx/api-client';
 import type { PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
+import { askDemoVia } from './ask-source';
 import { REFUSED, type PublicSource } from './source';
 
 /** Next keeps a public read for five minutes (the route says it may be cached that long), then fetches it again. */
@@ -26,8 +27,13 @@ const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in 
  * visitor's own choice has no stale answer: null, and the card keeps what it showed; a choice the API refuses is
  * REFUSED, not an outage.
  */
-export function apiSource(apiUrl: string | null, client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS }) : null): PublicSource {
+export function apiSource(
+  apiUrl: string | null,
+  client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS }) : null,
+  websiteKey: string | null = null,
+): PublicSource {
   return {
+    askDemo: askDemoVia(apiUrl, websiteKey),
     async plans() {
       if (!client) {
         console.error('website.plans_unavailable code=NO_API_URL');

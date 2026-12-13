@@ -32,7 +32,7 @@ for the bundle. Stores also forbid the native app from linking to web prices.
 3. **The site claims only what is live.** Prices and plan benefits come from `GET /v1/public/plans`; a button that
    cannot work (checkout closed) is not shown. Until the public plan preview and the capped Ask Rx demo routes exist,
    the hero shows a stored real plan titled "Example plan" (the planner's output for one doctor on 13 Dec 2026) and
-   the demo shows the stored real answer; a test checks the sample note word for word against the published note.
+   the demo shows the stored real answer; a test checks the sample note word for word against the published note. The live demo (R1-112, ADR-0021) is on only where the site has `WEBSITE_API_KEY`: the browser posts a question to the site's own `/ask-demo` route; the site's server adds the key on a client of its own (never on the cached reads), the visitor's address from the trusted proxy header (`SKILLRX_CLIENT_IP_HEADER`, Railway's `x-real-ip` by default) and its own random visitor cookie (`skillrx_demo`, made at the first question, path `/ask-demo`, 2 days); the question is never logged.
    A section that reads the API waits at most 2.5 s, then shows the last good answer or its fallback. No doctor's name, photo or faculty branding appears anywhere
    (Benson, 13 Dec 2026).
 4. **Domains (option A).** The site answers at `skillrx.app`; the learner app moves to `app.skillrx.app`. The move is
