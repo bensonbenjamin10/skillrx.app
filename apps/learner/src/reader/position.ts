@@ -56,6 +56,13 @@ export function revealOffset(y: number, view: number, start: number, height: num
   return Math.max(y, foot - view);
 }
 
+/**
+ * How far below the top of the view one of Rx's marks is put when Rx shows it: a quarter of the way down (the top 40%
+ * of the note above Rx's strip, board Rx2ShowPhone), never under the top bar's shadow or far down a tall window.
+ * `view` 0: the view's height is not known yet (nothing has scrolled), and the reading line serves.
+ */
+export const markLine = (view: number): number => (view > 0 ? Math.max(72, Math.min(200, Math.round(view * 0.25))) : READ_LINE);
+
 /** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */
 export function laterOf(ids: readonly string[], a: string | null, b: string | null): string | null {
   const ia = a ? ids.indexOf(a) : -1;

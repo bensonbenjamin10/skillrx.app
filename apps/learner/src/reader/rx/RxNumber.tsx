@@ -1,26 +1,47 @@
 import { font, type } from '@skillrx/tokens';
-import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import type { Ref } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
+import type { ViewNode } from '../useReaderActions';
 
 /** In a line of text the dot is centred on the words: the web aligns it, the apps nudge it down from the baseline. */
 const IN_LINE = Platform.select<ViewStyle>({ web: { verticalAlign: 'middle' } as ViewStyle, default: { transform: [{ translateY: 3 }] } });
 
+interface Props {
+  n: number;
+  /** Drawn quietly (an outline): a mark in the note that is not the step Rx is on. */
+  hollow?: boolean;
+  /** Tapped: Rx shows this mark. Without it the number is only read. */
+  onPress?: () => void;
+  /** What a screen reader hears when it can be tapped ("Show mark 2 in the note"). */
+  label?: string;
+  nodeRef?: Ref<ViewNode>;
+}
+
 /**
- * The number of one of Rx's marks: the same number sits on the line of the note the words came from. It is the first
- * child of the Text it numbers, so the words run on after it and wrap under it (board Rx2AnswerPhone).
+ * The number of one of Rx's marks: the same number sits in the answer and on the line of the note the words came from
+ * (boards Rx2AnswerPhone, Rx2ShowPhone). In a line of text it comes first, with a space after it, so the words run on
+ * and wrap under it. 18 across, with a 44-pt touch target where it can be tapped.
  */
-export function RxNumber({ n }: { n: number }) {
+export function RxNumber({ n, hollow, onPress, label, nodeRef }: Props) {
   const t = useReaderTheme();
+  const dot = [styles.dot, IN_LINE, hollow ? { backgroundColor: t.page, borderWidth: 1.5, borderColor: t.teal } : { backgroundColor: t.teal }];
+  const number = <Text style={[styles.n, { color: hollow ? t.tealText : t.onAccent }]}>{n}</Text>;
+  if (!onPress)
+    return (
+      <View ref={nodeRef} accessible accessibilityLabel={`Mark ${n}`} style={dot}>
+        {number}
+      </View>
+    );
   return (
-    <>
-      <View accessible accessibilityLabel={`Mark ${n}`} style={[styles.dot, IN_LINE, { backgroundColor: t.teal }]}>
-        <Text style={[styles.n, { color: t.onAccent }]}>{n}</Text>
-      </View>{' '}
-    </>
+    <Pressable ref={nodeRef} accessibilityRole="button" accessibilityLabel={label ?? `Show mark ${n} in the note`} hitSlop={13} onPress={onPress} style={({ pressed }) => [dot, pressed && styles.pressed]}>
+      {number}
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   dot: { width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   n: { fontFamily: font.headingBold, fontSize: type.small.size, lineHeight: 14 },
+  pressed: { opacity: 0.7 },
 });

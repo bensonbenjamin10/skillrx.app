@@ -8,3 +8,5 @@ export const clearSelection = (): void => {};
 export const watchEscape = (_id: string, _onEscape: () => void): (() => void) => () => {};
 export const focusIn = (_id: string): void => {};
 export const partText = (_a: { block: string; part?: string; cell?: number }): string => '';
+export const watchWheel = (_node: unknown, _onWheel: () => void): (() => void) => () => {};
+export const tintSelection = (_tint: string): (() => void) => () => {};

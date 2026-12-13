@@ -21,6 +21,7 @@ export * from './warmup';
 export * from './ai';
 export * from './search';
 export * from './rx-ask';
+export * from './actions';
 export * from './saved';
 export * from './account';
 

@@ -70,6 +70,7 @@ const paper = {
   tealText: '#075E52',
   tealTint: '#E7F3F1', // a chosen option, the current section
   tealLine: '#9FD3CA', // concept underline, the quick-check outline
+  selection: '#CDEBE5', // text the doctor is selecting for Ask Rx (the web's ::selection)
   check: '#F3FAF8', // the quick-check card
   amber: '#B45309',
   amberText: '#9A4508',
@@ -107,6 +108,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     tealText: '#7FD4C6',
     tealTint: '#18302C',
     tealLine: '#2F5A53',
+    selection: '#2F5A53',
     check: '#1A2725',
     amber: '#E3A55E',
     amberText: '#E3A55E',

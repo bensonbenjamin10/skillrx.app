@@ -123,6 +123,26 @@ with walkthroughs and media actions once ADR-0008's blocks render; highlights an
 listen mode (R1-25) driving `reader.open` and `check.run`. Each LEDGER row names its actions. The strip, chips and
 Teach me controls go through the design gate first (canon 05).
 
+### 6a. What was built first (13 Dec 2026, R1-48)
+
+The order above changed when Benson put Ask Rx ahead of the rest (13 Dec 2026). The action layer's first use is Ask
+Rx's **Show me**, not recall's re-read chips:
+
+- **Built:** `actions.ts` with `reader.open` and `reader.highlight` (as Rx's overlay); the dispatcher, `ReaderSurface`,
+  the event log and the undo stack (`apps/learner/src/actions/`); source chips, Show me's steps and the tappable
+  numbers all go through `dispatch`. Two more refusal codes than section 4 names: `ACTION_REFUSED_INPUT` (the input or
+  origin is off the contract) and `ACTION_UNAVAILABLE` (an action this build cannot run for that origin, such as a
+  doctor's own highlight before the highlighter exists).
+- **Stop and the overlay.** Section 5 says overlays stay after Stop. The approved Show-me boards ("Ask Rx, richer",
+  13 Dec 2026) say "Marks go when you finish." with "Keep them" beside it, and Stop removes them. The boards are later
+  and are what is built: Rx's marks go at Stop, Done, a new question or closing Ask Rx.
+- **Not built yet:** steps 2 to 5 above (the older callers onto `reader.open`, recall's chips as actions,
+  `learning.rx_actions` and its batched route, "What Rx did", Undo as a control); "Keep them" (waits for the highlights
+  route, R1-22); server-validated `actions` in Rx's replies (Show me builds its actions on the device from the
+  answer's `marks`, which the server has already validated against the version the doctor reads). LEDGER R1-49.
+- **Pausing.** A tap, a click or the wheel on the note pauses Rx's own stepping. Scrolling with the keyboard does not
+  yet.
+
 ### 7. Content pipeline changes
 
 - **Walkthroughs.** The topic document gains `walkthroughs`: per section, an ordered list of view and prompt actions

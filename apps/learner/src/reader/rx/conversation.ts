@@ -97,10 +97,14 @@ export function composerOf(c: Conversation, noteVersion: number, online: boolean
 export const TICK_MS = 900;
 export const ticked = (sections: number, elapsedMs: number): number => Math.max(0, Math.min(sections - 1, Math.floor(elapsedMs / TICK_MS)));
 
-/** The header's second line: what Rx is doing now, in words (never by motion alone). */
-export function headerLine(c: Conversation, now: number): string {
+/**
+ * The header's second line: what Rx is doing now, in words (never by motion alone). `marks`: how many marks of the last
+ * answer are in the note, where the answer covers or sits under the note (a phone, a tablet held upright): the line
+ * then says so, and that a number can be tapped.
+ */
+export function headerLine(c: Conversation, now: number, marks = 0): string {
   const last = c.turns[c.turns.length - 1];
-  if (!pending(last)) return 'Answers only from your notes';
+  if (!pending(last)) return marks > 0 ? `${marks} ${marks === 1 ? 'mark' : 'marks'} in your note · tap a number` : 'Answers only from your notes';
   const reading = last!.ask?.reading ?? [];
   const at = reading[ticked(reading.length, now - last!.startedAt)];
   return at ? `Reading: ${at.section}` : 'Reading your note…';
@@ -112,7 +116,7 @@ export const SAYS = {
   limit: 'That’s your 30 Rx answers for today. More tomorrow.',
   gone: 'That line isn’t in the note any more. Select a line and ask again.',
   changed: 'This note was updated since I answered, so I can’t mark the lines any more.',
-  changedUnread: 'This note was updated while I was reading it.',
+  changedUnread: 'This note was updated while Rx was reading it.',
 } as const;
 
 /**
