@@ -46,6 +46,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
 export function appLinks(appUrl: string) {
   const base = appUrl.replace(/\/$/, '');
   return {
+    open: `${base}/`,
     start: `${base}/sign-in`,
     signIn: `${base}/sign-in`,
     terms: `${base}/terms/2026-12-10`,
@@ -53,3 +54,13 @@ export function appLinks(appUrl: string) {
   } as const;
 }
 export type AppLinks = ReturnType<typeof appLinks>;
+
+/** The site's own pages. The home page's sections are reached by their anchors from every page. */
+export const sitePaths = {
+  home: '/',
+  plan: '/#plan',
+  tryRx: '/#try-rx',
+  plans: '/plans',
+  app: '/get-the-app',
+  contact: '/contact',
+} as const;

@@ -20,6 +20,7 @@ describe('readConfig', () => {
 
   it('every door leads into the app, and the legal pages keep their fixed addresses', () => {
     expect(appLinks('https://skillrx.app')).toEqual({
+      open: 'https://skillrx.app/',
       start: 'https://skillrx.app/sign-in',
       signIn: 'https://skillrx.app/sign-in',
       terms: 'https://skillrx.app/terms/2026-12-10',

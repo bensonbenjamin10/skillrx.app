@@ -4,16 +4,27 @@ import { Icon } from './Icon';
 import ui from './ui.module.css';
 
 /**
- * "What doctors ask us": native disclosure rows, so they open with a keyboard and without script. The first one is
+ * The questions: native disclosure rows, so they open with a keyboard and without script. The first one is
  * open, as on the boards. "SkillRx" in a question gets the teal "Rx" like every other mention of the name.
  */
-export function Faq({ items, freeMinutes }: { items: readonly FaqItem[]; freeMinutes: number }) {
+interface Props {
+  items: readonly FaqItem[];
+  freeMinutes: number | null;
+  /** The home page asks "What doctors ask us"; the Plans page "About plans". */
+  title?: string;
+  /** On an inner page the heading takes the page size (board Plans). */
+  inner?: boolean;
+  /** White instead of paper, when the band above is paper too. */
+  white?: boolean;
+}
+
+export function Faq({ items, freeMinutes, title = 'What doctors ask us', inner = false, white = false }: Props) {
   return (
-    <section aria-labelledby="faq-title" className={`${ui.section} ${styles.section}`}>
+    <section aria-labelledby="faq-title" className={`${ui.section} ${white ? styles.white : styles.section}`}>
       <div className={`${ui.wrap} ${styles.split}`}>
         <div className={styles.head}>
           <p className={ui.kicker}>Questions</p>
-          <h2 id="faq-title" className={ui.h2}>What doctors ask us</h2>
+          <h2 id="faq-title" className={inner ? ui.pageH2 : ui.h2}>{title}</h2>
         </div>
         <div className={styles.list}>
           {items.map((q, i) => (
