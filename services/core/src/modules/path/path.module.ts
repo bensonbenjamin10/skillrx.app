@@ -25,6 +25,7 @@ import { PublicPreviewService } from './service/public-preview.service';
 import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
+import { WeeksPreviewService } from './service/weeks-preview.service';
 import { WeeksService } from './service/weeks.service';
 import { PathEraser } from './repository/eraser.repository';
 
@@ -47,7 +48,7 @@ export class PathCoreModule {}
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
   controllers: [ProfileController, TodayController, SwitchController, LibraryController, PathPlanController, WeeksController, PublicPreviewController],
-  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, PathPlanService, WeeksService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
+  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, PathPlanService, WeeksService, WeeksPreviewService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
   // Engagement's reminder reads Today and the reminder audience (R1-13).
   exports: [PathCoreModule, TodayService],
 })

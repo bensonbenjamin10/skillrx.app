@@ -1,8 +1,9 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { addDays, formatDayMonth, readingDate, TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { dayWord } from '../src/modules/path/domain/weeks-view';
 import { buildTestApp } from '../src/test-app';
 import { pack, withoutPictures } from './fixtures/packs';
 
@@ -126,7 +127,7 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     // Three 14-minute notes at 30 minutes a day: two today, the third tomorrow.
     expect(p.finishBy).toBe(addDays(indiaDay(), 1));
     expect(p.firstMock > p.finishBy).toBe(true);
-    expect(p.line).toMatch(new RegExp(`^At 30 min a day you finish all 3 by ${formatDayMonth(p.finishBy, p.finishBy.slice(0, 4) !== indiaDay().slice(0, 4))}, (about )?\\d+ (days?|weeks?|months?) before your first mock\\.$`));
+    expect(p.line).toMatch(new RegExp(`^At 30 min a day you finish all 3 by ${dayWord(p.finishBy)}, (about )?\\d+ (days?|weeks?|months?) before your first mock\\.$`));
     expect(p.parts).toEqual([{ title: 'Infectious diseases', read: 0, total: 1 }, { title: 'Kidney', read: 0, total: 1 }, { title: null, read: 0, total: 1 }]);
     // The same topic, the same count and the same states as Today and the Library show.
     const t = await today();

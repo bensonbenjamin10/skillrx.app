@@ -1,8 +1,9 @@
-import { addDays, daysBetween, formatDayMonth, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
+import { addDays, daysBetween, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
 import type { Plan } from './planner';
 import { firstMockFrom } from './preview';
 import { examWord, wireStatus } from './today';
+import { dayFar } from './weeks-view';
 
 export interface PathPlanInput {
   /** The plan laid over the live notes of the doctor's textbook (the same one Today reads). */
@@ -21,6 +22,8 @@ export interface PathPlanInput {
   yourWeeks?: PathPlan['yourWeeks'];
   /** A day of other minutes than the daily time lies between today and the plan's finish. */
   setAhead?: (finishBy: string) => boolean;
+  /** The words for the set days of a week of the plan (`PathWeek.set`); absent: no day is set. */
+  setIn?: (from: string, to: string) => string | null;
 }
 
 /** In digits, as every other number on the Path is (design pass on PR 67). */
@@ -38,8 +41,6 @@ export function span(days: number): string {
   return `about ${count(Math.round(days / 30), 'month')}`;
 }
 
-/** "21 Dec", with the year when it is not today's. */
-const dayOf = (iso: string, today: string): string => formatDayMonth(iso, iso.slice(0, 4) !== today.slice(0, 4));
 
 /**
  * The day the last unread topic ends on in the plan, which lays what is left from today at the daily time (after what
@@ -64,11 +65,11 @@ export function paceLine(i: { dailyMinutes: number; total: number; finishBy: str
         ? `, ${before(daysBetween(i.finishBy, i.exam.date))} before your ${exam}`
         : i.finishBy === i.exam.date
           ? `, the day of your ${exam}`
-          : `, after your ${exam} on ${dayOf(i.exam.date, i.today)}`;
+          : `, after your ${exam} on ${dayFar(i.exam.date, i.today)}`;
   const gap = i.behind > 0 ? `You are ${i.behind} ${i.behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '';
   const what = i.total === 1 ? 'your topic' : i.total === 2 ? 'both topics' : `all ${i.total}`;
   // With a day laid at other minutes between today and the finish, the daily time alone does not give the date.
-  return `${gap}${i.weeks ? 'With your new weeks' : `At ${i.dailyMinutes} min a day`} you finish ${what} by ${dayOf(i.finishBy, i.today)}${tail}.`;
+  return `${gap}${i.weeks ? 'With your new weeks' : `At ${i.dailyMinutes} min a day`} you finish ${what} by ${dayFar(i.finishBy, i.today)}${tail}.`;
 }
 
 /** The path's topics by the book's part, in book order; chapters with no part set make one group, last. */
@@ -95,7 +96,7 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
  * topic or more behind (the planner's `behindAt`). So a doctor who was ahead, or who has read everything, or whose
  * notes were published later, is never told "Nothing read" for a week that asked nothing of them.
  */
-export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shelf'>): { weeks: PathWeek[]; before: number } {
+export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shelf' | 'setIn'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
   const todaySlug = todaySlugOf(p);
@@ -118,14 +119,17 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shel
     // week once everything is read, nor a past week that owed nothing.
     if (!topics.length && (week >= i.week || !owed(week))) continue;
     const from = addDays(i.start, (week - 1) * 7);
+    const to = addDays(from, 6);
     weeks.push({
       week,
       from,
-      to: addDays(from, 6),
+      to,
       when: week < i.week ? 'past' : week === i.week ? 'here' : 'ahead',
       read: topics.filter((t) => t.done).length,
       total: topics.length,
-      notes: topics.map((t): PathNote => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug) })),
+      // An unread note carries the day the plan lays it on (two can share today).
+      notes: topics.map((t): PathNote => ({ slug: t.slug, title: t.title, chapter: t.chapter, ...standing(t, t.minutes, shelf.get(t.slug), todaySlug), on: t.done ? null : addDays(i.start, t.day) })),
+      set: week < i.week ? null : (i.setIn?.(from, to) ?? null),
     });
   }
   return { weeks, before };

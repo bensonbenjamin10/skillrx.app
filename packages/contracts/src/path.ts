@@ -3,6 +3,7 @@ import { DailyMinutes, SegmentId } from './curriculum';
 import { libraryRoutes } from './library';
 import { pathPlanRoutes } from './path-plan';
 import { pathWeeksRoutes } from './path-weeks';
+import { pathWeeksPreviewRoutes } from './path-weeks-preview';
 import { route } from './route';
 
 /** Where a doctor resumes onboarding: the stage step, the goal step, or done (home). */
@@ -244,4 +245,5 @@ export const pathRoutes = {
   ...libraryRoutes,
   ...pathPlanRoutes,
   ...pathWeeksRoutes,
+  ...pathWeeksPreviewRoutes,
 } as const;

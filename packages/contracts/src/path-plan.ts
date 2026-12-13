@@ -18,6 +18,11 @@ export const PathNote = z.object({
   checks: z.number().int().nonnegative(),
   checksAnswered: z.number().int().nonnegative(),
   checksRight: z.number().int().nonnegative(),
+  /**
+   * The day the plan lays an unread note on (two notes can share today); null once it is read. Always sent; optional
+   * here only until the app's own fixtures carry it.
+   */
+  on: z.iso.date().nullable().optional(),
 });
 export type PathNote = z.infer<typeof PathNote>;
 
@@ -42,6 +47,12 @@ export const PathWeek = z.object({
   read: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
   notes: z.array(PathNote),
+  /**
+   * The words for the days set in this week from tomorrow on, at the minutes they will be laid at ("15 min on Tue 15
+   * to Thu 17 Dec"); null when none is, and for a past week. The rail marks such a week "Changed". Always sent;
+   * optional here only until the app's own fixtures carry it.
+   */
+  set: z.string().nullable().optional(),
 });
 export type PathWeek = z.infer<typeof PathWeek>;
 

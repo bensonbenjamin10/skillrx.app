@@ -1,15 +1,20 @@
-import { addDays, formatDayMonth, WEEK_MINUTES, weekday, type DailyMinutes, type WeeksOptions, type WeeksRun, type WeeksSettings, type YourWeeks } from '@skillrx/contracts';
+import { addDays, daysBetween, formatDayMonth, WEEK_MINUTES, weekday, type DailyMinutes, type WeeksOptions, type WeeksRun, type WeeksSettings, type YourWeeks } from '@skillrx/contracts';
 import { firstNow, standingOf, windowOf, type FreeLimit, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
 
 /**
  * "Your weeks" as the doctor reads it, pure: every word the Path, Me and the guided questions show of the settings.
- * One date rule for all of it: weekday, day, month, no year ("Tue 15 Dec").
+ * One date rule for all of Rx's plan sentences: weekday, day, month ("Tue 15 Dec"); the year only for a day far off.
  */
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
 /** "Tue 15 Dec". */
 export const dayWord = (iso: string): string => `${WEEKDAYS[weekday(iso)]} ${formatDayMonth(iso)}`;
+
+/** A day this far ahead, or further, is said with its year: the path of a whole book runs past next December. */
+const YEAR_SAID_FROM_DAYS = 300;
+/** A day that may be far off (a finish, an exam): "Sat 26 Dec", and "Mon 14 Feb 2028" from 300 days ahead of `today`. */
+export const dayFar = (iso: string, today: string): string => (daysBetween(today, iso) >= YEAR_SAID_FROM_DAYS ? `${WEEKDAYS[weekday(iso)]} ${formatDayMonth(iso, true)}` : dayWord(iso));
 
 /** "Fri 18 Dec", "Tue 15 to Thu 17 Dec", "Wed 30 Dec to Sat 2 Jan". */
 export function runWord(r: Pick<WeeksRun, 'from' | 'to'>): string {
@@ -91,6 +96,19 @@ export function yourWeeksOf(settings: WeeksSettings, s: StoredWeeks, topics: rea
     return { ...run, label: runWord(run), value: valueOf(run), cut, note: cut ? `${limit} min for now.` : null };
   });
   return { line, rows, note: r.free && rows.some((row) => row.cut) ? minutesNote(r.free.limit, r.free.freeMinutesPerDay) : null, first };
+}
+
+/**
+ * The words for the set days of one week of the plan (`PathWeek.set`): the runs the Path's sentence names, cut to
+ * the week ("15 min on Tue 15 to Thu 17 Dec"); null for a week with none.
+ */
+export function weekSetOf(settings: WeeksSettings, s: StoredWeeks, r: WeeksReader): (from: string, to: string) => string | null {
+  const runs = laidRuns(settings.days, r, cutOf(s, r));
+  return (from, to) => {
+    const said = runs.filter((run) => run.from <= to && run.to >= from).map((run) => phraseOf({ ...run, from: run.from < from ? from : run.from, to: run.to > to ? to : run.to }));
+    const more = said.length - LINE_HOLDS;
+    return said.length ? `${said.slice(0, LINE_HOLDS).join(', ')}${more > 0 ? ` and ${more} more` : ''}` : null;
+  };
 }
 
 /** "45 min", "45 and 60 min", "30, 45 and 60 min". */

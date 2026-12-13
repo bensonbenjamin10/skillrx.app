@@ -132,6 +132,17 @@ function expand(days: WeeksSettingsBody['days'], first: string, last: string): {
   return { ok: true, days: out };
 }
 
+/**
+ * The days a body says that can still be set (tomorrow to the last day of the window), a date each, in date order;
+ * `twice`: the first date it says twice. What a preview reads a proposal by.
+ */
+export function saidAhead(days: WeeksSettingsBody['days'], c: Pick<WeeksContext, 'today' | 'exam'>): { ok: true; days: Map<string, number> } | { ok: false; twice: string } {
+  const { from, to } = windowOf(c);
+  const said = expand(days, from, to);
+  if (!said.ok) return said;
+  return { ok: true, days: new Map([...said.days].filter(([date]) => date <= to).sort(([a], [b]) => a.localeCompare(b))) };
+}
+
 export type DaysRefusal = { code: 'VALIDATION_FAILED' | 'NEEDS_SUBSCRIPTION'; message: string };
 
 /**
