@@ -56,6 +56,10 @@ retained, with Medico's questions inside the reading. One JSON document per topi
    them). A removed block id must be accepted at sign-off. A changed question answer needs a new question id.
 9. **Links:** `concept` to a curriculum concept sparingly; `go` to a place in this note ("see the Duke table");
    `play` to a chapter or range of a video block in this note. One link per span.
+9a. **Other names** (`topic.aliases`, optional): what a doctor would type to find this note that its title and the
+   printed chapter name do not already hold: the abbreviation everyone uses ("AKI", "DKA", "FUO"), an eponym, an old
+   name still in use. A handful at most; never a keyword list, never the title again. The reviewing doctor signs them
+   off with the note (`docs/domains/content.md`, rule 10).
 10. **Validate:** `pnpm content:validate` must pass. It lists open media slots; they are allowed in a draft and
     refused at sign-off.
 
