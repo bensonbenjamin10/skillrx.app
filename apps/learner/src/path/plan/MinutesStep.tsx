@@ -40,7 +40,7 @@ export function MinutesStep({ choices, picked, onPick, note, onPlans }: Props) {
       {note ? (
         <View style={styles.noteRow}>
           <Text style={styles.note}>{note}</Text>
-          <Button variant="link" label="See plans ›" accessibilityLabel="See plans" onPress={onPlans} />
+          <Button variant="link" label="See plans ›" accessibilityLabel="See plans" onPress={onPlans} style={styles.plans} />
         </View>
       ) : null}
     </View>
@@ -52,6 +52,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 6 },
   cell: { flex: 1 },
   chip: { alignSelf: 'stretch', paddingHorizontal: 0 },
-  noteRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  note: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  // The link's own side padding gives its 44 px target; it reaches into the card's edge so the note keeps one line at 390.
+  noteRow: { flexDirection: 'row', alignItems: 'center' },
+  plans: { marginRight: -8 },
+  note: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
 });

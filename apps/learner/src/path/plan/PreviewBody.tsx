@@ -1,9 +1,11 @@
 import type { WeeksPreview } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button, RxMark } from '@skillrx/ui';
+import { RxMark } from '@skillrx/ui';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ChevronDown } from '../../today/ChevronDown';
 import { lastWordsTogether } from '../../today/labels';
+import { ClockMark } from './ClockMark';
 
 /** The moves listed before the fold (`WEEKS_MOVES_SHOWN`). */
 const SHOWN = 3;
@@ -52,7 +54,13 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           ))}
           {fold && preview.moves.length > SHOWN ? (
             <View style={[styles.rule, styles.foldRow]}>
-              <Button variant="link" label={open ? 'Show fewer' : `${fold} ›`} accessibilityLabel={open ? 'Show fewer' : fold} expanded={open} colors={{ text: color.textSecondary }} onPress={() => setOpen((x) => !x)} style={styles.start} />
+              {/* The board's fold: the words with a down chevron, turned up once open. */}
+              <Pressable accessibilityRole="button" accessibilityLabel={open ? 'Show fewer' : fold} accessibilityState={{ expanded: open }} onPress={() => setOpen((x) => !x)} style={({ pressed }) => [styles.fold, pressed && styles.pressed]}>
+                <Text style={styles.foldLabel}>{open ? 'Show fewer' : fold}</Text>
+                <View style={open ? styles.turned : null}>
+                  <ChevronDown tint={color.textSecondary} />
+                </View>
+              </Pressable>
             </View>
           ) : fold ? (
             <Text style={[styles.rule, styles.foldText]}>{fold}</Text>
@@ -60,7 +68,12 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           {open && preview.movesSummary?.more ? <Text style={styles.foldText}>{preview.movesSummary.more}</Text> : null}
         </View>
       ) : null}
-      {preview.changed ? <Text style={styles.note}>Today’s topics stay as they are. Changes start tomorrow.</Text> : null}
+      {preview.changed ? (
+        <View style={styles.noteRow}>
+          <ClockMark />
+          <Text style={styles.note}>Today’s topics stay as they are. Changes start tomorrow.</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -82,8 +95,12 @@ const styles = StyleSheet.create({
   when: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   strike: { textDecorationLine: 'line-through' },
   now: { fontFamily: font.uiSemibold, color: color.tealText },
-  start: { alignSelf: 'flex-start' },
-  foldRow: { alignItems: 'flex-start', marginLeft: -space.sm, paddingTop: space.xs },
+  foldRow: { alignItems: 'flex-start', paddingTop: space.xs },
+  fold: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: 44 },
+  foldLabel: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  turned: { transform: [{ rotate: '180deg' }] },
+  pressed: { opacity: 0.85 },
   foldText: { paddingTop: space.sm, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  noteRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  note: { flex: 1, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

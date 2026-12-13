@@ -126,7 +126,9 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
   const canNext = f.step === 'days' ? f.days.length > 0 && !tooMany : f.step === 'minutes' ? !!variant && variant.allowed : true;
   // At question 2 the chosen chip's own line; while its answer is on its way, the last words stay.
   const shownVariant = p?.variants && f.minutes !== null ? p.variants.find((v) => v.minutes === f.minutes) : null;
-  const line = f.step === 'minutes' ? (shownVariant?.line ?? p?.line ?? null) : (p?.line ?? null);
+  // With nothing picked at question 2 Rx says nothing, as at question 1 (design pass, 14 Dec).
+  const line = f.step === 'minutes' ? (shownVariant?.line ?? null) : (p?.line ?? null);
+  const quiet = f.step === 'minutes' && f.minutes === null;
   return (
     <PlanFrame title="Plan with Rx" mark step={n} onClose={close} footer={<QuestionFooter backLabel={leaves ? 'Cancel' : 'Back'} nextLabel={f.step === 'first' ? 'See the change' : 'Next'} canNext={canNext} onBack={back} onNext={next} />}>
       <PlanQuestion
@@ -137,7 +139,7 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
         daysLabel={p?.days?.label ?? null}
         start={start}
         line={line}
-        working={f.preview.state === 'loading' || (!!ready && !fresh)}
+        working={!quiet && (f.preview.state === 'loading' || (!!ready && !fresh))}
         failed={failed?.text ?? null}
         onRetry={failed?.cause === 'moved' ? f.startOver : failed?.cause === 'stale' ? pickAgain : f.previewAgain}
         onPlans={() => setPlans(true)}

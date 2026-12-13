@@ -65,7 +65,7 @@ export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start
 const styles = StyleSheet.create({
   root: { gap: space.lg },
   head: { gap: space.xs },
-  count: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
+  count: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
-  sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
+  sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
 });

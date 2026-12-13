@@ -1,7 +1,7 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { CloseButton, RxMark, Screen } from '@skillrx/ui';
+import { CloseButton, RxMark, Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 interface Props {
   /** "Plan with Rx" over the questions; the preview has its own title instead. */
@@ -22,8 +22,18 @@ interface Props {
  * phone edge to edge, a tablet and the web the form's centred card.
  */
 export function PlanFrame({ title, mark, step, onClose, footer, overlay, children }: Props) {
+  // A phone scrolls the page over its pinned buttons. On a tablet and the web the card stays inside the window and only
+  // the part between the bar and the buttons scrolls, so Cancel and Next are always in view (design pass, 14 Dec).
+  const fits = useLayout('form').layoutClass !== 'phone';
+  const body = fits ? (
+    <ScrollView style={styles.part} contentContainerStyle={styles.partInner} keyboardShouldPersistTaps="handled">
+      {children}
+    </ScrollView>
+  ) : (
+    children
+  );
   return (
-    <Screen kind="form" card footer={footer} overlay={overlay}>
+    <Screen kind="form" card footer={footer} overlay={overlay} scroll={!fits}>
       <View style={styles.bar}>
         {mark ? <RxMark size={28} /> : null}
         <Text accessibilityRole="header" aria-level={1} style={[styles.title, !mark && styles.big]}>{title}</Text>
@@ -36,7 +46,7 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, childre
           ))}
         </View>
       ) : null}
-      {children}
+      {body}
     </Screen>
   );
 }
@@ -46,6 +56,8 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingRight: 52, marginBottom: space.md },
   title: { flex: 1, fontFamily: font.heading, fontSize: type.lead.size, lineHeight: type.lead.line, color: color.ink },
   big: { fontSize: type.title.size, lineHeight: type.title.line },
+  part: { flexShrink: 1, minHeight: 0, marginHorizontal: -4 },
+  partInner: { paddingHorizontal: 4 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginBottom: space.lg },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.control },
   dotOn: { width: 22, backgroundColor: color.teal },
