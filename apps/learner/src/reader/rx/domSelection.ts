@@ -79,16 +79,29 @@ export function blockCopy(): () => void {
 }
 
 /**
- * Esc closes Ask Rx beside the note: while the keyboard is in the element `id` (the panel or the docked card) or
- * nowhere (Rx is reading and the field is away). Esc anywhere else is that thing's own (a menu, the contents).
+ * Esc closes Ask Rx beside the note only while the keyboard is inside the element `id` (the panel or the docked card).
+ * Esc anywhere else is that thing's own: a menu, an explanation, the contents, the note, another screen. (A text field
+ * keeps its keys to itself on the web, so the composer closes on Esc by its own handler.)
  */
 export function watchEscape(id: string, onEscape: () => void): () => void {
   const key = (e: KeyboardEvent) => {
-    const at = document.activeElement;
-    if (e.key === 'Escape' && !e.defaultPrevented && (!at || at === document.body || !!document.getElementById(id)?.contains(at))) onEscape();
+    if (e.key === 'Escape' && !e.defaultPrevented && !!document.getElementById(id)?.contains(document.activeElement)) onEscape();
   };
   document.addEventListener('keydown', key);
   return () => document.removeEventListener('keydown', key);
+}
+
+/** Puts the keyboard on the element `id` (Ask Rx while Rx reads and the field is away), unless it is already inside. */
+export function focusIn(id: string): void {
+  const el = document.getElementById(id);
+  if (el && !el.contains(document.activeElement)) el.focus();
+}
+
+/** The words of a part as the page holds them (for the quote when Ask Rx reopens on a reloaded note); '' if it is not there. */
+export function partText(a: { block: string; part?: string; cell?: number }): string {
+  const all = Array.from(document.querySelectorAll<HTMLElement>(PART));
+  const el = all.find((e) => e.dataset.rxb === a.block && (e.dataset.rxp ?? '') === (a.part ?? '') && (e.dataset.rxc ?? '') === (a.cell === undefined ? '' : String(a.cell)));
+  return el ? Array.from(el.childNodes).map(textOf).join('').trim() : '';
 }
 
 export function clearSelection(): void {

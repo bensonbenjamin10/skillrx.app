@@ -5,6 +5,7 @@ import { useEffect, useRef, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation } from './conversation';
+import { focusIn } from './domSelection';
 import { RxComposer } from './RxComposer';
 import { RxHeader } from './RxHeader';
 import { RxOpeners } from './RxOpeners';
@@ -19,6 +20,8 @@ const PAD = { sheet: 0, panel: 20, dock: 24 } as const;
 const TURN_GAP = 16;
 /** The web finds the open panel or card by this, for Esc (`domSelection.ts`). */
 export const ASK_RX_ID = 'ask-rx';
+/** The surface takes the keyboard only by script, and shows no ring for it. */
+const NO_RING = { outlineStyle: 'none' } as object;
 
 export interface AskRxProps {
   /** Where it is drawn (the layout seam's `rx`): in the one Sheet, as the side panel, or as the card docked under the note. */
@@ -65,11 +68,18 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
     return () => clearTimeout(id);
   }, [lastId, lastView]);
 
+  // Beside the note on the web: while Rx reads the field is away, so the keyboard is put on Ask Rx itself (Esc, Tab to Stop).
+  const beside = WEB && frame !== 'sheet';
+  useEffect(() => {
+    if (beside && reading) focusIn(ASK_RX_ID);
+  }, [beside, reading]);
+
   return (
     <KeyboardAvoidingView
       nativeID={frame === 'sheet' ? undefined : ASK_RX_ID}
+      tabIndex={beside ? -1 : undefined}
       behavior={WEB || frame === 'sheet' ? undefined : 'padding'}
-      style={[frame === 'panel' ? styles.panel : styles.shrinks, frame === 'dock' ? [styles.dock, edge] : null, frame === 'sheet' ? null : { backgroundColor: t.sheet }]}
+      style={[frame === 'panel' ? styles.panel : styles.shrinks, frame === 'dock' ? [styles.dock, edge] : null, frame === 'sheet' ? null : { backgroundColor: t.sheet }, beside ? NO_RING : null]}
     >
       <View style={[frame === 'sheet' ? styles.headSheet : [styles.head, edge, { paddingLeft: pad, paddingRight: pad - 12 }]]}>
         <RxHeader line={headerLine(convo, now)} spoken={spokenLine(convo, version, now)} reading={reading} onClose={onClose} />
@@ -113,7 +123,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
                 ))}
               </View>
             ) : null}
-            <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)}  />
+            <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)} onEscape={onClose} />
           </>
         )}
       </View>

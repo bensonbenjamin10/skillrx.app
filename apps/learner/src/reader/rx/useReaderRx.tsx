@@ -2,14 +2,14 @@ import type { RxSource } from '@skillrx/contracts';
 import { useReaderLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { BackHandler, Platform } from 'react-native';
 import { useOnline } from '../../network/useOnline';
 import { useReaderTheme } from '../theme';
 import { anchorKey, pickedKey, type Picked } from './anchor';
 import { ASK_RX_ID, AskRx } from './AskRx';
 import { AskRxSheet } from './AskRxSheet';
 import { carry } from './carry';
-import { blockCopy, clearSelection, readSelection, watchEscape, watchSelection } from './domSelection';
+import { blockCopy, clearSelection, partText, readSelection, watchEscape, watchSelection } from './domSelection';
 import { RxBackBar } from './RxBackBar';
 import type { RxSelect } from './select';
 import { SelectionBar } from './SelectionBar';
@@ -77,12 +77,16 @@ export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload, co
     clearSelection();
   }, [closeRx, store]);
 
-  // "Ask again on the new note": the question and its part wait while the note loads again, then open here with the
-  // question in the composer (the whole part: the words selected before may have moved).
+  // "Ask again on the new note": the question and its part wait while the note loads again (opened at that block), then
+  // open here with the question in the composer. The whole part: the words selected before may have moved.
   const asking = rx.convo;
   const reload = useCallback(() => {
     const last = asking?.turns[asking.turns.length - 1];
-    if (asking && last) carry.put({ slug, anchor: { block: asking.picked.anchor.block, part: asking.picked.anchor.part, cell: asking.picked.anchor.cell }, question: last.question });
+    if (asking && last) {
+      const { block, part, cell } = asking.picked.anchor;
+      carry.put({ slug, anchor: { block, part, cell }, question: last.question });
+      router.setParams({ at: block });
+    }
     close();
     onReload();
   }, [asking, slug, close, onReload]);
@@ -91,20 +95,36 @@ export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload, co
     if (carried.current) return;
     carried.current = true;
     const c = carry.take(slug);
-    if (c && ids.includes(c.anchor.block)) openRx({ anchor: c.anchor, quote: '' }, c.question);
+    if (c && ids.includes(c.anchor.block)) openRx({ anchor: c.anchor, quote: partText(c.anchor) }, c.question);
   }, [slug, ids, openRx]);
 
-  // The web: Esc closes Ask Rx beside the note (the sheet closes itself).
+  // The web: Esc closes Ask Rx beside the note while the keyboard is in it (the sheet closes itself).
   const beside = WEB && !!asking && frame !== 'sheet' && !covered;
   useEffect(() => (beside ? watchEscape(ASK_RX_ID, close) : undefined), [beside, close]);
+
+  // "Aside" is the sheet's: beside the note the conversation is in view. Android's Back brings the answer back.
+  useEffect(() => {
+    if (frame !== 'sheet') setAside(null);
+  }, [frame]);
+  const steppedAside = frame === 'sheet' && !!asking && aside !== null;
+  useEffect(() => {
+    if (!steppedAside || WEB) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setAside(null);
+      return true;
+    });
+    return () => sub.remove();
+  }, [steppedAside]);
 
   /** A source chip: its section in this note (a phone's sheet steps aside, to come back), or the other note it names. */
   const go = useCallback(
     (s: RxSource) => {
-      if (s.topic.slug !== slug) return router.push({ pathname: '/topic/[slug]', params: { slug: s.topic.slug, at: s.block } });
-      if (!ids.includes(s.block)) return;
-      if (frame === 'sheet') setAside(s.label);
-      scrollTo(s.block);
+      const here = s.topic.slug === slug;
+      if (here && !ids.includes(s.block)) return;
+      // A phone's sheet would stay over whatever comes next (the section, or the other note pushed over this one).
+      if (frame === 'sheet') setAside(here ? s.label : s.topic.title);
+      if (here) scrollTo(s.block);
+      else router.push({ pathname: '/topic/[slug]', params: { slug: s.topic.slug, at: s.block } });
     },
     [slug, ids, frame, scrollTo],
   );
@@ -123,7 +143,7 @@ export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload, co
     panel: frame === 'panel' ? surface : null,
     dock: frame === 'dock' ? surface : null,
     /** Docked under the note on a phone while the sheet is aside. */
-    foot: frame === 'sheet' && c && aside ? <RxBackBar label={aside} onBack={() => setAside(null)} /> : null,
+    foot: steppedAside ? <RxBackBar label={aside} onBack={() => setAside(null)} /> : null,
     overlay: (
       <>
         {frame === 'sheet' ? (

@@ -1,7 +1,7 @@
 import { ApiCallError } from '@skillrx/api-client';
 import { RX_ANSWER_WAIT_MS, type RxAsk, type RxAskBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { createAskRunner, GRACE_MS, POLL_MS, type AskApi, type Outcome } from './askRunner';
+import { CANCEL_WAIT_MS, createAskRunner, GRACE_MS, POLL_MS, type AskApi, type Outcome } from './askRunner';
 
 const ID = '7d3f2f0e-0000-4000-8000-000000000001';
 const body: RxAskBody = { askId: ID, question: 'How do I tell?', topic: 'fuo', anchor: { block: 'b1' } };
@@ -108,6 +108,28 @@ describe('one ask, from sending to its end', () => {
     }
     await w.reply('cancel', ask('answer'));
     expect(w.seen.at(-1)?.ask?.state).toBe('answer');
+  });
+
+  it('a cancel that is slow does not hold "busy" back; an answer it brings later is still shown', async () => {
+    const w = world();
+    w.runner.start(body);
+    await w.reply('ask', ask('reading'));
+    for (let t = 0; t < RX_ANSWER_WAIT_MS + GRACE_MS; t += POLL_MS) {
+      await w.tick(POLL_MS);
+      await w.reply('get', ask('reading'));
+    }
+    await w.tick(CANCEL_WAIT_MS);
+    expect(w.seen.at(-1)).toEqual({ failure: 'busy' });
+    expect(w.runner.busy()).toBe(false);
+    await w.reply('cancel', ask('answer'));
+    expect(w.seen.at(-1)).toEqual({ ask: ask('answer'), failure: null });
+  });
+
+  it('a reply that does not match the contract may have been taken: it is stopped', async () => {
+    const w = world();
+    w.runner.start(body);
+    await w.fail('ask', new ApiCallError('BAD_RESPONSE', 'response did not match its contract', 200, 't'));
+    expect(w.calls).toEqual(['ask', 'cancel']);
   });
 
   it('a poll that fails is tried again; a late reply after Stop is dropped', async () => {

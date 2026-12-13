@@ -20,7 +20,7 @@ export function RxCompare({ part, numbers }: { part: Extract<RxPart, { type: 'co
       <View role={WEB ? 'row' : undefined} style={[styles.row, { backgroundColor: t.panel }]}>
         <View style={styles.label} />
         {part.columns.map((c, i) => (
-          <Text key={i} role={WEB ? 'columnheader' : undefined} style={[styles.cell, styles.head, { color: t.ink }]}>{c}</Text>
+          <Text key={i} role={WEB ? 'columnheader' : undefined} style={[styles.cell, styles.head, HYPHENS, { color: t.ink }]}>{c}</Text>
         ))}
       </View>
       {part.rows.map((r, j) => (

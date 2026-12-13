@@ -1,11 +1,24 @@
-import { describe, expect, it } from 'vitest';
-import { carry } from './carry';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { carry, CARRY_MS } from './carry';
+
+const c = { slug: 'fuo', anchor: { block: 'b1' }, question: 'How do I tell?' };
 
 describe('a question carried to the new version of its note', () => {
+  beforeEach(carry.drop);
   it('is taken once, and only by the same note', () => {
-    carry.put({ slug: 'fuo', anchor: { block: 'b1' }, question: 'How do I tell?' });
+    carry.put(c);
     expect(carry.take('dka')).toBeNull();
     expect(carry.take('fuo')?.question).toBe('How do I tell?');
+    expect(carry.take('fuo')).toBeNull();
+  });
+  it('does not wait for long: a reload that failed must not open Ask Rx by itself later (review r2 N-M3)', () => {
+    carry.put(c, 1000);
+    expect(carry.take('fuo', 1000 + CARRY_MS + 1)).toBeNull();
+    expect(carry.take('fuo', 1001)).toBeNull();
+  });
+  it('is dropped at sign-out', () => {
+    carry.put(c);
+    carry.drop();
     expect(carry.take('fuo')).toBeNull();
   });
 });

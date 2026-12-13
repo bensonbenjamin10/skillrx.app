@@ -362,7 +362,8 @@ at a time (`askRunner.ts`), and an ask the doctor no longer waits for is always 
 counted: on Stop or close, when the reply to `POST /v1/rx/ask` arrives after Stop or close (a cancel sent before the
 server had the ask finds nothing), and when that reply never arrives; `ask.version` against the note on screen decides "the note
 changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440 panel, 640 docked card. The app shows
-`left` nowhere and decides no limit: `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
+no count and decides no limit: the field goes off when the server's `left` is 0 as a conversation opens, and
+`RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place

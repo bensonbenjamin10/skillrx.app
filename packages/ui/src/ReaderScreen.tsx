@@ -45,7 +45,7 @@ export interface ReaderScreenProps {
    * is covered. The seam gives its width; it takes at most {@link DOCK_SHARE} of the column's height.
    */
   dock?: ReactNode;
-  /** Docked full-bleed under the note, at every size: the note scrolls above it (Rx's strip on a phone). */
+  /** Docked full-bleed under the note's column, whatever the size: the note scrolls above it (Rx's bar while a phone's sheet is aside). */
   foot?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
