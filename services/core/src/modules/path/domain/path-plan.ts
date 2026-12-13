@@ -48,8 +48,8 @@ const dayOf = (iso: string, today: string): string => formatDayMonth(iso, iso.sl
 export const finishBy = (p: Plan, start: string): string | null => (p.finishDay === null ? null : addDays(start, p.finishDay));
 
 /**
- * Rx's one line on the pace: the daily time (or "With your new weeks", when a set day lies between today and the
- * finish), when the reading ends, and what that date is ahead of (the first mock while it is still ahead, else the
+ * Rx's one line on the pace: the daily time (or "With your new weeks", when a day laid at other minutes lies between
+ * today and the finish), when the reading ends, and what that date is ahead of (the first mock while it is still ahead, else the
  * exam), with the gap first when the doctor is behind. Only the planner's numbers, so it is never more than the plan
  * knows.
  */
@@ -67,7 +67,7 @@ export function paceLine(i: { dailyMinutes: number; total: number; finishBy: str
           : `, after your ${exam} on ${dayOf(i.exam.date, i.today)}`;
   const gap = i.behind > 0 ? `You are ${i.behind} ${i.behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '';
   const what = i.total === 1 ? 'your topic' : i.total === 2 ? 'both topics' : `all ${i.total}`;
-  // With a day of other minutes between today and the finish, the daily time alone does not give the date.
+  // With a day laid at other minutes between today and the finish, the daily time alone does not give the date.
   return `${gap}${i.weeks ? 'With your new weeks' : `At ${i.dailyMinutes} min a day`} you finish ${what} by ${dayOf(i.finishBy, i.today)}${tail}.`;
 }
 
