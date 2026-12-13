@@ -7,7 +7,7 @@
   13 Dec 2026: the site's server holds one secret, sent only to the Ask Rx demo route.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product owner); claude (architecture)
-- **Related:** project files `skillrx/website/website-plan-v2.md` §7 and §8; canvas "SkillRx website mockup"
+- **Related:** [`docs/website/website-plan-v2.md`](../website/website-plan-v2.md) §7 and §8 (checked in 14 Dec 2026); canvas "SkillRx website mockup"
   (version 1797173737-18ad); canon 01 (shape), 05 (design gate); ADR-0001 §8 (ports)
 
 ## Context
