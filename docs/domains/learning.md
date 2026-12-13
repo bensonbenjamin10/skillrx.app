@@ -685,8 +685,9 @@ The line the doctor asked about stays lit in the note until a question is sent. 
 check (the server sends none for one). Undoing the action closes a check that was never answered (no control undoes
 it yet, R1-49). A pick refused at the free limit puts back the answer the server graded before, in the note's card
 too. **Known:** the note's own card for the same question shows the latest answer as it always does, so after a
-wrong pick in a check it marks the right option and offers "See why" before the doctor taps "Why?" (it is a scroll
-away beside the note; with design for Benson); a pick made while another pick of the same question is still on its
+wrong pick in a check it marks the right option and offers "See why" before the doctor taps "Why?" (left as it is,
+design's call 13 Dec: a check is asked beside the open note, whose own lines give the answer anyway; a closed-book
+check would mean covering the note, and a board); a pick made while another pick of the same question is still on its
 way is not sent, and the card stays open for a second tap; more than 30 practice answers in ten minutes are refused
 by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
 arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their
