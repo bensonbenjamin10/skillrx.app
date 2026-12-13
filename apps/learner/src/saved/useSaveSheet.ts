@@ -2,7 +2,7 @@ import { ApiCallError } from '@skillrx/api-client';
 import { SAVED_ITEMS_MAX, type SavedItem, type SavedListResponse } from '@skillrx/contracts';
 import { useCallback, useRef, useState } from 'react';
 import { useSession } from '../session/context';
-import { changed, choiceKey, choicesOf, keptChoice, saveBody, savedSection, saveFault, startOf, typedLine, type LabelChoice, type SaveFault, type SaveTarget } from './model';
+import { changed, choiceKey, choicesOf, filled, rereads, saveBody, savedSection, saveFault, typedLine, type LabelChoice, type SaveFault, type SaveTarget } from './model';
 
 const newId = (): string => {
   const c = globalThis.crypto as Crypto | undefined;
@@ -13,6 +13,7 @@ const newId = (): string => {
   return `${hex.slice(0, 8).join('')}-${hex.slice(8, 12).join('')}-${hex.slice(12, 16).join('')}-${hex.slice(16, 20).join('')}-${hex.slice(20).join('')}`;
 };
 const codeOf = (e: unknown) => (e instanceof ApiCallError ? e.code : 'BAD_RESPONSE');
+const fieldsOf = (e: unknown) => (e instanceof ApiCallError ? e.issues.map((i) => i.path) : []);
 
 interface Open {
   target: SaveTarget;
@@ -71,9 +72,9 @@ export function useSaveSheet({ onSaved, onRemoved }: Args) {
       (list) =>
         setOpen((o) => {
           if (!o || turn.current !== mine) return o;
-          // The first answer fills the sheet from the saved item; a later one (labels read again) keeps what is chosen.
-          const first = o.list === null ? startOf(savedSection(list, o.target)) : null;
-          return { ...o, load: 'ready', list, ...(first ?? { label: keptChoice(o.label, list.labels) }) };
+          // The first answer fills the sheet from the saved item, under whatever the doctor typed or picked while it
+          // loaded; a later one (labels read again) keeps what is chosen, where it is still there.
+          return { ...o, load: 'ready', list, ...filled(o, list, o.target, o.list === null, o.fault === 'labelGone') };
         }),
       () => setOpen((o) => (o && turn.current === mine ? { ...o, load: 'failed' } : o)),
     );
@@ -93,38 +94,42 @@ export function useSaveSheet({ onSaved, onRemoved }: Args) {
     setOpen(null);
   }, []);
   /** A tap on the chosen label lets go of it: a section may be saved with none. */
-  const pick = useCallback((key: string) => setOpen((o) => (o && !o.busy ? { ...o, label: o.label === key ? null : key } : o)), []);
+  const pick = useCallback((key: string) => setOpen((o) => (o && !o.busy && o.fault !== 'limit' ? { ...o, label: o.label === key ? null : key, fault: o.fault === 'labelGone' ? null : o.fault } : o)), []);
   const type = useCallback((text: string) => setOpen((o) => (o && !o.busy ? { ...o, line: typedLine(text) } : o)), []);
 
   const now = useRef(open);
   now.current = open;
   const save = useCallback(async () => {
     const o = now.current;
-    if (!o || o.busy || !o.list) return;
+    if (!o || o.busy || !o.list || o.load !== 'ready') return;
     const mine = turn.current;
     const item = savedSection(o.list, o.target);
     if (item && !changed(item, o.label, o.line)) return close();
     setOpen({ ...o, busy: 'save', fault: null, failed: null });
     const suggested = o.label?.startsWith('new:') ? choicesOf(o.list.labels).find((c) => choiceKey(c) === o.label) : undefined;
+    let step: 'label' | 'save' | 'change' = suggested ? 'label' : item ? 'change' : 'save';
     try {
       let labelId = suggested ? null : o.label;
       if (suggested) {
         labelId = ids.current.labels.get(suggested.name) ?? newId();
         ids.current.labels.set(suggested.name, labelId);
         await client.saved.newLabel({ id: labelId, name: suggested.name, colour: suggested.colour });
+        step = item ? 'change' : 'save';
       }
       const body = saveBody(o.target, labelId, o.line);
       const { item: saved } = item ? await client.saved.change({ id: item.id }, { labelId: body.labelId, line: body.line }) : await client.saved.save({ id: ids.current.save }, body);
-      if (turn.current !== mine) return;
       const name = suggested?.name ?? o.list.labels.find((l) => l.id === saved.labelId)?.name ?? null;
-      close();
+      // The server has answered: it is said even if the doctor closed the sheet meanwhile (the save went through).
+      if (turn.current === mine) close();
       onSaved(saved, name, item ? 'changed' : 'new');
     } catch (e) {
       if (turn.current !== mine) return;
-      const fault = saveFault(codeOf(e), !!suggested);
+      const fault = saveFault(codeOf(e), step, fieldsOf(e));
+      // A new label's id that was refused is not sent again.
+      if (suggested && fault === 'labels') ids.current.labels.delete(suggested.name);
       setOpen((s) => (s ? { ...s, busy: null, fault, failed: 'save' } : s));
-      // The labels are not what the sheet shows (a fifth was refused, or the name is theirs already): read again.
-      if (fault === 'labels') read();
+      // What the sheet shows is not what the server has (a label refused or deleted, the item removed elsewhere).
+      if (rereads(fault)) read();
     }
   }, [client, close, onSaved, read]);
 
@@ -137,8 +142,8 @@ export function useSaveSheet({ onSaved, onRemoved }: Args) {
     setOpen({ ...o, busy: 'remove', fault: null, failed: null });
     client.saved.remove({ id: item.id }).then(
       () => {
-        if (turn.current !== mine) return;
-        close();
+        // Said even if the sheet was closed meanwhile: it was removed, and Undo is the way back.
+        if (turn.current === mine) close();
         onRemoved(item, limit);
       },
       () => turn.current === mine && setOpen((s) => (s ? { ...s, busy: null, fault: 'fault', failed: 'remove' } : s)),

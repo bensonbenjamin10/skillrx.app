@@ -839,9 +839,10 @@ section** opens "Save this section" for the section the selection is in (`sectio
 note` over the section's name), the doctor's labels as chips, their own line, Save (`PUT /v1/saved/items/:id`); a
 section saved already opens as "Your saved section" with Remove (`DELETE`, then "Removed from Saved." with Undo,
 `POST …/restore`) and Save changes (`PATCH`). Both actions let go of the selection as they are taken, so what answers
-stands alone where the pill was. **The pill's words** give way to the room (`pillFit.ts`): "Save section" where the
-pill fits with 8 px to spare (a 412 window), "Save" on narrower phones, Highlight and Save as icons alone at about 320
-or with very large system type; names for a screen reader never shorten. On the web it is a toolbar named "Selected
+stands alone where the pill was. On a phone the pill is centred on the screen (the column's box), not on the words.
+**The pill's words** give way to the room (`pillFit.ts`): "Save section" from a 412 window (the pill stays within the
+window less 32), "Save" on narrower phones, Highlight and Save as icons alone at about 320 or with very large system
+type; names for a screen reader never shorten. On the web it is a toolbar named "Selected
 text": Tab reaches it, the arrow keys, Home and End move along it. **What was not highlighted** is said on the amber
 line in the same place: "Not saved. This note is full." with "My marks", "Not saved. This note was updated." with
 "Reload", "Not saved. You’re offline.", "Not saved. Something went wrong." (a call with no answer is undone on the
@@ -852,8 +853,13 @@ reads `GET /v1/saved` as it opens (labels, and whether this section is saved); a
 "Night before", "Ward round" and "Confusing", each made (`POST /v1/saved/labels`) only when something is saved under
 it; every call keeps its id, so "Try again" is a replay. States: loading (two placeholders, Save off), labels not
 read ("Couldn’t load your labels." with Try again), save failed ("Couldn’t save. Your label and line are kept." with
-Try again), 300 saved (the grey line, "Not now"), the note changed under the doctor (`NOT_FOUND`: the amber strip and
-Close), remove failed ("Couldn’t remove it. It is still saved."). One toast at a time in the reader (`noteToasts.ts`);
+Try again), 300 saved (the grey line, "Not now", the chips dimmed as she set them), the note changed under the doctor
+(`NOT_FOUND`, or `VALIDATION_FAILED` on `block`: the amber strip and Close), the chosen label deleted elsewhere
+(`VALIDATION_FAILED` on `labelId`: the labels are read again, none is chosen, "That label was deleted. Pick another,
+or save with none."), the saved item removed elsewhere (`NOT_FOUND` on the change: the list is read again and the
+sheet becomes a new save), remove failed ("Couldn’t remove it. It is still saved.", with Remove to try again). What
+the doctor types while the sheet loads is kept. An answer that arrives after the sheet was closed is still said
+("Saved.", "Removed from Saved." with Undo). One toast at a time in the reader (`noteToasts.ts`);
 a toast under a pointer at rest is not held (it counts a pointer only once it moves on it). **Not built yet, approved
 14 Dec 2026** (`design/reviews/save-highlight-pill/spec.md`; LEDGER R1-73): naming a new label in the sheet, the
 suggestions' hollow dot and line, "Saved to" with the label's name and "Open Saved", the pill reading "Saved" on a

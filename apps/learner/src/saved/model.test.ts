@@ -1,6 +1,6 @@
 import type { SavedItem } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { changed, choiceKey, choicesOf, keptChoice, saveBody, savedSection, saveFault, startOf, SUGGESTED_LABELS, targetOf, typedLine, undoFault } from './model';
+import { changed, choiceKey, choicesOf, keptChoice, filled, rereads, saveBody, savedSection, saveFault, SUGGESTED_LABELS, targetOf, typedLine, undoFault } from './model';
 
 const topic = { slug: 'fever-of-unknown-origin', title: 'Fever of unknown origin' };
 const blocks = [
@@ -50,8 +50,17 @@ describe('saving a section', () => {
     const mine = item();
     expect(savedSection({ items: [item({ id: 'x', kind: 'question', anchor: 'h3' }), item({ id: 'y', topic: { slug: 'other', title: 'Other' } }), mine] }, t)).toBe(mine);
     expect(savedSection({ items: [] }, t)).toBeNull();
-    expect(startOf(mine)).toEqual({ label: mine.labelId, line: 'GCA + vision: steroids now' });
-    expect(startOf(null)).toEqual({ label: null, line: '' });
+    // The note's opening is saved under the anchor ''.
+    const opening = item({ id: 'o', anchor: '', fromBlock: 'p0' });
+    expect(savedSection({ items: [mine, opening] }, targetOf(topic, blocks, 'p0')!)).toBe(opening);
+    const own = [{ id: mine.labelId!, name: 'Night before', colour: 'purple' as const }];
+    // The sheet's first answer fills it from the saved item, under what the doctor typed while it loaded.
+    expect(filled({ label: null, line: '' }, { items: [mine], labels: own }, t, true)).toEqual({ label: mine.labelId, line: 'GCA + vision: steroids now' });
+    expect(filled({ label: null, line: 'typed while loading' }, { items: [mine], labels: own }, t, true).line).toBe('typed while loading');
+    expect(filled({ label: null, line: 'mine' }, { items: [], labels: [] }, t, true)).toEqual({ label: null, line: 'mine' });
+    // Read again: what is chosen stays, a label let go of stays let go, and a deleted label is dropped.
+    expect(filled({ label: null, line: 'x' }, { items: [mine], labels: own }, t, false)).toEqual({ label: null, line: 'x' });
+    expect(filled({ label: mine.labelId, line: '' }, { items: [], labels: own }, t, false, true).label).toBeNull();
   });
   it('sends the block, the label and the line; a blank line is none; the line is one line of 80 at most', () => {
     const t = targetOf(topic, blocks, 'p3')!;
@@ -68,13 +77,21 @@ describe('saving a section', () => {
     expect(changed(mine, mine.labelId, 'new')).toBe(true);
   });
   it('reads a failure: the limit, the note changed, the labels, or a fault that keeps what was chosen', () => {
-    expect(saveFault('SAVED_LIMIT', false)).toBe('limit');
-    expect(saveFault('NOT_FOUND', false)).toBe('gone');
-    expect(saveFault('LABEL_LIMIT', true)).toBe('labels');
-    expect(saveFault('CONFLICT', true)).toBe('labels');
-    expect(saveFault('CONFLICT', false)).toBe('fault');
-    expect(saveFault('NETWORK', false)).toBe('fault');
-    expect(saveFault('RATE_LIMITED', false)).toBe('fault');
+    expect(saveFault('SAVED_LIMIT', 'save')).toBe('limit');
+    expect(saveFault('NOT_FOUND', 'save')).toBe('gone');
+    // The saved item was removed on another device: the sheet reads again and becomes a new save.
+    expect(saveFault('NOT_FOUND', 'change')).toBe('unsaved');
+    expect(saveFault('LABEL_LIMIT', 'label')).toBe('labels');
+    expect(saveFault('CONFLICT', 'label')).toBe('labels');
+    expect(saveFault('CONFLICT', 'save')).toBe('fault');
+    // The server names the field it refused: the block is no longer in the note, or the label was deleted.
+    expect(saveFault('VALIDATION_FAILED', 'save', ['block'])).toBe('gone');
+    expect(saveFault('VALIDATION_FAILED', 'change', ['labelId'])).toBe('labelGone');
+    expect(saveFault('VALIDATION_FAILED', 'save', ['line'])).toBe('fault');
+    expect(saveFault('NETWORK', 'save')).toBe('fault');
+    expect(saveFault('RATE_LIMITED', 'save')).toBe('fault');
+    expect(['labels', 'labelGone', 'unsaved'].map((f) => rereads(f as 'labels'))).toEqual([true, true, true]);
+    expect(rereads('fault')).toBe(false);
   });
   it('says why an Undo of Remove could not be done', () => {
     expect(undoFault('NOT_FOUND', 300)).toEqual({ text: 'It could not be brought back. You can save it again from the note.', again: false });

@@ -24,5 +24,6 @@ describe('Highlight in the selection pill', () => {
     expect(notSaved('full')).toEqual({ lead: 'Not saved.', text: 'This note is full.', way: 'marks' });
     expect(notSaved('offline')).toEqual({ lead: 'Not saved.', text: 'You’re offline.', way: null });
     expect(notSaved('refused').text).toBe('This can’t be saved.');
+    expect(notSaved('gone')).toEqual({ lead: 'Not saved.', text: 'This note was taken down.', way: null });
   });
 });

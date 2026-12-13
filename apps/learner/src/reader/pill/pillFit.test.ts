@@ -2,18 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { arrowTo, PILL_COPY, pillWords } from './pillFit';
 
 describe('the selection pill’s words', () => {
-  it('reads "Save section" where it fits with 8 px to spare, "Save" on a narrower phone, and icons alone at about 320', () => {
-    // The slot is the window less the phone's 14 px mark lane.
-    expect(pillWords(412 - 14, 1)).toBe('full');
-    expect(pillWords(402 - 14, 1)).toBe('short');
-    expect(pillWords(390 - 14, 1)).toBe('short');
-    expect(pillWords(360 - 14, 1)).toBe('short');
-    expect(pillWords(344 - 14, 1)).toBe('icons');
-    expect(pillWords(320 - 14, 1)).toBe('icons');
+  it('reads "Save section" from a 412 window, "Save" on a narrower phone, and icons alone at about 320', () => {
+    expect(pillWords(412, 1)).toBe('full');
+    expect(pillWords(402, 1)).toBe('short');
+    expect(pillWords(390, 1)).toBe('short');
+    expect(pillWords(360, 1)).toBe('short');
+    expect(pillWords(344, 1)).toBe('icons');
+    expect(pillWords(320, 1)).toBe('icons');
     expect(pillWords(1194, 1)).toBe('full');
   });
   it('gives way to large system type, and is the short form before it is laid out', () => {
-    expect(pillWords(430 - 14, 1.3)).toBe('icons');
+    expect(pillWords(430, 1.3)).toBe('icons');
     expect(pillWords(600, 1.3)).toBe('full');
     expect(pillWords(0, 1)).toBe('short');
   });

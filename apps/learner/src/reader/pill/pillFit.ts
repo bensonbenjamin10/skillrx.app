@@ -1,14 +1,13 @@
 /**
  * How the selection pill's words fit the room it has (rules 6 and 7 of the selection pill): all three actions with
  * their words; "Save" for "Save section" on a narrower phone; Highlight and Save as icons alone where even that cannot
- * fit (a window about 320 wide, or very large system type). Ask Rx always keeps its words. The rule's "under 400 wide"
- * is kept as a fit: the pill with all its words is 381 wide, and it changes form before it comes within 8 px of the
- * slot's edge, which is a window of about 411 (so 412 reads "Save section", 402 and 390 read "Save").
+ * fit (a window about 320 wide, or very large system type). Ask Rx always keeps its words. Rule 6 keeps the pill within
+ * the window less 32: with all its words it is 381 wide, so 412 reads "Save section" and 402 and 390 read "Save".
  */
 export type PillWords = 'full' | 'short' | 'icons';
 
-/** The slot's width (the note's view, less the mark lane) from which each form fits, at the system's own type size: the form's own width (381, 324) and 8 px clear each side. */
-export const PILL_FITS = { full: 397, short: 340 } as const;
+/** The width of the pill's layer (the window on a phone) from which each form fits, at the system's own type size: the form's own width (381, 324) and 15 px clear each side. */
+export const PILL_FITS = { full: 411, short: 354 } as const;
 
 /** `slot`: the width the pill's layer was laid out at (0: not yet); `fontScale`: the system's type size, 1 as set. */
 export function pillWords(slot: number, fontScale: number): PillWords {
