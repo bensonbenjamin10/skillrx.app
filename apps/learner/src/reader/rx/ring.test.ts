@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ringAround, ringOfBlock, ringOfBox, ringOfCard, ringOfRow, ringOfTable } from './ring';
+import { BLOCK_SPACE, clearAbove, ringAround, ringOfBlock, ringOfBox, ringOfCard, ringOfRow, ringOfTable } from './ring';
 
 describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone, RxBlockRowTablet)', () => {
   it('a block with its own edge: 3 px clear, then the 2 px line; the radius is the block’s plus 5', () => {
@@ -25,7 +25,8 @@ describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone
   });
 
   it('a whole table: the ring clears its title line by 10 px on top, 3 px elsewhere', () => {
-    expect(ringOfTable(true)).toEqual({ box: { top: -12, left: -5, right: -5, bottom: -5 }, radius: 17, numberY: 1, lead: 12 });
+    // The title line is cleared by what the gap to the block above leaves (14 less 8), so the corner number does not touch that block.
+    expect(ringOfTable(true)).toEqual({ box: { top: -8, left: -5, right: -5, bottom: -5 }, radius: 17, numberY: 1, lead: 8 });
     expect(ringOfTable(false).box.top).toBe(-5);
   });
 
@@ -36,6 +37,18 @@ describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone
     expect(ringOfRow({ ...row, last: true, runsOn: false }).box.height).toBe(82);
     // A table that runs on sideways: the ring is cut at the frame.
     expect(ringOfRow({ ...row, last: false, runsOn: true }).box).toMatchObject({ left: 0, right: 0 });
+    // There the number stands 4 px outside the frame, clear of the row's name; a table that fits keeps it on the ring's line.
+    expect(ringOfRow({ ...row, last: false, runsOn: true }).numberX).toBe(-4);
+    expect(ringOfRow({ ...row, last: false, runsOn: false }).numberX).toBeUndefined();
+  });
+
+  it('the clear space above a corner number: what the ring wants, never more than the gap above less 8, never under 2', () => {
+    expect(BLOCK_SPACE).toBe(14);
+    expect(clearAbove(10)).toBe(6);
+    expect(clearAbove(10, 24)).toBe(10);
+    expect(clearAbove(3)).toBe(3);
+    expect(clearAbove(10, 12)).toBe(4);
+    expect(clearAbove(10, 6)).toBe(2);
   });
 
   it('a paragraph or a heading marked whole is words; a table and a picture draw their own ring', () => {

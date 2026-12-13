@@ -3,6 +3,7 @@ import { font, radius, type } from '@skillrx/tokens';
 import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
+import { tableRings } from '../rx/noteMarks';
 import { ringOfRow, ringOfTable } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
 import { useRings, useRowRings } from '../rx/select';
@@ -51,17 +52,17 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   };
   const cell = [styles.cell, { borderColor: t.border }];
   const text = [{ fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: t.ink }, WHOLE_WORDS];
-  const whole = useRings(block.id);
-  const rowRings = useRowRings(block.id);
+  const { table: whole, rows: rowRings } = tableRings(useRings(block.id), useRowRings(block.id), block.rows.map((r) => r.id));
   const rows = useRowBoxes(block.rows, rowRings.size > 0);
+  // Drawn before the rows, so a row's waiting number stands whole on the lit ring's line.
   const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption)} /> : null;
   const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
   if (cards)
     return (
       <View style={styles.wrap}>
         {caption}
-        <TableCards block={block} rings={rowRings} />
         {tableRing}
+        <TableCards block={block} rings={rowRings} />
       </View>
     );
   const nameLine = type.label.line * scale;
@@ -69,6 +70,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
     <View style={[styles.wrap, { width: view, marginLeft: -(view - contentWidth) / 2 }]}>
       <View style={styles.wrap}>
         {caption}
+        {tableRing}
         <View>
           <ScrollView
             horizontal
@@ -105,7 +107,6 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
             return box ? <RxRing key={id} marks={marks} shape={ringOfRow({ ...box, last: id === block.rows[block.rows.length - 1]?.id, runsOn, pad: styles.cell.paddingVertical, nameLine })} /> : null;
           })}
         </View>
-        {tableRing}
       </View>
       {runsOn && !atEnd ? <Text style={[styles.more, { color: t.muted }]} aria-hidden>Swipe for more ›</Text> : null}
     </View>

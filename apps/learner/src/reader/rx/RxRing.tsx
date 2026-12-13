@@ -39,7 +39,7 @@ export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: Ri
       {marks.some((m) => m.on) ? <View style={[styles.ring, { borderColor: t.teal, borderRadius: shape.radius }]} /> : null}
       {marks.map((m, i) => (
         // Two marks on one thing: the second number follows the first along the ring.
-        <View key={m.n} style={[styles.number, { backgroundColor: t.page, top: shape.numberY - HALO / 2 + (corner ? 0 : i * HALO), left: RING_LINE / 2 - HALO / 2 + (corner ? i * HALO : 0) }]}>
+        <View key={m.n} style={[styles.number, { backgroundColor: t.page, top: shape.numberY - HALO / 2 + (corner ? 0 : i * HALO), left: (shape.numberX ?? RING_LINE / 2) - HALO / 2 + (corner ? i * HALO : 0) }]}>
           <RxNumber n={m.n} hollow={!m.on} still />
         </View>
       ))}

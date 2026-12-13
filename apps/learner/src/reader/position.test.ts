@@ -100,6 +100,14 @@ describe('wholeOffset: where the page goes when Rx shows a whole thing (board Rx
     expect(wholeOffset(0, 600, 900, 300, 12)).toBe(872);
   });
 
+  it('the strip came up and made the view shorter: a ring now under the strip is not in view', () => {
+    // A phone whose note was 787 tall before the walk: a Trap 434 to 768 px down it is in view by that height only.
+    const ring = { top: 3929 + 434, height: 334 };
+    expect(wholeOffset(3929, 787, ring.top, ring.height, 5)).toBeNull();
+    // Measured at the step (560 with the strip docked), its foot is under the strip: the block comes under the bar.
+    expect(wholeOffset(3929, 560, ring.top, ring.height, 5)).toBe(ring.top + 5 - 40);
+  });
+
   it('a block taller than the view shows its top; never above the start of the note', () => {
     expect(wholeOffset(1000, 600, 1100, 900, 5)).toBe(1065);
     expect(wholeOffset(300, 600, 20, 900, 5)).toBe(0);

@@ -1,7 +1,7 @@
 import type { Span } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import type { OverlayMark } from '../../actions/surface';
-import { cutSpans, isWhole, markKey, marksOn, ringsOn, splitMarks } from './noteMarks';
+import { cutSpans, isWhole, markKey, marksOn, ringsOn, splitMarks, tableRings } from './noteMarks';
 
 const mark = (n: number, anchor: OverlayMark['anchor']): OverlayMark => ({ id: `e${n}`, anchor, n, label: `Mark ${n}` });
 const spans: Span[] = [{ text: 'Fever spikes, ' }, { text: 'salmon rash', bold: true }, { text: ' and high ferritin.' }];
@@ -128,5 +128,22 @@ describe('cutSpans: a part’s runs, cut where the marks are', () => {
   it('a range past the text is cut to it; one with no words of this text draws nothing', () => {
     expect(words(cutSpans([{ text: 'Short.' }], [m(1, [2, 400])]))).toEqual(['Sh', '[1]{1}ort.']);
     expect(words(cutSpans([{ text: 'Short.' }], [m(1, [40, 60])]))).toEqual(['Short.']);
+  });
+});
+
+describe('tableRings: a table’s own ring and its rows’ rings', () => {
+  const r = (n: number, part = '') => ({ n, key: `b-table|${part}||`, on: false });
+  it('rows the table has keep their rings, and the same maps come back untouched', () => {
+    const table = [r(1)];
+    const rows = new Map([['r2', [r(2, 'r2')]]]);
+    const out = tableRings(table, rows, ['r1', 'r2']);
+    expect(out.table).toBe(table);
+    expect(out.rows).toBe(rows);
+  });
+
+  it('a mark on a row this table does not have is shown round the whole table, in the order of the numbers', () => {
+    const out = tableRings([r(3)], new Map([['gone', [r(1, 'gone')]], ['r2', [r(2, 'r2')]]]), ['r1', 'r2']);
+    expect(out.table.map((m) => m.n)).toEqual([1, 3]);
+    expect([...out.rows.keys()]).toEqual(['r2']);
   });
 });

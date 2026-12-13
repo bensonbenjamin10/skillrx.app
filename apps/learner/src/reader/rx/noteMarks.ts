@@ -60,6 +60,19 @@ export function ringsOn(place: { block: string; part?: string }, whole: readonly
     .sort((x, y) => x.n - y.n);
 }
 
+/**
+ * A table's rings: round the whole table, and round each of its rows (`ids`, in order). A mark on a row this table
+ * does not have (the note changed under an older answer) is shown round the whole table, never dropped unseen.
+ */
+export function tableRings(table: readonly RingMark[], rows: ReadonlyMap<string, readonly RingMark[]>, ids: readonly string[]): { table: readonly RingMark[]; rows: ReadonlyMap<string, readonly RingMark[]> } {
+  const lost = [...rows].filter(([id]) => !ids.includes(id));
+  if (lost.length === 0) return { table, rows };
+  return {
+    table: [...table, ...lost.flatMap(([, marks]) => marks)].sort((x, y) => x.n - y.n),
+    rows: new Map([...rows].filter(([id]) => ids.includes(id))),
+  };
+}
+
 /** The marks on words that fall on the part at `anchor` (the same block, part and cell), in the order of their numbers. */
 export function marksOn(anchor: PartAnchor, marks: readonly OverlayMark[], lit: number | null): PartMark[] {
   const out: PartMark[] = [];

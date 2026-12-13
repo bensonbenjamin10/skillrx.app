@@ -12,6 +12,14 @@ import { radius, type } from '@skillrx/tokens';
 export const RING_LINE = 2;
 const EDGED = 3;
 const TEXT = 6;
+/** The clear space under every block of the note (`BlockView`): the gap to the block above. */
+export const BLOCK_SPACE = 14;
+
+/**
+ * The clear space above a block inside a ring whose number sits on its top corner: what the ring wants, but never so
+ * much that the number touches the block above (the gap to it less 8), and never under 2.
+ */
+export const clearAbove = (want: number, gapAbove = BLOCK_SPACE): number => Math.max(2, Math.min(want, gapAbove - 8));
 
 export interface RingShape {
   /** The ring's outer edges, from the edges of the view it is laid out in (negative: outside it). `height` in place of `bottom` for a row of a real table. */
@@ -19,6 +27,8 @@ export interface RingShape {
   radius: number;
   /** The number's centre, down from the ring's outer top: half the line (the corner), or the middle of the block's first line. */
   numberY: number;
+  /** The number's centre, in from the ring's outer left, where it is not on the ring's own line (a table that runs on sideways). */
+  numberX?: number;
   /** How far under the ring's outer top the block itself starts: Rx brings the block's top under the bar, not the ring's. */
   lead: number;
 }
@@ -44,8 +54,8 @@ export function ringAround({ gap, top = gap, radius: r, border = 0, firstLine }:
 /** The ring round a card or a box with its own edge, of corner radius `r`. */
 export const ringOfBox = (r: number, firstLine?: number, border = 0): RingShape => ringAround({ gap: EDGED, radius: r + 5, firstLine, border });
 
-/** The ring round a whole table and its title line: it clears the title by 10 px on top, so the corner number ends above it. */
-export const ringOfTable = (titled: boolean): RingShape => ringAround({ gap: EDGED, top: titled ? 10 : EDGED, radius: radius.md + 5 });
+/** The ring round a whole table and its title line: it clears the title on top (10 px where the block above leaves room), so the corner number sits above it. */
+export const ringOfTable = (titled: boolean): RingShape => ringAround({ gap: EDGED, top: titled ? clearAbove(10) : EDGED, radius: radius.md + 5 });
 
 /** A table's row on a phone is its card (padding `pad`, a 1 px edge, the name on the first line): the ring sits in the gap between cards. */
 export const ringOfCard = (pad: number, nameLine: number): RingShape => ringOfBox(radius.md, 1 + pad + nameLine / 2, 1);
@@ -54,11 +64,12 @@ export const ringOfCard = (pad: number, nameLine: number): RingShape => ringOfBo
  * A row of a real table (tablet, web). The ring is laid out over the table's frame: its top and bottom sit on the
  * row's own lines and its sides 3 px outside the frame; radius 6. `y`, `height`: the row inside the frame's 1 px edge
  * (the line above it is the last pixel of the row before; its own line is its last pixel, or the frame's edge for the
- * last row). A table that runs on sideways: the ring is cut at the frame, its sides on the frame's own edge.
+ * last row). A table that runs on sideways: the ring is cut at the frame, its sides on the frame's own edge, and the
+ * number stands 4 px outside the frame, clear of the row's name.
  */
 export function ringOfRow({ y, height, last, runsOn, pad, nameLine }: { y: number; height: number; last: boolean; runsOn: boolean; pad: number; nameLine: number }): RingShape {
   const side = runsOn ? 0 : -(EDGED + RING_LINE);
-  return { box: { top: y, left: side, right: side, height: height + (last ? 2 : 1) }, radius: 6, numberY: 1 + pad + nameLine / 2, lead: 0 };
+  return { box: { top: y, left: side, right: side, height: height + (last ? 2 : 1) }, radius: 6, numberY: 1 + pad + nameLine / 2, ...(runsOn ? { numberX: -4 } : {}), lead: 0 };
 }
 
 /**

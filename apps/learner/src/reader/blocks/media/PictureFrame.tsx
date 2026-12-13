@@ -55,7 +55,8 @@ export function PictureFrame({ asset, alt, width, maxHeight, overlay, onZoom, zo
           <Text style={[styles.missingLabel, { color: t.muted }]}>Picture not downloaded</Text>
         </View>
         <Text style={[styles.missingAlt, { color: t.ink }]}>{alt}</Text>
-        {around}
+        {/* Laid out from the box's outer edge, as round a loaded picture, not from inside its dashed line. */}
+        {around ? <View pointerEvents="none" style={styles.missingAround}>{around}</View> : null}
       </View>
     );
   return (
@@ -85,6 +86,7 @@ export function PictureFrame({ asset, alt, width, maxHeight, overlay, onZoom, zo
 
 const styles = StyleSheet.create({
   frame: { borderRadius: radius.lg, overflow: 'hidden', position: 'relative' },
+  missingAround: { position: 'absolute', top: -1.5, right: -1.5, bottom: -1.5, left: -1.5 },
   missing: { minHeight: 150, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: radius.lg, padding: 16, gap: 8 },
   missingHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   missingLabel: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },

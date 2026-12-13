@@ -9,9 +9,10 @@ import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 /** The most of the column's height a docked card takes: the note keeps the rest. */
 const DOCK_SHARE = '62%';
 
-/** What the reader needs of its scroll view: to scroll to a place in the note. */
+/** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
   scrollTo(options: { x?: number; y?: number; animated?: boolean }): void;
+  measureInWindow?(callback: (x: number, y: number, width: number, height: number) => void): void;
 }
 
 export interface ReaderScreenProps {

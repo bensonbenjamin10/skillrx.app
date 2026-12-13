@@ -235,14 +235,20 @@ export function usePosition(
 
   /**
    * Rx shows a whole thing (its ring's box, `contentY` below the top of the note's content): nothing moves when it is
-   * already in view; otherwise its top comes under the bar (`wholeOffset`).
+   * already in view between the bar and the strip; otherwise its top comes under the bar (`wholeOffset`). The view is
+   * measured now, not taken from its last layout: the strip that starts the walk has just made it shorter.
    */
   const showWhole = useCallback((contentY: number, height: number, lead: number) => {
-    const to = wholeOffset(y.current, view.current, contentY, height, lead);
-    if (to === null) return;
-    moved.current = true;
-    anchor.current = null;
-    scrollRef.current?.scrollTo({ y: to, animated: true });
+    const show = (viewNow: number) => {
+      const to = wholeOffset(y.current, viewNow, contentY, height, lead);
+      if (to === null) return;
+      moved.current = true;
+      anchor.current = null;
+      scrollRef.current?.scrollTo({ y: to, animated: true });
+    };
+    const scroller = scrollRef.current;
+    if (!scroller?.measureInWindow) return show(view.current);
+    scroller.measureInWindow((_x, _y, _width, h) => show(h > 0 ? (view.current = h) : view.current));
   }, []);
 
   /** The height of the view the note scrolls in, known before the first scroll. */

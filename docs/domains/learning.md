@@ -612,12 +612,18 @@ outside a block with its own edge (radius = the block's + 5), 6 px outside one t
 mark's number on the ring's line: beside the block's first line where it has padding, on the top left corner where
 its content starts at its edge. One ring at a time: a whole-thing mark that waits (every one, before the walk starts)
 is only its outlined number in the same place. A phone's table row is its card (the ring sits in the gap between
-cards); a whole table's ring takes in its title line and clears it by 10 px; a row of a real table has the ring on
-its own lines, 3 px outside the frame, radius 6, and is cut at the frame where the table runs on sideways. A
+cards); a whole table's ring takes in its title line and clears it by up to 10 px, never so much that the corner
+number touches the block above (`clearAbove`); a row of a real table has the ring on its own lines, 3 px outside the
+frame, radius 6, and is cut at the frame where the table runs on sideways (its number then stands 4 px outside the
+frame, clear of the row's name). A row's waiting number stands whole on the lit ring of its table. A mark on a row
+the table no longer has (the note changed under an older answer) is shown round the whole table (`tableRings`). While
+a block's ring is lit, the block's own margin mark steps aside. A
 paragraph or a heading marked whole is words, as is one table cell or a list item. The ring is the last child of the
 view it goes round, laid out outside it (`RxRing`), so nothing moves when it shows; it is decoration to a screen
 reader, and its number is not a control. When Rx shows a whole thing the page does not move if the ring is already in
-view; otherwise the block's top comes 40 px under the bar (`wholeOffset`). Android
+view between the bar and the strip; otherwise the block's top comes 40 px under the bar (`wholeOffset`). The view is
+measured at the step itself (`usePosition.showWhole`), because the strip that starts the walk has just made it
+shorter. Android
 draws no line under a mark (it cannot colour one apart from the text). Flow (doctor): the answer arrives → beside the note (panel)
 and under it (docked card) the marks are in the note at once with a one-row strip, "Rx is showing you · N places from
 this answer · Stop"; on a phone the sheet covers the note and its header says "N marks in your note · tap a number" →
