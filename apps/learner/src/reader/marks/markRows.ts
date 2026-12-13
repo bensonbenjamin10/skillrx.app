@@ -204,7 +204,7 @@ export const countLine = (n: number): string => (n === 1 ? '1 mark' : `${n} mark
 /** The door's words: "My marks (5)"; with none yet, "My marks". */
 export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My marks');
 
-const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note at your level.' } as const;
+const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note for where you stand.' } as const;
 /** The row's own line: its words, its name, or why it is not shown. */
 export const bodyLine = (b: MarkBody): string => (b.kind === 'words' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : NOT_SHOWN[b.kind]);
 
