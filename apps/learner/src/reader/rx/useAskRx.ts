@@ -43,9 +43,9 @@ export function useAskRx(slug: string) {
     (picked: Picked, draft = '') => {
       runner.stop();
       const mine = ++opened.current;
-      setConvo({ picked, openers: null, turns: [], draft, spent: false });
-      const fill = (openers: string[], spent: boolean) => opened.current === mine && setConvo((c) => c && { ...c, openers, spent });
-      client.rxAsk.openers({ topic: slug, anchor: picked.anchor }).then((r) => fill(r.suggestions, r.left <= 0), () => fill([], false));
+      setConvo({ picked, openers: null, check: null, turns: [], checks: [], draft, spent: false });
+      const fill = (openers: string[], spent: boolean, check: Conversation['check'] = null) => opened.current === mine && setConvo((c) => c && { ...c, openers, spent, check });
+      client.rxAsk.openers({ topic: slug, anchor: picked.anchor }).then((r) => fill(r.suggestions, r.left <= 0, r.check), () => fill([], false));
     },
     [client, slug, runner],
   );
@@ -92,5 +92,8 @@ export function useAskRx(slug: string) {
     [client],
   );
 
-  return { convo, open, close, ask, stop, retry, setDraft, report };
+  /** The conversation's checks ("Check me"): opened and closed by the `check.run` action, moved on by the doctor's taps. */
+  const change = useCallback((to: (c: Conversation) => Conversation) => setConvo((c) => c && to(c)), []);
+
+  return { convo, open, close, ask, stop, retry, setDraft, report, change };
 }

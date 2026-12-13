@@ -1,4 +1,4 @@
-import { ACTIONS, ActionOrigin, RX_AUTO_STEP_MS, RX_AUTO_STEPS_MAX, type Action, type ActionEvent, type ActionRefusal, type ImageShowLabel, type MediaPlayRange, type ReaderHighlight, type ReaderOpen, type RxAnchor } from '@skillrx/contracts';
+import { ACTIONS, ActionOrigin, RX_AUTO_STEP_MS, RX_AUTO_STEPS_MAX, type Action, type ActionEvent, type ActionRefusal, type CheckRun, type ImageShowLabel, type MediaPlayRange, type ReaderHighlight, type ReaderOpen, type RxAnchor } from '@skillrx/contracts';
 import type { PlaceKind, ReaderSurface } from './surface';
 
 /** The most events kept for one open note. The oldest go first, but never one whose mark, lit label or playing video is still on the note. */
@@ -56,6 +56,8 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
     if (action.name === 'reader.open' && elsewhere(action.input)) return null;
     const refused = placed(action.input.anchor);
     if (refused) return refused;
+    // A check is a question this note has, as the doctor is shown it: Rx never brings one from elsewhere.
+    if (action.name === 'check.run' && !surface.hasQuestion(action.input.questionId)) return 'ACTION_REFUSED_ANCHOR';
     const needs = NEEDS[action.name];
     if (needs && surface.kind(placeOf(action.input.anchor)) !== needs) return 'ACTION_REFUSED_ANCHOR';
     if (def.class === 'view' && origin.by === 'rx' && origin.auto) {
@@ -85,7 +87,11 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
     surface.playRange(input.anchor.block, input.from, input.to);
     return () => surface.stopVideo(input.anchor.block);
   };
-  const run = (action: Action, id: string): (() => void) => {
+  const runCheck = (input: CheckRun, id: string, origin: ActionOrigin): (() => void) => {
+    surface.openCheck({ id, questionId: input.questionId, turn: origin.by === 'rx' ? origin.turn : null });
+    return () => surface.closeCheck(id);
+  };
+  const run = (action: Action, id: string, origin: ActionOrigin): (() => void) => {
     switch (action.name) {
       case 'reader.open':
         return open(action.input);
@@ -95,6 +101,8 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
         return showLabel(action.input, id);
       case 'media.playRange':
         return playRange(action.input);
+      case 'check.run':
+        return runCheck(action.input, id, origin);
     }
   };
 
@@ -117,7 +125,7 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
       const code = check(action, origin);
       const head = { id, action: action.name, version: def?.version ?? 1, origin, at };
       if (code) return record({ ...head, anchor: code === 'ACTION_REFUSED_INPUT' ? null : action.input.anchor, result: 'refused', code });
-      inverses.set(id, run(action, id));
+      inverses.set(id, run(action, id, origin));
       if (def!.class === 'view' && origin.by === 'rx' && origin.auto) moved.set(origin.turn, { count: (moved.get(origin.turn)?.count ?? 0) + 1, at: now() });
       return record({ ...head, anchor: action.input.anchor, result: 'done', code: null });
     },

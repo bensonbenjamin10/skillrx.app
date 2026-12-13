@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import type { View } from 'react-native';
 import { createDispatcher, type Dispatcher } from '../actions/dispatcher';
-import type { LitLabel, OverlayMark, ReaderSurface } from '../actions/surface';
+import type { CheckPort, LitLabel, OverlayMark, ReaderSurface } from '../actions/surface';
 import { newAttemptId } from './model';
 import { kindOf } from './placeKind';
 import { markKey } from './rx/noteMarks';
@@ -33,6 +33,8 @@ interface Args {
   readable: number | null;
   /** The block on the reading line. */
   current: string | null;
+  /** The note's questions, by id. */
+  questions: { has(id: string): boolean };
   scrollTo: (blockId: string) => void;
   scrollToY: (contentY: number) => void;
   /** The note's videos, as the play links in its text reach them. */
@@ -48,13 +50,16 @@ export interface ReaderActions {
   labels: readonly LitLabel[];
   noteRef: RefObject<ViewNode | null>;
   place: (key: string, measure: Measure | null) => void;
+  /** Where "Check me" puts a question: Ask Rx sets it while its conversation is open. */
+  checkPort: RefObject<CheckPort | null>;
 }
 
 /**
  * The reading view as actions see it (ADR-0009 §2): this note's dispatcher over the one `ReaderSurface` the reader
  * implements. A place is found among the blocks the doctor is shown and may read now; a scroll goes to the block, or,
  * when the place is one of Rx's marks that is on the page, to the mark itself; Rx's marks and the labels it lights are
- * kept here as the overlay the note draws; a video plays through the note's own play links. `noteRef` goes on the note's column, whose top is where the content starts.
+ * kept here as the overlay the note draws; a video plays through the note's own play links; a check goes to Ask Rx's
+ * conversation through `checkPort`. `noteRef` goes on the note's column, whose top is where the content starts.
  */
 export function useReaderActions(args: Args): ReaderActions {
   const live = useRef(args);
@@ -62,6 +67,7 @@ export function useReaderActions(args: Args): ReaderActions {
   const [marks, setMarks] = useState<readonly OverlayMark[]>([]);
   const [labels, setLabels] = useState<readonly LitLabel[]>([]);
   const noteRef = useRef<ViewNode | null>(null);
+  const checkPort = useRef<CheckPort | null>(null);
   const places = useRef(new Map<string, Measure>());
   /** A mark's number says where it is, while it is on the page. */
   const place = useCallback((key: string, measure: Measure | null) => void (measure ? places.current.set(key, measure) : places.current.delete(key)), []);
@@ -92,8 +98,11 @@ export function useReaderActions(args: Args): ReaderActions {
       hideLabel: (id) => setLabels((all) => all.filter((l) => l.id !== id)),
       playRange: (block, from, to) => live.current.video.play({ block, from, to }),
       stopVideo: (block) => live.current.video.stop(block),
+      hasQuestion: (id) => live.current.questions.has(id),
+      openCheck: (check) => checkPort.current?.open(check),
+      closeCheck: (id) => checkPort.current?.close(id),
     };
     return createDispatcher({ surface, now: Date.now, newId: newAttemptId });
   });
-  return { dispatcher, marks, labels, noteRef, place, playing: args.video.playing };
+  return { dispatcher, marks, labels, noteRef, place, checkPort, playing: args.video.playing };
 }

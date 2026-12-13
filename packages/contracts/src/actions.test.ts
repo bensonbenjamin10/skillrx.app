@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIONS, ACTION_NAMES, ActionEvent, ActionOrigin, ImageShowLabel, MediaPlayRange, ReaderHighlight, ReaderOpen } from './actions';
+import { ACTIONS, ACTION_NAMES, ActionEvent, ActionOrigin, CheckRun, ImageShowLabel, MediaPlayRange, ReaderHighlight, ReaderOpen } from './actions';
 
 describe('the action registry (ADR-0009)', () => {
   it('names each action once, with a version and a class', () => {
-    expect(ACTION_NAMES).toEqual(['reader.open', 'reader.highlight', 'image.showLabel', 'media.playRange']);
+    expect(ACTION_NAMES).toEqual(['reader.open', 'reader.highlight', 'image.showLabel', 'media.playRange', 'check.run']);
     expect(ACTIONS['reader.open']).toMatchObject({ version: 1, class: 'view' });
     expect(ACTIONS['reader.highlight']).toMatchObject({ version: 1, class: 'mark' });
     expect(ACTIONS['image.showLabel']).toMatchObject({ version: 1, class: 'view' });
     expect(ACTIONS['media.playRange']).toMatchObject({ version: 1, class: 'view' });
+    expect(ACTIONS['check.run']).toMatchObject({ version: 1, class: 'prompt' });
+  });
+
+  it('a check names a question and where it sits, never an answer', () => {
+    expect(CheckRun.safeParse({ questionId: 'q-fuo-stills', anchor: { block: 'b-fuo-q2' } }).success).toBe(true);
+    expect(CheckRun.safeParse({ questionId: 'q-fuo-stills', anchor: { block: 'b-fuo-q2', range: [0, 4] } }).success).toBe(false);
+    expect(CheckRun.safeParse({ questionId: 'q-fuo-stills', anchor: { block: 'b-fuo-q2' }, chosen: 'B' }).success).toBe(false);
+    expect(CheckRun.safeParse({ anchor: { block: 'b-fuo-q2' } }).success).toBe(false);
   });
 
   it('opens a place by anchor, never by words', () => {
