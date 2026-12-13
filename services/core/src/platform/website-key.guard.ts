@@ -2,8 +2,8 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { type CanActivate, type ExecutionContext, Inject, Injectable } from '@nestjs/common';
 import { WEBSITE_KEY_HEADER } from '@skillrx/contracts';
 import type { FastifyRequest } from 'fastify';
-import { ENV, type Env } from '../../../config/env';
-import { AppError } from '../../../platform/errors';
+import { ENV, type Env } from '../config/env';
+import { AppError } from './errors';
 
 /**
  * Lets in only the website's own server (ADR-0021 §6): the request carries one of the accepted `WEBSITE_API_KEY`s.
@@ -21,7 +21,7 @@ export class WebsiteKeyGuard implements CanActivate {
   }
 
   canActivate(ctx: ExecutionContext): boolean {
-    if (this.accepted.length === 0) throw new AppError('DEPENDENCY_UNAVAILABLE', 'The Ask Rx demo is not switched on here.');
+    if (this.accepted.length === 0) throw new AppError('DEPENDENCY_UNAVAILABLE', 'This route is not switched on here.');
     const sent = ctx.switchToHttp().getRequest<FastifyRequest>().headers[WEBSITE_KEY_HEADER];
     const print = this.print(typeof sent === 'string' ? sent : '');
     let ok = false;

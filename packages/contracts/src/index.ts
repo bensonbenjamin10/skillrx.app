@@ -29,6 +29,7 @@ export * from './highlights';
 export * from './account';
 export * from './company';
 export * from './public-site';
+export * from './public-waitlist';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';
