@@ -1,0 +1,40 @@
+.card {
+  flex: none; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 30px 60px -30px rgba(15, 27, 45, .25), 0 8px 20px -10px rgba(15, 27, 45, .12);
+}
+@media (min-width: 600px) { .card { padding: 28px; } }
+@media (min-width: 1024px) { .card { width: 480px; } }
+@media (min-width: 1280px) { .card { width: 520px; } }
+
+.head { display: flex; flex-direction: column; gap: 10px; }
+.title { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--ink); }
+.summary {
+  padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 14px; line-height: 1.4; color: var(--text);
+}
+
+.result { border-radius: 16px; background: var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.big { display: flex; flex-direction: column; gap: 2px; }
+.headline { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 34px; line-height: 38px; color: var(--surface); }
+.toExam { font-size: 15px; line-height: 1.4; color: var(--on-ink); }
+.facts {
+  margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--ink-line);
+}
+.fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.factLabel { font-size: 13px; line-height: 1.35; color: var(--on-ink-muted); }
+.factValue { margin: 0; font-size: 16px; font-weight: 600; color: var(--surface); white-space: nowrap; }
+.tonight { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--ink-line); }
+.tonightText { font-size: 16px; line-height: 1.45; color: var(--surface); }
+.tonightLabel { color: var(--mint); font-weight: 600; }
+
+.next { border-bottom: 1px solid var(--line); }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px;
+  border-top: 1px solid var(--line); font-size: 15px; color: var(--text);
+}
+.rowTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowDay { flex: none; font-size: 14px; color: var(--muted); }
+.live { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.foot { text-align: center; font-size: 14px; line-height: 1.4; color: var(--muted); }

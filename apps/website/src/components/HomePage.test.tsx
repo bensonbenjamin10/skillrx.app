@@ -1,0 +1,60 @@
+import type { PublicPlansResponse } from '@skillrx/contracts';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import type { SiteConfig } from '../config';
+import { HomePage } from './HomePage';
+
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false };
+const PLANS: PublicPlansResponse = {
+  plans: [
+    { id: 'year', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Paid once for a year' },
+    { id: 'month', name: 'Monthly', period: 'month', priceInr: 499, perMonthInr: 499, perDayInr: 17, recommended: false, note: 'Paid once for a month' },
+  ],
+  benefits: ['Unlimited notes and questions', 'Every explanation', 'Phone, tablet and web'],
+  checkoutAvailable: false,
+  freeMinutesPerDay: 15,
+};
+
+const render = async (plans: PublicPlansResponse | null) =>
+  renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans }, now: new Date('2026-12-13T12:00:00Z') }));
+const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+describe('the home page', () => {
+  it('shows the prices and benefits the API sends, and no button that cannot work while checkout is closed', async () => {
+    const t = text(await render(PLANS));
+    expect(t).toContain('₹3,999 a year');
+    expect(t).toContain('or ₹499 a month');
+    for (const b of PLANS.benefits) expect(t).toContain(b);
+    expect(t).toContain('15 minutes of reading a day');
+    expect(t).toContain('Plans open soon');
+    expect(t).not.toContain('Choose a plan');
+  });
+
+  it('offers "Choose a plan" once web checkout is open', async () => {
+    expect(text(await render({ ...PLANS, checkoutAvailable: true }))).toContain('Choose a plan');
+  });
+
+  it('says so in one line when the API cannot be reached, and still offers Start free', async () => {
+    const html = await render(null);
+    expect(text(html)).toContain('Prices are not loading right now.');
+    expect(html).toContain('href="https://app.test/sign-in"');
+    expect(text(html)).not.toContain('What doctors ask us'); // its answer needs the server's numbers
+  });
+
+  it('labels the stored plan an example, and claims no questions a visitor cannot ask', async () => {
+    const t = text(await render(PLANS));
+    expect(t).toContain('Example plan');
+    expect(t).not.toMatch(/Three questions here|of 3 left|Ask about this note/);
+  });
+
+  it('names no doctor and never writes "Rex" (Benson, 13 Dec 2026)', async () => {
+    const t = text(await render(PLANS));
+    expect(t).not.toMatch(/\bRex\b|\bDr\.? [A-Z]|Benson|Reviewed by/);
+  });
+
+  it('every door leads into the app or to a section of this page', async () => {
+    const hrefs = [...(await render(PLANS)).matchAll(/href="([^"]+)"/g)].map((m) => m[1]!);
+    for (const h of hrefs) expect(h).toMatch(/^(\/|#(main|plan|try-rx|plans)$|https:\/\/app\.test\/)/);
+    for (const id of ['plan', 'try-rx', 'plans']) expect(await render(PLANS)).toContain(`id="${id}"`);
+  });
+});

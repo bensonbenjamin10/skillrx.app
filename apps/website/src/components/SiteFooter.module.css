@@ -1,0 +1,18 @@
+.footer { background: var(--surface); border-top: 1px solid var(--line); padding: 48px 0 32px; }
+@media (min-width: 600px) { .footer { padding-top: 64px; } }
+.stack { display: flex; flex-direction: column; gap: 40px; }
+.top { display: flex; flex-direction: column; gap: 32px; }
+@media (min-width: 1024px) { .top { flex-direction: row; justify-content: space-between; gap: 40px; } }
+.brand { display: flex; flex-direction: column; gap: 12px; max-width: 360px; }
+.tagline { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+@media (min-width: 600px) { .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .columns { width: 640px; flex: none; } }
+.column { display: flex; flex-direction: column; min-width: 0; }
+.columnTitle {
+  margin: 0 0 4px; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted);
+}
+.link { font-size: 15px; color: var(--text); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+.link:hover { color: var(--teal-text); }
+.copy { padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }

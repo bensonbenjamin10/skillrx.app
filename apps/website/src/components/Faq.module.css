@@ -1,0 +1,20 @@
+.section { background: var(--paper); }
+.split { display: flex; flex-direction: column; gap: 24px; }
+@media (min-width: 1024px) { .split { flex-direction: row; justify-content: space-between; gap: 40px; } }
+.head { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 1024px) { .head { max-width: 320px; } }
+.list { border-bottom: 1px solid var(--line); }
+@media (min-width: 1024px) { .list { flex: 1 1 0; max-width: 800px; } }
+.item { border-top: 1px solid var(--line); }
+.question {
+  list-style: none; cursor: pointer; min-height: 64px; padding: 16px 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 500; color: var(--ink);
+}
+@media (min-width: 600px) { .question { font-size: 18px; } }
+.question::-webkit-details-marker { display: none; }
+.item[open] .question { font-weight: 600; }
+.plus, .minus { flex: none; color: var(--teal-text); }
+.minus, .item[open] .plus { display: none; }
+.item[open] .minus { display: block; }
+.answer { padding: 0 40px 20px 0; font-size: 16px; line-height: 1.6; color: var(--text); }
+.rx { color: var(--teal); }

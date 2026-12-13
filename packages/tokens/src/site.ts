@@ -1,0 +1,36 @@
+/**
+ * The public website's tokens (apps/website), from the approved home page boards (canvas "SkillRx website mockup",
+ * version 1797173737-18ad, approved by Benson 13 Dec 2026, 21:19 IST). The site shares the app's teal, ink and page;
+ * these are the colours and sizes only the site uses. The site turns them into CSS variables (apps/website/app/tokens.ts).
+ */
+export const siteColor = {
+  ink: '#0F1B2D', // headings, the dark sections and the plan result
+  text: '#344054', // body copy
+  muted: '#5F677A', // captions, labels, "a year"
+  line: '#E4E7EC', // card edges and dividers
+  control: '#98A2B3', // a field's or an outline button's edge
+  paper: '#FBF8F3', // the hero, the note card, the questions band
+  surface: '#FFFFFF',
+  teal: '#0B7A6B', // the Rx circle, primary buttons, ticks
+  tealText: '#075E52', // kickers and teal words on white
+  tealTint: '#E7F3F0', // "From your note" chips
+  focusRing: 'rgba(11,122,107,.15)', // the ring around a focused field
+  mint: '#9BE3D6', // teal words on ink ("Tonight:", "Rx" in the name, kickers on ink)
+  onInk: '#C9D2DE', // body copy on ink
+  onInkMuted: '#AEB8C6', // labels on ink ("First mock")
+  inkLine: 'rgba(255,255,255,.14)', // dividers on ink
+  inkRule: 'rgba(155,227,214,.45)', // the rule over each "Why SkillRx" column
+  ghostEdge: 'rgba(255,255,255,.45)', // the outline button on ink
+  selection: '#CFEBE5', // the selected line in the sample note
+  tableHead: '#F6F1E8', // the head row of Rx's table
+  trapTint: '#FFF6E0', // the "diagnosis of exclusion" box in the sample note
+  trapLine: '#F1DFAE',
+  trapText: '#7A5300',
+  danger: '#B42318',
+} as const;
+
+/** Breakpoints of the boards: phone 390, tablet upright 834, tablet sideways 1194, web 1440. */
+export const siteBreakpoint = { portrait: 600, tablet: 1024, wide: 1280 } as const;
+
+/** The widest content column (1440 board: 120 px each side) and the side gutters below it. */
+export const siteLayout = { content: 1200, gutterPhone: 20, gutterPortrait: 48, gutterTablet: 57 } as const;

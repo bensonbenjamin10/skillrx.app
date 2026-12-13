@@ -1,0 +1,55 @@
+# ADR-0020 — The public website is its own server-rendered app, at skillrx.app
+
+- **Status:** Accepted (Benson, 13 Dec 2026: the website plan v2, "liked the plan", 18:01 IST; domain option A, the site
+  at skillrx.app and the app at app.skillrx.app; the home page boards and the identity, "approved as per your
+  suggestions", 21:19 IST)
+- **Date:** 2026-12-13
+- **Deciders:** Benson (product owner); claude (architecture)
+- **Related:** project files `skillrx/website/website-plan-v2.md` §7 and §8; canvas "SkillRx website mockup"
+  (version 1797173737-18ad); canon 01 (shape), 05 (design gate); ADR-0001 §8 (ports)
+
+## Context
+
+SkillRx needs a public face that a search engine can read and a doctor can open from a link: what it is, what it costs,
+a plan they can see before signing in, and Rx answering a real note. The learner app is an Expo bundle for the web,
+built for signed-in work: one bundle, client-rendered, so its pages say nothing to a crawler and its first paint waits
+for the bundle. Stores also forbid the native app from linking to web prices.
+
+## Decision
+
+1. **A fourth app, `apps/website`: Next.js, rendered on the server.** It is not a set of screens inside the learner
+   app, and the learner app does not change for it. Pages compose sections; each section is one component (the size
+   and one-component budgets apply to it as to the console).
+2. **No credential, no database, one seam.** The site reads only the API's public routes (`/v1/public/*`), only on its
+   own server, only through `@skillrx/api-client`, behind one port (`PublicSource`, `apps/website/src/data`) so a page
+   never calls `fetch` itself and a test hands it a fake. A public read may be cached for five minutes. A read that
+   fails renders that section's own fallback, never an error page.
+3. **The site claims only what is live.** Prices and plan benefits come from `GET /v1/public/plans`; a button that
+   cannot work (checkout closed) is not shown. Until the public plan preview and the capped Ask Rx demo routes exist,
+   the hero shows a stored real plan titled "Example plan" and the demo shows the stored real answer, both checked
+   word for word against the published note by a test. No doctor's name, photo or faculty branding appears anywhere
+   (Benson, 13 Dec 2026).
+4. **Domains (option A).** The site answers at `skillrx.app`; the learner app moves to `app.skillrx.app`. The move is
+   settings, not a rebuild: the site's `SKILLRX_APP_URL`, the API's `CORS_ORIGINS` and `LEARNER_WEB_URL` (also the
+   `/connect-ai` link), redirects for the app's old paths (the legal pages keep their fixed addresses), `noindex` on
+   the app, and the app deployed first so no link breaks. Until the move the site runs on staging only and links into
+   the app at `skillrx.app`.
+5. **Only production is indexed.** `SKILLRX_SITE_INDEXABLE=true` is set on production alone; every other deploy sends
+   `noindex` and a `robots.txt` that disallows all.
+6. **Tokens and identity.** The site's colours and breakpoints live in `@skillrx/tokens` (`site.ts`) and reach CSS as
+   variables; a stylesheet holds no raw colour and no width but the boards' breakpoints (a test checks both). The Rx
+   mark is the approved circle (option 1, letters at 0.42 of the diameter); the wordmark is B, the circle leading
+   "SkillRx", and "Rx" inside the name is teal (mint on ink) in running text.
+
+## Consequences
+
+- CI builds the site (`next build`) like the console, and its UX pass runs at 390, 834, 1194 and 1440 wide.
+- The server thread owns the public routes; the site adds a method to `PublicSource` when one lands on main.
+- Pages not yet designed (Plans, Contact, the legal template, 404, the phone menu) are not linked until built.
+
+## Alternatives considered
+
+- **Website pages inside the learner app (Expo web).** One deploy, but client-rendered pages a crawler reads poorly,
+  the whole app bundle on a marketing page, and store rules against price links in the same codebase's screens.
+- **A static export.** Cheapest to serve, but prices and the plan preview would be stale until a rebuild; server
+  rendering with a five-minute cache keeps them current with no client fetch.

@@ -91,7 +91,10 @@ export function copyPieces(path: string, text: string): Piece[] {
 }
 
 export function copyWords(f: SourceFile): Violation[] {
-  if (!/^apps\/learner\/.+\.tsx?$/.test(f.path) || /\.test\.tsx?$/.test(f.path)) return [];
+  // The website's components too (ADR-0020). Its stored examples (src/data/examples.ts) quote a published note word
+  // for word, straight apostrophes included, so they are data, not copy.
+  const copy = /^apps\/learner\/.+\.tsx?$/.test(f.path) || /^apps\/website\/(app|src\/components)\/.+\.tsx?$/.test(f.path);
+  if (!copy || /\.test\.tsx?$/.test(f.path)) return [];
   const pieces = copyPieces(f.path, f.text);
   const out: Violation[] = [];
   const report = (say: string, hit: Piece | undefined) => hit && out.push({ rule: 'copy', path: f.path, message: `${say}: "${hit.text.trim().slice(0, 60)}"` });
