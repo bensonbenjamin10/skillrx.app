@@ -14,6 +14,7 @@ export const color = {
   line: '#E4E7EC', // choice cards, Rx bubbles and the step bar's track (boards "Where you stand", "Goal")
   control: '#D0D5DD', // input and option outlines
   chevron: '#98A2B3', // a row's chevron (boards Library*, Path*): drawing only, never text
+  switchEdge: '#7D8696', // the off switch's edge: 3.6:1 on a card, so the switch is seen (board WebIslandKeys)
   onAccent: '#FFFFFF', // text on teal or ink
   pageBorder: '#EBE5DE',
   teal: '#0B7A6B', // Rx, primary actions
@@ -39,6 +40,10 @@ export const color = {
   sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line
   sessionChip: '#1C2A3F', // "In today's note" section chips
   sessionReason: '#D0D5DD', // Rx's reason
+  // A tab's keys tip on the web's island (board WebIslandKeys): an ink pill with these on it.
+  tipEdge: '#475467', // its hairline, so it shows over an ink card and where the system forces its colours
+  tipQuiet: '#C9CED6', // "then", between the two keys
+  tipKey: 'rgba(255,255,255,0.4)', // a key's outline
   onAccentSoft: '#E6F6F3', // the quiet part of a label on teal ("· 3 min", "in 3 days"): AA on teal at 12 px
   scrim: 'rgba(15,27,45,0.32)', // behind a card over the app
   meterTint: '#EEF0F3', // the reading meter's pill and the plan sheet's neutral surfaces (board "Last 5 free minutes")

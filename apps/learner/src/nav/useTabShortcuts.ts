@@ -2,6 +2,7 @@ import { usePageFocus } from '@skillrx/ui';
 import { useNavigation } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
+import { shortcutsOn } from './shortcutPref';
 import { type TabHref, useOpenTab } from './useTabLink';
 
 /** The second key of each tab's shortcut: "g" then this letter. */
@@ -67,8 +68,8 @@ function typing(target: EventTarget | null): boolean {
 /**
  * The web's shortcuts for the tabs (boards *WebIsland*, note on keyboard order): "g" then "t", "p", "l" or "m" opens
  * Today, the Path, the Library or Me's menu, so a keyboard is never far from the island at the window's foot. Off
- * while the doctor is typing, while a key is held with Ctrl, Alt or ⌘, and while a sheet is open over the page (its
- * own keys come first). Only the page in front answers: the tabs behind it stay mounted, and each has this navigation.
+ * when the doctor switched them off in Me (`shortcutPref`), while the doctor is typing, while a key is held with
+ * Ctrl, Alt or ⌘, and while a sheet is open over the page (its own keys come first). Only the page in front answers: the tabs behind it stay mounted, and each has this navigation.
  * In the apps there is nothing to listen to.
  */
 export function useTabShortcuts(onMe?: () => void): void {
@@ -81,7 +82,7 @@ export function useTabShortcuts(onMe?: () => void): void {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     let armed = 0;
     const onKey = (e: KeyboardEvent) => {
-      if (!navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
+      if (!shortcutsOn() || !navigation.isFocused() || !shortcutKey(e) || document.querySelector('[aria-modal="true"]')) {
         armed = 0;
         return;
       }

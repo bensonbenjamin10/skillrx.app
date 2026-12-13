@@ -5,10 +5,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { pathCount, pathLine } from './labels';
 
 /**
- * Your path, on Today from tablet width (boards TodayIsland*, TodayWebIsland): how much of the path is read, a bar
+ * Your path, on Today at every size (boards TodayPhoneShortPath, TodayIsland*, TodayWebIsland): how much of the path is read, a bar
  * that says the same, the week of the plan with the first mock's date, and the door to the Path tab, where the whole
- * plan is laid out week by week. Here Today no longer lists the week's notes: the Path does (design pass on PR 61,
- * W2). Every number is the server's, and the path's (every published topic), so the count and the bar agree with the
+ * plan is laid out week by week. Today does not list the week's notes: the Path does (design pass on PR 61,
+ * W2; on a phone too since TodayPhoneShortPath). Every number is the server's, and the path's (every published topic), so the count and the bar agree with the
  * Path tab's. With nothing published yet there is no path to show, and no card: the session card says so.
  */
 export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }) {
