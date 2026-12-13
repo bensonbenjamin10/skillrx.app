@@ -1,9 +1,7 @@
 import { readConfig } from '../../src/config';
 import { apiSource } from '../../src/data/api-source';
 import { freeMinutesOf } from '../../src/data/source';
-import { llmsText } from '../../src/seo/llms';
-
-const firstSentence = (s: string) => s.match(/^[^.]*\./)?.[0] ?? s;
+import { firstSentence, llmsText } from '../../src/seo/llms';
 
 export const dynamic = 'force-dynamic';
 

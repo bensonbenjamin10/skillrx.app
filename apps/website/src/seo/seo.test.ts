@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FAQ } from '../data/faq';
-import { llmsText } from './llms';
+import { firstSentence, llmsText } from './llms';
+import { pageMetadata } from './metadata';
 import { AI_CRAWLERS, robotsFor } from './robots';
 import { faqPage, organization, scriptJson, website } from './structured-data';
 
@@ -14,7 +15,7 @@ describe('robots', () => {
     const r = robotsFor(true, site);
     const rules = r.rules as { userAgent: string | string[]; allow: string; disallow: string[] }[];
     expect(rules[1]!.userAgent).toEqual([...AI_CRAWLERS]);
-    expect(rules[1]!.userAgent).toEqual(expect.arrayContaining(['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']));
+    expect(rules[1]!.userAgent).toEqual(expect.arrayContaining(['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']));
     for (const rule of rules) expect(rule).toMatchObject({ allow: '/', disallow: ['/plan-preview/', '/healthz'] });
     expect(r.sitemap).toBe('https://skillrx.app/sitemap.xml');
   });
@@ -54,5 +55,18 @@ describe('llms.txt', () => {
     const t = llmsText({ ...facts, freeMinutes: null, liveLine: null });
     expect(t).toContain('some reading every day');
     expect(t).not.toMatch(/live now|Rex|Dr\./);
+  });
+});
+
+describe('page metadata', () => {
+  it('sets every key a page needs, so nothing falls back to the home page', () => {
+    const m = pageMetadata({ title: 'Plans: SkillRx', description: 'd', path: '/plans' });
+    expect(m.alternates).toEqual({ canonical: '/plans' });
+    expect(m.openGraph).toMatchObject({ title: 'Plans: SkillRx', url: '/plans', siteName: 'SkillRx' });
+    expect(m.twitter).toMatchObject({ title: 'Plans: SkillRx', description: 'd' });
+  });
+  it('cuts the server\'s live line at the end of its first sentence only', () => {
+    expect(firstSentence('5 Medicine notes are live now. Your plan uses the full course.')).toBe('5 Medicine notes are live now.');
+    expect(firstSentence('2.5 notes a day. More.')).toBe('2.5 notes a day.');
   });
 });

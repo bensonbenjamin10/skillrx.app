@@ -14,6 +14,9 @@ export interface LlmsFacts {
   liveLine: string | null;
 }
 
+/** Up to the first full stop that ends a sentence (a space or the end follows it), so "2.5" stays whole. */
+export const firstSentence = (s: string) => s.match(/^.*?\.(?=\s|$)/)?.[0] ?? s;
+
 export function llmsText({ siteUrl, appUrl, freeMinutes, liveLine }: LlmsFacts): string {
   const free = freeMinutes ? `${freeMinutes} minutes of reading a day` : 'some reading every day';
   const app = appUrl.replace(/\/$/, '');
@@ -32,7 +35,7 @@ export function llmsText({ siteUrl, appUrl, freeMinutes, liveLine }: LlmsFacts):
     '## Pages',
     '',
     `- [Home](${siteUrl}/): what SkillRx does, an example plan, and Rx answering on a real note`,
-    `- [Plans](${siteUrl}/plans): free reading and the paid plans, with today’s prices`,
+    `- [Plans](${siteUrl}/plans): free reading and the paid plans`,
     `- [Get the app](${siteUrl}/get-the-app): open SkillRx on any device`,
     `- [Contact and support](${siteUrl}/contact): support email and the Grievance Officer`,
     '',

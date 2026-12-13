@@ -1,21 +1,18 @@
 import type { MetadataRoute } from 'next';
 
 /**
- * Search and AI crawlers named on purpose, so a later "block AI training" default at a host or CDN does not quietly
- * shut SkillRx out of AI answers (Benson, 13 Dec 2026: be found in AI search). Each may read every page but the site's
- * own plumbing.
+ * The AI search crawlers and the agents that fetch a page when a person asks an assistant, named so that a later
+ * "block AI bots" default at a host or CDN can be seen to break something (Benson, 13 Dec 2026: be found in AI
+ * search). Training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) are a separate choice, Benson's;
+ * today the `*` rule lets them in like everyone else.
  */
 export const AI_CRAWLERS = [
-  'GPTBot',
   'OAI-SearchBot',
   'ChatGPT-User',
-  'ClaudeBot',
   'Claude-SearchBot',
   'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended',
-  'Applebot-Extended',
 ] as const;
 
 const PLUMBING = ['/plan-preview/', '/healthz'];

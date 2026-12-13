@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import { GetAppPage } from '../../src/components/GetAppPage';
 import { readConfig } from '../../src/config';
 import { apiSource } from '../../src/data/api-source';
+import { pageMetadata } from '../../src/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Get the app: SkillRx',
   description: 'SkillRx runs in your browser on phone, tablet and computer. Nothing to download.',
-  alternates: { canonical: '/get-the-app' },
-  openGraph: { siteName: 'SkillRx', type: 'website', locale: 'en_IN', title: 'Get the app: SkillRx', description: 'SkillRx runs in your browser on phone, tablet and computer. Nothing to download.', url: '/get-the-app' },
-};
+  path: '/get-the-app',
+});
 
 export default function Page() {
   const config = readConfig();
