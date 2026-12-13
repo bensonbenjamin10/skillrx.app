@@ -26,6 +26,7 @@ export const siteColor = {
   trapTint: '#FFF6E0', // the "diagnosis of exclusion" box in the sample note
   trapLine: '#F1DFAE',
   trapText: '#7A5300',
+  slotLine: '#E7C66B', // the dashed edge of a fact Benson still has to supply (amber slot)
   danger: '#B42318',
 } as const;
 

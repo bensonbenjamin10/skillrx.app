@@ -1,0 +1,18 @@
+.card {
+  min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+/* Upright tablet: the icon beside the words, the button under the words (a full row left the words too narrow). */
+@media (min-width: 600px) {
+  .card { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 20px; row-gap: 16px; align-items: start; }
+  .action { grid-column: 2; max-width: 320px; }
+}
+@media (min-width: 1024px) { .card { display: flex; flex-direction: column; align-items: stretch; gap: 14px; } .action { max-width: none; margin-top: auto; } }
+.icon {
+  flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--teal-tint); color: var(--teal-text);
+  display: flex; align-items: center; justify-content: center;
+}
+.words { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.title { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 21px; line-height: 28px; color: var(--ink); }
+.line { font-size: 15px; line-height: 1.55; color: var(--text); }
+.detail { font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
