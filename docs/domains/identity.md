@@ -179,6 +179,20 @@ because a request without its tick is a promise nobody keeps.
 - **Not built:** the confirmation that a deletion is complete (ADR-0019; Benson chose the notice on the device that
   asked, D-55, which needs a small receipt route; a last message waits for a template); deleting the customer at
   RevenueCat (needs its keys).
+- **Proposed last message (LEDGER R1-58, not sent by anything yet).** Benson chose the notice on the device (D-55); this text is
+  ready if a last message is added as well. It would go out once, at step 1 of the deletion (when the doctor's row goes, while the number is still in hand), so that nothing
+  keeps the phone on `erasures` against the rule above. The second pass still runs after it. WhatsApp
+  needs an approved Utility template; SMS as the fallback. Medico has no such message, so this is new copy. Template
+  `skillrx_account_deleted` (variables: 1 = the day it was asked for, as "13 December 2026"; 2 = `SUPPORT_EMAIL`):
+
+  > SkillRx: your account has been deleted, as you asked on {{1}}. Your profile, reading, answers, cards and Rx
+  > conversations are gone and cannot be restored. Payment records are kept for tax and refunds, without your name or number.
+  > If you pay for SkillRx through the App Store or Google Play, cancel it there so you are not charged again. You can
+  > sign up again with this number at any time. Questions: {{2}}
+
+  SMS (one segment is 160 characters; this is two; in India it needs a DLT-registered template and header): "SkillRx:
+  your account has been deleted, as you asked on {{1}}. Your account data is deleted; payment records are kept
+  without your name. Store plans: cancel in the store. Help: {{2}}"
 
 ### What each context erases
 

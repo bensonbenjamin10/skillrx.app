@@ -26,6 +26,7 @@ export * from './actions';
 export * from './saved';
 export * from './highlights';
 export * from './account';
+export * from './company';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';
