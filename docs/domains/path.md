@@ -243,10 +243,12 @@ and when they finish.
   a line that wraps makes that tab's head taller (Today's countdown line wraps between 600 and about 760 wide with
   the longer exam names, a long exam name wraps on the Path; the chip keeps its place), and Today's failure and
   "goal needs an update" cards have no head.
-  On the web the pane beside the list (`AppScreen` `aside`: the Library's preview, the Path's parts) is never taller
-  than what shows of it above the island: it follows the head's height and how far the head has scrolled away. The
-  Library's preview gives way in its middle (sections, reviewer, Rx's line scroll by themselves, fading at the cut,
-  reachable by keyboard) and keeps its button in view; the parts card scrolls as a whole.
+  On the web the pane beside the list (`AppScreen` `aside`) is never taller than the room it has once it sticks at
+  the page's top. In a window too short for the Library's preview, the preview gives way in its middle (sections,
+  reviewer and Rx's line scroll by themselves, fading at the cut, a named keyboard stop) and keeps its button in
+  view; the Path's parts card scrolls as a whole. With the page at its top in a window under about 610 tall, the
+  preview's bottom edge sits under the island's fade until the page scrolls (design pass on PR 61, W4: left as it
+  is, because a pane whose height follows the scroll trembled and lost its place across tabs).
 - `/library` (boards Library*, `src/library/*`): the Library tab. Header ("Harrison's 21e · your General Medicine
   textbook · 5 notes"; on a phone "Harrison's 21e · 5 notes", one line), the Continue card, then the parts with their
   notes (mark, title, "Today · about 12 min · 6 checks", "Ch 128 · pp 1027–1040"; a read note "Read · 5 of 5 checks

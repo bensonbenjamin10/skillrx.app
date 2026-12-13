@@ -7,7 +7,7 @@ import { PREVIEW_ID } from './NoteRow';
 import { previewOf } from './view';
 
 const web = Platform.OS === 'web';
-/** The web's pane is capped to the window (`AppScreen`): the part of the card that scrolls when it is. */
+/** The web's pane is capped to the window's height (`AppScreen`): the part of the card that scrolls when that is short. */
 const scrolls: object = { overflowY: 'auto' };
 /** While that part is cut short: its last lines fade out instead of being cut through, with room to scroll them clear. */
 const FADE = 16;
