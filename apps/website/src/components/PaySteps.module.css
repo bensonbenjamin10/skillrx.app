@@ -1,0 +1,11 @@
+.title { composes: pageH2 from './ui.module.css'; }
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 600px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+.step { display: flex; gap: 14px; min-width: 0; }
+.number {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--teal); color: var(--teal-text); flex: none;
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 16px;
+}
+.words { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; min-width: 0; }
+.head { font-size: 17px; font-weight: 600; color: var(--ink); }
+.line { font-size: 15px; line-height: 1.55; color: var(--text); }

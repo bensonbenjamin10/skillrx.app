@@ -1,23 +1,51 @@
-import type { AppLinks } from '../config';
+import { sitePaths, type AppLinks } from '../config';
+import { PhoneMenu } from './PhoneMenu';
 import styles from './SiteHeader.module.css';
 import ui from './ui.module.css';
 import { Wordmark } from './Wordmark';
 
+export type SitePage = 'home' | 'plans' | 'app' | 'contact' | 'other';
+
+const NAV = [
+  { label: 'Plan my reading', href: sitePaths.plan, page: null },
+  { label: 'Try Rx', href: sitePaths.tryRx, page: null },
+  { label: 'Plans', href: sitePaths.plans, page: 'plans' },
+] as const;
+
+const MENU = [
+  { label: 'Plan my reading', href: sitePaths.plan },
+  { label: 'Try Rx', href: sitePaths.tryRx },
+  { label: 'Plans', href: sitePaths.plans },
+  { label: 'Get the app', href: sitePaths.app },
+  { label: 'Contact and support', href: sitePaths.contact },
+] as const;
+
 /**
- * The header. Phone shows the wordmark and Start free only: the phone menu's board is still being drawn, so Sign in
- * lives in the footer there until it is approved.
+ * The header (boards Main and the launch pages). From the nav width it shows the pages, Sign in and Start free, with
+ * the page you are on marked; below it, Start free and the phone menu. On the home page the section links stay
+ * same-page anchors, so they scroll without a reload.
  */
-export function SiteHeader({ links }: { links: AppLinks }) {
+export function SiteHeader({ links, page, freeMinutes }: { links: AppLinks; page: SitePage; freeMinutes: number | null }) {
+  const local = (href: string) => (page === 'home' && href.startsWith('/#') ? href.slice(1) : href);
+  const foot = freeMinutes ? `${freeMinutes} minutes free every day. No card.` : 'Free every day. No card.';
   return (
     <header className={styles.header}>
       <div className={`${ui.wrap} ${styles.bar}`}>
-        <Wordmark breathe />
+        <Wordmark breathe={page === 'home'} />
         <nav aria-label="Main" className={styles.nav}>
-          <a href="#plan" className={styles.link}>Plan my reading</a>
-          <a href="#try-rx" className={styles.link}>Try Rx</a>
-          <a href="#plans" className={styles.link}>Plans</a>
+          {NAV.map((n) => (
+            <a
+              key={n.href}
+              href={local(n.href)}
+              className={n.page === page ? styles.current : styles.link}
+              aria-current={n.page === page ? 'page' : undefined}
+            >
+              {n.label}
+            </a>
+          ))}
           <a href={links.signIn} className={styles.signIn}>Sign in</a>
           <a href={links.start} className={styles.start}>Start free</a>
+          <PhoneMenu links={MENU.map((m) => ({ ...m, href: local(m.href) }))} signIn={links.signIn} foot={foot} />
         </nav>
       </div>
     </header>

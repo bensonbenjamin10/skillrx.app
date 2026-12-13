@@ -1,16 +1,22 @@
-import type { AppLinks } from '../config';
+import { COMPANY } from '@skillrx/contracts';
+import { sitePaths, type AppLinks } from '../config';
 import styles from './SiteFooter.module.css';
 import ui from './ui.module.css';
 import { Wordmark } from './Wordmark';
 
 /**
- * The footer. It links only to pages that exist: Contact, Refunds and Shipping join when their boards are approved and
- * built (claims register). Terms and Privacy are the live pages at their fixed addresses.
+ * The footer (launch pages boards). It links only to pages that exist (claims register): Refunds and Shipping join when
+ * their texts are written. Terms and Privacy are the live pages at their fixed addresses. The line at the foot names
+ * the legal entity from @skillrx/contracts (company.ts), the one place the company's facts live.
  */
-export function SiteFooter({ links, year }: { links: AppLinks; year: number }) {
+export function SiteFooter({ links, year, home }: { links: AppLinks; year: number; home: boolean }) {
+  const local = (href: string) => (home && href.startsWith('/#') ? href.slice(1) : href);
   const columns = [
-    { title: 'Product', links: [['Plan my reading', '#plan'], ['Try Rx', '#try-rx'], ['Plans', '#plans']] },
-    { title: 'Help', links: [['Sign in', links.signIn]] },
+    {
+      title: 'Product',
+      links: [['Plan my reading', local(sitePaths.plan)], ['Try Rx', local(sitePaths.tryRx)], ['Plans', sitePaths.plans], ['Get the app', sitePaths.app]],
+    },
+    { title: 'Help', links: [['Contact and support', sitePaths.contact], ['Sign in', links.signIn]] },
     { title: 'Legal', links: [['Terms', links.terms], ['Privacy', links.privacy]] },
   ] as const;
   return (
@@ -32,7 +38,7 @@ export function SiteFooter({ links, year }: { links: AppLinks; year: number }) {
             ))}
           </nav>
         </div>
-        <p className={styles.copy}>© {year} SkillRx</p>
+        <p className={styles.copy}>© {year} {COMPANY.legalName}</p>
       </div>
     </footer>
   );

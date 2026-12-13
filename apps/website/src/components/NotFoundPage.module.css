@@ -1,0 +1,27 @@
+.band { background: var(--paper); padding-block: 72px; }
+@media (min-width: 600px) { .band { padding-block: 104px; } }
+@media (min-width: 1024px) { .band { padding-block: 112px; } }
+@media (min-width: 1280px) { .band { padding-block: 120px; } }
+.inner { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+@media (min-width: 600px) { .inner { align-items: center; text-align: center; } }
+.markPhone { display: flex; }
+.markWide { display: none; }
+@media (min-width: 600px) { .markPhone { display: none; } .markWide { display: flex; } }
+.title {
+  font-family: var(--font-head), sans-serif; font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--ink);
+  text-wrap: balance; font-size: 36px;
+}
+@media (min-width: 600px) { .title { font-size: 46px; } }
+@media (min-width: 1024px) { .title { font-size: 52px; } }
+@media (min-width: 1280px) { .title { font-size: 56px; } }
+.line { font-size: 16px; line-height: 1.55; color: var(--text); }
+@media (min-width: 600px) { .line { font-size: 18px; } }
+.home { width: 100%; margin-top: 8px; }
+@media (min-width: 600px) { .home { max-width: 320px; } }
+.pages { width: 100%; max-width: 520px; margin-top: 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.page {
+  min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-top: 1px solid var(--line); font-size: 17px; font-weight: 500; color: var(--ink); text-decoration: none;
+}
+.page:hover { color: var(--teal-text); }
+.chevron { flex: none; color: var(--teal-text); }

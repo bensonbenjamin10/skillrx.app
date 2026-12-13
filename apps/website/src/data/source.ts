@@ -11,3 +11,7 @@ import type { PublicPlansResponse } from '@skillrx/contracts';
 export interface PublicSource {
   plans(): Promise<PublicPlansResponse | null>;
 }
+
+/** The free daily reading, or null when the API is down or the server gives none: pages then word it without a number. */
+export const freeMinutesOf = (plans: PublicPlansResponse | null): number | null =>
+  plans && plans.freeMinutesPerDay > 0 ? plans.freeMinutesPerDay : null;
