@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { DailyMinutes, SegmentId } from './curriculum';
 import { libraryRoutes } from './library';
 import { pathPlanRoutes } from './path-plan';
+import { pathWeeksRoutes } from './path-weeks';
 import { route } from './route';
 
 /** Where a doctor resumes onboarding: the stage step, the goal step, or done (home). */
@@ -168,7 +169,19 @@ export const Today = z.object({
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
   }),
   /** Monday to Sunday of this week: whether the doctor read or answered anything that day. */
-  week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean() })).length(7), streak: z.number().int().nonnegative() }),
+  /**
+   * `off`: the doctor set that day off (Your weeks), past or still ahead; a day off that was read on is `active` too
+   * and shows its tick. The streak passes over a day off that was not read on, and counts one that was. (`off` is
+   * always sent; it is optional here only until the app's own fixtures carry it.)
+   */
+  week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean(), off: z.boolean().optional() })).length(7), streak: z.number().int().nonnegative() }),
+  /**
+   * Today's reading time (Your weeks). `set`: the doctor set this day and it differs from the daily time (`minutes`
+   * below `dailyMinutes` is a short day, above a long one, 0 a day off). On a day off `resumes` is the next day with
+   * reading time, null when none comes before the exam; `next` is the topic it picks up with, and the day stays a
+   * day off whatever is read on it. Always sent; optional here only until the app's own fixtures carry it.
+   */
+  day: z.object({ minutes: z.number().int().nonnegative(), set: z.boolean(), resumes: z.iso.date().nullable() }).optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),
@@ -230,4 +243,5 @@ export const pathRoutes = {
   goalHistory: route({ method: 'GET', path: '/v1/path/history', response: GoalHistoryResponse, auth: true }),
   ...libraryRoutes,
   ...pathPlanRoutes,
+  ...pathWeeksRoutes,
 } as const;

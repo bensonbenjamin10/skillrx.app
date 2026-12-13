@@ -40,6 +40,9 @@ Rules every screen and service follows:
   teaches it, never directly under it.
 - **Sure / Guess before the reveal.** Every answer records confidence. Confidently wrong answers go to cards first
   and weigh most in block mastery.
+- **One study day.** The day turns at 4 am in the doctor's own zone, the same hour for the plan, Today, the streak,
+  the free daily meter, recall and reminders, so a sitting around dawn or past midnight is never split over two days
+  (Benson, 13 Dec 2026, D-56; `DAY_START_HOUR` in `packages/contracts`).
 - **Explanations open as a bottom sheet** (side panel on tablet and web) over the note, so the reader keeps their
   place. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
   block has **Report an error**.
@@ -51,7 +54,8 @@ Rules every screen and service follows:
 - **Labels follow the segment.** Exam styles and question labels come from the doctor's segment and goal.
 - **Today is one ordered session:** recall, then the topic, then questions, with one Start button and an exam
   countdown. While recall is due, a quiet link under Start lets the doctor skip to the note; the cards stay due and
-  wait on Today. Planned minutes always equal the daily time chosen in onboarding.
+  wait on Today. Planned minutes always equal the daily time chosen in onboarding, unless the doctor set that day
+  themselves (a shorter or longer day, or a day off: "Your weeks", ADR-0018).
 
 ## Agreed ideas to build toward (foundations now, features later)
 

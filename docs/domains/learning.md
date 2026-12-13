@@ -603,10 +603,27 @@ no count and decides no limit: the field goes off when the server's `left` is 0 
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
 the mark's number where the mark begins (`RxMarked`, `RxNoteNumber`). Marks may overlap (a quote inside a marked
-cell): the runs are cut at every edge and each mark keeps its own number and words (`cutSpans`). A mark on a whole
-table row or a whole table has no line under its words: lit, the row or the table's body wears the tint (`litRows`);
-quiet, only the outlined number shows. A row's number is in its first cell; a table's is at the start of its caption
-line (`RxCaptionMarks`), or above the block when it has none, as for a list or a picture (`RxBlockMarks`). Android
+cell): the runs are cut at every edge and each mark keeps its own number and words (`cutSpans`). **Words keep the
+line; whole things get a ring** (R1-56; D-54; boards RxBlockRowPhone, RxBlockTablePhone, RxBlockTablePortrait,
+RxBlockRowTablet, RxBlockListWeb, RxBlockStates; `splitMarks`, `ring.ts`, `RxRing`). A mark on a whole table row, a
+whole table, a list, a picture, a video or a box (a Trap, a Pearl, a question, a case, an algorithm, a summary, a
+lesson) changes nothing inside the block: a 2 px teal ring is drawn round it while it is the step Rx is on, 3 px
+outside a block with its own edge (radius = the block's + 5), 6 px outside one that is only text (radius 14), with the
+mark's number on the ring's line: beside the block's first line where it has padding, on the top left corner where
+its content starts at its edge. One ring at a time: a whole-thing mark that waits (every one, before the walk starts)
+is only its outlined number in the same place. A phone's table row is its card (the ring sits in the gap between
+cards); a whole table's ring takes in its title line and clears it by up to 10 px, never so much that the corner
+number touches the block above (`clearAbove`); a row of a real table has the ring on its own lines, 3 px outside the
+frame, radius 6, and is cut at the frame where the table runs on sideways (its number then stands 4 px outside the
+frame, clear of the row's name). A row's waiting number stands whole on the lit ring of its table. A mark on a row
+the table no longer has (the note changed under an older answer) is shown round the whole table (`tableRings`). While
+a block's ring is lit, the block's own margin mark steps aside. A
+paragraph or a heading marked whole is words, as is one table cell or a list item. The ring is the last child of the
+view it goes round, laid out outside it (`RxRing`), so nothing moves when it shows; it is decoration to a screen
+reader, and its number is not a control. When Rx shows a whole thing the page does not move if the ring is already in
+view between the bar and the strip; otherwise the block's top comes 40 px under the bar (`wholeOffset`). The view is
+measured at the step itself (`usePosition.showWhole`), because the strip that starts the walk has just made it
+shorter. Android
 draws no line under a mark (it cannot colour one apart from the text). Flow (doctor): the answer arrives → beside the note (panel)
 and under it (docked card) the marks are in the note at once with a one-row strip, "Rx is showing you · N places from
 this answer · Stop"; on a phone the sheet covers the note and its header says "N marks in your note · tap a number" →

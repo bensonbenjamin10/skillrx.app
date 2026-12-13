@@ -63,6 +63,18 @@ export const ErrorCode = z.enum([
   'ACCOUNT_DELETED',
   /** A purchase while a request to delete the account is open. The doctor keeps the account first. */
   'ACCOUNT_CLOSING',
+  /**
+   * Your weeks (Plan with Rx): the settings changed since the version the app sent (another device, or a switch of
+   * goal). Nothing was written. The app reads `GET /v1/path/weeks` again and shows what stands.
+   */
+  'PLAN_CHANGED',
+  /**
+   * Your weeks: what the doctor asked to read first is no longer waiting (already read, or its note is withdrawn).
+   * Nothing was written. The app reads `GET /v1/path/weeks` again.
+   */
+  'WEEKS_STALE',
+  /** Your weeks: a day was raised above what free reading allows. Nothing was written. The app shows the plans. */
+  'NEEDS_SUBSCRIPTION',
   'DEPENDENCY_UNAVAILABLE',
   'INTERNAL',
 ]);

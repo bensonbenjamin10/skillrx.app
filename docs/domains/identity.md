@@ -156,7 +156,8 @@ because a request without its tick is a promise nobody keeps.
   new one."; the code is spent, and the next sign-in starts a new account), refresh answers `UNAUTHENTICATED`.
   Never a 500.
 - **No message is sent when the deletion is done**: there is no approved template yet, and the doctor can no longer
-  sign in to be told in the app. The row keeps `request_id` and `finished_at` so that a receipt can be added. This is
+  sign in to be told in the app. The row keeps `request_id` and `finished_at` for the receipt Benson chose (D-55): the
+  device that asked shows "Your account has been deleted" once, through a small route with no sign-in. Not built yet;
   a release condition (ADR-0019).
 - **What stays of the person in identity:** the `erasures` row (an id, dates, a state). No phone, no name.
 - Logs name the doctor's id, never the phone. Codes: `ACCOUNT_DELETION_REQUESTED`, `ACCOUNT_DELETION_KEPT`,
@@ -175,9 +176,23 @@ because a request without its tick is a promise nobody keeps.
 - `test/admin-account-deletion.integration.test.ts` walks the admin's door: the four admin routes, and the three
   tools through `/mcp` with the card's key and, with no wait, its typed code; it then reads the connector's tables
   for anything of a doctor deleted that way.
-- **Not built:** the confirmation that a deletion is complete (ADR-0019, Benson's choice: a last message needs a
-  template, a notice on the device needs a small receipt route); deleting the customer at RevenueCat (needs its
-  keys).
+- **Not built:** the confirmation that a deletion is complete (ADR-0019; Benson chose the notice on the device that
+  asked, D-55, which needs a small receipt route; a last message waits for a template); deleting the customer at
+  RevenueCat (needs its keys).
+- **Proposed last message (LEDGER R1-58, not sent by anything yet).** Benson chose the notice on the device (D-55); this text is
+  ready if a last message is added as well. It would go out once, at step 1 of the deletion (when the doctor's row goes, while the number is still in hand), so that nothing
+  keeps the phone on `erasures` against the rule above. The second pass still runs after it. WhatsApp
+  needs an approved Utility template; SMS as the fallback. Medico has no such message, so this is new copy. Template
+  `skillrx_account_deleted` (variables: 1 = the day it was asked for, as "13 December 2026"; 2 = `SUPPORT_EMAIL`):
+
+  > SkillRx: your account has been deleted, as you asked on {{1}}. Your profile, reading, answers, cards and Rx
+  > conversations are gone and cannot be restored. Payment records are kept for tax and refunds, without your name or number.
+  > If you pay for SkillRx through the App Store or Google Play, cancel it there so you are not charged again. You can
+  > sign up again with this number at any time. Questions: {{2}}
+
+  SMS (one segment is 160 characters; this is two; in India it needs a DLT-registered template and header): "SkillRx:
+  your account has been deleted, as you asked on {{1}}. Your account data is deleted; payment records are kept
+  without your name. Store plans: cancel in the store. Help: {{2}}"
 
 ### What each context erases
 
@@ -206,7 +221,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
 | identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
-| path | `profiles`, `goal_changes` | nothing |
+| path | `profiles`, `plan_settings`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
 | engagement | `reminders` | nothing |

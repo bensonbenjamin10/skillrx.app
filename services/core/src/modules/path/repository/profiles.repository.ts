@@ -5,6 +5,7 @@ import { goalChanges, profiles } from '@skillrx/db/schema/path';
 import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ProfileState } from '../domain/profile';
+import { settleWeeks } from './plan-settings.repository';
 import type { GoalHistory, ProfileChange, Profiles, ReminderAudience, Reminders, ReminderSettings, ReminderSubscriber } from './profiles';
 
 type Row = typeof profiles.$inferSelect;
@@ -127,6 +128,7 @@ export class DrizzleProfiles implements Profiles, Reminders, GoalHistory, Remind
 
   private async write<E>(tx: Tx, doctorId: string, result: Change<E>, now: Date): Promise<Change<E>> {
     if (!result.ok) return result;
+    if (result.weeks) await settleWeeks(tx, doctorId, result.weeks, now);
     if (!result.change) {
       await tx.update(profiles).set({ ...result.state, updatedAt: now }).where(eq(profiles.doctorId, doctorId));
       return result;

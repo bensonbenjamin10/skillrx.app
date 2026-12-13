@@ -1,28 +1,41 @@
 import type { Block, RxAnchor } from '@skillrx/contracts';
 import { router } from 'expo-router';
-import { useCallback, useRef, useState, type ComponentRef, type RefObject } from 'react';
+import { useCallback, useMemo, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import type { View } from 'react-native';
 import { createDispatcher, type Dispatcher } from '../actions/dispatcher';
 import type { CheckPort, LitLabel, OverlayMark, ReaderSurface } from '../actions/surface';
 import { newAttemptId } from './model';
 import { kindOf } from './placeKind';
-import { markKey } from './rx/noteMarks';
+import { markKey, splitMarks } from './rx/noteMarks';
 import type { NowPlaying } from './blocks/media/video/nowPlaying';
 
 /** A view as a ref holds it. */
 export type ViewNode = ComponentRef<typeof View>;
 
-/** Where something is on screen now: its top edge in the window; null when it is not laid out. */
-export type Measure = () => Promise<number | null>;
+/**
+ * Where one of Rx's marks is on screen now. `top`: its top edge in the window. A mark on words is a point (`height`
+ * null). A whole thing's ring is a box: its `height`, and how far under its top the block itself starts (`lead`).
+ */
+export interface Placed {
+  top: number;
+  height: number | null;
+  lead: number;
+}
 
-/** The top edge of a view in the window (the apps and the web measure alike). */
-export function topOf(ref: RefObject<ViewNode | null>): Promise<number | null> {
+/** Where a mark is now; null when it is not laid out. */
+export type Measure = () => Promise<Placed | null>;
+
+/** A view's top edge and height in the window (the apps and the web measure alike); null when it is not laid out. */
+export function boxOf(ref: RefObject<ViewNode | null>): Promise<{ top: number; height: number } | null> {
   return new Promise((resolve) => {
     const node = ref.current;
     if (!node?.measureInWindow) return resolve(null);
-    node.measureInWindow((_x, y, width, height) => resolve(width === 0 && height === 0 ? null : y));
+    node.measureInWindow((_x, y, width, height) => resolve(width === 0 && height === 0 ? null : { top: y, height }));
   });
 }
+
+/** The top edge of a view in the window. */
+export const topOf = (ref: RefObject<ViewNode | null>): Promise<number | null> => boxOf(ref).then((b) => b?.top ?? null);
 
 interface Args {
   slug: string;
@@ -37,6 +50,8 @@ interface Args {
   questions: { has(id: string): boolean };
   scrollTo: (blockId: string) => void;
   scrollToY: (contentY: number) => void;
+  /** Brings a whole thing into view, when it is not already (`usePosition.showWhole`). */
+  showWhole: (contentY: number, height: number, lead: number) => void;
   /** The note's videos, as the play links in its text reach them. */
   video: { play: (link: { block: string; from: number; to: number }) => void; stop: (block: string) => void; playing: NowPlaying };
 }
@@ -45,8 +60,9 @@ export interface ReaderActions {
   /** The one video that plays in this note. */
   playing: NowPlaying;
   dispatcher: Dispatcher;
-  /** Rx's marks on the note's text, and the labels it has lit on its pictures: the overlay the note draws. */
+  /** Rx's marks on the note's words and on whole things (`splitMarks`), and the labels it has lit on its pictures: the overlay the note draws. */
   marks: readonly OverlayMark[];
+  rings: readonly OverlayMark[];
   labels: readonly LitLabel[];
   noteRef: RefObject<ViewNode | null>;
   place: (key: string, measure: Measure | null) => void;
@@ -57,7 +73,8 @@ export interface ReaderActions {
 /**
  * The reading view as actions see it (ADR-0009 §2): this note's dispatcher over the one `ReaderSurface` the reader
  * implements. A place is found among the blocks the doctor is shown and may read now; a scroll goes to the block, or,
- * when the place is one of Rx's marks that is on the page, to the mark itself; Rx's marks and the labels it lights are
+ * when the place is one of Rx's marks that is on the page, to the mark itself (a whole thing already in view is left
+ * where it is); Rx's marks and the labels it lights are
  * kept here as the overlay the note draws; a video plays through the note's own play links; a check goes to Ask Rx's
  * conversation through `checkPort`. `noteRef` goes on the note's column, whose top is where the content starts.
  */
@@ -76,7 +93,11 @@ export function useReaderActions(args: Args): ReaderActions {
     const scrollTo = (anchor: RxAnchor) => {
       const mark = places.current.get(markKey(anchor));
       if (!mark) return live.current.scrollTo(anchor.block);
-      void Promise.all([topOf(noteRef), mark()]).then(([note, at]) => (note === null || at === null ? live.current.scrollTo(anchor.block) : live.current.scrollToY(at - note)));
+      void Promise.all([topOf(noteRef), mark()]).then(([note, at]) => {
+        if (note === null || at === null) live.current.scrollTo(anchor.block);
+        else if (at.height === null) live.current.scrollToY(at.top - note);
+        else live.current.showWhole(at.top - note, at.height, at.lead);
+      });
     };
     const surface: ReaderSurface = {
       topic: () => live.current.slug,
@@ -104,5 +125,10 @@ export function useReaderActions(args: Args): ReaderActions {
     };
     return createDispatcher({ surface, now: Date.now, newId: newAttemptId });
   });
-  return { dispatcher, marks, labels, noteRef, place, checkPort, playing: args.video.playing };
+  const { blocks } = args;
+  const { words, whole } = useMemo(() => {
+    const types = new Map(blocks.map((b) => [b.id, b.type]));
+    return splitMarks(marks, (id) => types.get(id));
+  }, [marks, blocks]);
+  return { dispatcher, marks: words, rings: whole, labels, noteRef, place, checkPort, playing: args.video.playing };
 }

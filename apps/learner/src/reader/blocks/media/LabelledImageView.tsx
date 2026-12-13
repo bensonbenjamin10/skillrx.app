@@ -1,9 +1,11 @@
 import type { Block } from '@skillrx/contracts';
-import { font, touchTarget, type } from '@skillrx/tokens';
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { Switch } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import { useRxLabel } from '../../rx/select';
+import { ringOfBox } from '../../rx/ring';
+import { RxRing } from '../../rx/RxRing';
+import { useRings, useRxLabel } from '../../rx/select';
 import { useReaderTheme } from '../../theme';
 import { LabelLegend } from './LabelLegend';
 import { LabelPins } from './LabelPins';
@@ -23,7 +25,8 @@ const CHECK = Platform.OS === 'web' ? 'Select a pin or a row to check yourself.'
  * A labelled picture (board "Reader with media: a labelled image"). With "Test me" on, the labels start hidden and the
  * doctor names each one in their head, then taps its pin or row to check; turning it on again starts a fresh round;
  * with it off, every label shows. Nothing is recorded: this is the doctor checking themselves, never a mark. The label
- * Rx's answer points at is lit on this same picture (boards Rx2PicturePhone, Rx2PictureTablet).
+ * Rx's answer points at is lit on this same picture (boards Rx2PicturePhone, Rx2PictureTablet); where Rx marked the
+ * whole picture, its ring goes round the picture alone (its title, legend and credit stay outside; board RxBlockStates).
  */
 export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pageRef: string | null }) {
   const t = useReaderTheme();
@@ -33,6 +36,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
   const [zoomed, setZoomed] = useState(false);
   // The label Rx is showing is seen even while the doctor tests themselves, for as long as Rx shows it (`image.showLabel`).
   const lit = useRxLabel(block.id);
+  const rings = useRings(block.id);
   const shown = (id: string) => !testing || revealed.has(id) || id === lit;
   const reveal = (id: string) => setRevealed((r) => new Set(r).add(id));
   const toggle = (on: boolean) => {
@@ -67,6 +71,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} lit={lit} />}
         onZoom={() => setZoomed(true)}
         zoomCorner={chipCorner(block.labels, box)}
+        around={<RxRing marks={rings} shape={ringOfBox(radius.lg)} />}
       />
       {testing ? (
         <Text style={[styles.progress, { color: t.muted, paddingHorizontal: inset }]} accessibilityLiveRegion="polite">

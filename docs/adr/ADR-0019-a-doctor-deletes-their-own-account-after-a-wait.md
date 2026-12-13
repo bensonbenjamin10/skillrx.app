@@ -1,8 +1,9 @@
 # ADR-0019 — A doctor deletes their own account, after a wait they can undo
 
-- **Status:** Proposed. Built in PR 73 with the defaults below (the server stream's choice, so that the stores'
-  requirement does not wait); three points are Benson's to confirm, marked **(Benson)**. The boards' card
-  (the Delete my account boards, 13 Dec 2026) asks the first of them.
+- **Status:** Accepted for the 30-day wait (point 2) and the confirmation when the deletion is complete (Benson, 13 Dec
+  2026, 19:20 IST, on the Delete my account boards' card: "30 days, with the new screen"; Decision Log D-55). Built in
+  PR 73 with the defaults below. Point 7 (time left on a web plan is not refunded) has not been on a card and stays
+  Benson's to confirm, marked **(Benson)**; the release conditions below stay open.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 
@@ -27,9 +28,9 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
 1. **The doctor asks in the app and the server deletes by itself.** `POST /v1/account/deletion` records the request
    and signs out every device at once. On the day a tick inside the API deletes the account in every context; nobody
    presses anything. The rules are in `docs/domains/identity.md`, "Account deletion".
-2. **The wait is one number, `ACCOUNT_DELETION_WINDOW_DAYS`: 30 by default, or 0 for at once. (Benson)** With 30 the
-   doctor can sign in again before the day and keep the account. With 0 the request deletes in the same call and
-   there is no way back, so the screen must then ask for a stronger confirm (the boards draw both). Nothing else in
+2. **The wait is one number, `ACCOUNT_DELETION_WINDOW_DAYS`: 30 by default, or 0 for at once. (Benson chose 30, D-55)**
+   With 30 the doctor can sign in again before the day and keep the account. With 0 the request deletes in the same
+   call and there is no way back, so the screen must then ask for a stronger confirm (the boards draw both). Nothing else in
    the server changes between the two; the app reads the number as `windowDays`.
 3. **The day is the doctor's own date.** The account is kept through the whole day before `dueOn` wherever the
    doctor is: the deletion starts no earlier than `dueOn` 12:00 UTC (17:30 in India; in the zones 13 and 14 hours
@@ -63,11 +64,13 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
   (`delete-account/spec.md`), Apple's page says: "Inform the person how long it will take to delete the account and
   provide a confirmation when the deletion is complete." and "If a person has an auto-renewable subscription, notify
   them that billing will continue through Apple and ask them to cancel their subscription before continuing."
-- **The confirmation when the deletion is complete is not built. (Benson)** With a wait, Apple asks for one, and the
-  doctor can no longer sign in to be told. Three ways, one must be chosen before the App Store submission: a last
-  SMS or WhatsApp message (needs a sender and, for WhatsApp, an approved template); a notice on the device that
-  asked (the app keeps the request id and the date; a small route answers by request id whether it is done; the
-  `erasures` row already keeps `request_id` and `finished_at` for this); or a wait of 0.
+- **The confirmation when the deletion is complete is not built.** With a wait, Apple asks for one, and the doctor
+  can no longer sign in to be told. Benson chose the notice on the device that asked (13 Dec, D-55): it shows "Your
+  account has been deleted" once. The app keeps a secret with the request; a small rate-limited route with no sign-in
+  answers pending, deleted or none; the `erasures` row already keeps `request_id` and `finished_at`. The boards and
+  the server's part are in the project's design spec (`skillrx/design/reviews/delete-account/spec.md`, last section).
+  A last SMS or WhatsApp message stays wanted as an extra once a template exists, because the notice does not reach a
+  doctor who removed the app.
 - **A retention period for the kept rows** (`billing.*`, `identity.erasures`), with legal advice: until one is set
   they are kept without limit. The privacy text names what is kept.
 - `skillrx.app/delete-account` must exist for Google Play's Data safety form (the public website stream).
@@ -93,7 +96,7 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
   and the same Keep. An admin can withdraw a request an admin made, and never one the doctor made in the app: the
   doctor's own request is their consent, and only they take it back. The server cannot check that the doctor asked; the wait and the sign-in screen are what protect
   a doctor from a mistake, and with no wait only the card's typed code stands between an admin's slip and a
-  deletion. If point 1 is decided as "at once", this tool is the one place that deserves a second look.
+  deletion. If the wait is ever set to 0 (point 2), this tool is the one place that deserves a second look.
 
 ## Alternatives considered
 

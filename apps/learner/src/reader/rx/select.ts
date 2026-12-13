@@ -3,7 +3,7 @@ import { Platform, type GestureResponderEvent, type TextProps } from 'react-nati
 import type { LitLabel, OverlayMark } from '../../actions/surface';
 import type { Measure } from '../useReaderActions';
 import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
-import { litRows, marksOn, type PartMark } from './noteMarks';
+import { marksOn, ringsOn, type PartMark, type RingMark } from './noteMarks';
 import { createSelectionStore, type SelectionStore } from './selectionStore';
 
 /** Selecting in the note for Ask Rx: where the selection is kept, the part Ask Rx is open on, and the tint both wear. */
@@ -12,16 +12,18 @@ export interface RxSelect {
   /** `anchorKey` of the part the open conversation is about: it stays tinted, so the doctor sees what Rx was asked about. */
   asked: string | null;
   tint: string;
-  /** Rx's marks on the note (the overlay), and the number of the one that is lit; null: every one is. */
+  /** Rx's marks on words of the note (the overlay), and the number of the one that is lit; null: every one is. */
   marks: readonly OverlayMark[];
   lit: number | null;
+  /** Rx's marks on whole things (a table row, a table, a list, a picture, a box): each gets a ring (`splitMarks`). */
+  rings: readonly OverlayMark[];
   /** The labels Rx has lit on the note's pictures. */
   labels: readonly LitLabel[];
   /** The part of a video of the note that Rx's answer points at, while Rx is showing it: its player offers that part. */
   clip: RxClipCue | null;
   /** A mark's number in the note was tapped: Rx shows that step. */
   onMark: (n: number) => void;
-  /** A mark's number says where it is on screen while it is drawn (`markKey`), so the reader can scroll to it. */
+  /** A mark says where it is on screen while it is drawn (`markKey`), so the reader can scroll to it. */
   place: (key: string, measure: Measure | null) => void;
 }
 
@@ -88,14 +90,37 @@ export function usePartMarks(anchor: PartAnchor | undefined): readonly PartMark[
   return useMemo(() => (anchor && marks && marks.length > 0 ? marksOn(anchor, marks, lit) : NO_MARKS), [key, marks, lit]);
 }
 
-const NO_ROWS: ReturnType<typeof litRows> = { all: false, rows: new Set() };
+const NO_RINGS: readonly RingMark[] = [];
 
-/** The rows of the table `blockId` that Rx's lit mark holds whole (`litRows`): they wear its tint. */
-export function useLitRows(blockId: string): ReturnType<typeof litRows> {
+/** Rx's marks on the whole of the block `block`, or of its row `part` (`ringsOn`); none outside a note, or while nothing is marked. */
+export function useRings(block: string, part?: string): readonly RingMark[] {
   const c = useContext(RxSelectContext);
-  const marks = c?.marks;
+  const rings = c?.rings;
   const lit = c?.lit ?? null;
-  return useMemo(() => (marks && marks.length > 0 ? litRows(blockId, marks, lit) : NO_ROWS), [blockId, marks, lit]);
+  return useMemo(() => {
+    const on = rings && rings.length > 0 ? ringsOn({ block, part }, rings, lit) : NO_RINGS;
+    return on.length > 0 ? on : NO_RINGS;
+  }, [block, part, rings, lit]);
+}
+
+const NO_ROWS: ReadonlyMap<string, readonly RingMark[]> = new Map();
+
+/** Whether Rx's ring is lit on this block now: round the block itself, or round one of its rows. */
+export function useRingLit(block: string): boolean {
+  const c = useContext(RxSelectContext);
+  const lit = c?.lit ?? null;
+  return lit !== null && !!c?.rings?.some((m) => m.anchor.block === block && m.n === lit);
+}
+
+/** The rows of the table `block` that Rx marked whole, each with its marks. */
+export function useRowRings(block: string): ReadonlyMap<string, readonly RingMark[]> {
+  const c = useContext(RxSelectContext);
+  const rings = c?.rings;
+  const lit = c?.lit ?? null;
+  return useMemo(() => {
+    const rows = new Set((rings ?? []).flatMap((m) => (m.anchor.block === block && m.anchor.part ? [m.anchor.part] : [])));
+    return rows.size > 0 ? new Map([...rows].map((part) => [part, ringsOn({ block, part }, rings!, lit)])) : NO_ROWS;
+  }, [block, rings, lit]);
 }
 
 /** The label of the picture `blockId` that Rx has lit; null when none is. */

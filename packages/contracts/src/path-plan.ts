@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { Slug } from './content-blocks';
 import { DailyMinutes } from './curriculum';
 import { NoteState } from './library';
+import { YourWeeks } from './path-weeks';
 import { route } from './route';
 
 /** A note as a week of the path lists it: where the doctor stands in it, in the Library's wording and numbers. */
@@ -76,6 +77,11 @@ export const PathPlan = z.object({
   /** Topics read on an earlier plan (before the last switch of stage or goal): read, and in no week of this plan. */
   before: z.number().int().nonnegative(),
   weeks: z.array(PathWeek),
+  /**
+   * The doctor's set days and what they asked to read first (Your weeks, `path-weeks.ts`), with the `version` a
+   * Clear sends. Null when nothing is set. Always sent; optional here only until the app's own fixtures carry it.
+   */
+  yourWeeks: YourWeeks.extend({ version: z.number().int().nonnegative() }).nullable().optional(),
   /** The path's topics by the book's part, in book order; `title` null for chapters whose part is not set (last). */
   parts: z.array(z.object({ title: z.string().nullable(), read: z.number().int().nonnegative(), total: z.number().int().positive() })),
 });

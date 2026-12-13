@@ -3,6 +3,12 @@ import type { MapTopic, Plan } from './planner';
 import { firstMockFrom } from './preview';
 
 type Timed = MapTopic & { minutes: number; noteMinutes: number };
+/** What the doctor asked to read first, in force today (Your weeks): a part of the book by its title, or one topic. */
+export interface ChosenFirst {
+  label: string;
+  kind: 'topic' | 'part';
+  slugs: ReadonlySet<string>;
+}
 
 export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
   slug: t.slug,
@@ -30,13 +36,15 @@ export const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? na
  * Rx's one line under the session: why this topic, today. Built from what the planner decided, so it is never more
  * than the plan knows.
  */
-export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, examName: string, firstDay: boolean): string {
+export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, examName: string, firstDay: boolean, chosen: ChosenFirst | null = null): string {
   if (topic.slug === tasterSlug && firstDay)
     return 'Your taster first: one short topic to show how a day works. It is free and never counts against your time.';
   const behind = p.onPace === false ? p.behind : 0;
   // Said as it is: today's own topics keep the count where it is, what is read beyond them ("extra") brings it down
   // (planner rule 5; the words are the design pass's on PR 67).
   const tail = behind === 1 ? ' You are 1 topic behind the plan. One extra topic closes the gap.' : behind > 1 ? ` You are ${behind} topics behind the plan. Each extra topic you read closes the gap by one.` : '';
+  // The doctor's own choice (Your weeks) is the reason, whatever the book's order says.
+  if (chosen?.slugs.has(topic.slug)) return `${chosen.kind === 'part' ? `You asked to read ${chosen.label} first.` : 'You asked to read this first.'}${tail}`;
   // Short, and about the exam the doctor named (round 2, A41): "High-yield for your exit exam, so it comes first."
   if (topic.highYield) return `High-yield for your ${examWord(examName)}, so it comes first.${tail}`;
   return `High-yield topics come first; with those done, ${topic.title} is next in ${topic.chapter.title}.${tail}`;
@@ -54,15 +62,19 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
   return out;
 }
 
-/** Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts). */
-export function weekOf(today: string, active: ReadonlySet<string>): Today['week'] {
+/**
+ * Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts).
+ * `off`: the days the doctor set off (Your weeks), gone by or ahead. A day off does not end the run: one that was not
+ * read on is passed over, one that was counts like any day (D-53).
+ */
+export function weekOf(today: string, active: ReadonlySet<string>, off: ReadonlySet<string> = new Set()): Today['week'] {
   const monday = addDays(today, -((weekday(today) + 6) % 7));
   const days = Array.from({ length: 7 }, (_, n) => {
     const date = addDays(monday, n);
-    return { date, active: date <= today && active.has(date) };
+    return { date, active: date <= today && active.has(date), off: off.has(date) };
   });
   let streak = 0;
-  for (let d = active.has(today) ? today : addDays(today, -1); active.has(d); d = addDays(d, -1)) streak += 1;
+  for (let d = active.has(today) ? today : addDays(today, -1); active.has(d) || off.has(d); d = addDays(d, -1)) streak += active.has(d) ? 1 : 0;
   return { days, streak };
 }
 
@@ -82,6 +94,10 @@ export interface TodayInput {
    * none due and none rated today, or Today's recall is switched off (RECALL_IN_TODAY).
    */
   recall?: { cards: number; minutes: number; answered: number } | null;
+  /** The days the doctor set off (Your weeks); absent: none. */
+  offDates?: ReadonlySet<string>;
+  /** What the doctor asked to read first, in force today; absent or null: nothing. */
+  chosen?: ChosenFirst | null;
 }
 
 /** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
@@ -107,7 +123,7 @@ export function todayFrom(i: TodayInput): Today {
           recall: toRate,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,
-          reason: reasonFor(p, topic, i.tasterSlug, i.exam.name, i.firstDay),
+          reason: reasonFor(p, topic, i.tasterSlug, i.exam.name, i.firstDay, i.chosen),
         }
       : null,
     recall: i.recall && (i.recall.cards > 0 || i.recall.answered > 0) ? i.recall : null,
@@ -122,7 +138,9 @@ export function todayFrom(i: TodayInput): Today {
       weeks: Math.max(week, Math.ceil(Math.max(1, daysBetween(i.start, i.exam.date)) / 7)),
       chapters: chaptersOf(p),
     },
-    week: weekOf(i.today, i.activeDates),
+    week: weekOf(i.today, i.activeDates, i.offDates),
+    // The planner does not know the exam: a day off with no reading day left before it resumes nowhere.
+    day: { ...p.today, resumes: p.today.resumes && p.today.resumes <= i.exam.date ? p.today.resumes : null },
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,
     reminder: i.reminder,
   };

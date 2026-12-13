@@ -3,38 +3,105 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- PLACEHOLDER: the legal text is not written yet. Kept out of search results until it is. When the text
-         arrives, replace the note below with it and remove the robots line. This address never moves: installed
-         apps link to it (apps/learner/legal-pages.json). -->
+    <!-- The terms a doctor accepts at sign-up (TERMS_VERSION 2026-12-10). Adapted from Medico's terms
+         (themedico.app/terms) for what SkillRx does. This address never moves: installed apps link to it
+         (apps/learner/legal-pages.json). A change of substance is a new version at a new address, with
+         TERMS_VERSION bumped, so every doctor is asked to accept it. Company and support facts must match
+         packages/contracts/src/company.ts (src/legalPages.test.ts checks). Kept out of search results until
+         Benson confirms the facts flagged in LEDGER R1-58; then remove the robots line. -->
     <meta name="robots" content="noindex" />
     <title>Terms of use · SkillRx</title>
     <style>
       /* Colours are the tokens' own (packages/tokens: frame, ink, muted, tealText, tealTint, tealLine, teal). */
       html { background: #f6f7f9; }
       body { margin: 0; font: 17px/1.6 Georgia, 'Times New Roman', serif; color: #0f1b2d; }
-      main { max-width: 680px; margin: 0 auto; padding: 28px 24px 72px; }
+      main, footer { max-width: 680px; margin: 0 auto; padding: 28px 24px 0; }
       .ui { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
       .brand { font-size: 15px; font-weight: 600; line-height: 1.2; color: #075e52; text-decoration: none; }
       h1 { font-size: 30px; line-height: 1.2; margin: 16px 0 6px; }
-      .meta { font-size: 14px; line-height: 1.4; color: #5f677a; margin: 0 0 28px; }
+      h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+      .meta { font-size: 14px; line-height: 1.4; color: #5f677a; margin: 0 0 20px; }
+      p, li { overflow-wrap: anywhere; }
+      ul { padding-left: 22px; }
+      li { margin: 4px 0; }
       .note { background: #e7f3f1; border: 1px solid #9fd3ca; border-radius: 12px; padding: 16px 18px; }
       .note p { margin: 0; }
       a { color: #075e52; }
       a:focus-visible { outline: 2px solid #0b7a6b; outline-offset: 2px; }
       /* Links a thumb can hit: 44 px tall. */
       .brand, footer a { display: inline-block; padding: 13px 0; }
-      footer { margin-top: 28px; font-size: 14px; line-height: 1.5; color: #5f677a; }
+      footer { padding-top: 36px; padding-bottom: 72px; font-size: 14px; line-height: 1.5; color: #5f677a; }
     </style>
   </head>
   <body>
     <main>
       <a class="brand ui" href="/">SkillRx</a>
       <h1>Terms of use</h1>
-      <p class="meta ui">Version 2026-12-10</p>
+      <p class="meta ui">Version 2026-12-10 · SkillRx is operated by THRISSUR MEDPG PRIVATE LIMITED</p>
+
       <div class="note" role="note">
-        <p>The text of these terms is not published yet. It is being prepared and will appear on this page, at this same address.</p>
+        <p>SkillRx is for learning. It is not medical advice and not a tool for deciding a patient's care. Check what you read, and what Rx tells you, against current guidelines and your own clinical judgement.</p>
       </div>
-      <footer class="ui"><a href="/privacy">Privacy policy</a> · <a href="/">Back to SkillRx</a></footer>
+
+      <h2>1. Accepting these terms</h2>
+      <p>By signing in to or using SkillRx, in the app on a phone or tablet or at skillrx.app, you agree to these terms and to all laws that apply to your use of it. If you do not agree, do not use SkillRx. "We" and "us" mean THRISSUR MEDPG PRIVATE LIMITED, which runs SkillRx.</p>
+
+      <h2>2. Who SkillRx is for</h2>
+      <p>SkillRx is for doctors and medical students: MBBS students, PG aspirants, residents and practising doctors. You must be 18 or older to use it. You tell us your stage and your goal; you can change them at any time.</p>
+
+      <h2>3. Your account</h2>
+      <p>You sign in with your mobile number and a one-time code, sent by WhatsApp or SMS. There is no password. You are responsible for keeping your phone and your signed-in devices secure, and for everything done under your account. Tell us at once if you think someone else has used it. Give your own number and a true name: your name can appear to others, for example on a note you review if you are a reviewer.</p>
+
+      <h2>4. Licence to use SkillRx</h2>
+      <p>We give you a personal, non-transferable, non-exclusive licence to use SkillRx for your own learning. It is a licence, not a transfer of ownership. Under it you may not:</p>
+      <ul>
+        <li>Copy, download in bulk, republish or share the notes, questions, explanations, cards, pictures, videos or Rx's answers outside SkillRx</li>
+        <li>Use any of them for a commercial purpose, such as teaching material you sell</li>
+        <li>Share your account or let another person use it</li>
+        <li>Decompile, reverse engineer or scrape the app, the website or the service behind them</li>
+        <li>Remove copyright, licence or source notices</li>
+        <li>Use SkillRx to harm anyone, or to send anything unlawful</li>
+      </ul>
+      <p>The notes are written by us from licensed textbooks and other sources, and reviewed by doctors. The textbooks, pictures and videos belong to their owners and are used with permission or under their licences.</p>
+
+      <h2>5. Rx, our AI study companion</h2>
+      <p>Rx answers your questions about the note you are reading, checks you and plans your study. Its answers are made by an AI model (today Google's Gemini) from SkillRx's notes, and are marked where they come from. They can still be wrong or incomplete. Treat them as a study aid: check anything that matters against the note, the textbook and current guidelines.</p>
+      <p>Do not put a patient's name, number, photograph or any other detail that could identify a patient into Rx or into anything you save in SkillRx.</p>
+
+      <h2>6. Content accuracy</h2>
+      <p>We work to keep the notes accurate and current, and every published note is reviewed. We do not promise that all of it is free of errors, or that it matches every guideline, exam or institution. SkillRx is for education, and is not a substitute for professional medical advice, a clinical guideline or your own judgement. If you find an error, write to us and we will correct it.</p>
+
+      <h2>7. Free reading and plans</h2>
+      <p>You can read for a set number of minutes each day without paying. A plan opens unlimited reading for its period. The prices, the free minutes and what each plan includes are shown in the app before you pay, and may change; a change never affects a period you have already paid for.</p>
+      <ul>
+        <li><strong>Bought on the website (skillrx.app):</strong> paid through Razorpay, for a fixed period. It does not renew by itself; you choose whether to buy another.</li>
+        <li><strong>Bought in the app:</strong> paid through the App Store or Google Play, and renews automatically at the end of each period until you cancel it in your App Store or Google Play account, at least 24 hours before the period ends. Deleting the app or your SkillRx account does not cancel it.</li>
+      </ul>
+
+      <h2>8. Refunds</h2>
+      <p>For a plan bought on the website, we give a full refund within 7 calendar days of the plan's start, with no questions asked: write to <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a> with the mobile number you signed in with. After 7 days fees are not refunded, except for a duplicate charge, a billing error, or a technical fault on our side that we confirm.</p>
+      <p>A plan bought through the App Store or Google Play is refunded by Apple or Google under their own rules; ask them through your store account. We cannot refund a store purchase ourselves.</p>
+      <p>If you delete your account while a plan is running, the time left on it is not refunded, except within the 7 days above.</p>
+
+      <h2>9. Reminders and messages</h2>
+      <p>If you choose a reminder, we send it at the time you set, by app notification or WhatsApp. You can change or turn it off in the app at any time (Me → Reminder). We also send messages you need about your account: sign-in codes, and notices about your plan or your data.</p>
+
+      <h2>10. Ending your account</h2>
+      <p>You can delete your account at any time: in the app (Me → Delete my account), where your version has it, or by writing to <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a> with the mobile number you signed in with. Your account is deleted after a 30-day wait, during which you can sign in and keep it. The <a href="/privacy">privacy policy</a> says what is deleted and the little that is kept. We may suspend or close an account that breaks these terms, and will tell you why when the law allows us to.</p>
+
+      <h2>11. Limitation of liability</h2>
+      <p>To the extent the law allows, we and our suppliers are not liable for any damages arising from the use of, or the inability to use, SkillRx, including any decision about a patient's care, even if we were told such damage was possible. Where the law does not allow this limit, our liability is limited to the amount you paid us in the 12 months before the claim.</p>
+
+      <h2>12. Changes to these terms</h2>
+      <p>We may change these terms. A change of substance gets a new version at a new address, and the app asks you to read and accept it before you go on. Earlier versions stay at their own addresses.</p>
+
+      <h2>13. Grievances</h2>
+      <p>If you have a complaint about SkillRx, or about content on it, write to our Grievance Officer: Safiya Salam, at <a href="mailto:safiya@medpg.org">safiya@medpg.org</a>, Monday to Saturday, 10 am to 6 pm IST. We acknowledge every complaint within 48 hours and resolve it within one month.</p>
+
+      <h2>14. Contact</h2>
+      <p>Questions about these terms: <a href="mailto:support@medpgbasics.com">support@medpgbasics.com</a>. THRISSUR MEDPG PRIVATE LIMITED, 69/1584-a1, Srm Road, Near Nirmala Shishu Bhavan Kaloor, Kochi, Kerala 682018, India.</p>
+
     </main>
+    <footer class="ui"><a href="/privacy">Privacy policy</a> · <a href="/">Back to SkillRx</a></footer>
   </body>
 </html>

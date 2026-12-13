@@ -6,6 +6,7 @@ export * from './curriculum';
 export * from './path';
 export * from './library';
 export * from './path-plan';
+export * from './path-weeks';
 export * from './content';
 export * from './media';
 export * from './media-video';
@@ -25,6 +26,7 @@ export * from './actions';
 export * from './saved';
 export * from './highlights';
 export * from './account';
+export * from './company';
 
 import { identityRoutes } from './identity';
 import { curriculumRoutes } from './curriculum';
