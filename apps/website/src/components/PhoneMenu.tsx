@@ -37,7 +37,7 @@ export function PhoneMenu({ links, signIn, foot }: Props) {
       button.current?.focus();
     };
     // The page behind the panel is out of reach while it is open: no Tab into it, no screen reader reading it.
-    const behind = Array.from(document.querySelectorAll<HTMLElement>('main, footer'));
+    const behind = Array.from(document.querySelectorAll<HTMLElement>('main, footer, [data-consent-dock]'));
     behind.forEach((el) => (el.inert = true));
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

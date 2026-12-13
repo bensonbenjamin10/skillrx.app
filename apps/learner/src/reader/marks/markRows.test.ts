@@ -137,7 +137,7 @@ describe('My marks: a part the doctor’s depth does not show', () => {
     const every = [...BLOCKS, { id: 'b-deep', type: 'text', content: t('For residents only.'), segments: ['resident'] }] as unknown as Block[];
     const [row] = markRows([hl({ block: 'b-deep', range: [0, 3] }, { fits: false })], BLOCKS, SECTIONS, every);
     expect(row!.heading).toBe('Kept from Rx · not in your note');
-    expect(bodyLine(row!.body)).toBe('Not shown. This part is not in the note at your level.');
+    expect(bodyLine(row!.body)).toBe('Not shown. This part is not in the note for where you stand.');
     expect(row!.opens).toBeNull();
     const [gone] = markRows([hl({ block: 'b-gone' }, { fits: false })], BLOCKS, SECTIONS, every);
     expect(bodyLine(gone!.body)).toBe('Not shown. This part was removed from the note.');

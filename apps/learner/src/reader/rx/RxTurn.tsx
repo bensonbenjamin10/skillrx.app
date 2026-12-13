@@ -17,8 +17,6 @@ interface Props {
   /** The newest turn: it alone offers "Try again" (its result is announced by the header's line). */
   last: boolean;
   now: number;
-  /** "From your note:" where there is room for it; "From" on a phone. */
-  wide: boolean;
   /** The numbers of this answer's marks that can be drawn in the note as it is shown. */
   marks: readonly number[];
   /** This answer's picture label or video part, and how it is shown here. */
@@ -38,9 +36,10 @@ interface Props {
  * with its sources, "Show me" (when it marked lines of the note, or points at its picture or video) and "Check me"
  * (when the note has a question on the line), or the one honest line for why there is none. Rx never guesses: what the note does not give is said.
  */
-export function RxTurn({ turn, view, last, now, wide, marks, media, onShow, onCheck, onSource, onRetry, onReload, onReport }: Props) {
+export function RxTurn({ turn, view, last, now, marks, media, onShow, onCheck, onSource, onRetry, onReload, onReport }: Props) {
   const t = useReaderTheme();
-  const from = wide ? 'From your note:' : 'From';
+  // One wording on every device (PR 81 design pass, L2).
+  const from = 'From your note:';
   const a = turn.ask;
   const say = (text: string) => <Text style={[styles.say, { color: t.secondary }]}>{text}</Text>;
   const quiet = (text: string) => <Text style={[styles.quiet, { color: t.muted }]}>{text}</Text>;

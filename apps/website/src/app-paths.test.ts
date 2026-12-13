@@ -9,6 +9,8 @@ describe('appRedirect', () => {
     expect(appRedirect('/privacy', '', APP)).toBe('https://app.skillrx.app/privacy');
     expect(appRedirect('/today', '?from=reminder', APP)).toBe('https://app.skillrx.app/today?from=reminder');
     expect(appRedirect('/connect-ai', '?request=abc', APP)).toBe('https://app.skillrx.app/connect-ai?request=abc');
+    expect(appRedirect('/delete-account', '', APP)).toBe('https://app.skillrx.app/delete-account');
+    expect(appRedirect('/delete-accounts', '', APP)).toBeNull();
     expect(appRedirect('/topic/fever-of-unknown-origin', '', APP)).toBe('https://app.skillrx.app/topic/fever-of-unknown-origin');
     expect(appRedirect('/sign-in/code', '', APP)).toBe('https://app.skillrx.app/sign-in/code');
   });

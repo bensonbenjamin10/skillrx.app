@@ -21,7 +21,7 @@ export async function HomePage({ config, source, now }: { config: SiteConfig; so
   const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
   const freeMinutes = freeMinutesOf(plans);
   return (
-    <SiteShell links={links} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
       <AskDemo
         note={SAMPLE_NOTE}
