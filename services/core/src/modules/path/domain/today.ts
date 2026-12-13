@@ -22,12 +22,6 @@ export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
   taster: t.slug === tasterSlug,
 });
 
-/**
- * The plan's status as the contract has it. A day the doctor set off (`dayOff`, Plan with Rx) is sent as a day that
- * is done, with the next topic offered as an extra, until the contract and the app's boards take a day off; nothing
- * sets a day yet, so no doctor has one.
- */
-export const wireStatus = (status: Plan['status']): Today['status'] => (status === 'dayOff' ? 'doneToday' : status);
 
 /** An exam's name as a doctor says it mid-sentence: "Exit exam" reads "exit exam"; "NEET PG" stays as it is. */
 export const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? name[0]!.toLowerCase() + name.slice(1) : name);
@@ -110,7 +104,7 @@ export function todayFrom(i: TodayInput): Today {
   // The session's recall step: only while cards are still to rate. Today's `recall` also says when it is done.
   const toRate = i.recall && i.recall.cards > 0 ? { cards: i.recall.cards, minutes: i.recall.minutes } : null;
   return {
-    status: wireStatus(p.status),
+    status: p.status,
     date: i.today,
     exam: { ...i.exam, daysLeft: Math.max(0, daysBetween(i.today, i.exam.date)), monthsLeft: monthsBetween(i.today, i.exam.date) },
     dailyMinutes: i.dailyMinutes,
@@ -127,7 +121,8 @@ export function todayFrom(i: TodayInput): Today {
         }
       : null,
     recall: i.recall && (i.recall.cards > 0 || i.recall.answered > 0) ? i.recall : null,
-    next: wireStatus(p.status) === 'doneToday' && p.current ? topicWire(p.current, i.tasterSlug) : null,
+    // A day done, or a day off (D-53): the topic the plan goes on with, which the doctor may start now as an extra.
+    next: (p.status === 'doneToday' || p.status === 'dayOff') && p.current ? topicWire(p.current, i.tasterSlug) : null,
     firstDay: i.firstDay,
     progress: {
       topicsDone: p.finishedCount,
@@ -140,6 +135,8 @@ export function todayFrom(i: TodayInput): Today {
     },
     week: weekOf(i.today, i.activeDates, i.offDates),
     // The planner does not know the exam: a day off with no reading day left before it resumes nowhere.
+    // On a day off: what was read today was read ahead ("You read ahead today.", D-53).
+    readAhead: p.status === 'dayOff' && p.finishedToday,
     day: { ...p.today, resumes: p.today.resumes && p.today.resumes <= i.exam.date ? p.today.resumes : null },
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,
     reminder: i.reminder,

@@ -71,7 +71,7 @@ describe('with no set days and nothing chosen first, the planner is what it was'
     const counts: number[] = [];
     for (const day of [3, 4, 5, 6, 7]) {
       const input = { topics, tasterSlug: null, segment: 'resident' as const, dailyMinutes: 30, start: START, today: dateOf(day), finished: finished.filter((f) => f.date < dateOf(day)) };
-      const { today: _today, ...now } = plan(input);
+      const { today: _today, finishedToday: _f, ...now } = plan(input);
       expect(now, `morning ${day}`).toEqual(planBefore(input));
       counts.push(now.behind);
     }
@@ -89,7 +89,7 @@ describe('with no set days and nothing chosen first, the planner is what it was'
         const w = walk(notes, daily, 30, NONE, kind, { looks: (d) => (seed % 3 ? hours[d]!.slice(0, 1) : hours[d]!), seconds, r, keep: true });
         for (const s of w.shown) {
           const { set: _set, firsts: _firsts, ...input } = s.input;
-          const { today, ...rest } = s.plan;
+          const { today, finishedToday: _f, ...rest } = s.plan;
           expect(rest, `seed ${seed}, ${kind}, day ${s.day} at ${s.hour}`).toEqual(planBefore(input));
           expect(today).toEqual({ minutes: daily, set: false, resumes: null });
           // The same with the fields left out, as the product calls it today.

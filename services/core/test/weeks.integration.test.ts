@@ -197,7 +197,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     await finish(CAP, 'b-cap-summary', 'meera');
     await finish(CAP, 'b-cap-summary', 'plain');
     const t = await todayOn(1);
-    expect(t).toMatchObject({ date: day(1), session: null, next: { slug: AKI }, day: { minutes: 0, set: true, resumes: day(2) } });
+    expect(t).toMatchObject({ status: 'dayOff', date: day(1), session: null, next: { slug: AKI }, day: { minutes: 0, set: true, resumes: day(2) } });
     expect(workOf(t as never)).toBeNull();
     expect((t.week.days as Json[]).find((d) => d.date === day(1))).toMatchObject({ off: true, active: false });
     // The doctor beside her, with no day set, is asked for her topic as on any day.

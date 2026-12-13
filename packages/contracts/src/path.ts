@@ -123,10 +123,12 @@ export type TodayTopic = z.infer<typeof TodayTopic>;
  *
  * `status`: `ready` a session to start (the first unread topic: the plan lays what is unread from today, so it is
  * today's whenever nothing was finished today); `doneToday` something was finished today and today's time holds no
- * further topic (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
+ * further topic (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished;
+ * `dayOff` the doctor set today off (Your weeks, D-53): no session, `next` is the topic the plan picks up with on
+ * `day.resumes` (a head start), and the day stays a day off whatever is read on it.
  */
 export const Today = z.object({
-  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
+  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone', 'dayOff']),
   /** The doctor's date today, in their device's time zone (sent with onboarding and the reminder; India before either). */
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative(), monthsLeft: z.number().int().nonnegative() }),
@@ -152,7 +154,7 @@ export const Today = z.object({
    * well as in `session.recall` so a doctor with no topic left today can still reach their due cards.
    */
   recall: z.object({ cards: z.number().int().nonnegative(), minutes: z.number().int().nonnegative(), answered: z.number().int().nonnegative() }).nullable(),
-  /** With `doneToday`: tomorrow's topic, which the doctor may start now as an extra. */
+  /** With `doneToday`: tomorrow's topic; with `dayOff`: the topic the plan picks up with. Either may be started now as an extra. */
   next: TodayTopic.nullable(),
   /** True until the doctor finishes their first topic ("No recall yet. Cards start after your first topic."). */
   firstDay: z.boolean(),
@@ -183,6 +185,8 @@ export const Today = z.object({
    * day off whatever is read on it. Always sent; optional here only until the app's own fixtures carry it.
    */
   day: z.object({ minutes: z.number().int().nonnegative(), set: z.boolean(), resumes: z.iso.date().nullable() }).optional(),
+  /** On a day off: a topic was finished today, so it was read ahead ("You read ahead today."). Always sent; optional for older fixtures. */
+  readAhead: z.boolean().optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),

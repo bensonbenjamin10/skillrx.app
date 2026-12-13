@@ -265,17 +265,16 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
 - **What the settings service owed is built** (R1-55, "Your weeks" below): `set` only up to the exam date; `firsts`
   oldest first with a part resolved to its topics' slugs; the Library browsing another subject passes no `firsts`;
   the switch preview keeps the days and drops what was chosen first; engagement sends nothing on a day off; Rx's
-  reason and the Path's pace line have words for a chosen topic and for set days. Still open: `dayOff` on the wire
-  (below), and the preview route.
+  reason and the Path's pace line have words for a chosen topic and for set days. `dayOff` is on the wire since
+  R1-141. Still open: the preview route.
 - **Laying the days (rule 3):** a day off holds nothing and is passed over; a short day holds what fits, a long day
   more. A topic that fills its day runs on through the days its minutes take, a day off among them not counted.
 - **Today:** `Plan.today` is `{ minutes, set, resumes }`: today's reading time, whether it differs from the daily
   time, and on a day off the next day with reading time. On a day off nothing is laid on today and the status is
   `dayOff`, whatever is read on it; `current` is the next unread topic. The order is `noTopics`, `pathDone`,
-  `dayOff`, `doneToday`, `ready`. **`dayOff` is not on the wire yet**: Today and the Path send it as `doneToday`
-  with the next topic (`wireStatus`, `today.ts`), and Today's `day.minutes` is 0. The flip belongs with the app's
-  day-off card (boards approved, D-53), in one PR: add `dayOff` to the status enums of `Today` and `PathPlan`,
-  delete `wireStatus`, and send `next` for `dayOff` too. No doctor can set a day before the app's sheet ships.
+  `dayOff`, `doneToday`, `ready`. Today and the Path send `dayOff` as it is (R1-141, D-53), with `next` the topic
+  the plan picks up with on `day.resumes` (the app's head start), and Today's `day.minutes` is 0. The app shows the
+  day card "A day off, as you planned", the short/long-day kicker and the week's rest mark.
 - **The count (rule 5), day by day at that day's minutes:**
   - A day off asks nothing and counts for no note in hand. What is read on it is extra: the first topics read take
     one owed topic off each (by the topic, whatever its length), and the rest is banked: a note that was in hand
@@ -325,7 +324,7 @@ at f1c76f6; delete both with the first change that is meant to move a plan witho
     when it is later taken in hand it is owed a second time after its days (review of PR 78, N1).
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
-plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
+plan), `pathDone` or `dayOff` (a day the doctor set off; `readAhead` once a topic was finished on it). `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
 doctor's pace (not the daily budget); `session.recall` is learning's recall step (`RecallService.forToday`, read only: the cards still to rate today, or that today's session would hold, and their minutes, which `session.minutes` then includes), or null when none are still to rate. Today's top-level `recall` is the same count plus `answered` (ratings given in today's recall session), whatever the session holds: Today shows recall done (a tick) when `cards` is 0 and `answered` is not, and a doctor with no topic left today still reaches due cards from it ("Do your N due cards"); null when nothing is due and nothing was rated today. Both are null while `RECALL_IN_TODAY` is off; it is **on by default** since the Recall screens exist (R1-07), and kept as a switch so recall can be taken off Today (`false`); `questions` is null until the question bank exists; `reason` is Rx's sentence (taster, high-yield for the doctor's exam, or book order). `progress`
 counts the path's topics done and its percent (every published topic; never a week's) and says the week of the plan (`week`, of `weeks` to the exam). It lists no topics: the week's list is the Path's (`GET /v1/path/plan`), and `topics`, `earlier`, `more` and `thisWeek` left the contract with the catch-up plan (R1-42; they had no reader in the app since R1-41). At every size Today's card (board TodayPhoneShortPath, R1-41) shows the path's count ("2 of 5 read"), the path's bar, "Week 2 of your plan · first mock Sun 3 Jan" ("Path complete" once the path is finished) and "See your whole path ›", which opens the Path tab, where the weeks are listed; with nothing published it is not drawn (design pass on PR 61, W2). That card reads `topicsDone`, `topicsTotal`, `percent`, `week` and `firstMock` only; `week` marks the days (Mon–Sun, doctor's time zone) with
 any reading, answer or finish (`ProgressService.activeDates`, cut into days in JS so a zone the database lacks cannot
@@ -403,6 +402,9 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
     before it answers `BAD_RESPONSE` on the Path and Your weeks for a doctor with a set day. No screen can set a
     day yet and no store build exists, so core and the learner web ship together from main; once a store build is
     out, a change like this needs the app first.
+  - The same holds for the status enums of `Today` and `PathPlan` (strict): `dayOff` went on the wire with the app
+    that shows it (R1-141), and an app built before it would answer `BAD_RESPONSE` on Today for a doctor on a day
+    off. Any later status ships in the app first, once a store build is out.
   - Free reading set above a daily time (30 free, 15 a day, a day set to 60; one setting, no release): the row
     says "30 min for now.", the sentence names "30 min on Sun 20 Dec", Today says a long day, and Clear takes
     that day with the rest, because the sentence it sits beside names it.
