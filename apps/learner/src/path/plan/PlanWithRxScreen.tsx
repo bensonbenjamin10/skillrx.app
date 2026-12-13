@@ -20,6 +20,7 @@ import { PreviewStep } from './PreviewStep';
 import { type PlanStart, usePlanFlow } from './usePlanFlow';
 import { previewFailure } from './usePreview';
 import { QuestionFooter } from './QuestionFooter';
+import { QuestionRx } from './QuestionRx';
 
 const close = () => (router.canGoBack() ? router.back() : router.replace('/path'));
 const FIRST_WEEKS = 3;
@@ -130,7 +131,22 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
   const line = f.step === 'minutes' ? (shownVariant?.line ?? null) : (p?.line ?? null);
   const quiet = f.step === 'minutes' && f.minutes === null;
   return (
-    <PlanFrame title="Plan with Rx" mark step={n} onClose={close} footer={<QuestionFooter backLabel={leaves ? 'Cancel' : 'Back'} nextLabel={f.step === 'first' ? 'See the change' : 'Next'} canNext={canNext} onBack={back} onNext={next} />}>
+    <PlanFrame
+      title="Plan with Rx"
+      mark
+      step={n}
+      onClose={close}
+      footer={<QuestionFooter backLabel={leaves ? 'Cancel' : 'Back'} nextLabel={f.step === 'first' ? 'See the change' : 'Next'} canNext={canNext} onBack={back} onNext={next} />}
+      below={
+        <QuestionRx
+          line={line}
+          working={!quiet && (f.preview.state === 'loading' || (!!ready && !fresh))}
+          failed={failed?.text ?? null}
+          onRetry={failed?.cause === 'moved' ? f.startOver : failed?.cause === 'stale' ? pickAgain : f.previewAgain}
+          tooMany={tooMany}
+        />
+      }
+    >
       <PlanQuestion
         flow={f}
         options={options}
@@ -138,12 +154,7 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
         onLater={shownWeeks < weeksAvailable(options, anchor) ? () => setShownWeeks((w) => w + 4) : null}
         daysLabel={p?.days?.label ?? null}
         start={start}
-        line={line}
-        working={!quiet && (f.preview.state === 'loading' || (!!ready && !fresh))}
-        failed={failed?.text ?? null}
-        onRetry={failed?.cause === 'moved' ? f.startOver : failed?.cause === 'stale' ? pickAgain : f.previewAgain}
         onPlans={() => setPlans(true)}
-        tooMany={tooMany}
       />
       {plansSheet}
     </PlanFrame>

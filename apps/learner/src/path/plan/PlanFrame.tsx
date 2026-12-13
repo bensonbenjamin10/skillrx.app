@@ -13,6 +13,8 @@ interface Props {
   onClose: () => void;
   footer: ReactNode;
   overlay?: ReactNode;
+  /** Rx's line on the answer: under the question, and on a tablet and the web outside the part that scrolls. */
+  below?: ReactNode;
   children: ReactNode;
 }
 
@@ -21,16 +23,22 @@ interface Props {
  * steps as dots (the current one long); the question; and its two buttons at the foot. One frame at every size: a
  * phone edge to edge, a tablet and the web the form's centred card.
  */
-export function PlanFrame({ title, mark, step, onClose, footer, overlay, children }: Props) {
+export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, children }: Props) {
   // A phone scrolls the page over its pinned buttons. On a tablet and the web the card stays inside the window and only
   // the part between the bar and the buttons scrolls, so Cancel and Next are always in view (design pass, 14 Dec).
   const fits = useLayout('form').layoutClass !== 'phone';
   const body = fits ? (
-    <ScrollView style={styles.part} contentContainerStyle={styles.partInner} keyboardShouldPersistTaps="handled">
-      {children}
-    </ScrollView>
+    <>
+      <ScrollView style={styles.part} contentContainerStyle={styles.partInner} keyboardShouldPersistTaps="handled">
+        {children}
+      </ScrollView>
+      {below ? <View style={styles.below}>{below}</View> : null}
+    </>
   ) : (
-    children
+    <>
+      {children}
+      {below ? <View style={styles.below}>{below}</View> : null}
+    </>
   );
   return (
     <Screen kind="form" card footer={footer} overlay={overlay} scroll={!fits}>
@@ -58,6 +66,7 @@ const styles = StyleSheet.create({
   big: { fontSize: type.title.size, lineHeight: type.title.line },
   part: { flexShrink: 1, minHeight: 0, marginHorizontal: -4 },
   partInner: { paddingHorizontal: 4 },
+  below: { marginTop: space.lg },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginBottom: space.lg },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.control },
   dotOn: { width: 22, backgroundColor: color.teal },

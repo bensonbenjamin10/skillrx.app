@@ -1,12 +1,10 @@
-import { WEEKS_MAX_ENTRIES, type WeeksOptions } from '@skillrx/contracts';
+import type { WeeksOptions } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
-import { StatusStrip } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { DaysStep } from './DaysStep';
 import { FirstStep } from './FirstStep';
 import { dayWords, type WeekRow } from './flow';
 import { MinutesStep } from './MinutesStep';
-import { RxBox } from './RxBox';
 import type { PlanStart, usePlanFlow } from './usePlanFlow';
 
 interface Props {
@@ -17,13 +15,7 @@ interface Props {
   /** "Tue 15, Wed 16 and Thu 17 Dec": the server's names for the days picked. */
   daysLabel: string | null;
   start: PlanStart;
-  line: string | null;
-  working: boolean;
-  failed: string | null;
-  onRetry: () => void;
   onPlans: () => void;
-  /** The days picked need more entries than a body may hold (L1). */
-  tooMany: boolean;
 }
 
 const TITLE = { days: 'Which days are different?', minutes: 'How long on those days?', first: 'Anything you want first?' } as const;
@@ -32,9 +24,10 @@ const mockLabel = (d: string | null): string | null => (d ? `First mock, ${dayWo
 
 /**
  * One of the three questions (boards PlanAsk1Phone, PlanAskPhone, PlanAskFreePhone, PlanAsk3Phone): "Question N of
- * 3", the question, what it is about, its choices, and Rx's sentence on what the answer would do.
+ * 3", the question, what it is about and its choices. Rx's sentence on what the answer would do is the frame's
+ * `below` (QuestionRx), so a tablet keeps it in view beside the buttons.
  */
-export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start, line, working, failed, onRetry, onPlans, tooMany }: Props) {
+export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start, onPlans }: Props) {
   const step = f.step === 'final' ? 'first' : f.step;
   const n = step === 'days' ? 1 : step === 'minutes' ? 2 : 3;
   // A cut row's Change says the row's own words under the question (D-67 rule 7).
@@ -55,9 +48,6 @@ export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start
       ) : (
         <FirstStep options={options} picked={f.first} onPick={f.setFirst} />
       )}
-      {tooMany ? <Text style={styles.sub}>{`That is more than Rx can set at once. Pick days that sit together, at most ${WEEKS_MAX_ENTRIES} runs.`}</Text> : null}
-      {failed ? <StatusStrip text={failed} action={{ label: 'Try again', onPress: onRetry }} /> : null}
-      {!failed && (line || working) ? <RxBox text={line} working={working} /> : null}
     </View>
   );
 }
