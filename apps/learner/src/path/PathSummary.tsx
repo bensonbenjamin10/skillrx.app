@@ -46,7 +46,7 @@ export function PathSummary({ plan, phone, onChange, onClearWeeks, clearing = fa
       ) : null}
       {onChange || (weeksLine && onClearWeeks) ? (
         <View style={styles.actions}>
-          {onChange ? <Button variant="link" label="Change this ›" accessibilityLabel="Change your weeks with Rx" onPress={onChange} /> : null}
+          {onChange ? <Button variant="link" label="Change this ›" accessibilityLabel="Change your weeks with Rx" onPress={onChange} disabled={clearing} /> : null}
           {weeksLine && onClearWeeks ? <Button variant="link" label="Clear" accessibilityLabel="Clear your weeks" accessibilityHint="Your set days go back to your daily time." colors={{ text: color.ink }} onPress={onClearWeeks} disabled={clearing} /> : null}
         </View>
       ) : null}

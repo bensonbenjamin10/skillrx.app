@@ -1,10 +1,10 @@
-import type { WeeksOptions } from '@skillrx/contracts';
+import { WEEKS_MAX_ENTRIES, type WeeksOptions } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
 import { StatusStrip } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { DaysStep } from './DaysStep';
 import { FirstStep } from './FirstStep';
-import type { WeekRow } from './flow';
+import { dayWords, type WeekRow } from './flow';
 import { MinutesStep } from './MinutesStep';
 import { RxBox } from './RxBox';
 import type { PlanStart, usePlanFlow } from './usePlanFlow';
@@ -22,21 +22,19 @@ interface Props {
   failed: string | null;
   onRetry: () => void;
   onPlans: () => void;
+  /** The days picked need more entries than a body may hold (L1). */
+  tooMany: boolean;
 }
 
 const TITLE = { days: 'Which days are different?', minutes: 'How long on those days?', first: 'Anything you want first?' } as const;
 
-const mockLabel = (d: string | null): string | null => {
-  if (!d) return null;
-  const at = new Date(`${d}T00:00:00Z`);
-  return `First mock, ${at.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}`;
-};
+const mockLabel = (d: string | null): string | null => (d ? `First mock, ${dayWords(d)}` : null);
 
 /**
  * One of the three questions (boards PlanAsk1Phone, PlanAskPhone, PlanAskFreePhone, PlanAsk3Phone): "Question N of
  * 3", the question, what it is about, its choices, and Rx's sentence on what the answer would do.
  */
-export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start, line, working, failed, onRetry, onPlans }: Props) {
+export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start, line, working, failed, onRetry, onPlans, tooMany }: Props) {
   const step = f.step === 'final' ? 'first' : f.step;
   const n = step === 'days' ? 1 : step === 'minutes' ? 2 : 3;
   // A cut row's Change says the row's own words under the question (D-67 rule 7).
@@ -51,13 +49,15 @@ export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start
         {sub ? <Text style={styles.sub}>{sub}</Text> : null}
       </View>
       {step === 'days' ? (
-        <DaysStep weeks={grid} picked={new Set(f.days)} onToggle={f.toggleDay} dailyMinutes={options.dailyMinutes} firstMock={options.firstMock} firstMockLabel={mockLabel(options.firstMock)} onLater={onLater} />
+        <DaysStep weeks={grid} picked={new Set(f.days)} onToggle={f.toggleDay} dailyMinutes={options.dailyMinutes} firstMockLabel={mockLabel(options.firstMock)} onLater={onLater} />
       ) : step === 'minutes' ? (
         <MinutesStep choices={options.minutes} picked={f.minutes} onPick={f.setMinutes} note={options.note} onPlans={onPlans} />
       ) : (
         <FirstStep options={options} picked={f.first} onPick={f.setFirst} />
       )}
-      {failed ? <StatusStrip text={failed} action={{ label: 'Try again', onPress: onRetry }} /> : line || working ? <RxBox text={line} working={working} /> : null}
+      {tooMany ? <Text style={styles.sub}>{`That is more than Rx can set at once. Pick days that sit together, at most ${WEEKS_MAX_ENTRIES} runs.`}</Text> : null}
+      {failed ? <StatusStrip text={failed} action={{ label: 'Try again', onPress: onRetry }} /> : null}
+      {!failed && (line || working) ? <RxBox text={line} working={working} /> : null}
     </View>
   );
 }

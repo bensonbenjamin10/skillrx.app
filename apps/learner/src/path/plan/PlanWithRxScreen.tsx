@@ -1,9 +1,10 @@
 import { ApiCallError } from '@skillrx/api-client';
-import { color, font, space, type } from '@skillrx/tokens';
-import { Button, ButtonRow, Screen, StatusStrip } from '@skillrx/ui';
+import { WEEKS_MAX_ENTRIES } from '@skillrx/contracts';
+import { color, font, type } from '@skillrx/tokens';
+import { Screen } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { useSubscribe } from '../../checkout/useSubscribe';
 import { leaveApplied } from '../../me/weeks/useWeeksWrite';
 import { PlansSheet } from '../../meter/PlansSheet';
@@ -12,22 +13,24 @@ import { network } from '../../network/status';
 import { FrameTop } from '../../onboarding/FrameTop';
 import { StateView } from '../../onboarding/StateView';
 import { useSession } from '../../session/context';
-import { daysGrid, stepNumber, weeksAvailable } from './flow';
+import { daysGrid, stepNumber, tooManyDays, weeksAvailable } from './flow';
 import { PlanFrame } from './PlanFrame';
 import { PlanQuestion } from './PlanQuestion';
-import { PreviewBody } from './PreviewBody';
+import { PreviewStep } from './PreviewStep';
 import { type PlanStart, usePlanFlow } from './usePlanFlow';
+import { previewFailure } from './usePreview';
+import { QuestionFooter } from './QuestionFooter';
 
 const close = () => (router.canGoBack() ? router.back() : router.replace('/path'));
 const FIRST_WEEKS = 3;
 
-type Applying = { state: 'idle' } | { state: 'busy' } | { state: 'failed'; text: string; moved: boolean };
+export type Applying = { state: 'idle' } | { state: 'busy' } | { state: 'failed'; text: string; cause: 'offline' | 'moved' | 'stale' | 'other' | 'plans' };
 
 /**
  * Plan with Rx (boards PlanAsk*, PlanPreviewPhone, PlanStates; D-53, D-67): three questions, then what would change,
  * then Apply. Rx only proposes; the doctor applies (ADR-0018). Every sentence is the server's preview; the app adds
- * the questions, the headings and the buttons. Apply goes back to where she came from, which says "Your weeks are
- * changed." with Undo.
+ * the questions, the headings and the buttons. Nothing acts on an answer to an earlier question (`fresh`). Apply goes
+ * back to where she came from, which says "Your weeks are changed." with Undo.
  */
 export function PlanWithRxScreen({ start }: { start: PlanStart }) {
   usePageTitle('Plan with Rx');
@@ -36,12 +39,18 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
   const [shownWeeks, setShownWeeks] = useState(FIRST_WEEKS);
   const [plans, setPlans] = useState(false);
   const [applying, setApplying] = useState<Applying>({ state: 'idle' });
-  const subscribe = useSubscribe(useCallback(() => {
-    setPlans(false);
-    f.readAgain();
-  }, [f]));
+  const readAgain = f.readAgain;
+  const subscribe = useSubscribe(
+    useCallback(() => {
+      setPlans(false);
+      setApplying({ state: 'idle' });
+      readAgain();
+    }, [readAgain]),
+  );
   const options = f.weeks?.options ?? null;
-  const grid = useMemo(() => (options && f.load.state === 'ready' ? daysGrid(options, shownWeeks, f.load.week) : []), [options, shownWeeks, f.load]);
+  const anchor = f.load.state === 'ready' ? f.load.anchor : null;
+  const grid = useMemo(() => (options ? daysGrid(options, shownWeeks, anchor) : []), [options, shownWeeks, anchor]);
+  const plansSheet = <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />;
 
   if (f.load.state !== 'ready' || !f.weeks || !options)
     return (
@@ -51,48 +60,61 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
       </Screen>
     );
 
-  const p = f.preview.state === 'ready' ? f.preview.preview : null;
+  const ready = f.preview.state === 'ready' ? f.preview : null;
+  const p = ready?.preview ?? null;
+  const fresh = !!ready?.fresh;
   const failed = f.preview.state === 'failed' ? f.preview : null;
-  const variant = p?.variants && f.minutes !== null ? (p.variants.find((v) => v.minutes === f.minutes) ?? null) : null;
+  // A pick that went (WEEKS_STALE): back to question 3 with nothing picked first (review M2).
+  const pickAgain = () => {
+    f.setFirst(null);
+    f.setStep('first');
+  };
 
   if (f.step === 'final') {
     const apply = async () => {
-      if (!p) return;
+      if (!p || !fresh) return;
       setApplying({ state: 'busy' });
       try {
         const w = await client.path.putWeeks({ settings: p.settings, version: p.version });
         leaveApplied(w);
         close();
       } catch (e) {
-        const moved = e instanceof ApiCallError && (e.code === 'PLAN_CHANGED' || e.code === 'WEEKS_STALE');
-        setApplying({ state: 'failed', moved, text: !network.online() ? 'You’re offline. Your plan hasn’t changed.' : moved ? 'Your plan changed on another device, so this preview is out of date.' : 'Couldn’t apply. Your plan hasn’t changed.' });
+        if (e instanceof ApiCallError && e.code === 'NEEDS_SUBSCRIPTION') return setApplying({ state: 'failed', cause: 'plans', text: 'A longer day needs a subscription. Your plan hasn’t changed.' });
+        const why = previewFailure(e, network.online());
+        setApplying({ state: 'failed', cause: why.cause, text: why.cause === 'other' ? 'Couldn’t apply. Your plan hasn’t changed.' : why.text });
       }
     };
-    const busy = applying.state === 'busy';
-    const footer =
-      applying.state === 'failed' && applying.moved ? (
-        <Button label="See the new preview" onPress={() => { setApplying({ state: 'idle' }); f.readAgain(); f.previewAgain(); }} />
-      ) : p && !p.changed ? (
-        <Button label="Done" variant="secondary" onPress={close} />
-      ) : (
-        <View style={styles.foot}>
-          <Button variant="link" label="Change what I said" onPress={() => f.setStep('days')} disabled={busy} />
-          <ButtonRow>
-            <Button variant="secondary" label="Keep my plan" onPress={close} disabled={busy} />
-            <Button label={applying.state === 'failed' ? 'Try again' : busy ? 'Applying…' : 'Apply'} busy={busy} disabled={!p} onPress={() => void apply()} />
-          </ButtonRow>
-        </View>
-      );
     return (
-      <PlanFrame title="Here’s what would change" mark={false} step={null} onClose={close} footer={footer}>
-        {applying.state === 'failed' ? <StatusStrip text={applying.text} /> : failed ? <StatusStrip text={failed.text} action={{ label: 'Try again', onPress: f.previewAgain }} /> : null}
-        {p ? <PreviewBody preview={p} /> : <Text style={styles.lede}>Rx is working out your weeks…</Text>}
-      </PlanFrame>
+      <PreviewStep
+        preview={p}
+        fresh={fresh}
+        failed={failed}
+        applying={applying}
+        minutes={f.minutes}
+        onClose={close}
+        onApply={() => void apply()}
+        onRetry={f.previewAgain}
+        onStartOver={() => {
+          setApplying({ state: 'idle' });
+          f.startOver();
+        }}
+        onPickAgain={() => {
+          setApplying({ state: 'idle' });
+          pickAgain();
+        }}
+        onPlans={() => setPlans(true)}
+        onTakeAlternative={(s) => f.setChosen(s)}
+        onChangeWhatISaid={() => f.setStep(start.kind === 'first' || !f.days.length ? 'first' : 'days')}
+        sheet={plansSheet}
+      />
     );
   }
 
   const n = stepNumber(f.step);
-  const back = () => (f.step === 'days' || (f.step === 'first' && start.kind === 'first') ? close() : f.setStep(f.step === 'first' ? 'minutes' : 'days'));
+  const leaves = f.step === 'days' || (start.kind === 'first' && f.step === 'first');
+  const back = () => (leaves ? close() : f.setStep(f.step === 'first' ? 'minutes' : 'days'));
+  const variant = fresh && p?.variants && f.minutes !== null ? (p.variants.find((v) => v.minutes === f.minutes) ?? null) : null;
+  const tooMany = f.step === 'days' && tooManyDays(f.days, WEEKS_MAX_ENTRIES);
   const next = () => {
     if (f.step === 'days') return f.setStep('minutes');
     if (f.step === 'minutes') {
@@ -101,35 +123,31 @@ export function PlanWithRxScreen({ start }: { start: PlanStart }) {
     }
     return f.setStep('final');
   };
-  const canNext = f.step === 'days' ? f.days.length > 0 : f.step === 'minutes' ? !!variant && variant.allowed : f.preview.state !== 'loading' || !!p;
-  const footer = (
-    <ButtonRow>
-      <Button variant="secondary" label={n === 1 || (f.step === 'first' && start.kind === 'first') ? 'Cancel' : 'Back'} onPress={back} />
-      <Button label={f.step === 'first' ? 'See the change' : 'Next'} disabled={!canNext} onPress={next} />
-    </ButtonRow>
-  );
-  const line = f.step === 'minutes' ? (variant?.line ?? p?.line ?? null) : (p?.line ?? null);
+  const canNext = f.step === 'days' ? f.days.length > 0 && !tooMany : f.step === 'minutes' ? !!variant && variant.allowed : true;
+  // At question 2 the chosen chip's own line; while its answer is on its way, the last words stay.
+  const shownVariant = p?.variants && f.minutes !== null ? p.variants.find((v) => v.minutes === f.minutes) : null;
+  const line = f.step === 'minutes' ? (shownVariant?.line ?? p?.line ?? null) : (p?.line ?? null);
   return (
-    <PlanFrame title="Plan with Rx" mark step={n} onClose={close} footer={footer}>
+    <PlanFrame title="Plan with Rx" mark step={n} onClose={close} footer={<QuestionFooter backLabel={leaves ? 'Cancel' : 'Back'} nextLabel={f.step === 'first' ? 'See the change' : 'Next'} canNext={canNext} onBack={back} onNext={next} />}>
       <PlanQuestion
         flow={f}
         options={options}
         grid={grid}
-        onLater={shownWeeks < weeksAvailable(options) ? () => setShownWeeks((w) => w + 4) : null}
+        onLater={shownWeeks < weeksAvailable(options, anchor) ? () => setShownWeeks((w) => w + 4) : null}
         daysLabel={p?.days?.label ?? null}
         start={start}
         line={line}
-        working={f.preview.state === 'loading'}
+        working={f.preview.state === 'loading' || (!!ready && !fresh)}
         failed={failed?.text ?? null}
-        onRetry={f.previewAgain}
+        onRetry={failed?.cause === 'moved' ? f.startOver : failed?.cause === 'stale' ? pickAgain : f.previewAgain}
         onPlans={() => setPlans(true)}
+        tooMany={tooMany}
       />
-      <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />
+      {plansSheet}
     </PlanFrame>
   );
 }
 
 const styles = StyleSheet.create({
   lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
-  foot: { gap: space.xs },
 });

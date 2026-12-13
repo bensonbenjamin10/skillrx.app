@@ -34,7 +34,8 @@ export function withoutRow(settings: WeeksSettings, row: WeeksRow): WeeksSetting
 }
 
 /** The toast after one row's Clear, with Undo (as Saved's Remove). */
-export const clearedToast = (row: WeeksRow): string => (row.kind === 'first' ? `${row.label} is no longer first.` : `${row.label} is back to your daily time.`);
+export const clearedToast = (row: WeeksRow): string =>
+  row.kind === 'first' ? `${row.label} is no longer first.` : `${row.label} ${row.run.from === row.run.to ? 'is' : 'are'} back to your daily time.`;
 
 /** The toast after Path's Clear (board "Your weeks cleared"), or when the server cleared nothing (D-67 rule 10). */
 export const pathClearedToast = (dailyMinutes: number, changed: boolean): string =>

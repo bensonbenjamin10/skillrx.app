@@ -2,13 +2,13 @@ import type { PreviewWeeksBody, WeekMinutes, Weeks, WeeksFirst, WeeksSettings } 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { onboardingError } from '../../onboarding/errors';
 import { useSession } from '../../session/context';
-import { asEntries, datesOf, type PlanStep, withFirst } from './flow';
+import { anchorOf, asEntries, datesOf, type PlanStep, type WeekAnchor, withFirst } from './flow';
 import { usePreview } from './usePreview';
 
 /** Where the questions start: Path's "Change this" (question 1), a day row's Change (question 2), Read first's (3). */
 export type PlanStart = { kind: 'days' } | { kind: 'row'; from: string; to: string } | { kind: 'first' };
 
-type Load = { state: 'loading' } | { state: 'failed'; message: string } | { state: 'ready'; weeks: Weeks | null; week: number };
+type Load = { state: 'loading' } | { state: 'failed'; message: string } | { state: 'ready'; weeks: Weeks | null; anchor: WeekAnchor | null };
 
 /**
  * The state of Plan with Rx: the doctor's settings as they stand (read once), the answers so far, and Rx's answer to
@@ -31,7 +31,7 @@ export function usePlanFlow(start: PlanStart) {
     Promise.all([client.path.weeks(), client.path.plan()])
       .then(([{ weeks }, { plan }]) => {
         if (!live) return;
-        setLoad({ state: 'ready', weeks, week: plan?.week ?? 1 });
+        setLoad({ state: 'ready', weeks, anchor: plan && weeks ? anchorOf(plan.weeks, weeks.options.today) : null });
         if (!weeks) return;
         setFirst((f) => (f === undefined ? weeks.settings.first : f));
         // A day row's Change starts on its minutes, unless the row is cut: what is set cannot be picked now (D-67 rule 7).
@@ -82,8 +82,21 @@ export function usePlanFlow(start: PlanStart) {
     setFirst,
     preview,
     previewAgain: useCallback(() => setPreviewAttempt((n) => n + 1), []),
-    /** Read the settings again (they moved): the answers stay, the preview is laid over the new version. */
-    readAgain: useCallback(() => setAttempt((n) => n + 1), []),
+    /**
+     * The settings moved under her (another device): read them again and build the change afresh over them, so Apply
+     * never writes back what the other device changed (review H2). The days and minutes she picked stay; question 2
+     * asks again for its choices over the new settings, and she goes on from there.
+     */
+    startOver: useCallback(() => {
+      setChosen(null);
+      setStep((s) => (days.length ? 'minutes' : s === 'final' ? 'first' : s));
+      setAttempt((n) => n + 1);
+    }, [days.length]),
+    /** Read the settings and options again (after a subscription): the same answers, asked again. */
+    readAgain: useCallback(() => {
+      setAttempt((n) => n + 1);
+      setPreviewAttempt((n) => n + 1);
+    }, []),
     retry,
   };
 }

@@ -63,11 +63,11 @@ export function YourWeeksScreen() {
   return (
     // The page's one card is Your weeks itself (as in Me on the boards), so the column is not put on a card of its own.
     <Screen kind="form" card={!weeks} overlay={overlay}>
-      <FrameTop onBack={back} />
+      <FrameTop onBack={back} brand />
       <View style={styles.gap} />
       {weeks ? (
         <>
-          <YourWeeksCard weeks={weeks.yourWeeks} busy={write.busy} onChange={(row) => router.push(changeHref(row) as Href)} onClear={clear} onPlans={() => setPlans(true)} />
+          <YourWeeksCard weeks={weeks.yourWeeks} busy={write.busy} onChange={(row) => router.push(changeHref(row) as Href)} onSet={() => router.push('/plan-with-rx')} onClear={clear} onPlans={() => setPlans(true)} />
           <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />
         </>
       ) : (

@@ -47,7 +47,8 @@ describe('Your weeks rows', () => {
   it('says what a Clear did', () => {
     const [first, run] = rowsOf(weeks);
     expect(clearedToast(first!)).toBe('Neurology is no longer first.');
-    expect(clearedToast(run!)).toBe('Tue 15 to Thu 17 Dec is back to your daily time.');
+    expect(clearedToast(run!)).toBe('Tue 15 to Thu 17 Dec are back to your daily time.');
+    expect(clearedToast(rowsOf(weeks)[2]!)).toBe('Fri 18 Dec is back to your daily time.');
     expect(pathClearedToast(30, true)).toBe('Your weeks are back to 30 min a day.');
     expect(pathClearedToast(30, false)).toBe('Nothing was cleared.');
   });

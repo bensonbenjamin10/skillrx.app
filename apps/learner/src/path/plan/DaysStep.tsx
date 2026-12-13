@@ -8,7 +8,6 @@ interface Props {
   picked: ReadonlySet<string>;
   onToggle: (date: string) => void;
   dailyMinutes: number;
-  firstMock: string | null;
   firstMockLabel: string | null;
   /** More weeks can be shown ("Later dates ›"). */
   onLater: (() => void) | null;
@@ -47,7 +46,7 @@ export function DaysStep({ weeks, picked, onToggle, dailyMinutes, firstMockLabel
 }
 
 function Day({ cell, on, onPress }: { cell: DayCell; on: boolean; onPress: () => void }) {
-  const name = cell.today ? `Today, ${cell.day}` : `${cell.weekday} ${cell.day}`;
+  const name = cell.today ? `Today, ${cell.day} ${cell.month}` : `${cell.weekday} ${cell.day} ${cell.month}`;
   return (
     <Pressable
       accessibilityRole="checkbox"
