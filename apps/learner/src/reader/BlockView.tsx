@@ -12,7 +12,9 @@ import { ImageView } from './blocks/media/ImageView';
 import { LabelledImageView } from './blocks/media/LabelledImageView';
 import { VideoView } from './blocks/media/video/VideoView';
 import { Prose } from './blocks/Prose';
-import { RxBlockMarks } from './rx/RxBlockMarks';
+import { BLOCK_SPACE } from './rx/ring';
+import { RxBlockRing } from './rx/RxBlockRing';
+import { useRingLit } from './rx/select';
 import { TableView } from './blocks/TableView';
 
 interface Props {
@@ -28,11 +30,16 @@ interface Props {
 
 /** One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here. */
 export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props) {
+  // Rx's number stands where the margin mark is: the mark steps aside while the block's ring is lit.
+  const ringed = useRingLit(b.id);
   return (
     <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
-      <MarginMark mark={mark} />
-      <RxBlockMarks block={b} />
-      {render(b, pageRef, question)}
+      <MarginMark mark={ringed ? undefined : mark} />
+      {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
+      <View>
+        {render(b, pageRef, question)}
+        <RxBlockRing block={b} />
+      </View>
     </View>
   );
 }
@@ -74,4 +81,4 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
 }
 
 // Padding, not margin, so each block's measured height includes the space after it.
-const styles = StyleSheet.create({ block: { position: 'relative', paddingBottom: 14 } });
+const styles = StyleSheet.create({ block: { position: 'relative', paddingBottom: BLOCK_SPACE } });

@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { connect, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { COMPANY, GRIEVANCE_OFFICER, SUPPORT_EMAIL, TERMS_VERSION } from '@skillrx/contracts';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PRIVACY_URL } from './sign-in/useTerms';
 
@@ -25,6 +25,21 @@ describe('the legal pages', () => {
       expect(html, path).toContain('<html lang="en">');
       expect(html, path).toMatch(path.startsWith('/terms/') ? /<h1>Terms of use<\/h1>/ : /<h1>Privacy policy<\/h1>/);
       if (path.startsWith('/terms/')) expect(html, path).toContain(`Version ${path.slice('/terms/'.length)}`);
+    }
+  });
+
+  it('states the company and support facts exactly as @skillrx/contracts holds them, and no other address', () => {
+    for (const [path, file] of Object.entries(pages)) {
+      const html = readFileSync(join(app, 'public', file), 'utf8');
+      expect(html, path).toContain(COMPANY.legalName);
+      expect(html, path).toContain(COMPANY.address);
+      expect(html, path).toContain(`href="mailto:${SUPPORT_EMAIL}"`);
+      expect(html, path).toContain(`${GRIEVANCE_OFFICER.name}, at <a href="mailto:${GRIEVANCE_OFFICER.email}">`);
+      expect(html, path).toContain(GRIEVANCE_OFFICER.hours);
+      expect(html, path).toContain(GRIEVANCE_OFFICER.acknowledgeWithin);
+      const emails = new Set(html.match(/[\w.+-]+@[\w-]+\.[\w.]+/g));
+      expect([...emails].sort(), path).toEqual([GRIEVANCE_OFFICER.email, SUPPORT_EMAIL].sort());
+      expect(html, path).not.toMatch(/not published yet|placeholder/i);
     }
   });
 });

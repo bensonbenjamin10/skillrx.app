@@ -83,8 +83,8 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
     [media, shownTurn, playClip],
   );
   const select = useMemo<RxSelect>(
-    () => ({ store, asked, tint: t.tealTint, marks: actions.marks, labels: actions.labels, clip, lit, onMark, place: actions.place }),
-    [store, asked, t.tealTint, actions.marks, actions.labels, clip, lit, onMark, actions.place],
+    () => ({ store, asked, tint: t.tealTint, marks: actions.marks, rings: actions.rings, labels: actions.labels, clip, lit, onMark, place: actions.place }),
+    [store, asked, t.tealTint, actions.marks, actions.rings, actions.labels, clip, lit, onMark, actions.place],
   );
   // A phone's sheet steps aside for the walk. When the walk has ended (Done, Stop) the bar that brings the answer back
   // names the question it answers; the marks, and so the step's words, are gone.
