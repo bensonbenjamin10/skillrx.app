@@ -13,6 +13,14 @@ import { ACCOUNTS, type Accounts, type DoctorRow } from '../repository/accounts'
 export class DirectoryService {
   constructor(@Inject(ACCOUNTS) private readonly accounts: Accounts) {}
 
+  /**
+   * True while a doctor with this id has an account; false for an id that never was one, and once the account is
+   * deleted. Billing asks before it opens a plan or an order, so money is never taken for an account that is gone.
+   */
+  async exists(doctorId: string): Promise<boolean> {
+    return (await this.accounts.findById(doctorId)) !== null;
+  }
+
   /** The doctor's public name ("A. Rao, MD"); null when there is no such doctor or they have no display name yet. */
   async publicName(doctorId: string): Promise<string | null> {
     const d = await this.accounts.findById(doctorId);

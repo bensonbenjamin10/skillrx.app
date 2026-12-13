@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { PaymentEvent, PaymentEventKind } from '../../modules/billing';
+import type { EventSummary, PaymentEvent, PaymentEventKind } from '../../modules/billing';
 
 /**
  * Razorpay's signatures (docs: "Payment verification" and "Validate webhooks"), both HMAC-SHA256 in lowercase hex:
@@ -57,6 +57,37 @@ function isFullRefund(payment: Obj, refund: Obj): boolean {
 }
 
 /**
+ * What is kept of a webhook: the ids a dispute is settled on, the amounts, statuses and the event's time. Named field
+ * by field so nothing else of the body can follow: the payment entity also carries the payer's `contact`, `email`,
+ * `vpa`, card, bank and wallet, `acquirer_data` and `notes`, and none of them is recorded. `method` is the kind of
+ * instrument (upi, card), never the instrument.
+ */
+function summaryOf(type: string, body: Obj, e: { orderId: string | null; paymentId: string | null }, payment: Obj, order: Obj, refund: Obj, dispute: Obj): EventSummary {
+  return {
+    event: type,
+    createdAt: num(body.created_at),
+    orderId: e.orderId,
+    paymentId: e.paymentId,
+    amount: num(payment.amount) ?? num(order.amount),
+    currency: str(payment.currency) ?? str(order.currency),
+    status: str(payment.status) ?? str(order.status),
+    method: str(payment.method),
+    errorCode: str(payment.error_code),
+    amountRefunded: num(payment.amount_refunded),
+    refundStatus: str(payment.refund_status),
+    refundId: str(refund.id),
+    refundAmount: num(refund.amount),
+    refundState: str(refund.status),
+    disputeId: str(dispute.id),
+    disputeAmount: num(dispute.amount),
+    disputeState: str(dispute.status),
+    disputeReason: str(dispute.reason_code),
+    disputePhase: str(dispute.phase),
+    disputeRespondBy: num(dispute.respond_by),
+  };
+}
+
+/**
  * A webhook as our PaymentEvent, when its signature over the raw body is right; else null. The event id is the
  * X-Razorpay-Event-Id header (the same on every redelivery), or the body's hash if a delivery lacks it.
  */
@@ -77,12 +108,14 @@ export function parsePaymentWebhook(secret: string, rawBody: Buffer, headers: Re
   const dispute = obj(obj(p.dispute).entity);
   // A refund's or a dispute's own payment id wins: it names the payment the money came back from.
   const paymentId = str(refund.payment_id) ?? str(dispute.payment_id) ?? str(payment.id);
+  const orderId = str(payment.order_id) ?? str(order.id);
   return {
     eventId: header(headers, 'x-razorpay-event-id') ?? `body:${hmacHex('event-id', rawBody)}`,
     type,
     kind: KINDS[type] ?? 'ignored',
-    orderId: str(payment.order_id) ?? str(order.id),
+    orderId,
     paymentId,
     fullRefund: isFullRefund(payment, refund),
+    summary: summaryOf(type, body, { orderId, paymentId }, payment, order, refund, dispute),
   };
 }

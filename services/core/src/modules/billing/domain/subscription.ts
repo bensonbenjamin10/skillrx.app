@@ -66,6 +66,16 @@ export type StoreEventKind =
   | 'transfer'
   | 'ignored';
 
+/**
+ * What is kept of a vendor's webhook event (`billing.payment_events.payload`): a flat, fixed set of fields chosen by
+ * the adapter, enough to settle a dispute with the gateway or the store (ids, amounts, times, statuses). Never a
+ * person's contact, email, payment instrument, app user ids or attributes: the record outlives the account.
+ */
+export type EventSummary = Record<string, string | number | boolean | null>;
+
+/** The store a subscription was bought in (the doctor cancels it there); null when the event does not say. */
+export type StoreName = 'app_store' | 'play_store';
+
 export interface StoreEvent {
   /** The store's event id: a redelivery has the same one and is applied once. */
   eventId: string;
@@ -87,6 +97,10 @@ export interface StoreEvent {
   /** A transfer's app user ids, from and to (empty for every other kind). */
   transferredFrom: string[];
   transferredTo: string[];
+  /** Which store the subscription is in, when the event says (kept on the plan). */
+  store: StoreName | null;
+  /** What is recorded of the event (never the vendor's body). */
+  summary: EventSummary;
 }
 
 /** An entitlement as the store events see it. */
@@ -97,6 +111,7 @@ export interface StoreEntitlement {
   periodEnd: Date;
   willRenew: boolean;
   lastEventAt: Date | null;
+  store: StoreName | null;
 }
 
 export type StoreOutcome =
@@ -126,6 +141,7 @@ export function applyStoreEvent(current: StoreEntitlement | null, e: StoreEvent,
       periodEnd: end,
       willRenew: true,
       lastEventAt: e.at,
+      store: e.store ?? current?.store ?? null,
     };
     const outcome = !current ? 'granted' : end > current.periodEnd ? 'extended' : 'updated';
     return { change: 'write', next, outcome };
@@ -159,4 +175,6 @@ export interface PaymentEvent {
   paymentId: string | null;
   /** A refund: true when the payment is refunded in full (amount refunded reaches the amount). */
   fullRefund: boolean;
+  /** What is recorded of the event (never the vendor's body). */
+  summary: EventSummary;
 }
