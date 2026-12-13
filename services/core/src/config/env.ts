@@ -21,7 +21,7 @@ const Env = z.object({
    * The site the website's sign-in hint cookie is set for (`skillrx.app`: the public site and the app share it). Unset:
    * no hint, and the website's header always offers Sign in. It holds no token (contracts SESSION_HINT_COOKIE).
    */
-  SESSION_HINT_DOMAIN: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, 'SESSION_HINT_DOMAIN is a host name, like skillrx.app').optional(),
+  SESSION_HINT_DOMAIN: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, 'SESSION_HINT_DOMAIN is a host name, like skillrx.app').optional()),
   /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
   /**

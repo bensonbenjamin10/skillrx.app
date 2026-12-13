@@ -21,7 +21,7 @@ export class WebSession {
   private readonly origins: string[];
   private readonly sameSite: string;
   private readonly hintDomain: string | null;
-  constructor(env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE'> & Partial<Pick<Env, 'SESSION_HINT_DOMAIN'>>) {
+  constructor(env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'SESSION_HINT_DOMAIN'>) {
     this.origins = allowedOrigins(env.CORS_ORIGINS);
     this.sameSite = { none: 'None', lax: 'Lax', strict: 'Strict' }[env.AUTH_COOKIE_SAMESITE];
     this.hintDomain = env.SESSION_HINT_DOMAIN ?? null;
