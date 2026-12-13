@@ -32,9 +32,22 @@ export function setShortcutsOn(next: boolean): void {
   for (const tell of listeners) tell();
 }
 
+// Another window of this browser changed the choice: read it again, so two open windows never disagree.
+const onStorage = (e: { key: string | null }): void => {
+  if (e.key !== null && e.key !== KEY) return;
+  on = null;
+  for (const tell of listeners) tell();
+};
+type Win = { addEventListener?: (type: 'storage', fn: typeof onStorage) => void; removeEventListener?: (type: 'storage', fn: typeof onStorage) => void };
+
 const subscribe = (tell: () => void): (() => void) => {
+  const win = Platform.OS === 'web' ? (globalThis as unknown as Win) : null;
+  if (listeners.size === 0) win?.addEventListener?.('storage', onStorage);
   listeners.add(tell);
-  return () => void listeners.delete(tell);
+  return () => {
+    listeners.delete(tell);
+    if (listeners.size === 0) win?.removeEventListener?.('storage', onStorage);
+  };
 };
 
 /** The choice, live: every tab's navigation and Me's switch follow it at once. */

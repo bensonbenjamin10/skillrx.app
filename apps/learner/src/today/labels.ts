@@ -46,9 +46,10 @@ const NBSP = '\u00A0';
  */
 export function pathLine(status: Today['status'], week: number, firstMock: string | null): string {
   if (status === 'pathDone') return 'Path complete';
-  // The mock's phrase never breaks inside, so a narrow card breaks the line at the dot and never splits the date.
+  // The mock's phrase never breaks inside and the dot stays with the words before it, so a narrow card breaks the line
+  // after the dot and never splits the date.
   const mock = firstMock ? `first mock ${dayName(firstMock)} ${formatDayMonth(firstMock)}`.replace(/ /g, NBSP) : null;
-  return `Week ${week} of your plan${mock ? ` · ${mock}` : ''}`;
+  return `Week ${week} of your plan${mock ? `${NBSP}· ${mock}` : ''}`;
 }
 
 /** "2 of 5 read": the path's topics, every published one. */

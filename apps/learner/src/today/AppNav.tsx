@@ -89,7 +89,8 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
       );
     return <NavTab key={it.key} kind={kind} icon={it.key} label={it.label} active={active} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => router.replace(it.href)} />;
   });
-  // Read, never seen: what each tab's description points at.
+  // Read only as a tab's description, never seen and never met on their own: what `aria-describedby` points at
+  // (a description is read from a hidden element too).
   const spoken = keys ? ITEMS.map((it) => <Text key={tabKeysId(it.key)} nativeID={tabKeysId(it.key)} style={styles.unseen}>{`G then ${TAB_KEYS[it.key].toUpperCase()}`}</Text>) : null;
   const listRole = web ? { role: 'navigation' as const, 'aria-label': 'Main' } : { accessibilityRole: 'tablist' as const };
   if (island)
@@ -111,7 +112,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
 }
 
 const styles = StyleSheet.create({
-  unseen: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none' },
+  unseen: { display: 'none' },
   bar: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 6, paddingHorizontal: space.sm, paddingBottom: 4 },
   strip: { backgroundColor: color.frame, alignItems: 'center', paddingTop: ISLAND.stripPad },
   pill: {

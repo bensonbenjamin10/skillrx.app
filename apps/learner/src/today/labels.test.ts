@@ -22,7 +22,7 @@ describe('Today labels', () => {
     expect(longDate('2026-12-10')).toBe('Thursday, 10 December');
   });
   it('says where the plan stands under the path bar, with its first mock, or that the path is finished', () => {
-    expect(pathLine('ready', 2, '2027-01-03')).toBe('Week 2 of your plan · first\u00A0mock\u00A0Sun\u00A03\u00A0Jan');
+    expect(pathLine('ready', 2, '2027-01-03')).toBe('Week 2 of your plan\u00A0· first\u00A0mock\u00A0Sun\u00A03\u00A0Jan');
     expect(pathLine('doneToday', 1, null)).toBe('Week 1 of your plan');
     expect(pathLine('pathDone', 9, '2027-01-03')).toBe('Path complete');
   });
@@ -31,7 +31,7 @@ describe('Today labels', () => {
   });
   it('keeps the mock’s date whole and a sentence’s last two words together when a line wraps', () => {
     // No-break spaces inside "first mock Wed 30 Sep": the only place the line may break is at the dot.
-    expect(pathLine('ready', 12, '2026-09-30').split(' ')).toEqual(['Week', '12', 'of', 'your', 'plan', '·', 'first\u00A0mock\u00A0Wed\u00A030\u00A0Sep']);
+    expect(pathLine('ready', 12, '2026-09-30').split(' ')).toEqual(['Week', '12', 'of', 'your', 'plan\u00A0·', 'first\u00A0mock\u00A0Wed\u00A030\u00A0Sep']);
     expect(lastWordsTogether('High-yield for your exit exam, so it comes first.')).toBe('High-yield for your exit exam, so it comes\u00A0first.');
     expect(lastWordsTogether('Read.')).toBe('Read.');
   });

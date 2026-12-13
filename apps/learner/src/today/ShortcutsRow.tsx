@@ -19,10 +19,11 @@ export function ShortcutsRow() {
   const flip = () => setShortcutsOn(!on);
   // A switch answers Space as well as Enter; the press handler only knows Enter for a role that is not a button.
   const keys = {
-    onKeyDown: (e: { key: string; preventDefault: () => void }) => {
+    onKeyDown: (e: { key: string; repeat?: boolean; preventDefault: () => void }) => {
       if (e.key !== ' ') return;
       e.preventDefault();
-      flip();
+      // A held key flips it once.
+      if (!e.repeat) flip();
     },
   } as unknown as PressableProps;
   return (
@@ -48,8 +49,10 @@ export function ShortcutsRow() {
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: touchTarget + 12, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, borderRadius: radius.md },
-  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.teal, outlineOffset: 4 },
+  // The row reaches a little past its words on both sides so that the ring, drawn inside it, clears them and the rules
+  // above and below.
+  row: { minHeight: touchTarget + 12, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: space.sm, marginHorizontal: -space.sm, borderRadius: radius.md },
+  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.teal, outlineOffset: -2 },
   pressed: { opacity: 0.7 },
   words: { flex: 1, gap: 2 },
   label: { fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
