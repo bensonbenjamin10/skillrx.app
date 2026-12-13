@@ -231,10 +231,13 @@ and when they finish.
 - The learner app's Welcome reads `GET /v1/path/profile` for a signed-in doctor and goes to `/onboarding/stage`,
   `/onboarding/goal` or `/today` by `step`. Every answer is saved when given; saves run one after another.
 - "Start my taster topic" on the goal step reads `GET /v1/today` and opens the session's topic (the taster).
-- `/today` is home: header with the countdown, the session card, the week and the path (from tablet width the short "Your path" card with its door to the Path tab; a phone keeps the week's list until its frame with the short card is approved) (phone stacked with a bottom
+- `/today` is home: header with the countdown, the session card, the week and the path (the short "Your path" card with its door to the Path tab, at every size: board TodayPhoneShortPath; its line breaks only at the dot, never inside "first mock Wed 30 Sep") (phone stacked with a bottom
   bar; tablet and web the floating tab island below the page, two columns only when wider than tall; ADR-0013). On the
   web at every width: "Skip to content" first, then the tabs, the shortcuts g then t, p, l, m, and the focus moving to
-  the page when a tab opens; from 600 wide the island, held at the foot of the page's scroller, and in a window under
+  the page when a tab opens. The shortcuts have a switch, "Keyboard shortcuts" in Me (on by default, kept on the
+  browser, also after signing out; off, no keys are read), and while they are on each island tab shows its keys in a
+  tip (after half a second under a mouse, at once from the keyboard; board WebIslandKeys) and a screen reader hears
+  them as the tab's description; from 600 wide the island, held at the foot of the page's scroller, and in a window under
   520 tall ending the page instead; from 1200 wide one shell 1200 wide (ADR-0017). Loading, offline, error and retry states; it reloads quietly
   each time it comes back into focus. Me holds "Change my goal", "Reminder" and sign out.
   From tablet width the three tabs share one head (`src/nav/TabHead.tsx`): the title block starts at the page's top,

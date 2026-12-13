@@ -33,6 +33,7 @@ export function TodayMeterLine({ meter, reload }: { meter: Meter | null; reload:
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingLeft: 20, paddingRight: 8, minHeight: 52, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card },
+  // The link pads its own sides by 8: its words end 20 from the card's edge, in line with the path card's count.
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingLeft: 20, paddingRight: 12, minHeight: 52, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.card },
   text: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
 });

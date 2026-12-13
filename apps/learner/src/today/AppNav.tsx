@@ -2,9 +2,13 @@ import { color, radius, space } from '@skillrx/tokens';
 import { ISLAND } from '@skillrx/ui';
 import type { AppNav as NavKind } from '@skillrx/ui';
 import { Link, router } from 'expo-router';
-import { Platform, StyleSheet, View } from 'react-native';
+import type { ReactElement } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useFocusPageOnArrival, useTabShortcuts } from '../nav/useTabShortcuts';
+import { useShortcutsOn } from '../nav/shortcutPref';
+import { TabTip } from '../nav/TabTip';
+import { tabKeysId } from '../nav/tipState';
+import { TAB_KEYS, useFocusPageOnArrival, useTabShortcuts } from '../nav/useTabShortcuts';
 import { useTabLink } from '../nav/useTabLink';
 import { NavTab } from './NavTab';
 
@@ -14,6 +18,8 @@ const ITEMS = [
   { key: 'library', label: 'Library', href: '/library' },
   { key: 'me', label: 'Me', href: null },
 ] as const;
+
+type Item = (typeof ITEMS)[number];
 
 /** The tabs that are pages of their own. */
 export type AppTab = 'today' | 'path' | 'library';
@@ -27,7 +33,9 @@ const web = Platform.OS === 'web';
  * sign-out for now.
  * On the web it is a navigation landmark: each page a real link (the current one marked) whose click Back undoes
  * (`useTabLink`); Me a button that opens its menu; and each has a two-key shortcut, "g" then its letter
- * (`useTabShortcuts`; a sequence, which `aria-keyshortcuts` cannot say, so it is not set). When its page comes to the
+ * (`useTabShortcuts`), unless the doctor switched the shortcuts off in Me. While they are on, the island's tabs show
+ * their keys in a tip (`TabTip`, board WebIslandKeys) and a screen reader hears them after each tab's name, as its
+ * description (a sequence, which `aria-keyshortcuts` cannot say, so that is not set). When its page comes to the
  * front the keyboard's focus moves to the page (`useFocusPageOnArrival`). In the apps a tab list: a tab replaces the
  * page it leaves, without a slide, so the tabs never pile up behind Back (`app/_layout.tsx`).
  */
@@ -36,13 +44,25 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
   const { bottom } = useSafeAreaInsets();
   const toTab = useTabLink();
   useTabShortcuts(onMe);
+  const keys = useShortcutsOn();
+  // The keys as a tab's description, and on the island as its tip: only where they are read.
+  const described = (tab: Item['key']) => (keys ? { 'aria-describedby': tabKeysId(tab) } : null);
+  const tipped = (it: Item, tab: ReactElement) =>
+    keys && island ? (
+      <TabTip key={it.key} name={it.label} letter={TAB_KEYS[it.key].toUpperCase()}>
+        {tab}
+      </TabTip>
+    ) : (
+      tab
+    );
   useFocusPageOnArrival();
   const items = ITEMS.map((it) => {
     // While Me's menu is open, Me is the active tab (round 2, A44).
     const active = it.key === (meOpen ? 'me' : current);
     if (it.href === null)
       // Me opens its menu, so on the web it is a button that says so and whether the menu is open (review M5).
-      return (
+      return tipped(
+        it,
         <NavTab
           key={it.key}
           kind={kind}
@@ -52,21 +72,25 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
           accessibilityRole={web ? 'button' : 'tab'}
           accessibilityState={web ? { disabled: !onMe } : { selected: active, disabled: !onMe }}
           {...(web ? { 'aria-haspopup': 'dialog' as const, 'aria-expanded': meOpen } : null)}
+          {...described(it.key)}
           disabled={!onMe}
           accessibilityLabel="Me: your account and sign out"
           onPress={onMe}
-        />
+        />,
       );
     const here = it.key === current;
     // On the web a page is a real link (open in a new tab, copy its address), marked when it is the page you are on.
     if (web)
-      return (
+      return tipped(
+        it,
         <Link key={it.key} href={it.href} onPress={(e) => toTab(it.key, it.href, e)} asChild>
-          <NavTab kind={kind} icon={it.key} label={it.label} active={active} accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} />
-        </Link>
+          <NavTab kind={kind} icon={it.key} label={it.label} active={active} accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} {...described(it.key)} />
+        </Link>,
       );
     return <NavTab key={it.key} kind={kind} icon={it.key} label={it.label} active={active} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => router.replace(it.href)} />;
   });
+  // Read, never seen: what each tab's description points at.
+  const spoken = keys ? ITEMS.map((it) => <Text key={tabKeysId(it.key)} nativeID={tabKeysId(it.key)} style={styles.unseen}>{`G then ${TAB_KEYS[it.key].toUpperCase()}`}</Text>) : null;
   const listRole = web ? { role: 'navigation' as const, 'aria-label': 'Main' } : { accessibilityRole: 'tablist' as const };
   if (island)
     return (
@@ -74,17 +98,20 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
       <View style={[styles.strip, web ? { paddingTop: ISLAND.webStrip.top, paddingBottom: ISLAND.webStrip.bottom } : { paddingBottom: bottom + ISLAND.stripPad }]}>
         <View {...listRole} style={styles.pill}>
           {items}
+          {spoken}
         </View>
       </View>
     );
   return (
     <View style={styles.bar} {...listRole}>
       {items}
+      {spoken}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  unseen: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none' },
   bar: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 6, paddingHorizontal: space.sm, paddingBottom: 4 },
   strip: { backgroundColor: color.frame, alignItems: 'center', paddingTop: ISLAND.stripPad },
   pill: {
