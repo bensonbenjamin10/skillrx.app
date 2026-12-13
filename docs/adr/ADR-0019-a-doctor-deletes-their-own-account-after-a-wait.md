@@ -85,8 +85,14 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
   back.
 - Support cannot look up a deleted person by phone. A refund question after a deletion is answered from the
   gateway's own records and the order id.
-- `mcp_tool_calls.args_hash` (ops) is an unkeyed hash of a tool call's arguments and is kept. Someone holding a
-  doctor's id could test whether a call named it. Accepted for now; a keyed hash would end it.
+- `mcp_tool_calls.args_hash` (ops) is a hash of a tool call's arguments and is kept. Since part 3 it is keyed
+  (HMAC under a key derived from the server's secret), so someone who reads the table and holds a doctor's number
+  or id cannot test whether a call named it. Rows from before part 3 hold a plain hash.
+- An admin can start the deletion for a doctor who asked the team from their own number (the connector's
+  `delete_doctor_account`). It is the doctor's own ask made for them, recorded as the admin's, with the same wait
+  and the same Keep. The server cannot check that the doctor asked; the wait and the sign-in screen are what protect
+  a doctor from a mistake, and with no wait only the card's typed code stands between an admin's slip and a
+  deletion. If point 1 is decided as "at once", this tool is the one place that deserves a second look.
 
 ## Alternatives considered
 

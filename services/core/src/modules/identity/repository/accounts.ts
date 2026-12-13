@@ -29,6 +29,7 @@ export interface Accounts {
   /** The doctor with this phone, created if new, with the accepted terms recorded either way. */
   signIn(phone: string, termsVersion: string, now: Date): Promise<DoctorRow & { isNew: boolean }>;
   findById(id: string): Promise<DoctorRow | null>;
+  findByPhone(phoneE164: string): Promise<DoctorRow | null>;
   /** Sets what the doctor asked to be called; null if there is no such doctor. */
   setDisplayName(id: string, displayName: string): Promise<DoctorRow | null>;
   /** Sets or clears the doctor's credentials; null if there is no such doctor. */

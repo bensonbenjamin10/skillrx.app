@@ -46,6 +46,7 @@ function setup(opts: Opts = {}) {
   const accounts: Accounts = {
     signIn: async () => ({ ...doctor, isNew: true }),
     findById: async () => doctor,
+    findByPhone: async () => doctor,
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
     setCredentials: async (_id, credentials) => ({ ...doctor, credentials }),
     reserveSend: async (_p, _ip, c) => {

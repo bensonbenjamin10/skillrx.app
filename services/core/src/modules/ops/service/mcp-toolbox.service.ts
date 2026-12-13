@@ -33,7 +33,8 @@ const ConfirmInput = z.object({
 const INSTRUCTIONS = `SkillRx admin runs SkillRx's content work for an admin doctor: books and chapters, topic drafts (import, check, replace, discard), the sign-off that publishes a note to learners, withdrawals, the audit trail, onboarding options and the API's health.
 Every result is shown as a card. Reply in at most two lines and do not redraw the card as a table. Each result also gives you its rows as data with ids, for follow-ups.
 Writes are two steps: a tool returns a PREVIEW card and nothing changes until the admin confirms. For a draft change, call confirm_change only after they clearly say yes to that preview. A publish (learners will see it) and a withdrawal are confirmed by the admin on the card, or by a code only the card shows that they type to you; never guess a code.
-To import a note, read the topic's JSON file (content/<specialty>/<slug>.json) and pass the whole object as "document" to validate_topic, then import_topic_draft. Before publish_topic, show the draft with get_topic_draft (includeDocument: true to review it) and pass the contentHash the admin reviewed.`;
+To import a note, read the topic's JSON file (content/<specialty>/<slug>.json) and pass the whole object as "document" to validate_topic, then import_topic_draft. Before publish_topic, show the draft with get_topic_draft (includeDocument: true to review it) and pass the contentHash the admin reviewed.
+Account deletion: list_account_deletions shows doctors' requests. delete_doctor_account starts one only for a doctor who asked the SkillRx team from their own number; the admin gives you that number and confirms on the card. Never suggest or start a deletion yourself, and never look for a doctor by anything but the number the admin gave.`;
 
 const json = (s: z.ZodType): Record<string, unknown> => {
   const out = z.toJSONSchema(s, { io: 'input', unrepresentable: 'any' }) as Record<string, unknown>;
@@ -115,7 +116,7 @@ export class McpToolbox {
         name: CONFIRM_TOOL,
         title: 'Confirm a previewed change',
         description:
-          'Commits a change a preview card showed. Call it ONLY after the admin has clearly said to go ahead with that exact preview. For a publish or a withdrawal, typedCode is the code the admin types from the card; never make one up (the card’s own button confirms those without you).',
+          'Commits a change a preview card showed. Call it ONLY after the admin has clearly said to go ahead with that exact preview. For a publish, a withdrawal or the deletion of an account, the card’s own button confirms it without you; typedCode is the code the admin types from the card, and you never make one up.',
         inputSchema: json(ConfirmInput),
         annotations: { title: 'Confirm a previewed change', readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
         _meta: meta('Applying the change…', 'Change applied'),
@@ -163,7 +164,7 @@ export class McpToolbox {
           tier,
           phase,
           outcome,
-          argsHash: argsHash(args),
+          argsHash: argsHash(args, this.config.argsKey),
           errorCode,
           durationMs: Date.now() - started,
           traceId: session.traceId,

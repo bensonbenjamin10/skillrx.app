@@ -154,4 +154,12 @@ describe('account deletion contracts (R1-43)', () => {
     expect(RequestDeletionBody.safeParse({}).success).toBe(false);
     expect(RequestDeletionBody.safeParse({ requestId: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', doctorId: 'x' }).success).toBe(false);
   });
+  it('an admin finds an account by its number alone, and the admin routes are marked admin', async () => {
+    const { AdminDeletionPreviewBody, routes } = await import('./index');
+    expect(AdminDeletionPreviewBody.parse({ phone: ' 98765 43210 ' })).toEqual({ phone: '98765 43210' });
+    expect(AdminDeletionPreviewBody.safeParse({ phone: '98765 43210', doctorId: 'x' }).success).toBe(false);
+    expect(AdminDeletionPreviewBody.safeParse({ phone: '9876' }).success).toBe(false);
+    const { adminErasures, adminPreview, adminRequest, adminKeep } = routes.account;
+    for (const r of [adminErasures, adminPreview, adminRequest, adminKeep]) expect([r.path.startsWith('/v1/admin/'), r.admin]).toEqual([true, true]);
+  });
 });

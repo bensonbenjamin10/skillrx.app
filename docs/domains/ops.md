@@ -38,7 +38,10 @@ allowed; `user_agent` summary and masked `ip_hint` of the browser that started i
 for live ones, `used_at`, outcome) ·
 `mcp_tool_calls` (one row per tool call: doctor, grant, client, tool, tier, phase read/preview/commit, outcome,
 `args_hash`, error code, duration, trace id). Codes, tokens and confirmation tokens are stored only as SHA-256
-hashes; tool arguments only as a hash. `doctor_id` has no foreign key (identity's table, another context).
+hashes; tool arguments only as a **keyed** hash (HMAC-SHA-256 under a key derived from `JWT_SECRET`, `argsKeyFrom`
+in `service/mcp-crypto.ts`), so a row cannot be tested against a guessed phone number or id by someone who reads
+the table. Rows written before R1-43 part 3 hold the older plain SHA-256; the two are not comparable, and nothing
+compares them. `doctor_id` has no foreign key (identity's table, another context).
 
 ## The connector's tools
 
@@ -57,6 +60,7 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `validate_topic` | read | dry-run validation (`issues` with paths) |
 | `list_audit` | read | `GET /v1/admin/content/audit` |
 | `list_card_reports` | read | `GET /v1/admin/card-reports` (reported recall cards grouped by topic, live version and source; names no doctor) |
+| `list_account_deletions` | read | `GET /v1/admin/account-deletions`: requests to delete an account that are waiting for their date, held (the account is an admin's now), being deleted, failing their final sweep, and those finished in the last 30 days. A doctor is named by display name and the last four digits of the number, and not at all once deleted |
 | `list_rx_reports` | read | `GET /v1/admin/rx/reports` (answers of Rx that doctors reported: question, note, line, answer text, reason; names no doctor) |
 | `try_search` | read | `POST /v1/search` as the connected admin (their own specialty's notes and depth): the passages and questions a doctor would get, and how each was found. Scope `saved` searches only inside what the admin saved in the app themselves |
 | `probe_search` | read | `POST /v1/admin/search/probe` (the nearest passages by meaning with distances, keyword matches, and what the floor lets through; for tuning search) |
@@ -64,6 +68,8 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter |
 | `import_topic_draft`, `replace_topic_draft`, `discard_topic_draft` | draft | draft routes (learners see nothing) |
 | `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |
+| `keep_doctor_account` | draft | `POST /v1/admin/account-deletions/preview` (the account behind the number), then `POST /v1/admin/doctors/:id/deletion/keep`: withdraws a request that is still waiting. Refused before any card when there is none (`MCP_NOT_ASKED`) |
+| `delete_doctor_account` | live; irreversible when `ACCOUNT_DELETION_WINDOW_DAYS` is 0 | The same preview read, then `POST /v1/admin/doctors/:id/deletion`: the doctor's own ask, made for them and recorded as the admin's (`identity.md`, "Account deletion"). Takes the number as the admin has it (10 digits or +91…); the card names the doctor, the date, their plan and what is kept, and warns that it is only for a doctor who asked from that number. Refused before any card for an admin's account (`MCP_ADMIN_ACCOUNT`), a request that already stands (`MCP_ALREADY_ASKED`), no account (`MCP_NO_ACCOUNT`) or a number that is not one (`MCP_BAD_PHONE`). Confirmed only from the card; with no wait, only by the card's typed code |
 | `publish_topic` | live | sign-off: reviewer is the connected doctor, by the draft's content hash; confirmed only from the card (its key) or the card's code |
 | `withdraw_topic` | irreversible | withdraw; needs the card's 4-digit code, typed |
 | `confirm_change` | — | runs a previewed change |
@@ -80,8 +86,8 @@ What a confirm needs, by tier:
 | Tier | Needs | Where the proof lives |
 | --- | --- | --- |
 | draft | the confirmation id | the model may confirm after the admin's "yes" in chat |
-| live (`publish_topic`) | the id **and** `cardKey` or `typedCode` | `_meta['skillrx/cardKey']` (sent by the card's Publish button, no typing) and `_meta['skillrx/typedCode']` (shown on the card as a fallback, for hosts whose card cannot call tools; the admin types it to the chat). Neither is in `content` or `structuredContent`. Model-only confirm → `MCP_CONFIRM_ON_CARD`. |
-| irreversible (`withdraw_topic`) | the id **and** `typedCode` | `_meta['skillrx/typedCode']`, typed by the admin into the card. Missing → `MCP_TYPED_CODE_NEEDED`. |
+| live (`publish_topic`, `delete_doctor_account` with a wait) | the id **and** `cardKey` or `typedCode` | `_meta['skillrx/cardKey']` (sent by the card's Publish button, no typing) and `_meta['skillrx/typedCode']` (shown on the card as a fallback, for hosts whose card cannot call tools; the admin types it to the chat). Neither is in `content` or `structuredContent`. Model-only confirm → `MCP_CONFIRM_ON_CARD`. |
+| irreversible (`withdraw_topic`, `delete_doctor_account` with no wait) | the id **and** `typedCode` | `_meta['skillrx/typedCode']`, typed by the admin into the card. Missing → `MCP_TYPED_CODE_NEEDED`. |
 
 A wrong key or code cancels the preview for good (`MCP_CARD_KEY_WRONG` / `MCP_TYPED_CODE_WRONG`), so neither can be
 guessed by trying; a missing one is refused without cancelling. Key and code are stored only as
@@ -135,8 +141,10 @@ does not serve.
 
 - **Account deletion.** `OpsEraser` (`platform/erasure.ts`) deletes what the connector holds for a doctor who once
   connected it: their confirmations, grants (the database deletes a grant's retired refresh tokens with it) and
-  sign-in requests; and any admin's confirmation whose steps or result name the doctor (a `set_doctor_credentials`
-  preview holds their name and id, and the sweep below runs only when an admin previews something). `mcp_tool_calls` is kept as the record of what an admin did; its `grant_id` is cleared by the
+  sign-in requests; and any admin's confirmation whose steps or result name the doctor (a `set_doctor_credentials`,
+  `delete_doctor_account` or `keep_doctor_account` preview holds their name and id, and the sweep below runs only
+  when an admin previews something). With no wait, the confirm of `delete_doctor_account` deletes its own
+  confirmation row this way while it runs; the confirm still answers, and a replay of it finds nothing. `mcp_tool_calls` is kept as the record of what an admin did; its `grant_id` is cleared by the
   database (`identity.md`, "Account deletion").
 
 - Every response carries `x-trace-id`; a caller's id is kept only if it matches `[A-Za-z0-9-]{8,64}`.

@@ -1,5 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { AccountController } from './http/account.controller';
+import { AdminAccountDeletionsController } from './http/admin-account-deletions.controller';
 import { AdminDoctorsController } from './http/admin-doctors.controller';
 import { AdminGuard } from './http/admin.guard';
 import { AuthController } from './http/auth.controller';
@@ -11,6 +12,7 @@ import { ERASURES } from './repository/erasures';
 import { DrizzleErasures } from './repository/erasures.repository';
 import { SESSIONS } from './repository/sessions';
 import { DrizzleSessions } from './repository/sessions.repository';
+import { AccountDeletionAdminService } from './service/account-deletion-admin.service';
 import { AccountDeletionScheduler } from './service/account-deletion.scheduler';
 import { AccountDeletionService } from './service/account-deletion.service';
 import { DirectoryService } from './service/directory.service';
@@ -24,7 +26,7 @@ import { TokenService } from './service/tokens';
  */
 @Global()
 @Module({
-  controllers: [AuthController, MeController, AccountController, AdminDoctorsController],
+  controllers: [AuthController, MeController, AccountController, AdminAccountDeletionsController, AdminDoctorsController],
   providers: [
     SignInService,
     TokenService,
@@ -36,6 +38,7 @@ import { TokenService } from './service/tokens';
     { provide: SESSIONS, useClass: DrizzleSessions },
     { provide: ERASURES, useClass: DrizzleErasures },
     AccountDeletionService,
+    AccountDeletionAdminService,
     AccountDeletionScheduler,
   ],
   exports: [TokenService, AuthGuard, AdminGuard, RolesService, DirectoryService, AccountDeletionService],

@@ -9,6 +9,8 @@ export interface Erasure {
   eraseAfter: Date;
   state: ErasureState;
   erasingSince: Date | null;
+  requestedBy: 'doctor' | 'admin';
+  finishedAt: Date | null;
 }
 
 export interface NewErasure {
@@ -56,6 +58,8 @@ export interface Erasures {
   /** Erasures begun at or before `before` and not finished: due for their second pass. Oldest first. */
   awaitingSecondPass(before: Date, limit: number): Promise<Erasure[]>;
   finish(doctorId: string, now: Date): Promise<void>;
+  /** For admins: every request not finished, earliest date first, then those finished since `finishedSince`. */
+  list(finishedSince: Date, limit: number): Promise<Erasure[]>;
   /** Runs `fn` while holding the deletion tick's lock; false, without running it, when another process holds it. */
   withTickLock(fn: () => Promise<void>): Promise<boolean>;
 }
