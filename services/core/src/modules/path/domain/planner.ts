@@ -194,7 +194,12 @@ export function plan(i: PlanInput): Plan {
   const read = (slug: string): string | undefined => finishedOn.get(slug);
   const dayRead = (on: string): number => Math.min(elapsed, daysBetween(i.start, on));
   // The minutes of day `d` of the plan, and the plan's order on it (the same topics every day).
-  const cap = i.set?.size ? (d: number): number => i.set!.get(addDays(i.start, d)) ?? i.dailyMinutes : (): number => i.dailyMinutes;
+  // (A set day that is no number of minutes from 0 up is taken as an ordinary day.)
+  const setOn = (d: number): number => {
+    const m = i.set!.get(addDays(i.start, d));
+    return m !== undefined && Number.isFinite(m) && m >= 0 ? m : i.dailyMinutes;
+  };
+  const cap = i.set?.size ? setOn : (): number => i.dailyMinutes;
   const fromToday = (n: number): number => cap(elapsed + n);
   const orderOn = orderWith(timed, i.tasterSlug, i.firsts ?? [], (d) => addDays(i.start, d));
   const isUnread = (t: { slug: string }): boolean => read(t.slug) === undefined;
@@ -246,7 +251,7 @@ export function plan(i: PlanInput): Plan {
     if (!orders.has(order)) orders.set(order, order.flatMap((t) => laterBySlug.get(t.slug) ?? []));
     return orders.get(order)!;
   };
-  const past = replay(later, elapsed - 1, (day) => cap(day + 1), (day, moment) => minutesOn(day + 1, moment), headStart, i.firsts?.length ? laterOn : undefined);
+  const past = replay(later, elapsed - 1, (day) => cap(day + 1), (day, moment) => minutesOn(day + 1, moment), headStart, i.firsts?.length ? laterOn : undefined, i.dailyMinutes);
   const behindAt = elapsed > 0 ? [0, ...past.behindAt] : [];
   const behind = past.behind;
   const dueLeft = queue.filter((t) => !t.done && t.day <= elapsed).length;

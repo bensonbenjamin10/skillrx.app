@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { replay, type Replayed } from './gap';
-import { schedule } from './planner';
+import { plan, schedule } from './planner';
 import { book, breathe, dateOf, fell, LONG_RUN, note, rewritten, rng, walk, written, type Kind, type Settings } from './testkit/doctors';
 
 /**
@@ -52,6 +52,26 @@ describe('with set days and a topic or part chosen first', () => {
       }
     }, LONG_RUN);
   }
+
+  it('a setting for a day to come never moves today’s count or a day gone by: every plan shown, laid again with other days ahead (review of PR 78, H2)', async () => {
+    for (let seed = 1; seed <= 30; seed += 1) {
+      for (const kind of ['strict', 'skip'] as Kind[]) {
+        const r = rng(seed * 13 + kind.length);
+        const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
+        const notes = book(r, daily, 30, { long: true });
+        const settings = written(r, notes, 30, SIZES[Math.floor(r() * 4)]!, false);
+        const seconds = (m: number): number => Math.round(m * 60 * (0.5 + r() * 1.5));
+        const w = walk(notes, daily, 30, settings, kind, { seconds, r, keep: true });
+        for (const s of w.shown.filter((_, n) => n % 3 === 0)) {
+          const set = new Map(s.input.set);
+          for (let n = 1 + Math.floor(r() * 6); n > 0; n -= 1) set.set(dateOf(s.day + 1 + Math.floor(r() * 8)), [0, 15, 30, 45, 60][Math.floor(r() * 5)]!);
+          const other = plan({ ...s.input, set });
+          expect([other.behind, other.behindAt], `seed ${seed}, ${kind}, day ${s.day}`).toEqual([s.plan.behind, s.plan.behindAt]);
+        }
+        await breathe();
+      }
+    }
+  }, LONG_RUN);
 
   it('holds for the doctors the boards draw: long notes with every third day off; notes a little longer than a run of short nights; days off, short and long at random', async () => {
     for (let seed = 1; seed <= 20; seed += 1) {

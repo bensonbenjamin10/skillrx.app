@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { replay, type Replayed } from './gap';
 import { plan, schedule } from './planner';
-import { book, breathe, LONG_RUN, NONE, rng, walk, type Kind } from './testkit/doctors';
+import { book, breathe, dateOf, LONG_RUN, moment, NONE, note, rng, START, walk, type Kind } from './testkit/doctors';
 import { replay as replayBefore } from './testkit/one-number/gap';
 import { plan as planBefore, schedule as scheduleBefore } from './testkit/one-number/planner';
 
@@ -61,6 +61,21 @@ describe('with no set days and nothing chosen first, the planner is what it was'
     const at = (day: number) => (t: Topic) => (t === a ? (day === 0 ? 40 : 28) : t === b ? 2 : 30);
     expect(replay([a!, b!, c!], 2, () => 30, at).behindAt).toEqual([0, 2]);
     expect(replayBefore([a!, b!, c!], 2, 30, at).behindAt).toEqual([0, 2]);
+  });
+
+  it('a long note that a day with reading left owed is still taken in hand when it leads the plan, as before (review of PR 78, H1)', () => {
+    // 30 a day: three notes of 10, one of 70, then tens. Nothing on day 1, one topic on day 2, two on day 3, then nothing.
+    const topics = [10, 10, 10, 70, ...Array.from({ length: 20 }, () => 10)].map((m, k) => note(`t${k}`, k + 1, false, m));
+    const read = (slug: string, day: number, n = 0) => ({ slug, date: dateOf(day), at: moment(dateOf(day), 9) + n, readingSeconds: null });
+    const finished = [read('t0', 2), read('t1', 3), read('t2', 3, 1)];
+    const counts: number[] = [];
+    for (const day of [3, 4, 5, 6, 7]) {
+      const input = { topics, tasterSlug: null, segment: 'resident' as const, dailyMinutes: 30, start: START, today: dateOf(day), finished: finished.filter((f) => f.date < dateOf(day)) };
+      const { today: _today, ...now } = plan(input);
+      expect(now, `morning ${day}`).toEqual(planBefore(input));
+      counts.push(now.behind);
+    }
+    expect(counts).toEqual([4, 4, 4, 4, 5]);
   });
 
   it('plan: every plan shown to generated doctors (a follower, a by-the-clock reader, a skipper) is the same, field for field', async () => {

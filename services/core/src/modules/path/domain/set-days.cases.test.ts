@@ -75,10 +75,34 @@ describe('behind, replayed over days of their own minutes', () => {
     expect(replay(book(2), 2, days(30, 30, 0, 30), flat).behind).toBe(2);
   });
 
-  it('a long note finished early saves the days it was still laid on, each at its own minutes', () => {
-    // 80 minutes over 30, 30, 15, 30: in hand on the first day, finished on the second. The 15 and the 30 are saved.
-    const book = [topic(80, 1), ...Array.from({ length: 20 }, () => topic(10))];
-    expect(replay(book, 5, days(30, 30, 15, 30, 30), flat).behindAt).toEqual([0, 0, 0, 0, 3]);
+  it('a long note finished early saves the days it was still laid on: those up to the finish at their own minutes, those after at the daily time', () => {
+    // 80 minutes, in hand on a day of 30 and a night of 15, finished on the third day (30). From the first day it
+    // was in hand its run is 30, 15, 30 and one more day, so that one day is saved, counted at the daily time.
+    const book = () => [topic(80, 2), ...Array.from({ length: 20 }, () => topic(10))];
+    expect(replay(book(), 5, days(30, 15, 30, 30, 30), flat).behindAt).toEqual([0, 0, 0, 0, 3]);
+    // Whatever the doctor sets for the days after, the days up to the finish are judged the same (review of PR 78, H2).
+    expect(replay(book(), 3, (day) => days(30, 15, 30, 15, 0, 15)(day), flat, 0, undefined, 30).behindAt).toEqual([0, 0, 0]);
+    expect(replay(book(), 3, (day) => days(30, 15, 30, 15, 0, 15)(day), flat, 0, undefined, 30).behind).toBe(0);
+  });
+
+  it('on a day off the first reads pay what is owed, in the order they were read; the rest is banked', () => {
+    // A night of 15 with nothing read leaves one topic owed. On the day off a 5-minute note is read, then a 25-minute
+    // one: the first takes the owed topic off, the second is 25 minutes read ahead, which pays one of the next day's two.
+    const at = (m: number, hour: number): Topic => ({ m, liveDay: -1, liveAt: null, readDay: 1, readAt: 24 + hour });
+    const book = [topic(15), topic(15), at(5, 9), at(25, 10), ...Array.from({ length: 10 }, () => topic(15))];
+    expect(replay(book, 3, days(15, 0, 30), flat).behindAt).toEqual([1, 0, 1]);
+  });
+
+  it('a note in hand longer than its run already was, read on a day off, banks nothing, never less than nothing', () => {
+    // A is 40 minutes on the first two days and 28 from the third (the doctor reads faster now). It was in hand for
+    // two days of 30 and is owed. On the day off the doctor reads a 10-minute note, which pays for it, then A itself.
+    const a = topic(0, 2);
+    a.readAt = 2 * 24 + 10;
+    const x = topic(10, 2);
+    const book = [a, x, ...Array.from({ length: 10 }, (_, n) => topic(15, n < 3 ? 3 : null))];
+    const minutesAt = (day: number) => (t: Topic) => (t === a ? (day < 2 ? 40 : 28) : t.m);
+    // The fourth day's third read is 15 minutes ahead, which pays one of the fifth day's two.
+    expect(replay(book, 5, days(30, 30, 0, 30, 30), minutesAt).behindAt).toEqual([0, 1, 0, 0, 1]);
   });
 
   it('a long note in hand that is finished on a day off banks the rest of its days, not its whole length (review of the plan, S3)', () => {
@@ -145,6 +169,31 @@ describe('the plan, with set days', () => {
     expect(next()).toEqual([0, 1]);
   });
 
+  it('what is read on a first day set off is read ahead all the same', () => {
+    const set = new Map([[START, 0]]);
+    expect(at(2, { finished: [read('t0', 0), read('t1', 0, 1)], set }).behindAt).toEqual([0, 0]);
+    expect(at(2, { set }).behindAt).toEqual([0, 2]);
+  });
+
+  it('a day stored at the daily time is an ordinary day; a set day that is no number of minutes is taken as one', () => {
+    expect(at(2, { set: new Map([[dateOf(2), 30]]) }).today).toEqual({ minutes: 30, set: false, resumes: null });
+    for (const odd of [Number.NaN, -30, Number.POSITIVE_INFINITY]) {
+      const p = at(2, { set: new Map([[dateOf(2), odd], [dateOf(3), odd], [dateOf(1), odd]]) });
+      expect(p).toMatchObject({ status: 'ready', dueLeft: 2, today: { minutes: 30, set: false, resumes: null } });
+      expect(p.behindAt).toEqual(at(2, {}).behindAt);
+    }
+  });
+
+  it('a setting for a day to come moves neither today’s count nor any day gone by (review of PR 78, H2)', () => {
+    // 30 a day. A 59-minute note is owed after the second day; a 75-minute one is read on the third, a day sooner
+    // than it was laid for, and the day saved pays the first. Today is the fourth day.
+    const topics = [note('a', 1, false, 59), note('b', 2, false, 75), ...Array.from({ length: 10 }, (_, k) => note(`n${k}`, 3 + k, false, 10))];
+    const now = (set?: Map<string, number>) => plan({ ...base, topics, today: dateOf(4), finished: [read('b', 3)], set });
+    expect(now()).toMatchObject({ behind: 0, behindAt: [0, 0, 1, 0] });
+    expect(now(new Map([5, 6, 7].map((d) => [dateOf(d), 15] as const)))).toMatchObject({ behind: 0, behindAt: [0, 0, 1, 0] });
+    expect(now(new Map([[dateOf(5), 0], [dateOf(6), 60]]))).toMatchObject({ behind: 0, behindAt: [0, 0, 1, 0] });
+  });
+
   it('a path that is finished, or has nothing published, says so on a day off too', () => {
     const set = new Map([[dateOf(1), 0]]);
     expect(at(1, { topics: [], set }).status).toBe('noTopics');
@@ -195,6 +244,9 @@ describe('something chosen to read first', () => {
     const next = plan({ ...base, today: dateOf(10), finished: [], firsts });
     expect(unread(next).slice(0, 4)).toEqual(['t40:10', 't41:11', 't0:12', 't1:12']);
     expect(next.current?.slug).toBe('t40');
+    // With something read today already, only what still fits today keeps its place.
+    const part = plan({ ...base, today: dateOf(9), finished: [read('t0', 9)], firsts });
+    expect(unread(part).slice(0, 4)).toEqual(['t1:9', 't40:10', 't41:11', 't2:12']);
     // What is read keeps its place in the queue; what is unread follows the plan's order.
     const some = plan({ ...base, today: dateOf(10), finished: [read('t0', 3), read('t40', 10)], firsts });
     expect(some.queue.slice(0, 4).map((x) => `${x.slug}${x.done ? ' read' : ''}`)).toEqual(['t0 read', 't41', 't1', 't2']);
