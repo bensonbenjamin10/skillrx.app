@@ -1,4 +1,4 @@
-import { DAY_START_HOUR } from '@skillrx/contracts';
+import { DAY_START_HOUR, RX_ASKS_PER_DAY } from '@skillrx/contracts';
 import { z } from 'zod';
 
 /**
@@ -30,6 +30,8 @@ export const BillingConfig = z.object({
     )
     .min(1),
   benefits: z.array(z.string().min(1)),
+  /** The paid cards' lines on the public website's Plans page (its own approved board). */
+  publicBenefits: z.array(z.string().min(1)),
   /** The name and line the web checkout shows. */
   checkout: z.object({ name: z.string().min(1), description: z.string().min(1) }),
 });
@@ -43,8 +45,12 @@ export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time', storeProductIds: ['skillrx_monthly'] },
   ],
   // Only what a doctor gets today. Mocks and live sessions are not built, and Ask Rx is free within its daily count, so
-  // neither is listed (website plan, 13 Dec 2026). The final wording is Benson's.
+  // neither is listed in the app's plans sheet. The final wording is Benson's.
   benefits: ['Unlimited notes and questions', 'Every explanation', 'Phone, tablet and web'],
+  // The website's Plans board (approved by Benson, 13 Dec 2026, 22:41 IST) words them for a reader who has not seen
+  // the app: no "unlimited" while few notes are live, and Ask Rx named because the Free card beside it names it too,
+  // with the same count (it is the same on every plan).
+  publicBenefits: ['No daily reading limit', 'Every note and question', `Ask Rx, ${RX_ASKS_PER_DAY} answers a day`, 'Phone, tablet and web'],
   checkout: { name: 'SkillRx', description: 'Unlimited reading on phone, tablet and web' },
 });
 

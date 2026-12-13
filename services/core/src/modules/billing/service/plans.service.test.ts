@@ -1,3 +1,4 @@
+import { RX_ASKS_PER_DAY } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { billingConfig } from './config';
 import type { PaymentsPort, StoreEntitlementsPort } from './payments';
@@ -18,18 +19,22 @@ describe('plans', () => {
     const storeEvents = {} as StoreEntitlementsPort;
     expect(new PlansService(billingConfig(undefined), null, storeEvents).plans()).toMatchObject({ checkoutAvailable: false, storeAvailable: true });
   });
-  it('the public website gets the same prices and benefits, and nothing about the stores', () => {
+  it('the public website gets the same prices, its own board\'s lines for the paid cards, and nothing about the stores', () => {
     const service = new PlansService(billingConfig(undefined), null, {} as StoreEntitlementsPort);
-    const { storeAvailable, ...rest } = service.plans();
+    const { storeAvailable, benefits: _app, ...rest } = service.plans();
     expect(storeAvailable).toBe(true);
-    expect(service.publicPlans()).toEqual(rest);
+    const { benefits, ...open } = service.publicPlans();
+    expect(open).toEqual(rest);
+    // Ask Rx is the same on every plan: the count is the server's own, as on the site's Free card.
+    expect(benefits).toEqual(['No daily reading limit', 'Every note and question', `Ask Rx, ${RX_ASKS_PER_DAY} answers a day`, 'Phone, tablet and web']);
     expect(service.publicPlans()).not.toHaveProperty('storeAvailable');
     expect(JSON.stringify(service.publicPlans())).not.toContain('skillrx_yearly');
   });
-  it('a plan promises only what is built, and never Ask Rx, which is free within its daily count', () => {
-    const { benefits } = new PlansService(billingConfig(undefined), null, null).publicPlans();
-    expect(benefits.length).toBeGreaterThan(0);
-    for (const b of benefits) expect(b).not.toMatch(/\bmocks?\b|\blive\b|\brx\b/i);
+  it('a plan promises only what is built; the app\'s sheet never lists Ask Rx, which is free within its daily count', () => {
+    const service = new PlansService(billingConfig(undefined), null, null);
+    expect(service.plans().benefits.length).toBeGreaterThan(0);
+    for (const b of service.plans().benefits) expect(b).not.toMatch(/\bmocks?\b|\blive\b|\brx\b/i);
+    for (const b of service.publicPlans().benefits) expect(b).not.toMatch(/\bmocks?\b|\blive\b|unlimited/i);
   });
   it('spread the price per month and per day', () => {
     expect(spread(3999, 'year')).toEqual({ perMonthInr: 333, perDayInr: 11 });

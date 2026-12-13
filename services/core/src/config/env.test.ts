@@ -84,4 +84,17 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...base, TWILIO_REMINDER_CONTENT_SID: 'nope' })).toThrow(/TWILIO_REMINDER_CONTENT_SID/);
     expect(loadEnv({ ...base, TWILIO_REMINDER_CONTENT_SID: 'REPLACE_ME' }).TWILIO_REMINDER_CONTENT_SID).toBeUndefined();
   });
+  it("the website's demo: off without a key; a key is 32 characters or more, two at most; the day's ceiling is 500 unless set", () => {
+    const key = 'k'.repeat(32);
+    expect(loadEnv(base)).toMatchObject({ WEBSITE_API_KEY: [], ASK_DEMO_PER_DAY: 500, ASK_DEMO_PURGE_ENABLED: true });
+    expect(loadEnv({ ...base, WEBSITE_API_KEY: '', ASK_DEMO_PER_DAY: '' })).toMatchObject({ WEBSITE_API_KEY: [], ASK_DEMO_PER_DAY: 500 });
+    expect(loadEnv({ ...base, WEBSITE_API_KEY: ` ${key} , ${key}2 `, ASK_DEMO_PER_DAY: '0' })).toMatchObject({ WEBSITE_API_KEY: [key, `${key}2`], ASK_DEMO_PER_DAY: 0 });
+    // A placeholder waiting for the real key never switches the route on.
+    expect(loadEnv({ ...base, WEBSITE_API_KEY: 'REPLACE_ME_with_a_long_random_value_0123456789' }).WEBSITE_API_KEY).toEqual([]);
+    expect(() => loadEnv({ ...base, WEBSITE_API_KEY: 'k'.repeat(31) })).toThrow(/WEBSITE_API_KEY/);
+    expect(() => loadEnv({ ...base, WEBSITE_API_KEY: `${key},short` })).toThrow(/WEBSITE_API_KEY/);
+    expect(() => loadEnv({ ...base, WEBSITE_API_KEY: `${key},${key}2,${key}3` })).toThrow(/WEBSITE_API_KEY/);
+    expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '-1' })).toThrow(/ASK_DEMO_PER_DAY/);
+    expect(() => loadEnv({ ...base, ASK_DEMO_PER_DAY: '20000' })).toThrow(/ASK_DEMO_PER_DAY/);
+  });
 });
