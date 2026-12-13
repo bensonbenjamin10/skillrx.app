@@ -119,7 +119,7 @@ describe('the Ask Rx demo on the home page', () => {
     expect(t).toContain('3 of 3 left');
     expect(t).toContain('so don’t type patient details');
     expect(t).toContain('a random cookie are kept for 2 days');
-    expect(html).toContain('href="https://app.test/privacy"');
+    expect(html).toContain('href="/privacy"');
     expect(t).not.toContain('Ask next');
     expect(t).not.toContain('Cookie choices');
     expect(html).not.toContain('s3cret-key');

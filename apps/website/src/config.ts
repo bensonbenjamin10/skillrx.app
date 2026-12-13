@@ -91,4 +91,7 @@ export const sitePaths = {
   plans: '/plans',
   app: '/get-the-app',
   contact: '/contact',
+  /** The legal pages, laid out by the site from the app's own text (src/legal); the terms keep their versioned address. */
+  terms: '/terms/2026-12-10',
+  privacy: '/privacy',
 } as const;
