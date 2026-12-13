@@ -55,7 +55,7 @@ export function Screen({ children, kind = 'feed', surface = 'frame', scroll = tr
   const column = { width: contentWidth, alignSelf: 'center' as const };
   const bg = { backgroundColor: surface === 'page' ? color.page : color.frame };
   const body = (
-    <View style={[styles.column, column, carded && styles.card]}>
+    <View style={[styles.column, column, carded && styles.card, carded && !scroll && styles.cardFit]}>
       {children}
       {inlineFooter ? <View style={layoutClass === 'phone' ? styles.followingFooter : styles.inlineFooter}>{footer}</View> : null}
     </View>
@@ -111,6 +111,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 32,
   },
+  // A card that does not scroll as a whole stays inside the window: the screen scrolls a part of it, and its inline
+  // footer stays in view (Plan with Rx's questions at 1194 x 834).
+  cardFit: { flexShrink: 1, minHeight: 0 },
   footer: { paddingBottom: 16, paddingTop: 8 },
   inlineFooter: { marginTop: 32 },
   followingFooter: { marginTop: 24 },

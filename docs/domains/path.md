@@ -481,8 +481,11 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   `note` as a third line, and the card's foot (`yourWeeks.note`) with "See plans ›" while any row is cut. The Path
   shows `yourWeeks.line` under Rx's line with its Clear (`clear`), only while the line is set; a Clear whose answer
   keeps the version says "Nothing was cleared." with no Undo. Every write has an Undo that sends `previous` at the
-  new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change and the guided questions come with the
-  preview route (R1-143).
+  new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change on a row, "Set with Rx" and the Path's "Change this ›" open
+  Plan with Rx (`/plan-with-rx`, R1-143): question 1 lays the plan's own weeks from the one today falls in; question
+  2 takes the server's `variants` (each choice's line and settings); question 3 sets `first`; the preview at `final`
+  is what Apply sends (`settings`, `version`). Nothing acts on an answer to an earlier body. `PLAN_CHANGED` builds the
+  change afresh over the new settings (question 2 again); `WEEKS_STALE` sends her back to question 3.
 
 ## The preview of a change (Plan with Rx, R1-92; ADR-0018)
 
