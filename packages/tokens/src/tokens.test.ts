@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { color, readerTheme } from './index';
+import { color, readerTheme, siteColor } from './index';
 
 // WCAG relative luminance contrast, to keep text tokens AA on the surfaces they sit on.
 const lum = (hex: string) => {
@@ -39,5 +39,21 @@ describe('reader themes', () => {
       [t.onAccent, t.teal], [t.secondary, t.meter],
     ] as const)
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('site tokens', () => {
+  it.each([
+    ['muted on white', siteColor.muted, siteColor.surface],
+    ['muted on paper', siteColor.muted, siteColor.paper],
+    ['teal text on paper', siteColor.tealText, siteColor.paper],
+    ['teal text on its tint', siteColor.tealText, siteColor.tealTint],
+    ['body on ink', siteColor.onInk, siteColor.ink],
+    ['labels on ink', siteColor.onInkMuted, siteColor.ink],
+    ['mint on ink', siteColor.mint, siteColor.ink],
+    ['white on teal', '#FFFFFF', siteColor.teal],
+    ['trap text on its tint', siteColor.trapText, siteColor.trapTint],
+  ])('%s meets AA 4.5:1', (_n, fg, bg) => {
+    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });

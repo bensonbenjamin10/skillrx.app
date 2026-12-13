@@ -1,0 +1,22 @@
+{
+  "name": "@skillrx/website",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3002}",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint app src proxy.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@skillrx/api-client": "workspace:*",
+    "@skillrx/contracts": "workspace:*",
+    "@skillrx/tokens": "workspace:*",
+    "next": "^16.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": { "@types/react": "^19.3.3", "@types/react-dom": "^19.2.0" }
+}

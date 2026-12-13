@@ -40,7 +40,8 @@ exam date → a free taster read → path and Today → read a chapter (notes, c
 ## 2. Architecture (full text: `docs/canon/01_ARCHITECTURE.md`)
 
 Modular monolith, hexagonal, bounded contexts. One API (`services/core`, NestJS on Fastify). One database (Neon
-Postgres via Drizzle). Clients: `apps/learner` (Expo + RN-Web: phone, tablet, web) and `apps/console` (Next.js).
+Postgres via Drizzle). Clients: `apps/learner` (Expo + RN-Web: phone, tablet, web), `apps/console` (Next.js) and
+`apps/website` (Next.js, the public site; ADR-0020).
 
 ```
 http (controller) → service (use case) → repository INTERFACE → domain
@@ -108,6 +109,7 @@ case", no speculative abstraction. Extract on the third real repetition. The cle
 | API | `services/core/` |
 | Learner app (phone, tablet, web) | `apps/learner/` |
 | Console | `apps/console/` |
+| Public website | `apps/website/` |
 | Drizzle schema, migrations | `packages/db/` |
 | API contracts (zod) | `packages/contracts/` |
 | Typed client and hooks | `packages/api-client/` |
