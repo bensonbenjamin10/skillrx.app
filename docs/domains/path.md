@@ -243,6 +243,20 @@ plan without settings).
   rewritten, so whoever fills `set` (the settings service) must keep it true: a doctor may change only days from
   tomorrow on; a set day capped for a doctor with no plan is stored as capped on the day it is laid; and a change of
   the daily time is recorded for the days before it. The planner itself knows nothing of entitlement or of the exam.
+  A set day that is no number of minutes from 0 up is taken as an ordinary day; the route must refuse it first.
+- **A day is judged by nothing that comes after it.** The count of a day uses the minutes of the days up to it and
+  no later day's (the days a long note still had to run after it was finished are counted at the daily time). So a
+  setting for a day to come moves neither a day gone by nor today's count (review of PR 78, H2).
+- **What the settings service owes** (the next part; none of it is built):
+  - `set` only up to the exam date, pruned when the exam moves; `firsts` oldest first, never pruned, an entry with
+    the same `from` replacing the last; a part resolved to its topics' slugs.
+  - The Library browsing another subject passes no `firsts`; the switch preview keeps the days and drops what was
+    chosen first; the preview route lays with the proposed choice from tomorrow.
+  - **`set` must not be filled before the contract and the app take `dayOff`.** Until then a day off reads "All done
+    for today" with "Tomorrow: …" (wrong after the first of several days off), and a reminder still goes out for due
+    cards. With it: engagement's `workOf` sends nothing on a day off; Rx's reason on Today gets words for a chosen
+    topic (it would say "High-yield topics come first; with those done, X is next" of a topic chosen ahead of
+    them); and the Path's "At 30 min a day you finish by …" gets words for a plan with set days.
 - **Laying the days (rule 3):** a day off holds nothing and is passed over; a short day holds what fits, a long day
   more. A topic that fills its day runs on through the days its minutes take, a day off among them not counted.
 - **Today:** `Plan.today` is `{ minutes, set, resumes }`: today's reading time, whether it differs from the daily
@@ -257,11 +271,14 @@ plan without settings).
   - A short or long day is judged as any day, at its own minutes: what Today laid on it, what a read on it weighs
     (`weight(m, c)`), what a banked day costs.
   - A note longer than its day is counted in **minutes of days**: it is in hand while the minutes of the days it led
-    are short of its length, owed once after the day that reaches it, and finished early it saves the minutes of
-    the days it was still laid on. A note begun on a short day is still in hand the next morning. With one number
-    for every day these are the tests of before.
-  - A topic that is already owed is never the note in hand while it is no longer than the weight it was owed at,
-    so a run of short nights does not hide an owed note that is a little longer than a night (plan review, M3).
+    are short of its length, owed once after the day that reaches it, and finished early it saves the days it was
+    still laid on (those up to the finish at their own minutes, those after at the daily time). A note begun on a
+    short day is still in hand the next morning. With one number for every day these are the tests of before.
+  - A topic that a day left owed **as a short note** (one that day held) is not taken for the note in hand on a
+    shorter day while it is no longer than it was then, so a run of short nights does not hide an owed note that is
+    a little longer than a night (plan review, M3). With one number for every day this never arises: a long note
+    that a day with reading left owed is still taken in hand when it leads the plan, as before (the first build
+    guarded every owed topic and moved real counts with no settings at all; review of PR 78, H1).
   - What is read on the plan's first day is weighed at that day's minutes.
 - **`PlanInput.firsts`** (`domain/first.ts`): each choice of what to read first with the date it counts from (the
   day after the doctor applied it), oldest first; an empty choice is a clear. The order on a day is a stable
@@ -273,10 +290,11 @@ plan without settings).
 - **Held by tests** (`set-days.test.ts`, `set-days.cases.test.ts`, on the generated doctors of
   `testkit/doctors.ts`: a strict follower, a by-the-clock reader and a skipper, with settings written over the
   plan's days): a follower is never behind; no day gone by is re-judged by later reading, settings or reading
-  speed; the count never falls over a day with nothing read; with nothing read the count is what `schedule` had
-  finished by then (3,000 books over days off, short and long); and the fixed cases above. Each of 18 wrong builds
-  (the count at the daily time, long notes in days, no history of the choice, a day off paid through the bank
-  only, and the rest) makes a test fail.
+  speed; every plan shown, laid again with other days ahead, has the same count; the count never falls over a day
+  with nothing read; with nothing read the count is what `schedule` had finished by then (3,000 books over days
+  off, short and long); and the fixed cases above. Each of 37 wrong builds makes a test fail (the count
+  at the daily time, long notes in days, no history of the choice, a day off paid through the bank only, the two
+  faults of the first build put back, and the rest: the builder's 18, the PR reviewer's 15 and 4 more).
 - KNOWN LIMITS, added:
   - A note a minute longer than a short night takes the day after it too, however long that day is: `[16, 10, 10,
     10]` over 15, 60, 30 lays the three tens on the third day. Today lays again each morning, so the doctor is not
@@ -285,6 +303,13 @@ plan without settings).
   - After a choice of what to read first, a doctor who is already behind is asked the topics after the first N of
     the new order (N the count), not after the very topics they owe: the count is of topics, not of which.
   - No history of the daily time is in the planner itself; the settings service will keep one and pass it as `set`.
+  - The days a long note finished early is credited for are counted at the daily time once they lie after the
+    finish, whatever those days are set to (a day off after it counts as a day; the price of judging no day by
+    what comes after it).
+  - `schedule` and `replay` called with a day's own minutes that are 0 for every day to come never return. `plan()`
+    cannot do this: its set days are a finite list and the daily time is never 0.
+  - Older than this change, and kept: a long note that a day with reading left undone is owed at its minutes, and
+    when it is later taken in hand it is owed a second time after its days (review of PR 78, N1).
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
