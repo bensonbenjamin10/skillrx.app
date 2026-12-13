@@ -6,6 +6,7 @@ export * from './curriculum';
 export * from './path';
 export * from './library';
 export * from './path-plan';
+export * from './path-weeks';
 export * from './content';
 export * from './media';
 export * from './media-video';

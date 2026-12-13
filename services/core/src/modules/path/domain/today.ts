@@ -54,15 +54,19 @@ export function chaptersOf(p: Plan): Today['progress']['chapters'] {
   return out;
 }
 
-/** Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts). */
-export function weekOf(today: string, active: ReadonlySet<string>): Today['week'] {
+/**
+ * Monday to Sunday of `today`'s week, and the run of active days up to today (or up to yesterday, before today counts).
+ * `off`: the days the doctor set off (Your weeks), gone by or ahead. A day off does not end the run: one that was not
+ * read on is passed over, one that was counts like any day (D-53).
+ */
+export function weekOf(today: string, active: ReadonlySet<string>, off: ReadonlySet<string> = new Set()): Today['week'] {
   const monday = addDays(today, -((weekday(today) + 6) % 7));
   const days = Array.from({ length: 7 }, (_, n) => {
     const date = addDays(monday, n);
-    return { date, active: date <= today && active.has(date) };
+    return { date, active: date <= today && active.has(date), off: off.has(date) };
   });
   let streak = 0;
-  for (let d = active.has(today) ? today : addDays(today, -1); active.has(d); d = addDays(d, -1)) streak += 1;
+  for (let d = active.has(today) ? today : addDays(today, -1); active.has(d) || off.has(d); d = addDays(d, -1)) streak += active.has(d) ? 1 : 0;
   return { days, streak };
 }
 
@@ -82,6 +86,8 @@ export interface TodayInput {
    * none due and none rated today, or Today's recall is switched off (RECALL_IN_TODAY).
    */
   recall?: { cards: number; minutes: number; answered: number } | null;
+  /** The days the doctor set off (Your weeks); absent: none. */
+  offDates?: ReadonlySet<string>;
 }
 
 /** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
@@ -122,7 +128,9 @@ export function todayFrom(i: TodayInput): Today {
       weeks: Math.max(week, Math.ceil(Math.max(1, daysBetween(i.start, i.exam.date)) / 7)),
       chapters: chaptersOf(p),
     },
-    week: weekOf(i.today, i.activeDates),
+    week: weekOf(i.today, i.activeDates, i.offDates),
+    // The planner does not know the exam: a day off with no reading day left before it resumes nowhere.
+    day: { ...p.today, resumes: p.today.resumes && p.today.resumes <= i.exam.date ? p.today.resumes : null },
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,
     reminder: i.reminder,
   };

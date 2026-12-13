@@ -20,7 +20,7 @@ import { ACCOUNT_PLAN } from './platform/account-plan';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
 import { DOCTOR_ERASERS, type DoctorEraser } from './platform/erasure';
-import { READING_GATE, READING_PLACES } from './platform/reading';
+import { READING_ALLOWANCE, READING_GATE, READING_PLACES } from './platform/reading';
 import { DOCTOR_STUDY } from './platform/study';
 import { DOCTOR_ZONES } from './platform/zones';
 
@@ -56,6 +56,8 @@ export class AppModule {
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
         { provide: READING_GATE, useExisting: ReadingAccessService },
         { provide: READING_PLACES, useExisting: ReadingPlaceService },
+        // Path's "Your weeks" asks billing what a doctor may read in a day (the same file owns the port).
+        { provide: READING_ALLOWANCE, useExisting: ReadingAccessService },
         // Learning's recall cuts reading days in the doctor's zone, which path keeps (platform/zones.ts).
         { provide: DOCTOR_ZONES, useExisting: DoctorZoneService },
         // Learning's search scopes to the doctor's textbook and depth, which path keeps (platform/study.ts).
@@ -68,7 +70,7 @@ export class AppModule {
         // The delete screen (identity) shows the doctor's plan, which billing keeps (platform/account-plan.ts).
         { provide: ACCOUNT_PLAN, useExisting: AccountPlanService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
     };
   }
 }

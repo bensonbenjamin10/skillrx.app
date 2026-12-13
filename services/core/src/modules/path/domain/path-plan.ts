@@ -17,6 +17,8 @@ export interface PathPlanInput {
   dailyMinutes: DailyMinutes;
   /** The doctor's state in the notes they touched (learning's shelf). */
   shelf: readonly ShelfEntry[];
+  /** The doctor's set days and what they asked to read first, as the Path shows them; absent or null: none. */
+  yourWeeks?: PathPlan['yourWeeks'];
 }
 
 /** In digits, as every other number on the Path is (design pass on PR 67). */
@@ -148,6 +150,7 @@ export function pathPlanFrom(i: PathPlanInput): PathPlan {
     week: i.week,
     before,
     weeks,
+    yourWeeks: i.yourWeeks ?? null,
     parts: partsOf(i.map, p),
   };
 }

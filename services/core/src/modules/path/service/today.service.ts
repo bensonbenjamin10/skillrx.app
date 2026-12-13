@@ -6,7 +6,8 @@ import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
 import type { ReminderSettings } from '../repository/profiles';
-import { LaidPlanService } from './laid-plan.service';
+import { offDates } from '../domain/weeks';
+import { LaidPlanService, type GoalPreview } from './laid-plan.service';
 import { TasterService } from './taster.service';
 
 /** Look this far back for the streak: the week card shows a run, and a longer one reads the same. */
@@ -34,16 +35,17 @@ export class TodayService {
 
   /**
    * Today for a goal `s` (as it stands today) planned from `planStartedAt`: a switch the doctor is previewing (R1-10,
-   * planned from now, or the saved plan re-laid at a new daily time). Null when the goal is not complete.
+   * planned from now, or the saved plan re-laid at a new daily time; `preview` says which, for the doctor's set days
+   * and what they asked to read first). Null when the goal is not complete.
    */
-  async todayFor(doctorId: string, s: ProfileState, planStartedAt: Date, { reminder, timezone }: ReminderSettings, now: Date): Promise<Today | null> {
+  async todayFor(doctorId: string, s: ProfileState, planStartedAt: Date, { reminder, timezone }: ReminderSettings, now: Date, preview: GoalPreview): Promise<Today | null> {
     const goal = this.plans.goal(s);
-    return goal ? this.todayOf(doctorId, goal, planDates(planStartedAt, timezone, now), reminder, now) : null;
+    return goal ? this.todayOf(doctorId, goal, planDates(planStartedAt, timezone, now), reminder, now, preview) : null;
   }
 
-  private async todayOf(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date): Promise<Today> {
+  private async todayOf(doctorId: string, goal: PlannableGoal, when: PlanDates, reminder: Reminder | null, now: Date, preview: GoalPreview | null = null): Promise<Today> {
     const [laid, active, recall] = await Promise.all([
-      this.plans.lay(doctorId, goal, when),
+      this.plans.lay(doctorId, goal, when, goal.specialtyId, preview),
       this.progress.activeDates(doctorId, when.tz, addDays(when.today, -STREAK_DAYS), when.today),
       // Recall leads Today's session while RECALL_IN_TODAY is on (the default; false takes it off Today). Read only:
       // Today never opens the day's recall session.
@@ -60,6 +62,7 @@ export class TodayService {
       reminder,
       firstDay: laid.finished.length === 0,
       recall,
+      offDates: offDates(laid.weeks.kept),
     });
   }
 }

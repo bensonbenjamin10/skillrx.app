@@ -1,11 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { indiaToday, type BookToc } from '@skillrx/contracts';
+import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
 import { planDates, plannable, type PlanDates, type PlannableGoal } from '../domain/laid';
 import { plan, type Finished, type MapTopic, type Plan } from '../domain/planner';
 import { current, type ProfileState } from '../domain/profile';
 import { planStart } from '../domain/switch';
+import { afterSwitch, choicesOf, freeLimit, minutesByDate, withDailyWas, withToday, type PathTopic, type StoredWeeks, type WeeksContext } from '../domain/weeks';
+import { PLAN_SETTINGS, type PlanSettings } from '../repository/plan-settings';
 import { PROFILES, REMINDERS, type Profiles, type ReminderSettings, type Reminders } from '../repository/profiles';
 import { finishesOf, PlanSources, topicsOf } from './plan-sources.service';
 import { ProfileService } from './profile.service';
@@ -28,23 +31,43 @@ export interface LaidPlan {
   /** The same finishes on the doctor's dates, as the planner takes them. */
   done: Finished[];
   plan: Plan;
+  /** The doctor's "Your weeks" settings the plan was laid over, and the map's topics as "first" sees them. */
+  weeks: { kept: StoredWeeks; topics: PathTopic[] };
+}
+
+/**
+ * A goal that is not the saved one, laid to show what it would do (the switch's preview): nothing is kept, what was
+ * first is dropped when the plan would start again, and a new daily time leaves the days gone by at the old one.
+ */
+export interface GoalPreview {
+  restarts: boolean;
+  /** The saved daily time, when the previewed one differs. */
+  dailyWas: number | null;
+}
+
+/** The map's topics with the part of the book each sits in, and whether the doctor has read it. */
+export function pathTopicsOf(map: BookToc | null, read: ReadonlySet<string>): PathTopic[] {
+  return (map?.chapters ?? []).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title, part: c.part, unread: !read.has(t.slug) })));
 }
 
 /**
  * The plan every screen reads (Today, the Library, the Path; R1-37 extracted it on the third repetition): who has a
- * plan, on which dates, and the planner's schedule over the live notes. Reads the map through content's service and
- * the finishes through learning's.
+ * plan, on which dates, and the planner's schedule over the live notes, with the doctor's set days and what they
+ * asked to read first (Your weeks, ADR-0018). Reads the map through content's service, the finishes through
+ * learning's, and what a doctor on free reading may read in a day through billing's port.
  */
 @Injectable()
 export class LaidPlanService {
   constructor(
     @Inject(PROFILES) private readonly profiles: Profiles,
     @Inject(REMINDERS) private readonly reminders: Reminders,
+    @Inject(PLAN_SETTINGS) private readonly settings: PlanSettings,
     @Inject(ProfileService) private readonly profileService: ProfileService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(PlanSources) private readonly sources: PlanSources,
     @Inject(ProgressService) private readonly progress: ProgressService,
     @Inject(TasterService) private readonly taster: TasterService,
+    @Inject(READING_ALLOWANCE) private readonly reading: ReadingAllowance,
   ) {}
 
   /** A goal the planner can lay, or null (see `plannable`). */
@@ -61,12 +84,57 @@ export class LaidPlanService {
     return goal ? { goal, when: planDates(started, settings.timezone, now), settings } : null;
   }
 
-  /** The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another). */
-  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId): Promise<LaidPlan> {
-    const [map, finished] = await Promise.all([this.sources.map(subjectId), this.progress.finished(doctorId)]);
+  /** What a write or a reading of "Your weeks" knows of the doctor's plan, with the free reading time it came from. */
+  async context(doctorId: string, goal: PlannableGoal, when: PlanDates): Promise<WeeksContext & { freeMinutesPerDay: number }> {
+    const a = await this.reading.allowance(doctorId, when.at);
+    return { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit: a.entitled ? null : freeLimit(a.freeMinutesPerDay, goal.dailyMinutes), freeMinutesPerDay: a.freeMinutesPerDay };
+  }
+
+  /**
+   * The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another:
+   * the set days hold there too, what was asked first does not). The settings are read once, so Today, the Path and
+   * the Library agree. A set day longer than a doctor on free reading may read is laid at their limit, and when that
+   * is today the limit is kept for today (`minutesByDate`).
+   */
+  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId, preview: GoalPreview | null = null): Promise<LaidPlan> {
+    const [map, finished, saved] = await Promise.all([this.sources.map(subjectId), this.progress.finished(doctorId), this.settings.find(doctorId)]);
     const topics = topicsOf(map, when.tz);
     const done = finishesOf(finished, when.tz);
-    const laid = plan({ topics, tasterSlug: this.taster.slug(), segment: goal.segment, dailyMinutes: goal.dailyMinutes, start: when.start, today: when.today, finished: done });
-    return { map, topics, finished, done, plan: laid };
+    let kept = saved;
+    if (preview?.dailyWas) kept = withDailyWas(kept, when.today, preview.dailyWas);
+    if (preview?.restarts) kept = afterSwitch(kept, when.today, goal.targetDate);
+    // Billing is asked only when a day from today on is set longer than the daily time: nothing else can be cut.
+    const long = kept.days.some((d) => d.date >= when.today && d.minutes > goal.dailyMinutes);
+    const limit = long ? (await this.context(doctorId, goal, when)).limit : null;
+    const { set, pin } = minutesByDate(kept, { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit, start: when.start });
+    if (pin !== null && !preview) kept = (await this.keepToday(doctorId, when, pin)) ?? kept;
+    const own = this.catalogue.learningSpecialtyId(subjectId) === this.catalogue.learningSpecialtyId(goal.specialtyId);
+    const pathTopics = pathTopicsOf(map, new Set(finished.map((f) => f.topicSlug)));
+    const laid = plan({
+      topics,
+      tasterSlug: this.taster.slug(),
+      segment: goal.segment,
+      dailyMinutes: goal.dailyMinutes,
+      start: when.start,
+      today: when.today,
+      finished: done,
+      set,
+      firsts: own ? choicesOf(kept.firsts, pathTopics) : [],
+    });
+    return { map, topics, finished, done, plan: laid, weeks: { kept, topics: pathTopics } };
+  }
+
+  /** Keeps today at `minutes` when it is still set longer (decided again under the lock), and returns the settings. */
+  private keepToday(doctorId: string, when: PlanDates, minutes: number): Promise<StoredWeeks | null> {
+    return this.settings.update(
+      doctorId,
+      (kept) => {
+        const today = kept.days.find((d) => d.date === when.today);
+        if (!today || today.minutes <= minutes) return { write: null, result: kept };
+        const next = withToday(kept, when.today, minutes);
+        return { write: next, result: next };
+      },
+      when.at,
+    );
   }
 }
