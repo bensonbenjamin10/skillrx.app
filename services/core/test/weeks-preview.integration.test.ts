@@ -165,6 +165,23 @@ describe('a resident sees what a change to her weeks would do, then applies it',
     expect(hers.variants[0].line).toMatch(/^No reading on that day\. You’d finish all 4 by /);
   });
 
+  it('after a subscription ends, both plans are laid at what free reading allows: the finish is the Path’s own', async () => {
+    // 15 min a day: one topic a day, the last on the third day from now.
+    await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, token.fresh);
+    expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 15, complete: true, timezone: 'Asia/Kolkata' }, token.fresh)).status).toBe(200);
+    await sql`insert into billing.entitlements (doctor_id, plan, status, period_end, source) values (${id.fresh!}, 'yearly', 'active', now() + interval '365 days', 'grant')`;
+    // As a subscriber she sets tomorrow to 30 min: two topics tomorrow, done a day sooner.
+    expect((await call('PUT', W, { settings: { days: [{ date: day(1), minutes: 30 }], first: null }, version: 0 }, token.fresh)).status).toBe(200);
+    expect((await plan('fresh')).finishBy).toBe(day(2));
+    await sql`delete from billing.entitlements where doctor_id = ${id.fresh!}`;
+    // The long day is cut to 15 min while free reading holds, so the path ends on the third day again...
+    expect((await plan('fresh')).finishBy).toBe(day(3));
+    // ...and the preview starts from that plan: the long day may stay in the proposal, and a day off moves the last topic.
+    const p = await seen({ settings: { days: [{ date: day(1), minutes: 30 }, { date: day(3), minutes: 0 }], first: null } }, 'fresh');
+    expect(p).toMatchObject({ changed: true, needsSubscription: null, effect: { finishBefore: day(3), finishAfter: day(4) } });
+    expect(p.movesSummary).toMatchObject({ count: 1, line: '1 topic moves a day' });
+  });
+
   it('days off after the path ends are already free: nothing to apply', async () => {
     const p = await seen({ settings: { days: [{ date: day(1), minutes: 0 }, { from: day(10), to: day(11), minutes: 0 }], first: null } });
     expect(p).toMatchObject({ changed: false, reason: 'afterPathEnds', moves: [] });
