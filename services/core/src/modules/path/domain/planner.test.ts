@@ -87,17 +87,29 @@ describe('planner', () => {
     expect(day2.current?.slug).toBe('dka');
   });
 
-  it('30 minutes a day, no reading times: two topics a day; doing only the taster leaves one behind the next day', () => {
+  it('the plan’s first day asks nothing: a doctor who reads only the taster on it is on pace the next morning (review 4 M3)', () => {
     const only = [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }];
     expect(plan({ ...base, finished: only }).status).toBe('ready');
     const day2 = plan({ ...base, finished: only, today: '2026-12-11' });
-    expect(day2).toMatchObject({ status: 'ready', onPace: false, behind: 1 });
-    expect(day2.current?.slug).toBe('ie'); // the topic Today offers is the gap itself
-    // Today's own two topics keep the count where it is; a third read today closes the gap.
-    const more = (...slugs: string[]) => plan({ ...base, finished: [...only, ...slugs.map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }))], today: '2026-12-11' });
-    expect(more('ie')).toMatchObject({ status: 'ready', onPace: false, behind: 1 });
-    expect(more('ie', 'aki')).toMatchObject({ status: 'doneToday', onPace: false, behind: 1 });
-    expect(more('ie', 'aki', 'cap')).toMatchObject({ status: 'doneToday', onPace: true, behind: 0 });
+    expect(day2).toMatchObject({ status: 'ready', onPace: true, behind: 0, behindAt: [0] });
+    expect(day2.current?.slug).toBe('ie');
+    // Nothing read on the first day at all is no gap either.
+    expect(plan({ ...base, today: '2026-12-11' })).toMatchObject({ onPace: true, behind: 0 });
+  });
+
+  it('30 minutes a day, no reading times: two topics a day; a missed day leaves its topics behind', () => {
+    // The taster on the first day (12 minutes, read ahead), then nothing on the second: it asked two 14-minute
+    // topics, and 12 minutes ahead pays for neither.
+    const only = [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }];
+    const day3 = plan({ ...base, finished: only, today: '2026-12-12' });
+    expect(day3).toMatchObject({ status: 'ready', onPace: false, behind: 2, behindAt: [0, 2] });
+    expect(day3.current?.slug).toBe('ie'); // the topic Today offers is the gap itself
+    // Today's own two topics keep the count where it is; each one read beyond them takes one off.
+    const more = (...slugs: string[]) => plan({ ...base, finished: [...only, ...slugs.map((slug) => ({ slug, date: '2026-12-12', readingSeconds: null }))], today: '2026-12-12' });
+    expect(more('ie')).toMatchObject({ status: 'ready', onPace: false, behind: 2 });
+    expect(more('ie', 'aki')).toMatchObject({ status: 'doneToday', onPace: false, behind: 2 });
+    expect(more('ie', 'aki', 'cap')).toMatchObject({ status: 'doneToday', onPace: false, behind: 1 });
+    expect(more('ie', 'aki', 'cap', 'dka')).toMatchObject({ status: 'pathDone', behind: 0 });
   });
 
   it('a doctor ahead of the plan with nothing finished today is offered the next topic, not a done day', () => {
@@ -107,10 +119,11 @@ describe('planner', () => {
     expect(p.current?.slug).toBe('cap');
   });
 
-  it('is behind pace by the unread topics the plan would have finished by yesterday', () => {
+  it('is behind pace by the unread topics the plan would have finished by yesterday, from the day after it began', () => {
+    // The 10th asked nothing; the 11th and the 12th laid two topics each.
     const p = plan({ ...base, today: '2026-12-13' });
     expect(p.onPace).toBe(false);
-    expect(p.behind).toBe(5);
+    expect(p.behind).toBe(4);
     expect(p.finishedCount).toBe(0);
   });
 
@@ -118,7 +131,7 @@ describe('planner', () => {
     // Three days in with nothing read, at 30 minutes a day: two topics today, two tomorrow, one the day after.
     const p = plan({ ...base, today: '2026-12-13' });
     expect(p.queue.map((x) => x.day)).toEqual([3, 3, 4, 4, 5]); // the plan: laid from today
-    expect(p).toMatchObject({ status: 'ready', behind: 5, dueLeft: 2, finishDay: 5 });
+    expect(p).toMatchObject({ status: 'ready', behind: 4, dueLeft: 2, finishDay: 5 });
     // Today's two read: today is done, though three are still behind the plan.
     const two = ['fuo', 'ie'].map((slug) => ({ slug, date: '2026-12-13', readingSeconds: null }));
     const done = plan({ ...base, today: '2026-12-13', finished: two });
@@ -334,25 +347,27 @@ describe('a doctor who does what Today asks every day', () => {
     const fresh = note('fresh', 1, true, 15, addDays(START, 20));
     const on = (day: number, finished: Finished[]) => plan({ topics: [...notes, fresh], tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, day), finished });
     const read = [{ slug: 'fresh', date: addDays(START, 20), at: moment(addDays(START, 20), 8), readingSeconds: null }];
-    expect(on(20, []).behind).toBe(20);
-    expect(on(20, read).behind).toBe(20); // it was today's reading
-    expect(on(21, read).behind).toBe(20); // and the next morning nothing is forgiven
-    expect(on(21, []).behind).toBe(21);
+    // Nineteen days asked a note each (the first day asks nothing).
+    expect(on(20, []).behind).toBe(19);
+    expect(on(20, read).behind).toBe(19); // it was today's reading
+    expect(on(21, read).behind).toBe(19); // and the next morning nothing is forgiven
+    expect(on(21, []).behind).toBe(20);
   });
 
   it('reading ahead buys the days it covers, and no more', () => {
     const notes = Array.from({ length: 12 }, (_, n) => note(`t${n}`, 1 + n, true, 15, '2025-12-20'));
-    // Ten notes on the first day at 30 minutes a day: five days of reading.
+    // Ten notes on the first day, which asks nothing, at 30 minutes a day: five days of reading ahead.
     const finished = notes.slice(0, 10).map((n, k) => ({ slug: n.slug, date: START, at: moment(START, 8) + k, readingSeconds: null }));
     const on = (day: number) => plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: 30, start: START, today: addDays(START, day), finished });
-    expect(on(5)).toMatchObject({ onPace: true, behind: 0 });
-    expect(on(6)).toMatchObject({ onPace: false, behind: 2 });
+    expect(on(6)).toMatchObject({ onPace: true, behind: 0 });
+    expect(on(7)).toMatchObject({ onPace: false, behind: 2 });
   });
 
   it('and a doctor who misses days is behind by what those days held', () => {
     const notes = Array.from({ length: 30 }, (_, n) => note(`t${n}`, 1 + n, true, 15, '2025-12-20'));
-    // Reads one a day for five days, then nothing for four: on day 9 the plan would have finished four more.
+    // Reads one a day for five days, then nothing for four. The first day asked nothing, so its note was read ahead
+    // and pays for the first missed day: on day 9 three are owed.
     const finished = Array.from({ length: 5 }, (_, n) => ({ slug: `t${n}`, date: addDays(START, n), readingSeconds: null }));
-    expect(plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, 9), finished })).toMatchObject({ behind: 4, onPace: false });
+    expect(plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, 9), finished })).toMatchObject({ behind: 3, onPace: false });
   });
 });

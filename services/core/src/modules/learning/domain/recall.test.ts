@@ -12,6 +12,13 @@ describe('recall: the reading day starts at 6 am in the doctor zone (as the mete
     expect(readingDate(new Date('2026-12-11T12:00:00Z'), 'America/New_York')).toBe('2026-12-11');
     expect(readingDate(new Date('2026-12-11T00:30:00Z'), 'Mars/Olympus')).toBe('2026-12-11');
   });
+  it('cuts at 6 am in a zone 45 minutes off the hour, and across a summer-time change', () => {
+    expect(readingDate(new Date('2026-12-11T00:14:59Z'), 'Asia/Kathmandu')).toBe('2026-12-10'); // 05:59 there
+    expect(readingDate(new Date('2026-12-11T00:15:00Z'), 'Asia/Kathmandu')).toBe('2026-12-11');
+    // London, the night the clocks go forward (29 March 2026): 05:30 BST is 04:30 UTC.
+    expect(readingDate(new Date('2026-03-29T04:30:00Z'), 'Europe/London')).toBe('2026-03-28');
+    expect(readingDate(new Date('2026-03-29T05:00:00Z'), 'Europe/London')).toBe('2026-03-29');
+  });
 });
 
 describe('recall: the schedule', () => {

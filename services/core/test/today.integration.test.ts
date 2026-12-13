@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { indiaToday, TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { ProgressService } from '../src/modules/learning/service/progress.service';
 import { buildTestApp } from '../src/test-app';
 import { pack, withoutPictures } from './fixtures/packs';
 
@@ -118,7 +119,7 @@ describe('a resident goes from onboarding through the taster and the first win t
     await publish('fever-of-unknown-origin');
     const t = await today();
     expect(t.status).toBe('ready');
-    expect(t.date).toBe(indiaToday(new Date()));
+    expect(t.date).toBe(readingDate(new Date(), 'Asia/Kolkata'));
     expect(t.session).toMatchObject({
       minutes: 12, // the taster's reading time, not the 30-minute day
       recall: null,
@@ -256,5 +257,18 @@ describe('a resident goes from onboarding through the taster and the first win t
 
   it('another doctor’s Today is their own', async () => {
     expect(await today(other)).toBeNull();
+  });
+
+  it('a finish at 1:30 am counts for the evening before, on the week strip as in the plan (R1-44)', async () => {
+    const me = (await call('GET', '/v1/me')).json.id as string;
+    const tz = 'Asia/Kolkata';
+    // 1:30 am, ten days ago: the reading day (it turns at 6 am) is the calendar day before.
+    const morning = addDays(readingDate(new Date(), tz), -10);
+    const evening = addDays(morning, -1);
+    await sql`update learning.completions set completed_at = ${`${morning}T01:30:00+05:30`}::timestamptz where doctor_id = ${me} and topic_slug = 'infective-endocarditis'`;
+    expect(await app.get(ProgressService).activeDates(me, tz, addDays(evening, -1), addDays(morning, 1))).toEqual([evening]);
+    // A window that ends on that evening still holds it, though its moment falls on the next calendar day.
+    expect(await app.get(ProgressService).activeDates(me, tz, evening, evening)).toEqual([evening]);
+    expect(await app.get(ProgressService).activeDates(me, tz, morning, morning)).toEqual([]);
   });
 });

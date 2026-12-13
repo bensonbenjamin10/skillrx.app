@@ -19,13 +19,13 @@ export interface PathPlanInput {
   shelf: readonly ShelfEntry[];
 }
 
-const WORDS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const count = (n: number, unit: string): string => `${WORDS[n] ?? n} ${unit}${n === 1 ? '' : 's'}`;
+/** In digits, as every other number on the Path is (design pass on PR 67). */
+const count = (n: number, unit: string): string => `${n} ${unit}${n === 1 ? '' : 's'}`;
 
 /**
- * A stretch of days as a doctor says it: "three days", "a week", "ten days", "two weeks", "about four months". Under
- * two weeks it is said in weeks only within a day of a whole one (13 days is "two weeks"; 11 days is "11 days", never
- * "two weeks"); from two weeks on, to the nearest week.
+ * A stretch of days as a doctor says it: "3 days", "1 week", "10 days", "2 weeks", "about 4 months". Under two weeks
+ * it is said in weeks only within a day of a whole one (13 days is "2 weeks"; 11 days is "11 days", never
+ * "2 weeks"); from two weeks on, to the nearest week.
  */
 export function span(days: number): string {
   const weeks = Math.round(days / 7);

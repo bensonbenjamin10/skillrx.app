@@ -95,8 +95,13 @@ every number:
    today's time first (a day already full is left out, so the next unread topic is tomorrow's). So a doctor who falls
    behind is asked for one day's reading today, not for everything they missed, and one who reads ahead sees the plan
    move in. A finished topic sits on the day it was finished (`day`, counted from the day the plan started:
-   `plan_started_at`, the last switch, else `completed_at`; in the doctor's time zone). A topic finished before that
-   day (on an earlier plan) stays finished and takes no day.
+   `plan_started_at`, the last switch, else `completed_at`). A topic finished before that day (on an earlier plan)
+   stays finished and takes no day.
+   **The plan's day is the doctor's reading day** (`readingDate`, `packages/contracts`): it turns at 6 am in their
+   time zone, as the meter's, recall's and the reminder's do, so reading that runs past midnight belongs to the
+   evening it began in (R1-44; review 4 H2 on PR 67). Today's `date`, the day a plan started, the day a note went
+   live, the day a topic was finished and the dots of the week strip (`ProgressService.activeDates`) are all cut
+   this way. A doctor who reads at 1 am sees yesterday's Today, still open, until 6.
 4. **Today:** the unread topics laid on today are today's work, so a 60-minute day can hold several 12-minute topics.
    Today offers the first of them. It is `doneToday` only when something was finished today **and** none of them is
    left; then the next topic (tomorrow's) is offered as an optional head start. With nothing finished today it stays
@@ -106,6 +111,10 @@ every number:
    doctor on that day. `behind` is how many topics those days asked for and the doctor has not made up; on pace when
    none, otherwise "catching up" (no alarm colour). `behindAt` keeps the count as it stood at the end of each day
    gone by (the Path's weeks use it). The count is in **topics**; minutes read ahead are kept beside it as a bank.
+   - **The plan's first day asks nothing.** A plan can start at any hour (onboarding often ends in the evening), so
+     the count starts the next morning: `behindAt[0]` is always 0. What is read on the first day is read ahead of
+     the plan and is kept in the bank, at one topic for a note the daily time holds (R1-44; review 4 M3). Today
+     still offers the day's topics on the first day; it only never holds the doctor to them.
    - **A day with nothing read owes the topics the plan it began with laid on it**, from the notes published before
      that day, at the reading speed the doctor had that morning. A note that goes live later that day does not make
      the missed day cheaper (review 5 M1); a plan Today showed later in the day counts only for a note longer than
@@ -156,21 +165,18 @@ every number:
    - "First published" is the topic's first sign-off since it was last withdrawn (`liveSince` on content's map), so
      a revised note does not move and a note that was withdrawn and published again asks nothing of the days it
      was gone. A date that cannot be read counts as "always there".
-   - Rx's reason on Today: "You are 1 topic behind the plan; one more than today's closes the gap." for a gap of
-     one, else "You are N topics behind the plan; each topic you read beyond today's narrows the gap."
+   - Rx's reason on Today: "You are 1 topic behind the plan. One extra topic closes the gap." for a gap of one,
+     else "You are N topics behind the plan. Each extra topic you read closes the gap by one." The Path's line gives
+     its spans in digits ("6 days before your first mock").
    - KNOWN LIMITS:
      - No history of the daily time is kept: every day gone by is judged at today's daily time. Raising it makes
        the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and lowering it shrinks a
        gap. Fixing this needs the days the daily time changed on (a row per change, as `path.goal_changes` keeps
        for a switch).
-     - **The plan's day turns at midnight; the meter's, recall's and the reminders' turn at 6 am.** A doctor whose
-       evening reading runs past midnight finishes part of it on the next date, Today then says "All done for
-       today" the following evening, and the count rises by a topic every second night though they did what Today
-       said at every look (review 4 H2; Today's day cut is older than the catch-up plan). For the same reason a new
-       plan's first day asks a full day's reading even when onboarding ended at 21:00, so a doctor who reads the
-       taster that evening is one to three topics behind the next morning (review 4 M3, older). Both are fixed
-       together by R1-44: one reading day, turning at 6 am, for the plan as for the meter, and a first day that
-       asks nothing.
+     - **Any cut of the day has an edge.** A doctor who looks at Today only in the minutes before 6 am sees the
+       day that is ending ("All done for today" if they read the evening before) and, if they do not look again
+       after 6, reads nothing on the new day. The exam's "days to go" counts reading days too, so before 6 am on
+       the day of the exam it still says 1 day to go.
      - The planner sees only finished notes, never a half-read one. A note longer than the daily time keeps Today
        `ready` on the days it takes, and the day the reading ends moves out by a day each day until it is
        finished. If it takes the doctor a day more than the estimate, they are one topic behind from then on,
@@ -205,12 +211,12 @@ every number:
        needs the day a topic joined its book.
      - "All done for today" can turn back into a topic to read when a head start gives the first believable reading
        time and the estimate for every note shrinks (older than the catch-up plan).
-     - Rx's "one more than today's closes the gap" is measured against today's topics as Today lays them now; a
+     - Rx's "One extra topic closes the gap" is measured against today's topics as Today lays them now; a
        quick timed read can add one to them during the day (review 4 L2).
      - Cost: the replay is one pass over the days gone by, each over the plan's topics. Measured through the
        service's own adapters, a 600-topic book 600 days in takes about 20 ms a plan and a 200-topic book 200 days
-       in about 3 ms (`dateInZone` keeps one formatter per time zone; before that it was 100 ms and 30 ms, review 4
-       L1).
+       in about 3 ms (`dateInZone` and `readingDate` keep one formatter of each kind per time zone; before
+       that it was 100 ms and 30 ms, review 4 L1).
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the
@@ -326,7 +332,7 @@ and when they finish.
   note reads the same on Today, the Library and the Path.
 - `finishBy`: the day the reading ends when what is unread is laid from today (the planner's `finishDay`: the same
   schedule the rail's weeks come from, so Rx's line and the rail agree). `line` is Rx's one sentence on it, built by the server from those numbers ("At 30 min a day you
-  finish all 5 by 21 Dec, two weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
+  finish all 5 by 21 Dec, 2 weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
   it closes on the first mock while that is ahead, else the exam). A gap under two weeks is said in weeks only within
   a day of a whole one (13 days is "two weeks", 11 days is "11 days"). No model writes it.
 - `parts`: the path's topics by the book's part, in book order, chapters with no part last (`title: null`).

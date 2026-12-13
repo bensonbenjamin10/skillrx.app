@@ -1,5 +1,5 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { addDays, dateInZone, formatDayMonth, TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, formatDayMonth, readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -72,7 +72,7 @@ const backdate = async (days: number) => {
   await sql`update content.topic_versions set signed_off_at = signed_off_at - make_interval(days => ${days + 1})
     where topic_id in (select id from content.topics where slug in (${CAP}, ${AKI}, ${DKA}))`;
 };
-const indiaDay = () => dateInZone(new Date(), 'Asia/Kolkata');
+const indiaDay = () => readingDate(new Date(), 'Asia/Kolkata');
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -126,7 +126,7 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     // Three 14-minute notes at 30 minutes a day: two today, the third tomorrow.
     expect(p.finishBy).toBe(addDays(indiaDay(), 1));
     expect(p.firstMock > p.finishBy).toBe(true);
-    expect(p.line).toMatch(new RegExp(`^At 30 min a day you finish all 3 by ${formatDayMonth(p.finishBy, p.finishBy.slice(0, 4) !== indiaDay().slice(0, 4))}, (about )?[a-z]+ (weeks?|months?) before your first mock\\.$`));
+    expect(p.line).toMatch(new RegExp(`^At 30 min a day you finish all 3 by ${formatDayMonth(p.finishBy, p.finishBy.slice(0, 4) !== indiaDay().slice(0, 4))}, (about )?\\d+ (days?|weeks?|months?) before your first mock\\.$`));
     expect(p.parts).toEqual([{ title: 'Infectious diseases', read: 0, total: 1 }, { title: 'Kidney', read: 0, total: 1 }, { title: null, read: 0, total: 1 }]);
     // The same topic, the same count and the same states as Today and the Library show.
     const t = await today();
@@ -165,7 +165,7 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const t = await today();
     expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 1, topicsTotal: 3 } });
     expect(t.session.topic.slug).toBe(AKI);
-    expect(t.session.reason).toMatch(/You are 2 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
+    expect(t.session.reason).toMatch(/You are 2 topics behind the plan\. Each extra topic you read closes the gap by one\.$/);
     // The Library says the same week for the notes still to read.
     const l = await library();
     expect([l[AKI]!.planWeek, l[DKA]!.planWeek]).toEqual([3, 3]);
@@ -220,14 +220,14 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const t = await today(other);
     expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 0, topicsTotal: 3 } });
     expect(t.session.topic.slug).toBe(CAP);
-    expect(t.session.reason).toMatch(/You are 3 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
+    expect(t.session.reason).toMatch(/You are 3 topics behind the plan\. Each extra topic you read closes the gap by one\.$/);
 
     // One note read: today's time is not used up, so the next one is still today's.
     await finish(CAP, 'b-cap-summary', other);
     const mid = await today(other);
     expect(mid).toMatchObject({ status: 'ready', onPace: false });
     expect(mid.session.topic.slug).toBe(AKI);
-    expect(mid.session.reason).toMatch(/You are 2 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
+    expect(mid.session.reason).toMatch(/You are 2 topics behind the plan\. Each extra topic you read closes the gap by one\.$/);
     expect((await plan(other)).behind).toBe(2);
 
     // Today's time read: the day is done although the doctor is still one note behind the first plan, and that note is tomorrow's.
