@@ -94,7 +94,7 @@ afterAll(async () => {
   await sql?.end();
 });
 
-describe("Highlights (R1-50): a doctor keeps Rx's marks as their own highlights, takes that back, and finds them again", () => {
+describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights, takes that back, and finds them again", () => {
   let turn = '';
   const first = randomUUID();
   let rowId = '';

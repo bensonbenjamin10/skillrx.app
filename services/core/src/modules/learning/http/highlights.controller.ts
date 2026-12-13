@@ -6,7 +6,7 @@ import { HighlightsService } from '../service/highlights.service';
 
 const r = routes.highlights;
 
-/** A doctor's own highlights in a note (R1-50): list, keep several in one call, undo that call, remove one. Meters nothing. */
+/** A doctor's own highlights in a note (R1-51): list, keep several in one call, undo that call, remove one. Meters nothing. */
 @Controller()
 @UseGuards(AuthGuard)
 export class HighlightsController {

@@ -3,7 +3,7 @@ import { check, index, integer, jsonb, text, timestamp, uniqueIndex, uuid } from
 import { learning } from './learning-namespace';
 
 /**
- * One call that kept highlights (R1-50; "Keep them" under an Ask Rx answer, and the doctor's own highlighter). `id` is
+ * One call that kept highlights (R1-51; "Keep them" under an Ask Rx answer, and the doctor's own highlighter). `id` is
  * the app's: the record is what makes the call safe to send twice and its Undo final. `outcome` is what the call
  * answered, per mark; `body_hash` tells the same call from another under the same id. `undone_at`: the doctor took
  * the call back (the toast's Undo); a row with it and no body is an Undo that arrived before its call, kept so the

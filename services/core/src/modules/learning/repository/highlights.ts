@@ -32,7 +32,7 @@ export interface NewBatch {
 export type KeepResult = { kind: 'kept'; outcome: MarkOutcome[]; rows: StoredHighlight[] } | { kind: 'existing'; batch: StoredBatch } | { kind: 'conflict' };
 
 /**
- * Port: a doctor's highlights and the calls that kept them (R1-50). Implemented by highlights.repository.ts. Every
+ * Port: a doctor's highlights and the calls that kept them (R1-51). Implemented by highlights.repository.ts. Every
  * write runs under the doctor's own lock, so the limit, "already there" and "sent before" are still true when the
  * rows are written.
  */

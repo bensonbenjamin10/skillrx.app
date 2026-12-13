@@ -16,7 +16,7 @@ const gone = () => new AppError('NOT_FOUND', 'This topic is not available.');
 const clash = () => new AppError('CONFLICT', 'Those marks were already sent differently. Try again.');
 
 /**
- * A doctor's own highlights in a note (R1-50; ADR-0009 §3). "Keep them" under an Ask Rx answer turns Rx's marks into
+ * A doctor's own highlights in a note (R1-51; ADR-0009 §3). "Keep them" under an Ask Rx answer turns Rx's marks into
  * highlights in one call, and the toast's Undo takes that call back; the doctor's own highlighter uses the same
  * route. A highlight is a place: content says whether the live note has it and fingerprints the words under a range
  * (PlaceReadService), so no note text is kept here, nothing is reading, and the meter is never asked.

@@ -18,7 +18,7 @@ export type PlaceAnswer = { ok: true; print: string | null } | { ok: false };
 export const printOf = (words: string): string => `v1:${createHash('sha256').update(words).digest('hex').slice(0, 32)}`;
 
 /**
- * What the learning context may know of a live note to keep a doctor's highlights (R1-50): whether the note has a
+ * What the learning context may know of a live note to keep a doctor's highlights (R1-51): whether the note has a
  * place, and a fingerprint of the words there. No note text crosses this seam, so nothing here is reading and the
  * meter is not asked. No depth either: a place is the note's, as a save's is (the reader shows a doctor whose
  * segment the topic does not serve every block). Never a draft.

@@ -121,7 +121,7 @@ export function selectedLine(b: Block, sel: Selection): { ok: true; line: string
 }
 
 /**
- * A place a doctor's highlight sits on (R1-50), judged as a selection is. `ok: false`: the block has no such part,
+ * A place a doctor's highlight sits on (R1-51), judged as a selection is. `ok: false`: the block has no such part,
  * cell or range. `words`: the words under a range, which the service fingerprints so a later version can be asked
  * whether it still has them there; null without a range (a whole block, row, item, label or step is its own place:
  * it is there for as long as the note has it, whatever is edited inside it).

@@ -4,7 +4,7 @@ import { route } from './route';
 import { RxAnchor } from './rx-ask';
 
 /**
- * A doctor's own highlights in a note (R1-50; ADR-0009 §3: "Kept, it becomes the doctor's own mark through the
+ * A doctor's own highlights in a note (R1-51; ADR-0009 §3: "Kept, it becomes the doctor's own mark through the
  * ordinary route, with `origin: rx` recorded"). A highlight is a place, never words: the block, the part (row, item,
  * node) and table cell when it is in one, and a range of UTF-16 units in that part's text, as `RxAnchor` has them.
  * The app draws it over the note it already has. One call keeps several (Rx's marks under an answer: "Keep them"),

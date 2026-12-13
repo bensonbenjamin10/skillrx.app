@@ -1,7 +1,7 @@
 import type { Highlight, HighlightDrop, KeepHighlightsBody, RxAnchor } from '@skillrx/contracts';
 
 /**
- * A doctor's highlights in a note (R1-50), the pure part: what a place is, whether a stored highlight still fits the
+ * A doctor's highlights in a note (R1-51), the pure part: what a place is, whether a stored highlight still fits the
  * live note, and what becomes of each mark of one call. Nothing here reads the note: content answers each place with
  * whether the live note has it and, for a range, a fingerprint of the words there.
  */
