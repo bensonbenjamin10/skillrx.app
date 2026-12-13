@@ -52,3 +52,14 @@ describe('Your weeks rows', () => {
     expect(pathClearedToast(30, false)).toBe('Nothing was cleared.');
   });
 });
+
+describe('Change on a row', () => {
+  it('opens Plan with Rx on the row’s question, with its own spoken name', async () => {
+    const { changeHref, changeLabel } = await import('./edit');
+    const [first, run] = rowsOf(weeks);
+    expect(changeHref(first!)).toBe('/plan-with-rx?first=1');
+    expect(changeHref(run!)).toBe('/plan-with-rx?from=2026-12-15&to=2026-12-17');
+    expect(changeLabel(first!)).toBe('Change Neurology first');
+    expect(changeLabel(run!)).toBe('Change Tue 15 to Thu 17 Dec');
+  });
+});

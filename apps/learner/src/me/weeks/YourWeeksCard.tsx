@@ -12,6 +12,7 @@ export const NONE_SET = 'None yet. Every day is your daily time.';
 interface Props {
   weeks: YourWeeks | null;
   busy: boolean;
+  onChange: (row: WeeksRow) => void;
   onClear: (row: WeeksRow) => void;
   onPlans: () => void;
 }
@@ -21,7 +22,7 @@ interface Props {
  * read first, then the days that differ from their daily time, each with its Clear; and, once while any row is cut,
  * the foot that says why with "See plans ›". Every row's words are the server's. Its title is the page's heading.
  */
-export function YourWeeksCard({ weeks, busy, onClear, onPlans }: Props) {
+export function YourWeeksCard({ weeks, busy, onChange, onClear, onPlans }: Props) {
   const rows = rowsOf(weeks);
   return (
     <View style={styles.card}>
@@ -37,7 +38,7 @@ export function YourWeeksCard({ weeks, busy, onClear, onPlans }: Props) {
           {rows.map((row, i) => (
             <Fragment key={row.kind === 'first' ? 'first' : row.run.from}>
               {i > 0 ? <View style={styles.rule} /> : null}
-              <WeeksRowView row={row} disabled={busy} onClear={() => onClear(row)} />
+              <WeeksRowView row={row} disabled={busy} onChange={() => onChange(row)} onClear={() => onClear(row)} />
             </Fragment>
           ))}
         </View>

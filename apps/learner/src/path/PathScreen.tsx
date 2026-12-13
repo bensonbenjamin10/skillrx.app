@@ -1,12 +1,12 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
-import { Redirect, router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTabBack } from '../library/useTabBack';
 import { TabHead } from '../nav/TabHead';
 import { pathClearedToast } from '../me/weeks/edit';
-import { useWeeksWrite, writtenVersion } from '../me/weeks/useWeeksWrite';
+import { APPLIED_TOAST, takeApplied, useWeeksWrite, writtenVersion } from '../me/weeks/useWeeksWrite';
 import { useOpenTab } from '../nav/useTabLink';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useSession } from '../session/context';
@@ -45,6 +45,14 @@ export function PathScreen() {
   usePageTitle('Path');
   // Clear on the progress card: the plan is read again after it (and after its Undo), so the pace line follows.
   const weeks = useWeeksWrite(refresh);
+  // Back from Plan with Rx after Apply: "Your weeks are changed." with Undo (board PlanAppliedPhone).
+  const offer = weeks.offer;
+  useFocusEffect(
+    useCallback(() => {
+      const w = takeApplied();
+      if (w) offer(w, APPLIED_TOAST);
+    }, [offer]),
+  );
   const undo = weeks.toast?.undo;
   const undoAction = useMemo(() => (undo ? { label: 'Undo', onPress: undo } : undefined), [undo]);
 
@@ -94,6 +102,7 @@ export function PathScreen() {
             plan={laid}
             phone={phone}
             // Held while a write is out, and while the plan on screen was read before the last write (review M1).
+            onChange={laid.status === 'pathDone' ? undefined : () => router.push('/plan-with-rx')}
             clearing={weeks.busy || refreshing || (laid.yourWeeks?.version ?? 0) < writtenVersion(doctor?.id)}
             onClearWeeks={laid.yourWeeks ? () => void weeks.clear(laid.yourWeeks!.version, (changed) => pathClearedToast(laid.dailyMinutes, changed)) : undefined}
           />

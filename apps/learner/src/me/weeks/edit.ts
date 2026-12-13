@@ -17,6 +17,9 @@ export const cardLine = (w: YourWeeks | null): string =>
 /** A row's Clear, for a screen reader: "Clear Neurology first", "Clear Fri 18 Dec" (rule 5). */
 export const clearLabel = (row: WeeksRow): string => (row.kind === 'first' ? `Clear ${row.label} first` : `Clear ${row.label}`);
 
+/** A row's Change, for a screen reader: "Change Neurology first", "Change Fri 18 Dec". */
+export const changeLabel = (row: WeeksRow): string => (row.kind === 'first' ? `Change ${row.label} first` : `Change ${row.label}`);
+
 /** What a row says to a screen reader before its buttons: its lines in order, the cut line last (D-67 rule 2). */
 export const rowSpoken = (row: WeeksRow): string =>
   row.kind === 'first' ? `${row.line}, ${row.label}` : [row.label, row.value, row.note].filter(Boolean).join(', ');
@@ -36,3 +39,6 @@ export const clearedToast = (row: WeeksRow): string => (row.kind === 'first' ? `
 /** The toast after Path's Clear (board "Your weeks cleared"), or when the server cleared nothing (D-67 rule 10). */
 export const pathClearedToast = (dailyMinutes: number, changed: boolean): string =>
   changed ? `Your weeks are back to ${dailyMinutes} min a day.` : 'Nothing was cleared.';
+
+/** Plan with Rx opened on a row: question 3 for Read first, question 2 for a run of days. */
+export const changeHref = (row: WeeksRow): string => (row.kind === 'first' ? '/plan-with-rx?first=1' : `/plan-with-rx?from=${row.run.from}&to=${row.run.to}`);

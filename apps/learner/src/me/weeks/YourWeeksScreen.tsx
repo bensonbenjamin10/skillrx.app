@@ -1,6 +1,6 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Screen, Toast } from '@skillrx/ui';
-import { router } from 'expo-router';
+import { type Href, router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../../checkout/useSubscribe';
@@ -8,8 +8,8 @@ import { PlansSheet } from '../../meter/PlansSheet';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { FrameTop } from '../../onboarding/FrameTop';
 import { StateView } from '../../onboarding/StateView';
-import { clearedToast, withoutRow, type WeeksRow } from './edit';
-import { useWeeksWrite } from './useWeeksWrite';
+import { changeHref, clearedToast, withoutRow, type WeeksRow } from './edit';
+import { APPLIED_TOAST, takeApplied, useWeeksWrite } from './useWeeksWrite';
 import { useYourWeeks } from './useYourWeeks';
 import { YourWeeksCard } from './YourWeeksCard';
 
@@ -21,12 +21,23 @@ export const NO_WEEKS = 'Your weeks start once your goal is set. Rx plans them f
 /**
  * Me → Your weeks (D-53, D-67): the card the boards draw in Me, on a page of its own until Me is a page. Each row's
  * Clear takes that row away with an Undo; "See plans ›" opens the plans over it and reads the weeks again after a
- * subscription. Change on each row comes with the guided questions (R1-143).
+ * subscription. Change on a row opens Plan with Rx on that row's question (R1-143).
  */
 export function YourWeeksScreen() {
   usePageTitle('Your weeks');
   const { load, retry, take } = useYourWeeks();
   const write = useWeeksWrite(take);
+  // Back from Plan with Rx after Apply: the new rows at once, and "Your weeks are changed." with Undo.
+  const offer = write.offer;
+  useFocusEffect(
+    useCallback(() => {
+      const w = takeApplied();
+      if (w) {
+        take(w);
+        offer(w, APPLIED_TOAST);
+      }
+    }, [take, offer]),
+  );
   const [plans, setPlans] = useState(false);
   const subscribe = useSubscribe(
     useCallback(() => {
@@ -56,7 +67,7 @@ export function YourWeeksScreen() {
       <View style={styles.gap} />
       {weeks ? (
         <>
-          <YourWeeksCard weeks={weeks.yourWeeks} busy={write.busy} onClear={clear} onPlans={() => setPlans(true)} />
+          <YourWeeksCard weeks={weeks.yourWeeks} busy={write.busy} onChange={(row) => router.push(changeHref(row) as Href)} onClear={clear} onPlans={() => setPlans(true)} />
           <PlansSheet open={plans} reason="browse" meter={null} onClose={() => setPlans(false)} subscribe={subscribe} />
         </>
       ) : (
