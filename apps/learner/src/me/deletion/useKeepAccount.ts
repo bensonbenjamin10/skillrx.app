@@ -45,8 +45,8 @@ export function useKeepAccount() {
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), PRIME_WAIT_MS));
     const step = await Promise.race([primeOnboarding(client, doctor.id).catch(() => null), timeout]);
     const to: Href = step ? hrefFor(step) : '/';
-    // Welcome works the step out when the read was slow, and may well land on Today: the line waits there too.
-    if (to === '/today' || to === '/') leaveFlash(KEPT_TOAST);
+    // The line waits for the first screen she lands on: Today, or the setup step (design pass on PR 103, rule 9).
+    leaveFlash(KEPT_TOAST);
     noteHold(doctor.id, null);
     router.replace(to);
   };
