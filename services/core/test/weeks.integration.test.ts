@@ -283,7 +283,7 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
     expect((await todayOn(2, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
     expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
     // Asking on the day what another daily time would do lays it at that limit and keeps nothing.
-    expect((await app.get(SwitchService).preview(id.paid!, { dailyMinutes: 45 }, on(3))).today.day).toMatchObject({ minutes: 45 });
+    expect((await app.get(SwitchService).preview(id.paid!, { dailyMinutes: 45 }, on(3))).today).toMatchObject({ day: { minutes: 45 } });
     expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
     // On the day: laid at 30, and that is kept as the day's minutes.
     expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
