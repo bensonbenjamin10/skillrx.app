@@ -1,6 +1,6 @@
 import type { PathNote, PathPlan, PathWeek } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, leftoverLabel, leftoverLine, markOf, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
+import { countOf, dateRange, doneCopy, earlierLine, earlierTitle, hasParts, headerLine, markOf, mockTitle, noteLabel, paceChip, partCount, stepsOf, titlesOf, weekLabel, weekLine, weekTitle } from './view';
 
 const note = (over: Partial<PathNote> = {}): PathNote => ({
   slug: 'infective-endocarditis',
@@ -19,7 +19,7 @@ const read = (slug: string, title: string) => note({ slug, title, state: 'read',
 const week = (n: number, when: PathWeek['when'], notes: PathNote[] = [], over: Partial<PathWeek> = {}): PathWeek => {
   const from = new Date(Date.UTC(2026, 11, 1 + (n - 1) * 7));
   const to = new Date(Date.UTC(2026, 11, 7 + (n - 1) * 7));
-  return { week: n, from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10), when, read: notes.filter((x) => x.state === 'read').length, total: notes.length, earlier: 0, notes, ...over };
+  return { week: n, from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10), when, read: notes.filter((x) => x.state === 'read').length, total: notes.length, notes, ...over };
 };
 
 const plan = (over: Partial<PathPlan> = {}): PathPlan => ({
@@ -87,12 +87,6 @@ describe('the Path’s words', () => {
     expect(weekLine(past!)).toBe('2 read · Fever of unknown origin, Community-acquired pneumonia');
     expect(weekLine(week(1, 'past'))).toBe('Nothing read');
     expect(weekLine(here!)).toBe('0 of 2 read');
-    // Leftovers from earlier weeks are counted in the week's total and said in one line, not listed.
-    expect(weekLine(week(3, 'here', [note()], { total: 5, earlier: 4 }))).toBe('0 of 5 read');
-    // The counted line is a door to the Library; its two last words never part, and its name is the words on it.
-    expect(leftoverLine(4)).toEqual({ count: '+4 more from earlier weeks, in ', door: 'the\u00A0Library' });
-    expect(leftoverLabel(1)).toBe('+1 more from earlier weeks, in the Library');
-    expect(leftoverLabel(48)).toBe('+48 more from earlier weeks, in the Library');
     expect(weekLine(ahead!)).toBe('1 topic · Diabetic ketoacidosis');
   });
 

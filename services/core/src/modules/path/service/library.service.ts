@@ -43,7 +43,6 @@ export class LibraryService {
         own: subject.id === ownId,
         map: laid.map,
         plan: laid.plan,
-        week: mine.when.week,
         shelf,
         elsewhere: laid.map?.chapters.length ? null : await this.elsewhere(subject.id),
       }),

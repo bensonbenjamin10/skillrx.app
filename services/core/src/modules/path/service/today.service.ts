@@ -59,7 +59,6 @@ export class TodayService {
       activeDates: new Set(active),
       reminder,
       firstDay: laid.finished.length === 0,
-      finishedOn: new Map(laid.done.map((f) => [f.slug, f.date] as const)),
       recall,
     });
   }

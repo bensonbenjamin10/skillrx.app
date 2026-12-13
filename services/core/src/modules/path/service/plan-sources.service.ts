@@ -1,11 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { BookToc, SegmentId } from '@skillrx/contracts';
+import { dateInZone, type BookToc, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
-import { orderTopics, noteMinutes, type MapTopic } from '../domain/planner';
+import { orderTopics, noteMinutes, type Finished, type MapTopic } from '../domain/planner';
 
-/** A topic map's topics as the planner takes them. */
-export function topicsOf(map: BookToc | null): MapTopic[] {
+/** The moment a note was first published; NaN when there is none or it cannot be read. */
+const liveAt = (since: string | null | undefined): number => (since ? Date.parse(since) : Number.NaN);
+
+/** A topic map's topics as the planner takes them, each with the date (in `tz`, the doctor's zone) and the moment it was first published. */
+export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
   return map.chapters.flatMap((c) =>
     c.topics.map((t) => ({
@@ -17,8 +20,16 @@ export function topicsOf(map: BookToc | null): MapTopic[] {
       segments: t.segments,
       sections: t.sections,
       checks: t.checks,
+      // A date that cannot be read counts as "always there".
+      liveOn: Number.isFinite(liveAt(t.liveSince)) ? dateInZone(new Date(liveAt(t.liveSince)), tz) : null,
+      liveAt: Number.isFinite(liveAt(t.liveSince)) ? liveAt(t.liveSince) : null,
     })),
   );
+}
+
+/** The doctor's finishes as the planner takes them: each on the doctor's date (in `tz`) and at its exact moment. */
+export function finishesOf(rows: ReadonlyArray<{ topicSlug: string; completedAt: Date; readingSeconds: number | null }>, tz: string): Finished[] {
+  return rows.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, tz), at: f.completedAt.getTime(), readingSeconds: f.readingSeconds }));
 }
 
 /**

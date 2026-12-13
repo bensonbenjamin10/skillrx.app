@@ -99,7 +99,7 @@ export function PathScreen() {
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
-              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} onLibrary={toLibrary} />
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} />
             </>
           ) : plan ? (
             <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />

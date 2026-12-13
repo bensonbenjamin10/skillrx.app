@@ -17,6 +17,8 @@ export interface TocTopic {
   /** Who signed the live version off, as the trust line names them, and when. */
   reviewedBy: string;
   reviewedAt: Date | null;
+  /** How long the note has been there to read: its first sign-off since it was last withdrawn (a revision does not move it). */
+  liveSince: Date | null;
 }
 
 export interface AuditRecord {

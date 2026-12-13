@@ -119,9 +119,9 @@ export type TodayTopic = z.infer<typeof TodayTopic>;
  * Today (spine step 10): one ordered session (recall, then the topic, then questions) planned to the daily time, with
  * Rx's one-line reason, the exam countdown and the doctor's progress. Every number is the server's.
  *
- * `status`: `ready` a session to start (the first unfinished topic: one the schedule placed on or before today, or the
- * next ahead when nothing was finished today); `doneToday` something was finished today and nothing due by today is
- * left (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
+ * `status`: `ready` a session to start (the first unread topic: the plan lays what is unread from today, so it is
+ * today's whenever nothing was finished today); `doneToday` something was finished today and today's time holds no
+ * further topic (`next` is tomorrow's, an optional extra); `noTopics` nothing is published for the doctor's textbook yet; `pathDone` every live topic is finished.
  */
 export const Today = z.object({
   status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
@@ -129,7 +129,7 @@ export const Today = z.object({
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative(), monthsLeft: z.number().int().nonnegative() }),
   dailyMinutes: DailyMinutes,
-  /** False while a topic the schedule placed before today is unfinished; null before the plan has a day behind it. */
+  /** False while the days gone by have asked for a topic the doctor has not read; null before the plan has a day behind it. */
   onPace: z.boolean().nullable(),
   session: z
     .object({
@@ -166,23 +166,6 @@ export const Today = z.object({
     weeks: z.number().int().positive(),
     /** The path's chapters in plan order with how much of each is done. */
     chapters: z.array(z.object({ number: z.number().int(), title: z.string(), done: z.number().int().nonnegative(), total: z.number().int().positive() })),
-    /**
-     * This week of the plan, by note title in plan order, at most six rows (review M1). The week holds the topics the
-     * schedule placed in week `week` and those the doctor finished during it (finished ones stay listed), any unfinished
-     * one left from an earlier week, and the first unfinished topic wherever it sits (`now` while it is today's session;
-     * `next` on a `doneToday` day, when it is tomorrow's). Never the mock. Leftovers other than the next read are
-     * counted in `earlier`, not listed; when the week alone is longer than the card, the rest is counted in `more`.
-     */
-    topics: z.array(z.object({ title: z.string(), state: z.enum(['done', 'now', 'next']) })),
-    /** Unfinished topics left from earlier weeks that are not listed in `topics` ("+12 from earlier weeks"). */
-    earlier: z.number().int().nonnegative(),
-    /** Topics of this week not listed in `topics`, because the card shows six rows at most ("+3 more this week"). */
-    more: z.number().int().nonnegative(),
-    /**
-     * The whole week counted (`topics` plus `earlier` plus `more`): how many are done of how many it holds ("Week 2 of
-     * your plan: 1 of 5 topics", round 3, A36). `percent` is the path's (every published topic), never this week's.
-     */
-    thisWeek: z.object({ done: z.number().int().nonnegative(), total: z.number().int().nonnegative() }),
   }),
   /** Monday to Sunday of this week: whether the doctor read or answered anything that day. */
   week: z.object({ days: z.array(z.object({ date: z.iso.date(), active: z.boolean() })).length(7), streak: z.number().int().nonnegative() }),

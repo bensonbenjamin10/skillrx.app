@@ -111,7 +111,9 @@ export type AttemptResponse = z.infer<typeof AttemptResponse>;
  * The doctor reached the end of the note and tapped Finish. The server finishes a topic only for a doctor whose saved
  * reading position is at the end of the note (one of its last two blocks, at any depth): the app saves the last block
  * first. Otherwise 409 TOPIC_NOT_READ. `readingSeconds`: how long the note was open in front of
- * them in this sitting, as the app counted it (capped at 4 hours); it only makes the planner's estimates personal.
+ * them in this sitting, as the app counted it (capped at 4 hours); it only makes the planner's estimates personal. The
+ * app sends it only for a sitting that began at the note's start: the last sitting of a note read in pieces is left
+ * out, or the planner would take the doctor for a far faster reader than they are.
  * Finishing again changes nothing and returns the first finish.
  */
 export const CompleteTopicBody = z.object({ readingSeconds: z.number().int().min(0).max(14_400).optional() }).strict();

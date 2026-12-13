@@ -87,11 +87,29 @@ const LEGACY_ZONES: Readonly<Record<string, string>> = {
 /** The current IANA name for `tz` (legacy aliases mapped forward; anything else unchanged). */
 export const canonicalTimeZone = (tz: string): string => LEGACY_ZONES[tz] ?? tz;
 
+/**
+ * One date formatter per zone (null: not a zone this runtime knows). Building a formatter costs far more than using
+ * one, and the planner asks for a date for every note and every finish. en-CA formats as YYYY-MM-DD.
+ */
+const dayFormats = new Map<string, Intl.DateTimeFormat | null>();
+function dayFormat(tz: string): Intl.DateTimeFormat | null {
+  const kept = dayFormats.get(tz);
+  if (kept !== undefined) return kept;
+  let made: Intl.DateTimeFormat | null = null;
+  try {
+    made = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+  } catch {
+    made = null;
+  }
+  // Names come from saved settings, so there are few; the bound only keeps a stray caller from growing the map.
+  if (dayFormats.size >= 500) dayFormats.clear();
+  dayFormats.set(tz, made);
+  return made;
+}
+
 /** The calendar date at `now` in time zone `tz` (India when `tz` is unknown). */
 export function dateInZone(now: Date, tz: string): string {
-  if (!isTimeZone(tz)) return indiaToday(now);
-  // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  return dayFormat(tz)?.format(now) ?? indiaToday(now);
 }
 
 /** A reading day starts at 6 am in the doctor's zone: the meter's day and recall's (billing.md, learning.md). */
