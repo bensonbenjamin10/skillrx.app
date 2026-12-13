@@ -7,6 +7,8 @@
 const APP_PREFIXES = [
   '/terms/', '/privacy', '/legal/', '/sign-in', '/connect-ai', '/onboarding', '/first-win', '/today', '/path',
   '/library', '/recall', '/reminder', '/topic/',
+  // The address Google Play's Data safety form names for deleting an account (D-55); it must reach the app.
+  '/delete-account',
 ] as const;
 
 export function appRedirect(pathname: string, search: string, appUrl: string): string | null {
