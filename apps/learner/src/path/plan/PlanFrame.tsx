@@ -55,6 +55,8 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
           </Text>
           <CloseButton onPress={onClose} accessibilityLabel="Close Plan with Rx" inset={6} />
         </View>
+        {/* On the questions a hairline runs under the head, edge to edge of the card (board PlanPortrait). */}
+        {mark ? <View style={styles.sheetRule} /> : null}
         {step ? <Dots step={step} /> : null}
         <FadingPart>{children}</FadingPart>
         {below ? <View style={styles.below}>{below}</View> : null}
@@ -119,6 +121,8 @@ const styles = StyleSheet.create({
   panel: { flex: 1 },
   sheet: { flexShrink: 1, minHeight: 0 },
   sheetFoot: { marginTop: space.xl },
+  // The sheet's gutter on tablet and web (sheetLayoutFor), so the rule meets the card's edges.
+  sheetRule: { height: StyleSheet.hairlineWidth, marginHorizontal: -space.xxxl, marginTop: -space.xs, marginBottom: space.lg, backgroundColor: color.border },
   // The board's head: the mark and the name, ✕ in the corner (placed absolutely by CloseButton), a rule under it.
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingLeft: space.xl, paddingRight: 52, borderBottomWidth: 1, borderBottomColor: color.border },
   panelBody: { flex: 1, minHeight: 0, paddingHorizontal: space.xl, paddingTop: space.lg, paddingBottom: space.md },

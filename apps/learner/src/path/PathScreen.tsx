@@ -185,7 +185,7 @@ export function PathScreen() {
           )}
         </View>
       </AppScreen>
-      <Sheet open={sheetOpen} onClose={host.onClose} closeLabel="Close Plan with Rx" accessibilityLabel="Plan with Rx" ownClose>
+      <Sheet open={sheetOpen} onClose={host.onClose} closeLabel="Close Plan with Rx" accessibilityLabel="Plan with Rx" ownClose steps>
         {/* The modal mounts it only while shown, and keeps it through the fade on close (P6 review L1). */}
         <PlanWithRxScreen key={startKey(sheetStart.current)} start={sheetStart.current} panel={host} />
       </Sheet>
