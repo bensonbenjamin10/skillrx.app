@@ -10,7 +10,11 @@ to send and **when**; messaging delivers (`docs/domains/messaging.md`). Decision
 | --- | --- | --- |
 | `engagement.reminders` | `id`, `doctor_id`, `reading_day` (date), `due_at`, `claimed_at`, `status` (`claimed` · `sending` · `sent` · `failed` · `skipped`), `code`, `push_outcome`, `whatsapp_outcome`, `settled_at` | One row per doctor and reading day on which the reminder came due; unique `(doctor_id, reading_day)`. `doctor_id` is identity's id, no foreign key. Generated migration 0020 (with path's `profiles_reminder_idx (timezone, reminder_time)`); 0021 adds `sending` and path's `profiles.reminder_set_at`. |
 
-No endpoints: the doctor sets the reminder through path (`PUT /v1/path/reminder`).
+| `engagement.waitlist` | `id`, `phone_key`, `phone_sealed`, `specialty_id`, `created_at`, `notified_at` | The website's "Tell me when it opens" list (ADR-0022). One row per number and specialty; unique `(phone_key, specialty_id)`. Not a doctor's row. Generated migration 0043. |
+| `engagement.waitlist_counts` | `day` (date), `kind` (`address` · `all`), `key`, `count` | The list's requests per India day, per address (a keyed hash whose key is the day's own) and in all. Primary key `(day, kind, key)`. Migration 0043. |
+
+The reminder has no endpoint: the doctor sets it through path (`PUT /v1/path/reminder`). The waitlist's two routes
+are below.
 
 ## The flow
 
@@ -102,3 +106,28 @@ Short, kind, no guilt, only what Today holds:
 - Never more than 2 hours late, never into the next reading day.
 - Engagement reads no other context's tables: path (audience, Today), identity (name, phone) and messaging (delivery)
   through their exported services.
+
+## The website's waitlist (ADR-0022)
+
+"Tell me when it opens", for a specialty whose notes are not live. A visitor on the public website (no account) types
+an Indian mobile and ticks one line ("Send me one WhatsApp message when it opens"); the website's server sends it.
+
+| Route | Body | Answer |
+| --- | --- | --- |
+| `POST /v1/public/waitlist` | `{phone, specialtyId, consent: true, ip}` | `{state: 'listed'}`, whether new or already listed |
+| `POST /v1/public/waitlist/leave` | `{phone, ip}` | `{state: 'left'}`, whether or not it was listed |
+
+- **Who may call.** Only the website's server, with `x-website-key` (`platform/website-key.guard.ts`, the demo's own
+  guard). Off (503 DEPENDENCY_UNAVAILABLE) unless `WAITLIST_ENABLED=true` and `WAITLIST_KEY` is set; env refuses to
+  boot with the first and not the second. Never cached.
+- **What is kept.** The number's keyed hash (HMAC-SHA-256) and the number encrypted (AES-256-GCM), both under keys
+  derived from `WAITLIST_KEY` (`PhoneSealer` port, `adapters/crypto/aes-gcm-phone-sealer.ts`); the specialty; when.
+  No address, cookie or visitor id. Logs carry the specialty and row counts, never a number.
+- **Shares of an India day.** 10 requests per address (IPv4, or IPv6 /48), `WAITLIST_PER_DAY` (1,000) in all, joins
+  and leaves together, counted exactly in one transaction (as the demo's counts). No address, nothing kept. Over a
+  share: 429 RATE_LIMITED with `retryAfterSeconds` to the India midnight.
+- **Keeping.** An hourly clock (`WAITLIST_PURGE_ENABLED`, on) deletes counts of days gone by, rows listed 548 days
+  ago, and rows whose message went 7 days ago. Account deletion does not touch the list (numbers are not doctors).
+- **Not built yet.** The opening message: when a specialty opens, one WhatsApp message per listed number through
+  messaging's port with an approved template, then `notified_at`. Code: `http/waitlist.controller.ts`,
+  `service/waitlist.service.ts`, `service/waitlist.scheduler.ts`, `repository/waitlist*.ts`, `domain/waitlist.ts`.

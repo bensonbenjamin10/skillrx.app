@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { DailyMinutes, SegmentId } from './curriculum';
 import { PathPreview } from './path';
 import { route } from './route';
+import { WaitlistJoinBody, WaitlistLeaveBody, WaitlistResponse } from './public-waitlist';
 import { RX_QUESTION_MAX, RxAnswer, RxNotInNote } from './rx-ask';
 
 /**
@@ -117,4 +118,11 @@ export const publicSiteRoutes = {
    * the visitor an answer.
    */
   askDemo: route({ method: 'POST', path: '/v1/public/ask-demo', body: AskDemoBody, response: AskDemoResponse }),
+  /**
+   * "Tell me when it opens" (ADR-0022). Needs `WEBSITE_KEY_HEADER`. Never cached. DEPENDENCY_UNAVAILABLE while the list
+   * is switched off; RATE_LIMITED (with `retryAfterSeconds`) once an address's or the day's share is used.
+   */
+  waitlistJoin: route({ method: 'POST', path: '/v1/public/waitlist', body: WaitlistJoinBody, response: WaitlistResponse }),
+  /** Takes a number off every list. Same key, switch and shares as joining. */
+  waitlistLeave: route({ method: 'POST', path: '/v1/public/waitlist/leave', body: WaitlistLeaveBody, response: WaitlistResponse }),
 } as const;

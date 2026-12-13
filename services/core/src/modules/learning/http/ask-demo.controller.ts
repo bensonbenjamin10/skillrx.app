@@ -2,7 +2,7 @@ import { Body, Controller, Header, HttpCode, Inject, Post, UseGuards } from '@ne
 import { type AskDemoResponse, routes } from '@skillrx/contracts';
 import { parseBody } from '../../../platform/contract';
 import { AskDemoService } from '../service/ask-demo.service';
-import { WebsiteKeyGuard } from './website-key.guard';
+import { WebsiteKeyGuard } from '../../../platform/website-key.guard';
 
 const r = routes.publicSite;
 
