@@ -52,13 +52,13 @@ describe('recall run', () => {
     const reopened = startRun(today([card(1)], [{ answerId: id(80), cardId: id(1), rating: 'forgot' }, { answerId: id(81), cardId: id(1), rating: 'forgot' }]));
     expect(forgotNext(reopened, true)).toBe('tomorrow');
     expect(isDone(rate(reveal(reopened), 'forgot', id(82)))).toBe(true);
-    // A late session (opened before 6 am, rated after): recorded, asked again at the next recall, not now.
+    // A late session (opened before 4 am, rated after): recorded, asked again at the next recall, not now.
     const late = startRun(today([card(1), card(2)]));
     expect(forgotNext(late, false)).toBe('next');
     expect(ratingHint('forgot', card(1), 'next')).toBe('next recall');
     expect(rate(reveal(late), 'forgot', id(64), false).queue.map((c) => c.id)).toEqual([id(2)]);
-    expect(sessionIsToday(late, new Date('2026-12-11T00:29:00Z'), 'Asia/Kolkata')).toBe(false); // 5:59 am IST: still 10 Dec
-    expect(sessionIsToday(late, new Date('2026-12-11T00:31:00Z'), 'Asia/Kolkata')).toBe(true);
+    expect(sessionIsToday(late, new Date('2026-12-10T22:29:00Z'), 'Asia/Kolkata')).toBe(false); // 3:59 am IST: still 10 Dec
+    expect(sessionIsToday(late, new Date('2026-12-10T22:31:00Z'), 'Asia/Kolkata')).toBe(true);
   });
 
   it('the server’s word corrects the guess: a card it will not ask again leaves the queue, and the other way round', () => {

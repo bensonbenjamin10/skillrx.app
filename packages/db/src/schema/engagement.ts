@@ -18,7 +18,7 @@ export const reminders = engagement.table(
   {
     id: uuid('id').primaryKey().defaultRandom(),
     doctorId: uuid('doctor_id').notNull(),
-    /** The doctor's reading day (contracts `readingDate`: it turns at 6 am in their zone). */
+    /** The doctor's reading day (contracts `readingDate`: it turns at 4 am in their zone). */
     readingDay: date('reading_day', { mode: 'string' }).notNull(),
     /** The moment the reminder was due: the doctor's reminder time in their zone, on that reading day. */
     dueAt: timestamp('due_at', { withTimezone: true }).notNull(),

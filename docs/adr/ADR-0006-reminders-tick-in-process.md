@@ -8,7 +8,7 @@
 
 Spine step 9 → 10: "Rx reminds you at your time". Each doctor picks a time ("HH:MM") in their own zone and the channels
 (push, WhatsApp) on First win or Me → Reminder (`path.profiles`). Something must notice, every minute, whose time has
-come, and send exactly one reminder per doctor per reading day (contracts `readingDate`: the day turns at 6 am), even
+come, and send exactly one reminder per doctor per reading day (contracts `readingDate`: the day turns at 4 am; 6 am until 13 Dec 2026, D-56), even
 with several replicas of `core`, a restart in the middle of a send, or the server down at the time.
 
 Two ways to get the clock: Railway's cron (a separate service started on a schedule) or a timer inside `core`.
@@ -35,9 +35,10 @@ Two ways to get the clock: Railway's cron (a separate service started on a sched
      one; Railway's `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` (about 30, an owner/deploy setting, not set from code) gives
      it time.
 4. **Late, but not too late:** a reminder whose time passed while no tick ran is sent up to 2 hours late, and never
-   after its reading day ends (6 am). A time the doctor set after it had already passed today is not "late": it starts
+   after its reading day ends (4 am). A time the doctor set after it had already passed today is not "late": it starts
    tomorrow (`profiles.reminder_set_at`). The audience lookup asks for the minutes the clocks skipped too, so a time in
-   the spring-forward hour still fires (read on the old offset: 02:30 fires at 03:30 the new time).
+   the spring-forward hour still fires (read on the old offset: 02:30 fires at 03:30 the new time), unless that puts it
+   after its reading day's end (a 3:00 to 3:59 time where the clocks jump from 3:00 to 4:00: not sent that night).
 5. **Nothing to do, no reminder:** the doctor's real Today decides (topic offered and/or recall cards due); a doctor done
    for today gets a `skipped NOTHING_TO_DO` row instead.
 

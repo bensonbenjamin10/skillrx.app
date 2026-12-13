@@ -117,8 +117,12 @@ export function dateInZone(now: Date, tz: string): string {
   return formatOf('day', tz)?.format(now) ?? indiaToday(now);
 }
 
-/** A reading day starts at 6 am in the doctor's zone: the meter's day and recall's (billing.md, learning.md). */
-export const DAY_START_HOUR = 6;
+/**
+ * A reading day starts at 4 am in the doctor's zone: the plan's day, Today's, the meter's, recall's and the reminder's
+ * (path.md, billing.md, learning.md). 4 am, not 6 (Benson, 13 Dec 2026, D-56): a doctor who reads around dawn, 5:50 to
+ * 6:20 every morning, is in one day, and hardly anyone reads across 4 am.
+ */
+export const DAY_START_HOUR = 4;
 
 /**
  * The doctor's reading day at `now`: the local date in `tz`, where the day turns at `startHour` (India when `tz` is

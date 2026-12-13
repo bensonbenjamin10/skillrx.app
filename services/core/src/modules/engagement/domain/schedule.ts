@@ -57,7 +57,7 @@ export function wallClockInstant(date: string, time: string, tz: string): Date {
 }
 
 /**
- * The reminder's instant on reading day `day` (contracts `readingDate`: the day turns at 6 am). A time before 6 am
+ * The reminder's instant on reading day `day` (contracts `readingDate`: the day turns at 4 am). A time before 4 am
  * belongs to the night that ends the reading day, so it falls on the next calendar date.
  */
 export function reminderInstant(day: string, time: string, tz: string, startHour = DAY_START_HOUR): Date {

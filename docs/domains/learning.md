@@ -62,7 +62,7 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 `GET …/state` also carries `completedAt` (null until finished).
 
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
-and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 6 am in `tz`) with any answer, position save or finish.
+and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 4 am in `tz`) with any answer, position save or finish.
 
 `ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in four queries
 (`domain/shelf.ts`, pure): finished or not, how far the saved place is through the live version's blocks (null on the
@@ -158,7 +158,7 @@ due and nothing rated today), read only, counting askable cards of live topics o
 recall done, and, as `GET /v1/recall/today`, leaves out the ratings of a card the doctor set aside.
 
 **One day.** Today's date (path), the plan's days, the week strip, recall's day and the meter's day are all the
-doctor's **reading day**, turning at 6 am in their zone (`readingDate`), so a doctor reading past midnight still
+doctor's **reading day**, turning at 4 am in their zone (`readingDate`), so a doctor reading past midnight still
 finishes "today's" topics and recall, and the plan, the free minutes and the recall turn over together. (Until R1-44
 the plan's day turned at midnight; a doctor who read past it was shown behind.)
 
@@ -179,7 +179,7 @@ twice (a retry, a replay or a second finish changes nothing):
   expansion; trap "Where people go wrong · *title, else section*" → the trap; a written card its own front and back;
   a question its stem → "*key*. *right option* · *why it is right*", with `youPicked` (the option, its text, Sure or not).
   *Section* is the nearest heading above the block, else the topic's title.
-- **Due first on the next reading day** (recall is of yesterday's blocks). A reading day starts at **6 am in the
+- **Due first on the next reading day** (recall is of yesterday's blocks). A reading day starts at **4 am in the
   doctor's zone**, the meter's day (`billing.md`), so recall and the free minutes turn over together. The zone comes
   from path's `DoctorZoneService` through the `DOCTOR_ZONES` port (`platform/zones.ts`, bound in `app.module.ts`):
   learning never imports path, which plans from learning.
