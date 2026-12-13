@@ -60,6 +60,36 @@ export function watchSelection(onChange: () => void): () => void {
 }
 
 /**
+ * For the selection's own pill (the element `id`): tells it while the doctor is dragging a selection (a pointer is
+ * down anywhere but on the pill) and when they let go, so the pill waits for the handles to be released; and hears Esc
+ * while the keyboard is on the page, in the note or on the pill, which lets the selection go. Esc anywhere else (a
+ * sheet, a menu, Ask Rx) is that thing's own.
+ */
+export function watchSelecting(id: string, on: { dragging: (down: boolean) => void; escape: () => void }): () => void {
+  const pill = () => document.getElementById(id);
+  const down = (e: Event) => {
+    if (!pill()?.contains(e.target as Node | null)) on.dragging(true);
+  };
+  const up = () => on.dragging(false);
+  const key = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    const at = document.activeElement;
+    const note = document.querySelector(NOTE);
+    if (!at || at === document.body || !!pill()?.contains(at) || !!at.closest(NOTE) || (!!note && at.contains(note))) on.escape();
+  };
+  document.addEventListener('pointerdown', down, true);
+  document.addEventListener('pointerup', up, true);
+  document.addEventListener('pointercancel', up, true);
+  document.addEventListener('keydown', key);
+  return () => {
+    document.removeEventListener('pointerdown', down, true);
+    document.removeEventListener('pointerup', up, true);
+    document.removeEventListener('pointercancel', up, true);
+    document.removeEventListener('keydown', key);
+  };
+}
+
+/**
  * No copying of a note's text in release 1 (the note is licensed textbook content; Benson, 13 Dec 2026): selecting is
  * for Ask Rx. A copy or a drag that holds any of the note is stopped; everything else on the page (the doctor's own
  * question, Rx's answer) copies as usual.

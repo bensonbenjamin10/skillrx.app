@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   inner: { width: RING_IN, height: RING_IN, borderRadius: RING_IN / 2, left: (HIT - RING_IN) / 2, top: (HIT - RING_IN) / 2, opacity: 0.3 },
   lit: { backgroundColor: RX, borderColor: RX },
   litN: { color: PIN_FACE },
-  tag: { position: 'absolute', paddingVertical: 2, paddingHorizontal: 8, borderRadius: 8, backgroundColor: RX },
+  tag: { position: 'absolute', paddingVertical: 2, paddingHorizontal: 8, borderRadius: 999, backgroundColor: RX },
   tagBelow: { top: HIT / 2 + 20 },
   tagAbove: { bottom: HIT / 2 + 20 },
   tagRight: { left: HIT / 2 + 24 },

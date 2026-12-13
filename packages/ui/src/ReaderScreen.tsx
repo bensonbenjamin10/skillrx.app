@@ -1,9 +1,10 @@
 import { color } from '@skillrx/tokens';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
 import { SectionsRail } from './SectionsRail';
+import { readerPillBottom } from './layout';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
@@ -48,6 +49,11 @@ export interface ReaderScreenProps {
   dock?: ReactNode;
   /** Docked full-bleed under the note's column, whatever the size: the note scrolls above it (Rx's bar while a phone's sheet is aside). */
   foot?: ReactNode;
+  /**
+   * The one pill over the foot of the note (`READER_PILL`): centred on the note's column, clear of whatever is docked
+   * under the note. It takes no touch but its own, and the note scrolls under it.
+   */
+  pill?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
   /** Colour of the lines between the column and its side panels. */
@@ -75,9 +81,12 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, pill, overlay, edge, muted, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
+  const insets = useSafeAreaInsets();
+  // Something is docked under the note: the pill stands clear of it, not of the screen's edge.
+  const docked = !!foot || (!!dock && rxWidth > 0);
   const [railOpen, setRailOpen] = useState(false);
   const rail = sectionsRail > 0 && !!panel && !!sections;
   useEffect(() => {
@@ -120,19 +129,26 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
             ) : null}
             <View style={styles.fill}>
               {strip}
-              <ScrollView
-                ref={(r) => {
-                  if (scrollRef) scrollRef.current = r;
-                }}
-                style={styles.fill}
-                onScroll={onScroll}
-                onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
-                scrollEventThrottle={64}
-                keyboardShouldPersistTaps="handled"
-                contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
-              >
-                <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
-              </ScrollView>
+              <View style={styles.fill}>
+                <ScrollView
+                  ref={(r) => {
+                    if (scrollRef) scrollRef.current = r;
+                  }}
+                  style={styles.fill}
+                  onScroll={onScroll}
+                  onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
+                  scrollEventThrottle={64}
+                  keyboardShouldPersistTaps="handled"
+                  contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+                >
+                  <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
+                </ScrollView>
+                {pill ? (
+                  <View pointerEvents="box-none" style={[styles.pill, { paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
+                    {pill}
+                  </View>
+                ) : null}
+              </View>
               {dock && rxWidth > 0 ? (
                 <View style={[styles.dock, { paddingHorizontal: gutter }]}>
                   <View style={[styles.docked, { width: rxWidth }]}>{dock}</View>
@@ -160,6 +176,8 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', minHeight: 0 },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: 48 },
+  // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
+  pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
   docked: { flexShrink: 1, minHeight: 0 },
   sections: { borderRightWidth: 1 },

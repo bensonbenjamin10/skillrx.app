@@ -163,6 +163,17 @@ export const READER_ASIDES = {
  * mid-word); on a phone a table of `cardsFrom` columns or more, or one whose words need more than the column, is drawn
  * as one card per row instead. On tablet and web a table may run wider than the reading measure, up to `maxWidth`.
  */
+/**
+ * The one pill that may float over the foot of the note, centred on its column (board ReaderMeetings; Decision Log
+ * D-50, D-63): the selection's actions now, the way back from a link later, one at a time. `rest`: its clearance from
+ * the screen's bottom edge when nothing is docked under the note, never less than `overSlot` above the safe area;
+ * `overSlot`: its clearance above what is docked there (Rx's strip, a docked card, the player).
+ */
+export const READER_PILL = { rest: 30, overSlot: 12 } as const;
+
+/** How far above the foot of the note's view the reader's pill rests. `docked`: something is docked under the note; `inset`: the safe area under the reader. */
+export const readerPillBottom = (docked: boolean, inset: number): number => (docked ? READER_PILL.overSlot : Math.max(READER_PILL.rest - inset, READER_PILL.overSlot));
+
 export const READER_TABLE = { cardsFrom: 3, maxWidth: { tablet: 760, desktop: 900 } } as const;
 
 /**

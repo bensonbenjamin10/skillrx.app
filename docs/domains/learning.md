@@ -589,7 +589,14 @@ offered once `misses` on a question reaches two.
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
 one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
 sending a word of the note: on the web from the browser's selection (`domSelection.ts`; a run drawn differently from
-its stored text carries the stored text), in the apps by a long press on the whole part. The conversation
+its stored text carries the stored text), in the apps by a long press on the whole part. What can be done with the
+selection is on one dark pill docked at the foot of the note (`SelectionBar`, in the reader's pill slot,
+`READER_PILL` in the layout seam; D-63, which replaced the bar that floated above the words): centred on the note's
+column, 30 px above the screen's bottom edge, or 12 px above whatever is docked under the note (Rx's strip, the docked
+card), the same at every size. Each action is a mark and a word; Ask Rx is led by the circle Rx mark (D-58), and is the
+only action until Highlight and Save section are built. On the web the pill waits while the selection is being
+dragged and rises when the doctor lets go; it goes when the selection does, when it is scrolled out of sight, and on
+Esc (which lets the selection go). The conversation
 (`conversation.ts`, pure; `useAskRx.ts`) follows the rules above: a new `askId` for every ask and every Try again,
 `parentId` = the last answered turn, polling until `RX_ANSWER_WAIT_MS` and a little more, then cancel. One ask runs
 at a time (`askRunner.ts`), and an ask the doctor no longer waits for is always stopped on the server so it is not

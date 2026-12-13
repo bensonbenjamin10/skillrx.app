@@ -17,13 +17,17 @@ export interface RxMarkProps {
   onTint?: string;
 }
 
-const SIZE = { 24: { radius: 7, font: 10 }, 28: { radius: 8, font: 11 }, 32: { radius: 10, font: 12 } } as const;
+/** The letters: 0.42 of the circle's width, never under 10. */
+const LETTERS = { 24: 10, 28: 12, 32: 13 } as const;
 const RING = 5;
 const TURN_MS = 1200;
 
-/** The teal Rx mark: one drawing, three sizes, everywhere Rx appears. Decorative: the words beside it say who speaks. */
+/**
+ * The Rx mark (Decision Log D-58): a flat teal circle with a white "Rx", one drawing in three sizes, everywhere Rx
+ * appears. Decorative: the words beside it say who speaks.
+ */
 export function RxMark({ size = 24, hidden, state = 'idle', tint = color.teal, onTint = color.onAccent }: RxMarkProps) {
-  const s = SIZE[size];
+  const letters = LETTERS[size];
   const reading = state === 'reading' && !hidden;
   const turn = useRef(new Animated.Value(0)).current;
   const [still, setStill] = useState(false);
@@ -53,8 +57,8 @@ export function RxMark({ size = 24, hidden, state = 'idle', tint = color.teal, o
           ]}
         />
       ) : null}
-      <View style={[styles.mark, { width: size, height: size, borderRadius: s.radius, backgroundColor: hidden ? 'transparent' : tint }]}>
-        {hidden ? null : <Text style={[styles.text, { fontSize: s.font, color: onTint }]}>Rx</Text>}
+      <View style={[styles.mark, { width: size, height: size, borderRadius: size / 2, backgroundColor: hidden ? 'transparent' : tint }]}>
+        {hidden ? null : <Text style={[styles.text, { fontSize: letters, letterSpacing: -0.02 * letters, color: onTint }]}>Rx</Text>}
       </View>
     </View>
   );
