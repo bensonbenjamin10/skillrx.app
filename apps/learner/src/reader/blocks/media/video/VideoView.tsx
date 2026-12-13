@@ -3,7 +3,9 @@ import { font, touchTarget, type } from '@skillrx/tokens';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useOnline } from '../../../../network/useOnline';
-import { useRxClip } from '../../../rx/select';
+import { ringOfBox } from '../../../rx/ring';
+import { RxRing } from '../../../rx/RxRing';
+import { useRings, useRxClip } from '../../../rx/select';
 import { useReaderTheme } from '../../../theme';
 import { PageRef } from '../../PageRef';
 import { CueChip } from './CueChip';
@@ -20,6 +22,8 @@ import { useVideoPoster } from './useVideoPoster';
 import { clock, type PlayRange, rangeOf } from './videoTime';
 
 type VideoBlock = Extract<Block, { type: 'video' }>;
+
+const FRAME_RADIUS = 14;
 
 /**
  * A video in the note (boards "Reader with media: video" and "YouTube video"): the poster with its length, the title and
@@ -104,15 +108,20 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const cueLine = part ? `${cueChapter > 0 ? `Chapter ${cueChapter} · ` : ''}${part} of ${clock(block.durationSec)}` : null;
   const meta = youtube ? `${length} · ${block.source.author ? `${block.source.author} on YouTube` : 'On YouTube'} (may show ads) · ` : problem === 'offline' ? `Video · ${length}` : `Video · ${length} · captions and transcript`;
   const open = transcript.state.status === 'open' || transcript.state.status === 'loading';
+  const rings = useRings(block.id);
   return (
     <View style={[styles.figure, { marginLeft: shift }]}>
-      <View style={[styles.frame, { width, height }]}>
-        {playing && g.grant ? (
-          <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} />
-        ) : (
-          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} part={part} onPlay={() => (cue ? cue.onPlay() : play({ start: 0, end: null }))} />
-        )}
-        {onCue && part && !problem ? <CueChip part={part} youtube={youtube} /> : null}
+      {/* The outer view is the player's box and nothing more, so Rx's ring round a whole video is not cut off. */}
+      <View style={{ width, height }}>
+        <View style={[styles.frame, { width, height }]}>
+          {playing && g.grant ? (
+            <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} />
+          ) : (
+            <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} part={part} onPlay={() => (cue ? cue.onPlay() : play({ start: 0, end: null }))} />
+          )}
+          {onCue && part && !problem ? <CueChip part={part} youtube={youtube} /> : null}
+        </View>
+        <RxRing marks={rings} shape={ringOfBox(FRAME_RADIUS)} />
       </View>
       {cueLine ? (
         <View style={[styles.cueHead, { paddingHorizontal: inset }]}>
@@ -151,7 +160,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
 
 const styles = StyleSheet.create({
   figure: { gap: 8 },
-  frame: { borderRadius: 14, overflow: 'hidden', backgroundColor: '#000000' },
+  frame: { borderRadius: FRAME_RADIUS, overflow: 'hidden', backgroundColor: '#000000' },
   head: { gap: 2 },
   cueHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cueWords: { flex: 1, minWidth: 0, gap: 2 },

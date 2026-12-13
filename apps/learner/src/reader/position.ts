@@ -63,6 +63,20 @@ export function revealOffset(y: number, view: number, start: number, height: num
  */
 export const markLine = (view: number): number => (view > 0 ? Math.max(72, Math.min(200, Math.round(view * 0.25))) : READ_LINE);
 
+/** How far above its ring a whole thing's number reaches (half of the number and its gap, less the ring's own line). */
+const NUMBER_REACH = 10;
+
+/**
+ * Where to scroll when Rx shows a whole thing (a table row, a table, a list, a picture, a box; board RxBlockTablePhone,
+ * its rule 9): null when its ring, number and all, is already in view, so the page does not move; otherwise the offset
+ * that puts the block's own top `under` px below the top of the view. `top`, `height`: the ring's box in the scroll
+ * content; `lead`: how far under the ring's top the block starts. A block taller than the view shows its top.
+ */
+export function wholeOffset(y: number, view: number, top: number, height: number, lead: number, under = 40): number | null {
+  if (view > 0 && top - NUMBER_REACH >= y && top + height <= y + view) return null;
+  return Math.max(0, top + lead - under);
+}
+
 /** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */
 export function laterOf(ids: readonly string[], a: string | null, b: string | null): string | null {
   const ia = a ? ids.indexOf(a) : -1;

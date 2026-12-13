@@ -16,6 +16,8 @@ interface Props {
   /** What a screen reader hears when it can be tapped ("Show mark 2 in the note"). */
   label?: string;
   nodeRef?: Ref<ViewNode>;
+  /** Not in a line of text (on a ring): it sits where it is put, with no nudge onto the words' line. */
+  still?: boolean;
 }
 
 /**
@@ -23,9 +25,9 @@ interface Props {
  * (boards Rx2AnswerPhone, Rx2ShowPhone). In a line of text it comes first, with a space after it, so the words run on
  * and wrap under it. 18 across, with a 44-pt touch target where it can be tapped.
  */
-export function RxNumber({ n, hollow, onPress, label, nodeRef }: Props) {
+export function RxNumber({ n, hollow, onPress, label, nodeRef, still }: Props) {
   const t = useReaderTheme();
-  const dot = [styles.dot, IN_LINE, hollow ? { backgroundColor: t.page, borderWidth: 1.5, borderColor: t.teal } : { backgroundColor: t.teal }];
+  const dot = [styles.dot, still ? null : IN_LINE, hollow ? { backgroundColor: t.page, borderWidth: 1.5, borderColor: t.teal } : { backgroundColor: t.teal }];
   const number = <Text style={[styles.n, { color: hollow ? t.tealText : t.onAccent }]}>{n}</Text>;
   if (!onPress)
     return (
