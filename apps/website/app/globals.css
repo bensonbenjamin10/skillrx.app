@@ -1,0 +1,30 @@
+/* The site's base. Colours and widths are tokens (src/tokens-css.ts); widths in media queries are siteBreakpoint's. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--teal); }
+a:hover { color: var(--teal-text); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--selection); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 10; padding: 10px 16px; border-radius: 12px;
+  background: var(--ink); color: var(--surface); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; color: var(--surface); }
+main:focus { outline: none; }
+/* On the dark sections the teal ring is too faint: the ring turns mint there. */
+[data-tone="ink"] :focus-visible { outline-color: var(--mint); }

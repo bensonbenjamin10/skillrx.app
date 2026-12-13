@@ -1,0 +1,19 @@
+.card {
+  flex: none; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: var(--shadow-lifted-soft);
+}
+@media (min-width: 600px) { .card { padding: 24px; } }
+@media (min-width: 1024px) { .card { width: clamp(420px, 42vw, 500px); } }
+@media (min-width: 1280px) { .card { width: 540px; } }
+.who { display: flex; align-items: center; gap: 12px; }
+.whoText { display: flex; flex-direction: column; }
+.name { font-size: 17px; font-weight: 600; color: var(--ink); }
+.scope { font-size: 13px; color: var(--muted); }
+.question {
+  align-self: flex-end; max-width: calc(85% + 28px); background: var(--ink); color: var(--surface);
+  border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 15px; line-height: 1.4;
+}
+.lead { font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.sources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.chip { background: var(--teal-tint); color: var(--teal-text); font-weight: 600; padding: 4px 10px; border-radius: 8px; }

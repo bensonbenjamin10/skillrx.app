@@ -1,0 +1,26 @@
+.hero { background: var(--paper); padding: 40px 0 48px; }
+@media (min-width: 600px) { .hero { padding: 64px 0 88px; } }
+@media (min-width: 1024px) { .hero { padding: 80px 0 96px; } }
+@media (min-width: 1280px) { .hero { padding: 80px 0 112px; } }
+
+.grid { display: flex; flex-direction: column; gap: 28px; }
+@media (min-width: 600px) { .grid { gap: 40px; } }
+@media (min-width: 1024px) { .grid { flex-direction: row; align-items: center; gap: 48px; } }
+@media (min-width: 1280px) { .grid { gap: 72px; } }
+
+.copy { display: flex; flex-direction: column; gap: 20px; flex: 1 1 0; min-width: 0; }
+@media (min-width: 600px) { .copy { gap: 24px; } }
+
+.title {
+  font-family: var(--font-head), sans-serif; font-weight: 600; line-height: 1.05; letter-spacing: -.025em;
+  color: var(--ink); text-wrap: balance; font-size: 38px;
+}
+@media (min-width: 600px) { .title { font-size: 50px; } }
+@media (min-width: 1024px) { .title { font-size: clamp(48px, 4.9vw, 58px); max-width: 10em; } }
+@media (min-width: 1280px) { .title { font-size: 64px; } }
+
+.lede { font-size: 17px; line-height: 1.55; color: var(--text); max-width: 620px; text-wrap: pretty; }
+@media (min-width: 600px) { .lede { font-size: 20px; } }
+
+.signoff { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.tick { flex: none; margin-top: 1px; color: var(--teal); }
