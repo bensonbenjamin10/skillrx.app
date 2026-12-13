@@ -24,7 +24,8 @@ The plan and its separate review are `public-site-endpoints-plan-v2.md` and `pub
    selection of one fixed note (`ASK_DEMO` in `packages/contracts`: Fever of unknown origin, the Still's paragraph,
    resident depth). The visitor chooses nothing but the words of the question: no topic, no block, no earlier turns.
    The site shows that paragraph from its own stored copy, so while the live note's line does not read as `ASK_DEMO`
-   says, the route answers nothing (503) and counts nothing.
+   says, the route answers nothing (503) and counts nothing. The note is read once a minute, so for up to a minute
+   after a republish the reading already held still answers.
 2. **The day's total is the cost ceiling, and it counts calls made.** `ASK_DEMO_PER_DAY` (500, Benson's choice; an
    env value, so it can be raised without a release) is the most model calls the demo makes in an India day. It is
    counted before the call and never given back, whatever the call's outcome: a timeout and a refused answer are
@@ -37,7 +38,8 @@ The plan and its separate review are `public-site-endpoints-plan-v2.md` and `pub
    no embedding call. The answer is made, checked for grounding and shaped exactly as a doctor's is.
 5. **Nothing a visitor types is kept.** No question, answer, address or visitor id is stored or logged. The counts
    are kept under keyed hashes whose key changes every day (derived from `JWT_SECRET`, the label `ask-demo` and the
-   day), so one day's rows cannot be linked to the next, and rows older than 2 days are deleted. Under the DPDP Act
+   day), so one day's rows cannot be linked to the next, and a day's rows are deleted once that day is over (each hour a
+   clock deletes the rows of days gone by; the privacy text promises 2 days at the most). Under the DPDP Act
    such a hash is still personal data: the privacy text names it, the cookie and the AI service.
 6. **The website holds one secret, for this route alone** (this amends ADR-0020 §2). `WEBSITE_API_KEY` (32
    characters or more; two accepted at once so it can be changed without an outage) is read only on the site's
@@ -51,13 +53,20 @@ The plan and its separate review are `public-site-endpoints-plan-v2.md` and `pub
 ## Release conditions
 
 The key is set on an environment (which switches the route on) only when: this ADR's review is done; the privacy
-text covers the demo; the site sends the address its trusted proxy hop wrote, checked by a probe after deploy.
+text covers the demo; the site sends the address its trusted proxy hop wrote, checked by a probe after deploy; the
+site's cookie lives 2 days at the most and its key goes only on this route's calls; and real questions on that
+environment fit the reply's limit (the `AI_CALL` lines of purpose `ask.demo` show no `AI_BAD_OUTPUT` from a cut-off
+reply).
 
 ## Consequences
 
 - The most the demo can cost in a day is `ASK_DEMO_PER_DAY` calls of one note's length: at Google's listed price for
   `gemini-3.8-flash` from 1 Jan 2027 (USD 1.50 per million tokens in, 7.50 out), about 1.5 US cents an answer, so
-  about USD 7.50 a day at 500. An estimate, not a bill: check the vendor's console after launch.
+  about USD 7.50 a day at 500. An estimate, not a bill: check the vendor's console after launch. The ceiling counts
+  calls, not tokens, so the demo's reply has a limit of its own (1,024 output tokens, thinking included, against a
+  doctor's 4,096): with the note's length that keeps the worst call near the estimate. A reply cut short by the
+  limit is a failed call. Whether real answers fit is checked on staging before the key is set (a release
+  condition below); raising the limit raises the worst day's cost and is Benson's to allow.
 - On a busy day late visitors see the stored example. The log says when 80% of the day is used and when it is all
   used (`ASK_DEMO_LIMIT`).
 - A visitor who clears the cookie gets 3 more, inside the address's 30 and the day's 500.

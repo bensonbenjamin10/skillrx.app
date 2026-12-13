@@ -12,8 +12,12 @@ export const DEMO_PER_ADDRESS = 30;
 export const DEMO_IN_FLIGHT = 3;
 /** Questions from one address in a minute before the database is asked at all. */
 export const DEMO_BURST_PER_MINUTE = 6;
-/** A day's counts are deleted once they are this many days old. */
-export const DEMO_KEEP_DAYS = 2;
+/**
+ * The room a demo reply has, thinking included (a doctor's ask has 4,096). With the note's own length it bounds what
+ * one call can cost: the day's ceiling was priced at about 1.5 US cents a call (ADR-0021, Consequences). A reply cut
+ * short by it is a failed call: the site shows its stored example.
+ */
+export const DEMO_MAX_OUTPUT_TOKENS = 1024;
 /** The fixed note is read at most this often per process. */
 export const DEMO_NOTE_HOLD_MS = 60_000;
 

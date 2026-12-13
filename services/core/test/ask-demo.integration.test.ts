@@ -4,7 +4,8 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { AI, type AiPort, type AiRequest } from '../src/modules/ai';
-import { DEMO_BURST_PER_MINUTE, DEMO_IN_FLIGHT, DEMO_NOTE_HOLD_MS, DEMO_PER_ADDRESS, secondsToNextIndiaDay } from '../src/modules/learning/domain/rx-demo';
+import { GroundingReadService } from '../src/modules/content';
+import { DEMO_BURST_PER_MINUTE, DEMO_IN_FLIGHT, DEMO_MAX_OUTPUT_TOKENS, DEMO_NOTE_HOLD_MS, DEMO_PER_ADDRESS, secondsToNextIndiaDay } from '../src/modules/learning/domain/rx-demo';
 import { RX_DEMO, type RxDemo } from '../src/modules/learning/repository/rx-demo';
 import { AskDemoService } from '../src/modules/learning/service/ask-demo.service';
 import { log } from '../src/platform/log';
@@ -146,7 +147,7 @@ describe('a visitor on the website asks Rx about the sample line', () => {
     expect(r.json.answer.parts).toEqual([{ type: 'point', text: 'It fades as the fever falls, so a morning round can miss it.', mark: null }]);
     expect(r.json.answer.sources).toEqual([{ topic: { slug: ASK_DEMO.topic, title: 'Fever of unknown origin' }, label: 'The four causes', block: ASK_DEMO.block }]);
     // One model call, named so its cost can be told from doctors' asks; no search, so nothing was embedded.
-    expect(asked.slice(before).map((a) => a.purpose)).toEqual(['ask.demo']);
+    expect(asked.slice(before).map((a) => [a.purpose, a.maxOutputTokens])).toEqual([['ask.demo', DEMO_MAX_OUTPUT_TOKENS]]);
     expect(embeds).toBe(0);
     const prompt = asked.at(-1)!.prompt;
     expect(prompt).toContain(JSON.stringify(ASK_DEMO.selected));
@@ -162,16 +163,29 @@ describe('a visitor on the website asks Rx about the sample line', () => {
     for (const secret of [SECRET_WORDS, who, where]) expect(said).not.toContain(secret);
     // The second accepted key works too (a key is changed without an outage), and the same visitor is one behind.
     expect((await post({ question: 'And the ferritin?', visitor: who, ip: where }, NEXT_KEY)).json).toMatchObject({ state: 'answer', left: ASK_DEMO.perVisitor - 2 });
+    // The third is the last; the fourth is told so, with when to come back, and is never cached.
+    expect((await post({ question: 'And the joints?', visitor: who, ip: where })).json.left).toBe(0);
+    const fourth = await post({ question: 'One more?', visitor: who, ip: where });
+    expect([fourth.status, fourth.json.error]).toEqual([429, expect.objectContaining({ code: 'DEMO_LIMIT', cap: 'visitor', left: 0 })]);
+    expect([fourth.headers['retry-after'], fourth.headers['cache-control']]).toEqual([String(fourth.json.error.retryAfterSeconds), 'no-store']);
+    expect(fourth.json.error.retryAfterSeconds).toBeGreaterThan(0);
+    expect(fourth.json.error.retryAfterSeconds).toBeLessThanOrEqual(86_400);
   });
 
-  it('nobody else gets in: no key and a wrong key are refused before anything is read, and with no key set the route is off', async () => {
+  it('nobody else gets in: no key and a wrong key are refused before anything is read or counted, and with no key set the route is off', async () => {
     const before = asked.length;
+    const read = vi.spyOn(app.get(GroundingReadService), 'open');
+    const had = (await sql`select coalesce(sum(count), 0)::int as n from learning.rx_demo_counts`)[0]!.n;
     const body = { question: SECRET_WORDS, visitor: visitor(), ip: address() };
     for (const key of [null, '', 'x'.repeat(40), KEY.slice(0, -1), `${KEY}0`]) {
       const r = await post(body, key);
       expect([r.status, r.json.error.code], String(key)).toEqual([401, 'UNAUTHENTICATED']);
       expect(r.headers['cache-control']).toBe('no-store');
     }
+    // The key is asked for before the body is looked at: a stranger learns nothing about what the route takes.
+    expect((await post({ nonsense: true }, 'x'.repeat(40))).json.error.code).toBe('UNAUTHENTICATED');
+    expect(read).not.toHaveBeenCalled();
+    expect((await sql`select coalesce(sum(count), 0)::int as n from learning.rx_demo_counts`)[0]!.n).toBe(had);
     const off = await buildTestApp({ DATABASE_URL: url }, [{ token: AI, value: fakeAi }]);
     try {
       for (const key of [KEY, null]) {
@@ -280,7 +294,8 @@ describe('the shares of a day', () => {
 });
 
 describe('when Rx cannot answer', () => {
-  it('a failed call is paid for by the day and the address, never by the visitor, even at the last second of the day', async () => {
+  it('a failed call is paid for by the day and the address, never by the visitor: theirs is given back on the day it was taken', async () => {
+    const logged = (['info', 'warn', 'error'] as const).map((l) => vi.spyOn(log, l));
     const [who, where] = [visitor(), address()];
     const lastSecond = new Date(Date.UTC(2031, 5, 7, 18, 29, 59, 900)); // 23:59:59.9 in India on the 7th
     says.push('AI_TIMEOUT');
@@ -302,6 +317,31 @@ describe('when Rx cannot answer', () => {
     const guess = await demo().ask({ question: 'How long?', visitor: who, ip: where }, lastSecond);
     expect(guess).toEqual({ state: 'notInNote', answer: null, notInNote: { missing: "I can't answer that from this note without guessing.", says: null, sources: [] }, left: 1 });
     expect(await counts(iso(7))).toMatchObject({ visitor: 2, address: 4, all: 4 });
+    // A reply that cannot be sent as the contract has it is a failure too: paid for, and the visitor keeps theirs.
+    vi.spyOn(demo() as unknown as { shape: () => null }, 'shape').mockReturnValueOnce(null);
+    expect(await refused(demo().ask({ question: 'Unsendable?', visitor: who, ip: where }, lastSecond))).toEqual({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(await counts(iso(7))).toMatchObject({ visitor: 2, address: 5, all: 5 });
+    // Nothing of the visitor is in a log line on these paths either.
+    const said = JSON.stringify(logged.flatMap((l) => l.mock.calls));
+    expect(said.match(/ASK_DEMO_FAILED/g)).toHaveLength(3);
+    for (const secret of ['Slow?', 'Broken?', 'What dose?', who, where]) expect(said).not.toContain(secret);
+  });
+
+  it('while the note cannot be read at all, or is withdrawn, nothing is answered and nobody is charged', async () => {
+    const errors = vi.spyOn(log, 'error');
+    const before = asked.length;
+    const open = vi.spyOn(app.get(GroundingReadService), 'open').mockRejectedValueOnce(new Error('the database is away'));
+    expect(await refused(ask(day(14)))).toEqual({ code: 'DEPENDENCY_UNAVAILABLE' });
+    // A failed read is not held: the next question reads again, and is answered.
+    expect((await ask(day(14, 1_000))).left).toBe(2);
+    expect(open).toHaveBeenCalledTimes(2);
+    expect((await call('POST', `${A}/topics/${ASK_DEMO.topic}/withdraw`, { reason: 'Checking the demo.' }, bearer())).status).toBe(200);
+    expect(await refused(ask(day(14, DEMO_NOTE_HOLD_MS + 1_000)))).toEqual({ code: 'DEPENDENCY_UNAVAILABLE' });
+    expect(errors.mock.calls.filter((c) => c[0] === 'ASK_DEMO_NOTE')).toHaveLength(2);
+    expect(await counts(iso(14))).toMatchObject({ visitor: 1, address: 1, all: 1 });
+    expect(asked.length - before).toBe(1);
+    await publish();
+    expect((await ask(day(14, 2 * DEMO_NOTE_HOLD_MS + 1_000))).left).toBe(2);
   });
 
   it('while the note no longer reads as the site shows it, nothing is answered and nobody is charged', async () => {
@@ -327,12 +367,15 @@ describe('when Rx cannot answer', () => {
 });
 
 describe('what is kept', () => {
-  it("a day's counts live through the next day and are gone the day after", async () => {
-    for (const d of [11, 12, 13]) await ask(day(d));
-    expect(await demo().purge(day(13))).toBeGreaterThanOrEqual(3);
-    expect((await sql`select distinct day::text as day from learning.rx_demo_counts where day >= '2031-06-01' order by 1`).map((r) => r.day)).toEqual([iso(12), iso(13)]);
-    expect(await demo().purge(day(13))).toBe(0);
-    expect(await demo().purge(new Date(Date.UTC(2031, 5, 13, 18, 30)))).toBe(3); // midnight in India: the 12th goes
-    expect((await counts(iso(13))).all).toBe(1);
+  it("a day's counts are gone within the hour after that day ends in India, and today's stay", async () => {
+    for (const d of [21, 22, 23]) await ask(day(d));
+    expect(await demo().purge(day(23))).toBeGreaterThanOrEqual(6);
+    expect((await sql`select distinct day::text as day from learning.rx_demo_counts order by 1`).map((r) => r.day)).toEqual([iso(23)]);
+    expect(await demo().purge(new Date(Date.UTC(2031, 5, 23, 18, 29, 59)))).toBe(0); // 23:59:59 in India: still the 23rd
+    expect((await counts(iso(23))).all).toBe(1);
+    expect(await demo().purge(new Date(Date.UTC(2031, 5, 23, 18, 30)))).toBe(3); // midnight: the 23rd goes
+    // A count given back after its day was purged changes nothing and does not fail.
+    await app.get<RxDemo>(RX_DEMO).giveBack(iso(23), 'gone');
+    expect((await sql`select count(*)::int as n from learning.rx_demo_counts`)[0]!.n).toBe(0);
   });
 });

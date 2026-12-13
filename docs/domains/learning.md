@@ -18,7 +18,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
-| `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. Rows of a day are deleted two days later, each hour, by `AskDemoScheduler`. Holds no doctor: account deletion does not touch it. Migration `0042`. |
+| `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. A day's rows are deleted once that day is over (hourly, by `AskDemoScheduler`). Holds no doctor: account deletion does not touch it. Migration `0042`. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
 | `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
 | `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-51). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. The record of a call that was not undone goes after 30 days, at the doctor's next write; an undone one is kept. |
@@ -599,11 +599,13 @@ Code: `http/ask-demo.controller.ts`, `http/website-key.guard.ts`, `service/ask-d
   paragraph from its own stored copy, so the server checks that the live note still reads as `ASK_DEMO.selected` at
   that range. While it does not (the note was republished with other words, or withdrawn) the route answers
   `503 DEPENDENCY_UNAVAILABLE`, counts nothing, and logs `ASK_DEMO_NOTE` (an error): `ASK_DEMO` and the site's copy
-  are then updated together. The note is read at most once a minute per process, so for up to a minute after a
+  are then updated together. A read that fails (the database is down) answers the same 503 and is not held. The note is read at most once a minute per process, so for up to a minute after a
   republish the reading already held is what answers.
 - **What Rx reads.** That note alone (`GroundingReadService.open`): the selected line first, its neighbours, then
   the rest, as for a doctor. No search of other notes and no embedding call. One model call a question
   (`GroundedAskService.ask`, logged as purpose `ask.demo`), checked for grounding exactly as a doctor's answer is.
+  The reply has 1,024 output tokens (`DEMO_MAX_OUTPUT_TOKENS`, thinking included; a doctor's has 4,096), because the
+  day's ceiling counts calls, not tokens: a reply cut short is a failed call.
 - **The answer** is a doctor's answer without marks (`domain/rx-demo.ts`, `demoReply`): `marks` is empty, every
   `mark` is null, a label becomes its text and a clip is dropped, because the site shows one paragraph, not the note.
   Sources stay. `notInNote` is the model's own "the note does not give that"; an answer that could not be kept as
@@ -623,8 +625,9 @@ Code: `http/ask-demo.controller.ts`, `http/website-key.guard.ts`, `service/ask-d
   is full the whole transaction is rolled back. So ten questions sent at once by one visitor are three answers, and
   a refused call costs nobody anything. The model is called after the transaction, never inside it.
 - **The day's total counts calls made and is never given back**: it is the cost ceiling. The address's share is not
-  given back either. When the model fails (slow, down, or its code throws) only the visitor's count is given back,
-  on the day it was taken, never below 0, and the route answers `503 DEPENDENCY_UNAVAILABLE`.
+  given back either. When the model fails (slow, down, its code throws, or its reply cannot be shaped and sent) only
+  the visitor's count is given back, on the day it was taken, never below 0, and the route answers
+  `503 DEPENDENCY_UNAVAILABLE`.
 - **Before the database.** In this order: no `ip` in the body is `DEMO_LIMIT` with `cap: 'shared'`, `left: 0` (no
   address, no call: without it a visitor could take the whole day by clearing a cookie); more than 6 questions a
   minute from one address is `429 RATE_LIMITED` (`retryAfterSeconds: 60`); the note check above; and more than 3 demo
@@ -635,9 +638,10 @@ Code: `http/ask-demo.controller.ts`, `http/website-key.guard.ts`, `service/ask-d
   everyone, the demo would stop at 30 a day: the website's probe after each deploy checks this.
 - **Nothing a visitor types is kept.** No question, answer, visitor id or address is stored or logged. The counts
   sit under HMAC-SHA256 hashes whose key is derived from `JWT_SECRET`, the label `ask-demo` and the day, so a day's
-  rows cannot be matched to the next day's, and changing `JWT_SECRET` starts the day's counts again. A day's rows
-  are deleted at the first hourly tick two days later (`AskDemoScheduler`, on unless `ASK_DEMO_PURGE_ENABLED=false`;
-  it runs whether or not the route is on). The privacy policy says so (section 4).
+  rows cannot be matched to the next day's, and changing `JWT_SECRET` starts the day's counts again. Yesterday's
+  rows count nothing today, so a day's rows are deleted at the first hourly tick after its midnight in India
+  (`AskDemoScheduler`, on unless `ASK_DEMO_PURGE_ENABLED=false`; it runs whether or not the route is on): a row lives
+  a day or so, inside the 2 days the privacy policy gives (section 4).
 - **Logs** (never a question, an id or an address): `ASK_DEMO_ANSWERED` (state, latency, the day's count),
   `ASK_DEMO_FAILED` (the failure code), `ASK_DEMO_LIMIT` twice a day at most (a warning when four fifths of the day
   is used and when all of it is), `ASK_DEMO_NOTE`, `ASK_DEMO_PURGED`, `ASK_DEMO_PURGE_FAILED`, and the model's own
@@ -646,7 +650,12 @@ Code: `http/ask-demo.controller.ts`, `http/website-key.guard.ts`, `service/ask-d
   that cost money are in the database. (2) With the model key unset (`AI_NOT_CONFIGURED`) a question still uses the
   address's and the day's count, though nothing was spent. (3) A visitor who clears the cookie gets 3 more, inside
   the address's 30 and the day's total. (4) The site answers its own suggested questions from stored, reviewed
-  answers (ADR-0021 §7): they never reach this route, so `ASK_DEMO` holds no suggestions.
+  answers (ADR-0021 §7): they never reach this route, so `ASK_DEMO` holds no suggestions. (5) While 3 calls are in
+  flight, a visitor who has used their 3 is told "busy" (503), not `DEMO_LIMIT`: the in-flight guard comes before
+  the database. (6) A visitor can steer the words of `notInNote.missing` (checked only for numbers it invents), so
+  the site shows the reply as text, under the question that was asked. (7) Someone holding `JWT_SECRET` could try
+  every IPv4 address against a day's hashes: the hashes are personal data (ADR-0021 §5), not anonymous. (8) A call
+  that runs past the model's 8 s gives the visitor's count back, so one visitor can cost their address up to its 30.
 
 ## Clients
 

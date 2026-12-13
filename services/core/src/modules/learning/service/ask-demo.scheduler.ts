@@ -10,9 +10,10 @@ const TICK_MS = 60 * 60_000;
 const FIRST_TICK_MS = 30_000;
 
 /**
- * The clock that keeps the demo's promise (ADR-0021 §5): each hour, counts of days gone by are deleted. It runs
- * whether or not the demo is switched on, so rows left by a demo that was switched off still go. Every replica
- * ticks; the delete is the same whoever runs it. Tests turn it off (ASK_DEMO_PURGE_ENABLED) and call `purge`.
+ * The clock that keeps the demo's promise (ADR-0021 §5): each hour, counts of days gone by are deleted, so a day's
+ * rows go within an hour of its midnight in India. It runs whether or not the demo is switched on, so rows left by
+ * a demo that was switched off still go. Every replica ticks; the delete is the same whoever runs it. Tests turn it
+ * off (ASK_DEMO_PURGE_ENABLED) and call `purge`.
  */
 @Injectable()
 export class AskDemoScheduler implements OnApplicationBootstrap, OnApplicationShutdown {

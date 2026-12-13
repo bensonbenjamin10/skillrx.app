@@ -6,7 +6,7 @@ import { learning } from './learning-namespace';
  * The website's Ask Rx demo (ADR-0021): how many model calls were made in an India day, for one visitor, for one
  * network address, and in all. The only state the demo keeps. `key` is a keyed hash whose key changes every day (the
  * service derives it from the day), never a visitor id or an address; for `all` it is empty. Rows of a day are
- * deleted two days later. No doctor is in here, so account deletion does not touch it.
+ * deleted once that day is over. No doctor is in here, so account deletion does not touch it.
  */
 export const rxDemoCounts = learning.table(
   'rx_demo_counts',
