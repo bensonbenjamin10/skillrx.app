@@ -52,7 +52,8 @@ export class DrizzleSaved implements Saved {
       if (!(await labelUsable(tx, item.doctorId, item.labelId))) return { kind: 'label' };
       const [prior] = byId ? [byId] : await tx.select().from(savedItems).where(sameAnchor).limit(1);
       if (prior) {
-        const { fromBlock, topicTitle, title, line, labelId, topicVersion } = item;
+        const { fromBlock, topicTitle, title, line, topicVersion } = item;
+        const labelId = await labelAfter(tx, prior.labelId, item.labelId);
         const [row] = await tx.update(savedItems).set({ fromBlock, topicTitle, title, line, labelId, topicVersion, updatedAt: now }).where(eq(savedItems.id, prior.id)).returning();
         return { kind: 'saved', item: toItem(row!) };
       }
@@ -67,10 +68,10 @@ export class DrizzleSaved implements Saved {
   change(id: string, doctorId: string, patch: { labelId?: string | null; line?: string | null }, now: Date): Promise<ChangeResult> {
     return this.locked(doctorId, async (tx): Promise<ChangeResult> => {
       const own = and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId));
-      const [prior] = await tx.select({ id: savedItems.id }).from(savedItems).where(own).limit(1);
+      const [prior] = await tx.select({ id: savedItems.id, labelId: savedItems.labelId }).from(savedItems).where(own).limit(1);
       if (!prior) return { kind: 'absent' };
       if (patch.labelId !== undefined && !(await labelUsable(tx, doctorId, patch.labelId))) return { kind: 'label' };
-      const set = { ...(patch.labelId !== undefined ? { labelId: patch.labelId } : {}), ...(patch.line !== undefined ? { line: patch.line } : {}), updatedAt: now };
+      const set = { ...(patch.labelId !== undefined ? { labelId: await labelAfter(tx, prior.labelId, patch.labelId) } : {}), ...(patch.line !== undefined ? { line: patch.line } : {}), updatedAt: now };
       const [row] = await tx.update(savedItems).set(set).where(own).returning();
       return { kind: 'changed', item: toItem(row!) };
     });
@@ -131,4 +132,16 @@ async function labelUsable(tx: Tx, doctorId: string, labelId: string | null): Pr
   if (labelId === null) return true;
   const [r] = await tx.select({ id: savedLabels.id }).from(savedLabels).where(and(eq(savedLabels.id, labelId), inUse(doctorId))).limit(1);
   return !!r;
+}
+
+/**
+ * The label an item carries after a write. "No label" sent for an item whose label is deleted keeps that label
+ * underneath: the doctor saw it as unlabelled already and cannot have meant to drop it, and an undo of the delete
+ * brings it back. (A stored label is either in use or the one deleted label: one removed for good is cleared by the
+ * foreign key.)
+ */
+async function labelAfter(tx: Tx, stored: string | null, sent: string | null): Promise<string | null> {
+  if (sent !== null || stored === null) return sent;
+  const [deleted] = await tx.select({ id: savedLabels.id }).from(savedLabels).where(and(eq(savedLabels.id, stored), isNotNull(savedLabels.deletedAt))).limit(1);
+  return deleted ? stored : null;
 }

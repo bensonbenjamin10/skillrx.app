@@ -44,8 +44,8 @@ export function sectionAt(
 /** A level-1 heading's text as a title: without its leading number. */
 export const sectionTitle = (heading: string): string => heading.replace(/^\d+\s*·\s*/, '').trim();
 
-/** One line of plain text: no line break, tab or other control character (Postgres cannot store a NUL at all). */
-const ONE_LINE = /^[^\p{Cc}]*$/u;
+/** One line of plain text: no line break (the Unicode line and paragraph separators too), tab or other control character (Postgres cannot store a NUL at all). */
+const ONE_LINE = /^[^\p{Cc}\p{Zl}\p{Zp}]*$/u;
 const LabelName = z.string().trim().min(1).max(SAVED_LABEL_NAME_MAX).regex(ONE_LINE, 'a label name is one line of plain text');
 /** The doctor's own line on a saved item; blank is none. */
 const Line = z
@@ -72,11 +72,11 @@ export const SavedItem = z.object({
   /** The section's title or the question's stem as the live note has it; as it was when saved while `state` is `changed`. */
   title: z.string(),
   line: z.string().nullable(),
-  /** Null: no label, or its label is deleted (it comes back if the delete is undone). */
+  /** Null: no label, or its label is deleted (it comes back if the delete is undone, also when the item was saved again or changed with `labelId: null` meanwhile). */
   labelId: z.uuid().nullable(),
   /** When it was first saved; a new label or line does not move it. */
   savedAt: z.iso.datetime(),
-  /** `changed`: the live note no longer has this section or question. Items of a note that is not live are not listed. */
+  /** `changed`: the live note no longer has this section or question. Items of a note that is not live are not listed; a write to one still answers, as `changed` with its saved words. */
   state: z.enum(['ok', 'changed']),
   /** Questions only: the doctor's latest counted answer to it, warm-up or in the note. Practice does not move it. */
   standing: z.enum(['right', 'wrong', 'notTried']).nullable(),
@@ -88,7 +88,7 @@ export const SavedListResponse = z.object({
   items: z.array(SavedItem),
   /** The doctor's labels in use, oldest first. */
   labels: z.array(SavedLabel),
-  /** Saved items of notes that are not live just now (withdrawn for a correction): kept, not listed, and still counted in the limit. */
+  /** Saved items of notes that are not live just now (withdrawn for a correction): kept, not listed, and not counted in the limit. */
   hidden: z.number().int(),
   limits: z.object({ labels: z.number().int(), items: z.number().int() }),
 });

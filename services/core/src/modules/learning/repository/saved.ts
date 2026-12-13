@@ -50,7 +50,8 @@ export interface Saved {
   /**
    * Saves, or saves again. The id already the caller's for this section or question, or the section or question
    * already saved under another id: that row gets the new label, line, block and words, and comes back with its own
-   * id. A new one is counted first: at `max`, `limit`.
+   * id. A new one is counted first: at `max`, `limit`. "No label" for an item whose label is deleted keeps that label
+   * underneath (here and in `change`), so undoing the delete still brings it back.
    */
   save(item: NewItem, max: number, now: Date): Promise<SaveResult>;
   change(id: string, doctorId: string, patch: { labelId?: string | null; line?: string | null }, now: Date): Promise<ChangeResult>;

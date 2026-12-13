@@ -57,7 +57,7 @@ describe('the bodies', () => {
 
   it('a line and a label name are one line of plain text: no line break, tab or NUL inside', () => {
     const id = '7b0e3c9e-5d0a-4a52-9a43-0d1f6f1f0001';
-    for (const bad of ['two\nlines', 'a\tb', 'a\u0000b']) {
+    for (const bad of ['two\nlines', 'a\tb', 'a\u0000b', 'one\u2028two', 'one\u2029two']) {
       expect(SaveItemBody.safeParse({ kind: 'section', topic, block: 'b-1', line: bad }).success).toBe(false);
       expect(ChangeItemBody.safeParse({ line: bad }).success).toBe(false);
       expect(NewLabelBody.safeParse({ id, name: bad, colour: 'teal' }).success).toBe(false);

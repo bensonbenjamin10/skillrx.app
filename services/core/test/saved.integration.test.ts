@@ -177,8 +177,9 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(mine.labels).toEqual([{ id: exam, name: 'Exit exam', colour: 'amber' }]);
     expect(mine.items.find((i: Json) => i.id === use)).toMatchObject({ labelId: exam, line: null });
     // The same section saved by the other doctor is their own item.
-    expect((await section('b-steps', {}, randomUUID(), other)).status).toBe(200);
-    expect((await list(other)).items).toHaveLength(1);
+    const theirs = (await section('b-steps', {}, randomUUID(), other)).json.item;
+    expect(code(await call('PATCH', item(theirs.id), { labelId: exam }, other))).toBe('VALIDATION_FAILED');
+    expect((await list(other)).items).toMatchObject([{ id: theirs.id, labelId: null }]);
   });
 
   it('7. a saved question shows where the doctor stands: the latest counted answer, never a practice one', async () => {
@@ -188,6 +189,13 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(await standing()).toBe('right');
     expect((await answer({ questionId: 'q-order', phase: 'note', chosen: 'C' })).json.attempt).toMatchObject({ counted: false, correct: false });
     expect(await standing()).toBe('right');
+    // "Latest" is by when the answer was given (the margin marks' rule): one given earlier and sent later does not win.
+    await save({ kind: 'question', questionId: 'q-order' }, randomUUID(), other);
+    const theirs = (b: Json) => call('POST', `/v1/learning/topics/${slug}/attempts`, { attemptId: randomUUID(), confidence: 'sure', questionId: 'q-order', ...b }, other);
+    expect((await theirs({ phase: 'note', chosen: 'A' })).json.attempt).toMatchObject({ counted: true, correct: true });
+    expect((await theirs({ phase: 'warmup', chosen: 'B', answeredAt: new Date(Date.now() - 3_600_000).toISOString() })).json.attempt).toMatchObject({ counted: true, correct: false });
+    expect((await list(other)).items.find((i: Json) => i.kind === 'question').standing).toBe('right');
+    expect((await call('DELETE', item((await list(other)).items.find((i: Json) => i.kind === 'question').id), undefined, other)).status).toBe(200);
   });
 
   it('8. deleting a label leaves what was in it saved; undo brings the label back onto it', async () => {
@@ -200,6 +208,10 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(code(await section('b-steps', { labelId: exam }))).toBe('VALIDATION_FAILED');
     expect(code(await newLabel('Exam', 'purple', exam))).toBe('CONFLICT');
     expect(code(await call('PATCH', label(exam), { name: 'Back?' }))).toBe('NOT_FOUND');
+    expect(code(await call('PATCH', item(use), { labelId: exam }))).toBe('VALIDATION_FAILED');
+    // Changed or saved again as it shows (no label) while its label is deleted: the label stays underneath for the undo.
+    expect((await call('PATCH', item(use), { labelId: null, line: 'edited meanwhile' })).json.item).toMatchObject({ labelId: null, line: 'edited meanwhile' });
+    expect((await save({ kind: 'question', questionId: 'q-order' }, question)).json.item).toMatchObject({ id: question, labelId: null });
     expect((await restore(exam)).json.label).toEqual({ id: exam, name: 'Exit exam', colour: 'amber' });
     expect((await restore(exam)).status).toBe(200);
     expect(await labelled()).toBe(2);
@@ -225,11 +237,12 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(code(await call('POST', S.restoreLabel.path.replace(':id', ward)))).toBe('LABEL_LIMIT');
   });
 
-  it(`10. ${SAVED_ITEMS_MAX} saved items at most, also for saves made at once`, async () => {
+  it(`10. ${SAVED_ITEMS_MAX} saved items at most, also for saves made at once; what is in a note that is not live does not count`, async () => {
     const tok = await signIn(`+91979${run.slice(1)}`);
     const me = (await call('GET', '/v1/me', undefined, tok)).json.id as string;
-    await sql`insert into learning.saved_items (id, doctor_id, kind, topic_slug, anchor_id, topic_title, title, topic_version)
-      select gen_random_uuid(), ${me}, 'question', ${`gone-${run}`}, 'q' || n, 'A note', 'A question', 1 from generate_series(1, ${SAVED_ITEMS_MAX - 1}) as n`;
+    const seed = (topic: string, n: number) => sql`insert into learning.saved_items (id, doctor_id, kind, topic_slug, anchor_id, topic_title, title, topic_version)
+      select gen_random_uuid(), ${me}, 'question', ${topic}, 'q-old-' || n, 'A note', 'A question', 1 from generate_series(1, ${n}) as n`;
+    await seed(slug, SAVED_ITEMS_MAX - 1);
     const sent = await Promise.all([section('b-steps', {}, randomUUID(), tok), section('b-definition', {}, randomUUID(), tok), section('b-open', {}, randomUUID(), tok)]);
     expect(sent.map((r) => r.status).sort()).toEqual([200, 409, 409]);
     expect(sent.filter((r) => r.status === 409).map(code)).toEqual(['SAVED_LIMIT', 'SAVED_LIMIT']);
@@ -238,8 +251,14 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect((await call('PUT', item(randomUUID()), { topic: slug, kind: 'section', block: kept.fromBlock, line: 'still here' }, tok)).json.item).toMatchObject({ id: kept.id, line: 'still here' });
     expect((await call('DELETE', item(kept.id), undefined, tok)).json).toEqual({ removed: true });
     expect((await section('b-definition', {}, randomUUID(), tok)).status).toBe(200);
-    // Items of notes that are not live are kept, not listed, and counted: the list says how many, so the limit can be explained.
-    expect(await list(tok)).toMatchObject({ items: [{ kind: 'section' }], hidden: SAVED_ITEMS_MAX - 1 });
+    // Items of a note that is not live are kept and not listed; the doctor cannot remove them, so they take no room.
+    await seed(`gone-${run}`, 7);
+    expect(await list(tok)).toMatchObject({ hidden: 7 });
+    expect((await list(tok)).items).toHaveLength(SAVED_ITEMS_MAX);
+    expect(code(await section('b-open', {}, randomUUID(), tok))).toBe('SAVED_LIMIT');
+    expect((await call('DELETE', item((await list(tok)).items[0].id), undefined, tok)).status).toBe(200);
+    expect((await section('b-open', {}, randomUUID(), tok)).status).toBe(200);
+    expect(code(await section('b-steps', {}, randomUUID(), tok))).toBe('SAVED_LIMIT');
   });
 
   it('11. a new version of the note: live words are shown, and what the note no longer has reads as changed with its saved words', async () => {
@@ -248,6 +267,7 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
         d.blocks = d.blocks.filter((b: Json) => b.id !== 'h-use' && b.id !== 'h-order');
         d.blocks.find((b: Json) => b.id === 'h-what').text = '1 · What a fixture really is';
         d.questions.find((q: Json) => q.id === 'q-order').stem = 'Which block is read first?';
+        d.questions.find((q: Json) => q.id === 'q-definition').stem = `${'A long stem of many words '.repeat(14)}ends here?`;
       }),
       { acceptRemovedBlockIds: ['h-use', 'h-order'] },
     );
@@ -259,6 +279,13 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(now.find((i: Json) => i.id === opening)).toMatchObject({ state: 'ok', title: TITLE });
     // Saved from where it was: the block now sits in the first section, which is already saved.
     expect((await section('b-cycle')).json.item).toMatchObject({ id: what.id, fromBlock: 'b-cycle' });
+    // A long stem is kept as a title of at most 300 characters, cut on a word.
+    const long = (await save({ kind: 'question', questionId: 'q-definition' })).json.item;
+    const stem = `${'A long stem of many words '.repeat(14)}ends here?`;
+    expect(long.title.endsWith('…') && stem.startsWith(`${long.title.slice(0, -1)} `)).toBe(true);
+    expect(long.title.length).toBeGreaterThan(280);
+    expect(long.title.length).toBeLessThanOrEqual(300);
+    expect((await call('DELETE', item(long.id))).status).toBe(200);
   });
 
   it('12. a withdrawn note: its items are kept and left out, and are back when the note is live again', async () => {
@@ -276,14 +303,43 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(back.find((i: Json) => i.id === opening)).toMatchObject({ state: 'ok', line: 'kept' });
   });
 
-  it('13. removes a saved item; removing it twice is not an error', async () => {
+  it('13. a heading that becomes a sub-heading is a section no more; a draft is never shown', async () => {
+    await publish(doc(slug, 1, (d) => (d.blocks.find((b: Json) => b.id === 'h-use').level = 2)));
+    expect((await list()).items.find((i: Json) => i.id === use)).toMatchObject({ state: 'changed', title: 'How a fixture is used', anchor: 'h-use' });
+    // Its id stays with what it was saved for: saving from the same block now lands on the section above, under that one's id.
+    expect(code(await section('b-cycle', {}, use))).toBe('CONFLICT');
+    const above = (await list()).items.find((i: Json) => i.anchor === 'h-what' && i.topic.slug === slug);
+    expect((await section('b-cycle')).json.item).toMatchObject({ id: above.id, anchor: 'h-what', state: 'ok' });
+    // A draft's words reach no one: the list and a save keep the live ones.
+    const draft = await call('POST', `${A}/import`, doc(slug, 1, (d) => (d.blocks.find((b: Json) => b.id === 'h-what').text = '1 · Draft words only')), admin);
+    expect(draft.status).toBe(200);
+    expect((await list()).items.find((i: Json) => i.id === above.id).title).toBe('What a fixture is');
+    expect((await section('b-kinds')).json.item.title).toBe('What a fixture is');
+  });
+
+  it('14. two doctors who send the same new id at once: one has it, the other is told', async () => {
+    const [a, b] = await Promise.all([signIn(`+91974${run.slice(1)}`), signIn(`+91973${run.slice(1)}`)]);
+    for (let i = 0; i < 5; i++) {
+      const id = randomUUID();
+      const items = await Promise.all([section('b-steps', {}, id, a), section('b-open', {}, id, b)]);
+      expect(items.map((r) => r.status).sort()).toEqual([200, 409]);
+      expect(code(items.find((r) => r.status === 409)!)).toBe('CONFLICT');
+      const labels = await Promise.all([newLabel('A', 'teal', id, a), newLabel('B', 'blue', id, b)]);
+      expect(labels.map((r) => r.status).sort()).toEqual([200, 409]);
+      expect((await list(a)).items.length + (await list(b)).items.length).toBe(1);
+      await Promise.all([call('DELETE', item(id), undefined, a), call('DELETE', item(id), undefined, b), call('DELETE', label(id), undefined, a), call('DELETE', label(id), undefined, b)]);
+    }
+    expect((await list(a)).items.length + (await list(b)).items.length).toBe(0);
+  });
+
+  it('15. removes a saved item; removing it twice is not an error', async () => {
     expect((await call('DELETE', item(use))).json).toEqual({ removed: true });
     expect((await call('DELETE', item(use))).json).toEqual({ removed: true });
     expect((await list()).items.map((i: Json) => i.id)).not.toContain(use);
     expect((await list(other)).items).toHaveLength(1);
   });
 
-  it('14. a change or a save again that meets a remove of the same item ends as one or the other, never an error', async () => {
+  it('16. a change or a save again that meets a remove of the same item ends as one or the other, never an error', async () => {
     const repo = app.get<Saved>(SAVED);
     const me = (await call('GET', '/v1/me', undefined, other)).json.id as string;
     const base = { doctorId: me, kind: 'section' as const, topicSlug: slug, anchorId: 'h-what', fromBlock: 'b-kinds', topicTitle: TITLE, title: 'What a fixture is', line: null, labelId: null, topicVersion: 1 };
@@ -299,7 +355,7 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect((await list(other)).items).toHaveLength(1);
   });
 
-  it('15. a runaway app is slowed: a minute takes only so many changes', async () => {
+  it('17. a runaway app is slowed: a minute takes only so many changes', async () => {
     const tok = await signIn(`+91975${run.slice(1)}`);
     const sent = await Promise.all(Array.from({ length: SAVED_WRITES_PER_MINUTE + 1 }, () => call('DELETE', item(randomUUID()), undefined, tok)));
     expect(sent.filter((r) => r.status === 200)).toHaveLength(SAVED_WRITES_PER_MINUTE);

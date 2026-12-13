@@ -46,7 +46,12 @@ export class SavedService {
     }
     const { anchorId, title, topicTitle, version } = at.anchor;
     const item = { id, doctorId, kind: body.kind, topicSlug: body.topic, anchorId, fromBlock: body.kind === 'section' ? body.block! : null, topicTitle, title, line: body.line, labelId: body.labelId, topicVersion: version };
-    const done = await this.saved.save(item, SAVED_ITEMS_MAX, now);
+    let done = await this.saved.save(item, SAVED_ITEMS_MAX, now);
+    // The limit is on what the doctor can see and remove: items of notes that are not live just now make no one wait.
+    if (done.kind === 'limit') {
+      const hidden = await this.hidden(doctorId);
+      if (hidden > 0) done = await this.saved.save(item, SAVED_ITEMS_MAX + hidden, now);
+    }
     switch (done.kind) {
       case 'conflict':
         throw new AppError('CONFLICT', 'That save belongs to something else.');
@@ -77,6 +82,13 @@ export class SavedService {
     if (this.writes.take(doctorId, now.getTime())) return;
     log.warn('SAVED_RATE_LIMITED', 'too many saved changes in a minute');
     throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.');
+  }
+
+  /** How many of the doctor's items are in notes that are not live (the opening of a live note is always there). */
+  private async hidden(doctorId: string): Promise<number> {
+    const rows = await this.saved.items(doctorId);
+    const live = new Set((await this.notes.savedFacts([...new Set(rows.map((r) => r.topicSlug))].map((slug) => ({ slug, kind: 'section' as const, anchorId: '' })))).map((f) => f.slug));
+    return rows.filter((r) => !live.has(r.topicSlug)).length;
   }
 
   /** One item after a write. Unlike the list it is always answered: for a note that is not live, with its saved words. */

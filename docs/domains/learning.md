@@ -43,7 +43,7 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/saved` | `{ items, labels, hidden, limits: { labels: 4, items: 300 } }`: the doctor's saved items in notes that are live, newest first by first save, and their labels in use, oldest first. `hidden`: how many more are kept in notes that are not live just now (they count in the limit). The app filters by label and kind, and counts. |
+| `GET /v1/saved` | `{ items, labels, hidden, limits: { labels: 4, items: 300 } }`: the doctor's saved items in notes that are live, newest first by first save, and their labels in use, oldest first. `hidden`: how many more are kept in notes that are not live just now (they do not count in the limit). The app filters by label and kind, and counts. |
 | `PUT /v1/saved/items/:id` `{kind, topic, block \| questionId, labelId, line}` | Saves a section (`block`: any block in it) or a question; saving it again replaces its label and line. Returns `{ item }`. |
 | `PATCH /v1/saved/items/:id` `{labelId?, line?}` | Changes the label or the line (a blank line is none). Returns `{ item }`. |
 | `DELETE /v1/saved/items/:id` | Removes it: `{ removed: true }`, also when it was already gone. |
@@ -373,19 +373,24 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
   300 on a word, with an ellipsis), the block the doctor selected in (`fromBlock`, where the app opens the note) and
   the version it was read in.
 - **Standing** of a saved question: the doctor's latest counted answer to it in that note, warm-up or in the note
-  (`right` · `wrong`), else `notTried` (`domain/saved.ts`). Practice answers are never counted, so practising a saved
-  question right does not clear "Got it wrong" until practising saved questions is designed.
+  (`right` · `wrong`), else `notTried` (`domain/saved.ts`). "Latest" is by when the answer was given, as the app
+  reports it and never later than the server's clock: the rule the margin marks follow (`domain/grading.ts`), so an
+  answer given offline and sent later keeps its place, and a device whose clock runs behind can put a later answer
+  first in both. Practice answers are never counted, so practising a saved question right does not clear "Got it
+  wrong" until practising saved questions is designed.
 - **The live note decides what is shown.** For the list, content's `SavedReadService.savedFacts` answers in one query
   whether each live note still has the section or question and its words now: the live title while it does
   (`state: ok`), the saved title when it no longer does (`state: changed`). Items of a note that is not live are kept
-  and left out of the list (the list's `hidden` says how many, since they still count in the 300), and are back when
-  it is live again. A write still answers for such an item, as `changed`.
+  and left out of the list (the list's `hidden` says how many), and are back when it is live again. They do not count
+  in the 300: the doctor cannot see or remove them, so a save that meets the limit is counted again without them (if
+  such a note returns, the list can hold more than 300 until some are removed). A write still answers for such an
+  item, as `changed`.
 - **Limits are the server's:** 4 labels in use and 300 items a doctor (`LABEL_LIMIT`, `SAVED_LIMIT`, both 409), in
   `contracts/saved.ts` and sent with the list as `limits`. Every write that counts or checks a label runs in one
   transaction under the doctor's advisory lock (namespace 2301), so the limits hold for sends made at once. A guard
   per doctor and replica refuses more than 60 item writes or 120 label writes a minute (`RATE_LIMITED`).
-- **A label name and a line are one line of plain text:** trimmed, no line break, tab or other control character
-  (400), 1 to 24 and up to 80 characters. An id is taken in either case and kept in lower case, so the id that comes
+- **A label name and a line are one line of plain text:** trimmed, no line break (the Unicode line and paragraph
+  separators included), tab or other control character (400), 1 to 24 and up to 80 characters. An id is taken in either case and kept in lower case, so the id that comes
   back is the id that was sent.
 - **Ids are the app's** (uuids), so a retry or a later sync is one row:
 
@@ -406,14 +411,24 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
 | any | `labelId` | the caller's own label in use, or null; else `VALIDATION_FAILED` |
 
 - **Deleting a label** leaves what was in it saved: its items keep the label underneath and read as unlabelled, and
-  come back under it when the delete is undone (`POST …/restore`). Only the last delete can be undone: deleting a
+  come back under it when the delete is undone (`POST …/restore`), also when an item was changed or saved again with
+  no label meanwhile (that is how it showed; only another label replaces the one underneath). Only the last delete can be undone: deleting a
   label removes the one deleted before it for good, and the foreign key then clears it from its items.
 - A save of a topic that is not live is `NOT_FOUND`; a block that is not in the live note is `VALIDATION_FAILED`; a
   question that is not in it is `NOT_FOUND` (the same answers as a position save and an answer). There is no depth
   check: a save holds no note text, and the app only offers what the doctor has on screen.
 - Saved items stay when a doctor switches specialty.
 - **For the app:** send one rename at a time per label (two sent at once land in either order) and never an empty
-  name. No board yet for: a `changed` row, saving a question (its sheet and preview), a title at the 300 cap.
+  name. A save answers with the item's own id, which is not the id sent when the section or question was saved
+  before: keep the one that comes back. An id stays with the section or question it was first used for: to save
+  something else, or after `CONFLICT` on one of the doctor's own ids (the note was republished and the block now sits
+  in another section), send a new id, and offer to remove a `changed` row. `fromBlock` is as it was at the save and is
+  not checked against the live note: open the note there only while `sectionAt(blocks, fromBlock)` is still the
+  item's `anchor`, otherwise at the anchor. No board yet for: a `changed` row, saving a question (its sheet and
+  preview), a title at the 300 cap, and telling the doctor about `hidden` items.
+- A signed-in doctor can save in any live note, as they can open any live note (`GET /v1/topics/:slug`): a save
+  answers with a heading or a stem and nothing else, and asks no meter (recorded for the product seat: a save is not
+  tied to the doctor's specialty or depth).
 - **Not built** (canon 07 names them; the approved Saved boards do not show them): saving any block, ink, "Practise
   the saved questions", Rx's night-before sheet, saving an Rx answer as a card, and Search's `saved` scope (its own PR).
 
