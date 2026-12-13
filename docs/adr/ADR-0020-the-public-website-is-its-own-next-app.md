@@ -59,6 +59,8 @@ for the bundle. Stores also forbid the native app from linking to web prices.
 - CI builds the site (`next build`) like the console, and its UX pass runs at 390, 834, 1194 and 1440 wide.
 - The server thread owns the public routes; the site adds a method to `PublicSource` when one lands on main.
 - Pages not yet designed (Plans, Contact, the legal template, 404, the phone menu) are not linked until built.
+- W1b (How it works, How notes are made, the explainer film and the try-it block; website plan v2, "W1b, the full
+  story" and "The explainer film") is deferred to after launch and parked, not scrapped (Decision Log D-73; LEDGER R1-115).
 
 ## Alternatives considered
 
