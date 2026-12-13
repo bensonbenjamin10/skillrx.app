@@ -1,7 +1,8 @@
 # ADR-0015 — A connector tool may run the admin's own doctor action without a preview
 
 - **Status:** Accepted for `try_ask_rx` (Benson, 13 Dec 2026, 10:02 IST, on a decision card: "Allow it" to "Allow the admin
-  tool to ask Rx test questions without a confirm step each time?"). Another tool of this kind is asked of him again.
+  tool to ask Rx test questions without a confirm step each time?"; Decision Log D-48). Another tool of this kind is asked of
+  him again.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 
