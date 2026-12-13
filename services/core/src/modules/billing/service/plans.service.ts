@@ -32,9 +32,12 @@ export class PlansService {
     };
   }
 
-  /** The same plans for the public website: nothing about the stores (the site never offers a store purchase). */
+  /**
+   * The same plans for the public website: nothing about the stores (the site never offers a store purchase), and the
+   * paid cards' lines as the site's own board words them.
+   */
   publicPlans(): PublicPlansResponse {
     const { storeAvailable: _store, ...open } = this.plans();
-    return open;
+    return { ...open, benefits: this.config.publicBenefits };
   }
 }

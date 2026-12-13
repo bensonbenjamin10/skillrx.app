@@ -28,6 +28,11 @@ export const ErrorCode = z.enum([
   'RATE_LIMITED',
   /** Today's Rx answers are used up (RX_ASKS_PER_DAY). The app says when Rx is back; reading is not affected. */
   'RX_DAILY_LIMIT',
+  /**
+   * The website's Ask Rx demo (ADR-0021): today's answers are used up, for this visitor (`cap: 'visitor'`) or for
+   * everyone (`cap: 'shared'`). The site shows its stored example. `left` is what the visitor still has today.
+   */
+  'DEMO_LIMIT',
   /** The doctor already has the most labels (SAVED_LABELS_MAX). They delete one to add another. */
   'LABEL_LIMIT',
   /** The doctor already has the most saved items (SAVED_ITEMS_MAX). They remove one to save another. */
@@ -91,6 +96,9 @@ export const ApiError = z.object({
     triesLeft: z.number().int().nonnegative().optional(),
     /** A lockout (RATE_LIMITED, or CODE_INVALID with no tries left): seconds until it may try again. */
     retryAfterSeconds: z.number().int().positive().optional(),
+    /** DEMO_LIMIT: answers the visitor has left today, and whose share ran out. */
+    left: z.number().int().nonnegative().optional(),
+    cap: z.enum(['visitor', 'shared']).optional(),
   }),
 });
 export type ApiError = z.infer<typeof ApiError>;

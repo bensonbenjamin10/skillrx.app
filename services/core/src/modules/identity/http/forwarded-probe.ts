@@ -1,6 +1,6 @@
 import type { FastifyRequest } from 'fastify';
 import { log } from '../../../platform/log';
-import { ipKey } from '../domain/policy';
+import { ipKey } from '../../../platform/ip-key';
 
 /**
  * What a sign-in request's source looked like on arrival: the raw X-Forwarded-For, the address Fastify derived from

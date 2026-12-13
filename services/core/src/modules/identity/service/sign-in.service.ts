@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { TERMS_VERSION, type CodeChannel, type Me, type Session, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
+import { ipKey } from '../../../platform/ip-key';
 import { log } from '../../../platform/log';
 import { pgCode } from '../../../platform/pg-code';
 import {
@@ -10,7 +11,6 @@ import {
   CODE_LOG_RETENTION_DAYS,
   CODE_WINDOW_SECONDS,
   checkRefusal,
-  ipKey,
   minutesText,
   REFRESH_TTL_SECONDS,
   RESEND_AFTER_SECONDS,

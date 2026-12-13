@@ -31,6 +31,9 @@ export async function buildTestApp(
     SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
     ACCOUNT_DELETION_WINDOW_DAYS: 30,
     ACCOUNT_DELETION_TICK_ENABLED: false, // tests call AccountDeletionService.tick(now) themselves
+    WEBSITE_API_KEY: [], // the website's demo is off unless a test sets a key
+    ASK_DEMO_PER_DAY: 500,
+    ASK_DEMO_PURGE_ENABLED: false, // tests call AskDemoService.purge(now) themselves
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

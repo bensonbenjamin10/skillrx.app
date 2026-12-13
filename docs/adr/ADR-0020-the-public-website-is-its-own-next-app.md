@@ -3,6 +3,8 @@
 - **Status:** Accepted (Benson, 13 Dec 2026: the website plan v2, "liked the plan", 18:01 IST; domain option A, the site
   at skillrx.app and the app at app.skillrx.app; the home page boards and the identity, "approved as per your
   suggestions", 21:19 IST)
+- **Amended in part:** §2's "no credential" by [ADR-0021](ADR-0021-the-website-demo-spends-model-calls-under-a-daily-cap.md),
+  13 Dec 2026: the site's server holds one secret, sent only to the Ask Rx demo route.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** project files `skillrx/website/website-plan-v2.md` §7 and §8; canvas "SkillRx website mockup"

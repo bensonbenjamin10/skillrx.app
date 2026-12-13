@@ -70,6 +70,17 @@ describe('path parameters', () => {
     });
     await expect(c.identity.verifySignIn({ phone: '+919876543210', code: '123456', termsVersion: 'v' })).rejects.toMatchObject({ triesLeft: 0, retryAfterSeconds: 480 });
   });
+  it("carries the website demo's share on DEMO_LIMIT, and sends the site's key header on the call", async () => {
+    let seen: RequestInit | null = null;
+    const f = (async (_u: string, init: RequestInit) => {
+      seen = init;
+      return new Response(JSON.stringify({ error: { code: 'DEMO_LIMIT', message: 'more tomorrow', traceId: 't', left: 2, cap: 'shared', retryAfterSeconds: 3600 } }), { status: 429 });
+    }) as unknown as typeof fetch;
+    const c = createClient({ baseUrl: 'http://x', fetch: f, headers: { 'x-website-key': 'k'.repeat(32) } });
+    await expect(c.publicSite.askDemo({ question: 'Is it itchy?', visitor: 'v'.repeat(16), ip: '49.36.10.5' })).rejects.toMatchObject({ code: 'DEMO_LIMIT', status: 429, left: 2, cap: 'shared', retryAfterSeconds: 3600 });
+    expect((seen!.headers as Record<string, string>)['x-website-key']).toBe('k'.repeat(32));
+    expect(JSON.parse(seen!.body as string)).toEqual({ question: 'Is it itchy?', visitor: 'v'.repeat(16), ip: '49.36.10.5' });
+  });
   it('sends the web header and credentials when configured', async () => {
     let seen: RequestInit | null = null;
     const f = (async (_u: string, init: RequestInit) => {
