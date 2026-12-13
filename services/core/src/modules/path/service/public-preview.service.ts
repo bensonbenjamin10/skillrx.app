@@ -1,0 +1,106 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { INDIA_TIME_ZONE, readingDate, type PublicPathPreview, type PublicPreviewOptions, type PublicPreviewParams } from '@skillrx/contracts';
+import { AppError } from '../../../platform/errors';
+import { CatalogueService } from '../../curriculum';
+import { plan, type MapTopic } from '../domain/planner';
+import { previewFor } from '../domain/preview';
+import { applyUpdate } from '../domain/profile';
+import { choiceOf, wordsOf } from '../domain/public-preview';
+import { passOf, PlanSources } from './plan-sources.service';
+import { ProfileService } from './profile.service';
+import { TasterService } from './taster.service';
+
+/** How long a subject's live map, and the plans made over it, are held in memory. */
+export const PUBLIC_PREVIEW_HOLD_MS = 60_000;
+
+interface Held {
+  until: number;
+  topics: Promise<MapTopic[]>;
+  /** The plans already made over this map, by the day and the choice. Only choices the catalogue offers get here. */
+  plans: Map<string, PublicPathPreview>;
+}
+
+/**
+ * The plan preview of the public website (spine step 1 scaffolding: it brings a doctor to the sign-up). It reads no
+ * doctor and writes nothing. The goal is made by onboarding's own rules, the numbers by the goal step's preview, and
+ * tonight's topic and the next ones by the planner, for a doctor who starts today with nothing read.
+ *
+ * Anyone may call it, so its cost is bounded here: a subject's live map is read at most once in
+ * PUBLIC_PREVIEW_HOLD_MS, and each choice's plan is made at most once over that map. The catalogue offers a few
+ * hundred choices; a choice it does not offer is refused before any read and never held.
+ */
+@Injectable()
+export class PublicPreviewService {
+  private readonly held = new Map<string, Held>();
+
+  constructor(
+    @Inject(PlanSources) private readonly sources: PlanSources,
+    @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+    @Inject(ProfileService) private readonly profile: ProfileService,
+    @Inject(TasterService) private readonly taster: TasterService,
+  ) {}
+
+  async preview(params: PublicPreviewParams, now = new Date()): Promise<PublicPathPreview> {
+    // The reading day in India, as Today has it: "tonight" at 1 am is still yesterday's evening.
+    const today = readingDate(now, INDIA_TIME_ZONE);
+    const choice = choiceOf(params, this.profile.view);
+    if (!choice.ok) throw new AppError('VALIDATION_FAILED', choice.message);
+    const goal = applyUpdate(null, choice.body, this.profile.view, today, now);
+    if (!goal.ok) throw new AppError('VALIDATION_FAILED', goal.message);
+    const { segment, specialtyId, residencyYear, examId, targetDate, dailyMinutes } = goal.state;
+    if (!segment || !examId || !targetDate || !dailyMinutes) throw new AppError('INTERNAL', 'a finished goal lacks an answer');
+
+    const held = this.live(specialtyId, now.getTime());
+    const key = [today, segment, specialtyId, residencyYear, examId, dailyMinutes].join('/');
+    const made = held.plans.get(key);
+    if (made) return made;
+
+    const topics = await held.topics;
+    const pass = passOf(topics, segment, this.catalogue.plannedPassMinutes(specialtyId));
+    const preview = previewFor(today, targetDate, dailyMinutes, pass.minutes, pass.provisional);
+    const laid = plan({ topics, tasterSlug: this.taster.slug(), segment, dailyMinutes, start: today, today, finished: [] });
+    const exam = this.catalogue.exam(examId)!;
+    const answer: PublicPathPreview = {
+      options: this.options(),
+      chosen: { segment, specialtyId, residencyYear, examId, dailyMinutes, targetDate },
+      ...wordsOf({
+        today,
+        stage: this.catalogue.segment(segment)!,
+        subject: this.catalogue.subject(specialtyId),
+        residencyYear,
+        exam: { name: exam.name, kind: exam.calendar.kind, announced: exam.announcedDate === targetDate },
+        targetDate,
+        dailyMinutes,
+        preview,
+        queue: laid.queue.filter((t) => !t.done),
+      }),
+      preview,
+    };
+    held.plans.set(key, answer);
+    return answer;
+  }
+
+  /** What a visitor can choose. No textbook: the public words never name a book. */
+  private options(): PublicPreviewOptions {
+    const o = this.catalogue.options();
+    return {
+      segments: o.segments.map(({ id, title, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, hasSpecialty, hasResidencyYear, examIds })),
+      specialties: o.specialties.map(({ id, name }) => ({ id, name, short: this.catalogue.subject(id) })),
+      exams: o.exams.map(({ id, name }) => ({ id, name })),
+      dailyMinutes: o.dailyMinutes,
+    };
+  }
+
+  /** The live map of the subject a goal learns on, read at most once in PUBLIC_PREVIEW_HOLD_MS. A read that fails is not held. */
+  private live(specialtyId: string | null, at: number): Held {
+    const subject = this.catalogue.learningSpecialtyId(specialtyId);
+    const now = this.held.get(subject);
+    if (now && now.until > at) return now;
+    const fresh: Held = { until: at + PUBLIC_PREVIEW_HOLD_MS, topics: this.sources.topics(specialtyId), plans: new Map() };
+    this.held.set(subject, fresh);
+    fresh.topics.catch(() => {
+      if (this.held.get(subject) === fresh) this.held.delete(subject);
+    });
+    return fresh;
+  }
+}

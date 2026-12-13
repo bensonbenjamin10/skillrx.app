@@ -25,6 +25,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
 | `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears every set day from tomorrow on; what is first stays. |
+| `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-59): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
 
@@ -455,6 +456,52 @@ Computed by the server (`domain/preview.ts`) whenever there is a date and a dail
 
 The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
 15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
+
+## The public preview (R1-59, `domain/public-preview.ts`, pure; scaffolding for spine step 1)
+
+The plan card of the public website (ADR-0020): a visitor chooses a stage, a specialty, a year or an exam and the
+minutes of a night, and sees the plan a doctor who signs up now would get. No sign-in, no secret, nothing saved, and
+nothing about any doctor: only what the catalogue and the published notes show anyone.
+
+- **The same rules as the app, never a second set.** The choice becomes the save onboarding would make
+  (`choiceOf` → `applyUpdate` with `complete`), so the same choices are refused in the same words and the exam date
+  is the same usual date. The numbers are `previewFor`'s. Tonight's topic and the next three are the planner's
+  (`plan()`) for a doctor who starts today with nothing read, taster first, at the stage's depth. A test signs a
+  doctor up with the same choice and checks Today's topic and the Path's order against the preview.
+- **A place not given takes the stage's default**: onboarding's default specialty and the stage's first exam, year 1
+  for a stage with a year. The daily time defaults to 15 minutes, the approved board's example, where onboarding
+  suggests 30 to a doctor who has signed up: both are meant, so neither is "fixed" to match the other.
+- **Today is the reading day in India** (it turns at 4 am, as Today's does): at 1 am "tonight" is still the evening
+  before. No sentence says so.
+- **Students and aspirants learn on the pilot subject**, so their card says "Medicine". A subject in a sentence is
+  the specialty's short name (`subjectName` in the curriculum catalogue: "General Medicine" is "Medicine"); the
+  options carry both. No public word names a textbook, and the options do not carry one.
+- **The words** (each rule has a test; the website's content review of 13 Dec 2026 is taken):
+  - `summary`: stage · subject · year (only for a stage with one) · minutes. "Resident · Medicine · 1st year · 15 min".
+  - `headline`: "17 months"; under two months, weeks; under two weeks, days; "1 day" in the singular. There is always
+    one: the date is the exam's usual or announced date, which is always ahead (a visitor sets no date).
+  - `toExam`: "to your exit exam, usually May 2028"; a rolling exam "to USMLE Step 1, if you sit it in Sep 2027"; an
+    announced date "to NEET PG on 12 Aug 2027". A name that ends in "exam" reads "your …"; a proper name stands.
+  - `facts`: "Once through Medicine" (or "Twice", "Three times" …) "by Nov 2027"; when not even one round fits,
+    "Not before the exam". "First mock": "Sun 3 Jan" (never after the exam: `firstMockFrom` gives half-way there).
+  - `tonight`: the first topic and its minutes; null while nothing is published for the subject (the site then hides
+    Tonight and Up next). `upNext`: at most three, each with its date and "Tonight" (it still fits today), the
+    weekday for the six days after, or "21 Dec" from a week on. A note longer than a day takes several, so the days
+    need not follow one another.
+  - `live`: "5 Medicine notes are live now. Your plan uses the full course." while the plan is the planned course
+    (`provisional`); without the second sentence once the live notes are the course; "1 Medicine note is live now.";
+    with none, "Medicine notes are being written. Your plan uses the full course."
+- **Cost, since anyone may call it** (`PublicPreviewService`). A choice the catalogue does not offer is refused
+  before any read. A subject's live map is read at most once a minute (`PUBLIC_PREVIEW_HOLD_MS`) and each choice's
+  plan is made at most once over that map; the catalogue offers 156 choices, so a flood costs at most that many
+  plans and three map reads a minute for each instance. A read that fails is not held. A note published now is in
+  the preview within a minute, and in the site within its own five. The free minutes the site's foot line needs
+  come from `GET /v1/public/plans` (`freeMinutesPerDay`).
+- **Tests.** `domain/public-preview.test.ts` (19: the board's example word for word, every stage's default, every
+  exam's name, each word rule); `test/public-preview.integration.test.ts` (9, real Postgres: nothing published; the
+  options; the held map, then four notes laid at 15, 30 and 60 minutes; the same plan as a doctor who signs up;
+  1 am; the first plan and its defaults; students, a rolling exam, practice; the seven refusals and three 404s;
+  nothing written).
 
 ## Reminders and time zone
 
