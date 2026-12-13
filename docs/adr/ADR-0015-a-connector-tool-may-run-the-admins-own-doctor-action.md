@@ -1,6 +1,6 @@
 # ADR-0015 — A connector tool may run the admin's own doctor action without a preview
 
-- **Status:** Proposed (claude, server stream, 2026-12-13; to be accepted by Benson)
+- **Status:** Accepted (Benson, 13 Dec 2026 IST, on a decision card: "Allow it")
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 
