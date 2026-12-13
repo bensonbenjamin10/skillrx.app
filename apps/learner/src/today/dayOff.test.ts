@@ -47,12 +47,12 @@ describe('Today on a day off (D-53)', () => {
   });
 
   it('after reading ahead it stays a day off', () => {
-    const w = dayOffWords(base({ week: week(true), recall: null }), true);
+    const w = dayOffWords(base({ readAhead: true, recall: null }), true);
     expect(w.body).toBe('You read ahead today. Your plan picks up tomorrow.');
   });
 
-  it('a tick from recall alone is not reading ahead', () => {
-    expect(dayOffWords(base({ week: week(true), recall: { cards: 0, minutes: 0, answered: 4 } }), true).body).toMatch(/^No reading is set/);
+  it('a tick alone (a note opened, recall) is not reading ahead: only the server says so', () => {
+    expect(dayOffWords(base({ week: week(true) }), true).body).toMatch(/^No reading is set/);
   });
 
   it('nothing ahead before the exam: no day named', () => {

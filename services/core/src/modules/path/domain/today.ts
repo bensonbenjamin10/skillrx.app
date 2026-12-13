@@ -135,6 +135,8 @@ export function todayFrom(i: TodayInput): Today {
     },
     week: weekOf(i.today, i.activeDates, i.offDates),
     // The planner does not know the exam: a day off with no reading day left before it resumes nowhere.
+    // On a day off: what was read today was read ahead ("You read ahead today.", D-53).
+    readAhead: p.status === 'dayOff' && p.finishedToday,
     day: { ...p.today, resumes: p.today.resumes && p.today.resumes <= i.exam.date ? p.today.resumes : null },
     firstMock: mock > i.today && mock < i.exam.date ? mock : null,
     reminder: i.reminder,

@@ -18,7 +18,7 @@ describe('Today', () => {
     const off = plan({ ...base, set: new Map([['2026-12-10', 0]]) });
     expect(off.status).toBe('dayOff');
     const t = todayFrom(input(off));
-    expect(t).toMatchObject({ status: 'dayOff', session: null, next: { slug: 'fuo' } });
+    expect(t).toMatchObject({ status: 'dayOff', readAhead: false, session: null, next: { slug: 'fuo' } });
     // The day itself says it is off, and when the plan picks up; the cards still wait.
     expect(t.day).toEqual({ minutes: 0, set: true, resumes: '2026-12-11' });
     expect(todayFrom(input(off, { recall: { cards: 4, minutes: 2, answered: 0 } })).recall).toEqual({ cards: 4, minutes: 2, answered: 0 });
@@ -35,7 +35,7 @@ describe('Today', () => {
   it('a day off stays a day off after reading ahead on it, and offers the topic after', () => {
     const p = plan({ ...base, set: new Map([['2026-12-10', 0]]), finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: 700 }] });
     expect(p.status).toBe('dayOff');
-    expect(todayFrom(input(p, { firstDay: false }))).toMatchObject({ session: null, next: { slug: 'ie' }, day: { minutes: 0, resumes: '2026-12-11' } });
+    expect(todayFrom(input(p, { firstDay: false }))).toMatchObject({ status: 'dayOff', readAhead: true, session: null, next: { slug: 'ie' }, day: { minutes: 0, resumes: '2026-12-11' } });
   });
 
   it('a day off with no reading day left before the exam picks up nowhere', () => {

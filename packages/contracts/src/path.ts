@@ -184,6 +184,8 @@ export const Today = z.object({
    * day off whatever is read on it. Always sent; optional here only until the app's own fixtures carry it.
    */
   day: z.object({ minutes: z.number().int().nonnegative(), set: z.boolean(), resumes: z.iso.date().nullable() }).optional(),
+  /** On a day off: a topic was finished today, so it was read ahead ("You read ahead today."). Always sent; optional for older fixtures. */
+  readAhead: z.boolean().optional(),
   /** The first mock on the plan, if it is still ahead. */
   firstMock: z.iso.date().nullable(),
   reminder: Reminder.nullable(),

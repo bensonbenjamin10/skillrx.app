@@ -18,15 +18,15 @@ const named = (iso: string): string => `${dayName(iso)} ${formatDayMonth(iso)}`;
 
 /**
  * `headStart`: the build's rule for offering the next topic now (free reading left and the meter known). After a head
- * start the day stays a day off ("You read ahead today."): the server keeps `dayOff` and moves `next` on. Read ahead
- * is told by today's tick with no recall rated today (a tick from recall alone is not reading).
+ * start the day stays a day off ("You read ahead today."): the server keeps `dayOff`, moves `next` on and sends
+ * `readAhead`.
  */
 export function dayOffWords(today: Today, headStart: boolean): DayOffWords {
   const resumes = today.day?.resumes ?? null;
   const tomorrow = !!resumes && resumes === plusDay(today.date);
   const when = !resumes ? null : tomorrow ? 'tomorrow' : `on ${named(resumes)}`;
-  const tick = today.week.days.find((d) => d.date === today.date)?.active ?? false;
-  const readAhead = tick && (today.recall?.answered ?? 0) === 0;
+  // The server says so (a topic finished today); never guessed from the week's tick, which opening a note also gives.
+  const readAhead = today.readAhead === true;
   const opening = readAhead ? 'You read ahead today.' : 'No reading is set for today.';
   const body = when ? `${opening} Your plan picks up ${when}.` : opening;
   const next = today.next;
