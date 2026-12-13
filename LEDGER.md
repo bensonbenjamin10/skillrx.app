@@ -107,7 +107,7 @@ Breadth items (below the line) start only when the spine is walkable end to end.
 - **Re-import the five Medicine topics with `rowHeaders` (round 4, R4-01; R1-03):** re-import and publish each with sign-off once core with the tolerant read schema is deployed (`docs/domains/content.md`, "Additive fields"). Until then tables on phones scroll rather than show row cards.
 - Deferred review items recorded in the rows above are accepted.
 
-## Decisions and standing items (Benson, 12 to 14 Dec 2026; Decision Log D-32 to D-69)
+## Decisions and standing items (Benson, 12 to 14 Dec 2026; Decision Log D-32 to D-70)
 
 The Decision Log (Drive) holds the full wording of each; this list is what a builder must not miss.
 
@@ -138,18 +138,36 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
 - **Public website:** home page round 3 approved (D-60); no doctor names, photos or faculty branding anywhere on it
   (D-61); website at `skillrx.app`, learner web moves to `app.skillrx.app` (D-62). The site claims only what is `done`
   here on launch day.
+- **Ask Rx selection pill:** one dark pill led by the circle Rx mark, docked at the foot of the reader on every size
+  (D-63, built R1-66); the redrawn boards settle its place (30 px above the edge, 12 px above Rx's strip, the player or
+  a docked card) and put Highlight, Save section and the pen's lasso actions in the same pill (D-65).
+- **Library at full-book scale:** the 26 boards and decisions D1 to D9 approved (D-64). Harrison's 21e contents are in
+  the repo (R1-61: 20 parts, 492 chapters, 21st edition only, Benson checked 25 chapters, DKA under chapter 405;
+  chapter 492's last page is still open).
+- **Website Ask Rx demo:** a visitor who is not signed in may type 3 questions a day, up to 500 answers a day across the
+  site, on the FUO note only (D-66, ADR-0021); the route stays off until its key is set.
+- **Plan with Rx, cut day:** a day set longer than free reading allows after a subscription ends is laid at the limit;
+  Me says "30 min for now." and Path and Today say nothing (D-67, server R1-91).
+- **Ad measurement (Meta and Google) in the app:** on unless the doctor turns it off, named in the sign-in terms line,
+  off switch in Me and inside the notice; the server sends nothing while it is off (D-68); the 16 frames are approved
+  (D-70). Privacy text v4 is final and ships in the same PR as the app's ad measurement build; after it merges the
+  website turns on its cookie banner (`SKILLRX_AD_MEASUREMENT`, R1-113). A lawyer reads the notice before production.
+- **Never stop the build (Benson, 14 Dec):** new side additions (website extras, tracking, integrations) go on this list
+  without stopping work in progress; parallel builds and merges are allowed where safe (D-69); anything that needs
+  Benson is asked once and the thread moves to the next unblocked item.
 - **Order after the current build list:** Listen (Google TTS and ElevenLabs adapters, audio recorded at publish), then
   live classes, which start only with Benson at his desk.
 
-## Open for Benson (13 Dec 2026, 22:00 IST)
+## Open for Benson (14 Dec 2026, 02:25 IST)
 
-- Website launch pages (Plans, Contact, legal template, Get the app, 404, phone menu, "not open yet" specialty,
-  signed-in header) are drawn and reviewed, waiting for his approval.
-- Legal text (terms with a new version doctors accept again, privacy, refunds), company details (name, address,
-  CIN or LLPIN, GSTIN, support email and WhatsApp, Grievance Officer), launch prices and whether GST is included.
-- Account deletion: a support address and an SMS or WhatsApp template for the last message.
-- Ask Rx selection button: a redesign (a dark pill led by the circle mark, docked or floating) is on a card; nothing is
-  built until he picks.
+- Company details (name, address, CIN or LLPIN, GSTIN, support WhatsApp, Grievance Officer) and confirmation of the
+  facts now on the terms and privacy pages (operator, grievance officer, 7-day refund, 18+, whether doctors accept a
+  new terms version).
+- Launch prices and whether GST is included.
+- Publishing `ie-diagnosis-complications` (Diagnosing IE) once its media slots are filled or removed.
+- The last page of Harrison's 21e chapter 492.
+- A lawyer's read of the ad measurement notice and privacy text before production (D-68).
+- Point 7 of ADR-0019 (no refund of web-plan time on deletion).
 - Whether the older Spine and Recall revision 2 canvases are redrawn with the circle mark.
 - The FUO note's table label, "Cancer" or "Tumours".
 - Still waiting from before: Razorpay keys, the WhatsApp reminder template, RevenueCat and store copy, Stream and Vimeo
