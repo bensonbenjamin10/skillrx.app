@@ -3,7 +3,7 @@ import type { PathPlanResponse } from '@skillrx/contracts';
 import { ShelfService } from '../../learning';
 import { pathPlanFrom } from '../domain/path-plan';
 import { setAhead, settingsOf } from '../domain/weeks';
-import { yourWeeksOf } from '../domain/weeks-view';
+import { weekSetOf, yourWeeksOf } from '../domain/weeks-view';
 import { LaidPlanService } from './laid-plan.service';
 
 /**
@@ -27,7 +27,8 @@ export class PathPlanService {
     const { kept, topics, free } = laid.weeks;
     const days = { today: mine.when.today, exam: mine.goal.targetDate, dailyMinutes: mine.goal.dailyMinutes };
     // The same limit the plan was laid at, so the sentence and the pace line say what the weeks below show.
-    const yours = yourWeeksOf(settingsOf(kept, days), kept, topics, { ...days, free });
+    const settings = settingsOf(kept, days);
+    const yours = yourWeeksOf(settings, kept, topics, { ...days, free });
     return {
       plan: pathPlanFrom({
         plan: laid.plan,
@@ -40,6 +41,7 @@ export class PathPlanService {
         shelf,
         yourWeeks: yours && { ...yours, version: kept.version },
         setAhead: (finishBy) => setAhead(kept, { ...days, limit: free?.limit ?? null }, finishBy),
+        setIn: weekSetOf(settings, kept, { ...days, free }),
       }),
     };
   }

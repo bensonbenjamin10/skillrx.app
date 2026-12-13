@@ -151,7 +151,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(p.yourWeeks).toEqual({ ...r.json.yourWeeks, version: 1 });
     // Today's two topics stay today's; then Kidney comes first, on the short day; the last note the day after.
     expect([order(p), p.finishBy]).toEqual([[CAP, IE, AKI, DKA], day(3)]);
-    expect(p.line).toMatch(/^With your new weeks you finish all 4 by \d{1,2} \w{3}( \d{4})?, /);
+    expect(p.line).toMatch(new RegExp(`^With your new weeks you finish all 4 by ${dayWord(day(3))}, `));
     const t = await today();
     expect(t).toMatchObject({ status: 'ready', session: { topic: { slug: CAP } }, day: { minutes: 30, set: false } });
   });

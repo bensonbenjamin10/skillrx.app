@@ -4,6 +4,7 @@ import { log } from '../../../platform/log';
 import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
+import type { FirstChoice } from '../domain/first';
 import { planDates, plannable, type PlanDates, type PlannableGoal } from '../domain/laid';
 import { plan, type Finished, type MapTopic, type Plan } from '../domain/planner';
 import { current, type ProfileState } from '../domain/profile';
@@ -117,18 +118,22 @@ export class LaidPlanService {
     if (pin !== null && limit && !preview) kept = (await this.keepToday(doctorId, when, pin)) ?? kept;
     const own = this.catalogue.learningSpecialtyId(subjectId) === this.catalogue.learningSpecialtyId(goal.specialtyId);
     const pathTopics = pathTopicsOf(map, new Set(finished.map((f) => f.topicSlug)));
-    const laid = plan({
-      topics,
-      tasterSlug: this.taster.slug(),
-      segment: goal.segment,
-      dailyMinutes: goal.dailyMinutes,
-      start: when.start,
-      today: when.today,
-      finished: done,
-      set,
-      firsts: own ? choicesOf(kept.firsts, pathTopics) : [],
-    });
+    const laid = this.planOf({ topics, done }, goal, when, set, own ? choicesOf(kept.firsts, pathTopics) : []);
     return { map, topics, finished, done, plan: laid, weeks: { kept, topics: pathTopics, free: limit ? limit.free : null } };
+  }
+
+  /**
+   * The same plan (the goal's own textbook, the same notes and finishes) laid over other settings: the preview of a
+   * change to "Your weeks". Nothing is read again and nothing is kept. `limit`: the doctor's free reading limit, null
+   * when none holds.
+   */
+  over(laid: LaidPlan, goal: PlannableGoal, when: PlanDates, kept: StoredWeeks, limit: number | null): Plan {
+    const { set } = minutesByDate(kept, { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit, start: when.start });
+    return this.planOf(laid, goal, when, set, choicesOf(kept.firsts, laid.weeks.topics));
+  }
+
+  private planOf(from: Pick<LaidPlan, 'topics' | 'done'>, goal: PlannableGoal, when: PlanDates, set: ReadonlyMap<string, number>, firsts: FirstChoice[]): Plan {
+    return plan({ topics: from.topics, tasterSlug: this.taster.slug(), segment: goal.segment, dailyMinutes: goal.dailyMinutes, start: when.start, today: when.today, finished: from.done, set, firsts });
   }
 
   /** Keeps today as laid at `minutes` unless it is laid already (decided again under the lock), and returns the settings. */

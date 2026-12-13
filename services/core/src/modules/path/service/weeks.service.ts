@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ClearWeeksBody, PutWeeksBody, WeeksResponse, WeeksWritten } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { firstMockFrom } from '../domain/preview';
+import { firstMockAhead } from '../domain/preview';
 import { NOT_FINISHED } from '../domain/switch';
 import { daysClearLeaves, decideWrite, firstNow, freeOf, settingsOf, type StoredWeeks, type WeeksContext, type WeeksWrite } from '../domain/weeks';
 import { optionsOf, yourWeeksOf } from '../domain/weeks-view';
@@ -30,7 +30,6 @@ export class WeeksService {
     const [laid, context] = await Promise.all([this.plans.lay(doctorId, mine.goal, mine.when), this.plans.context(doctorId, mine.goal, mine.when)]);
     const { kept, topics } = laid.weeks;
     const settings = settingsOf(kept, context);
-    const mock = firstMockFrom(mine.when.start, mine.goal.targetDate);
     // The path's order, as the plan has it today: what the doctor reads next comes first.
     const order = new Map(laid.plan.queue.map((t, n) => [t.slug, n] as const));
     const inOrder = [...topics].sort((a, b) => (order.get(a.slug) ?? 0) - (order.get(b.slug) ?? 0));
@@ -43,7 +42,7 @@ export class WeeksService {
           context,
           dailyMinutes: mine.goal.dailyMinutes,
           freeMinutesPerDay: context.freeMinutesPerDay,
-          firstMock: mock > context.today && mock < mine.goal.targetDate ? mock : null,
+          firstMock: firstMockAhead(mine.when.start, context.today, mine.goal.targetDate),
           topics: inOrder,
           tasterSlug: this.taster.slug(),
         }),

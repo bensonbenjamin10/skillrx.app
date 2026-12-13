@@ -25,6 +25,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
 | `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
+| `POST /v1/path/weeks/preview` | bearer | `{ settings, step?, days?, occasion? }` → `{ preview }` (R1-92). What the plan would be with a change to "Your weeks", before the doctor applies it; writes nothing ("The preview of a change"). `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as `PUT`; never `402`: a day above free reading answers 200 with `reason: needsSubscription`. Contract: `packages/contracts/src/path-weeks-preview.ts`. |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
@@ -425,9 +426,14 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   read on, and counts one that was (D-53). A day off still sends `recall`. No reminder goes out on it
   (engagement's `workOf`).
 - **The Path** carries `yourWeeks` (with the `version` a Clear sends). Its pace line reads "With your new weeks you
-  finish all 48 by 26 Dec, the day before your first mock." while a day laid at other minutes lies between today
-  and the finish; else "At 30 min a day …". One day before is "the day before" in both.
-- **Words** (`weeks-view.ts`): dates as weekday, day, month, no year. The Path's sentence holds two things, then
+  finish all 48 by Sat 26 Dec, the day before your first mock." while a day laid at other minutes lies between today
+  and the finish; else "At 30 min a day …". One day before is "the day before" in both. Each week from this one on
+  carries `set`, the words for its set days from tomorrow on at the minutes they will be laid at ("15 min on Tue 15
+  to Thu 17 Dec"; the rail marks that week "Changed"; null with none, and for a week gone by), and each unread note
+  carries `on`, the day the plan lays it on (R1-92).
+- **Words** (`weeks-view.ts`): one date rule for all of Rx's plan sentences, the pace line included (R1-92; the
+  boards' form): weekday, day, month ("Sat 26 Dec"), and the year only for a day 300 days off or more ("Sun 2 Apr
+  2028": a whole book's path runs past next December). The Path's sentence holds two things, then
   "and N more". A row: label "Tue 15 to Thu 17 Dec", value "15 min a day" ("15 min" for one day, "Off"). The first
   row's small line: "Read first, from Sun 13 Dec" while that day is ahead, then "Read first".
 - **Locks.** Every write of the settings (a doctor's write, the day's limit, a goal save) holds the profile's row
@@ -453,7 +459,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   (an unlaid long day judged at its full minutes) and M2 (days pruned at a year while the plan still judged them)
   fixed as above, with L1, L2, L4, L6, L7 and L8; L3 and L5 are the limits below.
 - **Departures from the plan, checked by the design thread (13 Dec):** the sentences above stand; the Path's pace
-  line keeps the built date form ("26 Dec"), the weekday form stays inside the Plan with Rx conversation; Clear of
+  line kept the built date form ("26 Dec") until R1-92, when the design thread gave it the boards' weekday form with
+  the rest (14 Dec; it checks the line on a 390 phone at its next pass on the Path); Clear of
   everything is `POST …/clear` (routes carry no query string); a body's past dates are skipped, not refused (no
   `dayPassed` refusal). For the app: an Undo that comes back with `skipped` must not claim everything is back.
 - KNOWN LIMITS:
@@ -467,8 +474,7 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
-  - Not built yet: the preview route (what moves, the new finish, `fits`), `PathWeek.set`, `PathNote.on`, Rx
-    reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
+  - Not built yet: Rx reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
 - **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
@@ -477,6 +483,86 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   keeps the version says "Nothing was cleared." with no Undo. Every write has an Undo that sends `previous` at the
   new version; `PLAN_CHANGED` and `WEEKS_STALE` read again and say so. Change and the guided questions come with the
   preview route (R1-143).
+
+## The preview of a change (Plan with Rx, R1-92; ADR-0018)
+
+**The flow.** A doctor answers the guided questions (which days, how long, anything first), or later tells Rx →
+the app asks `POST /v1/path/weeks/preview` with the whole proposal → the server lays the plan twice with the same
+planner, over the settings as kept and over the proposal, and says what differs: Rx's sentence, the finish as it
+was and would be, the topics that move, the weeks as they would be → **Apply** sends the answer's `settings` and
+`version` to `PUT /v1/path/weeks`, or she keeps her plan. The preview keeps nothing of the proposal (reading the
+plan may lay today's longer day, as every reading of the plan does; the version does not move).
+
+`domain/weeks-preview.ts` (the comparison), `domain/weeks-preview-words.ts` (every sentence),
+`service/weeks-preview.service.ts`. The contract's comments say what each field is for.
+
+- **It decides as a write decides.** The proposal goes through `decideWrite` at the version it stands at, so the
+  preview shows what Apply would keep: the same window, the same skipped days, the same refusals
+  (`VALIDATION_FAILED`, `WEEKS_STALE`). Free reading is the one difference: a day raised above the doctor's limit
+  is never a refusal here but `changed: false`, `reason: needsSubscription`, with the line that says so.
+- **Both plans are laid from one reading** of the notes, the finishes and the settings (`LaidPlanService.over`),
+  at the free reading limit that holds now, so they differ only by the proposal. Nothing is read again for a
+  choice of question 2 or for the other way of a days-off change.
+- **`changed` false: nothing to apply.** `same` (the settings are like that already), `afterPathEnds` (days
+  **off** that lie after the last unread topic: no topic moves and the finish stays; the board offers only Done,
+  and the app does not send the `PUT`), `needsSubscription`. A day set longer or shorter after the path's end, or
+  one cleared there, is not "already free": it is `changed: true` with no moves, and Apply keeps it.
+- **Free reading is said only when nothing else stands in the way.** A proposal a write would refuse even for a
+  subscriber (a day past the window, something first that is already read) is refused here too, before
+  `needsSubscription` is answered. The days named as over the limit are the write's own (`overLimit`: what an
+  Undo may put back is not over it). A kept longer day that is cut is said as it is: "That day is at 60 min
+  already, 30 min for now." 
+- **"Those days".** `days` in the body when the app sends it (the days the doctor is answering about), else the
+  days whose minutes the proposal changes. They are counted and named (`days.label`: up to three in a row one by
+  one, a longer run by its ends, four names then "and 5 more days").
+- **`step` picks the voice** of `line`: question 1 names the days; question 2 says what they would hold and the
+  finish ("One topic on each of those 3 days. You'd finish all 48 by Sat 26 Dec, the day before your first
+  mock."), and carries `variants`, the same answer for each of the five choices with the settings to carry on
+  with, so a chip answers at once; question 3 speaks of the order; `final` is the preview ("On those 3 nights you
+  read one topic each. The rest move a day or two, and you still finish before your first mock."). "Nights" only
+  when the request says the doctor did (`occasion`, which only Rx's reading of her words will send).
+- **What the finish is read against:** the first mock while the path ends by it, as kept or with the change; else
+  the exam. So a whole book's path, which runs long past its first mock, is never told it "still finishes after"
+  one. `effect.fits` is the plain fact (`beforeMock`, `onMock`, `afterMock`, `beforeExam`, `onExam`, `afterExam`).
+- **The choice when days off cannot fit** (`alternative`, at `final` only): the proposal turns days off, the
+  finish crosses the first mock (or the exam) it was ahead of, the daily time is above 15 min, and 15 min on those
+  days ends sooner. `lead` says where the proposal ends, `line` where 15 min would, and `settings` is what to
+  preview for it.
+- **Bounded for a whole book.** `moves` lists the topics that move **to** a day of the next 28, 40 at most, in the
+  order of those days; `movesSummary` counts them all (`line`, `rest` for the fold under the first 3, `more` for
+  what is not listed: "36 more after Sat 9 Jan", or "from" that day when the list stops within it). `afterWeeks`
+  holds the weeks from this one on whose topic count or set days would differ, 8 at most (a week that only trades
+  one topic for another is not listed). Eight layings of the plan at the most (the reading, the plan as kept, the
+  proposal, five choices), each a few milliseconds at 500 topics.
+- **Today's topics never move:** a change speaks from tomorrow on, and no move starts or ends on today.
+- Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move), `WEEKS_PREVIEW_REFUSED` (the code). Never
+  the doctor's dates.
+- **Held by tests:** `weeks-preview.test.ts` runs the approved boards' own fixture (48 topics, 22 read, nights on
+  Tue 15 to Thu 17 Dec: the finish from Thu 24 to Sat 26 Dec, 19 moves, the board's three rows, weeks of 11 and 9,
+  no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free), what
+  is first, free reading, the refusals, a book of 500 topics, and "what the preview says is what Apply keeps";
+  `weeks-preview-words.test.ts` holds every sentence case by case; `test/weeks-preview.integration.test.ts` walks
+  the route on real Postgres: a preview keeps nothing, Apply of its answer gives the Path it drew (the finish,
+  each note's day, each week), the choices under free reading and for a subscriber, the refusals.
+- **Words not on a board** (the Off chip, "30 min is your usual day.", a choice of what is first, days off in
+  the preview, how far topics move beyond "a day or two", the year rule) were checked by the design thread on 14
+  Dec 2026 (`reviews/plan-rx-preview/server-addendum.md` in the project files, with its four changes taken).
+- KNOWN LIMITS:
+  - A preview is laid at this moment: if she reads a topic or the day turns before Apply, the plan she gets is
+    laid from then. The version guards the settings, not the reading.
+  - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
+    after Apply.
+  - Days off after the path's end are not kept (the approved board: "already free", only Done). If she then falls
+    behind, or a note is published into her textbook, the path grows into those days and topics are laid on them:
+    she sets them off then. Raised with the design thread (review of PR 109, M1); keeping them is a change of the
+    board, not of this code.
+  - `afterWeeks` goes by each week's count, so a change that moves every week's last topic into the next lists
+    only the weeks whose count differs.
+  - "Those 4 days are already free" counts the days the proposal changes, which may be more than the days the app
+    named in `days`.
+  - Words added after the design check and not on a board (the cut day at question 2, a path with no topics,
+    "N more from …", a day set longer after the path's end) go to the design thread with the screens' design pass.
+  - Rx reading her words into a proposal (`say`) and the admin test tool are the next item.
 
 ## The taster (spine step 8)
 
@@ -646,7 +732,7 @@ and when they finish.
   note reads the same on Today, the Library and the Path.
 - `finishBy`: the day the reading ends when what is unread is laid from today (the planner's `finishDay`: the same
   schedule the rail's weeks come from, so Rx's line and the rail agree). `line` is Rx's one sentence on it, built by the server from those numbers ("At 30 min a day you
-  finish all 5 by 21 Dec, 2 weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
+  finish all 5 by Mon 21 Dec, 2 weeks before your first mock."; led by "You are 2 topics behind the plan." when behind;
   it closes on the first mock while that is ahead, else the exam). A gap under two weeks is said in weeks only within
   a day of a whole one (13 days is "two weeks", 11 days is "11 days"). No model writes it.
 - `parts`: the path's topics by the book's part, in book order, chapters with no part last (`title: null`).
