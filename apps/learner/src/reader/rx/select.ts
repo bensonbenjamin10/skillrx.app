@@ -3,6 +3,7 @@ import { Platform, type GestureResponderEvent, type TextProps } from 'react-nati
 import type { LitLabel, OverlayMark } from '../../actions/surface';
 import type { Measure } from '../useReaderActions';
 import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
+import { keptOn, type KeptMarks } from './kept';
 import { marksOn, ringsOn, type PartMark, type RingMark } from './noteMarks';
 import { createSelectionStore, type SelectionStore } from './selectionStore';
 
@@ -19,6 +20,8 @@ export interface RxSelect {
   rings: readonly OverlayMark[];
   /** The labels Rx has lit on the note's pictures. */
   labels: readonly LitLabel[];
+  /** The doctor's own highlights in this note (`keptOf`): drawn in yellow, under Rx's marks while Rx shows. */
+  kept: KeptMarks;
   /** The part of a video of the note that Rx's answer points at, while Rx is showing it: its player offers that part. */
   clip: RxClipCue | null;
   /** A mark's number in the note was tapped: Rx shows that step. */
@@ -90,17 +93,33 @@ export function usePartMarks(anchor: PartAnchor | undefined): readonly PartMark[
   return useMemo(() => (anchor && marks && marks.length > 0 ? marksOn(anchor, marks, lit) : NO_MARKS), [key, marks, lit]);
 }
 
+const NO_RANGES: ReadonlyArray<[number, number] | null> = [];
+
+/** The stretches of the part at `anchor` that the doctor has kept (`keptOn`); none outside a note. */
+export function usePartKept(anchor: PartAnchor | undefined): ReadonlyArray<[number, number] | null> {
+  const words = useContext(RxSelectContext)?.kept.words;
+  const key = anchor ? anchorKey(anchor) : null;
+  return useMemo(() => {
+    const on = anchor && words && words.length > 0 ? keptOn(anchor, words) : NO_RANGES;
+    return on.length > 0 ? on : NO_RANGES;
+  }, [key, words]);
+}
+
 const NO_RINGS: readonly RingMark[] = [];
 
-/** Rx's marks on the whole of the block `block`, or of its row `part` (`ringsOn`); none outside a note, or while nothing is marked. */
+/**
+ * Rx's marks on the whole of the block `block`, or of its row `part`, and the doctor's own tab where they have kept it
+ * and Rx is not marking it (`ringsOn`); none outside a note, or while nothing is marked or kept.
+ */
 export function useRings(block: string, part?: string): readonly RingMark[] {
   const c = useContext(RxSelectContext);
   const rings = c?.rings;
+  const kept = c?.kept.whole;
   const lit = c?.lit ?? null;
   return useMemo(() => {
-    const on = rings && rings.length > 0 ? ringsOn({ block, part }, rings, lit) : NO_RINGS;
+    const on = (rings && rings.length > 0) || (kept && kept.length > 0) ? ringsOn({ block, part }, rings ?? [], lit, kept) : NO_RINGS;
     return on.length > 0 ? on : NO_RINGS;
-  }, [block, part, rings, lit]);
+  }, [block, part, rings, kept, lit]);
 }
 
 const NO_ROWS: ReadonlyMap<string, readonly RingMark[]> = new Map();
@@ -112,15 +131,27 @@ export function useRingLit(block: string): boolean {
   return lit !== null && !!c?.rings?.some((m) => m.anchor.block === block && m.n === lit);
 }
 
-/** The rows of the table `block` that Rx marked whole, each with its marks. */
+/** The rows of the table `block` that Rx marked whole or the doctor has kept, each with its marks. */
 export function useRowRings(block: string): ReadonlyMap<string, readonly RingMark[]> {
   const c = useContext(RxSelectContext);
   const rings = c?.rings;
+  const kept = c?.kept.whole;
   const lit = c?.lit ?? null;
   return useMemo(() => {
-    const rows = new Set((rings ?? []).flatMap((m) => (m.anchor.block === block && m.anchor.part ? [m.anchor.part] : [])));
-    return rows.size > 0 ? new Map([...rows].map((part) => [part, ringsOn({ block, part }, rings!, lit)])) : NO_ROWS;
-  }, [block, rings, lit]);
+    const rows = new Set([...(rings ?? []), ...(kept ?? [])].flatMap((m) => (m.anchor.block === block && m.anchor.part ? [m.anchor.part] : [])));
+    return rows.size > 0 ? new Map([...rows].map((part) => [part, ringsOn({ block, part }, rings ?? [], lit, kept)])) : NO_ROWS;
+  }, [block, rings, kept, lit]);
+}
+
+const NO_LABELS: ReadonlySet<string> = new Set();
+
+/** The labels of the picture `blockId` that the doctor has kept. */
+export function useKeptLabels(blockId: string): ReadonlySet<string> {
+  const labels = useContext(RxSelectContext)?.kept.labels;
+  return useMemo(() => {
+    const mine = (labels ?? []).flatMap((k) => (k.anchor.block === blockId && k.anchor.part ? [k.anchor.part] : []));
+    return mine.length > 0 ? new Set(mine) : NO_LABELS;
+  }, [blockId, labels]);
 }
 
 /** The label of the picture `blockId` that Rx has lit; null when none is. */
