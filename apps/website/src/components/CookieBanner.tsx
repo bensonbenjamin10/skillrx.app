@@ -26,11 +26,20 @@ export function CookieBanner({ privacy }: { privacy: string }) {
     const el = box.current;
     const root = document.documentElement;
     if (!shown || !el) return;
-    const pad = () => { root.style.scrollPaddingBottom = `${el.getBoundingClientRect().height + 24}px`; };
+    // Scroll padding keeps a focused thing clear of the banner; the body's own padding lets the page's end scroll above it.
+    const pad = () => {
+      const room = `${Math.ceil(el.getBoundingClientRect().height) + 24}px`;
+      root.style.scrollPaddingBottom = room;
+      document.body.style.paddingBottom = room;
+    };
     pad();
     const watch = new ResizeObserver(pad);
     watch.observe(el);
-    return () => { watch.disconnect(); root.style.scrollPaddingBottom = ''; };
+    return () => {
+      watch.disconnect();
+      root.style.scrollPaddingBottom = '';
+      document.body.style.paddingBottom = '';
+    };
   }, [shown]);
 
   if (!shown) return null;
@@ -40,7 +49,7 @@ export function CookieBanner({ privacy }: { privacy: string }) {
     document.getElementById('main')?.focus({ preventScroll: true });
   };
   return (
-    <div className={styles.dock}>
+    <div className={styles.dock} data-consent-dock>
       <section ref={box} className={styles.banner} aria-labelledby="cookie-banner-title">
         <div className={styles.words}>
           <h2 id="cookie-banner-title" className={styles.title}>Cookies on SkillRx</h2>

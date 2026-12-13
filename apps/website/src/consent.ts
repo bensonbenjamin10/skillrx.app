@@ -6,6 +6,8 @@
  *   added later must call `allowsAds` and listen for CONSENT_EVENT, never read the cookie its own way.
  * - The cookie holds the choice alone, readable by the page so the choice can apply without a reload. It lives 180 days;
  *   the visitor changes it any time from Cookie choices at the foot of every page.
+ * - A tag loader added later must, when a visitor turns ads off, delete the cookies its tags set (_fbp, _ga…) and put
+ *   Google's consent mode to denied, or "change it any time" is only half true.
  */
 export type ConsentChoice = 'needed' | 'ads';
 
@@ -36,8 +38,14 @@ export function consentFromCookies(header: string | undefined | null): ConsentCh
   return null;
 }
 
-/** Writes the choice in the browser and tells the page. */
+/**
+ * Writes the choice in the browser and tells the page, then asks the site's /consent route to write the same cookie
+ * from the server (Safari keeps a script-written cookie 7 days at most). If that call fails, the page's own cookie stands.
+ */
 export function saveConsent(choice: ConsentChoice): void {
   document.cookie = consentCookie(choice, window.location.protocol === 'https:');
   window.dispatchEvent(new CustomEvent<ConsentChoice>(CONSENT_EVENT, { detail: choice }));
+  void fetch('/consent', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ choice }), keepalive: true,
+  }).catch(() => undefined);
 }

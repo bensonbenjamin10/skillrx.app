@@ -21,8 +21,8 @@
 .pair { display: flex; gap: 12px; }
 @media (min-width: 1024px) { .pair { flex: none; width: 460px; } }
 /* Equal weight: both outline, same size; on the phone the padding narrows so each label keeps one line. */
-.choice { padding-inline: 12px; }
-@media (min-width: 600px) { .choice { padding-inline: 20px; } }
+.pair .choice { padding-inline: 12px; }
+@media (min-width: 600px) { .pair .choice { padding-inline: 20px; } }
 
 /* Panel: a centred dialog, a bottom sheet on the phone. */
 .panel {
@@ -67,8 +67,7 @@
 .saveRow { display: flex; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .banner, .panel[open] { animation-name: fade; }
-  .track, .knob { transition: none; }
-}
+/* Under reduced motion the site's global rule turns every animation off (globals.css), so nothing rises or fades. */
+@media (prefers-reduced-motion: reduce) { .track, .knob { transition: none; } }
+/* Hidden while the phone menu is open: the menu makes the dock inert. */
+.dock[inert] { visibility: hidden; }

@@ -18,7 +18,7 @@ export async function NotFoundPage({ config, source, now }: { config: SiteConfig
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
-    <SiteShell links={links} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <section className={styles.band}>
         <div className={`${ui.wrap} ${styles.inner}`}>
           <span className={styles.markPhone}><RxMark size={48} /></span>

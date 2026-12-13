@@ -15,16 +15,15 @@ import ui from './ui.module.css';
 export function CookieChoices({ privacy }: { privacy: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
   const [ads, setAds] = useState(false);
 
   useEffect(() => {
     const open = () => {
       const d = dialog.current;
       if (!d || d.open) return;
-      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setAds(consentFromCookies(document.cookie) === 'ads');
       d.showModal();
+      document.body.style.overflow = 'hidden';
       title.current?.focus();
     };
     window.addEventListener(CHOICES_EVENT, open);
@@ -32,9 +31,10 @@ export function CookieChoices({ privacy }: { privacy: string }) {
   }, []);
 
   const close = () => dialog.current?.close();
+  // Only the footer button opens the panel; Safari does not focus a button on click, so return to it by name.
   const restore = () => {
-    const back = opener.current ?? document.querySelector<HTMLElement>('[data-cookie-choices]');
-    back?.focus();
+    document.body.style.overflow = '';
+    document.querySelector<HTMLElement>('[data-cookie-choices]')?.focus();
   };
   const save = () => {
     saveConsent(ads ? 'ads' : 'needed');
@@ -42,7 +42,7 @@ export function CookieChoices({ privacy }: { privacy: string }) {
   };
 
   return (
-    <dialog ref={dialog} className={styles.panel} aria-labelledby="cookie-choices-title" aria-modal="true" onClose={restore}>
+    <dialog ref={dialog} className={styles.panel} aria-labelledby="cookie-choices-title" onClose={restore}>
       <div className={styles.panelHead}>
         <h2 id="cookie-choices-title" ref={title} tabIndex={-1} className={styles.panelTitle}>Cookie choices</h2>
         <button type="button" className={styles.close} aria-label="Close" onClick={close}>
