@@ -11,12 +11,13 @@ const OTHER = '7a2d3c4b-2222-4333-8444-555566667777';
 /** A fake store that says which write the service chose. */
 function fakeStore() {
   const calls: string[] = [];
+  const recorded: RecordedEvent[] = [];
   const store = {
-    record: async (_e: RecordedEvent, outcome: string) => (calls.push(`record:${outcome}`), 'recorded' as const),
-    applyStore: async (e: StoreEvent, plan: string | null) => (calls.push(`apply:${e.doctorId}:${plan}`), 'granted'),
+    record: async (e: RecordedEvent, outcome: string) => (calls.push(`record:${outcome}`), recorded.push(e), 'recorded' as const),
+    applyStore: async (e: StoreEvent, plan: string | null, _now: Date, r: RecordedEvent, gone?: boolean) => (calls.push(`apply:${e.doctorId}:${plan}${gone ? ':gone' : ''}`), recorded.push(r), 'granted'),
     transferStore: async (from: string[], to: string) => (calls.push(`transfer:${from.join(',')}>${to}`), 'transferred' as const),
   } as unknown as Entitlements;
-  return { store, calls };
+  return { store, calls, recorded };
 }
 
 const event = (over: Partial<StoreEvent>): StoreEvent => ({
@@ -31,14 +32,18 @@ const event = (over: Partial<StoreEvent>): StoreEvent => ({
   sandbox: false,
   transferredFrom: [],
   transferredTo: [],
+  store: 'app_store',
+  summary: { event: 'INITIAL_PURCHASE', originalTransactionId: 'otx' },
   ...over,
 });
 
-function service(appEnv: 'local' | 'staging' | 'production', e: StoreEvent) {
-  const { store, calls } = fakeStore();
+/** `gone`: doctor ids whose account no longer exists. */
+function service(appEnv: 'local' | 'staging' | 'production', e: StoreEvent, gone: string[] = []) {
+  const { store, calls, recorded } = fakeStore();
   const port: StoreEntitlementsPort = { parseWebhook: () => e };
-  const s = new WebhooksService(store, billingConfig(undefined), null as never, null, port, { APP_ENV: appEnv });
-  return { run: () => s.storeEvent({}, {}), calls };
+  const directory = { exists: async (id: string) => !gone.includes(id) };
+  const s = new WebhooksService(store, billingConfig(undefined), null as never, null, port, { APP_ENV: appEnv }, directory);
+  return { run: () => s.storeEvent({ event: { app_user_id: DOCTOR, subscriber_attributes: { $email: { value: 'a@b.c' } } } }, {}), calls, recorded };
 }
 
 describe('store webhook routing', () => {
@@ -67,6 +72,28 @@ describe('store webhook routing', () => {
     const u = service('production', event({ productId: 'mystery' }));
     await u.run();
     expect(u.calls).toEqual([`apply:${DOCTOR}:null`]);
+  });
+});
+
+describe('an account that is gone (account deletion, review M1, S7)', () => {
+  it('a store event for a doctor who is gone is passed on as such: no new plan opens for them', async () => {
+    const s = service('production', event({}), [DOCTOR]);
+    await s.run();
+    expect(s.calls).toEqual([`apply:${DOCTOR}:monthly:gone`]);
+  });
+  it('a transfer to an account that is gone moves nothing; from one that is gone to a living doctor it is applied', async () => {
+    const transfer = event({ kind: 'transfer', type: 'TRANSFER', doctorId: null, transferredFrom: [DOCTOR], transferredTo: [OTHER] });
+    const toGone = service('production', transfer, [OTHER]);
+    await toGone.run();
+    expect(toGone.calls).toEqual(['record:erased']);
+    const fromGone = service('production', transfer, [DOCTOR]);
+    await fromGone.run();
+    expect(fromGone.calls).toEqual([`transfer:${DOCTOR}>${OTHER}`]);
+  });
+  it('what is recorded of an event is the adapter\'s summary, never the store\'s body (review M2)', async () => {
+    const s = service('production', event({}));
+    await s.run();
+    expect(s.recorded.map((r) => r.payload)).toEqual([{ event: 'INITIAL_PURCHASE', originalTransactionId: 'otx' }]);
   });
 });
 

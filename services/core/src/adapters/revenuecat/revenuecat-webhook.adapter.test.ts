@@ -31,7 +31,7 @@ describe('RevenueCat webhook', () => {
       (t) => a.parseWebhook(event(t), h)?.kind,
     );
     expect(kinds).toEqual(['purchase', 'renewal', 'cancel', 'expire', 'billing_issue', 'product_change', 'uncancel', 'ignored', 'transfer']);
-    expect(a.parseWebhook(event('RENEWAL'), h)).toEqual({
+    expect(a.parseWebhook(event('RENEWAL'), h)).toMatchObject({
       eventId: 'evt-RENEWAL',
       type: 'RENEWAL',
       kind: 'renewal',
@@ -43,7 +43,48 @@ describe('RevenueCat webhook', () => {
       sandbox: false,
       transferredFrom: [],
       transferredTo: [],
+      store: null,
     });
+  });
+  it('says which store the subscription is in, when the event does', () => {
+    const h = { authorization: 'rc-secret' };
+    const stores = ['APP_STORE', 'MAC_APP_STORE', 'PLAY_STORE', 'PROMOTIONAL', 'STRIPE', 7, undefined].map((store) => a.parseWebhook(event('RENEWAL', { store }), h)?.store);
+    expect(stores).toEqual(['app_store', 'app_store', 'play_store', null, null, null, null]);
+  });
+  it('keeps a summary of the event with nothing about the person (account deletion, review M2)', () => {
+    const h = { authorization: 'rc-secret' };
+    const personal = {
+      original_app_user_id: '$RCAnonymousID:first',
+      aliases: ['$RCAnonymousID:first', DOCTOR],
+      subscriber_attributes: { $email: { value: 'asha@example.com' }, $phoneNumber: { value: '+919876543210' }, $displayName: { value: 'Asha Rao' } },
+      country_code: 'IN',
+    };
+    const summary = a.parseWebhook(event('RENEWAL', { ...personal, store: 'PLAY_STORE', environment: 'PRODUCTION', transaction_id: 'tx_2', period_type: 'NORMAL', price: 5.99, price_in_purchased_currency: 499, currency: 'INR' }), h)!.summary;
+    expect(summary).toEqual({
+      event: 'RENEWAL',
+      environment: 'PRODUCTION',
+      store: 'PLAY_STORE',
+      productId: 'skillrx_yearly',
+      originalTransactionId: 'otx_1',
+      transactionId: 'tx_2',
+      periodType: 'NORMAL',
+      eventAtMs: 1_765_000_001_000,
+      purchasedAtMs: 1_765_000_000_000,
+      expirationAtMs: 1_796_536_000_000,
+      price: 5.99,
+      priceInPurchasedCurrency: 499,
+      currency: 'INR',
+      cancelReason: null,
+      expirationReason: null,
+      transferredFrom: null,
+      transferredTo: null,
+    });
+    const kept = JSON.stringify(summary);
+    for (const p of [DOCTOR, 'RCAnonymousID', 'asha', '9876543210', 'Asha', '"IN"']) expect(kept).not.toContain(p);
+    // A transfer keeps how many app users it moved between, never who.
+    const t = a.parseWebhook({ api_version: '1.0', event: { id: 'evt-t', type: 'TRANSFER', transferred_from: ['$RCAnonymousID:x', DOCTOR], transferred_to: [DOCTOR.replace('6', '7')] } }, h)!.summary;
+    expect(t).toMatchObject({ event: 'TRANSFER', transferredFrom: 2, transferredTo: 1 });
+    expect(JSON.stringify(t)).not.toContain(DOCTOR.slice(9));
   });
   it('marks a sandbox purchase; a transfer names the app users it moved from and to', () => {
     const h = { authorization: 'rc-secret' };

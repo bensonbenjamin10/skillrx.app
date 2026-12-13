@@ -53,6 +53,8 @@ const ev = (kind: StoreEvent['kind'], at: string, periodEnd: string | null = nul
   sandbox: false,
   transferredFrom: [],
   transferredTo: [],
+  store: null,
+  summary: {},
 });
 const now = d('2027-01-20T00:00:00Z');
 const running: StoreEntitlement = {
@@ -62,12 +64,21 @@ const running: StoreEntitlement = {
   periodEnd: d('2027-02-11T00:00:00Z'),
   willRenew: true,
   lastEventAt: d('2027-01-11T00:00:00Z'),
+  store: null,
 };
 
 describe('store events', () => {
   it('a first purchase grants to the store period end', () => {
     const r = applyStoreEvent(null, ev('purchase', '2026-12-11T00:00:00Z', '2027-01-11T00:00:00Z'), 'monthly', now);
     expect(r).toMatchObject({ change: 'write', outcome: 'granted', next: { plan: 'monthly', status: 'active', periodEnd: d('2027-01-11T00:00:00Z'), willRenew: true } });
+  });
+  it('the plan keeps the store it was bought in: said by the purchase, kept when a later event does not say', () => {
+    const bought = applyStoreEvent(null, { ...ev('purchase', '2026-12-11T00:00:00Z', '2027-01-11T00:00:00Z'), store: 'play_store' }, 'monthly', now);
+    expect(bought).toMatchObject({ next: { store: 'play_store' } });
+    const held = { ...running, store: 'play_store' as const };
+    expect(applyStoreEvent(held, ev('renewal', '2027-02-11T00:00:00Z', '2027-03-11T00:00:00Z'), 'monthly', now)).toMatchObject({ next: { store: 'play_store' } });
+    expect(applyStoreEvent(held, ev('cancel', '2027-01-15T00:00:00Z'), null, now)).toMatchObject({ next: { store: 'play_store' } });
+    expect(applyStoreEvent(running, { ...ev('renewal', '2027-02-11T00:00:00Z', '2027-03-11T00:00:00Z'), store: 'app_store' }, 'monthly', now)).toMatchObject({ next: { store: 'app_store' } });
   });
   it('a renewal extends; it never shortens', () => {
     expect(applyStoreEvent(running, ev('renewal', '2027-02-11T00:00:00Z', '2027-03-11T00:00:00Z'), 'monthly', now)).toMatchObject({ outcome: 'extended', next: { periodEnd: d('2027-03-11T00:00:00Z') } });

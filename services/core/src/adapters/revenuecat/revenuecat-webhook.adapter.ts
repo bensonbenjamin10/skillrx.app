@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import type { StoreEntitlementsPort, StoreEvent, StoreEventKind } from '../../modules/billing';
+import type { EventSummary, StoreEntitlementsPort, StoreEvent, StoreEventKind, StoreName } from '../../modules/billing';
 
 /**
  * RevenueCat's webhook (docs: "Webhooks" and "Event types and fields"). RevenueCat sends the Authorization header value
@@ -17,8 +17,12 @@ const KINDS: Record<string, StoreEventKind> = {
   TRANSFER: 'transfer',
 };
 
+/** RevenueCat's `store` values for the two stores the app is sold in; anything else (a promotional grant) is neither. */
+const STORES: Record<string, StoreName> = { APP_STORE: 'app_store', MAC_APP_STORE: 'app_store', PLAY_STORE: 'play_store' };
+
 type Obj = Record<string, unknown>;
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const ms = (v: unknown): Date | null => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? new Date(v) : null);
 const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x) : []);
 const digest = (s: string): Buffer => createHash('sha256').update(s).digest();
@@ -66,5 +70,34 @@ export function mapEvent(eventId: string, type: string, e: Obj): StoreEvent {
     sandbox: e.environment === 'SANDBOX',
     transferredFrom: type === 'TRANSFER' ? strs(e.transferred_from) : [],
     transferredTo: type === 'TRANSFER' ? strs(e.transferred_to) : [],
+    store: STORES[str(e.store) ?? ''] ?? null,
+    summary: summaryOf(type, productId, e),
+  };
+}
+
+/**
+ * What is kept of an event: the transaction ids the store settles a dispute on, the product, price, times and reasons.
+ * Named field by field so nothing else of the event can follow: `app_user_id`, `original_app_user_id`, `aliases`,
+ * `subscriber_attributes`, `country_code` and a transfer's app user ids are not recorded (only how many moved).
+ */
+function summaryOf(type: string, productId: string | null, e: Obj): EventSummary {
+  return {
+    event: type,
+    environment: str(e.environment),
+    store: str(e.store),
+    productId,
+    originalTransactionId: str(e.original_transaction_id),
+    transactionId: str(e.transaction_id),
+    periodType: str(e.period_type),
+    eventAtMs: num(e.event_timestamp_ms),
+    purchasedAtMs: num(e.purchased_at_ms),
+    expirationAtMs: num(e.expiration_at_ms),
+    price: num(e.price),
+    priceInPurchasedCurrency: num(e.price_in_purchased_currency),
+    currency: str(e.currency),
+    cancelReason: str(e.cancel_reason),
+    expirationReason: str(e.expiration_reason),
+    transferredFrom: type === 'TRANSFER' ? strs(e.transferred_from).length : null,
+    transferredTo: type === 'TRANSFER' ? strs(e.transferred_to).length : null,
   };
 }

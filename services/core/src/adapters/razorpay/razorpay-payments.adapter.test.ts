@@ -38,7 +38,7 @@ describe('webhook (HMAC over the raw body)', () => {
       const raw = body(o);
       return parsePaymentWebhook('whsec', raw, signed('whsec', raw));
     };
-    expect(parse({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1' } } } })).toEqual({
+    expect(parse({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1' } } } })).toMatchObject({
       eventId: 'evt_1',
       type: 'payment.captured',
       kind: 'paid',
@@ -63,6 +63,57 @@ describe('webhook (HMAC over the raw body)', () => {
     expect(parse(dispute('payment.dispute.lost'))).toMatchObject({ kind: 'dispute_lost', paymentId: 'pay_1', orderId: 'order_1' });
     for (const e of ['payment.dispute.created', 'payment.dispute.won', 'payment.dispute.closed']) expect(parse(dispute(e))?.kind).toBe('ignored');
     expect(parse({ event: 'payment.authorized', payload: {} })?.kind).toBe('ignored');
+  });
+  it('keeps a summary of the event with nothing about the payer (account deletion, review M2)', () => {
+    // The payment entity as the gateway sends it (docs sample fields): the payer's phone, email, UPI id, card and notes.
+    const entity = {
+      id: 'pay_1',
+      order_id: 'order_1',
+      amount: 49900,
+      currency: 'INR',
+      status: 'captured',
+      method: 'upi',
+      amount_refunded: 0,
+      refund_status: null,
+      email: 'asha@example.com',
+      contact: '+919876543210',
+      vpa: 'asha@okbank',
+      card: { last4: '1111', name: 'Asha Rao' },
+      bank: 'HDFC',
+      wallet: null,
+      notes: { doctor_id: 'd-1', plan_id: 'monthly' },
+      acquirer_data: { rrn: '123' },
+    };
+    const raw = body({ entity: 'event', account_id: 'acc_1', event: 'payment.captured', created_at: 1765000000, payload: { payment: { entity } } });
+    const summary = parsePaymentWebhook('whsec', raw, signed('whsec', raw))!.summary;
+    expect(summary).toEqual({
+      event: 'payment.captured',
+      createdAt: 1765000000,
+      orderId: 'order_1',
+      paymentId: 'pay_1',
+      amount: 49900,
+      currency: 'INR',
+      status: 'captured',
+      errorCode: null,
+      amountRefunded: 0,
+      refundStatus: null,
+      refundId: null,
+      refundAmount: null,
+      refundState: null,
+      disputeId: null,
+      disputeAmount: null,
+      disputeState: null,
+    });
+    const kept = JSON.stringify(summary);
+    for (const personal of ['asha', '9876543210', 'okbank', '1111', 'HDFC', 'd-1', 'acc_1', '123']) expect(kept).not.toContain(personal);
+    // A refund keeps what a dispute is settled on: the refund's id and amounts.
+    const refundRaw = body({
+      event: 'refund.processed',
+      payload: { refund: { entity: { id: 'rfnd_1', amount: 49900, payment_id: 'pay_1', status: 'processed', notes: { reason: 'asked by Asha' } } }, payment: { entity: { ...entity, amount_refunded: 49900, refund_status: 'full' } } },
+    });
+    const refund = parsePaymentWebhook('whsec', refundRaw, signed('whsec', refundRaw))!.summary;
+    expect(refund).toMatchObject({ refundId: 'rfnd_1', refundAmount: 49900, refundState: 'processed', amountRefunded: 49900, refundStatus: 'full' });
+    expect(JSON.stringify(refund)).not.toContain('Asha');
   });
   it('refuses a forged or altered body, a missing signature, and a wrong secret', () => {
     const raw = body({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1' } } } });
