@@ -503,7 +503,8 @@ nothing about any doctor: only what the catalogue and the published notes show a
   come from `GET /v1/public/plans` (`freeMinutesPerDay`).
 - **Tests.** `domain/public-preview.test.ts` (19: every stage's default, the refusals, each word rule);
   `service/public-preview.board.test.ts` (2: the board's example word for word, made by the planner from the five
-  pilot notes as written); `test/public-preview.integration.test.ts` (13, real Postgres, on the story's own clock:
+  pilot notes as written); `service/public-preview.service.test.ts` (3: one pass at the stage's depth, one read of
+  a map for every choice in its minute); `test/public-preview.integration.test.ts` (13, real Postgres, on the story's own clock:
   nothing published; the options; every exam every stage offers, against the catalogue's list; the held map, then
   four notes laid at 15, 30 and 60 minutes; a plan of its own for each year and exam; the same exam date, numbers,
   first topic and order as a doctor who signs up at that moment; the taster first from the book's last chapter; a
@@ -511,7 +512,8 @@ nothing about any doctor: only what the catalogue and the published notes show a
   defaults; students and practice; the seven refusals and three 404s; nothing written).
 - **Review** (a different agent, 13 Dec 2026; `pr91-public-preview-review.md` in design/reviews): no HIGH. Fixed:
   the exam date was made on the reading day, so between midnight and 4 am it could differ from a sign-up's (M1);
-  four wrong builds no test caught (M2: no taster, a key without the exam, without the day, a failed read held);
+  four wrong builds no test caught (M2: no taster, a key without the exam, without the day, a failed read held;
+  eleven wrong builds of the service are now each caught);
   two assertions that depended on the date or the suite's speed (L1); the exam names checked against the catalogue
   and the board's example made by the planner (L2). Recorded: the staleness above (L3); a long subject name such
   as "Obstetrics & Gynaecology" has no short form (N2, design's call); a failed read is `INTERNAL` (N4).
