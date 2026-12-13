@@ -9,7 +9,7 @@ import { MenuRow } from './MenuRow';
 import { ShortcutsRow } from './ShortcutsRow';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, the keyboard shortcuts'
+ * Me, for now: who is signed in, change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
  * switch on the web (board WebIslandKeys), delete my account (D-55), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
@@ -36,6 +36,15 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
         <Text style={styles.body}>Signed in on this device.</Text>
         <View style={styles.list}>
           <MenuRow label="Change my goal" detail="Stage, exam, date or daily time" onPress={() => closeThen(onChangeGoal)} />
+          <View style={styles.rule} />
+          <MenuRow
+            label="Your weeks"
+            detail="Days that differ from your daily time"
+            onPress={() => {
+              onClose();
+              router.push('/your-weeks');
+            }}
+          />
           <View style={styles.rule} />
           <MenuRow
             label="Reminder"
