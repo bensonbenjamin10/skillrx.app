@@ -1,7 +1,9 @@
 import { appLinks, type SiteConfig } from '../config';
 import { PLANS_FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
+import { faqPage } from '../seo/structured-data';
 import { Faq } from './Faq';
+import { JsonLd } from './JsonLd';
 import { PageHead } from './PageHead';
 import { PageSection } from './PageSection';
 import { PaySteps } from './PaySteps';
@@ -30,6 +32,7 @@ export async function PlansPage({ config, source, now }: { config: SiteConfig; s
         </PageSection>
       )}
       <Faq items={PLANS_FAQ} freeMinutes={freeMinutes} title="About plans" inner white={!plans?.checkoutAvailable} />
+      <JsonLd data={faqPage(PLANS_FAQ, freeMinutes)} />
     </SiteShell>
   );
 }

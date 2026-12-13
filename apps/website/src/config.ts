@@ -5,6 +5,8 @@
  * - SKILLRX_APP_URL: the learner app's origin, where "Start free" and "Sign in" go. Today the app answers at
  *   skillrx.app; after the domain move it is app.skillrx.app (option A, ADR-0020) and only this setting changes.
  * - SKILLRX_SITE_INDEXABLE: "true" only on production. Anything else tells search engines to stay away.
+ * - SKILLRX_SITE_URL: the site's own origin, for canonical links, the sitemap and structured data. Defaults to
+ *   https://skillrx.app in production; staging may leave it, because staging is never indexed.
  *
  * In production both URLs are required: `/healthz` fails while one is missing, so a deploy without them never goes
  * live. Locally they default to the dev servers.
@@ -13,6 +15,8 @@ export interface SiteConfig {
   apiUrl: string | null;
   appUrl: string;
   indexable: boolean;
+  /** The site's own origin, no trailing slash. */
+  siteUrl: string;
   /** Settings that are missing or not an http(s) address; empty when the site is set up. */
   problems: readonly string[];
 }
@@ -38,6 +42,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     apiUrl: api ?? (local ? 'http://localhost:3000' : null),
     appUrl: app ?? (local ? 'http://localhost:8081' : '/'),
     indexable: env.SKILLRX_SITE_INDEXABLE === 'true',
+    siteUrl: origin(env.SKILLRX_SITE_URL) ?? (local ? 'http://localhost:3002' : 'https://skillrx.app'),
     problems,
   };
 }
