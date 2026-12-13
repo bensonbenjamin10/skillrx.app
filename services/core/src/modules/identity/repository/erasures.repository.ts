@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { codeChecks, codeSends, doctors, erasures, refreshTokens } from '@skillrx/db/schema/identity';
-import { and, asc, eq, gte, inArray, lte, ne, notInArray, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lte, ne, notInArray, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Begin, Erasure, Erasures, Kept, NewErasure } from './erasures';
 import { FAMILY_LOCK } from './sessions.repository';
@@ -80,11 +80,15 @@ export class DrizzleErasures implements Erasures {
     });
   }
 
-  async keep(doctorId: string): Promise<Kept> {
+  async keep(doctorId: string, only?: 'admin'): Promise<Kept> {
     // One statement: it waits for a `begin` that holds the row, then sees the row as that left it.
-    const gone = await this.handle.db.delete(erasures).where(and(eq(erasures.doctorId, doctorId), eq(erasures.state, 'pending'))).returning({ doctorId: erasures.doctorId });
+    const gone = await this.handle.db
+      .delete(erasures)
+      .where(and(eq(erasures.doctorId, doctorId), eq(erasures.state, 'pending'), only ? eq(erasures.requestedBy, only) : undefined))
+      .returning({ doctorId: erasures.doctorId });
     if (gone.length) return 'kept';
-    return (await this.find(doctorId)) ? 'gone' : 'none';
+    const standing = await this.find(doctorId);
+    return !standing ? 'none' : standing.state === 'pending' ? 'theirs' : 'gone';
   }
 
   async due(now: Date, limit: number, except: readonly string[] = []): Promise<Erasure[]> {
@@ -129,7 +133,7 @@ export class DrizzleErasures implements Erasures {
       .select(columns)
       .from(erasures)
       .where(or(ne(erasures.state, 'finished'), gte(erasures.finishedAt, finishedSince)))
-      .orderBy(sql`(${erasures.state} = 'finished')`, asc(erasures.eraseAfter))
+      .orderBy(sql`(${erasures.state} = 'finished')`, sql`case when ${erasures.state} = 'finished' then null else ${erasures.eraseAfter} end`, desc(erasures.finishedAt))
       .limit(limit);
     return rows.map(asErasure);
   }

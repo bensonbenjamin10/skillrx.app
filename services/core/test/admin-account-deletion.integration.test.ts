@@ -132,6 +132,7 @@ describe('the admin routes', () => {
       const r = await call('POST', '/v1/admin/account-deletions/preview', { phone: typed }, admin.access);
       expect([r.status, r.json.doctorId, r.json.displayName, r.json.phoneLast4], typed).toEqual([200, d.id, 'Typed Number', d.last4]);
       expect(r.json.deletion).toMatchObject({ windowDays: 30, request: null, plan: null, duties: false });
+      expect(r.json.requestedBy).toBeNull();
     }
     expect(JSON.stringify((await call('POST', '/v1/admin/account-deletions/preview', { phone: d.phone }, admin.access)).json)).not.toContain(national);
     expect(code(await call('POST', '/v1/admin/account-deletions/preview', { phone: NOBODY }, admin.access))).toEqual([404, 'NOT_FOUND']);
@@ -160,6 +161,48 @@ describe('the admin routes', () => {
     expect((await call('POST', `/v1/admin/doctors/${d.id}/deletion/keep`, undefined, admin.access)).json).toEqual({ kept: true });
     expect((await call('POST', `/v1/admin/doctors/${d.id}/deletion/keep`, undefined, admin.access)).json).toEqual({ kept: true }); // nothing to withdraw is fine
     expect([await row(d.id), await exists(d.id)]).toEqual([undefined, true]);
+  });
+
+  it('do not withdraw a request the doctor made in the app: that is theirs alone to keep (PR 74 review, M1)', async () => {
+    const d = await doctor(8, 'Asked Herself');
+    expect((await call('POST', '/v1/account/deletion', { requestId: randomUUID() }, d.access)).status).toBe(200);
+    expect((await call('POST', '/v1/admin/account-deletions/preview', { phone: d.phone }, admin.access)).json.requestedBy).toBe('doctor');
+    expect(code(await call('POST', `/v1/admin/doctors/${d.id}/deletion/keep`, undefined, admin.access))).toEqual([409, 'CONFLICT']);
+    // An admin's ask on top of it changes nothing: the request that stands is still the doctor's.
+    expect((await call('POST', `/v1/admin/doctors/${d.id}/deletion`, { requestId: randomUUID() }, admin.access)).status).toBe(200);
+    expect(await row(d.id)).toMatchObject({ state: 'pending', requested_by: 'doctor', admin_id: null });
+    // The tool refuses before any card, so there is nothing for the model or the admin to confirm.
+    const keep = await tool('keep_doctor_account', { phone: d.phone });
+    expect(refused(keep)).toEqual([true, 'MCP_DOCTORS_OWN_REQUEST']);
+    expect(keep._meta?.['skillrx/cardKey']).toBeUndefined();
+    expect(await row(d.id)).toMatchObject({ state: 'pending', requested_by: 'doctor' });
+    // She keeps it herself.
+    const back = await signIn(d.phone);
+    expect((await call('POST', '/v1/account/deletion/keep', undefined, back.access)).json).toEqual({ kept: true });
+    expect(await row(d.id)).toBeUndefined();
+  });
+
+  it('list open requests first by their date, then those finished in the last 30 days, latest first (PR 74 review, L3, L4)', async () => {
+    const id = (): string => randomUUID();
+    const ids = { open: id(), late: id(), recent: id(), older: id(), old: id() };
+    const seed = (id: string, state: string, eraseAfter: string, finishedAt: string | null) =>
+      sql`insert into identity.erasures (doctor_id, request_id, requested_at, requested_by, due_on, erase_after, state, erasing_since, finished_at)
+          values (${id}, ${randomUUID()}, now() - interval '70 days', 'doctor', current_date, now() + ${eraseAfter}::interval, ${state}, ${finishedAt === null ? null : sql`now() + ${finishedAt}::interval - interval '20 minutes'`}, ${finishedAt === null ? null : sql`now() + ${finishedAt}::interval`})`;
+    try {
+      await seed(ids.old, 'finished', '-41 days', '-40 days');
+      await seed(ids.older, 'finished', '-11 days', '-10 days');
+      await seed(ids.recent, 'finished', '-40 days', '-5 days'); // finished later than `older`, though its date was earlier
+      await seed(ids.open, 'pending', '3 days', null);
+      await seed(ids.late, 'pending', '-11 minutes', null); // nobody's account, due and never started
+      const all = (await call('GET', '/v1/admin/account-deletions', undefined, admin.access)).json;
+      const mine = (all.erasures as Json[]).filter((e) => Object.values(ids).includes(e.doctorId as string));
+      expect(mine.map((e) => `${Object.entries(ids).find(([, id]) => id === e.doctorId)![0]}:${e.state}`)).toEqual(['late:stuck', 'open:pending', 'recent:finished', 'older:finished']);
+      expect(all.more).toBe(false);
+      const states = (all.erasures as Json[]).map((e) => e.state === 'finished');
+      expect(states).toEqual([...states].sort((a, b) => Number(a) - Number(b))); // no finished row before an open one
+    } finally {
+      await sql`delete from identity.erasures where doctor_id in ${sql(Object.values(ids))}`;
+    }
   });
 
   it('refuse an admin’s account, an id that is nobody’s and a body that is not the ask', async () => {
@@ -215,6 +258,9 @@ describe('the connector’s tools', () => {
     const preview = await tool('delete_doctor_account', { phone: `${national.slice(0, 5)} ${national.slice(5)}` });
     const view = preview.structuredContent.view as Json;
     expect([view.kind, view.tier, view.needsCode, view.title]).toEqual(['confirm', 'live', false, `Delete the account of Wants Out (number ending ${d.last4})`]);
+    expect(view.tierLabel).toBe('The doctor is signed out now · deleted on the date');
+    // Nothing the model reads speaks of learners or notes: this card is about one doctor's account.
+    expect(JSON.stringify(preview.content)).not.toMatch(/[Ll]earners/);
     expect([fact(preview, 'Signed out everywhere'), fact(preview, 'Plan'), fact(preview, 'Account id')]).toEqual(['At once', 'None', d.id]);
     expect(fact(preview, 'Deleted')).toMatch(/^On \d{1,2} \w{3} \d{4} \(30 days\)$/);
     expect(view.notes).toContain('Only do this when the doctor asked for it from this number.');
@@ -222,7 +268,9 @@ describe('the connector’s tools', () => {
     expect(JSON.stringify(preview.content) + JSON.stringify(preview.structuredContent)).not.toContain(national);
     expect(await row(d.id)).toBeUndefined();
     // The model's own confirm is refused: only the card's button (or its code) confirms a deletion.
-    expect(refused(await confirm(preview))).toEqual([true, 'MCP_CONFIRM_ON_CARD']);
+    const modelOnly = await confirm(preview);
+    expect(refused(modelOnly)).toEqual([true, 'MCP_CONFIRM_ON_CARD']);
+    expect(JSON.stringify(modelOnly.content)).not.toMatch(/[Ll]earners/);
     expect(await row(d.id)).toBeUndefined();
     const done = await confirm(preview, cardButton(preview));
     expect(done.structuredContent.view.title).toBe('Done');
@@ -240,9 +288,12 @@ describe('the connector’s tools', () => {
     // A second ask is refused before any card; the request is withdrawn with a plain confirm; then there is nothing to withdraw.
     expect(refused(await tool('delete_doctor_account', { phone: d.phone }))).toEqual([true, 'MCP_ALREADY_ASKED']);
     const keep = await tool('keep_doctor_account', { phone: d.phone });
-    expect([keep.structuredContent.view.tier, keep.structuredContent.view.title]).toEqual(['draft', `Keep the account of Wants Out (number ending ${d.last4})`]);
+    expect([keep.structuredContent.view.tier, keep.structuredContent.view.tierLabel, keep.structuredContent.view.title]).toEqual(['live', 'The deletion is called off', `Keep the account of Wants Out (number ending ${d.last4})`]);
+    expect(fact(keep, 'Asked by')).toBe('An admin, for the doctor');
+    // Like the deletion, only the admin confirms it, on the card.
+    expect(refused(await confirm(keep))).toEqual([true, 'MCP_CONFIRM_ON_CARD']);
     expect(await row(d.id)).toMatchObject({ state: 'pending' });
-    expect((await confirm(keep)).structuredContent.view.title).toBe('Done');
+    expect((await confirm(keep, cardButton(keep))).structuredContent.view.title).toBe('Done');
     expect([await row(d.id), await exists(d.id)]).toEqual([undefined, true]);
     expect(refused(await tool('keep_doctor_account', { phone: d.phone }))).toEqual([true, 'MCP_NOT_ASKED']);
   });
@@ -285,6 +336,13 @@ describe('the connector’s tools', () => {
     expect(done.isError ?? false, JSON.stringify(done.content)).toBe(false);
     expect(done.structuredContent.view.title).toBe('Done');
     expect([(await row(d.id))!.state, (await row(d.id))!.requested_by, await exists(d.id)]).toEqual(['erasing', 'admin', false]);
+    expect(view.tierLabel).toBe('Cannot be undone · the account is deleted now');
+    // The confirm that deleted the account stays on record without the doctor, so the same confirm sent again (a
+    // retry by the app, the button pressed twice) says it was done, and not "not found" (PR 74 review, L2).
+    const replay = await confirm(again, { typedCode: again._meta['skillrx/typedCode'] }, instant);
+    expect([replay.isError ?? false, JSON.stringify(replay.content)]).toEqual([false, expect.stringMatching(/already applied/)]);
+    for (const needle of [d.id, d.phone.slice(3), 'Gone At Once'])
+      expect((await sql`select 1 from ops.mcp_confirmations x where x::text like ${`%${needle}%`} limit 1`).length, `a confirmation holds ${needle}`).toBe(0);
     expect((await tool('list_account_deletions', {}, instant)).structuredContent.view.subtitle).toBe('An account is deleted as soon as it is requested');
     expect(refused(await tool('keep_doctor_account', { phone: d.phone }, instant))).toEqual([true, 'MCP_NO_ACCOUNT']);
   });

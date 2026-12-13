@@ -105,9 +105,15 @@ export class AccountDeletionService {
     return answer(made.erasure);
   }
 
-  /** Keep my account. Also fine when there was no request. Once the deletion has started there is nothing to keep. */
+  /**
+   * Keep my account. Also fine when there was no request. Once the deletion has started there is nothing to keep.
+   * `by`: an admin withdraws a request an admin made; the doctor's own request is refused (CONFLICT).
+   */
   async keep(doctorId: string, by: { adminId: string } | null = null): Promise<{ kept: true }> {
-    const kept = await this.erasures.keep(doctorId);
+    // An admin withdraws only what an admin asked for: a request the doctor made in the app is their own consent, and
+    // an admin undoing it would leave them with an account they believe is going (PR 74 review, M1).
+    const kept = await this.erasures.keep(doctorId, by ? 'admin' : undefined);
+    if (kept === 'theirs') throw new AppError('CONFLICT', 'The doctor asked for this in the app. Only they can keep the account: they sign in and tap “Keep my account”.');
     if (kept === 'gone') throw new AppError('ACCOUNT_DELETED', GONE);
     if (kept === 'none' && !(await this.accounts.findById(doctorId))) throw by ? new AppError('NOT_FOUND', 'No such doctor.') : new AppError('UNAUTHENTICATED', ENDED);
     if (kept === 'kept') log.info('ACCOUNT_DELETION_KEPT', by ? 'an admin withdrew the request to delete a doctor\'s account' : 'a doctor kept their account; the request is withdrawn', { doctorId, ...(by ? { adminId: by.adminId } : {}) });

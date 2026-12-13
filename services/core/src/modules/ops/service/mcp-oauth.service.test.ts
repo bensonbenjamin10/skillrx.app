@@ -269,4 +269,14 @@ describe('mcpConfigFrom', () => {
     expect(mcpConfigFrom({ ...env, APP_ENV: 'staging' } as Env).allowLocalRedirects).toBe(false);
     expect(mcpConfigFrom({ ...env, APP_ENV: 'production' } as Env).allowLocalRedirects).toBe(false);
   });
+
+  it('keys the call log’s hashes from the server’s secret: another secret, another key (PR 74 review, L5)', () => {
+    const env = { ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: false, APP_ENV: 'staging' } as const;
+    const a = mcpConfigFrom({ ...env, JWT_SECRET: 'a'.repeat(32) } as Env).argsKey;
+    const b = mcpConfigFrom({ ...env, JWT_SECRET: 'b'.repeat(32) } as Env).argsKey;
+    expect(a).toMatch(/^[0-9a-f]{64}$/);
+    expect(a).not.toBe(b);
+    expect(a).not.toContain('a'.repeat(32));
+    expect(mcpConfigFrom({ ...env, JWT_SECRET: 'a'.repeat(32) } as Env).argsKey).toBe(a);
+  });
 });

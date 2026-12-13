@@ -205,9 +205,9 @@ export class McpToolbox {
         tier === 'irreversible'
           ? ' This cannot be undone, so the admin types a code that only the card shows them; you cannot confirm it for them.'
           : tier === 'live'
-            ? ' Learners will see this, so the admin confirms it with the button on the card; you cannot confirm it for them. If the card’s button does not work here, they type the code the card shows to you, and you pass it as typedCode.'
+            ? ' Only the admin can confirm this, with the button on the card; you cannot confirm it for them. If the card’s button does not work here, they type the code the card shows to you, and you pass it as typedCode.'
             : ` The admin confirms on the card; if they say yes in chat instead, call confirm_change with confirmationId ${confirmationId}.`;
-      const view: CardView = { kind: 'confirm', title: prepared.headline, tier, facts: prepared.facts, impact: prepared.impact, notes: prepared.warnings, undo: prepared.undo, confirmationId, expiresAt, needsCode: tier === 'irreversible' };
+      const view: CardView = { kind: 'confirm', title: prepared.headline, tier, ...(prepared.tierLabel ? { tierLabel: prepared.tierLabel } : {}), facts: prepared.facts, impact: prepared.impact, notes: prepared.warnings, undo: prepared.undo, confirmationId, expiresAt, needsCode: tier === 'irreversible' };
       return result(`Preview only, nothing has changed. ${prepared.headline}. ${prepared.impact}${prepared.warnings.length ? ` Note: ${prepared.warnings.join(' ')}` : ''}${ask} It expires in 10 minutes.`, view, {
         meta: typedCode ? { [TYPED_CODE_META]: typedCode, ...(cardKey ? { [CARD_KEY_META]: cardKey } : {}) } : undefined,
       });
