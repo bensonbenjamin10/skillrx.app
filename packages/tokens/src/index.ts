@@ -148,6 +148,9 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
   },
 };
 
+/** The four dots a doctor's own label can wear (board SavedLabelsPhone; contracts' `SavedLabelColour`). Dots, never text. */
+export const savedLabelDot = { purple: '#7A4CC2', amber: '#B45309', blue: '#2F5FD0', teal: '#0B7A6B' } as const;
+
 /**
  * Font families, one per weight: React Native picks a font file by family name, not by fontWeight, so screens
  * never set fontWeight with these. The learner app loads exactly these files at start.

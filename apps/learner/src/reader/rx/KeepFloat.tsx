@@ -1,11 +1,7 @@
-import { READER_ASIDES, useReaderLayout } from '@skillrx/ui';
 import { useMemo } from 'react';
-import { StyleSheet } from 'react-native';
-import { NoteToast, type NoteToastLine } from '../NoteToast';
+import { FootToast } from '../FootToast';
+import type { NoteToastLine } from '../NoteToast';
 import type { KeepFloating } from './useKeep';
-
-/** The toast's edge from the screen's on a phone (board KeepSomePhone). */
-const PHONE_SIDE = 16;
 
 interface Props {
   floating: KeepFloating | null;
@@ -25,21 +21,14 @@ interface Props {
  * carry the line, the amber strip ("Not kept…", "Not undone…"). As wide as Rx's strip at every size, so it hides
  * whole lines and never part of one. It goes by itself, except "Not undone", which stays until Undo works or the
  * doctor leaves the note. After a keep asked from the keyboard (the web) the keyboard is put on Undo, which is far
- * from the strip in the page's order. It is in the reader's pill slot at all times (`NoteToast`).
+ * from the strip in the page's order. It is in the reader's pill slot at all times (`FootToast`).
  */
 export function KeepFloat({ floating, onDone, onUndo, column, lift }: Props) {
-  const { contentWidth, markLane } = useReaderLayout();
   const line = useMemo<NoteToastLine | null>(() => {
     if (!floating) return null;
     const undo = floating.undo;
     const action = undo ? { label: 'Undo', onPress: (byKeys: boolean) => onUndo(undo, byKeys) } : undefined;
     return floating.kind === 'amber' ? { kind: 'amber', lead: floating.lead, text: floating.text, action, stays: floating.stays } : { kind: 'toast', text: floating.text, action, keys: floating.keys };
   }, [floating, onUndo]);
-  const width = column ? { width: Math.min(contentWidth, READER_ASIDES.rxDock), maxWidth: '100%' as const } : { alignSelf: 'stretch' as const, marginLeft: PHONE_SIDE - markLane, marginRight: PHONE_SIDE };
-  return <NoteToast line={line} onDone={onDone} style={[styles.above, width, lift && styles.lift]} />;
+  return <FootToast line={line} onDone={onDone} column={column} lift={lift} />;
 }
-
-const styles = StyleSheet.create({
-  above: { marginTop: 8 },
-  lift: { marginBottom: -8 },
-});

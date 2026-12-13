@@ -14,11 +14,13 @@ import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart, laterOf } from './position';
-import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMarks, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
+import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
 import { NOTE_MARK, RxSelectContext } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
+import { useNoteSelection } from './rx/useNoteSelection';
 import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
@@ -114,15 +116,11 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
   const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
-  const sectionMarks = sections.map((s, i) => {
-    const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
-    return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
-  });
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    rx.onScroll();
+    selection.reread();
   };
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
@@ -154,7 +152,9 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     },
     [keepInView, closeMarks],
   );
-  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open });
+  const selection = useNoteSelection();
+  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
+  const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, list: mine.list, toasts, onReload, onMarks: myMarks.open });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
@@ -243,12 +243,12 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       muted={t.muted}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
       foot={rx.foot}
-      pill={rx.pill}
+      pill={picked.pill}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -259,6 +259,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           )}
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
           {rx.overlay}
+          {picked.overlay}
           {myMarks.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>

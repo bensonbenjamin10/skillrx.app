@@ -10,20 +10,19 @@ import { ASK_RX_ID, AskRx } from './AskRx';
 import { KeepFloat } from './KeepFloat';
 import type { KeptMarks } from './kept';
 import { AskRxSheet } from './AskRxSheet';
-import { blockCopy, clearSelection, focusIn, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
+import { clearSelection, focusIn, watchEscape, watchWheel } from './domSelection';
 import { RxBackBar, type Aside } from './RxBackBar';
 import { CARD } from '../blocks/media/video/nowPlaying';
 import { RxNoteContext } from './RxNote';
 import { RxShowFoot } from './RxShowFoot';
 import { RxStripWide } from './RxStripWide';
 import type { RxClipCue, RxSelect } from './select';
-import { SelectionBar } from './SelectionBar';
-import { createSelectionStore } from './selectionStore';
 import { litOf, RX_STRIP_ID, stripOf, wordsAt } from './showMe';
 import { useAskAgain } from './useAskAgain';
 import { useAskRx } from './useAskRx';
 import type { HighlightList } from './useHighlights';
 import { useKeep } from './useKeep';
+import type { NoteSelection } from './useNoteSelection';
 import { useRxChecks, type CheckData } from './useRxChecks';
 import { useShowMe } from './useShowMe';
 import type { ReaderActions } from '../useReaderActions';
@@ -55,6 +54,8 @@ interface Args {
   freed: number;
   toasts: NoteToasts;
   onMarks: () => void;
+  /** The doctor's selection in the note: Ask Rx opens on it, and lets go of it once the question is sent. */
+  selection: NoteSelection;
 }
 
 /**
@@ -63,11 +64,11 @@ interface Args {
  * strip that walks the doctor through them. The reader places what this returns and tells it of scrolls and touches;
  * it keeps the reader's own render out of the selection's way. Whatever moves the note here is an action (ADR-0009).
  */
-export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered, kept, highlights, freed, toasts, onMarks }: Args) {
+export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered, kept, highlights, freed, toasts, onMarks, selection }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
-  const [store] = useState(createSelectionStore);
+  const { store } = selection;
   const rx = useAskRx(slug);
   // The part Ask Rx opened on stays tinted until the question is sent: after that the quote in the conversation says
   // it, and a tint left in the note would read as one of Rx's marks without a number. A check opened before any
@@ -120,18 +121,6 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
     store.set(null);
     clearSelection();
   }, [unasked, rx.convo === null, store]);
-
-  // The web: the browser's selection is the selection, and a note's text is not copied.
-  useEffect(() => {
-    if (!WEB) return;
-    const unwatch = watchSelection(() => store.set(readSelection()));
-    const allow = blockCopy();
-    return () => {
-      unwatch();
-      allow();
-    };
-  }, [store]);
-  useEffect(() => (WEB ? tintSelection(t.selection) : undefined), [t.selection]);
 
   const { open: openRx, close: closeRx } = rx;
   const start = useCallback(
@@ -202,15 +191,6 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const movesItself = walking && !!show?.moving && !show.paused;
   const { noteRef } = actions;
   useEffect(() => (WEB && movesItself ? watchWheel(noteRef.current, pauseShow) : undefined), [movesItself, noteRef, pauseShow]);
-  const reread = useCallback(() => {
-    if (WEB && store.get()) store.set(readSelection());
-  }, [store]);
-  /** Esc on the web: the selection is let go, and its pill with it. */
-  const letGo = useCallback(() => {
-    if (!store.get()) return;
-    store.set(null);
-    clearSelection();
-  }, [store]);
 
   const c = rx.convo;
   const note = useMemo(() => ({ slug, blocks, playing: actions.playing }), [slug, blocks, actions.playing]);
@@ -276,16 +256,11 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
           {surface}
         </AskRxSheet>
       ) : null,
-    /** Over the foot of the note: what can be done with the selected words and, under it, what "Keep them" kept. */
-    pill: (
-      <>
-        <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} onClear={letGo} />
-        <KeepFloat floating={keep.floating} onDone={keep.onFloatDone} onUndo={keep.onFloatUndo} column={frame !== 'sheet'} lift={frame !== 'sheet' && !!showFoot} />
-      </>
-    ),
+    /** For the selection pill: the selection Ask Rx is open on (no pill for it), and what "Ask Rx" does. */
+    asking: { quiet: c ? pickedKey(c.picked.anchor) : null, onAsk: start },
+    /** Over the foot of the note, under the pill: what "Keep them" kept, and how a toast there is placed beside Rx's strip. */
+    float: { column: frame !== 'sheet', lift: frame !== 'sheet' && !!showFoot, keep: <KeepFloat floating={keep.floating} onDone={keep.onFloatDone} onUndo={keep.onFloatUndo} column={frame !== 'sheet'} lift={frame !== 'sheet' && !!showFoot} /> },
     close,
-    /** The note scrolled: the selection is read again, so its pill goes when the words leave the view and comes back with them. */
-    onScroll: reread,
     /** A touch in the note: in the apps it lets go of the selected part (a long press then selects anew); Rx, moving the screen, waits. */
     onTouch: useCallback(() => {
       if (!WEB && store.get()) store.set(null);
