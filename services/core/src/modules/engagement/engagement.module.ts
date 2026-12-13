@@ -5,6 +5,7 @@ import { REMINDER_LOG } from './repository/reminders';
 import { DrizzleReminderLog } from './repository/reminders.repository';
 import { ReminderScheduler } from './service/reminder-scheduler.service';
 import { RemindersService } from './service/reminders.service';
+import { EngagementEraser } from './repository/eraser.repository';
 
 /**
  * Owns Rx's daily reminder (spine step 9 → 10) and, later, nudges: what to send and when. Reads Today and the reminder
@@ -12,7 +13,7 @@ import { RemindersService } from './service/reminders.service';
  */
 @Module({
   imports: [PathModule, MessagingModule],
-  providers: [RemindersService, ReminderScheduler, { provide: REMINDER_LOG, useClass: DrizzleReminderLog }],
-  exports: [RemindersService],
+  providers: [RemindersService, ReminderScheduler, { provide: REMINDER_LOG, useClass: DrizzleReminderLog }, EngagementEraser],
+  exports: [RemindersService, EngagementEraser],
 })
 export class EngagementModule {}

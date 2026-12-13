@@ -6,8 +6,8 @@ import { DB } from '../../../platform/database.module';
 import type { RotateResult, Sessions } from './sessions';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
-/** Advisory-lock namespace for refresh families (identity's send locks use 1001 and 1002). */
-const FAMILY_LOCK = 1003;
+/** Advisory-lock namespace for refresh families (identity's send locks use 1001 and 1002). A deletion request takes it too. */
+export const FAMILY_LOCK = 1003;
 const lockFamily = (tx: Tx, familyId: string) => tx.execute(sql`select pg_advisory_xact_lock(${FAMILY_LOCK}, hashtext(${familyId}))`);
 
 @Injectable()

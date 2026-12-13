@@ -20,6 +20,7 @@ import { ProfileService } from './service/profile.service';
 import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
+import { PathEraser } from './repository/eraser.repository';
 
 /**
  * The part of the path context that depends on no other context but the curriculum catalogue: the profile store, the
@@ -28,8 +29,8 @@ import { TodayService } from './service/today.service';
  */
 @Module({
   imports: [CurriculumModule],
-  providers: [TasterService, DoctorZoneService, DoctorStudyService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }, { provide: REMINDER_AUDIENCE, useExisting: PROFILES }, ReminderAudienceService],
-  exports: [TasterService, DoctorZoneService, DoctorStudyService, PROFILES, REMINDERS, GOAL_HISTORY, ReminderAudienceService],
+  providers: [TasterService, DoctorZoneService, DoctorStudyService, { provide: PROFILES, useClass: DrizzleProfiles }, { provide: REMINDERS, useExisting: PROFILES }, { provide: GOAL_HISTORY, useExisting: PROFILES }, { provide: REMINDER_AUDIENCE, useExisting: PROFILES }, ReminderAudienceService, PathEraser],
+  exports: [TasterService, DoctorZoneService, DoctorStudyService, PROFILES, REMINDERS, GOAL_HISTORY, ReminderAudienceService, PathEraser],
 })
 export class PathCoreModule {}
 

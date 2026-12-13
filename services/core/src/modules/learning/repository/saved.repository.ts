@@ -9,7 +9,7 @@ import type { ChangeResult, NewItem, NewLabelResult, RestoreItemResult, RestoreR
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's saved items and labels (the limits, and a label's use while it is deleted). */
-const SAVED_LOCK = 2301;
+export const SAVED_LOCK = 2301;
 /** How long a removed item can still be brought back. The board's Undo lasts seconds; a day covers a send that waited offline. */
 export const REMOVED_KEPT_MS = 24 * 60 * 60 * 1000;
 

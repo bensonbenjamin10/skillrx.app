@@ -20,6 +20,9 @@ later. Spine step 9 (the reminder after the first win). Messaging delivers; it d
 
 ## Invariants
 
+- **Account deletion.** `MessagingEraser` (`platform/erasure.ts`) deletes the doctor's `push_devices` rows; messaging
+  keeps nothing (`identity.md`, "Account deletion").
+
 - **A token belongs to the last doctor who registered it.** Registration is an insert on conflict (token) that moves
   the row to this doctor and platform and refreshes `last_seen_at`, so a shared phone signed into by a second doctor
   stops receiving the first doctor's reminders, and a retry is harmless.

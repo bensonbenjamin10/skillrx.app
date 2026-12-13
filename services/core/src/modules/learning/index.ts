@@ -4,3 +4,5 @@ export { ProgressService, type FinishedTopic } from './service/progress.service'
 export { ReadingPlaceService } from './service/reading-place.service';
 export { ShelfService, type ShelfNote } from './service/shelf.service';
 export { RecallService } from './service/recall.service';
+// Account deletion: this context's part of an erasure, bound into DOCTOR_ERASERS in app.module (platform/erasure.ts).
+export { LearningEraser } from './repository/eraser.repository';
