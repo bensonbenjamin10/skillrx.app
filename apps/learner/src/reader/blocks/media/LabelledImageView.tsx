@@ -3,6 +3,7 @@ import { font, touchTarget, type } from '@skillrx/tokens';
 import { Switch } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useRxLabel } from '../../rx/select';
 import { useReaderTheme } from '../../theme';
 import { LabelLegend } from './LabelLegend';
 import { LabelPins } from './LabelPins';
@@ -21,7 +22,8 @@ const CHECK = Platform.OS === 'web' ? 'Select a pin or a row to check yourself.'
 /**
  * A labelled picture (board "Reader with media: a labelled image"). With "Test me" on, the labels start hidden and the
  * doctor names each one in their head, then taps its pin or row to check; turning it on again starts a fresh round;
- * with it off, every label shows. Nothing is recorded: this is the doctor checking themselves, never a mark.
+ * with it off, every label shows. Nothing is recorded: this is the doctor checking themselves, never a mark. The label
+ * Rx's answer points at is lit on this same picture (boards Rx2PicturePhone, Rx2PictureTablet).
  */
 export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pageRef: string | null }) {
   const t = useReaderTheme();
@@ -29,14 +31,17 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
   const [testing, setTesting] = useState(block.selfTest);
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const [zoomed, setZoomed] = useState(false);
-  const shown = (id: string) => !testing || revealed.has(id);
+  // The label Rx is showing is seen even while the doctor tests themselves, for as long as Rx shows it (`image.showLabel`).
+  const lit = useRxLabel(block.id);
+  const shown = (id: string) => !testing || revealed.has(id) || id === lit;
   const reveal = (id: string) => setRevealed((r) => new Set(r).add(id));
   const toggle = (on: boolean) => {
     if (on) setRevealed(new Set());
     setTesting(on);
   };
   const box = pictureBox(block.asset, width, maxHeight);
-  const named = block.labels.filter((l) => shown(l.id)).length;
+  // A label Rx lit is shown, not named: the count is the doctor's own.
+  const named = block.labels.filter((l) => !testing || revealed.has(l.id)).length;
   return (
     <View style={[styles.figure, { marginLeft: shift }]}>
       {block.title || block.selfTest ? (
@@ -59,7 +64,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
         alt={block.alt}
         width={width}
         maxHeight={maxHeight}
-        overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} />}
+        overlay={<LabelPins labels={block.labels} width={box.width} height={box.height} shown={shown} onPin={testing ? reveal : undefined} lit={lit} />}
         onZoom={() => setZoomed(true)}
         zoomCorner={chipCorner(block.labels, box)}
       />
@@ -68,7 +73,7 @@ export function LabelledImageView({ block, pageRef }: { block: LabelledBlock; pa
           {named === block.labels.length ? `All ${named} named.` : `${named} of ${block.labels.length} named. ${CHECK}`}
         </Text>
       ) : null}
-      <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} />
+      <LabelLegend labels={block.labels} shown={shown} onReveal={reveal} lit={lit} />
       <MediaCaption caption={block.caption} credit={block.source.credit} pageRef={pageRef} inset={inset} />
       <ZoomViewer
         open={zoomed}

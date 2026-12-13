@@ -1,8 +1,8 @@
-import { RX_AUTO_STEP_MS, type RxMark } from '@skillrx/contracts';
+import { RX_AUTO_STEP_MS, type Block, type RxMark } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatcher } from '../../actions/dispatcher';
 import { viewOf, type Conversation, type Turn } from './conversation';
-import { at, back, byRx, held, highlightOf, markAt, next, openOf, pause, resume, setMoving, shown, stepsItself, type Show } from './showMe';
+import { at, back, byRx, held, highlightOf, lightOf, mediaAction, mediaStep, next, pause, playOf, resume, setMoving, shown, stepAction, stepsItself, type MediaStep, type Show } from './showMe';
 
 /** A little over the least the dispatcher allows between Rx's own moves, so a timer that fires early is not refused. */
 const STEP_MS = RX_AUTO_STEP_MS + 50;
@@ -10,25 +10,29 @@ const STEP_MS = RX_AUTO_STEP_MS + 50;
 interface Args {
   dispatcher: Dispatcher;
   convo: Conversation | null;
-  /** The version of the note on screen. */
+  /** The version of the note on screen, and the blocks of it this doctor is shown. */
   version: number;
+  blocks: readonly Block[];
   /** Ask Rx is beside or under the note (not a sheet over it): Rx's marks are drawn as soon as it answers. */
   beside: boolean;
 }
 
 /**
- * "Show me" in the reader (ADR-0009; boards Rx2ShowPhone, Rx2ShowTablet): keeps the show (`showMe.ts`) and does every
- * part of it through the dispatcher, as Rx: each mark is a `reader.highlight` on the overlay, each step a
- * `reader.open`, and ending the show undoes the marks. A mark the doctor may not see (a block not shown to them, or
- * past the meter's limit) is refused there and left out of the walk.
+ * "Show me" in the reader (ADR-0009; boards Rx2ShowPhone, Rx2ShowTablet, Rx2PicturePhone, Rx2VideoWeb): keeps the show
+ * (`showMe.ts`) and does every part of it through the dispatcher, as Rx: each mark is a `reader.highlight` on the
+ * overlay, a picture's label is lit by `image.showLabel`, each step is a `reader.open` (a part of a video, on the
+ * doctor's tap, a `media.playRange`), and ending the show undoes what it drew and stops the video. A mark, label or
+ * video the doctor may not see (a block not shown to them, or past the meter's limit) is refused there and left out.
  */
-export function useShowMe({ dispatcher, convo, version, beside }: Args) {
+export function useShowMe({ dispatcher, convo, version, blocks, beside }: Args) {
   const [show, setShow] = useState<Show | null>(null);
   const cur = useRef<Show | null>(null);
   /** "Let Rx move the screen", as the doctor last left it while this note is open. */
   const moving = useRef(false);
-  /** The events that drew the marks now on the overlay. */
+  /** The events that drew the marks and lit the label now on the note, and that started its video: Stop undoes each. */
   const drawn = useRef<string[]>([]);
+  /** The turn whose video part Rx has started in the note, until the show ends. */
+  const [played, setPlayed] = useState<string | null>(null);
   /** Counts every step taken, so the same step asked for again is shown again. */
   const [stepped, setStepped] = useState(0);
   const turns = useRef<readonly Turn[]>([]);
@@ -48,30 +52,48 @@ export function useShowMe({ dispatcher, convo, version, beside }: Args) {
     [dispatcher, version],
   );
 
-  /** Ends the show: Rx's marks come off the note. */
+  /** The picture label or video part a turn's answer points at, when the note as shown can show it. */
+  const mediaOf = useCallback(
+    (turn: Turn | undefined): MediaStep | null => {
+      if (!turn || viewOf(turn, version) !== 'answer') return null;
+      const m = mediaStep(turn.ask?.answer?.parts ?? [], blocks);
+      return m && dispatcher.check(mediaAction(m), byRx(turn.askId)) === null ? m : null;
+    },
+    [dispatcher, version, blocks],
+  );
+
+  /** Ends the show: Rx's marks come off the note, its label goes back as it was, and a video it started stops. */
   const stop = useCallback(() => {
     drawn.current.forEach((id) => dispatcher.undo(id));
     drawn.current = [];
+    setPlayed(null);
     put(null);
   }, [dispatcher, put]);
 
-  /** Draws a turn's marks (taking off any others); the show, or null when none of them can be drawn. */
+  /** Draws a turn's marks and lights its label (taking off any others); the show, or null when there is nothing to show. */
   const reveal = useCallback(
     (turnId: string): Show | null => {
       if (cur.current?.turn === turnId) return cur.current;
       stop();
+      const turn = turns.current.find((t) => t.askId === turnId);
       const ok: RxMark[] = [];
-      for (const m of marksOf(turns.current.find((t) => t.askId === turnId))) {
+      for (const m of marksOf(turn)) {
         const e = dispatcher.dispatch(highlightOf(m), byRx(turnId));
         if (e.result !== 'done') continue;
         drawn.current.push(e.id);
         ok.push(m);
       }
-      const s = ok.length > 0 ? shown(turnId, ok, moving.current) : null;
+      let media = mediaOf(turn);
+      if (media?.kind === 'label') {
+        const e = dispatcher.dispatch(lightOf(media), byRx(turnId));
+        if (e.result === 'done') drawn.current.push(e.id);
+        else media = null;
+      }
+      const s = ok.length > 0 || media ? shown(turnId, ok, moving.current, media) : null;
       put(s);
       return s;
     },
-    [dispatcher, marksOf, put, stop],
+    [dispatcher, marksOf, mediaOf, put, stop],
   );
 
   const step = useCallback(
@@ -99,11 +121,32 @@ export function useShowMe({ dispatcher, convo, version, beside }: Args) {
   // step the dispatcher refuses moves nothing, so Rx stops stepping by itself there instead of walking on unseen.
   useEffect(() => {
     const s = cur.current;
-    const m = s ? markAt(s) : null;
-    if (!s || !m) return;
-    const e = dispatcher.dispatch(openOf(m), byRx(s.turn, s.auto));
+    const action = s ? stepAction(s) : null;
+    if (!s || !action) return;
+    const e = dispatcher.dispatch(action, byRx(s.turn, s.auto));
     if (e.result === 'refused' && cur.current === s) put(held(s));
+    else if (e.result === 'done' && action.name === 'media.playRange') {
+      drawn.current.push(e.id);
+      setPlayed(s.turn);
+    }
   }, [stepped, dispatcher, put]);
+
+  /**
+   * "Play in your note", beside the note: the part of the note's video a turn's answer points at plays in place, on
+   * the doctor's tap, without a walk. False when it cannot be played here.
+   */
+  const play = useCallback(
+    (turnId: string): boolean => {
+      const s = reveal(turnId);
+      if (s?.media?.kind !== 'clip') return false;
+      const e = dispatcher.dispatch(playOf(s.media), byRx(turnId));
+      if (e.result !== 'done') return false;
+      drawn.current.push(e.id);
+      setPlayed(turnId);
+      return true;
+    },
+    [dispatcher, reveal],
+  );
 
   // "Let Rx move the screen": Rx takes the next step by itself, one at a time, until paused, stopped or at the end.
   useEffect(() => {
@@ -122,8 +165,9 @@ export function useShowMe({ dispatcher, convo, version, beside }: Args) {
     if (gone) stop();
   }, [gone, stop]);
 
-  // Beside the note, the marks of a new answer are drawn as it arrives (once: Stop takes them off for good).
-  const answered = beside && lastTurn && marksOf(lastTurn).length > 0 ? lastTurn.askId : null;
+  // Beside the note, the marks of a new answer are drawn, and its label lit, as it arrives (once: Stop takes them off
+  // for good). An answer that is only a part of a video shows nothing until the doctor plays it: nothing is lit.
+  const answered = beside && lastTurn && (marksOf(lastTurn).length > 0 || mediaOf(lastTurn)?.kind === 'label') ? lastTurn.askId : null;
   const offered = useRef<string | null>(null);
   useEffect(() => {
     if (!answered || offered.current === answered) return;
@@ -133,9 +177,12 @@ export function useShowMe({ dispatcher, convo, version, beside }: Args) {
 
   return {
     show,
+    played,
     marksOf,
+    mediaOf,
     reveal,
     start,
+    play,
     stop,
     next: useCallback(() => step((s) => next(s)), [step]),
     back: useCallback(() => step(back), [step]),

@@ -12,6 +12,8 @@ export interface PlayerProps {
   title: string;
   /** The stream could not be played (an expired link, a stream the browser cannot play, a host error). */
   onError: () => void;
+  /** The stream began to play, or stopped playing (paused, or at its part's end). YouTube's own player does not say. */
+  onPlaying?: (on: boolean) => void;
 }
 
 /**

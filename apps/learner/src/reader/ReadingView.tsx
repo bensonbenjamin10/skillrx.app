@@ -27,7 +27,7 @@ import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { WarmupStrip } from './WarmupStrip';
-import { VideoLinksProvider } from './blocks/media/video/VideoLinks';
+import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { LimitEnd } from '../meter/LimitEnd';
 import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
@@ -132,8 +132,9 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   );
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
-  const actions = useReaderActions({ slug, ids, readable: m.readable, current: pos.current, scrollTo, scrollToY: pos.scrollToY });
-  const rx = useReaderRx({ slug, version: topic.version.number, ids, actions, onOpen: onRxOpen, onReload, covered: explains });
+  const videoLinks = useVideoLinkState(scrollTo);
+  const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, scrollTo, scrollToY: pos.scrollToY, video: videoLinks });
+  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, onOpen: onRxOpen, onReload, covered: explains });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -194,7 +195,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
 
   return (
-    <VideoLinksProvider topic={slug} scrollTo={pos.scrollTo}>
+    <VideoLinksProvider topic={slug} links={videoLinks}>
     <ReaderScreen
       background={t.page}
       edge={t.bar}
