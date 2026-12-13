@@ -25,6 +25,8 @@ export interface SheetProps {
   colors?: SheetColors;
   /** iOS: called once the sheet has gone (open another modal only then). */
   onDismiss?: () => void;
+  /** The content draws the ✕ itself, beside its own title (Ask Rx's header): the sheet draws none and leaves no room for one. */
+  ownClose?: boolean;
   children: ReactNode;
 }
 
@@ -34,7 +36,7 @@ export interface SheetProps {
  * the safe area under a phone's sheet and the card's padding; the content lays itself out inside (a ScrollView may
  * fill it: the card never grows past 90% of the window). No sheet sizes itself.
  */
-export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, children }: SheetProps) {
+export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, children }: SheetProps) {
   const l = useSheetLayout();
   const { bottom } = useSafeAreaInsets();
   const phone = l.kind === 'sheet';
@@ -53,6 +55,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
           style={[
             phone ? styles.sheet : styles.card,
             { width: l.width, backgroundColor: colors.surface, paddingHorizontal: l.gutter, paddingBottom: phone ? space.xl + bottom : space.xxl },
+            ownClose && !phone ? styles.ownClose : null,
           ]}
         >
           {phone ? (
@@ -60,7 +63,7 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
               <View style={[styles.handle, { backgroundColor: colors.handle }]} />
             </View>
           ) : null}
-          <CloseButton onPress={onClose} accessibilityLabel={closeLabel} inset={phone ? 4 : 16} color={colors.close} />
+          {ownClose ? null : <CloseButton onPress={onClose} accessibilityLabel={closeLabel} inset={phone ? 4 : 16} color={colors.close} />}
           {children}
         </View>
       </KeyboardAvoidingView>
@@ -83,6 +86,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 20 },
     elevation: 12,
   },
+  ownClose: { paddingTop: space.xl },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3 },
 });

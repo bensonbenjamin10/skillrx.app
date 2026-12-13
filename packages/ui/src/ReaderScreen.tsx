@@ -6,6 +6,9 @@ import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
 import { SectionsRail } from './SectionsRail';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
+/** The most of the column's height a docked card takes: the note keeps the rest. */
+const DOCK_SHARE = '62%';
+
 /** What the reader needs of its scroll view: to scroll to a place in the note. */
 export interface Scroller {
   scrollTo(options: { x?: number; y?: number; animated?: boolean }): void;
@@ -35,6 +38,13 @@ export interface ReaderScreenProps {
    * something in it: the space stays open page, with no placeholder.
    */
   panel?: ReactNode;
+  /** `rx`: the panel is Ask Rx's, which is wider than the explanation's (the seam sizes the frame for it). */
+  panelKind?: 'rx';
+  /**
+   * Under the note, in the column's own flow (Ask Rx on a tablet held upright): the note scrolls above it and nothing
+   * is covered. The seam gives its width; it takes at most {@link DOCK_SHARE} of the column's height.
+   */
+  dock?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
   /** Colour of the lines between the column and its side panels. */
@@ -54,14 +64,14 @@ export interface ReaderScreenProps {
  */
 export function ReaderScreen(props: ReaderScreenProps) {
   return (
-    <ReaderPanelOpen.Provider value={!!props.panel}>
+    <ReaderPanelOpen.Provider value={props.panel ? (props.panelKind ?? true) : false}>
       <ReaderFrame {...props} />
     </ReaderPanelOpen.Provider>
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer } = useReaderLayout();
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
+  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
   const rail = sectionsRail > 0 && !!panel && !!sections;
@@ -117,6 +127,11 @@ function ReaderFrame({ children, background, header, strip, sections, panel, ove
               >
                 <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
               </ScrollView>
+              {dock && rxWidth > 0 ? (
+                <View style={[styles.dock, { paddingHorizontal: gutter }]}>
+                  <View style={[styles.docked, { width: rxWidth }]}>{dock}</View>
+                </View>
+              ) : null}
             </View>
             {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
             {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
@@ -138,6 +153,8 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', minHeight: 0 },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: 48 },
+  dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
+  docked: { flexShrink: 1, minHeight: 0 },
   sections: { borderRightWidth: 1 },
   panel: { borderLeftWidth: 1 },
 });

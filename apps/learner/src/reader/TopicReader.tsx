@@ -25,7 +25,7 @@ export function TopicReader({ slug, at }: { slug: string; at?: string }) {
   return (
     <ReaderThemeContext.Provider value={theme}>
       {load.state === 'ready' ? (
-        <ReadingView key={slug} slug={slug} openAt={at} data={load.data} pref={pref} onPref={setPref} onClose={onClose} />
+        <ReadingView key={slug} slug={slug} openAt={at} data={load.data} pref={pref} onPref={setPref} onClose={onClose} onReload={retry} />
       ) : (
         <ReaderStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onClose={onClose} />
       )}

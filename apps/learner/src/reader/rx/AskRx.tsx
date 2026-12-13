@@ -1,0 +1,140 @@
+import type { RxSource } from '@skillrx/contracts';
+import { font, radius, type } from '@skillrx/tokens';
+import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
+import { useEffect, useRef, type ComponentRef } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { readerButtons, useReaderTheme } from '../theme';
+import { answered, composerOf, headerLine, pending, viewOf, type Conversation } from './conversation';
+import { RxComposer } from './RxComposer';
+import { RxHeader } from './RxHeader';
+import { RxOpeners } from './RxOpeners';
+import { RxQuote } from './RxQuote';
+import { RxTurn } from './RxTurn';
+import { useTicker } from './useTicker';
+
+const WEB = Platform.OS === 'web';
+/** Side padding by frame: the sheet has its own; the panel 20 and the docked card 24, as their boards. */
+const PAD = { sheet: 0, panel: 20, dock: 24 } as const;
+
+export interface AskRxProps {
+  /** Where it is drawn (the layout seam's `rx`): in the one Sheet, as the side panel, or as the card docked under the note. */
+  frame: 'sheet' | 'panel' | 'dock';
+  convo: Conversation;
+  /** The version of the note on screen: an answer from another version shows as "the note changed". */
+  version: number;
+  online: boolean;
+  onDraft: (text: string) => void;
+  onAsk: (question: string) => void;
+  onStop: () => void;
+  onRetry: () => void;
+  onReport: (askId: string) => void;
+  onSource: (s: RxSource) => void;
+  onReload: () => void;
+  onClose: () => void;
+}
+
+/**
+ * Ask Rx about a selected line (boards Rx2SuggestPhone, Rx2ReadingPhone, Rx2AnswerPhone, Rx2AnswerTablet,
+ * Rx2AnswerPortrait, Rx2States): the header, the conversation, and under it either Stop while Rx reads or the composer
+ * with Rx's two "Ask next" questions. One surface in three frames. It decides nothing: the server answers and counts.
+ */
+export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, onRetry, onReport, onSource, onReload, onClose }: AskRxProps) {
+  const t = useReaderTheme();
+  const gutter = useSheetLayout().gutter;
+  const last = convo.turns[convo.turns.length - 1];
+  const lastId = last?.askId;
+  const reading = pending(last);
+  const now = useTicker(reading);
+  const lastView = last ? viewOf(last, version) : null;
+  const composer = composerOf(convo, version, online);
+  const answer = lastView === 'answer' ? last!.ask!.answer : null;
+  const answeredOnce = convo.turns.some(answered);
+  const pad = frame === 'sheet' ? gutter : PAD[frame];
+  const edge = { borderColor: t.sheetBorder };
+
+  // A new turn, and then its answer, are brought to the top of the conversation: the question first, never its end.
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  const lastTop = useRef(0);
+  useEffect(() => {
+    if (!lastId) return;
+    const id = setTimeout(() => scroller.current?.scrollTo({ y: lastTop.current, animated: true }), 60);
+    return () => clearTimeout(id);
+  }, [lastId, lastView]);
+
+  return (
+    <KeyboardAvoidingView
+      behavior={WEB || frame === 'sheet' ? undefined : 'padding'}
+      style={[frame === 'panel' ? styles.panel : styles.shrinks, frame === 'dock' ? [styles.dock, edge] : null, frame === 'sheet' ? null : { backgroundColor: t.sheet }]}
+    >
+      <View style={[frame === 'sheet' ? styles.headSheet : [styles.head, edge, { paddingLeft: pad, paddingRight: pad - 12 }]]}>
+        <RxHeader line={headerLine(convo, now)} reading={reading} onClose={onClose} />
+      </View>
+      <ScrollView ref={scroller} style={styles.shrinks} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingHorizontal: frame === 'sheet' ? 0 : pad }]}>
+        {online ? null : (
+          <View style={styles.offline}>
+            <StatusStrip text="You’re offline. What you typed is kept." colors={{ tint: t.amberTint, dot: t.amber, text: t.amberText }} />
+            <Text style={[styles.quiet, { color: t.muted }]}>Rx needs the network.</Text>
+          </View>
+        )}
+        {answeredOnce ? null : <RxQuote quote={convo.picked.quote} />}
+        {convo.turns.length === 0 ? <RxOpeners openers={convo.openers} disabled={!online} onAsk={onAsk} /> : null}
+        {convo.turns.map((turn) => (
+          <View key={turn.askId} onLayout={turn === last ? (e) => (lastTop.current = e.nativeEvent.layout.y) : undefined}>
+            <RxTurn
+              turn={turn}
+              view={viewOf(turn, version)}
+              last={turn === last}
+              now={now}
+              wide={frame !== 'sheet'}
+              onSource={onSource}
+              onRetry={onRetry}
+              onReload={onReload}
+              onReport={() => onReport(turn.askId)}
+            />
+          </View>
+        ))}
+      </ScrollView>
+      <View style={[styles.foot, edge, frame === 'sheet' ? { marginHorizontal: -gutter, paddingHorizontal: gutter } : { paddingHorizontal: pad, paddingBottom: 20 }]}>
+        {reading ? (
+          <Button variant="secondary" size="md" label="Stop" accessibilityLabel="Stop: Rx stops reading" onPress={onStop} colors={readerButtons(t)} />
+        ) : (
+          <>
+            {answer && answer.askNext.length > 0 ? (
+              <View style={styles.next}>
+                <Text style={[styles.nextLabel, { color: t.muted }]}>Ask next</Text>
+                {answer.askNext.map((q) => (
+                  <Button key={q} variant="chip" label={q} disabled={composer.disabled} onPress={() => onAsk(q)} colors={readerButtons(t)} style={styles.chip} />
+                ))}
+              </View>
+            ) : null}
+            <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)} onEscape={onClose} />
+          </>
+        )}
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  panel: { flex: 1 },
+  shrinks: { flexShrink: 1, minHeight: 0 },
+  dock: {
+    borderWidth: 1,
+    borderRadius: radius.sheet,
+    overflow: 'hidden',
+    shadowColor: '#0F1B2D',
+    shadowOpacity: 0.14,
+    shadowRadius: 28,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
+  headSheet: { paddingBottom: 12 },
+  head: { paddingTop: 12, paddingBottom: 10, borderBottomWidth: 1 },
+  body: { paddingTop: 16, paddingBottom: 16, gap: 14 },
+  offline: { gap: 8 },
+  quiet: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: 19 },
+  foot: { paddingTop: 12, borderTopWidth: 1, gap: 10 },
+  next: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  nextLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
+  chip: { maxWidth: '100%' },
+});

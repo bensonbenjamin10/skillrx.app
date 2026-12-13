@@ -2,6 +2,7 @@ import type { Block } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Anchored } from '../rx/Anchored';
 import { useReaderTheme } from '../theme';
 import { PageRef } from './PageRef';
 
@@ -35,7 +36,7 @@ export function AlgorithmView({ block, pageRef }: { block: AlgorithmBlock; pageR
         return (
           <View key={`${step.nodeId}-${depth}`} style={styles.step}>
             {depth > 0 ? <Text style={[styles.arrow, { color: t.muted }]}>↓</Text> : null}
-            <Text style={[styles.node, { color: t.ink, borderColor: t.control, backgroundColor: t.panel }]}>{n.text}</Text>
+            <Text style={[styles.node, { color: t.ink, borderColor: t.control, backgroundColor: t.panel }]}><Anchored anchor={{ block: block.id, part: n.id }} text={n.text} /></Text>
             <View style={styles.branches}>
               {n.branches.map((br, i) => {
                 const on = step.choice === i;

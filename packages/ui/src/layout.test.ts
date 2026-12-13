@@ -55,6 +55,25 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1024)).toMatchObject({ sectionsWidth: 220, sectionsRail: 0, contentWidth: 600 });
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
   });
+  it('Ask Rx opens as the sheet on a phone, a 440 panel on a tablet on its side and the web, a docked card held upright', () => {
+    expect(readerLayoutFor(390, false, 844)).toMatchObject({ rx: 'sheet', rxWidth: 0 });
+    expect(readerLayoutFor(834, false, 1194)).toMatchObject({ rx: 'dock', rxWidth: 640 });
+    expect(readerLayoutFor(620, false, 900)).toMatchObject({ rx: 'dock', rxWidth: 620 - 64 });
+    // On its side: the panel from 1000 wide; narrower, the sheet (the column would be left under 500).
+    expect(readerLayoutFor(960, false, 600)).toMatchObject({ rx: 'sheet' });
+    expect(readerLayoutFor(960, 'rx', 600)).toMatchObject({ panelWidth: 330, contentWidth: 600 });
+    // Open on a tablet: the section list folds to its rail where the column keeps its measure (from 1152 wide).
+    expect(readerLayoutFor(1194, 'rx', 834)).toMatchObject({ rx: 'panel', panelWidth: 440, sectionsWidth: 0, sectionsRail: 48, contentWidth: 600 });
+    expect(readerLayoutFor(1024, 'rx', 768)).toMatchObject({ panelWidth: 440, sectionsWidth: 0, sectionsRail: 0, contentWidth: 1024 - 440 - 64, contentsDrawer: true });
+  });
+  it('web with Ask Rx open: the section list stays from 1360 wide; narrower it folds so the column can be read', () => {
+    expect(readerLayoutFor(1440, 'rx', 900)).toMatchObject({ rx: 'panel', panelWidth: 440, sectionsWidth: 280, contentWidth: 640 });
+    expect(readerLayoutFor(1360, 'rx', 800)).toMatchObject({ sectionsWidth: 280, contentWidth: 560 });
+    expect(readerLayoutFor(1280, 'rx', 800)).toMatchObject({ sectionsWidth: 0, sectionsRail: 48, sectionsFlyout: 280, contentWidth: 680 });
+    expect(readerLayoutFor(1200, 'rx', 800)).toMatchObject({ sectionsWidth: 0, sectionsRail: 0, contentWidth: 680, contentsDrawer: true });
+    // The explanation's panel is unchanged.
+    expect(readerLayoutFor(1280, true, 800)).toMatchObject({ sectionsWidth: 280, panelWidth: 380 });
+  });
   it('web: a 680 column centred right of the sections; an open panel keeps the sections and moves the column left', () => {
     expect(readerLayoutFor(1440)).toMatchObject({ layoutClass: 'desktop', sectionsWidth: 280, panelWidth: 380, contentWidth: 680, columnLeft: 280 + 40 + (1440 - 280 - 80 - 680) / 2 });
     expect(readerLayoutFor(1440, true)).toMatchObject({ sectionsWidth: 280, sectionsRail: 0, contentWidth: 680, columnLeft: 280 + 40 + 10 });

@@ -271,7 +271,7 @@ Rx's slips line and blocks to re-read under the tiles.
 ## Ask Rx (R1-21, ADR-0014 §6; boards "Ask Rx, richer")
 
 A doctor selects a line of the note they are reading, or asks from Search, and Rx answers only from passages this
-server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens are the release thread's.
+server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens: see Clients, "Ask Rx in the reader" (R1-40).
 
 | Route | Behaviour |
 | --- | --- |
@@ -350,6 +350,17 @@ which stay current on the web), again as fonts and layout settle, until the doct
 doctor has scrolled; then saves it (debounced, and at once on close, tab hidden or app backgrounded) as the doctor scrolls; posts each answer with a fresh `attemptId` and keeps the pick
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
+
+**Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
+Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
+one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
+sending a word of the note: on the web from the browser's selection (`domSelection.ts`; a run drawn differently from
+its stored text carries the stored text), in the apps by a long press on the whole part. The conversation
+(`conversation.ts`, pure; `useAskRx.ts`) follows the rules above: a new `askId` for every ask and every Try again,
+`parentId` = the last answered turn, polling until `RX_ANSWER_WAIT_MS` and a little more, then cancel; closing or
+stopping cancels an ask still reading so it is not counted; `ask.version` against the note on screen decides "the note
+changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440 panel, 640 docked card. The app shows
+`left` nowhere and decides no limit: `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place

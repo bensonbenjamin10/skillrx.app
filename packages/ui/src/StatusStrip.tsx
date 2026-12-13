@@ -8,6 +8,8 @@ export interface StatusStripProps {
   text: string;
   /** One quiet way to answer it ("Try again"). */
   action?: { label: string; onPress: () => void };
+  /** Inside the reader, whose themes have their own amber: the strip's tint, its dot and its words. Otherwise the app's. */
+  colors?: { tint: string; dot: string; text: string };
 }
 
 /** The strip's least height: a touch target, so its link needs no room of its own. Longer words make it taller. */
@@ -19,11 +21,11 @@ export const STATUS_STRIP_HEIGHT = 44;
  * take as many lines as they need and the strip grows. It reads as status, never as content: no card, no title,
  * nothing to dismiss. Announced politely.
  */
-export function StatusStrip({ text, action }: StatusStripProps) {
+export function StatusStrip({ text, action, colors }: StatusStripProps) {
   return (
-    <View style={styles.strip} {...announceProps('status', Platform.OS === 'web')}>
-      <View style={styles.dot} />
-      <Text style={styles.text}>{text}</Text>
+    <View style={[styles.strip, colors && { backgroundColor: colors.tint }]} {...announceProps('status', Platform.OS === 'web')}>
+      <View style={[styles.dot, colors && { backgroundColor: colors.dot }]} />
+      <Text style={[styles.text, colors && { color: colors.text }]}>{text}</Text>
       {action ? <Button variant="link" label={action.label} onPress={action.onPress} /> : null}
     </View>
   );

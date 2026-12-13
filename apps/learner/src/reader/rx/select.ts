@@ -1,0 +1,49 @@
+import { createContext, useContext, useSyncExternalStore } from 'react';
+import { Platform, type GestureResponderEvent, type TextProps } from 'react-native';
+import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
+import { createSelectionStore, type SelectionStore } from './selectionStore';
+
+/** Selecting in the note for Ask Rx: where the selection is kept, the part Ask Rx is open on, and the tint both wear. */
+export interface RxSelect {
+  store: SelectionStore;
+  /** `anchorKey` of the part the open conversation is about: it stays tinted, so the doctor sees what Rx was asked about. */
+  asked: string | null;
+  tint: string;
+}
+
+/** Set by the reader round the note. Outside it (a recall card, an explanation) text is not selectable for Ask Rx. */
+export const RxSelectContext = createContext<RxSelect | null>(null);
+
+const NONE = createSelectionStore();
+const WEB = Platform.OS === 'web';
+/** How far above and below the finger the selection is taken to reach, so the bar clears it. */
+const FINGER = 28;
+
+/**
+ * What makes a text a part Ask Rx can be asked about (`anchor`, with its stored `text`). On the web: the marks the
+ * browser's selection is read by (`domSelection.ts`). In the apps: a long press selects the whole part, which is
+ * tinted while it is selected (word ranges come with the highlighter). Everywhere the part Ask Rx is open on is
+ * tinted. Null outside a note: spread it on the `Text` that holds exactly the part's runs.
+ */
+export function useAnchorProps(anchor: PartAnchor | undefined, text: string): TextProps | null {
+  const c = useContext(RxSelectContext);
+  const store = c?.store ?? NONE;
+  const key = anchor ? anchorKey(anchor) : '';
+  const selected = useSyncExternalStore(
+    store.subscribe,
+    () => !WEB && !!anchor && store.get() !== null && anchorKey(store.get()!.picked.anchor) === key,
+    () => false,
+  );
+  if (!anchor || !c) return null;
+  const style = selected || c.asked === key ? { backgroundColor: c.tint } : undefined;
+  if (WEB) return { dataSet: { rxb: anchor.block, rxp: anchor.part ?? '', rxc: anchor.cell === undefined ? '' : String(anchor.cell) }, style } as TextProps;
+  return {
+    suppressHighlighting: true,
+    onLongPress: (e: GestureResponderEvent) => {
+      const picked = pickedFrom(anchor, text);
+      const { pageX, pageY } = e.nativeEvent;
+      if (picked) store.set({ picked, at: { x: pageX, top: pageY - FINGER, bottom: pageY + FINGER } });
+    },
+    style,
+  };
+}
