@@ -1,0 +1,1 @@
+ALTER TABLE "content"."search_passages" ADD COLUMN "topic_segments" text[];

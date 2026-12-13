@@ -215,6 +215,12 @@ export const searchPassages = content.table(
     pageTo: integer('page_to'),
     /** The depths that see the passage; null: every depth. */
     segments: text('segments').array(),
+    /**
+     * The segments the passage's note serves. A doctor of a segment the note does not serve is shown every block of
+     * it (as the reader shows them), whatever `segments` says. Null: a row written before this was recorded, which
+     * keeps the rule it was written under until the indexer fills it.
+     */
+    topicSegments: text('topic_segments').array(),
     /** SHA-256 of the embedded text; an unchanged passage keeps its vector on republish. */
     textHash: text('text_hash').notNull(),
     tsv: tsvector('tsv')

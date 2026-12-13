@@ -17,7 +17,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.lesson_runs` | `doctor_id`, `topic_slug`, `block_id` (pk together), `topic_version`, `step_ids` (jsonb: the lesson's step ids in order when saved), `step_id`, `outcomes` (jsonb: step id → `first-try` · `after-hint` · `shown`), `finished_at`, `at`, `updated_at` | A doctor's run through one active lesson (ADR-0012 §3, migration 0029): the step reached, so Resume works on any device, and how each finished step went. A learning record, never a mark: the outcomes are the doctor's own account. Last write wins by `at` (server time), as for positions; "Run again" overwrites the row. The topic state leaves out a run whose lesson is gone or whose steps a later version changed or reordered, so the lesson starts again. `finished_at` is the server's time. |
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
-| `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
+| `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
 | `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
 | `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-51). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. The record of a call that was not undone goes after 30 days, at the doctor's next write; an undone one is kept. |
@@ -275,7 +275,8 @@ Rx's slips line and blocks to re-read under the tiles.
 | `POST /v1/search` `{q, scope, cursor?}` (2–300 chars) | The deep pass. `scope`: `all` (3 per section, at most 2 from one topic; `next: "0"` when there is more) or one of `notes`, `questions`, `saved` (10 a page; `next` is the opaque cursor, at most 100 deep), `concepts` (`unavailable` until R1-20). `all` carries `notes`, `questions` and `concepts`, never `saved` (its rows would repeat the other two). Each section has its own `state` (`ok`, `no_match`, `unavailable`). Note hits: topic, chapter, anchor `{block, part}`, block type, section, excerpt (≤ 180 chars around the first match, with ranges), page (`SM1 p.11`), `matchedBy`. Question hits: the stem only and the block that asks it. Saved hits (below): either of the two, with `kind` `note` or `question`. `book`: the book searched. `degraded: true` when the meaning leg did not run. |
 
 - **Scope before ranking.** The live notes of the books of the doctor's learning specialty (the planner's rule:
-  their own, or the pilot subject's), at their depth (passages for another depth never appear). Read through the
+  their own, or the pilot subject's), at their depth (a passage for another depth never appears from a note that serves the doctor's segment; a note
+  that does not serve it is searched whole, as its reader shows it: `content.md`, "Depth, one rule"). Read through the
   `DOCTOR_STUDY` port (path's `DoctorStudyService`, bound in `app.module.ts`). The index is content's, read through
   its exported `SearchReadService`; learning never reads content's tables.
 - **Keyword first.** Strong keyword hits (every word exactly, ranked above every stem; MI is MI, never Mitral) →
@@ -308,7 +309,7 @@ Rx's slips line and blocks to re-read under the tiles.
   - **The doctor's textbook only**, as every search (ADR-0014 §5): an item saved in another specialty's book stays in
     the Saved list and is not searched. `book` says which book was searched. To be settled by the product seat before
     a second specialty's book goes live.
-  - Depth applies: a block of a saved section that is not for the doctor's depth is not found, as the reader does not
+  - Depth applies, by the one rule (`content.md`, "Depth, one rule"): a block of a saved section that is not for the doctor's depth is not found, as the reader does not
     show it. A `changed` item (its heading gone, or made a sub-heading) matches nothing; a withdrawn note's items
     match nothing; both come back when the note has them again.
   - A question a saved section asks is found only if the doctor saved that question itself (a product question, sent
@@ -345,6 +346,7 @@ server retrieved. Contract: `packages/contracts/src/rx-ask.ts`. The screens: see
   text: the server cuts the words from its own note and tells the model the exact words selected. A part, cell or
   range the block does not have is `NOT_FOUND`.
 - **What Rx reads** comes from content's `GroundingReadService`: the open note's live version at the doctor's depth
+  in that note (their segment when the note serves it, else every block, as the reader shows them: R1-52)
   (the passage holding the selection first, then its neighbours, then the rest, up to 24k characters), plus up to 8
   blocks of their other notes found by the same search as Search (12 when asked from Search), with a looser
   meaning floor than Search shows results at (`GROUNDING_FLOOR` 0.45, ADR-0016: a passage that is only near costs
@@ -514,9 +516,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   text is kept or returned, nothing here is reading, and the meter is never asked (as Saved).
 - **Content judges a place** (`PlaceReadService`, exported by content): whether the live note has it (the rule a
   selection for Ask Rx passes, `selectedLine`), and for a range a **print** of the words there (`v1:` + sha-256, 32
-  hex). Learning stores the print. There is **no depth check**: a place is the note's, as a save's is. (The server's
-  `visibleAt` and the reader's `visibleBlocks` disagree for a doctor whose segment the topic does not serve, whom
-  the reader shows every block; Ask Rx still has that fault, see "Known limits".)
+  hex). Learning stores the print. There is **no depth check**: a place is the note's, as a save's is.
 - **`fits`.** A highlight without a range (a whole block, row, cell, item, label, chapter or case step) fits for as
   long as the live note has that place: an edit inside a list does not lose a mark on the list. A highlight with a
   range fits while the same words are at the same place. One that does not fit is kept and listed with
@@ -567,8 +567,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
 - **Known limits.** (1) A word added before a ranged highlight in its paragraph, in a later version, hides that
   highlight (`fits: false`) until moved words are looked for; content keeps every version, so that can be built
   without storing words. (2) No colour on a highlight (the boards give the highlighter none). (3) The list is per
-  note; My marks across notes is not built. (4) Ask Rx refuses a selection, and never marks a block, that
-  `visibleAt` hides from a doctor whose segment the topic does not serve, though the reader shows it: its own fix.
+  note; My marks across notes is not built. (4) Closed by R1-52: Ask Rx no longer refuses a selection in a block the reader shows to a doctor whose
+  segment the topic does not serve.
   (5) A highlight on a whole table cell follows the column's number, not the column: after a version that swaps or
   inserts a column it still fits, on the cell now at that number (rows, items and nodes have ids; a cell has none).
 - **For the app and design (not decided here).** The boards have one state for Keep them ("marks kept", toast

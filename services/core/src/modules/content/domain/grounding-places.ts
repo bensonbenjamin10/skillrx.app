@@ -135,7 +135,14 @@ export function placeWords(b: Block, sel: Selection): { ok: true; words: string 
 /** The ids of a block's text parts, in reading order (rows, items, points, nodes). */
 export const partOrder = (b: Block): string[] => [...new Set(partTexts(b).map((p) => p.part).filter((x): x is string => x !== null))];
 
-/** Whether a doctor at `segment` is shown this block (null: no depth yet, every block). */
+/**
+ * The doctor's depth in one note (canon 07 part 8, and the reader's `visibleBlocks`): their segment when the note
+ * serves it, else none. A doctor whose segment the note does not serve reads every block of it: nothing is hidden
+ * for want of a lens.
+ */
+export const depthIn = (served: ReadonlyArray<{ segment: string }>, segment: string | null): string | null => (segment && served.some((s) => s.segment === segment) ? segment : null);
+
+/** Whether a doctor at depth `segment` (see `depthIn`) is shown this block (null: every block). */
 export const visibleAt = (b: Block, segment: string | null): boolean => !segment || !b.segments || (b.segments as string[]).includes(segment);
 
 /**

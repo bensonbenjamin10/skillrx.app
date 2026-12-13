@@ -42,6 +42,7 @@ export async function indexLiveVersion(tx: Tx, topicId: string, versionId: strin
     pageFrom: p.pageFrom,
     pageTo: p.pageTo,
     segments: p.segments,
+    topicSegments: doc.topic.segments.map((s) => s.segment),
     textHash: sha256(p.embedText),
     createdAt: now,
   }));
@@ -171,6 +172,34 @@ export class DrizzleSearchIndex implements SearchIndex {
     });
   }
 
+  async segmentless(limit: number): Promise<UnindexedVersion[]> {
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, versionId: topics.liveVersionId })
+      .from(topics)
+      .where(sql`exists (select 1 from content.search_passages p where p.version_id = ${topics.liveVersionId} and p.topic_segments is null)`)
+      .orderBy(asc(topics.slug))
+      .limit(limit);
+    return rows.map((r) => ({ slug: r.slug, versionId: r.versionId! }));
+  }
+
+  fillTopicSegments(slug: string, versionId: string): Promise<number> {
+    return this.handle.db.transaction(async (tx) => {
+      // The topic's lock, as the other fills: a publish racing this one waits, and its own rows come in already knowing.
+      const [t] = await tx.select({ liveVersionId: topics.liveVersionId }).from(topics).where(eq(topics.slug, slug)).for('update');
+      if (!t || t.liveVersionId !== versionId) return 0;
+      const [v] = await tx.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
+      if (!v) return 0;
+      const topicSegments = upgradeStored(v.d as TopicDocument | TopicDocumentV1).topic.segments.map((s) => s.segment);
+      // Every kind of row, by the one test `segmentless` and the status use: a filled version never comes back.
+      const rows = await tx
+        .update(searchPassages)
+        .set({ topicSegments })
+        .where(and(eq(searchPassages.versionId, versionId), isNull(searchPassages.topicSegments)))
+        .returning({ id: searchPassages.id });
+      return rows.length;
+    });
+  }
+
   async retryRefused(slug: string | null): Promise<number> {
     const rows = await this.handle.db
       .update(searchPassages)
@@ -209,7 +238,8 @@ export class DrizzleSearchIndex implements SearchIndex {
         count(p.id) filter (where p.embed_model = ${model})::int as embedded,
         count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures < ${EMBED_FAILURES_MAX})::int as waiting,
         count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures >= ${EMBED_FAILURES_MAX})::int as failing,
-        count(p.id) filter (where p.kind = 'block' and p.section_id is null)::int as sectionless
+        count(p.id) filter (where p.kind = 'block' and p.section_id is null)::int as sectionless,
+        count(p.id) filter (where p.topic_segments is null)::int as segmentless
       from content.search_passages p
       join content.topics t on t.id = p.topic_id and t.live_version_id = p.version_id ${one}`)) as unknown as IndexStatus[];
     return r!;

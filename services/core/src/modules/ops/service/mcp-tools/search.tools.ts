@@ -11,8 +11,12 @@ const facts = (s: SearchIndexStatus) => [
   { label: 'Waiting', value: String(s.waiting) },
   { label: 'Refused by the model', value: String(s.failing) },
   ...(s.sectionless ? [{ label: 'Waiting for their section (Saved search)', value: String(s.sectionless) }] : []),
+  ...(s.segmentless ? [{ label: 'Waiting for their note’s segments (depth)', value: String(s.segmentless) }] : []),
   { label: 'Model', value: s.model },
 ];
+
+/** Nothing of the index still waits: every live note indexed and embedded, every old row given its section and its note's segments. */
+export const indexComplete = (s: SearchIndexStatus): boolean => s.indexedTopics === s.liveTopics && s.embedded === s.passages && s.sectionless === 0 && s.segmentless === 0;
 
 const statusOf = (api: Parameters<typeof callJson>[0], topic?: string) =>
   callJson<SearchIndexStatus>(api, { method: 'GET', path: '/v1/admin/search/index', ...(topic ? { query: { topic } } : {}) });
@@ -21,13 +25,13 @@ const checkIndex = readTool({
   name: 'check_search_index',
   title: 'Check the search index',
   description:
-    'How far SkillRx’s search index is, for every live note or one (by slug): how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, how many the model refused, and how many old passages still wait for their section (searching inside Saved misses those until the index has filled them, 50 notes a minute).',
+    'How far SkillRx’s search index is, for every live note or one (by slug): how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, how many the model refused, how many old passages still wait for their section (searching inside Saved misses those until the index has filled them, 50 notes a minute), and how many still wait to learn which segments their note serves (until then a doctor of a segment the note does not serve misses its depth-tagged blocks).',
   capability: 'ops.read',
   tier: 'read',
   input: z.object({ topic: Slug.optional() }),
   async run({ api }, input) {
     const s = await statusOf(api, input.topic);
-    const complete = s.indexedTopics === s.liveTopics && s.embedded === s.passages && s.sectionless === 0;
+    const complete = indexComplete(s);
     return {
       summary: complete ? `Search is complete: ${s.passages} passages of ${s.liveTopics} notes.` : `Search is catching up: ${s.embedded} of ${s.passages} passages findable by meaning, ${s.indexedTopics} of ${s.liveTopics} notes indexed.`,
       view: { kind: 'card', title: complete ? 'Search is up to date' : 'Search is catching up', tone: s.failing ? 'warn' : complete ? 'good' : 'neutral', facts: facts(s) },
