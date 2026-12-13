@@ -76,8 +76,11 @@ export function keptChoice(key: string | null, labels: readonly SavedLabel[], ma
 const NEW_COLOURS: readonly SavedLabelColour[] = ['purple', 'amber', 'blue', 'teal'];
 export const newColour = (labels: readonly SavedLabel[]): SavedLabelColour => NEW_COLOURS.find((c) => !labels.some((l) => l.colour === c)) ?? 'teal';
 
+/** What the server takes for no part of one line (the contract's `ONE_LINE`): control characters and line breaks of every kind. A paste may hold them. */
+const NOT_ONE_LINE = /[\p{Cc}\p{Zl}\p{Zp}]+/gu;
+
 /** The name as it is typed (rule 5): one line that does not begin with a space, at most {@link SAVED_LABEL_NAME_MAX} characters. */
-export const typedName = (text: string): string => text.replace(/[\r\n\t]+/g, ' ').replace(/^ +/, '').slice(0, SAVED_LABEL_NAME_MAX);
+export const typedName = (text: string): string => text.replace(NOT_ONE_LINE, ' ').replace(/^ +/, '').slice(0, SAVED_LABEL_NAME_MAX);
 
 /** From 20 characters the field counts ("20 of 24"); spaces at the ends are not counted. Null: no count yet. */
 export const NAME_COUNT_FROM = 20;
@@ -135,7 +138,7 @@ export const withoutItem = (list: SavedListResponse, id: string): SavedListRespo
 export const withLabel = (list: SavedListResponse, label: SavedLabel): SavedListResponse => ({ ...list, labels: [...list.labels.filter((l) => l.id !== label.id), label] });
 
 /** The line as it is typed: one line, at most {@link SAVED_LINE_MAX} characters. */
-export const typedLine = (text: string): string => text.replace(/[\r\n\t]+/g, ' ').slice(0, SAVED_LINE_MAX);
+export const typedLine = (text: string): string => text.replace(NOT_ONE_LINE, ' ').slice(0, SAVED_LINE_MAX);
 
 export const saveBody = (t: SaveTarget, labelId: string | null, line: string): SaveItemBody => ({ kind: 'section', topic: t.topic.slug, block: t.block, labelId, line: line.trim() || null });
 

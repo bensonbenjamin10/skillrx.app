@@ -1,7 +1,8 @@
 import { ApiCallError } from '@skillrx/api-client';
 import type { Block, SavedItem, SavedLabel } from '@skillrx/contracts';
 import { savedLabelDot } from '@skillrx/tokens';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
 import { useOnline } from '../../network/useOnline';
 import { SAVE_COPY, savedSection, targetOf, undoFault, withItem } from '../../saved/model';
 import { savedPaletteOf } from '../../saved/palette';
@@ -14,10 +15,14 @@ import type { NoteToasts } from '../noteToasts';
 import type { NoteToastLine } from '../NoteToast';
 import { useHighlighter } from '../marks/useHighlighter';
 import { pickedKey, type Picked } from '../rx/anchor';
+import { focusNoteIfLost, holdSelectionTint } from '../rx/domSelection';
 import type { HighlightList } from '../rx/useHighlights';
 import type { NoteSelection } from '../rx/useNoteSelection';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import { SelectionPill } from './SelectionPill';
+
+/** The web: the sheet has gone and the pill's button it came from is no more, so the keyboard goes to the note. */
+const AFTER_SHEET = Platform.OS === 'web' ? () => setTimeout(focusNoteIfLost, 0) : undefined;
 
 interface Args {
   selection: NoteSelection;
@@ -43,7 +48,8 @@ interface Args {
  * opens the conversation on the selected words; Highlight makes them the doctor's own highlight; Save section opens
  * the save sheet for the section they are in. Highlight lets go of the selection as it is taken, so what answers
  * ("Highlighted.", with Undo) stands alone where the pill was; Save keeps the selected words tinted under the sheet
- * and lets go of them when it closes. The doctor's Saved list is read when the note opens and after each save, so the
+ * (on the web a tint of its own holds them, as the sheet's fields take the browser's selection) and lets go of them
+ * when it closes. The doctor's Saved list is read when the note opens and after each save, so the
  * pill reads "Saved" on a section that is saved already. Returns what the reader places: the pill slot's content and
  * the sheet.
  */
@@ -111,12 +117,15 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
   const { start } = sheet;
   /** The selection the save sheet is open on: its words stay tinted under the sheet, with no pill, until it closes. */
   const [saving, setSaving] = useState<string | null>(null);
+  const unhold = useRef<(() => void) | null>(null);
   const onSave = useCallback(
     (picked: Picked) => {
       const target = targetOf(topic, blocks, picked.anchor.block);
       if (!target) return letGo();
       // One thing at a time: a line still over the foot ("Saved.") goes as the sheet comes.
       say(null);
+      unhold.current?.();
+      unhold.current = holdSelectionTint();
       setSaving(pickedKey(picked.anchor));
       start(target);
     },
@@ -126,8 +135,11 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
   useEffect(() => {
     if (sheetOpen || saving === null) return;
     setSaving(null);
+    unhold.current?.();
+    unhold.current = null;
     letGo();
   }, [sheetOpen, saving, letGo]);
+  useEffect(() => () => unhold.current?.(), []);
   const mine = saved.list;
   const isSaved = useCallback(
     (picked: Picked) => {
@@ -147,6 +159,6 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
         <FootToast line={line} onDone={done} column={float.column} lift={float.lift} />
       </>
     ),
-    overlay: <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} palette={palette} />,
+    overlay: <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} palette={palette} onDismiss={AFTER_SHEET} />,
   };
 }

@@ -1,7 +1,7 @@
 import { SAVED_LABEL_NAME_MAX } from '@skillrx/contracts';
 import { font, radius, savedLabelDot, type } from '@skillrx/tokens';
 import { announceProps } from '@skillrx/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 import { NAME_COUNT_FROM } from './model';
 import type { SavedPalette } from './palette';
@@ -30,8 +30,11 @@ export function NameField({ naming, onChange, onNext, disabled, palette: p }: Pr
   const [focused, setFocused] = useState(true);
   const n = naming.name.trim().length;
   const said = n === NAME_COUNT_FROM || n === SAVED_LABEL_NAME_MAX ? `${n} of ${SAVED_LABEL_NAME_MAX} characters` : '';
+  // The line is the field's hint, so it is heard as the field takes the keyboard: it is said again only when it changes.
+  const first = useRef(true);
   useEffect(() => {
-    if (!WEB) AccessibilityInfo.announceForAccessibility(naming.line);
+    if (!WEB && !first.current) AccessibilityInfo.announceForAccessibility(naming.line);
+    first.current = false;
   }, [naming.line]);
   useEffect(() => {
     if (said && !WEB) AccessibilityInfo.announceForAccessibility(said);

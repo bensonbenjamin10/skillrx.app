@@ -1,8 +1,12 @@
 import { savedLabelDot } from '@skillrx/tokens';
 import { Button, type ButtonColors } from '@skillrx/ui';
 import type { ComponentRef, RefObject } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { choiceKey, type LabelChoice } from './model';
+
+const WEB = Platform.OS === 'web';
+/** A box that is only a name for what is in it: its children lay out as their grandparent's. */
+const THROUGH = { display: 'contents' } as unknown as ViewStyle;
 
 interface Props {
   choices: readonly LabelChoice[];
@@ -26,34 +30,50 @@ interface Props {
  * The doctor's labels as choice chips (boards SavedSavePhone, SaveLabelStates): each a 10 px dot in the label's colour
  * and its name; the chosen one fills teal and its dot wears a white ring. A suggestion (a label that is only made by
  * saving with it) has a hollow dot, a 2 px ring in its colour, and is named "…, suggestion". One at most; a tap on the
- * chosen one lets go of it. A radio group named "Label"; "+ New label" stands after it, a button with a dashed edge.
+ * chosen one lets go of it. A radio group named "Label"; "+ New label" stands after it, a button with a dashed edge
+ * (on the web it is outside the group, which holds radios only).
  */
 export function LabelChips({ choices, chosen, onPick, onNew, newRef, disabled, colors, ring, teal }: Props) {
-  return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="Label" aria-disabled={disabled} pointerEvents={disabled ? 'none' : 'auto'} style={[styles.chips, disabled && styles.off]}>
-      {choices.map((c) => {
-        const key = choiceKey(c);
-        const on = key === chosen;
-        const dot = { backgroundColor: savedLabelDot[c.colour] };
-        return (
-          <Button
-            key={key}
-            variant="chip"
-            accessibilityRole="radio"
-            accessibilityLabel={c.id === null ? `${c.name}, suggestion` : undefined}
-            label={c.name}
-            selected={on}
-            onPress={() => !disabled && onPick(key)}
-            colors={colors}
-            icon={<View style={[styles.dot, on ? [dot, styles.on, { borderColor: ring }] : c.id === null ? [styles.hollow, { borderColor: savedLabelDot[c.colour] }] : dot]} />}
-          />
-        );
-      })}
-      {onNew ? (
-        <View ref={newRef} collapsable={false}>
-          <Button variant="chip" label="+ New label" onPress={() => !disabled && onNew()} colors={{ ...colors, chipText: teal, outline: teal }} style={styles.dashed} />
+  const chips = choices.map((c) => {
+    const key = choiceKey(c);
+    const on = key === chosen;
+    const dot = { backgroundColor: savedLabelDot[c.colour] };
+    return (
+      <Button
+        key={key}
+        variant="chip"
+        accessibilityRole="radio"
+        accessibilityLabel={c.id === null ? `${c.name}, suggestion` : undefined}
+        label={c.name}
+        selected={on}
+        onPress={() => !disabled && onPick(key)}
+        colors={colors}
+        icon={<View style={[styles.dot, on ? [dot, styles.on, { borderColor: ring }] : c.id === null ? [styles.hollow, { borderColor: savedLabelDot[c.colour] }] : dot]} />}
+      />
+    );
+  });
+  const add = onNew ? (
+    <View ref={newRef} collapsable={false}>
+      <Button variant="chip" label="+ New label" onPress={() => !disabled && onNew()} colors={{ ...colors, chipText: teal, outline: teal }} style={styles.dashed} />
+    </View>
+  ) : null;
+  const row = [styles.chips, disabled && styles.off];
+  const touch = disabled ? 'none' : 'auto';
+  // The web: the group holds its radios only, and lays nothing out itself, so "+ New label" wraps with the chips.
+  if (WEB) {
+    return (
+      <View pointerEvents={touch} style={row}>
+        <View accessibilityRole="radiogroup" accessibilityLabel="Label" aria-disabled={disabled} style={THROUGH}>
+          {chips}
         </View>
-      ) : null}
+        {add}
+      </View>
+    );
+  }
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Label" aria-disabled={disabled} pointerEvents={touch} style={row}>
+      {chips}
+      {add}
     </View>
   );
 }

@@ -70,6 +70,8 @@ describe('saving a section', () => {
     expect(saveBody(t, null, '  ')).toEqual({ kind: 'section', topic: topic.slug, block: 'p3', labelId: null, line: null });
     expect(saveBody(t, 'a', ' steroids now ')).toMatchObject({ labelId: 'a', line: 'steroids now' });
     expect(typedLine('a\nb\tc')).toBe('a b c');
+    // A paste may hold what the server takes for no part of one line: every control character and line break goes.
+    expect(typedLine('a\u0000b\u2028c\u2029d\u0085e\u007ff')).toBe('a b c d e f');
     expect(typedLine('x'.repeat(90))).toHaveLength(80);
   });
   it('"Save changes" sends only a change', () => {
@@ -129,6 +131,7 @@ describe('labels in the save sheet (the pill’s Save and Highlight spec, rules 
   });
   it('holds a typed name to one line of 24, and counts from 20 without the spaces at its ends', () => {
     expect(typedName('  Viva\nprep')).toBe('Viva prep');
+    expect(typedName('Viva\u2028prep\u0007')).toBe('Viva prep ');
     expect(typedName('Night before the DM exam and more')).toBe('Night before the DM exam');
     expect(nameCount('Night before the DM')).toBeNull();
     expect(nameCount('Night before the DM e ')).toBe('21 of 24');

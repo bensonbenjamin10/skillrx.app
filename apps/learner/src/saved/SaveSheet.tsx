@@ -27,7 +27,7 @@ interface Props {
   /** At 300 saved: the way to Library › Saved, where one is removed. Without it the sheet offers "Not now" alone. */
   onOpenSaved?: () => void;
   palette?: SavedPalette;
-  /** iOS: called once the sheet has gone (open another modal only then). */
+  /** iOS and the web: called once the sheet has gone (open another modal, or place the keyboard, only then). */
   onDismiss?: () => void;
 }
 
@@ -119,7 +119,7 @@ function Body({ v, title, p, onClose, onPick, onType, onName, onTypeName, onSave
                 ) : null}
               </View>
               {v.load === 'ready' && v.naming ? (
-                <NameField naming={v.naming} onChange={onTypeName} onNext={() => lineRef.current?.focus()} disabled={busy} palette={p} />
+                <NameField naming={v.naming} onChange={onTypeName} onNext={() => lineRef.current?.focus()} disabled={busy || full} palette={p} />
               ) : v.load === 'ready' ? (
                 <LabelChips choices={v.choices} chosen={v.label} onPick={onPick} onNew={v.canName ? () => onName(true) : undefined} newRef={newRef} disabled={busy || full} colors={p.buttons} ring={p.surface} teal={p.teal} />
               ) : unread ? (

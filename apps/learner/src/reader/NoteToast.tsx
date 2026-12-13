@@ -2,11 +2,10 @@ import { color, font, radius, touchTarget, type } from '@skillrx/tokens';
 import { announceProps, TOAST_MS } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { takesTap } from './noteToasts';
 import { useReaderTheme } from './theme';
 
 const WEB = Platform.OS === 'web';
-/** A line's action takes no tap for this long after it comes: a second tap where the pill's button stood cannot hit it. */
-const GUARD_MS = 400;
 /** With a screen reader on (the apps), the action has to be found by swiping: the toast waits this long. */
 const READER_MS = 20000;
 type Focusable = { focus?: () => void; matches?: (selector: string) => boolean } | null;
@@ -77,8 +76,10 @@ export function NoteToast({ line, onDone, style, onLostKeys }: Props) {
     const id = setTimeout(onDone, ms);
     return () => clearTimeout(id);
   }, [line, held, stays, ms, onDone]);
+  /** The keyboard is in it and came by keys (the web): a click on its action is not the keyboard being here. */
+  const keyed = useRef(false);
   const hadKeys = useRef(false);
-  hadKeys.current = focused;
+  hadKeys.current = focused && keyed.current;
   const lost = useRef(onLostKeys);
   lost.current = onLostKeys;
   useEffect(() => {
@@ -94,9 +95,11 @@ export function NoteToast({ line, onDone, style, onLostKeys }: Props) {
     [line],
   );
   // A move, not an enter: a toast that comes up under a pointer at rest (where the pill's button was) is not being pointed at.
-  const hold = WEB
-    ? ({ onPointerMove: () => setHovered(true), onPointerLeave: () => setHovered(false), onFocus: () => setFocused(true), onBlur: () => setFocused(false) } as object)
-    : null;
+  const onFocus = (e: { target?: Focusable }) => {
+    keyed.current = !!e.target?.matches?.(':focus-visible');
+    setFocused(true);
+  };
+  const hold = WEB ? ({ onPointerMove: () => setHovered(true), onPointerLeave: () => setHovered(false), onFocus, onBlur: () => setFocused(false) } as object) : null;
   const amber = line?.kind === 'amber';
   const action = line?.action;
   return (
@@ -116,7 +119,7 @@ export function NoteToast({ line, onDone, style, onLostKeys }: Props) {
         ) : null}
       </View>
       {action ? (
-        <Pressable ref={actionRef} accessibilityRole="button" onPress={() => Date.now() - since.current >= GUARD_MS && action.onPress(WEB && !!(actionRef.current as Focusable)?.matches?.(':focus-visible'))} style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
+        <Pressable ref={actionRef} accessibilityRole="button" onPress={() => takesTap(since.current, Date.now()) && action.onPress(WEB && !!(actionRef.current as Focusable)?.matches?.(':focus-visible'))} style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
           <Text style={amber ? [styles.amberAction, { color: t.amberText }] : styles.toastAction}>{action.label}</Text>
         </Pressable>
       ) : null}
