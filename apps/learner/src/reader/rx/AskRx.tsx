@@ -1,10 +1,10 @@
-import type { RxSource } from '@skillrx/contracts';
+import type { RxMark, RxSource } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
-import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation } from './conversation';
+import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation, type Turn } from './conversation';
 import { focusIn } from './domSelection';
 import { RxComposer } from './RxComposer';
 import { RxHeader } from './RxHeader';
@@ -35,7 +35,11 @@ export interface AskRxProps {
   onStop: () => void;
   onRetry: () => void;
   onReport: (askId: string) => void;
-  onSource: (s: RxSource) => void;
+  /** The marks of a turn's answer that can be drawn in the note as it is shown. */
+  marksOf: (turn: Turn) => readonly RxMark[];
+  /** "Show me", or a tapped number of that turn's answer. */
+  onShow: (askId: string, n?: number) => void;
+  onSource: (s: RxSource, askId: string) => void;
   onReload: () => void;
   onClose: () => void;
 }
@@ -45,7 +49,7 @@ export interface AskRxProps {
  * Rx2AnswerPortrait, Rx2States): the header, the conversation, and under it either Stop while Rx reads or the composer
  * with Rx's two "Ask next" questions. One surface in three frames. It decides nothing: the server answers and counts.
  */
-export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, onRetry, onReport, onSource, onReload, onClose }: AskRxProps) {
+export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, onRetry, onReport, marksOf, onShow, onSource, onReload, onClose }: AskRxProps) {
   const t = useReaderTheme();
   const gutter = useSheetLayout().gutter;
   const last = convo.turns[convo.turns.length - 1];
@@ -82,7 +86,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
       style={[frame === 'panel' ? styles.panel : styles.shrinks, frame === 'dock' ? [styles.dock, edge] : null, frame === 'sheet' ? null : { backgroundColor: t.sheet }, beside ? NO_RING : null]}
     >
       <View style={[frame === 'sheet' ? styles.headSheet : [styles.head, edge, { paddingLeft: pad, paddingRight: pad - 12 }]]}>
-        <RxHeader line={headerLine(convo, now)} spoken={spokenLine(convo, version, now)} reading={reading} onClose={onClose} />
+        <RxHeader line={headerLine(convo, now, frame !== 'panel' && last ? marksOf(last).length : 0)} spoken={spokenLine(convo, version, now)} reading={reading} onClose={onClose} />
       </View>
       <ScrollView ref={scroller} style={styles.shrinks} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingHorizontal: frame === 'sheet' ? 0 : pad }]}>
         {online ? null : (
@@ -102,7 +106,9 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
               last={turn === last}
               now={now}
               wide={frame !== 'sheet'}
-              onSource={onSource}
+              marks={marksOf(turn).map((m) => m.n)}
+              onShow={(n) => onShow(turn.askId, n)}
+              onSource={(s) => onSource(s, turn.askId)}
               onRetry={onRetry}
               onReload={onReload}
               onReport={() => onReport(turn.askId)}

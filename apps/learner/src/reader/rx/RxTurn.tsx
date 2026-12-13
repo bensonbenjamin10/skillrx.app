@@ -3,7 +3,7 @@ import { font, radius, type } from '@skillrx/tokens';
 import { Button, RxMark } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { readerButtons, useReaderTheme } from '../theme';
+import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import { SAYS, ticked, type Turn, type TurnView } from './conversation';
 import { RxAnswerBody } from './RxAnswerBody';
 import { RxReadingList } from './RxReadingList';
@@ -17,6 +17,10 @@ interface Props {
   now: number;
   /** "From your note:" where there is room for it; "From" on a phone. */
   wide: boolean;
+  /** The numbers of this answer's marks that can be drawn in the note as it is shown. */
+  marks: readonly number[];
+  /** "Show me", or a tapped number (`n`): Rx shows its marks in the note. */
+  onShow: (n?: number) => void;
   onSource: (s: RxSource) => void;
   onRetry: () => void;
   onReload: () => void;
@@ -25,22 +29,23 @@ interface Props {
 
 /**
  * One turn (boards Rx2ReadingPhone, Rx2AnswerPhone, Rx2States): the doctor's question, then Rx reading, its answer
- * with its sources, or the one honest line for why there is none. Rx never guesses: what the note does not give is said.
+ * with its sources and "Show me" (when it marked lines of the note), or the one honest line for why there is none. Rx never guesses: what the note does not give is said.
  */
-export function RxTurn({ turn, view, last, now, wide, onSource, onRetry, onReload, onReport }: Props) {
+export function RxTurn({ turn, view, last, now, wide, marks, onShow, onSource, onRetry, onReload, onReport }: Props) {
   const t = useReaderTheme();
   const from = wide ? 'From your note:' : 'From';
   const a = turn.ask;
   const say = (text: string) => <Text style={[styles.say, { color: t.secondary }]}>{text}</Text>;
   const quiet = (text: string) => <Text style={[styles.quiet, { color: t.muted }]}>{text}</Text>;
-  const act = (label: string, onPress: () => void) => <Button variant="secondary" size="md" label={label} onPress={onPress} colors={readerButtons(t)} style={styles.act} />;
+  const act = (label: string, onPress: () => void) => <Button variant="secondary" size="md" label={label} onPress={onPress} colors={readerQuietButtons(t)} style={styles.act} />;
   let body: ReactNode;
   if (view === 'reading') body = <RxReadingList reading={a?.reading ?? []} done={ticked(a?.reading.length ?? 0, now - turn.startedAt)} />;
   else if (view === 'answer' && a?.answer)
     body = (
       <>
-        <RxAnswerBody answer={a.answer} numbers />
+        <RxAnswerBody answer={a.answer} numbers onNumber={(n) => (marks.includes(n) ? () => onShow(n) : undefined)} />
         <RxSources label={from} sources={a.answer.sources} onGo={onSource} />
+        {marks.length > 0 ? <Button variant="secondary" size="md" label="Show me" accessibilityHint="Rx shows where this is in your note, one place at a time." onPress={() => onShow()} colors={readerQuietButtons(t)} style={styles.act} /> : null}
         {a.reported ? quiet('Reported. Thank you.') : <Button variant="link" label="Report" accessibilityLabel="Report this answer" onPress={onReport} colors={readerButtons(t)} style={styles.report} />}
       </>
     );
