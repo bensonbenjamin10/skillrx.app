@@ -1,18 +1,21 @@
 import type { MetadataRoute } from 'next';
 
 /**
- * The AI search crawlers and the agents that fetch a page when a person asks an assistant, named so that a later
- * "block AI bots" default at a host or CDN can be seen to break something (Benson, 13 Dec 2026: be found in AI
- * search). Training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) are a separate choice, Benson's;
- * today the `*` rule lets them in like everyone else.
+ * Search and AI crawlers named on purpose (Benson, 13 Dec 2026: be found in AI search; and, on the card at 00:06 IST
+ * 14 Dec, "Allow training too"): the AI search crawlers, the agents that fetch a page when a person asks an assistant,
+ * and the training crawlers. Naming them makes a later "block AI bots" default at a host or CDN a visible change.
  */
 export const AI_CRAWLERS = [
   'OAI-SearchBot',
   'ChatGPT-User',
+  'GPTBot',
   'Claude-SearchBot',
   'Claude-User',
+  'ClaudeBot',
   'PerplexityBot',
   'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
 ] as const;
 
 const PLUMBING = ['/plan-preview/', '/healthz'];

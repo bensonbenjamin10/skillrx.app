@@ -15,7 +15,7 @@ describe('robots', () => {
     const r = robotsFor(true, site);
     const rules = r.rules as { userAgent: string | string[]; allow: string; disallow: string[] }[];
     expect(rules[1]!.userAgent).toEqual([...AI_CRAWLERS]);
-    expect(rules[1]!.userAgent).toEqual(expect.arrayContaining(['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']));
+    expect(rules[1]!.userAgent).toEqual(expect.arrayContaining(['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'GPTBot', 'ClaudeBot', 'Google-Extended']));
     for (const rule of rules) expect(rule).toMatchObject({ allow: '/', disallow: ['/plan-preview/', '/healthz'] });
     expect(r.sitemap).toBe('https://skillrx.app/sitemap.xml');
   });
