@@ -50,7 +50,8 @@ Rules every screen and service follows:
   reader only in the last 5 minutes, and a limit always ends at a block boundary, never mid-sentence.
 - **Labels follow the segment.** Exam styles and question labels come from the doctor's segment and goal.
 - **Today is one ordered session:** recall, then the topic, then questions, with one Start button and an exam
-  countdown. Planned minutes always equal the daily time chosen in onboarding.
+  countdown. While recall is due, a quiet link under Start lets the doctor skip to the note; the cards stay due and
+  wait on Today. Planned minutes always equal the daily time chosen in onboarding.
 
 ## Agreed ideas to build toward (foundations now, features later)
 

@@ -97,6 +97,33 @@ export function readTodayMeter(fetch: () => Promise<{ meter: Meter }>, isCurrent
 export const headStartOffered = (m: Pick<Meter, 'state'> | null): boolean => m !== null && m.state !== 'limit';
 
 /**
+ * Whether Today offers "Skip to the note" past recall. `offered` only when the note would open: the meter is known,
+ * and free reading is left (or the doctor has a plan) or the note is the taster, which is never metered. At the limit
+ * the note would only open on its stop and send the doctor back to recall, and a meter that could not be read says
+ * nothing: `none`. `waiting` while the first read is still out: the card keeps the link's room, so the link arrives
+ * without moving anything, and is never shown and then taken away.
+ */
+export type SkipOffer = 'offered' | 'waiting' | 'none';
+
+/**
+ * Back on Today, whether the meter read `ageMs` ago still says what the next read will about free reading being left.
+ * Free time falls no faster than the clock, so a meter with more left than the time gone by holds, and Today keeps
+ * showing what it showed; with less, the limit may have been reached in the note (a free doctor who skipped to it),
+ * and the link waits for the new read: a doctor is never offered a link that the next moment takes away. A limit
+ * holds until its reset, a plan holds, and a meter that could not be read showed nothing to take away.
+ */
+export function meterHolds(m: Pick<Meter, 'state' | 'remainingSeconds' | 'resetsAt'> | null, ageMs: number, now: number): boolean {
+  if (m === null) return true;
+  if (m.state === 'limit') return m.resetsAt === null || Date.parse(m.resetsAt) > now;
+  if (m.state === 'free' || m.state === 'lastFive') return ageMs < m.remainingSeconds * 1000;
+  return true;
+}
+export function skipOffer(settled: boolean, m: Pick<Meter, 'state'> | null, taster: boolean): SkipOffer {
+  if (!settled) return 'waiting';
+  return m !== null && (taster || m.state !== 'limit') ? 'offered' : 'none';
+}
+
+/**
  * The line where a note stops at the limit. A note with nothing open says when it opens again from the meter's reset
  * ("…with free reading today at 6 am" between midnight and the reset, "tomorrow at 6 am" after it), never assuming
  * tomorrow.

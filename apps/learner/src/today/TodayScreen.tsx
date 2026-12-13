@@ -18,7 +18,7 @@ import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
 import { useTodayMeter } from '../meter/useTodayMeter';
-import { headStartOffered } from '../meter/model';
+import { headStartOffered, skipOffer } from '../meter/model';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
 import { takeFlash } from '../states/flash';
@@ -27,7 +27,8 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
 
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
- * the server with Rx's reason and one Start (recall first while cards are due, R1-07), this week and the path (on every size). Phone stacks the cards over a tab bar; tablet
+ * the server with Rx's reason and one Start (recall first while cards are due, R1-07, with a quiet link past it to the
+ * note while free reading is left, D-52), this week and the path (on every size). Phone stacks the cards over a tab bar; tablet
  * and web put the session beside the path when the window has room for two columns. The stage chip and Me → "Change
  * my goal" open the switch (spine step 14); a saved switch reloads Today. A finished doctor whose goal can no longer be
  * planned is sent to the switch, not back into onboarding.
@@ -88,6 +89,7 @@ export function TodayScreen() {
       onStart={() => open(today.session!.topic.slug)}
       onStartRecall={recall.start}
       startingRecall={recall.starting}
+      skip={skipOffer(meter.settled, meter.meter, today.session.topic.taster)}
     />
   ) : (
     <DayNote
