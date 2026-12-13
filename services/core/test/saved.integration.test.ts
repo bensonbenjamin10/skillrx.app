@@ -347,9 +347,9 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     for (let i = 0; i < 60; i++) {
       const id = randomUUID();
       await repo.save({ ...base, id }, SAVED_ITEMS_MAX, new Date());
-      const [write] = await Promise.all([i % 2 ? repo.change(id, me, { line: 'x' }, new Date()) : repo.save({ ...base, id, line: 'again' }, SAVED_ITEMS_MAX, new Date()), repo.remove(id, me)]);
+      const [write] = await Promise.all([i % 2 ? repo.change(id, me, { line: 'x' }, new Date()) : repo.save({ ...base, id, line: 'again' }, SAVED_ITEMS_MAX, new Date()), repo.remove(id, me, new Date())]);
       ends.add(write.kind);
-      await repo.remove(id, me);
+      await repo.remove(id, me, new Date());
     }
     expect([...ends].every((k) => ['changed', 'absent', 'saved'].includes(k))).toBe(true);
     expect((await list(other)).items).toHaveLength(1);

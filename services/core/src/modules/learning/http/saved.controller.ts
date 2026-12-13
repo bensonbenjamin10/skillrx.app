@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Inject, Param, Patch, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { routes, type SavedItemResponse, type SavedListResponse, type SavedRemovedResponse } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
@@ -6,7 +6,7 @@ import { SavedService } from '../service/saved.service';
 
 const r = routes.saved;
 
-/** Saved (R1-22): the doctor's saved sections and questions. Save, change the label or line, remove. Meters nothing. */
+/** Saved (R1-22): the doctor's saved sections and questions. Save, change the label or line, remove, undo the remove. Meters nothing. */
 @Controller()
 @UseGuards(AuthGuard)
 export class SavedController {
@@ -32,5 +32,11 @@ export class SavedController {
   @Delete(r.remove.path)
   async remove(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<SavedRemovedResponse> {
     return r.remove.response.parse(await this.saved.remove(doctorId, parseParams(r.remove.params, params).id));
+  }
+
+  @Post(r.restore.path)
+  @HttpCode(200)
+  async restore(@CurrentDoctor() doctorId: string, @Param() params: unknown): Promise<SavedItemResponse> {
+    return r.restore.response.parse(await this.saved.restore(doctorId, parseParams(r.restore.params, params).id));
   }
 }

@@ -131,8 +131,16 @@ export const savedRoutes = {
   /** `:id` is the app's uuid. The same section or question saved before: that item comes back, with its own id. */
   save: route({ method: 'PUT', path: '/v1/saved/items/:id', params: Id, body: SaveItemBody, response: SavedItemResponse, auth: true }),
   change: route({ method: 'PATCH', path: '/v1/saved/items/:id', params: Id, body: ChangeItemBody, response: SavedItemResponse, auth: true }),
-  /** Also answers `removed` when it was not there: removing twice is not an error. */
+  /** Also answers `removed` when it was not there: removing twice is not an error. Can be undone with `restore`. */
   remove: route({ method: 'DELETE', path: '/v1/saved/items/:id', params: Id, response: SavedRemovedResponse, auth: true }),
+  /**
+   * Undo of the remove just made (the toast "Removed from Saved." with Undo): the item comes back as it was, with its
+   * line, label and first-saved time, also when the note no longer has it (`changed`). Only the item removed last can
+   * come back, and not once its section or question was saved again: then 404 NOT_FOUND. An item that is not removed
+   * is returned as it is. At the limit: 409 SAVED_LIMIT. Until then a removed item keeps its id: a `PATCH` to it is
+   * NOT_FOUND, and its id sent with a `PUT` for something else is CONFLICT.
+   */
+  restore: route({ method: 'POST', path: '/v1/saved/items/:id/restore', params: Id, response: SavedItemResponse, auth: true }),
   /** A fifth label is 409 LABEL_LIMIT. */
   newLabel: route({ method: 'POST', path: '/v1/saved/labels', body: NewLabelBody, response: SavedLabelResponse, auth: true }),
   changeLabel: route({ method: 'PATCH', path: '/v1/saved/labels/:id', params: Id, body: ChangeLabelBody, response: SavedLabelResponse, auth: true }),

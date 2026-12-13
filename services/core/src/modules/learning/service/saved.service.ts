@@ -11,6 +11,7 @@ import { SAVED, type Saved, type StoredItem, type StoredLabel } from '../reposit
 /** How many saves, changes and removals one doctor may send in a minute (a guard against a runaway app, not a product limit). */
 export const SAVED_WRITES_PER_MINUTE = 60;
 
+const atLimit = () => new AppError('SAVED_LIMIT', `You have ${SAVED_ITEMS_MAX} saved. Remove one to save another.`);
 const badLabel = () => new AppError('VALIDATION_FAILED', 'That label is not one of yours.', [{ path: 'labelId', message: 'not a label of yours in use' }]);
 
 /**
@@ -46,19 +47,14 @@ export class SavedService {
     }
     const { anchorId, title, topicTitle, version } = at.anchor;
     const item = { id, doctorId, kind: body.kind, topicSlug: body.topic, anchorId, fromBlock: body.kind === 'section' ? body.block! : null, topicTitle, title, line: body.line, labelId: body.labelId, topicVersion: version };
-    let done = await this.saved.save(item, SAVED_ITEMS_MAX, now);
-    // The limit is on what the doctor can see and remove: items of notes that are not live just now make no one wait.
-    if (done.kind === 'limit') {
-      const hidden = await this.hidden(doctorId);
-      if (hidden > 0) done = await this.saved.save(item, SAVED_ITEMS_MAX + hidden, now);
-    }
+    const done = await this.withRoom(doctorId, (max) => this.saved.save(item, max, now));
     switch (done.kind) {
       case 'conflict':
         throw new AppError('CONFLICT', 'That save belongs to something else.');
       case 'label':
         throw badLabel();
       case 'limit':
-        throw new AppError('SAVED_LIMIT', `You have ${SAVED_ITEMS_MAX} saved. Remove one to save another.`);
+        throw atLimit();
       case 'saved':
         return { item: await this.view(doctorId, done.item) };
     }
@@ -72,10 +68,32 @@ export class SavedService {
     return { item: await this.view(doctorId, done.item) };
   }
 
+  /** Can be undone ({@link restore}) until the doctor removes another item or saves this section or question again. */
   async remove(doctorId: string, id: string, now = new Date()): Promise<SavedRemovedResponse> {
     this.guard(doctorId, now);
-    await this.saved.remove(id, doctorId);
+    await this.saved.remove(id, doctorId, now);
     return { removed: true };
+  }
+
+  /**
+   * Undo of a remove (board SavedMoreStatesRemove: "Removed from Saved." with Undo). The item is back as it was, with
+   * its line, label and first-saved time, and in its old place in the list. The note is not asked: an item the note
+   * no longer has comes back too, as `changed`.
+   */
+  async restore(doctorId: string, id: string, now = new Date()): Promise<SavedItemResponse> {
+    this.guard(doctorId, now);
+    const done = await this.withRoom(doctorId, (max) => this.saved.restore(id, doctorId, max));
+    if (done.kind === 'absent') throw new AppError('NOT_FOUND', 'That can no longer be brought back.');
+    if (done.kind === 'limit') throw atLimit();
+    return { item: await this.view(doctorId, done.item) };
+  }
+
+  /** The limit is on what the doctor can see and remove: items of notes that are not live just now make no one wait. */
+  private async withRoom<T extends { kind: string }>(doctorId: string, write: (max: number) => Promise<T>): Promise<T> {
+    const done = await write(SAVED_ITEMS_MAX);
+    if (done.kind !== 'limit') return done;
+    const hidden = await this.hidden(doctorId);
+    return hidden > 0 ? write(SAVED_ITEMS_MAX + hidden) : done;
   }
 
   private guard(doctorId: string, now: Date): void {
