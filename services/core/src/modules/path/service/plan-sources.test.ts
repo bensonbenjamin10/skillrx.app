@@ -10,7 +10,7 @@ const map = (topics: ReturnType<typeof topic>[]) => ({ book: { slug: 'b', title:
 describe('what the planner is given: dates in the doctor’s zone, and the exact moments', () => {
   it('a topic carries the day and the moment its note was first published', () => {
     // 03:00 UTC on the 2nd is 08:30 on the 2nd in India; 20:00 UTC on the 1st is 01:30 on the 2nd there, which is
-    // still the reading day of the 1st (the day turns at 6 am).
+    // still the reading day of the 1st (the day turns at 4 am).
     const [t, night, always] = topicsOf(map([topic('a', 1, '2026-12-02T03:00:00.000Z'), topic('n', 2, '2026-12-01T20:00:00.000Z'), topic('b', 3, null)]), 'Asia/Kolkata');
     expect(t).toMatchObject({ slug: 'a', liveOn: '2026-12-02', liveAt: Date.parse('2026-12-02T03:00:00.000Z') });
     expect(night).toMatchObject({ slug: 'n', liveOn: '2026-12-01', liveAt: Date.parse('2026-12-01T20:00:00.000Z') });
@@ -61,7 +61,7 @@ describe('the plan follows the doctor’s reading day (R1-44)', () => {
   it('a doctor who reads late every night, all that Today shows, is never behind (review 4 H2)', () => {
     // 30 minutes a day and 14-minute notes: Today lays two a night. Opening it at 23:50, the second note ends at
     // 00:18. With a day that turned at midnight that note counted for the next day, and the count grew.
-    for (const opens of [21.5, 23 + 50 / 60, 25.5, 28.9]) {
+    for (const opens of [21.5, 23 + 50 / 60, 25.5, 26.9]) {
       const toc = book(40, 14);
       const started = ist(0, 9);
       const fins: Finish[] = [];
@@ -75,12 +75,39 @@ describe('the plan follows the doctor’s reading day (R1-44)', () => {
           clock += p.current.minutes / 60;
           fins.push({ topicSlug: p.current.slug, completedAt: ist(day, clock), readingSeconds: p.current.minutes * 60 });
         }
-        // Once the night's work is done, Today does not ask for a new day's reading until 6 am.
-        expect(planAt(started, 30, toc, fins, ist(day, 29.9)), `opening at ${opens}, 5:54 am after night ${day}`).toMatchObject({ status: 'doneToday', behind: 0 });
+        // Once the night's work is done, Today does not ask for a new day's reading until 4 am.
+        expect(planAt(started, 30, toc, fins, ist(day, 27.9)), `opening at ${opens}, 3:54 am after night ${day}`).toMatchObject({ status: 'doneToday', behind: 0 });
       }
       expect(fins, `opening at ${opens}`).toHaveLength(24);
       expect(planAt(started, 30, toc, fins, ist(12, 12)).behindAt).toEqual(Array.from({ length: 12 }, () => 0));
     }
+  });
+
+  it('a doctor who reads across dawn every morning, 05:50 to 06:20, is in one day and never behind (D-56)', () => {
+    /** Opens Today at `opens` each morning and reads all it lays; what Today said at noon, day by day. */
+    const mornings = (opens: number, days: number) => {
+      const toc = book(60, 14);
+      const started = ist(0, 9);
+      const fins: Finish[] = [];
+      const noon: number[] = [];
+      for (let day = 1; day <= days; day++) {
+        let clock = opens;
+        for (;;) {
+          const p = planAt(started, 30, toc, fins, ist(day, clock));
+          if (p.status !== 'ready' || !p.current) break;
+          clock += p.current.minutes / 60;
+          fins.push({ topicSlug: p.current.slug, completedAt: ist(day, clock), readingSeconds: p.current.minutes * 60 });
+        }
+        noon.push(planAt(started, 30, toc, fins, ist(day, 12)).behind);
+      }
+      return { noon, read: fins.length };
+    };
+    // With a day that turned at 6 am the second note ended in the next day: every other morning said All done, and
+    // the count grew by two every two days (PR 75's review, H1).
+    expect(mornings(5 + 50 / 60, 10)).toEqual({ noon: Array.from({ length: 10 }, () => 0), read: 20 });
+    // The limit that stays (path.md, the planner): a hard cut keeps the fault at its own hour. A doctor who reads
+    // from 3:50 to 4:20 every morning is split as the dawn reader was. Pinned so a change to it is seen.
+    expect(mornings(3 + 50 / 60, 10).noon).toEqual([0, 0, 2, 2, 4, 4, 6, 6, 8, 8]);
   });
 
   it('a doctor who signs up in the evening and reads only the taster is on pace the next morning (review 4 M3)', () => {
@@ -95,7 +122,7 @@ describe('the plan follows the doctor’s reading day (R1-44)', () => {
     }
   });
 
-  it('a doctor who signs up after midnight starts on the evening’s reading day, and owes nothing at 6 am', () => {
+  it('a doctor who signs up after midnight starts on the evening’s reading day, and owes nothing at 4 am', () => {
     const toc = book(25, 12);
     const started = ist(0, 25); // 1 am on the 2nd: the reading day of the 1st
     expect(planDates(started, TZ, ist(0, 25.5))).toMatchObject({ start: '2026-12-01', today: '2026-12-01' });

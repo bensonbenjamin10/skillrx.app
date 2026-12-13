@@ -1,23 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { composeSession, gotItInDays, LADDER, noteShare, pendingTurns, ratedCounts, readingDate, recallMinutes, recallOrder, schedule } from './recall';
 
-describe('recall: the reading day starts at 6 am in the doctor zone (as the meter)', () => {
-  it('in India, 5:59 am is still yesterday and 6:00 am is today', () => {
-    expect(readingDate(new Date('2026-12-11T00:29:59Z'), 'Asia/Kolkata')).toBe('2026-12-10');
-    expect(readingDate(new Date('2026-12-11T00:30:00Z'), 'Asia/Kolkata')).toBe('2026-12-11');
+describe('recall: the reading day starts at 4 am in the doctor zone (as the meter)', () => {
+  it('in India, 3:59 am is still yesterday and 4:00 am is today', () => {
+    expect(readingDate(new Date('2026-12-10T22:29:59Z'), 'Asia/Kolkata')).toBe('2026-12-10');
+    expect(readingDate(new Date('2026-12-10T22:30:00Z'), 'Asia/Kolkata')).toBe('2026-12-11');
+    // A doctor who reads from 5:50 to 6:20 every morning is in one day (D-56).
+    expect(['2026-12-11T00:20:00Z', '2026-12-11T00:50:00Z'].map((t) => readingDate(new Date(t), 'Asia/Kolkata'))).toEqual(['2026-12-11', '2026-12-11']);
     expect(readingDate(new Date('2026-12-11T18:29:00Z'), 'Asia/Kolkata')).toBe('2026-12-11'); // 23:59 IST
   });
   it('follows the zone, and an unknown zone is India', () => {
-    expect(readingDate(new Date('2026-12-11T10:30:00Z'), 'America/New_York')).toBe('2026-12-10'); // 05:30 EST, before 6 am
+    expect(readingDate(new Date('2026-12-11T08:30:00Z'), 'America/New_York')).toBe('2026-12-10'); // 03:30 EST, before 4 am
     expect(readingDate(new Date('2026-12-11T12:00:00Z'), 'America/New_York')).toBe('2026-12-11');
     expect(readingDate(new Date('2026-12-11T00:30:00Z'), 'Mars/Olympus')).toBe('2026-12-11');
   });
-  it('cuts at 6 am in a zone 45 minutes off the hour, and across a summer-time change', () => {
-    expect(readingDate(new Date('2026-12-11T00:14:59Z'), 'Asia/Kathmandu')).toBe('2026-12-10'); // 05:59 there
-    expect(readingDate(new Date('2026-12-11T00:15:00Z'), 'Asia/Kathmandu')).toBe('2026-12-11');
-    // London, the night the clocks go forward (29 March 2026): 05:30 BST is 04:30 UTC.
-    expect(readingDate(new Date('2026-03-29T04:30:00Z'), 'Europe/London')).toBe('2026-03-28');
-    expect(readingDate(new Date('2026-03-29T05:00:00Z'), 'Europe/London')).toBe('2026-03-29');
+  it('cuts at 4 am in a zone 45 minutes off the hour, and across a summer-time change', () => {
+    expect(readingDate(new Date('2026-12-10T22:14:59Z'), 'Asia/Kathmandu')).toBe('2026-12-10'); // 03:59 there
+    expect(readingDate(new Date('2026-12-10T22:15:00Z'), 'Asia/Kathmandu')).toBe('2026-12-11');
+    // London, the night the clocks go forward (29 March 2026): 03:30 BST is 02:30 UTC.
+    expect(readingDate(new Date('2026-03-29T02:30:00Z'), 'Europe/London')).toBe('2026-03-28');
+    expect(readingDate(new Date('2026-03-29T03:00:00Z'), 'Europe/London')).toBe('2026-03-29');
   });
 });
 

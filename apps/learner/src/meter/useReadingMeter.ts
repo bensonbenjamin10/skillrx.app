@@ -39,7 +39,7 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
     setMeter(next);
   }, []);
 
-  /** Reads the meter again (a new reading day at 6 am, the app back in front, a refusal from the server). */
+  /** Reads the meter again (a new reading day at 4 am, the app back in front, a refusal from the server). */
   const refresh = useCallback(async () => {
     try {
       await apply((await client.billing.topicMeter({ slug })).meter);
@@ -83,7 +83,7 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
   // Leaving sends what was read since the last beat.
   useEffect(() => () => void send(), [send]);
 
-  // At the limit, free time comes back at `resetsAt` (6 am in the doctor's zone): read the meter again then, and
+  // At the limit, free time comes back at `resetsAt` (4 am in the doctor's zone): read the meter again then, and
   // whenever the app or tab comes back to the front, so the reader leaves the limit without a reload.
   const resetsAt = meter?.state === 'limit' ? meter.resetsAt : null;
   useEffect(() => {

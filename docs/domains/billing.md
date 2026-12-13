@@ -12,7 +12,7 @@ meter and on access: the app shows what it is told.
 | --- | --- | --- |
 | `meter.freeMinutesPerDay` | 15 | Benson, 11 Dec 2026. Env `FREE_READING_MINUTES` overrides it without a code change. 0 is allowed (no free reading: the meter is at its limit from the first beat), and `GET /v1/plans` says 0; the app then words the limit and the plans without a number. |
 | `meter.lastMinutes` | 5 | `lastFive` starts at this many minutes left (canon 07: the meter shows in the reader only then). |
-| `meter.dayStartsAtHour` | 6 (contracts `DAY_START_HOUR`, shared with recall, the reminder and the plan) | A reading day runs 6 am to 6 am in the doctor's zone (board "Limit": "free time comes back tomorrow at 6 am"). |
+| `meter.dayStartsAtHour` | 4 (contracts `DAY_START_HOUR`, shared with recall, the reminder and the plan) | A reading day runs 4 am to 4 am in the doctor's zone (4 am since 13 Dec 2026, Benson, D-56; 6 am before. The board "Limit" draws "free time comes back tomorrow at 6 am": the app words the hour from the server's `resetsAt`). A day already open when the hour changed runs to its own end; the next starts there and ends at 4 am (`nextDay`), so no doctor gets a second day. |
 | `plans` | Yearly ₹3,999 (recommended, "Best value"), Monthly ₹499 | Placeholder prices (Benson, R1-09). Web checkout charges exactly this. Each plan lists its `storeProductIds` (placeholders `skillrx_yearly`, `skillrx_monthly`): a store event names one. |
 | `checkout` | name "SkillRx", a description line | What the web checkout shows. |
 
@@ -75,11 +75,11 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   doctor's beats run under one advisory lock (namespace 1101), so two devices or parallel requests cannot double
   count. The day's usage never passes its allowance.
 - **Counted from the day's start.** A day's first charge counts from no earlier than the day's `starts_at` (a beat at
-  6:00:20 counts 20 s, not a minute).
+  4:00:20 counts 20 s, not a minute).
 - **Reading days in the doctor's zone, at least 20 h long.** The zone is path's (`DoctorZoneService`, India when the
   device never sent one). A day is fixed when it opens (`starts_at`, `ends_at`); a new one starts no earlier than the
   last one ended, and ends at the start hour in the (new) zone but **at least 20 h after it starts**, running on to
-  the following 6 am when the next one is closer (`domain/day.ts` `nextDay`, `MIN_DAY_HOURS`). So day starts are at
+  the following 4 am when the next one is closer (`domain/day.ts` `nextDay`, `MIN_DAY_HOURS`). So day starts are at
   least 20 h apart: hopping the profile's zone earns at most one free credit per 20 h (unit test: ten days of hourly
   hops), and a traveller from Delhi to New York gets one long day, then New York days.
 - **Exempt and unlimited are not counted.** The taster (`TasterService.isTaster`) is `exempt`; a doctor with an
@@ -185,7 +185,7 @@ limit it first saves the block on the reading line and waits, so the server hold
 save or an answer is the limit, never a failure to retry: the pick goes back, the meter is read again and the plans
 open. The warm-up is hidden when nothing in the note is open. The top bar reads "0 min free left" (board "Limit").
 The meter is read again at `resetsAt` and whenever the app or tab comes back to the front, so the reader leaves the
-limit after 6 am without a reload. Any touch in the note or the explanation (answers, algorithm steps, tabs) counts
+limit after 4 am without a reload. Any touch in the note or the explanation (answers, algorithm steps, tabs) counts
 as reading, like a scroll. After the last open block: "You finished this block. Your free
 time ends here." and the plans (board "Limit" as a bottom sheet on phones; "Plans, web" as a centred dialog on tablet
 and web, the one `Sheet` primitive from `sheetLayoutFor` in the layout seam). **Subscribe (R1-09):** on the web, "Continue with Yearly" asks

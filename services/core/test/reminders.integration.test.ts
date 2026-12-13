@@ -63,7 +63,7 @@ const hourIn = (t: Date, tz: string) => Number(hhmm(t, tz).slice(0, 2));
 /** The clock every tick reads: the real minute, so Today plans against the doctors' real finishes. */
 const T0 = new Date(Math.floor(Date.now() / MIN) * MIN);
 const at = (minutes: number) => new Date(T0.getTime() + minutes * MIN);
-/** A zone where it is mid-day now, so three hours either way cross neither midnight nor the 6 am day turn. */
+/** A zone where it is mid-day now, so three hours either way cross neither midnight nor the 4 am day turn. */
 const calm = ['Asia/Kolkata', 'Europe/London', 'America/Los_Angeles', 'Asia/Tokyo', 'America/Sao_Paulo', 'Australia/Sydney'].find((z) => {
   const h = hourIn(T0, z);
   return h >= 10 && h <= 19;

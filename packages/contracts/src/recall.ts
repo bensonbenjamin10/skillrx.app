@@ -50,7 +50,7 @@ export const RecallCard = z.object({
 export type RecallCard = z.infer<typeof RecallCard>;
 
 /**
- * Today's recall, one session per doctor and reading day (a day starts at 6 am in the doctor's zone, as the meter's).
+ * Today's recall, one session per doctor and reading day (a day starts at 4 am in the doctor's zone, as the meter's).
  * `sessionId` is stable for the day (null when nothing is due); `cards` are the ones still to rate, in order (a card
  * rated `forgot` is appended to the end again, at most twice per session). Only cards that can be asked count: a card
  * of a withdrawn topic, a suspended card and a retired card are held back (not in `cards`, `total` or `minutes`).

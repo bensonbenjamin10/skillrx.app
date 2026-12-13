@@ -31,7 +31,7 @@ export interface Aside {
 
 export interface RecallRun {
   sessionId: string | null;
-  /** The session's reading day: a rating after it has turned (6 am) is a late one, and puts no card back. */
+  /** The session's reading day: a rating after it has turned (4 am) is a late one, and puts no card back. */
   date: string;
   /** Ratings the server had recorded in this session before this screen opened (a reload, another device), oldest first. */
   earlier: RecallRated[];

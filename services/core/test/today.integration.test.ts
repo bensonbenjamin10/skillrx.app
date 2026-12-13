@@ -262,7 +262,7 @@ describe('a resident goes from onboarding through the taster and the first win t
   it('a finish at 1:30 am counts for the evening before, on the week strip as in the plan (R1-44)', async () => {
     const me = (await call('GET', '/v1/me')).json.id as string;
     const tz = 'Asia/Kolkata';
-    // 1:30 am, ten days ago: the reading day (it turns at 6 am) is the calendar day before.
+    // 1:30 am, ten days ago: the reading day (it turns at 4 am) is the calendar day before.
     const morning = addDays(readingDate(new Date(), tz), -10);
     const evening = addDays(morning, -1);
     await sql`update learning.completions set completed_at = ${`${morning}T01:30:00+05:30`}::timestamptz where doctor_id = ${me} and topic_slug = 'infective-endocarditis'`;
