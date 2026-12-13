@@ -173,10 +173,19 @@ every number:
        the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and lowering it shrinks a
        gap. Fixing this needs the days the daily time changed on (a row per change, as `path.goal_changes` keeps
        for a switch).
-     - **Any cut of the day has an edge.** A doctor who looks at Today only in the minutes before 6 am sees the
-       day that is ending ("All done for today" if they read the evening before) and, if they do not look again
-       after 6, reads nothing on the new day. The exam's "days to go" counts reading days too, so before 6 am on
-       the day of the exam it still says 1 day to go.
+     - **A doctor who reads across 6 am every morning is shown behind** (review of PR 75, H1; open, Benson's
+       choice). Opening Today at 05:50 at 30 minutes a day with 14-minute notes, both notes end after 6:00 and
+       count for the new day; the next morning at 05:50 Today says "All done for today", the doctor reads nothing,
+       and that day passes unread: 2 topics behind every second day, though they did what Today said at every
+       look. It is the fault R1-44 fixed for the reader past midnight, moved to the hour the day now turns at
+       (before R1-44 this doctor was level and the night reader was not). The ways out: turn the day at an hour
+       fewer doctors read through (4 am), for the meter, recall and the reminder too; or never turn the day in
+       the middle of a sitting.
+     - The exam's "days to go" counts reading days for a date the doctor set, so before 6 am on the day of the
+       exam it still says 1 day to go. A date Rx set from the calendar moves on to the next sitting at midnight in
+       India, as before (`freshen`), while Today still shows the evening's day until 6.
+     - The Switch history says when a goal was changed by the calendar date ("changed 5 Dec" for a change at 1 am),
+       though the plan it started counts from the evening's reading day.
      - The planner sees only finished notes, never a half-read one. A note longer than the daily time keeps Today
        `ready` on the days it takes, and the day the reading ends moves out by a day each day until it is
        finished. If it takes the doctor a day more than the estimate, they are one topic behind from then on,

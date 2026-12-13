@@ -1,3 +1,4 @@
+import { DAY_START_HOUR } from '@skillrx/contracts';
 import { z } from 'zod';
 
 /**
@@ -35,7 +36,8 @@ export const BillingConfig = z.object({
 export type BillingConfig = z.infer<typeof BillingConfig>;
 
 export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
-  meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: 6 },
+  // One reading day for the meter, recall, the reminder and the plan: the hour is the contracts' own.
+  meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: DAY_START_HOUR },
   plans: [
     { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value', storeProductIds: ['skillrx_yearly'] },
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time', storeProductIds: ['skillrx_monthly'] },
