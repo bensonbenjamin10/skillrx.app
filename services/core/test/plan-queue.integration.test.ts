@@ -43,6 +43,8 @@ const storeEvent = (doctorId: string, ref: string, over: Partial<StoreEvent>): S
   sandbox: false,
   transferredFrom: [],
   transferredTo: [],
+  store: null,
+  summary: {},
   ...over,
 });
 const store = (e: StoreEvent, now: Date) => repo.applyStore(e, 'monthly', now, rec(e.doctorId, e.ref, 'revenuecat'));

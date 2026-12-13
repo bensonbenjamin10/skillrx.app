@@ -1,0 +1,2 @@
+ALTER TABLE "billing"."entitlements" ADD COLUMN "store" text;--> statement-breakpoint
+ALTER TABLE "billing"."entitlements" ADD CONSTRAINT "entitlements_store_ck" CHECK ("billing"."entitlements"."store" is null or "billing"."entitlements"."store" in ('app_store', 'play_store'));

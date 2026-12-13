@@ -126,6 +126,11 @@ export const entitlements = billing.table(
     source: text('source').notNull(),
     /** The purchase it stands for: the web order id, or the store's original transaction id. */
     externalRef: text('external_ref'),
+    /**
+     * Store plans: which store it was bought in ('app_store', 'play_store'), as the store's events say, so the app can
+     * tell the doctor where to cancel it. Null for web and support plans, and for a store plan whose events never said.
+     */
+    store: text('store'),
     willRenew: boolean('will_renew').notNull().default(false),
     /**
      * Web plans: the day of the month the doctor's queue of plans runs on, so 31 Jan → 28 Feb → 31 Mar (each period is
@@ -141,6 +146,7 @@ export const entitlements = billing.table(
     uniqueIndex('entitlements_source_ref_uq').on(t.source, t.externalRef),
     check('entitlements_status_ck', sql`${t.status} in ('active', 'cancelled', 'expired', 'refunded')`),
     check('entitlements_source_ck', sql`${t.source} in ('store', 'web', 'grant')`),
+    check('entitlements_store_ck', sql`${t.store} is null or ${t.store} in ('app_store', 'play_store')`),
     check('entitlements_anchor_ck', sql`${t.anchorDay} is null or ${t.anchorDay} between 1 and 31`),
   ],
 );
@@ -174,7 +180,9 @@ export const checkouts = billing.table(
 
 /**
  * Every webhook event received from the payment gateway or the store, once per (provider, event id): a redelivery is
- * recorded once and applied once. `outcome` says what it did ('granted', 'extended', 'ignored', ...).
+ * recorded once and applied once. `outcome` says what it did ('granted', 'extended', 'ignored', ...). `payload` is
+ * not the vendor's body: it holds the few fields the adapter keeps (ids, amounts, times, statuses), never a person's
+ * contact, email, payment instrument, app user ids or attributes, because this record outlives the doctor's account.
  */
 export const paymentEvents = billing.table(
   'payment_events',

@@ -1,15 +1,18 @@
 import type { PlanPeriod } from '@skillrx/contracts';
 import type { ActiveEntitlement } from '../domain/model';
-import type { StoreEvent } from '../domain/subscription';
+import type { EventSummary, StoreEvent } from '../domain/subscription';
 
-/** A webhook event to record once per (provider, event id), with the vendor's payload as it came. */
+/**
+ * A webhook event to record once per (provider, event id). `payload` is the adapter's summary of it (ids, amounts,
+ * times, statuses), never the vendor's body: the record is kept after the doctor's account is deleted.
+ */
 export interface RecordedEvent {
   provider: 'razorpay' | 'dev' | 'revenuecat';
   eventId: string;
   type: string;
   doctorId: string | null;
   ref: string | null;
-  payload: unknown;
+  payload: EventSummary;
 }
 
 export interface StoredCheckout {
@@ -27,6 +30,12 @@ export interface StoredCheckout {
 
 /** What a refund or a lost dispute did: the plan ended, or not (a partial refund, another payment of the order). */
 export type Reversal = 'ended' | 'partial_refund' | 'other_payment' | 'unknown_order';
+
+/**
+ * What a proof of payment did to its order. `erased`: paid, but the doctor's account is gone, so no plan was opened.
+ * `already_other`: the order was paid before by another payment, so this one is a second charge.
+ */
+export type WebGrant = 'granted' | 'already' | 'already_other' | 'unknown_order' | 'erased';
 
 /** `duplicate`: the event was recorded before, so nothing was applied again. */
 export type Applied<T extends string> = T | 'duplicate';
@@ -57,8 +66,11 @@ export interface Entitlements {
   /**
    * Marks the order paid and grants its plan for one `period` from `now` (or from the end of the doctor's open plans,
    * on their anchor day), once. Called only for a captured payment: `already` when the order was paid before (by the checkout's result or the webhook, whichever came first).
+   * `already_other` when it was paid by a different payment than this one (money taken twice). `doctorGone` (the
+   * account no longer exists): the order is still marked paid, because the money did arrive, but no plan is written;
+   * `erased`.
    */
-  grantWeb(input: { orderId: string; paymentId: string; period: PlanPeriod; now: Date; event?: RecordedEvent }): Promise<Applied<'granted' | 'already' | 'unknown_order'>>;
+  grantWeb(input: { orderId: string; paymentId: string; period: PlanPeriod; now: Date; event?: RecordedEvent; doctorGone?: boolean }): Promise<Applied<WebGrant>>;
   /** A payment in progress or failed. Never moves a paid order back. */
   markCheckout(input: { orderId: string; status: 'pending' | 'failed'; event?: RecordedEvent }): Promise<Applied<'updated' | 'unchanged'>>;
   /**
@@ -70,8 +82,16 @@ export interface Entitlements {
   /** Records an event that changes nothing (a type we do not act on). */
   record(event: RecordedEvent, outcome: string): Promise<Applied<'recorded'>>;
 
-  /** Applies a store event to the subscription it names (domain/subscription.ts `applyStoreEvent`), once. */
-  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent): Promise<Applied<string>>;
+  /** The doctor who holds the store subscription `ref` (a transfer may have moved it); null when we hold none. */
+  storeOwner(ref: string): Promise<string | null>;
+  /**
+   * Applies a store event to the subscription it names (domain/subscription.ts `applyStoreEvent`), once. `ownerGone`
+   * (the doctor it is, or would be, held for has no account): the subscription is written and kept true to the store
+   * all the same. It is the record of what the store charges, it opens nothing for anybody (no one can sign in as
+   * that id again), and a transfer to the person's new account moves it as it stands. Only the outcome differs: a
+   * subscription first written for such an id is `erased`, not `granted`.
+   */
+  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent, ownerGone?: boolean): Promise<Applied<string>>;
   /**
    * The store moved purchases between app users: the store plans of `from` now belong to `to`, under every lock (review
    * M5), with the transfer's time `at` as their last event, so an older event for `from` is stale. Nothing else moves a

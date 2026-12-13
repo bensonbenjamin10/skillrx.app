@@ -45,8 +45,8 @@ export class BillingWebhooksController {
 
   @Post(r.paymentWebhook.path)
   @HttpCode(200)
-  async payment(@Req() req: FastifyRequest, @Body() body: unknown): Promise<{ received: true }> {
-    await this.hooks.payment(rawBodyOf(req), req.headers, body);
+  async payment(@Req() req: FastifyRequest): Promise<{ received: true }> {
+    await this.hooks.payment(rawBodyOf(req), req.headers);
     return { received: true };
   }
 

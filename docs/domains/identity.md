@@ -34,6 +34,9 @@ with `@CurrentDoctor()`, all from `modules/identity`'s index.
 Rx's daily reminder (engagement, R1-13) addresses and reaches a doctor through `DirectoryService.contactOf(id)`: their
 E.164 phone (for WhatsApp) and the first word of their display name (null before they gave one).
 
+Billing asks `DirectoryService.exists(id)` before it makes an order, captures a payment or opens a plan: false for an
+id that is no doctor, which is what a deleted account's id is (`billing.md`, "An account that is gone").
+
 Where Rx names a doctor to others (a note's trust line, `content.md`), it uses `DirectoryService.publicName(id)` from
 identity's index, never identity's tables: the display name the doctor chose, then `, ` and the credentials, if any
 ("A. Rao, MD"); `null` until they have a display name. Credentials are set **only by an admin**, through the admin

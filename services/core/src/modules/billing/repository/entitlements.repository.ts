@@ -4,8 +4,8 @@ import { checkouts, entitlements, paymentEvents } from '@skillrx/db/schema/billi
 import { and, asc, count, desc, eq, gt, gte, inArray, lt, lte, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { ActiveEntitlement } from '../domain/model';
-import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent } from '../domain/subscription';
-import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout } from './entitlements';
+import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent, type StoreName } from '../domain/subscription';
+import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout, WebGrant } from './entitlements';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
@@ -175,7 +175,7 @@ export class DrizzleEntitlements implements Entitlements {
     return !!r;
   }
 
-  grantWeb(input: { orderId: string; paymentId: string; period: 'month' | 'year'; now: Date; event?: RecordedEvent }): Promise<Applied<'granted' | 'already' | 'unknown_order'>> {
+  grantWeb(input: { orderId: string; paymentId: string; period: 'month' | 'year'; now: Date; event?: RecordedEvent; doctorGone?: boolean }): Promise<Applied<WebGrant>> {
     return this.handle.db.transaction(async (tx) => {
       const [c] = await tx.select().from(checkouts).where(eq(checkouts.orderId, input.orderId)).limit(1);
       if (!(await firstTime(tx, input.event, 'received'))) return 'duplicate';
@@ -191,8 +191,15 @@ export class DrizzleEntitlements implements Entitlements {
         .where(and(eq(checkouts.orderId, input.orderId), inArray(checkouts.status, ['open', 'pending', 'failed'])))
         .returning({ orderId: checkouts.orderId });
       if (!flipped.length) {
-        await setOutcome(tx, input.event, 'already');
-        return 'already';
+        // Paid before. By another payment than this one: a second charge of the same order, said so for the refund.
+        const outcome = c.paymentId !== null && c.paymentId !== input.paymentId ? 'already_other' : 'already';
+        await setOutcome(tx, input.event, outcome);
+        return outcome;
+      }
+      // The account is gone: the money did arrive (the order is paid, so a refund finds it), but no plan opens.
+      if (input.doctorGone) {
+        await setOutcome(tx, input.event, 'erased');
+        return 'erased';
       }
       const { start, end, anchorDay } = webPeriod(input.now, await tail(tx, c.doctorId, input.now), input.period);
       await tx.insert(entitlements).values({
@@ -266,7 +273,12 @@ export class DrizzleEntitlements implements Entitlements {
     return this.handle.db.transaction(async (tx) => ((await firstTime(tx, event, outcome)) ? 'recorded' : 'duplicate'));
   }
 
-  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent): Promise<Applied<string>> {
+  async storeOwner(ref: string): Promise<string | null> {
+    const [r] = await this.handle.db.select({ doctorId: entitlements.doctorId }).from(entitlements).where(and(eq(entitlements.source, 'store'), eq(entitlements.externalRef, ref))).limit(1);
+    return r?.doctorId ?? null;
+  }
+
+  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent, ownerGone = false): Promise<Applied<string>> {
     const doctorId = event.doctorId!;
     const ref = event.ref!;
     return this.handle.db.transaction(async (tx) => {
@@ -276,7 +288,7 @@ export class DrizzleEntitlements implements Entitlements {
       // The event's doctor and the plan's owner (a transfer may have moved it), in one order, as `transferStore` does.
       for (const d of [...new Set([doctorId, (await owner()) ?? doctorId])].sort()) await lock(tx, d);
       const [row] = await tx.select().from(entitlements).where(and(eq(entitlements.source, 'store'), eq(entitlements.externalRef, ref))).limit(1);
-      const current = row ? { ...row, status: row.status as EntitlementStatus } : null;
+      const current = row ? { ...row, status: row.status as EntitlementStatus, store: row.store as StoreName | null } : null;
       const r = applyStoreEvent(current, event, plan, now);
       if (r.change === 'none') {
         await setOutcome(tx, record, r.why);
@@ -285,8 +297,10 @@ export class DrizzleEntitlements implements Entitlements {
       // Only a TRANSFER moves a plan between doctors: an event naming another doctor never takes it back (review L3).
       if (row) await tx.update(entitlements).set({ ...r.next, updatedAt: now }).where(eq(entitlements.id, row.id));
       else await tx.insert(entitlements).values({ doctorId, ...r.next, updatedAt: now, source: 'store', externalRef: ref, createdAt: now });
-      await setOutcome(tx, record, r.outcome);
-      return r.outcome;
+      // Written for an account that is gone too: it opens nothing for anybody, and a transfer can move it (PR 71 review M1).
+      const outcome = !row && ownerGone ? 'erased' : r.outcome;
+      await setOutcome(tx, record, outcome);
+      return outcome;
     });
   }
 

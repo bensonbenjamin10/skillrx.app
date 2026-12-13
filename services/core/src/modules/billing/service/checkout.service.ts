@@ -2,7 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { CheckoutResponse, CheckoutStatusResponse, Entitlement, EntitlementResponse, VerifyPaymentBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { ENTITLEMENTS, type Entitlements, type StoredCheckout } from '../repository/entitlements';
+import { DirectoryService } from '../../identity';
+import { ENTITLEMENTS, type Applied, type Entitlements, type RecordedEvent, type StoredCheckout, type WebGrant } from '../repository/entitlements';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { PAYMENTS, type GatewayPayment, type PaymentsPort } from './payments';
 
@@ -28,6 +29,7 @@ export class CheckoutService {
     @Inject(ENTITLEMENTS) private readonly store: Entitlements,
     @Inject(BILLING_CONFIG) private readonly config: BillingConfig,
     @Inject(PAYMENTS) private readonly payments: PaymentsPort | null,
+    @Inject(DirectoryService) private readonly directory: Pick<DirectoryService, 'exists'>,
   ) {}
 
   async entitlement(doctorId: string, now = new Date()): Promise<EntitlementResponse> {
@@ -36,6 +38,8 @@ export class CheckoutService {
   }
 
   async start(doctorId: string, planId: string, now = new Date()): Promise<CheckoutResponse> {
+    // A token outlives a deleted account by a few minutes: no order is made for a doctor who is gone.
+    if (!(await this.directory.exists(doctorId))) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
     const gateway = this.gateway();
     const plan = this.config.plans.find((p) => p.id === planId);
     if (!plan) throw new AppError('NOT_FOUND', 'No such plan.');
@@ -91,6 +95,11 @@ export class CheckoutService {
       log.warn('PAYMENT_MISMATCH', 'payment is not this order’s at its price', { via });
       return 'not_paid';
     }
+    if (held.status === 'authorized' && !(await this.directory.exists(c.doctorId))) {
+      // Not captured by us: the gateway returns an authorised payment that nobody captures, after its own window.
+      log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was authorised for an account that is gone; not captured', { orderId: c.orderId, paymentId, via, captured: false });
+      return 'not_paid';
+    }
     if (held.status === 'authorized' && !(await gateway.capture({ paymentId, amountPaise: c.amountPaise, currency: c.currency }))) {
       log.warn('PAYMENT_CAPTURE_FAILED', 'authorised payment could not be captured yet', { via });
       await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
@@ -100,9 +109,25 @@ export class CheckoutService {
       if (held.status === 'created') await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
       return held.status === 'created' ? 'pending' : 'not_paid';
     }
-    const r = await this.store.grantWeb({ orderId: c.orderId, paymentId, period: this.periodOf(c.plan), now });
+    // `erased` and a second payment are settled too: the order is paid and stays so (support refunds the money).
+    return (await this.grant(c, paymentId, now, via)) === 'granted' ? 'granted' : 'already';
+  }
+
+  /**
+   * A captured payment of this order: marks it paid and opens its plan, once (the checkout's result, the status check
+   * and the gateway's webhook all end here). When the doctor's account is gone the order is paid and no plan opens:
+   * `PAYMENT_FOR_ERASED_DOCTOR` names the order so that support refunds it. A captured payment of an order that
+   * another payment paid before is a second charge: `PAYMENT_SECOND_CAPTURE` names it for the refund.
+   */
+  async grant(c: StoredCheckout, paymentId: string, now: Date, via: string, event?: RecordedEvent): Promise<Applied<WebGrant>> {
+    const doctorGone = !(await this.directory.exists(c.doctorId));
+    const r = await this.store.grantWeb({ orderId: c.orderId, paymentId, period: this.periodOf(c.plan), now, event, doctorGone });
     if (r === 'granted') log.info('ENTITLEMENT_GRANTED', 'web plan granted', { plan: c.plan, via });
-    return r === 'granted' ? 'granted' : 'already';
+    // The check is read outside the plan's transaction: an account that ended while the plan was written is said too.
+    const erased = r === 'erased' || (r === 'granted' && !(await this.directory.exists(c.doctorId)));
+    if (erased) log.error('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was captured for an account that is gone: refund it', { orderId: c.orderId, paymentId, via, captured: true, plan: r === 'granted' });
+    if (r === 'already_other') log.error('PAYMENT_SECOND_CAPTURE', 'a second payment of a paid order was captured: refund it', { orderId: c.orderId, paymentId, via });
+    return r;
   }
 
   /**
