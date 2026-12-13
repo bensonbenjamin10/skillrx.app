@@ -20,6 +20,47 @@ export const books = content.table('books', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * A numbered part of a book, with its name as printed ("Part 5: Infectious Diseases"). Parts and sections are written
+ * only by the import of the book's reviewed contents file (R1-94), never one at a time.
+ */
+export const bookParts = content.table(
+  'book_parts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    bookId: uuid('book_id').notNull().references(() => books.id),
+    number: integer('number').notNull(),
+    title: text('title').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    unique('book_parts_book_number_uq').on(t.bookId, t.number),
+    // What a chapter's key points at, so a chapter's part is always a part of the chapter's own book.
+    unique('book_parts_id_book_uq').on(t.id, t.bookId),
+    check('book_parts_number_ck', sql`${t.number} >= 1`),
+  ],
+);
+
+/** A numbered section inside a part ("Section 2: Clinical Syndromes"). Half of Harrison's parts have none. */
+export const bookSections = content.table(
+  'book_sections',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    partId: uuid('part_id').notNull().references(() => bookParts.id),
+    number: integer('number').notNull(),
+    title: text('title').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    unique('book_sections_part_number_uq').on(t.partId, t.number),
+    // What a chapter's key points at, so a chapter's section is always a section of the chapter's own part.
+    unique('book_sections_id_part_uq').on(t.id, t.partId),
+    check('book_sections_number_ck', sql`${t.number} >= 1`),
+  ],
+);
+
 export const chapters = content.table(
   'chapters',
   {
@@ -27,16 +68,29 @@ export const chapters = content.table(
     bookId: uuid('book_id').notNull().references(() => books.id),
     number: integer('number').notNull(),
     title: text('title').notNull(),
-    /** The part of the book the chapter sits in ("Infectious diseases"): the Library groups by it. Null: not set yet. */
+    /**
+     * The part's name as text: what the Library built in R1-36, the Path and Your weeks group by. The contents import
+     * writes the printed part name here too. It goes once those read `part_id` (and a stored "first" of kind part,
+     * which names its part by this text, is re-keyed by part number).
+     */
     part: text('part'),
+    /** The numbered part and section the chapter sits in; null until the book's contents are imported. */
+    partId: uuid('part_id'),
+    sectionId: uuid('section_id'),
     pageFrom: integer('page_from').notNull(),
+    /** Null: open-ended (the book's last chapter, or a chapter saved before its end was known). */
     pageTo: integer('page_to'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     unique('chapters_book_number_uq').on(t.bookId, t.number),
     check('chapters_pages_ck', sql`${t.pageFrom} >= 1 and (${t.pageTo} is null or ${t.pageTo} >= ${t.pageFrom})`),
+    foreignKey({ name: 'chapters_part_fk', columns: [t.partId, t.bookId], foreignColumns: [bookParts.id, bookParts.bookId] }),
+    foreignKey({ name: 'chapters_section_fk', columns: [t.sectionId, t.partId], foreignColumns: [bookSections.id, bookSections.partId] }),
+    // A composite key with a null in it is not checked at all, so a section never stands without its part.
+    check('chapters_section_part_ck', sql`${t.sectionId} is null or ${t.partId} is not null`),
+    index('chapters_part_idx').on(t.partId, t.number),
   ],
 );
 
@@ -93,6 +147,14 @@ export const topicVersions = content.table(
     draftingModel: text('drafting_model').notNull(),
     draftedAt: timestamp('drafted_at', { withTimezone: true }).notNull(),
     reviewModel: text('review_model'),
+    /**
+     * What lists read of the document without opening it (R1-93): its `topic` object, its level-1 headings in order,
+     * and how many quick checks it has. Written with the document, by the one function that derives them. Null on a
+     * row written before these columns; a fill sets those, and a reader derives them meanwhile.
+     */
+    meta: jsonb('meta'),
+    outline: jsonb('outline'),
+    checks: integer('checks'),
     /** The admin who last wrote the draft. */
     editedBy: uuid('edited_by').notNull(),
     /**
