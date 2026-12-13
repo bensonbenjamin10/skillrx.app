@@ -13,6 +13,12 @@ import type { FirstChoice } from './first';
 export interface SetDay {
   date: string;
   minutes: number;
+  /**
+   * A day longer than the daily time, once Today has laid it: its minutes are then the day's for good, whatever the
+   * doctor buys or lets lapse later. A longer day gone by without it was laid on no screen, and is judged as an
+   * ordinary day (`minutesByDate`).
+   */
+  laid?: true;
 }
 /** What the doctor asked to read first from a reading date on; null: they cleared it. */
 export interface FirstEntry {
@@ -27,7 +33,7 @@ export interface DailyWas {
 
 /** The settings as they are kept (`path.plan_settings`). */
 export interface StoredWeeks {
-  /** In date order, one entry a date; days gone by are kept. */
+  /** In date order, one entry a date; days gone by are kept (see `daysAfter` for how long). */
   days: SetDay[];
   /** Oldest first. The last one is the doctor's choice now. */
   firsts: FirstEntry[];
@@ -43,16 +49,19 @@ export const NO_WEEKS: StoredWeeks = { days: [], firsts: [], dailyHistory: [], p
 export interface WeeksContext {
   /** The doctor's reading day today. */
   today: string;
+  /** The first day of the plan in force. */
+  start: string;
   exam: string;
   dailyMinutes: number;
   /** The most minutes a day may hold for this doctor (free reading); null: no limit. */
   limit: number | null;
 }
 
-/** Days gone by are kept this long: longer than the streak looks back, and a plan older than this is judged without them. */
+/**
+ * Days gone by are kept from the start of the plan in force (it judges every day since then by them), and for this
+ * long at least (the streak looks back over days off).
+ */
 const KEEP_DAYS = 366;
-/** The most choices of what is first, and changes of the daily time, that are kept (the oldest go first). */
-const KEPT_ENTRIES = 120;
 
 /** The most a doctor on free reading may raise a day to: their daily time, or the free reading time when that is longer. */
 export const freeLimit = (freeMinutesPerDay: number, dailyMinutes: number): number => Math.max(freeMinutesPerDay, dailyMinutes);
@@ -83,6 +92,9 @@ export const sameFirst = (a: WeeksFirst | null, b: WeeksFirst | null): boolean =
 type Days = Pick<WeeksContext, 'today' | 'exam' | 'dailyMinutes'>;
 const ahead = (s: StoredWeeks, c: Days): SetDay[] => s.days.filter((d) => d.date > c.today && d.date <= c.exam && d.minutes !== c.dailyMinutes);
 
+/** The minutes a date held in the settings before the doctor's last write (what an Undo puts back); 0 when it was not set. */
+const heldBefore = (s: StoredWeeks, date: string): number => s.previous?.days.find((r) => r.from <= date && date <= r.to)?.minutes ?? 0;
+
 /** The settings as the doctor's app is given them: the set days from tomorrow on, and what is first now. */
 export const settingsOf = (s: StoredWeeks, c: Days): WeeksSettings => ({ days: runsOf(ahead(s, c)), first: firstNow(s) });
 
@@ -112,8 +124,10 @@ export type DaysRefusal = { code: 'VALIDATION_FAILED' | 'NEEDS_SUBSCRIPTION'; me
 /**
  * The kept days after a write. The body says every set day from tomorrow on: a date it leaves out is cleared, a date
  * on or before today is left as it is kept (`skipped`), and a day set to the daily time is an ordinary day and is not
- * kept. A doctor with a limit may not raise a day above it; a day already kept above it may stay (it is laid at the
- * limit while the limit holds).
+ * kept. A doctor with a limit may not raise a day above it; a day kept above it may stay or come down (it is laid at
+ * the limit while the limit holds), and so may one the last write took away (an Undo puts it back).
+ *
+ * Days gone by stay from the plan's start on, and a year at least: dropping one would judge that day again.
  */
 export function daysAfter(s: StoredWeeks, body: WeeksSettingsBody['days'], c: WeeksContext): { ok: true; days: SetDay[]; skipped: string[] } | { ok: false; refusal: DaysRefusal } {
   const { to } = windowOf(c);
@@ -121,14 +135,16 @@ export function daysAfter(s: StoredWeeks, body: WeeksSettingsBody['days'], c: We
   if (!said.ok) return { ok: false, refusal: { code: 'VALIDATION_FAILED', message: `days: ${said.twice} is said twice` } };
   const kept = new Map(s.days.map((d) => [d.date, d.minutes] as const));
   const skipped: string[] = [];
-  const next: SetDay[] = s.days.filter((d) => d.date <= c.today && d.date >= addDays(c.today, -KEEP_DAYS));
+  const yearAgo = addDays(c.today, -KEEP_DAYS);
+  const since = c.start < yearAgo ? c.start : yearAgo;
+  const next: SetDay[] = s.days.filter((d) => d.date <= c.today && d.date >= since);
   for (const [date, minutes] of [...said.days].sort(([a], [b]) => a.localeCompare(b))) {
     if (date <= c.today) {
       skipped.push(date);
       continue;
     }
     if (date > to) return { ok: false, refusal: { code: 'VALIDATION_FAILED', message: `days: ${date} is after ${to}, the last day that can be set` } };
-    if (c.limit !== null && minutes > c.limit && kept.get(date) !== minutes)
+    if (c.limit !== null && minutes > c.limit && minutes > Math.max(kept.get(date) ?? 0, heldBefore(s, date)))
       return { ok: false, refusal: { code: 'NEEDS_SUBSCRIPTION', message: `A day longer than ${c.limit} min needs a subscription.` } };
     if (minutes !== c.dailyMinutes) next.push({ date, minutes });
   }
@@ -138,20 +154,24 @@ export function daysAfter(s: StoredWeeks, body: WeeksSettingsBody['days'], c: We
 /**
  * The choices of what is first after a write that says `first`: unchanged when it is the choice already; else the
  * new choice counts from tomorrow (what is laid on today keeps its place), replacing one made earlier today.
+ * Choices that ended before the plan in force began go: no day of it reads them. (One entry a day at most.)
  */
-export function firstsAfter(s: StoredWeeks, first: WeeksFirst | null, today: string): FirstEntry[] {
+export function firstsAfter(s: StoredWeeks, first: WeeksFirst | null, today: string, start: string): FirstEntry[] {
   if (sameFirst(firstNow(s), first)) return s.firsts;
   const tomorrow = addDays(today, 1);
   const before = s.firsts.filter((f) => f.from < tomorrow);
   const next = sameFirst(before.at(-1)?.first ?? null, first) ? before : [...before, { from: tomorrow, first }];
-  return next.slice(-KEPT_ENTRIES);
+  // The choice in force on the plan's first day is the last one made on or before it.
+  let inForceAtStart = 0;
+  next.forEach((f, n) => (inForceAtStart = f.from <= start ? n : inForceAtStart));
+  return next.slice(inForceAtStart);
 }
 
 /** The settings with the daily time recorded as it was on the days before `until` (a change of the daily time). */
 export function withDailyWas(s: StoredWeeks, until: string, minutes: number): StoredWeeks {
   // A second change on the same day: the days before it are already recorded.
   if (s.dailyHistory.at(-1)?.until === until) return s;
-  return { ...s, dailyHistory: [...s.dailyHistory, { until, minutes }].slice(-KEPT_ENTRIES) };
+  return { ...s, dailyHistory: [...s.dailyHistory, { until, minutes }] };
 }
 
 /**
@@ -167,16 +187,19 @@ export function afterSwitch(s: StoredWeeks, today: string, exam: string): Stored
 /**
  * The minutes of each day for the planner (`PlanInput.set`), from the plan's start on:
  *
- * - a day gone by holds what Today laid on it: its set minutes, else the daily time as it was then;
- * - a day from today on holds its set minutes, never more than the doctor's limit;
+ * - a day gone by holds what Today laid on it: its set minutes, else the daily time as it was then. A day set
+ *   longer than the daily time counts only once it was laid (`SetDay.laid`): one that no screen laid asked the
+ *   doctor for no more than an ordinary day, whatever they were entitled to then;
+ * - a day from today on holds its set minutes, never more than the doctor's limit (a laid today keeps its minutes);
  * - nothing after the exam.
  *
- * `pin`: today's minutes when the limit cut today's set minutes. The caller keeps that number for today, so the day
- * stays as it was laid whatever the doctor buys later.
+ * `pin`: today's minutes when today is set longer than the daily time and is not laid yet. The caller keeps that
+ * number as today's (`withToday`), so the day stays as it was laid whatever the doctor buys or lets lapse later.
  */
-export function minutesByDate(s: StoredWeeks, c: WeeksContext & { start: string }): { set: Map<string, number>; pin: number | null } {
+export function minutesByDate(s: StoredWeeks, c: WeeksContext): { set: Map<string, number>; pin: number | null } {
   const set = new Map<string, number>();
   const history = s.dailyHistory.filter((h) => h.until > c.start);
+  const dailyOn = (date: string): number => history.find((h) => h.until > date)?.minutes ?? c.dailyMinutes;
   if (history.length) {
     for (let d = c.start; d < c.today; d = addDays(d, 1)) {
       const was = history.find((h) => h.until > d);
@@ -186,17 +209,21 @@ export function minutesByDate(s: StoredWeeks, c: WeeksContext & { start: string 
   let pin: number | null = null;
   for (const d of s.days) {
     if (d.date < c.start || d.date > c.exam) continue;
-    const cut = d.date >= c.today && c.limit !== null && d.minutes > c.limit;
-    if (cut && d.date === c.today) pin = c.limit;
-    set.set(d.date, cut ? c.limit! : d.minutes);
+    if (d.date < c.today) {
+      if (d.laid || d.minutes <= dailyOn(d.date)) set.set(d.date, d.minutes);
+      continue;
+    }
+    const minutes = !d.laid && c.limit !== null && d.minutes > c.limit ? c.limit : d.minutes;
+    if (d.date === c.today && !d.laid && d.minutes > c.dailyMinutes) pin = minutes;
+    set.set(d.date, minutes);
   }
   return { set, pin };
 }
 
-/** The settings with today kept at `minutes` (see `minutesByDate`). */
+/** The settings with today laid at `minutes` (see `minutesByDate`). */
 export const withToday = (s: StoredWeeks, today: string, minutes: number): StoredWeeks => ({
   ...s,
-  days: [...s.days.filter((d) => d.date !== today), { date: today, minutes }].sort((a, b) => a.date.localeCompare(b.date)),
+  days: [...s.days.filter((d) => d.date !== today), { date: today, minutes, laid: true as const }].sort((a, b) => a.date.localeCompare(b.date)),
 });
 
 /** Whether a day from today to `until` holds other minutes than the daily time: the plan's finish is not the daily time's alone. */
@@ -246,7 +273,8 @@ export type WriteOutcome =
 /**
  * Decides a write against the settings as kept (read under the lock). In order: the version (a write shown an older
  * one is refused, unless it is the write that made this version, sent again); the days (`daysAfter`); what is first,
- * which must be unread and in the live map when it is a new choice. A write that changes nothing keeps nothing.
+ * which must be unread and in the live map when it is a new choice (not when it is the choice the last write took
+ * away: an Undo puts it back as it was). A write that changes nothing keeps nothing.
  */
 export function decideWrite(kept: StoredWeeks, w: WeeksWrite, c: WeeksContext, topics: readonly PathTopic[]): WriteOutcome {
   const now = settingsOf(kept, c);
@@ -259,12 +287,13 @@ export function decideWrite(kept: StoredWeeks, w: WeeksWrite, c: WeeksContext, t
   }
   const days = daysAfter(kept, w.settings.days, c);
   if (!days.ok) return { ok: false, ...days.refusal };
-  if (first && !sameFirst(first, firstNow(kept))) {
+  const undone = kept.previous !== null && sameFirst(first, kept.previous.first);
+  if (first && !sameFirst(first, firstNow(kept)) && !undone) {
     const standing = standingOf(first, topics);
     if (!standing) return { ok: false, code: 'WEEKS_STALE', message: 'That is no longer in your textbook.' };
     if (!standing.unread) return { ok: false, code: 'WEEKS_STALE', message: first.kind === 'topic' ? 'You have already read that topic.' : 'You have already read all of that.' };
   }
-  const next = { ...kept, days: days.days, firsts: firstsAfter(kept, first, c.today) };
+  const next = { ...kept, days: days.days, firsts: firstsAfter(kept, first, c.today, c.start), dailyHistory: kept.dailyHistory.filter((h) => h.until > c.start) };
   const settings = settingsOf(next, c);
   if (sameSettings(settings, now)) return { ok: true, write: null, kept, settings: now, previous: now, skipped: days.skipped };
   const write = { ...next, previous: now, version: kept.version + 1 };

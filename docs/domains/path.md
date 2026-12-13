@@ -342,7 +342,9 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
 - **Today is the server's.** A write speaks of the days from tomorrow on (the doctor's reading day, which turns at
   4 am), up to 92 days ahead and never past the exam date. A date on or before today in a body is left as it is
   kept and named in `skipped`, never refused, so an Undo after the day turns still goes through (dates more than a
-  month back are not even named). So a day gone by is always found at the minutes Today laid on it.
+  month back are not even named). So a day gone by is always found at the minutes Today laid on it. Days gone by
+  are kept from the start of the plan in force on, and a year at least (the streak's days off): a write never
+  drops a day the plan still judges.
 - **A body is the whole of it.** `settings: { days, first }` says every set day from tomorrow on (single dates or
   ranges, at most 12 entries, no date twice) and what is first. A date left out is cleared. Clearing one row is a
   `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away and leaves
@@ -356,9 +358,10 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   change of the daily time and with a switch, so a change shown before either cannot land after it.
 - **What is first** is one unread topic, or a part of the book with something unread (`first.kind`: `topic` by slug,
   `part` by the part's title as the Path's `parts` gives it). A new choice that is already read, or no longer in the
-  live map, is `409 WEEKS_STALE`; the choice already made is not checked again. It counts from tomorrow: what is
-  laid on today keeps its place. Every choice is kept with its date (`firsts`), a second one on the same day
-  replacing the first. Its row goes by itself once nothing unread is left in it (`yourWeeks.first` null), though
+  live map, is `409 WEEKS_STALE`; the choice already made is not checked again, nor the one the last write took
+  away (an Undo puts it back as it was). It counts from tomorrow: what is laid on today keeps its place. Every
+  choice is kept with its date (`firsts`), a second one on the same day replacing the first; a write drops those
+  that ended before the plan in force began. Its row goes by itself once nothing unread is left in it (`yourWeeks.first` null), though
   `settings.first` names it until the next write. Today's reason for a chosen topic: "You asked to read Kidney
   first." (a part), "You asked to read this first." (one topic).
 - **Free reading (hard rule 7).** `READING_ALLOWANCE` (`platform/reading.ts`, bound to billing) says whether the
@@ -366,13 +369,21 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   to at most `max(free minutes, daily time)` (`freeLimit`); above it: `402 NEEDS_SUBSCRIPTION`. `options.minutes`
   marks each choice `allowed`, and `options.note` is the line under them ("45 and 60 min need a subscription.";
   with free reading at 0, "Reading more needs a subscription."). **A lapse:** a longer day set while entitled stays
-  in the settings (and may stay through later writes, though not be raised again); it is laid at the limit while
-  the doctor is not entitled, and on the day itself the limit is written as that day's minutes (the first laying of
-  that day, under the lock), so a purchase at noon leaves the day as the morning showed it.
+  in the settings (it may stay or come down through later writes, though not be raised again, and an Undo may put
+  back one the last write took away); it is laid at the limit while the doctor is not entitled.
+- **A longer day is fixed when Today first lays it.** The first laying of a day set longer than the daily time
+  (Today, the Path, the Library or the reminder job; never a preview) writes that day's minutes with `laid: true`,
+  under the lock: the set minutes, or the limit when the doctor is not entitled then. From then on the day is those
+  minutes: a purchase at noon does not lengthen it, a lapse at noon does not cut it. A longer day gone by that was
+  never laid (the doctor opened no screen that day) is judged as an ordinary day at the daily time it had: no
+  screen asked for more, whatever the doctor was entitled to. If billing cannot answer
+  (`WEEKS_ALLOWANCE_UNAVAILABLE`), the plan is laid uncut for that reading and nothing is written.
 - **A switch, and a new daily time** (`ProfileService.weeksEffect`, applied in the save's own transaction, under the
   same lock). A switch keeps the set days up to the new exam date and drops what was first from that day on. A new
   daily time is recorded as it was for the days before today (`daily_history`), so those days are judged at what
-  Today asked on them. The switch preview lays the same way without keeping anything.
+  Today asked on them; a write drops the entries from before the plan in force began. Either also forgets
+  `previous`: the version it belonged to is gone, so a retry answered after it offers no Undo of an older change.
+  The switch preview lays the same way without keeping anything.
 - **Today** carries `day: { minutes, set, resumes }` (`resumes` null when no reading day is left before the exam),
   and `week.days[].off` for every day set off, gone by or ahead. **The streak** passes over a day off that was not
   read on, and counts one that was (D-53). A day off still sends `recall`. No reminder goes out on it
@@ -386,22 +397,38 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
 - **Locks.** Every write of the settings (a doctor's write, the day's limit, a goal save) holds the profile's row
   lock (`select … for update`), so they apply one after another; `PlanSettings.update` writes nothing for a doctor
   with no profile (an account being deleted).
+- **A row that does not read** (`WEEKS_ROW_UNREADABLE`, with the doctor's id) is laid as no settings and never
+  written over, so the days gone by it holds can be mended: a write of the weeks answers `500 INTERNAL`, a goal save
+  goes through and leaves the row alone.
 - Logged: `WEEKS_CHANGED` (version, how many runs, the kind of first; never the dates' reasons), `WEEKS_WRITE_REFUSED`
-  (the code), `WEEKS_ROW_UNREADABLE`.
+  (the code), `WEEKS_DAY_CUT` (a longer day laid at the limit: set and laid minutes), `WEEKS_ALLOWANCE_UNAVAILABLE`,
+  `WEEKS_ROW_UNREADABLE`.
 - **Held by tests:** `weeks.test.ts`, `weeks-view.test.ts`, `today.test.ts` (the day, the rest marks, the streak),
   and the narrative `test/weeks.integration.test.ts`: a resident sets tomorrow off, 15 min the day after and Kidney
   first; the Path moves at once; the same Apply sent twice; the refusals; two devices at once; the day off (nothing
   asked, no reminder, the rest mark); the short day (one topic, the chosen part first, never behind for the day
   off, the streak kept) beside a doctor who set nothing; Clear and Undo; a new daily time and a switch; a
-  subscriber's long day, the lapse, and buying again.
+  subscriber's long days, the lapse (Undo of a Clear, a long day no screen laid, the day laid at the limit), buying
+  again at noon and a lapse at noon; a write with no profile; a row that does not read. Not held by a test: billing
+  failing to answer (`WEEKS_ALLOWANCE_UNAVAILABLE`).
+- **Reviewed** (PR 86, a separate agent, `reviews/pr86-weeks-settings-review.md` in the project files): no HIGH; M1
+  (an unlaid long day judged at its full minutes) and M2 (days pruned at a year while the plan still judged them)
+  fixed as above, with L1, L2, L4, L6, L7 and L8; L3 and L5 are the limits below.
 - **Departures from the plan, checked by the design thread (13 Dec):** the sentences above stand; the Path's pace
   line keeps the built date form ("26 Dec"), the weekday form stays inside the Plan with Rx conversation; Clear of
   everything is `POST …/clear` (routes carry no query string); a body's past dates are skipped, not refused (no
   `dayPassed` refusal). For the app: an Undo that comes back with `skipped` must not claim everything is back.
 - KNOWN LIMITS:
-  - A plan that lapses in the middle of a long day cuts that day to the limit from then on (the morning showed
-    more). Reading is never taken away; the count judges the day at the limit.
-  - The settings keep the last 120 choices of what is first and changes of the daily time; older ones drop out.
+  - A longer day that a subscriber read on without opening Today, the Path or the Library that day (a reader left
+    open) is judged as an ordinary day: lenient, never harsher than a screen showed.
+  - A longer day after a lapse still reads "60 min" in the Path's sentence and Me's row while Today lays it at the
+    limit, and the pace line can say "With your new weeks" for it. The words for a cut row are the design thread's
+    (asked 13 Dec).
+  - A store renewal that lands after the period's end: a long day laid in that gap is laid at the limit and stays
+    there for the day. A grace for a plan that will renew is billing's to offer; not built.
+  - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
+    day), and a change of time zone can move which date is today.
+  - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
   - Not built yet: the preview route (what moves, the new finish, `fits`), `PathWeek.set`, `PathNote.on`, Rx
     reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
 

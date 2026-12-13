@@ -23,8 +23,8 @@ import {
   type WeeksContext,
 } from './weeks';
 
-// Sat 12 Dec 2026 is today; the exam is in May.
-const c: WeeksContext = { today: '2026-12-12', exam: '2027-05-15', dailyMinutes: 30, limit: null };
+// Sat 12 Dec 2026 is today; the plan began on 1 Dec and the exam is in May.
+const c: WeeksContext = { today: '2026-12-12', start: '2026-12-01', exam: '2027-05-15', dailyMinutes: 30, limit: null };
 const free: WeeksContext = { ...c, limit: 30 };
 const kept = (over: Partial<StoredWeeks> = {}): StoredWeeks => ({ ...NO_WEEKS, ...over });
 const topics: PathTopic[] = [
@@ -98,15 +98,25 @@ describe('a write of the days', () => {
     // A doctor whose daily time is 15 with 30 free minutes may set 30.
     expect(ok(daysAfter(kept(), [{ date: '2026-12-15', minutes: 30 }], { ...c, dailyMinutes: 15, limit: 30 })).days).toEqual([{ date: '2026-12-15', minutes: 30 }]);
   });
-  it('on free reading: a long day set while on a plan may stay when another row is changed, and may not be raised again', () => {
-    const before = kept({ days: [{ date: '2026-12-15', minutes: 60 }, { date: '2026-12-18', minutes: 0 }] });
-    expect(ok(daysAfter(before, [{ date: '2026-12-15', minutes: 60 }], free)).days).toEqual([{ date: '2026-12-15', minutes: 60 }]);
-    expect(daysAfter(before, [{ date: '2026-12-15', minutes: 45 }], free).ok).toBe(false);
-    expect(daysAfter(before, [{ date: '2026-12-15', minutes: 60 }, { date: '2026-12-16', minutes: 60 }], free).ok).toBe(false);
+  it('on free reading: a long day set while on a plan may stay or come down when a row is changed, and may not be raised again', () => {
+    const before = kept({ days: [{ date: '2026-12-15', minutes: 45 }, { date: '2026-12-18', minutes: 0 }] });
+    expect(ok(daysAfter(before, [{ date: '2026-12-15', minutes: 45 }], free)).days).toEqual([{ date: '2026-12-15', minutes: 45 }]);
+    expect(daysAfter(before, [{ date: '2026-12-15', minutes: 60 }], free)).toMatchObject({ ok: false, refusal: { code: 'NEEDS_SUBSCRIPTION' } });
+    expect(daysAfter(before, [{ date: '2026-12-15', minutes: 45 }, { date: '2026-12-16', minutes: 45 }], free).ok).toBe(false);
+    const long = kept({ days: [{ date: '2026-12-15', minutes: 60 }] });
+    expect(ok(daysAfter(long, [{ date: '2026-12-15', minutes: 45 }], free)).days).toEqual([{ date: '2026-12-15', minutes: 45 }]);
   });
-  it('prunes days gone by a year back, and keeps the rest for the planner and the streak', () => {
-    const before = kept({ days: [{ date: '2025-12-10', minutes: 0 }, { date: '2025-12-11', minutes: 0 }, { date: '2026-11-01', minutes: 0 }] });
+  it('on free reading: Undo puts back a long day the last write took away, on that date and no higher', () => {
+    const cleared = kept({ previous: { days: [{ from: '2026-12-15', to: '2026-12-16', minutes: 45 }], first: null } });
+    expect(ok(daysAfter(cleared, [{ from: '2026-12-15', to: '2026-12-16', minutes: 45 }], free)).days).toEqual([{ date: '2026-12-15', minutes: 45 }, { date: '2026-12-16', minutes: 45 }]);
+    expect(daysAfter(cleared, [{ date: '2026-12-15', minutes: 60 }], free).ok).toBe(false);
+    expect(daysAfter(cleared, [{ date: '2026-12-17', minutes: 45 }], free).ok).toBe(false);
+  });
+  it('keeps the days gone by from the plan’s start on, and a year at least: a day the plan still judges is never dropped', () => {
+    const before = kept({ days: [{ date: '2025-11-01', minutes: 0 }, { date: '2025-12-10', minutes: 0 }, { date: '2025-12-11', minutes: 0 }, { date: '2026-11-01', minutes: 0 }] });
     expect(ok(daysAfter(before, [], c)).days).toEqual([{ date: '2025-12-11', minutes: 0 }, { date: '2026-11-01', minutes: 0 }]);
+    // A plan that began on 1 Oct 2025 still reads its day off of 1 Nov 2025.
+    expect(ok(daysAfter(before, [], { ...c, start: '2025-10-01' })).days).toEqual(before.days);
   });
 });
 
@@ -149,22 +159,29 @@ describe('what is first', () => {
   const neuro = { kind: 'part', title: 'Neurology' } as const;
   const stroke = { kind: 'topic', slug: 'stroke' } as const;
   it('counts from tomorrow, so what is laid on today keeps its place', () => {
-    expect(firstsAfter(kept(), neuro, c.today)).toEqual([{ from: '2026-12-13', first: neuro }]);
+    expect(firstsAfter(kept(), neuro, c.today, c.start)).toEqual([{ from: '2026-12-13', first: neuro }]);
   });
   it('is kept with every earlier choice: a day gone by is judged in the order it had', () => {
     const s = kept({ firsts: [{ from: '2026-12-05', first: neuro }] });
-    expect(firstsAfter(s, stroke, c.today)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: stroke }]);
-    expect(firstsAfter(s, null, c.today)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: null }]);
+    expect(firstsAfter(s, stroke, c.today, c.start)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: stroke }]);
+    expect(firstsAfter(s, null, c.today, c.start)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: null }]);
   });
   it('is unchanged by a write that says the same', () => {
     const s = kept({ firsts: [{ from: '2026-12-05', first: neuro }] });
-    expect(firstsAfter(s, { kind: 'part', title: 'Neurology' }, c.today)).toBe(s.firsts);
-    expect(firstsAfter(kept(), null, c.today)).toEqual([]);
+    expect(firstsAfter(s, { kind: 'part', title: 'Neurology' }, c.today, c.start)).toBe(s.firsts);
+    expect(firstsAfter(kept(), null, c.today, c.start)).toEqual([]);
   });
   it('a second choice on the same day replaces the first, and going back to what it was leaves no trace', () => {
     const s = kept({ firsts: [{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: stroke }] });
-    expect(firstsAfter(s, null, c.today)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: null }]);
-    expect(firstsAfter(s, neuro, c.today)).toEqual([{ from: '2026-12-05', first: neuro }]);
+    expect(firstsAfter(s, null, c.today, c.start)).toEqual([{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: null }]);
+    expect(firstsAfter(s, neuro, c.today, c.start)).toEqual([{ from: '2026-12-05', first: neuro }]);
+  });
+  it('drops the choices that ended before the plan in force began, and keeps the one in force on its first day', () => {
+    const s = kept({ firsts: [{ from: '2026-11-01', first: neuro }, { from: '2026-11-20', first: null }, { from: '2026-12-01', first: stroke }, { from: '2026-12-05', first: neuro }] });
+    expect(firstsAfter(s, null, c.today, c.start)).toEqual([{ from: '2026-12-01', first: stroke }, { from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: null }]);
+    // However many there are since: every day of the plan keeps the order it had.
+    const many = kept({ firsts: Array.from({ length: 300 }, (_, n) => ({ from: '2026-12-05', first: n % 2 ? neuro : stroke })) });
+    expect(firstsAfter(many, null, c.today, c.start)).toHaveLength(301);
   });
   it('stands for its topics in the live map: a topic, or every topic of a part', () => {
     expect(standingOf(stroke, topics)).toEqual({ label: 'Stroke', slugs: new Set(['stroke']), unread: 1 });
@@ -219,7 +236,7 @@ describe('a switch of goal, and a change of the daily time', () => {
 });
 
 describe('the minutes of each day, as the planner takes them', () => {
-  const at = { ...c, start: '2026-12-01' };
+  const at = c;
   it('are the set days from the plan’s start to the exam, and nothing else when the daily time never changed', () => {
     const s = kept({ days: [{ date: '2026-11-20', minutes: 0 }, { date: '2026-12-05', minutes: 0 }, { date: '2026-12-15', minutes: 15 }, { date: '2027-06-01', minutes: 0 }] });
     expect([...minutesByDate(s, at).set]).toEqual([['2026-12-05', 0], ['2026-12-15', 15]]);
@@ -233,20 +250,35 @@ describe('the minutes of each day, as the planner takes them', () => {
     // A change made before the plan started says nothing of this plan's days.
     expect(minutesByDate(kept({ dailyHistory: [{ until: '2026-12-01', minutes: 15 }] }), at).set.size).toBe(0);
   });
-  it('cut a day from today on to the doctor’s limit, never a day gone by, and say when today was cut', () => {
-    const s = kept({ days: [{ date: '2026-12-10', minutes: 60 }, { date: '2026-12-12', minutes: 60 }, { date: '2026-12-13', minutes: 45 }, { date: '2026-12-14', minutes: 15 }, { date: '2026-12-15', minutes: 0 }] });
+  it('cut a day from today on to the doctor’s limit, never a laid day gone by, and say what today is laid at', () => {
+    const s = kept({ days: [{ date: '2026-12-10', minutes: 60, laid: true }, { date: '2026-12-12', minutes: 60 }, { date: '2026-12-13', minutes: 45 }, { date: '2026-12-14', minutes: 15 }, { date: '2026-12-15', minutes: 0 }] });
     const cut = minutesByDate(s, { ...at, limit: 30 });
     expect([...cut.set]).toEqual([['2026-12-10', 60], ['2026-12-12', 30], ['2026-12-13', 30], ['2026-12-14', 15], ['2026-12-15', 0]]);
     expect(cut.pin).toBe(30);
-    expect(minutesByDate(s, at).pin).toBeNull();
-    // Only a later day is cut: today stays as kept, and nothing is to be kept for it.
+    // With no limit today is laid, and kept, at its full minutes.
+    expect(minutesByDate(s, at)).toMatchObject({ pin: 60 });
+    // Only a later day is long: nothing is to be kept for today. Nor for a short day or a day off today.
     expect(minutesByDate(kept({ days: [{ date: '2026-12-13', minutes: 45 }] }), { ...at, limit: 30 }).pin).toBeNull();
+    expect(minutesByDate(kept({ days: [{ date: '2026-12-12', minutes: 15 }] }), { ...at, limit: 30 }).pin).toBeNull();
+    expect(minutesByDate(kept({ days: [{ date: '2026-12-12', minutes: 0 }] }), at).pin).toBeNull();
   });
-  it('today kept at what it was laid at stays there once the limit is gone', () => {
+  it('today, once laid, stays at those minutes whatever the limit becomes', () => {
     const s = withToday(kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 60 }, { date: '2026-12-13', minutes: 45 }] }), '2026-12-12', 30);
-    expect(s.days).toEqual([{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 30 }, { date: '2026-12-13', minutes: 45 }]);
+    expect(s.days).toEqual([{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 30, laid: true }, { date: '2026-12-13', minutes: 45 }]);
+    expect(minutesByDate(s, at)).toMatchObject({ pin: null });
     expect(minutesByDate(s, at).set.get('2026-12-12')).toBe(30);
     expect(minutesByDate(s, at).set.get('2026-12-13')).toBe(45);
+    // Laid at 60 while on a plan; the plan lapses at noon: the day stays 60.
+    const full = withToday(kept({ days: [{ date: '2026-12-12', minutes: 60 }] }), '2026-12-12', 60);
+    expect(minutesByDate(full, { ...at, limit: 30 })).toEqual({ set: new Map([['2026-12-12', 60]]), pin: null });
+  });
+  it('a longer day gone by that no screen laid asked for an ordinary day: it is never judged at minutes Today did not show', () => {
+    // Set to 60 while on a plan; the plan lapsed and she did not open the app on 8 Dec.
+    const s = kept({ days: [{ date: '2026-12-08', minutes: 60 }, { date: '2026-12-09', minutes: 60, laid: true }, { date: '2026-12-10', minutes: 15 }, { date: '2026-12-11', minutes: 30 }] });
+    expect([...minutesByDate(s, at).set]).toEqual([['2026-12-09', 60], ['2026-12-10', 15], ['2026-12-11', 30]]);
+    // "Longer" is against the daily time as it was on that day: 45 until 10 Dec, so 8 Dec at 45 was an ordinary day's worth.
+    const was = kept({ dailyHistory: [{ until: '2026-12-10', minutes: 45 }], days: [{ date: '2026-12-08', minutes: 45 }, { date: '2026-12-09', minutes: 60 }] });
+    expect(['2026-12-08', '2026-12-09', '2026-12-10'].map((d) => minutesByDate(was, at).set.get(d))).toEqual([45, 45, undefined]);
   });
   it('a day of other minutes between today and the finish changes when the plan ends; one after it, or gone by, does not', () => {
     const s = kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-20', minutes: 15 }, { date: '2026-12-22', minutes: 30 }] });
@@ -296,6 +328,16 @@ describe('deciding a write', () => {
     // Epilepsy was chosen while unread and has been read since: a write of the days alone still goes through.
     const chosen = kept({ firsts: [{ from: '2026-12-05', first: { kind: 'topic', slug: 'epilepsy' } }], version: 1 });
     expect(decideWrite(chosen, { settings: body([{ date: '2026-12-18', minutes: 0 }], { kind: 'topic', slug: 'epilepsy' }), version: 1 }, c, topics).ok).toBe(true);
+  });
+  it('Undo always goes through: the first the last write took away comes back though it was read since, and so does a long day on free reading', () => {
+    const changed = kept({ firsts: [{ from: '2026-12-05', first: stroke }], previous: { days: [{ from: '2026-12-15', to: '2026-12-15', minutes: 60 }], first: { kind: 'topic', slug: 'epilepsy' } }, version: 2 });
+    const undone = ok(decideWrite(changed, { settings: changed.previous!, version: 2 }, free, topics));
+    expect(undone.settings).toEqual(changed.previous);
+    expect(undone.write).toMatchObject({ version: 3 });
+  });
+  it('a write drops the daily times recorded before the plan in force began; no day of it reads them', () => {
+    const old = kept({ dailyHistory: [{ until: '2026-11-20', minutes: 15 }, { until: '2026-12-01', minutes: 45 }, { until: '2026-12-08', minutes: 60 }] });
+    expect(ok(decideWrite(old, { settings: body([{ date: '2026-12-18', minutes: 0 }]), version: 0 }, c, topics)).write!.dailyHistory).toEqual([{ until: '2026-12-08', minutes: 60 }]);
   });
   it('passes on the refusals of the days, and writes nothing then', () => {
     expect(decideWrite(some, { settings: body([{ date: '2026-12-15', minutes: 60 }]), version: 3 }, free, topics)).toMatchObject({ ok: false, code: 'NEEDS_SUBSCRIPTION' });

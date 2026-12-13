@@ -250,6 +250,10 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(kept).toMatchObject({ version: 9, daily_history: [{ until: T, minutes: 30 }] });
     // A change shown before the new daily time cannot land after it.
     expect((await put([], null, 8)).json.error.code).toBe('PLAN_CHANGED');
+    // The Apply that made version 8, sent again by a device that never heard back: it is what is kept, so it is
+    // answered. Its Undo would put back what is kept now, not the settings from before the new daily time.
+    const again = await put([{ date: day(5), minutes: 0 }, { date: day(40), minutes: 15 }], { kind: 'topic', slug: DKA }, 8);
+    expect(again.json).toMatchObject({ version: 9, previous: { days: [{ from: day(5) }, { from: day(40) }], first: { kind: 'topic', slug: DKA } } });
     expect(await weeks()).toMatchObject({ version: 9, settings: { days: [{ from: day(5) }, { from: day(40) }], first: { kind: 'topic', slug: DKA } }, options: { dailyMinutes: 45 } });
     // The exam moves to a month from now: a switch.
     expect((await call('PUT', '/v1/path/profile', { targetDate: day(30), complete: true })).status).toBe(200);
@@ -263,31 +267,41 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
 });
 
 describe('a subscriber sets longer days; when the plan lapses they are laid at what she can read', () => {
-  it('on a plan every choice is offered, and a long day is applied', async () => {
-    await sql`insert into billing.entitlements (doctor_id, plan, status, period_end, source) values (${id.paid!}, 'yearly', 'active', now() + interval '365 days', 'grant')`;
+  const grant = () => sql`insert into billing.entitlements (doctor_id, plan, status, period_end, source) values (${id.paid!}, 'yearly', 'active', now() + interval '365 days', 'grant')`;
+  const lapse = () => sql`delete from billing.entitlements where doctor_id = ${id.paid!}`;
+  const long = () => [{ date: day(1), minutes: 60 }, { date: day(3), minutes: 60 }, { date: day(4), minutes: 45 }];
+
+  it('on a plan every choice is offered, and long days are applied', async () => {
+    await grant();
     const w = await weeks('paid');
     expect([(w.options.minutes as Json[]).every((m) => m.allowed), w.options.note]).toEqual([true, null]);
-    expect((await put([{ date: day(3), minutes: 60 }, { date: day(4), minutes: 45 }], null, 0, 'paid')).json).toMatchObject({ version: 1 });
-    expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 60, set: true, resumes: null });
+    expect((await put([...long(), { date: day(8), minutes: 45 }], null, 0, 'paid')).json).toMatchObject({ version: 1 });
   });
 
   it('the plan lapses: the long days stay hers, are not offered again, and Today lays them at her daily time', async () => {
-    await sql`delete from billing.entitlements where doctor_id = ${id.paid!}`;
+    await lapse();
     const w = await weeks('paid');
-    expect(w.settings.days).toEqual([{ from: day(3), to: day(3), minutes: 60 }, { from: day(4), to: day(4), minutes: 45 }]);
+    expect((w.settings.days as Json[]).map((r) => `${r.from} ${r.minutes}`)).toEqual([`${day(1)} 60`, `${day(3)} 60`, `${day(4)} 45`, `${day(8)} 45`]);
     expect((w.options.minutes as Json[]).filter((m) => !m.allowed).map((m) => m.minutes)).toEqual([45, 60]);
-    // She may clear one and keep the other; she may not raise a day.
-    expect((await put([{ date: day(3), minutes: 60 }], null, 1, 'paid')).json).toMatchObject({ version: 2 });
-    expect((await put([{ date: day(3), minutes: 60 }, { date: day(5), minutes: 45 }], null, 2, 'paid')).json.error.code).toBe('NEEDS_SUBSCRIPTION');
-    // A day before the long day nothing is cut yet, and nothing is kept for it.
+    // She may clear one and keep the others; she may not raise a day.
+    expect((await put(long(), null, 1, 'paid')).json).toMatchObject({ version: 2 });
+    expect((await put([...long(), { date: day(5), minutes: 45 }], null, 2, 'paid')).json.error.code).toBe('NEEDS_SUBSCRIPTION');
+    // Clear, then Undo: the long days come back, though she could not set them today.
+    const cleared = await call('POST', `${W}/clear`, { version: 2 }, token.paid);
+    expect(cleared.json).toMatchObject({ version: 3, settings: { days: [] } });
+    expect((await put(cleared.json.previous.days, cleared.json.previous.first, 3, 'paid')).json).toMatchObject({ version: 4, settings: { days: [{ minutes: 60 }, { minutes: 60 }, { minutes: 45 }] } });
+    // A day before the next long day nothing is cut yet, and nothing is kept for it.
     expect((await todayOn(2, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
-    expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
+    expect((await row('paid'))!.days).toEqual(long());
+    // She never opened the app on the first long day. No screen asked her for 60 min, so it is judged as the
+    // ordinary day Today would have shown: two topics behind, not four.
+    expect((await planOn(2, 'paid')).behind).toBe(2);
     // Asking on the day what another daily time would do lays it at that limit and keeps nothing.
     expect((await app.get(SwitchService).preview(id.paid!, { dailyMinutes: 45 }, on(3))).today).toMatchObject({ day: { minutes: 45 } });
-    expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
+    expect((await row('paid'))!.days).toEqual(long());
     // On the day: laid at 30, and that is kept as the day's minutes.
     expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
-    expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 30 }]);
+    expect((await row('paid'))!.days).toEqual([long()[0], { date: day(3), minutes: 30, laid: true }, long()[2]]);
   });
 
   it('a write for a doctor with no profile (an account being deleted) asks nothing and keeps nothing', async () => {
@@ -298,8 +312,20 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
     expect(await sql`select 1 from path.plan_settings where doctor_id = ${adminId}`).toHaveLength(0);
   });
 
-  it('she subscribes again at noon: today stays as the morning laid it', async () => {
-    await sql`insert into billing.entitlements (doctor_id, plan, status, period_end, source) values (${id.paid!}, 'yearly', 'active', now() + interval '365 days', 'grant')`;
+  it('a day stays as the morning laid it: she subscribes again at noon, and the next day her plan lapses at noon', async () => {
+    await grant();
     expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
+    expect((await todayOn(4, 'paid')).day).toEqual({ minutes: 45, set: true, resumes: null });
+    await lapse();
+    expect((await todayOn(4, 'paid')).day).toEqual({ minutes: 45, set: true, resumes: null });
+  });
+
+  it('settings that do not read are laid as none, logged, and never written over; her goal still saves', async () => {
+    await sql`update path.plan_settings set days = '[{"date":"not a date"}]'::jsonb where doctor_id = ${id.paid!}`;
+    expect(await weeks('paid')).toMatchObject({ version: 4, settings: { days: [] } });
+    expect((await today('paid')).day).toMatchObject({ minutes: 30, set: false });
+    expect(await put([{ date: day(9), minutes: 0 }], null, 4, 'paid')).toMatchObject({ status: 500, json: { error: { code: 'INTERNAL' } } });
+    expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 45, complete: true }, token.paid)).status).toBe(200);
+    expect(await row('paid')).toMatchObject({ version: 4, days: [{ date: 'not a date' }] });
   });
 });

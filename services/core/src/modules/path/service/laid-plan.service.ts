@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { indiaToday, type BookToc } from '@skillrx/contracts';
+import { log } from '../../../platform/log';
 import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
@@ -87,7 +88,7 @@ export class LaidPlanService {
   /** What a write or a reading of "Your weeks" knows of the doctor's plan, with the free reading time it came from. */
   async context(doctorId: string, goal: PlannableGoal, when: PlanDates): Promise<WeeksContext & { freeMinutesPerDay: number }> {
     const a = await this.reading.allowance(doctorId, when.at);
-    return { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit: a.entitled ? null : freeLimit(a.freeMinutesPerDay, goal.dailyMinutes), freeMinutesPerDay: a.freeMinutesPerDay };
+    return { today: when.today, start: when.start, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit: a.entitled ? null : freeLimit(a.freeMinutesPerDay, goal.dailyMinutes), freeMinutesPerDay: a.freeMinutesPerDay };
   }
 
   /**
@@ -103,11 +104,13 @@ export class LaidPlanService {
     let kept = saved;
     if (preview?.dailyWas) kept = withDailyWas(kept, when.today, preview.dailyWas);
     if (preview?.restarts) kept = afterSwitch(kept, when.today, goal.targetDate);
-    // Billing is asked only when a day from today on is set longer than the daily time: nothing else can be cut.
-    const long = kept.days.some((d) => d.date >= when.today && d.minutes > goal.dailyMinutes);
-    const limit = long ? (await this.context(doctorId, goal, when)).limit : null;
-    const { set, pin } = minutesByDate(kept, { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit, start: when.start });
-    if (pin !== null && !preview) kept = (await this.keepToday(doctorId, when, pin)) ?? kept;
+    // Billing is asked only when a day from today on is set longer than the daily time and is not laid yet: nothing
+    // else can be cut. If it cannot answer, the plan is laid uncut and today is not kept, so the next reading decides.
+    const long = kept.days.some((d) => d.date >= when.today && !d.laid && d.minutes > goal.dailyMinutes);
+    const limit = long ? await this.context(doctorId, goal, when).then((c) => ({ is: c.limit }), () => null) : { is: null };
+    if (!limit) log.error('WEEKS_ALLOWANCE_UNAVAILABLE', 'the reading allowance could not be read; the plan is laid without the free reading limit');
+    const { set, pin } = minutesByDate(kept, { today: when.today, exam: goal.targetDate, dailyMinutes: goal.dailyMinutes, limit: limit ? limit.is : null, start: when.start });
+    if (pin !== null && limit && !preview) kept = (await this.keepToday(doctorId, when, pin)) ?? kept;
     const own = this.catalogue.learningSpecialtyId(subjectId) === this.catalogue.learningSpecialtyId(goal.specialtyId);
     const pathTopics = pathTopicsOf(map, new Set(finished.map((f) => f.topicSlug)));
     const laid = plan({
@@ -124,17 +127,19 @@ export class LaidPlanService {
     return { map, topics, finished, done, plan: laid, weeks: { kept, topics: pathTopics } };
   }
 
-  /** Keeps today at `minutes` when it is still set longer (decided again under the lock), and returns the settings. */
-  private keepToday(doctorId: string, when: PlanDates, minutes: number): Promise<StoredWeeks | null> {
-    return this.settings.update(
+  /** Keeps today as laid at `minutes` unless it is laid already (decided again under the lock), and returns the settings. */
+  private async keepToday(doctorId: string, when: PlanDates, minutes: number): Promise<StoredWeeks | null> {
+    const kept = await this.settings.update(
       doctorId,
       (kept) => {
         const today = kept.days.find((d) => d.date === when.today);
-        if (!today || today.minutes <= minutes) return { write: null, result: kept };
-        const next = withToday(kept, when.today, minutes);
-        return { write: next, result: next };
+        if (!today || today.laid) return { write: null, result: { kept, cutFrom: null } };
+        const next = withToday(kept, when.today, Math.min(today.minutes, minutes));
+        return { write: next, result: { kept: next, cutFrom: today.minutes > minutes ? today.minutes : null } };
       },
       when.at,
     );
+    if (kept?.cutFrom) log.info('WEEKS_DAY_CUT', 'a longer day was laid at the free reading limit', { set: kept.cutFrom, laid: minutes });
+    return kept?.kept ?? null;
   }
 }

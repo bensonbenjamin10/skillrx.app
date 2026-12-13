@@ -74,7 +74,8 @@ export class ProfileService {
    * What a finished doctor's save does to their "Your weeks" settings (ADR-0018), on their reading day: a new daily
    * time is recorded as it was for the days gone by, so those days are judged by what Today asked on them; a switch
    * drops what was first and the set days after the new exam date. Either moves the version, so a change to the
-   * weeks shown before the save cannot land after it. Null: the save changes neither.
+   * weeks shown before the save cannot land after it, and forgets the settings kept for Undo: the version they
+   * belonged to is gone. Null: the save changes neither.
    */
   private async weeksEffect(doctorId: string, before: ProfileState, after: ProfileState, switched: boolean, zone: string | null, now: Date): Promise<WeeksEffect | null> {
     const dailyWas = before.dailyMinutes && after.dailyMinutes !== before.dailyMinutes ? before.dailyMinutes : null;
@@ -82,7 +83,7 @@ export class ProfileService {
     const day = readingDate(now, zone ?? (await this.reminders.settings(doctorId)).timezone ?? INDIA_TIME_ZONE);
     return (kept) => {
       const recorded = dailyWas ? withDailyWas(kept, day, dailyWas) : kept;
-      return switched ? afterSwitch(recorded, day, after.targetDate ?? day) : { ...recorded, version: recorded.version + 1 };
+      return switched ? afterSwitch(recorded, day, after.targetDate ?? day) : { ...recorded, previous: null, version: recorded.version + 1 };
     };
   }
 

@@ -94,6 +94,8 @@ export const goalChanges = path.table(
 export interface PlanDay {
   date: string;
   minutes: number;
+  /** A day longer than the daily time, once Today has laid it at these minutes. */
+  laid?: true;
 }
 
 /** What the doctor asked to read first, from a reading date on: a topic's slug, a part of the book by title, or nothing (cleared). */
@@ -118,11 +120,13 @@ export interface PlanPrevious {
  * "Your weeks" (Plan with Rx, ADR-0018): one row per doctor who ever set a day or chose what to read first.
  *
  * - `days`: the set days, in date order, one entry a date. Days gone by stay (the planner judges a past day by the
- *   minutes it had, and the streak passes over a past day off); a write prunes those older than a year.
- * - `firsts`: every choice of what to read first with the date it counts from, oldest first; never pruned, so a day
- *   gone by is judged in the order the plan had on it.
- * - `daily_history`: the daily time as it was before each change of it, for the same reason.
- * - `previous`: the settings as they stood before the last write by the doctor (its Undo, and the answer to a retry).
+ *   minutes it had, and the streak passes over a past day off); a write prunes those from before the plan in force
+ *   began, and never one less than a year old. `laid`: a day longer than the daily time, once Today laid it.
+ * - `firsts`: every choice of what to read first with the date it counts from, oldest first, so a day gone by is
+ *   judged in the order the plan had on it; a write prunes those that ended before the plan in force began.
+ * - `daily_history`: the daily time as it was before each change of it, for the same reason and pruned the same way.
+ * - `previous`: the settings as they stood before the last write by the doctor (its Undo, and the answer to a
+ *   retry); null after a goal save.
  * - `version`: counts the doctor's writes and their switches of goal; a write names the version it was shown.
  *
  * Every write takes the profile's row lock first (`path.profiles`), so a write and a switch apply one after the other.

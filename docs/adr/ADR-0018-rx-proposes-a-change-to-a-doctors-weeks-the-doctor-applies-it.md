@@ -36,8 +36,9 @@ who changes the plan, what a changed day means for "behind", and which day a set
 7. **Free reading.** A doctor who is not entitled may lower a day or set it off freely, and raise one to at most the
    larger of the free daily minutes and their daily time. The server decides (hard rule 7); the preview says what
    needs a subscription and the write refuses it. When an entitlement lapses, a day set above the limit is laid at
-   the limit and the setting is kept, so a renewal brings it back; the day on which the limit cut it stays at the
-   limit (rule 5).
+   the limit and the setting is kept, so a renewal brings it back. A longer day is fixed when Today first lays it
+   (rule 5): at the limit if the doctor is not entitled then, at its set minutes if they are, whatever is bought or
+   lapses later that day. A longer day gone by that no screen laid is judged as an ordinary day.
 8. **The admin test tool** `try_plan_with_rx` is an ADR-0015 tool: marked `spends`, neither listed nor callable while
    connector writes are off, and it uses the admin's own daily count of plan readings.
 

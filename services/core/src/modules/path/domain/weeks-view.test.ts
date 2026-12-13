@@ -3,7 +3,7 @@ import { NO_WEEKS, settingsOf, type PathTopic, type StoredWeeks, type WeeksConte
 import { dayWord, minutesNote, optionsOf, runWord, yourWeeksOf } from './weeks-view';
 
 // The boards' doctor: on Sat 12 Dec she set Neurology first, Tue 15 to Thu 17 Dec at 15 min, and Fri 18 Dec off.
-const c: WeeksContext = { today: '2026-12-12', exam: '2027-05-15', dailyMinutes: 30, limit: 30 };
+const c: WeeksContext = { today: '2026-12-12', start: '2026-12-01', exam: '2027-05-15', dailyMinutes: 30, limit: 30 };
 const topics: PathTopic[] = [
   { slug: 'fuo', title: 'Fever of unknown origin', part: 'Infectious diseases', unread: true },
   { slug: 'stroke', title: 'Stroke', part: 'Neurology', unread: true },
