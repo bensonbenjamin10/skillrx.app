@@ -25,6 +25,7 @@ import { useShowMe } from './useShowMe';
 import type { ReaderActions } from '../useReaderActions';
 
 const WEB = Platform.OS === 'web';
+const NONE: readonly never[] = [];
 
 interface Args {
   slug: string;
@@ -57,7 +58,6 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const online = useOnline();
   const [store] = useState(createSelectionStore);
   const rx = useAskRx(slug);
-  const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData });
   // The part Ask Rx opened on stays tinted until the question is sent: after that the quote in the conversation says
   // it, and a tint left in the note would read as one of Rx's marks without a number. A check opened before any
   // question leaves it lit: it is the line the doctor is being checked on (board Rx2CheckTablet).
@@ -68,6 +68,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
+  const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;
   /** A number of Rx's in the note was tapped: that step, of the answer on show. */

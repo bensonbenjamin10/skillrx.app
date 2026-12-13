@@ -1,11 +1,12 @@
 import type { RxMark, RxSource } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
-import { useEffect, useRef, type ComponentRef } from 'react';
+import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
+import type { ViewNode } from '../useReaderActions';
 import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation, type Turn } from './conversation';
-import { itemsOf } from './checks';
+import { endsWithTurn, itemsOf } from './checks';
 import { focusIn } from './domSelection';
 import { RxCheck } from './RxCheck';
 import { RxComposer } from './RxComposer';
@@ -22,6 +23,11 @@ const WEB = Platform.OS === 'web';
 const PAD = { sheet: 0, panel: 20, dock: 24 } as const;
 /** The clear space kept above a turn brought to the top of the conversation. */
 const TURN_GAP = 16;
+/** Above a verdict brought into view: room for the option row over it. */
+const ABOVE_VERDICT = 72;
+type Box = { top: number; height: number } | null;
+const boxOf = (node: ViewNode | null): Promise<Box> =>
+  new Promise((resolve) => (node?.measureInWindow ? node.measureInWindow((_x, y, w, h) => resolve(w === 0 && h === 0 ? null : { top: y, height: h })) : resolve(null)));
 /** The web finds the open panel or card by this, for Esc (`domSelection.ts`). */
 export const ASK_RX_ID = 'ask-rx';
 /** The surface takes the keyboard only by script, and shows no ring for it. */
@@ -73,10 +79,11 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
   const items = itemsOf(convo);
   const newest = items[items.length - 1];
   // "Ask next" follows Rx's answer; once a check has been opened after it, the conversation has moved on.
-  const answer = lastView === 'answer' && newest?.kind === 'turn' ? last!.ask!.answer : null;
+  const answer = lastView === 'answer' && endsWithTurn(convo) ? last!.ask!.answer : null;
   const begun = convo.turns.some(answered) || convo.checks.length > 0;
   const fresh = items.length === 0;
   const opening = checks.can(convo.check) ? convo.check : null;
+  const spent = <Text style={[styles.spent, { color: t.secondary }]}>{SAYS.limit}</Text>;
   const pad = frame === 'sheet' ? gutter : PAD[frame];
   const edge = { borderColor: t.sheetBorder };
 
@@ -91,6 +98,20 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
     const id = setTimeout(() => scroller.current?.scrollTo({ y: Math.max(0, lastTop.current - TURN_GAP), animated: true }), 60);
     return () => clearTimeout(id);
   }, [newestId, newestView]);
+
+  // A check's verdict landed: if it, or what can be done next, is out of sight, it is brought up under the option
+  // above it, so as much of the reason as fits can be read without a scroll.
+  const scrolled = useRef(0);
+  const showVerdict = useCallback((outcome: ViewNode) => {
+    const id = setTimeout(() => {
+      void Promise.all([boxOf(scroller.current as unknown as ViewNode), boxOf(outcome)]).then(([frame, box]) => {
+        if (!frame || !box) return;
+        const hidden = box.top < frame.top || box.top + box.height > frame.top + frame.height;
+        if (hidden) scroller.current?.scrollTo({ y: Math.max(0, scrolled.current + box.top - frame.top - ABOVE_VERDICT), animated: true });
+      });
+    }, 60);
+    return () => clearTimeout(id);
+  }, []);
 
   // Beside the note on the web: while Rx reads the field is away, so the keyboard is put on Ask Rx itself (Esc, Tab to Stop).
   const beside = WEB && frame !== 'sheet';
@@ -108,7 +129,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
       <View style={[frame === 'sheet' ? styles.headSheet : [styles.head, edge, { paddingLeft: pad, paddingRight: pad - 12 }]]}>
         <RxHeader line={headerLine(convo, now, frame !== 'panel' && last ? marksOf(last).length : 0)} spoken={spokenLine(convo, version, now)} reading={reading} onClose={onClose} />
       </View>
-      <ScrollView ref={scroller} style={styles.shrinks} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingHorizontal: frame === 'sheet' ? 0 : pad }]}>
+      <ScrollView ref={scroller} style={styles.shrinks} keyboardShouldPersistTaps="handled" scrollEventThrottle={32} onScroll={(e) => (scrolled.current = e.nativeEvent.contentOffset.y)} contentContainerStyle={[styles.body, { paddingHorizontal: frame === 'sheet' ? 0 : pad }]}>
         {online ? null : (
           <View style={styles.offline}>
             <StatusStrip text="You’re offline. What you typed is kept." colors={{ tint: t.amberTint, dot: t.amber, text: t.amberText }} />
@@ -116,7 +137,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
           </View>
         )}
         {begun ? null : <RxQuote quote={convo.picked.quote} />}
-        {convo.spent && fresh ? <Text style={[styles.spent, { color: t.secondary }]}>{SAYS.limit}</Text> : null}
+        {convo.spent && fresh ? spent : null}
         {fresh && (!convo.spent || opening) ? (
           <RxOpeners openers={convo.spent ? [] : convo.openers} disabled={!online} onAsk={onAsk} onCheck={opening ? () => checks.start(opening, null) : undefined} />
         ) : null}
@@ -142,11 +163,13 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
                   onReport={() => onReport(turn.askId)}
                 />
               ) : item.kind === 'check' ? (
-                <RxCheck check={item.check} checks={checks} />
+                <RxCheck check={item.check} checks={checks} onVerdict={showVerdict} />
               ) : null}
             </View>
           );
         })}
+        {/* The day's answers are used and only a check is open: the composer is off, and this says why. */}
+        {convo.spent && !fresh && convo.turns.length === 0 ? spent : null}
       </ScrollView>
       <View style={[styles.foot, edge, frame === 'sheet' ? { marginHorizontal: -gutter, paddingHorizontal: gutter } : { paddingHorizontal: pad, paddingBottom: 20 }]}>
         {reading ? (

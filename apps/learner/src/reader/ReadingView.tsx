@@ -137,7 +137,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, video: videoLinks });
   // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
   const checks = useMemo<CheckData>(
-    () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c) => void answer('note', id, chosen, c), retry: (id) => void retry('note', id) }),
+    () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains });
