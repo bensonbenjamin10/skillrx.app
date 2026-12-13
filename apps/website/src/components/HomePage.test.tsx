@@ -5,7 +5,7 @@ import type { SiteConfig } from '../config';
 import { PREVIEW } from '../data/preview.fixture';
 import { HomePage } from './HomePage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'year', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Paid once for a year' },
@@ -121,6 +121,7 @@ describe('the Ask Rx demo on the home page', () => {
     expect(t).toContain('a random cookie are kept for 2 days');
     expect(html).toContain('href="https://app.test/privacy"');
     expect(t).not.toContain('Ask next');
+    expect(t).not.toContain('Cookie choices');
     expect(html).not.toContain('s3cret-key');
     expect(t).not.toMatch(/\bRex\b/);
   });

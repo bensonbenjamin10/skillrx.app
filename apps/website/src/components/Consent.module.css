@@ -1,0 +1,73 @@
+/* The cookie banner and the Cookie choices panel (consent boards, canvas version 1797189715-a151). */
+
+/* Banner: its outer edge on the page gutter, 24 px from the bottom; on the phone a full-bleed bottom sheet. */
+.dock { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; }
+@media (min-width: 600px) { .dock { left: var(--gutter-portrait); right: var(--gutter-portrait); bottom: 24px; } }
+@media (min-width: 1024px) {
+  .dock { left: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); right: max(var(--gutter-tablet), calc((100% - var(--content)) / 2)); }
+}
+.banner {
+  box-sizing: border-box; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + max(14px, env(safe-area-inset-bottom)));
+  display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-banner);
+  animation: rise .2s ease-out both;
+}
+@media (min-width: 600px) { .banner { border-radius: 20px; padding: 24px; } }
+@media (min-width: 1024px) { .banner { flex-direction: row; align-items: center; gap: 32px; } }
+.words { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.title { margin: 0; font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.body { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); }
+.body a, .note a { color: var(--teal-text); font-weight: 600; }
+.pair { display: flex; gap: 12px; }
+@media (min-width: 1024px) { .pair { flex: none; width: 460px; } }
+/* Equal weight: both outline, same size; on the phone the padding narrows so each label keeps one line. */
+.pair .choice { padding-inline: 12px; }
+@media (min-width: 600px) { .pair .choice { padding-inline: 20px; } }
+
+/* Panel: a centred dialog, a bottom sheet on the phone. */
+.panel {
+  box-sizing: border-box; width: 100%; max-width: 100%; margin: auto 0 0; border: 0; color: var(--ink);
+  background: var(--surface); border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + max(14px, env(safe-area-inset-bottom)));
+  box-shadow: var(--shadow-panel); flex-direction: column; gap: 16px;
+}
+.panel[open] { display: flex; animation: rise .2s ease-out both; }
+.panel::backdrop { background: var(--scrim); }
+@media (min-width: 600px) { .panel { width: 520px; margin: auto; border-radius: 20px; padding: 28px; } }
+.panelHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panelTitle { margin: 0; font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: var(--ink); }
+.panelTitle:focus { outline: none; }
+/* The heading takes focus only so the panel starts there; it is not a control, so it shows no ring. */
+.close {
+  width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; color: var(--ink);
+  display: flex; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer;
+}
+.close:focus-visible { outline: 2px solid var(--teal); }
+.rows { display: flex; flex-direction: column; }
+.row {
+  box-sizing: border-box; width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 16px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font: inherit;
+}
+.switchRow { cursor: pointer; border-radius: 0; }
+.switchRow:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
+.rowWords { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rowTitle { font-size: 16px; font-weight: 600; color: var(--ink); }
+.rowText { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.always { flex: none; font-size: 14px; font-weight: 600; color: var(--muted); padding-top: 2px; }
+.track {
+  flex: none; position: relative; width: 52px; height: 32px; border-radius: 16px; background: var(--muted);
+  transition: background-color .15s ease;
+}
+.trackOn { composes: track; background: var(--teal); }
+.knob {
+  position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface);
+  box-shadow: var(--shadow-knob); transition: transform .15s ease;
+}
+.trackOn .knob { transform: translateX(20px); }
+.note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.saveRow { display: flex; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Under reduced motion the site's global rule turns every animation off (globals.css), so nothing rises or fades. */
+@media (prefers-reduced-motion: reduce) { .track, .knob { transition: none; } }
+/* Hidden while the phone menu is open: the menu makes the dock inert. */
+.dock[inert] { visibility: hidden; }
