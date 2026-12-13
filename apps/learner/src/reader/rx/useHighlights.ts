@@ -18,6 +18,13 @@ export interface HighlightList {
   back: (id: string, highlight?: Highlight) => void;
   /** Still held: false once it was let go of, or once a keep brought it back (`add`), which ends the removal. */
   holds: (id: string) => boolean;
+  /**
+   * The pill's Highlight, before the server has answered: the words are drawn as a highlight at once (`pend`), and
+   * that drawing goes (`unpend`) when the answer's own highlight is added or the server refuses it. A pending one is
+   * only on this screen: no listing touches it and My marks does not list it.
+   */
+  pend: (highlight: Highlight) => void;
+  unpend: (id: string) => void;
 }
 
 /**
@@ -35,11 +42,13 @@ export type HighlightsStatus = 'loading' | 'ready' | 'failed' | 'stale';
  * shown; `kept` is the highlights among them that the note draws (`keptOf`). `version`: the note on screen. A highlight
  * is a place in the live note: a listing judged against another version than the one on screen (the note was
  * republished while it was open) is not drawn over the older words. `freed` counts the removals the server has taken
- * (My marks' Remove, once its Undo has gone): the note has room for that many more.
+ * (My marks' Remove, once its Undo has gone): the note has room for that many more. `kept` also draws the highlights
+ * that wait for the server's answer (`pend`); `all` is the server's only.
  */
 export function useHighlights(slug: string, version: number, blocks: readonly Block[]): { kept: KeptMarks; list: HighlightList; all: readonly Highlight[]; status: HighlightsStatus; freed: number } {
   const { client } = useSession();
   const [highlights, setHighlights] = useState<readonly Highlight[]>([]);
+  const [pending, setPending] = useState<readonly Highlight[]>([]);
   const [failed, setFailed] = useState(false);
   const [listed, setListed] = useState<'no' | 'yes' | 'stale'>('no');
   const [freed, setFreed] = useState(0);
@@ -93,10 +102,12 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
     [add],
   );
   const holds = useCallback((id: string) => held.current.has(id), []);
+  const pend = useCallback((h: Highlight) => setPending((all) => [...all, h]), []);
+  const unpend = useCallback((id: string) => setPending((all) => (all.some((h) => h.id === id) ? all.filter((h) => h.id !== id) : all)), []);
   const kept = useMemo(() => {
     const types = new Map(blocks.map((b) => [b.id, b.type]));
-    return keptOf(highlights, (id) => types.get(id));
-  }, [highlights, blocks]);
+    return keptOf(pending.length > 0 ? [...highlights, ...pending] : highlights, (id) => types.get(id));
+  }, [highlights, pending, blocks]);
   const status: HighlightsStatus = listed === 'stale' ? 'stale' : listed === 'yes' ? 'ready' : failed ? 'failed' : 'loading';
-  return { kept, list: useMemo(() => ({ add, drop, refresh, hold, back, holds }), [add, drop, refresh, hold, back, holds]), all: highlights, status, freed };
+  return { kept, list: useMemo(() => ({ add, drop, refresh, hold, back, holds, pend, unpend }), [add, drop, refresh, hold, back, holds, pend, unpend]), all: highlights, status, freed };
 }

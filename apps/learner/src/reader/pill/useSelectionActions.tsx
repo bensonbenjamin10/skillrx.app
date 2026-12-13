@@ -1,5 +1,5 @@
 import { ApiCallError } from '@skillrx/api-client';
-import type { Block, SavedItem, SavedLabel } from '@skillrx/contracts';
+import type { Block, Highlight, SavedItem, SavedLabel } from '@skillrx/contracts';
 import { savedLabelDot } from '@skillrx/tokens';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
@@ -35,7 +35,8 @@ interface Args {
   version: number;
   /** The blocks this doctor is shown, in order. */
   blocks: readonly Block[];
-  /** The doctor's highlights in this note: "Highlight" adds to them. */
+  /** The doctor's highlights in this note: "Highlight" adds to them. `all`: as the server has them. */
+  all: readonly Highlight[];
   list: HighlightList;
   /** One toast at a time in the reader. */
   toasts: NoteToasts;
@@ -46,39 +47,51 @@ interface Args {
 /**
  * The selection pill's three actions in the reader (Decision Log D-63 and D-65; the pill's rules 19 and 23): Ask Rx
  * opens the conversation on the selected words; Highlight makes them the doctor's own highlight; Save section opens
- * the save sheet for the section they are in. Highlight lets go of the selection as it is taken, so what answers
- * ("Highlighted.", with Undo) stands alone where the pill was; Save keeps the selected words tinted under the sheet
+ * the save sheet for the section they are in. Highlight lets go of the selection as it is taken and turns the words
+ * yellow at once (`useHighlighter`), so what answers ("Highlighted.", with Undo) stands alone where the pill was; Save keeps the selected words tinted under the sheet
  * (on the web a tint of its own holds them, as the sheet's fields take the browser's selection) and lets go of them
  * when it closes. The doctor's Saved list is read when the note opens and after each save, so the
  * pill reads "Saved" on a section that is saved already. Returns what the reader places: the pill slot's content and
  * the sheet.
  */
-export function useSelectionActions({ selection, asking, float, topic, version, blocks, list, toasts, onReload, onMarks }: Args) {
+export function useSelectionActions({ selection, asking, float, topic, version, blocks, all, list, toasts, onReload, onMarks }: Args) {
   const t = useReaderTheme();
   const { client } = useSession();
   const online = useOnline();
   const [line, setLine] = useState<NoteToastLine | null>(null);
+  /** The line in the slot, and what its owner is told when it leaves: it timed out, another took its place, the doctor selected again or left the note. */
+  const standing = useRef<{ line: NoteToastLine; gone?: () => void } | null>(null);
+  const put = useCallback((l: NoteToastLine | null, onGone?: () => void) => {
+    const was = standing.current;
+    standing.current = l ? { line: l, gone: onGone } : null;
+    setLine(l);
+    was?.gone?.();
+  }, []);
   /** Another toast took the slot: this one goes. A line that waits for its Undo stays. */
-  const yieldSlot = useCallback(() => setLine((l) => (l?.stays ? l : null)), []);
+  const yieldSlot = useCallback(() => {
+    if (!standing.current?.line.stays) put(null);
+  }, [put]);
   const say = useCallback(
-    (l: NoteToastLine | null) => {
+    (l: NoteToastLine | null, onGone?: () => void) => {
       if (l) toasts.take(yieldSlot);
-      setLine(l);
+      put(l, onGone);
     },
-    [toasts, yieldSlot],
+    [toasts, yieldSlot, put],
   );
-  const done = useCallback(() => setLine(null), []);
+  const done = useCallback(() => put(null), [put]);
   // A new selection is the doctor moving on: the line standing where its pill comes goes (rules 14 and 22).
   const { store } = selection;
   useEffect(
     () =>
       store.subscribe(() => {
-        if (store.get()) setLine(null);
+        if (store.get()) put(null);
       }),
-    [store],
+    [store, put],
   );
+  // Leaving the note is moving on too.
+  useEffect(() => () => standing.current?.gone?.(), []);
 
-  const highlight = useHighlighter({ slug: topic.slug, version, online, list, say, onReload, onMarks });
+  const highlight = useHighlighter({ slug: topic.slug, version, blocks, online, all, list, say, onReload, onMarks });
 
   const saved = useSavedList();
   /** Undo after Remove: the item comes back as it was. A failure with no answer keeps the line, and its Undo. */

@@ -21,4 +21,16 @@ describe('a question carried to the new version of its note', () => {
     carry.drop();
     expect(carry.take('fuo')).toBeNull();
   });
+  it('carries a highlight that was not saved to the new note the same way, and drops it at sign-out', () => {
+    const m = { slug: 'fuo', picked: { anchor: { block: 'b1', range: [0, 4] as [number, number] }, quote: 'Four' } };
+    carry.putMark(m);
+    expect(carry.takeMark('dka')).toBeNull();
+    expect(carry.takeMark('fuo')?.picked.quote).toBe('Four');
+    expect(carry.takeMark('fuo')).toBeNull();
+    carry.putMark(m, 1000);
+    expect(carry.takeMark('fuo', 1000 + CARRY_MS + 1)).toBeNull();
+    carry.putMark(m);
+    carry.drop();
+    expect(carry.takeMark('fuo')).toBeNull();
+  });
 });
