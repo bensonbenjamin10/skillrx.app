@@ -1,7 +1,7 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Screen, Toast } from '@skillrx/ui';
 import { type Href, router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../../checkout/useSubscribe';
 import { PlansSheet } from '../../meter/PlansSheet';
@@ -29,13 +29,16 @@ export function YourWeeksScreen() {
   const write = useWeeksWrite(take);
   // Back from Plan with Rx after Apply: the new rows at once, and "Your weeks are changed." with Undo.
   const offer = write.offer;
+  // Back from anywhere else (Plan with Rx's panel beside the Path applies there, review M2): read the weeks again, quietly.
+  const seen = useRef(false);
   useFocusEffect(
     useCallback(() => {
       const w = takeApplied();
       if (w) {
         take(w);
         offer(w, APPLIED_TOAST);
-      }
+      } else if (seen.current) take(null);
+      seen.current = true;
     }, [take, offer]),
   );
   const [plans, setPlans] = useState(false);

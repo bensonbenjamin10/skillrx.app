@@ -20,6 +20,7 @@ export const color = {
   teal: '#0B7A6B', // Rx, primary actions
   tealText: '#075E52',
   tealTint: '#E7F3F1',
+  tealWash: '#F4FAF8', // the lightest teal: a preview's moves on the Path's rail (board PlanTablet)
   tealLine: '#9FD3CA',
   amber: '#B45309', // traps and misses only: the meter is neutral (canon 07, board "Last 5 free minutes")
   amberText: '#9A4508',

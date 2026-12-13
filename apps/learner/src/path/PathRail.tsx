@@ -1,10 +1,12 @@
-import type { PathPlan } from '@skillrx/contracts';
+import type { PathPlan, WeeksPreview } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { PathNoteRow } from './PathNoteRow';
+import { RailMoves } from './RailMoves';
 import { RAIL_WIDTH, RailMark, type RailMarkKind } from './RailMark';
+import { weekPreview } from './railPreview';
 import { beforeLine, earlierLine, earlierTitle, markOf, MOCK_LINE, mockTitle, type Step, stepsOf, weekLabel, weekLine, weekTitle } from './view';
 
 interface Props {
@@ -13,6 +15,10 @@ interface Props {
   all: boolean;
   onToggleAll: () => void;
   onNote: (slug: string) => void;
+  /** Plan with Rx's preview, open beside the rail (boards PlanTablet, PlanWeb): the weeks it changes say so. */
+  preview?: WeeksPreview | null;
+  /** "Your weeks are changed." with Undo stands: the weeks with set days wear "Changed" until it goes (design). */
+  changed?: boolean;
 }
 
 /** One step: its mark on the rail, the line down to the next step, and its words. */
@@ -37,7 +43,7 @@ const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : 
  * page. Topics read on an earlier plan (before a switch of goal) lead the rail as one line. The plan lays what is
  * unread from today, so no week holds leftovers. Nothing to show: no card.
  */
-export function PathRail({ plan, all, onToggleAll, onNote }: Props) {
+export function PathRail({ plan, all, onToggleAll, onNote, preview = null, changed = false }: Props) {
   const steps = stepsOf(plan, all);
   if (!steps.length) return null;
   return (
@@ -46,19 +52,23 @@ export function PathRail({ plan, all, onToggleAll, onNote }: Props) {
         const last = i === steps.length - 1;
         if (s.kind === 'week') {
           const w = s.week;
+          const wp = weekPreview(preview, w);
+          const tag = w.when === 'here' ? 'You are here' : wp ? 'Preview' : changed && w.when === 'ahead' && w.set ? 'Changed' : null;
+          const sub = wp?.line || weekLine(w);
           return (
             <RailStep key={keyOf(s)} mark={markOf(s)} last={last}>
-              <View accessible accessibilityRole="header" aria-level={2} accessibilityLabel={weekLabel(w)} style={styles.head}>
+              <View accessible accessibilityRole="header" aria-level={2} accessibilityLabel={wp || tag === 'Changed' ? `${weekTitle(w).replace(' · ', ', ')}, ${tag === 'You are here' ? 'you are here' : tag?.toLowerCase()}. ${sub.replace(/ · /g, ': ')}.` : weekLabel(w)} style={styles.head}>
                 <View style={styles.titleRow}>
                   <Text style={styles.title}>{weekTitle(w)}</Text>
-                  {w.when === 'here' ? (
-                    <View style={styles.here}>
-                      <Text style={styles.hereText}>You are here</Text>
+                  {tag ? (
+                    <View style={[styles.here, tag === 'Preview' && styles.preview]}>
+                      <Text style={styles.hereText}>{tag}</Text>
                     </View>
                   ) : null}
                 </View>
-                <Text style={styles.sub}>{weekLine(w)}</Text>
+                <Text style={styles.sub}>{sub}</Text>
               </View>
+              {wp?.moves.length ? <RailMoves moves={wp.moves} rest={wp.rest} /> : null}
               {w.when === 'here' && w.notes.length ? (
                 <View style={styles.notes}>
                   {w.notes.map((n) => (
@@ -103,6 +113,8 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.sm, rowGap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   here: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: color.tealTint },
+  // The weeks a preview would change: outlined, not filled, until she applies it.
+  preview: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.teal, paddingVertical: 1 },
   hereText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.tealText },
   sub: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   notes: { paddingTop: space.sm },

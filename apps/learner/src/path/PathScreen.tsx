@@ -1,7 +1,8 @@
+import type { WeeksPreview, WeeksWritten } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, Toast, useAppLayout } from '@skillrx/ui';
-import { Redirect, router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { APP_PANEL_WIDTH, APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, Toast, useAppLayout, usePanelFits } from '@skillrx/ui';
+import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTabBack } from '../library/useTabBack';
 import { TabHead } from '../nav/TabHead';
@@ -19,10 +20,14 @@ import { PartsCard } from './PartsCard';
 import { PathRail } from './PathRail';
 import { PathStates } from './PathStates';
 import { PathSummary } from './PathSummary';
+import { type PlanPanelHost, PlanWithRxScreen } from './plan/PlanWithRxScreen';
+import { startKey, startOf, startParams, type StartQuery } from './plan/start';
 import { usePath } from './usePath';
 import { doneCopy, hasParts, headerLine, NO_TOPICS } from './view';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
+/** Closing Plan with Rx's panel takes its words off the Path's address. */
+const closePlan = () => router.setParams({ plan: undefined, from: undefined, to: undefined, first: undefined, back: undefined });
 
 /**
  * The Path (boards Path*, R1-37): the doctor's whole plan as the server laid it. How far along they are and Rx's line
@@ -33,7 +38,11 @@ const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: 
 export function PathScreen() {
   const { load, retry, refresh, refreshing, stale } = usePath();
   const online = useOnline();
-  const layout = useAppLayout();
+  // Plan with Rx beside the rail where a panel fits (boards PlanTablet, PlanWeb): opened by `?plan=1` on the address.
+  const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string }>();
+  const beside = usePanelFits();
+  const planOpen = beside && q.plan === '1';
+  const layout = useAppLayout(planOpen ? APP_PANEL_WIDTH : 0);
   const { doctor } = useSession();
   const openTab = useOpenTab();
   // Every past week listed, once the doctor asks for them.
@@ -53,8 +62,32 @@ export function PathScreen() {
       if (w) offer(w, APPLIED_TOAST);
     }, [offer]),
   );
+  // The preview on screen in the panel: the rail marks the weeks it would change.
+  const [railPreview, setRailPreview] = useState<WeeksPreview | null>(null);
+  const host = useMemo<PlanPanelHost>(
+    () => ({
+      // Opened from elsewhere (a Your weeks row): closed with nothing changed, she goes back where she started (design).
+      onClose: q.back === '1' && router.canGoBack() ? () => router.back() : closePlan,
+      onApplied: (w: WeeksWritten) => {
+        closePlan();
+        offer(w, APPLIED_TOAST);
+        refresh();
+      },
+      onPreview: setRailPreview,
+    }),
+    [offer, refresh, q.back],
+  );
   const undo = weeks.toast?.undo;
   const undoAction = useMemo(() => (undo ? { label: 'Undo', onPress: undo } : undefined), [undo]);
+
+  // The window turned upright or narrowed with the panel open: the flow goes on as a screen of its own (review M1).
+  const away = q.plan === '1' && !beside;
+  useEffect(() => {
+    if (!away) return;
+    const { plan: _plan, ...rest } = startParams(startOf(q));
+    closePlan();
+    router.push({ pathname: '/plan-with-rx', params: rest });
+  }, [away]);
 
   // Onboarding is not finished: Today decides where the doctor goes.
   if (data && !data.plan && !data.finished) return <Redirect href="/today" />;
@@ -69,7 +102,8 @@ export function PathScreen() {
   const aside = laid && hasParts(laid) ? <PartsCard plan={laid} /> : loading && two ? <View style={[styles.bone, styles.partsBone]} /> : undefined;
   // With no parts card on a wide window, the progress card and the weeks keep to one upright column at the page's
   // left edge, so their right edges agree (board PathNoPartsTablet). The title's row stays the page's width.
-  const narrow = two && !!laid && !aside;
+  // Beside an open panel the header and the cards share one column already (board PlanWebIsland).
+  const narrow = two && !!laid && !aside && !planOpen;
   const strip = !plan ? null : !online ? OFFLINE_TODAY : stale ? STALE_PATH : null;
   const title = <Text accessibilityRole="header" aria-level={1} style={[styles.title, styles.fill]}>Your path</Text>;
   const chip = segment ? <StageChip segment={segment} onPress={openSwitch} /> : null;
@@ -102,7 +136,7 @@ export function PathScreen() {
             plan={laid}
             phone={phone}
             // Held while a write is out, and while the plan on screen was read before the last write (review M1).
-            onChange={laid.status === 'pathDone' ? undefined : () => router.push('/plan-with-rx')}
+            onChange={laid.status === 'pathDone' ? undefined : beside ? () => router.setParams({ plan: '1', from: undefined, to: undefined, first: undefined }) : () => router.push('/plan-with-rx')}
             clearing={weeks.busy || refreshing || (laid.yourWeeks?.version ?? 0) < writtenVersion(doctor?.id)}
             onClearWeeks={laid.yourWeeks ? () => void weeks.clear(laid.yourWeeks!.version, (changed) => pathClearedToast(laid.dailyMinutes, changed)) : undefined}
           />
@@ -112,6 +146,9 @@ export function PathScreen() {
     </View>
   );
   const toLibrary = () => openTab('library', '/library');
+  const start = startOf(q);
+  // Always a panel slot on the Path (null when closed), so opening it never mounts the page again (review M3).
+  const panel = planOpen ? <PlanWithRxScreen key={startKey(start)} start={start} panel={host} /> : null;
   const done = laid?.status === 'pathDone' ? doneCopy(laid) : null;
   // The sheets sit outside the frame: the frame's panes change with the window, and an open sheet must not start again.
   return (
@@ -123,13 +160,14 @@ export function PathScreen() {
         refreshing={plan ? refreshing : undefined}
         onRefresh={plan ? refresh : undefined}
         overlay={<Toast text={weeks.toast?.text ?? null} action={undoAction} onDone={weeks.dismiss} />}
+        panel={panel}
       >
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
         <View style={[styles.stack, narrow ? styles.narrow : null, phone && !laid && !loading ? styles.lift : null]}>
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
-              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} />
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} preview={planOpen ? railPreview : null} changed={weeks.toast?.text === APPLIED_TOAST} />
             </>
           ) : plan ? (
             <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />

@@ -21,3 +21,5 @@ export { CloseButton, type CloseButtonProps } from './CloseButton';
 export { StatusStrip, STATUS_STRIP_HEIGHT, type StatusStripProps } from './StatusStrip';
 export { Sheet, type SheetColors, type SheetProps } from './Sheet';
 export { ButtonRow, type ButtonRowProps } from './ButtonRow';
+export { APP_PANEL_WIDTH, besidePanelFor, panelFitsFor, type BesidePanel } from './panel';
+export { useBesidePanel, usePanelFits } from './useLayout';
