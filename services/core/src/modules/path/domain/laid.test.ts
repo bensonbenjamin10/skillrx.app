@@ -21,8 +21,8 @@ describe("the doctor's dates", () => {
     // 02:00 UTC on the 13th is 07:30 on the 13th in India and 21:00 on the 12th in New York.
     const now = new Date('2026-12-13T02:00:00Z');
     const started = new Date('2026-12-01T04:00:00Z');
-    expect(planDates(started, null, now)).toEqual({ tz: 'Asia/Kolkata', today: '2026-12-13', start: '2026-12-01', week: 2 });
-    expect(planDates(started, 'America/New_York', now)).toEqual({ tz: 'America/New_York', today: '2026-12-12', start: '2026-11-30', week: 2 });
+    expect(planDates(started, null, now)).toEqual({ tz: 'Asia/Kolkata', today: '2026-12-13', start: '2026-12-01', week: 2, at: now });
+    expect(planDates(started, 'America/New_York', now)).toEqual({ tz: 'America/New_York', today: '2026-12-12', start: '2026-11-30', week: 2, at: now });
   });
   it('turn at 4 am, as the meter’s day does: reading past midnight is still the evening’s day (review 4 H2)', () => {
     const started = new Date('2026-12-01T04:00:00Z');

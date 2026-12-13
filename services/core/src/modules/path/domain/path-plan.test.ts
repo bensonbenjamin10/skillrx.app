@@ -231,6 +231,13 @@ describe("Rx's line on the pace", () => {
     expect(paceLine({ ...base, total: 2, finishBy: '2026-12-21', firstMock: null })).toMatch(/^At 30 min a day you finish both topics by 21 Dec, /);
     expect(paceLine({ ...base, total: 1, finishBy: '2026-12-09', firstMock: '2026-12-12' })).toBe('At 30 min a day you finish your topic by 9 Dec, 3 days before your first mock.');
   });
+
+  it('with a day of other minutes before the finish, the daily time is not what gives the date: "With your new weeks"', () => {
+    expect(paceLine({ ...base, weeks: true, finishBy: '2026-12-26', firstMock: '2026-12-27' })).toBe('With your new weeks you finish all 5 by 26 Dec, the day before your first mock.');
+    expect(paceLine({ ...base, weeks: true, behind: 1, finishBy: '2026-12-23', firstMock: '2027-01-03' })).toBe('You are 1 topic behind the plan. With your new weeks you finish all 5 by 23 Dec, 11 days before your first mock.');
+    // One day before is said as a doctor says it, with or without weeks.
+    expect(paceLine({ ...base, finishBy: '2027-05-14', firstMock: null })).toBe('At 30 min a day you finish all 5 by 14 May 2027, the day before your exit exam.');
+  });
   it('nothing left: no line', () => expect(paceLine({ ...base, finishBy: null, firstMock: null })).toBeNull());
   it('says a stretch of days as a doctor would, in digits', () => {
     expect([1, 2, 6, 7, 8, 10, 11, 13, 14, 17, 62, 63, 150].map(span)).toEqual(['1 day', '2 days', '6 days', '1 week', '1 week', '10 days', '11 days', '2 weeks', '2 weeks', '2 weeks', '9 weeks', 'about 2 months', 'about 5 months']);

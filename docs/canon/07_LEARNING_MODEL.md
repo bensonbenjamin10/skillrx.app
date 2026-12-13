@@ -51,7 +51,8 @@ Rules every screen and service follows:
 - **Labels follow the segment.** Exam styles and question labels come from the doctor's segment and goal.
 - **Today is one ordered session:** recall, then the topic, then questions, with one Start button and an exam
   countdown. While recall is due, a quiet link under Start lets the doctor skip to the note; the cards stay due and
-  wait on Today. Planned minutes always equal the daily time chosen in onboarding.
+  wait on Today. Planned minutes always equal the daily time chosen in onboarding, unless the doctor set that day
+  themselves (a shorter or longer day, or a day off: "Your weeks", ADR-0018).
 
 ## Agreed ideas to build toward (foundations now, features later)
 
