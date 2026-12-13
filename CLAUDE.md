@@ -126,9 +126,11 @@ case", no speculative abstraction. Extract on the third real repetition. The cle
 - **Merging (Benson's standing approval, 13 Dec 2026, Decision Log D-42).** A thread merges its own PR, by squash,
   once a separate review by a different agent is done and its findings are fixed or recorded, and CI is green. No
   approval card is needed. Merge `origin/main` into the branch first. Learner-app screen code is merged by folder
-  ownership (Benson, 14 Dec 2026, D-69): each builder thread owns named folders under `apps/learner` and merges only
-  those; shared files (`packages/ui/src/layout.ts`, `packages/ui/src/index.ts`, `LEDGER.md`, `docs/domains/*.md`)
-  are edited with care, keeping both sides, and neither builder edits the other's folders without messaging first.
+  ownership (Benson, 14 Dec 2026, D-69): each builder thread owns named folders under `apps/learner`, and its PRs
+  change only those folders and the shared files; shared files (`packages/ui/src/layout.ts`,
+  `packages/ui/src/index.ts`, `LEDGER.md`, `docs/domains/*.md`) are changed additively, and a merge conflict there
+  keeps both sides; neither builder edits the other's folders without messaging first. Folders no one is named for
+  stay with the main build.
   This covers merges only: a screen still needs its approved boards (rule 10), and publishing a note to learners
   stays with Benson.
 - Report progress to the product seat at checkpoints (see the Drive *Product Seat handbook*).
