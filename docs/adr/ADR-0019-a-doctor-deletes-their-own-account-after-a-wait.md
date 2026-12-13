@@ -1,8 +1,9 @@
 # ADR-0019 — A doctor deletes their own account, after a wait they can undo
 
-- **Status:** Proposed. Built in PR 73 with the defaults below (the server stream's choice, so that the stores'
-  requirement does not wait); three points are Benson's to confirm, marked **(Benson)**. The boards' card
-  (the Delete my account boards, 13 Dec 2026) asks the first of them.
+- **Status:** Accepted for the 30-day wait (point 2) and the confirmation when the deletion is complete (Benson, 13 Dec
+  2026, 19:20 IST, on the Delete my account boards' card: "30 days, with the new screen"; Decision Log D-55). Built in
+  PR 73 with the defaults below. Point 7 (time left on a web plan is not refunded) has not been on a card and stays
+  Benson's to confirm, marked **(Benson)**; the release conditions below stay open.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product), claude (server stream)
 
@@ -27,7 +28,7 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
 1. **The doctor asks in the app and the server deletes by itself.** `POST /v1/account/deletion` records the request
    and signs out every device at once. On the day a tick inside the API deletes the account in every context; nobody
    presses anything. The rules are in `docs/domains/identity.md`, "Account deletion".
-2. **The wait is one number, `ACCOUNT_DELETION_WINDOW_DAYS`: 30 by default, or 0 for at once. (Benson)** With 30 the
+2. **The wait is one number, `ACCOUNT_DELETION_WINDOW_DAYS`: 30 by default, or 0 for at once. (Benson chose 30, D-55)** With 30 the
    doctor can sign in again before the day and keep the account. With 0 the request deletes in the same call and
    there is no way back, so the screen must then ask for a stronger confirm (the boards draw both). Nothing else in
    the server changes between the two; the app reads the number as `windowDays`.
@@ -63,7 +64,9 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
   (`delete-account/spec.md`), Apple's page says: "Inform the person how long it will take to delete the account and
   provide a confirmation when the deletion is complete." and "If a person has an auto-renewable subscription, notify
   them that billing will continue through Apple and ask them to cancel their subscription before continuing."
-- **The confirmation when the deletion is complete is not built. (Benson)** With a wait, Apple asks for one, and the
+- **The confirmation when the deletion is complete is not built.** Benson approved one on 13 Dec (D-55): the device
+  that asked shows "Your account has been deleted" once (`skillrx/account-deletion-completion-notice.md` in project
+  memory has what the server owes). Background: with a wait, Apple asks for one, and the
   doctor can no longer sign in to be told. Three ways, one must be chosen before the App Store submission: a last
   SMS or WhatsApp message (needs a sender and, for WhatsApp, an approved template); a notice on the device that
   asked (the app keeps the request id and the date; a small route answers by request id whether it is done; the

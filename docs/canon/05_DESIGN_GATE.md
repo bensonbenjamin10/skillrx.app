@@ -18,4 +18,5 @@
    design (UI/UX) reviewer, over the rendered frames, with tablet upright frames included. Boards borrow patterns that
    already work in our other apps (themedico, plan-alpha) rather than invent new ones (Benson, 11 and 12 Dec 2026).
 9. **One identity everywhere.** The Rx mark is a flat teal circle with white "Rx" set in Space Grotesk 700, the same
-   mark in the app and on the website, never drawn as a rounded square (D-58). Rx is written "Rx" and spoken "Rex".
+   mark in the app and on the website. The mark itself is never a rounded square (D-58); the app icon is a teal tile
+   that carries the circle (D-60). How Rx is written and spoken: canon 07.
