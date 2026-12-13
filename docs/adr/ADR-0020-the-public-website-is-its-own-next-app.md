@@ -3,6 +3,8 @@
 - **Status:** Accepted (Benson, 13 Dec 2026: the website plan v2, "liked the plan", 18:01 IST; domain option A, the site
   at skillrx.app and the app at app.skillrx.app; the home page boards and the identity, "approved as per your
   suggestions", 21:19 IST)
+- **Amended in part:** §2's "no credential" by [ADR-0021](ADR-0021-the-website-demo-spends-model-calls-under-a-daily-cap.md),
+  13 Dec 2026: the site's server holds one secret, sent only to the Ask Rx demo route.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** project files `skillrx/website/website-plan-v2.md` §7 and §8; canvas "SkillRx website mockup"
@@ -39,7 +41,13 @@ for the bundle. Stores also forbid the native app from linking to web prices.
    the app, and the app deployed first so no link breaks. Until the move the site runs on staging only and links into
    the app at `skillrx.app`.
 5. **Only production is indexed.** `SKILLRX_SITE_INDEXABLE=true` is set on production alone; every other deploy sends
-   `noindex` (in the page and as an `X-Robots-Tag` header) and a `robots.txt` that disallows all.
+   `noindex` (in the page and as an `X-Robots-Tag` header) and a `robots.txt` that disallows all. Once indexable, the
+   site is built to be found by search and AI answer engines (Benson, 13 Dec 2026; R1-111): a sitemap, a canonical
+   link and a description on each page, schema.org JSON-LD (the organisation, the site, and each page's questions word
+   for word; no prices while they are placeholders, no person), `/llms.txt` written only from live claims and the
+   server's numbers, and a `robots.txt` that names the search and AI crawlers it lets in. `SKILLRX_SITE_URL` is the
+   site's own origin for these (default `https://skillrx.app`). Ad and analytics tags are not part of this: they wait
+   for their own plan, consent and privacy text.
 6. **Tokens and identity.** The site's colours and breakpoints live in `@skillrx/tokens` (`site.ts`) and reach CSS as
    variables; shadows too; a stylesheet holds no raw colour and no media query width but the boards' breakpoints (a test
    checks both). The Rx

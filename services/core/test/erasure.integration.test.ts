@@ -98,6 +98,7 @@ const TABLES: Record<string, Entry> = {
   'learning.highlight_batches': erased('the calls that kept their highlights', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, body_hash: 'h', outcome: j([]) })),
   'learning.highlights': erased('their highlights in notes', (d) => ({ id: randomUUID(), doctor_id: d.id, batch_id: randomUUID(), n: 1, topic_slug: topic.topic_slug, topic_version: 1, block: 'b1', origin: 'doctor' })),
   'learning.rx_openers': stays('none', "Rx's suggested questions for a passage, the same for every doctor", 'topic_slug topic_version block_id part segment suggestions created_at'),
+  'learning.rx_demo_counts': stays('none', "the website demo's counts for a day (ADR-0021): visitors with no account, under hashes, deleted once the day is over", 'day kind key count'),
 
   'billing.meter_days': erased('their reading days', (d) => ({ id: d.day, doctor_id: d.id, local_date: '2026-12-13', timezone: 'Asia/Kolkata', starts_at: NOW, ends_at: LATER })),
   'billing.meter_credits': erased("a day's free minutes", (d) => ({ day_id: d.day, doctor_id: d.id, source: 'free_daily', seconds: 900 })),

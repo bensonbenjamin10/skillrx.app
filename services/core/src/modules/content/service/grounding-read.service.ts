@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { Block } from '@skillrx/contracts';
+import type { Block, SegmentId } from '@skillrx/contracts';
 import { checkFor, depthIn, locate, type MediaFacts, mediaFacts, partOrder, type Place, type Selection, selectedLine, visibleAt } from '../domain/grounding-places';
 import { liveOf } from '../domain/model';
 import { passagesOf } from '../domain/passages';
@@ -72,13 +72,25 @@ export class GroundingReadService {
       if (orElse && found.hits.length === 0 && !found.failed) found = await this.search.passages(scope, orElse.question, orElse.vector, SEARCH_WIDE, null);
       return { topic: null, passages: found.hits.map((h) => other(h)), selectedLine: null, searchFailed: found.failed, check: null, place: () => null };
     }
+    const open = await this.open(scope.segment, at);
+    if (!open) return null;
+    // The open note answers on its own: a failed search of the other notes only narrows what Rx reads.
+    const others = (await this.search.passages(scope, question, vector, OTHER_NOTES, open.topic!.slug)).hits.map((h) => other(h));
+    return { ...open, passages: [...open.passages, ...others] };
+  }
+
+  /**
+   * The open note alone, read at a depth: the selected line first, then its neighbours, then the rest. No search of
+   * other notes, so no embedding is needed: what the website's demo reads (ADR-0021). Null as `gather`.
+   */
+  async open(segment: SegmentId | null, at: { topic: string; block: string | null } & Selection): Promise<Grounding | null> {
     const live = await this.topics.live(at.topic);
     if (!live || !live.version.signOff) return null;
     const doc = live.document;
     const blocks = new Map<string, Block>(doc.blocks.map((b) => [b.id, b]));
-    // The depth in THIS note. The search of the other notes below keeps the doctor's own scope: each note there is
-    // cut by its own served segments, in the query.
-    const depth = depthIn(doc.topic.segments, scope.segment);
+    // The depth in THIS note. A search of the other notes keeps the doctor's own scope: each note there is cut by its
+    // own served segments, in the query.
+    const depth = depthIn(doc.topic.segments, segment);
     const shown = doc.blocks.filter((b) => visibleAt(b, depth));
     const index = new Map(shown.map((b, i) => [b.id, i]));
     if (at.block !== null && !index.has(at.block)) return null;
@@ -92,18 +104,16 @@ export class GroundingReadService {
     const centre = at.block === null ? 0 : index.get(at.block)!;
     const near = (p: GroundingPassage) => Math.abs(index.get(p.block)! - centre);
     const ordered = at.block === null ? mine : [...mine.filter((p) => p.selected), ...mine.filter((p) => !p.selected && near(p) <= NEIGHBOURS), ...mine.filter((p) => !p.selected && near(p) > NEIGHBOURS)];
-    const open: GroundingPassage[] = [];
+    const passages: GroundingPassage[] = [];
     let used = 0;
     for (const p of ordered) {
       if (used + p.text.length > OPEN_NOTE_CHARS) break;
-      open.push(p);
+      passages.push(p);
       used += p.text.length;
     }
-    // The open note answers on its own: a failed search of the other notes only narrows what Rx reads.
-    const others = (await this.search.passages(scope, question, vector, OTHER_NOTES, live.slug)).hits.map((h) => other(h));
     return {
       topic: { ...topic, version: live.version.version },
-      passages: [...open, ...others],
+      passages,
       selectedLine: cut.line,
       searchFailed: false,
       check: at.block === null ? null : checkFor(doc, at.block, depth),

@@ -18,6 +18,7 @@ const STATUS: Record<ErrorCode, number> = {
   METER_LIMIT: 402,
   RATE_LIMITED: 429,
   RX_DAILY_LIMIT: 429,
+  DEMO_LIMIT: 429,
   LABEL_LIMIT: 409,
   SAVED_LIMIT: 409,
   CARD_HELD_BACK: 409,
@@ -40,10 +41,12 @@ export interface Issue {
   message: string;
 }
 
-/** Numbers the client shows beside the message (sign-in tries left, when a lockout ends). */
+/** What the client shows beside the message (sign-in tries left, when a lockout ends, the demo's share). */
 export interface ErrorDetails {
   triesLeft?: number;
   retryAfterSeconds?: number;
+  left?: number;
+  cap?: 'visitor' | 'shared';
 }
 
 /** The one error type services throw. The code is the contract; the message is for humans; `issues` name each problem's path. */
