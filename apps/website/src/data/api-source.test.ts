@@ -28,3 +28,22 @@ describe('apiSource', () => {
     expect(err).toHaveBeenCalledWith('website.plans_unavailable code=NO_API_URL');
   });
 });
+
+describe('apiSource.pathPreview', () => {
+  it('keeps the last good default plan, but has no stale answer for a visitor\'s own choice', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const preview = { summary: 's' } as never;
+    let up = true;
+    const c = {
+      publicSite: {
+        pathPreview: async () => (up ? preview : Promise.reject(Object.assign(new Error('x'), { code: 'TIMEOUT' }))),
+        pathPreviewFor: async () => Promise.reject(Object.assign(new Error('x'), { code: 'VALIDATION_FAILED' })),
+      },
+    } as unknown as SkillRxClient;
+    const src = apiSource('https://api.test', c);
+    expect(await src.pathPreview(null)).toBe(preview);
+    up = false;
+    expect(await src.pathPreview(null)).toBe(preview);
+    expect(await src.pathPreview({ segment: 'x', specialtyId: '-', residencyYear: '-', examId: '-', minutes: '15' })).toBeNull();
+  });
+});

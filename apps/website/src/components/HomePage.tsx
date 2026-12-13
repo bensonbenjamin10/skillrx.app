@@ -1,5 +1,5 @@
 import { appLinks, type SiteConfig } from '../config';
-import { EXAMPLE_PLAN, SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
+import { SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
 import { FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
 import { AskDemo } from './AskDemo';
@@ -16,11 +16,11 @@ import { WhySection } from './WhySection';
  */
 export async function HomePage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
   const links = appLinks(config.appUrl);
-  const plans = await source.plans();
+  const [plans, preview] = await Promise.all([source.plans(), source.pathPreview(null)]);
   const freeMinutes = freeMinutesOf(plans);
   return (
     <SiteShell links={links} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
-      <Hero plan={EXAMPLE_PLAN} example links={links} />
+      <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
       <AskDemo note={SAMPLE_NOTE} question={SAMPLE_QUESTION} answer={SAMPLE_ANSWER} />
       <WhySection />
       <PlansSection plans={plans} start={links.start} />

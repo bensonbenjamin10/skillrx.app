@@ -1,5 +1,5 @@
 import { createClient } from '@skillrx/api-client';
-import type { PublicPlansResponse } from '@skillrx/contracts';
+import type { PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
 import type { PublicSource } from './source';
 
 /** Next keeps a public read for five minutes (the route says it may be cached that long), then fetches it again. */
@@ -17,7 +17,8 @@ const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in 
 
 /**
  * The adapter: the public routes through the typed client. A failure is logged with its typed code; the page then
- * gets the last good answer this process saw (stale beats a missing price), or null before there was one.
+ * gets the last good answer this process saw (stale beats a missing price), or null before there was one. A plan for a
+ * visitor's own choice has no stale answer: null, and the card keeps what it showed.
  */
 export function apiSource(apiUrl: string | null, client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS }) : null): PublicSource {
   return {
@@ -34,11 +35,27 @@ export function apiSource(apiUrl: string | null, client = apiUrl ? createClient(
         return lastGood.plans;
       }
     },
+    async pathPreview(choice) {
+      if (!client) {
+        console.error('website.preview_unavailable code=NO_API_URL');
+        return choice ? null : lastGood.preview;
+      }
+      try {
+        if (choice) return await client.publicSite.pathPreviewFor(choice);
+        lastGood.preview = await client.publicSite.pathPreview();
+        return lastGood.preview;
+      } catch (e) {
+        // A choice the catalogue refuses is the visitor's, not an outage: it has no stale answer to serve.
+        console.error(`website.preview_unavailable code=${codeOf(e)}${choice ? '' : ` stale=${lastGood.preview ? 'served' : 'none'}`}`);
+        return choice ? null : lastGood.preview;
+      }
+    },
   };
 }
 
 /** Per process. Reset between tests by `resetLastGood`. */
-const lastGood: { plans: PublicPlansResponse | null } = { plans: null };
+const lastGood: { plans: PublicPlansResponse | null; preview: PublicPathPreview | null } = { plans: null, preview: null };
 export const resetLastGood = () => {
   lastGood.plans = null;
+  lastGood.preview = null;
 };
