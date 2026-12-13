@@ -3,6 +3,7 @@ import { AppScreen, Button, StatusStrip, useAppLayout } from '@skillrx/ui';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
+import { TabHead } from '../nav/TabHead';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
@@ -52,19 +53,21 @@ export function LibraryScreen() {
   const header = (
     <View style={styles.header}>
       {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
-      <View style={styles.head}>
-        <Text accessibilityRole="header" aria-level={1} style={styles.title}>Library</Text>
-        {listed ? <Text style={styles.sub}>{headerLine(listed, layout.layoutClass === 'phone')}</Text> : null}
-        {/* The book's line, as a shape while loading, and its room in every other state (a failure, notes on the way), so the first card never moves. */}
-        {listed ? null : <View style={load.state === 'loading' ? styles.subBone : styles.subRoom} />}
-        {/* In a subject opened meanwhile, in every state: the line stands while its list loads, so the list never drops under it. */}
-        {subject && toOwn ? (
-          <View style={styles.meanwhile}>
-            <Text style={styles.sub}>{meanwhileLine(listed?.subject.name ?? subject.name)}</Text>
-            <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
-          </View>
-        ) : null}
-      </View>
+      <TabHead>
+        <View style={styles.head}>
+          <Text accessibilityRole="header" aria-level={1} style={styles.title}>Library</Text>
+          {listed ? <Text style={styles.sub}>{headerLine(listed, layout.layoutClass === 'phone')}</Text> : null}
+          {/* The book's line, as a shape while loading, and its room in every other state (a failure, notes on the way), so the first card never moves. */}
+          {listed ? null : <View style={load.state === 'loading' ? styles.subBone : styles.subRoom} />}
+          {/* In a subject opened meanwhile, in every state: the line stands while its list loads, so the list never drops under it. */}
+          {subject && toOwn ? (
+            <View style={styles.meanwhile}>
+              <Text style={styles.sub}>{meanwhileLine(listed?.subject.name ?? subject.name)}</Text>
+              <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
+            </View>
+          ) : null}
+        </View>
+      </TabHead>
     </View>
   );
   if (!listed)

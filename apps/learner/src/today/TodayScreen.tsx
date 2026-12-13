@@ -13,6 +13,7 @@ import { useAppChrome } from './useAppChrome';
 import { useToday } from './useToday';
 import { todayView } from './view';
 import { usePageTitle } from '../nav/usePageTitle';
+import { useOpenTab } from '../nav/useTabLink';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_TODAY } from '../states/copy';
 import { TodayMeterLine } from '../meter/TodayMeterLine';
@@ -36,6 +37,7 @@ export function TodayScreen() {
   const view = todayView(load, useOnline());
   const layout = useAppLayout();
   const recall = useStartRecall();
+  const openTab = useOpenTab();
   const meter = useTodayMeter();
   // Pull to refresh (and Check again, and a saved switch) reads the plan and the meter together.
   const reloadMeter = meter.reload;
@@ -103,13 +105,16 @@ export function TodayScreen() {
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
         {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
-        <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
+        {/* From tablet width the head is the one every tab shares, a step above the first card, as on Path and Library. */}
+        <View style={lc === 'phone' ? undefined : styles.head}>
+          <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
+        </View>
         <View style={two ? styles.row : styles.stack}>
           <View style={two ? styles.main : undefined}>{main}</View>
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             <WeekCard today={today} layoutClass={lc} />
-            <PathCard today={today} />
+            <PathCard today={today} onOpen={() => openTab('path', '/path')} />
           </View>
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
@@ -122,6 +127,8 @@ export function TodayScreen() {
 const styles = StyleSheet.create({
   stack: { gap: space.xxl },
   stackPhone: { gap: 14 },
+  // The cards sit `xxl` apart; the first one sits `xl` under the head, where Path's and the Library's first card does.
+  head: { marginBottom: space.xl - space.xxl },
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   main: { flex: 3 },
   side: { flex: 2 },

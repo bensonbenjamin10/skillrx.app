@@ -1,4 +1,4 @@
-import { formatMonthYear, type Today, type TodayTopic } from '@skillrx/contracts';
+import { formatDayMonth, formatMonthYear, type Today, type TodayTopic } from '@skillrx/contracts';
 
 /** "Good morning", "Good afternoon" or "Good evening" by the device's clock, with the doctor's name when we have it. */
 export function greeting(hour: number, name: string | null): string {
@@ -38,10 +38,14 @@ export function longDate(iso: string): string {
 /** The segment's short name for the chip ("Resident"). */
 export const SEGMENT_LABEL: Record<string, string> = { mbbs: 'MBBS', pg: 'PG aspirant', resident: 'Resident', practice: 'Clinical practice' };
 
-/** The line under the bar: this plan-week counted, or the whole path once it is finished (never "0 of 0"). */
-export function weekLine(status: Today['status'], week: number, count: { done: number; total: number }, path: { done: number; total: number }): string {
-  const topics = (n: number) => (n === 1 ? 'topic' : 'topics');
-  if (status === 'pathDone') return `Path complete: ${path.done} of ${path.total} ${topics(path.total)}`;
-  // The plan's week, not the calendar's (the "This week" card is Monday to Sunday): said as such (review, LOW).
-  return `Week ${week} of your plan: ${count.done} of ${count.total} ${topics(count.total)}`;
+/**
+ * The line under the path's bar: where the plan stands and its first mock ("Week 2 of your plan · first mock Sun 3
+ * Jan"), or that the path is finished. The plan's week, not the calendar's (the "This week" card is Monday to Sunday).
+ */
+export function pathLine(status: Today['status'], week: number, firstMock: string | null): string {
+  if (status === 'pathDone') return 'Path complete';
+  return `Week ${week} of your plan${firstMock ? ` · first mock ${dayName(firstMock)} ${formatDayMonth(firstMock)}` : ''}`;
 }
+
+/** "2 of 5 read": the path's topics, every published one. Nothing while none is published (never "0 of 0"). */
+export const pathCount = (done: number, total: number): string | null => (total ? `${done} of ${total} read` : null);

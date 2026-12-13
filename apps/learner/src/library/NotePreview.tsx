@@ -6,11 +6,13 @@ import { PREVIEW_ID } from './NoteRow';
 import { previewOf } from './view';
 
 const web = Platform.OS === 'web';
+/** The web's pane is capped to the window (`AppScreen`): the part of the card that scrolls when it is. */
+const scrolls: object = { overflowY: 'auto' };
 
 /**
  * The note chosen in the list, beside it on two columns (boards "Library, tablet" and "Library, web"): where it sits
  * in the book, its time and checks, its sections as a plain numbered list, who reviewed it and when, Rx's line when it
- * is today's topic, and the one button that opens it. On the web it is a named region whose title is read out when
+ * is today's topic, and the one button that opens it, which stays in view however short the window. On the web it is a named region whose title is read out when
  * another row is chosen (the apps speak it from the screen), so choosing a row is never silent.
  */
 export function NotePreview({ note, part, onOpen }: { note: LibraryNote; part: string | null; onOpen: () => void }) {
@@ -22,28 +24,32 @@ export function NotePreview({ note, part, onOpen }: { note: LibraryNote; part: s
         {note.title}
       </Text>
       <Text style={styles.meta}>{p.meta}</Text>
-      {note.sections.length ? (
-        <View style={styles.sections}>
-          <Text style={styles.label}>In this note</Text>
-          {note.sections.map((s, i) => (
-            <Text key={`${i}-${s}`} style={styles.section}>{`${i + 1}. ${s}`}</Text>
-          ))}
-        </View>
-      ) : null}
-      {p.reviewed ? <Text style={styles.small}>{p.reviewed}</Text> : null}
-      {p.rx ? (
-        <View style={styles.rx}>
-          <RxMark size={24} />
-          <Text style={styles.rxText}>{p.rx}</Text>
-        </View>
-      ) : null}
+      {/* What gives way in a short window: this part scrolls by itself, and the button under it stays in view. */}
+      <View style={[styles.rest, web ? scrolls : null]}>
+        {note.sections.length ? (
+          <View style={styles.sections}>
+            <Text style={styles.label}>In this note</Text>
+            {note.sections.map((s, i) => (
+              <Text key={`${i}-${s}`} style={styles.section}>{`${i + 1}. ${s}`}</Text>
+            ))}
+          </View>
+        ) : null}
+        {p.reviewed ? <Text style={styles.small}>{p.reviewed}</Text> : null}
+        {p.rx ? (
+          <View style={styles.rx}>
+            <RxMark size={24} />
+            <Text style={styles.rxText}>{p.rx}</Text>
+          </View>
+        ) : null}
+      </View>
       <Button label={p.action} onPress={onOpen} accessibilityLabel={`${p.action}: ${note.title}`} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl, gap: space.md },
+  card: { flexShrink: 1, backgroundColor: color.surface, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl, gap: space.md },
+  rest: { flexShrink: 1, gap: space.md },
   small: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   meta: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },

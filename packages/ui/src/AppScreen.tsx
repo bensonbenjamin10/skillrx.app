@@ -30,14 +30,19 @@ const web = Platform.OS === 'web';
 
 /** The room under a page's last block. */
 const PAGE_END = 32;
-/** The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. */
-const stuck = (top: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - PAGE_END, overflowY: 'auto' } : null) });
+/** The page fades out over its last few points above the held island, never cut through a line (boards *WebIslandShort). */
+const FADE = 12;
+/**
+ * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. That room
+ * is counted from where the pane starts under the page's head (`from`) down to the island's fade, so the pane's foot
+ * shows with the page at its top too, in a short window as well (design pass on PR 61, W4), and its height never
+ * changes as the page scrolls. A pane whose own content can give way shrinks to it; any other scrolls by itself.
+ */
+const stuck = (top: number, from: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - from - FADE, overflowY: 'auto' } : null) });
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
 /** Focus lands on the page from "Skip to content" and when a tab opens: the page itself shows no ring. */
 const quiet: object = { outlineStyle: 'none' };
-/** The page fades out over its last few points above the held island, never cut through a line (boards *WebIslandShort). */
-const FADE = 12;
 const fade: object = { position: 'absolute', left: 0, right: 0, top: -FADE, height: FADE, backgroundImage: `linear-gradient(to bottom, transparent, ${color.frame})` };
 
 /** Whether the on-screen keyboard is up (phone and tablet apps; never on the web, where the browser handles it). */
@@ -92,6 +97,8 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   // The held island's height: the room it takes from that pane, and from anything drawn over the page.
   const [strip, setStrip] = useState(0);
   const under = inScroll && l.navPinned ? strip : 0;
+  // How far under the page's top its panes start: the head's height and the step under it.
+  const [from, setFrom] = useState(0);
   // Top-aligned at every size (round 2, A38): a centred column jumps whenever its content changes height.
   const scroller =
     two && !web ? (
@@ -134,9 +141,9 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           {header}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
               two (the web) the whole page scrolls, wheel and keys anywhere, and the pane sticks in view beside it. */}
-          <View style={two ? styles.beside : null}>
+          <View style={two ? styles.beside : null} onLayout={web ? (e) => setFrom(e.nativeEvent.layout.y) : undefined}>
             <View style={two ? styles.fill : null}>{children}</View>
-            {two ? <View style={[styles.fill, stuck(top, room - under)]}>{aside}</View> : null}
+            {two ? <View style={[styles.fill, stuck(top, from, room - under)]}>{aside}</View> : null}
           </View>
         </View>
       </ScrollView>

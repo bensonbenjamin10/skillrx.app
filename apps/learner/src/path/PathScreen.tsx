@@ -4,6 +4,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTabBack } from '../library/useTabBack';
+import { TabHead } from '../nav/TabHead';
 import { useOpenTab } from '../nav/useTabLink';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
@@ -59,7 +60,7 @@ export function PathScreen() {
   // The exam's line; as a shape while loading, and its room in every other state (no path yet, a failure), so the first card never moves.
   const line = plan ? <Text style={styles.sub}>{headerLine(plan)}</Text> : <View style={loading ? styles.subBone : styles.subRoom} />;
   const header = (
-    <View style={styles.header}>
+    <View style={phone ? styles.header : styles.headerWide}>
       {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
       {phone ? (
         <View style={styles.head}>
@@ -71,14 +72,13 @@ export function PathScreen() {
           {line}
         </View>
       ) : (
-        // Wider, the chip sits beside the title and its line together, so the title starts at the page's top on every tab.
-        <View style={styles.headWide}>
-          <View style={[styles.head, styles.fill]}>
+        // Wider, the chip sits beside the title and its line together, in the head every tab shares.
+        <TabHead end={chip}>
+          <View style={styles.head}>
             {title}
             {line}
           </View>
-          {chip}
-        </View>
+        </TabHead>
       )}
       {laid ? (
         <View style={narrow ? styles.narrow : null}>
@@ -95,7 +95,7 @@ export function PathScreen() {
     <>
       <AppScreen nav={nav} header={header} aside={aside} refreshing={plan ? refreshing : undefined} onRefresh={plan ? refresh : undefined}>
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}
-        <View style={[styles.stack, narrow ? styles.narrow : null, !laid && !loading ? styles.lift : null]}>
+        <View style={[styles.stack, narrow ? styles.narrow : null, phone && !laid && !loading ? styles.lift : null]}>
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
@@ -115,6 +115,8 @@ export function PathScreen() {
 
 const styles = StyleSheet.create({
   header: { gap: space.lg },
+  // From tablet width the progress card starts where Today's and the Library's first card does, a step under the head.
+  headerWide: { gap: space.xl },
   narrow: { width: '100%', maxWidth: APP_UPRIGHT_WIDTH },
   bone: { borderRadius: radius.xxl, backgroundColor: color.skeleton },
   // The progress card's heights: the count's row and Rx's line; on a phone the pace sits on a row of its own and the line takes two.
@@ -124,14 +126,13 @@ const styles = StyleSheet.create({
   head: { gap: space.xs },
   // As tall as the stage chip with or without it, so the line below never moves when the chip arrives.
   headRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space.md },
-  headWide: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   fill: { flex: 1 },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
   subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
   subRoom: { height: type.label.line },
-  // A state's card is the page's body, a wider gap under the head than the progress card's (which is in the head):
-  // lifted by that difference, so it starts exactly where the progress card does.
+  // On a phone a state's card is the page's body, a wider gap under the head than the progress card's (which is in
+  // the head): lifted by that difference, so it starts exactly where the progress card does.
   lift: { marginTop: space.lg - space.xl },
   stack: { gap: space.lg },
 });
