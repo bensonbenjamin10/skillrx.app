@@ -269,11 +269,15 @@ describe('Highlights: the limits', () => {
   const fill = (marks: Json[]) => keep(marks, { topic: fullSlug }, randomUUID(), full.tok);
 
   it('11. a note holds 300 highlights: past that the rest of a call is dropped, never the whole call', async () => {
+    const made: string[] = [];
     for (let from = 0; from < HIGHLIGHTS_PER_TOPIC_MAX - 2; from += 20) {
       const kept = await fill(ranges(from, Math.min(20, HIGHLIGHTS_PER_TOPIC_MAX - 2 - from)));
       expect(kept.json.dropped, JSON.stringify(kept.json.dropped)).toEqual([]);
+      made.push(...kept.json.kept.map((k: Json) => k.highlight.id));
     }
-    expect((await ids(full.tok, fullSlug)).length).toBe(HIGHLIGHTS_PER_TOPIC_MAX - 2);
+    // The list is in the order made: the calls in turn, and each call's marks by their number.
+    expect(await ids(full.tok, fullSlug)).toEqual(made);
+    expect(made.length).toBe(HIGHLIGHTS_PER_TOPIC_MAX - 2);
     const over = await fill([{ n: 1, anchor: ROW }, { n: 2, anchor: ITEM }, { n: 3, anchor: LIST }, { n: 4, anchor: ranges(0, 1)[0]!.anchor }]);
     expect(over.json.kept.map((k: Json) => [k.n, k.already])).toEqual([[1, false], [2, false], [4, true]]);
     expect(over.json.dropped).toEqual([{ n: 3, reason: 'limit' }]);
