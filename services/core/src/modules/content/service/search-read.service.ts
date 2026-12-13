@@ -143,7 +143,8 @@ export class SearchReadService {
   /**
    * Inside what the doctor saved: the passages of their saved sections and the stems of their saved questions, in one
    * list, best first, a page of {@link SEARCH_PAGE} from `offset`. A kind with nothing saved runs no leg. `partial`:
-   * one kind could not be searched while the other found something, so the list may be short. `unavailable` whenever
+   * one kind could not be searched while the other found something, so the list may be short (sent as it is, apart
+   * from `degraded`, which means keywords only). `unavailable` whenever
    * "nothing found" would be a guess: a kind the doctor has saves of did not answer and nothing else was found.
    */
   async saved(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, offset: number, within: SavedWithin): Promise<SectionResult<SearchSavedHit> & { partial: boolean }> {

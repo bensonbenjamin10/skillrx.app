@@ -49,7 +49,7 @@ export class SearchService {
     if (body.scope === 'concepts') return { book, degraded: false, concepts: unavailable };
     const within = body.scope === 'saved' ? await this.within(doctorId) : null;
     // Nothing saved: nothing to search, and no embedding is paid for.
-    if (within && !within.sections.length && !within.questions.length) return { book, degraded: false, saved: { state: 'no_match', items: [], next: null } };
+    if (within && !within.sections.length && !within.questions.length) return { book, degraded: false, saved: { state: 'no_match', items: [], next: null, partial: false } };
     // One embedding, started now and shared: the keyword legs never wait for it.
     const embedding = this.embeddings.query('search', body.q, now);
     const vector: Promise<QueryVector | null> = embedding.then((e) => (e.ok ? { vector: e.vector, model: this.env.GEMINI_EMBED_MODEL } : null));
@@ -60,16 +60,16 @@ export class SearchService {
       within ? this.reads.saved(scope, body.q, vector, offset, within) : null,
     ]);
     const embedded = await embedding;
-    const meaningFailed = !!notes?.meaningFailed || !!questions?.meaningFailed || !!saved?.meaningFailed;
-    const degraded = !embedded.ok || meaningFailed || !!saved?.partial;
-    if (degraded) log.info('SEARCH_DEGRADED', 'search ran on keywords only, or on part of what was saved', { code: !embedded.ok ? embedded.code : meaningFailed ? 'SEARCH_MEANING_LEG_FAILED' : 'SEARCH_SAVED_PARTIAL' });
+    const degraded = !embedded.ok || !!notes?.meaningFailed || !!questions?.meaningFailed || !!saved?.meaningFailed;
+    if (degraded) log.info('SEARCH_DEGRADED', 'search ran on keywords only', { code: embedded.ok ? 'SEARCH_MEANING_LEG_FAILED' : embedded.code });
+    if (saved?.partial) log.info('SEARCH_SAVED_PARTIAL', 'one kind of saved item could not be searched; the list may be short');
     const wire = <T>(s: { state: 'ok' | 'no_match' | 'unavailable'; items: T[]; next: string | null } | null) => (s ? { state: s.state, items: s.items, next: s.next } : undefined);
     return {
       book,
       degraded,
       ...(notes ? { notes: wire(notes) } : {}),
       ...(questions ? { questions: wire(questions) } : {}),
-      ...(saved ? { saved: wire(saved) } : {}),
+      ...(saved ? { saved: { ...wire(saved)!, partial: saved.partial } } : {}),
       // `all` previews notes and questions only: saved hits would repeat them.
       ...(body.scope === 'all' ? { concepts: unavailable } : {}),
     };

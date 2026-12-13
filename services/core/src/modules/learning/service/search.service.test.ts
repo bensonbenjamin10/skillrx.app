@@ -22,20 +22,22 @@ const make = (saved: (within: SavedWithin) => object = () => ({ state: 'ok', ite
 const body = (scope: SearchBody['scope']): SearchBody => ({ q: 'duke criteria', scope });
 
 describe('search inside what a doctor saved (R1-22)', () => {
-  it('narrows to the doctor’s own saved sections and questions, never another doctor’s', async () => {
+  it('builds the pairs to search within from the doctor’s items, by kind', async () => {
     const { asked, s } = make();
-    expect(await s.search('me', body('saved'))).toEqual({ book: 'Harrison’s 21e', degraded: false, saved: { state: 'ok', items: [], next: null } });
+    expect(await s.search('me', body('saved'))).toEqual({ book: 'Harrison’s 21e', degraded: false, saved: { state: 'ok', items: [], next: null, partial: false } });
     expect(asked.within).toEqual([{ sections: [{ slug: 'ie', id: 'h-duke' }, { slug: 'fuo', id: '' }], questions: [{ slug: 'ie', id: 'q1' }] }]);
     expect(asked.notes).toBe(0);
   });
   it('with nothing saved there is nothing to search: no model call, no read', async () => {
     const { asked, s } = make();
-    expect(await s.search('nobody', body('saved'))).toEqual({ book: 'Harrison’s 21e', degraded: false, saved: { state: 'no_match', items: [], next: null } });
+    expect(await s.search('nobody', body('saved'))).toEqual({ book: 'Harrison’s 21e', degraded: false, saved: { state: 'no_match', items: [], next: null, partial: false } });
     expect([asked.embedded, asked.within.length]).toEqual([0, 0]);
   });
-  it('a list that is short because one kind could not be searched is marked degraded', async () => {
+  it('a list that is short because one kind could not be searched says so itself; “degraded” stays for keywords only', async () => {
     const { s } = make(() => ({ state: 'ok', items: [], next: null, meaningFailed: false, partial: true }));
-    expect((await s.search('me', body('saved'))).degraded).toBe(true);
+    expect(await s.search('me', body('saved'))).toMatchObject({ degraded: false, saved: { partial: true } });
+    const words = make(() => ({ state: 'ok', items: [], next: null, meaningFailed: true, partial: false }));
+    expect(await words.s.search('me', body('saved'))).toMatchObject({ degraded: true, saved: { partial: false } });
   });
   it('“all” previews notes and questions and leaves saved out; concepts are not built', async () => {
     const { asked, s } = make();

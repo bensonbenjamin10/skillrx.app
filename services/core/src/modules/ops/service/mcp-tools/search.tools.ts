@@ -21,7 +21,7 @@ const checkIndex = readTool({
   name: 'check_search_index',
   title: 'Check the search index',
   description:
-    'How far SkillRx’s search index is, for every live note or one (by slug): how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, how many the model refused, and how many old passages still wait for their section (searching inside Saved misses those for a minute after an update).',
+    'How far SkillRx’s search index is, for every live note or one (by slug): how many live notes are indexed, how many passages can be found by meaning (the rest by keywords only), how many wait for the model, how many the model refused, and how many old passages still wait for their section (searching inside Saved misses those until the index has filled them, 50 notes a minute).',
   capability: 'ops.read',
   tier: 'read',
   input: z.object({ topic: Slug.optional() }),

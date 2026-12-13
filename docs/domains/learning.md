@@ -301,11 +301,15 @@ Rx's slips line and blocks to re-read under the tiles.
     to the product seat). A saved question that a case asks in a later step is never a result: its stem is not in the
     index, because it gives the reveal away.
   - `unavailable` whenever "nothing found" would be a guess: a kind the doctor has saves of could not be searched and
-    the other found nothing. When the other found something, the list is sent with `degraded: true` (it may be
-    short).
+    the other found nothing. When the other found something, the list is sent with `partial: true` on the `saved`
+    section (it may be short); `degraded` keeps its one meaning, keywords only.
+  - A doctor whose saves are all in another specialty's book is answered `no_match` after a real search (one
+    embedding, up to four legs): the short-cut looks only at whether anything is saved. Left until the product seat
+    settles the point above.
   - No total is sent, for any scope (the board's "Results · 4" has no number to draw from yet).
-  - For a minute after the deploy that added sections to the index, old passages may still wait for their section and
-    a saved search may miss them (`sectionless` in the index status).
+  - After the deploy that added sections to the index, old passages wait for their section until the indexer has
+    filled them (50 notes a minute), and a saved search misses them until then; `sectionless` in the index status
+    shows what is left.
 
 ## Ask Rx (R1-21, ADR-0014 §6; boards "Ask Rx, richer")
 

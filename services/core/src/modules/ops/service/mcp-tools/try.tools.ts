@@ -38,7 +38,7 @@ const trySearch = readTool({
         tone: r.degraded ? 'warn' : 'neutral',
         facts: [
           { label: 'Book', value: r.book ?? 'nothing published for your specialty' },
-          ...(input.scope === 'saved' ? [{ label: 'Searched', value: 'only what you saved in the app' }] : []),
+          ...(input.scope === 'saved' ? [{ label: 'Searched', value: r.saved?.partial ? 'only what you saved in the app; part of it could not be searched just now, so the list may be short' : 'only what you saved in the app' }] : []),
           { label: 'Meaning search', value: r.degraded ? 'did not run: words only' : 'ran' },
         ],
         table: { columns: ['Kind', 'Note', 'Section', 'Found by', 'Passage'], rows },

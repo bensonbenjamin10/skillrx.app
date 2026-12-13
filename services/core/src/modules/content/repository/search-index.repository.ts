@@ -15,6 +15,8 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 const TICK_LOCK = [1201, 1] as const;
 /** As reminders' lock (ADR-0006): the lock's own connection idles while the tick calls the vendor, a few minutes at most. */
 const LOCK_IDLE_TIMEOUT = '300s';
+/** Not a block id (those start and end with a letter or digit) and not the opening (''): matches no saved section. */
+const STRAY_SECTION = '-';
 
 /**
  * Makes `versionId` the topic's indexed version, inside the caller's transaction (publish, or the backfill under the
@@ -156,14 +158,15 @@ export class DrizzleSearchIndex implements SearchIndex {
       // By block, never by piece: the rows were cut from this document's blocks, however the cutting has changed since.
       const ids = sectionIds(upgradeStored(v.d as TopicDocument | TopicDocumentV1).blocks);
       const map = [...ids].map(([block, section]) => ({ block, section }));
-      // A block the document does not hold cannot be (the rows are this version's own): filed under the opening, so a fill always finishes.
+      // A block the document does not hold cannot be (the rows are this version's own). Filed under STRAY_SECTION, which
+      // no block id can be and so no save can name: the fill always finishes, and such a row is never found under Saved.
       const rows = (await tx.execute(sql`
         update content.search_passages p
-           set section_id = coalesce((select m.section from jsonb_to_recordset(${JSON.stringify(map)}::jsonb) as m(block text, section text) where m.block = p.anchor_id), '')
+           set section_id = coalesce((select m.section from jsonb_to_recordset(${JSON.stringify(map)}::jsonb) as m(block text, section text) where m.block = p.anchor_id), ${STRAY_SECTION})
          where p.version_id = ${versionId} and p.kind = 'block' and p.section_id is null
         returning p.anchor_id as "anchorId"`)) as unknown as Array<{ anchorId: string }>;
       const strays = rows.filter((r) => !ids.has(r.anchorId)).length;
-      if (strays) log.warn('SEARCH_INDEX_SECTION_STRAY', 'passages of blocks their own version does not hold were filed under the opening', { slug, count: strays });
+      if (strays) log.warn('SEARCH_INDEX_SECTION_STRAY', 'passages of blocks their own version does not hold were set aside from Saved search', { slug, count: strays });
       return rows.length;
     });
   }

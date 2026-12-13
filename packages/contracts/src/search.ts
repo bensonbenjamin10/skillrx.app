@@ -132,16 +132,16 @@ const Section = <T extends z.ZodType>(item: T) =>
 export const SearchResponse = z.object({
   /** Book searched, as the doctor knows it ("Harrison's 21e"); null when nothing is published for their specialty. */
   book: z.string().nullable(),
-  /**
-   * True when the meaning leg was skipped (no model, timeout): results are by keywords only. Under `saved` also when
-   * one of the two kinds could not be searched and the other found something: the list may be short.
-   */
+  /** True when the meaning leg was skipped (no model, timeout): results are by keywords only. */
   degraded: z.boolean(),
   notes: Section(SearchNoteHit).optional(),
   questions: Section(SearchQuestionHit).optional(),
   concepts: Section(z.never()).optional(),
-  /** Only for `scope: 'saved'`: one list, best first, of both kinds. */
-  saved: Section(SearchSavedHit).optional(),
+  /**
+   * Only for `scope: 'saved'`: one list, best first, of both kinds. `partial`: one kind (the saved sections, or the
+   * saved questions) could not be searched just now while the other found something, so the list may be short.
+   */
+  saved: Section(SearchSavedHit).extend({ partial: z.boolean() }).optional(),
 });
 export type SearchResponse = z.infer<typeof SearchResponse>;
 

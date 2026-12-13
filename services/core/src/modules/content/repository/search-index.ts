@@ -39,8 +39,8 @@ export interface SearchIndex {
   /** Live versions with a block passage that has no section yet (rows written before sections were recorded). */
   sectionless(limit: number): Promise<UnindexedVersion[]>;
   /**
-   * Gives every such passage of the version its section, from the version's own document, if it is still live; the
-   * count of rows filled. Words and vectors are untouched. Transition code: it can go once every deployment's index
+   * Gives every such passage of the version its section, from the version's own document, if it is still that
+   * topic's live version; the count of rows filled. Words and vectors are untouched. Transition code: it can go once every deployment's index
    * has been through one tick.
    */
   fillSections(slug: string, versionId: string): Promise<number>;

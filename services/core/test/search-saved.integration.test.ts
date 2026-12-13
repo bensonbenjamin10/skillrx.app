@@ -28,6 +28,7 @@ const both = `sva${run}`; // in a block of each of the two sections
 const open = `svo${run}`; // only in the note's opening
 const asked = `svq${run}`; // only in the first question's stem
 const late = `svl${run}`; // only in the stem of a question a case asks in its second step
+const stray = `svx${run}`; // only in a passage put in by hand, of a block the note does not hold
 const heading = (id: string, level: 1 | 2, text: string): Json => ({ type: 'heading', id, level, text });
 
 /** The fixture with an opening above its first section, a second section, and a case whose second step asks a question. */
@@ -130,7 +131,10 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
     use = await save({ kind: 'section', block: 'b-steps' });
     expect(await found(both)).toEqual(['note:b-cycle']);
     const r = await search(both);
-    expect(r.json.saved).toMatchObject({ state: 'ok', next: null });
+    expect(r.json.saved).toMatchObject({ state: 'ok', next: null, partial: false });
+    // A page past the end is empty; a cursor past the deepest page is refused.
+    expect((await search(both, 'saved', doctor, '100')).json.saved).toMatchObject({ state: 'no_match', items: [], next: null });
+    expect((await search(both, 'saved', doctor, '101')).status).toBe(400);
     expect(r.json.saved.items[0]).toMatchObject({ kind: 'note', topic: { slug }, anchor: { block: 'b-cycle', part: null }, section: '2 · How a fixture is used', matchedBy: 'keyword' });
     // The same words under Notes reach both sections.
     const notes = ((await search(both, 'notes')).json.notes.items as Json[]).map((n) => n.anchor.block);
@@ -146,7 +150,12 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
     const r = await search(asked);
     expect(r.json.saved.items).toHaveLength(1);
     expect(r.json.saved.items[0]).toMatchObject({ kind: 'question', questionId: 'q-definition', block: 'q-definition-check', topic: { slug } });
-    expect(JSON.stringify(r.json)).not.toContain('explanation');
+    // The stem only: none of the question's options or its explanation's words.
+    const q1 = fixture.questions.find((x: Json) => x.id === 'q-definition');
+    const secret = [...q1.options.map((o: Json) => o.text), q1.explanation.whyRight, ...q1.explanation.memoryCues, ...Object.values(q1.explanation.allOptions)] as string[];
+    expect(secret.length).toBeGreaterThan(4);
+    for (const words of secret) expect(JSON.stringify(r.json)).not.toContain(words);
+    expect(r.json.saved.partial).toBe(false);
     expect((await remove(q)).status).toBe(200);
     expect(await found(asked)).toEqual([]);
   });
@@ -174,8 +183,11 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
 
   it('7. passages written before sections were recorded are filled by the indexer’s tick, with no AI key, and found again', async () => {
     const version = await liveVersion();
-    // As an older build left them: no section, and one piece today's cutting would not produce.
+    // As an older build left them: no section, one piece today's cutting would not produce, and (it cannot be) a
+    // passage of a block the note does not hold, with a word of its own.
     await sql`update content.search_passages set section_id = null where version_id = ${version}`;
+    await sql`insert into content.search_passages (topic_id, version_id, book_id, kind, anchor_id, part, seq, block_type, title, section, text, text_hash)
+              select topic_id, version_id, book_id, kind, 'b-ghost', null, 0, block_type, title, null, ${`A ${stray} line no block holds.`}, 'ghost' from content.search_passages where version_id = ${version} and anchor_id = 'b-open' and seq = 0`;
     await sql`insert into content.search_passages (topic_id, version_id, book_id, kind, anchor_id, part, seq, block_type, title, section, text, text_hash)
               select topic_id, version_id, book_id, kind, anchor_id, part, 7, block_type, title, section, text, text_hash from content.search_passages where version_id = ${version} and anchor_id = 'b-cycle' and seq = 0`;
     expect(await found(both)).toEqual([]);
@@ -193,6 +205,10 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
     expect((await status()).sectionless).toBe(0);
     expect(await found(both)).toEqual(['note:b-cycle']);
     expect(await found(open)).toEqual(['note:b-open']);
+    // The stray passage is set aside: never under the saved opening (or any section), though Notes still has it.
+    expect((await sql`select section_id from content.search_passages where version_id = ${version} and anchor_id = 'b-ghost'`)[0]!.section_id).toBe('-');
+    expect(await found(stray)).toEqual([]);
+    expect(((await search(stray, 'notes')).json.notes.items as Json[]).map((n) => n.anchor.block)).toEqual(['b-ghost']);
     // Questions keep none: they are found by their own id.
     expect((await sql`select count(*)::int as n from content.search_passages where version_id = ${version} and kind = 'question' and section_id is not null`)[0]!.n).toBe(0);
     expect((await app.get(SearchIndexer).tick(new Date((clock += INDEX_TICK_MS)))).filled).toBe(0);
@@ -205,8 +221,17 @@ describe('search inside what a doctor saved (R1-22, R1-23)', () => {
     expect((await status()).sectionless).toBe(0);
     expect(await found(both)).toEqual([]);
     expect(await found(open)).toEqual(['note:b-open']);
-    // A fill of a version that is no longer live does nothing.
-    expect(await app.get<SearchIndex>(SEARCH_INDEX).fillSections(slug, old)).toBe(0);
+    expect(old).not.toBe(await liveVersion());
+    // A fill is only for the version that is the topic's live one: asked for another (here the surgery note's, whose
+    // rows wait for their section), it does nothing and leaves those rows as they are.
+    const index = app.get<SearchIndex>(SEARCH_INDEX);
+    const surgVersion = (await sql`select live_version_id as id from content.topics where slug = ${surgSlug}`)[0]!.id as string;
+    await sql`update content.search_passages set section_id = null where version_id = ${surgVersion}`;
+    const waiting = async () => (await sql`select count(*)::int as n from content.search_passages where version_id = ${surgVersion} and kind = 'block' and section_id is null`)[0]!.n as number;
+    const n = await waiting();
+    expect(await index.fillSections(slug, surgVersion)).toBe(0);
+    expect(await waiting()).toBe(n);
+    expect(await index.fillSections(surgSlug, surgVersion)).toBe(n);
     // Saved again from the same block, it is the section above now, and both blocks are in it.
     await save({ kind: 'section', block: 'b-cycle' });
     expect((await found(both)).sort()).toEqual(['note:b-cycle', 'note:b-pearl']);

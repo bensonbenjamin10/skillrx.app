@@ -99,6 +99,10 @@ describe('inside what a doctor saved (R1-22)', () => {
     const { asked, s } = fake({ block: async () => [kw('b1')], question: down }, { block: none, question: down });
     expect(await saved(s, { sections, questions: [] })).toMatchObject({ state: 'ok', items: [{ kind: 'note', anchor: { block: 'b1' } }], meaningFailed: false, partial: false });
     expect(asked).toEqual([['keyword', 'block', sections], ['meaning', 'block', sections]]);
+    // The same the other way round: only questions saved, and the block legs (down here) are never asked.
+    const q = fake({ block: down, question: async () => [stem(kw('q1'))] }, { block: down, question: none });
+    expect(await saved(q.s, { sections: [], questions })).toMatchObject({ state: 'ok', items: [{ kind: 'question', questionId: 'q1' }], meaningFailed: false, partial: false });
+    expect(q.asked.map((a) => a[1])).toEqual(['question', 'question']);
     asked.length = 0;
     expect(await saved(s, { sections: [], questions: [] })).toEqual({ state: 'no_match', items: [], next: null, meaningFailed: false, partial: false });
     expect(asked).toEqual([]);

@@ -159,7 +159,11 @@ through content's exported service (R1-23 part 3).
   a doctor saved narrows by it (`SearchReadService.saved`: the keyword and meaning legs take the pairs to stay
   `within`, sent as one json parameter). Rows written before migration 0035 have none until the indexer's tick fills
   them (`sectionless`, `fillSections`: by block from the version's own document, under the topic's lock, 50 versions a
-  tick, before the tick's "no key" and back-off returns; log `SEARCH_INDEX_SECTIONS_FILLED`). Transition code: it can
+  tick, before the tick's "no key" and back-off returns; log `SEARCH_INDEX_SECTIONS_FILLED`). A row whose block its
+  own version does not hold (it cannot be) is set to `-`, which no block id is, so it is never found under Saved
+  (`SEARCH_INDEX_SECTION_STRAY`). A note whose backfill or fill throws is logged
+  (`SEARCH_INDEX_BACKFILL_FAILED`, `SEARCH_INDEX_SECTION_FILL_FAILED`) and passed over: the other notes and the
+  embedding go on. Transition code: it can
   go once every deployment's index has been through one tick. The index status counts what still waits
   (`sectionless`).
 - **Written with the live version.** Publish writes the version's passages in its transaction, copies each vector from

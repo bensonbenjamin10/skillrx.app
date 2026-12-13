@@ -3,6 +3,7 @@ import type { DbHandle } from '@skillrx/db';
 import { type SQL, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { log } from '../../../platform/log';
+import { pgCode } from '../../../platform/pg-code';
 import { type KeywordQuery, type KeywordRow, type MeaningRow, type PassageHit, type QuickRow, SearchLegFailed, type SearchReads, type SearchScope, type Within } from './search-reads';
 
 /** Each leg's own limit (plan M10): a slow leg loses its section, never the whole search. */
@@ -40,14 +41,6 @@ const inside = (kind: 'block' | 'question', within: Within | undefined) =>
 /** Best first before the limit, so a long book never drops the title that is the query: whole, starts with, earliest, shortest. */
 const best = (col: SQL, q: string) => sql`(lower(${col}) = ${q}) desc, (lower(${col}) like ${likeStart(q)}) desc, position(${q} in lower(${col})), length(${col})`;
 const likeStart = (s: string) => `${s.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-
-const pgCode = (e: unknown): string => {
-  for (let x: unknown = e, i = 0; x && typeof x === 'object' && i < 4; x = (x as { cause?: unknown }).cause, i++) {
-    const code = (x as { code?: unknown }).code;
-    if (typeof code === 'string') return code;
-  }
-  return 'unknown';
-};
 
 /** `%`, `_` and `\` taken literally in a LIKE pattern. */
 const like = (s: string) => `%${s.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
