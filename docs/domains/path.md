@@ -182,6 +182,14 @@ every number:
        hour, so a doctor who reads from 3:50 to 4:20 every night has it now; far fewer do. The way to end it for
        everyone is never to turn the day in the middle of a sitting, which needs Today's own "today" and the count
        to follow the sitting (not built).
+     - **No history of the hour the day turns at is kept** (review of PR 83, M1). Every stored finish is dated with
+       today's hour each time the plan is read. So on the deploy that moved the hour from 6 am to 4 am, every past
+       finish between 4:00 and 5:59 moved from the evening's day to the morning's, and past days were judged
+       again: a doctor who had finished a night's second note at about 5 am could go from 0 to 1 topic behind,
+       with past days' counts rewritten, once; and a dawn reader keeps the count the 6 am cut had built up, which
+       stops growing but does not come back down. Accepted for staging (a demo, D-44); production starts at 4 am
+       with no history. If the hour ever changes with real doctors, it must depend on the instant (6 before the
+       change, 4 after) in `finishesOf`, `topicsOf` and `activeDates`, so a past day keeps the date it was judged on.
      - The exam's "days to go" counts reading days for a date the doctor set, so before 4 am on the day of the
        exam it still says 1 day to go. A date Rx set from the calendar moves on to the next sitting at midnight in
        India, as before (`freshen`), while Today still shows the evening's day until 4.

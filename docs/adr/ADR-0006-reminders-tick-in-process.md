@@ -37,7 +37,8 @@ Two ways to get the clock: Railway's cron (a separate service started on a sched
 4. **Late, but not too late:** a reminder whose time passed while no tick ran is sent up to 2 hours late, and never
    after its reading day ends (4 am). A time the doctor set after it had already passed today is not "late": it starts
    tomorrow (`profiles.reminder_set_at`). The audience lookup asks for the minutes the clocks skipped too, so a time in
-   the spring-forward hour still fires (read on the old offset: 02:30 fires at 03:30 the new time).
+   the spring-forward hour still fires (read on the old offset: 02:30 fires at 03:30 the new time), unless that puts it
+   after its reading day's end (a 3:00 to 3:59 time where the clocks jump from 3:00 to 4:00: not sent that night).
 5. **Nothing to do, no reminder:** the doctor's real Today decides (topic offered and/or recall cards due); a doctor done
    for today gets a `skipped NOTHING_TO_DO` row instead.
 

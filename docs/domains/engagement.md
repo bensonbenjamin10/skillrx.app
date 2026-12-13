@@ -33,7 +33,9 @@ replica that does not get it skips the minute. With its own trace id (`reminders
    (a time before 4 am falls on the next calendar date: it belongs to the night that ends the reading day; across
    daylight saving a time the clocks skip is read on the old offset, so New York's 02:30 on the spring-forward night
    fires at 03:30 EDT, and a doubled time fires the first time), and due when that instant passed less than **2
-   hours** ago. So a missed minute (server down, deploy) is sent late, at most 2 hours, and never after the reading day
+   hours** ago. KNOWN LIMIT (review of PR 83, L2): where the clocks jump from 3:00 to 4:00 (Athens, Helsinki, Kyiv),
+   the skipped hour ends at the day's turn, so a reminder set for 3:00 to 3:59 falls after its reading day's end
+   and is not sent on that one night a year. So a missed minute (server down, deploy) is sent late, at most 2 hours, and never after the reading day
    ends. **A time set after it had passed today waits for tomorrow:** a due instant earlier than path's
    `reminder_set_at` (written when the time is set, or the zone changes) is not sent, so setting 9 pm at 9:05 pm never
    fires within the minute.

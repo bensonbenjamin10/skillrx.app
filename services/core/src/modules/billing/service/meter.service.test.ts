@@ -40,8 +40,8 @@ class FakeStore implements MeterStore {
   }
 }
 
-function setup(plan: ActiveEntitlement | null = null) {
-  const store = new FakeStore();
+function setup(plan: ActiveEntitlement | null = null, on: { store?: FakeStore; dayStartsAtHour?: number } = {}) {
+  const store = on.store ?? new FakeStore();
   const ents = { active: async () => plan } as Pick<Entitlements, 'active'> as Entitlements;
   const taster = { isTaster: (s: string) => s === 'taster' } as unknown as TasterService;
   const zones = { zoneOf: async () => 'Asia/Kolkata' } as unknown as DoctorZoneService;
@@ -49,7 +49,9 @@ function setup(plan: ActiveEntitlement | null = null) {
   // How far learning holds the doctor reached, per topic (the READING_PLACES port).
   const reached = new Map<string, string>([['topic', 'b3']]);
   const places = { furthestBlockId: async (_d: string, slug: string) => reached.get(slug) ?? null };
-  const meter = new MeterService(store, ents, billingConfig(undefined), taster, zones, keys, places);
+  const base = billingConfig(undefined);
+  const config = on.dayStartsAtHour === undefined ? base : { ...base, meter: { ...base.meter, dayStartsAtHour: on.dayStartsAtHour } };
+  const meter = new MeterService(store, ents, config, taster, zones, keys, places);
   return { store, meter, reached, access: new ReadingAccessService(meter) };
 }
 
@@ -170,5 +172,21 @@ describe('reading access at the limit', () => {
     await read(meter, 'topic', 0, 15, 'b3');
     await expect(access.record(DOC, step('b5'), at(60 * 24))).resolves.toEqual({ metered: true });
     expect((await meter.meter(DOC, at(60 * 24))).state).toBe('free');
+  });
+
+  it('when the hour the day turns at changes (6 am to 4 am, D-56), the open day runs to its own end, and the next is 22 hours', async () => {
+    // Under 6 am the doctor uses up the day's free time on the morning of the 11th: that day runs to 6 am on the 12th.
+    const before = setup(null, { dayStartsAtHour: 6 });
+    await read(before.meter, 'topic', 0, 15, 'b3');
+    expect(before.store.days[0]).toMatchObject({ startsAt: new Date('2026-12-11T00:30:00Z'), endsAt: new Date('2026-12-12T00:30:00Z') });
+    // The same days, now read with 4 am. At 5:10 am on the 12th the stored day still runs: no second free day.
+    const after = setup(null, { store: before.store, dayStartsAtHour: 4 });
+    const early = await after.meter.meter(DOC, new Date('2026-12-11T23:40:00Z'));
+    expect(early).toMatchObject({ state: 'limit', remainingSeconds: 0, resetsAt: '2026-12-12T00:30:00.000Z' });
+    // At 6:10 am it is over. The new day starts where the old one ended and ends at 4 am: 22 hours, none lost.
+    const m = await after.meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'b2', seconds: 30 }, new Date('2026-12-12T00:40:00Z'));
+    expect(m).toMatchObject({ state: 'free', resetsAt: '2026-12-12T22:30:00.000Z' });
+    expect(after.store.days).toHaveLength(2);
+    expect(after.store.days[1]).toMatchObject({ startsAt: new Date('2026-12-12T00:30:00Z'), endsAt: new Date('2026-12-12T22:30:00Z') });
   });
 });

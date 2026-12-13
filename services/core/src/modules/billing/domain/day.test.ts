@@ -60,7 +60,8 @@ describe('reading days', () => {
     expect(credits).toBeLessThanOrEqual(Math.ceil(hours / MIN_DAY_HOURS));
   });
 
-  it('when the hour the day turns at changes (6 am to 4 am, D-56), the open day runs to its own end and the next is 22 hours', () => {
+  it('a day that follows one opened under another hour (6 am, before D-56) starts where that one ended and ends at 4 am: 22 hours', () => {
+    // The arithmetic only. That the open day runs to its own stored end is the meter service's test ("when the hour the day turns at changes").
     // A day opened under the 6 am rule: 06:00 on the 11th to 06:00 on the 12th, IST.
     const last = { startsAt: new Date('2026-12-11T00:30:00Z'), endsAt: new Date('2026-12-12T00:30:00Z') };
     // 06:10 on the 12th, now with 4 am: the new day starts where the last ended, never before, and ends at 4 am.

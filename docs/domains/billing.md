@@ -75,7 +75,7 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   doctor's beats run under one advisory lock (namespace 1101), so two devices or parallel requests cannot double
   count. The day's usage never passes its allowance.
 - **Counted from the day's start.** A day's first charge counts from no earlier than the day's `starts_at` (a beat at
-  6:00:20 counts 20 s, not a minute).
+  4:00:20 counts 20 s, not a minute).
 - **Reading days in the doctor's zone, at least 20 h long.** The zone is path's (`DoctorZoneService`, India when the
   device never sent one). A day is fixed when it opens (`starts_at`, `ends_at`); a new one starts no earlier than the
   last one ended, and ends at the start hour in the (new) zone but **at least 20 h after it starts**, running on to

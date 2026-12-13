@@ -83,6 +83,33 @@ describe('the plan follows the doctor’s reading day (R1-44)', () => {
     }
   });
 
+  it('a doctor who reads across dawn every morning, 05:50 to 06:20, is in one day and never behind (D-56)', () => {
+    /** Opens Today at `opens` each morning and reads all it lays; what Today said at noon, day by day. */
+    const mornings = (opens: number, days: number) => {
+      const toc = book(60, 14);
+      const started = ist(0, 9);
+      const fins: Finish[] = [];
+      const noon: number[] = [];
+      for (let day = 1; day <= days; day++) {
+        let clock = opens;
+        for (;;) {
+          const p = planAt(started, 30, toc, fins, ist(day, clock));
+          if (p.status !== 'ready' || !p.current) break;
+          clock += p.current.minutes / 60;
+          fins.push({ topicSlug: p.current.slug, completedAt: ist(day, clock), readingSeconds: p.current.minutes * 60 });
+        }
+        noon.push(planAt(started, 30, toc, fins, ist(day, 12)).behind);
+      }
+      return { noon, read: fins.length };
+    };
+    // With a day that turned at 6 am the second note ended in the next day: every other morning said All done, and
+    // the count grew by two every two days (PR 75's review, H1).
+    expect(mornings(5 + 50 / 60, 10)).toEqual({ noon: Array.from({ length: 10 }, () => 0), read: 20 });
+    // The limit that stays (path.md, the planner): a hard cut keeps the fault at its own hour. A doctor who reads
+    // from 3:50 to 4:20 every morning is split as the dawn reader was. Pinned so a change to it is seen.
+    expect(mornings(3 + 50 / 60, 10).noon).toEqual([0, 0, 2, 2, 4, 4, 6, 6, 8, 8]);
+  });
+
   it('a doctor who signs up in the evening and reads only the taster is on pace the next morning (review 4 M3)', () => {
     for (const daily of [15, 30, 45, 60] as const) {
       const toc = book(25, 12);
