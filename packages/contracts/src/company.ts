@@ -4,7 +4,7 @@
  * apps/learner/src/legalPages.test.ts fails if a page and this file disagree.
  *
  * Taken from Medico (themedico.app, `apps/web/src/lib/company.ts`), the same team's running app, at Benson's ask
- * (13 Dec 2026: "copy from themedico.app"). The support inbox is the one the team reads today. LEDGER R1-57 records
+ * (13 Dec 2026: "copy from themedico.app"). The support inbox is the one the team reads today. LEDGER R1-58 records
  * what Benson still has to confirm for SkillRx: the entity, the grievance officer, and whether SkillRx gets its own
  * address (support@skillrx.app needs a mailbox first).
  */

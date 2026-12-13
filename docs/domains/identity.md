@@ -178,7 +178,7 @@ because a request without its tick is a promise nobody keeps.
 - **Not built:** the confirmation that a deletion is complete (ADR-0019, Benson's choice: a last message needs a
   template, a notice on the device needs a small receipt route); deleting the customer at RevenueCat (needs its
   keys).
-- **Proposed last message (LEDGER R1-57, not sent by anything yet).** If Benson picks the last message, it goes out
+- **Proposed last message (LEDGER R1-58, not sent by anything yet).** If Benson picks the last message, it goes out
   once, at step 1 of the deletion (when the doctor's row goes, while the number is still in hand), so that nothing
   keeps the phone on `erasures` against the rule above. The second pass still runs after it. WhatsApp
   needs an approved Utility template; SMS as the fallback. Medico has no such message, so this is new copy. Template
