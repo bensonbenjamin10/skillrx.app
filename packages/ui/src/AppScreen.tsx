@@ -1,6 +1,6 @@
 import { color, space } from '@skillrx/tokens';
 import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { Keyboard, Platform, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, Platform, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
@@ -13,8 +13,9 @@ export interface AppScreenProps {
   header?: ReactNode;
   /**
    * A second pane beside the content where the window has two columns (the Library's preview of the chosen note): it
-   * stays in view while the content scrolls, and scrolls by itself only when it is taller than the window. Ignored
-   * on one column, where the page is `header` and `children` alone.
+   * stays in view while the content scrolls. On the web it is never taller than what shows of it above the island: a
+   * pane that can give way shrinks, any other scrolls by itself. Ignored on one column, where the page is `header`
+   * and `children` alone.
    */
   aside?: ReactNode;
   /** The app's navigation in the shape this window takes: a tab bar (phone) or the floating island (tablet, web). */
@@ -32,13 +33,16 @@ const web = Platform.OS === 'web';
 const PAGE_END = 32;
 /** The page fades out over its last few points above the held island, never cut through a line (boards *WebIslandShort). */
 const FADE = 12;
+/** The least the web's pane that stays in view is capped to: in a window too short for that it runs under the fold, like any content. */
+const PANE_MIN = 160;
 /**
- * The web's pane that stays in view: stuck under the page's top padding, never taller than the room it has. That room
- * is counted from where the pane starts under the page's head (`from`) down to the island's fade, so the pane's foot
- * shows with the page at its top too, in a short window as well (design pass on PR 61, W4), and its height never
- * changes as the page scrolls. A pane whose own content can give way shrinks to it; any other scrolls by itself.
+ * The web's pane that stays in view: stuck under the page's top padding and never taller than what shows of it. That
+ * runs from where the pane stands (under the page's head with the page at its top, at the page's top padding once the
+ * head has scrolled away) down to the island's fade, so the pane's foot always shows, in a short window as well
+ * (design pass on PR 61, W4). A pane whose own content can give way shrinks to it (the Library's preview keeps its
+ * button in view); any other scrolls by itself.
  */
-const stuck = (top: number, from: number, room: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: room - top - from - FADE, overflowY: 'auto' } : null) });
+const stuck = (top: number, cap: number | null): object => ({ position: 'sticky', top, ...(cap === null ? null : { maxHeight: Math.max(cap, PANE_MIN), overflowY: 'auto' }) });
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
 /** Focus lands on the page from "Skip to content" and when a tab opens: the page itself shows no ring. */
@@ -97,8 +101,12 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   // The held island's height: the room it takes from that pane, and from anything drawn over the page.
   const [strip, setStrip] = useState(0);
   const under = inScroll && l.navPinned ? strip : 0;
-  // How far under the page's top its panes start: the head's height and the step under it.
-  const [from, setFrom] = useState(0);
+  // How far under the page's top padding its panes start (the head's height and the step under it; a strip arriving
+  // in the head moves them), and how much of that has scrolled away.
+  const [head, setHead] = useState(0);
+  const from = header ? head + space.xl : 0;
+  const [gone, setGone] = useState(0);
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => setGone(Math.min(Math.max(0, e.nativeEvent.contentOffset.y), from)), [from]);
   // Top-aligned at every size (round 2, A38): a centred column jumps whenever its content changes height.
   const scroller =
     two && !web ? (
@@ -123,6 +131,9 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
         contentContainerStyle={inScroll ? [styles.footUp, styles.apart, { paddingTop: top }] : [styles.scroll, pad]}
         refreshControl={refresh}
         onLayout={web ? (e) => setRoom(e.nativeEvent.layout.height) : undefined}
+        // Only a page with a pane beside it listens, and only until its head has scrolled away.
+        onScroll={web && two ? onScroll : undefined}
+        scrollEventThrottle={16}
       >
         {/* Always this slot, filled or not, so the page under it is never mounted again when the window changes shape. */}
         {inScroll ? (
@@ -138,12 +149,12 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
           tabIndex={web ? -1 : undefined}
           style={[styles.page, header ? styles.headed : null, { width: l.contentWidth }, web ? quiet : null, inScroll ? styles.ended : null]}
         >
-          {header}
+          {header ? <View onLayout={web ? (e) => setHead(e.nativeEvent.layout.height) : undefined}>{header}</View> : null}
           {/* One tree on one column and on two, so a browser window resized across them keeps the page as it is. On
               two (the web) the whole page scrolls, wheel and keys anywhere, and the pane sticks in view beside it. */}
-          <View style={two ? styles.beside : null} onLayout={web ? (e) => setFrom(e.nativeEvent.layout.y) : undefined}>
+          <View style={two ? styles.beside : null}>
             <View style={two ? styles.fill : null}>{children}</View>
-            {two ? <View style={[styles.fill, stuck(top, from, room - under)]}>{aside}</View> : null}
+            {two ? <View style={[styles.fill, stuck(top, room > 0 ? room - under - top - Math.max(0, from - gone) - FADE : null)]}>{aside}</View> : null}
           </View>
         </View>
       </ScrollView>

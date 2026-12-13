@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countdown, dayName, examPhrase, greeting, longDate, pathCount, pathLine, topicLine } from './labels';
+import { countdown, dayName, examPhrase, greeting, longDate, pathCount, pathLine, topicLine, weekLine } from './labels';
 
 describe('Today labels', () => {
   it('greets by the time of day', () => {
@@ -26,8 +26,12 @@ describe('Today labels', () => {
     expect(pathLine('doneToday', 1, null)).toBe('Week 1 of your plan');
     expect(pathLine('pathDone', 9, '2027-01-03')).toBe('Path complete');
   });
-  it('counts the path’s topics read, and nothing while none is published (never 0 of 0)', () => {
+  it('counts the path’s topics read', () => {
     expect(pathCount(2, 5)).toBe('2 of 5 read');
-    expect(pathCount(0, 0)).toBeNull();
+  });
+  it('counts the plan’s week under the phone card’s bar, and the whole path once it is finished (never 0 of 0)', () => {
+    expect(weekLine('ready', 2, { done: 1, total: 5 }, { done: 4, total: 12 })).toBe('Week 2 of your plan: 1 of 5 topics');
+    expect(weekLine('doneToday', 1, { done: 1, total: 1 }, { done: 1, total: 12 })).toBe('Week 1 of your plan: 1 of 1 topic');
+    expect(weekLine('pathDone', 9, { done: 0, total: 0 }, { done: 12, total: 12 })).toBe('Path complete: 12 of 12 topics');
   });
 });

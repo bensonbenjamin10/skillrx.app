@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { DayNote } from './DayNote';
 import { SEGMENT_LABEL } from './labels';
 import { PathCard } from './PathCard';
+import { PathWeekCard } from './PathWeekCard';
 import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
@@ -72,7 +73,7 @@ export function TodayScreen() {
   if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
     return (
       <AppScreen nav={nav} overlay={overlay}>
-        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} />
+        <TodayStates failure={load.state === 'failed' ? load.failure : null} onRetry={retry} onUpdateGoal={needsGoal ? openSwitch : undefined} wide={layout.layoutClass !== 'phone'} />
         {sheets}
       </AppScreen>
     );
@@ -104,9 +105,10 @@ export function TodayScreen() {
   return (
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
       <View style={lc === 'phone' ? styles.stackPhone : styles.stack}>
-        {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
-        {/* From tablet width the head is the one every tab shares, a step above the first card, as on Path and Library. */}
-        <View style={lc === 'phone' ? undefined : styles.head}>
+        {/* From tablet width the head is the one every tab shares, a step above the first card and a step under the
+            offline strip, as on Path and Library. */}
+        <View style={lc === 'phone' ? styles.stackPhone : styles.head}>
+          {view.offline ? <StatusStrip text={OFFLINE_TODAY.line} action={{ label: OFFLINE_TODAY.action, onPress: refreshAll }} /> : null}
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         </View>
         <View style={two ? styles.row : styles.stack}>
@@ -114,7 +116,8 @@ export function TodayScreen() {
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             <WeekCard today={today} layoutClass={lc} />
-            <PathCard today={today} onOpen={() => openTab('path', '/path')} />
+            {/* A phone keeps the week's list (its approved frame); wider, the short card with the door to the Path. */}
+            {lc === 'phone' ? <PathWeekCard today={today} /> : <PathCard today={today} onOpen={() => openTab('path', '/path')} />}
           </View>
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />
@@ -128,7 +131,7 @@ const styles = StyleSheet.create({
   stack: { gap: space.xxl },
   stackPhone: { gap: 14 },
   // The cards sit `xxl` apart; the first one sits `xl` under the head, where Path's and the Library's first card does.
-  head: { marginBottom: space.xl - space.xxl },
+  head: { gap: space.xl, marginBottom: space.xl - space.xxl },
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   main: { flex: 3 },
   side: { flex: 2 },

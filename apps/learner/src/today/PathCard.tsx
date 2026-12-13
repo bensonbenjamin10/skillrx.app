@@ -5,21 +5,22 @@ import { StyleSheet, Text, View } from 'react-native';
 import { pathCount, pathLine } from './labels';
 
 /**
- * Your path, on Today (boards TodayIsland*, TodayWebIsland): how much of the path is read, a bar that says the same,
- * the week of the plan with the first mock's date, and the door to the Path tab, where the whole plan is laid out
- * week by week. Today no longer lists the week's notes: the Path does (design pass on PR 61, W2). Every number is the
- * server's, and the path's (every published topic), so the count and the bar agree with the Path tab's.
+ * Your path, on Today from tablet width (boards TodayIsland*, TodayWebIsland): how much of the path is read, a bar
+ * that says the same, the week of the plan with the first mock's date, and the door to the Path tab, where the whole
+ * plan is laid out week by week. Here Today no longer lists the week's notes: the Path does (design pass on PR 61,
+ * W2). Every number is the server's, and the path's (every published topic), so the count and the bar agree with the
+ * Path tab's. With nothing published yet there is no path to show, and no card: the session card says so.
  */
 export function PathCard({ today, onOpen }: { today: Today; onOpen: () => void }) {
   const p = today.progress;
-  const count = pathCount(p.topicsDone, p.topicsTotal);
+  if (!p.topicsTotal) return null;
   return (
     <View style={styles.card}>
       <View style={styles.head}>
-        <Text accessibilityRole="header" style={styles.title}>Your path</Text>
-        {count ? <Text style={styles.meta}>{count}</Text> : null}
+        <Text accessibilityRole="header" aria-level={2} style={styles.title}>Your path</Text>
+        <Text style={styles.meta}>{pathCount(p.topicsDone, p.topicsTotal)}</Text>
       </View>
-      <View style={styles.track} accessibilityRole="progressbar" accessibilityLabel="Topics read" accessibilityValue={{ min: 0, max: 100, now: p.percent }}>
+      <View style={styles.track} role="progressbar" aria-label="Topics read" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.percent}>
         <View style={[styles.bar, { width: `${p.percent}%` }]} />
       </View>
       <Text style={styles.line}>{pathLine(today.status, p.week, today.firstMock)}</Text>

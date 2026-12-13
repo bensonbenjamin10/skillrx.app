@@ -32,7 +32,7 @@ export function TodayHeader({ today, name, segment, layoutClass, onSwitch }: Pro
   if (layoutClass !== 'phone')
     return (
       <TabHead end={chip}>
-        <Text style={styles.hello}>{hello}</Text>
+        <Text style={[styles.hello, styles.helloWide]}>{hello}</Text>
         <View style={styles.inline}>
           <Text accessibilityRole="header" style={styles.bigTablet}>{countdown(today.exam.daysLeft)}</Text>
           <Text style={styles.toTablet}>{`to ${examPhrase(today.exam)}${pace ? ' ·' : ''}`}</Text>
@@ -68,7 +68,9 @@ const styles = StyleSheet.create({
   pace: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
   paceQuiet: { color: color.muted },
   to: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
-  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, letterSpacing: -0.5, color: color.ink },
+  // The wide head's two lines have set heights, so the head is as tall in the apps as on the web (`TabHead`).
+  helloWide: { lineHeight: type.label.line },
+  bigTablet: { fontFamily: font.headingBold, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.5, color: color.ink },
   toTablet: { fontFamily: font.ui, fontSize: type.label.size, color: color.muted },
   paceTablet: { fontFamily: font.uiSemibold, fontSize: type.label.size, color: color.teal },
 });

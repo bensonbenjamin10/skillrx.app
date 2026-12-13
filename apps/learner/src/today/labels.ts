@@ -47,5 +47,13 @@ export function pathLine(status: Today['status'], week: number, firstMock: strin
   return `Week ${week} of your plan${firstMock ? ` · first mock ${dayName(firstMock)} ${formatDayMonth(firstMock)}` : ''}`;
 }
 
-/** "2 of 5 read": the path's topics, every published one. Nothing while none is published (never "0 of 0"). */
-export const pathCount = (done: number, total: number): string | null => (total ? `${done} of ${total} read` : null);
+/** "2 of 5 read": the path's topics, every published one. */
+export const pathCount = (done: number, total: number): string => `${done} of ${total} read`;
+
+/** The phone card's line under its bar: this plan-week counted, or the whole path once it is finished (never "0 of 0"). */
+export function weekLine(status: Today['status'], week: number, count: { done: number; total: number }, path: { done: number; total: number }): string {
+  const topics = (n: number) => (n === 1 ? 'topic' : 'topics');
+  if (status === 'pathDone') return `Path complete: ${path.done} of ${path.total} ${topics(path.total)}`;
+  // The plan's week, not the calendar's (the "This week" card is Monday to Sunday): said as such (review, LOW).
+  return `Week ${week} of your plan: ${count.done} of ${count.total} ${topics(count.total)}`;
+}
