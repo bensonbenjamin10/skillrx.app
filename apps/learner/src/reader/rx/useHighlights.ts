@@ -9,7 +9,20 @@ export interface HighlightList {
   add: (highlights: readonly Highlight[]) => void;
   drop: (ids: readonly string[]) => void;
   refresh: () => void;
+  /**
+   * My marks' Remove, while its Undo is offered: the highlight is off the screen and stays off through any listing,
+   * though the server still has it. `back`: it is let go of; with the highlight, it is on the screen again (Undo, or
+   * a removal that failed).
+   */
+  hold: (id: string) => void;
+  back: (id: string, highlight?: Highlight) => void;
 }
+
+/**
+ * Where the listing stands, for My marks: `loading` until the first answer; `failed`: no answer yet; `stale`: the
+ * note was republished while it was open, so its highlights are places in words that are not on screen.
+ */
+export type HighlightsStatus = 'loading' | 'ready' | 'failed' | 'stale';
 
 /**
  * The doctor's own highlights in the open note (docs/domains/learning.md, "Highlights"): listed when the note opens
@@ -19,12 +32,17 @@ export interface HighlightList {
  * that fails draws nothing new and is asked for again when the network is back. `blocks`: the blocks this doctor is
  * shown; `kept` is the highlights among them that the note draws (`keptOf`). `version`: the note on screen. A highlight
  * is a place in the live note: a listing judged against another version than the one on screen (the note was
- * republished while it was open) is not drawn over the older words.
+ * republished while it was open) is not drawn over the older words. `freed` counts the removals the server has taken
+ * (My marks' Remove, once its Undo has gone): the note has room for that many more.
  */
-export function useHighlights(slug: string, version: number, blocks: readonly Block[]): { kept: KeptMarks; list: HighlightList } {
+export function useHighlights(slug: string, version: number, blocks: readonly Block[]): { kept: KeptMarks; list: HighlightList; all: readonly Highlight[]; status: HighlightsStatus; freed: number } {
   const { client } = useSession();
   const [highlights, setHighlights] = useState<readonly Highlight[]>([]);
   const [failed, setFailed] = useState(false);
+  const [listed, setListed] = useState<'no' | 'yes' | 'stale'>('no');
+  const [freed, setFreed] = useState(0);
+  /** Highlights My marks is removing: a listing does not bring them back. */
+  const held = useRef(new Set<string>());
   /** Moves on with every change made here: a listing asked for before it is stale. */
   const changes = useRef(0);
   const refresh = useCallback(() => {
@@ -32,8 +50,9 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
     client.highlights.list({ slug }).then(
       (r) => {
         setFailed(false);
-        if (changes.current === at) setHighlights(r.version === version ? r.highlights : []);
-        else refresh();
+        if (changes.current !== at) return refresh();
+        setListed(r.version === version ? 'yes' : 'stale');
+        setHighlights(r.version === version ? r.highlights.filter((h) => !held.current.has(h.id)) : []);
       },
       () => setFailed(true),
     );
@@ -48,9 +67,27 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
     changes.current++;
     setHighlights((all) => all.filter((h) => !ids.includes(h.id)));
   }, []);
+  const hold = useCallback(
+    (id: string) => {
+      held.current.add(id);
+      drop([id]);
+    },
+    [drop],
+  );
+  const back = useCallback(
+    (id: string, highlight?: Highlight) => {
+      held.current.delete(id);
+      // A listing on its way was asked while the highlight was held: it may still carry it, so it is asked again.
+      changes.current++;
+      if (highlight) add([highlight]);
+      else setFreed((n) => n + 1);
+    },
+    [add],
+  );
   const kept = useMemo(() => {
     const types = new Map(blocks.map((b) => [b.id, b.type]));
     return keptOf(highlights, (id) => types.get(id));
   }, [highlights, blocks]);
-  return { kept, list: useMemo(() => ({ add, drop, refresh }), [add, drop, refresh]) };
+  const status: HighlightsStatus = listed === 'stale' ? 'stale' : listed === 'yes' ? 'ready' : failed ? 'failed' : 'loading';
+  return { kept, list: useMemo(() => ({ add, drop, refresh, hold, back }), [add, drop, refresh, hold, back]), all: highlights, status, freed };
 }

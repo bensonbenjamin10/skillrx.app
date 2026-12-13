@@ -50,6 +50,9 @@ interface Args {
   /** The doctor's own highlights in this note, as the note draws them, and the list "Keep them" adds to. */
   kept: KeptMarks;
   highlights: HighlightList;
+  /** `onMarks` opens My marks, where room is made when "Keep them" finds the note full; `freed` counts the removals there the server has taken. */
+  freed: number;
+  onMarks: () => void;
 }
 
 /**
@@ -58,7 +61,7 @@ interface Args {
  * strip that walks the doctor through them. The reader places what this returns and tells it of scrolls and touches;
  * it keeps the reader's own render out of the selection's way. Whatever moves the note here is an action (ADR-0009).
  */
-export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered, kept, highlights }: Args) {
+export function useReaderRx({ slug, version, blocks, ids, actions, checks: checkData, onOpen, onReload, covered, kept, highlights, freed, onMarks }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
@@ -74,7 +77,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
-  const keep = useKeep({ slug, version, show, online, list: highlights, kept });
+  const keep = useKeep({ slug, version, show, online, list: highlights, kept, freed, onMarks });
   const checks = useRxChecks({ actions, anchor: rx.convo?.picked.anchor ?? null, change: rx.change, data: checkData, open: rx.convo?.checks ?? NONE, onStart: sm.stop });
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;

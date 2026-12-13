@@ -102,7 +102,8 @@ export interface KeepLine {
   text: string;
   /** Amber: something was not kept or not undone. Otherwise the strip's quiet grey. */
   amber: boolean;
-  link: 'keep' | 'again' | 'undo' | null;
+  /** `marks`: the note is full, and My marks is where room is made. */
+  link: 'keep' | 'again' | 'undo' | 'marks' | null;
   /** Every mark is kept: the one-row strip shows a quiet "Kept" with a tick where the link stood. */
   done: boolean;
 }
@@ -137,10 +138,10 @@ export function lineOf(s: KeepState): KeepLine {
     case 'kept': {
       const many = s.left.length + (s.label ? 1 : 0);
       if (many === 0) return { at: s.at, lead: null, text: 'Kept marks stay when you finish.', amber: false, link: null, done: true };
-      return { at: s.at, lead: 'Not kept:', text: `${namesOf(s.left, s.label)}. ${s.full ? FAULTS.full : many === 1 ? 'It goes when you finish.' : 'They go when you finish.'}`, amber: true, link: null, done: false };
+      return { at: s.at, lead: 'Not kept:', text: `${namesOf(s.left, s.label)}. ${s.full ? FAULTS.full : many === 1 ? 'It goes when you finish.' : 'They go when you finish.'}`, amber: true, link: s.full ? 'marks' : null, done: false };
     }
     case 'failed':
-      return { at: s.at, lead: 'Not kept.', text: FAULTS[s.fault], amber: true, link: s.again ? 'again' : null, done: false };
+      return { at: s.at, lead: 'Not kept.', text: FAULTS[s.fault], amber: true, link: s.again ? 'again' : s.fault === 'full' ? 'marks' : null, done: false };
     case 'notUndone':
       return { at: s.at, lead: 'Not undone.', text: 'The marks are still kept.', amber: true, link: 'undo', done: false };
   }
@@ -159,6 +160,12 @@ export function shownState(s: KeepState, all: boolean): KeepState {
   if (!all && s.at === 'had') return { at: 'offer' };
   return s;
 }
+
+/**
+ * A mark was removed in My marks, so the note has room again: a row that said "This note is full." offers "Keep them"
+ * for the marks that were left out (a new call; what is already kept answers as kept).
+ */
+export const afterRoom = (s: KeepState): KeepState => ((s.at === 'kept' && s.full && s.left.length + (s.label ? 1 : 0) > 0) || (s.at === 'failed' && s.fault === 'full') ? { at: 'offer' } : s);
 
 /** The state after an answer. `label`: the lit label that was sent, when there is one. */
 export function stateOf(r: Reply, label: SentLabel | null): KeepState {

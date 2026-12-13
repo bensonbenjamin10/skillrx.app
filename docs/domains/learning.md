@@ -505,8 +505,8 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
 
 A doctor's own highlights in a note. The first caller is **"Keep them"** under an Ask Rx answer: Rx's marks are an
 overlay that goes when Rx is done, unless the doctor keeps them, and then they are the doctor's highlights "through
-the ordinary route, with `origin: rx` recorded" (ADR-0009). The doctor's own highlighter and My marks use the same
-routes when they are built. Flow: Ask Rx answers with three marks → "Keep them" → one
+the ordinary route, with `origin: rx` recorded" (ADR-0009). My marks lists and removes through the same routes; the
+doctor's own highlighter will keep through them when it is built. Flow: Ask Rx answers with three marks → "Keep them" → one
 `PUT /v1/learning/highlights/batches/:batchId` → the toast "3 marks kept." with Undo → Undo is
 `DELETE …/batches/:batchId` → on every later open of the note, on any device, `GET /v1/learning/topics/:slug/highlights`
 gives the places to draw → one is removed with `DELETE /v1/learning/highlights/:id`.
@@ -777,10 +777,44 @@ yellow ring on its pin and a yellow number in its legend row. The note's highlig
 again when Rx is done (`useHighlights`; a listing that was in flight while a keep landed is thrown away and asked
 again; one that failed is asked again when the connection is back); a highlight that no longer fits (`fits: false`)
 and one in a block the note no longer shows are not drawn, and a listing judged against another version than the one
-on screen (the note was republished while it was open) draws nothing over the older words. **Not built:** My marks (the note's own list, Remove with
-Undo, the tab as a button that opens it, and the "My marks" link beside "This note is full."), the doctor's own
-highlighter, a haptic on a failure, a spoken name for kept words, and highlights for a note read offline (they are
-not cached).
+on screen (the note was republished while it was open) draws nothing over the older words. **Not built:** the
+doctor's own highlighter, a haptic on a failure, a spoken name for kept words, and highlights for a note read offline
+(they are not cached).
+
+**My marks** (R1-71; D-50 and D-59; boards PenMarksPhone, PenMarksPortrait, PenMarksTablet, AaMenuPhone, AaMenuTablet,
+KeepLook; rules 4, 5, 8 and 10 to 12 of `design/reviews/keep-marks/spec.md`; `reader/marks/`: `markRows.ts` (pure,
+pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`; `SideDrawer` in
+`packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
+thing before its parts, part, cell, range). Flow: a doctor with kept marks opens the Aa menu → "My marks (5)" → the
+list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
+"Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
+`DELETE /v1/learning/highlights/:id` is sent. **Where it opens:** beside the note where Ask Rx is a side panel (a
+tablet on its side, the web; it takes Ask Rx's place and the explanation's, and each keeps its state), a drawer from
+the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks (5)" under the themes in
+the Aa menu (the one way to it on a phone; the menu closes first), the same row at the foot of the section list and
+of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
+"Kept from Rx: Row, Inflammatory. Opens in My marks"; the row it opens is edged for 2.4 seconds), and the link
+"My marks" on the strip where "Keep them" found the note full. **A row** says where the mark came from and its section
+("Kept from Rx · The four causes", "Highlight · …"), then the words on the highlight yellow, or for a whole thing the
+yellow tab, what it is in bold and its name ("Row · Inflammatory", "Table · caption", "Trap · title") with Rx's line
+under it ("Rx: …"). A highlight the note no longer has is a dashed row: "Not shown. The note has changed here." (it
+still opens its block) or "Not shown. This part was removed from the note." (it opens nothing); both keep Rx's line and
+can be removed. **Remove is held, not sent:** while the toast offers Undo the highlight is off the screen and kept
+off through any listing (`HighlightList.hold`), and the server is told when the toast goes, when another mark is
+removed, when My marks closes or when the doctor leaves the note. So Undo is never a new keep, which the server could
+refuse. A removal that does not get through puts the mark back and says "Not removed. Something went wrong." (or
+"You’re offline."). Once the server has taken a removal (`freed`), a strip that said "This note is full." offers
+"Keep them" again for the marks left out (`afterRoom`). **States:** loading (bones), "Couldn’t load your marks." with
+Try again, "This note was updated." with Reload (the listing was judged against another version than the one on
+screen), and "No marks in this note yet." The foot says "Only you see your marks. Rx reads them only when you ask."
+**Keyboard (web):** beside the note the keyboard goes into My marks as it opens, Esc closes it while the keyboard is in
+it, and on closing the keyboard goes back to what opened it; a Remove pressed from the keyboard puts the keyboard on
+Undo, and an Undo pressed from it on the row that came back; when a row or the toast leaves with the keyboard on it,
+the keyboard stays in My marks. The drawer and the sheet trap Tab and give the keyboard back as Contents and the
+other sheets do. **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
+typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
+highlighter, My marks across notes, and the new reader layout the boards draw round it (one Contents button, the
+list that gives way).
 
 **Answers with a picture or a video** (R1-50; ADR-0009 section 6a; boards Rx2PicturePhone, Rx2PictureTablet,
 Rx2VideoPhone, Rx2VideoWeb, Rx2States2; `reader/rx/showMe.ts` `mediaStep`, `RxClipCard`, `RxClipRow`,

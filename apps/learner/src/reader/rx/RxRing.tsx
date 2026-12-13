@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useMarksDoor } from '../marks/MarksDoor';
 import { useReaderTheme } from '../theme';
 import { boxOf, type ViewNode } from '../useReaderActions';
 import { KEPT_TAB, KeptTab } from './KeptTab';
@@ -14,6 +15,8 @@ const HALO = 22;
 const DISC = 26;
 /** The doctor's tab stands in a 2 px ring of the page's colour. */
 const TAB_HALO = KEPT_TAB + 4;
+/** The tab's button reaches 44 px up, down and outward; less toward the block's own words, whose taps are theirs. */
+const TAB_SLOP = { top: 10, bottom: 10, left: 14, right: 6 } as const;
 /** Decoration: the strip says the step to a screen reader, and the ring takes no touch. */
 const DECOR = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants', pointerEvents: 'none', collapsable: false } as const;
 
@@ -25,11 +28,13 @@ const DECOR = { 'aria-hidden': true, accessibilityElementsHidden: true, importan
  * child of, at `shape`. The number is not a control (the numbers in the answer are the way to a step). The ring says
  * where it is on screen, so Rx can bring the block into view. Where the doctor has kept the thing (board KeepLook): while
  * Rx marks it, its number stands on a yellow disc; with no mark of Rx's on it, the doctor's tab stands where the number
- * stood, and no ring is drawn.
+ * stood, and no ring is drawn. The tab is a button: it opens that mark in My marks, where it can be removed ("Keep them"
+ * rule 8). Its target reaches 44 px in the apps, away from the block's own words; nothing else of the box takes a touch.
  */
 export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: RingShape }) {
   const t = useReaderTheme();
   const place = useContext(RxSelectContext)?.place;
+  const door = useMarksDoor();
   const ref = useRef<ViewNode | null>(null);
   const tab = marks.find((m) => m.n === TAB);
   // Marks on one whole thing have the same name, its place; a mark moved here from a row the table lost keeps its own.
@@ -47,10 +52,17 @@ export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: Ri
   const centre = { x: shape.numberX ?? RING_LINE / 2, y: shape.numberY };
   if (tab)
     return (
-      <View pointerEvents="none" collapsable={false} style={[styles.box, shape.box]}>
-        <View style={[styles.number, { width: TAB_HALO, height: TAB_HALO, borderRadius: TAB_HALO / 2, backgroundColor: t.page, top: centre.y - TAB_HALO / 2, left: centre.x - TAB_HALO / 2 }]}>
-          <KeptTab rx={!!tab.rx} />
-        </View>
+      <View pointerEvents={door ? 'box-none' : 'none'} collapsable={false} style={[styles.box, shape.box]}>
+        <Pressable
+          disabled={!door}
+          accessibilityRole="button"
+          accessibilityLabel={door?.nameOf(tab.key, !!tab.rx) ?? (tab.rx ? 'Kept from Rx' : 'Your highlight')}
+          onPress={() => door?.open(tab.key)}
+          hitSlop={TAB_SLOP}
+          style={({ pressed }) => [styles.number, { width: TAB_HALO, height: TAB_HALO, borderRadius: TAB_HALO / 2, backgroundColor: t.page, top: centre.y - TAB_HALO / 2, left: centre.x - TAB_HALO / 2 }, pressed && styles.pressed]}
+        >
+          <KeptTab rx={!!tab.rx} decor />
+        </Pressable>
       </View>
     );
   return (
@@ -76,5 +88,6 @@ export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: Ri
 const styles = StyleSheet.create({
   box: { position: 'absolute' },
   ring: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: RING_LINE },
+  pressed: { opacity: 0.6 },
   number: { position: 'absolute', width: HALO, height: HALO, borderRadius: HALO / 2, alignItems: 'center', justifyContent: 'center' },
 });

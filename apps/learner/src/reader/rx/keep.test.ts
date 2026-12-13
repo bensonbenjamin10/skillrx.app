@@ -1,7 +1,7 @@
 import type { Highlight, KeepHighlightsResponse, RxMark } from '@skillrx/contracts';
 import { KeepHighlightsBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { allKept, batchOf, faultOf, lineOf, marksToKeep, namesOf, replyOf, sentLabel, shownState, spokenLine, stateOf, toastOf, type KeepState } from './keep';
+import { afterRoom, allKept, batchOf, faultOf, lineOf, marksToKeep, namesOf, replyOf, sentLabel, shownState, spokenLine, stateOf, toastOf, type KeepState } from './keep';
 import { shown, type MediaStep } from './showMe';
 
 const TURN = '6f1c1b9e-58f0-4f43-9f0b-0f0f6f1c1b9e';
@@ -54,13 +54,22 @@ describe('Keep them: what an answer means (board KeepStatesAnswers)', () => {
     expect(row([1, 2, 3, 5], res([[1, false]], [[2, 'place'], [3, 'limit'], [5, 'place']])).text).toBe('marks 2, 3 and 5. They go when you finish.');
   });
 
-  it('the note is full: some kept names the rest, none kept says so with no toast', () => {
+  it('the note is full: some kept names the rest, none kept says so with no toast; the link is My marks, where room is made', () => {
     const some = replyOf(sent([1, 2, 3]), res([[1, false]], [[2, 'limit'], [3, 'limit']]));
     expect(toastOf(some)!.text).toBe('1 of 3 marks kept.');
     expect(spokenLine(lineOf(stateOf(some, null)))).toBe('Not kept: marks 2 and 3. This note is full.');
+    expect(lineOf(stateOf(some, null)).link).toBe('marks');
     const none = replyOf(sent([1, 2]), res([], [[1, 'limit'], [2, 'limit']]));
     expect(toastOf(none)).toBeNull();
-    expect(lineOf(stateOf(none, null))).toEqual({ at: 'failed', lead: 'Not kept.', text: 'This note is full.', amber: true, link: null, done: false });
+    expect(lineOf(stateOf(none, null))).toEqual({ at: 'failed', lead: 'Not kept.', text: 'This note is full.', amber: true, link: 'marks', done: false });
+  });
+
+  it('a mark removed in My marks makes room: a row that said the note is full offers "Keep them" again, and no other row changes', () => {
+    const full = stateOf(replyOf(sent([1, 2, 3]), res([[1, false]], [[2, 'limit'], [3, 'limit']])), null);
+    expect(afterRoom(full)).toEqual({ at: 'offer' });
+    expect(afterRoom({ at: 'failed', fault: 'full', again: false })).toEqual({ at: 'offer' });
+    const others: KeepState[] = [{ at: 'offer' }, { at: 'keeping' }, { at: 'had' }, { at: 'notUndone' }, { at: 'kept', left: [], label: null, full: false }, { at: 'kept', left: [3], label: null, full: false }, { at: 'failed', fault: 'changed', again: false }];
+    for (const s of others) expect(afterRoom(s)).toBe(s);
   });
 
   it('the note was updated, or the server keeps none of these places: nothing to try again', () => {
