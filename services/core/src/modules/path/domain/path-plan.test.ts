@@ -88,8 +88,13 @@ describe('the Path', () => {
     ]);
     const here = out.weeks[1]!;
     expect(here.notes[1]).toMatchObject({ slug: 'ie', minutesLeft: 10 });
-    expect(out).toMatchObject({ onPace: false, behind: 1, topicsRead: 1, percent: 20 });
-    expect(out.line).toMatch(/^You are 1 topic behind the plan\. At 5 min a day you finish all 5 by /);
+    // On pace: the plan's first day asked nothing, fuo was read two days early, and cap's four days end today.
+    expect(out).toMatchObject({ onPace: true, behind: 0, topicsRead: 1, percent: 20 });
+    expect(out.line).toMatch(/^At 5 min a day you finish all 5 by /);
+    // A day later cap is owed.
+    const late = path('2026-12-10', [read('fuo', '2026-12-03')]).out;
+    expect(late).toMatchObject({ onPace: false, behind: 1 });
+    expect(late.line).toMatch(/^You are 1 topic behind the plan\. At 5 min a day you finish all 5 by /);
   });
 
   it('a doctor back after a gap gets a catch-up plan: the weeks that went unread are empty, and the whole path is laid from today in real weeks', () => {
@@ -105,7 +110,7 @@ describe('the Path', () => {
     // Behind by the three topics the plan would have finished by yesterday (the fourth ends today); the reading ends
     // 20 days from today.
     expect(out).toMatchObject({ onPace: false, behind: 3, finishBy: '2027-01-04' });
-    expect(out.line).toBe('You are 3 topics behind the plan. At 5 min a day you finish all 5 by 4 Jan 2027, about four months before your exit exam.');
+    expect(out.line).toBe('You are 3 topics behind the plan. At 5 min a day you finish all 5 by 4 Jan 2027, about 4 months before your exit exam.');
   });
 
   it('a week that owed nothing is not a step: a doctor ahead of the plan is never told "nothing read"', () => {
@@ -216,18 +221,18 @@ describe('when the reading ends', () => {
 describe("Rx's line on the pace", () => {
   const base = { dailyMinutes: 30, total: 5, today: '2026-12-09', exam: { name: 'Exit exam', date: '2027-05-15' }, behind: 0 };
   it('says the daily time, the day the reading ends and what that is ahead of', () => {
-    expect(paceLine({ ...base, finishBy: '2026-12-21', firstMock: '2027-01-03' })).toBe('At 30 min a day you finish all 5 by 21 Dec, two weeks before your first mock.');
-    expect(paceLine({ ...base, finishBy: '2027-01-10', firstMock: '2027-01-03' })).toBe('At 30 min a day you finish all 5 by 10 Jan 2027, about four months before your exit exam.');
+    expect(paceLine({ ...base, finishBy: '2026-12-21', firstMock: '2027-01-03' })).toBe('At 30 min a day you finish all 5 by 21 Dec, 2 weeks before your first mock.');
+    expect(paceLine({ ...base, finishBy: '2027-01-10', firstMock: '2027-01-03' })).toBe('At 30 min a day you finish all 5 by 10 Jan 2027, about 4 months before your exit exam.');
     expect(paceLine({ ...base, finishBy: '2027-05-15', firstMock: null })).toBe('At 30 min a day you finish all 5 by 15 May 2027, the day of your exit exam.');
     expect(paceLine({ ...base, exam: { name: 'NEET PG', date: '2027-03-01' }, finishBy: '2027-04-02', firstMock: null })).toBe('At 30 min a day you finish all 5 by 2 Apr 2027, after your NEET PG on 1 Mar 2027.');
   });
   it('names the gap first when the doctor is behind, and one topic as one', () => {
     expect(paceLine({ ...base, behind: 2, finishBy: '2026-12-23', firstMock: '2027-01-03' })).toBe('You are 2 topics behind the plan. At 30 min a day you finish all 5 by 23 Dec, 11 days before your first mock.');
     expect(paceLine({ ...base, total: 2, finishBy: '2026-12-21', firstMock: null })).toMatch(/^At 30 min a day you finish both topics by 21 Dec, /);
-    expect(paceLine({ ...base, total: 1, finishBy: '2026-12-09', firstMock: '2026-12-12' })).toBe('At 30 min a day you finish your topic by 9 Dec, three days before your first mock.');
+    expect(paceLine({ ...base, total: 1, finishBy: '2026-12-09', firstMock: '2026-12-12' })).toBe('At 30 min a day you finish your topic by 9 Dec, 3 days before your first mock.');
   });
   it('nothing left: no line', () => expect(paceLine({ ...base, finishBy: null, firstMock: null })).toBeNull());
-  it('says a stretch of days as a doctor would', () => {
-    expect([1, 2, 6, 7, 8, 10, 11, 13, 14, 17, 62, 63, 150].map(span)).toEqual(['a day', 'two days', 'six days', 'a week', 'a week', 'ten days', '11 days', 'two weeks', 'two weeks', 'two weeks', 'nine weeks', 'about two months', 'about five months']);
+  it('says a stretch of days as a doctor would, in digits', () => {
+    expect([1, 2, 6, 7, 8, 10, 11, 13, 14, 17, 62, 63, 150].map(span)).toEqual(['1 day', '2 days', '6 days', '1 week', '1 week', '10 days', '11 days', '2 weeks', '2 weeks', '2 weeks', '9 weeks', 'about 2 months', 'about 5 months']);
   });
 });

@@ -36,7 +36,7 @@ function* minutesOf<T>(topics: readonly T[], from: number, minutes: (t: T) => nu
 }
 
 /** What a note weighs in plan time: its minutes, or for one longer than the daily time the whole days it takes. */
-const weight = (minutes: number, daily: number): number => (minutes <= daily ? minutes : Math.ceil(minutes / daily) * daily);
+export const weight = (minutes: number, daily: number): number => (minutes <= daily ? minutes : Math.ceil(minutes / daily) * daily);
 
 /** Where the smallest number is; -1 for none. */
 const lightest = (weights: readonly number[]): number => weights.reduce((at, w, n) => (at < 0 || w < weights[at]! ? n : at), -1);
@@ -45,6 +45,8 @@ const lightest = (weights: readonly number[]): number => weights.reduce((at, w, 
  * The count of topics behind after each day gone by (`behindAt`) and now (`behind`). `topics` are the plan's, in its
  * order; `minutesAt(day, at)` gives each note's reading time for the doctor as it was at that moment of that day
  * (`at` -Infinity: when the day began; Infinity: when it ended). `days`: the days gone by; the next one is today.
+ * `ahead`: minutes read ahead before day 0 (the planner passes what was read on the plan's first day, which asks
+ * nothing).
  *
  * Two things are kept: `debts`, one entry for each topic the days gone by asked for and the doctor has not made up
  * (the count is its length), and `bank`, minutes read ahead of the plan.
@@ -69,10 +71,16 @@ const lightest = (weights: readonly number[]): number => weights.reduce((at, w, 
  * - The count never exceeds the notes there to read.
  * - **Today** asks nothing until it is gone by; topics read beyond today's time come off at once.
  */
-export function replay<T extends Replayed>(topics: readonly T[], days: number, daily: number, minutesAt: (day: number, at: number) => (t: T) => number): { behindAt: number[]; behind: number } {
+export function replay<T extends Replayed>(
+  topics: readonly T[],
+  days: number,
+  daily: number,
+  minutesAt: (day: number, at: number) => (t: T) => number,
+  ahead = 0,
+): { behindAt: number[]; behind: number } {
   /** What is owed: one entry a topic, its weight in plan time when it came to be owed. The count is its length. */
   const debts: number[] = [];
-  let bank = 0;
+  let bank = ahead;
   const behindAt: number[] = [];
   /** For a long note, the days with nothing finished on which it led the plan all day, and at any moment of the day. */
   const led = new Map<T, number>();

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { canonicalTimeZone, indiaToday, isTimeZone, type PathProfile, type PathProfileResponse, type PutReminderBody, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
+import { canonicalTimeZone, INDIA_TIME_ZONE, indiaToday, isTimeZone, readingDate, type PathProfile, type PathProfileResponse, type PutReminderBody, type ReminderResponse, type UpdatePathProfileBody } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
@@ -94,7 +94,7 @@ export class ProfileService {
       textbook: s.segment ? this.catalogue.textbook(s.specialtyId) : null,
       step: stepOf(s),
       completedAt: s.completedAt?.toISOString() ?? null,
-      preview: pass && s.targetDate && s.dailyMinutes ? previewFor(indiaToday(now), s.targetDate, s.dailyMinutes, pass.minutes, pass.provisional) : null,
+      preview: pass && s.targetDate && s.dailyMinutes ? previewFor(readingDate(now, timezone ?? INDIA_TIME_ZONE), s.targetDate, s.dailyMinutes, pass.minutes, pass.provisional) : null,
       reminder,
       timezone,
     };

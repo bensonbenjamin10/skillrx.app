@@ -1,5 +1,5 @@
 import { daysBetween, type SegmentId } from '@skillrx/contracts';
-import { replay } from './gap';
+import { replay, weight } from './gap';
 
 /**
  * The planner (R1-06), pure. It is deliberately simple, so Rx can explain every number it shows
@@ -195,10 +195,17 @@ export function plan(i: PlanInput): Plan {
   };
   const at = new Map(i.finished.map((f) => [f.slug, f.at ?? null] as const));
   const replayed = queue.filter((t) => t.day >= 0).map((t) => ({ ...t, liveDay: liveDay(t.liveOn), liveAt: t.liveAt ?? null, readDay: t.done ? t.day : null, readAt: t.done ? (at.get(t.slug) ?? null) : null }));
-  const past = replay(replayed, elapsed, i.dailyMinutes, (day, moment) => {
+  const minutesOn = (day: number, moment: number) => {
     const speed = paceAt(day, moment);
-    return (t) => personalMinutes(t.noteMinutes, speed);
-  });
+    return (t: { noteMinutes: number }) => personalMinutes(t.noteMinutes, speed);
+  };
+  // The plan's first day asks nothing: it began part-way through (onboarding can end at night). The replay starts
+  // on the day after, and what was read on the first day is read ahead of it.
+  const firstDay = minutesOn(0, Number.POSITIVE_INFINITY);
+  const headStart = replayed.filter((t) => t.readDay === 0).reduce((sum, t) => sum + weight(firstDay(t), i.dailyMinutes), 0);
+  const later = replayed.filter((t) => t.readDay !== 0).map((t) => ({ ...t, liveDay: Math.max(-1, t.liveDay - 1), readDay: t.readDay === null ? null : t.readDay - 1 }));
+  const past = replay(later, elapsed - 1, i.dailyMinutes, (day, moment) => minutesOn(day + 1, moment), headStart);
+  const behindAt = elapsed > 0 ? [0, ...past.behindAt] : [];
   const behind = past.behind;
   const dueLeft = queue.filter((t) => !t.done && t.day <= elapsed).length;
   const finishedCount = queue.filter((t) => t.done).length;
@@ -213,7 +220,7 @@ export function plan(i: PlanInput): Plan {
     current: next,
     onPace: elapsed === 0 || !queue.length ? null : behind === 0,
     behind,
-    behindAt: past.behindAt,
+    behindAt,
     dueLeft,
     finishDay: unread.length ? elapsed + ahead.passDays - 1 : null,
     finishedCount,

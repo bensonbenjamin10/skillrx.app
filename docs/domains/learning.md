@@ -56,7 +56,7 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 `GET …/state` also carries `completedAt` (null until finished).
 
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
-and `activeDates(doctorId, tz, from, to)`: the local dates with any answer, position save or finish.
+and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 6 am in `tz`) with any answer, position save or finish.
 
 `ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in four queries
 (`domain/shelf.ts`, pure): finished or not, how far the saved place is through the live version's blocks (null on the
@@ -150,11 +150,10 @@ recall can be taken off Today (`path.md`).
 due and nothing rated today), read only, counting askable cards of live topics only; `answered` lets Today show
 recall done, and, as `GET /v1/recall/today`, leaves out the ratings of a card the doctor set aside.
 
-**Two days, on purpose.** Today's date (path) is the planner's calendar day in the doctor's zone, turning at midnight,
-because a plan is a calendar ("study X on the 12th"). Recall's day is the **reading day**, turning at 6 am in the
-doctor's zone, the meter's day, so a doctor reading past midnight still finishes "today's" recall and the free minutes
-and the recall turn over together. Between midnight and 6 am Today already shows the new date while recall (and Today's
-recall step, read from recall) is still yesterday's reading day's session.
+**One day.** Today's date (path), the plan's days, the week strip, recall's day and the meter's day are all the
+doctor's **reading day**, turning at 6 am in their zone (`readingDate`), so a doctor reading past midnight still
+finishes "today's" topics and recall, and the plan, the free minutes and the recall turn over together. (Until R1-44
+the plan's day turned at midnight; a doctor who read past it was shown behind.)
 
 **Cards are made by the server** (`domain/cards.ts`, `service/cards.service.ts`), one per (doctor, topic, source), never
 twice (a retry, a replay or a second finish changes nothing):

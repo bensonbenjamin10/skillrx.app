@@ -1,4 +1,4 @@
-import { dateInZone, daysBetween, INDIA_TIME_ZONE, type DailyMinutes, type SegmentId } from '@skillrx/contracts';
+import { daysBetween, INDIA_TIME_ZONE, readingDate, type DailyMinutes, type SegmentId } from '@skillrx/contracts';
 import type { ProfileState } from './profile';
 
 /**
@@ -24,9 +24,9 @@ export function plannable(s: ProfileState, exam: { id: string; name: string } | 
 export interface PlanDates {
   /** The doctor's time zone: their device's (sent when onboarding finished, and with the reminder), else India's. */
   tz: string;
-  /** The doctor's date today. */
+  /** The doctor's reading day today (it turns at 6 am in their zone). */
   today: string;
-  /** The doctor's date the plan in force started; never after today. */
+  /** The reading day the plan in force started on; never after today. */
   start: string;
   /** The week of the plan today falls in (1 is its first week). */
   week: number;
@@ -34,8 +34,10 @@ export interface PlanDates {
 
 export function planDates(planStartedAt: Date, timezone: string | null, now: Date): PlanDates {
   const tz = timezone ?? INDIA_TIME_ZONE;
-  const today = dateInZone(now, tz);
-  const started = dateInZone(planStartedAt, tz);
+  // The plan's day is the reading day, which turns at 6 am as the meter's and recall's do: reading past midnight
+  // belongs to the evening it began in.
+  const today = readingDate(now, tz);
+  const started = readingDate(planStartedAt, tz);
   const start = started < today ? started : today;
   return { tz, today, start, week: Math.floor(Math.max(0, daysBetween(start, today)) / 7) + 1 };
 }

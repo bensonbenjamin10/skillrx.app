@@ -68,13 +68,12 @@ scheduler clears its timers, tells a running tick to start no new chunk, and wai
 Railway's `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` (about 30) gives that tick time to finish before the old container is
 killed; it is not set from code.
 
-### Reading day versus Today's day
+### One reading day
 
-Reminders and recall count days by the **reading day**, which turns at **6 am** in the doctor's zone (contracts
-`readingDate`): a 23:30 reminder and the recall cards still due at 1 am belong to the evening before. Today's topic
-(path's planner) turns at **calendar midnight**. So between midnight and 6 am a reminder can still be "today's" while
-Today already offers the next topic; the reminder reads Today at that moment, so its words always match what Today
-shows. No behaviour change in R1-13; aligning the two is a product decision.
+Reminders, recall, the meter and Today's plan all count days by the **reading day**, which turns at **6 am** in the
+doctor's zone (contracts `readingDate`; the plan since R1-44): a 23:30 reminder, the recall cards still due at 1 am
+and the topics Today lays all belong to the evening before. The reminder reads Today at the moment it is sent, so its
+words always match what Today shows.
 
 ## The words (`domain/message.ts`, the one place)
 

@@ -88,28 +88,33 @@ const LEGACY_ZONES: Readonly<Record<string, string>> = {
 export const canonicalTimeZone = (tz: string): string => LEGACY_ZONES[tz] ?? tz;
 
 /**
- * One date formatter per zone (null: not a zone this runtime knows). Building a formatter costs far more than using
- * one, and the planner asks for a date for every note and every finish. en-CA formats as YYYY-MM-DD.
+ * One formatter of each kind per zone (null: not a zone this runtime knows). Building a formatter costs far more than
+ * using one, and the planner asks for a date for every note and every finish. en-CA formats a date as YYYY-MM-DD.
  */
-const dayFormats = new Map<string, Intl.DateTimeFormat | null>();
-function dayFormat(tz: string): Intl.DateTimeFormat | null {
-  const kept = dayFormats.get(tz);
-  if (kept !== undefined) return kept;
+const FORMATS = {
+  day: { locale: 'en-CA', options: { year: 'numeric', month: '2-digit', day: '2-digit' } },
+  hour: { locale: 'en-GB', options: { hour: '2-digit', hourCycle: 'h23' } },
+} as const satisfies Record<string, { locale: string; options: Intl.DateTimeFormatOptions }>;
+const kept = new Map<string, Intl.DateTimeFormat | null>();
+function formatOf(kind: keyof typeof FORMATS, tz: string): Intl.DateTimeFormat | null {
+  const key = `${kind} ${tz}`;
+  const had = kept.get(key);
+  if (had !== undefined) return had;
   let made: Intl.DateTimeFormat | null = null;
   try {
-    made = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+    made = new Intl.DateTimeFormat(FORMATS[kind].locale, { timeZone: tz, ...FORMATS[kind].options });
   } catch {
     made = null;
   }
   // Names come from saved settings, so there are few; the bound only keeps a stray caller from growing the map.
-  if (dayFormats.size >= 500) dayFormats.clear();
-  dayFormats.set(tz, made);
+  if (kept.size >= 1000) kept.clear();
+  kept.set(key, made);
   return made;
 }
 
 /** The calendar date at `now` in time zone `tz` (India when `tz` is unknown). */
 export function dateInZone(now: Date, tz: string): string {
-  return dayFormat(tz)?.format(now) ?? indiaToday(now);
+  return formatOf('day', tz)?.format(now) ?? indiaToday(now);
 }
 
 /** A reading day starts at 6 am in the doctor's zone: the meter's day and recall's (billing.md, learning.md). */
@@ -120,8 +125,8 @@ export const DAY_START_HOUR = 6;
  * unknown). Shared so the app can tell, as the server does, whether a recall session is still today's.
  */
 export function readingDate(now: Date, tz: string, startHour = DAY_START_HOUR): string {
-  const zone = isTimeZone(tz) ? tz : INDIA_TIME_ZONE;
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
+  const zone = formatOf('hour', tz) ? tz : INDIA_TIME_ZONE;
+  const hour = Number(formatOf('hour', zone)!.format(now));
   const date = dateInZone(now, zone);
   return hour < startHour ? addDays(date, -1) : date;
 }

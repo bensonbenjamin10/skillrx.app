@@ -34,7 +34,7 @@ const plan = (over: Partial<PathPlan> = {}): PathPlan => ({
   percent: 40,
   finishBy: '2026-12-21',
   firstMock: '2027-01-03',
-  line: 'At 30 min a day you finish all 5 by 21 Dec, two weeks before your first mock.',
+  line: 'At 30 min a day you finish all 5 by 21 Dec, 2 weeks before your first mock.',
   week: 2,
   before: 0,
   weeks: [
