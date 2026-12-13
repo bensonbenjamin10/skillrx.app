@@ -49,11 +49,11 @@ describe('Today', () => {
     const p = plan({ ...base, today: '2026-12-12', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
     // Two behind: said as it is. Only a gap of one is closed by this read.
     expect(reasonFor(p, p.current!, 'fuo', 'Exit exam', false)).toBe(
-      'High-yield for your exit exam, so it comes first. You are 2 topics behind the plan; each one you read narrows the gap.',
+      'High-yield for your exit exam, so it comes first. You are 2 topics behind the plan; each topic you read beyond today’s narrows the gap.',
     );
     const one = plan({ ...base, today: '2026-12-11', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
     expect(one.behind).toBe(1);
-    expect(reasonFor(one, one.current!, 'fuo', 'Exit exam', false)).toBe('High-yield for your exit exam, so it comes first. You are 1 topic behind the plan; this one closes the gap.');
+    expect(reasonFor(one, one.current!, 'fuo', 'Exit exam', false)).toBe('High-yield for your exit exam, so it comes first. You are 1 topic behind the plan; one more than today’s closes the gap.');
     const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
     expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
   });
@@ -76,7 +76,7 @@ describe('Today', () => {
     const t = todayFrom(input(p, { tasterSlug: null, today: '2026-12-19', firstDay: false }));
     expect(t).toMatchObject({ status: 'ready', onPace: false });
     expect(t.session).toMatchObject({ minutes: 12, topic: { slug: 't3' } });
-    expect(t.session!.reason).toMatch(/You are 6 topics behind the plan; each one you read narrows the gap\.$/);
+    expect(t.session!.reason).toMatch(/You are 6 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
     expect(t.progress).toMatchObject({ topicsDone: 3, topicsTotal: 10, percent: 30, week: 2 });
     // Today's one topic read: today is done, with the gap still five; nothing more is asked of today.
     const after = plan({ ...base, topics: many, tasterSlug: null, dailyMinutes: 15, today: '2026-12-19', finished: [...finished, { slug: 't3', date: '2026-12-19', readingSeconds: null }] });

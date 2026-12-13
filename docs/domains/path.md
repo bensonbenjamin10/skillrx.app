@@ -99,57 +99,68 @@ every number:
    left; then the next topic (tomorrow's) is offered as an optional head start. With nothing finished today it stays
    `ready` with the next topic, even for a doctor ahead of the plan; a doctor who read less than the daily time today
    stays `ready` until today's time is used.
-5. **Pace line:** each day gone by is judged as it stood then (`gapOf`, `domain/gap.ts`), and the sum is the **gap**,
-   in minutes. `behind` is how many of the next unread topics the gap holds in full; on pace when none, otherwise
-   "catching up" (no alarm colour). `behindAt` keeps the same count for the end of each day gone by (the Path's
-   weeks use it).
-   - **A day asks what Today would have laid on it:** the daily time from the notes that were unread that morning
-     and already published, after the ones the days before had asked. A note is asked from the day after it was
-     first published; on the day itself the day asks the lesser of the two plans, with the note and without (whether
-     the doctor saw it that day depends on the hour).
-   - **What the doctor read that day comes off**, wherever the note sits in the order and however new it is. So
-     reading one note takes one note off the gap and no more (review 2 H1 on PR 67: an earlier yardstick forgave a
-     whole gap for one fresh note).
-   - **Each day uses the reading speed the doctor had that day** (the slower of the pace the day began with and the
-     pace it ended with), so a doctor who speeds up or slows down is not judged for it afterwards (review 2 H2).
-   - **Reading ahead is banked**, a whole day for a day: while a day's time is banked the next day is paid from it
-     and asks nothing, so five days' reading done in one day asks nothing of the next four, and no more than that.
-   - **A note longer than the daily time takes days:** while it leads the plan it is in hand and its days ask
-     nothing yet; on the last of the days it takes all of it is asked, and finishing it counts for all of them. A
-     newly published note that takes its place part-way does not make a gap of the half-read one.
-   - The gap never exceeds what was there to read, and with nothing read it is exactly what a plan laid on the first
-     day would have finished (`gap.test.ts` checks this against `schedule` for 100 books, long notes included).
+5. **Pace line:** the days gone by are replayed (`replay`, `domain/gap.ts`), each judged by what Today showed the
+   doctor on that day. `behind` is how many topics those days asked for and the doctor has not made up; on pace when
+   none, otherwise "catching up" (no alarm colour). `behindAt` keeps the count as it stood at the end of each day
+   gone by (the Path's weeks use it). The count is in **topics**; minutes read ahead are kept beside it as a bank.
+   - **A day with nothing read owes the topics Today laid on it**, from the notes published before that day, at the
+     reading speed the doctor had that morning.
+   - **A day with reading is judged by the plans Today showed on it:** as the day began, after each read and at each
+     publication, each with the notes published and the reading speed as they were at that moment (the exact times
+     of finishes and of sign-offs are used). If the doctor read everything any one of them laid on the day, the day
+     is done; otherwise the fewest topics one of them left undone are owed. So a note published part-way through a
+     reading day never adds to a day the doctor had done (review 3 H1 on PR 67), and neither does a quick read that
+     makes Today offer one more topic.
+   - **Once behind, a day asks the topics after the ones already owed**, as a plan laid on the first day would have.
+     Reading today's own topics keeps the count where it is; each topic read beyond them takes one off. So one note
+     read takes at most one topic off, wherever it sits in the order and however new it is (review 2 H1).
+   - **Each moment uses the reading speed the doctor had then**, so speeding up or slowing down later does not move
+     what the days gone by asked (review 2 H2, review 3 M1).
+   - **Reading ahead is banked** in minutes: what was read beyond a day's time, and the days saved on a long note
+     finished sooner than it takes. A banked day (the daily time) pays for one whole day to come, which then asks
+     nothing; less than that pays for topics a day leaves undone, as far as it goes; and it pays off what is owed. So
+     five days' reading done in one day asks nothing of the next four, and no more than that.
+   - **A note longer than the daily time takes days:** it is owed once, after the last of the days it takes. A day
+     with nothing finished counts as one of its days only when that note led the plan all day; if another long note
+     took the head of the plan part-way through the day, the doctor may have been on either and the day asks
+     nothing. A long note at the head of the plan never lowers a count that is already there (review 3 H2).
+   - The count never exceeds the notes there to read, and with nothing read it is exactly what a plan laid on the
+     first day would have finished (`gap.test.ts` checks this against `schedule` for 100 books, long notes
+     included).
    - **A doctor who does what Today asks every day is never behind**, however the notes arrive, whatever their
-     reading speed does and however long the notes are. `planner.test.ts` runs 200 books with notes arriving over
-     forty days, and 60 more with every sitting timed at half to twice the note's time, to hold this (reviews 1 and
-     2 on PR 67); the same doctors were also run with notes up to four days long.
-   - Catching up takes as long as the reading does. A doctor three topics behind who reads today's two is done for
-     the day and still behind; one who reads exactly the daily time each day stays the same number behind until the
-     path's last topics, and Rx's line gives the day the reading ends.
-   - "First published" is the topic's first sign-off since it was last withdrawn (`liveSince` on content's map), in
-     the doctor's time zone, so a revised note does not move and a note that was withdrawn and published again asks
-     nothing of the days it was gone. A date that cannot be read counts as "always there".
-   - Rx's reason on Today: "You are 1 topic behind the plan; this one closes the gap." for a gap of one, else "You
-     are N topics behind the plan; each one you read narrows the gap." (review 1 M3: the older sentence promised
-     that one read closes any gap).
+     reading speed does and however long the notes are. `planner.test.ts` holds this for 200 books with notes
+     going live at any hour (a doctor who looks once a day, and one who looks three times), for 60 more with every
+     sitting timed at half to twice the note's time, and for a note going live between two reads every four days.
+   - **Today asks nothing until it is gone by.** A doctor three topics behind who reads today's two is done for the
+     day and still three behind; a third read today makes it two. Rx's line gives the day the reading ends.
+   - "First published" is the topic's first sign-off since it was last withdrawn (`liveSince` on content's map), so
+     a revised note does not move and a note that was withdrawn and published again asks nothing of the days it
+     was gone. A date that cannot be read counts as "always there".
+   - Rx's reason on Today: "You are 1 topic behind the plan; one more than today's closes the gap." for a gap of
+     one, else "You are N topics behind the plan; each topic you read beyond today's narrows the gap."
    - KNOWN LIMITS:
      - No history of the daily time is kept: every day gone by is judged at today's daily time. Raising it makes
        the past look short of it (a doctor on pace at 15 minutes reads as behind at 30), and lowering it shrinks a
        gap. Fixing this needs the days the daily time changed on (a row per change, as `path.goal_changes` keeps
        for a switch).
-     - The gap is kept in minutes at the speed of the day that made it, and counted in topics at today's speed, so
-       for a doctor who is behind the count can move by one when their reading speed changes. It never makes a
-       doctor who follows Today behind.
+     - The planner sees only finished notes, never a half-read one. A doctor who reads by the clock and stops in
+       the middle of a note Today had laid on that day owes that topic, though they may be minutes from its end;
+       finishing it the next day on top of that day's own topics takes it off again. A note longer than the daily
+       time keeps Today `ready` on the days it takes, and the day the reading ends moves out by a day each day
+       until it is finished.
+     - While a new long note takes the head of the plan every day, a doctor who reads nothing is not shown behind:
+       doing what Today shows would finish nothing either, and the planner cannot tell the two apart
+       (`gap.test.ts` keeps the case). The count starts once the notes stop coming.
      - A note that is withdrawn after a doctor read it leaves the plan, and so does their finish of it: the days it
        paid for are then unpaid, and the doctor can read as behind. Fixing this needs content to list a book's
        withdrawn topics so their finishes still count.
-     - The planner sees only finishes, never a half-read note. A note longer than the daily time keeps Today
-       `ready` on the days it takes, and the day the reading ends moves out by a day each day until it is
-       finished. A note published in the middle of a doctor's reading day, ahead of what they were about to read
-       and too long for what is left of the day, can leave a gap smaller than one topic (never shown as behind on
-       its own).
+     - A topic moved into the doctor's book from another one keeps its old first sign-off, so the days before the
+       move look as if they had asked for it and a doctor on pace can read as behind (review 3 L1). Fixing this
+       needs the day a topic joined its book.
      - "All done for today" can turn back into a topic to read when a head start gives the first believable reading
        time and the estimate for every note shrinks (older than the catch-up plan).
+     - Cost: the replay is one pass over the days gone by, each over the plan's topics. A 600-topic book 600 days
+       in takes about 20 ms a plan; a 200-topic book 200 days in, under 2 ms.
 
 `status`: `ready`, `doneToday`, `noTopics` (nothing published for the specialty: an honest empty state, no invented
 plan) or `pathDone`. `session` is one topic at a time, and `session.minutes` is that topic's reading time at the

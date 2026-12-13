@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { dateInZone, type BookToc, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
-import { orderTopics, noteMinutes, type MapTopic } from '../domain/planner';
+import { orderTopics, noteMinutes, type Finished, type MapTopic } from '../domain/planner';
 
-/** A topic map's topics as the planner takes them, each with the date (in `tz`, the doctor's zone) it was first published. */
+/** A topic map's topics as the planner takes them, each with the date (in `tz`, the doctor's zone) and the moment it was first published. */
 export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
   return map.chapters.flatMap((c) =>
@@ -18,8 +18,14 @@ export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
       sections: t.sections,
       checks: t.checks,
       liveOn: t.liveSince ? dateInZone(new Date(t.liveSince), tz) : null,
+      liveAt: t.liveSince ? Date.parse(t.liveSince) : null,
     })),
   );
+}
+
+/** The doctor's finishes as the planner takes them: each on the doctor's date (in `tz`) and at its exact moment. */
+export function finishesOf(rows: ReadonlyArray<{ topicSlug: string; completedAt: Date; readingSeconds: number | null }>, tz: string): Finished[] {
+  return rows.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, tz), at: f.completedAt.getTime(), readingSeconds: f.readingSeconds }));
 }
 
 /**

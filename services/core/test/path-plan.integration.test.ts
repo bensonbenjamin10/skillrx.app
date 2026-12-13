@@ -165,7 +165,7 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const t = await today();
     expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 1, topicsTotal: 3 } });
     expect(t.session.topic.slug).toBe(AKI);
-    expect(t.session.reason).toMatch(/You are 2 topics behind the plan; each one you read narrows the gap\.$/);
+    expect(t.session.reason).toMatch(/You are 2 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
     // The Library says the same week for the notes still to read.
     const l = await library();
     expect([l[AKI]!.planWeek, l[DKA]!.planWeek]).toEqual([3, 3]);
@@ -220,14 +220,14 @@ describe('a resident opens the Path: the whole plan by week, and where they stan
     const t = await today(other);
     expect(t).toMatchObject({ status: 'ready', onPace: false, progress: { week: 3, topicsDone: 0, topicsTotal: 3 } });
     expect(t.session.topic.slug).toBe(CAP);
-    expect(t.session.reason).toMatch(/You are 3 topics behind the plan; each one you read narrows the gap\.$/);
+    expect(t.session.reason).toMatch(/You are 3 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
 
     // One note read: today's time is not used up, so the next one is still today's.
     await finish(CAP, 'b-cap-summary', other);
     const mid = await today(other);
     expect(mid).toMatchObject({ status: 'ready', onPace: false });
     expect(mid.session.topic.slug).toBe(AKI);
-    expect(mid.session.reason).toMatch(/You are 2 topics behind the plan; each one you read narrows the gap\.$/);
+    expect(mid.session.reason).toMatch(/You are 2 topics behind the plan; each topic you read beyond today’s narrows the gap\.$/);
     expect((await plan(other)).behind).toBe(2);
 
     // Today's time read: the day is done although the doctor is still one note behind the first plan, and that note is tomorrow's.

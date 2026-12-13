@@ -27,8 +27,8 @@ export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, exam
   if (topic.slug === tasterSlug && firstDay)
     return 'Your taster first: one short topic to show how a day works. It is free and never counts against your time.';
   const behind = p.onPace === false ? p.behind : 0;
-  // One behind: this read closes it. More: said as it is (the Path gives the day the reading ends), never as a promise.
-  const tail = behind === 1 ? ' You are 1 topic behind the plan; this one closes the gap.' : behind > 1 ? ` You are ${behind} topics behind the plan; each one you read narrows the gap.` : '';
+  // Said as it is: today's own topics keep the count where it is, what is read beyond them brings it down (planner rule 5).
+  const tail = behind === 1 ? ' You are 1 topic behind the plan; one more than today’s closes the gap.' : behind > 1 ? ` You are ${behind} topics behind the plan; each topic you read beyond today’s narrows the gap.` : '';
   // Short, and about the exam the doctor named (round 2, A41): "High-yield for your exit exam, so it comes first."
   if (topic.highYield) return `High-yield for your ${examWord(examName)}, so it comes first.${tail}`;
   return `High-yield topics come first; with those done, ${topic.title} is next in ${topic.chapter.title}.${tail}`;

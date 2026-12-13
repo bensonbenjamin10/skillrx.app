@@ -120,7 +120,16 @@ export class DrizzleCatalogue implements Catalogue {
     // How long each note has been there to read: its first sign-off since it was last withdrawn, whatever was revised
     // since. (A withdrawn note was not there; publishing it again starts it afresh.)
     const w = alias(topicVersions, 'w');
-    const withdrawn = this.handle.db.select({ topicId: w.topicId, at: max(w.withdrawnAt).as('at') }).from(w).groupBy(w.topicId).as('withdrawn');
+    const wt = alias(topics, 'wt');
+    const wc = alias(chapters, 'wc');
+    const withdrawn = this.handle.db
+      .select({ topicId: w.topicId, at: max(w.withdrawnAt).as('at') })
+      .from(w)
+      .innerJoin(wt, eq(wt.id, w.topicId))
+      .innerJoin(wc, eq(wc.id, wt.chapterId))
+      .where(and(eq(wc.bookId, book.id), isNotNull(w.withdrawnAt)))
+      .groupBy(w.topicId)
+      .as('withdrawn');
     const firsts = await this.handle.db
       .select({ topicId: topicVersions.topicId, at: min(topicVersions.signedOffAt) })
       .from(topicVersions)

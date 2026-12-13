@@ -93,9 +93,11 @@ describe('planner', () => {
     const day2 = plan({ ...base, finished: only, today: '2026-12-11' });
     expect(day2).toMatchObject({ status: 'ready', onPace: false, behind: 1 });
     expect(day2.current?.slug).toBe('ie'); // the topic Today offers is the gap itself
-    const caught = plan({ ...base, finished: [...only, { slug: 'ie', date: '2026-12-11', readingSeconds: null }], today: '2026-12-11' });
-    expect(caught).toMatchObject({ status: 'ready', onPace: true, behind: 0 });
-    expect(caught.current?.slug).toBe('aki'); // day 1's work is still due
+    // Today's own two topics keep the count where it is; a third read today closes the gap.
+    const more = (...slugs: string[]) => plan({ ...base, finished: [...only, ...slugs.map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }))], today: '2026-12-11' });
+    expect(more('ie')).toMatchObject({ status: 'ready', onPace: false, behind: 1 });
+    expect(more('ie', 'aki')).toMatchObject({ status: 'doneToday', onPace: false, behind: 1 });
+    expect(more('ie', 'aki', 'cap')).toMatchObject({ status: 'doneToday', onPace: true, behind: 0 });
   });
 
   it('a doctor ahead of the plan with nothing finished today is offered the next topic, not a done day', () => {
@@ -186,77 +188,96 @@ describe('a doctor who does what Today asks every day', () => {
   // A small deterministic generator: the runs are the same every time.
   const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   const START = '2026-01-01';
-  const note = (slug: string, chapter: number, highYield: boolean, minutes: number, liveOn: string): MapTopic => ({ ...t(slug, chapter, 1, highYield, minutes), segments: [{ segment: 'resident', minutes }], liveOn });
+  const moment = (date: string, hour: number) => Date.parse(`${date}T00:00:00Z`) + hour * 3_600_000;
+  /** A note first published on `liveOn` at `hour`. */
+  const note = (slug: string, chapter: number, highYield: boolean, minutes: number, liveOn: string, hour = 6): MapTopic => ({ ...t(slug, chapter, 1, highYield, minutes), segments: [{ segment: 'resident', minutes }], liveOn, liveAt: moment(liveOn, hour) });
   /**
-   * Reads what Today offers until Today says the day is done. `sees`: whether a note published on `today` is seen that
-   * day. `seconds`: how long a sitting on a note of so many minutes took (null: not timed).
+   * Each day the doctor looks at Today at the hours `looks(day)` gives and, each time, reads what it offers until it
+   * says the day is done. `seconds`: how long a sitting on a note of so many minutes took (null: not timed). Returns
+   * the count of topics behind each morning.
    */
-  const follow = (notes: MapTopic[], daily: number, days: number, sees: 'thatDay' | 'nextDay', seconds: (minutes: number) => number | null = () => null): number[] => {
+  const follow = (notes: MapTopic[], daily: number, days: number, looks: (day: number) => number[], seconds: (minutes: number) => number | null = () => null): number[] => {
     const finished: Finished[] = [];
     const mornings: number[] = [];
     for (let d = 0; d < days; d += 1) {
       const today = addDays(START, d);
-      const live = notes.filter((n) => (sees === 'thatDay' ? n.liveOn! <= today : n.liveOn! < today));
-      const lay = () => plan({ topics: live, tasterSlug: null, segment: 'resident', dailyMinutes: daily, start: START, today, finished });
-      let p = lay();
-      mornings.push(p.behind);
-      for (let guard = 0; p.status === 'ready' && guard < 60; guard += 1) {
-        finished.push({ slug: p.current!.slug, date: today, readingSeconds: seconds(p.current!.noteMinutes) });
-        p = lay();
+      const lay = (hour: number) => plan({ topics: notes.filter((n) => n.liveAt! <= moment(today, hour)), tasterSlug: null, segment: 'resident', dailyMinutes: daily, start: START, today, finished });
+      mornings.push(lay(0).behind);
+      for (const hour of looks(d)) {
+        let p = lay(hour);
+        for (let guard = 0; p.status === 'ready' && guard < 60; guard += 1) {
+          finished.push({ slug: p.current!.slug, date: today, at: moment(today, hour) + finished.length, readingSeconds: seconds(p.current!.noteMinutes) });
+          p = lay(hour);
+        }
       }
     }
     return mornings;
   };
+  const at8 = () => [8];
 
-  it('is never behind when twenty high-yield notes are published at once, ahead of everything in the order (review H1)', () => {
-    // Ten 15-minute notes there from the start, read one a day. On day 10 twenty high-yield notes go live.
-    const notes = [...Array.from({ length: 10 }, (_, n) => note(`low${n}`, 100 + n, false, 15, '2025-12-20')), ...Array.from({ length: 20 }, (_, n) => note(`high${n}`, 1 + n, true, 15, addDays(START, 10)))];
-    expect(follow(notes, 15, 45, 'thatDay').every((behind) => behind === 0)).toBe(true);
-    expect(follow(notes, 15, 45, 'nextDay').every((behind) => behind === 0)).toBe(true);
+  it('is never behind when twenty high-yield notes are published at once, ahead of everything in the order (review 1 H1)', () => {
+    // Ten 15-minute notes there from the start, read one a day. On day 10 twenty high-yield notes go live: at 6:00,
+    // before the day's reading, or at 20:00, after it.
+    for (const hour of [6, 20]) {
+      const notes = [...Array.from({ length: 10 }, (_, n) => note(`low${n}`, 100 + n, false, 15, '2025-12-20')), ...Array.from({ length: 20 }, (_, n) => note(`high${n}`, 1 + n, true, 15, addDays(START, 10), hour))];
+      expect(follow(notes, 15, 45, at8).every((behind) => behind === 0)).toBe(true);
+    }
   });
 
-  it('is never behind, however the notes arrive: 200 books, notes published over forty days, at every daily time', () => {
+  it('is never behind, however the notes arrive: 200 books, notes published at any hour over forty days, at every daily time', () => {
     for (let seed = 1; seed <= 200; seed += 1) {
       const r = rng(seed);
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
-      // Notes no longer than the shortest daily time (a longer note is read over days, which the planner cannot see).
       const notes = Array.from({ length: 5 + Math.floor(r() * 40) }, (_, k) =>
-        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * 10), r() < 0.4 ? '2025-12-28' : addDays(START, Math.floor(r() * 40))),
+        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * 20), r() < 0.4 ? '2025-12-28' : addDays(START, Math.floor(r() * 40)), Math.floor(r() * 24)),
       );
-      for (const sees of ['thatDay', 'nextDay'] as const) expect(Math.max(...follow(notes, daily, 70, sees)), `book ${seed}, ${sees}`).toBe(0);
+      // One look a day, at any hour; or several, so a note can go live between two reads (review 3 H1).
+      const hours = Array.from({ length: 70 }, () => [1 + Math.floor(r() * 7), 9 + Math.floor(r() * 6), 16 + Math.floor(r() * 8)]);
+      expect(Math.max(...follow(notes, daily, 70, (d) => hours[d]!.slice(0, 1))), `book ${seed}, one look`).toBe(0);
+      expect(Math.max(...follow(notes, daily, 70, (d) => hours[d]!)), `book ${seed}, three looks`).toBe(0);
     }
-  });
+  }, 60_000);
 
   it('is never behind, whatever their reading speed does: fast one week, slow the next (review 2 H2)', () => {
     for (let seed = 1; seed <= 60; seed += 1) {
       const r = rng(seed);
       const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
       const notes = Array.from({ length: 20 + Math.floor(r() * 40) }, (_, k) =>
-        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * 10), r() < 0.5 ? '2025-12-28' : addDays(START, Math.floor(r() * 30))),
+        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * 10), r() < 0.5 ? '2025-12-28' : addDays(START, Math.floor(r() * 30)), Math.floor(r() * 24)),
       );
       // Every sitting is timed, at anything from half the note's time to twice it.
       const seconds = (minutes: number) => Math.round(minutes * 60 * (0.5 + r() * 1.5));
-      for (const sees of ['thatDay', 'nextDay'] as const) expect(Math.max(...follow(notes, daily, 60, sees, seconds)), `book ${seed}, ${sees}`).toBe(0);
+      expect(Math.max(...follow(notes, daily, 60, () => [8, 19], seconds)), `book ${seed}`).toBe(0);
     }
     // The case from the review: 16-minute notes at 30 a day, read fast for a while (two a day), then slowly (one a day).
     const notes = Array.from({ length: 40 }, (_, n) => note(`t${n}`, 1 + n, true, 16, '2025-12-20'));
     let sittings = 0;
     const slowing = (minutes: number) => minutes * 60 * ((sittings += 1) <= 12 ? 0.9 : 1.6);
-    expect(follow(notes, 30, 30, 'thatDay', slowing).every((behind) => behind === 0)).toBe(true);
+    expect(follow(notes, 30, 30, at8, slowing).every((behind) => behind === 0)).toBe(true);
+  });
+
+  it('a note that goes live between two reads never makes the day short (review 3 H1)', () => {
+    // 30 minutes a day. At 9:00 the doctor reads a 10-minute note; at noon a 25-minute note goes live ahead of the
+    // 20-minute one they would have read next; at 13:00 Today says the day is done. The same every four days.
+    const notes = Array.from({ length: 8 }, (_, k) => [note(`a${k}`, 100 + 3 * k, false, 10, '2025-12-20'), note(`b${k}`, 101 + 3 * k, false, 20, '2025-12-20'), note(`n${k}`, 1 + k, true, 25, addDays(START, 4 * k), 12)]).flat();
+    expect(follow(notes, 30, 40, () => [9, 13]).every((behind) => behind === 0)).toBe(true);
   });
 
   it('reading one new note does not forgive the days missed (review 2 H1)', () => {
     const notes = Array.from({ length: 30 }, (_, n) => note(`t${n}`, 10 + n, false, 15, '2025-12-20'));
     const fresh = note('fresh', 1, true, 15, addDays(START, 20));
-    const at = (finished: Finished[]) => plan({ topics: [...notes, fresh], tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, 20), finished });
-    expect(at([]).behind).toBe(20);
-    expect(at([{ slug: 'fresh', date: addDays(START, 20), readingSeconds: null }]).behind).toBe(19);
+    const on = (day: number, finished: Finished[]) => plan({ topics: [...notes, fresh], tasterSlug: null, segment: 'resident', dailyMinutes: 15, start: START, today: addDays(START, day), finished });
+    const read = [{ slug: 'fresh', date: addDays(START, 20), at: moment(addDays(START, 20), 8), readingSeconds: null }];
+    expect(on(20, []).behind).toBe(20);
+    expect(on(20, read).behind).toBe(20); // it was today's reading
+    expect(on(21, read).behind).toBe(20); // and the next morning nothing is forgiven
+    expect(on(21, []).behind).toBe(21);
   });
 
   it('reading ahead buys the days it covers, and no more', () => {
     const notes = Array.from({ length: 12 }, (_, n) => note(`t${n}`, 1 + n, true, 15, '2025-12-20'));
     // Ten notes on the first day at 30 minutes a day: five days of reading.
-    const finished = notes.slice(0, 10).map((n) => ({ slug: n.slug, date: START, readingSeconds: null }));
+    const finished = notes.slice(0, 10).map((n, k) => ({ slug: n.slug, date: START, at: moment(START, 8) + k, readingSeconds: null }));
     const on = (day: number) => plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: 30, start: START, today: addDays(START, day), finished });
     expect(on(5)).toMatchObject({ onPace: true, behind: 0 });
     expect(on(6)).toMatchObject({ onPace: false, behind: 2 });
