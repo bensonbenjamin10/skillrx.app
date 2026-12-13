@@ -1,6 +1,6 @@
 import type { Block, Highlight, KeepHighlightsResponse } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { covering, failureOf, highlightBody, notSaved, outcomeOf, pendingHighlight, stillThere } from './highlighter';
+import { covering, failureOf, highlightBody, notSaved, outcomeOf, pendingHighlight, stillThere, HIGHLIGHT_COPY } from './highlighter';
 
 const anchor = { block: 'p3', range: [4, 19] as [number, number] };
 const body = highlightBody('fever-of-unknown-origin', 3, anchor);
@@ -42,6 +42,10 @@ describe('Highlight in the selection pill', () => {
     expect(notSaved('fault')).toEqual({ lead: 'Not saved.', text: 'Something went wrong.', way: 'again' });
     expect(notSaved('refused')).toEqual({ lead: 'Not saved.', text: 'This can’t be saved.', way: null });
     expect(notSaved('gone')).toEqual({ lead: 'Not saved.', text: 'This note was taken down.', way: null });
+    // The reader says "highlight" in every line; "The mark is still here." is My marks' own.
+    expect(HIGHLIGHT_COPY.notRemoved(true)).toEqual({ lead: 'Not removed.', text: 'The highlight is still there.' });
+    expect(HIGHLIGHT_COPY.notRemoved(false)).toEqual({ lead: 'Not removed.', text: 'You’re offline.' });
+    expect(HIGHLIGHT_COPY.notUndone).toEqual({ lead: 'Not undone.', text: 'The highlight is still there.' });
   });
 });
 

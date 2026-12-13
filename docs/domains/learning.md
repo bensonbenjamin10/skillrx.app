@@ -903,20 +903,27 @@ rules 18 to 23; board HighlightStates; `marks/highlighter.ts` the rules, `marks/
 Undo. **Already there:** "Already highlighted." with "Remove"; a selection that lies wholly inside a highlight the
 note already draws (same place) is answered without a call, in the apps too. Remove takes the yellow off and says
 "Highlight removed." with Undo; the removal is sent only when that line goes (as My marks holds it), Undo before
-then sends nothing, a mark already gone counts as removed, and a removal that fails puts the yellow back and says
-My marks' words, "Not removed. The mark is still here." (or "You’re offline."). **Refused for good, the yellow
+then sends nothing, a mark already gone counts as removed (the server answers `removed: 0`), and a removal that
+fails puts the yellow back and says "Not removed. The highlight is still there." (or "You’re offline."). **Refused for good, the yellow
 goes:** the note is full ("Not saved. This note is full." with "My marks"), the note was taken down (404), anything
 else that a second try will not pass (409, 400, `place`: "Not saved. This can’t be saved."). **It may still go
 through, the yellow waits** and the amber line stays: offline or no verdict from the server (network, timeout, 5xx,
 429, the same reading as Keep them) offer "Try again", which sends the same batch id; the note updated while she
 read offers "Reload", which reloads the note at her place and highlights the words again if they are still there
-(words that changed are not highlighted, and nothing is said). If she selects again or leaves while it waits, the
+(if they changed, she is told once: "Not saved. This can’t be saved."). If she selects again or leaves while it waits, the
 yellow goes and a batch whose outcome is unknown is withdrawn (`useBury`). **Undo that does not go through:** "Not
 undone. The highlight is still there." with Undo. There is no "Remove highlight" in the pill (rule 20). A line is
 held open only by a pointer on it or by keyboard focus that came by keys; each line's action is its own control, so
 a press on "Remove" does not hold the next line's "Undo". Whoever puts a line in the note's slot is told when it
 leaves (`say(line, onGone)` in `useSelectionActions`), which is what sends a held removal or lets a waiting yellow
-go. **Not walked:** the apps (no device here), a screen reader, and a line standing over Rx's strip.
+go. Each waiting line answers only for its own call, so two highlights out at once never leave a yellow that was
+not saved. A selection inside a yellow that still waits for its answer says "Already highlighted." with no action
+and sends nothing. A call that answers after she has left the note says nothing. **Accepted for release 1:** a
+highlight whose call fails after she has left the note is lost without a word (it is not withdrawn either: a call
+that may have been saved is left to stand); a removal held when she signs out within its 6 seconds may not be sent
+(My marks has the same); an answer that comes after she has selected again shows its line over the new pill; the
+same line twice in a row is not announced again; after Reload the note opens at the block, not at the same height
+on the screen. **Not walked:** the apps (no device here), a screen reader, and a line standing over Rx's strip.
 Library › Saved (the list, the labels screen, an opened item) is the second builder's, under `src/library`, on these
 pieces.
 

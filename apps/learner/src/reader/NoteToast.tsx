@@ -60,6 +60,9 @@ export function NoteToast({ line, onDone, style, onLostKeys }: Props) {
   }
   useEffect(() => {
     since.current = Date.now();
+    // The line before took its action with it; a browser that sends no blur for a removed element would leave this
+    // one held. (A line that takes the keyboard is focused after this, and says so itself.)
+    setFocused(false);
   }, [line]);
   useEffect(() => {
     if (said && !WEB) AccessibilityInfo.announceForAccessibilityWithOptions(said, { queue: true });

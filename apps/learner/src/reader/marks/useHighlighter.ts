@@ -52,8 +52,23 @@ export function useHighlighter({ slug, version, blocks, online, all, list, say, 
   const bury = useBury(list, online);
   const now = useRef({ online, all, onReload, onMarks });
   now.current = { online, all, onReload, onMarks };
-  /** The call whose amber line offers "Try again" or "Reload": its yellow waits. */
-  const waiting = useRef<Try | null>(null);
+  /** The yellows drawn here that the server has not answered for yet. */
+  const drawn = useRef(new Map<string, Highlight>());
+  /** A call that answers after the doctor has left the note says nothing: there is no screen to say it on. */
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
+  const unpend = useCallback(
+    (pid: string) => {
+      drawn.current.delete(pid);
+      list.unpend(pid);
+    },
+    [list],
+  );
   /** The removal whose Undo is on offer. */
   const removing = useRef<Highlight | null>(null);
 
@@ -77,10 +92,9 @@ export function useHighlighter({ slug, version, blocks, online, all, list, say, 
       // A keep brought it back meanwhile: it stays.
       if (!list.holds(h.id)) return;
       client.highlights.remove({ id: h.id }).then(
+        // Also when it was gone already (`removed: 0`): it is off the note, as asked.
         () => list.back(h.id),
-        (e: unknown) => {
-          // Removed elsewhere already: it is gone, as asked.
-          if (e instanceof ApiCallError && e.code === 'NOT_FOUND') return list.back(h.id);
+        () => {
           list.back(h.id, h);
           say({ kind: 'amber', ...HIGHLIGHT_COPY.notRemoved(now.current.online) });
         },
@@ -107,23 +121,24 @@ export function useHighlighter({ slug, version, blocks, online, all, list, say, 
   const send = useCallback(
     (t: Try, byKeys: boolean) => {
       const settle = (o: Outcome) => {
+        if (!here.current) return;
         if ('highlight' in o) {
           const h = o.highlight;
           list.add([h]);
-          list.unpend(t.pid);
+          unpend(t.pid);
           return o.kind === 'made' ? say({ kind: 'toast', text: HIGHLIGHT_COPY.made, action: { label: 'Undo', onPress: (keys) => undo(t.batchId, h.id, keys) }, keys: byKeys }) : had(h, byKeys);
         }
         const { lead, text, way } = notSaved(o.fault);
         if (o.kind === 'refused') {
-          list.unpend(t.pid);
+          unpend(t.pid);
           return say({ kind: 'amber', lead, text, action: way === 'marks' ? { label: 'My marks', onPress: () => now.current.onMarks() } : undefined });
         }
         const { same } = o;
-        waiting.current = t;
-        /** Whoever acts on the waiting call first has it: its action, or the doctor moving on. */
+        /** Whoever acts on this waiting call first has it: its action, or the doctor moving on. Each line has its own, so two calls out at once never answer for each other. */
+        let open = true;
         const take = (): boolean => {
-          if (waiting.current !== t) return false;
-          waiting.current = null;
+          if (!open) return false;
+          open = false;
           return true;
         };
         const reload = () => {
@@ -140,7 +155,7 @@ export function useHighlighter({ slug, version, blocks, online, all, list, say, 
         say({ kind: 'amber', lead, text, action: way === 'reload' ? { label: 'Reload', onPress: reload } : { label: 'Try again', onPress: again }, stays: true, keys: byKeys }, () => {
           // The doctor moved on (a new selection, another line, leaving the note): the yellow goes.
           if (!take()) return;
-          list.unpend(t.pid);
+          unpend(t.pid);
           if (same) bury(t.batchId);
         });
       };
@@ -149,28 +164,36 @@ export function useHighlighter({ slug, version, blocks, online, all, list, say, 
         (e: unknown) => settle(failureOf(e instanceof ApiCallError ? e : { code: 'BAD_RESPONSE', status: 0 }, now.current.online)),
       );
     },
-    [client, slug, list, say, undo, had, bury],
+    [client, slug, list, say, undo, had, bury, unpend],
   );
 
   const highlight = useCallback(
     (picked: Picked, byKeys: boolean) => {
       const mine = covering(picked.anchor, now.current.all);
       if (mine) return had(mine, byKeys);
+      // Inside a yellow that still waits for its answer: nothing more is sent, and there is nothing to remove yet.
+      if (covering(picked.anchor, [...drawn.current.values()])) return say({ kind: 'toast', text: HIGHLIGHT_COPY.had });
       const pid = newAttemptId();
-      list.pend(pendingHighlight(pid, picked.anchor, version, new Date().toISOString()));
+      const pending = pendingHighlight(pid, picked.anchor, version, new Date().toISOString());
+      drawn.current.set(pid, pending);
+      list.pend(pending);
       send({ batchId: newAttemptId(), body: highlightBody(slug, version, picked.anchor), pid, picked }, byKeys);
     },
-    [slug, version, list, had, send],
+    [slug, version, list, say, had, send],
   );
 
-  // After "Reload": the words that were not saved are highlighted on the new note, if it still has them where they were.
+  // After "Reload": the words that were not saved are highlighted on the new note, if it still has them where they
+  // were. If it does not, she is told once, so the yellow she saw is not simply gone.
   const carried = useRef(false);
   useEffect(() => {
     if (carried.current) return;
     carried.current = true;
     const c = carry.takeMark(slug);
-    if (c && stillThere(blocks, c.picked)) highlight(c.picked, false);
-  }, [slug, blocks, highlight]);
+    if (!c) return;
+    if (stillThere(blocks, c.picked)) return highlight(c.picked, false);
+    const { lead, text } = notSaved('refused');
+    say({ kind: 'amber', lead, text });
+  }, [slug, blocks, highlight, say]);
 
   return highlight;
 }

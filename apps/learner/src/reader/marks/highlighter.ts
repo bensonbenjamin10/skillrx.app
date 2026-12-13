@@ -79,8 +79,8 @@ export const HIGHLIGHT_COPY = {
   removed: 'Highlight removed.',
   notSaved: 'Not saved.',
   notUndone: { lead: 'Not undone.', text: 'The highlight is still there.' },
-  /** The removal did not get through (My marks' own words for it). */
-  notRemoved: (online: boolean) => ({ lead: 'Not removed.', text: online ? 'The mark is still here.' : 'You’re offline.' }),
+  /** The removal did not get through: the yellow is back. */
+  notRemoved: (online: boolean) => ({ lead: 'Not removed.', text: online ? 'The highlight is still there.' : 'You’re offline.' }),
 } as const;
 
 /**
