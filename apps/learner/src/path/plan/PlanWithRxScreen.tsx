@@ -27,8 +27,10 @@ import { QuestionRx } from './QuestionRx';
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/path'));
 const FIRST_WEEKS = 3;
 
-/** Plan with Rx in the panel beside the Path: how it closes, hands back an applied change, and shows its preview on the rail. */
+/** Plan with Rx on the Path, in the panel beside it or the sheet over it: how it closes, hands back an applied change, and shows its preview on the rail. */
 export interface PlanPanelHost {
+  /** Beside the Path (a landscape tablet, the web) or in a sheet over it (an upright tablet). */
+  place: 'panel' | 'sheet';
   onClose: () => void;
   onApplied: (w: WeeksWritten) => void;
   onPreview: (p: WeeksPreview | null) => void;
@@ -49,16 +51,22 @@ function ScreenTitle() {
  * back to where she came from, which says "Your weeks are changed." with Undo.
  */
 export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: PlanPanelHost }) {
-  // Opened beside the Path, the panel takes the focus, named, so a keyboard and a screen reader land in it (review M3).
+  // Opened beside the Path or in the sheet over it, the flow takes the focus, named, so a keyboard and a screen reader
+  // land in it (review M3; P6 review M1: the web's modal only traps focus at the next focus event).
   const region = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
-    if (panel && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    if (!panel || Platform.OS !== 'web') return;
+    const focus = () => (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    // In the sheet, after the modal has put its content in the page, or the modal's own trap takes it to the scrim.
+    if (panel.place === 'panel') return void focus();
+    const t = setTimeout(focus, 50);
+    return () => clearTimeout(t);
   }, [panel]);
   const flow = <PlanFlow start={start} panel={panel} />;
   return (
-    <PlanInPanel.Provider value={!!panel}>
+    <PlanInPanel.Provider value={panel ? panel.place : 'screen'}>
       {panel ? (
-        <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={styles.region}>
+        <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={panel.place === 'panel' ? styles.region : styles.inSheet}>
           {flow}
         </View>
       ) : (
@@ -92,7 +100,7 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   // Escape closes the panel beside the Path, as ✕ does (review L), unless the plans sheet is over it.
   useEffect(() => {
     const doc = (globalThis as { document?: { addEventListener: (t: string, f: (e: { key: string }) => void) => void; removeEventListener: (t: string, f: (e: { key: string }) => void) => void } }).document;
-    if (!panel || Platform.OS !== 'web' || !doc || plans) return;
+    if (panel?.place !== 'panel' || Platform.OS !== 'web' || !doc || plans) return;
     const onKey = (e: { key: string }) => e.key === 'Escape' && panel.onClose();
     doc.addEventListener('keydown', onKey);
     return () => doc.removeEventListener('keydown', onKey);
@@ -224,5 +232,6 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
 
 const styles = StyleSheet.create({
   region: { flex: 1, outlineStyle: 'none' } as object,
+  inSheet: { flexShrink: 1, minHeight: 0, outlineStyle: 'none' } as object,
   lede: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line, color: color.textSecondary },
 });

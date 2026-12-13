@@ -1,4 +1,4 @@
-import { ISLAND, TABLET_MIN_SIDE } from './layout';
+import { appLayoutFor, ISLAND, TABLET_MIN_SIDE } from './layout';
 
 /** A panel beside an app page (Plan with Rx beside the Path, boards PlanTablet and PlanWeb): its width. */
 export const APP_PANEL_WIDTH = 440;
@@ -8,6 +8,19 @@ const PAGE_MIN_BESIDE = 680;
 /** Whether a panel fits beside the page: a landscape tablet or a wide browser window, never a phone or an upright tablet. */
 export function panelFitsFor(width: number, height: number, web: boolean): boolean {
   return width - APP_PANEL_WIDTH >= PAGE_MIN_BESIDE && (web || height >= TABLET_MIN_SIDE);
+}
+
+/** Where a panel's work opens: beside the page, in a sheet over it (an upright tablet, a narrow browser), or as its own screen. */
+export type PanelPlace = 'panel' | 'sheet' | 'screen';
+
+/**
+ * Where a panel's work opens in a window `width` × `height` (boards PlanTablet, PlanWeb, PlanPortrait): beside the page
+ * where the panel fits ({@link panelFitsFor}); otherwise over the page in the one `Sheet` on anything the app frame
+ * does not draw as a phone; on a phone, upright or on its side, as a screen of its own.
+ */
+export function panelPlaceFor(width: number, height: number, web: boolean): PanelPlace {
+  if (panelFitsFor(width, height, web)) return 'panel';
+  return appLayoutFor(width, height, web).layoutClass === 'phone' ? 'screen' : 'sheet';
 }
 
 /** The island's width with its four tabs at their least (board TodayIsland*). */

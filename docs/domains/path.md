@@ -490,6 +490,9 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   Path (`/path?plan=1`, with `from`/`to` or `first`); while its preview is open the rail marks the weeks in
   `afterWeeks` "Preview" ("Would be N topics") and lists the first `moves` in the week they leave. A week ahead with
   `set` says it in place of its titles, marked "Changed".
+  Where the panel does not fit but the window is not a phone (an upright tablet, a narrow browser), it opens in the
+  shared sheet over the dimmed Path, its top held still from step to step (`panelPlaceFor`); a phone, upright or on its
+  side, keeps the screen of its own.
 
 ## The preview of a change (Plan with Rx, R1-92; ADR-0018)
 
