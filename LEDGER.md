@@ -109,7 +109,7 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
 - **Merging:** each stream merges its own PR once a separate review is done and CI is green, with no approval card
   (D-42; full rule: CLAUDE.md section 7). Publishing notes to learners stays with Benson. Staging is a demo: media
   goes in without his check; he checks correctness before production (D-44).
-- **Parallel streams (13 Dec):** the main build is the only stream merging learner-app screen code; the server stream
+- **Parallel streams (13 Dec):** learner-app screen code is merged by folder ownership (D-69, 14 Dec): the main build owns `apps/learner/src/reader/**` and the reader frame in `packages/ui` (ReaderScreen, Sheet, SideDrawer); the second builder ("Build Me, Plan and Library screens", ids R1-140 to R1-159) owns `src/me/**`, `src/path/**`, `src/today/**`, `src/library/**` and their routes; the server stream
   owns `services/core` work for Rx, Search, Saved, Plan with Rx and account deletion; the website stream owns
   `apps/website`; design and website planning write no app code.
 - **Boards:** every new board gets a separate reviewer and a separate design (UI/UX) reviewer before Benson sees it,
