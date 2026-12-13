@@ -47,8 +47,20 @@ describe('Your weeks rows', () => {
   it('says what a Clear did', () => {
     const [first, run] = rowsOf(weeks);
     expect(clearedToast(first!)).toBe('Neurology is no longer first.');
-    expect(clearedToast(run!)).toBe('Tue 15 to Thu 17 Dec is back to your daily time.');
+    expect(clearedToast(run!)).toBe('Tue 15 to Thu 17 Dec are back to your daily time.');
+    expect(clearedToast(rowsOf(weeks)[2]!)).toBe('Fri 18 Dec is back to your daily time.');
     expect(pathClearedToast(30, true)).toBe('Your weeks are back to 30 min a day.');
     expect(pathClearedToast(30, false)).toBe('Nothing was cleared.');
+  });
+});
+
+describe('Change on a row', () => {
+  it('opens Plan with Rx on the row’s question, with its own spoken name', async () => {
+    const { changeHref, changeLabel } = await import('./edit');
+    const [first, run] = rowsOf(weeks);
+    expect(changeHref(first!)).toBe('/plan-with-rx?first=1');
+    expect(changeHref(run!)).toBe('/plan-with-rx?from=2026-12-15&to=2026-12-17');
+    expect(changeLabel(first!)).toBe('Change Neurology first');
+    expect(changeLabel(run!)).toBe('Change Tue 15 to Thu 17 Dec');
   });
 });
