@@ -2,7 +2,7 @@ import { RX_AUTO_STEP_MS, type RxMark } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatcher } from '../../actions/dispatcher';
 import { viewOf, type Conversation, type Turn } from './conversation';
-import { at, back, byRx, highlightOf, markAt, next, openOf, pause, resume, setMoving, shown, stepsItself, type Show } from './showMe';
+import { at, back, byRx, held, highlightOf, markAt, next, openOf, pause, resume, setMoving, shown, stepsItself, type Show } from './showMe';
 
 /** A little over the least the dispatcher allows between Rx's own moves, so a timer that fires early is not refused. */
 const STEP_MS = RX_AUTO_STEP_MS + 50;
@@ -85,23 +85,25 @@ export function useShowMe({ dispatcher, convo, version, beside }: Args) {
   /** "Show me", or a tapped number: the walk at that mark of that turn. False when there is nothing to show. */
   const start = useCallback(
     (turnId: string, n?: number): boolean => {
-      if (!reveal(turnId)) return false;
-      step((s) => at(s, n));
+      const s = reveal(turnId);
+      if (!s) return false;
+      // A new walk is a new teaching: the dispatcher counts Rx's own steps from here, as the strip does.
+      if (s.step === null) dispatcher.teach(turnId);
+      step((w) => at(w, n));
       return true;
     },
-    [reveal, step],
+    [dispatcher, reveal, step],
   );
 
-  // The step Rx is on is brought into view, after the note has drawn it lit: by Rx itself when Rx took the step.
-  const movedBefore = useRef(0);
+  // The step Rx is on is brought into view, after the note has drawn it lit: by Rx itself when Rx took the step. A
+  // step the dispatcher refuses moves nothing, so Rx stops stepping by itself there instead of walking on unseen.
   useEffect(() => {
     const s = cur.current;
     const m = s ? markAt(s) : null;
-    if (!s || !m) return void (movedBefore.current = 0);
-    const auto = s.moved > movedBefore.current;
-    movedBefore.current = s.moved;
-    dispatcher.dispatch(openOf(m), byRx(s.turn, auto));
-  }, [stepped, dispatcher]);
+    if (!s || !m) return;
+    const e = dispatcher.dispatch(openOf(m), byRx(s.turn, s.auto));
+    if (e.result === 'refused' && cur.current === s) put(held(s));
+  }, [stepped, dispatcher, put]);
 
   // "Let Rx move the screen": Rx takes the next step by itself, one at a time, until paused, stopped or at the end.
   useEffect(() => {

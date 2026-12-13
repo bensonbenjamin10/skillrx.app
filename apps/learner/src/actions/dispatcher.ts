@@ -1,7 +1,7 @@
 import { ACTIONS, ActionOrigin, RX_AUTO_STEP_MS, RX_AUTO_STEPS_MAX, type Action, type ActionEvent, type ActionRefusal, type ReaderHighlight, type ReaderOpen, type RxAnchor } from '@skillrx/contracts';
 import type { ReaderSurface } from './surface';
 
-/** The most events kept for one open note (the oldest go first). */
+/** The most events kept for one open note. The oldest go first, but never one whose mark is still on the overlay. */
 const EVENTS_MAX = 200;
 
 export interface Dispatcher {
@@ -11,6 +11,8 @@ export interface Dispatcher {
   dispatch(action: Action, origin: ActionOrigin): ActionEvent;
   /** Reverses a done action (the last one, or the one named) by its inverse. Null when there is none to reverse. */
   undo(id?: string): ActionEvent | null;
+  /** A new teaching by Rx begins in this turn (a walk through its marks): its own steps are counted from here (ADR-0009 §3). */
+  teach(turn: string): void;
   /** This note's events, oldest first. */
   events(): readonly ActionEvent[];
 }
@@ -30,7 +32,7 @@ interface Deps {
 export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
   const events: ActionEvent[] = [];
   const inverses = new Map<string, () => void>();
-  /** Rx's own moves of the screen, by turn: how many, and when the last was. */
+  /** Rx's own moves of the screen in the turn's teaching now under way: how many, and when the last was. */
   const moved = new Map<string, { count: number; at: number }>();
 
   const placed = (anchor: RxAnchor): ActionRefusal | null => {
@@ -68,7 +70,11 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
 
   const record = (e: ActionEvent): ActionEvent => {
     events.push(e);
-    if (events.length > EVENTS_MAX) inverses.delete(events.shift()!.id);
+    if (events.length > EVENTS_MAX) {
+      // A mark still drawn keeps its event, and with it the way to take the mark off again.
+      const old = events.findIndex((o) => !(o.action === 'reader.highlight' && inverses.has(o.id)));
+      inverses.delete(events.splice(Math.max(0, old), 1)[0]!.id);
+    }
     return e;
   };
 
@@ -94,6 +100,7 @@ export function createDispatcher({ surface, now, newId }: Deps): Dispatcher {
       inverse();
       return (events[i] = { ...e, result: 'undone' });
     },
+    teach: (turn) => void moved.delete(turn),
     events: () => events,
   };
 }

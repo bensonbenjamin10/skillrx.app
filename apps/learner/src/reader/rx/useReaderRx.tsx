@@ -12,14 +12,14 @@ import { anchorKey, pickedKey, type Picked } from './anchor';
 import { ASK_RX_ID, AskRx } from './AskRx';
 import { AskRxSheet } from './AskRxSheet';
 import { carry } from './carry';
-import { blockCopy, clearSelection, partText, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
-import { RxBackBar } from './RxBackBar';
+import { blockCopy, clearSelection, focusIn, partText, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
+import { RxBackBar, type Aside } from './RxBackBar';
 import { RxShowFoot } from './RxShowFoot';
 import { RxStripWide } from './RxStripWide';
 import type { RxSelect } from './select';
 import { SelectionBar } from './SelectionBar';
 import { createSelectionStore } from './selectionStore';
-import { litOf, markAt, stripOf } from './showMe';
+import { litOf, markAt, RX_STRIP_ID, stripOf } from './showMe';
 import { useAskRx } from './useAskRx';
 import { useShowMe } from './useShowMe';
 import type { Measure } from '../useReaderActions';
@@ -54,9 +54,12 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
   const online = useOnline();
   const [store] = useState(createSelectionStore);
   const rx = useAskRx(slug);
-  const asked = rx.convo ? anchorKey(rx.convo.picked.anchor) : null;
+  // The part Ask Rx opened on stays tinted until the question is sent: after that the quote in the conversation says
+  // it, and a tint left in the note would read as one of Rx's marks without a number.
+  const unasked = !!rx.convo && rx.convo.turns.length === 0;
+  const asked = rx.convo && unasked ? anchorKey(rx.convo.picked.anchor) : null;
   // A phone's sheet steps aside while the doctor looks at a section an answer came from: its name, until they go back.
-  const [aside, setAside] = useState<string | null>(null);
+  const [aside, setAside] = useState<Aside | null>(null);
   const { dispatcher } = actions;
   const sm = useShowMe({ dispatcher, convo: rx.convo, version, beside: frame !== 'sheet' });
   const { show } = sm;
@@ -66,11 +69,28 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
   const onMark = useCallback((n: number) => void (show && startShow(show.turn, n)), [show, startShow]);
   const lit = litOf(show);
   const select = useMemo<RxSelect>(() => ({ store, asked, tint: t.tealTint, marks: actions.marks, lit, onMark, place: actions.place }), [store, asked, t.tealTint, actions.marks, lit, onMark, actions.place]);
-  // A phone's sheet steps aside for the walk, under the step's own words; they stay on the bar when the walk is stopped.
+  // A phone's sheet steps aside for the walk. When the walk has ended (Done, Stop) the bar that brings the answer back
+  // names the question it answers; the marks, and so the step's words, are gone.
   const stepLabel = show ? (markAt(show)?.label ?? null) : null;
+  const walked = useRef<string | null>(null);
+  const turns = rx.convo?.turns;
   useEffect(() => {
-    if (frame === 'sheet' && stepLabel) setAside(stepLabel);
-  }, [frame, stepLabel]);
+    if (frame !== 'sheet') return void (walked.current = null);
+    if (show && stepLabel) {
+      walked.current = show.turn;
+      setAside({ kicker: 'From Rx’s answer', label: stepLabel });
+    } else if (!show && walked.current) {
+      const question = turns?.find((x) => x.askId === walked.current)?.question;
+      walked.current = null;
+      if (question) setAside((a) => (a ? { kicker: 'You asked', label: question } : a));
+    }
+  }, [frame, show, stepLabel, turns]);
+  // The question is sent: the selection it was asked about is let go, in the browser and in the apps.
+  useEffect(() => {
+    if (unasked || !rx.convo) return;
+    store.set(null);
+    clearSelection();
+  }, [unasked, rx.convo === null, store]);
 
   // The web: the browser's selection is the selection, and a note's text is not copied.
   useEffect(() => {
@@ -160,7 +180,7 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
       const e = dispatcher.dispatch({ name: 'reader.open', input: { anchor: { block: s.block }, ...(here ? {} : { topic: s.topic.slug }) } }, { by: 'rx', turn: askId });
       if (e.result !== 'done' || frame !== 'sheet') return;
       // A phone's sheet would stay over whatever comes next (the section, or the other note pushed over this one).
-      setAside(here ? s.label : s.topic.title);
+      setAside({ kicker: 'From Rx’s answer', label: here ? s.label : s.topic.title });
       if (here) reveal(askId);
     },
     [slug, frame, dispatcher, reveal],
@@ -179,7 +199,19 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
   const surface = c ? (
     <AskRx frame={frame} convo={c} version={version} online={online} onDraft={rx.setDraft} onAsk={rx.ask} onStop={rx.stop} onRetry={rx.retry} onReport={rx.report} marksOf={sm.marksOf} onShow={startShow} onSource={go} onReload={reload} onClose={close} />
   ) : null;
-  const strip = { onBack: frame === 'panel' ? sm.back : backToAnswer, onNext: sm.next, onStop: stopShow, onPause: sm.pause, onResume: sm.resume, onMoving: sm.setMoving };
+  /** Done or Stop on the strip: beside the note the strip goes, and the web's keyboard goes back to Ask Rx rather than nowhere. */
+  const endShow = useCallback(() => {
+    if (frame === 'panel') focusIn(ASK_RX_ID);
+    stopShow();
+  }, [frame, stopShow]);
+  // On a phone the bar takes the strip's place after the walk: the web's keyboard goes to it.
+  const barAfterWalk = steppedAside && !show && aside?.kicker === 'You asked';
+  useEffect(() => {
+    if (barAfterWalk) focusIn(RX_STRIP_ID);
+  }, [barAfterWalk]);
+  /** A phone's sheet has gone: the web's keyboard goes to what took its place under the note (the strip, or the bar), not nowhere. */
+  const stripTakesKeys = useCallback(() => void setTimeout(() => focusIn(RX_STRIP_ID), 0), []);
+  const strip = { onBack: frame === 'panel' ? sm.back : backToAnswer, onNext: sm.next, onStop: endShow, onPause: sm.pause, onResume: sm.resume, onMoving: sm.setMoving };
   // Beside the note the strip is there while the marks are; over or under it, only for the walk (the answer steps aside).
   const showFoot = show && (frame === 'panel' || walking) ? <RxShowFoot show={show} frame={frame} {...strip} /> : null;
 
@@ -195,11 +227,11 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
         </View>
       ) : null,
     /** Docked under the note: Rx's strip, or the bar that brings a phone's answer back while its sheet is aside. */
-    foot: showFoot ?? (steppedAside ? <RxBackBar label={aside} onBack={backToAnswer} /> : null),
+    foot: showFoot ?? (steppedAside ? <RxBackBar aside={aside} onBack={backToAnswer} /> : null),
     overlay: (
       <>
         {frame === 'sheet' ? (
-          <AskRxSheet open={!!c && !aside && !walking} onClose={close}>
+          <AskRxSheet open={!!c && !aside && !walking} onClose={close} onGone={stripTakesKeys}>
             {surface}
           </AskRxSheet>
         ) : null}

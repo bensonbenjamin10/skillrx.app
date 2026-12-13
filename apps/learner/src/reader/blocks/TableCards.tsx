@@ -16,9 +16,10 @@ const WEB_TAB_STOP = Platform.OS === 'web' ? false : undefined;
 /**
  * A table whose first column names its rows (`rowHeaders`), too wide for a phone (round 2 A15, round 4 R4-01): one card per row, its name as the card's
  * heading and every other column as a "column name: value" line under it, so nothing scrolls sideways and no word is
- * broken. A screen reader hears each card once, whole, in the same order as the drawn table.
+ * broken. A screen reader hears each card once, whole, in the same order as the drawn table. `lit`: the rows Rx's lit
+ * mark holds whole; their cards wear its tint.
  */
-export function TableCards({ block }: { block: TableBlock }) {
+export function TableCards({ block, lit }: { block: TableBlock; lit: { all: boolean; rows: ReadonlySet<string> } }) {
   const t = useReaderTheme();
   const [, ...heads] = block.columns;
   return (
@@ -27,7 +28,7 @@ export function TableCards({ block }: { block: TableBlock }) {
         const [name, ...cells] = r.cells;
         const label = tableRowLabel(block.columns, r.cells);
         return (
-          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+          <View key={r.id} accessible accessibilityLabel={label} focusable={WEB_TAB_STOP} style={[styles.card, { borderColor: t.border, backgroundColor: lit.all || lit.rows.has(r.id) ? t.tealTint : t.surface }]}>
             <View style={styles.body} {...UNREAD}>
               <Rich spans={name ?? []} anchor={{ block: block.id, part: r.id, cell: 0 }} style={[styles.name, { color: t.ink }]} />
               {cells.map((c, i) => (

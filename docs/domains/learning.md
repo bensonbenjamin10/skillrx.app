@@ -516,8 +516,12 @@ no count and decides no limit: the field goes off when the server's `left` is 0 
 **Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and
-the mark's number (`RxMarked`, `RxNoteNumber`; a mark on a whole row puts its number in the first cell, a mark on a
-whole table, list or picture puts it above the block). Flow (doctor): the answer arrives → beside the note (panel)
+the mark's number where the mark begins (`RxMarked`, `RxNoteNumber`). Marks may overlap (a quote inside a marked
+cell): the runs are cut at every edge and each mark keeps its own number and words (`cutSpans`). A mark on a whole
+table row or a whole table has no line under its words: lit, the row or the table's body wears the tint (`litRows`);
+quiet, only the outlined number shows. A row's number is in its first cell; a table's is at the start of its caption
+line (`RxCaptionMarks`), or above the block when it has none, as for a list or a picture (`RxBlockMarks`). Android
+draws no line under a mark (it cannot colour one apart from the text). Flow (doctor): the answer arrives → beside the note (panel)
 and under it (docked card) the marks are in the note at once with a one-row strip, "Rx is showing you · N places from
 this answer · Stop"; on a phone the sheet covers the note and its header says "N marks in your note · tap a number" →
 "Show me" under the answer, a number in the answer, or a number in the note starts the walk at that mark → the strip
@@ -526,13 +530,19 @@ the last step) → each step is a `reader.open` through the dispatcher: the note
 reading line (a quarter of the way down the view, `markLine`), the step's mark is lit, the others keep a quiet line
 and an outlined number → Done, Stop, a new question or closing Ask Rx removes the marks ("Marks go when you finish.").
 With "Let Rx move the screen" on (hidden for one mark; off by default; remembered while the note is open) Rx takes a
-step every `RX_AUTO_STEP_MS`, at most `RX_AUTO_STEPS_MAX`, with origin `rx` + `auto`, and `Pause | Next step`; a tap,
-a click or the wheel on the note pauses it ("Paused · n of N", `Resume`). A phone's source chip into the same note
+step every `RX_AUTO_STEP_MS`, at most `RX_AUTO_STEPS_MAX` in one walk (the strip and the dispatcher count from the
+walk's start, `dispatcher.teach`), with origin `rx` + `auto`, and `Pause | Next step`; a tap, a click or the wheel on
+the note pauses it ("Paused · n of N", `Resume`), and so does Back; a step of Rx's own that the dispatcher refuses
+pauses it too. On a phone, once the walk has ended the bar under the note reads "You asked" and the question, with
+"Back to answer". The part Ask Rx opened on is tinted only until the question is sent, and the selection is let go
+then. On the web the keyboard is put on the strip when the answer goes away for the walk (a phone's sheet, the docked
+card), on the bar or on Ask Rx when the walk ends, and Esc inside the strip is Stop. A phone's source chip into the same note
 steps the sheet aside and shows the marks without a walk. The dispatcher (`createDispatcher`) checks every action
-against the registry, refuses a place that is gone (`ACTION_REFUSED_ANCHOR`), past the doctor's free limit
+against the registry, refuses a block that is gone (`ACTION_REFUSED_ANCHOR`; a row or an item gone from a block that
+is still there is not seen: its mark draws nothing), past the doctor's free limit
 (`ACTION_REFUSED_ACCESS`), Rx's own steps faster or more than the caps (`ACTION_RATE_LIMITED`), an input off the
-contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps each
-event (the last 200) and each action's inverse. Handlers reach the screen only through `ReaderSurface`
+contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps the
+last 200 events and their inverses, and never lets go of a mark that is still drawn. Handlers reach the screen only through `ReaderSurface`
 (`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (needs the highlights route of
 R1-22), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
 callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.

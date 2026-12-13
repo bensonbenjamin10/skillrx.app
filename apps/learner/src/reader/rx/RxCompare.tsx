@@ -5,8 +5,8 @@ import { useReaderTheme } from '../theme';
 import { RxNumber } from './RxNumber';
 
 const WEB = Platform.OS === 'web';
-/** A word longer than its cell is hyphenated by the browser rather than cut anywhere. */
-const HYPHENS = WEB ? ({ hyphens: 'auto' } as unknown as TextStyle) : null;
+/** Lines break between words and are never hyphenated, as in the note's tables; only a word longer than its whole cell is cut. */
+const HYPHENS = WEB ? ({ hyphens: 'manual', overflowWrap: 'break-word', wordBreak: 'normal' } as unknown as TextStyle) : null;
 
 /**
  * A comparison Rx built from the note (board Rx2AnswerPhone): two column heads, rows of a label and two cells; a cell

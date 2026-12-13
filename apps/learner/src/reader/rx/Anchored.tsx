@@ -14,7 +14,7 @@ export function Anchored({ anchor, text }: { anchor: PartAnchor; text: string })
   if (marks.length === 0) return <Text {...part}>{text}</Text>;
   return (
     <Text {...part}>
-      {cutSpans([{ text }], marks).map((p, i) => (p.mark ? <RxMarked key={i} mark={p.mark} text={p.text}>{p.text}</RxMarked> : <Text key={i}>{p.text}</Text>))}
+      {cutSpans([{ text }], marks).map((p, i) => (p.marks.length > 0 ? <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text}>{p.text}</RxMarked> : <Text key={i}>{p.text}</Text>))}
     </Text>
   );
 }

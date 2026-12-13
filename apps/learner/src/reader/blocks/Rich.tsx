@@ -39,7 +39,7 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const runs =
     marks.length === 0
       ? spans.map(run)
-      : cutSpans(spans, marks).map((p, i) => (p.mark ? <RxMarked key={i} mark={p.mark} text={p.text}>{p.spans.map(run)}</RxMarked> : p.spans.map((s, j) => run(s, `${i}.${j}`))));
+      : cutSpans(spans, marks).map((p, i) => (p.marks.length > 0 ? <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text}>{p.spans.map(run)}</RxMarked> : p.spans.map((s, j) => run(s, `${i}.${j}`))));
   return (
     <Text style={style}>
       {part ? <Text {...part}>{runs}</Text> : runs}

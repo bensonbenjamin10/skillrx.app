@@ -116,7 +116,7 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(log).toEqual(['scroll b2', 'scroll b3', 'scroll b1']);
   });
 
-  it('lets Rx move the screen by itself at most 20 times in a turn', () => {
+  it('lets Rx move the screen by itself at most 20 times in one teaching of a turn', () => {
     const { d, wait } = fake();
     for (let i = 0; i < 20; i++) {
       expect(d.dispatch(open(i % 2 ? 'b2' : 'b3'), AUTO).result).toBe('done');
@@ -126,5 +126,24 @@ describe('the dispatcher: one path for a tap and for Rx (ADR-0009)', () => {
     expect(d.dispatch(open('b1'), { by: 'rx', turn: '8c1e8e5f-63b6-4e64-8a1d-1e2f1b4a7d22', auto: true }).result).toBe('done');
     // Drawing marks is not moving the screen.
     expect(d.dispatch(mark('b2', 1), AUTO).result).toBe('done');
+    // A new walk through the same answer is a new teaching: counted from its start.
+    d.teach(TURN);
+    expect(d.dispatch(open('b1'), AUTO).result).toBe('done');
+  });
+
+  it('keeps the way to take a mark off however many actions follow it', () => {
+    const { d, marks, wait } = fake();
+    const drawn = d.dispatch(mark('b2', 1), RX);
+    const first = d.dispatch(open('b2'), DOCTOR);
+    for (let i = 0; i < 300; i++) {
+      d.dispatch(open(i % 2 ? 'b2' : 'b3'), RX);
+      wait(10);
+    }
+    expect(d.events()).toHaveLength(200);
+    // The oldest plain event has gone; the mark's has not, and neither has the mark.
+    expect(d.events().some((e) => e.id === first.id)).toBe(false);
+    expect(marks.size).toBe(1);
+    expect(d.undo(drawn.id)).toMatchObject({ result: 'undone' });
+    expect(marks.size).toBe(0);
   });
 });

@@ -3,7 +3,7 @@ import { Platform, type GestureResponderEvent, type TextProps } from 'react-nati
 import type { OverlayMark } from '../../actions/surface';
 import type { Measure } from '../useReaderActions';
 import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
-import { marksOn, type PartMark } from './noteMarks';
+import { litRows, marksOn, type PartMark } from './noteMarks';
 import { createSelectionStore, type SelectionStore } from './selectionStore';
 
 /** Selecting in the note for Ask Rx: where the selection is kept, the part Ask Rx is open on, and the tint both wear. */
@@ -71,4 +71,14 @@ export function usePartMarks(anchor: PartAnchor | undefined): readonly PartMark[
   const key = anchor ? anchorKey(anchor) : null;
   // By the anchor's name: callers build the anchor anew on every render.
   return useMemo(() => (anchor && marks && marks.length > 0 ? marksOn(anchor, marks, lit) : NO_MARKS), [key, marks, lit]);
+}
+
+const NO_ROWS: ReturnType<typeof litRows> = { all: false, rows: new Set() };
+
+/** The rows of the table `blockId` that Rx's lit mark holds whole (`litRows`): they wear its tint. */
+export function useLitRows(blockId: string): ReturnType<typeof litRows> {
+  const c = useContext(RxSelectContext);
+  const marks = c?.marks;
+  const lit = c?.lit ?? null;
+  return useMemo(() => (marks && marks.length > 0 ? litRows(blockId, marks, lit) : NO_ROWS), [blockId, marks, lit]);
 }

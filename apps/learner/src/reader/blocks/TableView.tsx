@@ -3,6 +3,8 @@ import { font, radius, type } from '@skillrx/tokens';
 import { READER_TABLE, useFontScale, useReaderLayout } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type TextStyle } from 'react-native';
+import { RxCaptionMarks } from '../rx/RxCaptionMarks';
+import { useLitRows } from '../rx/select';
 import { useReaderTheme } from '../theme';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
@@ -45,12 +47,14 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   };
   const cell = [styles.cell, { borderColor: t.border }];
   const text = [{ fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: t.ink }, WHOLE_WORDS];
-  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
+  // A row, or the whole table, that Rx's lit mark holds wears its tint (no line under the words: `PartMark.plain`).
+  const lit = useLitRows(block.id);
+  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}><RxCaptionMarks block={block} />{block.caption}<PageRef label={pageRef} /></Text> : null;
   if (cards)
     return (
       <View style={styles.wrap}>
         {caption}
-        <TableCards block={block} />
+        <TableCards block={block} lit={lit} />
       </View>
     );
   return (
@@ -74,7 +78,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
             {block.rows.map((r, j) => (
               <View key={r.id} style={styles.row}>
                 {r.cells.map((c, i) => (
-                  <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                  <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom, (lit.all || lit.rows.has(r.id)) && { backgroundColor: t.tealTint }]}>
                     <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                   </View>
                 ))}
