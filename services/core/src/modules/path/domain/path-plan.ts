@@ -2,7 +2,7 @@ import { addDays, daysBetween, formatDayMonth, type BookToc, type DailyMinutes, 
 import { standing, todaySlugOf, type ShelfEntry } from './library';
 import type { Plan } from './planner';
 import { firstMockFrom } from './preview';
-import { examWord, wireStatus } from './today';
+import { examWord } from './today';
 
 export interface PathPlanInput {
   /** The plan laid over the live notes of the doctor's textbook (the same one Today reads). */
@@ -140,7 +140,7 @@ export function pathPlanFrom(i: PathPlanInput): PathPlan {
   const behind = p.onPace === false ? p.behind : 0;
   const { weeks, before } = p.queue.length ? weeksOf(i) : { weeks: [], before: 0 };
   return {
-    status: wireStatus(p.status),
+    status: p.status,
     date: i.today,
     exam: { ...i.exam, daysLeft: Math.max(0, daysBetween(i.today, i.exam.date)) },
     dailyMinutes: i.dailyMinutes,

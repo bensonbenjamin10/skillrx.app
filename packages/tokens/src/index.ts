@@ -35,6 +35,7 @@ export const color = {
   asideText: '#B6BFCC',
   asideMuted: '#8C97A8',
   asideLine: '#4C5B72',
+  inkOutline: '#66768E', // an outlined button on the ink card (Today's day card): 3.7:1 on ink, where asideLine is 2.5:1 (D-53)
   asideActive: '#7FD4C6',
   // Today's session card (boards "Today", "Today, tablet", "Today, web"): an ink card with these on it.
   sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line

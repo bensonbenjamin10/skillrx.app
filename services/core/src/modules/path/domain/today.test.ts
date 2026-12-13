@@ -14,11 +14,11 @@ const input = (p = plan(base), extra = {}) => ({
 });
 
 describe('Today', () => {
-  it('a day the doctor set off is sent as a done day with the next topic, until the contract knows a day off', () => {
+  it('a day the doctor set off is sent as a day off, with the topic the plan picks up with (D-53)', () => {
     const off = plan({ ...base, set: new Map([['2026-12-10', 0]]) });
     expect(off.status).toBe('dayOff');
     const t = todayFrom(input(off));
-    expect(t).toMatchObject({ status: 'doneToday', session: null, next: { slug: 'fuo' } });
+    expect(t).toMatchObject({ status: 'dayOff', session: null, next: { slug: 'fuo' } });
     // The day itself says it is off, and when the plan picks up; the cards still wait.
     expect(t.day).toEqual({ minutes: 0, set: true, resumes: '2026-12-11' });
     expect(todayFrom(input(off, { recall: { cards: 4, minutes: 2, answered: 0 } })).recall).toEqual({ cards: 4, minutes: 2, answered: 0 });

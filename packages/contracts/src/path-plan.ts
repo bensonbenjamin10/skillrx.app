@@ -50,10 +50,10 @@ export type PathWeek = z.infer<typeof PathWeek>;
  * Rx line are the server's, from the same planner as Today and the Library.
  *
  * `status` is Today's: `ready`, `doneToday`, `noTopics` (nothing is published for the doctor's textbook yet: no weeks),
- * `pathDone` (every live note is read: the weeks are the ones the doctor read in).
+ * `pathDone` (every live note is read: the weeks are the ones the doctor read in), `dayOff` (today is set off).
  */
 export const PathPlan = z.object({
-  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
+  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone', 'dayOff']),
   /** The doctor's date today, in their time zone. */
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative() }),
