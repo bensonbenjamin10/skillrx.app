@@ -28,7 +28,10 @@ export function OnboardingFrame({ step, onBack, children, footer, pinFooter }: P
   const rail = useLayout('chat', true).asideWidth > 0;
   // A line left for the first screen the doctor lands on ("Your account is kept…" after Keep my account): taken once.
   const [flash, setFlash] = useState<string | null>(null);
-  useEffect(() => setFlash(takeFlash()), []);
+  useEffect(() => {
+    const t = takeFlash();
+    if (t) setFlash(t);
+  }, []);
   return (
     <Screen kind="chat" card aside={<SetupAside current={step - 1} />} footer={footer} pinFooter={pinFooter} overlay={<Toast text={flash} onDone={() => setFlash(null)} />}>
       <FrameTop onBack={onBack}>

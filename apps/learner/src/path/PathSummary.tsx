@@ -40,6 +40,9 @@ export function PathSummary({ plan, phone, onClearWeeks, clearing = false }: { p
             {weeksLine ? <Text style={styles.weeks}>{weeksLine}</Text> : null}
           </View>
         </View>
+      ) : weeksLine ? (
+        // No pace line (a finished path): the sentence stands alone at the same edge, so its Clear never does (review M2).
+        <Text style={[styles.weeks, styles.alone]}>{weeksLine}</Text>
       ) : null}
       {weeksLine && onClearWeeks ? (
         <View style={styles.actions}>
@@ -64,6 +67,7 @@ const styles = StyleSheet.create({
   chipTextQuiet: { color: color.textSecondary },
   rx: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   fill1: { flex: 1, gap: space.xs },
+  alone: { marginLeft: 34 },
   weeks: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   // Under Rx's words: the link's words at their left edge (the mark is 24 wide and 10 from them; the link pads 8).
   actions: { flexDirection: 'row', gap: space.lg, marginLeft: 34 - space.sm, marginTop: -space.sm },

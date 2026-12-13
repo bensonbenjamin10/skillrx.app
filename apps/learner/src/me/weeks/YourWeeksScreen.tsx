@@ -1,7 +1,7 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Screen, Toast } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSubscribe } from '../../checkout/useSubscribe';
 import { PlansSheet } from '../../meter/PlansSheet';
@@ -31,10 +31,12 @@ export function YourWeeksScreen() {
   const subscribe = useSubscribe(
     useCallback(() => {
       setPlans(false);
-      retry();
-    }, [retry]),
+      take(null);
+    }, [take]),
   );
-  const overlay = <Toast text={write.toast?.text ?? null} action={write.toast?.undo ? { label: 'Undo', onPress: write.toast.undo } : undefined} onDone={write.dismiss} />;
+  const undo = write.toast?.undo;
+  const action = useMemo(() => (undo ? { label: 'Undo', onPress: undo } : undefined), [undo]);
+  const overlay = <Toast text={write.toast?.text ?? null} action={action} onDone={write.dismiss} />;
 
   if (load.state !== 'ready')
     return (

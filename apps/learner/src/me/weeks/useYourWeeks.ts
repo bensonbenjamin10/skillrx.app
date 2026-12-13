@@ -7,7 +7,7 @@ export type WeeksLoad = { state: 'loading' } | { state: 'failed'; message: strin
 
 /**
  * Me → Your weeks: the doctor's settings as the server holds them (`GET /v1/path/weeks`). A write's answer replaces
- * what is shown at once (`take`); null reads again (the settings moved elsewhere). `weeks` is null until setup is
+ * what is shown at once (`take`), and a read that left before it never puts an older version back; null reads again (the settings moved elsewhere). `weeks` is null until setup is
  * finished or while the goal cannot be planned.
  */
 export function useYourWeeks() {
@@ -19,7 +19,7 @@ export function useYourWeeks() {
     let live = true;
     client.path
       .weeks()
-      .then(({ weeks }) => live && setLoad({ state: 'ready', weeks }))
+      .then(({ weeks }) => live && setLoad((l) => (l.state === 'ready' && l.weeks && weeks && l.weeks.version > weeks.version ? l : { state: 'ready', weeks })))
       .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? l : { state: 'failed', message: onboardingError(e) })));
     return () => {
       live = false;
