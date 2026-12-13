@@ -1,0 +1,73 @@
+import type { PublicPathPreview, PublicPreviewParams } from '@skillrx/contracts';
+import type { PlanView } from './examples';
+
+/**
+ * "Not given" in a path of the preview: the contracts' NOT_GIVEN, repeated here so the browser's script does not pull
+ * in the contracts package (a test checks they agree).
+ */
+export const NOT_GIVEN = '-';
+
+/** A summary with its separators and "15 min" kept on one line each (design pass, finding 7). */
+export const unbroken = (s: string) => s.replace(/ · /g, '\u00a0· ').replace(/(\d+) min\b/g, '$1\u00a0min');
+
+/** The server's plan as the card shows it: every sentence is the server's (docs/domains/path.md, "The public preview"). */
+export const toPlanView = (p: PublicPathPreview): PlanView => ({
+  summary: p.summary,
+  headline: p.headline,
+  toExam: p.toExam,
+  facts: p.facts,
+  tonight: p.tonight?.title ?? null,
+  upNext: p.upNext.map(({ title, day }) => ({ title, day })),
+  live: p.live.line,
+});
+
+/** What the visitor can change on the card. The exam is always the stage's default (the boards have no exam field). */
+export interface PlanChoice {
+  segment: string;
+  specialtyId: string | null;
+  residencyYear: number | null;
+  minutes: number;
+}
+
+export const choiceOf = (p: PublicPathPreview): PlanChoice => ({
+  segment: p.chosen.segment,
+  specialtyId: p.chosen.specialtyId,
+  residencyYear: p.chosen.residencyYear,
+  minutes: p.chosen.dailyMinutes,
+});
+
+/**
+ * The route's five places for a choice. An answer the stage does not ask for is NOT_GIVEN, so changing the stage never
+ * sends a specialty or a year the catalogue would refuse.
+ */
+export function paramsFor(choice: PlanChoice, options: PublicPathPreview['options']): PublicPreviewParams {
+  const stage = options.segments.find((s) => s.id === choice.segment);
+  return {
+    segment: choice.segment,
+    specialtyId: stage?.hasSpecialty && choice.specialtyId ? choice.specialtyId : NOT_GIVEN,
+    residencyYear: stage?.hasResidencyYear && choice.residencyYear ? String(choice.residencyYear) : NOT_GIVEN,
+    examId: NOT_GIVEN,
+    minutes: String(choice.minutes),
+  };
+}
+
+export const previewPath = (p: PublicPreviewParams) =>
+  `/plan-preview/${[p.segment, p.specialtyId, p.residencyYear, p.examId, p.minutes].map(encodeURIComponent).join('/')}`;
+
+/** The foot under the button (approved 13 Dec 2026): above the free minutes it says the free part is time-limited. */
+export const footFor = (minutes: number | null, freeMinutes: number | null): string =>
+  minutes !== null && freeMinutes !== null && minutes > freeMinutes
+    ? `Free for ${freeMinutes} minutes a day. No card.`
+    : 'Free. No card. Sign in with a WhatsApp code.';
+
+/**
+ * The specialty the visitor picked when it has no live notes, with the one that is open (the default plan's subject):
+ * the card then shows "not open yet" instead of a plan over notes that do not exist. Null otherwise.
+ */
+export function closedSpecialty(initial: PublicPathPreview, current: PublicPathPreview) {
+  const open = initial.live.count > 0 ? initial.options.specialties.find((s) => s.id === initial.chosen.specialtyId) : undefined;
+  const stage = current.options.segments.find((s) => s.id === current.chosen.segment);
+  const picked = current.options.specialties.find((s) => s.id === current.chosen.specialtyId);
+  if (!open || !picked || !stage?.hasSpecialty || current.live.count > 0 || picked.id === open.id) return null;
+  return { picked, open };
+}

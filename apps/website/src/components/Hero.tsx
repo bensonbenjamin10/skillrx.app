@@ -1,13 +1,23 @@
+import type { PublicPathPreview } from '@skillrx/contracts';
 import type { AppLinks } from '../config';
-import type { PlanView } from '../data/examples';
+import { EXAMPLE_PLAN } from '../data/examples';
+import { footFor } from '../data/plan-view';
 import { BrandName } from './BrandName';
 import styles from './Hero.module.css';
 import { Icon } from './Icon';
 import { PlanCard } from './PlanCard';
+import { PlanPlanner } from './PlanPlanner';
 import ui from './ui.module.css';
 
+interface Props {
+  /** The default plan from the API, or null when it cannot be read: the stored example stands in. */
+  preview: PublicPathPreview | null;
+  freeMinutes: number | null;
+  links: AppLinks;
+}
+
 /** The hero: the promise on the left, the plan it makes on the right (stacked below 1024). */
-export function Hero({ plan, example, links }: { plan: PlanView; example: boolean; links: AppLinks }) {
+export function Hero({ preview, freeMinutes, links }: Props) {
   return (
     <section id="plan" aria-labelledby="hero-title" className={styles.hero}>
       <div className={`${ui.wrap} ${styles.grid}`}>
@@ -25,7 +35,11 @@ export function Hero({ plan, example, links }: { plan: PlanView; example: boolea
             Every note reviewed and signed off by a doctor.
           </p>
         </div>
-        <PlanCard plan={plan} example={example} start={links.start} />
+        {preview ? (
+          <PlanPlanner initial={preview} start={links.start} freeMinutes={freeMinutes} />
+        ) : (
+          <PlanCard plan={EXAMPLE_PLAN} start={links.start} foot={footFor(15, freeMinutes)} />
+        )}
       </div>
     </section>
   );

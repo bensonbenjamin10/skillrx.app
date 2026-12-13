@@ -1,0 +1,29 @@
+import type { PublicPathPreview } from '@skillrx/contracts';
+
+/** A real-shaped public preview for tests: the board's example (a first-year Medicine resident, 15 minutes). */
+export const PREVIEW: PublicPathPreview = {
+  options: {
+    segments: [
+      { id: 'mbbs', title: 'MBBS student', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
+      { id: 'resident', title: 'Resident', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-md'] },
+    ],
+    specialties: [
+      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine' },
+      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery' },
+    ],
+    exams: [{ id: 'exit-md', name: 'exit exam' }, { id: 'neet-pg', name: 'NEET PG' }],
+    dailyMinutes: [15, 30, 45, 60],
+  },
+  chosen: { segment: 'resident', specialtyId: 'general-medicine', residencyYear: 1, examId: 'exit-md', dailyMinutes: 15, targetDate: '2028-05-15' },
+  summary: 'Resident · Medicine · 1st year · 15 min',
+  headline: '17 months',
+  toExam: 'to your exit exam, usually May 2028',
+  facts: [{ label: 'Once through Medicine', value: 'by Nov 2027' }, { label: 'First mock', value: 'Sun 3 Jan' }],
+  tonight: { title: 'Fever of unknown origin', minutes: 15 },
+  upNext: [
+    { title: 'Community-acquired pneumonia', date: '2026-12-14', day: 'Mon' },
+    { title: 'Infective endocarditis', date: '2026-12-15', day: 'Tue' },
+  ],
+  live: { count: 5, line: '5 Medicine notes are live now. Your plan uses the full course.' },
+  preview: { monthsLeft: 17, daysLeft: 519, rounds: 1, pathDoneBy: '2027-11-20', firstMock: '2027-01-03', roundsByMinutes: [{ minutes: 15, rounds: 1 }], provisional: true },
+};
