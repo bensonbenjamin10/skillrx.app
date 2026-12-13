@@ -17,6 +17,8 @@ interface Props {
   onNote: (slug: string) => void;
   /** Plan with Rx's preview, open beside the rail (boards PlanTablet, PlanWeb): the weeks it changes say so. */
   preview?: WeeksPreview | null;
+  /** "Your weeks are changed." with Undo stands: the weeks with set days wear "Changed" until it goes (design). */
+  changed?: boolean;
 }
 
 /** One step: its mark on the rail, the line down to the next step, and its words. */
@@ -41,7 +43,7 @@ const keyOf = (s: Step): string => (s.kind === 'week' ? `week-${s.week.week}` : 
  * page. Topics read on an earlier plan (before a switch of goal) lead the rail as one line. The plan lays what is
  * unread from today, so no week holds leftovers. Nothing to show: no card.
  */
-export function PathRail({ plan, all, onToggleAll, onNote, preview = null }: Props) {
+export function PathRail({ plan, all, onToggleAll, onNote, preview = null, changed = false }: Props) {
   const steps = stepsOf(plan, all);
   if (!steps.length) return null;
   return (
@@ -51,7 +53,7 @@ export function PathRail({ plan, all, onToggleAll, onNote, preview = null }: Pro
         if (s.kind === 'week') {
           const w = s.week;
           const wp = weekPreview(preview, w);
-          const tag = w.when === 'here' ? 'You are here' : wp ? 'Preview' : w.when === 'ahead' && w.set ? 'Changed' : null;
+          const tag = w.when === 'here' ? 'You are here' : wp ? 'Preview' : changed && w.when === 'ahead' && w.set ? 'Changed' : null;
           const sub = wp?.line || weekLine(w);
           return (
             <RailStep key={keyOf(s)} mark={markOf(s)} last={last}>

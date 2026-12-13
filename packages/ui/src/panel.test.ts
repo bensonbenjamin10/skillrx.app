@@ -13,7 +13,7 @@ describe('panelFitsFor', () => {
 });
 
 describe('besidePanelFor (board PlanWebIsland)', () => {
-  const at = (w: number, h: number) => besidePanelFor(w, appLayoutFor(w, h, true).contentWidth);
+  const at = (w: number, h: number) => besidePanelFor(w, appLayoutFor(w, h, true));
   it('keeps the left edge where it is with the panel closed, ends 40 short of the panel, and holds the island at the centre', () => {
     const b = at(1440, 900);
     expect(b.left).toBe((1440 - appLayoutFor(1440, 900, true).contentWidth) / 2);
@@ -26,5 +26,6 @@ describe('besidePanelFor (board PlanWebIsland)', () => {
   it('agrees with the layout without a panel, so the page does not jump left', () => {
     const b = at(1280, 800);
     expect(b.left).toBe((1280 - appLayoutFor(1280, 800, true).contentWidth) / 2);
+    expect(b.top).toBe(appLayoutFor(1280, 800, true).top);
   });
 });

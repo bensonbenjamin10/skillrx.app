@@ -99,5 +99,5 @@ export function usePanelFits(): boolean {
 /** Where the web page stands beside a panel in the current window ({@link besidePanelFor}). */
 export function useBesidePanel(): BesidePanel {
   const { width, height } = useWindowDimensions();
-  return besidePanelFor(width, appLayoutFor(width, height, Platform.OS === 'web').contentWidth);
+  return besidePanelFor(width, appLayoutFor(width, height, Platform.OS === 'web'));
 }

@@ -27,7 +27,7 @@ import { doneCopy, hasParts, headerLine, NO_TOPICS } from './view';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 /** Closing Plan with Rx's panel takes its words off the Path's address. */
-const closePlan = () => router.setParams({ plan: undefined, from: undefined, to: undefined, first: undefined });
+const closePlan = () => router.setParams({ plan: undefined, from: undefined, to: undefined, first: undefined, back: undefined });
 
 /**
  * The Path (boards Path*, R1-37): the doctor's whole plan as the server laid it. How far along they are and Rx's line
@@ -39,7 +39,7 @@ export function PathScreen() {
   const { load, retry, refresh, refreshing, stale } = usePath();
   const online = useOnline();
   // Plan with Rx beside the rail where a panel fits (boards PlanTablet, PlanWeb): opened by `?plan=1` on the address.
-  const q = useLocalSearchParams<StartQuery & { plan?: string }>();
+  const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string }>();
   const beside = usePanelFits();
   const planOpen = beside && q.plan === '1';
   const layout = useAppLayout(planOpen ? APP_PANEL_WIDTH : 0);
@@ -66,7 +66,8 @@ export function PathScreen() {
   const [railPreview, setRailPreview] = useState<WeeksPreview | null>(null);
   const host = useMemo<PlanPanelHost>(
     () => ({
-      onClose: closePlan,
+      // Opened from elsewhere (a Your weeks row): closed with nothing changed, she goes back where she started (design).
+      onClose: q.back === '1' && router.canGoBack() ? () => router.back() : closePlan,
       onApplied: (w: WeeksWritten) => {
         closePlan();
         offer(w, APPLIED_TOAST);
@@ -74,7 +75,7 @@ export function PathScreen() {
       },
       onPreview: setRailPreview,
     }),
-    [offer, refresh],
+    [offer, refresh, q.back],
   );
   const undo = weeks.toast?.undo;
   const undoAction = useMemo(() => (undo ? { label: 'Undo', onPress: undo } : undefined), [undo]);
@@ -166,7 +167,7 @@ export function PathScreen() {
           {laid ? (
             <>
               {done ? <StatePanel level={2} announce="status" title={done.title} body={done.body} actions={[{ label: done.action, onPress: toLibrary, kind: 'secondary' }]} fill /> : null}
-              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} preview={planOpen ? railPreview : null} />
+              <PathRail plan={laid} all={all} onToggleAll={() => setAll((x) => !x)} onNote={open} preview={planOpen ? railPreview : null} changed={weeks.toast?.text === APPLIED_TOAST} />
             </>
           ) : plan ? (
             <StatePanel level={2} announce="status" title={NO_TOPICS.title} body={NO_TOPICS.body} actions={[{ label: NO_TOPICS.action, onPress: toLibrary, kind: 'secondary' }]} />

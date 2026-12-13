@@ -87,7 +87,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
   const beside = useBesidePanel();
   const placed = web && !!panel;
   const keyboard = useKeyboardUp();
-  const top = l.top;
+  const top = placed ? beside.top : l.top;
   const pad = { paddingHorizontal: l.gutter, paddingTop: top };
   // The web's island: the scroller's last block, first in its source (a column drawn from the foot up).
   const inScroll = web && l.nav === 'island';
@@ -133,7 +133,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       >
         {/* Always this slot, filled or not, so the page under it is never mounted again when the window changes shape. */}
         {inScroll ? (
-          <View style={[l.navPinned ? pinned : null, placed ? { paddingLeft: 2 * beside.islandShift } : null]} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
+          <View style={[l.navPinned ? pinned : null, placed ? { paddingLeft: 2 * beside.islandShift, backgroundColor: color.frame } : null]} onLayout={(e) => setStrip(e.nativeEvent.layout.height)}>
             {l.navPinned ? <View pointerEvents="none" style={fade} /> : null}
             {nav('island')}
           </View>

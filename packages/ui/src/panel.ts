@@ -24,17 +24,19 @@ export interface BesidePanel {
   width: number;
   /** How far right of the room's centre the island sits: at the window's centre while it clears the panel, else 0. */
   islandShift: number;
+  /** The page's top padding with the panel closed, kept when it opens so the page does not move down. */
+  top: number;
 }
 
 /**
  * The web page beside a panel: header and cards in one column that keeps its left edge where it is with the panel
- * closed and ends 40 short of the panel; the island stays at the window's centre while it clears the panel by 16 or
- * more, otherwise it centres in the room left of the panel. `closedWidth`: the page column's width with no panel.
+ * closed and ends 40 short of the panel, at the same top; the island stays at the window's centre while it clears the panel by 16 or
+ * more, otherwise it centres in the room left of the panel. `closed`: the page's frame with no panel.
  */
-export function besidePanelFor(width: number, closedWidth: number): BesidePanel {
-  const left = Math.max(0, (width - closedWidth) / 2);
+export function besidePanelFor(width: number, closed: { contentWidth: number; top: number }): BesidePanel {
+  const left = Math.max(0, (width - closed.contentWidth) / 2);
   const room = width - APP_PANEL_WIDTH;
   const shift = (width - room) / 2;
   const clears = width / 2 + ISLAND_WIDTH / 2 + ISLAND_CLEAR <= room;
-  return { left, width: Math.max(0, room - PAGE_TO_PANEL - left), islandShift: clears ? shift : 0 };
+  return { left, width: Math.max(0, room - PAGE_TO_PANEL - left), islandShift: clears ? shift : 0, top: closed.top };
 }
