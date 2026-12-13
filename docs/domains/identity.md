@@ -288,6 +288,14 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   `CODE_EXPIRED` (ask for a new one).
 - `termsVersion` must equal the server's `TERMS_VERSION`, or verify returns `TERMS_OUTDATED` (409) before the code is
   checked. An installed app then fetches `GET /v1/terms`, shows them, and retries.
+- **Where the terms and the privacy policy are read.** `https://skillrx.app/terms/<version>` and
+  `https://skillrx.app/privacy`, plain HTML pages served by the learner web's own server (`apps/learner/serve.mjs`,
+  listed in `apps/learner/legal-pages.json`, files in `apps/learner/public/legal/`), never the app shell. Installed
+  apps keep these addresses for good, so an address in that list never moves and an old terms version keeps its
+  page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). **Both pages are
+  placeholders today** (R1-45): they say the text is not published yet, and are marked `noindex`. The text comes from
+  Benson or a reviewed draft (website plan v2, section 9); until it is in, a doctor who signs up accepts terms they
+  cannot read, which must be closed before any doctor outside the preview is invited.
 - Access token: HS256 JWT, 15 minutes, signed with `JWT_SECRET`. Refresh token: 256 random bits, 30 days, one use.
 - A refresh token's successor is derived from it with an HMAC under the server key, so a retry can be answered with
   the same successor while that one is unspent and its family live.
