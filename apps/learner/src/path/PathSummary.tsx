@@ -9,7 +9,7 @@ import { countOf, paceChip } from './view';
  * pace, and Rx's one line on it. A phone puts the pace under the count; wider, the three share a row. Every number and
  * the line are the server's. Under the line, the set days' sentence ("Your weeks: …") and its Clear (D-53, D-67).
  */
-export function PathSummary({ plan, phone, onClearWeeks, clearing = false }: { plan: PathPlan; phone: boolean; onClearWeeks?: () => void; clearing?: boolean }) {
+export function PathSummary({ plan, phone, onChange, onClearWeeks, clearing = false }: { plan: PathPlan; phone: boolean; onChange?: () => void; onClearWeeks?: () => void; clearing?: boolean }) {
   // The set days' sentence and its Clear, only while the sentence names something (D-67 rules 8 and 10).
   const weeksLine = plan.yourWeeks?.line ?? null;
   const { count, words } = countOf(plan);
@@ -44,9 +44,10 @@ export function PathSummary({ plan, phone, onClearWeeks, clearing = false }: { p
         // No pace line (a finished path): the sentence stands alone at the same edge, so its Clear never does (review M2).
         <Text style={[styles.weeks, styles.alone]}>{weeksLine}</Text>
       ) : null}
-      {weeksLine && onClearWeeks ? (
+      {onChange || (weeksLine && onClearWeeks) ? (
         <View style={styles.actions}>
-          <Button variant="link" label="Clear" accessibilityLabel="Clear your weeks" accessibilityHint="Your set days go back to your daily time." colors={{ text: color.ink }} onPress={onClearWeeks} disabled={clearing} />
+          {onChange ? <Button variant="link" label="Change this ›" accessibilityLabel="Change your weeks with Rx" onPress={onChange} disabled={clearing} /> : null}
+          {weeksLine && onClearWeeks ? <Button variant="link" label="Clear" accessibilityLabel="Clear your weeks" accessibilityHint="Your set days go back to your daily time." colors={{ text: color.ink }} onPress={onClearWeeks} disabled={clearing} /> : null}
         </View>
       ) : null}
     </View>
@@ -70,6 +71,6 @@ const styles = StyleSheet.create({
   alone: { marginLeft: 34 },
   weeks: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   // Under Rx's words: the link's words at their left edge (the mark is 24 wide and 10 from them; the link pads 8).
-  actions: { flexDirection: 'row', gap: space.lg, marginLeft: 34 - space.sm, marginTop: -space.sm },
+  actions: { flexDirection: 'row', gap: space.sm, marginLeft: 34 - space.sm, marginTop: -space.sm },
   line: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary, paddingTop: 1 },
 });

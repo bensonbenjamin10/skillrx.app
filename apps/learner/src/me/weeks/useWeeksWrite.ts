@@ -93,6 +93,28 @@ export function useWeeksWrite(onWritten: (w: WeeksWritten | null) => void) {
     [client, run, undoOf],
   );
 
-  return { toast, dismiss: useCallback(() => setToast(null), []), busy, put, clear };
+  /** Shows a write made elsewhere (Apply in Plan with Rx) with its Undo, as if it were this screen's own. */
+  const offer = useCallback(
+    (w: WeeksWritten, text: string) => {
+      noteWritten(who, w.version);
+      setToast({ text, undo: undoOf(w) });
+    },
+    [who, undoOf],
+  );
+
+  return { toast, dismiss: useCallback(() => setToast(null), []), busy, put, clear, offer };
 }
 
+
+let applied: { w: WeeksWritten; at: number } | null = null;
+/** Plan with Rx applied a change: the screen it goes back to shows "Your weeks are changed." with Undo (board PlanAppliedPhone). */
+export const leaveApplied = (w: WeeksWritten, now = Date.now()): void => {
+  applied = { w, at: now };
+};
+/** Taken once, within ten seconds. */
+export const takeApplied = (now = Date.now()): WeeksWritten | null => {
+  const a = applied;
+  applied = null;
+  return a && now - a.at <= 10_000 ? a.w : null;
+};
+export const APPLIED_TOAST = 'Your weeks are changed.';
