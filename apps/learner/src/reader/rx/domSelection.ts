@@ -60,6 +60,54 @@ export function watchSelection(onChange: () => void): () => void {
 }
 
 /**
+ * The web only, for the selection's pill (`id`). `dragging`: a pointer is down outside the pill (a selection may be
+ * growing), then lifted. Only the main button counts; a touch that the browser takes over to scroll (`pointercancel`)
+ * is still down until the finger lifts; a menu or another window taking the pointer ends it. `escape`: Esc pressed
+ * while the keyboard is on the page, in the note or on the pill, which lets the selection go. Esc anywhere else (a
+ * sheet, a menu, Ask Rx, the top bar) is that thing's own. Tab, from the same places while words are selected, goes to
+ * the pill first: in page order the pill comes after the whole note, so Tab alone would walk away from the selection.
+ */
+export function watchSelecting(id: string, on: { dragging: (down: boolean) => void; escape: () => void }): () => void {
+  const pill = () => document.getElementById(id);
+  const down = (e: PointerEvent) => {
+    if (e.button === 0 && !pill()?.contains(e.target as Node | null)) on.dragging(true);
+  };
+  const up = () => on.dragging(false);
+  const cancelled = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') up();
+  };
+  /** The keyboard is where a selection in the note is worked from: the page, the note, or the pill. */
+  const here = (): boolean => {
+    const at = document.activeElement;
+    const note = document.querySelector(NOTE);
+    return !at || at === document.body || !!pill()?.contains(at) || !!at.closest(NOTE) || (!!note && at.contains(note));
+  };
+  const key = (e: KeyboardEvent) => {
+    if (e.defaultPrevented || !here()) return;
+    if (e.key === 'Escape') return on.escape();
+    const action = pill()?.querySelector<HTMLElement>('[role="button"]');
+    if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !action || pill()?.contains(document.activeElement)) return;
+    e.preventDefault();
+    action.focus();
+  };
+  const doc: [string, EventListener, boolean][] = [
+    ['pointerdown', down as EventListener, true],
+    ['pointerup', up, true],
+    ['pointercancel', cancelled as EventListener, true],
+    ['touchend', up, true],
+    ['touchcancel', up, true],
+    ['contextmenu', up, true],
+    ['keydown', key as EventListener, false],
+  ];
+  doc.forEach(([name, fn, capture]) => document.addEventListener(name, fn, capture));
+  window.addEventListener('blur', up);
+  return () => {
+    doc.forEach(([name, fn, capture]) => document.removeEventListener(name, fn, capture));
+    window.removeEventListener('blur', up);
+  };
+}
+
+/**
  * No copying of a note's text in release 1 (the note is licensed textbook content; Benson, 13 Dec 2026): selecting is
  * for Ask Rx. A copy or a drag that holds any of the note is stopped; everything else on the page (the doctor's own
  * question, Rx's answer) copies as usual.

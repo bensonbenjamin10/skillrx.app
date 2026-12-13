@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardedFor, chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor } from './layout';
+import { cardedFor, chipsPerRowFor, layoutClassFor, layoutFor, readerLayoutFor, recallLayoutFor, sheetLayoutFor, READER_PILL, readerPillBottom } from './layout';
 
 describe('layout seam', () => {
   it('classes phones, tablets and desktops by window width', () => {
@@ -260,5 +260,25 @@ describe('carded', () => {
     expect(cardedFor(layoutFor(834, 'form'))).toBe(true);
     expect(cardedFor(layoutFor(1440, 'form'))).toBe(true);
     expect(cardedFor(layoutFor(1440, 'form', true))).toBe(false);
+  });
+});
+
+describe('the reader’s pill over the foot of the note (board ReaderMeetings; D-63)', () => {
+  it('rests 30 px above the screen’s bottom edge when nothing is docked under the note', () => {
+    expect(readerPillBottom(false, 0)).toBe(30);
+  });
+
+  it('keeps 12 px above the safe area on a phone with a home indicator', () => {
+    expect(readerPillBottom(false, 16)).toBe(14);
+    expect(readerPillBottom(false, 34)).toBe(12);
+  });
+
+  it('stands 12 px above what is docked under the note (Rx’s strip, a docked card), whatever the safe area', () => {
+    expect(readerPillBottom(true, 0)).toBe(12);
+    expect(readerPillBottom(true, 34)).toBe(12);
+  });
+
+  it('keeps room under the note’s last line for the pill at rest and a gap over it', () => {
+    expect(READER_PILL.noteEnd).toBe(READER_PILL.rest + 52 + READER_PILL.overSlot);
   });
 });

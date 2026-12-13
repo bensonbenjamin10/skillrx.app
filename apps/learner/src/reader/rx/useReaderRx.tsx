@@ -211,6 +211,12 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
   const reread = useCallback(() => {
     if (WEB && store.get()) store.set(readSelection());
   }, [store]);
+  /** Esc on the web: the selection is let go, and its pill with it. */
+  const letGo = useCallback(() => {
+    if (!store.get()) return;
+    store.set(null);
+    clearSelection();
+  }, [store]);
 
   const c = rx.convo;
   const note = useMemo(() => ({ slug, blocks, playing: actions.playing }), [slug, blocks, actions.playing]);
@@ -270,18 +276,16 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
       ) : null,
     /** Docked under the note: Rx's strip, or the bar that brings a phone's answer back while its sheet is aside. */
     foot: showFoot ?? (steppedAside ? <RxBackBar aside={aside} onBack={backToAnswer} /> : null),
-    overlay: (
-      <>
-        {frame === 'sheet' ? (
-          <AskRxSheet open={!!c && !aside && !walking} onClose={close} onGone={stripTakesKeys}>
-            {surface}
-          </AskRxSheet>
-        ) : null}
-        <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} />
-      </>
-    ),
+    overlay:
+      frame === 'sheet' ? (
+        <AskRxSheet open={!!c && !aside && !walking} onClose={close} onGone={stripTakesKeys}>
+          {surface}
+        </AskRxSheet>
+      ) : null,
+    /** Over the foot of the note: what can be done with the selected words. */
+    pill: <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} onClear={letGo} />,
     close,
-    /** The note scrolled: the web's bar follows its selection. */
+    /** The note scrolled: the selection is read again, so its pill goes when the words leave the view and comes back with them. */
     onScroll: reread,
     /** A touch in the note: in the apps it lets go of the selected part (a long press then selects anew); Rx, moving the screen, waits. */
     onTouch: useCallback(() => {
