@@ -40,6 +40,9 @@ Rules every screen and service follows:
   teaches it, never directly under it.
 - **Sure / Guess before the reveal.** Every answer records confidence. Confidently wrong answers go to cards first
   and weigh most in block mastery.
+- **One study day.** The day turns at 4 am in the doctor's own zone, the same hour for the plan, Today, the streak,
+  the free daily meter, recall and reminders, so a sitting around dawn or past midnight is never split over two days
+  (Benson, 13 Dec 2026, D-56; `DAY_START_HOUR` in `packages/contracts`).
 - **Explanations open as a bottom sheet** (side panel on tablet and web) over the note, so the reader keeps their
   place. Tabs: why your pick felt right, why right, memory cue, all options, references. Every explanation and
   block has **Report an error**.
