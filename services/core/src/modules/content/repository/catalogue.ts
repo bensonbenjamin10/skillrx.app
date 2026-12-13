@@ -37,7 +37,10 @@ export interface Catalogue {
   chapter(bookSlug: string, number: number): Promise<{ book: BookRecord; chapter: ChapterRecord } | null>;
   /** Creates or updates a book by slug, with an audit row when anything changed. */
   upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date): Promise<{ book: BookRecord; changed: boolean }>;
-  /** Creates or updates a chapter of an existing book; null when the book does not exist. */
+  /**
+   * Creates or updates a chapter of an existing book; null when the book does not exist. `'imported'`: the book's
+   * contents were imported from its contents file, so its chapters are changed there and nowhere else; nothing is written.
+   */
   upsertChapter(
     bookSlug: string,
     number: number,
@@ -45,7 +48,7 @@ export interface Catalogue {
     c: { title: string; pageFrom: number; pageTo: number | null; part?: string | null },
     actor: Actor,
     now: Date,
-  ): Promise<{ chapter: ChapterRecord; changed: boolean } | null>;
+  ): Promise<{ chapter: ChapterRecord; changed: boolean } | 'imported' | null>;
   /** Every book, with how many of its topics are live. */
   books(): Promise<Array<BookRecord & { liveTopics: number }>>;
   /** A book's chapters, each with its live topics in order; null when there is no such book. */

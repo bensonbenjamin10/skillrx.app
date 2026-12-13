@@ -29,7 +29,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -68,6 +68,9 @@ function checkContents(dir: string, subject: string, bookFile: BookFile): void {
   const hashFile = join(dir, hashName);
   const recorded = existsSync(hashFile) ? readFileSync(hashFile, 'utf8').trim() : null;
   if (recorded !== hash) fail(at, `its hash is ${hash}; ${hashName} ${recorded === null ? 'is missing' : `says ${recorded}`}. Record the new hash in the same commit as the change.`);
+  // The server imports only the file the build records (R1-94): the two records of the hash never part.
+  if (REVIEWED_CONTENTS[file.slug] !== hash)
+    fail(at, `its hash is ${hash}; REVIEWED_CONTENTS in packages/contracts/src/book-contents-reviewed.ts ${REVIEWED_CONTENTS[file.slug] ? `says ${REVIEWED_CONTENTS[file.slug]}` : 'has no entry for it'}. Record it there in the same commit.`);
 
   const rows = new Map(contentsChapters(file).map((c) => [c.number, c] as const));
   const partTitle = new Map(file.parts.map((p) => [p.number, p.title] as const));

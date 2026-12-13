@@ -74,6 +74,59 @@ at import), and holds `book.json`'s chapters to the file: printed title, printed
 Harrison's 21e: 20 parts, 58 sections in 10 of them, 492 chapters, 35 online-only items; chapter 492 is open-ended
 (Benson, 14 Dec 2026: its last page is not needed).
 
+### The contents import (R1-94)
+
+The file reaches the database in two steps, as every admin write that learners can see. Nothing else writes
+`book_parts` or `book_sections`.
+
+1. **Preview** (`POST …/books/:slug/contents/preview`, body = the file): answers what would change and writes
+   nothing. `hash` names the file (`hashContents`); `base` is a fingerprint of what the difference was taken
+   against: the book's stored contents and the notes that hang off them (`baseString`, hashed). It lists the counts (in the file, new, changed, and the stored
+   chapters the file does not name), the parts that are new or renamed, every chapter that has a live note or a
+   draft with its before and after whatever happens to it, then other changed and new chapters (60 at most, with
+   `more`), and warnings (200 at most, with `warningsLeftOut`).
+2. **Import** (`PUT …/books/:slug/contents` `{file, hash, base}`): refused with `CONFLICT` when `hash` is not the
+   file's, or when the stored contents or the notes are no longer the ones `base` names (preview again; the two
+   refusals share the code and differ in their message). Otherwise, in ONE
+   transaction under a lock on the book row: parts and sections are added or renamed, chapters are added or
+   updated (title, pages, `part_id`, `section_id`, and the printed part name in `part`), and ONE audit row
+   `content.book.contents.import` is written (the hash, the counts, the before and after of every changed chapter
+   that has notes; nothing the sender wrote about the file's source or who checked it, which its hash does not cover). A failure leaves nothing. A file that is already what is stored answers
+   `changed: false` and writes nothing, audit row included, whatever `base` was sent.
+
+Rules (decided in `domain/contents-import.ts`, pure, so the preview and the import cannot disagree: the import
+runs the same plan again under the lock):
+
+- **Only the reviewed file.** Both steps refuse (`VALIDATION_FAILED`) a file that does not hash to the entry the
+  build records for the book in `REVIEWED_CONTENTS` (`packages/contracts/src/book-contents-reviewed.ts`), and any
+  file for a book with no entry. `pnpm content:validate` holds that entry equal to the file in the repository and to
+  `<book>.contents.sha256`, so what reaches learners is the file that was reviewed, whoever or whatever sends it: a
+  retyped or shortened copy is refused, and the refusal does not say what the hash should be. A corrected file is
+  imported after the build that records its hash is deployed. (The value is injected, `REVIEWED`, so a test records
+  its own file.)
+- **Nothing is deleted.** A stored part, section or chapter the file does not name stays, and the preview says so.
+  Known limit: once the book is imported, a chapter the file does not name can no longer be changed through any
+  route (single saves are refused, and the file cannot name it without renumbering); it keeps its old part name and
+  pages. Staging and production hold no such chapter (Harrison's stored chapters are all within 1 to 492). If one
+  ever appears, the remedy is a small route that removes a chapter with no notes: a later row.
+- **No note is touched.** A version keeps the chapter title and pages it was written under (its provenance, what
+  the trust line shows) until it is replaced and signed off again. The preview warns of a live note or a draft
+  written from pages outside its chapter's new pages, or under the chapter's old name (a draft is held to the
+  chapter it was written for, which it moves to at sign-off). Sign-off does NOT check a
+  draft's pages against its chapter again (only import and replace do), so such a draft must be replaced first.
+- **A part's name that goes warns.** A doctor's "read this part first" choice is kept by the part's name (path).
+  When a chapter that had a part name gets another and no part in the file carries the old name any more, the
+  preview says the choice is lost and names the chapters. A first name (the stored `part` is null) warns nothing,
+  and neither does a chapter that moves between two parts that both remain.
+- **Once imported, one way in.** A book that has parts no longer takes `PUT …/chapters/:number` (`CONFLICT`): its
+  chapters change with its file. Chapter saves take the book's lock shared, the import takes it whole.
+- `GET …/books/:slug/contents` shows what is stored (parts with their sections and chapter counts, every chapter
+  with its notes) and the last import's hash and time, read from the audit trail.
+
+After the first import on an environment, the notes that were live keep their old pages and chapter names on the
+trust line until each is replaced from the repo and signed off (the content thread prepares the drafts; Benson
+signs off) before the Library screens R1-63 to R1-65 ship there.
+
 ## Endpoints
 
 Learner routes need a signed-in doctor (`AuthGuard`). Admin routes need an admin (`AdminGuard` from identity:
@@ -86,7 +139,10 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
 | `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks, `reviewedBy` and `reviewedAt` from the live version's sign-off, `liveSince`: the topic's first sign-off since it was last withdrawn, which a revision does not move, so the planner knows how long a note has been there to read), each chapter with its `part`. Empty chapters left out. |
 | `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
-| `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. |
+| `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. A book whose contents were imported: `CONFLICT` (its chapters change with its contents file). |
+| `GET /v1/admin/content/books/:slug/contents` | admin | The book's contents as stored: parts with their sections and chapter counts, every chapter (title, part, section, pages, live notes and drafts), and the last import (`hash`, `at`) or null. |
+| `POST /v1/admin/content/books/:slug/contents/preview` (the contents file) | admin | What importing the file would change; writes nothing. A file for another book or one that breaks a rule: `VALIDATION_FAILED` with the issues. See "The contents import". |
+| `PUT /v1/admin/content/books/:slug/contents` `{file, hash, base}` | admin | Imports the file in one transaction. `CONFLICT`: `hash` is not the file's, or the stored contents changed since the preview. |
 | `GET /v1/admin/content/topics` | admin | Every topic: title, book, chapter, order, `learnerState` (`live` · `withdrawn` · `unpublished`), live version and reviewer, draft version and hash. |
 | `GET /v1/admin/content/audit` | admin | The newest 100 audit rows. |
 | `POST /v1/admin/content/validate` (any body) | admin | Dry run of an import. Always 200: `{valid, issues:[{path, message}] (up to 50), summary}`; the summary has the hash and the block ids kept, added and removed against the last published version. Writes nothing. |

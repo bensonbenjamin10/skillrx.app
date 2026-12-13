@@ -10,6 +10,8 @@ export * from './path-weeks';
 export * from './path-weeks-preview';
 export * from './content';
 export * from './book-contents';
+export * from './book-contents-import';
+export * from './book-contents-reviewed';
 export * from './media';
 export * from './media-video';
 export * from './learning';

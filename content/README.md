@@ -9,7 +9,7 @@ imported as a draft and signed off by hash (`docs/domains/content.md`, D-19).
 | --- | --- |
 | `medicine/book.json` | The book (`harrisons-21e`, "H21", specialty `general-medicine`) and its chapters, as the bodies of `PUT /v1/admin/content/books/:slug` and `PUT …/chapters/:number`. Each chapter carries its title and `part` exactly as printed ("Infectious Diseases"), which the Library groups by, and a `verify` note; `content:validate` holds title, part and pages equal to the contents file's. Chapter numbers and pages come from the publisher's 21e contents (end = next chapter's start − 1); Benson checked the start pages against his print on 13 Dec 2026. DKA sits under ch 405, Complications. |
 | `medicine/harrisons-21e.contents.json` | The whole book's numbered contents (R1-61): 20 parts, their sections, 492 chapters with printed titles and start pages, the online-only items apart, its source and who checked it. Read by script from the publisher's contents PDF (script and PDF in the project files, `skillrx/content/harrisons-21e-contents/`). `content:validate` checks it against its schema and rules (`packages/contracts/src/book-contents.ts`: numbers with no gap, rising start pages, counts) and against the hash beside it. |
-| `medicine/harrisons-21e.contents.sha256` | The hash of the contents file as the server reads it. Change it in the same commit as the file (`content:validate` prints the new one); an admin confirms this hash when the contents are imported. |
+| `medicine/harrisons-21e.contents.sha256` | The hash of the contents file as the server reads it. Change it in the same commit as the file (`content:validate` prints the new one), here and in `packages/contracts/src/book-contents-reviewed.ts` (`REVIEWED_CONTENTS`, which the validator holds equal): the server imports only the file its build records there. |
 | `medicine/fever-of-unknown-origin.json` | **The taster** (Ch. 20). Carries the Welcome pearl and the "salmon rash, ferritin 8,000" quick check. |
 | `medicine/infective-endocarditis.json` | Duke-ISCID 2023, ESC 2023. |
 | `medicine/community-acquired-pneumonia.json` | ATS/IDSA 2019, ICS/NCCP 2012. |
@@ -40,12 +40,18 @@ The server-only checks (book and chapter rows exist, block-id stability against 
 
 1. `PUT /v1/admin/content/books/harrisons-21e` with `book.json`'s `book`.
 2. The chapters: for a book with a contents file (Harrison's 21e), the whole book's parts, sections and chapters
-   are imported from that file in one confirmed step (the contents import, LEDGER R1-94), never chapter by chapter.
-   Until that import exists, and for a book with no contents file,
-   `PUT /v1/admin/content/books/<slug>/chapters/<number>` with the chapter's `{title, part, pages}` from `book.json`.
-   Take care when a chapter's `part` name changes on an environment doctors already use: a doctor's "read this part
-   first" choice (Plan with Rx) is kept by the part's name, so a renamed part silently drops it. Staging holds no
-   part names yet (14 Dec 2026), so the first save is safe; a later rename is the contents import's to warn about.
+   are imported from that file in one confirmed step, never chapter by chapter:
+   `POST /v1/admin/content/books/<slug>/contents/preview` with the file, then
+   `PUT /v1/admin/content/books/<slug>/contents` with `{file, hash, base}` from the preview (through the connector:
+   `import_book_contents` with the file; the admin confirms on the card). The server accepts only the file whose
+   hash its build records (`REVIEWED_CONTENTS`), so a changed file is imported after its merge is deployed.
+   Once a book's contents are imported, a single chapter is no longer saved on its own. For a book with no contents
+   file, `PUT /v1/admin/content/books/<slug>/chapters/<number>` with the chapter's `{title, part, pages}` from
+   `book.json`.
+   A doctor's "read this part first" choice (Plan with Rx) is kept by the part's name, so a part that changes its
+   name drops it: the import's preview warns when a name goes. A first name (no part stored) is safe.
+   The import never touches a note: after it, re-import each live note from the repo (checked pages) and sign it
+   off, so its trust line names the chapter and pages as printed.
 3. `POST /v1/admin/content/validate` with a topic document (dry run), then `POST /v1/admin/content/import`.
 4. The reviewing doctor reads the draft (`GET …/topics/:slug/draft`) and signs off its `contentHash` with
    `POST …/topics/:slug/publish`.
