@@ -860,11 +860,45 @@ or save with none."), the saved item removed elsewhere (`NOT_FOUND` on the chang
 sheet becomes a new save), remove failed ("Couldn’t remove it. It is still saved.", with Remove to try again). What
 the doctor types while the sheet loads is kept. An answer that arrives after the sheet was closed is still said
 ("Saved.", "Removed from Saved." with Undo). One toast at a time in the reader (`noteToasts.ts`);
-a toast under a pointer at rest is not held (it counts a pointer only once it moves on it). **Not built yet, approved
-14 Dec 2026** (`design/reviews/save-highlight-pill/spec.md`; LEDGER R1-73): naming a new label in the sheet, the
-suggestions' hollow dot and line, "Saved to" with the label's name and "Open Saved", the pill reading "Saved" on a
-saved section, Highlight turning yellow at once, and "Already highlighted." with Remove. Until then the line after
-Save reads "Saved." or "Changes saved.", and words already highlighted answer "Already highlighted." with no action.
+a toast under a pointer at rest is not held (it counts a pointer only once it moves on it).
+
+**Labels in the save sheet, and a section that is saved already** (R1-73; D-74; boards SaveLabelNew*,
+SaveLabelStates, SaveSectionAfter; rules 1 to 17 of `design/reviews/save-highlight-pill/spec.md`; `saved/model.ts`,
+`useSaveSheet.ts`, `useSavedList.ts`, `NameField.tsx`). Flow: a doctor taps "+ New label" → the name field takes the
+chips' place, with "Back to labels" → she types a name and saves → the label is made (`POST /v1/saved/labels`), the
+section is saved under it, and the line says "Saved to ● Viva." → she selects in that section again → the pill's last
+action reads "Saved" → it opens "Your saved section". **Naming:** the colour is the first of purple, amber, blue,
+teal that none of her labels uses; the field stops at 24 characters and counts from 20 ("20 of 24"); a name she has
+(capitals and the spaces at the ends aside) goes to that label, and the grey line says so ("You already have “Night
+before”. This goes there."); a suggestion on offer typed by hand is made as that suggestion; a blank name saves as if
+she had gone back. Nothing is made until Save; once the label call has answered, the label is hers whatever the save
+then does (the field becomes her chip, chosen). If she closes the sheet while the label is being made, nothing is
+saved: closing is "Close without saving", and the label stays hers. Once the save itself is sent, its answer counts,
+open or closed. The sequence is `saved/saveFlow.ts` (`runSave`), with its own tests. `CONFLICT` on the label's id:
+the amber line, and "Try again" sends a new id. `LABEL_LIMIT`: the labels are read again and the chips come back with "You have 4 labels, the most you can
+have. Delete one in Your labels to add another."; with four labels there is no "+ New label". **Suggestions** have a
+hollow dot and are named "…, suggestion" for a screen reader; the ones not taken keep showing after her own labels
+for as long as every label she has is one of the three, and the grey line names them. **The keyboard:** "next" in
+the name field moves to Your line; in the apps "done" in Your line only drops the keyboard (on the web Enter there
+saves, as before); what is between the title and Save scrolls when the keyboard leaves too little room. **After
+Save:** "Saved to ● label." with the label's dot, "Saved." with none, "Changes saved." after Save changes; "Open
+Saved" joins these lines when Library › Saved is built. A line's action takes no tap for its first 400 ms. A new
+selection takes the standing line away. **The Saved list** is read when the note opens and after each save, removal
+and Undo (`useSavedList`; a change is shown at once and the list read again), so on a section that is saved the
+pill reads "Saved" with the ribbon filled (name "Saved. Change or remove"); until the list has arrived it reads "Save
+section". While the save sheet is open the selected words keep their tint, with no pill, and are let go when it
+closes. On the web a tap or a field in the sheet takes the browser's selection, so the tint is held by a CSS custom
+highlight on the range (`holdSelectionTint`; a browser without that API keeps the tint until the first tap in the
+sheet). On the web, when a line goes with the keyboard in it by keys, or the save sheet closes, the keyboard goes to
+the note; the note is no stop for a click afterwards. A name or a line that is pasted loses every control character
+and line break the server would refuse. If the label a typed name stood for was deleted, the chips come back with
+"That label was deleted. Pick another, or save with none." At 300 saved the name field takes no typing and "Back to
+labels" still works. On the web the "Label" radio group holds the chips only; "+ New label" is a button beside it.
+**Accepted for release 1:** the suggestions show again if she deletes the only label she named (the rule looks at
+her labels as they are); a label call that got no answer, followed by a changed name, can leave two labels (each
+name keeps its own id; she can delete one in Your labels). **Not built yet,
+approved 14 Dec 2026** (rules 18 to 23; LEDGER R1-74): Highlight turning yellow at once, and "Already highlighted."
+with Remove. Until then words already highlighted answer "Already highlighted." with no action.
 Library › Saved (the list, the labels screen, an opened item) is the second builder's, under `src/library`, on these
 pieces.
 

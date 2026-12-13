@@ -30,6 +30,8 @@ interface Props {
   /** `byKeys`: pressed from the keyboard (the web), so what answers puts the keyboard on its own action. */
   onHighlight: (picked: Picked, byKeys: boolean) => void;
   onSave: (picked: Picked) => void;
+  /** Whether the selection is in a section that is saved already: Save then reads "Saved". */
+  isSaved: (picked: Picked) => boolean;
   /** The view the note scrolls in changed size: the selection has moved and is read again. */
   onResize: () => void;
   /** Esc: the selection is let go. */
@@ -45,7 +47,7 @@ interface Props {
  * (`pillFit`). On the web it is a toolbar: Tab reaches it, the arrow keys move along it. It alone draws again as the
  * selection moves.
  */
-export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, onResize, onClear }: Props) {
+export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, isSaved, onResize, onClear }: Props) {
   const t = useReaderTheme();
   const sel = useSyncExternalStore(store.subscribe, store.get, () => null);
   const layer = useRef<ComponentRef<typeof View>>(null);
@@ -54,12 +56,14 @@ export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, onResi
   const [slot, setSlot] = useState(0);
   // A phone's slot starts after the mark lane; the pill is centred on the column's box, which is the screen (board AskRxSelectPhone).
   const { markLane } = useReaderLayout();
-  const words = pillWords(slot, useFontScale());
+  const fontScale = useFontScale();
   const [dragging, setDragging] = useState(false);
   const [still, setStill] = useState(false);
   // No pill for a selection scrolled out of sight (under the top bar or past the foot): it would act on unseen words.
   const shown = sel && selectionInSight(sel.at, view, READER_PILL.rest) && !dragging && pickedKey(sel.picked.anchor) !== quiet ? sel : null;
   const up = !!shown;
+  const saved = !!shown && isSaved(shown.picked);
+  const words = pillWords(slot, fontScale, saved);
   const rise = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     let live = true;
@@ -110,7 +114,7 @@ export function SelectionPill({ store, quiet, onAsk, onHighlight, onSave, onResi
           <PillAction kind="ask" words={words} onPress={() => onAsk(shown.picked)} />
           <View style={[styles.divider, { backgroundColor: t.onFloat }]} />
           <PillAction kind="highlight" words={words} onPress={(byKeys) => onHighlight(shown.picked, byKeys)} />
-          <PillAction kind="save" words={words} onPress={() => onSave(shown.picked)} />
+          <PillAction kind="save" words={words} saved={saved} onPress={() => onSave(shown.picked)} />
         </Animated.View>
       ) : null}
     </View>

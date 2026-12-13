@@ -7,6 +7,10 @@ describe('the selection pill’s words', () => {
     expect(pillWords(402, 1)).toBe('short');
     expect(pillWords(390, 1)).toBe('short');
     expect(pillWords(360, 1)).toBe('short');
+    // "Saved" (a saved section) keeps its word at 360 and gives way a little sooner than "Save".
+    expect(pillWords(360, 1, true)).toBe('short');
+    expect(pillWords(356, 1, true)).toBe('icons');
+    expect(pillWords(356, 1)).toBe('short');
     expect(pillWords(344, 1)).toBe('icons');
     expect(pillWords(320, 1)).toBe('icons');
     expect(pillWords(1194, 1)).toBe('full');
