@@ -2,13 +2,19 @@
 // The learner web app on Railway: serves the static `expo export` (dist-web) as a single-page app.
 // No dependencies: Node's http module only. Security headers per docs/domains/ops.md (the consent page must not be
 // framed). Hashed bundles are cached for a year; index.html never, so a deploy is picked up on the next load.
+// The legal pages (legal-pages.json: the terms, by version, and the privacy policy) are plain HTML files at fixed
+// addresses that installed apps link to; they are never the app shell, and an address in that list never moves.
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(fileURLToPath(new URL('.', import.meta.url)), 'dist-web');
+const here = fileURLToPath(new URL('.', import.meta.url));
+// WEB_ROOT: another folder to serve (the server's own test).
+const root = resolve(process.env.WEB_ROOT ?? join(here, 'dist-web'));
+// A Map, so only the listed addresses match: a plain object would also answer to `constructor` and its like.
+const LEGAL = new Map(Object.entries(JSON.parse(readFileSync(join(here, 'legal-pages.json'), 'utf8'))));
 const port = Number(process.env.PORT ?? 8080);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -31,7 +37,7 @@ const gzipOf = (file) => {
   return gzipped.get(file);
 };
 
-createServer((req, res) => {
+function answer(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, SECURITY).end();
     return;
@@ -47,8 +53,14 @@ createServer((req, res) => {
     res.writeHead(400, SECURITY).end();
     return;
   }
-  let file = join(root, path);
+  const legal = LEGAL.get(path.length > 1 ? path.replace(/\/$/, '') : path);
+  let file = join(root, legal ?? path);
   const isAsset = file.startsWith(root) && existsSync(file) && statSync(file).isFile();
+  if (legal && !isAsset) {
+    // A legal page that is missing from the build is an error to see, never the app shell in its place.
+    res.writeHead(503, { ...SECURITY, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }).end('This page is not available right now.');
+    return;
+  }
   if (!isAsset) file = join(root, 'index.html'); // client-side routes
   const hashed = isAsset && /\/_expo\/|\/assets\//.test(path);
   const gzip = GZIP.has(extname(file)) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
@@ -63,4 +75,14 @@ createServer((req, res) => {
   if (req.method === 'HEAD') res.end();
   else if (body) res.end(body);
   else createReadStream(file).pipe(res);
+}
+
+createServer((req, res) => {
+  // No request may stop the server: one that cannot be answered gets a 400, and the next is served as usual.
+  try {
+    answer(req, res);
+  } catch {
+    if (!res.headersSent) res.writeHead(400, SECURITY);
+    res.end();
+  }
 }).listen(port, () => process.stdout.write(`learner web on :${port}\n`));
