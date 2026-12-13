@@ -14,7 +14,11 @@ import { route } from './route';
  *   holds it and named in `skipped`; it is never an error, so Undo and Change always go through.
  * - **A body is the whole of it.** `settings` says every set day from tomorrow on and what is first. A date left out
  *   is cleared. So clearing one row is a `PUT` without that row, Undo is a `PUT` of `previous`, and `clear` takes
- *   every day from tomorrow on away and leaves `first` alone.
+ *   every day the Path's sentence counts away and leaves `first` alone.
+ * - **A day set longer than free reading allows** (set on a subscription that then ended) stays the doctor's, and is
+ *   laid at their limit until they subscribe again. Its row says so (`cut`, `note`), the card's foot says why
+ *   (`YourWeeks.note`), and the Path's sentence names it at the minutes it will be laid at, or not at all when those
+ *   are the daily time. `clear` leaves such an unnamed day alone: only its own row's Clear takes it away.
  * - **A day set to the daily time is an ordinary day**: it is not kept and no row shows it.
  * - **The server writes every word** (`line`, `label`, `value`, `note`). The app never builds a sentence from these.
  */
@@ -62,14 +66,23 @@ export type WeeksSettingsBody = z.input<typeof WeeksSettingsBody>;
  * What the Path and Me show of the settings. Null when nothing is set.
  *
  * `line`: one sentence for the Path ("Your weeks: 15 min on Tue 15 to Thu 17 Dec, off on Fri 18 Dec"), capped
- * ("… and 2 more"). `rows`: the set days from tomorrow on, one row a run: `label` "Tue 15 to Thu 17 Dec", `value`
- * "15 min a day" or "Off". `first`: the row above them; `label` is the topic's or the part's title, `line` is its
- * small line ("Read first, from Sun 13 Dec" while that day is ahead, then "Read first"). It is null once nothing
- * unread is left in it, though `settings.first` still names it until the next write.
+ * ("… and 2 more"). It names the days that will be laid at other minutes than the daily time, at the minutes they
+ * will be laid at; null when there is none and nothing is first: the Path then shows no sentence and no Clear, and
+ * Me still shows the rows. `rows`: the set days from tomorrow on, one row a run: `label` "Tue 15 to Thu 17 Dec",
+ * `value` "15 min a day" or "Off", as the doctor set them. `cut`: the run is longer than the doctor may read without
+ * a subscription; `note` then says what it is laid at ("30 min for now."), else null. `note` (the card's foot, shown
+ * with "See plans"): why, in the words of `options.note` ("45 and 60 min need a subscription."), while any row is
+ * cut, else null. `first`: the row above them; `label` is the topic's or the part's title, `line` is its small line
+ * ("Read first, from Sun 13 Dec" while that day is ahead, then "Read first"). It is null once nothing unread is left
+ * in it, though `settings.first` still names it until the next write.
+ *
+ * A row is read loosely (a key this build does not know is dropped, not refused), so the server can say more about a
+ * row without breaking an app built before it. (`WeeksRun` itself stays strict: it is also what a body sends.)
  */
 export const YourWeeks = z.object({
-  line: z.string(),
-  rows: z.array(WeeksRun.extend({ label: z.string(), value: z.string() })),
+  line: z.string().nullable(),
+  rows: z.array(z.object({ ...WeeksRun.shape, label: z.string(), value: z.string(), cut: z.boolean(), note: z.string().nullable() })),
+  note: z.string().nullable(),
   first: z.object({ label: z.string(), from: z.iso.date(), line: z.string() }).nullable(),
 });
 export type YourWeeks = z.infer<typeof YourWeeks>;
@@ -132,6 +145,9 @@ export const pathWeeksRoutes = {
    * or no finished setup. Sending the same body again after it was applied answers 200 with the same settings.
    */
   putWeeks: route({ method: 'PUT', path: '/v1/path/weeks', body: PutWeeksBody, response: WeeksWritten, auth: true }),
-  /** Clear every set day from tomorrow on. What is first stays. The same answers as `putWeeks`. */
+  /**
+   * Clear the set days from tomorrow on (all the Path's sentence counts). What is first stays, and so does a day
+   * cut to the daily time (see the rules above). The same answers as `putWeeks`.
+   */
   clearWeeks: route({ method: 'POST', path: '/v1/path/weeks/clear', body: ClearWeeksBody, response: WeeksWritten, auth: true }),
 } as const;

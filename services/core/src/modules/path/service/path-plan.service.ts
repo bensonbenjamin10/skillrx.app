@@ -24,9 +24,10 @@ export class PathPlanService {
     if (!mine) return { plan: null };
     const laid = await this.plans.lay(doctorId, mine.goal, mine.when);
     const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
-    const { kept, topics } = laid.weeks;
+    const { kept, topics, free } = laid.weeks;
     const days = { today: mine.when.today, exam: mine.goal.targetDate, dailyMinutes: mine.goal.dailyMinutes };
-    const yours = yourWeeksOf(settingsOf(kept, days), kept, topics, mine.when.today);
+    // The same limit the plan was laid at, so the sentence and the pace line say what the weeks below show.
+    const yours = yourWeeksOf(settingsOf(kept, days), kept, topics, { ...days, free });
     return {
       plan: pathPlanFrom({
         plan: laid.plan,
@@ -38,7 +39,7 @@ export class PathPlanService {
         dailyMinutes: mine.goal.dailyMinutes,
         shelf,
         yourWeeks: yours && { ...yours, version: kept.version },
-        setAhead: (finishBy) => setAhead(kept, days, finishBy),
+        setAhead: (finishBy) => setAhead(kept, { ...days, limit: free?.limit ?? null }, finishBy),
       }),
     };
   }

@@ -4,10 +4,13 @@ import {
   afterSwitch,
   choicesOf,
   daysAfter,
+  daysClearLeaves,
   decideWrite,
   firstsAfter,
   firstToday,
   freeLimit,
+  freeOf,
+  laidMinutes,
   minutesByDate,
   NO_WEEKS,
   offDates,
@@ -285,6 +288,27 @@ describe('the minutes of each day, as the planner takes them', () => {
     const s = kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-20', minutes: 15 }, { date: '2026-12-22', minutes: 30 }] });
     expect([setAhead(s, c, '2026-12-19'), setAhead(s, c, '2026-12-20'), setAhead(s, { ...c, today: '2026-12-21' }, '2026-12-30')]).toEqual([false, true, false]);
     expect(setAhead(kept({ days: [{ date: '2026-12-12', minutes: 0 }] }), c, '2026-12-12')).toBe(true);
+  });
+  it('a day cut to the daily time is an ordinary day: it does not change when the plan ends; cut to more than that, it does', () => {
+    const s = kept({ days: [{ date: '2026-12-20', minutes: 60 }] });
+    expect([setAhead(s, c, '2026-12-30'), setAhead(s, free, '2026-12-30'), setAhead(s, { ...free, dailyMinutes: 15 }, '2026-12-30')]).toEqual([true, false, true]);
+    // Today, laid at 60 before the plan lapsed, still counts at 60.
+    expect(setAhead(withToday(kept({ days: [{ date: '2026-12-12', minutes: 60 }] }), '2026-12-12', 60), free, '2026-12-12')).toBe(true);
+  });
+  it('a day is cut by its state: longer than the limit, not laid, and a limit holds', () => {
+    expect([laidMinutes({ date: '2026-12-20', minutes: 60 }, 30), laidMinutes({ date: '2026-12-20', minutes: 30 }, 30), laidMinutes({ date: '2026-12-20', minutes: 60 }, null)]).toEqual([30, 30, 60]);
+    expect(laidMinutes({ date: '2026-12-12', minutes: 60, laid: true }, 30)).toBe(60);
+    expect([freeOf({ limit: null, freeMinutesPerDay: 15 }), freeOf({ limit: 30, freeMinutesPerDay: 0 })]).toEqual([null, { limit: 30, freeMinutesPerDay: 0 }]);
+  });
+  it('Clear leaves the days cut to the daily time, and only those: the Path’s sentence does not count them', () => {
+    const s = kept({ days: [{ date: '2026-12-12', minutes: 60 }, { date: '2026-12-15', minutes: 15 }, { date: '2026-12-20', minutes: 60 }, { date: '2026-12-21', minutes: 60 }, { date: '2026-12-23', minutes: 45 }, { date: '2026-12-24', minutes: 0 }] });
+    expect(daysClearLeaves(s, free)).toEqual([{ from: '2026-12-20', to: '2026-12-21', minutes: 60 }, { from: '2026-12-23', to: '2026-12-23', minutes: 45 }]);
+    // On a plan nothing is cut, so Clear takes every day. With free reading above the daily time a cut day is still
+    // named by the sentence (at its laid minutes), so Clear takes it with the rest.
+    expect(daysClearLeaves(s, c)).toEqual([]);
+    expect(daysClearLeaves(s, { ...free, dailyMinutes: 15 })).toEqual([]);
+    // A day ahead that is laid already is not cut, so Clear takes it.
+    expect(daysClearLeaves(kept({ days: [{ date: '2026-12-13', minutes: 60, laid: true }, { date: '2026-12-20', minutes: 60 }] }), free)).toEqual([{ from: '2026-12-20', to: '2026-12-20', minutes: 60 }]);
   });
   it('the days set off are the week’s rest marks, gone by or ahead', () => {
     expect(offDates(kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 15 }, { date: '2026-12-18', minutes: 0 }] }))).toEqual(new Set(['2026-12-10', '2026-12-18']));

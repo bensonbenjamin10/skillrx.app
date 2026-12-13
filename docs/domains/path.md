@@ -24,7 +24,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/path/plan` | bearer | `{ plan }` (R1-37): the doctor's whole plan by week, the map that Today is one day of: topics read of the path's, the pace, the day the rest finishes at the daily time, Rx's one line on it, the weeks (`past`, `here`, `ahead`) with their notes, the first mock, and the path by the book's part. Null until the profile is finished, and while the goal cannot be planned. Shape in `packages/contracts/src/path-plan.ts` (`PathPlan`). |
 | `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
-| `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears every set day from tomorrow on; what is first stays. |
+| `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
@@ -348,8 +348,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   drops a day the plan still judges.
 - **A body is the whole of it.** `settings: { days, first }` says every set day from tomorrow on (single dates or
   ranges, at most 12 entries, no date twice) and what is first. A date left out is cleared. Clearing one row is a
-  `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away and leaves
-  `first`; Undo is a `PUT` of `previous` with the new version. What `GET` and a write return as `settings` can be
+  `PUT` without it; clearing what is first is a `PUT` with `first: null`; `clear` takes the days away (all but
+  those cut to the daily time, see "A cut day") and leaves `first`; Undo is a `PUT` of `previous` with the new version. What `GET` and a write return as `settings` can be
   sent back as it is.
 - **A day set to the daily time is an ordinary day**: not kept, no row, `day.set` false. A kept day that comes to
   equal the daily time (the daily time changed) is hidden from the rows and dropped at the next write.
@@ -372,6 +372,39 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   with free reading at 0, "Reading more needs a subscription."). **A lapse:** a longer day set while entitled stays
   in the settings (it may stay or come down through later writes, though not be raised again, and an Undo may put
   back one the last write took away); it is laid at the limit while the doctor is not entitled.
+- **A cut day (R1-91; boards approved by Benson 13 Dec 2026, 23:23 IST, D-67;
+  `design/reviews/plan-rx-cut-day/spec.md`).** A set day is **cut** by its state, not its history: its minutes are
+  above the doctor's limit, it is not laid yet, and a limit holds (`laidMinutes`). A doctor who never subscribed can
+  have one (she set 45 on a 60 min daily time, then lowered the daily time to 30). The rule: **Me says what she
+  set, and what it is for now; the Path and Today say only what will happen.**
+  - `yourWeeks.rows[]` keep `value` as set ("60 min") and carry `cut` and `note` ("30 min for now.", the number is
+    the limit; null when not cut). A run gets the line once; two cut rows each have theirs.
+  - `yourWeeks.note` is the card's foot while any row is cut: the words of `options.note` ("45 and 60 min need a
+    subscription."), since writes and `GET /v1/path/plan` carry no `options`. The app adds "See plans".
+  - `yourWeeks.line` names days at the minutes they will be laid at, and leaves out (and does not count in "and N
+    more") those laid at the daily time; runs that then touch at the same minutes are one. It is **null** when
+    nothing is left to name and nothing is first: the Path shows no sentence and no Clear, Me still shows the rows.
+  - The pace line says "With your new weeks" only while a day from today to the finish is **laid** at other minutes
+    than the daily time (`setAhead`).
+  - `POST …/clear` leaves the days cut to the daily time (`daysClearLeaves`): the sentence does not count them, and
+    subscribing again brings them back. Only the row's own Clear (a `PUT` without it) takes one away. With only
+    such days set, Clear changes nothing and the version stays.
+  - The Path uses the limit the plan was laid at (`LaidPlan.weeks.free`), so its sentence and its weeks agree. If
+    billing could not answer, that read is uncut: the rows are plain and the sentence names the set minutes; the
+    next read agrees. `GET /v1/path/weeks` and the writes ask billing themselves, as before.
+  - Subscribing again: the lines and the foot are gone at the next read; no toast.
+  - A Clear that changes nothing answers 200 with the version unchanged: the app must not say anything was
+    cleared then (`previous` equals `settings`).
+  - A day ahead that is laid already (the doctor's time zone moved back after Today laid it) is never cut: its
+    minutes are the day's for good, in the row, the sentence, the pace line and Clear alike.
+  - **For a release:** `yourWeeks.rows[]` is read loosely from this change on, so later row fields do not break an
+    older app. This change itself (new row keys under the older strict row, and a null `line`) would: an app built
+    before it answers `BAD_RESPONSE` on the Path and Your weeks for a doctor with a set day. No screen can set a
+    day yet and no store build exists, so core and the learner web ship together from main; once a store build is
+    out, a change like this needs the app first.
+  - Free reading set above a daily time (30 free, 15 a day, a day set to 60; one setting, no release): the row
+    says "30 min for now.", the sentence names "30 min on Sun 20 Dec", Today says a long day, and Clear takes
+    that day with the rest, because the sentence it sits beside names it.
 - **A longer day is fixed when Today first lays it.** The first laying of a day set longer than the daily time
   (Today, the Path, the Library or the reminder job; never a preview) writes that day's minutes with `laid: true`,
   under the lock: the set minutes, or the limit when the doctor is not entitled then. From then on the day is those
@@ -390,8 +423,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   read on, and counts one that was (D-53). A day off still sends `recall`. No reminder goes out on it
   (engagement's `workOf`).
 - **The Path** carries `yourWeeks` (with the `version` a Clear sends). Its pace line reads "With your new weeks you
-  finish all 48 by 26 Dec, the day before your first mock." while a day of other minutes lies between today and
-  the finish; else "At 30 min a day …". One day before is "the day before" in both.
+  finish all 48 by 26 Dec, the day before your first mock." while a day laid at other minutes lies between today
+  and the finish; else "At 30 min a day …". One day before is "the day before" in both.
 - **Words** (`weeks-view.ts`): dates as weekday, day, month, no year. The Path's sentence holds two things, then
   "and N more". A row: label "Tue 15 to Thu 17 Dec", value "15 min a day" ("15 min" for one day, "Off"). The first
   row's small line: "Read first, from Sun 13 Dec" while that day is ahead, then "Read first".
@@ -409,8 +442,10 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   first; the Path moves at once; the same Apply sent twice; the refusals; two devices at once; the day off (nothing
   asked, no reminder, the rest mark); the short day (one topic, the chosen part first, never behind for the day
   off, the streak kept) beside a doctor who set nothing; Clear and Undo; a new daily time and a switch; a
-  subscriber's long days, the lapse (Undo of a Clear, a long day no screen laid, the day laid at the limit), buying
-  again at noon and a lapse at noon; a write with no profile; a row that does not read. Not held by a test: billing
+  subscriber's long days, the lapse (the cut rows and the foot, no sentence and a plain pace line, a Clear that
+  leaves the cut days and takes a short day beside them, a row's own Clear and its Undo, a long day no screen laid,
+  the day laid at the limit), buying again (the lines gone) and a lapse at noon; a write with no profile; a row
+  that does not read. Not held by a test: billing
   failing to answer (`WEEKS_ALLOWANCE_UNAVAILABLE`).
 - **Reviewed** (PR 86, a separate agent, `reviews/pr86-weeks-settings-review.md` in the project files): no HIGH; M1
   (an unlaid long day judged at its full minutes) and M2 (days pruned at a year while the plan still judged them)
@@ -422,9 +457,9 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
 - KNOWN LIMITS:
   - A longer day that a subscriber read on without opening Today, the Path or the Library that day (a reader left
     open) is judged as an ordinary day: lenient, never harsher than a screen showed.
-  - A longer day after a lapse still reads "60 min" in the Path's sentence and Me's row while Today lays it at the
-    limit, and the pace line can say "With your new weeks" for it. The words for a cut row are the design thread's
-    (asked 13 Dec).
+  - With "Read first" alone, or beside only cut days, the Path shows "Your weeks: Neurology first" and a Clear that
+    clears days only, so nothing she sees changes. That is how Clear behaves with "Read first" alone; the design
+    thread left it open (cut-day spec, "Open").
   - A store renewal that lands after the period's end: a long day laid in that gap is laid at the limit and stays
     there for the day. A grace for a plan that will renew is billing's to offer; not built.
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
