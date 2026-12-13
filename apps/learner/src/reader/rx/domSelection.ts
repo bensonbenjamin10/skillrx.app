@@ -154,6 +154,21 @@ export function focusIfLost(id: string): void {
   if (!at || at === document.body) document.getElementById(id)?.focus();
 }
 
+/**
+ * The keyboard's place when a message over the note went with the keyboard in it (its action was not taken, or was):
+ * the note, so Tab goes on from the reading and the scroll keys still work. Does nothing while the keyboard is on something.
+ */
+export function focusNoteIfLost(): void {
+  const at = document.activeElement;
+  const note = document.querySelector<HTMLElement>(NOTE);
+  if (!note || (at && at !== document.body)) return;
+  if (!note.hasAttribute('tabindex')) {
+    note.setAttribute('tabindex', '-1');
+    note.style.outline = 'none';
+  }
+  note.focus({ preventScroll: true });
+}
+
 /** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */
 export function rememberFocus(): () => void {
   const from = document.activeElement;

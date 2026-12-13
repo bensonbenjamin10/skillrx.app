@@ -1,17 +1,19 @@
 import { ApiCallError } from '@skillrx/api-client';
-import type { Block, SavedItem } from '@skillrx/contracts';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import type { Block, SavedItem, SavedLabel } from '@skillrx/contracts';
+import { savedLabelDot } from '@skillrx/tokens';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useOnline } from '../../network/useOnline';
-import { SAVE_COPY, targetOf, undoFault } from '../../saved/model';
+import { SAVE_COPY, savedSection, targetOf, undoFault, withItem } from '../../saved/model';
 import { savedPaletteOf } from '../../saved/palette';
 import { SaveSheet } from '../../saved/SaveSheet';
+import { useSavedList } from '../../saved/useSavedList';
 import { useSaveSheet } from '../../saved/useSaveSheet';
 import { useSession } from '../../session/context';
 import { FootToast } from '../FootToast';
 import type { NoteToasts } from '../noteToasts';
 import type { NoteToastLine } from '../NoteToast';
 import { useHighlighter } from '../marks/useHighlighter';
-import type { Picked } from '../rx/anchor';
+import { pickedKey, type Picked } from '../rx/anchor';
 import type { HighlightList } from '../rx/useHighlights';
 import type { NoteSelection } from '../rx/useNoteSelection';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
@@ -39,9 +41,11 @@ interface Args {
 /**
  * The selection pill's three actions in the reader (Decision Log D-63 and D-65; the pill's rules 19 and 23): Ask Rx
  * opens the conversation on the selected words; Highlight makes them the doctor's own highlight; Save section opens
- * the save sheet for the section they are in. Highlight and Save let go of the selection as they are taken, so what
- * answers ("Highlighted.", with Undo) stands alone where the pill was. Returns what the reader places: the pill slot's
- * content and the sheet.
+ * the save sheet for the section they are in. Highlight lets go of the selection as it is taken, so what answers
+ * ("Highlighted.", with Undo) stands alone where the pill was; Save keeps the selected words tinted under the sheet
+ * and lets go of them when it closes. The doctor's Saved list is read when the note opens and after each save, so the
+ * pill reads "Saved" on a section that is saved already. Returns what the reader places: the pill slot's content and
+ * the sheet.
  */
 export function useSelectionActions({ selection, asking, float, topic, version, blocks, list, toasts, onReload, onMarks }: Args) {
   const t = useReaderTheme();
@@ -58,22 +62,41 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
     [toasts, yieldSlot],
   );
   const done = useCallback(() => setLine(null), []);
+  // A new selection is the doctor moving on: the line standing where its pill comes goes (rules 14 and 22).
+  const { store } = selection;
+  useEffect(
+    () =>
+      store.subscribe(() => {
+        if (store.get()) setLine(null);
+      }),
+    [store],
+  );
 
   const highlight = useHighlighter({ slug: topic.slug, version, online, list, say, onReload, onMarks });
 
+  const saved = useSavedList();
   /** Undo after Remove: the item comes back as it was. A failure with no answer keeps the line, and its Undo. */
   const restore = useCallback(
     (item: SavedItem, limit: number, byKeys: boolean) => {
       say(null);
-      client.saved.restore({ id: item.id }).catch((e: unknown) => {
-        const { text, again } = undoFault(e instanceof ApiCallError ? e.code : 'BAD_RESPONSE', limit);
-        say({ kind: 'amber', text, action: again ? { label: 'Undo', onPress: (keys) => restore(item, limit, keys) } : undefined, stays: again, keys: byKeys && again });
-      });
+      client.saved.restore({ id: item.id }).then(
+        ({ item: back }) => saved.patch((l) => withItem(l, back)),
+        (e: unknown) => {
+          const { text, again } = undoFault(e instanceof ApiCallError ? e.code : 'BAD_RESPONSE', limit);
+          say({ kind: 'amber', text, action: again ? { label: 'Undo', onPress: (keys) => restore(item, limit, keys) } : undefined, stays: again, keys: byKeys && again });
+        },
+      );
     },
-    [client, say],
+    [client, saved, say],
   );
+  // "Saved to ● Night before." under a label, "Saved." with none (rule 13; "Open Saved" comes with Library › Saved).
   const sheet = useSaveSheet({
-    onSaved: useCallback((_item: SavedItem, _label: string | null, was: 'new' | 'changed') => say({ kind: 'toast', text: was === 'new' ? SAVE_COPY.saved : SAVE_COPY.changed }), [say]),
+    saved,
+    onSaved: useCallback(
+      (_item: SavedItem, label: SavedLabel | null, was: 'new' | 'changed') =>
+        say(was === 'changed' ? { kind: 'toast', text: SAVE_COPY.changed } : label ? { kind: 'toast', text: SAVE_COPY.savedTo, tail: { dot: savedLabelDot[label.colour], text: `${label.name}.` } } : { kind: 'toast', text: SAVE_COPY.saved }),
+      [say],
+    ),
     onRemoved: useCallback((item: SavedItem, limit: number) => say({ kind: 'toast', text: SAVE_COPY.removed, action: { label: 'Undo', onPress: (keys) => restore(item, limit, keys) } }), [say, restore]),
   });
 
@@ -86,16 +109,32 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
     [letGo, highlight],
   );
   const { start } = sheet;
+  /** The selection the save sheet is open on: its words stay tinted under the sheet, with no pill, until it closes. */
+  const [saving, setSaving] = useState<string | null>(null);
   const onSave = useCallback(
     (picked: Picked) => {
       const target = targetOf(topic, blocks, picked.anchor.block);
-      letGo();
-      if (!target) return;
+      if (!target) return letGo();
       // One thing at a time: a line still over the foot ("Saved.") goes as the sheet comes.
       say(null);
+      setSaving(pickedKey(picked.anchor));
       start(target);
     },
     [topic, blocks, letGo, say, start],
+  );
+  const sheetOpen = !!sheet.view;
+  useEffect(() => {
+    if (sheetOpen || saving === null) return;
+    setSaving(null);
+    letGo();
+  }, [sheetOpen, saving, letGo]);
+  const mine = saved.list;
+  const isSaved = useCallback(
+    (picked: Picked) => {
+      const target = mine ? targetOf(topic, blocks, picked.anchor.block) : null;
+      return !!target && !!mine && !!savedSection(mine, target);
+    },
+    [mine, topic, blocks],
   );
   const palette = useMemo(() => savedPaletteOf(t, readerButtons(t), readerQuietButtons(t)), [t]);
 
@@ -103,11 +142,11 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
     /** Over the foot of the note: what can be done with the selected words and, under it, what was done. */
     pill: (
       <>
-        <SelectionPill store={selection.store} quiet={asking.quiet} onAsk={asking.onAsk} onHighlight={onHighlight} onSave={onSave} onResize={selection.reread} onClear={letGo} />
+        <SelectionPill store={selection.store} quiet={saving ?? asking.quiet} onAsk={asking.onAsk} onHighlight={onHighlight} onSave={onSave} isSaved={isSaved} onResize={selection.reread} onClear={letGo} />
         {float.keep}
         <FootToast line={line} onDone={done} column={float.column} lift={float.lift} />
       </>
     ),
-    overlay: <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} palette={palette} />,
+    overlay: <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} palette={palette} />,
   };
 }

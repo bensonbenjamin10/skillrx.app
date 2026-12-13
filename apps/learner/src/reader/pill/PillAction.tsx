@@ -3,7 +3,7 @@ import { RxMark } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
-import { PILL_COPY, type PillActionKind, type PillWords } from './pillFit';
+import { PILL_COPY, PILL_SAVED, type PillActionKind, type PillWords } from './pillFit';
 import { PillIcon } from './PillIcon';
 
 const WEB = Platform.OS === 'web';
@@ -16,6 +16,8 @@ const fromKeyboard = (e: { target?: unknown }): boolean => {
 interface Props {
   kind: PillActionKind;
   words: PillWords;
+  /** Save, on a section that is saved already: it reads "Saved", with the ribbon filled. */
+  saved?: boolean;
   /** `byKeys`: pressed from the keyboard (the web). */
   onPress: (byKeys: boolean) => void;
 }
@@ -25,11 +27,11 @@ interface Props {
  * Rx mark and keeps its words; Highlight and Save section are an icon and a word, or the icon alone where the words
  * cannot fit. The pointer and the press lighten the action; the keyboard draws a white ring round it, inside the pill.
  */
-export function PillAction({ kind, words, onPress }: Props) {
+export function PillAction({ kind, words, saved, onPress }: Props) {
   const t = useReaderTheme();
   const [hovered, setHovered] = useState(false);
   const [ring, setRing] = useState(false);
-  const copy = PILL_COPY[kind];
+  const copy = saved ? PILL_SAVED : PILL_COPY[kind];
   const word = copy.words[words];
   const ask = kind === 'ask';
   return (
@@ -41,9 +43,9 @@ export function PillAction({ kind, words, onPress }: Props) {
       onHoverOut={() => setHovered(false)}
       onFocus={(e) => setRing(fromKeyboard(e))}
       onBlur={() => setRing(false)}
-      style={({ pressed }) => [styles.action, ask ? styles.ask : word ? styles.other : styles.icon, pressed ? { backgroundColor: t.floatPressed } : hovered ? { backgroundColor: t.floatLit } : null, ring && styles.ring, ring && ({ outlineColor: t.onFloat } as ViewStyle)]}
+      style={({ pressed }) => [styles.action, ask ? styles.ask : word ? (saved ? styles.saved : styles.other) : styles.icon, pressed ? { backgroundColor: t.floatPressed } : hovered ? { backgroundColor: t.floatLit } : null, ring && styles.ring, ring && ({ outlineColor: t.onFloat } as ViewStyle)]}
     >
-      {ask ? <RxMark size={28} tint={t.teal} onTint={t.onAccent} /> : <PillIcon kind={kind} tint={t.onFloat} />}
+      {ask ? <RxMark size={28} tint={t.teal} onTint={t.onAccent} /> : <PillIcon kind={kind} tint={t.onFloat} filled={saved} />}
       {word ? <Text style={[ask ? styles.askText : styles.text, { color: t.onFloat }]}>{word}</Text> : null}
     </Pressable>
   );
@@ -54,6 +56,8 @@ const styles = StyleSheet.create({
   // The mark is a circle in a round end: 8 px inside the action, as far from the end as from the top.
   ask: { paddingLeft: 8, paddingRight: 14 },
   other: { paddingHorizontal: 12 },
+  // "Saved" is a letter longer than "Save": 2 px less each side keeps the pill 15 px clear of a 360 px screen's edges.
+  saved: { paddingHorizontal: 10 },
   icon: { width: 44, justifyContent: 'center' },
   askText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   text: { fontFamily: font.uiMedium, fontSize: type.label.size, lineHeight: type.label.line },
