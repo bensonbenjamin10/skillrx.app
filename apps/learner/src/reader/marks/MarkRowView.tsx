@@ -1,0 +1,106 @@
+import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { useEffect, useRef, type ComponentRef } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { KeptTab } from '../rx/KeptTab';
+import { useReaderTheme } from '../theme';
+import { bodyLine, spokenRow, type MarkRow } from './markRows';
+
+const WEB = Platform.OS === 'web';
+type Focusable = { focus?: () => void; matches?: (selector: string) => boolean } | null;
+
+interface Props {
+  row: MarkRow;
+  /** The tab in the note opened My marks at this row, or its Remove was undone: it is edged for a moment. `keys`: the keyboard is put on it (the web). */
+  lit?: { keys: boolean } | null;
+  /** Opens the row's place in the note. */
+  onOpen: () => void;
+  /** `byKeys`: pressed from the keyboard (the web). */
+  onRemove: (byKeys: boolean) => void;
+}
+
+/**
+ * One row of My marks (boards PenMarksPhone and KeepLook, rules 10 to 12): where the mark came from and its section,
+ * then the mark itself. Words stand on the highlight's yellow; a whole thing is named by what it is, after the yellow
+ * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
+ * that says so. The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
+ * the row's.
+ */
+export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
+  const t = useReaderTheme();
+  const { body } = row;
+  const gone = body.kind !== 'words' && body.kind !== 'thing';
+  const openRef = useRef<ComponentRef<typeof View>>(null);
+  const removeRef = useRef<ComponentRef<typeof View>>(null);
+  const keys = !!lit?.keys;
+  useEffect(() => {
+    if (keys) ((row.opens ? openRef.current : removeRef.current) as Focusable)?.focus?.();
+  }, [keys, row.opens]);
+  const inside = (
+    <>
+      <Text style={[styles.heading, { color: t.muted }]}>{row.heading}</Text>
+      {body.kind === 'words' ? (
+        <Text style={[styles.line, { color: t.ink }]}>
+          <Text style={{ backgroundColor: t.keptWash }}>{body.text}</Text>
+        </Text>
+      ) : body.kind === 'thing' ? (
+        <View style={styles.thing}>
+          <View style={styles.tab}>
+            <KeptTab rx={row.rx} decor />
+          </View>
+          <Text style={[styles.line, styles.name, { color: t.ink }]}>
+            <Text style={styles.what}>{body.what}</Text> · {body.name}
+          </Text>
+        </View>
+      ) : (
+        <Text style={[styles.line, { color: t.ink }]}>{bodyLine(body)}</Text>
+      )}
+      {row.rxLine ? <Text style={[styles.rx, { color: t.secondary }]}>Rx: {row.rxLine}</Text> : null}
+    </>
+  );
+  return (
+    <View style={[styles.card, { backgroundColor: t.sheet, borderColor: lit ? t.keptEdge : t.sheetBorder }, gone && styles.dashed, lit && styles.lit]}>
+      {row.opens ? (
+        <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spokenRow(row)}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
+          {inside}
+        </Pressable>
+      ) : (
+        <View accessible accessibilityLabel={spokenRow(row)} style={styles.open}>
+          {inside}
+        </View>
+      )}
+      <Pressable
+        ref={removeRef}
+        accessibilityRole="button"
+        accessibilityLabel={`Remove: ${bodyLine(body)}`}
+        onPress={() => onRemove(WEB && !!(removeRef.current as Focusable)?.matches?.(':focus-visible'))}
+        style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+      >
+        <Text style={[styles.removeText, { color: t.tealText }]}>Remove</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** The card's padding, 12 above and below and 14 at the sides; "Remove" is a 44 px target whose word ends at the side's. */
+const PAD = 14;
+const PAD_TOP = 12;
+
+const styles = StyleSheet.create({
+  card: { borderWidth: 1, borderRadius: radius.lg },
+  dashed: { borderStyle: 'dashed' },
+  // The edge is 1 px wider while lit: the padding gives it back, so nothing in the row moves.
+  lit: { borderWidth: 2, margin: -1 },
+  open: { paddingVertical: PAD_TOP, paddingHorizontal: PAD, gap: 6, borderRadius: radius.lg - 1 },
+  // The heading's line ends clear of "Remove".
+  heading: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, paddingRight: 72 },
+  line: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  thing: { flexDirection: 'row', gap: 8 },
+  // The tab stands on the name's first line.
+  tab: { height: type.label.line, justifyContent: 'center' },
+  name: { flex: 1 },
+  what: { fontFamily: font.uiSemibold },
+  rx: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  remove: { position: 'absolute', top: PAD_TOP + type.small.line / 2 - touchTarget / 2, right: 0, height: touchTarget, minWidth: touchTarget, paddingHorizontal: PAD, alignItems: 'center', justifyContent: 'center' },
+  removeText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
+  pressed: { opacity: 0.6 },
+});

@@ -7,7 +7,7 @@ import { spokenLine } from './keep';
 import type { KeepRow as Row } from './useKeep';
 
 const WEB = Platform.OS === 'web';
-const LINKS = { keep: 'Keep them', again: 'Try again', undo: 'Undo' } as const;
+const LINKS = { keep: 'Keep them', again: 'Try again', undo: 'Undo', marks: 'My marks' } as const;
 /** The widest the line gets on the one-row strip, and the least it is squeezed to: it goes onto two lines, and gives way before the strip's title does. */
 const ONE_LINE_MAX = 268;
 const ONE_LINE_MIN = 150;
