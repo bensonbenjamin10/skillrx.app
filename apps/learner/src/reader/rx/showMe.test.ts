@@ -1,6 +1,6 @@
-import type { RxMark } from '@skillrx/contracts';
+import type { Block, RxMark, RxPart } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { at, back, held, litOf, next, pause, resume, setMoving, shown, stepsItself, stripOf } from './showMe';
+import { at, back, held, litOf, mediaAction, mediaStep, next, onMedia, pause, resume, setMoving, shown, stepAction, stepsItself, stripOf, wordsAt, type MediaStep } from './showMe';
 
 const mark = (n: number, label: string): RxMark => ({ n, block: `b${n}`, part: null, cell: null, range: [0, 5], label });
 const MARKS = [mark(2, 'The clue that points to cancer'), mark(1, 'The rash comes with each spike'), mark(3, 'Exclude infection and lymphoma first')];
@@ -12,7 +12,8 @@ describe('Show me: the walk through Rx’s marks', () => {
     expect(s.marks.map((m) => m.n)).toEqual([1, 2, 3]);
     expect(litOf(s)).toBeNull();
     expect(stripOf(s)).toMatchObject({ line: 'Rx is showing you', text: '3 places from this answer', walking: false, canMove: true });
-    expect(stripOf(shown('t', [mark(1, 'One')], false))).toMatchObject({ text: '1 place from this answer', canMove: false });
+    // One place is named, not counted.
+    expect(stripOf(shown('t', [mark(1, 'One')], false))).toMatchObject({ text: 'One', canMove: false });
   });
 
   it('starts at the first step, or at the number tapped', () => {
@@ -103,5 +104,58 @@ describe('Show me: the walk through Rx’s marks', () => {
     }
     expect(steps).toBe(20);
     expect(litOf(next(s))).toBe(22);
+  });
+});
+
+const FILM = { id: 'b-film', type: 'labelled-image', labels: [{ id: 'l-lobe', text: 'Consolidation, right upper lobe' }, { id: 'l-fissure', text: 'Horizontal fissure: the sharp lower border' }] } as unknown as Block;
+const LABEL: RxPart = { type: 'label', block: 'b-film', label: 'l-fissure', text: 'Horizontal fissure: the sharp lower border' };
+const CLIP: RxPart = { type: 'clip', block: 'b-echo', title: 'Finding a vegetation on echo', chapter: { id: 'c2', number: 2, title: 'Finding a vegetation' }, from: 42, to: 90, durationSec: 372 };
+const label = mediaStep([LABEL], [FILM]) as Extract<MediaStep, { kind: 'label' }>;
+const clip = mediaStep([{ type: 'point', text: 'Watch the leaflet.', mark: 1 }, CLIP], []) as Extract<MediaStep, { kind: 'clip' }>;
+
+describe('Show me: the picture label or video part an answer points at', () => {
+  it('names a label by its number on the picture, and a video part by its chapter and times', () => {
+    expect(label).toEqual({ kind: 'label', block: 'b-film', label: 'l-fissure', text: 'Label 2, Horizontal fissure' });
+    expect(clip).toEqual({ kind: 'clip', block: 'b-echo', chapter: 'c2', from: 42, to: 90, text: 'Finding a vegetation, 0:42 to 1:30' });
+    // Without a chapter the video's own title; a label whose picture is not shown keeps its words.
+    expect(mediaStep([{ ...CLIP, chapter: null }], [])).toMatchObject({ chapter: null, text: 'Finding a vegetation on echo, 0:42 to 1:30' });
+    expect(mediaStep([LABEL], [])).toMatchObject({ text: 'Horizontal fissure: the sharp lower border' });
+    expect(mediaStep([{ type: 'text', text: 'Only words.' }], [FILM])).toBeNull();
+  });
+
+  it('is the whole show when the answer marked no lines: one step, named, with no switch', () => {
+    const s = shown('t', [], false, label);
+    expect(stripOf(s)).toMatchObject({ line: 'Rx is showing you', text: 'Label 2, Horizontal fissure', walking: false, canMove: false, marks: false });
+    const w = at(s);
+    expect(stripOf(w)).toMatchObject({ line: 'Rx is showing you · 1 of 1', text: 'Label 2, Horizontal fissure', left: 'back', right: 'done' });
+    expect(onMedia(w)).toBe(true);
+    expect(next(w)).toBe(w);
+  });
+
+  it('comes after the marks, as the walk’s last step, and no mark is lit on it', () => {
+    const s = next(next(next(at(shown('t', MARKS, false, clip)))));
+    expect(stripOf(s)).toMatchObject({ line: 'Rx is showing you · 4 of 4', text: 'Finding a vegetation, 0:42 to 1:30', right: 'done' });
+    expect(litOf(s)).toBe(0);
+    expect(wordsAt(s)).toBe('Finding a vegetation, 0:42 to 1:30');
+    expect(onMedia(back(s))).toBe(false);
+    expect(litOf(back(s))).toBe(3);
+    expect(stripOf(shown('t', MARKS, false, clip))).toMatchObject({ text: '4 places from this answer', canMove: true, marks: true });
+  });
+
+  it('a mark is brought into view; so is a label, which is lit by its own action', () => {
+    expect(stepAction(at(shown('t', MARKS, false, label)))).toEqual({ name: 'reader.open', input: { anchor: { block: 'b1', range: [0, 5] } } });
+    expect(stepAction(at(shown('t', [], false, label)))).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-film', part: 'l-fissure' } } });
+    expect(mediaAction(label)).toEqual({ name: 'image.showLabel', input: { anchor: { block: 'b-film', part: 'l-fissure' } } });
+    expect(stepAction(shown('t', [], false, label))).toBeNull();
+  });
+
+  it('a video part plays when the doctor took the step; when Rx took it by itself it is only brought into view', () => {
+    const tapped = at(shown('t', [], false, clip));
+    expect(stepAction(tapped)).toEqual({ name: 'media.playRange', input: { anchor: { block: 'b-echo', part: 'c2' }, from: 42, to: 90 } });
+    const byItself = next(at(shown('t', [mark(1, 'One')], true, clip)), true);
+    expect(onMedia(byItself)).toBe(true);
+    expect(stepAction(byItself)).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-echo' } } });
+    // Rx has nowhere further to go by itself.
+    expect(stepsItself(byItself)).toBe(false);
   });
 });

@@ -1,10 +1,12 @@
 import type { Block } from '@skillrx/contracts';
-import { font, type } from '@skillrx/tokens';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useOnline } from '../../../../network/useOnline';
+import { useRxClip } from '../../../rx/select';
 import { useReaderTheme } from '../../../theme';
 import { PageRef } from '../../PageRef';
+import { CueChip } from './CueChip';
 import { usePictureWidth } from '../usePictureWidth';
 import { VideoChapters } from './VideoChapters';
 import { useVideoLinks } from './VideoLinks';
@@ -22,6 +24,7 @@ type VideoBlock = Extract<Block, { type: 'video' }>;
  * A video in the note (boards "Reader with media: video" and "YouTube video"): the poster with its length, the title and
  * one meta line, the credit, the chapters and the transcript. It plays in place, 16:9 at the picture's width; a play
  * link in the text or a chapter plays its range. A YouTube video plays in YouTube's own player and says it may show ads.
+ * While Rx shows a part of it (`media.playRange`), the player offers that part and says which.
  */
 export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: string | null }) {
   const t = useReaderTheme();
@@ -71,10 +74,22 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   useEffect(() => {
     if (!request || request.n <= seen.current) return;
     seen.current = request.n;
-    if (request.link.block === block.id) play(rangeOf(request.link, block.chapters));
+    if (request.link.block !== block.id) return;
+    if (request.stop) {
+      tap.current += 1;
+      setPlaying(null);
+    } else play(rangeOf(request.link, block.chapters));
   }, [request, block.id, block.chapters, play]);
 
+  // The part Rx's answer points at (boards Rx2VideoWeb, Rx2VideoPhone): the player offers that part, says so on the
+  // picture and under it, and "Whole video" plays it all. Rx never starts it: the doctor does.
+  const cue = useRxClip(block.id);
+  const part = cue ? `${clock(cue.from)} to ${clock(cue.to)}` : null;
+  const cueChapter = cue?.chapter ? block.chapters.findIndex((c) => c.id === cue.chapter) + 1 : 0;
+  const onCue = !!cue && (!playing || (playing.range.start === cue.from && playing.range.end === cue.to));
+
   const length = clock(block.durationSec);
+  const cueLine = part ? `${cueChapter > 0 ? `Chapter ${cueChapter} · ` : ''}${part} of ${clock(block.durationSec)}` : null;
   const meta = youtube ? `${length} · ${block.source.author ? `${block.source.author} on YouTube` : 'On YouTube'} (may show ads) · ` : problem === 'offline' ? `Video · ${length}` : `Video · ${length} · captions and transcript`;
   const open = transcript.state.status === 'open' || transcript.state.status === 'loading';
   return (
@@ -83,11 +98,23 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         {playing && g.grant ? (
           <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} />
         ) : (
-          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} onPlay={() => play({ start: 0, end: null })} />
+          <VideoPoster width={width} height={height} title={block.title} durationSec={block.durationSec} poster={poster} youtube={youtube} problem={problem} part={part} onPlay={() => play(cue ? { start: cue.from, end: cue.to } : { start: 0, end: null })} />
         )}
+        {onCue && part && !problem ? <CueChip part={part} youtube={youtube} /> : null}
       </View>
+      {cueLine ? (
+        <View style={[styles.cueHead, { paddingHorizontal: inset }]}>
+          <View style={styles.cueWords}>
+            <Text style={[styles.title, { color: t.ink }]}>{block.title}</Text>
+            <Text style={[styles.meta, { color: t.muted }]}>{cueLine}</Text>
+          </View>
+          <Pressable accessibilityRole="button" accessibilityLabel="Play the whole video" disabled={problem === 'offline'} onPress={() => play({ start: 0, end: null })} style={styles.whole}>
+            <Text style={[styles.wholeText, { color: problem === 'offline' ? t.muted : t.tealText }]}>Whole video</Text>
+          </Pressable>
+        </View>
+      ) : null}
       <View style={[styles.head, { paddingHorizontal: inset }]}>
-        <Text style={[styles.title, { color: t.ink }]}>{block.title}</Text>
+        {cueLine ? null : <Text style={[styles.title, { color: t.ink }]}>{block.title}</Text>}
         <Text style={[styles.meta, { color: t.muted }]}>
           {meta}
           {youtube ? (
@@ -114,6 +141,10 @@ const styles = StyleSheet.create({
   figure: { gap: 8 },
   frame: { borderRadius: 14, overflow: 'hidden', backgroundColor: '#000000' },
   head: { gap: 2 },
+  cueHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  cueWords: { flex: 1, minWidth: 0, gap: 2 },
+  whole: { minHeight: touchTarget, justifyContent: 'center', paddingLeft: 8 },
+  wholeText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: 22 },
   meta: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: 20 },
   inlineLink: { fontFamily: font.uiSemibold },

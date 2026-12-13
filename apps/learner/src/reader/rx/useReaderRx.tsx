@@ -1,11 +1,8 @@
-import type { RxSource } from '@skillrx/contracts';
+import type { Block, RxSource } from '@skillrx/contracts';
 import { useReaderLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { RefObject } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
-import type { OverlayMark } from '../../actions/surface';
-import type { Dispatcher } from '../../actions/dispatcher';
 import { useOnline } from '../../network/useOnline';
 import { useReaderTheme } from '../theme';
 import { anchorKey, pickedKey, type Picked } from './anchor';
@@ -14,15 +11,16 @@ import { AskRxSheet } from './AskRxSheet';
 import { carry } from './carry';
 import { blockCopy, clearSelection, focusIn, partText, readSelection, tintSelection, watchEscape, watchSelection, watchWheel } from './domSelection';
 import { RxBackBar, type Aside } from './RxBackBar';
+import { RxNoteContext } from './RxNote';
 import { RxShowFoot } from './RxShowFoot';
 import { RxStripWide } from './RxStripWide';
-import type { RxSelect } from './select';
+import type { RxClipCue, RxSelect } from './select';
 import { SelectionBar } from './SelectionBar';
 import { createSelectionStore } from './selectionStore';
-import { litOf, markAt, RX_STRIP_ID, stripOf } from './showMe';
+import { litOf, RX_STRIP_ID, stripOf, wordsAt } from './showMe';
 import { useAskRx } from './useAskRx';
 import { useShowMe } from './useShowMe';
-import type { Measure } from '../useReaderActions';
+import type { ReaderActions } from '../useReaderActions';
 
 const WEB = Platform.OS === 'web';
 
@@ -31,9 +29,10 @@ interface Args {
   /** The version of the note on screen. */
   version: number;
   /** The blocks this doctor is shown, in order. */
+  blocks: readonly Block[];
   ids: readonly string[];
   /** The note's actions (ADR-0009): every move of the screen and every mark of Rx's goes through its dispatcher. */
-  actions: { dispatcher: Dispatcher; marks: readonly OverlayMark[]; place: (key: string, measure: Measure | null) => void; noteRef: RefObject<unknown> };
+  actions: ReaderActions;
   /** Ask Rx is about to open on this block (`beside`: as the side panel, which moves the column). */
   onOpen: (blockId: string, beside: boolean) => void;
   /** Loads the note again ("Ask again on the new note"). */
@@ -48,7 +47,7 @@ interface Args {
  * strip that walks the doctor through them. The reader places what this returns and tells it of scrolls and touches;
  * it keeps the reader's own render out of the selection's way. Whatever moves the note here is an action (ADR-0009).
  */
-export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, covered }: Args) {
+export function useReaderRx({ slug, version, blocks, ids, actions, onOpen, onReload, covered }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
@@ -61,17 +60,23 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
   // A phone's sheet steps aside while the doctor looks at a section an answer came from: its name, until they go back.
   const [aside, setAside] = useState<Aside | null>(null);
   const { dispatcher } = actions;
-  const sm = useShowMe({ dispatcher, convo: rx.convo, version, beside: frame !== 'sheet' });
+  const sm = useShowMe({ dispatcher, convo: rx.convo, version, blocks, beside: frame !== 'sheet' });
   const { show } = sm;
   const walking = !!show && show.step !== null;
   const { start: startShow } = sm;
   /** A number of Rx's in the note was tapped: that step, of the answer on show. */
   const onMark = useCallback((n: number) => void (show && startShow(show.turn, n)), [show, startShow]);
   const lit = litOf(show);
-  const select = useMemo<RxSelect>(() => ({ store, asked, tint: t.tealTint, marks: actions.marks, lit, onMark, place: actions.place }), [store, asked, t.tealTint, actions.marks, lit, onMark, actions.place]);
+  // The part of the note's video Rx is showing: its player offers that part for as long as the show lasts.
+  const media = show?.media ?? null;
+  const clip = useMemo<RxClipCue | null>(() => (media?.kind === 'clip' ? { block: media.block, chapter: media.chapter, from: media.from, to: media.to } : null), [media]);
+  const select = useMemo<RxSelect>(
+    () => ({ store, asked, tint: t.tealTint, marks: actions.marks, labels: actions.labels, clip, lit, onMark, place: actions.place }),
+    [store, asked, t.tealTint, actions.marks, actions.labels, clip, lit, onMark, actions.place],
+  );
   // A phone's sheet steps aside for the walk. When the walk has ended (Done, Stop) the bar that brings the answer back
   // names the question it answers; the marks, and so the step's words, are gone.
-  const stepLabel = show ? (markAt(show)?.label ?? null) : null;
+  const stepLabel = show ? wordsAt(show) : null;
   const walked = useRef<string | null>(null);
   const turns = rx.convo?.turns;
   useEffect(() => {
@@ -196,8 +201,29 @@ export function useReaderRx({ slug, version, ids, actions, onOpen, onReload, cov
   }, [store]);
 
   const c = rx.convo;
+  const note = useMemo(() => ({ slug, blocks }), [slug, blocks]);
   const surface = c ? (
-    <AskRx frame={frame} convo={c} version={version} online={online} onDraft={rx.setDraft} onAsk={rx.ask} onStop={rx.stop} onRetry={rx.retry} onReport={rx.report} marksOf={sm.marksOf} onShow={startShow} onSource={go} onReload={reload} onClose={close} />
+    <RxNoteContext.Provider value={note}>
+      <AskRx
+        frame={frame}
+        convo={c}
+        version={version}
+        online={online}
+        onDraft={rx.setDraft}
+        onAsk={rx.ask}
+        onStop={rx.stop}
+        onRetry={rx.retry}
+        onReport={rx.report}
+        marksOf={sm.marksOf}
+        mediaOf={sm.mediaOf}
+        played={sm.played}
+        onPlay={sm.play}
+        onShow={startShow}
+        onSource={go}
+        onReload={reload}
+        onClose={close}
+      />
+    </RxNoteContext.Provider>
   ) : null;
   /** Done or Stop on the strip: beside the note the strip goes, and the web's keyboard goes back to Ask Rx rather than nowhere. */
   const endShow = useCallback(() => {

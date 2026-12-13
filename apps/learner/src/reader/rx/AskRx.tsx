@@ -11,6 +11,7 @@ import { RxHeader } from './RxHeader';
 import { RxOpeners } from './RxOpeners';
 import { RxQuote } from './RxQuote';
 import { RxTurn } from './RxTurn';
+import type { MediaStep } from './showMe';
 import { useTicker } from './useTicker';
 
 const WEB = Platform.OS === 'web';
@@ -37,6 +38,12 @@ export interface AskRxProps {
   onReport: (askId: string) => void;
   /** The marks of a turn's answer that can be drawn in the note as it is shown. */
   marksOf: (turn: Turn) => readonly RxMark[];
+  /** The picture label or video part of a turn's answer that the note, as shown, can show. */
+  mediaOf: (turn: Turn) => MediaStep | null;
+  /** The turn whose video part was started in the note. */
+  played: string | null;
+  /** "Play in your note": that turn's video part plays in the note's own player. */
+  onPlay: (askId: string) => void;
   /** "Show me", or a tapped number of that turn's answer. */
   onShow: (askId: string, n?: number) => void;
   onSource: (s: RxSource, askId: string) => void;
@@ -49,7 +56,7 @@ export interface AskRxProps {
  * Rx2AnswerPortrait, Rx2States): the header, the conversation, and under it either Stop while Rx reads or the composer
  * with Rx's two "Ask next" questions. One surface in three frames. It decides nothing: the server answers and counts.
  */
-export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, onRetry, onReport, marksOf, onShow, onSource, onReload, onClose }: AskRxProps) {
+export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, onRetry, onReport, marksOf, mediaOf, played, onPlay, onShow, onSource, onReload, onClose }: AskRxProps) {
   const t = useReaderTheme();
   const gutter = useSheetLayout().gutter;
   const last = convo.turns[convo.turns.length - 1];
@@ -107,6 +114,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
               now={now}
               wide={frame !== 'sheet'}
               marks={marksOf(turn).map((m) => m.n)}
+              media={{ step: mediaOf(turn), card: frame === 'sheet', playing: played === turn.askId, onPlay: () => onPlay(turn.askId) }}
               onShow={(n) => onShow(turn.askId, n)}
               onSource={(s) => onSource(s, turn.askId)}
               onRetry={onRetry}

@@ -49,7 +49,7 @@ export function RxStrip({ view, moving, docked, onBack, onNext, onStop, onPause,
           <Switch value={moving} onValueChange={onMoving} accessibilityLabel="Let Rx move the screen" colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
         </View>
       ) : null}
-      <Text style={[styles.goes, { color: t.muted, borderColor: t.sheetBorder }]}>Marks go when you finish.</Text>
+      {view.marks ? <Text style={[styles.goes, { color: t.muted, borderColor: t.sheetBorder }]}>Marks go when you finish.</Text> : null}
     </View>
   );
 }

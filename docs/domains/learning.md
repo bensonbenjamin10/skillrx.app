@@ -547,6 +547,26 @@ last 200 events and their inverses, and never lets go of a mark that is still dr
 R1-22), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
 callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.
 
+**Answers with a picture or a video** (R1-50; ADR-0009 section 6a; boards Rx2PicturePhone, Rx2PictureTablet,
+Rx2VideoPhone, Rx2VideoWeb, Rx2States2; `reader/rx/showMe.ts` `mediaStep`, `RxClipCard`, `RxClipRow`,
+`reader/placeKind.ts`, `blocks/media/LabelPins.tsx`, `video/VideoView.tsx`, `video/CueChip.tsx`). An answer carries at
+most one `label` or `clip` part, and it points into the open note. It becomes the walk's last step, after the marks
+(`Show.media`); an answer with no marks and one such part still offers "Show me". The app asks the dispatcher first
+(`dispatcher.check`): a label or a video that is not in the note the doctor has is said in words instead
+(`partInWords`), and is no step. **A label:** Rx lights it on the note's own picture through `image.showLabel` (a teal
+pin with a halo and an "Rx" tag; its legend row tinted), at once beside the note, at "Show me" on a phone; the strip
+names it ("Label 2, Horizontal fissure"); the step is a `reader.open` at the label. "Test me" does not hide a lit
+label. Done, Stop, a new question or closing Ask Rx un-lights it. **A video part:** on a phone the answer carries the
+part as a card under its first line (the poster, the chip "Plays 0:42 to 1:30", the part drawn on a bar, the title,
+"Chapter 2 · 0:42 to 1:30 of 6:12", "Whole video") and it plays in the sheet with its own play grant; beside the note
+the answer carries a row, "Play in your note", and the note's own player plays the part in place (`media.playRange`)
+with the chip on it, pauses at the part's end, and offers "Whole video". "Show me" on a phone steps the sheet aside
+and plays the part in the note; one video plays at a time. Rx never starts a video by itself: with "Let Rx move the
+screen" on, its step at a video only brings it into view, and a step the doctor takes plays it. Stop, Done or closing
+Ask Rx stops the video. A grant that fails shows "The video won’t load right now. Here is the answer in words." and
+"Try again"; offline uses the video's own words. A show with no marks has no "Marks go when you finish." line.
+**Not built:** "Check me" and "More" (slice 5), "Keep them".
+
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):
 Today's session lists Recall first while cards are due → "Start with recall" reads `GET /v1/recall/today` in place
 ("Starting…") and opens `/recall` with the first card already there (under Start a quiet link, "Skip to the note",

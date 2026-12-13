@@ -142,6 +142,16 @@ Rx's **Show me**, not recall's re-read chips:
   answer's `marks`, which the server has already validated against the version the doctor reads). LEDGER R1-49.
 - **Pausing.** A tap, a click or the wheel on the note pauses Rx's own stepping. Scrolling with the keyboard does not
   yet.
+- **Pictures and video (R1-50).** `image.showLabel` and `media.playRange` are in the registry and the dispatcher, for
+  Ask Rx's answers. `image.showLabel` takes a label's anchor (block and part) and only lights it: it does not scroll,
+  and its inverse un-lights it; bringing the picture into view is a `reader.open` at the same anchor. It has no "hide"
+  input yet (the table in section 1): nothing calls for one. `media.playRange` takes the video's anchor (the chapter as
+  its part, when the range is one) and `from`/`to` in seconds; its inverse stops the video and leaves the screen where
+  it is, because the doctor may have read on. A handler is refused with `ACTION_REFUSED_ANCHOR` when the place is not
+  a label or not a video. **Rx never starts a video by itself:** while Rx moves the screen its step at a video is a
+  `reader.open` that brings the video into view; `media.playRange` runs only on a step or a tap of the doctor's own
+  (origin `rx` without `auto`, or the doctor). A lit label counts as drawn: the event log never lets go of its inverse
+  while it is lit.
 
 ### 7. Content pipeline changes
 

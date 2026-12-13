@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useSyncExternalStore } from 'react';
 import { Platform, type GestureResponderEvent, type TextProps } from 'react-native';
-import type { OverlayMark } from '../../actions/surface';
+import type { LitLabel, OverlayMark } from '../../actions/surface';
 import type { Measure } from '../useReaderActions';
 import { anchorKey, pickedFrom, type PartAnchor } from './anchor';
 import { litRows, marksOn, type PartMark } from './noteMarks';
@@ -15,10 +15,23 @@ export interface RxSelect {
   /** Rx's marks on the note (the overlay), and the number of the one that is lit; null: every one is. */
   marks: readonly OverlayMark[];
   lit: number | null;
+  /** The labels Rx has lit on the note's pictures. */
+  labels: readonly LitLabel[];
+  /** The part of a video of the note that Rx's answer points at, while Rx is showing it: its player offers that part. */
+  clip: RxClipCue | null;
   /** A mark's number in the note was tapped: Rx shows that step. */
   onMark: (n: number) => void;
   /** A mark's number says where it is on screen while it is drawn (`markKey`), so the reader can scroll to it. */
   place: (key: string, measure: Measure | null) => void;
+}
+
+/** A part of a video, in seconds, as Rx's answer names it. */
+export interface RxClipCue {
+  block: string;
+  /** The chapter it is, when it is one. */
+  chapter: string | null;
+  from: number;
+  to: number;
 }
 
 /** Set by the reader round the note. Outside it (a recall card, an explanation) text is not selectable for Ask Rx. */
@@ -81,4 +94,16 @@ export function useLitRows(blockId: string): ReturnType<typeof litRows> {
   const marks = c?.marks;
   const lit = c?.lit ?? null;
   return useMemo(() => (marks && marks.length > 0 ? litRows(blockId, marks, lit) : NO_ROWS), [blockId, marks, lit]);
+}
+
+/** The label of the picture `blockId` that Rx has lit; null when none is. */
+export function useRxLabel(blockId: string): string | null {
+  const labels = useContext(RxSelectContext)?.labels;
+  return labels?.find((l) => l.block === blockId)?.label ?? null;
+}
+
+/** The part of the video `blockId` that Rx is showing; null when it is not this video, or Rx is showing nothing. */
+export function useRxClip(blockId: string): RxClipCue | null {
+  const clip = useContext(RxSelectContext)?.clip ?? null;
+  return clip?.block === blockId ? clip : null;
 }

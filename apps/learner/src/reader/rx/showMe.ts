@@ -1,19 +1,46 @@
-import { RX_AUTO_STEPS_MAX, type Action, type ActionOrigin, type RxAnchor, type RxMark } from '@skillrx/contracts';
+import { RX_AUTO_STEPS_MAX, type Action, type ActionOrigin, type Block, type RxAnchor, type RxMark, type RxPart } from '@skillrx/contracts';
+import { clock } from '../blocks/media/video/videoTime';
 
 /**
- * "Show me" (boards Rx2ShowPhone, Rx2ShowTablet, Rx2States2; ADR-0009): Rx's marks of one answer on the note, and the
- * walk through them one step at a time. Rx suggests and the doctor taps Next step; Rx steps by itself only while "Let
- * Rx move the screen" is on, and a tap on the note pauses it. Pure: `useShowMe` keeps it and acts through the dispatcher.
+ * "Show me" (boards Rx2ShowPhone, Rx2ShowTablet, Rx2PicturePhone, Rx2VideoWeb, Rx2States2; ADR-0009): Rx's marks of
+ * one answer on the note, the one picture label or part of a video it points at, and the walk through them one step at
+ * a time. Rx suggests and the doctor taps Next step; Rx steps by itself only while "Let Rx move the screen" is on, and
+ * a tap on the note pauses it. Pure: `useShowMe` keeps it and acts through the dispatcher.
  */
 /** The element id of Rx's strip under the note (and of the bar that takes its place on a phone): the web's keyboard is put there. */
 export const RX_STRIP_ID = 'rx-strip';
 
+/**
+ * The label of the note's picture, or the part of its video, that an answer points at: the walk's last step, after the
+ * marks. `text`: the strip's line for it ("Label 2, Horizontal fissure", "Finding a vegetation, 0:42 to 1:30").
+ */
+export type MediaStep = { kind: 'label'; block: string; label: string; text: string } | { kind: 'clip'; block: string; chapter: string | null; from: number; to: number; text: string };
+
+/** "0:42 to 1:30". */
+export const span = (from: number, to: number): string => `${clock(from)} to ${clock(to)}`;
+
+/** The media step of an answer's parts, read against the note's blocks (a label is called by its number on the picture). An answer has at most one. */
+export function mediaStep(parts: readonly RxPart[], blocks: readonly Block[]): MediaStep | null {
+  for (const p of parts) {
+    if (p.type === 'label') {
+      const b = blocks.find((x) => x.id === p.block);
+      const i = b?.type === 'labelled-image' ? b.labels.findIndex((l) => l.id === p.label) : -1;
+      // A label written "Name: what it shows" is called by its name; the picture's own row says the rest.
+      return { kind: 'label', block: p.block, label: p.label, text: i < 0 ? p.text : `Label ${i + 1}, ${p.text.split(': ')[0]}` };
+    }
+    if (p.type === 'clip') return { kind: 'clip', block: p.block, chapter: p.chapter?.id ?? null, from: p.from, to: p.to, text: `${p.chapter?.title ?? p.title}, ${span(p.from, p.to)}` };
+  }
+  return null;
+}
+
 export interface Show {
   /** The ask whose answer these marks are from. */
   turn: string;
-  /** The marks drawn in the note, in the order of their numbers. Never empty. */
+  /** The marks drawn in the note, in the order of their numbers. */
   marks: readonly RxMark[];
-  /** The step Rx is on (an index into `marks`); null while the marks are only shown and the walk has not started. */
+  /** The picture label or video part shown after the marks. With no marks, it is the whole show. */
+  media: MediaStep | null;
+  /** The step Rx is on (the marks in order, then the media); null while they are only shown and the walk has not started. */
   step: number | null;
   /** "Let Rx move the screen" is on. */
   moving: boolean;
@@ -24,7 +51,10 @@ export interface Show {
   auto: boolean;
 }
 
-export const shown = (turn: string, marks: readonly RxMark[], moving: boolean): Show => ({ turn, marks: [...marks].sort((a, b) => a.n - b.n), step: null, moving, paused: false, moved: 0, auto: false });
+export const shown = (turn: string, marks: readonly RxMark[], moving: boolean, media: MediaStep | null = null): Show => ({ turn, marks: [...marks].sort((a, b) => a.n - b.n), media, step: null, moving, paused: false, moved: 0, auto: false });
+
+/** How many steps the walk has. */
+export const steps = (s: Show): number => s.marks.length + (s.media ? 1 : 0);
 
 /**
  * The walk at the mark numbered `n` (the first when it is not one of these): "Show me", or a tapped number. From no
@@ -35,7 +65,7 @@ export function at(s: Show, n?: number): Show {
   return { ...s, step: Math.max(0, i), paused: false, auto: false, moved: s.step === null ? 0 : s.moved };
 }
 
-const last = (s: Show): boolean => s.step !== null && s.step >= s.marks.length - 1;
+const last = (s: Show): boolean => s.step !== null && s.step >= steps(s) - 1;
 
 /** The next step; `byRx`: Rx took it by itself. The last step stays the last. */
 export const next = (s: Show, byRx = false): Show => (s.step === null || last(s) ? s : { ...s, step: s.step + 1, moved: s.moved + (byRx ? 1 : 0), auto: byRx });
@@ -54,9 +84,13 @@ export const resume = (s: Show): Show => ({ ...s, paused: false });
 /** Rx takes the next step by itself now: the switch is on, nothing paused it, there is a next step, and it has not moved too often. */
 export const stepsItself = (s: Show): boolean => s.moving && !s.paused && s.step !== null && !last(s) && s.moved < RX_AUTO_STEPS_MAX;
 
-/** The number of the mark that is lit: the step Rx is on; null while every mark is (no walk). */
-export const litOf = (s: Show | null): number | null => (s && s.step !== null ? s.marks[s.step]!.n : null);
-export const markAt = (s: Show): RxMark | null => (s.step === null ? null : s.marks[s.step]!);
+/** The number of the mark that is lit: the step Rx is on; null while every mark is (no walk); 0 on the media step (no mark is). */
+export const litOf = (s: Show | null): number | null => (s && s.step !== null ? (s.marks[s.step]?.n ?? 0) : null);
+export const markAt = (s: Show): RxMark | null => (s.step === null ? null : (s.marks[s.step] ?? null));
+/** The walk is on the picture label or the video part. */
+export const onMedia = (s: Show): boolean => s.step !== null && s.step >= s.marks.length && !!s.media;
+/** The words of the step Rx is on. */
+export const wordsAt = (s: Show): string | null => (s.step === null ? null : (s.marks[s.step]?.label ?? s.media?.text ?? null));
 
 export interface StripView {
   /** The quiet top line: "Rx is showing you · 2 of 3", "Paused · 2 of 3", or "Rx is showing you" before the walk. */
@@ -69,22 +103,27 @@ export interface StripView {
   right: 'next' | 'done';
   /** "Let Rx move the screen" is offered: there is more than one step. */
   canMove: boolean;
+  /** Rx drew marks in the note: they go at the end. A lit label or a playing part is not a mark. */
+  marks: boolean;
 }
 
 /** What the strip says and offers for a show, the same at every size. */
 export function stripOf(s: Show): StripView {
-  const n = s.marks.length;
+  const n = steps(s);
   const canMove = n > 1;
-  if (s.step === null) return { line: 'Rx is showing you', text: `${n} ${n === 1 ? 'place' : 'places'} from this answer`, walking: false, left: 'back', right: 'next', canMove };
+  const marks = s.marks.length > 0;
+  // One place is named; several are counted.
+  if (s.step === null) return { line: 'Rx is showing you', text: n === 1 ? (s.marks[0]?.label ?? s.media!.text) : `${n} places from this answer`, walking: false, left: 'back', right: 'next', canMove, marks };
   const end = last(s);
   const waits = s.moving && s.paused && !end;
   return {
     line: `${waits ? 'Paused' : 'Rx is showing you'} · ${s.step + 1} of ${n}`,
-    text: s.marks[s.step]!.label,
+    text: wordsAt(s) ?? '',
     walking: true,
     left: !s.moving || end ? 'back' : s.paused ? 'resume' : 'pause',
     right: end ? 'done' : 'next',
     canMove,
+    marks,
   };
 }
 
@@ -93,5 +132,23 @@ export const anchorOf = (m: RxMark): RxAnchor => ({ block: m.block, ...(m.part ?
 /** Rx draws a mark on the overlay (`reader.highlight`), and shows the doctor where it is (`reader.open`). */
 export const highlightOf = (m: RxMark): Action => ({ name: 'reader.highlight', input: { anchor: anchorOf(m), n: m.n, label: m.label.slice(0, 200) } });
 export const openOf = (m: RxMark): Action => ({ name: 'reader.open', input: { anchor: anchorOf(m) } });
+/** Rx lights the label on the note's own picture (`image.showLabel`). */
+export const lightOf = (m: Extract<MediaStep, { kind: 'label' }>): Action => ({ name: 'image.showLabel', input: { anchor: { block: m.block, part: m.label } } });
+/** Rx plays the part in the note's own video (`media.playRange`). */
+export const playOf = (m: Extract<MediaStep, { kind: 'clip' }>): Action => ({ name: 'media.playRange', input: { anchor: { block: m.block, ...(m.chapter ? { part: m.chapter } : {}) }, from: m.from, to: m.to } });
+/** What an answer's media step needs the note to allow, to be shown at all. */
+export const mediaAction = (m: MediaStep): Action => (m.kind === 'label' ? lightOf(m) : playOf(m));
+/**
+ * What shows the step Rx is on: a mark or a label is brought into view; a part of a video plays in place when the
+ * doctor took the step, and is only brought into view when Rx took it by itself (Rx never starts sound unasked).
+ */
+export function stepAction(s: Show): Action | null {
+  const m = markAt(s);
+  if (m) return openOf(m);
+  if (!onMedia(s)) return null;
+  const media = s.media!;
+  if (media.kind === 'label') return { name: 'reader.open', input: { anchor: { block: media.block, part: media.label } } };
+  return s.auto ? { name: 'reader.open', input: { anchor: { block: media.block } } } : playOf(media);
+}
 /** Rx in the turn `turn`; `auto`: by itself, not on the doctor's tap. */
 export const byRx = (turn: string, auto = false): ActionOrigin => ({ by: 'rx', turn, ...(auto ? { auto: true } : {}) });

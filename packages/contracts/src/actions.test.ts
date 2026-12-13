@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIONS, ACTION_NAMES, ActionEvent, ActionOrigin, ReaderHighlight, ReaderOpen } from './actions';
+import { ACTIONS, ACTION_NAMES, ActionEvent, ActionOrigin, ImageShowLabel, MediaPlayRange, ReaderHighlight, ReaderOpen } from './actions';
 
 describe('the action registry (ADR-0009)', () => {
   it('names each action once, with a version and a class', () => {
-    expect(ACTION_NAMES).toEqual(['reader.open', 'reader.highlight']);
+    expect(ACTION_NAMES).toEqual(['reader.open', 'reader.highlight', 'image.showLabel', 'media.playRange']);
     expect(ACTIONS['reader.open']).toMatchObject({ version: 1, class: 'view' });
     expect(ACTIONS['reader.highlight']).toMatchObject({ version: 1, class: 'mark' });
+    expect(ACTIONS['image.showLabel']).toMatchObject({ version: 1, class: 'view' });
+    expect(ACTIONS['media.playRange']).toMatchObject({ version: 1, class: 'view' });
   });
 
   it('opens a place by anchor, never by words', () => {
@@ -19,6 +21,20 @@ describe('the action registry (ADR-0009)', () => {
     expect(ReaderHighlight.safeParse({ anchor: { block: 'b1', range: [4, 20] }, n: 1, label: 'The rash comes with each spike' }).success).toBe(true);
     expect(ReaderHighlight.safeParse({ anchor: { block: 'b1', range: [20, 4] } }).success).toBe(false);
     expect(ReaderHighlight.safeParse({ anchor: { block: 'b1' }, n: 0 }).success).toBe(false);
+  });
+
+  it('lights a label of a picture: the picture and the label, never words or a cell', () => {
+    expect(ImageShowLabel.safeParse({ anchor: { block: 'b-cap-rul-image', part: 'l-horizontal-fissure' } }).success).toBe(true);
+    expect(ImageShowLabel.safeParse({ anchor: { block: 'b-cap-rul-image' } }).success).toBe(false);
+    expect(ImageShowLabel.safeParse({ anchor: { block: 'b-cap-rul-image', part: 'l1', range: [0, 4] } }).success).toBe(false);
+  });
+
+  it('plays a range of a video that runs forward, in whole seconds', () => {
+    expect(MediaPlayRange.safeParse({ anchor: { block: 'b-ie-echo', part: 'c2' }, from: 42, to: 90 }).success).toBe(true);
+    expect(MediaPlayRange.safeParse({ anchor: { block: 'b-ie-echo' }, from: 0, to: 30 }).success).toBe(true);
+    expect(MediaPlayRange.safeParse({ anchor: { block: 'b-ie-echo' }, from: 90, to: 42 }).success).toBe(false);
+    expect(MediaPlayRange.safeParse({ anchor: { block: 'b-ie-echo', cell: 1 }, from: 0, to: 30 }).success).toBe(false);
+    expect(MediaPlayRange.safeParse({ anchor: { block: 'b-ie-echo' }, from: 0.5, to: 30 }).success).toBe(false);
   });
 
   it('knows who asked: the doctor, or Rx in a turn', () => {

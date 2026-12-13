@@ -44,15 +44,17 @@ export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onR
         </View>
         {stop}
       </View>
-      <View style={[styles.row, styles.second, { borderColor: t.sheetBorder }]}>
-        {view.canMove ? (
-          <>
-            <Text style={[styles.moveText, { color: t.ink }]}>Let Rx move the screen</Text>
-            <Switch value={moving} onValueChange={onMoving} accessibilityLabel="Let Rx move the screen" colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
-          </>
-        ) : null}
-        <Text style={[styles.goes, { color: t.muted }]}>Marks go when you finish.</Text>
-      </View>
+      {view.canMove || view.marks ? (
+        <View style={[styles.row, styles.second, { borderColor: t.sheetBorder }]}>
+          {view.canMove ? (
+            <>
+              <Text style={[styles.moveText, { color: t.ink }]}>Let Rx move the screen</Text>
+              <Switch value={moving} onValueChange={onMoving} accessibilityLabel="Let Rx move the screen" colors={{ on: t.teal, off: t.muted, thumb: t.surface }} />
+            </>
+          ) : null}
+          {view.marks ? <Text style={[styles.goes, { color: t.muted }]}>Marks go when you finish.</Text> : null}
+        </View>
+      ) : null}
     </View>
   );
 }
