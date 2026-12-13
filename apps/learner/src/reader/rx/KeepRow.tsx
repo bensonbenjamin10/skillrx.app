@@ -1,0 +1,82 @@
+import { font, touchTarget, type } from '@skillrx/tokens';
+import { announceProps } from '@skillrx/ui';
+import { useEffect, useRef } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useReaderTheme } from '../theme';
+import { spokenLine } from './keep';
+import type { KeepRow as Row } from './useKeep';
+
+const WEB = Platform.OS === 'web';
+const LINKS = { keep: 'Keep them', again: 'Try again', undo: 'Undo' } as const;
+/** The widest the line gets on the one-row strip: it goes onto two lines before it squeezes the strip's title. */
+const ONE_LINE_MAX = 268;
+
+interface Props {
+  row: Row;
+  /**
+   * Where it stands: the stacked strip's last row (a phone, a tablet held upright), the end of the wide strip's second
+   * row, or the one-row strip, left of Stop (Rx is not walking: a tablet on its side, the web).
+   */
+  shape: 'stacked' | 'wide' | 'one';
+}
+
+/**
+ * The keep row of Rx's strip (boards Rx2ShowPhone, KeepSomePhone, KeepSomeTablet, KeepSomeWeb, KeepAllWeb): that the
+ * marks go when Rx is done, with "Keep them"; then what became of them. What was not kept is said here, in amber,
+ * starting "Not kept", with the way out where "Keep them" stood; what was kept is said by the toast. The row keeps its
+ * height through every state, so nothing jumps. Each change is said once to a screen reader. On the one-row strip the
+ * quiet lines are not drawn (the link alone, then a quiet "Kept"), only said.
+ */
+export function KeepRow({ row: { line, onLink }, shape }: Props) {
+  const t = useReaderTheme();
+  const spoken = spokenLine(line);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) return void (first.current = false);
+    if (!WEB) AccessibilityInfo.announceForAccessibility(spoken);
+  }, [spoken]);
+  const one = shape === 'one';
+  // The one-row strip has no room for a quiet line beside its title: it is said, not drawn. "Already your highlights" is drawn: nothing else would answer the tap.
+  const unseen = one && !line.amber && line.at !== 'had';
+  const words = (
+    <Text {...announceProps('status', WEB)} style={unseen ? styles.unseen : [styles.line, shape === 'stacked' ? styles.fill : shape === 'wide' ? styles.right : styles.one, { color: line.amber ? t.amber : t.muted }]}>
+      {line.lead ? <Text style={styles.lead}>{line.lead} </Text> : null}
+      {line.text}
+    </Text>
+  );
+  const link = line.link ? (
+    <Pressable accessibilityRole="button" onPress={onLink} hitSlop={4} style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+      <Text style={[styles.linkText, { color: t.tealText }]}>{LINKS[line.link]}</Text>
+    </Pressable>
+  ) : one && line.done ? (
+    <View style={styles.kept} accessible accessibilityLabel="Kept">
+      <Text style={[styles.linkText, { color: t.muted }]}>✓</Text>
+      <Text style={[styles.linkText, { color: t.muted }]}>Kept</Text>
+    </View>
+  ) : null;
+  return (
+    <View style={[styles.row, shape === 'stacked' ? [styles.stacked, { borderColor: t.sheetBorder }] : shape === 'wide' ? styles.wide : null]}>
+      {words}
+      {link}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // As tall as the link in every state: two lines of the amber line fit it.
+  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // The rule is outside the 44: the row is as tall with the link as without it.
+  stacked: { borderTopWidth: 1, minHeight: touchTarget + 1 },
+  wide: { flex: 1, justifyContent: 'flex-end', gap: 12 },
+  line: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  fill: { flex: 1, minWidth: 0 },
+  right: { flexShrink: 1, textAlign: 'right' },
+  one: { flexShrink: 0, maxWidth: ONE_LINE_MAX },
+  lead: { fontFamily: font.uiSemibold },
+  // Not seen, only said.
+  unseen: { position: 'absolute', width: 1, height: 1, overflow: 'hidden' },
+  link: { minHeight: touchTarget, justifyContent: 'center' },
+  linkText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
+  kept: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 4 },
+  pressed: { opacity: 0.7 },
+});
