@@ -1,14 +1,16 @@
 # Media plan: infective endocarditis (topic 1 of 3: who gets it, the organisms, the clinical picture)
 
 One line per level-1 section: what media it has, or none and why (`docs/agents/content-media.md` §1). Reviewed with the
-note. 1 picture placed, 4 slots (5 of the tuning's 6).
+note. 1 picture placed; 4 more planned. This topic keeps the pilot's slug, which the CI tests publish as written, so its
+planned pictures are not written as `media-slot` blocks (sign-off refuses slots): each goes in as its block once sourced,
+at the place named below.
 
 - `h-ie-who`: none. Classification and epidemiology are a table and prose; nothing to see.
 - `h-ie-organisms`: none. Organisms by setting are a table; a micrograph would decorate, not teach.
-- `h-ie-pathogenesis`: slot `b-ie-vegetation-slot` (own Decode-style schematic, origin `own`): jet, injured endothelium,
+- `h-ie-pathogenesis`: planned `b-ie-vegetation-slot`, after `b-ie-mechanism-pearl` (own Decode-style schematic, origin `own`): jet, injured endothelium,
   platelet-fibrin clot, adhering bacteria, layered vegetation, embolus. A mechanism in a sequence reads faster drawn.
 - `h-ie-clinical`: image `b-ie-janeway-image` (kept from the pilot; light skin only, swap for brown skin when found).
-  Slots: `b-ie-osler-slot` (Osler nodes photo; the only Commons photo found for the pilot has henna, so it stays a
+  Planned (after `b-ie-q-osler`, then after `b-ie-right-sided` for the CT): `b-ie-osler-slot` (Osler nodes photo; the only Commons photo found for the pilot has henna, so it stays a
   slot), `b-ie-roth-slot` (fundus, Roth spots), `b-ie-septic-emboli-slot` (chest CT, cavitating septic emboli).
   Signs are recognised by eye; the CT pattern separates septic emboli from TB and pneumonia.
 
