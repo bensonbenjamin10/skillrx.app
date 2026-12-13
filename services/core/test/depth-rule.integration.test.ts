@@ -32,6 +32,7 @@ const doc = (edit: (d: Json) => void = () => undefined): Json => {
   Object.assign(d.topic, { slug, book, title: `Depth ${token} note` });
   const at = d.blocks.findIndex((b: Json) => b.id === DEEP);
   d.blocks[at].expansion = `Write, Read, Check ${token} deeply`;
+  d.blocks.find((x: Json) => x.id === 'b-pearl').content = `Blood cultures ${token} come first for everyone.`;
   d.blocks.splice(at, 0, { type: 'heading', id: 'h-deep', level: 2, text: `Deeper ${token} detail`, segments: ['pg'] });
   edit(d);
   return d;
@@ -136,7 +137,7 @@ describe('one depth rule: Search and Ask Rx show a doctor what the reader shows 
     expect(await notes(`${token} deeply`, doctors.resident)).not.toContain(DEEP);
     expect(await notes(`${token} deeply`, doctors.practice)).toContain(DEEP);
     // What every depth reads is found by all three.
-    for (const tok of Object.values(doctors)) expect(await notes('fixed sample data', tok)).toContain('b-definition');
+    for (const tok of Object.values(doctors)) expect(await notes(`${token} everyone`, tok)).toEqual(['b-pearl']);
   });
 
   it('2. the same by meaning, in the headings found while typing, and inside what the doctor saved', async () => {
