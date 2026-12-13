@@ -6,11 +6,13 @@ import {
   daysAfter,
   decideWrite,
   firstsAfter,
+  firstToday,
   freeLimit,
   minutesByDate,
   NO_WEEKS,
   offDates,
   runsOf,
+  setAhead,
   settingsOf,
   standingOf,
   windowOf,
@@ -171,6 +173,14 @@ describe('what is first', () => {
     expect(standingOf({ kind: 'topic', slug: 'withdrawn' }, topics)).toBeNull();
     expect(standingOf({ kind: 'part', title: 'Cardiology' }, topics)).toBeNull();
   });
+  it('is in force from its date: today’s reason names it only once it counts, and never one that left the map', () => {
+    const s = kept({ firsts: [{ from: '2026-12-05', first: neuro }, { from: '2026-12-13', first: stroke }] });
+    expect(firstToday(s, topics, '2026-12-12')).toEqual({ label: 'Neurology', kind: 'part', slugs: new Set(['stroke', 'epilepsy']) });
+    expect(firstToday(s, topics, '2026-12-13')).toEqual({ label: 'Stroke', kind: 'topic', slugs: new Set(['stroke']) });
+    expect(firstToday(s, topics, '2026-12-04')).toBeNull();
+    expect(firstToday(kept({ firsts: [{ from: '2026-12-05', first: neuro }, { from: '2026-12-10', first: null }] }), topics, '2026-12-12')).toBeNull();
+    expect(firstToday(kept({ firsts: [{ from: '2026-12-05', first: { kind: 'part', title: 'Cardiology' } }] }), topics, '2026-12-12')).toBeNull();
+  });
   it('reaches the planner as the topics chosen from each date; one no longer in the map chooses nothing', () => {
     const firsts = [{ from: '2026-12-05', first: neuro }, { from: '2026-12-09', first: null }, { from: '2026-12-13', first: { kind: 'topic', slug: 'withdrawn' } as const }];
     expect(choicesOf(firsts, topics)).toEqual([
@@ -237,6 +247,11 @@ describe('the minutes of each day, as the planner takes them', () => {
     expect(s.days).toEqual([{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 30 }, { date: '2026-12-13', minutes: 45 }]);
     expect(minutesByDate(s, at).set.get('2026-12-12')).toBe(30);
     expect(minutesByDate(s, at).set.get('2026-12-13')).toBe(45);
+  });
+  it('a day of other minutes between today and the finish changes when the plan ends; one after it, or gone by, does not', () => {
+    const s = kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-20', minutes: 15 }, { date: '2026-12-22', minutes: 30 }] });
+    expect([setAhead(s, c, '2026-12-19'), setAhead(s, c, '2026-12-20'), setAhead(s, { ...c, today: '2026-12-21' }, '2026-12-30')]).toEqual([false, true, false]);
+    expect(setAhead(kept({ days: [{ date: '2026-12-12', minutes: 0 }] }), c, '2026-12-12')).toBe(true);
   });
   it('the days set off are the week’s rest marks, gone by or ahead', () => {
     expect(offDates(kept({ days: [{ date: '2026-12-10', minutes: 0 }, { date: '2026-12-12', minutes: 15 }, { date: '2026-12-18', minutes: 0 }] }))).toEqual(new Set(['2026-12-10', '2026-12-18']));

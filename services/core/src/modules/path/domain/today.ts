@@ -3,6 +3,12 @@ import type { MapTopic, Plan } from './planner';
 import { firstMockFrom } from './preview';
 
 type Timed = MapTopic & { minutes: number; noteMinutes: number };
+/** What the doctor asked to read first, in force today (Your weeks): a part of the book by its title, or one topic. */
+export interface ChosenFirst {
+  label: string;
+  kind: 'topic' | 'part';
+  slugs: ReadonlySet<string>;
+}
 
 export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
   slug: t.slug,
@@ -30,13 +36,15 @@ export const examWord = (name: string): string => (/^[A-Z][a-z]/.test(name) ? na
  * Rx's one line under the session: why this topic, today. Built from what the planner decided, so it is never more
  * than the plan knows.
  */
-export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, examName: string, firstDay: boolean): string {
+export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, examName: string, firstDay: boolean, chosen: ChosenFirst | null = null): string {
   if (topic.slug === tasterSlug && firstDay)
     return 'Your taster first: one short topic to show how a day works. It is free and never counts against your time.';
   const behind = p.onPace === false ? p.behind : 0;
   // Said as it is: today's own topics keep the count where it is, what is read beyond them ("extra") brings it down
   // (planner rule 5; the words are the design pass's on PR 67).
   const tail = behind === 1 ? ' You are 1 topic behind the plan. One extra topic closes the gap.' : behind > 1 ? ` You are ${behind} topics behind the plan. Each extra topic you read closes the gap by one.` : '';
+  // The doctor's own choice (Your weeks) is the reason, whatever the book's order says.
+  if (chosen?.slugs.has(topic.slug)) return `${chosen.kind === 'part' ? `You asked to read ${chosen.label} first.` : 'You asked to read this first.'}${tail}`;
   // Short, and about the exam the doctor named (round 2, A41): "High-yield for your exit exam, so it comes first."
   if (topic.highYield) return `High-yield for your ${examWord(examName)}, so it comes first.${tail}`;
   return `High-yield topics come first; with those done, ${topic.title} is next in ${topic.chapter.title}.${tail}`;
@@ -88,6 +96,8 @@ export interface TodayInput {
   recall?: { cards: number; minutes: number; answered: number } | null;
   /** The days the doctor set off (Your weeks); absent: none. */
   offDates?: ReadonlySet<string>;
+  /** What the doctor asked to read first, in force today; absent or null: nothing. */
+  chosen?: ChosenFirst | null;
 }
 
 /** Assembles Today (spine step 10) from the plan: recall first when there is one, then the topic. A question set is not built yet: null. */
@@ -113,7 +123,7 @@ export function todayFrom(i: TodayInput): Today {
           recall: toRate,
           topic: topicWire(topic, i.tasterSlug),
           questions: null,
-          reason: reasonFor(p, topic, i.tasterSlug, i.exam.name, i.firstDay),
+          reason: reasonFor(p, topic, i.tasterSlug, i.exam.name, i.firstDay, i.chosen),
         }
       : null,
     recall: i.recall && (i.recall.cards > 0 || i.recall.answered > 0) ? i.recall : null,

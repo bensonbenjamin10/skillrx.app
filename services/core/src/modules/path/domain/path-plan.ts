@@ -19,6 +19,8 @@ export interface PathPlanInput {
   shelf: readonly ShelfEntry[];
   /** The doctor's set days and what they asked to read first, as the Path shows them; absent or null: none. */
   yourWeeks?: PathPlan['yourWeeks'];
+  /** A day of other minutes than the daily time lies between today and the plan's finish. */
+  setAhead?: (finishBy: string) => boolean;
 }
 
 /** In digits, as every other number on the Path is (design pass on PR 67). */
@@ -46,24 +48,27 @@ const dayOf = (iso: string, today: string): string => formatDayMonth(iso, iso.sl
 export const finishBy = (p: Plan, start: string): string | null => (p.finishDay === null ? null : addDays(start, p.finishDay));
 
 /**
- * Rx's one line on the pace: the daily time, when the reading ends at it, and what that date is ahead of (the first
- * mock while it is still ahead, else the exam), with the gap first when the doctor is behind. Only the planner's
- * numbers, so it is never more than the plan knows.
+ * Rx's one line on the pace: the daily time (or "With your new weeks", when a set day lies between today and the
+ * finish), when the reading ends, and what that date is ahead of (the first mock while it is still ahead, else the
+ * exam), with the gap first when the doctor is behind. Only the planner's numbers, so it is never more than the plan
+ * knows.
  */
-export function paceLine(i: { dailyMinutes: number; total: number; finishBy: string | null; today: string; firstMock: string | null; exam: { name: string; date: string }; behind: number }): string | null {
+export function paceLine(i: { dailyMinutes: number; total: number; finishBy: string | null; today: string; firstMock: string | null; exam: { name: string; date: string }; behind: number; weeks?: boolean }): string | null {
   if (!i.finishBy) return null;
   const exam = examWord(i.exam.name);
+  const before = (days: number): string => (days === 1 ? 'the day' : span(days));
   const tail =
     i.firstMock && i.finishBy < i.firstMock
-      ? `, ${span(daysBetween(i.finishBy, i.firstMock))} before your first mock`
+      ? `, ${before(daysBetween(i.finishBy, i.firstMock))} before your first mock`
       : i.finishBy < i.exam.date
-        ? `, ${span(daysBetween(i.finishBy, i.exam.date))} before your ${exam}`
+        ? `, ${before(daysBetween(i.finishBy, i.exam.date))} before your ${exam}`
         : i.finishBy === i.exam.date
           ? `, the day of your ${exam}`
           : `, after your ${exam} on ${dayOf(i.exam.date, i.today)}`;
   const gap = i.behind > 0 ? `You are ${i.behind} ${i.behind === 1 ? 'topic' : 'topics'} behind the plan. ` : '';
   const what = i.total === 1 ? 'your topic' : i.total === 2 ? 'both topics' : `all ${i.total}`;
-  return `${gap}At ${i.dailyMinutes} min a day you finish ${what} by ${dayOf(i.finishBy, i.today)}${tail}.`;
+  // With a day of other minutes between today and the finish, the daily time alone does not give the date.
+  return `${gap}${i.weeks ? 'With your new weeks' : `At ${i.dailyMinutes} min a day`} you finish ${what} by ${dayOf(i.finishBy, i.today)}${tail}.`;
 }
 
 /** The path's topics by the book's part, in book order; chapters with no part set make one group, last. */
@@ -146,7 +151,7 @@ export function pathPlanFrom(i: PathPlanInput): PathPlan {
     percent: p.queue.length ? Math.floor((p.finishedCount / p.queue.length) * 100) : 0,
     finishBy: by,
     firstMock,
-    line: paceLine({ dailyMinutes: i.dailyMinutes, total: p.queue.length, finishBy: by, today: i.today, firstMock, exam: i.exam, behind }),
+    line: paceLine({ dailyMinutes: i.dailyMinutes, total: p.queue.length, finishBy: by, today: i.today, firstMock, exam: i.exam, behind, weeks: by !== null && !!i.setAhead?.(by) }),
     week: i.week,
     before,
     weeks,

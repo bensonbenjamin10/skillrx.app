@@ -85,6 +85,11 @@ describe('Today', () => {
     expect(reasonFor(one, one.current!, 'fuo', 'Exit exam', false)).toBe('High-yield for your exit exam, so it comes first. You are 1 topic behind the plan. One extra topic closes the gap.');
     const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
     expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
+    // What the doctor asked to read first is the reason, ahead of the book's order; the gap is still said.
+    const kidney = { label: 'Kidney', kind: 'part' as const, slugs: new Set(['cap']) };
+    expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false, kidney)).toBe('You asked to read Kidney first.');
+    expect(reasonFor(one, rest, 'fuo', 'NEET PG', false, { ...kidney, kind: 'topic' })).toBe('You asked to read this first. You are 1 topic behind the plan. One extra topic closes the gap.');
+    expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false, { ...kidney, slugs: new Set(['other']) })).toMatch(/^High-yield topics come first/);
   });
 
   it('after today’s topic: done for today, tomorrow’s topic offered, progress counted in topics (the bar and the count agree)', () => {

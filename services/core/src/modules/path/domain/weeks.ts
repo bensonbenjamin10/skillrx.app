@@ -199,6 +199,17 @@ export const withToday = (s: StoredWeeks, today: string, minutes: number): Store
   days: [...s.days.filter((d) => d.date !== today), { date: today, minutes }].sort((a, b) => a.date.localeCompare(b.date)),
 });
 
+/** Whether a day from today to `until` holds other minutes than the daily time: the plan's finish is not the daily time's alone. */
+export const setAhead = (s: StoredWeeks, c: Pick<WeeksContext, 'today' | 'dailyMinutes'>, until: string): boolean =>
+  s.days.some((d) => d.date >= c.today && d.date <= until && d.minutes !== c.dailyMinutes);
+
+/** What is first today (a choice counts from its date), as its title and its topics; null: nothing, or it left the map. */
+export function firstToday(s: StoredWeeks, topics: readonly PathTopic[], today: string): { label: string; kind: WeeksFirst['kind']; slugs: ReadonlySet<string> } | null {
+  const inForce = s.firsts.filter((f) => f.from <= today).at(-1)?.first ?? null;
+  const standing = inForce && standingOf(inForce, topics);
+  return inForce && standing ? { label: standing.label, kind: inForce.kind, slugs: standing.slugs } : null;
+}
+
 /** The days set off, gone by or still ahead: the week's rest marks, and the days the streak passes over. */
 export const offDates = (s: StoredWeeks): Set<string> => new Set(s.days.filter((d) => d.minutes === 0).map((d) => d.date));
 

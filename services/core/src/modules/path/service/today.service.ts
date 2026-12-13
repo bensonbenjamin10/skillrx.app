@@ -6,7 +6,7 @@ import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
 import type { ReminderSettings } from '../repository/profiles';
-import { offDates } from '../domain/weeks';
+import { firstToday, offDates } from '../domain/weeks';
 import { LaidPlanService, type GoalPreview } from './laid-plan.service';
 import { TasterService } from './taster.service';
 
@@ -63,6 +63,7 @@ export class TodayService {
       firstDay: laid.finished.length === 0,
       recall,
       offDates: offDates(laid.weeks.kept),
+      chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
   }
 }

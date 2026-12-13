@@ -144,6 +144,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(p.yourWeeks).toEqual({ ...r.json.yourWeeks, version: 1 });
     // Today's two topics stay today's; then Kidney comes first, on the short day; the last note the day after.
     expect([order(p), p.finishBy]).toEqual([[CAP, IE, AKI, DKA], day(3)]);
+    expect(p.line).toMatch(/^With your new weeks you finish all 4 by \d{1,2} \w{3}( \d{4})?, /);
     const t = await today();
     expect(t).toMatchObject({ status: 'ready', session: { topic: { slug: CAP } }, day: { minutes: 30, set: false } });
   });
@@ -201,6 +202,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
   it('the short day: one topic, Kidney first; the day off was never counted as behind, and it did not end her streak', async () => {
     const t = await todayOn(2);
     expect(t).toMatchObject({ status: 'ready', onPace: true, session: { topic: { slug: AKI, minutes: 14 } }, day: { minutes: 15, set: true, resumes: null } });
+    expect(t.session.reason).toBe('You asked to read Kidney first.');
     expect(t.week.streak).toBe(1);
     const p = await planOn(2);
     expect(p).toMatchObject({ onPace: true, behind: 0 });
@@ -220,7 +222,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     const cleared = await call('POST', `${W}/clear`, { version: 5 });
     expect(cleared.json).toMatchObject({ version: 6, settings: { days: [], first: kidney }, previous: { days: [{ minutes: 0 }, { minutes: 15 }], first: kidney } });
     expect(cleared.json.yourWeeks).toMatchObject({ rows: [], first: { label: 'Kidney' }, line: 'Your weeks: Kidney first' });
-    expect((await plan()).finishBy).toBe(day(1));
+    expect(await plan()).toMatchObject({ finishBy: day(1), line: expect.stringMatching(/^At 30 min a day you finish all 4 by /) });
     const none = await put([], null, 6);
     expect(none.json).toMatchObject({ version: 7, yourWeeks: null, settings: { days: [], first: null } });
     expect((await plan()).yourWeeks).toBeNull();

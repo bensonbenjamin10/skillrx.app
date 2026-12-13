@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { PathPlanResponse } from '@skillrx/contracts';
 import { ShelfService } from '../../learning';
 import { pathPlanFrom } from '../domain/path-plan';
-import { settingsOf } from '../domain/weeks';
+import { setAhead, settingsOf } from '../domain/weeks';
 import { yourWeeksOf } from '../domain/weeks-view';
 import { LaidPlanService } from './laid-plan.service';
 
@@ -38,6 +38,7 @@ export class PathPlanService {
         dailyMinutes: mine.goal.dailyMinutes,
         shelf,
         yourWeeks: yours && { ...yours, version: kept.version },
+        setAhead: (finishBy) => setAhead(kept, days, finishBy),
       }),
     };
   }
