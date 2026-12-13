@@ -82,6 +82,12 @@ const paper = {
   onAccent: '#FFFFFF',
   sheet: '#FFFFFF', // the explanation sheet and the theme picker
   sheetBorder: '#EAECF0',
+  float: '#0F1B2D', // a dark pill floating over the foot of the note (the selection's actions)
+  onFloat: '#FFFFFF',
+  floatEdge: '#0F1B2D', // its hairline: none on a light page, the raised surface's own at night
+  floatLit: 'rgba(255,255,255,0.14)', // under the pointer
+  floatPressed: 'rgba(255,255,255,0.22)',
+  floatShadow: 'rgba(15,27,45,0.25)', // 0 6px 20px, as every pill and toast that floats over the note
   scrim: 'rgba(15,27,45,0.32)',
   meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
@@ -120,6 +126,12 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     onAccent: '#0E1B19',
     sheet: '#2A2826',
     sheetBorder: '#3A3835',
+    float: '#2A2826',
+    onFloat: '#EDE8DF',
+    floatEdge: '#3A3835',
+    floatLit: 'rgba(255,255,255,0.14)',
+    floatPressed: 'rgba(255,255,255,0.22)',
+    floatShadow: 'rgba(0,0,0,0.5)',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
   },

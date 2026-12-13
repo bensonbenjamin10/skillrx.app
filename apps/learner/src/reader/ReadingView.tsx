@@ -232,6 +232,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
       foot={rx.foot}
+      pill={rx.pill}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
