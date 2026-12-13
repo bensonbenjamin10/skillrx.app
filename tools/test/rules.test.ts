@@ -15,6 +15,7 @@ describe('size budgets', () => {
   it('fails a component file over 300 lines', () => {
     expect(componentBudget({ path: 'apps/learner/app/a.tsx', text: lines(301) })).toHaveLength(1);
     expect(componentBudget({ path: 'services/core/src/a.tsx', text: lines(301) })).toHaveLength(0);
+    expect(componentBudget({ path: 'apps/website/src/components/a.tsx', text: lines(301) })).toHaveLength(1);
   });
   it('fails two exported components in one file', () => {
     const text = 'export function A() { return null; }\nexport const B = () => null;\n';
@@ -229,6 +230,9 @@ describe('copy words (round 3, A3-09)', () => {
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Loading the block from your note';" })).toHaveLength(1);
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: "const a = 'Searching your notes...';" })).toHaveLength(1);
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you\'ve done is lost";' })).toHaveLength(1);
+    // The website's components are copy (ADR-0020); its stored examples quote a published note word for word.
+    expect(copyWords({ path: 'apps/website/src/components/W.tsx', text: "<p>We'll plan it</p>" })).toHaveLength(1);
+    expect(copyWords({ path: 'apps/website/src/data/examples.ts', text: "const a = \"In adult-onset Still's disease\";" })).toHaveLength(0);
     expect(copyWords({ path: 'apps/learner/src/W.tsx', text: 'const a = "Nothing you’ve done is lost";' })).toEqual([]);
   });
   it('leaves code alone: type names, imports, spreads, template expressions and comments', () => {

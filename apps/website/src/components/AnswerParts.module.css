@@ -1,0 +1,20 @@
+.table {
+  width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; font-size: 14px; line-height: 1.4; color: var(--ink);
+}
+.table th, .table td { padding: 10px 12px; text-align: left; vertical-align: top; }
+.table thead th { background: var(--table-head); font-weight: 600; }
+.table tbody th, .table tbody td { border-top: 1px solid var(--line); }
+.label { font-weight: 400; color: var(--muted); }
+.text { font-size: 15px; line-height: 1.5; color: var(--ink); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Phone: the board stacks each row, its label above the two cells, with the two column heads once on top. */
+@media (max-width: 599px) {
+  .table thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .table thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .table tbody th, .table tbody td { border-top: 0; }
+  .table tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 13px; }
+  .table tbody td { padding-top: 4px; }
+}
