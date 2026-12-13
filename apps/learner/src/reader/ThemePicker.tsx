@@ -1,5 +1,7 @@
 import { color, font, radius, readerTheme, touchTarget, type } from '@skillrx/tokens';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { RowChevron } from '@skillrx/ui';
+import { useRef } from 'react';
+import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderTheme, type ThemePref } from './theme';
 
@@ -9,16 +11,35 @@ const CHOICES = [
   { id: 'night', label: 'Night' },
 ] as const;
 
+/** Where My marks waits for the menu to be gone before it opens. */
+const WAITS = Platform.OS === 'ios' || Platform.OS === 'web';
+
 /**
  * The Aa menu (board "Reader, night"): Paper, White or Night, kept on this device. Until the doctor picks one, the
  * reader follows the device's dark mode; tapping that line goes back to it. A modal, like the explanation sheet: a
- * screen reader stays inside it, focus moves into it on the web, and Escape, Back or a tap outside closes it.
+ * screen reader stays inside it, focus moves into it on the web, and Escape, Back or a tap outside closes it. Under the
+ * themes, the door to My marks (board AaMenuPhone): "My marks (5)", the one way to them on a phone. The menu closes
+ * first; My marks opens once it has gone.
  */
-export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void }) {
+export function ThemePicker({ open, pref, onPick, onClose, marks }: { open: boolean; pref: ThemePref; onPick: (p: ThemePref) => void; onClose: () => void; marks?: { label: string; onOpen: () => void } }) {
   const t = useReaderTheme();
   const { top } = useSafeAreaInsets();
+  // My marks opens once this menu has gone. iOS drops a modal presented while another is still dismissing (a phone's
+  // My marks is a sheet); on the web the menu hands the keyboard back as it goes, which would take it from My marks.
+  const after = useRef<(() => void) | null>(null);
+  const openMarks = () => {
+    if (!marks) return;
+    if (WAITS) after.current = marks.onOpen;
+    onClose();
+    if (!WAITS) marks.onOpen();
+  };
+  const dismissed = () => {
+    const next = after.current;
+    after.current = null;
+    if (next) setTimeout(next, 0);
+  };
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} onDismiss={dismissed}>
       <Pressable accessibilityLabel="Close the theme menu" onPress={onClose} style={StyleSheet.absoluteFill} />
       <View accessibilityViewIsModal accessibilityRole="menu" accessibilityLabel="Reading theme" style={[styles.menu, { top: top + 60, backgroundColor: t.sheet, borderColor: t.sheetBorder }]}>
         <Text style={[styles.label, { color: t.muted }]}>Reading theme</Text>
@@ -51,13 +72,19 @@ export function ThemePicker({ open, pref, onPick, onClose }: { open: boolean; pr
             {pref === 'auto' ? '✓ ' : ''}Auto (matches device)
           </Text>
         </Pressable>
+        {marks ? (
+          <Pressable accessibilityRole="menuitem" onPress={openMarks} style={({ pressed }) => [styles.door, { borderTopColor: t.sheetBorder }, pressed && styles.pressed]}>
+            <Text style={[styles.doorText, { color: t.ink }]}>{marks.label}</Text>
+            <RowChevron />
+          </Pressable>
+        ) : null}
       </View>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  menu: { position: 'absolute', right: 16, width: 240, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
+  menu: { position: 'absolute', right: 16, width: 280, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 8, shadowColor: color.ink, shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   label: { fontFamily: font.uiSemibold, fontSize: type.small.size },
   row: { flexDirection: 'row', gap: 6 },
   chip: { flex: 1, minHeight: touchTarget, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, gap: 4 },
@@ -66,5 +93,8 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: font.ui, fontSize: type.caption.size },
   on: { fontFamily: font.uiSemibold },
   auto: { minHeight: touchTarget, justifyContent: 'center' },
+  door: { minHeight: touchTarget + 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, marginTop: 4, paddingTop: 4 },
+  doorText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  pressed: { opacity: 0.6 },
   autoText: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
 });

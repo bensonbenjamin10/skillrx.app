@@ -1,11 +1,12 @@
 import type { Today } from '@skillrx/contracts';
 import { color, font, space, type } from '@skillrx/tokens';
-import { Button, type LayoutClass } from '@skillrx/ui';
+import { Button, ButtonRow, type LayoutClass } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
+import { dayOffWords } from './dayOff';
 import { RxLine } from './RxLine';
 
-/** An outlined button on the ink card: a quiet line around white words. */
-const ON_INK = { accent: color.asideLine, surface: 'transparent', text: color.onAccent } as const;
+/** An outlined button on the ink card: a quiet line around white words (#66768E, 3.7:1 on ink; D-53). */
+const ON_INK = { accent: color.inkOutline, surface: 'transparent', text: color.onAccent } as const;
 
 const COPY = {
   doneToday: { title: 'All done for today', body: 'Your place, answers and progress are saved.' },
@@ -29,25 +30,46 @@ interface Props {
 }
 
 /**
- * Where the session card stands when there is no session (board "States"): all done for today (tomorrow's topic and an
- * optional extra, offered only once the meter shows free reading left), nothing published yet for the doctor's textbook, or every live topic finished. Cards still due today
- * keep their way in: "Do your N due cards" leads to recall.
+ * Where the session card stands when there is no session (board "States", and TodayOff* for a day set off, D-53): all
+ * done for today (tomorrow's topic and an optional extra, offered only once the meter shows free reading left),
+ * nothing published yet for the doctor's textbook, every live topic finished, or a day off as planned. Cards still
+ * due today keep their way in. In the session card's own frame, so its words start on the same line as every card.
  */
 export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefresh, onStartRecall, startingRecall }: Props) {
+  const large = layoutClass !== 'phone';
+  if (today.status === 'dayOff') {
+    const w = dayOffWords(today, offered);
+    const next = today.next;
+    const offers = [
+      w.recall ? (
+        <Button key="recall" variant="secondary" compact colors={ON_INK} busy={startingRecall} label={startingRecall ? 'Starting…' : w.recall.label} accessibilityHint={w.recall.hint} onPress={onStartRecall} />
+      ) : null,
+      w.readAhead && next ? <Button key="ahead" variant="secondary" compact colors={ON_INK} label="Read ahead" onPress={() => onOpen(next.slug)} /> : null,
+    ].filter(Boolean);
+    return (
+      <View style={styles.card} accessibilityRole="summary">
+        <Text style={[styles.kicker, large && styles.kickerLarge]}>Today</Text>
+        <Text accessibilityRole="header" style={styles.title}>A day off, as you planned</Text>
+        <Text style={styles.body}>{w.body}</Text>
+        {w.rx ? <RxLine large={large} text={w.rx} /> : null}
+        {offers.length === 2 ? <ButtonRow>{offers}</ButtonRow> : offers}
+      </View>
+    );
+  }
   const status = today.status === 'ready' ? 'doneToday' : today.status;
   const due = today.recall && today.recall.cards > 0 ? today.recall : null;
   const c = due && status === 'doneToday' ? { ...COPY.doneToday, title: 'Today’s topic is done' } : COPY[status];
   const next = today.next;
   const headStart = !!next && offered;
   return (
-    <View style={[styles.card, layoutClass !== 'phone' && styles.cardLarge]} accessibilityRole="summary">
-      <Text style={styles.kicker}>Today’s session</Text>
+    <View style={styles.card} accessibilityRole="summary">
+      <Text style={[styles.kicker, large && styles.kickerLarge]}>Today’s session</Text>
       <Text accessibilityRole="header" style={styles.title}>{c.title}</Text>
       <Text style={styles.body}>{c.body}</Text>
       {due ? (
         <Button variant="onDark" busy={startingRecall} label={startingRecall ? 'Starting…' : `Recall ${due.cards} ${due.cards === 1 ? 'card' : 'cards'} · ${due.minutes} min`} onPress={onStartRecall} />
       ) : null}
-      {next ? <RxLine large={layoutClass !== 'phone'} text={`Tomorrow: ${next.title}, about ${next.minutes} min.${headStart ? ' Want a head start?' : ''}`} /> : null}
+      {next ? <RxLine large={large} text={`Tomorrow: ${next.title}, about ${next.minutes} min.${headStart ? ' Want a head start?' : ''}`} /> : null}
       {next && headStart ? (
         <Button variant="secondary" label="Read tomorrow’s topic" onPress={() => onOpen(next.slug)} colors={ON_INK} />
       ) : next || status === 'doneToday' ? null : (
@@ -57,10 +79,11 @@ export function DayNote({ today, layoutClass, headStart: offered, onOpen, onRefr
   );
 }
 
+// SessionCard's frame (padding 20, radius 20, its kicker sizes), so every card's words start on the same line (D-53).
 const styles = StyleSheet.create({
-  card: { borderRadius: 20, backgroundColor: color.ink, padding: 18, gap: 10 },
-  cardLarge: { borderRadius: 22, padding: 26, gap: space.md },
-  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, color: color.asideActive },
+  card: { borderRadius: 20, backgroundColor: color.ink, padding: space.xl, gap: space.md },
+  kicker: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.asideActive },
+  kickerLarge: { fontSize: type.label.size, lineHeight: 18 },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.onAccent },
   body: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.asideText },
 });

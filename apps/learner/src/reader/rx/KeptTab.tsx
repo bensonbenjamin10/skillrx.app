@@ -8,13 +8,14 @@ export const KEPT_TAB = 20;
  * The doctor's own sign on a kept whole thing (a table row, a table, a list, a picture, a box; board KeepLook,
  * Decision Log D-59): the highlighter's sign, a letter over a thick line, in ink on the highlight yellow. It stands
  * where Rx's number stood. No ring, no band, nothing inside the block tinted. `rx`: kept from one of Rx's answers.
- * Drawn as shapes (the app has no icon font).
+ * `decor`: what holds it says what it is (the tab's button in the note, a row of My marks), so the drawing is not named
+ * again. Drawn as shapes (the app has no icon font).
  */
-export function KeptTab({ rx }: { rx: boolean }) {
+export function KeptTab({ rx, decor }: { rx: boolean; decor?: boolean }) {
   const t = useReaderTheme();
   const ink = { backgroundColor: t.onKept };
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={rx ? 'Kept from Rx' : 'Your highlight'} style={[styles.tab, { backgroundColor: t.keptTab, borderColor: t.keptEdge }]}>
+    <View {...(decor ? HIDDEN : { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel: rx ? 'Kept from Rx' : 'Your highlight' })} style={[styles.tab, { backgroundColor: t.keptTab, borderColor: t.keptEdge }]}>
       <View style={styles.sign}>
         <View style={[styles.leg, styles.left, ink]} />
         <View style={[styles.leg, styles.right, ink]} />
@@ -24,6 +25,8 @@ export function KeptTab({ rx }: { rx: boolean }) {
     </View>
   );
 }
+
+const HIDDEN = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
 const styles = StyleSheet.create({
   tab: { width: KEPT_TAB, height: KEPT_TAB, borderRadius: KEPT_TAB / 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

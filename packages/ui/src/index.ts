@@ -3,6 +3,7 @@ export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontSca
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
 export { ContentsDrawer, CONTENTS_DRAWER_WIDTH, ReaderContents, useReaderContents, type ContentsDrawerProps, type ReaderContentsValue } from './ContentsDrawer';
+export { SideDrawer, type SideDrawerProps } from './SideDrawer';
 export { Button, type ButtonProps } from './Button';
 export { APP_BUTTON_COLORS, BUTTON_SIZE, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 export { RxMark, type RxMarkProps } from './RxMark';

@@ -150,6 +150,8 @@ export interface Plan {
    * the next day with reading time.
    */
   today: { minutes: number; set: boolean; resumes: string | null };
+  /** A topic was finished today (on a day off: the doctor read ahead, and the day stays a day off). */
+  finishedToday: boolean;
   /** The topic for today (`ready`), tomorrow (`doneToday`) or the day reading resumes (`dayOff`). */
   current: (MapTopic & { minutes: number; noteMinutes: number }) | null;
   /** Null on the path's first day. */
@@ -268,6 +270,7 @@ export function plan(i: PlanInput): Plan {
     passMinutes: queue.reduce((s, t) => s + t.minutes, 0),
     status,
     today: { minutes: minutesToday, set: minutesToday !== i.dailyMinutes, resumes: minutesToday === 0 ? addDays(i.today, resumes) : null },
+    finishedToday,
     current: next,
     onPace: elapsed === 0 || !queue.length ? null : behind === 0,
     behind,
