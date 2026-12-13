@@ -1,5 +1,5 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { addDays, indiaToday, TERMS_VERSION } from '@skillrx/contracts';
+import { addDays, daysBetween, indiaToday, readingDate, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -118,7 +118,9 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     expect(p.status, JSON.stringify(p.json)).toBe(200);
     expect(p.json).toMatchObject({ changed: true, restarts: true, topicsKept: 1, topicsElsewhere: 0 });
     expect(p.json.profile).toMatchObject({ segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg', targetDate: date, targetDateSetBy: 'doctor', dailyMinutes: 45, step: 'done' });
-    expect(p.json.profile.preview.daysLeft).toBe(250);
+    // Days left count from the reading day, which turns at 4 am: between midnight and 4 am it is still yesterday's.
+    expect(p.json.profile.preview.daysLeft).toBe(daysBetween(readingDate(new Date(), 'Asia/Kolkata'), date));
+    expect([250, 251]).toContain(p.json.profile.preview.daysLeft);
     // Today re-planned from today: on the new plan's first day, the taster stays finished, nobody is behind.
     expect(p.json.today).toMatchObject({ status: 'ready', onPace: null, dailyMinutes: 45, exam: { id: 'neet-pg', date }, progress: { topicsDone: 1, week: 1 } });
     expect(p.json.today.session.topic).toMatchObject({ slug: 'community-acquired-pneumonia', noteMinutes: 12 });
