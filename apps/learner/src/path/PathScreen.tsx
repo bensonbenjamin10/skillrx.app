@@ -1,6 +1,6 @@
 import type { WeeksPreview, WeeksWritten } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { APP_PANEL_WIDTH, APP_UPRIGHT_WIDTH, AppScreen, StatePanel, StatusStrip, Toast, useAppLayout, usePanelFits } from '@skillrx/ui';
+import { APP_PANEL_WIDTH, APP_UPRIGHT_WIDTH, AppScreen, Sheet, StatePanel, StatusStrip, Toast, useAppLayout, usePanelFits, useSheetLayout } from '@skillrx/ui';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -41,7 +41,11 @@ export function PathScreen() {
   // Plan with Rx beside the rail where a panel fits (boards PlanTablet, PlanWeb): opened by `?plan=1` on the address.
   const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string }>();
   const beside = usePanelFits();
+  // An upright tablet: the same flow in a 640 sheet over the dimmed Path (board PlanPortrait, P6).
+  const sheetKind = useSheetLayout().kind;
+  const over = !beside && sheetKind !== 'sheet';
   const planOpen = beside && q.plan === '1';
+  const sheetOpen = over && q.plan === '1';
   const layout = useAppLayout(planOpen ? APP_PANEL_WIDTH : 0);
   const { doctor } = useSession();
   const openTab = useOpenTab();
@@ -66,6 +70,7 @@ export function PathScreen() {
   const [railPreview, setRailPreview] = useState<WeeksPreview | null>(null);
   const host = useMemo<PlanPanelHost>(
     () => ({
+      place: beside ? 'panel' : 'sheet',
       // Opened from elsewhere (a Your weeks row): closed with nothing changed, she goes back where she started (design).
       onClose: q.back === '1' && router.canGoBack() ? () => router.back() : closePlan,
       onApplied: (w: WeeksWritten) => {
@@ -75,13 +80,13 @@ export function PathScreen() {
       },
       onPreview: setRailPreview,
     }),
-    [offer, refresh, q.back],
+    [offer, refresh, q.back, beside],
   );
   const undo = weeks.toast?.undo;
   const undoAction = useMemo(() => (undo ? { label: 'Undo', onPress: undo } : undefined), [undo]);
 
-  // The window turned upright or narrowed with the panel open: the flow goes on as a screen of its own (review M1).
-  const away = q.plan === '1' && !beside;
+  // The window narrowed to a phone's with the flow open: it goes on as a screen of its own (review M1).
+  const away = q.plan === '1' && !beside && !over;
   useEffect(() => {
     if (!away) return;
     const { plan: _plan, ...rest } = startParams(startOf(q));
@@ -136,7 +141,7 @@ export function PathScreen() {
             plan={laid}
             phone={phone}
             // Held while a write is out, and while the plan on screen was read before the last write (review M1).
-            onChange={laid.status === 'pathDone' ? undefined : beside ? () => router.setParams({ plan: '1', from: undefined, to: undefined, first: undefined }) : () => router.push('/plan-with-rx')}
+            onChange={laid.status === 'pathDone' ? undefined : beside || over ? () => router.setParams({ plan: '1', from: undefined, to: undefined, first: undefined }) : () => router.push('/plan-with-rx')}
             clearing={weeks.busy || refreshing || (laid.yourWeeks?.version ?? 0) < writtenVersion(doctor?.id)}
             onClearWeeks={laid.yourWeeks ? () => void weeks.clear(laid.yourWeeks!.version, (changed) => pathClearedToast(laid.dailyMinutes, changed)) : undefined}
           />
@@ -176,6 +181,9 @@ export function PathScreen() {
           )}
         </View>
       </AppScreen>
+      <Sheet open={sheetOpen} onClose={host.onClose} closeLabel="Close Plan with Rx" accessibilityLabel="Plan with Rx" ownClose>
+        {sheetOpen ? <PlanWithRxScreen key={startKey(start)} start={start} panel={host} /> : null}
+      </Sheet>
       {sheets}
     </>
   );

@@ -3,7 +3,7 @@ import { CloseButton, RxMark, Screen, useLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FadingPart } from './FadingPart';
-import { usePlanInPanel } from './inPanel';
+import { usePlanPlace } from './inPanel';
 
 interface Props {
   /** "Plan with Rx" over the questions; the preview has its own title instead. */
@@ -41,8 +41,27 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
   // A phone scrolls the page over its pinned buttons. On a tablet and the web the card stays inside the window and only
   // the part between the bar and the buttons scrolls, so Cancel and Next are always in view (design pass, 14 Dec).
   const fits = useLayout('form').layoutClass !== 'phone';
-  const inPanel = usePlanInPanel();
-  if (inPanel)
+  const place = usePlanPlace();
+  // Over the dimmed Path on an upright tablet (board PlanPortrait): the screen's bar, question or preview and buttons,
+  // in the sheet's 640 card; only the part between the bar and the buttons scrolls.
+  if (place === 'sheet')
+    return (
+      <View style={styles.sheet}>
+        <View style={styles.bar}>
+          {mark ? <RxMark size={28} /> : null}
+          <Text accessibilityRole="header" aria-level={1} style={[styles.title, !mark && styles.big]}>
+            {title}
+          </Text>
+          <CloseButton onPress={onClose} accessibilityLabel="Close Plan with Rx" inset={6} />
+        </View>
+        {step ? <Dots step={step} /> : null}
+        <FadingPart>{children}</FadingPart>
+        {below ? <View style={styles.below}>{below}</View> : null}
+        {footer ? <View style={styles.sheetFoot}>{footer}</View> : null}
+        {overlay}
+      </View>
+    );
+  if (place === 'panel')
     return (
       <View style={styles.panel}>
         <View style={styles.panelHead}>
@@ -97,6 +116,8 @@ const styles = StyleSheet.create({
   big: { fontSize: type.title.size, lineHeight: type.title.line },
   below: { marginTop: space.lg },
   panel: { flex: 1 },
+  sheet: { flexShrink: 1, minHeight: 0 },
+  sheetFoot: { marginTop: space.xl },
   // The board's head: the mark and the name, ✕ in the corner (placed absolutely by CloseButton), a rule under it.
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 64, paddingLeft: space.xl, paddingRight: 52, borderBottomWidth: 1, borderBottomColor: color.border },
   panelBody: { flex: 1, minHeight: 0, paddingHorizontal: space.xl, paddingTop: space.lg, paddingBottom: space.md },

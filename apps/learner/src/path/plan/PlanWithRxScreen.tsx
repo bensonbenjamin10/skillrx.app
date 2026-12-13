@@ -29,6 +29,8 @@ const FIRST_WEEKS = 3;
 
 /** Plan with Rx in the panel beside the Path: how it closes, hands back an applied change, and shows its preview on the rail. */
 export interface PlanPanelHost {
+  /** Beside the Path (a landscape tablet, the web) or in a sheet over it (an upright tablet). */
+  place: 'panel' | 'sheet';
   onClose: () => void;
   onApplied: (w: WeeksWritten) => void;
   onPreview: (p: WeeksPreview | null) => void;
@@ -52,15 +54,17 @@ export function PlanWithRxScreen({ start, panel }: { start: PlanStart; panel?: P
   // Opened beside the Path, the panel takes the focus, named, so a keyboard and a screen reader land in it (review M3).
   const region = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
-    if (panel && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
+    if (panel?.place === 'panel' && Platform.OS === 'web') (region.current as unknown as { focus?: () => void } | null)?.focus?.();
   }, [panel]);
   const flow = <PlanFlow start={start} panel={panel} />;
   return (
-    <PlanInPanel.Provider value={!!panel}>
-      {panel ? (
+    <PlanInPanel.Provider value={panel ? panel.place : 'screen'}>
+      {panel?.place === 'panel' ? (
         <View ref={region} role="region" aria-label="Plan with Rx" tabIndex={-1} style={styles.region}>
           {flow}
         </View>
+      ) : panel ? (
+        flow
       ) : (
         <>
           <ScreenTitle />
@@ -92,7 +96,7 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   // Escape closes the panel beside the Path, as ✕ does (review L), unless the plans sheet is over it.
   useEffect(() => {
     const doc = (globalThis as { document?: { addEventListener: (t: string, f: (e: { key: string }) => void) => void; removeEventListener: (t: string, f: (e: { key: string }) => void) => void } }).document;
-    if (!panel || Platform.OS !== 'web' || !doc || plans) return;
+    if (panel?.place !== 'panel' || Platform.OS !== 'web' || !doc || plans) return;
     const onKey = (e: { key: string }) => e.key === 'Escape' && panel.onClose();
     doc.addEventListener('keydown', onKey);
     return () => doc.removeEventListener('keydown', onKey);
