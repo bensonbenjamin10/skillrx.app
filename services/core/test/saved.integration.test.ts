@@ -5,6 +5,7 @@ import { routes, SAVED_ITEMS_MAX, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SAVED, type Saved } from '../src/modules/learning/repository/saved';
 import { SAVED_WRITES_PER_MINUTE } from '../src/modules/learning/service/saved.service';
 import { buildTestApp } from '../src/test-app';
 
@@ -95,7 +96,7 @@ afterAll(async () => {
 
 describe('Saved and labels (R1-22): a doctor saves a section or a question, labels it, and finds it again', () => {
   it('1. nothing saved yet; a save needs a signed-in doctor, a live note and something that is in it', async () => {
-    expect(await list()).toEqual({ items: [], labels: [], limits: { labels: 4, items: 300 } });
+    expect(await list()).toEqual({ items: [], labels: [], hidden: 0, limits: { labels: 4, items: 300 } });
     expect((await call('GET', S.list.path, undefined, '')).status).toBe(401);
     expect((await section('b-steps', {}, randomUUID(), '')).status).toBe(401);
     expect(code(await save({ kind: 'section', block: 'b-steps', topic: `none-${run}` }))).toBe('NOT_FOUND');
@@ -104,6 +105,9 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect((await save({ kind: 'section', block: 'b-steps', questionId: 'q-order' })).status).toBe(400);
     expect((await save({ kind: 'question', block: 'b-steps' })).status).toBe(400);
     expect((await section('b-steps', { line: 'x'.repeat(81) })).status).toBe(400);
+    expect((await section('b-steps', { line: 'a\u0000b' })).status).toBe(400);
+    expect((await section('b-steps', { line: 'two\nlines' })).status).toBe(400);
+    expect((await newLabel('Ex\u0000am')).status).toBe(400);
     expect(code(await section('b-steps', { labelId: randomUUID() }))).toBe('VALIDATION_FAILED');
     expect((await list()).items).toEqual([]);
   });
@@ -126,8 +130,12 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect(s.status, JSON.stringify(s.json)).toBe(200);
     use = s.json.item.id;
     expect(s.json.item).toMatchObject({ kind: 'section', topic: { slug, title: TITLE }, anchor: 'h-use', fromBlock: 'b-steps', title: 'How a fixture is used', line: 'for the viva', labelId: exam, state: 'ok', standing: null });
-    const o = await section('b-open');
+    // An id sent in upper case is the same id, and comes back as the database keeps it.
+    const sent = randomUUID().toUpperCase();
+    const o = await section('b-open', {}, sent);
     opening = o.json.item.id;
+    expect(opening).toBe(sent.toLowerCase());
+    expect((await section('b-open', {}, sent)).json.item.id).toBe(opening);
     expect(o.json.item).toMatchObject({ anchor: '', fromBlock: 'b-open', title: TITLE, line: null, labelId: null, state: 'ok' });
     const q = await save({ kind: 'question', questionId: 'q-order', labelId: exam });
     question = q.json.item.id;
@@ -230,8 +238,8 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect((await call('PUT', item(randomUUID()), { topic: slug, kind: 'section', block: kept.fromBlock, line: 'still here' }, tok)).json.item).toMatchObject({ id: kept.id, line: 'still here' });
     expect((await call('DELETE', item(kept.id), undefined, tok)).json).toEqual({ removed: true });
     expect((await section('b-definition', {}, randomUUID(), tok)).status).toBe(200);
-    // Items of notes that are not live are kept and not listed.
-    expect((await list(tok)).items).toHaveLength(1);
+    // Items of notes that are not live are kept, not listed, and counted: the list says how many, so the limit can be explained.
+    expect(await list(tok)).toMatchObject({ items: [{ kind: 'section' }], hidden: SAVED_ITEMS_MAX - 1 });
   });
 
   it('11. a new version of the note: live words are shown, and what the note no longer has reads as changed with its saved words', async () => {
@@ -257,13 +265,13 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     const elsewhere = (await save({ kind: 'section', block: 'b-kinds', topic: otherSlug })).json.item;
     expect(elsewhere).toMatchObject({ topic: { slug: otherSlug, title: 'Other sample note' }, title: 'What a fixture is' });
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'A reported error.' }, admin)).status).toBe(200);
-    expect((await list()).items.map((i: Json) => i.id)).toEqual([elsewhere.id]);
+    expect(await list()).toMatchObject({ items: [{ id: elsewhere.id }], hidden: 4 });
     expect(code(await section('b-kinds'))).toBe('NOT_FOUND');
     // A change sent from a screen that still shows it is taken, and answered with its saved words.
     expect((await call('PATCH', item(opening), { line: 'kept' })).json.item).toMatchObject({ id: opening, state: 'changed', title: TITLE, line: 'kept' });
     await publish(doc(slug, 1));
-    const back = (await list()).items;
-    expect(back).toHaveLength(5);
+    const { items: back, hidden } = await list();
+    expect([back.length, hidden]).toEqual([5, 0]);
     expect(back.find((i: Json) => i.id === use)).toMatchObject({ state: 'ok', title: 'How a fixture is used' });
     expect(back.find((i: Json) => i.id === opening)).toMatchObject({ state: 'ok', line: 'kept' });
   });
@@ -275,7 +283,23 @@ describe('Saved and labels (R1-22): a doctor saves a section or a question, labe
     expect((await list(other)).items).toHaveLength(1);
   });
 
-  it('14. a runaway app is slowed: a minute takes only so many changes', async () => {
+  it('14. a change or a save again that meets a remove of the same item ends as one or the other, never an error', async () => {
+    const repo = app.get<Saved>(SAVED);
+    const me = (await call('GET', '/v1/me', undefined, other)).json.id as string;
+    const base = { doctorId: me, kind: 'section' as const, topicSlug: slug, anchorId: 'h-what', fromBlock: 'b-kinds', topicTitle: TITLE, title: 'What a fixture is', line: null, labelId: null, topicVersion: 1 };
+    const ends = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const id = randomUUID();
+      await repo.save({ ...base, id }, SAVED_ITEMS_MAX, new Date());
+      const [write] = await Promise.all([i % 2 ? repo.change(id, me, { line: 'x' }, new Date()) : repo.save({ ...base, id, line: 'again' }, SAVED_ITEMS_MAX, new Date()), repo.remove(id, me)]);
+      ends.add(write.kind);
+      await repo.remove(id, me);
+    }
+    expect([...ends].every((k) => ['changed', 'absent', 'saved'].includes(k))).toBe(true);
+    expect((await list(other)).items).toHaveLength(1);
+  });
+
+  it('15. a runaway app is slowed: a minute takes only so many changes', async () => {
     const tok = await signIn(`+91975${run.slice(1)}`);
     const sent = await Promise.all(Array.from({ length: SAVED_WRITES_PER_MINUTE + 1 }, () => call('DELETE', item(randomUUID()), undefined, tok)));
     expect(sent.filter((r) => r.status === 200)).toHaveLength(SAVED_WRITES_PER_MINUTE);

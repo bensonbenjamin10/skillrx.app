@@ -32,7 +32,8 @@ export class SavedService {
   /** Everything saved in notes that are live now, newest first, with the labels in use. Items of a note that is not live are kept and left out. */
   async list(doctorId: string): Promise<SavedListResponse> {
     const [rows, labels] = await Promise.all([this.saved.items(doctorId), this.saved.labels(doctorId)]);
-    return { items: await this.views(doctorId, rows, labels, 'live'), labels: labels.map(savedLabelView), limits: { labels: SAVED_LABELS_MAX, items: SAVED_ITEMS_MAX } };
+    const items = await this.views(doctorId, rows, labels, 'live');
+    return { items, labels: labels.map(savedLabelView), hidden: rows.length - items.length, limits: { labels: SAVED_LABELS_MAX, items: SAVED_ITEMS_MAX } };
   }
 
   async save(doctorId: string, id: string, body: SaveItemBody, now = new Date()): Promise<SavedItemResponse> {

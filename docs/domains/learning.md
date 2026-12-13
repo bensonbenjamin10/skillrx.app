@@ -43,7 +43,7 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/saved` | `{ items, labels, limits: { labels: 4, items: 300 } }`: the doctor's saved items in notes that are live, newest first by first save, and their labels in use, oldest first. The app filters by label and kind, and counts. |
+| `GET /v1/saved` | `{ items, labels, hidden, limits: { labels: 4, items: 300 } }`: the doctor's saved items in notes that are live, newest first by first save, and their labels in use, oldest first. `hidden`: how many more are kept in notes that are not live just now (they count in the limit). The app filters by label and kind, and counts. |
 | `PUT /v1/saved/items/:id` `{kind, topic, block \| questionId, labelId, line}` | Saves a section (`block`: any block in it) or a question; saving it again replaces its label and line. Returns `{ item }`. |
 | `PATCH /v1/saved/items/:id` `{labelId?, line?}` | Changes the label or the line (a blank line is none). Returns `{ item }`. |
 | `DELETE /v1/saved/items/:id` | Removes it: `{ removed: true }`, also when it was already gone. |
@@ -378,11 +378,15 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
 - **The live note decides what is shown.** For the list, content's `SavedReadService.savedFacts` answers in one query
   whether each live note still has the section or question and its words now: the live title while it does
   (`state: ok`), the saved title when it no longer does (`state: changed`). Items of a note that is not live are kept
-  and left out of the list, and are back when it is live again. A write still answers for such an item, as `changed`.
+  and left out of the list (the list's `hidden` says how many, since they still count in the 300), and are back when
+  it is live again. A write still answers for such an item, as `changed`.
 - **Limits are the server's:** 4 labels in use and 300 items a doctor (`LABEL_LIMIT`, `SAVED_LIMIT`, both 409), in
   `contracts/saved.ts` and sent with the list as `limits`. Every write that counts or checks a label runs in one
   transaction under the doctor's advisory lock (namespace 2301), so the limits hold for sends made at once. A guard
   per doctor and replica refuses more than 60 item writes or 120 label writes a minute (`RATE_LIMITED`).
+- **A label name and a line are one line of plain text:** trimmed, no line break, tab or other control character
+  (400), 1 to 24 and up to 80 characters. An id is taken in either case and kept in lower case, so the id that comes
+  back is the id that was sent.
 - **Ids are the app's** (uuids), so a retry or a later sync is one row:
 
 | Call | Case | Answer |

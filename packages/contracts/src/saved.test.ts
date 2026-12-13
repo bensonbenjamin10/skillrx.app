@@ -55,6 +55,23 @@ describe('the bodies', () => {
     expect(ChangeItemBody.parse({ line: '' })).toEqual({ line: null });
   });
 
+  it('a line and a label name are one line of plain text: no line break, tab or NUL inside', () => {
+    const id = '7b0e3c9e-5d0a-4a52-9a43-0d1f6f1f0001';
+    for (const bad of ['two\nlines', 'a\tb', 'a\u0000b']) {
+      expect(SaveItemBody.safeParse({ kind: 'section', topic, block: 'b-1', line: bad }).success).toBe(false);
+      expect(ChangeItemBody.safeParse({ line: bad }).success).toBe(false);
+      expect(NewLabelBody.safeParse({ id, name: bad, colour: 'teal' }).success).toBe(false);
+    }
+    expect(SaveItemBody.parse({ kind: 'section', topic, block: 'b-1', line: 'परीक्षा के लिए 👩‍⚕️' }).line).toBe('परीक्षा के लिए 👩‍⚕️');
+  });
+
+  it('an id is taken in either case and kept in lower case, as it comes back', () => {
+    const id = '7B0E3C9E-5D0A-4A52-9A43-0D1F6F1F0001';
+    expect(NewLabelBody.parse({ id, name: 'Exam', colour: 'teal' }).id).toBe(id.toLowerCase());
+    expect(SaveItemBody.parse({ kind: 'section', topic, block: 'b-1', labelId: id }).labelId).toBe(id.toLowerCase());
+    expect(ChangeItemBody.parse({ labelId: id }).labelId).toBe(id.toLowerCase());
+  });
+
   it('a change names what changes; a label needs a name of 1 to 24 and one of the four colours', () => {
     expect(ChangeItemBody.safeParse({}).success).toBe(false);
     expect(ChangeItemBody.parse({ labelId: null })).toEqual({ labelId: null });

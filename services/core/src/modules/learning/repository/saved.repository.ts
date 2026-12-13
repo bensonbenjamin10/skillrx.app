@@ -76,8 +76,11 @@ export class DrizzleSaved implements Saved {
     });
   }
 
-  async remove(id: string, doctorId: string): Promise<void> {
-    await this.db.delete(savedItems).where(and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId)));
+  /** Under the lock too: a change or a save again of the same item never finds its row gone halfway. */
+  remove(id: string, doctorId: string): Promise<void> {
+    return this.locked(doctorId, async (tx) => {
+      await tx.delete(savedItems).where(and(eq(savedItems.id, id), eq(savedItems.doctorId, doctorId)));
+    });
   }
 
   newLabel(label: Pick<StoredLabel, 'id' | 'doctorId' | 'name' | 'colour'>, max: number, now: Date): Promise<NewLabelResult> {

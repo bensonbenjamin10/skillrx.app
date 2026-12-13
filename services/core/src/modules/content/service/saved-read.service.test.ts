@@ -25,6 +25,9 @@ describe('titleOf', () => {
     expect(cut.length).toBeLessThanOrEqual(SAVED_TITLE_MAX);
     expect(cut.endsWith('word…')).toBe(true);
     expect(titleOf('x'.repeat(400))).toBe(`${'x'.repeat(SAVED_TITLE_MAX - 1)}…`);
+    // Never through the middle of a character: 400 emoji are cut to 299 whole ones.
+    expect(titleOf('😀'.repeat(400))).toBe(`${'😀'.repeat(SAVED_TITLE_MAX - 1)}…`);
+    expect(titleOf('😀'.repeat(200))).toBe('😀'.repeat(200));
   });
 });
 

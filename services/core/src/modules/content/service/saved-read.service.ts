@@ -30,10 +30,12 @@ export function titleOf(words: unknown): string {
   const text = (typeof words === 'string' ? words : Array.isArray(words) ? words.map((s: { text?: unknown }) => (typeof s?.text === 'string' ? s.text : '')).join('') : '')
     .replace(/\s+/g, ' ')
     .trim();
-  if (text.length <= SAVED_TITLE_MAX) return text;
-  const cut = text.slice(0, SAVED_TITLE_MAX - 1);
+  // Counted and cut in characters, as the database counts them, never through the middle of one (an emoji is two code units).
+  const chars = Array.from(text);
+  if (chars.length <= SAVED_TITLE_MAX) return text;
+  const cut = chars.slice(0, SAVED_TITLE_MAX - 1).join('');
   const word = cut.lastIndexOf(' ');
-  return `${(word > SAVED_TITLE_MAX / 2 ? cut.slice(0, word) : cut).trimEnd()}…`;
+  return `${(word > cut.length / 2 ? cut.slice(0, word) : cut).trimEnd()}…`;
 }
 
 /**

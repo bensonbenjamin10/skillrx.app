@@ -44,14 +44,19 @@ export function sectionAt(
 /** A level-1 heading's text as a title: without its leading number. */
 export const sectionTitle = (heading: string): string => heading.replace(/^\d+\s*·\s*/, '').trim();
 
-const LabelName = z.string().trim().min(1).max(SAVED_LABEL_NAME_MAX);
+/** One line of plain text: no line break, tab or other control character (Postgres cannot store a NUL at all). */
+const ONE_LINE = /^[^\p{Cc}]*$/u;
+const LabelName = z.string().trim().min(1).max(SAVED_LABEL_NAME_MAX).regex(ONE_LINE, 'a label name is one line of plain text');
 /** The doctor's own line on a saved item; blank is none. */
 const Line = z
   .string()
   .trim()
   .max(SAVED_LINE_MAX)
+  .regex(ONE_LINE, 'the line is one line of plain text')
   .nullable()
   .transform((s) => s || null);
+/** An id the app made. Lower case on the way in, as the database keeps it, so the id that comes back is the id that was sent. */
+const AppId = z.uuid().transform((id) => id.toLowerCase());
 
 export const SavedLabel = z.object({ id: z.uuid(), name: z.string(), colour: SavedLabelColour });
 export type SavedLabel = z.infer<typeof SavedLabel>;
@@ -83,6 +88,8 @@ export const SavedListResponse = z.object({
   items: z.array(SavedItem),
   /** The doctor's labels in use, oldest first. */
   labels: z.array(SavedLabel),
+  /** Saved items of notes that are not live just now (withdrawn for a correction): kept, not listed, and still counted in the limit. */
+  hidden: z.number().int(),
   limits: z.object({ labels: z.number().int(), items: z.number().int() }),
 });
 export type SavedListResponse = z.infer<typeof SavedListResponse>;
@@ -94,7 +101,7 @@ export const SaveItemBody = z
     topic: Slug,
     block: ContentId.optional(),
     questionId: ContentId.optional(),
-    labelId: z.uuid().nullable().default(null),
+    labelId: AppId.nullable().default(null),
     line: Line.default(null),
   })
   .refine((b) => (b.kind === 'section' ? b.block !== undefined && b.questionId === undefined : b.questionId !== undefined && b.block === undefined), {
@@ -102,7 +109,7 @@ export const SaveItemBody = z
   });
 export type SaveItemBody = z.infer<typeof SaveItemBody>;
 
-export const ChangeItemBody = z.object({ labelId: z.uuid().nullable().optional(), line: Line.optional() }).refine((b) => b.labelId !== undefined || b.line !== undefined, { message: 'nothing to change' });
+export const ChangeItemBody = z.object({ labelId: AppId.nullable().optional(), line: Line.optional() }).refine((b) => b.labelId !== undefined || b.line !== undefined, { message: 'nothing to change' });
 export type ChangeItemBody = z.infer<typeof ChangeItemBody>;
 
 export const SavedItemResponse = z.object({ item: SavedItem });
@@ -110,14 +117,14 @@ export type SavedItemResponse = z.infer<typeof SavedItemResponse>;
 export const SavedRemovedResponse = z.object({ removed: z.literal(true) });
 export type SavedRemovedResponse = z.infer<typeof SavedRemovedResponse>;
 
-export const NewLabelBody = z.object({ id: z.uuid(), name: LabelName, colour: SavedLabelColour });
+export const NewLabelBody = z.object({ id: AppId, name: LabelName, colour: SavedLabelColour });
 export type NewLabelBody = z.infer<typeof NewLabelBody>;
 export const ChangeLabelBody = z.object({ name: LabelName.optional(), colour: SavedLabelColour.optional() }).refine((b) => b.name !== undefined || b.colour !== undefined, { message: 'nothing to change' });
 export type ChangeLabelBody = z.infer<typeof ChangeLabelBody>;
 export const SavedLabelResponse = z.object({ label: SavedLabel });
 export type SavedLabelResponse = z.infer<typeof SavedLabelResponse>;
 
-const Id = z.object({ id: z.uuid() });
+const Id = z.object({ id: AppId });
 
 export const savedRoutes = {
   list: route({ method: 'GET', path: '/v1/saved', response: SavedListResponse, auth: true }),
