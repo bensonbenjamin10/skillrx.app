@@ -24,6 +24,9 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 
 ## Invariants
 
+- **Account deletion.** `PathEraser` (`platform/erasure.ts`) deletes the doctor's `profiles` row and their
+  `goal_changes`; path keeps nothing (`identity.md`, "Account deletion").
+
 - **A save is applied under the row's lock** (`select … for update` in one transaction), so two devices saving
   different answers at once both land. Two *first* saves race on the insert: it is `on conflict do nothing`, and the
   loser re-runs its change on the winner's row under the lock, so it merges instead of overwriting.

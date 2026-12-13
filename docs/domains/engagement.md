@@ -87,6 +87,9 @@ Short, kind, no guilt, only what Today holds:
 
 ## Invariants
 
+- **Account deletion.** `EngagementEraser` (`platform/erasure.ts`) deletes the doctor's `reminders` rows; engagement
+  keeps nothing (`identity.md`, "Account deletion").
+
 - One reminder per doctor per reading day, whatever the number of processes (unique claim; `sending` is never
   retried, a stale `claimed` row is taken over only before any vendor call).
 - Nothing is sent to a doctor with nothing left today, with the reminder off, or on a channel they did not choose.

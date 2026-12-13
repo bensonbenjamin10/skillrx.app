@@ -14,6 +14,7 @@ import { MCP_CONFIG, mcpConfigFrom } from './service/mcp-config';
 import { ChangeExecutor } from './service/mcp-confirmations';
 import { MCP_CLOCK, McpOAuthService } from './service/mcp-oauth.service';
 import { McpToolbox } from './service/mcp-toolbox.service';
+import { OpsEraser } from './repository/eraser.repository';
 
 /**
  * Ops: health, and the admin connector for Claude and ChatGPT (ADR-0004). The connector owns only its `ops.mcp_*`
@@ -32,6 +33,8 @@ import { McpToolbox } from './service/mcp-toolbox.service';
     McpOAuthService,
     ChangeExecutor,
     McpToolbox,
+    OpsEraser,
   ],
+  exports: [OpsEraser],
 })
 export class OpsModule {}

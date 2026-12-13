@@ -38,8 +38,14 @@ schema. Database rows never reach the wire.
 
 ## Ports
 
-See ADR-0001 §8. Ports exist only at real provider boundaries. Web checkout (`PaymentsPort`, Razorpay) and store
+See ADR-0001 §8. Ports exist at real provider boundaries. Web checkout (`PaymentsPort`, Razorpay) and store
 subscriptions (`StoreEntitlementsPort`, RevenueCat's webhook) are billing's: ADR-0005.
+
+A second, smaller kind lives in `services/core/src/platform/`: a port one context owns and another implements, bound
+in `app.module.ts`, for the few places where the context that knows *when* must not import the context that knows
+*what* (the reader's gate, a doctor's time zone, forgetting a push token at sign-out). Account deletion is one of
+them: `platform/erasure.ts` is implemented once by every context that keeps rows by doctor id, and bound as the list
+`DOCTOR_ERASERS` (`docs/domains/identity.md`, "Account deletion").
 
 ## Metering
 

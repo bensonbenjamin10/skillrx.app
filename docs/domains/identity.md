@@ -45,6 +45,38 @@ name (the content context snapshots the public name at sign-off, so a later rena
 A separate admin route was chosen over an admin-only field on `PATCH /v1/me` because it lets an admin set another
 doctor's credentials and keeps `PATCH /v1/me` the same for everyone.
 
+## Account deletion (R1-43, in parts)
+
+A doctor can end their account and its data (both app stores require it). Identity owns the request and the day;
+every other context removes its own rows behind one port, `platform/erasure.ts`:
+
+```ts
+interface DoctorEraser { readonly context: string; erase(doctorId: string): Promise<number> }
+```
+
+- One eraser per context that keeps rows by doctor id, in its repository layer (`repository/eraser.repository.ts`),
+  exported from the context's index and bound as the list `DOCTOR_ERASERS` in `app.module.ts`. Each deletes in one
+  transaction, returns how many rows went, and removes nothing when run again or for an id that holds nothing; they
+  run in any order.
+- **What happens to every table is written down in `services/core/test/erasure.integration.test.ts`**, which names
+  each table of the database as erased, kept (with the reason), an admin's own acts, identity's own, or nothing about
+  a doctor. A table that is not named there fails the test, so a new table cannot be added without the decision. The
+  test fills every such table for two doctors, erases one, and checks that her id is left only in what is kept and
+  that the other doctor lost nothing.
+
+| Context | Erased | Kept, and why |
+| --- | --- | --- |
+| path | `profiles`, `goal_changes` | nothing |
+| learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels | nothing |
+| billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. It holds the doctor's id and nothing else about the person (`billing.md`) |
+| engagement | `reminders` | nothing |
+| messaging | `push_devices` | nothing |
+| ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and pending confirmations | `mcp_tool_calls`: what an admin did through the connector |
+| content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes |
+
+**Not built yet (the next part):** the request, "Keep my account", the day, identity's own rows, and the tick that
+runs the erasers. Until then nothing calls an eraser.
+
 ## Admins
 
 Identity decides who is an admin. `ADMIN_PHONES` is a comma-separated list of E.164 phones, read and validated at

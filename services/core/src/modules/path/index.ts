@@ -5,3 +5,5 @@ export { DoctorZoneService } from './service/doctor-zone.service';
 export { DoctorStudyService } from './service/doctor-study.service';
 export { TodayService } from './service/today.service';
 export { ReminderAudienceService, type ReminderSubscriber } from './service/reminder-audience.service';
+// Account deletion: this context's part of an erasure, bound into DOCTOR_ERASERS in app.module (platform/erasure.ts).
+export { PathEraser } from './repository/eraser.repository';

@@ -66,6 +66,12 @@ note with the same right option). The Library is built from it; nothing here kno
 
 ## Invariants
 
+- **Account deletion.** `LearningEraser` (`platform/erasure.ts`) deletes everything learning holds by doctor id: places,
+  lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, the cards
+  they reported, what they asked Rx (with Rx's answers and their reports of an answer), and what they saved with its
+  labels. Learning keeps nothing about a doctor who is gone; `rx_openers` holds no doctor (`identity.md`, "Account
+  deletion").
+
 - **The server grades.** The topic payload carries answers so the reader works offline (`content.md`), but the body of
   an attempt has no verdict (an unknown field is `VALIDATION_FAILED`): the server grades the pick against the **live,
   signed-off version's** answer key, read through content's exported `AnswerKeyService` (never content's tables).

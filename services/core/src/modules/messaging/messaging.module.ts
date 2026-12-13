@@ -4,6 +4,7 @@ import { PUSH_DEVICES } from './repository/devices';
 import { DrizzlePushDevices } from './repository/devices.repository';
 import { PushDevicesService } from './service/devices.service';
 import { ReminderDeliveryService } from './service/reminder-delivery.service';
+import { MessagingEraser } from './repository/eraser.repository';
 
 /**
  * Owns how Rx reaches a doctor: the devices that accept push notifications, and delivery by push and WhatsApp. The
@@ -11,7 +12,7 @@ import { ReminderDeliveryService } from './service/reminder-delivery.service';
  */
 @Module({
   controllers: [DevicesController],
-  providers: [PushDevicesService, ReminderDeliveryService, { provide: PUSH_DEVICES, useClass: DrizzlePushDevices }],
-  exports: [PushDevicesService, ReminderDeliveryService],
+  providers: [PushDevicesService, ReminderDeliveryService, { provide: PUSH_DEVICES, useClass: DrizzlePushDevices }, MessagingEraser],
+  exports: [PushDevicesService, ReminderDeliveryService, MessagingEraser],
 })
 export class MessagingModule {}

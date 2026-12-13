@@ -1,0 +1,59 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { DbHandle } from '@skillrx/db';
+import {
+  attempts,
+  cardAngles,
+  cardReports,
+  cards,
+  completions,
+  lessonRuns,
+  positions,
+  recallAnswers,
+  recallChecks,
+  recallSessionNotes,
+  recallSessions,
+  rxAsks,
+  savedItems,
+  savedLabels,
+} from '@skillrx/db/schema/learning';
+import { eq } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import type { DoctorEraser } from '../../../platform/erasure';
+
+/**
+ * Account deletion (platform/erasure.ts): everything the doctor did while learning. Places, lesson runs, answers and
+ * finished topics; cards, recall sessions with their answers, checks, angles and notes; what they asked Rx, with
+ * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
+ * saved and their labels (items first: an item points at its label). Learning keeps nothing about a doctor who is
+ * gone; `rx_openers` holds no doctor.
+ */
+const TABLES = [
+  recallAnswers,
+  recallChecks,
+  recallSessionNotes,
+  cardAngles,
+  cardReports,
+  recallSessions,
+  cards,
+  attempts,
+  completions,
+  lessonRuns,
+  positions,
+  rxAsks,
+  savedItems,
+  savedLabels,
+] as const;
+
+@Injectable()
+export class LearningEraser implements DoctorEraser {
+  readonly context = 'learning';
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  erase(doctorId: string): Promise<number> {
+    return this.handle.db.transaction(async (tx) => {
+      let gone = 0;
+      for (const t of TABLES) gone += (await tx.delete(t).where(eq(t.doctorId, doctorId)).returning({ doctorId: t.doctorId })).length;
+      return gone;
+    });
+  }
+}
