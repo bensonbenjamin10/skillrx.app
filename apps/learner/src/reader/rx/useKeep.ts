@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { useSession } from '../../session/context';
 import { newAttemptId } from '../model';
 import { afterRoom, allKept, batchOf, faultOf, FAULTS, FLOAT, lineOf, replyOf, sentLabel, shownState, stateOf, toastOf, type Batch, type KeepLine, type KeepState, type SentLabel } from './keep';
+import type { NoteToasts } from '../noteToasts';
 import type { KeptMarks } from './kept';
 import type { Show } from './showMe';
 import type { HighlightList } from './useHighlights';
@@ -41,6 +42,8 @@ interface Args {
   kept: KeptMarks;
   /** How many removals in My marks the server has taken since the note opened. */
   freed: number;
+  /** The reader's toasts: one at a time, and this slot says what My marks could not once it closed. */
+  toasts: NoteToasts;
   /** Opens My marks (the row's link when the note is full). */
   onMarks: () => void;
 }
@@ -57,7 +60,7 @@ const TRIES = 3;
  * Rx is done with a keep still in doubt, the call is undone on the server, so one that arrives late keeps nothing and
  * "Not kept" stays true. Undo takes back only what its call added.
  */
-export function useKeep({ slug, version, show, online, list, kept, freed, onMarks }: Args) {
+export function useKeep({ slug, version, show, online, list, kept, freed, toasts, onMarks }: Args) {
   const { client } = useSession();
   const [last, setState] = useState<KeepState>({ at: 'offer' });
   // Marks kept from an earlier show of the same answer are kept still: the row says so, and does not offer them again.
@@ -68,7 +71,17 @@ export function useKeep({ slug, version, show, online, list, kept, freed, onMark
     if (freed > 0) setState(afterRoom);
   }, [freed]);
   const keys = useRef(false);
-  const [floating, setFloating] = useState<KeepFloating | null>(null);
+  const [floating, setFloat] = useState<KeepFloating | null>(null);
+  /** Another toast took the slot: this one goes, and what it said stays done. A line that waits for its Undo ("Not undone") stays. */
+  const yieldSlot = useCallback(() => setFloat((f) => (f?.kind === 'amber' && f.stays ? f : null)), []);
+  const setFloating = useCallback(
+    (f: KeepFloating | null) => {
+      if (f) toasts.take(yieldSlot);
+      setFloat(f);
+    },
+    [toasts, yieldSlot],
+  );
+  useEffect(() => toasts.listen((line) => setFloating({ kind: 'amber', ...line, undo: null, stays: false })), [toasts, setFloating]);
   const turn = show?.turn ?? null;
   /** What the callbacks of a call read when it answers: the show then on screen, and whether the device is online. */
   const now = useRef({ turn, online, state: last });
@@ -183,7 +196,7 @@ export function useKeep({ slug, version, show, online, list, kept, freed, onMark
     /** The strip's last row, for a show that lit something that goes when Rx is done. */
     row: { line, onLink, keys } satisfies KeepRow,
     floating,
-    onFloatDone: useCallback(() => setFloating(null), []),
+    onFloatDone: useCallback(() => setFloating(null), [setFloating]),
     onFloatUndo: undo,
   };
 }

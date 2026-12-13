@@ -17,7 +17,9 @@ export type MarkBody =
   /** The place is in the note, the words are not as they were: the row still opens it. */
   | { kind: 'changed' }
   /** The place is gone: the row opens nothing. */
-  | { kind: 'removed' };
+  | { kind: 'removed' }
+  /** The place is in the note, in a part this doctor's depth does not show: the row opens nothing. */
+  | { kind: 'hidden' };
 
 export interface MarkRow {
   /** The highlight's id. */
@@ -165,10 +167,11 @@ function placeOf(blocks: readonly Block[], a: RxAnchor): number[] {
 
 /**
  * The rows of My marks, in reading order. `blocks`: the blocks this doctor is shown; `sections`: the note's sections
- * over them. A highlight whose block is not among them is listed last, in the order made, as a part the note no
- * longer has.
+ * over them; `every`: every block of the note. A highlight whose block is not among the shown ones is listed last, in
+ * the order made: as a part the note no longer has, or, when the note has it for another depth, as a part this doctor
+ * is not shown.
  */
-export function markRows(highlights: readonly Highlight[], blocks: readonly Block[], sections: readonly Section[]): MarkRow[] {
+export function markRows(highlights: readonly Highlight[], blocks: readonly Block[], sections: readonly Section[], every: readonly Block[] = blocks): MarkRow[] {
   const placed = highlights.map((h, i) => ({ h, i, at: placeOf(blocks, h.anchor) }));
   placed.sort((x, y) => {
     for (let k = 0; k < 4; k++) {
@@ -180,9 +183,9 @@ export function markRows(highlights: readonly Highlight[], blocks: readonly Bloc
   return placed.map(({ h }) => {
     const index = blocks.findIndex((b) => b.id === h.anchor.block);
     const block = blocks[index];
-    const body: MarkBody = block ? bodyOf(block, h) : { kind: 'removed' };
+    const body: MarkBody = block ? bodyOf(block, h) : every.some((b) => b.id === h.anchor.block) ? { kind: 'hidden' } : { kind: 'removed' };
     const rx = h.origin === 'rx';
-    const section = body.kind === 'removed' ? 'no longer in the note' : (sections[sectionIndexAt(sections, index)]?.title ?? null);
+    const section = body.kind === 'removed' ? 'no longer in the note' : body.kind === 'hidden' ? 'not in your note' : (sections[sectionIndexAt(sections, index)]?.title ?? null);
     const label = h.label?.trim() || null;
     return {
       id: h.id,
@@ -191,7 +194,7 @@ export function markRows(highlights: readonly Highlight[], blocks: readonly Bloc
       heading: `${rx ? 'Kept from Rx' : 'Highlight'}${section ? ` · ${section}` : ''}`,
       body,
       rxLine: rx && body.kind !== 'words' ? label : null,
-      opens: body.kind === 'removed' ? null : body.kind === 'changed' ? { block: h.anchor.block, ...(h.anchor.part ? { part: h.anchor.part } : {}) } : h.anchor,
+      opens: body.kind === 'removed' || body.kind === 'hidden' ? null : body.kind === 'changed' ? { block: h.anchor.block, ...(h.anchor.part ? { part: h.anchor.part } : {}) } : h.anchor,
     };
   });
 }
@@ -201,7 +204,7 @@ export const countLine = (n: number): string => (n === 1 ? '1 mark' : `${n} mark
 /** The door's words: "My marks (5)"; with none yet, "My marks". */
 export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My marks');
 
-const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.' } as const;
+const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note at your level.' } as const;
 /** The row's own line: its words, its name, or why it is not shown. */
 export const bodyLine = (b: MarkBody): string => (b.kind === 'words' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : NOT_SHOWN[b.kind]);
 
@@ -213,3 +216,16 @@ export function tabName(row: MarkRow | undefined, rx: boolean): string {
 
 /** The row as a screen reader says it, before "Remove". */
 export const spokenRow = (r: MarkRow): string => [r.heading, bodyLine(r.body), r.rxLine ? `Rx: ${r.rxLine}` : null].filter(Boolean).join('. ');
+
+/**
+ * How far My marks' list scrolls to bring a row wholly into view, 12 clear of the edge; null when it already is (the
+ * list does not move for a row the doctor can see). `row` and `view`: top and height, in the list's own measure. The
+ * last `foot` of the view is where a toast may stand, so a row is not left under it.
+ */
+export function nudge(row: { y: number; h: number }, view: { y: number; h: number }, foot = 72): number | null {
+  if (view.h <= 0) return null;
+  const room = view.h - foot;
+  if (row.y < view.y) return Math.max(0, row.y - 12);
+  if (row.y + row.h > view.y + room) return Math.max(0, row.h + 12 > room ? row.y - 12 : row.y + row.h + 12 - room);
+  return null;
+}

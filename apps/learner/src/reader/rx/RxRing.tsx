@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useMarksDoor } from '../marks/MarksDoor';
 import { useReaderTheme } from '../theme';
 import { boxOf, type ViewNode } from '../useReaderActions';
@@ -15,8 +15,13 @@ const HALO = 22;
 const DISC = 26;
 /** The doctor's tab stands in a 2 px ring of the page's colour. */
 const TAB_HALO = KEPT_TAB + 4;
-/** The tab's button reaches 44 px up, down and outward; less toward the block's own words, whose taps are theirs. */
+/**
+ * The tab's button reaches 44 px up, down and outward; less toward the block's own words, whose taps are theirs. The
+ * web knows no `hitSlop`: there the button itself is that box, and the tab is drawn inside it where it stood.
+ */
 const TAB_SLOP = { top: 10, bottom: 10, left: 14, right: 6 } as const;
+const WEB = Platform.OS === 'web';
+const REACH = WEB ? TAB_SLOP : { top: 0, bottom: 0, left: 0, right: 0 };
 /** Decoration: the strip says the step to a screen reader, and the ring takes no touch. */
 const DECOR = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants', pointerEvents: 'none', collapsable: false } as const;
 
@@ -58,10 +63,12 @@ export function RxRing({ marks, shape }: { marks: readonly RingMark[]; shape: Ri
           accessibilityRole="button"
           accessibilityLabel={door?.nameOf(tab.key, !!tab.rx) ?? (tab.rx ? 'Kept from Rx' : 'Your highlight')}
           onPress={() => door?.open(tab.key)}
-          hitSlop={TAB_SLOP}
-          style={({ pressed }) => [styles.number, { width: TAB_HALO, height: TAB_HALO, borderRadius: TAB_HALO / 2, backgroundColor: t.page, top: centre.y - TAB_HALO / 2, left: centre.x - TAB_HALO / 2 }, pressed && styles.pressed]}
+          hitSlop={WEB ? undefined : TAB_SLOP}
+          style={({ pressed }) => [styles.tabButton, { top: centre.y - TAB_HALO / 2 - REACH.top, left: centre.x - TAB_HALO / 2 - REACH.left, paddingTop: REACH.top, paddingBottom: REACH.bottom, paddingLeft: REACH.left, paddingRight: REACH.right }, pressed && styles.pressed]}
         >
-          <KeptTab rx={!!tab.rx} decor />
+          <View style={[styles.tabHalo, { backgroundColor: t.page }]}>
+            <KeptTab rx={!!tab.rx} decor />
+          </View>
         </Pressable>
       </View>
     );
@@ -89,5 +96,7 @@ const styles = StyleSheet.create({
   box: { position: 'absolute' },
   ring: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: RING_LINE },
   pressed: { opacity: 0.6 },
+  tabButton: { position: 'absolute' },
+  tabHalo: { width: TAB_HALO, height: TAB_HALO, borderRadius: TAB_HALO / 2, alignItems: 'center', justifyContent: 'center' },
   number: { position: 'absolute', width: HALO, height: HALO, borderRadius: HALO / 2, alignItems: 'center', justifyContent: 'center' },
 });

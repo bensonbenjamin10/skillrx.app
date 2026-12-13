@@ -28,7 +28,7 @@ interface Props {
 export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const t = useReaderTheme();
   const { body } = row;
-  const gone = body.kind === 'changed' || body.kind === 'removed';
+  const gone = body.kind !== 'words' && body.kind !== 'thing';
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
@@ -81,25 +81,26 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   );
 }
 
-/** The card's padding; "Remove" is a 44 px target whose word ends at it. */
+/** The card's padding, 12 above and below and 14 at the sides; "Remove" is a 44 px target whose word ends at the side's. */
 const PAD = 14;
+const PAD_TOP = 12;
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: radius.card },
+  card: { borderWidth: 1, borderRadius: radius.lg },
   dashed: { borderStyle: 'dashed' },
   // The edge is 1 px wider while lit: the padding gives it back, so nothing in the row moves.
   lit: { borderWidth: 2, margin: -1 },
-  open: { padding: PAD, gap: 6, borderRadius: radius.card - 1 },
+  open: { paddingVertical: PAD_TOP, paddingHorizontal: PAD, gap: 6, borderRadius: radius.lg - 1 },
   // The heading's line ends clear of "Remove".
-  heading: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, paddingRight: 72 },
-  line: { fontFamily: font.ui, fontSize: type.body.size, lineHeight: type.body.line },
+  heading: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, paddingRight: 72 },
+  line: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   thing: { flexDirection: 'row', gap: 8 },
   // The tab stands on the name's first line.
-  tab: { height: type.body.line, justifyContent: 'center' },
+  tab: { height: type.label.line, justifyContent: 'center' },
   name: { flex: 1 },
   what: { fontFamily: font.uiSemibold },
-  rx: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
-  remove: { position: 'absolute', top: PAD + type.caption.line / 2 - touchTarget / 2, right: 0, height: touchTarget, minWidth: touchTarget, paddingHorizontal: PAD, alignItems: 'center', justifyContent: 'center' },
+  rx: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
+  remove: { position: 'absolute', top: PAD_TOP + type.small.line / 2 - touchTarget / 2, right: 0, height: touchTarget, minWidth: touchTarget, paddingHorizontal: PAD, alignItems: 'center', justifyContent: 'center' },
   removeText: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line },
   pressed: { opacity: 0.6 },
 });

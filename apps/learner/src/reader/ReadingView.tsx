@@ -24,6 +24,7 @@ import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
+import { useNoteToasts } from './noteToasts';
 import { readerPalette, useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
@@ -141,7 +142,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const { current } = pos;
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
   // My marks, Ask Rx and the explanation share the side panel: opening one takes it, and Ask Rx, kept meanwhile, has it back after.
-  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, sections, go: openPlace, onReload, onOpen: useCallback((beside: boolean) => void (beside && (current && keepInView(current), setExplaining(null))), [current, keepInView]) });
+  const toasts = useNoteToasts();
+  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
   const { close: closeMarks } = myMarks;
   const onRxOpen = useCallback(
     (block: string, beside: boolean) => {
@@ -152,7 +154,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     },
     [keepInView, closeMarks],
   );
-  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, onMarks: myMarks.open });
+  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {

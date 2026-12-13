@@ -783,8 +783,8 @@ doctor's own highlighter, a haptic on a failure, a spoken name for kept words, a
 
 **My marks** (R1-71; D-50 and D-59; boards PenMarksPhone, PenMarksPortrait, PenMarksTablet, AaMenuPhone, AaMenuTablet,
 KeepLook; rules 4, 5, 8 and 10 to 12 of `design/reviews/keep-marks/spec.md`; `reader/marks/`: `markRows.ts` (pure,
-pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`; `SideDrawer` in
-`packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
+pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`,
+`reader/noteToasts.ts`; `SideDrawer` in `packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
 thing before its parts, part, cell, range). Flow: a doctor with kept marks opens the Aa menu → "My marks (5)" → the
 list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
 "Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
@@ -798,20 +798,33 @@ of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 p
 ("Kept from Rx · The four causes", "Highlight · …"), then the words on the highlight yellow, or for a whole thing the
 yellow tab, what it is in bold and its name ("Row · Inflammatory", "Table · caption", "Trap · title") with Rx's line
 under it ("Rx: …"). A highlight the note no longer has is a dashed row: "Not shown. The note has changed here." (it
-still opens its block) or "Not shown. This part was removed from the note." (it opens nothing); both keep Rx's line and
-can be removed. **Remove is held, not sent:** while the toast offers Undo the highlight is off the screen and kept
+still opens its block) or "Not shown. This part was removed from the note." (it opens nothing); a highlight in a part
+the note has for another depth than this doctor's reads "Not shown. This part is not in the note at your level." All
+keep Rx's line and can be removed. **Remove is held, not sent:** while the toast offers Undo the highlight is off the screen and kept
 off through any listing (`HighlightList.hold`), and the server is told when the toast goes, when another mark is
 removed, when My marks closes or when the doctor leaves the note. So Undo is never a new keep, which the server could
-refuse. A removal that does not get through puts the mark back and says "Not removed. Something went wrong." (or
-"You’re offline."). Once the server has taken a removal (`freed`), a strip that said "This note is full." offers
-"Keep them" again for the marks left out (`afterRoom`). **States:** loading (bones), "Couldn’t load your marks." with
-Try again, "This note was updated." with Reload (the listing was judged against another version than the one on
-screen), and "No marks in this note yet." The foot says "Only you see your marks. Rx reads them only when you ask."
+refuse. A removal that does not get through puts the mark back and says "Not removed. The mark is still here." (or
+"You’re offline."): in My marks while it is open (after the Undo on offer, when another removal's toast is up), in the
+note's own floating slot once My marks has closed (a row tap on a phone closes it). A mark that "Keep them" keeps
+again while its removal is held stays kept: the removal is dropped and its toast goes (`HighlightList.holds`). **One
+toast at a time** (`noteToasts.ts`): the keep's toast over the note and the removal's toast in My marks never stand
+together; the new one takes the slot and the other goes, which settles what it held (a kept batch stays kept, a held
+removal is sent). Once the server has taken a removal (`freed`), a strip that said "This note is full." offers
+"Keep them" again for the marks left out (`afterRoom`). **States** (one centred card, board PenStates "My marks,
+nothing yet"): loading (bones), "Couldn’t load your marks" with Try again (loading again while it asks), "This note
+was updated" with Reload (the listing was judged against another version than the one on screen), and "No marks in
+this note yet" / "Highlights and what you keep from Rx collect here." The foot says "Only you see your marks. Rx
+reads them only when you ask." The list moves for a row the tab opened or an Undo brought back only when part of it
+is out of view (`nudge`), and while a toast stands the last row can be scrolled clear of it."
 **Keyboard (web):** beside the note the keyboard goes into My marks as it opens, Esc closes it while the keyboard is in
 it, and on closing the keyboard goes back to what opened it; a Remove pressed from the keyboard puts the keyboard on
 Undo, and an Undo pressed from it on the row that came back; when a row or the toast leaves with the keyboard on it,
 the keyboard stays in My marks. The drawer and the sheet trap Tab and give the keyboard back as Contents and the
-other sheets do. **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
+other sheets do. On the web the tab in the note is a 44 px box (the web knows no `hitSlop`); beside the note on
+Android, Back closes My marks. **Known limits:** a held removal is not sent if the app is killed or the browser tab
+closed while its toast is up (the toast waits while the pointer or the keyboard is on it), so the mark is there next
+time; a failure of the removal sent as the doctor leaves the note is not said; a highlight on a block type with no
+name here (a question) reads "The note has changed here". **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
 typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
 highlighter, My marks across notes, and the new reader layout the boards draw round it (one Contents button, the
 list that gives way).

@@ -16,6 +16,8 @@ export interface HighlightList {
    */
   hold: (id: string) => void;
   back: (id: string, highlight?: Highlight) => void;
+  /** Still held: false once it was let go of, or once a keep brought it back (`add`), which ends the removal. */
+  holds: (id: string) => boolean;
 }
 
 /**
@@ -47,6 +49,8 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
   const changes = useRef(0);
   const refresh = useCallback(() => {
     const at = changes.current;
+    // Asked again after a failure ("Try again" in My marks): it is loading until this answers.
+    setFailed(false);
     client.highlights.list({ slug }).then(
       (r) => {
         setFailed(false);
@@ -61,6 +65,8 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
   useWhenBackOnline(refresh, failed);
   const add = useCallback((more: readonly Highlight[]) => {
     changes.current++;
+    // A keep that answers with a highlight My marks was removing has kept it again: the removal is over.
+    more.forEach((m) => held.current.delete(m.id));
     setHighlights((all) => [...all.filter((h) => !more.some((m) => m.id === h.id)), ...more]);
   }, []);
   const drop = useCallback((ids: readonly string[]) => {
@@ -79,15 +85,18 @@ export function useHighlights(slug: string, version: number, blocks: readonly Bl
       held.current.delete(id);
       // A listing on its way was asked while the highlight was held: it may still carry it, so it is asked again.
       changes.current++;
-      if (highlight) add([highlight]);
-      else setFreed((n) => n + 1);
+      if (highlight) return add([highlight]);
+      // The server has taken the removal: it is off the screen whatever was drawn meanwhile.
+      setHighlights((all) => (all.some((h) => h.id === id) ? all.filter((h) => h.id !== id) : all));
+      setFreed((n) => n + 1);
     },
     [add],
   );
+  const holds = useCallback((id: string) => held.current.has(id), []);
   const kept = useMemo(() => {
     const types = new Map(blocks.map((b) => [b.id, b.type]));
     return keptOf(highlights, (id) => types.get(id));
   }, [highlights, blocks]);
   const status: HighlightsStatus = listed === 'stale' ? 'stale' : listed === 'yes' ? 'ready' : failed ? 'failed' : 'loading';
-  return { kept, list: useMemo(() => ({ add, drop, refresh, hold, back }), [add, drop, refresh, hold, back]), all: highlights, status, freed };
+  return { kept, list: useMemo(() => ({ add, drop, refresh, hold, back, holds }), [add, drop, refresh, hold, back, holds]), all: highlights, status, freed };
 }

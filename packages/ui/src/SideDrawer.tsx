@@ -22,6 +22,8 @@ export interface SideDrawerProps {
   ink?: string;
   /** The button that opened it: focus returns there on close. */
   anchor?: RefObject<ComponentRef<typeof View> | null>;
+  /** With no `title`: the content's own heading, where a screen reader is taken as the drawer opens (phone and tablet). */
+  heading?: RefObject<unknown>;
 }
 
 const web = Platform.OS === 'web';
@@ -42,7 +44,7 @@ function moveFocus(node: unknown): void {
  * for a screen reader) and Tab stays inside; closing returns focus to `anchor`, the button that opened it. The note
  * under it does not move.
  */
-export function SideDrawer({ open, onClose, children, label, title, closeLabel = 'Close', width, background, scrim, edge = color.border, ink = color.ink, anchor }: SideDrawerProps) {
+export function SideDrawer({ open, onClose, children, label, title, closeLabel = 'Close', width, background, scrim, edge = color.border, ink = color.ink, anchor, heading }: SideDrawerProps) {
   const panel = useRef<ComponentRef<typeof View>>(null);
   const head = useRef<ComponentRef<typeof Text>>(null);
   const insets = useSafeAreaInsets();
@@ -62,7 +64,7 @@ export function SideDrawer({ open, onClose, children, label, title, closeLabel =
     wasOpen.current = true;
     if (web && typeof document !== 'undefined') opener.current = document.activeElement;
     if (!web) {
-      moveFocus(head.current ?? panel.current);
+      moveFocus(head.current ?? heading?.current ?? panel.current);
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
         close.current();
         return true;

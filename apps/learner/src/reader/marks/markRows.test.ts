@@ -1,7 +1,7 @@
 import type { Block, Highlight } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { sectionsOf } from '../model';
-import { bodyLine, countLine, doorLabel, firstWords, markRows, partText, spokenRow, tabName } from './markRows';
+import { bodyLine, countLine, doorLabel, firstWords, markRows, nudge, partText, spokenRow, tabName } from './markRows';
 
 const t = (text: string) => [{ text }];
 const BLOCKS = [
@@ -129,5 +129,40 @@ describe('My marks: its words', () => {
     expect(partText(BLOCKS[2]!, { block: 'b-rash' })).toBe('The evanescent salmon-pink rash comes with the fever and fades as it falls.');
     expect(partText(BLOCKS[3]!, { block: 'b-table', part: 'r2' })).toBeNull();
     expect(partText(BLOCKS[7]!, { block: 'b-xray', part: 'l1' })).toBeNull();
+  });
+});
+
+describe('My marks: a part the doctor’s depth does not show', () => {
+  it('is said as not in their note, not as removed, and opens nothing', () => {
+    const every = [...BLOCKS, { id: 'b-deep', type: 'text', content: t('For residents only.'), segments: ['resident'] }] as unknown as Block[];
+    const [row] = markRows([hl({ block: 'b-deep', range: [0, 3] }, { fits: false })], BLOCKS, SECTIONS, every);
+    expect(row!.heading).toBe('Kept from Rx · not in your note');
+    expect(bodyLine(row!.body)).toBe('Not shown. This part is not in the note at your level.');
+    expect(row!.opens).toBeNull();
+    const [gone] = markRows([hl({ block: 'b-gone' }, { fits: false })], BLOCKS, SECTIONS, every);
+    expect(bodyLine(gone!.body)).toBe('Not shown. This part was removed from the note.');
+  });
+});
+
+describe('My marks: the list moves only for a row that is not wholly in view', () => {
+  const view = { y: 200, h: 600 };
+  it('stays where it is for a row in view, clear of where a toast stands', () => {
+    expect(nudge({ y: 260, h: 90 }, view)).toBeNull();
+    expect(nudge({ y: 200, h: 528 }, view)).toBeNull();
+  });
+  it('comes up to a row above, 12 clear of the edge', () => {
+    expect(nudge({ y: 150, h: 90 }, view)).toBe(138);
+    expect(nudge({ y: 4, h: 90 }, { y: 50, h: 600 })).toBe(0);
+  });
+  it('comes down just far enough for a row below, or under where a toast stands', () => {
+    // The row's foot is 12 above the toast's room: 700 + 90 + 12 - (600 - 72).
+    expect(nudge({ y: 700, h: 90 }, view)).toBe(274);
+    expect(nudge({ y: 690, h: 90 }, view)).toBe(264);
+  });
+  it('shows the top of a row taller than the room', () => {
+    expect(nudge({ y: 900, h: 700 }, view)).toBe(888);
+  });
+  it('does nothing before the list is measured', () => {
+    expect(nudge({ y: 900, h: 90 }, { y: 0, h: 0 })).toBeNull();
   });
 });
