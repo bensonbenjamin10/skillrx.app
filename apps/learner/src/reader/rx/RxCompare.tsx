@@ -1,10 +1,12 @@
 import type { RxPart } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View, type TextStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { RxNumber } from './RxNumber';
 
 const WEB = Platform.OS === 'web';
+/** A word longer than its cell is hyphenated by the browser rather than cut anywhere. */
+const HYPHENS = WEB ? ({ hyphens: 'auto' } as unknown as TextStyle) : null;
 
 /**
  * A comparison Rx built from the note (board Rx2AnswerPhone): two column heads, rows of a label and two cells; a cell
@@ -29,9 +31,9 @@ export function RxCompare({ part, numbers }: { part: Extract<RxPart, { type: 'co
           accessibilityLabel={WEB ? undefined : `${r.label}. ${r.cells.map((c, i) => `${part.columns[i]}: ${c.text}`).join('. ')}`}
           style={[styles.row, styles.line, edge]}
         >
-          <Text role={WEB ? 'rowheader' : undefined} style={[styles.label, styles.name, { color: t.muted }]}>{r.label}</Text>
+          <Text role={WEB ? 'rowheader' : undefined} style={[styles.label, styles.name, HYPHENS, { color: t.muted }]}>{r.label}</Text>
           {r.cells.map((c, i) => (
-            <Text key={i} role={WEB ? 'cell' : undefined} style={[styles.cell, styles.text, { color: t.ink }]}>
+            <Text key={i} role={WEB ? 'cell' : undefined} style={[styles.cell, styles.text, HYPHENS, { color: t.ink }]}>
               {numbers && c.mark ? <RxNumber n={c.mark} /> : null}
               {c.text}
             </Text>
@@ -46,7 +48,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden' },
   row: { flexDirection: 'row' },
   line: { borderTopWidth: 1 },
-  label: { flex: 2, paddingVertical: 7, paddingHorizontal: 10 },
+  label: { flex: 2, minWidth: 0, paddingVertical: 7, paddingHorizontal: 10 },
   name: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: 17 },
   cell: { flex: 3, minWidth: 0, paddingVertical: 7, paddingHorizontal: 10 },
   head: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: 17 },

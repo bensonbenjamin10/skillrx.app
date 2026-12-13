@@ -1,6 +1,6 @@
 import type { RxAsk } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { clock, composerOf, headerLine, parentOf, partInWords, pending, settled, stopped, ticked, viewOf, withTurn, type Conversation, type Turn } from './conversation';
+import { clock, composerOf, headerLine, parentOf, partInWords, pending, SAYS, settled, spokenLine, stopped, ticked, viewOf, withTurn, type Conversation, type Turn } from './conversation';
 
 const topic = { slug: 'fever-of-unknown-origin', title: 'Fever of unknown origin' };
 const ask = (over: Partial<RxAsk> = {}): RxAsk => ({
@@ -19,7 +19,7 @@ const ask = (over: Partial<RxAsk> = {}): RxAsk => ({
   ...over,
 });
 const turn = (over: Partial<Turn> = {}): Turn => ({ askId: 'a1', question: 'How do I tell them apart?', ask: ask(), failure: null, startedAt: 0, ...over });
-const convo = (turns: Turn[], draft = ''): Conversation => ({ picked: { anchor: { block: 'b1' }, quote: 'Ferritin' }, openers: [], turns, draft });
+const convo = (turns: Turn[], draft = ''): Conversation => ({ picked: { anchor: { block: 'b1' }, quote: 'Ferritin' }, openers: [], turns, draft, spent: false });
 
 describe('what a turn shows', () => {
   it('reads until the server answers', () => {
@@ -54,9 +54,36 @@ describe('the conversation', () => {
   it('Try again replaces the failed turn; a new question is added and empties the composer', () => {
     const failed = convo([turn({ askId: 'a1' }), turn({ askId: 'a2', ask: null, failure: 'busy' })], 'x');
     expect(withTurn(failed, turn({ askId: 'a3', ask: null })).turns.map((t) => t.askId)).toEqual(['a1', 'a3']);
-    const next = withTurn(convo([turn({ askId: 'a1' })], 'typed'), turn({ askId: 'a2', ask: null }));
+    const next = withTurn(convo([turn({ askId: 'a1' })], ' typed '), turn({ askId: 'a2', question: 'typed', ask: null }));
     expect(next.turns).toHaveLength(2);
     expect(next.draft).toBe('');
+  });
+  it('Try again also replaces a turn the server called unavailable, but not one whose note changed (review M1)', () => {
+    const busy = convo([turn({ askId: 'a1' }), turn({ askId: 'a2', ask: ask({ state: 'unavailable', answer: null }) })]);
+    expect(withTurn(busy, turn({ askId: 'a3', ask: null })).turns.map((t) => t.askId)).toEqual(['a1', 'a3']);
+    const changed = convo([turn({ askId: 'a1', ask: ask({ state: 'unavailable', answer: null, noteChanged: true }) })]);
+    expect(withTurn(changed, turn({ askId: 'a2', ask: null })).turns).toHaveLength(2);
+  });
+  it('a tapped suggestion does not eat a half-typed question, and Stop does not overwrite one', () => {
+    const typed = convo([turn({ askId: 'a1' })], 'What about the');
+    const next = withTurn(typed, turn({ askId: 'a2', question: 'When is it MAS?', ask: null }));
+    expect(next.draft).toBe('What about the');
+    expect(stopped(next, 'a2').draft).toBe('What about the');
+    expect(stopped(withTurn(convo([]), turn({ askId: 'a2', question: 'When is it MAS?', ask: null })), 'a2').draft).toBe('When is it MAS?');
+  });
+  it('the day already used when the conversation opens: the composer is off', () => {
+    expect(composerOf({ ...convo([]), spent: true }, 3, true).disabled).toBe(true);
+    expect(spokenLine({ ...convo([]), spent: true }, 3, 0)).toBe(SAYS.limit);
+  });
+  it('a screen reader is told what Rx reads, then how the turn ended', () => {
+    expect(spokenLine(convo([]), 3, 0)).toBe('');
+    const reading = ask({ state: 'reading', answer: null, reading: [{ topic, section: 'The four causes', what: 'table' }] });
+    expect(spokenLine(convo([turn({ ask: reading })]), 3, 0)).toBe('Reading: The four causes');
+    expect(spokenLine(convo([turn()]), 3, 0)).toBe('The rash is the tell.');
+    expect(spokenLine(convo([turn()]), 2, 0)).toBe(SAYS.changed);
+    expect(spokenLine(convo([turn({ ask: ask({ state: 'unavailable', answer: null }) })]), 3, 0)).toBe(SAYS.busy);
+    expect(spokenLine(convo([turn({ ask: null, failure: 'gone' })]), 3, 0)).toBe(SAYS.gone);
+    expect(spokenLine(convo([turn({ ask: ask({ state: 'notInNote', answer: null, notInNote: { missing: 'No dose.', says: null, sources: [] } }) })]), 3, 0)).toBe('No dose.');
   });
   it('Stop takes the turn away and gives the question back', () => {
     const c = stopped(convo([turn({ askId: 'a1' }), turn({ askId: 'a2', question: 'And MAS?', ask: null })]), 'a2');

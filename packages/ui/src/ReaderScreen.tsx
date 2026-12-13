@@ -45,6 +45,8 @@ export interface ReaderScreenProps {
    * is covered. The seam gives its width; it takes at most {@link DOCK_SHARE} of the column's height.
    */
   dock?: ReactNode;
+  /** Docked full-bleed under the note, at every size: the note scrolls above it (Rx's strip on a phone). */
+  foot?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
   /** Colour of the lines between the column and its side panels. */
@@ -70,7 +72,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, dock, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
@@ -132,6 +134,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
                   <View style={[styles.docked, { width: rxWidth }]}>{dock}</View>
                 </View>
               ) : null}
+              {foot}
             </View>
             {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
             {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}

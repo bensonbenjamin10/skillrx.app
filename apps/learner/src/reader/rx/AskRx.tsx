@@ -3,8 +3,8 @@ import { font, radius, type } from '@skillrx/tokens';
 import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { readerButtons, useReaderTheme } from '../theme';
-import { answered, composerOf, headerLine, pending, viewOf, type Conversation } from './conversation';
+import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
+import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation } from './conversation';
 import { RxComposer } from './RxComposer';
 import { RxHeader } from './RxHeader';
 import { RxOpeners } from './RxOpeners';
@@ -15,6 +15,10 @@ import { useTicker } from './useTicker';
 const WEB = Platform.OS === 'web';
 /** Side padding by frame: the sheet has its own; the panel 20 and the docked card 24, as their boards. */
 const PAD = { sheet: 0, panel: 20, dock: 24 } as const;
+/** The clear space kept above a turn brought to the top of the conversation. */
+const TURN_GAP = 16;
+/** The web finds the open panel or card by this, for Esc (`domSelection.ts`). */
+export const ASK_RX_ID = 'ask-rx';
 
 export interface AskRxProps {
   /** Where it is drawn (the layout seam's `rx`): in the one Sheet, as the side panel, or as the card docked under the note. */
@@ -57,17 +61,18 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
   const lastTop = useRef(0);
   useEffect(() => {
     if (!lastId) return;
-    const id = setTimeout(() => scroller.current?.scrollTo({ y: lastTop.current, animated: true }), 60);
+    const id = setTimeout(() => scroller.current?.scrollTo({ y: Math.max(0, lastTop.current - TURN_GAP), animated: true }), 60);
     return () => clearTimeout(id);
   }, [lastId, lastView]);
 
   return (
     <KeyboardAvoidingView
+      nativeID={frame === 'sheet' ? undefined : ASK_RX_ID}
       behavior={WEB || frame === 'sheet' ? undefined : 'padding'}
       style={[frame === 'panel' ? styles.panel : styles.shrinks, frame === 'dock' ? [styles.dock, edge] : null, frame === 'sheet' ? null : { backgroundColor: t.sheet }]}
     >
       <View style={[frame === 'sheet' ? styles.headSheet : [styles.head, edge, { paddingLeft: pad, paddingRight: pad - 12 }]]}>
-        <RxHeader line={headerLine(convo, now)} reading={reading} onClose={onClose} />
+        <RxHeader line={headerLine(convo, now)} spoken={spokenLine(convo, version, now)} reading={reading} onClose={onClose} />
       </View>
       <ScrollView ref={scroller} style={styles.shrinks} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingHorizontal: frame === 'sheet' ? 0 : pad }]}>
         {online ? null : (
@@ -77,7 +82,8 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
           </View>
         )}
         {answeredOnce ? null : <RxQuote quote={convo.picked.quote} />}
-        {convo.turns.length === 0 ? <RxOpeners openers={convo.openers} disabled={!online} onAsk={onAsk} /> : null}
+        {convo.spent && convo.turns.length === 0 ? <Text style={[styles.spent, { color: t.secondary }]}>{SAYS.limit}</Text> : null}
+        {convo.turns.length === 0 && !convo.spent ? <RxOpeners openers={convo.openers} disabled={!online} onAsk={onAsk} /> : null}
         {convo.turns.map((turn) => (
           <View key={turn.askId} onLayout={turn === last ? (e) => (lastTop.current = e.nativeEvent.layout.y) : undefined}>
             <RxTurn
@@ -96,7 +102,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
       </ScrollView>
       <View style={[styles.foot, edge, frame === 'sheet' ? { marginHorizontal: -gutter, paddingHorizontal: gutter } : { paddingHorizontal: pad, paddingBottom: 20 }]}>
         {reading ? (
-          <Button variant="secondary" size="md" label="Stop" accessibilityLabel="Stop: Rx stops reading" onPress={onStop} colors={readerButtons(t)} />
+          <Button variant="secondary" size="md" label="Stop" accessibilityLabel="Stop: Rx stops reading" onPress={onStop} colors={readerQuietButtons(t)} />
         ) : (
           <>
             {answer && answer.askNext.length > 0 ? (
@@ -107,7 +113,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
                 ))}
               </View>
             ) : null}
-            <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)} onEscape={onClose} />
+            <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)}  />
           </>
         )}
       </View>
@@ -133,6 +139,7 @@ const styles = StyleSheet.create({
   body: { paddingTop: 16, paddingBottom: 16, gap: 14 },
   offline: { gap: 8 },
   quiet: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: 19 },
+  spent: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: 22 },
   foot: { paddingTop: 12, borderTopWidth: 1, gap: 10 },
   next: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   nextLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },

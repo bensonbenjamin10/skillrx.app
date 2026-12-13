@@ -1,14 +1,16 @@
 import type { RxSource } from '@skillrx/contracts';
 import { useReaderLayout } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { useOnline } from '../../network/useOnline';
 import { useReaderTheme } from '../theme';
 import { anchorKey, pickedKey, type Picked } from './anchor';
-import { AskRx } from './AskRx';
+import { ASK_RX_ID, AskRx } from './AskRx';
 import { AskRxSheet } from './AskRxSheet';
-import { blockCopy, clearSelection, readSelection, watchSelection } from './domSelection';
+import { carry } from './carry';
+import { blockCopy, clearSelection, readSelection, watchEscape, watchSelection } from './domSelection';
+import { RxBackBar } from './RxBackBar';
 import type { RxSelect } from './select';
 import { SelectionBar } from './SelectionBar';
 import { createSelectionStore } from './selectionStore';
@@ -27,6 +29,8 @@ interface Args {
   onOpen: (blockId: string, beside: boolean) => void;
   /** Loads the note again ("Ask again on the new note"). */
   onReload: () => void;
+  /** Something else has Ask Rx's place beside the note for now (an explanation): the conversation is kept, unseen. */
+  covered: boolean;
 }
 
 /**
@@ -34,13 +38,15 @@ interface Args {
  * in the frame the layout seam names (sheet, side panel, docked card). The reader places what this returns and tells it
  * of scrolls and touches; it keeps the reader's own render out of the selection's way.
  */
-export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload }: Args) {
+export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload, covered }: Args) {
   const t = useReaderTheme();
   const frame = useReaderLayout(false).rx;
   const online = useOnline();
   const [store] = useState(createSelectionStore);
   const rx = useAskRx(slug);
   const asked = rx.convo ? anchorKey(rx.convo.picked.anchor) : null;
+  // A phone's sheet steps aside while the doctor looks at a section an answer came from: its name, until they go back.
+  const [aside, setAside] = useState<string | null>(null);
   const select = useMemo<RxSelect>(() => ({ store, asked, tint: t.tealTint }), [store, asked, t.tealTint]);
 
   // The web: the browser's selection is the selection, and a note's text is not copied.
@@ -58,6 +64,7 @@ export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload }: 
   const start = useCallback(
     (picked: Picked) => {
       onOpen(picked.anchor.block, frame === 'panel');
+      setAside(null);
       openRx(picked);
       if (frame === 'dock') scrollTo(picked.anchor.block);
     },
@@ -65,45 +72,71 @@ export function useReaderRx({ slug, version, ids, scrollTo, onOpen, onReload }: 
   );
   const close = useCallback(() => {
     closeRx();
+    setAside(null);
     store.set(null);
     clearSelection();
   }, [closeRx, store]);
 
-  /** A source chip: its section in this note (a phone's sheet gets out of the way), or the other note it names. */
+  // "Ask again on the new note": the question and its part wait while the note loads again, then open here with the
+  // question in the composer (the whole part: the words selected before may have moved).
+  const asking = rx.convo;
+  const reload = useCallback(() => {
+    const last = asking?.turns[asking.turns.length - 1];
+    if (asking && last) carry.put({ slug, anchor: { block: asking.picked.anchor.block, part: asking.picked.anchor.part, cell: asking.picked.anchor.cell }, question: last.question });
+    close();
+    onReload();
+  }, [asking, slug, close, onReload]);
+  const carried = useRef(false);
+  useEffect(() => {
+    if (carried.current) return;
+    carried.current = true;
+    const c = carry.take(slug);
+    if (c && ids.includes(c.anchor.block)) openRx({ anchor: c.anchor, quote: '' }, c.question);
+  }, [slug, ids, openRx]);
+
+  // The web: Esc closes Ask Rx beside the note (the sheet closes itself).
+  const beside = WEB && !!asking && frame !== 'sheet' && !covered;
+  useEffect(() => (beside ? watchEscape(ASK_RX_ID, close) : undefined), [beside, close]);
+
+  /** A source chip: its section in this note (a phone's sheet steps aside, to come back), or the other note it names. */
   const go = useCallback(
     (s: RxSource) => {
       if (s.topic.slug !== slug) return router.push({ pathname: '/topic/[slug]', params: { slug: s.topic.slug, at: s.block } });
       if (!ids.includes(s.block)) return;
-      if (frame === 'sheet') close();
+      if (frame === 'sheet') setAside(s.label);
       scrollTo(s.block);
     },
-    [slug, ids, frame, close, scrollTo],
+    [slug, ids, frame, scrollTo],
   );
+
+  const reread = useCallback(() => {
+    if (WEB && store.get()) store.set(readSelection());
+  }, [store]);
 
   const c = rx.convo;
   const surface = c ? (
-    <AskRx frame={frame} convo={c} version={version} online={online} onDraft={rx.setDraft} onAsk={rx.ask} onStop={rx.stop} onRetry={rx.retry} onReport={rx.report} onSource={go} onReload={onReload} onClose={close} />
+    <AskRx frame={frame} convo={c} version={version} online={online} onDraft={rx.setDraft} onAsk={rx.ask} onStop={rx.stop} onRetry={rx.retry} onReport={rx.report} onSource={go} onReload={reload} onClose={close} />
   ) : null;
 
   return {
     select,
     panel: frame === 'panel' ? surface : null,
     dock: frame === 'dock' ? surface : null,
+    /** Docked under the note on a phone while the sheet is aside. */
+    foot: frame === 'sheet' && c && aside ? <RxBackBar label={aside} onBack={() => setAside(null)} /> : null,
     overlay: (
       <>
         {frame === 'sheet' ? (
-          <AskRxSheet open={!!c} onClose={close}>
+          <AskRxSheet open={!!c && !aside} onClose={close}>
             {surface}
           </AskRxSheet>
         ) : null}
-        <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} />
+        <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} />
       </>
     ),
     close,
     /** The note scrolled: the web's bar follows its selection. */
-    onScroll: useCallback(() => {
-      if (WEB && store.get()) store.set(readSelection());
-    }, [store]),
+    onScroll: reread,
     /** A touch in the note: in the apps it lets go of the selected part (a long press then selects anew). */
     onTouch: useCallback(() => {
       if (!WEB && store.get()) store.set(null);

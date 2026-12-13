@@ -14,7 +14,7 @@ import { laterOf } from './position';
 import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
-import { RxSelectContext } from './rx/select';
+import { NOTE_MARK, RxSelectContext } from './rx/select';
 import { useReaderRx } from './rx/useReaderRx';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
@@ -127,8 +127,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     },
     [keepInView],
   );
-  const rx = useReaderRx({ slug, version: topic.version.number, ids, scrollTo, onOpen: onRxOpen, onReload });
-  const { close: closeRx, onTouch: rxTouch } = rx;
+  // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
+  const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
+  const rx = useReaderRx({ slug, version: topic.version.number, ids, scrollTo, onOpen: onRxOpen, onReload, covered: explains });
+  const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
     return touched();
@@ -137,10 +139,9 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     (qid: string | null, about: string | null) => {
       const held = about ? askingBlock(blocks, about) : undefined;
       if (panel && held) keepInView(held);
-      if (panel && qid) closeRx();
       setExplaining(qid);
     },
-    [blocks, keepInView, panel, closeRx],
+    [blocks, keepInView, panel],
   );
   const answerInNote = useCallback(
     (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && explain(qid, qid)),
@@ -182,7 +183,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       />
     ) : null;
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
-  const layout = useReaderLayout(rx.panel ? 'rx' : panel && !!explanation);
+  const rxBeside = explains ? null : rx.panel;
+  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
@@ -214,9 +216,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} />}
-      panel={rx.panel ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
-      panelKind={rx.panel ? 'rx' : undefined}
+      panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
+      panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
+      foot={rx.foot}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -232,7 +235,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       }
     >
       <RxSelectContext.Provider value={rx.select}>
-      <View onStartShouldSetResponderCapture={touchedNote}>
+      <View onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
         {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}

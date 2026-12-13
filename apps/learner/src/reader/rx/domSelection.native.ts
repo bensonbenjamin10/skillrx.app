@@ -5,3 +5,4 @@ export const readSelection = (): SelectionAt | null => null;
 export const watchSelection = (_onChange: () => void): (() => void) => () => {};
 export const blockCopy = (): (() => void) => () => {};
 export const clearSelection = (): void => {};
+export const watchEscape = (_id: string, _onEscape: () => void): (() => void) => () => {};

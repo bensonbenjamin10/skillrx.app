@@ -357,8 +357,10 @@ one element holding exactly that part's runs, so a selection maps to `{block, pa
 sending a word of the note: on the web from the browser's selection (`domSelection.ts`; a run drawn differently from
 its stored text carries the stored text), in the apps by a long press on the whole part. The conversation
 (`conversation.ts`, pure; `useAskRx.ts`) follows the rules above: a new `askId` for every ask and every Try again,
-`parentId` = the last answered turn, polling until `RX_ANSWER_WAIT_MS` and a little more, then cancel; closing or
-stopping cancels an ask still reading so it is not counted; `ask.version` against the note on screen decides "the note
+`parentId` = the last answered turn, polling until `RX_ANSWER_WAIT_MS` and a little more, then cancel. One ask runs
+at a time (`askRunner.ts`), and an ask the doctor no longer waits for is always stopped on the server so it is not
+counted: on Stop or close, when the reply to `POST /v1/rx/ask` arrives after Stop or close (a cancel sent before the
+server had the ask finds nothing), and when that reply never arrives; `ask.version` against the note on screen decides "the note
 changed". The frame is the layout seam's (`readerLayoutFor(...).rx`): sheet, 440 panel, 640 docked card. The app shows
 `left` nowhere and decides no limit: `RX_DAILY_LIMIT` is the server's. A note's text is not copied (D-45).
 

@@ -1,10 +1,10 @@
 import type { RxSource } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
-import { Button, RxMark, announceProps } from '@skillrx/ui';
+import { Button, RxMark } from '@skillrx/ui';
 import type { ReactNode } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { readerButtons, useReaderTheme } from '../theme';
-import { ticked, type Turn, type TurnView } from './conversation';
+import { SAYS, ticked, type Turn, type TurnView } from './conversation';
 import { RxAnswerBody } from './RxAnswerBody';
 import { RxReadingList } from './RxReadingList';
 import { RxSources } from './RxSources';
@@ -12,7 +12,7 @@ import { RxSources } from './RxSources';
 interface Props {
   turn: Turn;
   view: TurnView;
-  /** The newest turn: its result is announced, and it alone offers "Try again". */
+  /** The newest turn: it alone offers "Try again" (its result is announced by the header's line). */
   last: boolean;
   now: number;
   /** "From your note:" where there is room for it; "From" on a phone. */
@@ -54,7 +54,7 @@ export function RxTurn({ turn, view, last, now, wide, onSource, onRetry, onReloa
   else if (view === 'changed')
     body = (
       <>
-        {say(a?.answer ? 'This note was updated since I answered, so I can’t mark the lines any more.' : 'This note was updated while I was reading it.')}
+        {say(a?.answer ? SAYS.changed : SAYS.changedUnread)}
         {a?.answer ? <RxAnswerBody answer={a.answer} numbers={false} /> : null}
         {last ? act('Ask again on the new note', onReload) : null}
       </>
@@ -62,15 +62,15 @@ export function RxTurn({ turn, view, last, now, wide, onSource, onRetry, onReloa
   else if (view === 'limit')
     body = (
       <>
-        {say('That’s your 30 Rx answers for today. More tomorrow.')}
+        {say(SAYS.limit)}
         {quiet('What you typed is kept.')}
       </>
     );
-  else if (view === 'gone') body = say('That line isn’t in the note any more. Select a line and ask again.');
+  else if (view === 'gone') body = say(SAYS.gone);
   else
     body = (
       <>
-        {say('Rx is busy. Try again in a minute.')}
+        {say(SAYS.busy)}
         {quiet('What you typed is kept.')}
         {last ? act('Try again', onRetry) : null}
       </>
@@ -82,9 +82,7 @@ export function RxTurn({ turn, view, last, now, wide, onSource, onRetry, onReloa
       </View>
       <View style={styles.rx}>
         <RxMark size={28} state={view === 'reading' ? 'reading' : 'idle'} tint={t.teal} onTint={t.onAccent} />
-        <View style={styles.body} {...(last ? announceProps('status', Platform.OS === 'web') : null)}>
-          {body}
-        </View>
+        <View style={styles.body}>{body}</View>
       </View>
     </View>
   );

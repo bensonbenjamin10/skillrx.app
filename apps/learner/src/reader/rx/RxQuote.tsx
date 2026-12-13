@@ -2,13 +2,17 @@ import { font, radius, type } from '@skillrx/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 
-/** The selected words, quoted on one line: what this conversation is about. Shown from the open note, never sent. */
+/**
+ * The selected words, quoted on one line: what this conversation is about. Shown from the open note, never sent, and
+ * not selectable (a note's words are not copied). Nothing when the conversation was carried to a new version of the note.
+ */
 export function RxQuote({ quote }: { quote: string }) {
   const t = useReaderTheme();
+  if (!quote) return null;
   return (
     <View accessible accessibilityLabel={`About: ${quote}`} style={[styles.box, { backgroundColor: t.panel, borderColor: t.border }]}>
       <View style={[styles.rule, { backgroundColor: t.tealLine }]} />
-      <Text numberOfLines={1} style={[styles.text, { color: t.secondary }]}>{`“${quote}”`}</Text>
+      <Text numberOfLines={1} selectable={false} style={[styles.text, { color: t.secondary }]}>{`“${quote}”`}</Text>
     </View>
   );
 }

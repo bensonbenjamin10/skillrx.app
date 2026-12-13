@@ -15,24 +15,35 @@ interface Props {
   /** The selection Ask Rx is already open on: no bar for it. */
   quiet: string | null;
   onAsk: (picked: Picked) => void;
+  /** The reader's frame changed size: the selection has moved and is read again. */
+  onResize: () => void;
 }
 
 /**
  * What can be done with the selected text, above it: for now "Ask Rx" alone (Highlight and Save section join it when
  * they exist; no Copy, the note is licensed text). It fills the reader's overlay and lets every touch through but its
- * own; it alone draws again as the selection moves.
+ * own; it alone draws again as the selection moves. It goes while its selection is scrolled out of sight.
  */
-export function SelectionBar({ store, quiet, onAsk }: Props) {
+export function SelectionBar({ store, quiet, onAsk, onResize }: Props) {
   const t = useReaderTheme();
   const sel = useSyncExternalStore(store.subscribe, store.get, () => null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const [width, setWidth] = useState(0);
-  const shown = sel && pickedKey(sel.picked.anchor) !== quiet ? sel : null;
+  // No bar for a selection scrolled out of sight (under the top bar or past the bottom): it would point at other words.
+  const inSight = !!sel && sel.at.bottom > BAR.top && (room.height === 0 || sel.at.top < room.height);
+  const shown = sel && inSight && pickedKey(sel.picked.anchor) !== quiet ? sel : null;
   const above = shown ? shown.at.top - BAR.line - BAR.height : 0;
   const top = shown ? (above >= BAR.top ? above : Math.max(BAR.top, Math.min(shown.at.bottom + BAR.line, room.height - BAR.height - BAR.edge))) : 0;
   const left = shown ? Math.max(BAR.edge, Math.min(shown.at.x - width / 2, room.width - width - BAR.edge)) : 0;
   return (
-    <View pointerEvents="box-none" style={StyleSheet.absoluteFill} onLayout={(e) => setRoom({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
+    <View
+      pointerEvents="box-none"
+      style={StyleSheet.absoluteFill}
+      onLayout={(e) => {
+        setRoom({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height });
+        onResize();
+      }}
+    >
       {shown ? (
         <View
           role="toolbar"

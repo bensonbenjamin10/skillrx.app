@@ -24,6 +24,8 @@ export interface Conversation {
   openers: string[] | null;
   turns: Turn[];
   draft: string;
+  /** The server said, as the conversation opened, that the day's answers are used (`left` 0). */
+  spent: boolean;
 }
 
 export type TurnView = 'reading' | 'answer' | 'changed' | 'notInNote' | Failure;
@@ -48,20 +50,26 @@ export const answered = (t: Turn): boolean => !t.failure && (t.ask?.state === 'a
 /** The earlier ask a new question follows up: the last one Rx answered (a failed or stopped turn is passed over). */
 export const parentOf = (turns: readonly Turn[]): string | undefined => [...turns].reverse().find(answered)?.askId;
 
-/** A new turn at the end. A turn that failed is replaced by it: "Try again" is a new ask, not a second bubble. */
+/** Rx could not be asked this turn (the app's failure, or the server's "unavailable"): the next ask takes its place. */
+const failed = (t: Turn | undefined): boolean => !!t && (!!t.failure || (t.ask?.state === 'unavailable' && !t.ask.noteChanged));
+
+/**
+ * A new turn at the end. A turn that failed is replaced by it: "Try again" is a new ask, not a second bubble. What the
+ * doctor had half typed stays in the composer unless it is what was asked (a tapped suggestion does not eat it).
+ */
 export function withTurn(c: Conversation, t: Turn): Conversation {
   const last = c.turns[c.turns.length - 1];
-  return { ...c, draft: '', turns: [...(last?.failure ? c.turns.slice(0, -1) : c.turns), t] };
+  return { ...c, draft: c.draft.trim() === t.question ? '' : c.draft, turns: [...(failed(last) ? c.turns.slice(0, -1) : c.turns), t] };
 }
 
 export function settled(c: Conversation, askId: string, patch: Partial<Pick<Turn, 'ask' | 'failure'>>): Conversation {
   return { ...c, turns: c.turns.map((t) => (t.askId === askId ? { ...t, ...patch } : t)) };
 }
 
-/** Stop: the turn goes and its question is back in the composer, to change or ask again. */
+/** Stop: the turn goes and its question is back in the composer, to change or ask again (words half typed are kept instead). */
 export function stopped(c: Conversation, askId: string): Conversation {
   const t = c.turns.find((x) => x.askId === askId);
-  return t ? { ...c, draft: t.question, turns: c.turns.filter((x) => x !== t) } : c;
+  return t ? { ...c, draft: c.draft.trim() ? c.draft : t.question, turns: c.turns.filter((x) => x !== t) } : c;
 }
 
 export interface ComposerState {
@@ -80,7 +88,7 @@ export function composerOf(c: Conversation, noteVersion: number, online: boolean
   const kept = view === 'busy' || view === 'limit' || view === 'gone';
   return {
     value: kept ? last!.question : c.draft,
-    disabled: !online || kept || view === 'changed' || view === 'reading',
+    disabled: !online || kept || view === 'changed' || view === 'reading' || c.spent,
     placeholder: c.turns.some(answered) ? 'Ask a follow-up…' : 'Ask about this…',
   };
 }
@@ -96,6 +104,30 @@ export function headerLine(c: Conversation, now: number): string {
   const reading = last!.ask?.reading ?? [];
   const at = reading[ticked(reading.length, now - last!.startedAt)];
   return at ? `Reading: ${at.section}` : 'Reading your note…';
+}
+
+/** The words of each way a turn ends without an answer (boards Rx2States). */
+export const SAYS = {
+  busy: 'Rx is busy. Try again in a minute.',
+  limit: 'That’s your 30 Rx answers for today. More tomorrow.',
+  gone: 'That line isn’t in the note any more. Select a line and ask again.',
+  changed: 'This note was updated since I answered, so I can’t mark the lines any more.',
+  changedUnread: 'This note was updated while I was reading it.',
+} as const;
+
+/**
+ * What a screen reader is told, in one line, as the conversation moves: what Rx is reading, then how the turn ended
+ * (the answer's lead, what the note does not give, or why there is no answer). Empty before the first ask.
+ */
+export function spokenLine(c: Conversation, noteVersion: number, now: number): string {
+  const last = c.turns[c.turns.length - 1];
+  if (!last) return c.spent ? SAYS.limit : '';
+  if (pending(last)) return headerLine(c, now);
+  const view = viewOf(last, noteVersion);
+  if (view === 'answer') return last.ask!.answer?.lead ?? '';
+  if (view === 'notInNote') return last.ask!.notInNote?.missing ?? '';
+  if (view === 'changed') return last.ask?.answer ? SAYS.changed : SAYS.changedUnread;
+  return view === 'reading' ? '' : SAYS[view];
 }
 
 /** 72 → "1:12". */

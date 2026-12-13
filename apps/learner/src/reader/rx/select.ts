@@ -14,6 +14,9 @@ export interface RxSelect {
 /** Set by the reader round the note. Outside it (a recall card, an explanation) text is not selectable for Ask Rx. */
 export const RxSelectContext = createContext<RxSelect | null>(null);
 
+/** Marks the note's column on the web: none of its text is copied or dragged out (`domSelection.ts`). */
+export const NOTE_MARK: object | null = Platform.OS === 'web' ? { dataSet: { rxnote: '1' } } : null;
+
 const NONE = createSelectionStore();
 const WEB = Platform.OS === 'web';
 /** How far above and below the finger the selection is taken to reach, so the bar clears it. */

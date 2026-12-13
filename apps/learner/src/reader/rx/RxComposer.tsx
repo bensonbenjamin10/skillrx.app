@@ -16,15 +16,13 @@ interface Props {
   autoFocus: boolean;
   onChange: (text: string) => void;
   onSend: () => void;
-  /** Esc in the field on the web. */
-  onEscape: () => void;
 }
 
 /**
  * Where the doctor types to Rx (boards Rx2SuggestPhone, Rx2States): a field that grows to four lines and shrinks back, and Send. Enter
  * sends on a keyboard. Switched off it still shows what was typed: "What you typed is kept."
  */
-export function RxComposer({ state, autoFocus, onChange, onSend, onEscape }: Props) {
+export function RxComposer({ state, autoFocus, onChange, onSend }: Props) {
   const t = useReaderTheme();
   const [focused, setFocused] = useState(false);
   // The web's field does not size itself to its words, so an unseen copy of the words, as wide as the field, is measured.
@@ -54,7 +52,6 @@ export function RxComposer({ state, autoFocus, onChange, onSend, onEscape }: Pro
           returnKeyType="send"
           blurOnSubmit
           onSubmitEditing={() => ready && onSend()}
-          onKeyPress={(e) => e.nativeEvent.key === 'Escape' && onEscape()}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={[styles.words, styles.field, { color: state.disabled ? t.muted : t.ink, backgroundColor: t.surface, borderColor: focused && !state.disabled ? t.teal : t.control }, height, NO_WEB_OUTLINE]}

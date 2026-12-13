@@ -9,6 +9,8 @@ import type { SelectionAt } from './selectionStore';
  * stored text in `data-rxtext` and is selected whole.
  */
 const PART = '[data-rxb]';
+/** The note itself (set on its column by the reader): none of its text is copied or dragged, anchored or not. */
+const NOTE = '[data-rxnote]';
 
 const element = (n: Node | null): Element | null => (!n ? null : n.nodeType === 1 ? (n as Element) : n.parentElement);
 const partOf = (n: Node | null): HTMLElement | null => element(n)?.closest<HTMLElement>(PART) ?? null;
@@ -59,23 +61,34 @@ export function watchSelection(onChange: () => void): () => void {
 
 /**
  * No copying of a note's text in release 1 (the note is licensed textbook content; Benson, 13 Dec 2026): selecting is
- * for Ask Rx. A copy that holds any part of a note is stopped; everything else on the page copies as usual.
+ * for Ask Rx. A copy or a drag that holds any of the note is stopped; everything else on the page (the doctor's own
+ * question, Rx's answer) copies as usual.
  */
 export function blockCopy(): () => void {
-  const stop = (e: ClipboardEvent) => {
+  const inNote = (n: Node | null) => !!element(n)?.closest(NOTE);
+  const stop = (e: Event) => {
     const sel = window.getSelection();
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
     const range = sel.getRangeAt(0);
-    const inside = partOf(range.startContainer) ?? partOf(range.endContainer);
     const around = element(range.commonAncestorContainer);
-    if (inside || (around && Array.from(around.querySelectorAll(PART)).some((p) => range.intersectsNode(p)))) e.preventDefault();
+    if (inNote(range.startContainer) || inNote(range.endContainer) || (around && Array.from(around.querySelectorAll(NOTE)).some((p) => range.intersectsNode(p)))) e.preventDefault();
   };
-  document.addEventListener('copy', stop);
-  document.addEventListener('cut', stop);
-  return () => {
-    document.removeEventListener('copy', stop);
-    document.removeEventListener('cut', stop);
+  const events = ['copy', 'cut', 'dragstart'] as const;
+  events.forEach((name) => document.addEventListener(name, stop));
+  return () => events.forEach((name) => document.removeEventListener(name, stop));
+}
+
+/**
+ * Esc closes Ask Rx beside the note: while the keyboard is in the element `id` (the panel or the docked card) or
+ * nowhere (Rx is reading and the field is away). Esc anywhere else is that thing's own (a menu, the contents).
+ */
+export function watchEscape(id: string, onEscape: () => void): () => void {
+  const key = (e: KeyboardEvent) => {
+    const at = document.activeElement;
+    if (e.key === 'Escape' && !e.defaultPrevented && (!at || at === document.body || !!document.getElementById(id)?.contains(at))) onEscape();
   };
+  document.addEventListener('keydown', key);
+  return () => document.removeEventListener('keydown', key);
 }
 
 export function clearSelection(): void {
