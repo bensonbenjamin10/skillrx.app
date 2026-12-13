@@ -6,7 +6,7 @@ import { topicsOf } from '../service/plan-sources.service';
 
 const topic = (slug: string, order = 1, highYield = true) => ({
   slug, title: `Topic ${slug}`, order, highYield, segments: [{ segment: 'resident' as const, minutes: 12 }], version: 1,
-  sections: ['One', 'Two'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-12T08:00:00.000Z',
+  sections: ['One', 'Two'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-12T08:00:00.000Z', liveSince: '2026-11-20T08:00:00.000Z',
 });
 const chapter = (number: number, part: string | null, ...topics: ReturnType<typeof topic>[]) => ({ number, title: `Chapter ${number}`, part, pages: { from: number * 8, to: number * 8 + 6 }, topics });
 const map: BookToc = {

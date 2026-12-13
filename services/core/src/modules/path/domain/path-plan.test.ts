@@ -7,11 +7,11 @@ import { topicsOf } from '../service/plan-sources.service';
 
 const topic = (slug: string, minutes = 20, highYield = true) => ({
   slug, title: `Topic ${slug}`, order: 1, highYield, segments: [{ segment: 'resident' as const, minutes }], version: 1,
-  sections: ['One'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-01T08:00:00.000Z',
+  sections: ['One'], checks: 6, reviewedBy: 'Dr Rao, MD', reviewedAt: '2026-12-01T08:00:00.000Z', liveSince: '2026-11-20T08:00:00.000Z' as string | null,
 });
 const chapter = (number: number, part: string | null, ...topics: ReturnType<typeof topic>[]) => ({ number, title: `Chapter ${number}`, part, pages: { from: number, to: number + 6 }, topics });
 // Plan order (high-yield, by chapter): fuo, cap, ie, aki, dka. The fixture reads 20-minute notes at 5 minutes a day, a
-// topic every four days: the first-day schedule's slots are days 0, 4, 8, 12 and 16.
+// topic every four days: with nothing read the yardstick finishes them on days 3, 7, 11, 15 and 19.
 const map: BookToc = {
   book: { slug: 'harrisons-21e', title: "Harrison's", edition: '21e', shortLabel: 'H21', specialtyId: 'general-medicine' },
   chapters: [chapter(20, 'Cardinal manifestations', topic('fuo')), chapter(126, 'Infectious diseases', topic('cap')), chapter(128, 'Infectious diseases', topic('ie')), chapter(310, 'Kidney', topic('aki')), chapter(403, null, topic('dka'))],
@@ -102,9 +102,10 @@ describe('the Path', () => {
       [4, 'ahead', '0/2', 'ie:new aki:new'],
       [5, 'ahead', '0/1', 'dka:new'],
     ]);
-    // Behind by the four topics the first-day schedule had placed before today; the reading ends 20 days from today.
-    expect(out).toMatchObject({ onPace: false, behind: 4, finishBy: '2027-01-04' });
-    expect(out.line).toBe('You are 4 topics behind the plan. At 5 min a day you finish all 5 by 4 Jan 2027, about four months before your exit exam.');
+    // Behind by the three topics the plan would have finished by yesterday (the fourth ends today); the reading ends
+    // 20 days from today.
+    expect(out).toMatchObject({ onPace: false, behind: 3, finishBy: '2027-01-04' });
+    expect(out.line).toBe('You are 3 topics behind the plan. At 5 min a day you finish all 5 by 4 Jan 2027, about four months before your exit exam.');
   });
 
   it('a week that owed nothing is not a step: a doctor ahead of the plan is never told "nothing read"', () => {
@@ -161,8 +162,8 @@ describe('the Path', () => {
 
   it('a note published later does not reach back: the weeks with nothing to read stay off the rail, before and after it is read', () => {
     const all = ['fuo', 'cap', 'ie', 'aki', 'dka'].map((s, n) => read(s, `2026-12-0${n + 1}`));
-    // A sixth note is signed off on 29 Dec (week 5); its slot on the first-day schedule is day 20, in week 3.
-    const late = { ...topic('gbs'), reviewedAt: '2026-12-29T06:00:00.000Z' };
+    // A sixth note is first signed off on 29 Dec (week 5), four weeks after the doctor had read everything.
+    const late = { ...topic('gbs'), reviewedAt: '2026-12-29T06:00:00.000Z', liveSince: '2026-12-29T06:00:00.000Z' };
     const grown: BookToc = { ...map, chapters: [...map.chapters, chapter(439, null, late)] };
     const grew = path('2026-12-30', all, [], grown).out;
     expect(rail(grew)).toEqual([
@@ -175,9 +176,15 @@ describe('the Path', () => {
       [1, 'past', '5/5', 'fuo:read cap:read ie:read aki:read dka:read'],
       [5, 'here', '1/1', 'gbs:read'],
     ]);
-    // The same note, there from the start and never read, is owed in the weeks it went unread.
+    // The same note, there from the start and never read, is owed from the week the plan would have finished it: the
+    // five read in week 1 are twenty days of reading, so the sixth ends on day 23, in week 4.
     const old: BookToc = { ...map, chapters: [...map.chapters, chapter(439, null, topic('gbs'))] };
-    expect(rail(path('2026-12-30', all, [], old).out).map((w) => `${w[0]} ${w[2]}`)).toEqual(['1 5/5', '3 0/0', '4 0/0', '5 0/1']);
+    const unread = path('2026-12-30', all, [], old).out;
+    expect(rail(unread).map((w) => `${w[0]} ${w[2]}`)).toEqual(['1 5/5', '4 0/0', '5 0/1']);
+    expect(unread).toMatchObject({ onPace: false, behind: 1 });
+    // A revision of a note the doctor is behind on changes nothing: the note has been there since its first sign-off.
+    const revised: BookToc = { ...map, chapters: [...map.chapters, chapter(439, null, { ...topic('gbs'), reviewedAt: '2026-12-29T06:00:00.000Z' })] };
+    expect(path('2026-12-30', all, [], revised).out).toMatchObject({ onPace: false, behind: 1 });
   });
 
   it('nothing published yet: no weeks, no parts, no line', () => {

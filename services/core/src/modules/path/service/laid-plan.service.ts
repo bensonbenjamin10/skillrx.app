@@ -64,7 +64,7 @@ export class LaidPlanService {
   /** The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another). */
   async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId): Promise<LaidPlan> {
     const [map, finished] = await Promise.all([this.sources.map(subjectId), this.progress.finished(doctorId)]);
-    const topics = topicsOf(map);
+    const topics = topicsOf(map, when.tz);
     const done = finished.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, when.tz), readingSeconds: f.readingSeconds }));
     const laid = plan({ topics, tasterSlug: this.taster.slug(), segment: goal.segment, dailyMinutes: goal.dailyMinutes, start: when.start, today: when.today, finished: done });
     return { map, topics, finished, done, plan: laid };

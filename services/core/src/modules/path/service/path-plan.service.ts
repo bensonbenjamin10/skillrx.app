@@ -31,7 +31,7 @@ export class PathPlanService {
         week: mine.when.week,
         exam: { ...mine.goal.exam, date: mine.goal.targetDate },
         dailyMinutes: mine.goal.dailyMinutes,
-          shelf,
+        shelf,
       }),
     };
   }

@@ -1,6 +1,6 @@
 import { addDays, daysBetween, formatDayMonth, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
-import { inTime, type Plan } from './planner';
+import type { Plan } from './planner';
 import { firstMockFrom } from './preview';
 import { examWord } from './today';
 
@@ -84,10 +84,9 @@ export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
  * holds anything unread, and this week holds what was read in it and what is laid on its days still to come. A topic
  * read on an earlier plan (before the last switch) is in no week: counted in `before`.
  *
- * A week with nothing in it is a step only when something was owed in it: a past week by whose end a topic the
- * first-day schedule had placed (its `slot`) was still unread, and had been published in time for it. So a doctor who
- * was ahead, or who has read everything, or whose note was published later, is never told "Nothing read" for a week
- * that asked nothing of them.
+ * A week with nothing in it is a step only when something was owed in it: a past week by whose end the yardstick (each
+ * topic's `slot`) had read more topics than the doctor had. So a doctor who was ahead, or who has read everything, or
+ * whose notes were published later, is never told "Nothing read" for a week that asked nothing of them.
  */
 export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shelf'>): { weeks: PathWeek[]; before: number } {
   const p = i.plan;
@@ -103,11 +102,10 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shel
     const week = Math.floor(t.day / 7) + 1;
     byWeek.set(week, [...(byWeek.get(week) ?? []), t]);
   }
-  // Something the first-day schedule placed by the end of `week`, published in time for its slot, was still unread
-  // when that week ended.
+  // By the end of `week` the yardstick had read more topics than the doctor had.
   const owed = (week: number): boolean => {
     const last = week * 7 - 1;
-    return p.queue.some((t) => t.slot <= last && inTime(t, i.start) && (!t.done || t.day > last));
+    return p.queue.filter((t) => t.slot >= 0 && t.slot <= last).length > p.queue.filter((t) => t.done && t.day >= 0 && t.day <= last).length;
   };
   const weeks: PathWeek[] = [];
   for (let week = 1; week <= Math.max(i.week, ...byWeek.keys()); week += 1) {

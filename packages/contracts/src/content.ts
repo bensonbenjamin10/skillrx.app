@@ -85,6 +85,8 @@ export const BookToc = z.object({
           /** The trust line's reviewer and review date, for a preview before the note is opened. */
           reviewedBy: z.string().default(''),
           reviewedAt: z.iso.datetime().nullable().default(null),
+          /** When the topic's first version was signed off: how long the note has been there to read (a revision does not move it). */
+          liveSince: z.iso.datetime().nullable().default(null),
         }),
       ),
     }),

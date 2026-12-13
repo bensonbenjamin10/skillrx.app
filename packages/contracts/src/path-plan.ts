@@ -30,8 +30,8 @@ export type PathNote = z.infer<typeof PathNote>;
  *
  * `read` of `total` count the week's notes, and `notes` lists them all. An empty week is left out: one ahead, this
  * week once everything is read, and a past week that owed nothing (the doctor was ahead, or had read it all). A past
- * week with nothing read in it is listed only when a topic the first-day schedule had placed by its end, and that was
- * already published, was still unread then.
+ * week with nothing read in it is listed only when, by its end, the plan would have finished more topics than the
+ * doctor had read.
  */
 export const PathWeek = z.object({
   week: z.number().int().positive(),
@@ -57,9 +57,9 @@ export const PathPlan = z.object({
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative() }),
   dailyMinutes: DailyMinutes,
-  /** False while a topic the first-day schedule placed before today is unread; null before the plan has a day behind it. */
+  /** False while the plan would have finished an unread topic by yesterday (`behind`); null before the plan has a day behind it. */
   onPace: z.boolean().nullable(),
-  /** Unread topics the first-day schedule placed before today (0 when on pace): the gap the plan now spreads from today. */
+  /** Unread topics the plan would have finished by yesterday at the daily time, from the doctor's own reading (0 when on pace). */
   behind: z.number().int().nonnegative(),
   topicsRead: z.number().int().nonnegative(),
   topicsTotal: z.number().int().nonnegative(),

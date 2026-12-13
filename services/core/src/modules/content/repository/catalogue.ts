@@ -17,6 +17,8 @@ export interface TocTopic {
   /** Who signed the live version off, as the trust line names them, and when. */
   reviewedBy: string;
   reviewedAt: Date | null;
+  /** When the topic's first version was signed off. */
+  liveSince: Date | null;
 }
 
 export interface AuditRecord {

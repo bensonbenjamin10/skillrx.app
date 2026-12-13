@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, count, desc, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNotNull, min, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { writeAudit } from './audit.repository';
@@ -110,17 +110,26 @@ export class DrizzleCatalogue implements Catalogue {
     const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
     const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
     const rows = await this.handle.db
-      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
+      .select({ id: topics.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
       .where(eq(chapters.bookId, book.id))
       .orderBy(asc(topics.sortOrder), asc(topics.slug));
+    // Each topic's first sign-off: how long its note has been there to read, whatever was revised since.
+    const firsts = await this.handle.db
+      .select({ topicId: topicVersions.topicId, at: min(topicVersions.signedOffAt) })
+      .from(topicVersions)
+      .innerJoin(topics, eq(topics.id, topicVersions.topicId))
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published')))
+      .groupBy(topicVersions.topicId);
+    const liveSince = new Map(firsts.map((f) => [f.topicId, f.at] as const));
     const chaptersOut = chs.map((c) => ({
       ...c,
       topics: rows
         .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt })),
+        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null })),
     }));
     return { book, chapters: chaptersOut };
   }

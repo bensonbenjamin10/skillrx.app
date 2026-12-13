@@ -47,9 +47,13 @@ describe('Today', () => {
 
   it('the reason names the exam and high yield, or the chapter for the rest, and a gap behind the plan', () => {
     const p = plan({ ...base, today: '2026-12-12', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    // Two behind: said as it is. Only a gap of one is closed by this read.
     expect(reasonFor(p, p.current!, 'fuo', 'Exit exam', false)).toBe(
-      'High-yield for your exit exam, so it comes first. You are 2 topics behind the plan; this one closes the gap.',
+      'High-yield for your exit exam, so it comes first. You are 2 topics behind the plan; each one you read narrows the gap.',
     );
+    const one = plan({ ...base, today: '2026-12-11', finished: [{ slug: 'fuo', date: '2026-12-10', readingSeconds: null }] });
+    expect(one.behind).toBe(1);
+    expect(reasonFor(one, one.current!, 'fuo', 'Exit exam', false)).toBe('High-yield for your exit exam, so it comes first. You are 1 topic behind the plan; this one closes the gap.');
     const rest = { ...topics[2]!, minutes: 12, noteMinutes: 12 };
     expect(reasonFor({ ...p, onPace: true }, rest, 'fuo', 'NEET PG', false)).toMatch(/^High-yield topics come first; with those done, Topic cap is next in Chapter 126\.$/);
   });
@@ -66,13 +70,13 @@ describe('Today', () => {
 
   it('a doctor back after a gap: today asks for a day’s reading, Rx names the gap, and the path’s count is the whole path', () => {
     const many = Array.from({ length: 10 }, (_, n) => topic(`t${n}`, 1, false));
-    // One 12-minute topic a day at 15 minutes. Day 9 (week 2) with three read: six are behind the first-day schedule.
+    // One 12-minute topic a day at 15 minutes. Day 9 (week 2) with three read: the plan would have finished six more by yesterday.
     const finished = ['t0', 't1', 't2'].map((slug) => ({ slug, date: '2026-12-11', readingSeconds: null }));
     const p = plan({ ...base, topics: many, tasterSlug: null, dailyMinutes: 15, today: '2026-12-19', finished });
     const t = todayFrom(input(p, { tasterSlug: null, today: '2026-12-19', firstDay: false }));
     expect(t).toMatchObject({ status: 'ready', onPace: false });
     expect(t.session).toMatchObject({ minutes: 12, topic: { slug: 't3' } });
-    expect(t.session!.reason).toMatch(/You are 6 topics behind the plan; this one closes the gap\.$/);
+    expect(t.session!.reason).toMatch(/You are 6 topics behind the plan; each one you read narrows the gap\.$/);
     expect(t.progress).toMatchObject({ topicsDone: 3, topicsTotal: 10, percent: 30, week: 2 });
     // Today's one topic read: today is done, with the gap still five; nothing more is asked of today.
     const after = plan({ ...base, topics: many, tasterSlug: null, dailyMinutes: 15, today: '2026-12-19', finished: [...finished, { slug: 't3', date: '2026-12-19', readingSeconds: null }] });

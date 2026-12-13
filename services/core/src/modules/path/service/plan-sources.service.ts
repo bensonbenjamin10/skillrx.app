@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { BookToc, SegmentId } from '@skillrx/contracts';
+import { dateInZone, type BookToc, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
 import { orderTopics, noteMinutes, type MapTopic } from '../domain/planner';
 
-/** A topic map's topics as the planner takes them. */
-export function topicsOf(map: BookToc | null): MapTopic[] {
+/** A topic map's topics as the planner takes them, each with the date (in `tz`, the doctor's zone) it was first published. */
+export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
   return map.chapters.flatMap((c) =>
     c.topics.map((t) => ({
@@ -17,7 +17,7 @@ export function topicsOf(map: BookToc | null): MapTopic[] {
       segments: t.segments,
       sections: t.sections,
       checks: t.checks,
-      liveOn: t.reviewedAt?.slice(0, 10) ?? null,
+      liveOn: t.liveSince ? dateInZone(new Date(t.liveSince), tz) : null,
     })),
   );
 }
