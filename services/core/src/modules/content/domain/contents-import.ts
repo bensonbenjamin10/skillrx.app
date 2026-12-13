@@ -48,13 +48,15 @@ const sectionKey = (s: { part: number; number: number }): string => `${s.part}.$
 
 /**
  * One string for one stored state, whatever order the rows were read in. Its hash is the preview's `base`: an import
- * is refused when the stored contents are no longer the ones its preview was made against.
+ * is refused when what is stored is no longer what its preview was made against. The notes are part of it, so the
+ * warnings an admin read are still the warnings when they confirm.
  */
-export function baseString(stored: StoredContents): string {
+export function baseString(stored: StoredContents, notes: StoredNote[]): string {
   return JSON.stringify({
     parts: [...stored.parts].sort(byNumber).map((p) => [p.number, p.title]),
     sections: [...stored.sections].sort((a, b) => a.part - b.part || a.number - b.number).map((s) => [s.part, s.number, s.title]),
     chapters: [...stored.chapters].sort(byNumber).map((c) => [c.number, c.title, c.part, c.partNumber, c.section, c.pageFrom, c.pageTo]),
+    notes: notes.map((n) => [n.slug, n.kind, n.chapter, n.chapterTitle, n.pageFrom, n.pageTo]).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1)),
   });
 }
 
@@ -118,6 +120,15 @@ export function planImport(stored: StoredContents, file: BookContentsFile): Impo
 export const nothingToImport = (p: ImportPlan): boolean =>
   p.parts.add.length + p.parts.rename.length + p.sections.add.length + p.sections.rename.length + p.chapters.add.length + p.chapters.change.length === 0;
 
+/** "chapter 4", "chapters 4, 5 and 9", "chapters 4, 5, 6 and 12 more". */
+function chapterList(numbers: number[], word = 'chapter'): string {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  if (sorted.length === 1) return `${word} ${sorted[0]}`;
+  const shown = sorted.slice(0, 8);
+  const rest = sorted.length - shown.length;
+  return `${word}s ${rest ? `${shown.join(', ')} and ${rest} more` : `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}`}`;
+}
+
 const pagesOf = (from: number, to: number | null): string => (to === null ? `${from} onwards` : to === from ? `${from}` : `${from}–${to}`);
 const NOTE = { live: 'The live note', draft: 'The draft of' } as const;
 
@@ -129,17 +140,24 @@ export function importWarnings(file: BookContentsFile, plan: ImportPlan, notes: 
   const out: ContentsWarning[] = [];
   const target = new Map(targetChapters(file).map((c) => [c.number, c]));
 
-  // A doctor's "read this part first" choice is kept by the part's name: a new name on a chapter that had one drops it.
-  const renamed = new Map<string, { to: string; chapters: number }>();
+  // A doctor's "read this part first" choice is kept by the part's name. It is lost only when no part carries that
+  // name any more; a chapter that moves between two parts that both remain loses no one's choice.
+  const names = new Set(file.parts.map((p) => p.title));
+  const gone = new Map<string, { to: Set<string>; chapters: number[] }>();
   for (const { before, after } of plan.chapters.change) {
-    if (before.part === null || before.part === after.part) continue;
-    const key = `${before.part}\u0000${after.part}`;
-    renamed.set(key, { to: after.part!, chapters: (renamed.get(key)?.chapters ?? 0) + 1 });
+    if (before.part === null || before.part === after.part || names.has(before.part)) continue;
+    const g = gone.get(before.part) ?? { to: new Set<string>(), chapters: [] };
+    g.to.add(after.part!);
+    g.chapters.push(after.number);
+    gone.set(before.part, g);
   }
-  for (const [key, r] of renamed) {
-    const was = key.split('\u0000')[0]!;
-    out.push({ kind: 'partRenamed', chapter: null, topic: null, message: `The part "${was}" becomes "${r.to}" on ${r.chapters} chapter(s). A doctor who chose to read "${was}" first loses that choice.` });
-  }
+  for (const [was, g] of gone)
+    out.push({
+      kind: 'partRenamed',
+      chapter: null,
+      topic: null,
+      message: `No part is called "${was}" any more: ${chapterList(g.chapters)} ${g.chapters.length === 1 ? 'goes' : 'go'} to ${[...g.to].map((t) => `"${t}"`).join(' and ')}. A doctor who chose to read "${was}" first loses that choice.`,
+    });
 
   for (const n of [...notes].sort((a, b) => a.chapter - b.chapter || a.slug.localeCompare(b.slug) || a.kind.localeCompare(b.kind))) {
     const c = target.get(n.chapter);
@@ -162,8 +180,14 @@ export function importWarnings(file: BookContentsFile, plan: ImportPlan, notes: 
   }
 
   for (const number of plan.kept.parts) out.push({ kind: 'notInFile', chapter: null, topic: null, message: `Part ${number} is stored and is not in the file. It stays.` });
-  for (const s of plan.kept.sections) out.push({ kind: 'notInFile', chapter: null, topic: null, message: `Section ${s.number} of part ${s.part} is stored and is not in the file. It stays.` });
-  for (const number of plan.kept.chapters) out.push({ kind: 'notInFile', chapter: number, topic: null, message: `Chapter ${number} is stored and is not in the file. It stays as it is.` });
+  for (const x of plan.kept.sections) out.push({ kind: 'notInFile', chapter: null, topic: null, message: `Section ${x.number} of part ${x.part} is stored and is not in the file. It stays.` });
+  if (plan.kept.chapters.length)
+    out.push({
+      kind: 'notInFile',
+      chapter: plan.kept.chapters.length === 1 ? plan.kept.chapters[0]! : null,
+      topic: null,
+      message: `${chapterList(plan.kept.chapters, 'Chapter')} ${plan.kept.chapters.length === 1 ? 'is' : 'are'} stored and not in the file. ${plan.kept.chapters.length === 1 ? 'It stays as it is' : 'They stay as they are'}, and can no longer be changed one at a time once this book is imported.`,
+    });
   return out;
 }
 

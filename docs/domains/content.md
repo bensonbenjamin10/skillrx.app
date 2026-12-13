@@ -80,30 +80,44 @@ The file reaches the database in two steps, as every admin write that learners c
 `book_parts` or `book_sections`.
 
 1. **Preview** (`POST …/books/:slug/contents/preview`, body = the file): answers what would change and writes
-   nothing. `hash` names the file (`hashContents`); `base` is a fingerprint of the book's stored contents the
-   difference was taken against (`baseString`, hashed). It lists the counts (in the file, new, changed, and the stored
+   nothing. `hash` names the file (`hashContents`); `base` is a fingerprint of what the difference was taken
+   against: the book's stored contents and the notes that hang off them (`baseString`, hashed). It lists the counts (in the file, new, changed, and the stored
    chapters the file does not name), the parts that are new or renamed, every chapter that has a live note or a
    draft with its before and after whatever happens to it, then other changed and new chapters (60 at most, with
-   `more`), and warnings.
+   `more`), and warnings (200 at most, with `warningsLeftOut`).
 2. **Import** (`PUT …/books/:slug/contents` `{file, hash, base}`): refused with `CONFLICT` when `hash` is not the
-   file's, or when the stored contents are no longer the ones `base` names (preview again). Otherwise, in ONE
+   file's, or when the stored contents or the notes are no longer the ones `base` names (preview again; the two
+   refusals share the code and differ in their message). Otherwise, in ONE
    transaction under a lock on the book row: parts and sections are added or renamed, chapters are added or
    updated (title, pages, `part_id`, `section_id`, and the printed part name in `part`), and ONE audit row
-   `content.book.contents.import` is written (the hash, the file's source, the counts, the before and after of
-   every changed chapter that has notes). A failure leaves nothing. A file that is already what is stored answers
+   `content.book.contents.import` is written (the hash, the counts, the before and after of every changed chapter
+   that has notes; nothing the sender wrote about the file's source or who checked it, which its hash does not cover). A failure leaves nothing. A file that is already what is stored answers
    `changed: false` and writes nothing, audit row included, whatever `base` was sent.
 
 Rules (decided in `domain/contents-import.ts`, pure, so the preview and the import cannot disagree: the import
 runs the same plan again under the lock):
 
+- **Only the reviewed file.** Both steps refuse (`VALIDATION_FAILED`) a file that does not hash to the entry the
+  build records for the book in `REVIEWED_CONTENTS` (`packages/contracts/src/book-contents-reviewed.ts`), and any
+  file for a book with no entry. `pnpm content:validate` holds that entry equal to the file in the repository and to
+  `<book>.contents.sha256`, so what reaches learners is the file that was reviewed, whoever or whatever sends it: a
+  retyped or shortened copy is refused, and the refusal does not say what the hash should be. A corrected file is
+  imported after the build that records its hash is deployed. (The value is injected, `REVIEWED`, so a test records
+  its own file.)
 - **Nothing is deleted.** A stored part, section or chapter the file does not name stays, and the preview says so.
+  Known limit: once the book is imported, a chapter the file does not name can no longer be changed through any
+  route (single saves are refused, and the file cannot name it without renumbering); it keeps its old part name and
+  pages. Staging and production hold no such chapter (Harrison's stored chapters are all within 1 to 492). If one
+  ever appears, the remedy is a small route that removes a chapter with no notes: a later row.
 - **No note is touched.** A version keeps the chapter title and pages it was written under (its provenance, what
   the trust line shows) until it is replaced and signed off again. The preview warns of a live note or a draft
-  written from pages outside its chapter's new pages, or under the chapter's old name. Sign-off does NOT check a
+  written from pages outside its chapter's new pages, or under the chapter's old name (a draft is held to the
+  chapter it was written for, which it moves to at sign-off). Sign-off does NOT check a
   draft's pages against its chapter again (only import and replace do), so such a draft must be replaced first.
-- **A renamed part warns.** A doctor's "read this part first" choice is kept by the part's name (path); when a
-  chapter that had a part name gets a different one, the preview says the choice is lost. A first name (the stored
-  `part` is null) warns nothing.
+- **A part's name that goes warns.** A doctor's "read this part first" choice is kept by the part's name (path).
+  When a chapter that had a part name gets another and no part in the file carries the old name any more, the
+  preview says the choice is lost and names the chapters. A first name (the stored `part` is null) warns nothing,
+  and neither does a chapter that moves between two parts that both remain.
 - **Once imported, one way in.** A book that has parts no longer takes `PUT …/chapters/:number` (`CONFLICT`): its
   chapters change with its file. Chapter saves take the book's lock shared, the import takes it whole.
 - `GET …/books/:slug/contents` shows what is stored (parts with their sections and chapter counts, every chapter

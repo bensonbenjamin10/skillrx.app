@@ -7,6 +7,7 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { planImport } from '../src/modules/content/domain/contents-import';
 import { BOOK_CONTENTS, type BookContentsStore } from '../src/modules/content/repository/contents';
+import { REVIEWED } from '../src/modules/content/service/reviewed-contents';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -27,6 +28,9 @@ const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', 
 /** The real, reviewed contents of Harrison's 21e, under this run's book. */
 const real = (): BookContentsFile => ({ ...(JSON.parse(readFileSync(new URL('../../../content/medicine/harrisons-21e.contents.json', import.meta.url), 'utf8')) as BookContentsFile), slug: book });
 const hashOf = (f: BookContentsFile): string => createHash('sha256').update(canonicalContents(f)).digest('hex');
+/** What a build records: the one reviewed contents file of each book. A test "merges" a file by recording its hash. */
+const reviewed = new Map<string, string>();
+const merged = (f: BookContentsFile): BookContentsFile => (reviewed.set(f.slug, hashOf(f)), f);
 const A = '/v1/admin/content';
 const C = `${A}/books/${book}/contents`;
 
@@ -55,9 +59,9 @@ const chapter = async (number: number) =>
       left join content.book_parts p on p.id = c.part_id left join content.book_sections s on s.id = c.section_id
       where b.slug = ${book} and c.number = ${number}`
   )[0];
-/** Every version of this run's two notes, whole: an import must leave each byte for byte as it was. */
+/** This run's notes, whole (each topic row and every column of each version): an import must leave them byte for byte as they were. */
 const versions = () =>
-  sql<Json[]>`select v.*, md5(v.document::text) as doc from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug in (${live}, ${draft}) order by t.slug, v.version`;
+  sql<Json[]>`select to_jsonb(t) as topic, to_jsonb(v) as version, md5(v.document::text) as doc from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug in (${live}, ${draft}) order by t.slug, v.version`;
 const note = (slug: string, chapterNumber: number, pages: { from: number; to: number }) => {
   const d = structuredClone(fixture);
   d.topic.slug = slug;
@@ -72,7 +76,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] }, [{ token: REVIEWED, value: reviewed }]);
   await call('POST', '/v1/auth/start', { phone: adminPhone });
   admin = (await call('POST', '/v1/auth/verify', { phone: adminPhone, code: CODE, termsVersion: TERMS_VERSION })).json.accessToken as string;
   expect((await app.getHttpAdapter().getInstance().inject({ method: 'PATCH', url: '/v1/me', payload: { displayName: 'Import Admin' }, headers: { authorization: `Bearer ${admin}` } })).statusCode).toBe(200);
@@ -97,8 +101,21 @@ afterAll(async () => {
 describe('an admin imports a book’s contents from its reviewed file: preview, then import (R1-94)', () => {
   let preview: Json;
 
-  it('the preview says what would change and writes nothing', async () => {
+  it('only the reviewed file the build records is read; its preview says what would change and writes nothing', async () => {
     const before = await counts();
+    // No reviewed file is recorded for this book yet: refused, whatever is sent.
+    const unknown = await call('POST', `${C}/preview`, real());
+    expect([unknown.status, unknown.json.error.code]).toEqual([400, 'VALIDATION_FAILED']);
+    expect(unknown.json.error.message).toContain('records no reviewed contents file');
+    merged(real());
+    // A retyped copy (one name differs): refused, and the answer does not say what the hash should be.
+    const retyped = real();
+    retyped.parts[4]!.sections![0]!.chapters[0]!.title += 's';
+    for (const r of [await call('POST', `${C}/preview`, retyped), await call('PUT', C, { file: retyped, hash: hashOf(retyped), base: '0'.repeat(64) })]) {
+      expect([r.status, r.json.error.code]).toEqual([400, 'VALIDATION_FAILED']);
+      expect(r.json.error.message).toContain('not the reviewed contents file');
+      expect(JSON.stringify(r.json)).not.toContain(hashOf(real()));
+    }
     const r = await call('POST', `${C}/preview`, real());
     expect(r.status, JSON.stringify(r.json)).toBe(200);
     preview = r.json;
@@ -110,6 +127,7 @@ describe('an admin imports a book’s contents from its reviewed file: preview, 
       unchanged: false,
       counts: { parts: { total: 20, added: 20, changed: 0 }, sections: { total: 58, added: 58, changed: 0 }, chapters: { total: 492, added: 490, changed: 2 }, kept: 1 },
       more: 490 - CONTENTS_PREVIEW_ROWS,
+      warningsLeftOut: 0,
     });
     expect(preview.base).toMatch(/^[0-9a-f]{64}$/);
     // The two chapters that have notes lead, each with what it is and what it becomes.
@@ -145,17 +163,19 @@ describe('an admin imports a book’s contents from its reviewed file: preview, 
     const wrongBase = await call('PUT', C, { file, hash: preview.hash, base: '0'.repeat(64) });
     expect([wrongBase.status, wrongBase.json.error.code]).toEqual([409, 'CONFLICT']);
     expect(wrongBase.json.error.message).toContain('changed since this preview');
+    expect(JSON.stringify(wrongHash.json)).not.toContain(preview.hash);
 
     const theirs = await call('POST', `${A}/books/${other}/contents/preview`, file);
     expect([theirs.status, theirs.json.error.code]).toEqual([400, 'VALIDATION_FAILED']);
-    expect((await call('POST', `${A}/books/no-such-book-${run}/contents/preview`, { ...file, slug: `no-such-book-${run}` })).status).toBe(404);
+    expect((await call('POST', `${A}/books/no-such-book-${run}/contents/preview`, merged({ ...file, slug: `no-such-book-${run}` }))).status).toBe(404);
 
     const gap = real();
     gap.parts[0]!.chapters![3]!.number = 40;
     const broken = await call('POST', `${C}/preview`, gap);
     expect([broken.status, broken.json.error.code]).toEqual([400, 'VALIDATION_FAILED']);
     expect(broken.json.error.issues[0]).toMatchObject({ path: 'chapter 40' });
-    expect((await call('PUT', C, { file: gap, hash: hashOf(gap), base: preview.base })).status).toBe(400);
+    expect((await call('PUT', C, { file: merged(gap), hash: hashOf(gap), base: preview.base })).status).toBe(400);
+    merged(real());
     // Not a contents file at all.
     expect((await call('POST', `${C}/preview`, { schema: 1, slug: book })).status).toBe(400);
     expect(await counts()).toEqual(before);
@@ -197,7 +217,7 @@ describe('an admin imports a book’s contents from its reviewed file: preview, 
     expect(await chapter(900)).toEqual({ title: 'An appendix of ours', part: null, partNumber: null, section: null, pageFrom: 9000, pageTo: 9010 });
 
     const [audit] = await sql<Json[]>`select detail, actor_id from content.audit where target = ${'book:' + book} and action = 'content.book.contents.import'`;
-    expect(audit!.detail).toMatchObject({ hash: preview.hash, counts: preview.counts, kept: { chapters: [900] }, source: { sha256: expect.any(String) } });
+    expect(audit!.detail).toMatchObject({ hash: preview.hash, counts: preview.counts, kept: { chapters: [900] } });
     expect((audit!.detail.chapters as Json[]).map((c) => [c.before.number, c.before.pageFrom, c.after.pageFrom])).toEqual([[20, 137, 145], [126, 1009, 1009]]);
 
     // No note changed: every version row is what it was, its document, hash, pages and chapter name included.
@@ -242,28 +262,37 @@ describe('an admin imports a book’s contents from its reviewed file: preview, 
     expect((await call('PUT', `${A}/books/${other}/chapters/1`, { title: 'One', pages: { from: 1, to: 9 } })).status).toBe(200);
   });
 
-  it('a corrected file later: a renamed part warns, its preview goes stale once the book moves, and nothing is ever removed', async () => {
+  it('a corrected file later: a name that goes warns, chapters move between parts and sections, a stale preview is refused, nothing is removed', async () => {
     const next = real();
     next.parts[4]!.title = 'Infections';
-    next.parts[1]!.sections![1]!.chapters[0]!.startPage += 1;
+    // Chapter 12 leaves part 1 (which has no sections) for the first section of part 2; part 4 loses its sections.
+    next.parts[1]!.sections![0]!.chapters.unshift(next.parts[0]!.chapters!.pop()!);
+    const four = next.parts[3]!;
+    const first = four.sections![0]!.chapters[0]!.number;
+    four.chapters = four.sections!.flatMap((x) => x.chapters);
+    delete four.sections;
+    merged(next);
     const p = (await call('POST', `${C}/preview`, next)).json;
     expect(p.parts).toEqual([{ number: 5, title: 'Infections', was: 'Infectious Diseases' }]);
     expect(p.counts.parts).toEqual({ total: 20, added: 0, changed: 1 });
-    expect((p.warnings as Json[])[0]).toMatchObject({ kind: 'partRenamed', message: expect.stringContaining('The part "Infectious Diseases" becomes "Infections"') });
+    const warned = (p.warnings as Json[]).filter((w) => w.kind === 'partRenamed' || w.message.includes('Section'));
+    expect(warned[0]!.message).toMatch(/^No part is called "Infectious Diseases" any more: chapters .* go to "Infections"\. A doctor who chose/);
+    // Chapter 12's move names no lost choice (both parts remain); part 4's three stored sections stay, empty.
+    expect(warned.slice(1).map((w) => w.message)).toEqual([1, 2, 3].map((n) => `Section ${n} of part 4 is stored and is not in the file. It stays.`));
 
-    // Another corrected file lands first: this preview's base is no longer the stored book.
-    const first = real();
-    first.parts[19]!.title = 'A Renamed Last Part';
-    const fp = (await call('POST', `${C}/preview`, first)).json;
-    expect((await call('PUT', C, { file: first, hash: fp.hash, base: fp.base })).json).toMatchObject({ changed: true });
+    // A draft is written meanwhile: the notes are part of what was previewed, so this preview is stale.
+    expect((await call('POST', `${A}/import`, note(`${draft}-b`, 126, { from: 1010, to: 1011 }))).status).toBe(200);
     const stale = await call('PUT', C, { file: next, hash: p.hash, base: p.base });
     expect([stale.status, stale.json.error.code]).toEqual([409, 'CONFLICT']);
     expect(await chapter(126)).toMatchObject({ part: 'Infectious Diseases' });
 
-    // Previewed again, it goes in: the part's new name is on the part and on each of its chapters.
+    // Previewed again and confirmed twice at once: one import writes, the other finds nothing left to change.
     const p2 = (await call('POST', `${C}/preview`, next)).json;
-    expect((await call('PUT', C, { file: next, hash: p2.hash, base: p2.base })).json).toMatchObject({ changed: true });
+    const both = await Promise.all([1, 2].map(() => call('PUT', C, { file: next, hash: p2.hash, base: p2.base })));
+    expect(both.map((r) => [r.status, r.json.changed]).sort()).toEqual([[200, false], [200, true]]);
     expect(await chapter(126)).toMatchObject({ part: 'Infections', partNumber: 5 });
-    expect(await counts()).toEqual({ parts: 20, sections: 58, chapters: 493, audits: 3 });
+    expect(await chapter(12)).toMatchObject({ part: 'Cardinal Manifestations and Presentation of Diseases', partNumber: 2, section: 1 });
+    expect(await chapter(first)).toMatchObject({ partNumber: 4, section: null });
+    expect(await counts()).toEqual({ parts: 20, sections: 58, chapters: 493, audits: 2 });
   });
 });

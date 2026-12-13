@@ -6,6 +6,7 @@ import { Slug } from './content-blocks';
  * The import of a book's contents file (R1-94): two steps, as every admin write that learners can see. The preview
  * reads the file and the stored book and says what would change, writing nothing; the import takes the same file with
  * the two fingerprints the preview answered and writes it in one transaction, or refuses when either has moved.
+ * Both refuse a file that is not the reviewed one this build records (`REVIEWED_CONTENTS`).
  *
  * Nothing is ever deleted by an import, and no note is touched: a version keeps the chapter title and pages it was
  * signed off with until it is replaced.
@@ -42,7 +43,7 @@ export const ContentsWarningKind = z.enum([
   'notePages',
   /** A live note or a draft was written under the chapter's old title. */
   'noteChapterTitle',
-  /** A part's name changes: a doctor's "read this part first" choice is kept by the name. */
+  /** A part's name is no longer any part's name: a doctor's "read this part first" choice is kept by the name. */
   'partRenamed',
   /** A stored part, section or chapter is not in the file. It stays. */
   'notInFile',
@@ -69,12 +70,14 @@ export type ContentsChapterChange = z.infer<typeof ContentsChapterChange>;
 
 /** How many chapters without notes a preview lists; every chapter with notes is always listed. */
 export const CONTENTS_PREVIEW_ROWS = 60;
+/** How many warnings a preview carries. */
+export const CONTENTS_PREVIEW_WARNINGS = 200;
 
 export const ContentsPreview = z.object({
   book: Slug,
   /** The SHA-256 of the file as imported (its slug, parts, sections and chapters). */
   hash: Sha,
-  /** The SHA-256 of the book's stored contents this preview was made against. */
+  /** The SHA-256 of what this preview was made against: the book's stored contents and the notes that hang off them. */
   base: Sha,
   /** True when importing this file would change nothing. */
   unchanged: z.boolean(),
@@ -87,7 +90,9 @@ export const ContentsPreview = z.object({
    */
   chapters: z.array(ContentsChapterChange),
   more: Count,
+  /** {@link CONTENTS_PREVIEW_WARNINGS} at most; `warningsLeftOut` says how many more there are. */
   warnings: z.array(ContentsWarning),
+  warningsLeftOut: Count,
 });
 export type ContentsPreview = z.infer<typeof ContentsPreview>;
 

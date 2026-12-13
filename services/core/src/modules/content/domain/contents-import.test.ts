@@ -78,13 +78,22 @@ describe('the import of a book’s contents, decided in one place (R1-94)', () =
     expect(nothingToImport(plan)).toBe(true);
     expect(plan.kept).toEqual({ parts: [3], sections: [{ part: 2, number: 1 }], chapters: [9] });
     expect(plan.counts.kept).toBe(1);
-    expect(importWarnings(file(), plan, []).map((w) => w.kind)).toEqual(['notInFile', 'notInFile', 'notInFile']);
+    expect(importWarnings(file(), plan, []).map((w) => [w.kind, w.chapter])).toEqual([['notInFile', null], ['notInFile', null], ['notInFile', 9]]);
+    // Many chapters the file does not name make one line, not one each.
+    for (let n = 10; n < 30; n++) stored.chapters.push({ number: n, title: `C${n}`, part: null, partNumber: null, section: null, pageFrom: n * 10, pageTo: n * 10 + 9 });
+    const many = importWarnings(file(), planImport(stored, file()), []);
+    expect(many).toHaveLength(3);
+    expect(many[2]!.message).toBe('Chapters 9, 10, 11, 12, 13, 14, 15, 16 and 13 more are stored and not in the file. They stay as they are, and can no longer be changed one at a time once this book is imported.');
   });
 
   it('the stored state has one fingerprint whatever order its rows are read in, and another once anything differs', () => {
     const a = after(file());
     const b: StoredContents = { parts: [...a.parts].reverse(), sections: [...a.sections].reverse(), chapters: [...a.chapters].reverse() };
-    expect(baseString(b)).toBe(baseString(a));
+    const notes = [note({}), note({ slug: 'b-note', kind: 'draft' })];
+    expect(baseString(b, [...notes].reverse())).toBe(baseString(a, notes));
+    // The notes are part of it: the warnings an admin read are still the warnings when they confirm.
+    expect(baseString(a, [note({ pageTo: 36 }), notes[1]!])).not.toBe(baseString(a, notes));
+    expect(baseString(a, [notes[0]!])).not.toBe(baseString(a, notes));
     for (const change of [
       (s: StoredContents) => (s.chapters[0]!.pageTo = 9),
       (s: StoredContents) => (s.chapters[3]!.part = 'infectious diseases'),
@@ -94,11 +103,11 @@ describe('the import of a book’s contents, decided in one place (R1-94)', () =
     ]) {
       const c = structuredClone(a);
       change(c);
-      expect(baseString(c)).not.toBe(baseString(a));
+      expect(baseString(c, notes)).not.toBe(baseString(a, notes));
     }
   });
 
-  it('warns of a part that changes its name on a chapter that had one, and not of a first name', () => {
+  it('warns when a part’s name is no longer any part’s name; not of a first name, nor of a chapter that moves between parts that remain', () => {
     const stored: StoredContents = {
       parts: [],
       sections: [],
@@ -108,11 +117,17 @@ describe('the import of a book’s contents, decided in one place (R1-94)', () =
         { number: 1, title: 'One', part: null, partNumber: null, section: null, pageFrom: 1, pageTo: 10 },
       ],
     };
-    const plan = planImport(stored, file());
-    const w = importWarnings(file(), plan, []);
-    expect(w).toEqual([
-      { kind: 'partRenamed', chapter: null, topic: null, message: 'The part "Infectious diseases" becomes "Infectious Diseases" on 2 chapter(s). A doctor who chose to read "Infectious diseases" first loses that choice.' },
+    expect(importWarnings(file(), planImport(stored, file()), [])).toEqual([
+      { kind: 'partRenamed', chapter: null, topic: null, message: 'No part is called "Infectious diseases" any more: chapters 4 and 5 go to "Infectious Diseases". A doctor who chose to read "Infectious diseases" first loses that choice.' },
     ]);
+    // Chapter 3 moves from "Foundations" to "Infectious Diseases": both parts remain, so no one's choice is lost.
+    const moved = file((f) => {
+      const [three] = f.parts[0]!.sections!.splice(1, 1);
+      f.parts[1]!.chapters!.unshift(three!.chapters[0]!);
+    });
+    const plan = planImport(after(file()), moved);
+    expect(plan.chapters.change.map((c) => [c.after.number, c.before.part, c.after.part, c.after.section])).toEqual([[3, 'Foundations', 'Infectious Diseases', null]]);
+    expect(importWarnings(moved, plan, [])).toEqual([{ kind: 'notInFile', chapter: null, topic: null, message: 'Section 2 of part 1 is stored and is not in the file. It stays.' }]);
   });
 
   it('warns of a live note or a draft written from pages outside its chapter’s new pages, or under its old name', () => {

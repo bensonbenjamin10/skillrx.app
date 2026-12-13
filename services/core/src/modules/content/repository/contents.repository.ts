@@ -32,11 +32,12 @@ export class DrizzleBookContents implements BookContentsStore {
       .leftJoin(bookSections, eq(bookSections.id, chapters.sectionId))
       .where(eq(chapters.bookId, bookId))
       .orderBy(asc(chapters.number));
-    // The live version and the draft of every topic in the book, with the chapter title and pages each was written under.
+    // The live version and the draft of every topic in the book, with the chapter, its title and the pages each was
+    // written under (a draft of a live topic may name another chapter: it moves there when it is signed off).
     const versions = await q
       .select({
         slug: topics.slug,
-        chapter: chapters.number,
+        chapter: topicVersions.sourceChapterNumber,
         versionId: topicVersions.id,
         liveVersionId: topics.liveVersionId,
         chapterTitle: topicVersions.sourceChapterTitle,

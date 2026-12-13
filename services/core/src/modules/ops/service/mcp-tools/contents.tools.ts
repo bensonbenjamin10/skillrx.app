@@ -5,7 +5,6 @@ import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool }
 import { shortHash, Slug, when } from './shared';
 
 const A = '/v1/admin/content';
-const Sha = z.string().regex(/^[0-9a-f]{64}$/, 'a hash is 64 hex characters');
 
 const pages = (c: Pick<ContentsChapterState, 'pageFrom' | 'pageTo'>): string => (c.pageTo === null ? `p. ${c.pageFrom} onwards` : `pp. ${c.pageFrom}–${c.pageTo}`);
 const place = (c: ContentsChapterState): string => (c.partNumber === null ? (c.part ?? 'No part') : `Part ${c.partNumber}${c.section === null ? '' : `, Section ${c.section}`}`);
@@ -14,17 +13,16 @@ export const chapterLine = (c: ContentsChapterState): string => `${c.title} · $
 const tally = (t: { total: number; added: number; changed: number }): string => `${t.total} (${t.added} new, ${t.changed} changed)`;
 const plural = (n: number, one: string): string => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-/** The confirm card of a contents import, from the route's preview. Apart, so it is tested without a server. */
-export function contentsCard(p: ContentsPreview, file: Record<string, unknown>): Pick<PreparedChange, 'headline' | 'facts' | 'impact' | 'warnings' | 'undo'> {
-  const source = file.source as { file?: unknown } | undefined;
-  const verified = file.verification as { by?: unknown } | null | undefined;
+/**
+ * The confirm card of a contents import, from the route's preview alone: nothing on it is taken from what the model
+ * sent (a file's notes about its source and who checked it are not part of its hash, so they are not shown).
+ */
+export function contentsCard(p: ContentsPreview): Pick<PreparedChange, 'headline' | 'facts' | 'impact' | 'warnings' | 'undo'> {
   const withNotes = p.chapters.filter((c) => c.notes.live + c.notes.drafts > 0);
   return {
     headline: `Import the contents of ${p.book}`,
     facts: [
-      { label: 'File hash', value: p.hash },
-      ...(typeof source?.file === 'string' ? [{ label: 'Read from', value: source.file }] : []),
-      { label: 'Checked against the print by', value: typeof verified?.by === 'string' ? verified.by : 'No one yet' },
+      { label: 'File', value: `The reviewed contents file this build records for ${p.book} (${shortHash(p.hash)})` },
       { label: 'Parts', value: tally(p.counts.parts) },
       { label: 'Sections', value: tally(p.counts.sections) },
       { label: 'Chapters', value: tally(p.counts.chapters) },
@@ -37,8 +35,8 @@ export function contentsCard(p: ContentsPreview, file: Record<string, unknown>):
     ],
     impact:
       'Learners will see this: the book’s chapters take their printed names, parts and pages in the Library, the Path and Your weeks, at once. No note is touched: each keeps the chapter name and pages it was signed off with until it is replaced.',
-    warnings: p.warnings.map((w) => w.message),
-    undo: 'Nothing is deleted. To put names or pages back, import a corrected file.',
+    warnings: [...p.warnings.map((w) => w.message), ...(p.warningsLeftOut ? [`And ${p.warningsLeftOut} more of the same kinds.`] : [])],
+    undo: 'Nothing is deleted. To put names or pages back, the file is corrected in the repository and imported again.',
   };
 }
 
@@ -46,11 +44,11 @@ const importContents = writeTool({
   name: 'import_book_contents',
   title: 'Import a book’s contents',
   description:
-    'Imports a book’s whole numbered contents (every part, section and chapter, with printed names and pages) from its reviewed contents file in the repository (content/<subject>/<book>.contents.json). Pass the file’s whole JSON as "file", exactly as it is on the main branch, and as "hash" the hash recorded beside it (<book>.contents.sha256); a file that does not hash to it is refused, so never retype or summarise the file. The book must exist. No note is changed and nothing is deleted. Learners see the new names, so the admin confirms on the card.',
+    'Imports a book’s whole numbered contents (every part, section and chapter, with printed names and pages) from its reviewed contents file in the repository (content/<subject>/<book>.contents.json). Pass the file’s whole JSON as "file", exactly as it is on the main branch: SkillRx imports only the reviewed file its build records and refuses any other, so never retype, shorten or correct it (if it is refused, read the file again). The book must exist. No note is changed and nothing is deleted. Learners see the new names, so the admin confirms on the card.',
   capability: 'content.write',
   tier: 'live',
-  input: z.object({ file: z.record(z.string(), z.unknown()).describe('The whole contents file (the JSON in content/<subject>/<book>.contents.json).'), hash: Sha }),
-  async prepare({ api }, { file, hash }): Promise<PreparedChange> {
+  input: z.object({ file: z.record(z.string(), z.unknown()).describe('The whole contents file (the JSON in content/<subject>/<book>.contents.json).') }),
+  async prepare({ api }, { file }): Promise<PreparedChange> {
     const slug = Slug.safeParse(file.slug);
     if (!slug.success) throw new ToolRefusal('MCP_CONTENTS_INVALID', 'The file has no book slug. Pass the whole contents file.');
     let p: ContentsPreview;
@@ -59,16 +57,14 @@ const importContents = writeTool({
     } catch (e) {
       if (e instanceof ApiCallError && e.status === 404) throw new ToolRefusal('MCP_NO_BOOK', `There is no book "${slug.data}". Add it with upsert_book first.`);
       if (e instanceof ApiCallError && e.status === 400) {
-        const list = e.issues.slice(0, 8).map((i) => `${i.path}: ${i.message}`).join('; ');
-        throw new ToolRefusal('MCP_CONTENTS_INVALID', `The contents file cannot be imported: ${list || e.message}`);
+        const more = e.issues.length > 1 ? ` (${e.issues.slice(1, 8).map((i) => `${i.path}: ${i.message}`).join('; ')})` : '';
+        throw new ToolRefusal('MCP_CONTENTS_INVALID', `The contents file cannot be imported. ${e.message}${more}`);
       }
       throw e;
     }
-    if (p.hash !== hash)
-      throw new ToolRefusal('MCP_HASH_CHANGED', `This file’s hash is ${p.hash}, not ${hash}. Pass the file exactly as it is on the main branch, with the hash recorded beside it.`);
     if (p.unchanged) throw new ToolRefusal('MCP_NOTHING_TO_CHANGE', `The stored contents of ${slug.data} already are this file (${shortHash(p.hash)}). Nothing would change.`);
     return {
-      ...contentsCard(p, file),
+      ...contentsCard(p),
       steps: [{ method: 'PUT', path: `${A}/books/${seg(slug.data)}/contents`, body: { file, hash: p.hash, base: p.base }, label: `Import the contents of ${slug.data}` }],
       after: { tool: 'get_book_contents', args: { book: slug.data } },
     };

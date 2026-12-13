@@ -24,6 +24,7 @@ import { AnswerKeyService } from './service/answer-key.service';
 import { CardMaterialService } from './service/card-material.service';
 import { BooksService } from './service/catalogue.service';
 import { ContentsImportService } from './service/contents-import.service';
+import { REVIEWED, reviewedContents } from './service/reviewed-contents';
 import { DraftsService } from './service/drafts.service';
 import { MediaService } from './service/media.service';
 import { VideoService } from './service/video.service';
@@ -70,6 +71,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
     { provide: BOOK_CONTENTS, useClass: DrizzleBookContents },
+    { provide: REVIEWED, useFactory: reviewedContents },
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],

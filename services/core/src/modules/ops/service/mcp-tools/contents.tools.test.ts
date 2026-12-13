@@ -19,6 +19,7 @@ const preview: ContentsPreview = {
   ],
   more: 425,
   warnings: [{ kind: 'notePages', chapter: 20, topic: 'fuo', message: 'The live note fuo was written from pages 137–143.' }],
+  warningsLeftOut: 0,
 };
 
 describe('the confirm card of a contents import', () => {
@@ -29,13 +30,11 @@ describe('the confirm card of a contents import', () => {
     expect(chapterLine(state({ partNumber: null, section: null, part: null }))).toBe('Fever of Unknown Origin · pp. 145–151 · No part');
   });
 
-  it('shows the whole hash, the counts, each renamed part and every chapter that has notes, before and after', () => {
-    const card = contentsCard(preview, { source: { file: 'HPIM 21e_TOC.pdf' }, verification: { by: 'Dr Admin' } });
+  it('shows the counts, each renamed part and every chapter that has notes, before and after, and nothing the model sent', () => {
+    const card = contentsCard(preview);
     expect(card.headline).toBe('Import the contents of harrisons-21e');
     expect(card.facts).toEqual([
-      { label: 'File hash', value: 'a'.repeat(64) },
-      { label: 'Read from', value: 'HPIM 21e_TOC.pdf' },
-      { label: 'Checked against the print by', value: 'Dr Admin' },
+      { label: 'File', value: 'The reviewed contents file this build records for harrisons-21e (aaaaaaaaaaaa)' },
       { label: 'Parts', value: '20 (19 new, 1 changed)' },
       { label: 'Sections', value: '58 (58 new, 0 changed)' },
       { label: 'Chapters', value: '492 (487 new, 5 changed)' },
@@ -44,11 +43,6 @@ describe('the confirm card of a contents import', () => {
     ]);
     expect(card.warnings).toEqual(['The live note fuo was written from pages 137–143.']);
     expect(card.impact).toContain('Learners will see this');
-  });
-
-  it('says so when no one has checked the file against the print', () => {
-    const card = contentsCard(preview, { source: {}, verification: null });
-    expect(card.facts.map((f) => f.label)).not.toContain('Read from');
-    expect(card.facts.find((f) => f.label === 'Checked against the print by')!.value).toBe('No one yet');
+    expect(contentsCard({ ...preview, warningsLeftOut: 12 }).warnings.at(-1)).toBe('And 12 more of the same kinds.');
   });
 });
