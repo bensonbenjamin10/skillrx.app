@@ -5,9 +5,11 @@ import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 import { MenuRow } from './MenuRow';
+import { ShortcutsRow } from './ShortcutsRow';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, and sign out. A list sheet
+ * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, the keyboard shortcuts'
+ * switch on the web (board WebIslandKeys), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
  */
@@ -43,6 +45,13 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
             }}
           />
           <View style={styles.rule} />
+          {/* The tabs' shortcuts are the web's, at every width; the apps have none to switch. */}
+          {Platform.OS === 'web' ? (
+            <>
+              <ShortcutsRow />
+              <View style={styles.rule} />
+            </>
+          ) : null}
           <MenuRow
             label="Sign out"
             destructive

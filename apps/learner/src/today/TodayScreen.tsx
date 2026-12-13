@@ -6,7 +6,6 @@ import { StyleSheet, View } from 'react-native';
 import { DayNote } from './DayNote';
 import { SEGMENT_LABEL } from './labels';
 import { PathCard } from './PathCard';
-import { PathWeekCard } from './PathWeekCard';
 import { SessionCard } from './SessionCard';
 import { TodayHeader } from './TodayHeader';
 import { TodayStates } from './TodayStates';
@@ -116,8 +115,8 @@ export function TodayScreen() {
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             <WeekCard today={today} layoutClass={lc} />
-            {/* A phone keeps the week's list (its approved frame); wider, the short card with the door to the Path. */}
-            {lc === 'phone' ? <PathWeekCard today={today} /> : <PathCard today={today} onOpen={() => openTab('path', '/path')} />}
+            {/* The same short card at every size (board TodayPhoneShortPath): the week's notes are on the Path. */}
+            <PathCard today={today} onOpen={() => openTab('path', '/path')} />
           </View>
         </View>
         <TodayMeterLine meter={meter.meter} reload={meter.reload} />

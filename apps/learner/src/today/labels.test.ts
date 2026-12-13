@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countdown, dayName, examPhrase, greeting, longDate, pathCount, pathLine, topicLine, weekLine } from './labels';
+import { countdown, dayName, examPhrase, greeting, longDate, lastWordsTogether, pathCount, pathLine, topicLine } from './labels';
 
 describe('Today labels', () => {
   it('greets by the time of day', () => {
@@ -22,16 +22,17 @@ describe('Today labels', () => {
     expect(longDate('2026-12-10')).toBe('Thursday, 10 December');
   });
   it('says where the plan stands under the path bar, with its first mock, or that the path is finished', () => {
-    expect(pathLine('ready', 2, '2027-01-03')).toBe('Week 2 of your plan · first mock Sun 3 Jan');
+    expect(pathLine('ready', 2, '2027-01-03')).toBe('Week 2 of your plan\u00A0· first\u00A0mock\u00A0Sun\u00A03\u00A0Jan');
     expect(pathLine('doneToday', 1, null)).toBe('Week 1 of your plan');
     expect(pathLine('pathDone', 9, '2027-01-03')).toBe('Path complete');
   });
   it('counts the path’s topics read', () => {
     expect(pathCount(2, 5)).toBe('2 of 5 read');
   });
-  it('counts the plan’s week under the phone card’s bar, and the whole path once it is finished (never 0 of 0)', () => {
-    expect(weekLine('ready', 2, { done: 1, total: 5 }, { done: 4, total: 12 })).toBe('Week 2 of your plan: 1 of 5 topics');
-    expect(weekLine('doneToday', 1, { done: 1, total: 1 }, { done: 1, total: 12 })).toBe('Week 1 of your plan: 1 of 1 topic');
-    expect(weekLine('pathDone', 9, { done: 0, total: 0 }, { done: 12, total: 12 })).toBe('Path complete: 12 of 12 topics');
+  it('keeps the mock’s date whole and a sentence’s last two words together when a line wraps', () => {
+    // No-break spaces inside "first mock Wed 30 Sep": the only place the line may break is at the dot.
+    expect(pathLine('ready', 12, '2026-09-30').split(' ')).toEqual(['Week', '12', 'of', 'your', 'plan\u00A0·', 'first\u00A0mock\u00A0Wed\u00A030\u00A0Sep']);
+    expect(lastWordsTogether('High-yield for your exit exam, so it comes first.')).toBe('High-yield for your exit exam, so it comes\u00A0first.');
+    expect(lastWordsTogether('Read.')).toBe('Read.');
   });
 });
