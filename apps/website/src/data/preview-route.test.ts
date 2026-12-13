@@ -10,6 +10,7 @@ const source = (pathPreviewFor: PublicSource['pathPreviewFor'], base = PREVIEW):
   plans: async () => null,
   pathPreview: async () => base,
   pathPreviewFor,
+  askDemo: async () => ({ kind: 'unavailable' }),
 });
 
 describe('previewAnswer', () => {

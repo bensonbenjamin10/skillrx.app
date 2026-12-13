@@ -1,0 +1,67 @@
+/* The live Ask Rx card (boards DemoWeb, DemoTablet, DemoUpright, DemoPhone). One height per size in every state. */
+.card {
+  flex: none; box-sizing: border-box; width: 100%; height: 1005px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 20px; padding: 18px;
+  display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-lifted-soft);
+}
+@media (min-width: 600px) { .card { height: 718px; padding: 24px; } }
+@media (min-width: 1024px) { .card { width: clamp(420px, 42vw, 500px); height: 823px; } }
+@media (min-width: 1280px) { .card { width: 540px; height: 761px; } }
+.who { display: flex; align-items: center; gap: 12px; flex: none; }
+.whoText { display: flex; flex-direction: column; }
+.name { font-size: 17px; font-weight: 600; color: var(--ink); }
+.scope { font-size: 13px; color: var(--muted); }
+
+/* The conversation: older turns scroll up under a fade. */
+.thread {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 28px);
+  mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 28px);
+  padding-top: 28px; margin-top: -12px; overscroll-behavior: contain;
+}
+.question {
+  align-self: flex-end; max-width: calc(85% + 28px); background: var(--ink); color: var(--surface);
+  border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere;
+}
+.lead { font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.text { font-size: 15px; line-height: 1.55; color: var(--text); }
+.sources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.chip { background: var(--teal-tint); color: var(--teal-text); font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.nextBtn {
+  min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--control); background: var(--surface);
+  color: var(--ink); font-size: 14px; font-weight: 600;
+}
+.nextBtn:hover { border-color: var(--ink); }
+.reading { font-size: 15px; font-weight: 600; color: var(--teal-text); }
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar { height: 10px; border-radius: 5px; background: var(--line); }
+.bar:nth-child(1) { width: 92%; }
+.bar:nth-child(3) { width: 64%; }
+.notice {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.noticeTitle { font-size: 16px; font-weight: 600; color: var(--ink); }
+.noticeText { font-size: 15px; line-height: 1.45; color: var(--text); margin-bottom: 12px; }
+
+/* The foot: the field with the server's count, or the limit; then the privacy line. */
+.foot { flex: none; display: flex; flex-direction: column; gap: 12px; }
+.field {
+  display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 24px;
+  border: 1.5px solid var(--teal); background: var(--surface);
+}
+.field:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
+.fieldBusy { border-color: var(--line); background: var(--paper); }
+.input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+.input::placeholder { color: var(--muted); }
+.count { flex: none; font-size: 13px; font-weight: 600; color: var(--teal-text); }
+.fieldBusy .count { color: var(--muted); }
+.limit { background: var(--teal-tint); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.limitTitle { font-size: 18px; font-weight: 600; color: var(--ink); font-family: var(--font-head), sans-serif; }
+.limitText { font-size: 15px; line-height: 1.45; color: var(--text); margin-bottom: 14px; }
+.privacy { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.privacy a { color: var(--teal-text); font-weight: 600; }
+.status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The shared button grows along a row; in these columns it keeps its own height. */
+.notice .act, .limit .act { flex: none; }

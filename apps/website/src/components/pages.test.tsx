@@ -9,7 +9,7 @@ import { GetAppPage } from './GetAppPage';
 import { NotFoundPage } from './NotFoundPage';
 import { PlansPage } from './PlansPage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, perMonthInr: 499, perDayInr: 17, recommended: false, note: 'Cancel any time' },
@@ -21,7 +21,7 @@ const PLANS: PublicPlansResponse = {
 };
 type Page = (p: { config: SiteConfig; source: PublicSource; now: Date }) => Promise<ReactElement>;
 const render = async (page: Page, plans: PublicPlansResponse | null = PLANS) =>
-  renderToStaticMarkup(await page({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null }, now: new Date('2026-12-13T12:00:00Z') }));
+  renderToStaticMarkup(await page({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null, askDemo: async () => ({ kind: 'unavailable' as const }) }, now: new Date('2026-12-13T12:00:00Z') }));
 const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 describe('the Plans page', () => {

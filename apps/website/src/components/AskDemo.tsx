@@ -1,16 +1,20 @@
-import { RX_ASKS_PER_DAY, type RxAnswer } from '@skillrx/contracts';
+import { ASK_DEMO, RX_ASKS_PER_DAY, type RxAnswer } from '@skillrx/contracts';
 import type { SampleNote } from '../data/examples';
 import { AnswerCard } from './AnswerCard';
+import { DemoCard } from './DemoCard';
 import styles from './AskDemo.module.css';
 import { NoteCard } from './NoteCard';
 import ui from './ui.module.css';
 
+/** Where the live card's doors lead. Null while the demo is off (no key on the site): the stored answer, no field. */
+export type DemoLinks = { start: string; privacy: string } | null;
+
 /**
- * "Ask Rx about what you’re reading": a real paragraph and the real answer Rx gave. Asking a next question of your
- * own needs the capped public demo route; until it exists the section shows the stored answer only, and says nothing
- * about questions a visitor can ask here.
+ * "Ask Rx about what you’re reading": a real paragraph and the real answer Rx gave. With the demo on (ADR-0021), the
+ * visitor asks their own questions under it, a few a day; with it off the section shows the stored answer only, and
+ * says nothing about questions a visitor can ask here.
  */
-export function AskDemo({ note, question, answer }: { note: SampleNote; question: string; answer: RxAnswer }) {
+export function AskDemo({ note, question, answer, live }: { note: SampleNote; question: string; answer: RxAnswer; live: DemoLinks }) {
   return (
     <section id="try-rx" aria-labelledby="try-rx-title" className={`${ui.section} ${styles.section}`}>
       <div className={`${ui.wrap} ${styles.stack}`}>
@@ -21,7 +25,11 @@ export function AskDemo({ note, question, answer }: { note: SampleNote; question
         </div>
         <div className={styles.pair}>
           <NoteCard note={note} />
-          <AnswerCard question={question} answer={answer} />
+          {live ? (
+            <DemoCard question={question} answer={answer} perVisitor={ASK_DEMO.perVisitor} start={live.start} privacy={live.privacy} />
+          ) : (
+            <AnswerCard question={question} answer={answer} />
+          )}
         </div>
         <p className={styles.foot}>In the app, {RX_ASKS_PER_DAY} answers a day, free.</p>
       </div>

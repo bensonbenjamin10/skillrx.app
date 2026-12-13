@@ -8,3 +8,12 @@
   0%, 100% { transform: scale(1); }
   45% { transform: scale(1.08); }
 }
+/* Reading (approved presence state): an arc turns around the mark while Rx reads; still with reduced motion. */
+.reading { position: relative; }
+.reading::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: var(--teal); border-right-color: var(--teal);
+  animation: turn 1.2s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .breathe, .reading::after { animation: none; } }
