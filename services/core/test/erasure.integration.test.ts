@@ -94,6 +94,8 @@ const TABLES: Record<string, Entry> = {
   'learning.rx_asks': erased('what they asked Rx, the answers, and their reports of an answer', (d) => ({ id: randomUUID(), doctor_id: d.id, day: '2026-12-13', question: 'When does a failing kidney need dialysis?', report_reason: 'Not what the note says' })),
   'learning.saved_labels': erased('their labels', (d) => ({ id: d.label, doctor_id: d.id, name: 'Exam', colour: 'teal' })),
   'learning.saved_items': erased('what they saved', (d) => ({ id: randomUUID(), doctor_id: d.id, kind: 'section', topic_slug: topic.topic_slug, anchor_id: 'b1', topic_title: 'Acute kidney injury', title: 'Causes', label_id: d.label, topic_version: 1 })),
+  'learning.highlight_batches': erased('the calls that kept their highlights', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, body_hash: 'h', outcome: j([]) })),
+  'learning.highlights': erased('their highlights in notes', (d) => ({ id: randomUUID(), doctor_id: d.id, batch_id: randomUUID(), n: 1, topic_slug: topic.topic_slug, topic_version: 1, block: 'b1', origin: 'doctor' })),
   'learning.rx_openers': stays('none', "Rx's suggested questions for a passage, the same for every doctor", 'topic_slug topic_version block_id part segment suggestions created_at'),
 
   'billing.meter_days': erased('their reading days', (d) => ({ id: d.day, doctor_id: d.id, local_date: '2026-12-13', timezone: 'Asia/Kolkata', starts_at: NOW, ends_at: LATER })),

@@ -31,6 +31,7 @@ import { SearchIndexService } from './service/search-index.service';
 import { SearchProbeService } from './service/search-probe.service';
 import { SearchReadService } from './service/search-read.service';
 import { GroundingReadService } from './service/grounding-read.service';
+import { PlaceReadService } from './service/place-read.service';
 import { SavedReadService } from './service/saved-read.service';
 import { SEARCH_READS } from './repository/search-reads';
 import { DrizzleSearchReads } from './repository/search-reads.repository';
@@ -56,6 +57,7 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     SearchProbeService,
     GroundingReadService,
     SavedReadService,
+    PlaceReadService,
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
@@ -63,6 +65,6 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService],
+  exports: [AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
 })
 export class ContentModule {}
