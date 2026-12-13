@@ -51,14 +51,6 @@ export function weekLine(w: PathWeek): string {
 /** What a screen reader hears for a week's heading. */
 export const weekLabel = (w: PathWeek): string => `${weekTitle(w).replace(' · ', ', ')}${w.when === 'here' ? ', you are here' : ''}. ${weekLine(w).replace(/ · /g, ': ')}.`;
 
-/**
- * This week's unread topics from earlier weeks, counted and not listed: "+3 more from earlier weeks, in the Library".
- * The line is a door to the Library, where every one of them is, so the count is never a dead end.
- */
-export const leftoverLine = (n: number): { count: string; door: string } => ({ count: `+${n} more from earlier weeks, in `, door: 'the\u00A0Library' });
-/** The button's name is the words on it (a doctor using voice control says what they see); its role says it opens. */
-export const leftoverLabel = (n: number): string => `+${n} more from earlier weeks, in the Library`;
-
 /** What a screen reader hears for a note's row: the title and where the doctor stands. */
 export function noteLabel(n: PathNote): string {
   const s = statusLine(n, false);

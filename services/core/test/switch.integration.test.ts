@@ -73,6 +73,9 @@ beforeAll(async () => {
     const published = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Reviewed.' }, admin);
     expect(published.status, JSON.stringify(published.json)).toBe(200);
   }
+  // The notes were signed off well before this run's plans start: only a note published in time for its day on the
+  // first-day schedule is ever counted behind.
+  await sql`update content.topic_versions set signed_off_at = signed_off_at - interval '30 days' where topic_id in (select id from content.topics where slug in ${sql([...PACKS])})`;
 });
 afterAll(async () => {
   // This run's medicine topics leave the map, so later suites plan over their own.

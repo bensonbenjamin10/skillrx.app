@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, count, desc, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { writeAudit } from './audit.repository';
@@ -110,17 +111,39 @@ export class DrizzleCatalogue implements Catalogue {
     const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
     const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
     const rows = await this.handle.db
-      .select({ chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
+      .select({ id: topics.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
       .where(eq(chapters.bookId, book.id))
       .orderBy(asc(topics.sortOrder), asc(topics.slug));
+    // How long each note has been there to read: its first sign-off since it was last withdrawn, whatever was revised
+    // since. (A withdrawn note was not there; publishing it again starts it afresh.)
+    const w = alias(topicVersions, 'w');
+    const wt = alias(topics, 'wt');
+    const wc = alias(chapters, 'wc');
+    const withdrawn = this.handle.db
+      .select({ topicId: w.topicId, at: max(w.withdrawnAt).as('at') })
+      .from(w)
+      .innerJoin(wt, eq(wt.id, w.topicId))
+      .innerJoin(wc, eq(wc.id, wt.chapterId))
+      .where(and(eq(wc.bookId, book.id), isNotNull(w.withdrawnAt)))
+      .groupBy(w.topicId)
+      .as('withdrawn');
+    const firsts = await this.handle.db
+      .select({ topicId: topicVersions.topicId, at: min(topicVersions.signedOffAt) })
+      .from(topicVersions)
+      .innerJoin(topics, eq(topics.id, topicVersions.topicId))
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .leftJoin(withdrawn, eq(withdrawn.topicId, topicVersions.topicId))
+      .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published'), or(isNull(withdrawn.at), gt(topicVersions.signedOffAt, withdrawn.at))))
+      .groupBy(topicVersions.topicId);
+    const liveSince = new Map(firsts.map((f) => [f.topicId, f.at] as const));
     const chaptersOut = chs.map((c) => ({
       ...c,
       topics: rows
         .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt })),
+        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null })),
     }));
     return { book, chapters: chaptersOut };
   }

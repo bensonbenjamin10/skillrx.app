@@ -20,8 +20,6 @@ export interface LibraryInput {
   map: BookToc | null;
   /** The plan laid over the map's topics: each note's minutes at the doctor's depth and pace, and Today's topic. */
   plan: Plan;
-  /** The week of the plan today falls in (1 is its first week). */
-  week: number;
   shelf: readonly ShelfEntry[];
   elsewhere: Library['elsewhere'];
 }
@@ -62,9 +60,8 @@ export const todaySlugOf = (plan: Plan, own = true): string | null => (own && pl
  * with the doctor's state:
  *
  * - where the doctor stands in it ({@link standing}; only the doctor's own subject has a `today`).
- * - `planWeek` for an unfinished note of the doctor's own subject: the week of the plan its day falls in, never one
- *   already past (a note the doctor is behind on is this week's, as Today offers it), and this week for the next
- *   unread note wherever the schedule put it (Today counts it in this week, and the Path lists it there).
+ * - `planWeek` for an unfinished note of the doctor's own subject: the week the plan lays it in from today, which is
+ *   the week the Path lists it in (never one already past).
  * - `continue` at the top: the part-read, unfinished note whose place was saved last.
  */
 export function libraryFrom(i: LibraryInput): Library {
@@ -73,7 +70,6 @@ export function libraryFrom(i: LibraryInput): Library {
   const queued = new Map(i.plan.queue.map((t) => [t.slug, t] as const));
   const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
   const todaySlug = todaySlugOf(i.plan, i.own);
-  const nextSlug = i.plan.current?.slug ?? null;
 
   const parts = new Map<string | null, LibraryNote[]>();
   for (const c of [...i.map.chapters].sort((a, b) => a.number - b.number)) {
@@ -82,13 +78,12 @@ export function libraryFrom(i: LibraryInput): Library {
       const mine = shelf.get(t.slug);
       const laid = queued.get(t.slug);
       const where = standing(t, laid?.minutes ?? 1, mine, todaySlug);
-      const week = t.slug === nextSlug ? i.week : Math.max(i.week, Math.floor((laid?.day ?? 0) / 7) + 1);
       notes.push({
         slug: t.slug,
         title: t.title,
         chapter: { number: c.number, title: c.title, pages: c.pages },
         ...where,
-        planWeek: i.own && where.state !== 'read' && laid && laid.day >= 0 ? week : null,
+        planWeek: i.own && where.state !== 'read' && laid && laid.day >= 0 ? Math.floor(laid.day / 7) + 1 : null,
         sections: t.sections,
         reviewedBy: t.reviewedBy,
         reviewedAt: t.reviewedAt,

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { dateInZone, indiaToday, type BookToc } from '@skillrx/contracts';
+import { indiaToday, type BookToc } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { ProgressService } from '../../learning';
 import { planDates, plannable, type PlanDates, type PlannableGoal } from '../domain/laid';
@@ -7,7 +7,7 @@ import { plan, type Finished, type MapTopic, type Plan } from '../domain/planner
 import { current, type ProfileState } from '../domain/profile';
 import { planStart } from '../domain/switch';
 import { PROFILES, REMINDERS, type Profiles, type ReminderSettings, type Reminders } from '../repository/profiles';
-import { PlanSources, topicsOf } from './plan-sources.service';
+import { finishesOf, PlanSources, topicsOf } from './plan-sources.service';
 import { ProfileService } from './profile.service';
 import { TasterService } from './taster.service';
 
@@ -64,8 +64,8 @@ export class LaidPlanService {
   /** The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another). */
   async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId): Promise<LaidPlan> {
     const [map, finished] = await Promise.all([this.sources.map(subjectId), this.progress.finished(doctorId)]);
-    const topics = topicsOf(map);
-    const done = finished.map((f) => ({ slug: f.topicSlug, date: dateInZone(f.completedAt, when.tz), readingSeconds: f.readingSeconds }));
+    const topics = topicsOf(map, when.tz);
+    const done = finishesOf(finished, when.tz);
     const laid = plan({ topics, tasterSlug: this.taster.slug(), segment: goal.segment, dailyMinutes: goal.dailyMinutes, start: when.start, today: when.today, finished: done });
     return { map, topics, finished, done, plan: laid };
   }

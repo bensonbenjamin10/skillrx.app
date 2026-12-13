@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset, revealOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, READ_LINE, restoreOffset, revealOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -61,5 +61,16 @@ describe('a lesson step\u2019s result brought into view (device test, 12 Dec)', 
   it('does nothing before the screen\u2019s height is known', () => {
     expect(revealOffset(0, 0, 300, 600)).toBeNull();
   });
-});
 
+  it('a sitting begins at the note’s start on a first read or within its first tenth, not when the doctor comes back part-way', () => {
+    const note = Array.from({ length: 30 }, (_, n) => `b${n}`);
+    expect(beginsAtStart(note, null)).toBe(true);
+    expect(beginsAtStart(note, 'b0')).toBe(true);
+    expect(beginsAtStart(note, 'b3')).toBe(true);
+    expect(beginsAtStart(note, 'b4')).toBe(false);
+    expect(beginsAtStart(note, 'b29')).toBe(false);
+    // A short note: only its first block counts as the start.
+    expect(beginsAtStart(ids, 'a')).toBe(true);
+    expect(beginsAtStart(ids, 'b')).toBe(false);
+  });
+});
