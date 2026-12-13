@@ -1,6 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:net';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { connect, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { TERMS_VERSION } from '@skillrx/contracts';
@@ -37,25 +37,47 @@ const freePort = () =>
     });
   });
 
+const temps: string[] = [];
+const tempRoot = (withLegal: boolean) => {
+  const root = mkdtempSync(join(tmpdir(), 'skillrx-web-'));
+  temps.push(root);
+  writeFileSync(join(root, 'index.html'), '<!doctype html><title>SkillRx</title><div id="root"></div>');
+  if (withLegal) cpSync(join(app, 'public', 'legal'), join(root, 'legal'), { recursive: true });
+  return root;
+};
+/** Starts the real serve.mjs on `root`; resolves once it listens, rejects if it stops first. */
+const start = async (root: string): Promise<{ server: ChildProcess; port: number }> => {
+  const port = await freePort();
+  const server = spawn(process.execPath, [join(app, 'serve.mjs')], { env: { ...process.env, PORT: String(port), WEB_ROOT: root }, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise<void>((resolve, reject) => {
+    server.stdout!.once('data', () => resolve());
+    server.once('exit', (code) => reject(new Error(`serve.mjs stopped (${code})`)));
+  });
+  return { server, port };
+};
+/** One raw request line, as a hostile client can send it (fetch would tidy the address first). */
+const raw = (port: number, target: string) =>
+  new Promise<string>((resolve, reject) => {
+    let got = '';
+    const socket = connect(port, '127.0.0.1', () => socket.write(`GET ${target} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n`));
+    socket.on('data', (d) => (got += String(d)));
+    socket.on('close', () => resolve(got));
+    socket.on('error', reject);
+  });
+
 describe('the web server (serve.mjs)', () => {
   let server: ChildProcess;
   let origin = '';
+  let port = 0;
   const get = (path: string) => fetch(`${origin}${path}`, { redirect: 'manual' });
 
   beforeAll(async () => {
-    const root = mkdtempSync(join(tmpdir(), 'skillrx-web-'));
-    writeFileSync(join(root, 'index.html'), '<!doctype html><title>SkillRx</title><div id="root"></div>');
-    cpSync(join(app, 'public', 'legal'), join(root, 'legal'), { recursive: true });
-    const port = await freePort();
+    ({ server, port } = await start(tempRoot(true)));
     origin = `http://127.0.0.1:${port}`;
-    server = spawn(process.execPath, [join(app, 'serve.mjs')], { env: { ...process.env, PORT: String(port), WEB_ROOT: root }, stdio: ['ignore', 'pipe', 'inherit'] });
-    await new Promise<void>((resolve, reject) => {
-      server.stdout!.once('data', () => resolve());
-      server.once('exit', (code) => reject(new Error(`serve.mjs stopped (${code})`)));
-    });
   });
   afterAll(() => {
     server?.kill();
+    for (const dir of temps) rmSync(dir, { recursive: true, force: true });
   });
 
   it('answers the terms and the privacy addresses with their own pages, never the app', async () => {
@@ -80,18 +102,27 @@ describe('the web server (serve.mjs)', () => {
   });
 
   it('says so when a legal page is missing from the build, and does not show the app in its place', async () => {
-    const empty = mkdtempSync(join(tmpdir(), 'skillrx-web-'));
-    writeFileSync(join(empty, 'index.html'), '<div id="root"></div>');
+    const empty = tempRoot(false);
     expect(existsSync(join(empty, 'legal'))).toBe(false);
-    const port = await freePort();
-    const bare = spawn(process.execPath, [join(app, 'serve.mjs')], { env: { ...process.env, PORT: String(port), WEB_ROOT: empty }, stdio: ['ignore', 'pipe', 'inherit'] });
+    const bare = await start(empty);
     try {
-      await new Promise<void>((resolve) => bare.stdout!.once('data', () => resolve()));
-      const r = await fetch(`http://127.0.0.1:${port}/privacy`);
+      const r = await fetch(`http://127.0.0.1:${bare.port}/privacy`);
       expect(r.status).toBe(503);
+      expect(r.headers.get('x-frame-options')).toBe('DENY');
       expect(await r.text()).not.toContain('id="root"');
     } finally {
-      bare.kill();
+      bare.server.kill();
     }
+  });
+
+  it('is not stopped by an address that names something every object has (review of PR 76, H1)', async () => {
+    // `x://h/../../constructor` normalises to `constructor`: looked up in a plain object it found a function, the
+    // file path could not be built, and the whole web app went down with one request.
+    for (const target of ['x://h/../../constructor', 'x://h/../../__proto__', 'x://h/../../toString', '/constructor', '/%E0%A4%A']) {
+      expect(await raw(port, target), target).toMatch(/^HTTP\/1\.1 (200|400) /);
+    }
+    const after = await get('/privacy');
+    expect(after.status).toBe(200);
+    expect(await after.text()).toContain('<h1>Privacy policy</h1>');
   });
 });
