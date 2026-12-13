@@ -90,7 +90,8 @@ account-deletion-server-plan-v2.md` with its last section, `account-deletion-ser
   or id cannot test whether a call named it. Rows from before part 3 hold a plain hash.
 - An admin can start the deletion for a doctor who asked the team from their own number (the connector's
   `delete_doctor_account`). It is the doctor's own ask made for them, recorded as the admin's, with the same wait
-  and the same Keep. The server cannot check that the doctor asked; the wait and the sign-in screen are what protect
+  and the same Keep. An admin can withdraw a request an admin made, and never one the doctor made in the app: the
+  doctor's own request is their consent, and only they take it back. The server cannot check that the doctor asked; the wait and the sign-in screen are what protect
   a doctor from a mistake, and with no wait only the card's typed code stands between an admin's slip and a
   deletion. If point 1 is decided as "at once", this tool is the one place that deserves a second look.
 

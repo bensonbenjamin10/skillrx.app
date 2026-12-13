@@ -133,7 +133,8 @@ export class DrizzleErasures implements Erasures {
       .select(columns)
       .from(erasures)
       .where(or(ne(erasures.state, 'finished'), gte(erasures.finishedAt, finishedSince)))
-      .orderBy(sql`(${erasures.state} = 'finished')`, sql`case when ${erasures.state} = 'finished' then null else ${erasures.eraseAfter} end`, desc(erasures.finishedAt))
+      // Open requests by their date; a finished one has no date here and so comes after them, the latest first.
+      .orderBy(sql`case when ${erasures.state} = 'finished' then null else ${erasures.eraseAfter} end asc nulls last`, desc(erasures.finishedAt))
       .limit(limit);
     return rows.map(asErasure);
   }

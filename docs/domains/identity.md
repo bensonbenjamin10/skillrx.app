@@ -27,10 +27,10 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
 | `POST /v1/account/deletion` `{requestId}` | bearer | Asks to delete the account. Ends every session at once and returns `{requestedAt, dueOn}`. A request that already stands is answered as it is. An admin: `ACCOUNT_HAS_DUTIES` (409). |
 | `POST /v1/account/deletion/keep` | bearer | Keep my account: withdraws the request. `{kept: true}`, also when there was none. Once the deletion has started: `ACCOUNT_DELETED` (410). |
-| `GET /v1/admin/account-deletions` | admin | The requests on record: `{windowDays, erasures}`, every open one (earliest date first) and those finished in the last 30 days, at most 200. Each: `doctorId`, `doctor` (`{displayName, phoneLast4}` while the account exists, else null), `requestedAt`, `requestedBy`, `dueOn`, `state` (`pending` · `held` · `erasing` · `overdue` · `finished`), `finishedAt`. |
-| `POST /v1/admin/account-deletions/preview` `{phone}` | admin | The account behind a number as typed (any spacing; 10 digits or with a country code): `{doctorId, displayName, phoneLast4, deletion}`, where `deletion` is what `GET /v1/account/deletion` would tell that doctor. The number is in the body, never in a URL. No account: `NOT_FOUND`; not a mobile number: `VALIDATION_FAILED`. |
+| `GET /v1/admin/account-deletions` | admin | The requests on record: `{windowDays, erasures, more}`, every open one (earliest date first), then those finished in the last 30 days (latest first); at most 200, and `more` says the list was cut there. Each: `doctorId`, `doctor` (`{displayName, phoneLast4}` while the account exists, else null), `requestedAt`, `requestedBy`, `dueOn`, `state` (`pending` · `held` · `stuck` · `erasing` · `overdue` · `finished`), `finishedAt`. |
+| `POST /v1/admin/account-deletions/preview` `{phone}` | admin | The account behind a number as typed (any spacing; India's 10 digits, or `+` or `00` and the country code; a foreign number without either is not understood): `{doctorId, displayName, phoneLast4, deletion, requestedBy}`, where `deletion` is what `GET /v1/account/deletion` would tell that doctor and `requestedBy` says who made the request that stands (`doctor` · `admin`, null with none). The number is in the body, never in a URL. No account: `NOT_FOUND`; not a mobile number: `VALIDATION_FAILED`. |
 | `POST /v1/admin/doctors/:id/deletion` `{requestId}` | admin | The doctor's ask, made for them: the same rules and answers as `POST /v1/account/deletion`, recorded with `requested_by = admin` and the admin's id. No such doctor: `NOT_FOUND`. |
-| `POST /v1/admin/doctors/:id/deletion/keep` | admin | Withdraws a request that is still waiting: `{kept: true}`, also when there was none. Deletion already started: `ACCOUNT_DELETED` (410). |
+| `POST /v1/admin/doctors/:id/deletion/keep` | admin | Withdraws a request **an admin made** that is still waiting: `{kept: true}`, also when there was none. A request the doctor made in the app: `CONFLICT` (409), it is theirs alone to keep. Deletion already started: `ACCOUNT_DELETED` (410). |
 | `GET /v1/admin/doctors/:id` | admin | One doctor as an admin sees them: `{id, displayName, credentials, publicName}`. No such doctor: `NOT_FOUND`. (The admin connector's credentials preview reads it, ADR-0004.) |
 | `PUT /v1/admin/doctors/:id/credentials` `{credentials}` | admin | Sets a doctor's credentials ("MD", one line, 1–60), or clears them with `null`. Returns `{id, displayName, credentials, publicName}`. No such doctor (or a malformed id): `NOT_FOUND`. Logged as `IDENTITY_CREDENTIALS_SET`. |
 
@@ -95,14 +95,23 @@ it as `windowDays`.
   then makes the ask for them, through the connector's `delete_doctor_account` (`ops.md`) or the admin route under
   it. It is the same ask: `AccountDeletionService.ask` with the admin named, so the same wait, the same sign-out of
   every device, the same refusal for an admin's account, and the same Keep, by the doctor after signing in or by an
-  admin (`keep_doctor_account`). The request row says `requested_by = admin` and holds `admin_id`; the log line
+  admin (`keep_doctor_account`). **An admin withdraws only a request an admin made.** A request the doctor made in
+  the app is their own consent: the admin route answers `CONFLICT` and the tool refuses before any card, because the
+  doctor, signed out and expecting the deletion, would never learn that the account stayed (PR 74 review, M1). An
+  admin's ask for a doctor whose own request already stands changes nothing and answers that request (it stays the
+  doctor's); so does a confirm that arrives after the doctor asked themselves. The request row says `requested_by = admin` and holds `admin_id`; the log line
   `ACCOUNT_DELETION_REQUESTED` carries the admin's id. The server cannot check that the doctor asked: the tool's
   card says it is only for a request from that number, the admin confirms on the card (never the model alone), and
   with a wait the doctor's next sign-in shows "Keep your account?". With no wait there is no such net, so the
   confirm needs the card's typed code. An admin finds the account by its number (`preview`), which answers with the
   name and the last four digits only. The list an admin reads says `held` for a request whose date has come while
-  the account is an admin's, and `overdue` for a deletion whose second pass is 10 minutes late (it keeps failing:
-  `ERASURE_PASS_FAILED`).
+  the account is an admin's, `stuck` for one whose date passed 10 minutes ago and that has not started (the tick is
+  off or failing: `ERASURE_TICK_OFF`, `ERASURE_TICK_FAILED`, `ERASURE_BEGIN_FAILED`), and `overdue` for a deletion
+  whose second pass is 10 minutes late (`ERASURE_PASS_FAILED` names the context in the log; the list cannot, since
+  a failure is not stored; or the tick is not running).
+  The card and its confirm protect the connector. The admin routes under it are guarded as every admin route is, by
+  the admin's own sign-in: a call made straight to them is not on a card and leaves the request row and the log
+  line, not a row in the connector's call log.
 
 ### While the request is open
 
