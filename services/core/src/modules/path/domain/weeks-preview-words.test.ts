@@ -11,6 +11,7 @@ const told = (t: Partial<Told> = {}): Told => ({
   noun: 'day',
   those: ['2026-12-15', '2026-12-16', '2026-12-17'],
   minutes: [15, 15, 15],
+  laidAt: t.minutes ?? [15, 15, 15],
   laid: [1, 1, 1],
   changedDays: ['2026-12-15', '2026-12-16', '2026-12-17'],
   dailyMinutes: 30,
@@ -61,6 +62,8 @@ describe('how far the topics move', () => {
     expect(movesLine({ count: 20, min: -9, max: 3 })).toBe('20 topics change days');
     expect(movesLine({ count: 1, min: -9, max: -9 })).toBe('1 topic moves 9 days earlier');
     expect(moreLine(12, '2027-01-09', TODAY)).toBe('12 more after Sat 9 Jan');
+    // When the list stops within a day, the rest start on it.
+    expect(moreLine(12, '2027-01-09', TODAY, true)).toBe('12 more from Sat 9 Jan');
   });
 });
 
@@ -144,7 +147,10 @@ describe('Rx’s sentence, case by case', () => {
     expect(free(['2026-12-28', '2026-12-30', '2026-12-31'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec and Wed 30 to Thu 31 Dec are already free. Your plan stays as it is.');
     expect(free(['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'])).toBe('You finish all 48 by Thu 24 Dec, so those 4 days are already free. Your plan stays as it is.');
     expect(lineOf(told({ kind: 'afterPathEnds', finish: { ...finish, before: null, after: null } }))).toBe('You have read all 48, so nothing is left to move. Your plan stays as it is.');
-    const over = { minutes: 45, limit: 30, freeMinutesPerDay: 0 };
+    expect(lineOf(told({ kind: 'afterPathEnds', noun: 'night', changedDays: ['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'], finish: { ...finish, after: finish.before } }))).toMatch(/so those 4 nights are already free/);
+    expect(lineOf(told({ kind: 'same', step: 'minutes', those: ['2026-12-15'], minutes: [60], laidAt: [30] }))).toBe('That day is at 60 min already, 30 min for now. Your plan stays as it is.');
+    expect(lineOf(told({ kind: 'needsSubscription', over: { minutes: 45, limit: 30, freeMinutesPerDay: 0, daysSet: true }, those: [] }))).toBe('45 min needs a subscription. Your plan stays as it is.');
+    const over = { minutes: 45, limit: 30, freeMinutesPerDay: 0, daysSet: false };
     expect(lineOf(told({ kind: 'needsSubscription', over, those: ['2026-12-20'] }))).toBe('45 min on that day needs a subscription. Your plan stays at 30 min a day.');
     expect(lineOf(told({ kind: 'needsSubscription', over, those: [] }))).toBe('45 min needs a subscription. Your plan stays at 30 min a day.');
   });
@@ -154,6 +160,8 @@ describe('Rx’s sentence, case by case', () => {
       line: 'With 15 min on that day you’d finish on Sat 26 Dec, the day before your first mock. Which should I show you?',
     });
     expect(choiceLines(finish, '2027-01-10', '2026-12-27', 3, 'night').line).toBe('With 15 min on those nights you’d finish on Sun 27 Dec, the day of your first mock. Which should I show you?');
+    // A first mock ten months off or more is said with its year, as every far day is.
+    expect(choiceLines({ ...finish, today: '2026-01-15' }, '2027-01-10', '2026-12-26', 1, 'day').lead).toBe('Then you’d finish on Sun 10 Jan 2027, 2 weeks after your first mock on Sun 27 Dec 2026.');
     expect(choiceLines({ ...finish, firstMock: null }, '2027-05-20', '2027-05-12', 9, 'day')).toEqual({
       lead: 'Then you’d finish on Thu 20 May, 5 days after your exit exam on Sat 15 May.',
       line: 'With 15 min on those days you’d finish on Wed 12 May, 3 days before your exit exam. Which should I show you?',

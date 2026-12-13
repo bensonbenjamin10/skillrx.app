@@ -19,7 +19,7 @@ import {
 } from '@skillrx/contracts';
 import { finishBy } from './path-plan';
 import type { Plan } from './planner';
-import { decideWrite, firstNow, freeOf, saidAhead, sameFirst, settingsOf, standingOf, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
+import { decideWrite, firstNow, freeOf, laidMinutes, overLimit, saidAhead, sameFirst, settingsOf, standingOf, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
 import { choiceLines, daysLabel, fitsOf, lineOf, moreLine, movesLine, type Finish, type FirstTold, type Noun, type Shifts, type Told } from './weeks-preview-words';
 import { dayFar, dayWord, weekSetOf } from './weeks-view';
 
@@ -108,12 +108,14 @@ function layOne(w: PreviewWorld, body: WeeksSettingsBody): Laid | Refusal {
   const decided = decideWrite(w.kept, { settings: body, version: w.kept.version }, c, w.topics);
   if (!decided.ok) {
     if (decided.code !== 'NEEDS_SUBSCRIPTION') return { ok: false, code: decided.code === 'WEEKS_STALE' ? 'WEEKS_STALE' : 'VALIDATION_FAILED', message: decided.message };
-    // The days asked above the limit (one kept that long already may stay: `daysAfter`).
+    // Anything else a write would refuse is refused first: subscribing would not make this proposal apply.
+    const paid = decideWrite(w.kept, { settings: body, version: w.kept.version }, { ...c, limit: null }, w.topics);
+    if (!paid.ok) return { ok: false, code: paid.code === 'WEEKS_STALE' ? 'WEEKS_STALE' : 'VALIDATION_FAILED', message: paid.message };
+    // The days asked above the limit, by the write's own rule (`overLimit`).
     const said = saidAhead(body.days, c);
-    const held = byDate(now.days);
-    const over = said.ok && c.limit !== null ? [...said.days].filter(([date, m]) => m > c.limit! && m > (held.get(date) ?? 0)) : [];
+    const over = said.ok ? [...said.days].filter(([date, m]) => overLimit(w.kept, date, m, c.limit)) : [];
     const minutes = Math.max(c.limit ?? 0, ...over.map(([, m]) => m));
-    return { ...none, kind: 'needsSubscription', changedDays: over.map(([date]) => date), over: { minutes, limit: c.limit ?? 0, freeMinutesPerDay: c.freeMinutesPerDay } };
+    return { ...none, kind: 'needsSubscription', changedDays: over.map(([date]) => date), over: { minutes, limit: c.limit ?? 0, freeMinutesPerDay: c.freeMinutesPerDay, daysSet: now.days.length > 0 } };
   }
   if (!decided.write) return { ...none, kind: 'same', skipped: decided.skipped };
   const [was, will] = [byDate(now.days), byDate(decided.settings.days)];
@@ -123,9 +125,9 @@ function layOne(w: PreviewWorld, body: WeeksSettingsBody): Laid | Refusal {
   const plan = w.lay(decided.write);
   const shifts = shiftsOf(w.before, plan);
   const end = finishBy(w.before, c.start);
-  // Days that lie after the last unread topic move nothing (the plan up to there is laid as before): the plan stays
-  // as it is, and there is nothing to apply.
-  const free = first.change === 'none' && changedDays.every((d) => end === null || d > end);
+  // Days off that lie after the last unread topic are free already (the board: only Done, nothing to apply). A day
+  // set longer or shorter there, or one cleared, is not "free": it is a change to apply, though no topic moves.
+  const free = first.change === 'none' && changedDays.every((d) => will.get(d) === 0 && (end === null || d > end));
   return { kind: free ? 'afterPathEnds' : 'changed', settings: decided.settings, skipped: decided.skipped, stored: decided.write, plan, shifts, changedDays, first, over: null };
 }
 
@@ -141,7 +143,7 @@ const finishOf = (w: PreviewWorld, l: Laid, total: number): Finish => ({
 /** The two boxes of the preview: the finish as it was and would be, and the first mock (or the exam) it is read against. */
 function effectOf(f: Finish): WeeksEffect {
   const moved = f.before !== f.after;
-  const bar = f.firstMock ? { label: 'First mock', was: null, value: dayWord(f.firstMock), note: 'Unchanged' } : { label: f.exam.name, was: null, value: dayFar(f.exam.date, f.today), note: 'Unchanged' };
+  const bar = f.firstMock ? { label: 'First mock', was: null, value: dayFar(f.firstMock, f.today), note: 'Unchanged' } : { label: f.exam.name, was: null, value: dayFar(f.exam.date, f.today), note: 'Unchanged' };
   const done = f.after ? [{ label: 'Path done', was: moved && f.before ? dayFar(f.before, f.today) : null, value: dayFar(f.after, f.today), note: moved ? null : 'Unchanged' }] : [];
   return { finishBefore: f.before, finishAfter: f.after, firstMock: f.firstMock, fits: fitsOf(f.after, f.firstMock, f.exam.date), tiles: [...done, bar] };
 }
@@ -158,6 +160,10 @@ function toldOf(w: PreviewWorld, l: Laid, step: WeeksPreviewStep, those: readonl
     noun,
     those,
     minutes: those.map((d) => minutes.get(d) ?? c.dailyMinutes),
+    laidAt: those.map((d) => {
+      const day = l.stored.days.find((x) => x.date === d);
+      return day ? laidMinutes(day, c.limit) : c.dailyMinutes;
+    }),
     laid: those.map((d) => on.get(d) ?? 0),
     changedDays: l.changedDays,
     dailyMinutes: c.dailyMinutes,
@@ -174,13 +180,16 @@ function movesOf(w: PreviewWorld, shifts: readonly Shift[]): { moves: WeeksMove[
   const all = spread(shifts);
   if (!all) return { moves: [], summary: null };
   const last = daysBetween(start, today) + WEEKS_MOVES_DAYS;
-  const listed = shifts.filter((s) => Math.min(s.from, s.to) <= last).slice(0, WEEKS_MOVES_LISTED);
+  // In the order of the days they move to, so the listed ones are the first of them and the rest all come after.
+  const listed = shifts.filter((s) => s.to <= last).slice(0, WEEKS_MOVES_LISTED);
   const moves = listed.map((s) => ({ slug: s.slug, title: s.title, from: addDays(start, s.from), to: addDays(start, s.to), was: dayWord(addDays(start, s.from)), now: dayWord(addDays(start, s.to)) }));
   const rest = spread(shifts.slice(WEEKS_MOVES_SHOWN));
   const left = shifts.length - listed.length;
+  // The cap may stop within a day: the rest then start on that day, not after it.
+  const sameDay = listed.length > 0 && shifts[listed.length]?.to === listed.at(-1)!.to;
   return {
     moves,
-    summary: { count: all.count, minShiftDays: all.min, maxShiftDays: all.max, line: movesLine(all), rest: rest && movesLine(rest, true), more: left > 0 && moves.length ? moreLine(left, moves.at(-1)!.to, today) : null },
+    summary: { count: all.count, minShiftDays: all.min, maxShiftDays: all.max, line: movesLine(all), rest: rest && movesLine(rest, true), more: left > 0 && moves.length ? moreLine(left, moves.at(-1)!.to, today, sameDay) : null },
   };
 }
 
@@ -233,7 +242,8 @@ function alternativeOf(w: PreviewWorld, l: Laid, said: ReadonlyMap<string, numbe
   const off = l.changedDays.filter((d) => will.get(d) === 0);
   if (!off.length) return null;
   const other = layOne(w, bodyWith(said, off, INSTEAD_OF_OFF, body.first));
-  if ('ok' in other) return null;
+  // 15 min on those days may be what she has now: there is no other plan to show then.
+  if ('ok' in other || other.kind !== 'changed') return null;
   const otherFinish = finishOf(w, other, f.total);
   if (!otherFinish.after || otherFinish.after >= f.after) return null;
   return { settings: other.settings, effect: effectOf(otherFinish), ...choiceLines(f, f.after, otherFinish.after, off.length, noun) };

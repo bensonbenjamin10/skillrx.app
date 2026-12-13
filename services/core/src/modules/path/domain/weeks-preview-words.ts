@@ -1,15 +1,13 @@
 import { addDays, daysBetween, weekday, type WeeksFits, type WeeksPreviewStep } from '@skillrx/contracts';
 import { span } from './path-plan';
 import { examWord } from './today';
-import { dayFar, dayWord, runWord } from './weeks-view';
+import { dayFar, dayWord, runWord, WEEKDAYS } from './weeks-view';
 
 /**
  * The sentences of the preview of a change to "Your weeks" (Plan with Rx), pure. They follow the approved boards
  * (P3, P4, P9), with a number where a board wrote one out: "those 3 days", as every other number of the Path is.
  * No model writes any of them: each is built from the two plans the preview laid.
  */
-
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
 /** "a", "a and b", "a, b and c". */
 const listed = (items: readonly string[]): string => (items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
@@ -143,7 +141,7 @@ export function movesLine(s: Shifts, later = false): string {
 }
 
 /** "12 more after Sat 9 Jan": the moves an answer does not list. */
-export const moreLine = (left: number, lastListed: string, today: string): string => `${left} more after ${dayFar(lastListed, today)}`;
+export const moreLine = (left: number, lastListed: string, today: string, sameDay = false): string => `${left} more ${sameDay ? 'from' : 'after'} ${dayFar(lastListed, today)}`;
 
 /** What the doctor asked to read first, against what is kept. */
 export type FirstTold = { change: 'none' } | { change: 'cleared' } | { change: 'chosen'; label: string };
@@ -157,6 +155,8 @@ export interface Told {
   /** "Those days", in date order; the minutes each holds with the change, and the unread topics laid on each. */
   those: readonly string[];
   minutes: readonly number[];
+  /** The minutes each is laid at: below `minutes` for a day cut while free reading holds. */
+  laidAt: readonly number[];
   laid: readonly number[];
   /** The days whose minutes the proposal changes (for `afterPathEnds`: the days that are already free). */
   changedDays: readonly string[];
@@ -165,7 +165,7 @@ export interface Told {
   shifts: Shifts | null;
   first: FirstTold;
   /** For `needsSubscription`: the minutes asked, and what free reading allows. */
-  over: { minutes: number; limit: number; freeMinutesPerDay: number } | null;
+  over: { minutes: number; limit: number; freeMinutesPerDay: number; daysSet: boolean } | null;
 }
 
 const STAYS = 'Your plan stays as it is.';
@@ -176,15 +176,17 @@ function needsLine(t: Told): string {
   const on = t.those.length ? ` on ${thoseWord(t.those.length, t.noun)}` : '';
   // The board's lead holds only while free reading is the limit (a doctor may always set a day up to their daily time).
   const lead = o.freeMinutesPerDay > 0 && o.freeMinutesPerDay === o.limit ? `Free reading is ${o.freeMinutesPerDay} min a day, so ${o.minutes} min${on} needs` : `${o.minutes} min${on} needs`;
-  return `${lead} a subscription. Your plan stays at ${t.dailyMinutes} min a day.`;
+  // "Stays at 30 min a day" only for a plan with no set day in it.
+  return `${lead} a subscription. ${o.daysSet ? STAYS : `Your plan stays at ${t.dailyMinutes} min a day.`}`;
 }
 
 /** "You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Your plan stays as it is." */
 function freeLine(t: Told): string {
   const f = t.finish;
+  if (!f.total) return `Your path has no topics yet, so there is nothing to move. ${STAYS}`;
   if (!f.before) return `You have read ${what(f.total)}, so nothing is left to move. ${STAYS}`;
   const runs = runsOfDates(t.changedDays);
-  const named = runs.length > DAYS_NAMED ? thoseWord(t.changedDays.length, 'day') : listed(runs.map(runWord));
+  const named = runs.length > DAYS_NAMED ? thoseWord(t.changedDays.length, t.noun) : listed(runs.map(runWord));
   return `You finish ${what(f.total)} by ${dayFar(f.before, f.today)}, so ${named} ${t.changedDays.length === 1 ? 'is' : 'are'} already free. ${STAYS}`;
 }
 
@@ -194,7 +196,10 @@ function sameLine(t: Told): string {
   const one = t.step === 'minutes' && m !== undefined && t.minutes.every((x) => x === m);
   if (!one) return `Your weeks are like that already. ${STAYS}`;
   if (m === t.dailyMinutes) return `${m} min is your usual day. ${STAYS}`;
-  return `${capital(thoseWord(t.those.length, t.noun))} ${t.those.length === 1 ? 'is' : 'are'} ${m === 0 ? 'off' : `at ${m} min`} already. ${STAYS}`;
+  // A day set longer than free reading allows is laid shorter for now, and Rx says so (Me's own words, D-67).
+  const now = t.laidAt[0];
+  const cut = now !== undefined && now < m && t.laidAt.every((x) => x === now) ? `, ${now} min for now` : '';
+  return `${capital(thoseWord(t.those.length, t.noun))} ${t.those.length === 1 ? 'is' : 'are'} ${m === 0 ? 'off' : `at ${m} min`} already${cut}. ${STAYS}`;
 }
 
 /** Whether the days hold the same number of topics each, and how many in all. */
@@ -269,7 +274,7 @@ export function choiceLines(f: Finish, off: string, alternative: string, days: n
   const those = days === 1 ? `that ${noun}` : `those ${noun}s`;
   const exam = examWord(f.exam.name);
   const crossedMock = f.firstMock !== null && off <= f.exam.date;
-  const bar = crossedMock ? `your first mock on ${dayWord(f.firstMock!)}` : `your ${exam} on ${dayFar(f.exam.date, f.today)}`;
+  const bar = crossedMock ? `your first mock on ${dayFar(f.firstMock!, f.today)}` : `your ${exam} on ${dayFar(f.exam.date, f.today)}`;
   const barDay = crossedMock ? f.firstMock! : f.exam.date;
   const short = crossedMock ? 'your first mock' : `your ${exam}`;
   const then = alternative > barDay ? `still after ${short}` : alternative === barDay ? `the day of ${short}` : `${ahead(daysBetween(alternative, barDay))} before ${short}`;

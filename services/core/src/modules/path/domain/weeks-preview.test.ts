@@ -165,6 +165,19 @@ describe('the guided questions', () => {
     const more = see({ days: [{ date: '2026-12-20', minutes: 60 }, { date: '2026-12-22', minutes: 45 }], first: null }, {}, { limit: 30, kept: lapsed });
     expect(more).toMatchObject({ reason: 'needsSubscription', needsSubscription: { minutes: 45 }, days: { count: 1, label: 'Tue 22 Dec' } });
     expect(see({ days: [{ date: '2026-12-20', minutes: 60 }, { date: '2026-12-22', minutes: 15 }], first: null }, {}, { limit: 30, kept: lapsed })).toMatchObject({ changed: true, needsSubscription: null });
+    // The cut day itself, at question 2: Rx says what it is set to and what it is laid at for now.
+    const cut = see({ days: [{ date: '2026-12-20', minutes: 60 }], first: null }, { step: 'minutes', days: [{ date: '2026-12-20' }] }, { limit: 30, kept: lapsed });
+    expect(cut.line).toBe('That day is at 60 min already, 30 min for now. Your plan stays as it is.');
+    expect(cut.variants!.map((v) => [v.minutes, v.allowed, v.changed])).toEqual([[0, true, true], [15, true, true], [30, true, true], [45, true, true], [60, true, false]]);
+    // What an Undo may put back is not over the limit: only the new day is named.
+    const undo: StoredWeeks = { ...NO_WEEKS, previous: { days: [{ from: '2026-12-16', to: '2026-12-16', minutes: 60 }], first: null }, version: 3 };
+    const again = see({ days: [{ date: '2026-12-16', minutes: 60 }, { date: '2026-12-17', minutes: 45 }], first: null }, {}, { limit: 30, kept: undo });
+    expect(again).toMatchObject({ reason: 'needsSubscription', needsSubscription: { minutes: 45 }, days: { count: 1, label: 'Thu 17 Dec' }, line: '45 min on that day needs a subscription. Your plan stays at 30 min a day.' });
+    // With a day already set, "stays at 30 min a day" would not be true.
+    expect(more.line).toBe('45 min on that day needs a subscription. Your plan stays as it is.');
+    // What a write would refuse even after subscribing is refused here first.
+    expect(previewOf(ask({ days: [{ date: '2026-12-17', minutes: 45 }], first: { kind: 'topic', slug: 't3' } }), world({ limit: 30 }))).toMatchObject({ ok: false, code: 'WEEKS_STALE' });
+    expect(previewOf(ask({ days: [{ date: '2026-12-17', minutes: 45 }, { date: '2027-05-01', minutes: 0 }], first: null }), world({ limit: 30 }))).toMatchObject({ ok: false, code: 'VALIDATION_FAILED' });
     // Free reading shorter than the daily time: the limit is the daily time, and the lead about free reading is left out.
     const longer = see({ days: [{ date: '2026-12-19', minutes: 45 }], first: null }, {}, { limit: 30, freeMinutesPerDay: 15 });
     expect(longer.line).toBe('45 min on that day needs a subscription. Your plan stays at 30 min a day.');
@@ -197,6 +210,14 @@ describe('what is first, in the preview', () => {
     expect(p).toMatchObject({ changed: true, reason: null, moves: [], movesSummary: null, settings: { first: { kind: 'topic', slug: 't24' } } });
     expect(p.line).toBe('You read Topic 24 first, from Sun 13 Dec. No topic moves, and you still finish before your first mock.');
   });
+  it('clearing a first far ahead lists only the moves of the next four weeks, and counts the rest truly', () => {
+    const far: StoredWeeks = { ...NO_WEEKS, firsts: [{ from: '2026-12-13', first: { kind: 'topic', slug: 't150' } }], version: 1 };
+    const p = see({ days: [], first: null }, {}, { minutes: Array.from({ length: 200 }, () => 13), read: 22, kept: far });
+    // Topic 150 goes back to its own place in February: it is counted, not listed.
+    expect(p.moves.every((m) => m.to <= '2027-01-09')).toBe(true);
+    expect([p.moves.length, p.moves.at(-1)!.to, p.movesSummary!.count, p.movesSummary!.more]).toEqual([28, '2027-01-09', 64, '36 more after Sat 9 Jan']);
+  });
+
   it('clearing it says so; a topic already read is refused as a write would refuse it', () => {
     const kept: StoredWeeks = { ...NO_WEEKS, firsts: [{ from: '2026-12-10', first: { kind: 'part', title: 'Neurology' } }], version: 1 };
     expect(see({ days: [], first: null }, { step: 'first' }, { kept }).line).toBe('Nothing is read first any more. Your path goes back to its own order.');
@@ -217,6 +238,22 @@ describe('when nothing would change, or it cannot fit', () => {
     const last = see({ days: [{ date: '2026-12-24', minutes: 0 }], first: null });
     expect(last).toMatchObject({ changed: true, reason: null, effect: { finishBefore: '2026-12-24', finishAfter: '2026-12-25' } });
     expect(see({ days: [{ date: '2026-12-25', minutes: 0 }], first: null })).toMatchObject({ changed: false, reason: 'afterPathEnds' });
+  });
+
+  it('only days off are "already free" there: a longer day, or one cleared, is a change to apply though nothing moves', () => {
+    const long = see({ days: [{ date: '2026-12-28', minutes: 60 }], first: null });
+    expect(long).toMatchObject({ changed: true, reason: null, moves: [], settings: { days: [{ from: '2026-12-28', to: '2026-12-28', minutes: 60 }] } });
+    expect(long.line).toBe('No new topic starts on that day. No topic moves, and you still finish before your first mock.');
+    const keptOff: StoredWeeks = { ...NO_WEEKS, days: [{ date: '2026-12-28', minutes: 0 }], version: 1 };
+    expect(see({ days: [], first: null }, {}, { kept: keptOff })).toMatchObject({ changed: true, reason: null, moves: [], settings: { days: [] } });
+    // One more day off next to a kept one is still free.
+    expect(see({ days: [{ from: '2026-12-28', to: '2026-12-29', minutes: 0 }], first: null }, {}, { kept: keptOff })).toMatchObject({ changed: false, reason: 'afterPathEnds' });
+  });
+
+  it('a path with no topics yet says so', () => {
+    const none = see({ days: [{ date: '2026-12-15', minutes: 15 }], first: null }, { step: 'minutes', days: [{ date: '2026-12-15' }] }, { minutes: [], read: 0 });
+    expect(none.variants![1]!.line).toBe('Your path has no topics yet, so there is nothing to move. Your plan stays as it is.');
+    expect(none.effect).toMatchObject({ finishBefore: null, finishAfter: null, fits: null });
   });
 
   it('the settings as they are already', () => {
@@ -279,6 +316,16 @@ describe('when nothing would change, or it cannot fit', () => {
     expect(p.alternative!.line).toMatch(/^With 15 min on those days /);
   });
 
+  it('the other way leaves a cleared day cleared, and is not offered when it is the plan she has', () => {
+    const long: StoredWeeks = { ...NO_WEEKS, days: [{ date: '2026-12-14', minutes: 60 }], version: 1 };
+    const p = see({ days: [{ from: '2026-12-15', to: '2026-12-31', minutes: 0 }], first: null }, {}, { kept: long });
+    expect(p.alternative!.settings.days).toEqual([{ from: '2026-12-15', to: '2026-12-31', minutes: 15 }]);
+    // Ten short days kept, now asked off: 15 min on those days is what she has already.
+    const short: StoredWeeks = { ...NO_WEEKS, days: [13, 14, 15, 16, 17, 18, 19, 20, 21, 22].map((d) => ({ date: `2026-12-${d}`, minutes: 15 })), version: 1 };
+    const off = see({ days: [{ from: '2026-12-13', to: '2026-12-22', minutes: 0 }], first: null }, {}, { kept: short, exam: '2026-12-30' });
+    expect([off.effect.finishBefore, off.effect.finishAfter, off.effect.fits, off.alternative]).toEqual(['2026-12-29', '2027-01-03', 'afterExam', null]);
+  });
+
   it('days off that carry the finish past the exam offer 15 min too, against the exam', () => {
     const p = see({ days: [{ from: '2026-12-13', to: '2026-12-22', minutes: 0 }], first: null }, {}, { exam: '2026-12-30' });
     expect(p.effect).toMatchObject({ firstMock: '2026-12-27', finishBefore: '2026-12-24', finishAfter: '2027-01-03', fits: 'afterExam' });
@@ -313,8 +360,8 @@ describe('what the preview refuses, and how much it holds', () => {
     expect(Date.now() - began).toBeLessThan(2000);
     expect(p.movesSummary!.count).toBe(477);
     // One topic a day: the moves of the next four weeks are listed, and the rest are counted.
-    expect(p.moves).toHaveLength(28);
-    expect(p.movesSummary!.more).toBe('449 more after Tue 12 Jan');
+    expect(p.moves).toHaveLength(25);
+    expect([p.moves.at(-1)!.to, p.movesSummary!.more]).toEqual(['2027-01-09', '452 more after Sat 9 Jan']);
     // Two a day: no more than the cap, whatever the four weeks hold.
     const two = see({ days: [{ from: '2026-12-13', to: '2026-12-15', minutes: 0 }], first: null }, {}, { ...book, dailyMinutes: 30 });
     expect([two.moves.length, two.movesSummary!.count, two.movesSummary!.more]).toEqual([WEEKS_MOVES_LISTED, 476, '436 more after Mon 4 Jan']);

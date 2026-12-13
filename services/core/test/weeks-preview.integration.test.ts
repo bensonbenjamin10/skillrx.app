@@ -149,7 +149,8 @@ describe('a resident sees what a change to her weeks would do, then applies it',
     const p = await seen(body);
     // Free reading is 15 min a day and her daily time is 30: she may set a day off, shorter, or to 30.
     expect((p.variants as Json[]).map((v) => `${v.minutes}${v.allowed ? '' : ' off'}`)).toEqual(['0', '15', '30', '45 off', '60 off']);
-    expect(p.variants[3]).toMatchObject({ changed: false, effect: null, line: '45 min on that day needs a subscription. Your plan stays at 30 min a day.' });
+    // She has a day off set, so "stays at 30 min a day" would not be true of her plan.
+    expect(p.variants[3]).toMatchObject({ changed: false, effect: null, line: '45 min on that day needs a subscription. Your plan stays as it is.' });
     // Her day off stays in every choice's settings: a choice changes only the days asked about.
     expect(p.variants[1].settings.days).toEqual([{ from: day(1), to: day(1), minutes: 0 }, { from: day(3), to: day(3), minutes: 15 }]);
     const asked = await preview({ settings: { days: [{ date: day(1), minutes: 0 }, { date: day(3), minutes: 45 }], first: null } });

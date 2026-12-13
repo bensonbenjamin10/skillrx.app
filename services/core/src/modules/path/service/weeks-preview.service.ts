@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { PreviewWeeksBody, WeeksPreviewResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { firstMockFrom } from '../domain/preview';
+import { firstMockAhead } from '../domain/preview';
 import { NOT_FINISHED } from '../domain/switch';
 import { previewOf } from '../domain/weeks-preview';
 import { LaidPlanService } from './laid-plan.service';
@@ -10,7 +10,8 @@ import { LaidPlanService } from './laid-plan.service';
 /**
  * The preview of a change to "Your weeks" (Plan with Rx, ADR-0018; spine step 14's neighbour: the doctor sees what
  * would move before they apply). Reads the doctor's plan once and lays it again over the proposal, with the same
- * planner and the same notes and finishes. Writes nothing.
+ * planner and the same notes and finishes. Keeps nothing of the proposal (reading the plan may lay today, as every
+ * reading of it does).
  */
 @Injectable()
 export class WeeksPreviewService {
@@ -24,11 +25,10 @@ export class WeeksPreviewService {
     const { kept, topics } = laid.weeks;
     // Both plans are laid at the limit that holds for the doctor now, so they differ only by the proposal.
     const lay = (s: typeof kept) => this.plans.over(laid, goal, when, s, context.limit);
-    const mock = firstMockFrom(when.start, goal.targetDate);
     const step = body.step ?? 'final';
     const outcome = previewOf(
       { settings: body.settings, step, days: body.days ?? null, occasion: body.occasion ?? null },
-      { kept, context, topics, before: lay(kept), lay, firstMock: mock > when.today && mock < goal.targetDate ? mock : null, exam: { name: goal.exam.name, date: goal.targetDate } },
+      { kept, context, topics, before: lay(kept), lay, firstMock: firstMockAhead(when.start, when.today, goal.targetDate), exam: { name: goal.exam.name, date: goal.targetDate } },
     );
     if (!outcome.ok) {
       log.info('WEEKS_PREVIEW_REFUSED', 'a preview of a change to a doctor’s weeks was refused', { code: outcome.code });

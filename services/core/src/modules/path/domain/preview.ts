@@ -31,6 +31,12 @@ export function firstMockFrom(start: string, targetDate: string): string {
   return daysBetween(d, targetDate) <= 0 ? addDays(start, Math.floor(Math.max(0, daysBetween(start, targetDate)) / 2)) : d;
 }
 
+/** The first mock while it is still ahead of `today` and before the exam; else null. */
+export function firstMockAhead(start: string, today: string, targetDate: string): string | null {
+  const mock = firstMockFrom(start, targetDate);
+  return mock > today && mock < targetDate ? mock : null;
+}
+
 export function previewFor(today: string, targetDate: string, minutes: DailyMinutes, pass: number, provisional: boolean): PathPreview {
   const daysLeft = Math.max(0, daysBetween(today, targetDate));
   const rounds = roundsFor(daysLeft, minutes, pass);

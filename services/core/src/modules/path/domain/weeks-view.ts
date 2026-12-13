@@ -6,7 +6,7 @@ import { firstNow, standingOf, windowOf, type FreeLimit, type PathTopic, type St
  * One date rule for all of Rx's plan sentences: weekday, day, month ("Tue 15 Dec"); the year only for a day far off.
  */
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
 /** "Tue 15 Dec". */
 export const dayWord = (iso: string): string => `${WEEKDAYS[weekday(iso)]} ${formatDayMonth(iso)}`;

@@ -5,7 +5,7 @@ import { route } from './route';
 
 /**
  * The preview of a change to "Your weeks" (Plan with Rx, ADR-0018): what the plan would be with the settings a
- * doctor is about to apply. It writes nothing. The server lays the plan twice with the same planner, once over the
+ * doctor is about to apply. It keeps nothing of the proposal. The server lays the plan twice with the same planner, once over the
  * settings as kept and once over the proposal, and says what differs. Every sentence is the server's, built from the
  * plan's own numbers; no model writes one.
  *
@@ -15,7 +15,9 @@ import { route } from './route';
  *   server would hold it: send it, with `version`, to `putWeeks` to apply.
  * - **It is refused only as `putWeeks` is** (`400 VALIDATION_FAILED`, `409 WEEKS_STALE`), but never for free
  *   reading: a day raised above what the doctor may read answers 200 with `reason: 'needsSubscription'`.
- * - **`changed` false** means there is nothing to apply: `reason` says why, and `line` says it to the doctor.
+ * - **`changed` false** means there is nothing to apply: `reason` says why, and `line` says it to the doctor. With
+ *   `needsSubscription` the answer's `settings` are the ones kept, not the proposal: an app that wants to apply the
+ *   proposal once the doctor subscribes keeps its own copy of it.
  * - **Bounded.** `moves` lists at most `WEEKS_MOVES_LISTED` topics of the next `WEEKS_MOVES_DAYS` days and
  *   `afterWeeks` at most `WEEKS_AFTER_WEEKS` weeks, whatever the length of the path.
  */
@@ -124,7 +126,10 @@ export const WeeksPreview = z.object({
   /** In the order of the days they move to; at most `WEEKS_MOVES_LISTED`. Empty when nothing moves. */
   moves: z.array(WeeksMove).max(WEEKS_MOVES_LISTED),
   movesSummary: WeeksMovesSummary.nullable(),
-  /** The weeks from this one on whose topics or set days would differ, as they would be; never the whole plan. */
+  /**
+   * The weeks from this one on whose topic count or set days would differ, as they would be; never the whole plan. (A
+   * week that only trades one topic for another keeps its count and is not listed.)
+   */
   afterWeeks: z.array(WeeksAfterWeek).max(WEEKS_AFTER_WEEKS),
   needsSubscription: z.object({ minutes: z.number().int().positive() }).nullable(),
   /**
@@ -149,7 +154,7 @@ export type WeeksPreviewResponse = z.infer<typeof WeeksPreviewResponse>;
 
 export const pathWeeksPreviewRoutes = {
   /**
-   * What the plan would be with these settings. Writes nothing. `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as
+   * What the plan would be with these settings. Keeps nothing of the proposal. `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as
    * `putWeeks`; never `402`.
    */
   previewWeeks: route({ method: 'POST', path: '/v1/path/weeks/preview', body: PreviewWeeksBody, response: WeeksPreviewResponse, auth: true }),

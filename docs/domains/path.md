@@ -482,7 +482,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
 the app asks `POST /v1/path/weeks/preview` with the whole proposal → the server lays the plan twice with the same
 planner, over the settings as kept and over the proposal, and says what differs: Rx's sentence, the finish as it
 was and would be, the topics that move, the weeks as they would be → **Apply** sends the answer's `settings` and
-`version` to `PUT /v1/path/weeks`, or she keeps her plan. The preview writes nothing.
+`version` to `PUT /v1/path/weeks`, or she keeps her plan. The preview keeps nothing of the proposal (reading the
+plan may lay today's longer day, as every reading of the plan does; the version does not move).
 
 `domain/weeks-preview.ts` (the comparison), `domain/weeks-preview-words.ts` (every sentence),
 `service/weeks-preview.service.ts`. The contract's comments say what each field is for.
@@ -494,9 +495,15 @@ was and would be, the topics that move, the weeks as they would be → **Apply**
 - **Both plans are laid from one reading** of the notes, the finishes and the settings (`LaidPlanService.over`),
   at the free reading limit that holds now, so they differ only by the proposal. Nothing is read again for a
   choice of question 2 or for the other way of a days-off change.
-- **`changed` false: nothing to apply.** `same` (the settings are like that already), `afterPathEnds` (the days
-  lie after the last unread topic: no topic moves and the finish stays; the board offers only Done, and the app
-  does not send the `PUT`), `needsSubscription`.
+- **`changed` false: nothing to apply.** `same` (the settings are like that already), `afterPathEnds` (days
+  **off** that lie after the last unread topic: no topic moves and the finish stays; the board offers only Done,
+  and the app does not send the `PUT`), `needsSubscription`. A day set longer or shorter after the path's end, or
+  one cleared there, is not "already free": it is `changed: true` with no moves, and Apply keeps it.
+- **Free reading is said only when nothing else stands in the way.** A proposal a write would refuse even for a
+  subscriber (a day past the window, something first that is already read) is refused here too, before
+  `needsSubscription` is answered. The days named as over the limit are the write's own (`overLimit`: what an
+  Undo may put back is not over it). A kept longer day that is cut is said as it is: "That day is at 60 min
+  already, 30 min for now." 
 - **"Those days".** `days` in the body when the app sends it (the days the doctor is answering about), else the
   days whose minutes the proposal changes. They are counted and named (`days.label`: up to three in a row one by
   one, a longer run by its ends, four names then "and 5 more days").
@@ -513,10 +520,12 @@ was and would be, the topics that move, the weeks as they would be → **Apply**
   finish crosses the first mock (or the exam) it was ahead of, the daily time is above 15 min, and 15 min on those
   days ends sooner. `lead` says where the proposal ends, `line` where 15 min would, and `settings` is what to
   preview for it.
-- **Bounded for a whole book.** `moves` lists the moves of the next 28 days, 40 at most, in the order of the days
-  they move to; `movesSummary` counts them all (`line`, `rest` for the fold under the first 3, `more` for what is
-  not listed). `afterWeeks` holds the weeks from this one on that would differ, 8 at most. Seven layings of the
-  plan at the most (as kept, the proposal, five choices), each a few milliseconds at 500 topics.
+- **Bounded for a whole book.** `moves` lists the topics that move **to** a day of the next 28, 40 at most, in the
+  order of those days; `movesSummary` counts them all (`line`, `rest` for the fold under the first 3, `more` for
+  what is not listed: "36 more after Sat 9 Jan", or "from" that day when the list stops within it). `afterWeeks`
+  holds the weeks from this one on whose topic count or set days would differ, 8 at most (a week that only trades
+  one topic for another is not listed). Eight layings of the plan at the most (the reading, the plan as kept, the
+  proposal, five choices), each a few milliseconds at 500 topics.
 - **Today's topics never move:** a change speaks from tomorrow on, and no move starts or ends on today.
 - Logged: `WEEKS_PREVIEWED` (step, changed, reason, how many move), `WEEKS_PREVIEW_REFUSED` (the code). Never
   the doctor's dates.
@@ -535,6 +544,16 @@ was and would be, the topics that move, the weeks as they would be → **Apply**
     laid from then. The version guards the settings, not the reading.
   - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
     after Apply.
+  - Days off after the path's end are not kept (the approved board: "already free", only Done). If she then falls
+    behind, or a note is published into her textbook, the path grows into those days and topics are laid on them:
+    she sets them off then. Raised with the design thread (review of PR 109, M1); keeping them is a change of the
+    board, not of this code.
+  - `afterWeeks` goes by each week's count, so a change that moves every week's last topic into the next lists
+    only the weeks whose count differs.
+  - "Those 4 days are already free" counts the days the proposal changes, which may be more than the days the app
+    named in `days`.
+  - Words added after the design check and not on a board (the cut day at question 2, a path with no topics,
+    "N more from …", a day set longer after the path's end) go to the design thread with the screens' design pass.
   - Rx reading her words into a proposal (`say`) and the admin test tool are the next item.
 
 ## The taster (spine step 8)

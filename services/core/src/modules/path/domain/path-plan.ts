@@ -1,7 +1,7 @@
 import { addDays, daysBetween, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
 import type { Plan } from './planner';
-import { firstMockFrom } from './preview';
+import { firstMockAhead } from './preview';
 import { examWord } from './today';
 import { dayFar } from './weeks-view';
 
@@ -138,8 +138,7 @@ export function weeksOf(i: Pick<PathPlanInput, 'plan' | 'start' | 'week' | 'shel
 /** Assembles the Path (R1-37) from the plan. */
 export function pathPlanFrom(i: PathPlanInput): PathPlan {
   const p = i.plan;
-  const mock = firstMockFrom(i.start, i.exam.date);
-  const firstMock = mock > i.today && mock < i.exam.date ? mock : null;
+  const firstMock = firstMockAhead(i.start, i.today, i.exam.date);
   const by = finishBy(p, i.start);
   const behind = p.onPace === false ? p.behind : 0;
   const { weeks, before } = p.queue.length ? weeksOf(i) : { weeks: [], before: 0 };
