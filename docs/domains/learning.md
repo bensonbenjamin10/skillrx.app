@@ -20,7 +20,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version at a depth and shared by every doctor at that depth. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
 | `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
-| `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-51). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. Rows older than 30 days go at the doctor's next write. |
+| `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-51). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. The record of a call that was not undone goes after 30 days, at the doctor's next write; an undone one is kept. |
 | `learning.highlights` | `id`, `doctor_id`, `batch_id`, `n`, `topic_slug`, `topic_version`, `block`, `part`, `cell`, `range_start`, `range_end`, `print` (`v1:<hex>`; null without a range), `origin` (`doctor` · `rx`), `ask_id` (set exactly when `rx`), `label` (1–200, only with `rx`), `created_at`; unique per doctor, note and place; unique `(batch_id, n)` | A doctor's highlight in a note (R1-51): a place, never words. `print` is content's fingerprint of the words under a range when it was made. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
@@ -535,28 +535,42 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   up, so a retry never fails for a reason its first send did not have.
 - **Undo is final.** `DELETE …/batches/:batchId` removes what that call added and marks the call undone; sent before
   the call has arrived it leaves a record, so the call then writes nothing. An undone call sent again answers
-  `{ kept: [], dropped: [] }`. Another doctor's id: nothing happens. Removal is outright: there is no restore.
+  `{ kept: [], dropped: [] }`, however late: the record of an undone call is never purged. Another doctor's id:
+  nothing happens. Removal is outright: there is no restore, and a highlight that no longer fitted and that the call
+  replaced does not come back with the Undo (it was not drawn). The record of a call that stands goes after 30 days,
+  at the doctor's next write; sent again after that it is a new call (what it kept is then `already` there, and
+  only a highlight the doctor removed one by one since would be made again).
+- **For the app.** A batch id is spent once used: after a 409, or a reply in which every mark was dropped, a new
+  attempt needs a new id. An empty reply does not mean "undone" (a call whose highlights were all removed since
+  answers the same). A call sent again is answered also when the note is no longer live, with `fits: false`.
 - **`origin: rx`.** `turn` must be the doctor's own ask about this note (400 `VALIDATION_FAILED` on `origin.turn`
   otherwise). The marks are not compared with the answer's marks: the record is the doctor's own data. Rx's line
   for a mark (`label`) is kept only with `origin: rx`, trimmed; an empty one is not kept.
 - **Limits.** 300 highlights in one note for one doctor (`HIGHLIGHTS_PER_TOPIC_MAX`), 20 marks a call. Never an
   error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights that
-  no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from). 60 keeps and
-  removals a minute for one doctor (`RATE_LIMITED`); an Undo is never refused for it.
-- **Concurrency.** Every keep and Undo of one doctor runs under their advisory lock (namespace 2401), so the limit,
-  "already there" and "sent before" are still true when the rows are written. Two devices: device 2 keeps the
+  no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from): content is
+  asked which those are only when the write finds the note near its limit. 60 keeps and removals a minute for one
+  doctor (`RATE_LIMITED`). The Undo of a call the server has is never refused for it; an Undo of an id it has never
+  seen writes a record, so that one is counted.
+- **Concurrency.** Every keep, Undo and removal of one doctor runs under their advisory lock (namespace 2401), so
+  the limit, "already there" and "sent before" are still true when the rows are written. The call's record is
+  written before its highlights: another doctor sending the same id at the same moment waits on it and gets
+  `CONFLICT` with nothing written. Two devices: device 2 keeps the
   places device 1 kept (`already`), device 1 then presses Undo, and they go on both.
 - **A republish between content's answer and the write** is harmless: the list judges against the live version.
 - Logs: `HIGHLIGHTS_KEPT` (origin and counts, no places), `HIGHLIGHTS_UNDONE`, `HIGHLIGHTS_CONFLICT`,
   `HIGHLIGHTS_RATE_LIMITED`.
 - Tests: `domain/highlights.test.ts`, content's `service/place-read.service.test.ts` (the print is pinned),
   `packages/contracts/src/highlights.test.ts`, and the narrative `test/highlights.integration.test.ts` on a real
-  Postgres; the erasure table map names both tables. 32 wrong builds each make a test fail.
+  Postgres; the erasure table map names both tables. 40 wrong builds (the builder's and the reviewer's) each make a
+  test fail.
 - **Known limits.** (1) A word added before a ranged highlight in its paragraph, in a later version, hides that
   highlight (`fits: false`) until moved words are looked for; content keeps every version, so that can be built
   without storing words. (2) No colour on a highlight (the boards give the highlighter none). (3) The list is per
   note; My marks across notes is not built. (4) Ask Rx refuses a selection, and never marks a block, that
   `visibleAt` hides from a doctor whose segment the topic does not serve, though the reader shows it: its own fix.
+  (5) A highlight on a whole table cell follows the column's number, not the column: after a version that swaps or
+  inserts a column it still fits, on the cell now at that number (rows, items and nodes have ids; a cell has none).
 - **For the app and design (not decided here).** The boards have one state for Keep them ("marks kept", toast
   only). The wire can also say: some marks dropped, all dropped (`noteChanged`), `limit`, the note withdrawn (404),
   every mark `already` (Undo then removes nothing), and for the doctor's own highlighter a reader left open over a

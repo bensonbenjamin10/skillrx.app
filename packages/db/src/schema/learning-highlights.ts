@@ -7,7 +7,8 @@ import { learning } from './learning-namespace';
  * the app's: the record is what makes the call safe to send twice and its Undo final. `outcome` is what the call
  * answered, per mark; `body_hash` tells the same call from another under the same id. `undone_at`: the doctor took
  * the call back (the toast's Undo); a row with it and no body is an Undo that arrived before its call, kept so the
- * call then writes nothing. Rows older than a month go at the doctor's next write.
+ * call then writes nothing. The record of a call that was not undone goes a month later, at the doctor's next write;
+ * an undone one is kept, so its Undo stays final.
  */
 export const highlightBatches = learning.table(
   'highlight_batches',

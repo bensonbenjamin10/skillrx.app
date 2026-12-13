@@ -53,22 +53,22 @@ export class HighlightsService {
       marks.map((m) => m.place),
     );
     if (!live) throw gone();
-    const done = await this.highlights.keep(
-      {
-        id: batchId,
-        doctorId,
-        topicSlug: body.topic,
-        topicVersion: live.version,
-        bodyHash,
-        origin: body.origin.by,
-        askId: body.origin.by === 'rx' ? body.origin.turn : null,
-        marks,
-        now: live.version === body.version ? live.places : null,
-        unfit: await this.unfit(doctorId, body.topic, marks.length),
-        max: HIGHLIGHTS_PER_TOPIC_MAX,
-      },
-      now,
-    );
+    const call = {
+      id: batchId,
+      doctorId,
+      topicSlug: body.topic,
+      topicVersion: live.version,
+      bodyHash,
+      origin: body.origin.by,
+      askId: body.origin.by === 'rx' ? body.origin.turn : null,
+      marks,
+      now: live.version === body.version ? live.places : null,
+      max: HIGHLIGHTS_PER_TOPIC_MAX,
+    };
+    let done = await this.highlights.keep({ ...call, unfit: null }, now);
+    // Near the limit: what no longer fits is not counted, so content is asked which those are, and the call is made again.
+    if (done.kind === 'near') done = await this.highlights.keep({ ...call, unfit: await this.unfit(doctorId, body.topic) }, now);
+    if (done.kind === 'near') throw new AppError('INTERNAL', 'the note stayed near its limit with the unfit highlights known');
     if (done.kind === 'existing') return this.again(done.batch, doctorId, bodyHash);
     if (done.kind === 'conflict') throw this.conflict();
     const count = (reason: string) => done.outcome.filter((o) => o.reason === reason).length;
@@ -85,8 +85,12 @@ export class HighlightsService {
     return answer(done.outcome, new Map(done.rows.map((h) => [h.id, highlightView(h, true)])));
   }
 
-  /** Undo of a keep. Not counted against the minute: an Undo must never be the call that is refused. */
+  /**
+   * Undo of a keep. Not counted against the minute: the Undo of a call must never be the call that is refused. An
+   * Undo of an id never seen writes a record (it may be ahead of its call), so that one is counted.
+   */
   async undo(doctorId: string, batchId: string, now = new Date()): Promise<HighlightsRemovedResponse> {
+    if (!(await this.highlights.batch(batchId))) this.guard(doctorId, now);
     const removed = await this.highlights.undo(batchId, doctorId, now);
     log.info('HIGHLIGHTS_UNDONE', 'a keep was undone', { removed });
     return { removed };
@@ -94,7 +98,7 @@ export class HighlightsService {
 
   async remove(doctorId: string, id: string, now = new Date()): Promise<HighlightsRemovedResponse> {
     this.guard(doctorId, now);
-    return { removed: await this.highlights.remove(id, doctorId) };
+    return { removed: await this.highlights.remove(id, doctorId, now) };
   }
 
   /**
@@ -119,11 +123,10 @@ export class HighlightsService {
 
   /**
    * The doctor's highlights in the note that no longer fit: they are not drawn, so they do not count against the
-   * note's limit. Asked of content only when the limit is near (a note rarely holds hundreds).
+   * note's limit. Asked of content only when the write finds the limit near (a note rarely holds hundreds).
    */
-  private async unfit(doctorId: string, slug: string, adding: number): Promise<Set<string>> {
+  private async unfit(doctorId: string, slug: string): Promise<Set<string>> {
     const rows = await this.highlights.list(doctorId, slug);
-    if (rows.length + adding <= HIGHLIGHTS_PER_TOPIC_MAX) return new Set();
     const live = await this.notes.places(slug, rows);
     return new Set(rows.filter((h: StoredHighlight, i) => !fitsNow(h, live?.places[i])).map((h) => h.id));
   }

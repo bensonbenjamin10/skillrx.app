@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { highlightBatches, highlights } from '@skillrx/db/schema/learning';
-import { and, asc, eq, inArray, lt, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, lt, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { judge, type MarkOutcome, outcomeOf, type StoredHighlight } from '../domain/highlights';
 import type { Highlights, KeepResult, NewBatch, StoredBatch } from './highlights';
@@ -10,7 +10,7 @@ type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's highlights and the calls that kept them. */
 export const HIGHLIGHT_LOCK = 2401;
-/** How long a call's record is kept: long past any retry of it, or of its Undo. */
+/** How long the record of a call that was not undone is kept: long past any retry of it. */
 export const BATCH_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
 
 /** The origin was checked by the contract (and by a check constraint) before it was written. */
@@ -32,11 +32,14 @@ export class DrizzleHighlights implements Highlights {
     return this.handle.db;
   }
 
-  /** One doctor's writes run one at a time. Records of calls made over a month ago go first: nothing sends them again. */
+  /**
+   * One doctor's writes run one at a time. Their records of calls made over a month ago go first, except a call that
+   * was undone: that record is what keeps an Undo final, however late the call is sent again.
+   */
   private locked<T>(doctorId: string, now: Date, work: (tx: Tx) => Promise<T>): Promise<T> {
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(${HIGHLIGHT_LOCK}, hashtext(${doctorId}))`);
-      await tx.delete(highlightBatches).where(and(eq(highlightBatches.doctorId, doctorId), lt(highlightBatches.createdAt, new Date(now.getTime() - BATCH_KEPT_MS))));
+      await tx.delete(highlightBatches).where(and(eq(highlightBatches.doctorId, doctorId), isNull(highlightBatches.undoneAt), lt(highlightBatches.createdAt, new Date(now.getTime() - BATCH_KEPT_MS))));
       return work(tx);
     });
   }
@@ -69,7 +72,13 @@ export class DrizzleHighlights implements Highlights {
       const [prior] = await tx.select().from(highlightBatches).where(eq(highlightBatches.id, b.id)).limit(1);
       if (prior) return { kind: 'existing', batch: toBatch(prior) };
       const existing = (await tx.select().from(highlights).where(inNote(b.doctorId, b.topicSlug))).map(toHighlight);
-      const room = b.max - existing.filter((h) => !b.unfit.has(h.id)).length;
+      // Near the limit, what no longer fits must be known first (it is not counted): the caller asks content and comes back.
+      if (b.now && !b.unfit && existing.length + b.marks.length > b.max) return { kind: 'near' };
+      // The call's record first. The id is the app's: another doctor writing the same id at this moment (their lock,
+      // not ours) holds us here until they are done, and then nothing is inserted and nothing else is written.
+      const [mine] = await tx.insert(highlightBatches).values({ id: b.id, doctorId: b.doctorId, topicSlug: b.topicSlug, bodyHash: b.bodyHash, outcome: [], createdAt: now }).onConflictDoNothing({ target: highlightBatches.id }).returning({ id: highlightBatches.id });
+      if (!mine) return { kind: 'conflict' };
+      const room = b.max - existing.filter((h) => !b.unfit?.has(h.id)).length;
       const judged = b.now ? judge(b.marks, b.now, existing, room) : b.marks.map((m) => ({ n: m.n, reason: 'noteChanged' as const }));
       const adds = judged.flatMap((j) => ('add' in j ? [j.add] : []));
       const replaced = adds.flatMap((a) => (a.replaces ? [a.replaces] : []));
@@ -93,15 +102,9 @@ export class DrizzleHighlights implements Highlights {
       }));
       const added = values.length ? (await tx.insert(highlights).values(values).returning()).map(toHighlight) : [];
       const outcome = outcomeOf(judged, new Map(added.map((h) => [h.n, h.id])));
-      // The id is the app's: another doctor's same id written between the read and here (their lock, not ours) is a
-      // conflict, and the highlights written above go with the transaction.
-      const [written] = await tx.insert(highlightBatches).values({ id: b.id, doctorId: b.doctorId, topicSlug: b.topicSlug, bodyHash: b.bodyHash, outcome, createdAt: now }).onConflictDoNothing({ target: highlightBatches.id }).returning({ id: highlightBatches.id });
-      if (!written) throw new ClashingBatch();
+      await tx.update(highlightBatches).set({ outcome }).where(eq(highlightBatches.id, b.id));
       const already = new Set(outcome.filter((o) => o.already && o.id).map((o) => o.id!));
       return { kind: 'kept', outcome, rows: [...added, ...existing.filter((h) => already.has(h.id))] };
-    }).catch((e: unknown): KeepResult => {
-      if (e instanceof ClashingBatch) return { kind: 'conflict' };
-      throw e;
     });
   }
 
@@ -119,11 +122,11 @@ export class DrizzleHighlights implements Highlights {
     });
   }
 
-  async remove(id: string, doctorId: string): Promise<number> {
-    const gone = await this.db.delete(highlights).where(and(eq(highlights.id, id), eq(highlights.doctorId, doctorId))).returning({ id: highlights.id });
-    return gone.length;
+  /** Under the lock too: a keep that found this highlight "already there" never answers with one that has just gone. */
+  remove(id: string, doctorId: string, now: Date): Promise<number> {
+    return this.locked(doctorId, now, async (tx) => {
+      const gone = await tx.delete(highlights).where(and(eq(highlights.id, id), eq(highlights.doctorId, doctorId))).returning({ id: highlights.id });
+      return gone.length;
+    });
   }
 }
-
-/** Thrown inside the keep's transaction so that what it wrote is rolled back. */
-class ClashingBatch extends Error {}

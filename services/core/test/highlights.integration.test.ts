@@ -184,6 +184,15 @@ describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights,
     expect(x.json.kept[0].highlight.id).toBe(y.json.kept[0].highlight.id);
     expect((await ids()).length).toBe(3);
     expect((await remove(x.json.kept[0].highlight.id)).json).toEqual({ removed: 1 });
+    // Two doctors, one id, at the same moment (ids are the apps' own, so this is a bug or an attack): one is refused, cleanly.
+    const shared = randomUUID();
+    const [mine, theirs] = await Promise.all([keep([{ n: 1, anchor: CELL }], {}, shared), keep([{ n: 1, anchor: CELL }], {}, shared, ravi.tok)]);
+    expect([mine.status, theirs.status].sort()).toEqual([200, 409]);
+    expect([code(mine), code(theirs)].filter(Boolean)).toEqual(['CONFLICT']);
+    expect((await ids()).length + (await ids(ravi.tok)).length).toBe(3);
+    expect((await undo(shared)).status).toBe(200);
+    expect((await undo(shared, ravi.tok)).status).toBe(200);
+    expect([(await ids()).length, (await ids(ravi.tok)).length]).toEqual([2, 0]);
     // The same call twice at once (a double tap): one call, answered twice.
     const twice = randomUUID();
     const [p, q] = await Promise.all([keep([{ n: 1, anchor: CELL }], {}, twice), keep([{ n: 1, anchor: CELL }], {}, twice)]);
@@ -223,6 +232,9 @@ describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights,
     const after = await list();
     expect(after.version).toBe(2);
     expect(after.highlights.map((h: Json) => [h.anchor, h.fits, h.version])).toEqual([[ROW, true, 1], [WORDS, false, 1], [LIST, true, 1], [CYCLE, false, 1], [ITEM, true, 1]]);
+    // A call sent again now answers with what it kept, judged against the note as it is today.
+    const marks = [{ n: 1, anchor: ROW, label: 'What a seed is for' }, { n: 2, anchor: WORDS, label: 'The definition' }, { n: 3, anchor: { block: 'b-kinds', part: 'r9' } }];
+    expect((await keep(marks, { origin: { by: 'rx', turn } }, first)).json.kept.map((k: Json) => [k.n, k.highlight.fits])).toEqual([[1, true], [2, false]]);
     // A call made on the old version keeps nothing: its ranges count characters of a text that is no longer served.
     const stale = await keep([{ n: 1, anchor: CELL }, { n: 2, anchor: ROW }]);
     expect(stale.json).toEqual({ kept: [], dropped: [{ n: 1, reason: 'noteChanged' }, { n: 2, reason: 'noteChanged' }] });
@@ -242,6 +254,11 @@ describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights,
     expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'A reported error.' }, admin)).status).toBe(200);
     expect(code(await call('GET', H.list.path.replace(':slug', slug)))).toBe('NOT_FOUND');
     expect(code(await keep([{ n: 1, anchor: CELL }], { version: 2 }))).toBe('NOT_FOUND');
+    // A call sent again is still answered (it is not a new call): with what it kept, none of which fits a note that is not live.
+    const marks = [{ n: 1, anchor: ROW, label: 'What a seed is for' }, { n: 2, anchor: WORDS, label: 'The definition' }, { n: 3, anchor: { block: 'b-kinds', part: 'r9' } }];
+    const again = await keep(marks, { origin: { by: 'rx', turn } }, first);
+    expect(again.status).toBe(200);
+    expect(again.json.kept.map((k: Json) => [k.n, k.highlight.fits])).toEqual([[1, false]]);
     await publish(doc(slug, 1, (d) => (block(d, 'b-definition').content[0].text = 'In short, a fixture is ')));
     expect(await ids()).toEqual(before);
   });
@@ -288,9 +305,38 @@ describe('Highlights: the limits', () => {
     await expect(service.keep(doctorId, randomUUID(), body, at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     // A call sent again is answered whatever the minute holds: it is not a new change.
     expect(await service.keep(doctorId, sent, body, at)).toEqual(firstAnswer);
-    expect(await service.undo(doctorId, randomUUID(), at)).toEqual({ removed: 0 });
+    // The Undo of a call is never refused. An Undo of an id never seen writes a record, so it is counted as a change.
+    expect(await service.undo(doctorId, sent, at)).toEqual({ removed: 0 });
+    await expect(service.undo(doctorId, randomUUID(), at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    expect((await sql`select count(*)::int as n from learning.highlight_batches where doctor_id = ${doctorId}`)[0]!.n).toBe(1);
     expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 61_000))).toEqual({ removed: 0 });
     await sql`delete from learning.highlight_batches where doctor_id = ${doctorId}`;
     await sql`delete from learning.highlights where doctor_id = ${doctorId}`;
+  });
+
+  it('14. an Undo is final however late its call is sent again; the record of a call that stands goes after a month, and only its own doctor\'s', async () => {
+    const service = app.get(HighlightsService);
+    const day = 86_400_000;
+    const t0 = new Date('2026-06-01T10:00:00Z');
+    const later = new Date(t0.getTime() + 31 * day);
+    const body = (anchor: Json) => ({ topic: fullSlug, version: 2, origin: { by: 'doctor' as const }, marks: [{ n: 1, anchor }] }) as Parameters<HighlightsService['keep']>[2];
+    const [undone, stands, young, others] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()];
+    const records = async () => (await sql`select id from learning.highlight_batches where id in ${sql([undone, stands, young, others])}`).map((r) => r.id as string).sort();
+    expect((await service.keep(asha.id, undone, body(ROW), t0)).kept.length).toBe(1);
+    expect(await service.undo(asha.id, undone, t0)).toEqual({ removed: 1 });
+    const kept = await service.keep(asha.id, stands, body(ITEM), t0);
+    await service.keep(ravi.id, others, body(ITEM), t0);
+    await service.keep(asha.id, young, body(LIST), new Date(later.getTime() - 29 * day));
+    // A month on, any write of the doctor's clears their old records: not the undone one, not a young one, not another doctor's.
+    expect(await service.remove(asha.id, randomUUID(), later)).toEqual({ removed: 0 });
+    expect(await records()).toEqual([undone, young, others].sort());
+    expect(await service.keep(asha.id, undone, body(ROW), later)).toEqual({ kept: [], dropped: [] });
+    expect(((await list(asha.tok, fullSlug)).highlights as Json[]).map((h) => h.anchor)).toEqual([ITEM, LIST]);
+    // Known limit: the call that stands, sent again after its record went, is a new call (here its mark is still there).
+    const late = await service.keep(asha.id, stands, body(ITEM), later);
+    expect(late.kept.map((k) => [k.highlight.id, k.already])).toEqual([[kept.kept[0]!.highlight.id, true]]);
+    expect(await service.undo(asha.id, young, later)).toEqual({ removed: 1 });
+    expect(await service.remove(asha.id, kept.kept[0]!.highlight.id, later)).toEqual({ removed: 1 });
+    expect((await ids(ravi.tok, fullSlug)).length).toBe(1);
   });
 });

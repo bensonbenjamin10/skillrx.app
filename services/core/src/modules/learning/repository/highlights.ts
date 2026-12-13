@@ -23,13 +23,17 @@ export interface NewBatch {
   marks: ReadonlyArray<{ n: number; place: Place; label: string | null }>;
   /** Parallel to `marks`. Null: the call's version is not the live one, so every mark is dropped (`noteChanged`). */
   now: readonly PlaceNow[] | null;
-  /** The doctor's highlights in this note that no longer fit: not counted against the limit. */
-  unfit: ReadonlySet<string>;
+  /** The doctor's highlights in this note that no longer fit (not counted against the limit); null: not asked yet. */
+  unfit: ReadonlySet<string> | null;
   max: number;
 }
 
-/** `existing`: the id was used before (by anyone); the caller decides whether this is the same call again. */
-export type KeepResult = { kind: 'kept'; outcome: MarkOutcome[]; rows: StoredHighlight[] } | { kind: 'existing'; batch: StoredBatch } | { kind: 'conflict' };
+/**
+ * `existing`: the id was used before (by anyone); the caller decides whether this is the same call again. `near`: the
+ * note is close to its limit and `unfit` was not given: nothing was written, and the caller comes back with it.
+ * `conflict`: another doctor wrote the same id at the same moment; nothing was written.
+ */
+export type KeepResult = { kind: 'kept'; outcome: MarkOutcome[]; rows: StoredHighlight[] } | { kind: 'existing'; batch: StoredBatch } | { kind: 'near' } | { kind: 'conflict' };
 
 /**
  * Port: a doctor's highlights and the calls that kept them (R1-51). Implemented by highlights.repository.ts. Every
@@ -44,16 +48,16 @@ export interface Highlights {
   batch(id: string): Promise<StoredBatch | null>;
   /**
    * Judges the call against what the doctor has in the note and writes it with its outcome, in one transaction: new
-   * highlights, a highlight that no longer fits replaced by the mark on its place, and the call's record. `conflict`:
-   * another doctor wrote the same id at the same moment.
+   * highlights, a highlight that no longer fits replaced by the mark on its place, and the call's record.
    */
   keep(batch: NewBatch, now: Date): Promise<KeepResult>;
   /**
-   * Undo of a call: its highlights go and the call is marked undone. An id never seen is recorded as undone, so the
-   * call writes nothing when it arrives. Another doctor's id: nothing happens. Returns how many highlights went.
+   * Undo of a call: its highlights go and the call is marked undone, for good (an undone call's record is never
+   * purged). An id never seen is recorded as undone, so the call writes nothing when it arrives. Another doctor's id:
+   * nothing happens. Returns how many highlights went.
    */
   undo(batchId: string, doctorId: string, now: Date): Promise<number>;
   /** Removes one highlight of the doctor's; how many went (0 or 1). */
-  remove(id: string, doctorId: string): Promise<number>;
+  remove(id: string, doctorId: string, now: Date): Promise<number>;
 }
 export const HIGHLIGHTS = Symbol('HIGHLIGHTS');

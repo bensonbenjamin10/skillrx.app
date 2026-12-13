@@ -85,12 +85,18 @@ export const highlightRoutes = {
    * Keep 1 to {@link HIGHLIGHT_BATCH_MAX} marks. `:batchId` is the app's uuid for this call: the same id and body again
    * is the same call (nothing is written twice); the same id with another body, or another doctor's id, is 409
    * CONFLICT. Always 200 for a well-formed body and a live note (404 otherwise): what could not be kept is in
-   * `dropped`. With `origin: rx`, `turn` must be the doctor's own ask about this note (400 otherwise).
+   * `dropped`. With `origin: rx`, `turn` must be the doctor's own ask about this note (400 otherwise). 429
+   * RATE_LIMITED past sixty changes a minute. A call sent again answers as before whatever has happened since (the
+   * minute's limit, a note no longer live: its highlights then read `fits: false`). An id is spent once used: after
+   * a 409, or a reply in which every mark was dropped, a new attempt needs a new id. An empty reply does not mean
+   * "undone": a call whose highlights were all removed since answers the same.
    */
   keep: route({ method: 'PUT', path: '/v1/learning/highlights/batches/:batchId', params: Batch, body: KeepHighlightsBody, response: KeepHighlightsResponse, auth: true }),
   /**
-   * Undo of a keep: removes the highlights that call added (never an `already` one). Safe to send before the keep has
-   * landed, or twice: the keep then writes nothing. `removed`: how many went now.
+   * Undo of a keep: removes the highlights that call added (never an `already` one), for good. Safe to send before
+   * the keep has landed, or twice: the keep then writes nothing, however late it arrives. `removed`: how many went
+   * now. The Undo of a call the server has is never refused; one for an id it has never seen counts as a change (429
+   * RATE_LIMITED past sixty a minute).
    */
   undo: route({ method: 'DELETE', path: '/v1/learning/highlights/batches/:batchId', params: Batch, response: HighlightsRemovedResponse, auth: true }),
   /** Removes one highlight. `removed: 0` when it was not there: removing twice is not an error. */
