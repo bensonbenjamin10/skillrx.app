@@ -9,6 +9,8 @@ export interface Erasure {
   eraseAfter: Date;
   state: ErasureState;
   erasingSince: Date | null;
+  requestedBy: 'doctor' | 'admin';
+  finishedAt: Date | null;
 }
 
 export interface NewErasure {
@@ -28,8 +30,11 @@ export interface NewErasure {
  */
 export type Begin = 'begun' | 'held' | 'not_due';
 
-/** `gone`: the erasure has started or finished, there is nothing left to keep. */
-export type Kept = 'kept' | 'none' | 'gone';
+/**
+ * `gone`: the erasure has started or finished, there is nothing left to keep. `theirs`: asked to withdraw only an
+ * admin's request, and the one that stands is the doctor's own.
+ */
+export type Kept = 'kept' | 'none' | 'gone' | 'theirs';
 
 /** Port: requests to delete an account, and the start of an erasure. Implemented by erasures.repository.ts. */
 export interface Erasures {
@@ -43,8 +48,11 @@ export interface Erasures {
    * with the rest.
    */
   request(e: NewErasure): Promise<{ erasure: Erasure; created: boolean } | null>;
-  /** Deletes the doctor's pending request, under its row lock: of a Keep and the start of the erasure, one wins. */
-  keep(doctorId: string): Promise<Kept>;
+  /**
+   * Deletes the doctor's pending request, under its row lock: of a Keep and the start of the erasure, one wins.
+   * `only: 'admin'` withdraws it only if an admin made it.
+   */
+  keep(doctorId: string, only?: 'admin'): Promise<Kept>;
   /** Pending requests whose time has come, oldest first, leaving out `except` (those this tick already tried). */
   due(now: Date, limit: number, except?: readonly string[]): Promise<Erasure[]>;
   /**
@@ -56,6 +64,8 @@ export interface Erasures {
   /** Erasures begun at or before `before` and not finished: due for their second pass. Oldest first. */
   awaitingSecondPass(before: Date, limit: number): Promise<Erasure[]>;
   finish(doctorId: string, now: Date): Promise<void>;
+  /** For admins: every request not finished, earliest date first, then those finished since `finishedSince`, latest first. */
+  list(finishedSince: Date, limit: number): Promise<Erasure[]>;
   /** Runs `fn` while holding the deletion tick's lock; false, without running it, when another process holds it. */
   withTickLock(fn: () => Promise<void>): Promise<boolean>;
 }

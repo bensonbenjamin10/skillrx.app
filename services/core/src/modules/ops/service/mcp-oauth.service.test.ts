@@ -114,7 +114,7 @@ class FakeStore implements McpOAuthStore {
 }
 
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
-const config: McpConfig = { enabled: true, writesEnabled: true, publicApiUrl: 'https://api.example.test', learnerWebUrl: 'https://app.example.test', allowLocalRedirects: false, appEnv: 'staging' };
+const config: McpConfig = { enabled: true, writesEnabled: true, publicApiUrl: 'https://api.example.test', learnerWebUrl: 'https://app.example.test', allowLocalRedirects: false, appEnv: 'staging', argsKey: 'k' };
 const verifier = 'v'.repeat(50);
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const FROM = { userAgent: MAC, ip: '203.0.113.77' };
@@ -264,9 +264,19 @@ describe('McpOAuthService', () => {
 
 describe('mcpConfigFrom', () => {
   it('allows localhost callbacks only on a local API', () => {
-    const env = { ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: false } as const;
+    const env = { ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: false, JWT_SECRET: 'k'.repeat(32) } as const;
     expect(mcpConfigFrom({ ...env, APP_ENV: 'local' } as Env).allowLocalRedirects).toBe(true);
     expect(mcpConfigFrom({ ...env, APP_ENV: 'staging' } as Env).allowLocalRedirects).toBe(false);
     expect(mcpConfigFrom({ ...env, APP_ENV: 'production' } as Env).allowLocalRedirects).toBe(false);
+  });
+
+  it('keys the call log’s hashes from the server’s secret: another secret, another key (PR 74 review, L5)', () => {
+    const env = { ADMIN_MCP_ENABLED: true, ADMIN_MCP_WRITES_ENABLED: false, APP_ENV: 'staging' } as const;
+    const a = mcpConfigFrom({ ...env, JWT_SECRET: 'a'.repeat(32) } as Env).argsKey;
+    const b = mcpConfigFrom({ ...env, JWT_SECRET: 'b'.repeat(32) } as Env).argsKey;
+    expect(a).toMatch(/^[0-9a-f]{64}$/);
+    expect(a).not.toBe(b);
+    expect(a).not.toContain('a'.repeat(32));
+    expect(mcpConfigFrom({ ...env, JWT_SECRET: 'a'.repeat(32) } as Env).argsKey).toBe(a);
   });
 });

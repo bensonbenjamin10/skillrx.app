@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 
 /**
  * Opaque secrets for the connector (ADR-0004): 32 random bytes, base64url, with a short prefix so a leaked string can
@@ -21,13 +21,19 @@ export function pkceMatches(verifier: string, challenge: string): boolean {
   return computed.length === expected.length && timingSafeEqual(computed, expected);
 }
 
-/** A stable hash of a tool's arguments for the call log: keys sorted, so the same call hashes the same. */
-export function argsHash(args: unknown): string {
+/** The key the call log hashes arguments under, from the server's secret: nobody without it can test a guess. */
+export const argsKeyFrom = (serverSecret: string): string => createHmac('sha256', serverSecret).update('mcp-args-hash').digest('hex');
+
+/**
+ * A stable hash of a tool's arguments for the call log: keys sorted, so the same call hashes the same. Keyed, because
+ * arguments can be small enough to guess (a phone number, a doctor's id) and the log outlives the account they name.
+ */
+export function argsHash(args: unknown, key: string): string {
   const canon = (v: unknown): unknown =>
     Array.isArray(v)
       ? v.map(canon)
       : v && typeof v === 'object'
         ? Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, canon((v as Record<string, unknown>)[k])]))
         : v;
-  return sha256(JSON.stringify(canon(args ?? {})) ?? '');
+  return createHmac('sha256', key).update(JSON.stringify(canon(args ?? {})) ?? '', 'utf8').digest('hex');
 }

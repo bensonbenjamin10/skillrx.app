@@ -132,7 +132,7 @@ describe('ChangeExecutor', () => {
 });
 
 describe('McpToolbox', () => {
-  const config = (writesEnabled: boolean): McpConfig => ({ enabled: true, writesEnabled, publicApiUrl: null, learnerWebUrl: 'http://localhost:8081', allowLocalRedirects: true, appEnv: 'local' });
+  const config = (writesEnabled: boolean): McpConfig => ({ enabled: true, writesEnabled, publicApiUrl: null, learnerWebUrl: 'http://localhost:8081', allowLocalRedirects: true, appEnv: 'local', argsKey: 'k' });
   const session = (api: ApiCaller) => ({ doctorId: ME, grantId: crypto.randomUUID(), clientName: 'Claude', api, traceId: 'trace-0001' });
 
   it('lists reads only while writes are off, and refuses a write tool called by name', async () => {

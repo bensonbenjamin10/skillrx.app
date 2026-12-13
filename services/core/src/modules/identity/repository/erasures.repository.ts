@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { codeChecks, codeSends, doctors, erasures, refreshTokens } from '@skillrx/db/schema/identity';
-import { and, asc, eq, inArray, lte, ne, notInArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lte, ne, notInArray, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { Begin, Erasure, Erasures, Kept, NewErasure } from './erasures';
 import { FAMILY_LOCK } from './sessions.repository';
@@ -29,8 +29,10 @@ const columns = {
   eraseAfter: erasures.eraseAfter,
   state: erasures.state,
   erasingSince: erasures.erasingSince,
+  requestedBy: erasures.requestedBy,
+  finishedAt: erasures.finishedAt,
 };
-const asErasure = (r: { [K in keyof Erasure]: K extends 'state' ? string : Erasure[K] }): Erasure => ({ ...r, state: r.state as Erasure['state'] });
+const asErasure = (r: { [K in keyof Erasure]: K extends 'state' | 'requestedBy' ? string : Erasure[K] }): Erasure => ({ ...r, state: r.state as Erasure['state'], requestedBy: r.requestedBy as Erasure['requestedBy'] });
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 /** Takes the lock of every refresh family of the doctor, in one order, as a refresh and a sign-out take one. */
@@ -78,11 +80,15 @@ export class DrizzleErasures implements Erasures {
     });
   }
 
-  async keep(doctorId: string): Promise<Kept> {
+  async keep(doctorId: string, only?: 'admin'): Promise<Kept> {
     // One statement: it waits for a `begin` that holds the row, then sees the row as that left it.
-    const gone = await this.handle.db.delete(erasures).where(and(eq(erasures.doctorId, doctorId), eq(erasures.state, 'pending'))).returning({ doctorId: erasures.doctorId });
+    const gone = await this.handle.db
+      .delete(erasures)
+      .where(and(eq(erasures.doctorId, doctorId), eq(erasures.state, 'pending'), only ? eq(erasures.requestedBy, only) : undefined))
+      .returning({ doctorId: erasures.doctorId });
     if (gone.length) return 'kept';
-    return (await this.find(doctorId)) ? 'gone' : 'none';
+    const standing = await this.find(doctorId);
+    return !standing ? 'none' : standing.state === 'pending' ? 'theirs' : 'gone';
   }
 
   async due(now: Date, limit: number, except: readonly string[] = []): Promise<Erasure[]> {
@@ -120,6 +126,17 @@ export class DrizzleErasures implements Erasures {
 
   async finish(doctorId: string, now: Date): Promise<void> {
     await this.handle.db.update(erasures).set({ state: 'finished', finishedAt: now }).where(and(eq(erasures.doctorId, doctorId), eq(erasures.state, 'erasing')));
+  }
+
+  async list(finishedSince: Date, limit: number): Promise<Erasure[]> {
+    const rows = await this.handle.db
+      .select(columns)
+      .from(erasures)
+      .where(or(ne(erasures.state, 'finished'), gte(erasures.finishedAt, finishedSince)))
+      // Open requests by their date; a finished one has no date here and so comes after them, the latest first.
+      .orderBy(sql`case when ${erasures.state} = 'finished' then null else ${erasures.eraseAfter} end asc nulls last`, desc(erasures.finishedAt))
+      .limit(limit);
+    return rows.map(asErasure);
   }
 
   async withTickLock(fn: () => Promise<void>): Promise<boolean> {

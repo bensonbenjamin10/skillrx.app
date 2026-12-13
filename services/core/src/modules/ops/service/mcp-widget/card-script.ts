@@ -17,7 +17,7 @@ function card(v,meta,nested){
   if(!nested){var b=el('div','brand');b.appendChild(el('div','mark','Rx'));b.appendChild(el('span',null,'SkillRx admin'));c.appendChild(b)}
   c.appendChild(el('h1',null,v.title||''));if(v.subtitle)c.appendChild(el('div','sub',v.subtitle));
   if(v.badges&&v.badges.length){var bs=el('div','badges');v.badges.forEach(function(x){bs.appendChild(el('span','badge',x))});c.appendChild(bs)}
-  if(v.kind==='confirm'&&v.tier)c.appendChild(el('div','tier '+v.tier,TIER[v.tier]||v.tier));
+  if(v.kind==='confirm'&&v.tier)c.appendChild(el('div','tier '+v.tier,v.tierLabel||TIER[v.tier]||v.tier));
   if(v.facts&&v.facts.length){var dl=el('dl');v.facts.forEach(function(f){dl.appendChild(el('dt',null,f.label));var dd=el('dd');if(f.before!=null&&f.before!==f.value)dd.appendChild(el('del',null,f.before));dd.appendChild(document.createTextNode(f.value));dl.appendChild(dd)});c.appendChild(dl)}
   if(v.table&&v.table.rows){var t=el('table'),hr=el('tr');v.table.columns.forEach(function(h){hr.appendChild(el('th',null,h))});t.appendChild(hr);
     if(!v.table.rows.length){var er=el('tr'),td=el('td',null,'Nothing yet.');td.colSpan=v.table.columns.length;er.appendChild(td);t.appendChild(er)}
