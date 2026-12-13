@@ -7,7 +7,7 @@ import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments
 import { verificationProvider } from './adapters/verification.provider';
 import { ENV, type Env } from './config/env';
 import { AiModule } from './modules/ai';
-import { BillingEraser, BillingModule, ReadingAccessService } from './modules/billing';
+import { AccountPlanService, BillingEraser, BillingModule, ReadingAccessService } from './modules/billing';
 import { ContentModule } from './modules/content';
 import { EngagementEraser, EngagementModule } from './modules/engagement';
 import { CurriculumModule } from './modules/curriculum';
@@ -16,6 +16,7 @@ import { LearningEraser, LearningModule, ReadingPlaceService } from './modules/l
 import { MessagingEraser, MessagingModule, PushDevicesService } from './modules/messaging';
 import { OpsEraser, OpsModule } from './modules/ops';
 import { DoctorStudyService, DoctorZoneService, PathEraser, PathModule } from './modules/path';
+import { ACCOUNT_PLAN } from './platform/account-plan';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
 import { DOCTOR_ERASERS, type DoctorEraser } from './platform/erasure';
@@ -62,10 +63,12 @@ export class AppModule {
         // Sign-out (identity) forgets the install's push token (messaging) (platform/devices.ts).
         { provide: DEVICE_SIGN_OUT, useExisting: PushDevicesService },
         // Account deletion (platform/erasure.ts): one eraser per context that keeps rows by doctor id. Identity and
-        // content are not here: identity erases its own rows with the request, and content keeps an admin's acts.
+        // content are not here: identity erases its own rows when the erasure begins, and content keeps an admin's acts.
         { provide: DOCTOR_ERASERS, useFactory: (...erasers: DoctorEraser[]) => erasers, inject: [...ERASERS] },
+        // The delete screen (identity) shows the doctor's plan, which billing keeps (platform/account-plan.ts).
+        { provide: ACCOUNT_PLAN, useExisting: AccountPlanService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN],
     };
   }
 }

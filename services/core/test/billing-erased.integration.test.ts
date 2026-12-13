@@ -42,10 +42,13 @@ const signIn = async (p: string): Promise<{ token: string; id: string }> => {
   return { token, id: (await call('GET', '/v1/me', undefined, token)).json.id as string };
 };
 /**
- * The account ends. There is no route for it yet (it comes with the deletion request, the next PR of this item): the
- * row is removed here as that route's last step will, and the doctor's access token goes on verifying for its minutes.
+ * The account ends, by the doctor's own request (`POST /v1/account/deletion`). This app runs with no wait
+ * (`ACCOUNT_DELETION_WINDOW_DAYS: 0`), so the request deletes the account in the same call; the doctor's access token
+ * goes on verifying for its minutes.
  */
-const endAccount = (id: string) => sql`delete from identity.doctors where id = ${id}`;
+const endAccount = async (doctor: { token: string }) => {
+  expect((await call('POST', '/v1/account/deletion', { requestId: randomUUID() }, doctor.token)).status).toBe(200);
+};
 /** A gateway webhook signed as the gateway signs it. The payment entity names the payer, as the gateway's does. */
 const paymentHook = async (event: string, entity: Json, extra: Json = {}, eventId: string = randomUUID()) => {
   const raw = JSON.stringify({ entity: 'event', event, created_at: 1_765_000_000, payload: { payment: { entity: { ...entity, email: EMAIL, contact: CONTACT, vpa: 'asha@okbank', notes: { doctor_id: 'n/a' } } }, ...extra } });
@@ -84,7 +87,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, DEV_CHECKOUT: true, REVENUECAT_WEBHOOK_SECRET: RC });
+  app = await buildTestApp({ DATABASE_URL: url, DEV_CHECKOUT: true, REVENUECAT_WEBHOOK_SECRET: RC, ACCOUNT_DELETION_WINDOW_DAYS: 0 });
   gateway = app.get(PAYMENTS);
 });
 afterAll(async () => {
@@ -101,7 +104,7 @@ describe('a web payment for an account that is gone opens no plan (account delet
     payer = await signIn(payerPhone);
     order = (await call('POST', '/v1/billing/checkout', { planId: 'monthly' }, payer.token)).json.checkout;
     expect(order.orderId).toBeTruthy();
-    await endAccount(payer.id);
+    await endAccount(payer);
     expect((await call('GET', '/v1/me', undefined, payer.token)).status).toBe(401);
   });
 
@@ -180,7 +183,7 @@ describe('the store and an account that is gone (review M1, S7)', () => {
   });
 
   it('after the account ends the store still charges: the plan we hold is kept true to it, for nobody', async () => {
-    await endAccount(first.id);
+    await endAccount(first);
     const renewal = await storeHook('RENEWAL', first.id, { expiration_at_ms: end + 30 * DAY, event_timestamp_ms: Date.now() + 1000, store: undefined });
     expect(await outcomeOf(renewal.eventId)).toEqual(['extended']);
     const [plan] = await plansOf(first.id);
@@ -206,7 +209,7 @@ describe('the store and an account that is gone (review M1, S7)', () => {
 
   it('a purchase that arrives after the account ended is recorded as erased, and the person who signs up again and restores gets the plan (PR 71 review M1)', async () => {
     const late = await signIn(latePhone);
-    await endAccount(late.id);
+    await endAccount(late);
     const lateOtx = `otx-late-${run}`;
     const bought = await storeHook('INITIAL_PURCHASE', late.id, { original_transaction_id: lateOtx, expiration_at_ms: Date.now() + 365 * DAY, store: 'APP_STORE' });
     expect(bought.status).toBe(200);

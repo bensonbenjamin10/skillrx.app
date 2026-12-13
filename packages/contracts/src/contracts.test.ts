@@ -139,3 +139,19 @@ describe('recall contracts', () => {
     expect(Object.keys(CardReportGroup.shape).filter((k) => /doctorId|phone/i.test(k))).toEqual([]);
   });
 });
+
+describe('account deletion contracts (R1-43)', () => {
+  it('an answer of /v1/me from a server one deploy behind, with no `deletion`, still opens: it reads as null', async () => {
+    const { Me } = await import('./index');
+    const older = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phone: '+919812345678', displayName: null, credentials: null, publicName: null, termsVersion: null, role: 'doctor' };
+    expect(Me.parse(older).deletion).toBeNull();
+    const open = { requestedAt: '2026-12-13T08:00:00.000Z', dueOn: '2027-01-12', daysLeft: 30 };
+    expect(Me.parse({ ...older, deletion: open }).deletion).toEqual(open);
+  });
+  it('the ask takes a request id and nothing else', async () => {
+    const { RequestDeletionBody } = await import('./index');
+    expect(RequestDeletionBody.safeParse({ requestId: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11' }).success).toBe(true);
+    expect(RequestDeletionBody.safeParse({}).success).toBe(false);
+    expect(RequestDeletionBody.safeParse({ requestId: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', doctorId: 'x' }).success).toBe(false);
+  });
+});

@@ -148,13 +148,26 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   Rows of `payment_events` written before this held the vendor's body. None exists outside a developer's machine
   (staging held 0 rows on 13 Dec 2026, counted before and again at this change's deploy, and there is no production
   yet), so nothing is rewritten.
-  Left for part 2: an account that ends with a plan still running (the screen says so before the doctor asks).
+- **An account that is closing (account deletion, part 2).** While a request to delete the account is open,
+  `POST /v1/billing/checkout` answers `ACCOUNT_CLOSING` (409), "This account is set to be deleted. Keep the account to
+  buy a plan." (`DirectoryService.closing`, asked after the check that the doctor exists). A payment only
+  **authorised** on an order opened before the ask is not captured by us while the request stands
+  (`PAYMENT_FOR_CLOSING_ACCOUNT`, a warning); if the doctor keeps the account, the status check captures it then,
+  while the gateway still holds it. One the gateway **captured** itself opens its plan as usual: the money came, the
+  account still exists and can be kept. A plan already running works until the day. The delete screen says what happens to it before the doctor asks: identity reads the running
+  plan through the `ACCOUNT_PLAN` port (`platform/account-plan.ts`, bound to `AccountPlanService`), which answers one
+  plan from the paid rows that run now or later (`domain/account-plan.ts`), the one whose money is at stake: a store
+  plan that is running and renews wins, since it is the one the person must cancel in the store; else a web plan,
+  running or still to start, wins over a grant and over a store plan cancelled in the store, since its time left is
+  what the doctor loses (web plans queued one after another are one answer with the last paid-until day); else the
+  running plan that lasts longest. A plan still running when the account goes is
+  logged by identity (`ERASED_WITH_PLAN`). Time left on a web plan is not refunded (ADR-0019).
 - Ports, bound at the composition root (`adapters/payments.provider.ts`): `PAYMENTS` (Razorpay when `RAZORPAY_KEY_ID`
   and `RAZORPAY_KEY_SECRET` are set, placeholders counting as unset; the local dev gateway with `DEV_CHECKOUT=true` and
   `APP_ENV=local`; else null) and `STORE_ENTITLEMENTS` (RevenueCat when `REVENUECAT_WEBHOOK_SECRET` is set; else null and
   the store webhook refuses everything). Logged: `CHECKOUT_CREATED`, `ENTITLEMENT_GRANTED`, `PAYMENT_SIGNATURE_INVALID`,
   `PAYMENT_WEBHOOK`, `PAYMENT_WEBHOOK_REFUSED`, `STORE_WEBHOOK`, `STORE_WEBHOOK_REFUSED`, `STORE_PRODUCT_UNKNOWN`,
-  `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`, `PAYMENT_FOR_ERASED_DOCTOR`, `PAYMENT_SECOND_CAPTURE`.
+  `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`, `PAYMENT_FOR_ERASED_DOCTOR`, `PAYMENT_SECOND_CAPTURE`, `PAYMENT_FOR_CLOSING_ACCOUNT`.
   `env.ts` refuses to boot with `APP_ENV=production` and a `rzp_test_` key id.
 
 ## Clients

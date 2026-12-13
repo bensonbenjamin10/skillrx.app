@@ -11,6 +11,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `identity.refresh_tokens` | `id`, `doctor_id` → doctors (cascade), `family_id`, `token_hash` unique, `expires_at`, `rotated_at`, `revoked_at`, `created_at` | Only the SHA-256 of a token is stored. One family per sign-in. |
 | `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. `ip` is the source key (IPv4 address, IPv6 /48). Purged after 30 days. |
 | `identity.code_checks` | `id`, `phone_e164`, `ip`, `outcome` (`wrong` until settled, `approved`, `expired`), `created_at` | One row per check of a code; feeds the try limits. Purged after 30 days. |
+| `identity.erasures` | `doctor_id` uuid pk (no foreign key: the row outlives the doctor), `request_id`, `requested_at`, `requested_by` (`doctor` · `admin`), `admin_id`, `due_on` (date), `erase_after`, `state` (`pending` · `erasing` · `finished`), `erasing_since`, `finished_at` | One request to delete an account ("Account deletion" below). Keep deletes the row. Holds no phone or name. Kept after the deletion as the record that it was asked for and done. |
 
 ## Endpoints
 
@@ -21,8 +22,11 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
 | `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
 | `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
-| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name). |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), and `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null. |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
+| `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
+| `POST /v1/account/deletion` `{requestId}` | bearer | Asks to delete the account. Ends every session at once and returns `{requestedAt, dueOn}`. A request that already stands is answered as it is. An admin: `ACCOUNT_HAS_DUTIES` (409). |
+| `POST /v1/account/deletion/keep` | bearer | Keep my account: withdraws the request. `{kept: true}`, also when there was none. Once the deletion has started: `ACCOUNT_DELETED` (410). |
 | `GET /v1/admin/doctors/:id` | admin | One doctor as an admin sees them: `{id, displayName, credentials, publicName}`. No such doctor: `NOT_FOUND`. (The admin connector's credentials preview reads it, ADR-0004.) |
 | `PUT /v1/admin/doctors/:id/credentials` `{credentials}` | admin | Sets a doctor's credentials ("MD", one line, 1–60), or clears them with `null`. Returns `{id, displayName, credentials, publicName}`. No such doctor (or a malformed id): `NOT_FOUND`. Logged as `IDENTITY_CREDENTIALS_SET`. |
 
@@ -45,10 +49,111 @@ name (the content context snapshots the public name at sign-off, so a later rena
 A separate admin route was chosen over an admin-only field on `PATCH /v1/me` because it lets an admin set another
 doctor's credentials and keeps `PATCH /v1/me` the same for everyone.
 
-## Account deletion (R1-43, in parts)
+## Account deletion (R1-43, ADR-0019)
 
-A doctor can end their account and its data (both app stores require it). Identity owns the request and the day;
-every other context removes its own rows behind one port, `platform/erasure.ts`:
+A doctor can end their account and its data from Me (both app stores require it). The doctor asks; every device is
+signed out; until the day they can sign in again and keep the account; on the day the server deletes it by itself.
+
+**The wait is one number**, `ACCOUNT_DELETION_WINDOW_DAYS` (0 to 90, default 30; ADR-0019). With 0 the request
+deletes the account in the same call and there is nothing to keep. Every rule below reads that number; the app reads
+it as `windowDays`.
+
+### The request
+
+- `POST /v1/account/deletion {requestId}` records one row in `identity.erasures` and, in the same transaction,
+  deletes every refresh token of the doctor under every family's lock, so no device can refresh. **Lock order:** a
+  refresh takes its family's lock and then needs a key share on the doctor's row (the foreign key of its next
+  token). So the ask holds the doctor's row with a share lock only (enough to stop the deletion's delete, and it lets
+  that refresh through), and the deletion takes the family locks before it locks the doctor's row. A refresh in
+  flight on another device therefore ends first and neither side fails (PR 73 review, M1: `for update` on the
+  doctor's row before the family locks deadlocked). The
+  web's refresh cookie is cleared with the answer (without the origin check of sign-out: the bearer token proved who
+  asks, and a recorded request is never answered with a refusal). Access tokens already issued work for their
+  15 minutes at most. Logged `ACCOUNT_DELETION_REQUESTED`.
+- **The day.** `due_on` is the doctor's local date at the ask plus the window (their zone, from `DOCTOR_ZONES`).
+  `erase_after` is `due_on` at 12:00 UTC: by then the day before has ended everywhere on earth, whatever the doctor's
+  zone, a move or a clock change. So a doctor told "on 12 January" keeps the account through all of 11 January.
+  `daysLeft` is `due_on` minus the local date now, never below 0 (the app's chip: 2 or more "N days left", 1 "Last
+  day to keep it", 0 "Last chance to keep it"). At the edges of the map: 12:00 UTC is 17:30 that day in India; in
+  the few zones 13 or 14 hours ahead of UTC it is already the early hours of the next day (late, never early); in
+  those 12 hours behind it is midnight as `due_on` begins, so "Last chance" is never seen there.
+- **One request at a time, and it answers the same.** The ask is `insert … on conflict do nothing`; a request that
+  already stands is returned as it is, whatever `requestId` came with it, also once the deletion has started. So a
+  retry of a lost answer gets the first answer. After Keep there is no row: asking again is a new request with a new
+  day (each ask is a new consent). A replay of an old ask after a Keep therefore starts a new request; accepted.
+- **No fresh code and no second confirm** before the ask: the doctor is signed in, and the wait is the safety net
+  (the boards' rule; ADR-0019 says what changes if the wait is 0).
+- **An admin cannot ask**: `ACCOUNT_HAS_DUTIES` (409), "An admin account cannot be deleted here. Ask the SkillRx
+  team to remove its admin role first." The only duty is the present admin role (`ADMIN_PHONES`). What an admin did
+  in the past (notes edited and signed, media added, the audit trail) is kept and never blocks a deletion.
+- A token whose doctor is gone and who has no request on record gets `UNAUTHENTICATED` on all three routes.
+
+### While the request is open
+
+- The doctor signs in again as usual; `GET /v1/me` carries `deletion` and the app shows the closing screen with
+  "Keep my account". Nothing else about the account changes: the path, the notes and a running plan work as before.
+- `POST /v1/account/deletion/keep` deletes the row if it is still `pending` (one statement, so it waits for a
+  deletion that is starting and then sees what that left). Logged `ACCOUNT_DELETION_KEPT`.
+- **No reminders.** The reminders tick drops doctors with an open request before it claims anything
+  (`DirectoryService.closingAmong`; `engagement.md`), so no row is written for a day nobody is reminded of.
+- **No new plan.** `POST /v1/billing/checkout` answers `ACCOUNT_CLOSING` (409), "This account is set to be deleted.
+  Keep the account to buy a plan." (`DirectoryService.closing`; `billing.md`).
+
+### The deletion
+
+An in-process tick (`AccountDeletionScheduler`, every minute, first after 10 s; the pattern of ADR-0006) calls
+`AccountDeletionService.tick` under an advisory lock (namespace 1401), so one process at a time does the work. It is
+on by default; `ACCOUNT_DELETION_TICK_ENABLED=false` turns it off and logs `ERASURE_TICK_OFF` (an error) at boot,
+because a request without its tick is a promise nobody keeps.
+
+1. **Begin**, for each `pending` request whose `erase_after` has come (50 accounts a tick; a request that is held
+   or fails is stepped over within the tick, so it never takes the place of one that can start). In one transaction:
+   the request row, the doctor's refresh families and then the doctor's row are locked; if the doctor is an admin
+   now, the request is **held** (it stays `pending`,
+   `ERASURE_HELD_FOR_DUTIES` is logged at most once an hour, and the next tick after the role is removed goes on);
+   else the request becomes `erasing`, the doctor's `code_sends` and `code_checks` are deleted by phone, and the
+   `doctors` row is deleted (its refresh tokens go with it). From this commit the number is free: the same person
+   signing in again is a new doctor with a new id and nothing of the old account. Logged `ACCOUNT_ERASURE_BEGUN`.
+2. **First pass.** Every context's eraser runs, each in its own transaction (the port below). One that fails is
+   logged (`ERASURE_PASS_FAILED`, with the context and the Postgres code) and the others go on.
+3. **Second pass, 20 minutes later** (counted from the moment step 1 really ran, not from the tick's start). An
+   access token lives 15 minutes, so a phone could still write for the id after step 1. The erasers run once more; rows found then are logged (`ERASURE_LATE_WRITES`). When every eraser
+   ran clean the request is `finished` (`ACCOUNT_ERASED`); else the next tick tries again, every minute, until it is.
+
+- **A plan still running** when the account goes is logged (`ERASED_WITH_PLAN`: source, store, renews, paid until).
+  The screen said so before the doctor asked (`plan` in the read). Time left on a web plan is not refunded; a store
+  subscription goes on charging until the person cancels it in the store (ADR-0019; `billing.md`, "An account that
+  is gone").
+- **After the deletion** the old access token gets `UNAUTHENTICATED` from `GET /v1/me` and from a refresh, and
+  `ACCOUNT_DELETED` (410) from the read and from Keep.
+- **A sign-in or a refresh that loses the race with step 1** (the doctor's row goes between its two statements)
+  fails on the token's foreign key and is refused: verify answers `CODE_EXPIRED` ("That code has expired. Ask for a
+  new one."; the code is spent, and the next sign-in starts a new account), refresh answers `UNAUTHENTICATED`.
+  Never a 500.
+- **No message is sent when the deletion is done**: there is no approved template yet, and the doctor can no longer
+  sign in to be told in the app. The row keeps `request_id` and `finished_at` so that a receipt can be added. This is
+  a release condition (ADR-0019).
+- **What stays of the person in identity:** the `erasures` row (an id, dates, a state). No phone, no name.
+- Logs name the doctor's id, never the phone. Codes: `ACCOUNT_DELETION_REQUESTED`, `ACCOUNT_DELETION_KEPT`,
+  `ACCOUNT_ERASURE_BEGUN`, `ACCOUNT_ERASED`, `ERASED_WITH_PLAN`, `ERASURE_HELD_FOR_DUTIES`, `ERASURE_LATE_WRITES`,
+  `ERASURE_BEGIN_FAILED`, `ERASURE_PASS_FAILED`, `ERASURE_TICK_FAILED`, `ERASURE_TICK_OFF`.
+- **Known limits.** The tick's statement and idle limits are on the lock's own connection, not on the erasers'; a
+  tick that outlives 5 minutes loses its lock and fails, and the next goes on (every step is safe to run again).
+  Second passes that keep failing are tried again every minute, oldest first, 50 a tick: more than 50 failing at
+  once would hold later ones back, and each failure is an error in the log (`ERASURE_PASS_FAILED`).
+- **Tests on a real Postgres:** `test/account-deletion.integration.test.ts` walks one doctor from sign-up through
+  reading, saving, asking Rx and paying, to the ask, sign-in again, Keep, the ask again, the day and the second
+  pass, and then searches every table for her id, phone and name; `test/account-deletion-edges.integration.test.ts`
+  covers an admin, a doctor made admin during the wait, Keep racing the tick, two processes, a refresh in flight on
+  another device (at the ask and on the day), and no wait. Both look only at their own doctors' rows, so they pass
+  again on a database that other runs have used.
+- **Not built:** the admin connector's tools to list requests and to start one for a doctor (part 3); the last
+  message; deleting the customer at RevenueCat (needs its keys).
+
+### What each context erases
+
+Identity owns the request and the day; every other context removes its own rows behind one port,
+`platform/erasure.ts`:
 
 ```ts
 interface DoctorEraser { readonly context: string; erase(doctorId: string): Promise<number> }
@@ -71,6 +176,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
+| identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
 | path | `profiles`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
@@ -78,9 +184,6 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | messaging | `push_devices` | nothing |
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
-
-**Not built yet (the next part):** the request, "Keep my account", the day, identity's own rows, and the tick that
-runs the erasers. Until then nothing calls an eraser.
 
 ## Admins
 
@@ -203,3 +306,10 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   cookie), so a tab never spends a token another tab already rotated through the shared cookie; `UNAUTHENTICATED` signs out; a network failure keeps the session.
 - The code screen says "That code didn't match. 2 tries left." from `triesLeft`; at a lockout it disables the boxes
   and counts down "Too many wrong codes. Try again in 7:59." from `retryAfterSeconds`.
+- **Delete my account** (screens not built yet; boards with Benson, project files
+  `skillrx/design/reviews/delete-account/spec.md`). The app makes one `requestId` (a uuid) when the delete screen
+  opens and sends the same one on every retry of the ask. A 200 means every session is ended: the app drops its
+  session without calling refresh or sign-out. After any sign-in, `GET /v1/me` with `deletion` not null opens the
+  closing screen instead of Today; the chip reads `daysLeft`, the date reads `dueOn`. `ACCOUNT_DELETED` (410) from
+  Keep means the day came first: the app drops the session and says so. `ACCOUNT_CLOSING` from checkout cannot be
+  reached from the closing screen (it has no way to plans); the app shows the server's message.

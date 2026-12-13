@@ -3,6 +3,7 @@ import type { Db, DbHandle } from '@skillrx/db';
 import { checkouts, entitlements, paymentEvents } from '@skillrx/db/schema/billing';
 import { and, asc, count, desc, eq, gt, gte, inArray, lt, lte, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
+import type { PaidPlan } from '../domain/account-plan';
 import type { ActiveEntitlement } from '../domain/model';
 import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent, type StoreName } from '../domain/subscription';
 import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout, WebGrant } from './entitlements';
@@ -119,6 +120,14 @@ export class DrizzleEntitlements implements Entitlements {
       .orderBy(desc(entitlements.periodEnd))
       .limit(1);
     return r ? { ...r, source: r.source as ActiveEntitlement['source'] } : null;
+  }
+
+  async paidAhead(doctorId: string, now: Date): Promise<PaidPlan[]> {
+    const rows = await this.handle.db
+      .select({ plan: entitlements.plan, source: entitlements.source, store: entitlements.store, status: entitlements.status, willRenew: entitlements.willRenew, periodStart: entitlements.periodStart, periodEnd: entitlements.periodEnd })
+      .from(entitlements)
+      .where(and(eq(entitlements.doctorId, doctorId), inArray(entitlements.status, [...OPEN_STATUSES]), gt(entitlements.periodEnd, now)));
+    return rows.map((r) => ({ ...r, source: r.source as PaidPlan['source'], store: r.store as PaidPlan['store'], status: r.status as PaidPlan['status'] }));
   }
 
   async renewingStore(doctorId: string, now: Date): Promise<boolean> {

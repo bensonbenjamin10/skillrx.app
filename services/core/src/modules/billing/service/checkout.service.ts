@@ -29,7 +29,7 @@ export class CheckoutService {
     @Inject(ENTITLEMENTS) private readonly store: Entitlements,
     @Inject(BILLING_CONFIG) private readonly config: BillingConfig,
     @Inject(PAYMENTS) private readonly payments: PaymentsPort | null,
-    @Inject(DirectoryService) private readonly directory: Pick<DirectoryService, 'exists'>,
+    @Inject(DirectoryService) private readonly directory: Pick<DirectoryService, 'exists' | 'closing'>,
   ) {}
 
   async entitlement(doctorId: string, now = new Date()): Promise<EntitlementResponse> {
@@ -40,6 +40,8 @@ export class CheckoutService {
   async start(doctorId: string, planId: string, now = new Date()): Promise<CheckoutResponse> {
     // A token outlives a deleted account by a few minutes: no order is made for a doctor who is gone.
     if (!(await this.directory.exists(doctorId))) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
+    // Nothing is sold to an account that is being deleted: the doctor keeps the account first.
+    if (await this.directory.closing(doctorId)) throw new AppError('ACCOUNT_CLOSING', 'This account is set to be deleted. Keep the account to buy a plan.');
     const gateway = this.gateway();
     const plan = this.config.plans.find((p) => p.id === planId);
     if (!plan) throw new AppError('NOT_FOUND', 'No such plan.');
@@ -98,6 +100,12 @@ export class CheckoutService {
     if (held.status === 'authorized' && !(await this.directory.exists(c.doctorId))) {
       // Not captured by us: the gateway returns an authorised payment that nobody captures, after its own window.
       log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was authorised for an account that is gone; not captured', { orderId: c.orderId, paymentId, via, captured: false });
+      return 'not_paid';
+    }
+    if (held.status === 'authorized' && (await this.directory.closing(c.doctorId))) {
+      // The order was opened before the doctor asked to delete the account. Not captured while the request stands; if
+      // they keep the account, the status check captures it then (while the gateway still holds the authorisation).
+      log.warn('PAYMENT_FOR_CLOSING_ACCOUNT', 'a payment was authorised for an account set to be deleted; not captured', { orderId: c.orderId, paymentId, via });
       return 'not_paid';
     }
     if (held.status === 'authorized' && !(await gateway.capture({ paymentId, amountPaise: c.amountPaise, currency: c.currency }))) {

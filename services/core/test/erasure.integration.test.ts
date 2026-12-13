@@ -71,6 +71,11 @@ const TABLES: Record<string, Entry> = {
   'identity.refresh_tokens': identity('sign-ins: deleted when the request is made'),
   'identity.code_sends': identity('by phone number: deleted with the account'),
   'identity.code_checks': identity('by phone number: deleted with the account'),
+  'identity.erasures': kept(
+    'the request to delete the account and when it was done: the record that it was asked for and carried out',
+    'doctor_id request_id requested_at requested_by admin_id due_on erase_after state erasing_since finished_at',
+    (d) => ({ doctor_id: d.id, request_id: randomUUID(), requested_at: NOW, due_on: '2027-01-12', erase_after: LATER }),
+  ),
 
   'path.profiles': erased('goal, exam date, reminder time and place', (d) => ({ doctor_id: d.id, segment: 'resident', daily_minutes: 30, timezone: 'Asia/Kolkata', reminder_time: '07:30' })),
   'path.goal_changes': erased('the history of their goal', (d) => ({ doctor_id: d.id, from: j({ examId: 'neet-pg' }), to: j({ examId: 'ini-cet' }), topics_finished: 2 })),

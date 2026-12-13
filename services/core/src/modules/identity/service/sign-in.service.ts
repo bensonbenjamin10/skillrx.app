@@ -3,6 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { TERMS_VERSION, type CodeChannel, type Me, type Session, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
+import { pgCode } from '../../../platform/pg-code';
 import {
   afterWrongTry,
   CODE_LOG_PURGE_EVERY_MS,
@@ -19,9 +20,12 @@ import {
 } from '../domain/policy';
 import { ACCOUNTS, ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
 import { normalisePhone } from './phone';
-import { SESSIONS, type Sessions } from '../repository/sessions';
+import { SESSIONS, type RotateResult, type Sessions } from '../repository/sessions';
 import { TokenService } from './tokens';
 import { VERIFICATION, type StartOutcome, type VerificationPort } from './verification';
+
+/** Postgres: a foreign key was violated (here: the doctor's row went while a session was being written). */
+const FOREIGN_KEY = '23503';
 
 /** Logs keep the country code and the last two digits only. */
 export const maskPhone = (p: string): string => (p.length > 6 ? `${p.slice(0, 3)}****${p.slice(-2)}` : '***');
@@ -100,14 +104,23 @@ export class SignInService {
     const doctor = await this.accounts.signIn(phone, termsVersion, now);
     log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`);
     const refresh = this.newRefresh(now);
-    await this.sessions.issue(doctor.id, randomUUID(), refresh.hash, refresh.expiresAt);
+    await this.sessions.issue(doctor.id, randomUUID(), refresh.hash, refresh.expiresAt).catch((e: unknown) => {
+      // The account's deletion ran between the two statements (R1-43): the doctor's row is gone. The code is spent, so
+      // the doctor asks for a new one, and that sign-in starts a new account.
+      if (pgCode(e) === FOREIGN_KEY) throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
+      throw e;
+    });
     return this.session(doctor, doctor.isNew, refresh, now);
   }
 
   async refresh(refreshToken: string, now = new Date()): Promise<Session> {
     const successor = this.tokens.successorOf(refreshToken);
     const next = { ...successor, expiresAt: new Date(now.getTime() + REFRESH_TTL_SECONDS * 1000) };
-    const r = await this.sessions.rotate(this.tokens.hashRefresh(refreshToken), next, now);
+    const r = await this.sessions.rotate(this.tokens.hashRefresh(refreshToken), next, now).catch((e: unknown): RotateResult => {
+      // The account's deletion ran while this token was being spent: there is no doctor to issue the next one to.
+      if (pgCode(e) === FOREIGN_KEY) return { kind: 'invalid' };
+      throw e;
+    });
     if (r.kind === 'reused') {
       if (now.getTime() - r.rotatedAt.getTime() < REUSE_GRACE_SECONDS * 1000) {
         // A lost response retried, or the app racing itself: answer with the same successor while it is unspent.
@@ -147,16 +160,16 @@ export class SignInService {
     return n;
   }
 
-  async me(doctorId: string): Promise<Omit<Me, 'role' | 'publicName'>> {
+  async me(doctorId: string): Promise<Omit<Me, 'role' | 'publicName' | 'deletion'>> {
     return this.toMe(await this.accounts.findById(doctorId));
   }
 
   /** What Rx calls the doctor (onboarding's first question; changeable later). */
-  async rename(doctorId: string, displayName: string): Promise<Omit<Me, 'role' | 'publicName'>> {
+  async rename(doctorId: string, displayName: string): Promise<Omit<Me, 'role' | 'publicName' | 'deletion'>> {
     return this.toMe(await this.accounts.setDisplayName(doctorId, displayName));
   }
 
-  private toMe(d: DoctorRow | null): Omit<Me, 'role' | 'publicName'> {
+  private toMe(d: DoctorRow | null): Omit<Me, 'role' | 'publicName' | 'deletion'> {
     if (!d) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
     return { id: d.id, phone: d.phoneE164, displayName: d.displayName, credentials: d.credentials, termsVersion: d.termsVersion };
   }
