@@ -273,6 +273,8 @@ describe('deciding a write', () => {
   });
   it('refuses a write shown an older version, and one from the future', () => {
     for (const version of [0, 1, 4, 9]) expect(decideWrite(some, { settings: body([]), version }, c, topics)).toMatchObject({ ok: false, code: 'PLAN_CHANGED' });
+    // Even when it says what is kept now: only the write that made this version (shown the one before) is taken as sent again.
+    for (const version of [0, 1, 4, 9]) expect(decideWrite(some, { settings: body([{ date: '2026-12-15', minutes: 15 }]), version }, c, topics)).toMatchObject({ ok: false, code: 'PLAN_CHANGED' });
   });
   it('answers the write that made this version, sent again, with the same settings and writes nothing', () => {
     const first = ok(decideWrite(some, { settings: body([{ date: '2026-12-18', minutes: 0 }]), version: 3 }, c, topics));

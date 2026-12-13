@@ -5,8 +5,10 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { workOf } from '../src/modules/engagement/domain/message';
 import { PathPlanService } from '../src/modules/path/service/path-plan.service';
+import { PLAN_SETTINGS, type PlanSettings } from '../src/modules/path/repository/plan-settings';
 import { SwitchService } from '../src/modules/path/service/switch.service';
 import { TodayService } from '../src/modules/path/service/today.service';
+import { WeeksService } from '../src/modules/path/service/weeks.service';
 import { buildTestApp } from '../src/test-app';
 import { pack, withoutPictures } from './fixtures/packs';
 
@@ -116,6 +118,9 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(w.options).toMatchObject({ today: T, from: day(1), to: day(92), dailyMinutes: 30, note: '45 and 60 min need a subscription.' });
     // Free reading is 15 min a day and her daily time is 30: she may set a day off, shorter, or to 30.
     expect((w.options.minutes as Json[]).map((m) => `${m.minutes}${m.allowed ? '' : ' off'}`)).toEqual(['0', '15', '30', '45 off', '60 off']);
+    // The first mock is named while it is still ahead (a Sunday three weeks in), not once it has gone by.
+    expect(w.options.firstMock > day(20) && w.options.firstMock <= day(27)).toBe(true);
+    expect((await app.get(WeeksService).get(id.meera!, on(28))).weeks!.options.firstMock).toBeNull();
     expect(w.options.parts).toEqual([{ title: 'Infectious diseases', unread: 1 }, { title: 'Heart', unread: 1 }, { title: 'Kidney', unread: 1 }]);
     expect((w.options.topics as Json[]).map((t) => `${t.slug}|${t.part}`)).toEqual([`${CAP}|Infectious diseases`, `${IE}|Heart`, `${AKI}|Kidney`, `${DKA}|null`]);
     // Four 14-minute notes at 30 minutes a day: two today, two tomorrow.
@@ -218,6 +223,8 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     const plain = await todayOn(2, 'plain');
     expect(plain).toMatchObject({ onPace: false, week: { streak: 0 } });
     expect((await planOn(2, 'plain')).behind).toBeGreaterThan(0);
+    // Asking what a shorter daily time would do does not forgive yesterday: it was laid at 30 min.
+    expect((await app.get(SwitchService).preview(id.plain!, { dailyMinutes: 15 }, on(2))).today).toMatchObject({ dailyMinutes: 15, onPace: false });
     // A day later, nothing read on the short day: it asked for one topic, and the topic she read ahead on her first
     // day pays for it. The ordinary day after asks for two. Her neighbour, on ordinary days throughout, owes all three.
     expect([(await planOn(3)).behind, (await planOn(4)).behind]).toEqual([0, 2]);
@@ -275,9 +282,20 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
     // A day before the long day nothing is cut yet, and nothing is kept for it.
     expect((await todayOn(2, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
     expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
+    // Asking on the day what another daily time would do lays it at that limit and keeps nothing.
+    expect((await app.get(SwitchService).preview(id.paid!, { dailyMinutes: 45 }, on(3))).today.day).toMatchObject({ minutes: 45 });
+    expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 60 }]);
     // On the day: laid at 30, and that is kept as the day's minutes.
     expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
     expect((await row('paid'))!.days).toEqual([{ date: day(3), minutes: 30 }]);
+  });
+
+  it('a write for a doctor with no profile (an account being deleted) asks nothing and keeps nothing', async () => {
+    const adminId = (await call('GET', '/v1/me', undefined, admin)).json.id as string;
+    let asked = false;
+    const answer = await app.get<PlanSettings>(PLAN_SETTINGS).update(adminId, (kept) => ((asked = true), { write: { ...kept, version: 1 }, result: 'written' }), new Date());
+    expect([answer, asked]).toEqual([null, false]);
+    expect(await sql`select 1 from path.plan_settings where doctor_id = ${adminId}`).toHaveLength(0);
   });
 
   it('she subscribes again at noon: today stays as the morning laid it', async () => {
