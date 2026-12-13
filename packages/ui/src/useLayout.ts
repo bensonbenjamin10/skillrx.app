@@ -36,7 +36,7 @@ export function useReaderLayout(panelOpen?: boolean): ReaderLayout {
   return readerLayoutFor(width, panelOpen ?? inside, height, Platform.OS === 'web');
 }
 
-/** The signed-in app's frame for the current window: navigation kind and width, main column, one or two columns. */
+/** The signed-in app's frame for the current window: the navigation's kind, the main column, one or two columns. */
 export function useAppLayout(): AppLayout {
   const { width, height } = useWindowDimensions();
   return appLayoutFor(width, height, Platform.OS === 'web');

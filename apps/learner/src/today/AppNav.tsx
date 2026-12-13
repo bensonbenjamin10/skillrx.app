@@ -4,7 +4,7 @@ import type { AppNav as NavKind } from '@skillrx/ui';
 import { Link, router } from 'expo-router';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TAB_KEYS, useTabShortcuts } from '../nav/useTabShortcuts';
+import { useFocusPageOnArrival, useTabShortcuts } from '../nav/useTabShortcuts';
 import { useTabLink } from '../nav/useTabLink';
 import { NavTab } from './NavTab';
 
@@ -27,18 +27,19 @@ const web = Platform.OS === 'web';
  * sign-out for now.
  * On the web it is a navigation landmark: each page a real link (the current one marked) whose click Back undoes
  * (`useTabLink`); Me a button that opens its menu; and each has a two-key shortcut, "g" then its letter
- * (`useTabShortcuts`). In the apps a tab list: a tab replaces the page it leaves, without a slide, so the tabs never
- * pile up behind Back (`app/_layout.tsx`).
+ * (`useTabShortcuts`; a sequence, which `aria-keyshortcuts` cannot say, so it is not set). When its page comes to the
+ * front the keyboard's focus moves to the page (`useFocusPageOnArrival`). In the apps a tab list: a tab replaces the
+ * page it leaves, without a slide, so the tabs never pile up behind Back (`app/_layout.tsx`).
  */
 export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind; current: AppTab; onMe?: () => void; meOpen?: boolean }) {
   const island = kind === 'island';
   const { bottom } = useSafeAreaInsets();
   const toTab = useTabLink();
   useTabShortcuts(onMe);
+  useFocusPageOnArrival();
   const items = ITEMS.map((it) => {
     // While Me's menu is open, Me is the active tab (round 2, A44).
     const active = it.key === (meOpen ? 'me' : current);
-    const keys = web ? { 'aria-keyshortcuts': `g ${TAB_KEYS[it.key]}` } : null;
     if (it.href === null)
       // Me opens its menu, so on the web it is a button that says so and whether the menu is open (review M5).
       return (
@@ -51,7 +52,6 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
           accessibilityRole={web ? 'button' : 'tab'}
           accessibilityState={web ? { disabled: !onMe } : { selected: active, disabled: !onMe }}
           {...(web ? { 'aria-haspopup': 'dialog' as const, 'aria-expanded': meOpen } : null)}
-          {...keys}
           disabled={!onMe}
           accessibilityLabel="Me: your account and sign out"
           onPress={onMe}
@@ -62,7 +62,7 @@ export function AppNav({ kind, current, onMe, meOpen = false }: { kind: NavKind;
     if (web)
       return (
         <Link key={it.key} href={it.href} onPress={(e) => toTab(it.key, it.href, e)} asChild>
-          <NavTab kind={kind} icon={it.key} label={it.label} active={active} accessibilityLabel={it.label} {...keys} {...(here ? { 'aria-current': 'page' as const } : null)} />
+          <NavTab kind={kind} icon={it.key} label={it.label} active={active} accessibilityLabel={it.label} {...(here ? { 'aria-current': 'page' as const } : null)} />
         </Link>
       );
     return <NavTab key={it.key} kind={kind} icon={it.key} label={it.label} active={active} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={it.label} onPress={here ? undefined : () => router.replace(it.href)} />;

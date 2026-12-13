@@ -15,7 +15,7 @@ ADR-0013 gave tablets the floating island and left the web its 200-point sidebar
 tablet and a laptop then learned two navigations for four destinations, and every tab's page started at a different
 left edge on the web, because each centred its own width beside the sidebar. Benson asked for one navigation model
 unless the web's was clearly better. The design review found the island sound for four destinations, at a cost: it
-takes height (about 82 points), which laptops lack, where the sidebar took width, which desktops have spare. Its
+takes height (82 points), which laptops lack, where the sidebar took width, which desktops have spare. Its
 conditions are the rules below.
 
 ## Decision
@@ -26,13 +26,20 @@ conditions are the rules below.
 2. **One shell from 1,200 wide.** Every tab's page is at most 1,200 wide and centred, never closer than 48 to the
    window's edge, with its head 28 from the top (`APP_WEB_SHELL` in the layout seam). A title does not move sideways or
    down between tabs. Narrower browser windows keep the tablet's measures.
-3. **The page scrolls as one; the island keeps its own strip.** The strip sits under the page's scroller, so nothing
-   is drawn under the island and no line is cut by it. Under 520 tall (a short window, or one zoomed to 200%) the strip
-   is not pinned: it ends the page and scrolls with it.
+3. **The page scrolls as one; the island keeps its own strip.** The strip is opaque, 82 tall, and the last block of the
+   page's scroller, held at its foot (`position: sticky`): the page ends above it and fades out over its last 12
+   points, so no line is cut by it; the wheel scrolls the page from over it; the scrollbar runs the window's height.
+   Under 520 tall (a short window, or one zoomed to 200%) the strip is not held: it ends the page and scrolls with it,
+   at the window's foot when the page is shorter than the window.
 4. **A keyboard reaches the tabs first.** The navigation comes first in the page's source, after "Skip to content",
    though it is drawn at the foot. Each tab has a two-key shortcut, "g" then "t", "p", "l" or "m", off while the doctor
-   is typing and while a sheet is open. Tabs stay real links with a page title each; the current one is announced.
-5. **The island's states** (board WebIslandStates): a grey pill under the mouse, darker while pressed; a 2-point teal
+   is typing and while a sheet is open; Shift changes nothing, and a keyboard that types no Latin letter is read by the
+   key's place. Tabs stay real links with a page title each; the current one is announced.
+5. **The focus follows the doctor to the page.** "Skip to content" and opening a tab (a click, a shortcut, Back from a
+   note) move the keyboard's focus to the page itself, a `main` landmark inside the scroller, so Space, Page Down and
+   the arrows scroll at once and the next Tab is the page's first control. The page keeps its place when it takes the
+   focus. Not on the page a browser first loads: there the first Tab is "Skip to content".
+6. **The island's states** (board WebIslandStates): a grey pill under the mouse, darker while pressed; a 2-point teal
    ring from the keyboard, the current tab too; where the system forces its colours, the current tab keeps an outline.
 
 ## Consequences
@@ -43,9 +50,15 @@ conditions are the rules below.
   header row arrive with Search and Saved; nothing is drawn for them before they exist.
 - Not as the design review worded it: the review asked for the document itself to scroll, with the strip pinned by
   `position: sticky`. The app's pages are layers of one stack (each fills the window, so Back returns to a page as it
-  was), and a layer cannot grow the document. The page's one scroller is therefore the whole area above the strip: the
-  wheel and the keys scroll it from anywhere on the page, the pane beside a list still sticks, and Back returns to the
-  page where it was scrolled. What is lost is the browser's own outer scrollbar running the window's full height.
+  was), and a layer cannot grow the document. Each page's own scroller therefore fills the window and holds the strip
+  the same way: the wheel scrolls it from anywhere, the island included; the pane beside a list still sticks, under the
+  room the strip takes; and Back returns to the page where it was scrolled.
+- Known, and recorded in LEDGER R1-38. On the page a browser first loads, the scroll keys do nothing until the doctor
+  clicks the page or tabs into it (the focus is on the document, which does not scroll; the same is true of every page
+  of the stack and is older than this decision). The shortcuts are letter keys with no switch to turn them off and no
+  hint on screen that they exist (WCAG 2.1.4): a switch in Me and a hint need boards, and are the product seat's call.
+  `aria-keyshortcuts` is not set, because it cannot say a sequence. In a window under 520 tall, tabbing from "Skip to
+  content" through the tabs scrolls to the page's end, where they are drawn, and back.
 
 ## Alternatives considered
 

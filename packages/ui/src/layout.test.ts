@@ -134,6 +134,17 @@ describe('app frame (Today)', () => {
     expect(appLayoutFor(1920, 1080).contentWidth).toBe(1200);
     expect(appLayoutFor(1000, 800)).toMatchObject({ nav: 'island', gutter: 40, top: 40, columns: 2 });
     expect(appLayoutFor(599, 800)).toMatchObject({ nav: 'bar', layoutClass: 'phone' });
+    expect(appLayoutFor(600, 800)).toMatchObject({ nav: 'island', layoutClass: 'tablet' });
+    // The first window that holds the whole shell: 1200 and 48 each side.
+    expect(appLayoutFor(1295, 800).contentWidth).toBe(1199);
+    expect(appLayoutFor(1296, 800).contentWidth).toBe(1200);
+    // A browser window held upright is one column, as on a tablet, inside the shell's gutters and top.
+    expect(appLayoutFor(1200, 1300)).toMatchObject({ nav: 'island', gutter: 48, top: 28, contentWidth: 760, columns: 1 });
+  });
+  it('web: at 1200 wide the shell takes over, and the page steps in by 8 each side and up by 12 (the shell\u2019s wider gutter and lower top)', async () => {
+    const { appLayoutFor } = await import('./layout');
+    expect(appLayoutFor(1199, 800)).toMatchObject({ layoutClass: 'tablet', gutter: 40, top: 40, contentWidth: 1119 });
+    expect(appLayoutFor(1200, 800)).toMatchObject({ layoutClass: 'desktop', gutter: 48, top: 28, contentWidth: 1104 });
   });
   it('web: under 520 tall the island is not pinned, it ends the page; apps always pin theirs', async () => {
     const { appLayoutFor } = await import('./layout');
@@ -141,6 +152,9 @@ describe('app frame (Today)', () => {
     expect(appLayoutFor(1280, 520).navPinned).toBe(true);
     expect(appLayoutFor(900, 480).navPinned).toBe(false);
     expect(appLayoutFor(500, 400).navPinned).toBe(true);
+    // A height not yet known (0) is never a short window.
+    expect(appLayoutFor(1280, 0).navPinned).toBe(true);
+    expect(appLayoutFor(1280).navPinned).toBe(true);
     expect(appLayoutFor(1194, 834, false).navPinned).toBe(true);
   });
   it('a browser window is judged by its width alone: a short laptop window is still a desktop (review H3)', async () => {

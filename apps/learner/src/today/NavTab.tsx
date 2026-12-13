@@ -24,8 +24,9 @@ const fromKeyboard = (e: { target?: unknown }): boolean => {
 
 /**
  * One tab of the app's navigation (boards "Today", TodayIsland*, WebIslandStates): its glyph over its label. On the
- * island the current tab sits on a teal tint; under a mouse a tab shows a grey pill, darker while pressed; from the
- * keyboard it shows a 2-point teal ring, the current tab too. Where the system forces its own colours the tint is
+ * island the current tab sits on a teal tint; under a mouse a tab shows a grey pill, darker while pressed (the web;
+ * in the apps, and on the web's bar, a pressed tab dims); from the keyboard it shows a 2-point teal ring, the current
+ * tab too. Where the system forces its own colours the tint is
  * dropped, so the current tab also carries an outline that only shows there. What the tab is and does (a link, a tab,
  * Me's button) comes from the caller.
  */
@@ -34,7 +35,8 @@ export function NavTab({ kind, icon, label, active, ...rest }: Props) {
   const [hovered, setHovered] = useState(false);
   const [ring, setRing] = useState(false);
   const tint = active ? (island ? color.tealText : color.teal) : color.muted;
-  const fill = (pressed: boolean): string => (!island ? color.surface : active ? color.tealTint : pressed ? color.line : hovered ? color.skeleton : color.surface);
+  // The darker pill is the web's pressed state; the apps, and the web's bar, dim the tab as they always have.
+  const fill = (pressed: boolean): string => (!island ? color.surface : active ? color.tealTint : pressed && web ? color.line : hovered ? color.skeleton : color.surface);
   return (
     <Pressable
       {...rest}
@@ -42,7 +44,7 @@ export function NavTab({ kind, icon, label, active, ...rest }: Props) {
       onHoverOut={() => setHovered(false)}
       onFocus={(e) => setRing(fromKeyboard(e))}
       onBlur={() => setRing(false)}
-      style={({ pressed }) => [island ? styles.islandTab : styles.tab, { backgroundColor: fill(pressed) }, island && active && web ? styles.current : null, ring ? styles.ring : null, pressed && !web ? styles.pressed : null]}
+      style={({ pressed }) => [island ? styles.islandTab : styles.tab, { backgroundColor: fill(pressed) }, island && active && web ? styles.current : null, ring ? styles.ring : null, pressed && !(web && island) ? styles.pressed : null]}
     >
       {({ pressed }) => (
         <>

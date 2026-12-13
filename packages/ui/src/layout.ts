@@ -221,10 +221,10 @@ export const APP_TWO_COLUMNS_FROM = 720;
 /**
  * The tab island's measures (board TodayIsland*), owned here: a tab's least width and height, the pill's padding and
  * the gap between tabs, and the strip's padding above the pill and above the safe area's bottom (`stripPad`; a browser
- * window has no safe area, so the web's strip has its own, `webStrip`: 82 tall with the pill). The strip sits below the
- * page, so nothing floating needs to clear it.
+ * window has no safe area, so the web's strip has its own, `webStrip`: 82 tall with the pill, which is 61 with a tab's
+ * glyph and label). The strip sits below the page, so nothing floating needs to clear it.
  */
-export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 10, bottom: 14 } } as const;
+export const ISLAND = { tabMinWidth: 72, tabMinHeight: 44, tabPadX: 10, pillPad: 6, gap: 2, stripPad: 8, webStrip: { top: 8, bottom: 13 } } as const;
 
 export interface AppLayout extends Layout {
   nav: AppNav;
