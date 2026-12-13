@@ -107,14 +107,43 @@ describe('behind, replayed day by day', () => {
     expect(count([topic(19, 2, 1), topic(17, 3)], 4, 15)).toEqual({ behindAt: [0, 0, 0, 0], behind: 0 });
   });
 
-  it('a long note at the head of the plan does not hide a gap that is already there (review 3 H2)', () => {
-    // 15 minutes a day, nothing read. Three days in, a 50-minute note goes live at the head: the count keeps rising.
+  it('a long note at the head of the plan never lowers a gap that is there; the count waits the days the note takes (review 3 H2, review 4 M1)', () => {
+    // 15 minutes a day, nothing read. Three days in, a 50-minute note (four days) goes live at the head. A doctor who
+    // then does what Today shows is on that note for four days, and the planner cannot tell them from this one: the
+    // count stands still for those days, takes the note on its last, and goes on.
     const book = [topic(50, null, 3), ...Array.from({ length: 20 }, () => topic(15))];
-    const { behindAt } = count(book, 10, 15);
-    expect(behindAt.slice(0, 4)).toEqual([1, 2, 3, 4]);
-    for (let d = 1; d < behindAt.length; d += 1) expect(behindAt[d]!).toBeGreaterThanOrEqual(behindAt[d - 1]!);
-    expect(behindAt[9]).toBeGreaterThanOrEqual(8);
+    expect(count(book, 10, 15).behindAt).toEqual([1, 2, 3, 3, 3, 3, 3, 4, 5, 6]);
   });
+
+  it('a doctor already behind who does what Today shows through a long note stays where they were (review 4 M1)', () => {
+    // 30 minutes a day, 10-minute notes; day 0 was missed, so three topics are owed. From day 1 the doctor does what
+    // Today shows. On day 3 an 80-minute note (three days) goes live at 04:00 at the head; they read it on days 3, 4
+    // and 5 and finish it on day 5. The count stays at three throughout: it neither swings nor forgives.
+    const at = (day: number, hour: number) => day * 24 + hour;
+    const read = (m: number, day: number, n = 0): Topic => ({ m, liveDay: -1, liveAt: null, readDay: day, readAt: at(day, 9) + n });
+    const long: Topic = { m: 80, liveDay: 3, liveAt: at(3, 4), readDay: 5, readAt: at(5, 9) };
+    const book = [long, ...[1, 1, 1, 2, 2, 2, 6, 6, 6].map((day, n) => read(10, day, n)), ...Array.from({ length: 10 }, () => topic(10))];
+    expect(count(book, 7, 30).behindAt).toEqual([3, 3, 3, 3, 3, 3, 3]);
+  });
+
+  it('a doctor already behind who reads all Today shows on a day never ends it further behind', () => {
+    // 60 minutes a day. Day 0 was missed, so one topic (58 minutes) is owed. Days 1 and 2 the doctor reads what Today
+    // shows. On day 3 a 33-minute note goes live at 04:00 at the head; Today shows it alone, as the next (32 minutes)
+    // does not fit after it, and the doctor reads it. The short notes further down would fit, but Today never
+    // showed them: the count stays at one.
+    const at = (day: number, hour: number) => day * 24 + hour;
+    const read = (m: number, day: number, liveDay = -1): Topic => ({ m, liveDay, liveAt: liveDay < 0 ? null : at(liveDay, 4), readDay: day, readAt: at(day, 9) });
+    const book = [read(33, 3, 3), read(58, 1), read(58, 2), topic(32), topic(5), topic(4), ...Array.from({ length: 6 }, () => topic(40))];
+    expect(count(book, 4, 60).behindAt).toEqual([1, 1, 1, 1]);
+  });
+  it('the bank pays off what is owed at the weight it was owed at, so the count does not move with the order of what is unread (review 4 M2)', () => {
+    // 30 minutes a day. Day 0 leaves a 25-minute note undone (owed). On day 1 the doctor reads a 50-minute note in
+    // one day (a day saved: 30 minutes banked), which covers the 25. Whatever is unread next, cheap or not, the
+    // count is the same that evening and the next morning.
+    const owedThenPaid = (next: number) => [topic(25), topic(50, 1), topic(next), topic(20)];
+    for (const next of [5, 28]) expect(count(owedThenPaid(next), 2, 30).behindAt, `next ${next}`).toEqual([1, 0]);
+  });
+
   it('a day is done when the doctor read what Today laid on it as it began, though a quick read made Today offer more', () => {
     // 30 minutes a day; two 14-minute notes and a 5-minute one. In the morning Today lays the two (the third does not
     // fit). The doctor reads both quickly, so by their new speed the third now fits and Today offers it. Stopping

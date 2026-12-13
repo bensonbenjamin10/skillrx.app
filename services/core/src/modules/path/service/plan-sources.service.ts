@@ -18,7 +18,7 @@ export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
       sections: t.sections,
       checks: t.checks,
       liveOn: t.liveSince ? dateInZone(new Date(t.liveSince), tz) : null,
-      liveAt: t.liveSince ? Date.parse(t.liveSince) : null,
+      liveAt: t.liveSince && Number.isFinite(Date.parse(t.liveSince)) ? Date.parse(t.liveSince) : null,
     })),
   );
 }

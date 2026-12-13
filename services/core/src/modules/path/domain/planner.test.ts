@@ -263,6 +263,72 @@ describe('a doctor who does what Today asks every day', () => {
     expect(follow(notes, 30, 40, () => [9, 13]).every((behind) => behind === 0)).toBe(true);
   });
 
+  it('is never behind with notes longer than the daily time, read over the days Today says they take (review 4 M4)', () => {
+    for (let seed = 1; seed <= 100; seed += 1) {
+      const r = rng(seed);
+      const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
+      const notes = Array.from({ length: 5 + Math.floor(r() * 30) }, (_, k) =>
+        note(`t${k}`, 1 + Math.floor(r() * 30), r() < 0.5, 5 + Math.floor(r() * (k % 3 ? 20 : 70)), r() < 0.4 ? '2025-12-28' : addDays(START, Math.floor(r() * 30)), Math.floor(r() * 24)),
+      );
+      const finished: Finished[] = [];
+      /** The days spent so far on each long note. */
+      const daysOn = new Map<string, number>();
+      for (let d = 0; d < 60; d += 1) {
+        const today = addDays(START, d);
+        const hour = 1 + Math.floor(r() * 22);
+        const lay = () => plan({ topics: notes.filter((n) => n.liveAt! <= moment(today, hour)), tasterSlug: null, segment: 'resident', dailyMinutes: daily, start: START, today, finished });
+        expect(plan({ topics: notes.filter((n) => n.liveAt! <= moment(today, 0)), tasterSlug: null, segment: 'resident', dailyMinutes: daily, start: START, today, finished }).behind, `book ${seed}, day ${d}`).toBe(0);
+        for (let p = lay(), guard = 0; p.status === 'ready' && guard < 60; p = lay(), guard += 1) {
+          const c = p.current!;
+          if (c.minutes > daily) {
+            // A day's time of the note Today shows; it is finished on the last of the days Today says it takes.
+            const spent = (daysOn.get(c.slug) ?? 0) + 1;
+            daysOn.set(c.slug, spent);
+            if (spent < Math.ceil(c.minutes / daily)) break;
+          }
+          finished.push({ slug: c.slug, date: today, at: moment(today, hour) + finished.length, readingSeconds: null });
+          if (c.minutes > daily) break;
+        }
+      }
+    }
+  }, 60_000);
+
+  it('is never behind reading by the clock at the notes’ own speed, a note left half read carried to the next day (review 4 H1)', () => {
+    // The doctor reads for exactly the daily time, always the note Today offers, and stops where the time runs out.
+    // The app times a note only when it was read in one sitting from its start, so a note read in two is not timed.
+    const clock = (notes: MapTopic[], daily: number, days: number): number[] => {
+      const finished: Finished[] = [];
+      const read = new Map<string, number>();
+      const mornings: number[] = [];
+      for (let d = 0; d < days; d += 1) {
+        const today = addDays(START, d);
+        const lay = () => plan({ topics: notes, tasterSlug: null, segment: 'resident', dailyMinutes: daily, start: START, today, finished });
+        mornings.push(lay().behind);
+        for (let left = daily, guard = 0; left > 0 && guard < 60; guard += 1) {
+          const c = lay().current;
+          if (!c) break;
+          const sofar = read.get(c.slug) ?? 0;
+          const rest = c.noteMinutes - sofar;
+          if (rest > left) {
+            read.set(c.slug, sofar + left);
+            break;
+          }
+          left -= rest;
+          finished.push({ slug: c.slug, date: today, at: moment(today, 8) + finished.length, readingSeconds: sofar === 0 ? c.noteMinutes * 60 : null });
+        }
+      }
+      return mornings;
+    };
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const r = rng(seed);
+      const daily = [15, 30, 45, 60][Math.floor(r() * 4)]!;
+      const notes = Array.from({ length: 60 }, (_, k) => note(`t${k}`, 1 + k, r() < 0.3, 6 + Math.floor(r() * 9), '2025-12-20'));
+      expect(Math.max(...clock(notes, daily, 40)), `book ${seed}`).toBe(0);
+    }
+    // Notes longer than the daily time, too: 50-minute notes at 30 minutes a day.
+    expect(Math.max(...clock(Array.from({ length: 40 }, (_, k) => note(`t${k}`, 1 + k, false, 50, '2025-12-20')), 30, 21))).toBe(0);
+  });
+
   it('reading one new note does not forgive the days missed (review 2 H1)', () => {
     const notes = Array.from({ length: 30 }, (_, n) => note(`t${n}`, 10 + n, false, 15, '2025-12-20'));
     const fresh = note('fresh', 1, true, 15, addDays(START, 20));

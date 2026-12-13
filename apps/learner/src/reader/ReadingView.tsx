@@ -10,7 +10,7 @@ import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
-import { laterOf } from './position';
+import { beginsAtStart, laterOf } from './position';
 import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { ReaderTopBar } from './ReaderTopBar';
@@ -87,7 +87,9 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const lastId = ids[ids.length - 1];
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
-  const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd);
+  // Only a sitting that starts at the note's start times the note (not one opened at a card, or come back to part-way).
+  const [timed] = useState(() => !opened && beginsAtStart(ids, state.furthestBlockId));
+  const { finish, onFinish } = useFinish(slug, !!state.completedAt, saveEnd, timed);
   const { scrollTo } = pos;
   const keepReading = useCallback(
     (id: string) => {

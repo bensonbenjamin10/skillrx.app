@@ -63,3 +63,14 @@ export function laterOf(ids: readonly string[], a: string | null, b: string | nu
   const i = Math.max(ia, ib);
   return i < 0 ? null : ids[i]!;
 }
+
+/**
+ * Whether a sitting that opens the note with the doctor this far into it (`furthest`: the furthest block they had
+ * reached before; null on a first read) begins at the note's start, that is within its first tenth. Only such a
+ * sitting's time is the note's reading time. The last sitting of a note read in pieces is not: sent as if it were, it
+ * tells the planner the doctor reads far faster than they do (review 4 H1 on PR 67).
+ */
+export function beginsAtStart(ids: readonly string[], furthest: string | null): boolean {
+  const reached = furthest ? ids.indexOf(furthest) : -1;
+  return reached <= Math.floor(ids.length / 10);
+}
