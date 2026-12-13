@@ -562,7 +562,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `HIGHLIGHTS_RATE_LIMITED`.
 - Tests: `domain/highlights.test.ts`, content's `service/place-read.service.test.ts` (the print is pinned),
   `packages/contracts/src/highlights.test.ts`, and the narrative `test/highlights.integration.test.ts` on a real
-  Postgres; the erasure table map names both tables. 40 wrong builds (the builder's and the reviewer's) each make a
+  Postgres; the erasure table map names both tables. 41 wrong builds (the builder's and the reviewer's) each make a
   test fail.
 - **Known limits.** (1) A word added before a ranged highlight in its paragraph, in a later version, hides that
   highlight (`fits: false`) until moved words are looked for; content keeps every version, so that can be built
