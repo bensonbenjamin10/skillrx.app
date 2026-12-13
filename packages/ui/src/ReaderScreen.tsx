@@ -9,9 +9,10 @@ import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 /** The most of the column's height a docked card takes: the note keeps the rest. */
 const DOCK_SHARE = '62%';
 
-/** What the reader needs of its scroll view: to scroll to a place in the note. */
+/** What the reader needs of its scroll view: to scroll to a place in the note, and to say how tall it is on screen now. */
 export interface Scroller {
   scrollTo(options: { x?: number; y?: number; animated?: boolean }): void;
+  measureInWindow?(callback: (x: number, y: number, width: number, height: number) => void): void;
 }
 
 export interface ReaderScreenProps {
@@ -57,6 +58,8 @@ export interface ReaderScreenProps {
   ink?: string;
   scrollRef?: RefObject<Scroller | null>;
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /** The height of the view the note scrolls in (between the bar and whatever is docked under the note), as it is laid out. */
+  onViewHeight?: (height: number) => void;
 }
 
 /**
@@ -72,7 +75,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, overlay, edge, muted, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const [railOpen, setRailOpen] = useState(false);
@@ -123,6 +126,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
                 }}
                 style={styles.fill}
                 onScroll={onScroll}
+                onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                 scrollEventThrottle={64}
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}

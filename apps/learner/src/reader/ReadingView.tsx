@@ -134,7 +134,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
   const videoLinks = useVideoLinkState(scrollTo);
-  const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, video: videoLinks });
+  const actions = useReaderActions({ slug, blocks, ids, readable: m.readable, current: pos.current, questions, scrollTo, scrollToY: pos.scrollToY, showWhole: pos.showWhole, video: videoLinks });
   // "Check me" in Ask Rx: the note's own questions, answered by the same route as in the note.
   const checks = useMemo<CheckData>(
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
@@ -207,6 +207,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       edge={t.bar}
       scrollRef={pos.scrollRef}
       onScroll={onScroll}
+      onViewHeight={pos.onViewHeight}
       header={
         <>
           <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
