@@ -285,7 +285,7 @@ export function useReaderRx({ slug, version, blocks, ids, actions, checks: check
     /** Over the foot of the note: what can be done with the selected words. */
     pill: <SelectionBar store={store} quiet={c ? pickedKey(c.picked.anchor) : null} onAsk={start} onResize={reread} onClear={letGo} />,
     close,
-    /** The note scrolled: the web's bar follows its selection. */
+    /** The note scrolled: the selection is read again, so its pill goes when the words leave the view and comes back with them. */
     onScroll: reread,
     /** A touch in the note: in the apps it lets go of the selected part (a long press then selects anew); Rx, moving the screen, waits. */
     onTouch: useCallback(() => {

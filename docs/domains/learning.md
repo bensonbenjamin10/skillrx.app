@@ -594,9 +594,13 @@ selection is on one dark pill docked at the foot of the note (`SelectionBar`, in
 `READER_PILL` in the layout seam; D-63, which replaced the bar that floated above the words): centred on the note's
 column, 30 px above the screen's bottom edge, or 12 px above whatever is docked under the note (Rx's strip, the docked
 card), the same at every size. Each action is a mark and a word; Ask Rx is led by the circle Rx mark (D-58), and is the
-only action until Highlight and Save section are built. On the web the pill waits while the selection is being
-dragged and rises when the doctor lets go; it goes when the selection does, when it is scrolled out of sight, and on
-Esc (which lets the selection go). The conversation
+only action until Highlight and Save section are built; while it holds one action the whole pill is that action (the
+pointer and the press lighten all of it). On the web the pill waits while the selection is being dragged and rises
+when the doctor lets go; it goes when the selection does, when every selected word is scrolled out of sight, and on
+Esc (which lets the selection go while the keyboard is on the page, in the note or on the pill; Esc in a menu, a
+sheet or the top bar is that thing's own). Tab from a selection goes to the pill first, and a screen reader is told
+the pill has come. With reduced motion it fades in without the rise. The note keeps `READER_PILL.noteEnd` of room
+under its last line, so its last control can be scrolled clear of the pill. The conversation
 (`conversation.ts`, pure; `useAskRx.ts`) follows the rules above: a new `askId` for every ask and every Try again,
 `parentId` = the last answered turn, polling until `RX_ANSWER_WAIT_MS` and a little more, then cancel. One ask runs
 at a time (`askRunner.ts`), and an ask the doctor no longer waits for is always stopped on the server so it is not

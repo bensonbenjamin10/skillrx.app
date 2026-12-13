@@ -60,32 +60,50 @@ export function watchSelection(onChange: () => void): () => void {
 }
 
 /**
- * For the selection's own pill (the element `id`): tells it while the doctor is dragging a selection (a pointer is
- * down anywhere but on the pill) and when they let go, so the pill waits for the handles to be released; and hears Esc
+ * The web only, for the selection's pill (`id`). `dragging`: a pointer is down outside the pill (a selection may be
+ * growing), then lifted. Only the main button counts; a touch that the browser takes over to scroll (`pointercancel`)
+ * is still down until the finger lifts; a menu or another window taking the pointer ends it. `escape`: Esc pressed
  * while the keyboard is on the page, in the note or on the pill, which lets the selection go. Esc anywhere else (a
- * sheet, a menu, Ask Rx) is that thing's own.
+ * sheet, a menu, Ask Rx, the top bar) is that thing's own. Tab, from the same places while words are selected, goes to
+ * the pill first: in page order the pill comes after the whole note, so Tab alone would walk away from the selection.
  */
 export function watchSelecting(id: string, on: { dragging: (down: boolean) => void; escape: () => void }): () => void {
   const pill = () => document.getElementById(id);
-  const down = (e: Event) => {
-    if (!pill()?.contains(e.target as Node | null)) on.dragging(true);
+  const down = (e: PointerEvent) => {
+    if (e.button === 0 && !pill()?.contains(e.target as Node | null)) on.dragging(true);
   };
   const up = () => on.dragging(false);
-  const key = (e: KeyboardEvent) => {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const cancelled = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') up();
+  };
+  /** The keyboard is where a selection in the note is worked from: the page, the note, or the pill. */
+  const here = (): boolean => {
     const at = document.activeElement;
     const note = document.querySelector(NOTE);
-    if (!at || at === document.body || !!pill()?.contains(at) || !!at.closest(NOTE) || (!!note && at.contains(note))) on.escape();
+    return !at || at === document.body || !!pill()?.contains(at) || !!at.closest(NOTE) || (!!note && at.contains(note));
   };
-  document.addEventListener('pointerdown', down, true);
-  document.addEventListener('pointerup', up, true);
-  document.addEventListener('pointercancel', up, true);
-  document.addEventListener('keydown', key);
+  const key = (e: KeyboardEvent) => {
+    if (e.defaultPrevented || !here()) return;
+    if (e.key === 'Escape') return on.escape();
+    const action = pill()?.querySelector<HTMLElement>('[role="button"]');
+    if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !action || pill()?.contains(document.activeElement)) return;
+    e.preventDefault();
+    action.focus();
+  };
+  const doc: [string, EventListener, boolean][] = [
+    ['pointerdown', down as EventListener, true],
+    ['pointerup', up, true],
+    ['pointercancel', cancelled as EventListener, true],
+    ['touchend', up, true],
+    ['touchcancel', up, true],
+    ['contextmenu', up, true],
+    ['keydown', key as EventListener, false],
+  ];
+  doc.forEach(([name, fn, capture]) => document.addEventListener(name, fn, capture));
+  window.addEventListener('blur', up);
   return () => {
-    document.removeEventListener('pointerdown', down, true);
-    document.removeEventListener('pointerup', up, true);
-    document.removeEventListener('pointercancel', up, true);
-    document.removeEventListener('keydown', key);
+    doc.forEach(([name, fn, capture]) => document.removeEventListener(name, fn, capture));
+    window.removeEventListener('blur', up);
   };
 }
 

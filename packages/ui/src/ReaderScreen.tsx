@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSynthe
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
 import { SectionsRail } from './SectionsRail';
-import { readerPillBottom } from './layout';
+import { READER_PILL, readerPillBottom } from './layout';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
@@ -139,7 +139,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
                   onLayout={onViewHeight ? (e) => onViewHeight(e.nativeEvent.layout.height) : undefined}
                   scrollEventThrottle={64}
                   keyboardShouldPersistTaps="handled"
-                  contentContainerStyle={[styles.scroll, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
+                  contentContainerStyle={[styles.scroll, pill ? styles.clearOfPill : null, { paddingLeft: gutter + markLane, paddingRight: gutter }]}
                 >
                   <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
                 </ScrollView>
@@ -176,6 +176,8 @@ const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', minHeight: 0 },
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: 48 },
+  // With a pill over the foot, the note's last control can be scrolled clear of it.
+  clearOfPill: { paddingBottom: READER_PILL.noteEnd },
   // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
   pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
