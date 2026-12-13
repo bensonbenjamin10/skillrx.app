@@ -112,7 +112,7 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
   (D-56, built R1-44; canon 07).
 - **Plan with Rx:** Rx only proposes a change to a doctor's weeks; nothing changes until the doctor taps Apply, and it
   can be undone. A day the doctor set short or off is a reading day of its own size, never "behind". The admin tool
-  `try_plan_with_rx` is allowed without a confirm each time (D-57, ADR-0018 with PR 86).
+  `try_plan_with_rx` is allowed without a confirm each time (D-57, ADR-0018; settings built in R1-55).
 - **Identity:** the Rx mark is a flat teal circle with white "Rx" in Space Grotesk 700, one mark for the app and the
   website (D-58); the app icon is a teal-filled tile and the wordmark leads with the circle (D-60). Rx is always written
   "Rx" and always spoken "Rex".
