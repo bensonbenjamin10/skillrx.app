@@ -15,6 +15,9 @@ const facts = (s: SearchIndexStatus) => [
   { label: 'Model', value: s.model },
 ];
 
+/** Nothing of the index still waits: every live note indexed and embedded, every old row given its section and its note's segments. */
+export const indexComplete = (s: SearchIndexStatus): boolean => s.indexedTopics === s.liveTopics && s.embedded === s.passages && s.sectionless === 0 && s.segmentless === 0;
+
 const statusOf = (api: Parameters<typeof callJson>[0], topic?: string) =>
   callJson<SearchIndexStatus>(api, { method: 'GET', path: '/v1/admin/search/index', ...(topic ? { query: { topic } } : {}) });
 
@@ -28,7 +31,7 @@ const checkIndex = readTool({
   input: z.object({ topic: Slug.optional() }),
   async run({ api }, input) {
     const s = await statusOf(api, input.topic);
-    const complete = s.indexedTopics === s.liveTopics && s.embedded === s.passages && s.sectionless === 0 && s.segmentless === 0;
+    const complete = indexComplete(s);
     return {
       summary: complete ? `Search is complete: ${s.passages} passages of ${s.liveTopics} notes.` : `Search is catching up: ${s.embedded} of ${s.passages} passages findable by meaning, ${s.indexedTopics} of ${s.liveTopics} notes indexed.`,
       view: { kind: 'card', title: complete ? 'Search is up to date' : 'Search is catching up', tone: s.failing ? 'warn' : complete ? 'good' : 'neutral', facts: facts(s) },

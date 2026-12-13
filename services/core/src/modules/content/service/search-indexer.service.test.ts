@@ -5,7 +5,7 @@ import type { SearchIndex } from '../repository/search-index';
 import { SearchIndexer } from './search-indexer.service';
 
 /** An index with two notes waiting for each step; the first one's step throws. */
-const make = () => {
+const make = (configured = true) => {
   const did: string[] = [];
   const two = async () => [{ slug: 'a-bad', versionId: 'v1' }, { slug: 'b-good', versionId: 'v2' }];
   const step = (name: string, done: unknown) => async (slug: string) => {
@@ -23,7 +23,7 @@ const make = () => {
     fillTopicSegments: step('depth', 4),
     unembedded: async () => (did.push('unembedded'), []),
   } as unknown as SearchIndex;
-  const embeddings = { configured: true } as unknown as EmbeddingService;
+  const embeddings = { configured } as unknown as EmbeddingService;
   return { did, indexer: new SearchIndexer(index, embeddings, { GEMINI_EMBED_MODEL: 'm' } as Env) };
 };
 
@@ -32,5 +32,10 @@ describe('the indexer’s tick', () => {
     const { did, indexer } = make();
     expect(await indexer.tick(new Date())).toEqual({ backfilled: 1, filled: 7, depths: 4, embedded: 0, failed: 0, skipped: null });
     expect(did).toEqual(['backfill:b-good', 'fill:b-good', 'depth:b-good', 'unembedded']);
+  });
+  it('with no AI key the fills still run: sections and depths need no model, only the embedding waits', async () => {
+    const { did, indexer } = make(false);
+    expect(await indexer.tick(new Date())).toEqual({ backfilled: 1, filled: 7, depths: 4, embedded: 0, failed: 0, skipped: 'no-key' });
+    expect(did).toEqual(['backfill:b-good', 'fill:b-good', 'depth:b-good']);
   });
 });

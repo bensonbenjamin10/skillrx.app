@@ -179,7 +179,8 @@ through content's exported service (R1-23 part 3).
   `fillTopicSegments`: every kind of row of the version, from its own document, under the topic's lock, 50 versions
   a tick, before the "no key" and back-off returns; logs `SEARCH_INDEX_DEPTHS_FILLED`,
   `SEARCH_INDEX_DEPTH_FILL_FAILED`). Its own pass, not the sections': the two "old row" tests differ. Transition
-  code, as the sections' fill. The index status counts what still waits (`segmentless`), and the admin's check calls
+  code, as the sections' fill: each tick both selectors read the index to find nothing, so both fills come out once
+  staging and production show `sectionless` and `segmentless` at 0. The index status counts what still waits (`segmentless`), and the admin's check calls
   the index complete only when it is 0. The reader route itself serves every block; the app cuts.
 - **Written with the live version.** Publish writes the version's passages in its transaction, copies each vector from
   the topic's previous rows whose embedded text (`text_hash` = SHA-256 of "title — section" + text) is unchanged, and
@@ -278,7 +279,7 @@ span has at most one of `concept`, `go` and `play`; both must resolve in the doc
 
 Every block has `type`, an `id` and optionally `page` (`{ "from": 134 }` or `{ "from": 134, "to": 135 }`: shown as
 "H21 p.134", the book's `shortLabel` from the trust line) and `segments` (the depths that show it; left out, every
-segment the topic serves). These are the 17 block types of schema version 2.
+segment the topic serves; a doctor of a segment the topic does not serve is shown every block, tagged or not: "Depth, one rule"). These are the 17 block types of schema version 2.
 
 **Parts have ids** (ADR-0008 §2): table rows, list items, summary points, case steps, image labels and video chapters,
 like algorithm nodes. A part id is unique within its block and should be kept across versions, as block ids are:
