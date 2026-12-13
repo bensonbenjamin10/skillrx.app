@@ -37,7 +37,7 @@ export function RxStripWide({ view, moving, onBack, onNext, onStop, onPause, onR
   const left = view.left === 'pause' ? { label: 'Pause', go: onPause } : view.left === 'resume' ? { label: 'Resume', go: onResume } : { label: 'Back', go: onBack };
   return (
     <View style={[box, styles.walk]}>
-      <View style={styles.row}>
+      <View style={[styles.row, styles.step]}>
         <RxStripWords line={view.line} text={view.text} />
         <View style={styles.pair}>
           <ButtonRow>
@@ -75,6 +75,8 @@ const styles = StyleSheet.create({
   places: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 14, paddingRight: 8 },
   walk: { gap: 6, paddingTop: 10, paddingRight: 10, paddingBottom: 6, paddingLeft: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // Room for a two-line title always, so the strip keeps its height from step to step (PR 81 design pass, L4).
+  step: { minHeight: 56 },
   pair: { width: PAIR_BUTTON * 2 + BUTTON_ROW.gap },
   stop: { flexGrow: 0, alignSelf: 'center' },
   second: { minHeight: 44, borderTopWidth: 1, paddingTop: 4 },
