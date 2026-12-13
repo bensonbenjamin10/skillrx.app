@@ -3,7 +3,7 @@ import type { DbHandle } from '@skillrx/db';
 import { type SQL, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { log } from '../../../platform/log';
-import { type KeywordQuery, type KeywordRow, type MeaningRow, type PassageHit, type QuickRow, SearchLegFailed, type SearchReads, type SearchScope } from './search-reads';
+import { type KeywordQuery, type KeywordRow, type MeaningRow, type PassageHit, type QuickRow, SearchLegFailed, type SearchReads, type SearchScope, type Within } from './search-reads';
 
 /** Each leg's own limit (plan M10): a slow leg loses its section, never the whole search. */
 const KEYWORD_TIMEOUT = '1500ms';
@@ -27,6 +27,15 @@ const scoped = (s: SearchScope) => sql`
   join content.books b on b.id = p.book_id and b.specialty_id = ${s.specialtyId}
   join content.chapters c on c.id = t.chapter_id
   where ${s.segment ? sql`(p.segments is null or ${s.segment} = any(p.segments))` : sql`true`}`;
+
+/**
+ * Only what the doctor saved, when `within` is given: a block passage by its section, a question by its own id. The
+ * pairs travel as one json parameter, so the statement is the same for any count and an empty list is simply false.
+ */
+const inside = (kind: 'block' | 'question', within: Within | undefined) =>
+  within
+    ? sql`and (t.slug, ${kind === 'block' ? sql`p.section_id` : sql`p.anchor_id`}) in (select w.slug, w.id from jsonb_to_recordset(${JSON.stringify(within)}::jsonb) as w(slug text, id text))`
+    : sql``;
 
 /** Best first before the limit, so a long book never drops the title that is the query: whole, starts with, earliest, shortest. */
 const best = (col: SQL, q: string) => sql`(lower(${col}) = ${q}) desc, (lower(${col}) like ${likeStart(q)}) desc, position(${q} in lower(${col})), length(${col})`;
@@ -71,7 +80,7 @@ export class DrizzleSearchReads implements SearchReads {
         order by ${best(sql`p.text`, contains)} limit ${limit})`);
   }
 
-  async keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number): Promise<KeywordRow[]> {
+  async keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number, within?: Within): Promise<KeywordRow[]> {
     const exact = sql`to_tsquery('simple', ${q.all})`;
     const prefix = sql`to_tsquery('simple', ${q.prefix})`;
     const stems = sql`plainto_tsquery('english', ${q.raw})`;
@@ -85,17 +94,17 @@ export class DrizzleSearchReads implements SearchReads {
              (p.tsv @@ ${exact} or (numnode(${stems}) > 0 and p.tsv @@ ${stems})) as strong,
              (p.tsv @@ ${exact} or p.tsv @@ ${prefix} or (numnode(${stems}) > 0 and p.tsv @@ ${stems}) or (numnode(${prefixStems}) > 0 and p.tsv @@ ${prefixStems})) as whole,
              ts_rank_cd(p.tsv, ${exact} || ${any}) + (case when p.tsv @@ ${exact} then 1 else 0 end) as rank
-        ${scoped(scope)} and p.kind = ${kind} and p.tsv @@ (${exact} || ${prefix} || ${any})
+        ${scoped(scope)} and p.kind = ${kind} ${inside(kind, within)} and p.tsv @@ (${exact} || ${prefix} || ${any})
        order by strong desc, whole desc, rank desc, p.id
        limit ${limit}`);
     return rows.map((r) => ({ ...r, rank: Number(r.rank) }));
   }
 
-  async meaning(scope: SearchScope, kind: 'block' | 'question', vector: readonly number[], model: string, floor: number, limit: number): Promise<MeaningRow[]> {
+  async meaning(scope: SearchScope, kind: 'block' | 'question', vector: readonly number[], model: string, floor: number, limit: number, within?: Within): Promise<MeaningRow[]> {
     const v = `[${vector.join(',')}]`;
     const rows = await this.leg<MeaningRow & { distance: string | number }>(MEANING_TIMEOUT, 'meaning', sql`
       select ${passageColumns}, (p.embedding <=> ${v}::vector) as distance
-        ${scoped(scope)} and p.kind = ${kind} and p.embed_model = ${model} and (p.embedding <=> ${v}::vector) <= ${floor}
+        ${scoped(scope)} and p.kind = ${kind} ${inside(kind, within)} and p.embed_model = ${model} and (p.embedding <=> ${v}::vector) <= ${floor}
        order by distance, p.id
        limit ${limit}`);
     return rows.map((r) => ({ ...r, distance: Number(r.distance) }));

@@ -17,7 +17,7 @@ This page is the authoring guide; where it and the contract disagree, the contra
 | `content.topics` | `slug` (unique, for good), `chapter_id`, `sort_order`, `live_version_id`, `withdrawn_at` | Placement is the live version's, copied on publish (before the first publish, the draft's). `(id, live_version_id)` references `topic_versions (topic_id, id)`, so the live version is always one of the topic's own. |
 | `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason` | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
 | `content.media` | `id` (ours, for good), `kind` (`image` · `video`), `status` (`ready` · `processing` · `unavailable`), `sha256` (unique: the original file's), `width`, `height`, `bytes`, `content_type`, `variants` (jsonb `[{width, height, bytes}]`), `provenance` (the MediaSource it was imported under), `provider`, `provider_ref`, `created_by` | The media library (ADR-0008 §4, R1-28). An id never changes its file: the same file again is a retry, another file is `CONFLICT`. A note pins an image by `asset {sha256, width, height}`, so a signed-off picture cannot change behind its pin. Bytes live in the media bucket (`OBJECT_STORE`, the `ObjectStoragePort` of ADR-0001/0008; S3-compatible: a Railway bucket on staging, R2 or S3 by env only), keys `media/<sha256>/original` and `media/<sha256>/<width>.webp`. Migration `0025`. |
-| `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `text`, `page_from/to`, `segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration) and `0031`. |
+| `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031` and `0035` (`section_id`). |
 | `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
 
 Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
@@ -153,6 +153,15 @@ through content's exported service (R1-23 part 3).
   block that places them; a question asked from a case's first step lives with the case, and one asked from a later
   step is not indexed. Media slots and question blocks: nothing. `section` = "level-1 › level-2" heading; pages and
   depths (`segments`) are the block's.
+- **Sections.** A block passage carries `section_id`: the id of the level-1 heading whose section holds its block,
+  `''` for the note's opening (one pass, `sectionIds` in `domain/passages.ts`; the same rule as contracts' `sectionAt`,
+  which Saved stores a section by). Question passages carry none: they are found by their own id. Search inside what
+  a doctor saved narrows by it (`SearchReadService.saved`: the keyword and meaning legs take the pairs to stay
+  `within`, sent as one json parameter). Rows written before migration 0035 have none until the indexer's tick fills
+  them (`sectionless`, `fillSections`: by block from the version's own document, under the topic's lock, 50 versions a
+  tick, before the tick's "no key" and back-off returns; log `SEARCH_INDEX_SECTIONS_FILLED`). Transition code: it can
+  go once every deployment's index has been through one tick. The index status counts what still waits
+  (`sectionless`).
 - **Written with the live version.** Publish writes the version's passages in its transaction, copies each vector from
   the topic's previous rows whose embedded text (`text_hash` = SHA-256 of "title — section" + text) is unchanged, and
   deletes the previous rows; withdraw deletes the topic's rows. Keyword search is right the moment a note goes live.
@@ -167,7 +176,7 @@ through content's exported service (R1-23 part 3).
   passage is found; that passage counts a failure and is left after 5 (`failing`; still found by keywords). An outage
   (timeout, unavailable, rate limited) or a refusal of everything backs off 2, 4, 8 up to 10 minutes. No key: passages
   wait quietly, search is keyword-only. A model change needs nothing: rows of another model are re-embedded in place.
-- **Admin.** `GET /v1/admin/search/index?topic=` (live and indexed notes, passages, embedded, waiting, failing, model;
+- **Admin.** `GET /v1/admin/search/index?topic=` (live and indexed notes, passages, embedded, waiting, failing, sectionless, model;
   for every note or one live note) and `POST /v1/admin/search/reindex {topic?, mode}`: `refused` (default) clears
   failures so refused passages are tried again and keeps every vector; `all` drops the vectors too (meaning search
   loses them for about passages ÷ 200 minutes; keyword search keeps working). A topic that is not live: `NOT_FOUND`.

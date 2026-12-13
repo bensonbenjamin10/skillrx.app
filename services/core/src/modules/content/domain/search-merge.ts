@@ -25,8 +25,12 @@ export interface Merged {
   matchedBy: MatchedBy;
 }
 
-/** `meaningRan`: the meaning leg answered (its hits are those within the floor), so some-words hits need it. */
-export function mergeHits(keyword: readonly KeywordHit[], meaning: readonly MeaningHit[], meaningRan = false): Merged[] {
+/**
+ * `meaningRan`: the meaning leg answered (its hits are those within the floor), so some-words hits need it. A function
+ * says it hit by hit, for a merge of several kinds at once (Saved: note blocks need it, question stems never do).
+ */
+export function mergeHits(keyword: readonly KeywordHit[], meaning: readonly MeaningHit[], meaningRan: boolean | ((key: string) => boolean) = false): Merged[] {
+  const ran = typeof meaningRan === 'function' ? meaningRan : () => meaningRan;
   const kw = new Map<string, KeywordHit>();
   for (const h of keyword) {
     const had = kw.get(h.key);
@@ -42,7 +46,7 @@ export function mergeHits(keyword: readonly KeywordHit[], meaning: readonly Mean
   const meaningOnly = [...mn.entries()].filter(([k]) => !seen.has(k)).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
   for (const [k] of meaningOnly) seen.add(k);
   const whole = new Set(keyword.filter((h) => h.whole).map((h) => h.key));
-  const weak = [...kw.values()].filter((h) => !seen.has(h.key) && (!meaningRan || whole.has(h.key))).sort(byRank);
+  const weak = [...kw.values()].filter((h) => !seen.has(h.key) && (!ran(h.key) || whole.has(h.key))).sort(byRank);
 
   const tag = (k: string): MatchedBy => (kw.has(k) && mn.has(k) ? 'both' : kw.has(k) ? 'keyword' : 'meaning');
   return [...strong.map((h) => h.key), ...meaningOnly.map(([k]) => k), ...weak.map((h) => h.key)].map((key) => ({ key, matchedBy: tag(key) }));

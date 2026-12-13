@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { routes, TERMS_VERSION } from '@skillrx/contracts';
@@ -135,7 +136,8 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
   it('the deep pass shows notes and question stems of the doctor’s own book, at their depth, never another specialty’s', async () => {
     const r = await search(token);
     expect(r.status).toBe(200);
-    expect(r.json).toMatchObject({ book: expect.any(String), degraded: false, concepts: { state: 'unavailable' }, saved: { state: 'unavailable' } });
+    expect(r.json).toMatchObject({ book: expect.any(String), degraded: false, concepts: { state: 'unavailable' } });
+    expect(r.json.saved).toBeUndefined(); // `all` previews notes and questions only
     const notes = r.json.notes.items as Json[];
     expect(r.json.notes.state).toBe('ok');
     expect(notes.length).toBeLessThanOrEqual(3);
@@ -228,6 +230,27 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect(own.json).toMatchObject({ specialtyId: 'general-surgery', segment: 'resident', embedded: false, meaningFailed: false });
     expect((own.json.hits as Json[]).some((h) => h.topic === surgSlug && h.block === 'b-pearl')).toBe(true);
     expect((own.json.hits as Json[]).every((h) => h.distance === null && h.keyword !== null && h.topic !== slug)).toBe(true);
+  });
+
+  it('inside what the doctor saved: by words and by meaning, both kinds in one list, paged (R1-22)', async () => {
+    const save = (body: Json) => call('PUT', routes.saved.save.path.replace(':id', randomUUID()), { topic: slug, ...body });
+    expect((await save({ kind: 'section', block: 'b-pearl' })).status).toBe(200);
+    // Only a section is saved: the question legs do not run, and nothing is called degraded.
+    const byMeaning = await search('pinkish eruption', 'saved');
+    expect(byMeaning.json).toMatchObject({ degraded: false, saved: { state: 'ok' } });
+    expect(byMeaning.json.saved.items[0]).toMatchObject({ kind: 'note', anchor: { block: 'b-pearl' }, matchedBy: 'meaning' });
+    expect((await search(`qv${run}none`, 'saved')).json).toMatchObject({ degraded: false, saved: { state: 'no_match', items: [] } });
+    // With a saved question too, its stem joins the same list; pages do not repeat.
+    expect((await save({ kind: 'question', questionId: 'q-definition' })).status).toBe(200);
+    const first = await search(token, 'saved');
+    expect(first.json.saved.items).toHaveLength(10);
+    expect(first.json.saved.next).toBe('10');
+    const second = await search(token, 'saved', first.json.saved.next);
+    const id = (h: Json) => (h.kind === 'note' ? `n:${h.anchor.block}` : `q:${h.questionId}`);
+    const ids = [...first.json.saved.items, ...second.json.saved.items].map(id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain('q:q-definition');
+    expect(ids).not.toContain('n:b-mnemonic'); // a pg-only block: not this resident's depth
   });
 
   it('a withdrawn note leaves search at once', async () => {

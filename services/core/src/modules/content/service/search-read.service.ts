@@ -7,10 +7,11 @@ import {
   type SearchNoteHit,
   type SearchQuestionHit,
   type SearchQuickResponse,
+  type SearchSavedHit,
 } from '@skillrx/contracts';
-import { mergeHits, preview } from '../domain/search-merge';
+import { type KeywordHit, type MeaningHit, type Merged, mergeHits, preview } from '../domain/search-merge';
 import { allWordsQuery, anyWordQuery, excerpt, matchRanges, prefixQuery, quickRank, terms } from '../domain/search-text';
-import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope } from '../repository/search-reads';
+import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope, type Within } from '../repository/search-reads';
 
 /**
  * The relevance floor (cosine distance, gemini-embedding-001 at 768): a doctor asking about what no note covers gets
@@ -48,6 +49,40 @@ export interface QueryVector {
   vector: readonly number[];
   model: string;
 }
+
+/** What a doctor saved, as the index holds it: sections by their level-1 heading's id ('' the opening), questions by id. */
+export interface SavedWithin {
+  sections: Within;
+  questions: Within;
+}
+
+/** One kind's two legs, narrowed to `within` when given. */
+interface Part {
+  kind: 'block' | 'question';
+  within?: Within;
+}
+
+type Found = Merged & { hit: PassageHit; topic: string };
+
+const noteHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[]): SearchNoteHit => ({
+  topic: { slug: h.topicSlug, title: h.topicTitle },
+  chapter: { number: h.chapterNumber, title: h.chapterTitle },
+  anchor: { block: h.anchorId, part: h.part },
+  blockType: h.blockType,
+  section: h.section,
+  ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
+  page: h.pageFrom === null ? null : `${h.bookShortLabel} p.${h.pageFrom}`,
+  matchedBy,
+});
+
+const questionHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[]): SearchQuestionHit => ({
+  topic: { slug: h.topicSlug, title: h.topicTitle },
+  questionId: h.anchorId,
+  block: h.part,
+  section: h.section,
+  ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
+  matchedBy,
+});
 
 export interface SectionResult<T> {
   state: 'ok' | 'no_match' | 'unavailable';
@@ -98,27 +133,28 @@ export class SearchReadService {
    * that scope alone) or a page of {@link SEARCH_PAGE} from `offset`.
    */
   notes(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchNoteHit>> {
-    return this.section(scope, 'block', q, vector, page, (h, matchedBy, ts) => ({
-      topic: { slug: h.topicSlug, title: h.topicTitle },
-      chapter: { number: h.chapterNumber, title: h.chapterTitle },
-      anchor: { block: h.anchorId, part: h.part },
-      blockType: h.blockType,
-      section: h.section,
-      ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
-      page: h.pageFrom === null ? null : `${h.bookShortLabel} p.${h.pageFrom}`,
-      matchedBy,
-    }));
+    return this.section(scope, 'block', q, vector, page, noteHit);
   }
 
   questions(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchQuestionHit>> {
-    return this.section(scope, 'question', q, vector, page, (h, matchedBy, ts) => ({
-      topic: { slug: h.topicSlug, title: h.topicTitle },
-      questionId: h.anchorId,
-      block: h.part,
-      section: h.section,
-      ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
-      matchedBy,
-    }));
+    return this.section(scope, 'question', q, vector, page, questionHit);
+  }
+
+  /**
+   * Inside what the doctor saved: the passages of their saved sections and the stems of their saved questions, in one
+   * list, best first, a page of {@link SEARCH_PAGE} from `offset`. A kind with nothing saved runs no leg. `partial`:
+   * one kind could not be searched while the other found something, so the list may be short. `unavailable` whenever
+   * "nothing found" would be a guess: a kind the doctor has saves of did not answer and nothing else was found.
+   */
+  async saved(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, offset: number, within: SavedWithin): Promise<SectionResult<SearchSavedHit> & { partial: boolean }> {
+    const parts: Part[] = [];
+    if (within.sections.length) parts.push({ kind: 'block', within: within.sections });
+    if (within.questions.length) parts.push({ kind: 'question', within: within.questions });
+    if (!parts.length) return { state: 'no_match', items: [], next: null, meaningFailed: false, partial: false };
+    const { ts, merged, meaningFailed, unanswered } = await this.found(scope, parts, q, vector, CANDIDATES);
+    if (unanswered && !merged.length) return { state: 'unavailable', items: [], next: null, meaningFailed, partial: false };
+    const shape = (m: Found): SearchSavedHit => (m.hit.kind === 'block' ? { kind: 'note', ...noteHit(m.hit, m.matchedBy, ts) } : { kind: 'question', ...questionHit(m.hit, m.matchedBy, ts) });
+    return { ...paged(merged, { preview: false, offset }, shape), meaningFailed, partial: unanswered > 0 };
   }
 
   /**
@@ -175,37 +211,68 @@ export class SearchReadService {
     page: { preview: boolean; offset: number },
     shape: (h: PassageHit, matchedBy: 'keyword' | 'meaning' | 'both', ts: string[]) => T,
   ): Promise<SectionResult<T>> {
+    const { ts, merged, meaningFailed, unanswered } = await this.found(scope, [{ kind }], q, vector, page.preview ? PREVIEW_CANDIDATES : CANDIDATES);
+    // Unavailable only when no leg answered: keywords failed, and meaning failed or did not run.
+    if (unanswered) return { state: 'unavailable', items: [], next: null, meaningFailed };
+    return { ...paged(merged, page, (m) => shape(m.hit, m.matchedBy, ts)), meaningFailed };
+  }
+
+  /**
+   * Runs each part's two legs and merges all their rows keyword-first, one hit per block or question. `unanswered`:
+   * parts neither of whose legs answered (keywords failed, and meaning failed or did not run).
+   */
+  private async found(scope: SearchScope, parts: readonly Part[], q: string, vector: Promise<QueryVector | null>, limit: number): Promise<{ ts: string[]; merged: Found[]; meaningFailed: boolean; unanswered: number }> {
     const ts = terms(q);
     const all = allWordsQuery(ts);
     const prefix = prefixQuery(ts);
     const any = anyWordQuery(ts);
-    const limit = page.preview ? PREVIEW_CANDIDATES : CANDIDATES;
     // Keywords start at once; meaning waits for the query's vector (embedded once, in parallel, by the caller).
     let hadVector = false;
     let model: string | null = null;
-    const [kw, mn] = await Promise.all([
-      all && prefix && any ? settle(this.reads.keyword(scope, kind, { all, prefix, any, raw: q }, limit)) : Promise.resolve<KeywordRow[]>([]),
-      vector.then((v) => {
-        hadVector = v !== null;
-        model = v?.model ?? null;
-        return v ? settle(this.reads.meaning(scope, kind, v.vector, v.model, MEANING_FLOOR, limit)) : Promise.resolve<MeaningRow[] | null>(null);
-      }),
-    ]);
-    // Unavailable only when no leg answered: keywords failed, and meaning failed or did not run.
-    const meaningFailed = hadVector && mn === null;
-    if (kw === null && mn === null) return { state: 'unavailable', items: [], next: null, meaningFailed };
+    const legs = await Promise.all(
+      parts.map((p) =>
+        Promise.all([
+          all && prefix && any ? settle(this.reads.keyword(scope, p.kind, { all, prefix, any, raw: q }, limit, p.within)) : Promise.resolve<KeywordRow[]>([]),
+          vector.then((v) => {
+            hadVector = v !== null;
+            model = v?.model ?? null;
+            return v ? settle(this.reads.meaning(scope, p.kind, v.vector, v.model, MEANING_FLOOR, limit, p.within)) : Promise.resolve<MeaningRow[] | null>(null);
+          }),
+        ]),
+      ),
+    );
     const rows = new Map<string, PassageHit>();
-    for (const r of [...(kw ?? []), ...(mn ?? [])]) if (!rows.has(r.key)) rows.set(r.key, r);
+    const keyword: KeywordHit[] = [];
+    const meaning: MeaningHit[] = [];
+    // Blocks whose own meaning leg answered: only they need it for a some-words hit. Question stems keep their
+    // some-word hits: a stem withholds the very word a doctor searches by (the diagnosis), and stems were not in the
+    // eval that set the rule.
+    const strict = new Set<string>();
+    let unanswered = 0;
+    let meaningFailed = false;
+    legs.forEach(([kw, mn], i) => {
+      if (kw === null && mn === null) unanswered++;
+      if (hadVector && mn === null) meaningFailed = true;
+      for (const r of [...(kw ?? []), ...(mn ?? [])]) {
+        if (!rows.has(r.key)) rows.set(r.key, r);
+        if (mn !== null && parts[i]!.kind === 'block') strict.add(r.key);
+      }
+      keyword.push(...keywordHits(kw ?? [], model));
+      meaning.push(...(mn ?? []).map((r) => ({ key: r.key, distance: r.distance })));
+    });
     // One hit per block: a long block's several passages count once, at their best.
-    // Question stems keep their some-word hits: a stem withholds the very word a doctor searches by (the diagnosis),
-    // and stems were not in the eval that set the rule.
-    const merged = mergeHits(keywordHits(kw ?? [], model), (mn ?? []).map((r) => ({ key: r.key, distance: r.distance })), mn !== null && kind === 'block').map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
-    if (!merged.length) return { state: 'no_match', items: [], next: null, meaningFailed };
-    const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);
-    const end = page.offset + SEARCH_PAGE;
-    const next = page.preview ? (merged.length > chosen.length ? '0' : null) : end < merged.length && end <= SEARCH_CURSOR_MAX ? String(end) : null;
-    return { state: chosen.length ? 'ok' : 'no_match', items: chosen.map((m) => shape(m.hit, m.matchedBy, ts)), next, meaningFailed };
+    const merged = mergeHits(keyword, meaning, (key) => strict.has(key)).map((m) => ({ ...m, hit: rows.get(m.key)!, topic: rows.get(m.key)!.topicSlug }));
+    return { ts, merged, meaningFailed, unanswered };
   }
+}
+
+/** A preview of {@link SEARCH_PREVIEW} (`next` "0" when there are more) or a page of {@link SEARCH_PAGE} from `offset`. */
+function paged<T>(merged: readonly Found[], page: { preview: boolean; offset: number }, shape: (m: Found) => T): Pick<SectionResult<T>, 'state' | 'items' | 'next'> {
+  if (!merged.length) return { state: 'no_match', items: [], next: null };
+  const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);
+  const end = page.offset + SEARCH_PAGE;
+  const next = page.preview ? (merged.length > chosen.length ? '0' : null) : end < merged.length && end <= SEARCH_CURSOR_MAX ? String(end) : null;
+  return { state: chosen.length ? 'ok' : 'no_match', items: chosen.map(shape), next };
 }
 
 /**

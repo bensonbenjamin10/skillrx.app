@@ -5,7 +5,8 @@ import type { DbHandle } from '@skillrx/db';
 import { chapters, searchPassages, topics, topicVersions } from '@skillrx/db/schema/content';
 import { and, asc, eq, inArray, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import { passagesOf } from '../domain/passages';
+import { log } from '../../../platform/log';
+import { passagesOf, sectionIds } from '../domain/passages';
 import type { Tx } from './audit.repository';
 import { EMBED_FAILURES_MAX, type IndexStatus, type SearchIndex, type Unembedded, type UnindexedVersion } from './search-index';
 
@@ -34,6 +35,7 @@ export async function indexLiveVersion(tx: Tx, topicId: string, versionId: strin
     blockType: p.blockType,
     title: doc.topic.title,
     section: p.section,
+    sectionId: p.sectionId,
     text: p.text,
     pageFrom: p.pageFrom,
     pageTo: p.pageTo,
@@ -134,6 +136,38 @@ export class DrizzleSearchIndex implements SearchIndex {
     });
   }
 
+  async sectionless(limit: number): Promise<UnindexedVersion[]> {
+    const rows = await this.handle.db
+      .select({ slug: topics.slug, versionId: topics.liveVersionId })
+      .from(topics)
+      .where(sql`exists (select 1 from content.search_passages p where p.version_id = ${topics.liveVersionId} and p.kind = 'block' and p.section_id is null)`)
+      .orderBy(asc(topics.slug))
+      .limit(limit);
+    return rows.map((r) => ({ slug: r.slug, versionId: r.versionId! }));
+  }
+
+  fillSections(slug: string, versionId: string): Promise<number> {
+    return this.handle.db.transaction(async (tx) => {
+      // The topic's lock, as the backfill: a publish racing the fill waits, and its own rows come in with their sections.
+      const [t] = await tx.select({ liveVersionId: topics.liveVersionId }).from(topics).where(eq(topics.slug, slug)).for('update');
+      if (!t || t.liveVersionId !== versionId) return 0;
+      const [v] = await tx.select({ d: topicVersions.document }).from(topicVersions).where(eq(topicVersions.id, versionId)).limit(1);
+      if (!v) return 0;
+      // By block, never by piece: the rows were cut from this document's blocks, however the cutting has changed since.
+      const ids = sectionIds(upgradeStored(v.d as TopicDocument | TopicDocumentV1).blocks);
+      const map = [...ids].map(([block, section]) => ({ block, section }));
+      // A block the document does not hold cannot be (the rows are this version's own): filed under the opening, so a fill always finishes.
+      const rows = (await tx.execute(sql`
+        update content.search_passages p
+           set section_id = coalesce((select m.section from jsonb_to_recordset(${JSON.stringify(map)}::jsonb) as m(block text, section text) where m.block = p.anchor_id), '')
+         where p.version_id = ${versionId} and p.kind = 'block' and p.section_id is null
+        returning p.anchor_id as "anchorId"`)) as unknown as Array<{ anchorId: string }>;
+      const strays = rows.filter((r) => !ids.has(r.anchorId)).length;
+      if (strays) log.warn('SEARCH_INDEX_SECTION_STRAY', 'passages of blocks their own version does not hold were filed under the opening', { slug, count: strays });
+      return rows.length;
+    });
+  }
+
   async retryRefused(slug: string | null): Promise<number> {
     const rows = await this.handle.db
       .update(searchPassages)
@@ -171,7 +205,8 @@ export class DrizzleSearchIndex implements SearchIndex {
         count(p.id)::int as passages,
         count(p.id) filter (where p.embed_model = ${model})::int as embedded,
         count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures < ${EMBED_FAILURES_MAX})::int as waiting,
-        count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures >= ${EMBED_FAILURES_MAX})::int as failing
+        count(p.id) filter (where (p.embed_model is distinct from ${model}) and p.embed_failures >= ${EMBED_FAILURES_MAX})::int as failing,
+        count(p.id) filter (where p.kind = 'block' and p.section_id is null)::int as sectionless
       from content.search_passages p
       join content.topics t on t.id = p.topic_id and t.live_version_id = p.version_id ${one}`)) as unknown as IndexStatus[];
     return r!;

@@ -23,6 +23,11 @@ export interface PassageDraft {
   blockType: string;
   /** "Diagnosis › Duke criteria": the level-1 and level-2 headings the passage sits under. */
   section: string | null;
+  /**
+   * A block: the id of the level-1 heading whose section holds it, '' for the note's opening (what a doctor saves as
+   * a section, contracts `sectionAt`). A question: null, it is found by its own id.
+   */
+  sectionId: string | null;
   text: string;
   pageFrom: number | null;
   pageTo: number | null;
@@ -126,6 +131,20 @@ export function blockPieces(b: Block): Array<{ part: string | null; text: string
   }
 }
 
+/**
+ * Each block's section, in one pass: the id of the level-1 heading it sits under (the heading itself included), ''
+ * before the first one. The same rule as contracts' `sectionAt`, which Saved stores a section by.
+ */
+export function sectionIds(blocks: ReadonlyArray<{ id: string; type: string; level?: number }>): Map<string, string> {
+  const out = new Map<string, string>();
+  let at = '';
+  for (const b of blocks) {
+    if (b.type === 'heading' && b.level === 1) at = b.id;
+    out.set(b.id, at);
+  }
+  return out;
+}
+
 const pages = (p: PageRef | undefined) => ({ pageFrom: p?.from ?? null, pageTo: p?.to ?? null });
 
 /** Every passage of a note, in reading order: its blocks, then the stems of the questions it places (with their block's section, page and depths). */
@@ -138,6 +157,7 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
   let h2: string | null = null;
   const sectionOf = (): string | null => [h1, h2].filter(Boolean).join(' › ') || null;
   const sections = new Map<string, string | null>();
+  const ids = sectionIds(doc.blocks);
   for (const b of doc.blocks) {
     if (b.type === 'heading') {
       if (b.level === 1) [h1, h2] = [b.text, null];
@@ -153,7 +173,7 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
     const section = sectionOf();
     sections.set(b.id, section);
     blockPieces(b).forEach((p, seq) =>
-      out.push({ kind: 'block', anchorId: b.id, part: p.part, seq, blockType: b.type, section, text: p.text, ...pages(b.page), segments: b.segments ?? null, embedText: embedText(title, section, p.text) }),
+      out.push({ kind: 'block', anchorId: b.id, part: p.part, seq, blockType: b.type, section, sectionId: ids.get(b.id) ?? '', text: p.text, ...pages(b.page), segments: b.segments ?? null, embedText: embedText(title, section, p.text) }),
     );
   }
   for (const q of doc.questions as Question[]) {
@@ -161,7 +181,7 @@ export function passagesOf(doc: TopicDocument): PassageDraft[] {
     const at = placed.get(q.id);
     const section = at ? (sections.get(at.id) ?? null) : null;
     splitText(spans(q.stem)).forEach((text, seq) =>
-      out.push({ kind: 'question', anchorId: q.id, part: at?.id ?? null, seq, blockType: 'question', section, text, ...pages(at?.page), segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
+      out.push({ kind: 'question', anchorId: q.id, part: at?.id ?? null, seq, blockType: 'question', section, sectionId: null, text, ...pages(at?.page), segments: at?.segments ?? null, embedText: embedText(title, section, text) }),
     );
   }
   return out;

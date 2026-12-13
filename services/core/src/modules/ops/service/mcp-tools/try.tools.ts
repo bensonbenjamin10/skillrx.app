@@ -19,18 +19,17 @@ const trySearch = readTool({
   name: 'try_search',
   title: 'Try a search',
   description:
-    'Runs a doctor’s search as you (your own specialty’s notes and depth) and shows what comes back: the notes’ passages and the questions found, and whether each was found by its words, its meaning, or both. Use it to see what doctors get for a phrase. Changes nothing. ' + AS_DATA,
+    'Runs a doctor’s search as you (your own specialty’s notes and depth) and shows what comes back: the notes’ passages and the questions found, and whether each was found by its words, its meaning, or both. Scope "saved" searches only inside what you saved in the app yourself (sections and questions). Use it to see what doctors get for a phrase. Changes nothing. ' + AS_DATA,
   capability: 'content.read',
   tier: 'read',
-  input: z.object({ q: Words, scope: z.enum(['all', 'notes', 'questions']).optional() }),
+  input: z.object({ q: Words, scope: z.enum(['all', 'notes', 'questions', 'saved']).optional() }),
   async run({ api }, input) {
     const r = await callJson<SearchResponse>(api, { method: 'POST', path: '/v1/search', body: { q: input.q, scope: input.scope ?? 'all' } });
-    const notes = r.notes?.items ?? [];
-    const questions = r.questions?.items ?? [];
-    const rows = [
-      ...notes.map((h) => ['Note', h.topic.slug, h.section ?? '—', FOUND_BY[h.matchedBy], short(h.excerpt, 140)]),
-      ...questions.map((h) => ['Question', h.topic.slug, h.section ?? '—', FOUND_BY[h.matchedBy], short(h.excerpt, 140)]),
-    ];
+    // Saved's list is one ranking of both kinds: its order is kept.
+    const hits = [...(r.notes?.items ?? []).map((h) => ({ ...h, kind: 'note' as const })), ...(r.questions?.items ?? []).map((h) => ({ ...h, kind: 'question' as const })), ...(r.saved?.items ?? [])];
+    const notes = hits.filter((h) => h.kind === 'note');
+    const questions = hits.filter((h) => h.kind === 'question');
+    const rows = hits.map((h) => [h.kind === 'note' ? 'Note' : 'Question', h.topic.slug, h.section ?? '—', FOUND_BY[h.matchedBy], short(h.excerpt, 140)]);
     return {
       summary: `${notes.length} passage${notes.length === 1 ? '' : 's'} and ${questions.length} question${questions.length === 1 ? '' : 's'} for “${input.q}”${r.degraded ? ', by words only (the meaning model did not answer)' : ''}.`,
       view: {
@@ -39,6 +38,7 @@ const trySearch = readTool({
         tone: r.degraded ? 'warn' : 'neutral',
         facts: [
           { label: 'Book', value: r.book ?? 'nothing published for your specialty' },
+          ...(input.scope === 'saved' ? [{ label: 'Searched', value: 'only what you saved in the app' }] : []),
           { label: 'Meaning search', value: r.degraded ? 'did not run: words only' : 'ran' },
         ],
         table: { columns: ['Kind', 'Note', 'Section', 'Found by', 'Passage'], rows },
