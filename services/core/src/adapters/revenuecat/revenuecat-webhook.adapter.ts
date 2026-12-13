@@ -89,6 +89,7 @@ function summaryOf(type: string, productId: string | null, e: Obj): EventSummary
     originalTransactionId: str(e.original_transaction_id),
     transactionId: str(e.transaction_id),
     periodType: str(e.period_type),
+    familyShare: typeof e.is_family_share === 'boolean' ? e.is_family_share : null,
     eventAtMs: num(e.event_timestamp_ms),
     purchasedAtMs: num(e.purchased_at_ms),
     expirationAtMs: num(e.expiration_at_ms),

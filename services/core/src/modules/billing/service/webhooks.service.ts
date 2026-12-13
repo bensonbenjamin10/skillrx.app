@@ -76,10 +76,12 @@ export class WebhooksService {
     else {
       const plan = planForProduct(this.config.plans, e.productId);
       if (e.productId && !plan) log.warn('STORE_PRODUCT_UNKNOWN', 'store product is not in the plans configuration', { productId: e.productId });
-      const doctorGone = !(await this.directory.exists(doctorId));
-      outcome = await this.store.applyStore({ ...e, doctorId, ref: e.ref ?? `${doctorId}:${e.productId ?? 'unknown'}` }, plan, now, record, doctorGone);
+      const ref = e.ref ?? `${doctorId}:${e.productId ?? 'unknown'}`;
+      // Whose plan it is, or would be: the doctor who holds it (a transfer may have moved it), else the event's.
+      const ownerGone = !(await this.directory.exists((await this.store.storeOwner(ref)) ?? doctorId));
+      outcome = await this.store.applyStore({ ...e, doctorId, ref }, plan, now, record, ownerGone);
       // The store goes on charging until the person cancels there: said in the log each time money moves for nobody.
-      if (doctorGone && CHARGES.has(e.kind) && outcome !== 'duplicate') log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'the store charged for an account that is gone', { ref: e.ref, kind: e.kind, outcome });
+      if (ownerGone && CHARGES.has(e.kind) && outcome !== 'duplicate') log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'the store charged for an account that is gone', { ref, kind: e.kind, outcome });
     }
     log.info('STORE_WEBHOOK', `store event ${e.type}`, { kind: e.kind, outcome });
     return outcome;

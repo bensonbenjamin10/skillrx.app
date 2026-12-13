@@ -59,7 +59,8 @@ function isFullRefund(payment: Obj, refund: Obj): boolean {
 /**
  * What is kept of a webhook: the ids a dispute is settled on, the amounts, statuses and the event's time. Named field
  * by field so nothing else of the body can follow: the payment entity also carries the payer's `contact`, `email`,
- * `vpa`, card, bank and wallet, and `notes`, and none of them is recorded.
+ * `vpa`, card, bank and wallet, `acquirer_data` and `notes`, and none of them is recorded. `method` is the kind of
+ * instrument (upi, card), never the instrument.
  */
 function summaryOf(type: string, body: Obj, e: { orderId: string | null; paymentId: string | null }, payment: Obj, order: Obj, refund: Obj, dispute: Obj): EventSummary {
   return {
@@ -70,6 +71,7 @@ function summaryOf(type: string, body: Obj, e: { orderId: string | null; payment
     amount: num(payment.amount) ?? num(order.amount),
     currency: str(payment.currency) ?? str(order.currency),
     status: str(payment.status) ?? str(order.status),
+    method: str(payment.method),
     errorCode: str(payment.error_code),
     amountRefunded: num(payment.amount_refunded),
     refundStatus: str(payment.refund_status),
@@ -79,6 +81,9 @@ function summaryOf(type: string, body: Obj, e: { orderId: string | null; payment
     disputeId: str(dispute.id),
     disputeAmount: num(dispute.amount),
     disputeState: str(dispute.status),
+    disputeReason: str(dispute.reason_code),
+    disputePhase: str(dispute.phase),
+    disputeRespondBy: num(dispute.respond_by),
   };
 }
 

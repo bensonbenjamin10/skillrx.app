@@ -21,6 +21,7 @@ const RC = 'rc-test-secret';
 const run = String(Date.now()).slice(-8);
 const payerPhone = `+91966${run.slice(1)}`;
 const storePhone = `+91967${run.slice(1)}`;
+const latePhone = `+91968${run.slice(1)}`;
 const EMAIL = `asha-${run}@example.com`;
 const CONTACT = '+919876543210';
 const otx = `otx-gone-${run}`;
@@ -136,6 +137,10 @@ describe('a web payment for an account that is gone opens no plan (account delet
     expect((await paymentHook('payment.captured', entity, {}, captured)).status).toBe(200);
     const again = await paymentHook('order.paid', entity);
     expect(await outcomeOf(again.eventId)).toEqual(['already']);
+    // Another payment of the same order, captured by the gateway: a second charge, recorded as such for the refund.
+    const second = await paymentHook('payment.captured', { ...entity, id: `pay_second_${run}` });
+    expect(await outcomeOf(second.eventId)).toEqual(['already_other']);
+    expect(await orderOf(order.orderId)).toMatchObject({ status: 'paid', payment_id: order.dev.paymentId });
     expect((await call('GET', `/v1/billing/checkout/${order.orderId}`, undefined, payer.token)).json).toMatchObject({ status: 'paid', entitlement: { active: false } });
     expect(await outcomeOf(captured)).toEqual(['erased']);
     expect(await plansOf(payer.id)).toHaveLength(0);
@@ -154,9 +159,9 @@ describe('a web payment for an account that is gone opens no plan (account delet
 
   it('what is kept of the events names the order and the money, never the payer (review M2)', async () => {
     const rows = await sql`select type, payload from billing.payment_events where ref = ${order.orderId} order by received_at`;
-    expect(rows.length).toBe(3);
+    expect(rows.map((r) => r.type)).toEqual(['payment.captured', 'order.paid', 'payment.captured', 'refund.processed']);
     expect(rows[0]!.payload).toMatchObject({ event: 'payment.captured', orderId: order.orderId, paymentId: order.dev.paymentId, amount: order.amountPaise, currency: 'INR', status: 'captured', createdAt: 1_765_000_000 });
-    expect(rows[2]!.payload).toMatchObject({ event: 'refund.processed', refundId: 'rfnd_gone', refundAmount: order.amountPaise, refundStatus: 'full' });
+    expect(rows[3]!.payload).toMatchObject({ event: 'refund.processed', refundId: 'rfnd_gone', refundAmount: order.amountPaise, refundStatus: 'full' });
     const kept = JSON.stringify(rows.map((r) => r.payload));
     for (const personal of [EMAIL, '9876543210', 'okbank', 'notes', 'contact']) expect(kept).not.toContain(personal);
   });
@@ -166,14 +171,6 @@ describe('the store and an account that is gone (review M1, S7)', () => {
   let first = { token: '', id: '' };
   let second = { token: '', id: '' };
   const end = Date.now() + 20 * DAY;
-
-  it('a purchase for an id that is no doctor opens nothing and is recorded as erased', async () => {
-    const stranger = randomUUID();
-    const hook = await storeHook('INITIAL_PURCHASE', stranger, { original_transaction_id: `otx-stranger-${run}`, expiration_at_ms: end });
-    expect(hook.status).toBe(200);
-    expect(await outcomeOf(hook.eventId)).toEqual(['erased']);
-    expect(await plansOf(stranger)).toHaveLength(0);
-  });
 
   it('a living doctor buys in Google Play: the plan says which store', async () => {
     first = await signIn(storePhone);
@@ -205,6 +202,27 @@ describe('the store and an account that is gone (review M1, S7)', () => {
     const hook = await storeHook('TRANSFER', null, { transferred_from: [second.id], transferred_to: [first.id], product_id: undefined, original_transaction_id: undefined });
     expect(await outcomeOf(hook.eventId)).toEqual(['erased']);
     expect(await plansOf(second.id)).toHaveLength(1);
+  });
+
+  it('a purchase that arrives after the account ended is recorded as erased, and the person who signs up again and restores gets the plan (PR 71 review M1)', async () => {
+    const late = await signIn(latePhone);
+    await endAccount(late.id);
+    const lateOtx = `otx-late-${run}`;
+    const bought = await storeHook('INITIAL_PURCHASE', late.id, { original_transaction_id: lateOtx, expiration_at_ms: Date.now() + 365 * DAY, store: 'APP_STORE' });
+    expect(bought.status).toBe(200);
+    expect(await outcomeOf(bought.eventId)).toEqual(['erased']);
+    // Held for an id nobody can sign in as: it opens nothing, and it is what the transfer moves.
+    expect(await plansOf(late.id)).toMatchObject([{ plan: 'monthly', status: 'active', source: 'store', store: 'app_store' }]);
+    const back = await signIn(latePhone);
+    expect((await call('GET', '/v1/billing/entitlement', undefined, back.token)).json.entitlement.active).toBe(false);
+    const hook = await storeHook('TRANSFER', null, { transferred_from: [late.id], transferred_to: [back.id], product_id: undefined, original_transaction_id: undefined });
+    expect(await outcomeOf(hook.eventId)).toEqual(['transferred']);
+    expect((await call('GET', '/v1/billing/entitlement', undefined, back.token)).json.entitlement).toMatchObject({ active: true, plan: 'monthly', source: 'store', willRenew: true });
+    // An event that still names the old id lands on the plan its new owner holds, as a living doctor's.
+    const renewal = await storeHook('RENEWAL', late.id, { original_transaction_id: lateOtx, expiration_at_ms: Date.now() + 730 * DAY, event_timestamp_ms: Date.now() + 5000 });
+    expect(await outcomeOf(renewal.eventId)).toEqual(['extended']);
+    expect(await plansOf(late.id)).toHaveLength(0);
+    expect(await plansOf(back.id)).toHaveLength(1);
   });
 
   it('what is kept of the store events holds no app user id, alias or attribute (review M2)', async () => {

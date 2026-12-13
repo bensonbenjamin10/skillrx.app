@@ -96,7 +96,7 @@ export class CheckoutService {
       return 'not_paid';
     }
     if (held.status === 'authorized' && !(await this.directory.exists(c.doctorId))) {
-      // Never captured: the gateway gives back an authorised payment nobody captures, so nothing is taken.
+      // Not captured by us: the gateway returns an authorised payment that nobody captures, after its own window.
       log.warn('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was authorised for an account that is gone; not captured', { orderId: c.orderId, paymentId, via, captured: false });
       return 'not_paid';
     }
@@ -109,14 +109,15 @@ export class CheckoutService {
       if (held.status === 'created') await this.store.markCheckout({ orderId: c.orderId, status: 'pending' });
       return held.status === 'created' ? 'pending' : 'not_paid';
     }
-    // `erased` is settled too: the order is paid and stays so (no plan; support refunds it).
+    // `erased` and a second payment are settled too: the order is paid and stays so (support refunds the money).
     return (await this.grant(c, paymentId, now, via)) === 'granted' ? 'granted' : 'already';
   }
 
   /**
    * A captured payment of this order: marks it paid and opens its plan, once (the checkout's result, the status check
    * and the gateway's webhook all end here). When the doctor's account is gone the order is paid and no plan opens:
-   * `PAYMENT_FOR_ERASED_DOCTOR` names the order so that support refunds it.
+   * `PAYMENT_FOR_ERASED_DOCTOR` names the order so that support refunds it. A captured payment of an order that
+   * another payment paid before is a second charge: `PAYMENT_SECOND_CAPTURE` names it for the refund.
    */
   async grant(c: StoredCheckout, paymentId: string, now: Date, via: string, event?: RecordedEvent): Promise<Applied<WebGrant>> {
     const doctorGone = !(await this.directory.exists(c.doctorId));
@@ -125,6 +126,7 @@ export class CheckoutService {
     // The check is read outside the plan's transaction: an account that ended while the plan was written is said too.
     const erased = r === 'erased' || (r === 'granted' && !(await this.directory.exists(c.doctorId)));
     if (erased) log.error('PAYMENT_FOR_ERASED_DOCTOR', 'a payment was captured for an account that is gone: refund it', { orderId: c.orderId, paymentId, via, captured: true, plan: r === 'granted' });
+    if (r === 'already_other') log.error('PAYMENT_SECOND_CAPTURE', 'a second payment of a paid order was captured: refund it', { orderId: c.orderId, paymentId, via });
     return r;
   }
 

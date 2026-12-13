@@ -94,6 +94,7 @@ describe('webhook (HMAC over the raw body)', () => {
       amount: 49900,
       currency: 'INR',
       status: 'captured',
+      method: 'upi',
       errorCode: null,
       amountRefunded: 0,
       refundStatus: null,
@@ -103,6 +104,9 @@ describe('webhook (HMAC over the raw body)', () => {
       disputeId: null,
       disputeAmount: null,
       disputeState: null,
+      disputeReason: null,
+      disputePhase: null,
+      disputeRespondBy: null,
     });
     const kept = JSON.stringify(summary);
     for (const personal of ['asha', '9876543210', 'okbank', '1111', 'HDFC', 'd-1', 'acc_1', '123']) expect(kept).not.toContain(personal);
@@ -114,6 +118,19 @@ describe('webhook (HMAC over the raw body)', () => {
     const refund = parsePaymentWebhook('whsec', refundRaw, signed('whsec', refundRaw))!.summary;
     expect(refund).toMatchObject({ refundId: 'rfnd_1', refundAmount: 49900, refundState: 'processed', amountRefunded: 49900, refundStatus: 'full' });
     expect(JSON.stringify(refund)).not.toContain('Asha');
+    // A dispute keeps why it was raised and the day an answer is due.
+    const disputeRaw = body({
+      event: 'payment.dispute.lost',
+      payload: { payment: { entity }, dispute: { entity: { id: 'disp_1', payment_id: 'pay_1', amount: 49900, status: 'lost', reason_code: 'goods_not_received', phase: 'chargeback', respond_by: 1765600000 } } },
+    });
+    expect(parsePaymentWebhook('whsec', disputeRaw, signed('whsec', disputeRaw))!.summary).toMatchObject({
+      disputeId: 'disp_1',
+      disputeAmount: 49900,
+      disputeState: 'lost',
+      disputeReason: 'goods_not_received',
+      disputePhase: 'chargeback',
+      disputeRespondBy: 1765600000,
+    });
   });
   it('refuses a forged or altered body, a missing signature, and a wrong secret', () => {
     const raw = body({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1' } } } });

@@ -34,7 +34,7 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 | `billing.meter_stops` | (`day_id`, `topic_slug`) pk, `doctor_id`, `block_id`, `block_index`, `created_at` | Where free time ran out in a topic on a day. |
 | `billing.entitlements` | `id`, `doctor_id`, `plan`, `status` (`active` · `cancelled` · `expired` · `refunded`), `period_start`, `period_end`, `source` (`store` · `web` · `grant`), `external_ref`, `store` (`app_store` · `play_store` · null), `will_renew`, `last_event_at`, `created_at`, `updated_at` | One row per purchase: unique (`source`, `external_ref`) = the web order, or the store's original transaction (its renewals extend the row). **Open** (unlimited reading) while `status` is `active` or `cancelled` (cancelled = will not renew) and `period_start <= now < period_end` (a web plan queued after another is not open before it starts). `last_event_at`: the last store event applied. `anchor_day`: a web plan's day of the month (31 Jan → 28 Feb → 31 Mar); null for store plans. `store`: for a store plan, which store it was bought in, as its events say (kept from the purchase when a later event does not say); null for web and support plans and for store plans whose events never said. Generated migrations `0016`, `0017` (`anchor_day`) and `0037` (`store`). |
 | `billing.checkouts` | `order_id` (pk, the gateway's), `doctor_id`, `plan`, `amount_paise`, `currency`, `provider`, `status` (`open` · `pending` · `paid` · `failed` · `refunded`), `payment_id` (unique), `created_at`, `updated_at` | One per web checkout, at the plan's price. Moves to `paid` once, under the doctor's lock, in the transaction that writes the entitlement. Migration `0016`. |
-| `billing.payment_events` | `id`, `provider` (`razorpay` · `revenuecat`), `event_id`, `type`, `doctor_id`, `ref`, `outcome`, `payload` (jsonb), `received_at` | Every webhook event, unique (`provider`, `event_id`): recorded and applied once, in the same transaction. `outcome` says what it did (`granted`, `already`, `extended`, `cancelled`, `ended`, `stale`, `ignored`, `no_doctor`, `unknown_order`, `partial_refund`, `other_payment`, `sandbox`, `unknown_product`, `transferred`, `nothing_to_transfer`, `erased`). **`payload` is not the vendor's body.** It is the adapter's summary of the event, a fixed set of fields named one by one: for the gateway the event, its time, the order, payment, refund and dispute ids, amounts, currency and statuses; for the store the event, environment, store, product, the two transaction ids, period type, times, price, currency and reasons, and for a transfer only how many app users it moved between. Never a contact, email, UPI id, card, bank, notes, app user id, alias, attribute or country: this record is kept after the doctor's account is deleted. Migration `0016`. |
+| `billing.payment_events` | `id`, `provider` (`razorpay` · `revenuecat`), `event_id`, `type`, `doctor_id`, `ref`, `outcome`, `payload` (jsonb), `received_at` | Every webhook event, unique (`provider`, `event_id`): recorded and applied once, in the same transaction. `outcome` says what it did (`granted`, `already`, `extended`, `cancelled`, `ended`, `stale`, `ignored`, `no_doctor`, `unknown_order`, `partial_refund`, `other_payment`, `sandbox`, `unknown_product`, `transferred`, `nothing_to_transfer`, `erased`, `already_other`). **`payload` is not the vendor's body.** It is the adapter's summary of the event, a fixed set of fields named one by one: for the gateway the event, its time, the order, payment, refund and dispute ids, amounts, currency, statuses, the kind of instrument (`method`: upi, card), and a dispute's reason, phase and answer-by day; for the store the event, environment, store, product, the two transaction ids, period type, family sharing, times, price, currency and reasons, and for a transfer only how many app users it moved between. Never a contact, email, UPI id, card, bank, acquirer reference, notes, app user id, alias, attribute or country. This record is kept after the doctor's account is deleted; what then remains about the person is `doctor_id` (here, on `checkouts` and on `entitlements`): a random id that names nobody in SkillRx any more, and that the gateway (in the order's notes) and the store (as its app user id) also hold in their own records. So the kept record is pseudonymous, not anonymous; the privacy text says so. Migration `0016`. |
 
 ## Endpoints
 
@@ -120,28 +120,37 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   minutes, an order can be paid long after it was opened, and a store goes on charging until the person cancels
   there. So billing asks identity (`DirectoryService.exists`) before it takes money or opens a plan:
   - `POST /v1/billing/checkout` makes no order (401).
-  - A payment only **authorised** is never captured (the checkout's result and the status check): the gateway gives
-    back an authorised payment that nobody captures, the order stays as it was and nothing is taken.
+  - A payment only **authorised** is never captured by us (the checkout's result and the status check), and the order
+    stays as it was. The gateway returns an authorised payment that nobody captures after its own window, so the
+    payer's money is held until then. **Before release:** read that window in the Razorpay account, and whether the
+    account captures automatically (then every payment arrives captured, and the next rule applies).
   - A payment already **captured** (automatic capture, or the gateway's webhook) marks the order `paid`, because the
     money did arrive, and opens **no** plan; the event's outcome is `erased` and `PAYMENT_FOR_ERASED_DOCTOR` (an
     error) names the order and the payment so that support refunds it. The refund's webhook then finds the order by
-    its payment and marks it `refunded`.
-  - A store event never opens a **new** subscription for an id that is no doctor (`erased`). A subscription we already
-    hold is still kept true to the store (renewed, cancelled, ended): it is the record of what the store charges, it
-    opens nothing for anybody, and each charge is logged (`PAYMENT_FOR_ERASED_DOCTOR`, a warning).
+    its payment and marks it `refunded`. Another captured payment of an order already paid, for any doctor, is
+    `already_other` and `PAYMENT_SECOND_CAPTURE` (an error): a second charge to refund.
+  - A store event is applied whoever holds the subscription, also for an id that is no doctor: the row is the record
+    of what the store charges, it opens nothing for anybody (nobody can sign in as that id again), and it is what a
+    transfer moves. A subscription first written for such an id has the outcome `erased` instead of `granted`, and
+    every charge for one (purchase, renewal, product change, uncancellation) is logged (`PAYMENT_FOR_ERASED_DOCTOR`,
+    a warning). Whose it is, is the doctor who holds the row (a transfer may have moved it), else the event's.
   - A `TRANSFER` to an id that is no doctor moves nothing (`erased`). From an account that is gone to a living doctor
     it is applied: the person signed up again with the same number, restored their purchases and still pays the store.
+    This is why a purchase that arrives after the account ended is still written (PR #71 review M1): refused, the
+    transfer would have nothing to move, and the person would pay the store with no plan until the next renewal.
   The check is read before the transaction, outside the plan lock. An account that ends in the instant between the
   check and the write still gets its plan row, which nobody can use (signing up again gives a new id); the check is
   read once more after a grant, so that payment is logged for a refund as well.
   Rows of `payment_events` written before this held the vendor's body. None exists outside a developer's machine
-  (staging held no event on 13 Dec 2026 and there is no production yet), so nothing is rewritten.
+  (staging held 0 rows on 13 Dec 2026, counted before and again at this change's deploy, and there is no production
+  yet), so nothing is rewritten.
+  Left for part 2: an account that ends with a plan still running (the screen says so before the doctor asks).
 - Ports, bound at the composition root (`adapters/payments.provider.ts`): `PAYMENTS` (Razorpay when `RAZORPAY_KEY_ID`
   and `RAZORPAY_KEY_SECRET` are set, placeholders counting as unset; the local dev gateway with `DEV_CHECKOUT=true` and
   `APP_ENV=local`; else null) and `STORE_ENTITLEMENTS` (RevenueCat when `REVENUECAT_WEBHOOK_SECRET` is set; else null and
   the store webhook refuses everything). Logged: `CHECKOUT_CREATED`, `ENTITLEMENT_GRANTED`, `PAYMENT_SIGNATURE_INVALID`,
   `PAYMENT_WEBHOOK`, `PAYMENT_WEBHOOK_REFUSED`, `STORE_WEBHOOK`, `STORE_WEBHOOK_REFUSED`, `STORE_PRODUCT_UNKNOWN`,
-  `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`, `PAYMENT_FOR_ERASED_DOCTOR`.
+  `RAZORPAY_ERROR`, `RAZORPAY_WEBHOOK_UNSET`, `DEV_CHECKOUT_ACTIVE`, `PAYMENT_MISMATCH`, `PAYMENT_CAPTURE_FAILED`, `CHECKOUT_RATE_LIMITED`, `PAYMENT_FOR_ERASED_DOCTOR`, `PAYMENT_SECOND_CAPTURE`.
   `env.ts` refuses to boot with `APP_ENV=production` and a `rzp_test_` key id.
 
 ## Clients

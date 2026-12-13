@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { StoreEvent } from '../domain/subscription';
 import type { Entitlements, RecordedEvent } from '../repository/entitlements';
 import { billingConfig } from './config';
@@ -9,12 +9,13 @@ const DOCTOR = '6f1c2b3a-1111-4222-8333-444455556666';
 const OTHER = '7a2d3c4b-2222-4333-8444-555566667777';
 
 /** A fake store that says which write the service chose. */
-function fakeStore() {
+function fakeStore(owner: string | null = null) {
   const calls: string[] = [];
   const recorded: RecordedEvent[] = [];
   const store = {
     record: async (e: RecordedEvent, outcome: string) => (calls.push(`record:${outcome}`), recorded.push(e), 'recorded' as const),
     applyStore: async (e: StoreEvent, plan: string | null, _now: Date, r: RecordedEvent, gone?: boolean) => (calls.push(`apply:${e.doctorId}:${plan}${gone ? ':gone' : ''}`), recorded.push(r), 'granted'),
+    storeOwner: async () => owner,
     transferStore: async (from: string[], to: string) => (calls.push(`transfer:${from.join(',')}>${to}`), 'transferred' as const),
   } as unknown as Entitlements;
   return { store, calls, recorded };
@@ -37,9 +38,9 @@ const event = (over: Partial<StoreEvent>): StoreEvent => ({
   ...over,
 });
 
-/** `gone`: doctor ids whose account no longer exists. */
-function service(appEnv: 'local' | 'staging' | 'production', e: StoreEvent, gone: string[] = []) {
-  const { store, calls, recorded } = fakeStore();
+/** `gone`: doctor ids whose account no longer exists. `owner`: the doctor who holds the event's subscription already. */
+function service(appEnv: 'local' | 'staging' | 'production', e: StoreEvent, gone: string[] = [], owner: string | null = null) {
+  const { store, calls, recorded } = fakeStore(owner);
   const port: StoreEntitlementsPort = { parseWebhook: () => e };
   const directory = { exists: async (id: string) => !gone.includes(id) };
   const s = new WebhooksService(store, billingConfig(undefined), null as never, null, port, { APP_ENV: appEnv }, directory);
@@ -80,6 +81,32 @@ describe('an account that is gone (account deletion, review M1, S7)', () => {
     const s = service('production', event({}), [DOCTOR]);
     await s.run();
     expect(s.calls).toEqual([`apply:${DOCTOR}:monthly:gone`]);
+  });
+  it('whose plan it is decides, not whose id the event carries: one a living doctor holds after a transfer is theirs', async () => {
+    const s = service('production', event({ kind: 'renewal', type: 'RENEWAL' }), [DOCTOR], OTHER);
+    await s.run();
+    expect(s.calls).toEqual([`apply:${DOCTOR}:monthly`]);
+    const held = service('production', event({ kind: 'renewal', type: 'RENEWAL', doctorId: OTHER }), [DOCTOR], DOCTOR);
+    await held.run();
+    expect(held.calls).toEqual([`apply:${OTHER}:monthly:gone`]);
+  });
+  it('each charge for an account that is gone is said in the log; an event that takes no money is not (PR 71 review L5)', async () => {
+    const warned = async (kind: StoreEvent['kind'], gone: string[], owner: string | null = null) => {
+      const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
+      try {
+        await service('production', event({ kind, type: kind.toUpperCase() }), gone, owner).run();
+        return out.mock.calls.map((c) => (JSON.parse(String(c[0])) as { code: string }).code).filter((c) => c === 'PAYMENT_FOR_ERASED_DOCTOR').length;
+      } finally {
+        out.mockRestore();
+      }
+    };
+    expect(await warned('renewal', [DOCTOR])).toBe(1);
+    expect(await warned('purchase', [DOCTOR])).toBe(1);
+    expect(await warned('cancel', [DOCTOR])).toBe(0);
+    expect(await warned('expire', [DOCTOR])).toBe(0);
+    expect(await warned('renewal', [])).toBe(0);
+    // The plan moved to a living doctor: an event still naming the old id is not a charge for nobody (review L2).
+    expect(await warned('renewal', [DOCTOR], OTHER)).toBe(0);
   });
   it('a transfer to an account that is gone moves nothing; from one that is gone to a living doctor it is applied', async () => {
     const transfer = event({ kind: 'transfer', type: 'TRANSFER', doctorId: null, transferredFrom: [DOCTOR], transferredTo: [OTHER] });

@@ -59,7 +59,7 @@ describe('RevenueCat webhook', () => {
       subscriber_attributes: { $email: { value: 'asha@example.com' }, $phoneNumber: { value: '+919876543210' }, $displayName: { value: 'Asha Rao' } },
       country_code: 'IN',
     };
-    const summary = a.parseWebhook(event('RENEWAL', { ...personal, store: 'PLAY_STORE', environment: 'PRODUCTION', transaction_id: 'tx_2', period_type: 'NORMAL', price: 5.99, price_in_purchased_currency: 499, currency: 'INR' }), h)!.summary;
+    const summary = a.parseWebhook(event('RENEWAL', { ...personal, store: 'PLAY_STORE', environment: 'PRODUCTION', transaction_id: 'tx_2', period_type: 'NORMAL', is_family_share: false, price: 5.99, price_in_purchased_currency: 499, currency: 'INR' }), h)!.summary;
     expect(summary).toEqual({
       event: 'RENEWAL',
       environment: 'PRODUCTION',
@@ -68,6 +68,7 @@ describe('RevenueCat webhook', () => {
       originalTransactionId: 'otx_1',
       transactionId: 'tx_2',
       periodType: 'NORMAL',
+      familyShare: false,
       eventAtMs: 1_765_000_001_000,
       purchasedAtMs: 1_765_000_000_000,
       expirationAtMs: 1_796_536_000_000,

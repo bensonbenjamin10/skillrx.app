@@ -10,7 +10,7 @@ const DOCTOR = '6f1c2b3a-1111-4222-8333-444455556666';
  * An order of the doctor's, already settled by `pay_first`, and a gateway holding a second payment of it (authorised
  * unless `held` says otherwise). `alive: false`: the doctor's account no longer exists.
  */
-function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = true, held: 'authorized' | 'captured' = 'authorized', granted: 'already' | 'granted' = 'already') {
+function setup(status: StoredCheckout['status'], alive: boolean | boolean[] = true, held: 'authorized' | 'captured' = 'authorized', granted: 'already' | 'already_other' | 'granted' = 'already') {
   const calls: string[] = [];
   const answers = Array.isArray(alive) ? [...alive] : null;
   const order: StoredCheckout = { orderId: 'order_1', doctorId: DOCTOR, plan: 'monthly', amountPaise: 49_900, currency: 'INR', provider: 'dev', status, paymentId: 'pay_first', createdAt: new Date() };
@@ -65,7 +65,7 @@ describe('an account that is gone (account deletion, review M1)', () => {
     expect(calls).toEqual(['grant:gone']);
   });
   it('says so for a refund: a captured payment for nobody, and an account that ended while its plan was written', async () => {
-    const logged = async (alive: boolean | boolean[], granted: 'already' | 'granted') => {
+    const logged = async (alive: boolean | boolean[], granted: 'already' | 'already_other' | 'granted') => {
       const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
       try {
         await setup('open', alive, 'captured', granted).s.verify(DOCTOR, { orderId: 'order_1', paymentId: 'pay_second', signature: 'sig' });
@@ -78,5 +78,8 @@ describe('an account that is gone (account deletion, review M1)', () => {
     // Alive at the check before the plan was written, gone at the check after it.
     expect(await logged([true, false], 'granted')).toMatchObject([{ code: 'PAYMENT_FOR_ERASED_DOCTOR', orderId: 'order_1', plan: true }]);
     expect(await logged(true, 'granted')).toEqual([]);
+    // A second payment of a paid order that the gateway captured is a second charge, for anybody (PR 71 review L1).
+    expect(await logged(true, 'already_other')).toMatchObject([{ code: 'PAYMENT_SECOND_CAPTURE', orderId: 'order_1' }]);
+    expect(await logged(true, 'already')).toEqual([]);
   });
 });

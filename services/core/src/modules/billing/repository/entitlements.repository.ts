@@ -191,8 +191,10 @@ export class DrizzleEntitlements implements Entitlements {
         .where(and(eq(checkouts.orderId, input.orderId), inArray(checkouts.status, ['open', 'pending', 'failed'])))
         .returning({ orderId: checkouts.orderId });
       if (!flipped.length) {
-        await setOutcome(tx, input.event, 'already');
-        return 'already';
+        // Paid before. By another payment than this one: a second charge of the same order, said so for the refund.
+        const outcome = c.paymentId !== null && c.paymentId !== input.paymentId ? 'already_other' : 'already';
+        await setOutcome(tx, input.event, outcome);
+        return outcome;
       }
       // The account is gone: the money did arrive (the order is paid, so a refund finds it), but no plan opens.
       if (input.doctorGone) {
@@ -271,7 +273,12 @@ export class DrizzleEntitlements implements Entitlements {
     return this.handle.db.transaction(async (tx) => ((await firstTime(tx, event, outcome)) ? 'recorded' : 'duplicate'));
   }
 
-  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent, doctorGone = false): Promise<Applied<string>> {
+  async storeOwner(ref: string): Promise<string | null> {
+    const [r] = await this.handle.db.select({ doctorId: entitlements.doctorId }).from(entitlements).where(and(eq(entitlements.source, 'store'), eq(entitlements.externalRef, ref))).limit(1);
+    return r?.doctorId ?? null;
+  }
+
+  applyStore(event: StoreEvent, plan: string | null, now: Date, record: RecordedEvent, ownerGone = false): Promise<Applied<string>> {
     const doctorId = event.doctorId!;
     const ref = event.ref!;
     return this.handle.db.transaction(async (tx) => {
@@ -287,16 +294,13 @@ export class DrizzleEntitlements implements Entitlements {
         await setOutcome(tx, record, r.why);
         return r.why;
       }
-      // No plan is opened for an account that is gone; one already held is still kept true to the store.
-      if (!row && doctorGone) {
-        await setOutcome(tx, record, 'erased');
-        return 'erased';
-      }
       // Only a TRANSFER moves a plan between doctors: an event naming another doctor never takes it back (review L3).
       if (row) await tx.update(entitlements).set({ ...r.next, updatedAt: now }).where(eq(entitlements.id, row.id));
       else await tx.insert(entitlements).values({ doctorId, ...r.next, updatedAt: now, source: 'store', externalRef: ref, createdAt: now });
-      await setOutcome(tx, record, r.outcome);
-      return r.outcome;
+      // Written for an account that is gone too: it opens nothing for anybody, and a transfer can move it (PR 71 review M1).
+      const outcome = !row && ownerGone ? 'erased' : r.outcome;
+      await setOutcome(tx, record, outcome);
+      return outcome;
     });
   }
 
