@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
 import { SkipLink } from './SkipLink';
+import { APP_PANEL_WIDTH } from './panel';
 import { useAppLayout } from './useLayout';
 
 export interface AppScreenProps {
@@ -24,6 +25,11 @@ export interface AppScreenProps {
   onRefresh?: () => void;
   /** Drawn over the main column's scrolling area, above the tab bar and the web's held island (a `Toast`); it takes no touches outside itself. */
   overlay?: ReactNode;
+  /**
+   * A panel at the right, the window's full height (Plan with Rx beside the Path, boards PlanTablet and PlanWeb): the
+   * page and its island are laid out for the window less the panel. Only where `usePanelFits()`.
+   */
+  panel?: ReactNode;
 }
 
 const web = Platform.OS === 'web';
@@ -74,8 +80,8 @@ function useKeyboardUp(): boolean {
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay }: AppScreenProps) {
-  const l = useAppLayout();
+export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel }: AppScreenProps) {
+  const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   const keyboard = useKeyboardUp();
   const top = l.top;
   const pad = { paddingHorizontal: l.gutter, paddingTop: top };
@@ -153,7 +159,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
     </View>
   );
   const foot = l.nav === 'bar' ? <SafeAreaView edges={['bottom']} style={styles.bar}>{nav('bar')}</SafeAreaView> : keyboard || inScroll ? null : nav('island');
-  return (
+  const screen = (
     <PageFocus.Provider value={focusPage}>
       {web ? (
         // Drawn from the foot up, so the navigation is first in the source and still under the page.
@@ -170,10 +176,23 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
       )}
     </PageFocus.Provider>
   );
+  // Only a page with a panel gets the row: every other screen's tree stays as it was (the web shell's island, its one
+  // [role=main] and the tab layers depend on it). The panel stands outside the page's main.
+  if (!panel) return screen;
+  return (
+    <View style={[styles.root, styles.row]}>
+      {screen}
+      <SafeAreaView style={styles.panel} edges={['top', 'right', 'bottom']}>
+        {panel}
+      </SafeAreaView>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.frame },
+  row: { flexDirection: 'row' },
+  panel: { width: APP_PANEL_WIDTH, backgroundColor: color.surface, borderLeftWidth: 1, borderLeftColor: color.border },
   // A column laid from its foot: the first child in the source is drawn last. Its content still starts at the top.
   footUp: { flexDirection: 'column-reverse', justifyContent: 'flex-end' },
   // The scroller's content with the island in it: the page at the top, the island at the foot of a window it does not fill.
