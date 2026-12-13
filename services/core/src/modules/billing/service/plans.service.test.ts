@@ -26,6 +26,11 @@ describe('plans', () => {
     expect(service.publicPlans()).not.toHaveProperty('storeAvailable');
     expect(JSON.stringify(service.publicPlans())).not.toContain('skillrx_yearly');
   });
+  it('a plan promises only what is built, and never Ask Rx, which is free within its daily count', () => {
+    const { benefits } = new PlansService(billingConfig(undefined), null, null).publicPlans();
+    expect(benefits.length).toBeGreaterThan(0);
+    for (const b of benefits) expect(b).not.toMatch(/\bmocks?\b|\blive\b|\brx\b/i);
+  });
   it('spread the price per month and per day', () => {
     expect(spread(3999, 'year')).toEqual({ perMonthInr: 333, perDayInr: 11 });
     expect(spread(499, 'month')).toEqual({ perMonthInr: 499, perDayInr: 17 });

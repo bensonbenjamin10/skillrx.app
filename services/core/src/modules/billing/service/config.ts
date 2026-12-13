@@ -42,7 +42,9 @@ export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
     { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value', storeProductIds: ['skillrx_yearly'] },
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time', storeProductIds: ['skillrx_monthly'] },
   ],
-  benefits: ['Unlimited notes and questions', 'Every explanation', 'Mocks and live sessions', 'Phone, tablet and web'],
+  // Only what a doctor gets today. Mocks and live sessions are not built, and Ask Rx is free within its daily count, so
+  // neither is listed (website plan, 13 Dec 2026). The final wording is Benson's.
+  benefits: ['Unlimited notes and questions', 'Every explanation', 'Phone, tablet and web'],
   checkout: { name: 'SkillRx', description: 'Unlimited reading on phone, tablet and web' },
 });
 
