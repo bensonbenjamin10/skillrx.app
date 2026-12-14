@@ -159,7 +159,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
-  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, selection });
+  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, selection, say: picked.say });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();

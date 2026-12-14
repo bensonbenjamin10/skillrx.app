@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { BackHandler, Platform } from 'react-native';
 import { useOnline } from '../../network/useOnline';
+import { NoteToast } from '../NoteToast';
 import type { SelectionStore } from '../rx/selectionStore';
 import type { ConceptLinks } from './ConceptLinks';
 import { ConceptPeekBody } from './ConceptPeekBody';
@@ -13,6 +14,7 @@ import { focusBlock, focusQuietly } from './focusPlace';
 import { linkLook, NEW_STANDING, secondButton } from './peek';
 import { ReturnPill } from './ReturnPill';
 import type { TermRect } from './termRect';
+import { useConceptCard, type SayInSlot } from './useConceptCard';
 
 /**
  * The peek is gone before anything moves: iOS drops a screen pushed while a modal is still going (its sheet says when,
@@ -30,6 +32,8 @@ const SHEET_FROM = 0.4;
 const SHEET_TALL = 440;
 /** Where that term then sits: this far under the top of the note's view. */
 const UNDER_BAR = 16;
+/** Save as card's line in the peek stands this far under what is above it (the body's own gap). */
+const TOAST_GAP = { marginTop: 12 };
 
 interface Measurable {
   measureInWindow?: (cb: (x: number, y: number, width: number, height: number) => void) => void;
@@ -46,6 +50,8 @@ interface Input {
   ids: readonly string[];
   /** The doctor's selection: while its pill is up the way back gives it the slot (one pill at a time). */
   selection: { store: SelectionStore };
+  /** The reader's slot over the foot of the note: a Save as card line still up when the peek closes goes on there. */
+  say: SayInSlot;
 }
 
 /** A place on the way back within this note: the scroll she was at, and her block if the note has since moved. */
@@ -63,7 +69,7 @@ interface Place {
  * moment, and that note's pill names this one; Back there returns here, where she was. "Go to section" stays in this
  * note and its pill reads "Back to where you were" (Android's Back does the same). The way back holds up to five places.
  */
-export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Input): { links: ConceptLinks; overlay: ReactNode; pill: ReactNode } {
+export function useConceptPeek({ topic, state, pos, meter, ids, selection, say }: Input): { links: ConceptLinks; overlay: ReactNode; pill: ReactNode } {
   const { current, scrollRef, scrollTo, scrollBy, scrollY } = pos;
   const params = useLocalSearchParams<{ at?: string; from?: string; depth?: string }>();
   const phone = useSheetLayout().kind === 'sheet';
@@ -131,7 +137,9 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
 
   const shown = open ?? last;
   const peek = shown ? peeks.get(shown.slug) : undefined;
-  const mine = peek ? (standing.get(peek.slug) ?? NEW_STANDING(peek.slug)) : null;
+  const card = useConceptCard({ open: !!open, say });
+  const had = peek ? (standing.get(peek.slug) ?? NEW_STANDING(peek.slug)) : null;
+  const mine = had ? { ...had, carded: card.carded(had) } : null;
   // A section of this note past where today's free reading cut it is not drawn: it opens tomorrow.
   const pastCut = !!peek?.here && meter.readable !== null && !(ids.indexOf(peek.home.block) <= meter.readable && ids.includes(peek.home.block));
   const button = peek && mine ? secondButton(peek, mine, online, pastCut) : null;
@@ -186,7 +194,10 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
     return () => sub.remove();
   }, [here.length, goBack]);
 
-  const body = peek && mine && button ? <ConceptPeekBody peek={peek} standing={mine} button={button} wide={!phone} keys={Platform.OS === 'web' && !phone} actions={{ onClose: close, onSecond: second, onPlans: plans }} /> : null;
+  const { save: saveCard, busy } = card;
+  const save = useMemo(() => (peek && mine ? { saved: mine.carded, busy: busy === peek.slug, onPress: () => saveCard(peek.slug) } : undefined), [peek, mine?.carded, busy, saveCard]);
+  const toast = <NoteToast line={card.line} onDone={card.done} style={TOAST_GAP} />;
+  const body = peek && mine && button ? <ConceptPeekBody peek={peek} standing={mine} button={button} wide={!phone} keys={Platform.OS === 'web' && !phone} toast={toast} actions={{ onClose: close, onSecond: second, onPlans: plans, save }} /> : null;
   const overlay = phone ? (
     <ConceptPeekSheet open={!!open && !!body} onClose={close}>{body}</ConceptPeekSheet>
   ) : (

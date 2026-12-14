@@ -94,6 +94,12 @@ describe('opening a note at a recall card (R1-07 "Open in note")', () => {
     expect(blockFor(t, 'q', shown)).toBe('b1');
     expect(blockFor(t, 'q2', shown)).toBe('bc');
   });
+  it('a concept card where its concept is taught in this note', () => {
+    const slug = (t as { topic: { slug: string } }).topic.slug;
+    const c = { ...t, concepts: [{ slug: 'gca', home: { topic: slug, block: 'h2' } }, { slug: 'far', home: { topic: 'other', block: 'b1' } }] } as unknown as TopicRead;
+    expect(blockFor(c, 'gca', shown)).toBe('h2');
+    expect(blockFor(c, 'far', shown)).toBeNull();
+  });
   it('nothing shown at the doctor’s depth, or an unknown source: null (the saved place)', () => {
     expect(blockFor(t, 'c1', ['h1', 'b1'])).toBeNull();
     expect(blockFor(t, 'nope', shown)).toBeNull();

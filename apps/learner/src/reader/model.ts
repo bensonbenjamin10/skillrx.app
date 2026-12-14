@@ -110,6 +110,8 @@ export function blockFor(topic: TopicRead, sourceId: string, shown: readonly str
     topic.cards.find((c) => c.id === sourceId)?.sourceBlockId,
     ...(q?.teaches ?? []),
     ...topic.blocks.filter((b) => (b.type === 'question' && b.questionId === sourceId) || (b.type === 'case' && b.steps.some((s) => s.questionId === sourceId))).map((b) => b.id),
+    // A concept's card opens its note where the concept is taught (R1-20b: its source id is the concept's slug).
+    topic.concepts?.find((c) => c.slug === sourceId && c.home.topic === topic.topic.slug)?.home.block,
   ];
   return candidates.find((id): id is string => !!id && shown.includes(id)) ?? null;
 }
