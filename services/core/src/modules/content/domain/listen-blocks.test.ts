@@ -176,7 +176,7 @@ describe('Listen: what each block says', () => {
     // Prompts and the presentation are never marked.
     for (const i of xs.slice(0, 3)) expect(i).not.toHaveProperty('reveals');
     // A question the note does not have asks nothing, so its reveal is held like a step with no question.
-    const lost = items({ ...EXAMPLES.case, id: 'b-case2', steps: [{ id: 's9', prompt: 'And now?', questionId: 'q-none', reveal: 'Biopsy.' }] });
+    const lost = items({ type: 'case', id: 'b-case2', presentation: 'A fever.', steps: [{ id: 's9', prompt: 'And now?', questionId: 'q-none', reveal: 'Biopsy.' }] });
     expect(spoken(lost).slice(-2)).toEqual([LISTEN_REVEAL_CUE, 'Biopsy.']);
     expect(lost.at(-1)).toMatchObject({ reveal: true });
   });
