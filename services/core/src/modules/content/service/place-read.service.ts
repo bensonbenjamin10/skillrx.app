@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import type { Block } from '@skillrx/contracts';
+import type { Block, TopicDocument } from '@skillrx/contracts';
+import { INK_PRINT_SCHEME, type InkBlock, inkBlocks as inkBlocksOf, inkLayout } from '../domain/ink-print';
+import { liveOf } from '../domain/model';
 import { placeWords, type Selection } from '../domain/grounding-places';
 import { TOPICS, type Topics } from '../repository/topics';
 
@@ -17,6 +19,24 @@ export type PlaceAnswer = { ok: true; print: string | null } | { ok: false };
  */
 export const printOf = (words: string): string => `v1:${createHash('sha256').update(words).digest('hex').slice(0, 32)}`;
 
+/** The ink print of a block (`b1:`, see domain/ink-print.ts); pinned by ink-print.test.ts. */
+const inkPrinter = (layout: unknown): string => `${INK_PRINT_SCHEME}:${createHash('sha256').update(JSON.stringify(layout)).digest('hex').slice(0, 32)}`;
+export const inkPrintOf = (block: Block, doc: Pick<TopicDocument, 'questions'>): string => inkPrinter(inkLayout(block, doc));
+/** Every block of a document with its ink print, by id. */
+export const inkBlocks = (doc: TopicDocument): Map<string, InkBlock> => inkBlocksOf(doc, inkPrinter);
+
+/**
+ * What the ink of a doctor needs of blocks (R1-24): for the version she wrote on (by default the live one). `at.known`:
+ * that version was published and signed off (live, since replaced, or withdrawn); a draft or a version never made is
+ * not one ink is accepted against. `liveVersion`: null while the note is withdrawn (her ink is still accepted against
+ * the version she names, Pen plan v2.1 N-M2). A block the version does not have is left out. No text crosses.
+ */
+export interface InkBlocksAnswer {
+  liveVersion: number | null;
+  at: { version: number; known: boolean };
+  blocks: Map<string, InkBlock>;
+}
+
 /**
  * What the learning context may know of a live note to keep a doctor's highlights (R1-51): whether the note has a
  * place, and a fingerprint of the words there. No note text crosses this seam, so nothing here is reading and the
@@ -26,6 +46,26 @@ export const printOf = (words: string): string => `v1:${createHash('sha256').upd
 @Injectable()
 export class PlaceReadService {
   constructor(@Inject(TOPICS) private readonly topics: Topics) {}
+
+  /**
+   * The blocks `ids` of the note at `version` (left out: the live one), each with its type, its ink print, its section
+   * and the block before it. Null when the note was never published, or when no version is named and none is live.
+   * Only the version asked is read.
+   */
+  async inkBlocks(slug: string, ids: readonly string[], version?: number): Promise<InkBlocksAnswer | null> {
+    const state = await this.topics.find(slug);
+    const published = (state?.versions ?? []).filter((v) => v.status === 'published' && v.signOff);
+    if (!published.length) return null;
+    const live = liveOf(state);
+    const liveVersion = live?.signOff ? live.version : null;
+    const want = version ?? liveVersion;
+    if (want === null) return null;
+    const then = published.find((v) => v.version === want);
+    const doc = then ? await this.topics.document(then.id) : null;
+    if (!doc) return { liveVersion, at: { version: want, known: false }, blocks: new Map() };
+    const all = inkBlocks(doc);
+    return { liveVersion, at: { version: want, known: true }, blocks: new Map(ids.flatMap((id) => (all.has(id) ? [[id, all.get(id)!] as const] : []))) };
+  }
 
   /** Null: the note is not live. Otherwise the live version and, for each place asked, in order, what the note has there. */
   async places(slug: string, asks: readonly PlaceAsk[]): Promise<{ version: number; places: PlaceAnswer[] } | null> {

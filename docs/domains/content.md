@@ -345,6 +345,20 @@ through content's exported service (R1-23 part 3).
   `place(block, part, quote)`: the part, table cell and character range of a quote in a block
   (`domain/grounding-places.ts`). Null when the note is not live or the anchor is not a block, part, cell or range
   this doctor is shown. `liveVersion(slug)` reads the version number without the document.
+- **What ink needs of blocks (R1-24b, Pen plan v2.1).** `PlaceReadService.inkBlocks(slug, ids, version?)` gives, for
+  the version a doctor wrote on (left out: the live one), each asked block that version has: its type, its section
+  (level-1 heading id, '' before the first), the block before it, and its ink print. Any published, signed-off version
+  counts, live, since replaced, or while the note is withdrawn (`liveVersion: null`), so her queued ink is kept; a
+  draft, a discarded draft or a version never made is `known: false`; null only for a note never published. No text
+  crosses. The print (`domain/ink-print.ts`, scheme `b1:` + 32 hex of sha256) projects only what the reader draws, as
+  an allow-list: drawn words with bold and italic in order (parts, cells, items, steps, nodes), a heading's level, a
+  list's style, a table's columns, caption and row headers, the question words a question block or case step shows; a
+  picture's file hash and size (and a labelled picture's label ids and places); a video's pin, title, length,
+  chapters and source line; a lesson's card at rest. Never a page, depth, concept/go/play link, id, source of a
+  picture, alt, caption of a picture, listen line, default switch, a heading's minutes or a lesson's reason. A test
+  walks every block schema and fails on a key named neither drawn nor not drawn, or a drawn key with a default.
+  Pinned in `service/ink-print.test.ts` on the v2 sample note and on the note stored as v1 (read upgraded; identical
+  blocks print the same): a change of projection is a new scheme read beside `b1`.
 
 ## The import format (authoring spec)
 

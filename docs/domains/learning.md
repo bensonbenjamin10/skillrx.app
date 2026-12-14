@@ -595,6 +595,18 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   with a new mark id and a new batch id. A pen mark answered `noteChanged` stays free ink in the app. Still 60 calls a
   minute (20 marks a call): the weighted cost of the Pen plan (v2.1, N-M6) comes with ink's sync (R1-24b, part 5),
   and the pen app's offline flush waits for it.
+- **Ink and typed notes, contract (R1-24b, R1-24c; Pen plan v2.1; served in parts 4 to 6).** `contracts/src/ink.ts`,
+  `ink-codec.ts`, `section-notes.ts`. A stroke belongs to one block and is added by a change with the app's id; a
+  change adds (with the frame it was written in: column width, text scale, platform, layout version, device), erases,
+  hides word marks or keeps dimmed strokes where the block is now; Undo and Redo send the change again with the next
+  `step` (highest wins), so queued and out-of-order changes settle the same way. Points travel as one strict
+  base64url string per stroke (format byte, zigzag-delta varints, first point absolute, 1 to 2,000 points, bounds
+  checked as read); the server re-encodes what it keeps. `px` ink (text, tables, algorithms) shows in place only at
+  its frame, else as a card beside its section; `box` ink (pictures) scales. A stroke whose block changed since
+  (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Every change names its
+  note, an Undo too. Replies are read leniently (an older build skips a stroke it cannot draw). Limits per note per doctor:
+  1,500 strokes and 300,000 points that show. Typed notes: plain text per section, 1 to 2,000 characters, 200 a note
+  (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
