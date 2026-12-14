@@ -530,7 +530,10 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
     out when there are none (an empty list is refused, so one meaning has one hash). And none that is the printed name
     of the note's chapter again: Find reads that name already and words the row "In Ch 130 · Infectious Arthritis",
     which another name would turn into "Also called …". Only content knows the chapter, so this one is checked where
-    the pages are (rule 9), when the note is validated, imported or replaced (`placement.ts`). They are part
+    the pages are (rule 9), when the note is validated, imported or replaced and again at sign-off (`placement.ts`).
+    So a draft written before a contents import renamed its chapter can be refused at sign-off with a message that
+    names the alias to take out. A note already live is not looked at again (the contents import does not warn of
+    it): its row reads "Also called …" until it is next imported. They are part
     of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
     moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 
@@ -561,8 +564,11 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   `BookMap` (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with
   the part and section it sits in (null: in none) and its pages, and each chapter's live notes with their other names
   (`aliases`). `tocOfBook(map)` is exactly what `liveMap` answers, so one read serves the Library and the planner.
-  Three queries whatever the size of the book (`Catalogue.toc`, which now also reads each chapter's part and section
-  number, and `Catalogue.parts`).
+  A fixed number of queries whatever the size of the book: six (the books, then `Catalogue.toc`'s four, which now
+  also read each chapter's part and section number, then `Catalogue.parts`), seven while old versions' summaries are
+  still being filled. A chapter saved without a last page (the admin's route allows it) is answered as ending where
+  the next chapter begins (`lastPage`), the rule a contents file is read by, so only the book's last chapter is ever
+  open-ended.
 - The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
   null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's

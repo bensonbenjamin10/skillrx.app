@@ -48,11 +48,11 @@ describe('the admin’s try of the Library’s Find box', () => {
     expect(facts).toMatchObject({
       Book: "Harrison's Principles of Internal Medicine, 21e",
       'Read as': 'words',
-      'Parts by name': 'Part 5 Infectious Diseases',
-      'Sections by name': 'Part 5 § 2 Clinical Syndromes: Community-Acquired Infections',
+      Parts: 'Part 5 Infectious Diseases',
+      Sections: 'Part 5 § 2 Clinical Syndromes: Community-Acquired Infections',
       'In the book': '5 chapters, 3 live notes',
     });
-    expect(card.summary).toBe('Find gives 1 note and 1 chapter with no note for “infect”, and matches 1 part and 1 section by name.');
+    expect(card.summary).toBe('Find gives 1 note and 1 chapter with no note for “infect”, and lists 1 part and 1 section.');
     // Both were found by a printed chapter name: one group, in book order, with or without a note.
     expect(table('infect')).toEqual([
       ['Chapter, no note yet', 'Ch 128', 'Infective Endocarditis', 'Part 5', 'Nearest note: Community-acquired pneumonia'],
@@ -65,7 +65,8 @@ describe('the admin’s try of the Library’s Find box', () => {
     const page = foundCard(contents, 'p 2300');
     expect(page.view.facts!.find((f) => f.label === 'Read as')!.value).toBe('page 2300');
     expect(page.view.table!.rows).toEqual([['Note', 'Ch 310', 'Acute kidney injury', 'Part 9', '—']]);
-    expect(foundCard(contents, 'part 9').view.facts!.find((f) => f.label === 'Parts by name')!.value).toBe('Part 9 Disorders of the Kidney and Urinary Tract');
+    const part = foundCard(contents, 'part 9');
+    expect(Object.fromEntries(part.view.facts!.map((f) => [f.label, f.value]))).toMatchObject({ 'Read as': 'a part number', Parts: 'Part 9 Disorders of the Kidney and Urinary Tract' });
   });
 
   it('looks inside one part when asked, and says plainly when there is nothing', () => {

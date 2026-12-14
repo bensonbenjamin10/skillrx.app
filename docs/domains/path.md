@@ -740,11 +740,13 @@ chapter sits in a part, a number past the last); a part number that is not plain
 on the three routes other than Home, a subject with nothing published.
 
 **One read of the book for each request.** The service asks content once for the whole book (`TopicMapService.liveBook`:
-the book `liveMap` would choose, with its parts, sections and every chapter; three queries), derives the planner's
+the book `liveMap` would choose, with its parts, sections and every chapter; six queries), derives the planner's
 map from that same read (`tocOfBook`, the chapters that have notes) and hands it to `LaidPlanService.lay`, so "today",
 every minute and every plan week are the ones Today and the Path answer; then asks learning for the doctor's shelf in
-this book. The number of queries does not grow with the book. `contents` reads nothing of the doctor's once the
-subject is known.
+this book. The number of queries does not grow with the book (a whole Home is about a dozen, none made twice).
+`contents` reads nothing of the doctor's once the subject is known. A chapter with no last page stored is answered
+as ending where the next begins, so `pages.to` is null only for the book's last chapter in every book, imported or
+typed in by hand.
 
 The book is the one with live notes, as in the Library today: a subject whose book has contents but no note
 published yet answers `book: null` on Home (with `elsewhere`), and its other three routes are NOT_FOUND.

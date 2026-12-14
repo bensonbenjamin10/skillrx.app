@@ -6,6 +6,9 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { REVIEWED } from '../src/modules/content/service/reviewed-contents';
+import { ApiCallError, type ApiCaller } from '../src/modules/ops/service/mcp-api';
+import { LIBRARY_TOOLS } from '../src/modules/ops/service/mcp-tools/library.tools';
+import type { ReadTool } from '../src/modules/ops/service/mcp-tool-types';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -76,6 +79,9 @@ const contents = async (token = doctor, subject = 'own') => LibraryContents.pars
 const states = async (token = doctor, subject = 'own') => Object.fromEntries(LibraryStates.parse((await get(`${subject}/states`, token)).states).notes.map((n) => [n.slug, n]));
 const place = (slug: string, blockId: string) => call('PUT', `/v1/learning/topics/${slug}/position`, { blockId, at: new Date().toISOString(), sentAt: new Date().toISOString() });
 const BLOCKS = (fixture.blocks as Json[]).map((b) => b.id as string);
+/** The admin connector's tool, run as it runs: over the real routes, here with the doctor's own session. */
+const api: ApiCaller = { call: async (req) => (({ status, json }) => ({ status, body: json }))(await call(req.method as Method, req.path, req.body)) };
+const tryFind = (input: { q: string; subject?: string; part?: number }) => (LIBRARY_TOOLS[0] as ReadTool).run({ api, doctorId: '' }, input);
 
 beforeAll(async () => {
   await runMigrations(url);
@@ -122,11 +128,16 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
       expect([r.status, r.json.error.code], path).toEqual([404, 'NOT_FOUND']);
     }
     expect((await call('GET', `${L}/not-a-subject/home`)).status).toBe(404);
+    // The admin's tool says the same, in the route's own words.
+    const refused = await tryFind({ q: 'pneumonia' }).catch((e: unknown) => e);
+    expect(refused).toBeInstanceOf(ApiCallError);
+    expect([(refused as ApiCallError).code, (refused as ApiCallError).message]).toEqual(['NOT_FOUND', 'Nothing is published for this subject yet.']);
   });
 
   it('a book whose contents were never imported is one untitled part, 0, holding every chapter saved so far', async () => {
     const put = (n: number, body: Json) => call('PUT', `${A}/books/${book}/chapters/${n}`, body, admin);
-    expect((await put(126, { title: 'Pneumonia (as typed)', pages: { from: 1009, to: 1019 }, part: 'Infectious diseases' })).status).toBe(200);
+    // The admin's route lets a chapter be saved without its last page: this one is.
+    expect((await put(126, { title: 'Pneumonia (as typed)', pages: { from: 1009 }, part: 'Infectious diseases' })).status).toBe(200);
     expect((await put(310, { title: 'Acute kidney injury (as typed)', pages: { from: 2296, to: 2308 } })).status).toBe(200);
     await publish(CAP, 126, 'Community-acquired pneumonia', { from: 1009, to: 1019 }, ['CAP']);
     await publish(AKI, 310, 'Acute kidney injury', { from: 2296, to: 2308 }, ['AKI', 'acute renal failure']);
@@ -141,6 +152,11 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     expect(c.parts).toEqual([]);
     expect(c.chapters.map((x) => [x.number, x.part, x.section])).toEqual([[126, 0, null], [310, 0, null]]);
     expect(c.hash).toBe(h.contentsHash);
+    // The chapter saved without a last page ends where the next begins, on every read; the last one's is as saved.
+    expect(c.chapters.map((x) => x.pages)).toEqual([{ from: 1009, to: 2295 }, { from: 2296, to: 2308 }]);
+    expect(p.chapters.map((x) => x.pages)).toEqual([{ from: 1009, to: 2295 }, { from: 2296, to: 2308 }]);
+    expect(p.chapters[0]!.notes[0]!.chapter).toEqual({ number: 126, title: 'Pneumonia (as typed)', pages: { from: 1009, to: 2295 } });
+    expect(findInLibrary(c, 'p 2000').rows).toEqual([{ kind: 'note', slug: CAP, chapter: 126, part: 0, also: null, inChapter: false }]);
   });
 
   it('once the admin imports the book’s contents: twenty parts in book order, 492 chapters, and the same notes in their parts', async () => {
@@ -244,6 +260,16 @@ describe('a resident opens the Library of a whole book: Home, a part, Find’s c
     expect(found('ch 128').rows).toEqual([{ kind: 'note', slug: IE, chapter: 128, part: 5, also: null, inChapter: false }]);
     expect(found('pneumonia').rows[0]).toMatchObject({ kind: 'note', slug: CAP });
     expect(found('p 2300')).toMatchObject({ kind: 'page', page: 2300, rows: [{ kind: 'note', slug: AKI, chapter: 310 }] });
+
+    // The admin's tool reads the same route and runs the same rule: its card is these rows, in this order.
+    const card = await tryFind({ q: 'renal failure' });
+    expect(card.view.table!.rows).toEqual([
+      ['Note', 'Ch 310', 'Acute kidney injury', 'Part 9', 'Also called acute renal failure'],
+      ['Chapter, no note yet', 'Ch 313', 'Transplantation in the Treatment of Renal Failure', 'Part 9', 'Nearest note: Acute kidney injury'],
+    ]);
+    expect(card.data).toMatchObject({ contentsHash: c.hash });
+    expect((await tryFind({ q: 'pneumonia', part: 9 })).view.title).toBe('Nothing found for “pneumonia”');
+    expect((await tryFind({ q: 'pneumonia', subject: 'obgyn' })).view.table!.rows[0]).toEqual(['Note', 'Ch 126', 'Community-acquired pneumonia', 'Part 5', '—']);
   });
 
   it('her states move as she reads: part-way is Continue with the minutes left; finished is Read with her score; today moves on', async () => {

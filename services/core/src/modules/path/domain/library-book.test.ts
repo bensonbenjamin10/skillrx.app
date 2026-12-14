@@ -41,7 +41,7 @@ const book = (edit: (b: BookMap) => void = () => undefined): BookMap => {
 const subject = { id: 'general-medicine', name: 'General Medicine', textbook: "Harrison's 21e" };
 const entry = (slug: string, e: Partial<ShelfEntry>): ShelfEntry => ({ slug, finishedAt: null, readFraction: null, placedAt: null, checksAnswered: 0, checksRight: 0, ...e });
 type Finish = { slug: string; date: string; readingSeconds: number | null };
-const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[] } = {}): BookInput => {
+const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; book?: BookMap; today?: string; first?: string[]; off?: string[] } = {}): BookInput => {
   const b = o.book ?? book();
   return {
     subject,
@@ -52,6 +52,7 @@ const input = (o: { shelf?: ShelfEntry[]; finished?: Finish[]; own?: boolean; bo
     plan: plan({
       topics: topicsOf(tocOfBook(b)), tasterSlug: 'cap', segment: 'resident', dailyMinutes: 30, start: '2026-12-10', today: o.today ?? '2026-12-10', finished: o.finished ?? [],
       ...(o.first ? { firsts: [{ from: '2026-12-10', slugs: new Set(o.first) }] } : {}),
+      ...(o.off ? { set: new Map(o.off.map((date) => [date, 0] as const)) } : {}),
     }),
     shelf: o.shelf ?? [],
   };
@@ -84,6 +85,19 @@ describe('the Library at full-book scale: Home', () => {
     expect(later.today).toMatchObject({ slug: 'aki', part: 2 });
     expect(later.parts.map((p) => [p.today, p.counts.read, p.counts.highYieldRead])).toEqual([[false, 3, 2], [true, 0, 0], [false, 0, 0]]);
     expect(later.counts).toMatchObject({ notes: 4, read: 3, highYield: 3, highYieldRead: 2 });
+  });
+
+  it('on a day she set off nothing is today’s: no strip on Home, no part marked, no note in state today', () => {
+    const i = input({ off: ['2026-12-10'] });
+    expect(i.plan.status).toBe('dayOff');
+    const h = homeFrom(i, HASH);
+    expect(h.today).toBeNull();
+    expect(h.parts.map((p) => p.today)).toEqual([false, false, false]);
+    expect(partFrom(i, 1)!.today).toBeNull();
+    expect(statesFrom(i).notes.map((n) => n.state)).toEqual(['new', 'new', 'new', 'new']);
+    // What the day off pushed back is still on her plan, and "Where you stand" lists it from the first note on.
+    expect(h.stand.slugs).toEqual(['cap', 'hap', 'aki']);
+    expect(partFrom(i, 1)!.chapters[1]!.notes[0]).toMatchObject({ slug: 'cap', state: 'new', planWeek: 1 });
   });
 
   it('Continue reading is the part-read note whose place was saved last; a finished one never is', () => {
@@ -127,8 +141,15 @@ describe('the Library at full-book scale: Home', () => {
     expect(partFrom(input({ book: loose }), 1)).toBeNull();
   });
 
-  it('a chapter added one at a time after an import sits in part 0, listed last', () => {
-    const mixed = book((b) => b.chapters.push({ ...chapter(8, 'An appendix of ours', null, null, topic('appendix', 'Our appendix')), part: null }));
+  it('a chapter saved by hand that the contents file does not hold sits in part 0, listed last, and Find still has its contents', () => {
+    // As content answers such a book: the file's open-ended last chapter is no longer the last, so it ends where the stray one begins.
+    const mixed = book((b) => {
+      b.chapters[6]!.pages.to = 79;
+      b.chapters.push({ ...chapter(8, 'An appendix of ours', null, null, topic('appendix', 'Our appendix')), part: null, pages: { from: 80, to: null } });
+    });
+    const c = LibraryContents.parse({ hash: HASH, ...contentsFrom(mixed) });
+    expect(c.chapters.slice(-2).map((x) => [x.number, x.part, x.pages])).toEqual([[7, 3, { from: 70, to: 79 }], [8, 0, { from: 80, to: null }]]);
+    expect(findInLibrary(c, 'appendix').rows).toEqual([{ kind: 'note', slug: 'appendix', chapter: 8, part: 0, also: null, inChapter: false }]);
     expect(homeFrom(input({ book: mixed }), HASH).parts.map((p) => [p.number, p.title, p.counts.notes])).toEqual([[1, 'Infectious Diseases', 3], [2, 'Disorders of the Kidney', 1], [3, 'Neurologic Disorders', 0], [0, null, 1]]);
     expect(partFrom(input({ book: mixed }), 0)!.chapters.map((c) => c.number)).toEqual([8]);
   });

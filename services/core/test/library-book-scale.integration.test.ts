@@ -141,8 +141,13 @@ beforeAll(async () => {
 }, 120_000);
 
 afterAll(async () => {
-  // Leave no live Obstetrics note behind for the suites that follow in this database.
-  if (sql) await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug like ${`ls-${run}-%`}`;
+  // Leave no live Obstetrics note behind for the suites that follow in this database, and take the copies away
+  // again: they are scaffolding no route wrote (the one real note stays, withdrawn).
+  if (sql) {
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug like ${`ls-${run}-%`}`;
+    await sql`delete from content.topic_versions where topic_id in (select id from content.topics where slug like ${`ls-${run}-%`} and slug <> ${seed})`;
+    await sql`delete from content.topics where slug like ${`ls-${run}-%`} and slug <> ${seed}`;
+  }
   await app?.close();
   await sql?.end();
 });

@@ -39,7 +39,7 @@ export function foundCard(contents: LibraryContents, q: string, part?: number): 
   return {
     summary: nothing
       ? `Find gives nothing for “${q}”${within} (read as ${READ_AS[found.kind]}).`
-      : `Find gives ${plural(notes, 'note')} and ${plural(found.rows.length - notes, 'chapter')} with no note for “${q}”${within}${found.parts.length || sections.length ? `, and matches ${plural(found.parts.length, 'part')} and ${plural(sections.length, 'section')} by name` : ''}.`,
+      : `Find gives ${plural(notes, 'note')} and ${plural(found.rows.length - notes, 'chapter')} with no note for “${q}”${within}${found.parts.length || sections.length ? `, and lists ${plural(found.parts.length, 'part')} and ${plural(sections.length, 'section')}` : ''}.`,
     view: {
       kind: 'card',
       title: nothing ? `Nothing found for “${q}”` : `Find: “${q}”`,
@@ -48,8 +48,8 @@ export function foundCard(contents: LibraryContents, q: string, part?: number): 
         { label: 'Book', value: `${contents.book.title}, ${contents.book.edition}` },
         { label: 'Read as', value: found.kind === 'page' && found.page !== null ? `page ${found.page}` : READ_AS[found.kind] },
         ...(part === undefined ? [] : [{ label: 'Inside', value: `${partName(part)}${partTitle.get(part) ? ` · ${partTitle.get(part)}` : ''}` }]),
-        { label: 'Parts by name', value: found.parts.map((n) => `Part ${n} ${partTitle.get(n) ?? ''}`.trim()).join('; ') || '—' },
-        { label: 'Sections by name', value: sections.join('; ') || '—' },
+        { label: 'Parts', value: found.parts.map((n) => `Part ${n} ${partTitle.get(n) ?? ''}`.trim()).join('; ') || '—' },
+        { label: 'Sections', value: sections.join('; ') || '—' },
         { label: 'In the book', value: `${plural(contents.chapters.length, 'chapter')}, ${plural(contents.notes.length, 'live note')}` },
       ],
       table: { columns: ['Kind', 'Chapter', 'Name', 'Part', 'Why'], rows: rows.slice(0, CARD_ROWS) },
@@ -69,13 +69,13 @@ const tryLibraryFind = readTool({
     'Shows what the Library’s Find box lists for what a doctor types: a note’s name or another name for it (“AKI”), a printed chapter name, “ch 128”, “p 2300” or “part 5”. It runs the app’s own rule over the book’s contents as the app reads them, so the rows and their order are the app’s. Leave subject out for the book of your own subject, or give a specialty id (list_onboarding_options) to read another subject’s book; give part to look inside one part only. Use it to check that a note is found by the names doctors use before or after it is signed off (a name takes effect when its note is published).',
   capability: 'content.read',
   tier: 'read',
-  input: z.object({ q: z.string().trim().min(1).max(80), subject: z.string().trim().min(1).max(80).optional(), part: z.number().int().min(0).max(999).optional() }),
+  input: z.object({ q: z.string().trim().min(1).max(80), subject: z.string().trim().min(1).max(60).optional(), part: z.number().int().min(0).max(999).optional() }),
   async run({ api }, input) {
     const r = await callJson<LibraryContentsResponse>(api, { method: 'GET', path: `/v1/library/subjects/${seg(input.subject ?? LIBRARY_OWN_SUBJECT)}/contents` });
     if (!r.contents)
       return {
-        summary: 'You have not finished onboarding in the app, so you have no Library to look in yet.',
-        view: { kind: 'card', title: 'No Library yet', tone: 'warn', notes: ['Finish onboarding in the app as this admin (segment, goal and daily time), then try again. To read another subject’s book you still need a plan of your own.'] },
+        summary: 'You have no plan in the app yet, so you have no Library to look in.',
+        view: { kind: 'card', title: 'No Library yet', tone: 'warn', notes: ['The Library opens once you have a plan: finish onboarding in the app as this admin (segment, goal and daily time), or set a goal the app can plan. You need one of your own even to read another subject’s book.'] },
         data: r,
       };
     return foundCard(r.contents, input.q, input.part);

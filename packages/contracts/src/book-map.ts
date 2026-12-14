@@ -31,8 +31,9 @@ export interface BookMap {
 }
 
 /**
- * The planner's map of the same book: only the chapters that have a live note, exactly as content's `liveMap`
- * answers it. So a screen that reads the whole book lays the same plan as Today and the Path, from one read.
+ * The planner's map of the same book: only the chapters that have a live note, as content's `liveMap` answers it
+ * (but for a last page content filled in for a chapter saved without one, which no plan reads). So a screen that
+ * reads the whole book lays the same plan as Today and the Path, from one read.
  */
 export function tocOfBook(map: BookMap): BookToc {
   return {

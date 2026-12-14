@@ -68,6 +68,10 @@ export class ReaderService {
   /**
    * The whole book for the Library at full-book scale (R1-95): its parts and sections, every chapter with or without
    * a live note, and the live notes with their other names. One query more than `toc` (the parts and sections).
+   *
+   * A chapter saved without a last page (the admin's route allows it) ends where the next one begins, the rule a
+   * contents file is read by; only the book's last chapter stays open-ended. So "null: the last chapter" holds for
+   * every book, imported or typed in by hand.
    */
   async map(slug: string): Promise<BookMap> {
     const t = await this.catalogue.toc(slug);
@@ -75,15 +79,18 @@ export class ReaderService {
     return {
       book: { slug: t.book.slug, title: t.book.title, edition: t.book.edition, shortLabel: t.book.shortLabel, specialtyId: t.book.specialtyId },
       parts: await this.catalogue.parts(t.book.id),
-      chapters: t.chapters.map((c) => ({
+      chapters: t.chapters.map((c, at) => ({
         number: c.number,
         title: c.title,
         part: c.part,
         partNumber: c.partNumber,
         sectionNumber: c.sectionNumber,
-        pages: { from: c.pageFrom, to: c.pageTo },
+        pages: { from: c.pageFrom, to: lastPage(c, t.chapters[at + 1]) },
         topics: c.topics.map((t) => ({ ...t, reviewedAt: t.reviewedAt?.toISOString() ?? null, liveSince: t.liveSince?.toISOString() ?? null })),
       })),
     };
   }
 }
+
+/** A chapter's last page: as stored; else the page before the next chapter starts (never before its own first); null for the last chapter. */
+export const lastPage = (c: { pageFrom: number; pageTo: number | null }, next: { pageFrom: number } | undefined): number | null => c.pageTo ?? (next ? Math.max(c.pageFrom, next.pageFrom - 1) : null);
