@@ -1,7 +1,7 @@
 import type { Question, TopicRead } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { tabBody, tabsFor } from './explanationTabs';
-import { blockFor, minutesLeft, newAttemptId, pageLabel, sectionsOf, visibleBlocks } from './model';
+import { blockFor, minutesLeft, newAttemptId, pageLabel, sectionMisses, sectionsOf, visibleBlocks } from './model';
 import { optionState } from './options';
 import { readerFailureCopy } from './failure';
 
@@ -56,6 +56,14 @@ describe('the reader model', () => {
     expect(tabsFor(q, false).map((t) => t.label)).toEqual(['Your pick', 'Why B', 'Clue', 'Options']);
     expect(tabsFor(q, true).map((t) => t.id)).toEqual(['right', 'cue', 'options']);
     expect(tabBody(q, 'pick', 'A')).toEqual([[{ text: 'felt' }]]);
+  });
+  it('counts the checks the doctor missed in each section, for the list’s amber line', () => {
+    const blocks = visibleBlocks(topic, 'pg');
+    const ids = blocks.map((b) => b.id);
+    const sections = sectionsOf(blocks);
+    expect(sectionMisses(sections, ids, new Map())).toEqual([0, 0]);
+    expect(sectionMisses(sections, ids, new Map([['b1', 'missed'], ['b2', 'missed'], ['h2', 'knew']] as const))).toEqual([2, 0]);
+    expect(sectionMisses(sections, ids, new Map([['b1', 'knew'], ['h2', 'missed']] as const))).toEqual([0, 1]);
   });
   it('answer ids are uuids', () => {
     expect(newAttemptId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);

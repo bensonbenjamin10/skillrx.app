@@ -66,6 +66,7 @@ const paper = {
   muted: '#5F677A', // labels, hints and page refs: AA on page, surface, panel and the quick-check card
   bar: '#F1ECE5', // the line under the top bar, panel edges
   track: '#E6DFD6', // progress track, unanswered warm-up dots
+  ring: '#8A8275', // a section still ahead on the list's rail: a mark that carries meaning, 3:1 on the page
   border: '#EBE5DE', // tables, figures, cards on the page
   control: '#D0D5DD', // option outlines
   teal: '#0B7A6B',
@@ -115,6 +116,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     muted: '#A19B90',
     bar: '#2E2C29',
     track: '#3A3835',
+    ring: '#8A8479',
     border: '#2E2C29',
     control: '#3A3835',
     teal: '#3FA595',

@@ -35,12 +35,9 @@ export const sectionIndexAt = (sections: readonly Section[], blockIndex: number)
   return at;
 };
 
-/** Each section's worst mark, for the list: a missed check anywhere in it, else one known. */
-export const sectionMarks = (sections: readonly Section[], ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>): ('knew' | 'missed' | undefined)[] =>
-  sections.map((s, i) => {
-    const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
-    return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
-  });
+/** How many quick checks the doctor missed in each section (the section list says "1 check missed" in amber). */
+export const sectionMisses = (sections: readonly Section[], ids: readonly string[], markOf: ReadonlyMap<string, 'knew' | 'missed' | undefined>): number[] =>
+  sections.map((s, i) => ids.slice(s.start, sections[i + 1]?.start ?? ids.length).filter((id) => markOf.get(id) === 'missed').length);
 
 /**
  * "About N min left", one number wherever the reader shows it: the topic's minutes for this doctor (the same estimate

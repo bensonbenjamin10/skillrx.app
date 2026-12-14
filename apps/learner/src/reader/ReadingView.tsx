@@ -14,7 +14,7 @@ import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart, laterOf } from './position';
-import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMarks, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMisses, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
@@ -31,6 +31,7 @@ import { readerPalette, useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
+import { useListHidden } from './useListHidden';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
@@ -110,6 +111,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   );
   const [explaining, setExplaining] = useState<string | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [listHidden, setListHidden] = useListHidden();
 
   const markOf = useMemo(() => new Map(marks.map((m) => [m.blockId, m.mark] as const)), [marks]);
   const at = Math.max(0, ids.indexOf(pos.current ?? ''));
@@ -211,7 +213,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     ) : null;
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
   const rxBeside = myMarks.panel ?? (explains ? null : rx.panel);
-  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation);
+  const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation, listHidden);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
   const warmAnswers = Object.fromEntries(warmup.map((q) => [q.id, answers[answerKey('warmup', q.id)]]));
@@ -242,7 +244,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       }
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: myMarks.count, onOpen: () => { close(); myMarks.open(); } }} />}
+      listHidden={listHidden} onListHidden={(hidden) => { if (current) keepInView(current); setListHidden(hidden); }}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}

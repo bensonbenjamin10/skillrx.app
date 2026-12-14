@@ -1,6 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
-import { ReaderPanelOpen, useWindowShape } from './useLayout';
+import { ReaderListHidden, ReaderPanelOpen, useWindowShape } from './useLayout';
 import { useReducedMotion } from './useReducedMotion';
 
 /** The reader's one movement when a panel opens or closes (board ReaderLayout, rule 3): the list, the note and the panel move together. */
@@ -23,11 +23,13 @@ export function useReaderCut(): boolean {
 
 /**
  * A length of the reader's frame (a side slot's width, where the top bar's title starts) that moves to its new value
- * with the frame when a panel opens or closes: every length inside one `ReaderScreen` starts on the same frame and
- * takes {@link READER_MOVE}. Any other change is a cut ({@link useReaderCut}), made before the frame is painted.
+ * with the frame when a panel opens or closes, or the doctor shows the list or puts it away: every length inside one
+ * `ReaderScreen` starts on the same frame and takes {@link READER_MOVE}. Any other change is a cut
+ * ({@link useReaderCut}), made before the frame is painted.
  */
 export function useReaderMoved(to: number): Animated.Value {
-  const panel = useContext(ReaderPanelOpen);
+  // What the doctor opens, closes, shows or puts away inside the frame: a panel, and the list.
+  const panel = `${useContext(ReaderPanelOpen)}|${useContext(ReaderListHidden)}`;
   const cut = useReaderCut();
   const value = useRef(new Animated.Value(to)).current;
   const last = useRef({ to, panel });

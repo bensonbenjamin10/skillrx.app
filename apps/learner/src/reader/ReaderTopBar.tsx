@@ -1,7 +1,9 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
-import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved } from '@skillrx/ui';
+import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved, type ReaderContentsValue } from '@skillrx/ui';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
+
+const WEB = Platform.OS === 'web';
 
 interface Props {
   title: string;
@@ -12,20 +14,29 @@ interface Props {
   onTheme: () => void;
 }
 
+/**
+ * What the Contents button says of itself: where it opens the drawer, that it opens one and whether it is open; where
+ * it shows and hides the list beside the note, whether the list is showing (it is lit then).
+ */
+function contentsState(c: ReaderContentsValue) {
+  if (c.kind === 'drawer') return { 'aria-expanded': c.expanded, ...(WEB ? { 'aria-haspopup': 'dialog' as const } : null) };
+  return WEB ? { 'aria-pressed': c.expanded } : { accessibilityState: { selected: c.expanded } };
+}
+
 /** The time slot's width: "14 min left" in tabular figures, so the title never re-truncates as the minutes change (A21). */
 const TIME_SLOT = 76;
 
 /**
  * The reader's top bar (boards "Warm-up", "Taster", "Reader, tablet"), one bar on every size: close, the topic's title
  * over the progress line, the note's time left, and Aa. On tablet and web the title and bar span the reading column
- * (from the layout seam), with the time at the column's right edge. The slot always holds the note's time; free
+ * (from the layout seam), with the time at the column's right edge, and one Contents button beside Aa. The slot always holds the note's time; free
  * reading is the banner's (A22). It never tucks away: close and Aa stay one tap away while reading.
  */
 export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }: Props) {
   const t = useReaderTheme();
   const { layoutClass, barLeft, barWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
-  // A tablet held upright (ADR-0013): Contents opens the section list as a drawer, beside Aa.
+  // The one Contents button, beside Aa (board ReaderLayout, rule 4): it shows and hides the list, or opens it as a drawer.
   const contents = useReaderContents();
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
   // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
@@ -49,11 +60,13 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
       </Animated.View>
       {phone ? null : <View style={styles.flex} />}
       {contents ? (
-        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} {...(Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' as const } : null)} onPress={contents.open} style={styles.icon}>
-          <View style={styles.list}>
-            {[16, 16, 11].map((w, i) => (
-              <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
-            ))}
+        <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" {...contentsState(contents)} onPress={contents.open} style={styles.icon}>
+          <View style={[styles.lit, contents.kind === 'toggle' && contents.expanded ? { backgroundColor: t.tealTint } : null]}>
+            <View style={styles.list}>
+              {[16, 16, 11].map((w, i) => (
+                <View key={i} style={[styles.listBar, { width: w, backgroundColor: t.ink }]} />
+              ))}
+            </View>
           </View>
         </Pressable>
       ) : null}
@@ -77,6 +90,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   meta: { width: TIME_SLOT, textAlign: 'right', fontVariant: ['tabular-nums'], fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   track: { height: 3, borderRadius: 2 },
+  // Lit while the list is showing beside the note: a 36 disc inside the 44 target.
+  lit: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   list: { gap: 4, alignItems: 'flex-start' },
   listBar: { height: 2, borderRadius: 1 },
 });
