@@ -28,6 +28,7 @@ export const toAdminMedia = (m: MediaRecord): AdminMedia => ({
   providerRef: m.providerRef,
   title: m.title,
   durationSec: m.durationSec,
+  part: m.part ?? null,
   createdAt: m.createdAt.toISOString(),
   updatedAt: m.updatedAt.toISOString(),
 });

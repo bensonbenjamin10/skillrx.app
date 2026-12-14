@@ -32,7 +32,10 @@ const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).pad
 /** The most entries whose pins the summary states in words; past it, a long list would crowd the text. */
 const PINS_IN_WORDS = 25;
 /** What a note copies to pin it, in words: a picture's sha256, width and height; a video's id and sha256. */
-const pin = (m: AdminMedia): string => (m.kind === 'image' ? `${m.id} sha256 ${m.sha256} width ${m.width} height ${m.height}` : `${m.id} (${m.kind}) sha256 ${m.sha256}`);
+const pin = (m: AdminMedia): string =>
+  m.kind === 'image'
+    ? `${m.id} sha256 ${m.sha256} width ${m.width} height ${m.height}`
+    : `${m.id} (${m.kind}${m.status === 'ready' ? '' : `, ${m.status}`}) sha256 ${m.sha256}${m.part ? ` part from ${m.part.from} to ${m.part.to} sourceSec ${m.part.sourceSec} (of ${m.part.of})` : ''}`;
 /** A picture's size, or a video's host and length. */
 const size = (m: AdminMedia): string =>
   m.kind === 'video' && m.durationSec ? `${m.provider ?? ''} ${clock(m.durationSec)}`.trim() : m.width && m.height ? `${m.width}×${m.height}` : '—';
@@ -55,7 +58,7 @@ const listMedia = readTool({
         table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'sha256', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), licenceCell(m.provenance), m.provenance.credit as string, m.sha256, when(m.createdAt)]) },
         notes: ['A note pins a picture by its sha256 and size, so a picture can never change under a signed-off note.'],
       },
-      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, ...(m.kind === 'video' ? { video: { id: m.id, sha256: m.sha256 }, provider: m.provider, durationSec: m.durationSec, title: m.title } : { asset: { sha256: m.sha256, width: m.width, height: m.height } }), licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), needsClearance: needsClearance(m.provenance as { licence: string; agreement?: string }), credit: m.provenance.credit, source: m.provenance })),
+      data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, ...(m.kind === 'video' ? { video: { id: m.id, sha256: m.sha256 }, provider: m.provider, durationSec: m.durationSec, title: m.title, ...(m.part ? { part: { from: m.part.from, to: m.part.to, sourceSec: m.part.sourceSec }, partOf: m.part.of } : {}) } : { asset: { sha256: m.sha256, width: m.width, height: m.height } }), licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), needsClearance: needsClearance(m.provenance as { licence: string; agreement?: string }), credit: m.provenance.credit, source: m.provenance })),
     };
   },
 });
@@ -103,7 +106,7 @@ const importVideo = writeTool({
   name: 'import_video',
   title: 'Add a video to the media library',
   description:
-    'Adds a video under a new id: a public YouTube video (provider youtube, the 11-character id, origin youtube, licence youtube-embed; played in YouTube\'s own player, never downloaded) or a recording on Cloudflare Stream or Vimeo (once their keys are set), whoever made it: the content head decides which video goes in. State the licence in `source.licence` as the source states it; one that is not on our open list is recorded and marked "needs clearance" for the legal team, never refused. Give its exact length in seconds and our own reviewed English transcript, and confirm it has English captions. The result gives the pin (id and sha256) for the note\'s video block. Learners see nothing until a note pins it and is signed off.',
+    'Adds a video under a new id: a public YouTube video (provider youtube, the 11-character id, origin youtube, licence youtube-embed; played in YouTube\'s own player, never downloaded) or a recording on Cloudflare Stream or Vimeo (once their keys are set), whoever made it: the content head decides which video goes in. State the licence in `source.licence` as the source states it; one that is not on our open list is recorded and marked "needs clearance" for the legal team, never refused. Give its exact length in seconds and our own reviewed English transcript, and confirm it has English captions. The result gives the pin (id and sha256) for the note\'s video block. Learners see nothing until a note pins it and is signed off. A PART of a lecture already in the library (YouTube or Stream; plan F): give `part` { of: the lecture\'s id, from, to } in the lecture\'s seconds, leave `ref` out, the same provider and source as the lecture, `durationSec` = to - from, and the transcript of the part\'s words only. A Stream part is cut into its own video (it shows processing until Stream has prepared it: then run check_video); a YouTube part plays the lecture inside the range and may carry no chapters. The note\'s video block then carries `part` { from, to, sourceSec } exactly as list_media states it.',
   capability: 'content.write',
   tier: 'draft',
   input: z.object({ id: MediaId, video: StatedVideo }),
@@ -121,7 +124,7 @@ const importVideo = writeTool({
     return {
       headline: `Add the video "${video.title}" as ${id}`,
       facts: [
-        { label: 'Host', value: `${video.provider} · ${video.ref}` },
+        { label: 'Host', value: video.part ? `${video.provider} · part of ${video.part.of}, ${clock(video.part.from)} to ${clock(video.part.to)}` : `${video.provider} · ${video.ref}` },
         { label: 'Length', value: clock(video.durationSec) },
         { label: 'Transcript', value: `${words} words` },
         { label: 'Licence', value: licenceFact(stated.source.licence, video.source) },
@@ -136,4 +139,30 @@ const importVideo = writeTool({
   },
 });
 
-export const MEDIA_TOOLS: AdminTool[] = [listMedia, importImage, importVideo];
+const checkVideo = writeTool({
+  name: 'check_video',
+  title: 'Check a video its host is still preparing',
+  description:
+    'Asks the host again about a video in the library that shows processing (above all a Stream part just cut): it becomes ready once the host has prepared it and measures the length we hold, unavailable if the host gave up, and otherwise stays processing (try again in a few minutes). A note cannot be signed off while a video it pins is processing.',
+  capability: 'content.write',
+  tier: 'draft',
+  input: z.object({ id: MediaId }),
+  async prepare({ api }, { id }): Promise<PreparedChange> {
+    const was = await callJson<AdminMedia>(api, { method: 'GET', path: `${M}/${seg(id)}` });
+    if (was.kind !== 'video') throw new ToolRefusal('MCP_MEDIA_NOT_VIDEO', `"${id}" is a picture, not a video.`);
+    return {
+      headline: `Check ${id} with ${was.provider}`,
+      facts: [
+        { label: 'Now', value: was.status },
+        { label: 'Length', value: was.durationSec ? clock(was.durationSec) : '—' },
+      ],
+      impact: was.status === 'processing' ? 'Marks the video ready (or unavailable) if the host has finished with it.' : `Nothing to do: it is already ${was.status}.`,
+      warnings: [],
+      undo: null,
+      steps: [{ method: 'POST', path: `${M}/videos/${seg(id)}/check`, label: `Check ${id}` }],
+      after: { tool: 'list_media', args: { kind: 'video', id } },
+    };
+  },
+});
+
+export const MEDIA_TOOLS: AdminTool[] = [listMedia, importImage, importVideo, checkVideo];

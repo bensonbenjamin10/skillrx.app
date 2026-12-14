@@ -229,6 +229,14 @@ export const media = content.table(
     /** A video's title and length (a picture has none). */
     title: text('title'),
     durationSec: integer('duration_sec'),
+    /**
+     * A part of another library video (R1-105, ADR-0027): that video's id, where the part sits in it (its seconds) and
+     * its length. All four or none. A part is its own entry with its own transcript, so a note pins only the part.
+     */
+    partOf: text('part_of'),
+    partFrom: integer('part_from'),
+    partTo: integer('part_to'),
+    sourceDurationSec: integer('source_duration_sec'),
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -238,6 +246,10 @@ export const media = content.table(
     check('media_status_ck', sql`${t.status} in ('ready', 'processing', 'unavailable')`),
     check('media_image_size_ck', sql`${t.kind} <> 'image' or (${t.width} > 0 and ${t.height} > 0)`),
     check('media_video_ck', sql`${t.kind} <> 'video' or (${t.provider} in ('youtube', 'cloudflare-stream', 'vimeo') and ${t.providerRef} is not null and ${t.title} is not null and ${t.durationSec} > 0)`),
+    check(
+      'media_part_ck',
+      sql`(${t.partOf} is null and ${t.partFrom} is null and ${t.partTo} is null and ${t.sourceDurationSec} is null) or (${t.kind} = 'video' and ${t.partOf} is not null and ${t.partFrom} is not null and ${t.partTo} is not null and ${t.sourceDurationSec} is not null and ${t.partFrom} >= 0 and ${t.partTo} > ${t.partFrom} and ${t.partTo} <= ${t.sourceDurationSec})`,
+    ),
   ],
 );
 
