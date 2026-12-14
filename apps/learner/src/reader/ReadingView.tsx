@@ -29,7 +29,7 @@ import { NoteContexts } from './NoteContexts';
 import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
 import { NoteTop } from './NoteTop';
-import { OpeningCover } from './OpeningCover';
+import { openingHidden, useOpeningCover } from './OpeningCover';
 import { ReaderStrip } from './ReaderStrip';
 import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
@@ -90,6 +90,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
   const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : listenNow && LISTEN_ON ? listenOpenAt(state.listening, ids) : null));
   const [own] = useState(() => (opened ? laterOf(ids, state.position?.blockId ?? null, state.furthestBlockId) : null));
   const pos = usePosition(slug, ids, opened ? { blockId: opened } : state.position, state.furthestBlockId, onLimit, own);
+  const cover = useOpeningCover(pos.placed, t.track);
   const m = useMeterInReader(slug, data.meter, ids, pos.current, pos.furthest, pos.saveHere);
   limitRef.current = m.reachedLimit;
   /** Any touch in the note or the explanation counts as reading (answers, algorithm steps, tabs), as a scroll does. */
@@ -255,6 +256,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       dock={rx.dock}
       foot={rx.foot ?? listen.foot}
       pill={<>{picked.pill}{concepts.pill}{listen.pill}</>}
+      cover={cover}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -272,7 +274,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
         </>
       }
     >
-      <OpeningCover placed={pos.placed} tint={t.track}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places}>
+      <View {...openingHidden(pos.placed)}><NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
@@ -289,7 +291,7 @@ export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClo
       </LessonRuns>
       <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
-      </NoteContexts></OpeningCover>
+      </NoteContexts></View>
     </ReaderScreen>
     </VideoLinksProvider>
   );

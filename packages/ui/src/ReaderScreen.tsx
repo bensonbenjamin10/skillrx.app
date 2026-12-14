@@ -59,6 +59,11 @@ export interface ReaderScreenProps {
    * under the note. It takes no touch but its own, and the note scrolls under it.
    */
   pill?: ReactNode;
+  /**
+   * Over the note's view in the page colour, fixed while the note scrolls under it, at the column's measure (the
+   * reader's opening cover, R2-1): what is in it stays put however far the note is scrolled behind it.
+   */
+  cover?: ReactNode;
   /** Drawn over everything: the theme picker, the explanation sheet. */
   overlay?: ReactNode;
   /** Colour of the lines between the column and its side panels. */
@@ -88,7 +93,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, listHidden = false, onListHidden, panel, dock, foot, pill, overlay, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+function ReaderFrame({ children, background, header, strip, sections, listHidden = false, onListHidden, panel, dock, foot, pill, cover, overlay, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
   const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contents: button, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
@@ -137,6 +142,11 @@ function ReaderFrame({ children, background, header, strip, sections, listHidden
                 >
                   <View style={{ width: contentWidth, alignSelf: 'center' }}>{children}</View>
                 </ScrollView>
+                {cover ? (
+                  <View pointerEvents="none" style={[styles.cover, { backgroundColor: background, paddingLeft: gutter + markLane, paddingRight: gutter }]}>
+                    <View style={{ width: contentWidth, alignSelf: 'center' }}>{cover}</View>
+                  </View>
+                ) : null}
                 {pill ? (
                   <View pointerEvents="box-none" style={[styles.pill, { paddingLeft: markLane, bottom: readerPillBottom(docked, insets.bottom) }]}>
                     {pill}
@@ -177,6 +187,7 @@ const styles = StyleSheet.create({
   clearOfPill: { paddingBottom: READER_PILL.noteEnd },
   // Over the whole of the note's view, ending where the pill rests: what is in it sits at its foot.
   pill: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
   dock: { maxHeight: DOCK_SHARE, alignItems: 'center', paddingBottom: 24 },
   docked: { flexShrink: 1, minHeight: 0 },
   panel: { borderLeftWidth: 1 },
