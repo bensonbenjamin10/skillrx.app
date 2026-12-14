@@ -12,6 +12,10 @@ import type { HighlightList, HighlightsStatus } from '../rx/useHighlights';
 import { useReaderTheme } from '../theme';
 import type { MarksDoor } from './MarksDoor';
 import { markRows, tabName, type MarkRow } from './markRows';
+import { placeNotes, sectionInView, withNotes } from '../notes/noteRows';
+import { useNoteField } from '../notes/useNoteField';
+import { useSectionNotes } from '../notes/useSectionNotes';
+import { NoteField } from './NoteField';
 import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
 
 const WEB = Platform.OS === 'web';
@@ -34,6 +38,8 @@ interface Args {
   go: (anchor: RxAnchor) => void;
   /** Loads the note again (it was republished while open). */
   onReload: () => void;
+  /** The open note, for her typed notes (R1-158): its slug, the version on screen, its title, and the block index in view. */
+  note: { slug: string; version: number; title: string; at: number };
   /** My marks is opening; `beside`: as the side panel, which takes the place of whatever is there. */
   onOpen: (beside: boolean) => void;
 }
@@ -47,13 +53,20 @@ interface Args {
  * marks while it is open (after the Undo on offer, if there is one), in the note's own floating slot once it has
  * closed. A mark that "Keep them" keeps again while its removal is held is kept: the removal is dropped.
  */
-export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onReload, onOpen }: Args) {
+export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onReload, onOpen, note }: Args) {
   const t = useReaderTheme();
   const { client } = useSession();
   const online = useOnline();
   const frame: MarksFrame = rx === 'panel' ? 'panel' : rx === 'dock' ? 'drawer' : 'sheet';
-  const { all, status, list } = mine;
-  const rows = useMemo(() => markRows(all, blocks, sections, every), [all, blocks, sections, every]);
+  const { all, list } = mine;
+  const notes = useSectionNotes(note.slug, note.version);
+  const rows = useMemo(() => withNotes(markRows(all, blocks, sections, every), notes.all, blocks, sections, note.title), [all, blocks, sections, every, notes.all, note.title]);
+  // The list is as ready as the later of its two listings: a failure or a republish in either is the list's.
+  const both = [mine.status, notes.status];
+  const status = both.includes('stale') ? 'stale' : both.includes('failed') ? 'failed' : both.includes('loading') ? 'loading' : 'ready';
+  const places = useMemo(() => placeNotes(notes.all, blocks, sections), [notes.all, blocks, sections]);
+  const inView = sectionInView(sections, note.at, note.title);
+  const field = useNoteField(notes, inView.section);
   const [isOpen, setOpen] = useState(false);
   const [lit, setLit] = useState<{ id: string; keys: boolean } | null>(null);
   const [toast, setToast] = useState<NoteToastLine | null>(null);
@@ -114,8 +127,27 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [list, clear],
   );
+  /** A typed note goes at once (the server keeps it 30 days): its Undo sends her words again with the next step. */
+  const removeNote = useCallback(
+    (row: MarkRow, byKeys: boolean) => {
+      flush();
+      setLit(null);
+      const sent = notes.remove(row.id);
+      const say = (line: { lead: string; text: string }) => (now.current.isOpen ? setToast({ kind: 'amber', ...line }) : toasts.say(line));
+      const offline = () => !now.current.online;
+      const undoNote = (keys: boolean) => {
+        clear();
+        void sent.then((d) => d && notes.restore(d).then((ok) => (ok ? setLit({ id: d.id, keys }) : say({ lead: 'Not undone.', text: offline() ? 'You’re offline.' : 'Your note stays deleted.' }))));
+      };
+      void sent.then((d) => d || say({ lead: 'Not removed.', text: offline() ? 'You’re offline.' : 'The note is still here.' }));
+      toasts.take(settle);
+      setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undoNote }, keys: byKeys });
+    },
+    [notes, flush, clear, settle, toasts],
+  );
   const remove = useCallback(
     (row: MarkRow, byKeys: boolean) => {
+      if (row.body.kind === 'note') return removeNote(row, byKeys);
       flush();
       const h = all.find((x) => x.id === row.id);
       if (!h) return;
@@ -125,7 +157,7 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       toasts.take(settle);
       setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undo }, keys: byKeys });
     },
-    [all, list, flush, undo, settle, toasts],
+    [all, list, flush, undo, settle, toasts, removeNote],
   );
 
   const close = useCallback(() => {
@@ -144,9 +176,10 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
       const at = key ? now.current.rows.find((r) => r.key === key) : undefined;
       setLit(at ? { id: at.id, keys: false } : null);
       setOpen(true);
-      if (status === 'failed') list.refresh();
+      if (mine.status === 'failed') list.refresh();
+      if (notes.status === 'failed') notes.refresh();
     },
-    [frame, status, list],
+    [frame, mine.status, notes, list],
   );
   useEffect(() => {
     if (!lit) return;
@@ -193,14 +226,21 @@ export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onRe
     },
     [frame, close, go],
   );
+  const { refresh: notesAgain } = notes;
+  const retry = useCallback(() => {
+    list.refresh();
+    notesAgain();
+  }, [list, notesAgain]);
   const surface = isOpen ? (
-    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={list.refresh} onReload={onReload} onClose={close} titleRef={title} />
+    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={retry} onReload={onReload} onClose={close} titleRef={title} field={<NoteField field={field} on={inView.title} />} />
   ) : null;
   const door = useMemo<MarksDoor>(() => ({ open, nameOf: (key, byRx) => tabName(now.current.rows.find((r) => r.key === key), byRx) }), [open]);
 
   return {
     /** How many marks the list holds: the doors say it ("My marks (5)"). */
     count: status === 'ready' ? rows.length : 0,
+    /** Where the note draws her typed notes (at the end of their sections). */
+    places,
     isOpen,
     open,
     close,

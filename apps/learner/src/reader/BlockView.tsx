@@ -6,6 +6,8 @@ import { AlgorithmView } from './blocks/AlgorithmView';
 import { edgeShift, markInBox } from './blocks/boxEdge';
 import { Callout } from './blocks/Callout';
 import { LitBlock } from './concepts/LitBlock';
+import { useNotePlaces } from './notes/NotePlaces';
+import { SectionNoteCard } from './notes/SectionNoteCard';
 import { CaseView } from './blocks/CaseView';
 import { Heading } from './blocks/Heading';
 import { LessonView } from './blocks/lesson/LessonView';
@@ -55,6 +57,8 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
   const ring = useRings(b.id).filter((m) => m.n !== TAB).length;
   const scale = useFontScale();
   const rx = useLane(ref, size, shift && ring ? ringFoot(ringOfBlock(b.type, scale, true), ring, RING_LINE) : -Infinity);
+  // Her typed notes stand at the end of their section, inside the block measured, so the note's positions count them (R1-158).
+  const notes = useNotePlaces();
   return (
     <RxLaneContext.Provider value={rx.lane}>
       <View
@@ -73,6 +77,7 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
           <RxBlockRing block={b} />
         </View>
         <RxLaneNumbers numbers={rx.numbers} edge={shift} />
+        <SectionNoteCard notes={notes?.after.get(b.id)} spaced />
       </View>
     </RxLaneContext.Provider>
   );

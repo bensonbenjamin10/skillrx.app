@@ -19,7 +19,9 @@ export type MarkBody =
   /** The place is gone: the row opens nothing. */
   | { kind: 'removed' }
   /** The place is in the note, in a part this doctor's depth does not show: the row opens nothing. */
-  | { kind: 'hidden' };
+  | { kind: 'hidden' }
+  /** A typed note on a section (R1-158, `notes/noteRows`): her words in the ink colour, no wash. `fits`: false when written on an earlier version. */
+  | { kind: 'note'; text: string; fits: boolean };
 
 export interface MarkRow {
   /** The highlight's id. */
@@ -206,7 +208,7 @@ export const doorLabel = (n: number): string => (n > 0 ? `My marks (${n})` : 'My
 
 const NOT_SHOWN = { changed: 'Not shown. The note has changed here.', removed: 'Not shown. This part was removed from the note.', hidden: 'Not shown. This part is not in the note for where you stand.' } as const;
 /** The row's own line: its words, its name, or why it is not shown. */
-export const bodyLine = (b: MarkBody): string => (b.kind === 'words' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : NOT_SHOWN[b.kind]);
+export const bodyLine = (b: MarkBody): string => (b.kind === 'words' || b.kind === 'note' ? b.text : b.kind === 'thing' ? `${b.what} · ${b.name}` : NOT_SHOWN[b.kind]);
 
 /** The tab's name in the note (rule 8): "Kept from Rx: Row, Inflammatory. Opens in My marks". */
 export function tabName(row: MarkRow | undefined, rx: boolean): string {
