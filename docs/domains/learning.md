@@ -641,7 +641,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   is left out of the highlights list and of a keep sent again (as one removed since), it holds no room under the 300,
   and a mark on its place replaces it (as a highlight that no longer fits is replaced). Undo of the sweep brings it
   back as it was, even past the 300 (an Undo is never refused); the next keep then finds no room. Read inside the
-  highlight lock from ink's own tables (`highlights.repository.ts`, `hiddenByInk`). Test:
+  highlight lock from ink's own tables (`highlights.repository.ts`, `hiddenByInk`); a change that hides takes the
+  highlight lock before the ink lock, so a keep is judged wholly before or after it. The app sends one note's ink and
+  highlight writes in the order she made them, and a mark made again takes a fresh id (the hidden mark's id is
+  `idTaken`). An Undo of the sweep answers `gone` for a mark no longer there (marked again, which replaced it, or
+  removed); its hide item then names nothing, counts as pending and is forgotten after 30 days. Marks hidden by a
+  sweep that has stood 30 days are deleted at the note's daily housekeeping (an Undo that late answers `gone`). Test:
   `test/ink-hide.integration.test.ts` (narrative: hide, Undo, Redo, a call sent again, marking again, a full note).
   Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by
   `service/ink.service.test.ts`). Tests: `domain/ink.test.ts`, `domain/token-bucket.test.ts`,

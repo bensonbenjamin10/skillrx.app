@@ -6,6 +6,7 @@ import { and, eq, exists, getTableColumns, inArray, isNull, sql } from 'drizzle-
 import { DB } from '../../../platform/database.module';
 import { type Dropped, INK_STROKES_STORED_MAX, type InkState, type StoredChange, type StoredItem, type StrokeHead } from '../domain/ink';
 import type { Ink, InkNote, InkSend, InkSendResult } from './ink';
+import { HIGHLIGHT_LOCK } from './highlights.repository';
 import { makeInkRoom, sweepInk, type Tx } from './ink-compaction.repository';
 
 /** Advisory lock namespace for one doctor's ink (taken after HIGHLIGHT_LOCK when both are needed). */
@@ -83,6 +84,9 @@ export class DrizzleInk implements Ink {
   send(s: InkSend): Promise<InkSendResult> {
     const { doctorId, changeId, body, bodyHash, now } = s;
     return this.db.transaction(async (tx) => {
+      // An eraser sweep over word marks takes her highlight lock first (the order account erasure takes them), so a
+      // keep is judged either before the hide or after it, never across it (5b review M2).
+      if (body.hide?.length) await tx.execute(sql`select pg_advisory_xact_lock(${HIGHLIGHT_LOCK}, hashtext(${doctorId}))`);
       await tx.execute(sql`select pg_advisory_xact_lock(${INK_LOCK}, hashtext(${doctorId}))`);
       const [held] = await tx
         .select()
@@ -157,7 +161,8 @@ export class DrizzleInk implements Ink {
 
   /**
    * What an Undo or Redo of a change cannot bring back (N-M4): on a Redo, the strokes it added whose points were cleared
-   * while it stood undone; on an Undo, the strokes it erased whose points were cleared.
+   * while it stood undone; on an Undo, the strokes it erased whose points were cleared, and the word marks it hid that
+   * are no longer there.
    */
   private async cleared(tx: Tx, doctorId: string, changeId: string, redo: boolean): Promise<Dropped[]> {
     if (redo) {
@@ -172,7 +177,13 @@ export class DrizzleInk implements Ink {
       .from(inkItems)
       .innerJoin(inkStrokes, and(eq(inkStrokes.doctorId, inkItems.doctorId), eq(inkStrokes.id, inkItems.targetId)))
       .where(and(eq(inkItems.doctorId, doctorId), eq(inkItems.changeId, changeId), eq(inkItems.kind, 'erase'), isNull(inkStrokes.points)));
-    return rows.map((r) => ({ id: r.id, why: 'gone' as const }));
+    // A word mark the sweep hid that is no longer there (marked again on its place, which replaced it, or removed):
+    // the Undo cannot bring it back (5b review M1).
+    const marks = await tx
+      .select({ id: inkItems.targetId })
+      .from(inkItems)
+      .where(and(eq(inkItems.doctorId, doctorId), eq(inkItems.changeId, changeId), eq(inkItems.kind, 'hide'), sql`not exists (select 1 from learning.highlights h where h.doctor_id = ${doctorId} and h.id = ${inkItems.targetId})`));
+    return [...rows, ...marks].map((r) => ({ id: r.id, why: 'gone' as const }));
   }
 }
 

@@ -110,7 +110,8 @@ describe('Pen part 5b (R1-24b): the eraser hides her word marks, Undo brings the
     expect([fresh.already, fresh.highlight.id === words]).toEqual([false, false]);
     expect(await listed()).toContain(fresh.highlight.id);
     expect(await listed()).not.toContain(words);
-    await sweep(swept, 4, { applied: false });
+    // The Undo cannot bring the replaced mark back, and says so (5b review M1).
+    expect((await sweep(swept, 4, { applied: false })).json.dropped).toEqual([{ id: words, why: 'gone' }]);
     expect((await listed()).filter((id) => id === fresh.highlight.id)).toHaveLength(1);
     expect(await listed()).not.toContain(words);
   });
@@ -129,5 +130,18 @@ describe('Pen part 5b (R1-24b): the eraser hides her word marks, Undo brings the
     expect((await sweep(erase, 2, { applied: false }, full.tok, fullSlug)).status).toBe(200);
     expect(await listed(full.tok, fullSlug)).toHaveLength(HIGHLIGHTS_PER_TOPIC_MAX + 2);
     expect((await keep([{ n: 1, anchor: { block: 'b-cycle' } }], full.tok, fullSlug)).json.dropped).toEqual([{ n: 1, reason: 'limit' }]);
+  });
+
+  it('6. a word mark hidden by a sweep that has stood 30 days goes for good at her next new change on the note; that Undo answers gone', async () => {
+    const kept = await keep([{ n: 1, anchor: ROW }]);
+    const id = (kept.json.kept[0]?.highlight.id ?? row) as string;
+    const old = randomUUID();
+    await sweep(old, 1, { version: 1, hide: [id] });
+    // Scaffolding: the sweep moved 31 days back, and the note last swept 25 hours ago.
+    await sql`update learning.ink_changes set created_at = now() - interval '31 days', changed_at = now() - interval '31 days' where id = ${old}`;
+    await sql`update learning.ink_revs set swept_at = now() - interval '25 hours' where doctor_id = ${asha.id}`;
+    await sweep(randomUUID(), 1, { version: 1, erase: [randomUUID()] });
+    expect((await sql`select count(*)::int as n from learning.highlights where id = ${id}`)[0]!.n).toBe(0);
+    expect((await sweep(old, 2, { applied: false })).json.dropped).toEqual([{ id, why: 'gone' }]);
   });
 });

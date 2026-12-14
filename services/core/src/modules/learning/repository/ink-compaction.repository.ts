@@ -11,7 +11,8 @@ export const INK_SWEEP_EVERY_MS = 86_400_000;
 /**
  * Ink's housekeeping on one note, under her INK lock, at her first-arriving change there, at most once a day (N-H1, M4;
  * 5a review M1). Strokes whose adding change has stood undone for 30 days lose their points (a later Redo answers
- * `gone`); erase and hide items that still name nothing of hers after 30 days are deleted. Change records stay while
+ * `gone`); word marks hidden by a sweep that has stood 30 days are deleted; erase and hide items that still name
+ * nothing of hers after 30 days are deleted. Change records stay while
  * the account lives. Returns what it cleared, or null when the note was swept less than a day ago.
  */
 export async function sweepInk(tx: Tx, doctorId: string, topicSlug: string, now: Date): Promise<{ cleared: number; forgotten: number } | null> {
@@ -26,7 +27,11 @@ export async function sweepInk(tx: Tx, doctorId: string, topicSlug: string, now:
       and c.doctor_id = i.doctor_id and c.id = i.change_id and c.created_at < ${cut}::timestamptz
       and not exists (select 1 from learning.ink_strokes s where s.doctor_id = i.doctor_id and s.id = i.target_id)
       and not exists (select 1 from learning.highlights h where h.doctor_id = i.doctor_id and h.id = i.target_id)`);
-  // rev 0 only for a note with no counter yet; the change's own bump follows in this transaction.
+  // Word marks hidden by a sweep that has stood 30 days go for good (5b review L1): an Undo that late answers `gone`.
+  await tx.execute(sql`delete from learning.highlights h where h.doctor_id = ${doctorId} and h.topic_slug = ${topicSlug} and exists (
+    select 1 from learning.ink_items i join learning.ink_changes c on c.doctor_id = i.doctor_id and c.id = i.change_id and c.applied
+    where i.doctor_id = h.doctor_id and i.topic_slug = h.topic_slug and i.target_id = h.id and i.kind = 'hide' and c.changed_at < ${cut}::timestamptz)`);
+    // rev 0 only for a note with no counter yet; the change's own bump follows in this transaction.
   await tx.execute(sql`insert into learning.ink_revs (doctor_id, topic_slug, rev, swept_at) values (${doctorId}, ${topicSlug}, 0, ${now.toISOString()}::timestamptz)
     on conflict (doctor_id, topic_slug) do update set swept_at = excluded.swept_at`);
   return { cleared: countOf(cleared), forgotten: countOf(forgotten) };
