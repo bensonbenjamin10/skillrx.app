@@ -171,7 +171,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
     else if (!block) drop(s.id, 'place');
     else if ((s.space === 'box') !== PICTURES.has(block.type)) drop(s.id, 'space');
     else {
-      const read = decodeInkPoints(s.points, inkBounds(s.space, body.frame!.width));
+      const read = decodeInkPoints(s.points, inkBounds(s.space, body.frame!.blockWidths?.[s.block] ?? body.frame!.width));
       if (!read.ok || changePoints + read.points.length > INK_CHANGE_POINTS_MAX) drop(s.id, 'invalid');
       else if (strokes + 1 > INK_STROKES_SHOWN_MAX || points + read.points.length > INK_POINTS_SHOWN_MAX || stored + 1 > INK_STROKES_STORED_MAX) drop(s.id, 'limit');
       else {

@@ -92,13 +92,17 @@ export const inkItems = learning.table(
   ],
 );
 
-/** A doctor's ink counter on a note: one more for every change that changes what shows (the list's ETag). */
+/**
+ * A doctor's ink counter on a note: one more for every change that changes what shows (the list's ETag). `swept_at`:
+ * when ink's 30-day housekeeping last ran on the note (at most once a day, at her first-arriving change; 5a review M1).
+ */
 export const inkRevs = learning.table(
   'ink_revs',
   {
     doctorId: uuid('doctor_id').notNull(),
     topicSlug: text('topic_slug').notNull(),
     rev: integer('rev').notNull(),
+    sweptAt: timestamp('swept_at', { withTimezone: true }),
   },
   (t) => [primaryKey({ columns: [t.doctorId, t.topicSlug] })],
 );

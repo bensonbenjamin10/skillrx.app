@@ -83,6 +83,14 @@ describe('a change’s first arrival', () => {
     ]);
     expect(j.add).toEqual([]);
   });
+  it('judges a wide block’s points against its own drawn width, other blocks against the column’s (5a review H1)', () => {
+    const far = add(1, { points: encodeInkPoints([{ x: 99_999, y: 0 }]) });
+    const wide = { ...frame, blockWidths: { 'b-t': 6000 } };
+    expect(judgeChange(id(100), body({ frame, add: [far] }), blocks, empty, T0).dropped).toEqual([{ id: id(1), why: 'invalid' }]);
+    expect(judgeChange(id(100), body({ frame: wide, add: [far] }), blocks, empty, T0).dropped).toEqual([]);
+    const img = add(2, { block: 'b-img', space: 'box', points: encodeInkPoints([{ x: 99_999, y: 0 }]) });
+    expect(judgeChange(id(100), body({ frame: wide, add: [img] }), blocks, empty, T0).dropped).toEqual([{ id: id(2), why: 'invalid' }]);
+  });
   it('the note’s limits: shown strokes, shown points and stored strokes; the change’s own points', () => {
     const near = (s: Partial<InkState>) => judgeChange(id(100), body({ add: [add(1), add(2)] }), blocks, { ...empty, ...s }, T0).dropped;
     expect(near({ shown: { strokes: 1499, points: 0 } })).toEqual([{ id: id(2), why: 'limit' }]);

@@ -98,8 +98,10 @@ export class DrizzleInk implements Ink {
       if (bodyHash && !row?.bodyHash) {
         await sweepInk(tx, doctorId, body.topic, now);
         let state = await this.state(tx, s);
-        // Reaching the stored cap clears the oldest erased strokes' points first (N-H1).
-        if (await makeInkRoom(tx, doctorId, body.topic, state.stored + (body.add?.length ?? 0) - INK_STROKES_STORED_MAX)) state = await this.state(tx, s);
+        // Reaching the stored cap clears erased strokes' points first (N-H1), only for the strokes this change would
+        // otherwise keep: judged once without the stored cap, so a stroke dropped for another reason takes no room (M2).
+        const over = state.stored + s.judge({ ...state, stored: 0 }).add.length - INK_STROKES_STORED_MAX;
+        if (await makeInkRoom(tx, doctorId, body.topic, over)) state = await this.state(tx, s);
         const judged = s.judge(state);
         if (judged.add.length) await tx.insert(inkStrokes).values(judged.add.map((a) => ({ ...a, doctorId, points: Buffer.from(a.points!, 'base64url') }))).onConflictDoNothing();
         if (judged.items.length) await tx.insert(inkItems).values(judged.items.map((i) => ({ ...i, doctorId, topicSlug: body.topic }))).onConflictDoNothing();
