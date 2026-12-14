@@ -6,7 +6,7 @@ import { route } from './route';
 /**
  * A doctor's typed notes on a note's sections (R1-24c, Pen plan v2 "Typed notes", v2.1 N-M8): plain text, one section
  * each ('' for before the first heading), listed in My marks ("Note on <section>…"). Hers alone; Rx reads them only
- * when she asks. SERVED in part 6: declared here for the app to build against, joining `routes` when served.
+ * when she asks. Served as `routes.notes` (R1-24c).
  */
 export const SECTION_NOTE_TEXT_MAX = 2000;
 /** Most typed notes one doctor keeps on one note. */

@@ -53,6 +53,34 @@ export class PlaceReadService {
    * Only the version asked is read.
    */
   async inkBlocks(slug: string, ids: readonly string[], version?: number): Promise<InkBlocksAnswer | null> {
+    const v = await this.versionOf(slug, version);
+    if (!v) return null;
+    const { liveVersion, want, then } = v;
+    // No blocks asked (the list's ETag, a change naming none): the versions are enough, the document is not read.
+    if (!ids.length) return { liveVersion, at: { version: want, known: !!then }, blocks: new Map() };
+    const doc = then ? await this.topics.document(then.id) : null;
+    if (!doc) return { liveVersion, at: { version: want, known: false }, blocks: new Map() };
+    const all = inkBlocks(doc);
+    return { liveVersion, at: { version: want, known: true }, blocks: new Map(ids.flatMap((id) => (all.has(id) ? [[id, all.get(id)!] as const] : []))) };
+  }
+
+  /**
+   * The note's sections at `version` (left out: the live one), in the note's order: each level-1 heading's block id
+   * and its ink print (R1-24c: a typed note keeps the print of its heading's words). Null as inkBlocks: never published,
+   * or no version named and none live. `at.known` false: that version is not one a note is accepted against.
+   */
+  async noteSections(slug: string, version?: number): Promise<{ liveVersion: number | null; at: { version: number; known: boolean }; sections: { id: string; print: string }[] } | null> {
+    const v = await this.versionOf(slug, version);
+    if (!v) return null;
+    const { liveVersion, want, then } = v;
+    const doc = then ? await this.topics.document(then.id) : null;
+    if (!doc) return { liveVersion, at: { version: want, known: false }, sections: [] };
+    const sections = [...inkBlocks(doc).values()].filter((b) => b.section === b.id).map((b) => ({ id: b.id, print: b.print }));
+    return { liveVersion, at: { version: want, known: true }, sections };
+  }
+
+  /** The live version (null while withdrawn), the version asked (else the live one) and its published row, if any. */
+  private async versionOf(slug: string, version?: number) {
     const state = await this.topics.find(slug);
     const published = (state?.versions ?? []).filter((v) => v.status === 'published' && v.signOff);
     if (!published.length) return null;
@@ -60,13 +88,7 @@ export class PlaceReadService {
     const liveVersion = live?.signOff ? live.version : null;
     const want = version ?? liveVersion;
     if (want === null) return null;
-    const then = published.find((v) => v.version === want);
-    // No blocks asked (the list's ETag, a change naming none): the versions are enough, the document is not read.
-    if (!ids.length) return { liveVersion, at: { version: want, known: !!then }, blocks: new Map() };
-    const doc = then ? await this.topics.document(then.id) : null;
-    if (!doc) return { liveVersion, at: { version: want, known: false }, blocks: new Map() };
-    const all = inkBlocks(doc);
-    return { liveVersion, at: { version: want, known: true }, blocks: new Map(ids.flatMap((id) => (all.has(id) ? [[id, all.get(id)!] as const] : []))) };
+    return { liveVersion, want, then: published.find((v) => v.version === want) };
   }
 
   /** Null: the note is not live. Otherwise the live version and, for each place asked, in order, what the note has there. */

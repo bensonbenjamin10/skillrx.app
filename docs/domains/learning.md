@@ -607,7 +607,27 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Every change names its
   note, an Undo too. Replies are read leniently (an older build skips a stroke it cannot draw). Limits per note per doctor:
   1,500 strokes and 300,000 points that show. Typed notes: plain text per section, 1 to 2,000 characters, 200 a note
-  (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide).
+  (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide;
+  typed notes as `routes.notes`, R1-24c).
+- **Typed notes, served (R1-24c).** Table `learning.section_notes` (app id with the doctor in the key, note,
+  section: the level-1 heading's block id or '' before the first, text, the version on screen and the heading's ink
+  print there, `step`, the last send's body hash, `deleted_at`). `GET /v1/learning/topics/:slug/notes` lists hers that
+  are not deleted, in the live note's order of sections ('' first, a section the live note no longer has last), then
+  oldest first; `fits` is false where the live note has no such section or the heading's words changed ("from an
+  earlier version"); 404 when the note is not live. `PUT /v1/learning/notes/:id` creates (any step on a new id),
+  edits, deletes (`{step, deleted: true}`) or restores (the toast's Undo sends the text again with the next step). The
+  step it holds, or a lower one, with the body it holds is answered from the row; with another body, or another note
+  under the same id, `CONFLICT` (reload and show hers). A delete of a note she does not have is 404; a note never live
+  404; a version never published or a section the version lacks 400 (`version`, `section`). A new note past 200 is
+  `NOTES_LIMIT`; an edit or a restore never is (an Undo is never refused, so a note can hold a few past 200). Deleted
+  text is cleared 30 days after the delete, at her next send (the row stays, so a late Undo with its text restores it).
+  Under the doctor's lock `NOTES_LOCK` (2403); the account eraser takes it after `INK_LOCK` and deletes the table. Rate:
+  ink's weighted rate, a send costing as one ink change, a send already held never charged. `GET …/ink/summary`
+  counts them. Logs: `LEARNING_NOTE_SAVED` (kind and length only, never the words), `LEARNING_NOTE_CONFLICT`,
+  `LEARNING_NOTES_LIMIT`, `LEARNING_NOTES_RATE_LIMITED`. Content gives the sections and heading prints
+  (`PlaceReadService.noteSections`); no note text crosses. Rx reading them when she asks is not built. Tests:
+  `domain/section-notes.test.ts`, `test/section-notes.integration.test.ts` (narrative: write, edit, conflict, delete
+  and Undo, refusals, a heading changed, the limit, the 30-day clear).
 - **Ink, served (R1-24b part 4; ADR-0026).** Tables `learning.ink_changes` (one per change: app id with the doctor in
   the key, note, version, body hash, frame, first-arrival outcome, `applied`, `step`), `ink_strokes` (one per stroke:
   block, section, block before, version and block print written on, tool, colour, size, space, points as bytes,
@@ -624,7 +644,7 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   (If-None-Match by weak comparison, `*` too); otherwise her strokes without points, the erase and keep items naming
   them and their changes, and then the points of the strokes that show only. Hide items wait for part 5. Changes against a withdrawn note are still accepted for a published version she names; the list is 404
   while it is withdrawn. `GET …/ink` sends `ETag "<rev>.<liveVersion>.b1"` and `Cache-Control: private, no-cache`
-  (304 on a match); `GET …/ink/summary` counts strokes and dimmed ones per block (typed notes: 0 until part 6). Rate:
+  (304 on a match); `GET …/ink/summary` counts strokes and dimmed ones per block, and her typed notes on the note (`notes`). Rate:
   the contract's weights (100 a change, 10 an id, 1 a point added; 30,000 a minute, burst 300,000), a token bucket per
   doctor per process charged on a change's first send; 429 carries `retryAfterSeconds: 60`; an Undo or Redo of a held
   change is never limited. `POST /v1/learning/ink/sync` runs up to 100 queued changes in order, each as its own PUT

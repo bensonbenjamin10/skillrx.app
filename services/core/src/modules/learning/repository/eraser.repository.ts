@@ -21,6 +21,7 @@ import {
   rxAsks,
   savedItems,
   savedLabels,
+  sectionNotes,
 } from '@skillrx/db/schema/learning';
 import { eq, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
@@ -28,6 +29,7 @@ import type { DoctorEraser } from '../../../platform/erasure';
 import { REPORT_LOCK } from './card-reports.repository';
 import { HIGHLIGHT_LOCK } from './highlights.repository';
 import { INK_LOCK } from './ink.repository';
+import { NOTES_LOCK } from './section-notes.repository';
 import { ASK_LOCK } from './rx-asks.repository';
 import { SAVED_LOCK } from './saved.repository';
 
@@ -36,15 +38,16 @@ import { SAVED_LOCK } from './saved.repository';
  * finished topics; cards, recall sessions with their answers, checks, angles and notes; what they asked Rx, with
  * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
  * saved and their labels (items first: an item points at its label); their highlights and the calls that kept them;
- * their handwriting (R1-24b): strokes, the changes that made and erased them, and the note counters.
+ * their handwriting (R1-24b): strokes, the changes that made and erased them, and the note counters; their typed notes
+ * (R1-24c).
  * Learning keeps nothing about a doctor who is gone; `rx_openers` holds no doctor, nor does
  * `rx_demo_counts` (the website demo's visitors have no account).
  *
- * Under learning's five per-doctor locks, always in this order, so that a save, a report, an ask or a highlight from
+ * Under learning's six per-doctor locks, always in this order, so that a save, a report, an ask or a highlight from
  * a phone whose token still has minutes to live waits for the erasure and cannot deadlock with it (PR 72 review, L3). What such a
  * write then adds is removed by the deletion's second pass.
  */
-const LOCKS = [REPORT_LOCK, ASK_LOCK, SAVED_LOCK, HIGHLIGHT_LOCK, INK_LOCK] as const;
+const LOCKS = [REPORT_LOCK, ASK_LOCK, SAVED_LOCK, HIGHLIGHT_LOCK, INK_LOCK, NOTES_LOCK] as const;
 const TABLES = [
   recallAnswers,
   recallChecks,
@@ -66,6 +69,7 @@ const TABLES = [
   inkStrokes,
   inkChanges,
   inkRevs,
+  sectionNotes,
 ] as const;
 
 @Injectable()
