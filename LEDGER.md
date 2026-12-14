@@ -236,8 +236,8 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
 
 ## Where the build stopped (14 Dec 2026, 17:55 IST)
 
-Benson asked every thread to stop at a clean point on 14 Dec 2026 (17:41 IST); the last merge was PR 170 at 17:53 IST.
-Main is at `055aa92` (PR 170, merged after PR 173). Staging runs main. Nothing is running.
+Benson asked every thread to stop at a clean point on 14 Dec 2026 (17:41 IST); the last merge was PR 170 at
+17:53 IST. Main is at `055aa92` (PR 170, merged after PR 173). Staging runs main. Nothing is running.
 
 Open pull requests:
 
