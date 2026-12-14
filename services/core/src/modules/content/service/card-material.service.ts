@@ -25,8 +25,9 @@ export class CardMaterialService {
   /**
    * The live, signed-off version's material, or null (never published, withdrawn, unknown): as for the reader.
    * With `reader`: the note as that doctor's reader shows it at their depth (the one rule, `depthIn` and `visibleAt`),
-   * so only its blocks and the written cards made from them are offered; cards are made from this (R1-53). Without:
-   * the whole note, which is what a card already made is shown from.
+   * so only its blocks and the written cards made from them are offered; her cards are made from this (R1-53) and
+   * shown from it (R1-103). Questions are not hidden by depth, so all are offered. Without: the whole note (a card
+   * made from her own answer is made from it).
    */
   async material(slug: string, reader?: { segment: string | null }): Promise<CardMaterial | null> {
     const live = await this.topics.live(slug);

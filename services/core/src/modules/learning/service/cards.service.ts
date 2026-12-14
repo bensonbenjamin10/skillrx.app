@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { addDays, type Confidence, type OptionKey } from '@skillrx/contracts';
-import { DOCTOR_STUDY, type DoctorStudy } from '../../../platform/study';
 import { DOCTOR_ZONES, type DoctorZones } from '../../../platform/zones';
 import { log } from '../../../platform/log';
 import { CardMaterialService } from '../../content';
 import { faceOf, originOfAnswer, PRIORITY, topicCards } from '../domain/cards';
 import { readingDate } from '../domain/recall';
 import { CARDS, type Cards } from '../repository/cards';
+import { CardNotesService } from './card-notes.service';
 
 /** A counted answer, as the card maker needs it. */
 export interface AnsweredQuestion {
@@ -22,7 +22,7 @@ export interface AnsweredQuestion {
  * was wrong or a guess, at once; from a finished topic, its written cards and its pearls, mnemonics and traps. Each is
  * made once per doctor and source (a retry or a replay makes nothing new) and is first due on the doctor's next
  * reading day. Material is read from the live version through content's CardMaterialService; a finished topic's, as
- * her reader shows the note at her depth (the DOCTOR_STUDY port).
+ * her reader shows the note at her depth (CardNotesService).
  */
 @Injectable()
 export class CardsService {
@@ -30,7 +30,7 @@ export class CardsService {
     @Inject(CardMaterialService) private readonly material: CardMaterialService,
     @Inject(CARDS) private readonly cards: Cards,
     @Inject(DOCTOR_ZONES) private readonly zones: DoctorZones,
-    @Inject(DOCTOR_STUDY) private readonly study: DoctorStudy,
+    @Inject(CardNotesService) private readonly notes: CardNotesService,
   ) {}
 
   /** A counted answer that was wrong, or right on a guess, makes (or strengthens) the question's card. */
@@ -54,7 +54,7 @@ export class CardsService {
    * Only from what her reader shows at her depth: a block the note keeps for other doctors makes her no card (R1-53).
    */
   async fromTopic(doctorId: string, slug: string, now = new Date()): Promise<void> {
-    const m = await this.material.material(slug, { segment: (await this.study.studyOf(doctorId)).segment });
+    const m = await this.notes.reader(doctorId)(slug);
     if (!m) return;
     const dueOn = await this.firstDue(doctorId, now);
     for (const { source, face } of topicCards(m))
