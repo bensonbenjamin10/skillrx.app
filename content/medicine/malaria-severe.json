@@ -1,0 +1,1958 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "malaria-severe",
+    "title": "Severe malaria: recognise it and treat it",
+    "book": "harrisons-21e",
+    "chapter": 224,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Severe falciparum malaria",
+      "Cerebral malaria",
+      "Complicated malaria",
+      "IV artesunate",
+      "Post-artesunate delayed haemolysis",
+      "Severe vivax malaria"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1719,
+      "to": 1734
+    },
+    "guidelines": [
+      "WHO Guidelines for malaria (consolidated, 2024/2025)",
+      "WHO Management of severe malaria: a practical handbook (3rd ed., 2012)",
+      "NCVBDC National Drug Policy on Malaria",
+      "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India",
+      "National Framework for Malaria Elimination in India 2016-2030"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-msv-criteria",
+    "q-msv-artesunate"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-msv-criteria",
+      "level": 1,
+      "text": "What makes malaria severe",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-msv-intro",
+      "content": [
+        {
+          "text": "Severe malaria is malaria that is threatening a vital organ. Almost all of it is "
+        },
+        {
+          "text": "Plasmodium falciparum",
+          "italic": true
+        },
+        {
+          "text": ", though "
+        },
+        {
+          "text": "P. vivax",
+          "italic": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "P. knowlesi",
+          "italic": true
+        },
+        {
+          "text": " can do the same. Untreated, it is nearly always fatal; treated, cerebral malaria still kills about 1 in 5 adults. It can develop within hours in someone who looked well at the morning OPD. Those most at risk are people with "
+        },
+        {
+          "text": "little or no immunity",
+          "bold": true
+        },
+        {
+          "text": ": young children in high-transmission areas, and in low-transmission India, adults of any age, pregnant women, travellers and people returning after years away. Delay is the commonest avoidable cause of death: late presentation, a missed smear, or oral tablets for a patient who needed an injection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-msv-why",
+      "content": [
+        {
+          "text": "Why falciparum is different: infected red cells carry a parasite protein (PfEMP1) on knobs on their surface, and from the second half of the 48-hour cycle they "
+        },
+        {
+          "text": "stick to the walls of small venules",
+          "bold": true
+        },
+        {
+          "text": " (cytoadherence and sequestration) in the brain, gut, kidney, placenta and elsewhere. They also clump with uninfected cells (rosetting). Flow slows, the endothelium is activated, and tissues become hypoxic and acidotic. Because the mature parasites are hidden in the vessels, "
+        },
+        {
+          "text": "the peripheral smear shows mostly young ring forms and can underestimate the true parasite load",
+          "bold": true
+        },
+        {
+          "text": ". Seeing mature trophozoites or schizonts in the blood film, or pigment in more than 5% of neutrophils, signals a heavy hidden burden."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-msv-criteria-table",
+      "caption": "WHO criteria for severe falciparum malaria: any one, with asexual parasites and no other cause",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Threshold"
+      ],
+      "rows": [
+        {
+          "id": "r-coma",
+          "cells": [
+            "Impaired consciousness",
+            "GCS below 11 in adults; Blantyre coma score below 3 in children"
+          ]
+        },
+        {
+          "id": "r-prostration",
+          "cells": [
+            "Prostration",
+            "Too weak to sit, stand or walk without help"
+          ]
+        },
+        {
+          "id": "r-convulsions",
+          "cells": [
+            "Multiple convulsions",
+            "More than 2 in 24 hours"
+          ]
+        },
+        {
+          "id": "r-acidosis",
+          "cells": [
+            "Acidosis",
+            "Base deficit above 8 mmol/L, bicarbonate below 15 mmol/L or lactate 5 mmol/L or more; clinically, deep laboured breathing"
+          ]
+        },
+        {
+          "id": "r-hypo",
+          "cells": [
+            "Hypoglycaemia",
+            "Blood glucose below 40 mg/dL (2.2 mmol/L)"
+          ]
+        },
+        {
+          "id": "r-anaemia",
+          "cells": [
+            "Severe anaemia",
+            "Hb below 7 g/dL in adults (5 g/dL or less in children under 12), with more than 10,000 parasites/µL"
+          ]
+        },
+        {
+          "id": "r-renal",
+          "cells": [
+            "Renal impairment",
+            "Creatinine above 3 mg/dL (265 µmol/L) or blood urea above 20 mmol/L"
+          ]
+        },
+        {
+          "id": "r-jaundice",
+          "cells": [
+            "Jaundice",
+            "Bilirubin above 3 mg/dL (50 µmol/L) with more than 100,000 parasites/µL"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Pulmonary oedema",
+            "On X-ray, or SpO2 below 92% on room air with respiratory rate above 30"
+          ]
+        },
+        {
+          "id": "r-bleeding",
+          "cells": [
+            "Significant bleeding",
+            "Recurrent or prolonged bleeding from nose, gums or venepuncture sites; haematemesis or melaena"
+          ]
+        },
+        {
+          "id": "r-shock",
+          "cells": [
+            "Shock",
+            "Systolic BP below 80 mmHg in adults (70 in children) with poor perfusion; compensated shock is capillary refill 3 s or more without hypotension"
+          ]
+        },
+        {
+          "id": "r-hyperpara",
+          "cells": [
+            "Hyperparasitaemia",
+            "More than 10% of red cells parasitised"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-msv-one-pearl",
+      "content": [
+        {
+          "text": "One criterion is enough.",
+          "bold": true
+        },
+        {
+          "text": " A patient with fever and any one feature in the table has severe malaria and gets parenteral artesunate. If you cannot tell whether a patient is severe, treat as severe: the cost of an unnecessary injection is small, the cost of a missed severe case is a death."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-criteria",
+      "questionId": "q-msv-criteria"
+    },
+    {
+      "type": "trap",
+      "id": "b-msv-not-criteria",
+      "title": "Where people go wrong: what does not make it severe",
+      "content": [
+        {
+          "text": "A platelet count of 30,000/µL frightens everyone, but "
+        },
+        {
+          "text": "thrombocytopenia on its own is not a severity criterion",
+          "bold": true
+        },
+        {
+          "text": ": it is almost universal in falciparum and vivax malaria and recovers with treatment. It counts only when there is significant bleeding. A high fever, a large spleen and vomiting are not criteria either, though a patient who cannot keep tablets down needs parenteral treatment anyway. And do not wait for a parasite count: a patient in coma with a positive RDT is treated now."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-msv-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-smear",
+          "text": [
+            {
+              "text": "Thick and thin smear",
+              "bold": true
+            },
+            {
+              "text": " with a parasite count and the stages seen; repeat every 12 to 24 hours. A positive RDT is enough to start treatment."
+            }
+          ]
+        },
+        {
+          "id": "i-glucose",
+          "text": [
+            {
+              "text": "Capillary glucose",
+              "bold": true
+            },
+            {
+              "text": " at once, then at least every 4 hours (more often in children, pregnancy and on quinine)."
+            }
+          ]
+        },
+        {
+          "id": "i-bloods",
+          "text": [
+            {
+              "text": "Hb, platelets, creatinine and urea, bilirubin, electrolytes, blood gas with lactate."
+            }
+          ]
+        },
+        {
+          "id": "i-cultures",
+          "text": [
+            {
+              "text": "Blood cultures, and urine; chest X-ray if breathing is fast or SpO2 is low."
+            }
+          ]
+        },
+        {
+          "id": "i-lp",
+          "text": [
+            {
+              "text": "Lumbar puncture in coma if it is safe, to exclude meningitis; if it must wait, cover with antibiotics."
+            }
+          ]
+        },
+        {
+          "id": "i-g6pd",
+          "text": [
+            {
+              "text": "G6PD test before any primaquine is planned (vivax radical cure)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-platelets",
+      "questionId": "q-msv-platelets"
+    },
+    {
+      "type": "heading",
+      "id": "h-msv-organs",
+      "level": 1,
+      "text": "The complications, organ by organ",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-msv-cerebral",
+      "content": [
+        {
+          "text": "Cerebral malaria",
+          "bold": true
+        },
+        {
+          "text": " is unrousable coma (GCS below 11, Blantyre below 3) in a patient with falciparum parasites, with other causes excluded, that persists for more than 30 minutes after a seizure. It is a diffuse, symmetrical encephalopathy: divergent gaze, extensor plantars, sometimes decerebrate or decorticate posturing, but focal signs and neck stiffness are unusual. "
+        },
+        {
+          "text": "Seizures",
+          "bold": true
+        },
+        {
+          "text": " are common, especially in children, and may be subtle (twitching of a finger or the mouth). Children often have raised intracranial pressure. Even with good treatment about 15 to 20% die, and "
+        },
+        {
+          "text": "about 1 in 10 surviving children",
+          "bold": true
+        },
+        {
+          "text": " have lasting deficits (hemiparesis, cortical blindness, epilepsy, learning problems); few adults do."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-msv-retinopathy",
+      "content": [
+        {
+          "text": "Look at the fundi. "
+        },
+        {
+          "text": "Malarial retinopathy",
+          "bold": true
+        },
+        {
+          "text": " (patches of retinal whitening, orange or white vessels, and white-centred haemorrhages) is rarely seen in any other coma. In a child in coma with parasites, retinopathy means the coma is from malaria; a normal fundus raises the chance that the parasites are incidental and something else, such as meningitis or encephalitis, is the cause."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-msv-coma-trap",
+      "title": "Where people go wrong: the patient in coma",
+      "content": [
+        {
+          "text": "Before calling it cerebral malaria, "
+        },
+        {
+          "text": "check the glucose and wait out the post-ictal phase",
+          "bold": true
+        },
+        {
+          "text": ". Hypoglycaemia mimics and deepens malarial coma, and a patient drowsy after a fit may wake within half an hour. Then exclude meningitis. Do not give dexamethasone or mannitol: both were tested in cerebral malaria and neither helped; steroids prolonged coma and mannitol did not improve survival."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-cerebral",
+      "questionId": "q-msv-cerebral"
+    },
+    {
+      "type": "table",
+      "id": "b-msv-organ-table",
+      "caption": "The other complications at the bedside",
+      "rowHeaders": true,
+      "columns": [
+        "Complication",
+        "Who and why",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-anaemia-c",
+          "cells": [
+            "Severe anaemia",
+            "Mostly young children in high-transmission areas; haemolysis of infected and uninfected cells, splenic clearance, suppressed marrow",
+            "Transfuse (thresholds under treatment); falls further in the first days"
+          ]
+        },
+        {
+          "id": "r-aki",
+          "cells": [
+            "Acute kidney injury",
+            "Mostly adults; acute tubular necrosis from sequestration and haemolysis, often oliguric",
+            "Early dialysis or haemofiltration; avoid nephrotoxic drugs; recovers in most"
+          ]
+        },
+        {
+          "id": "r-ards",
+          "cells": [
+            "Pulmonary oedema, ARDS",
+            "Adults and pregnant women; capillary leak, worsened by fluid overload; can begin after parasites clear",
+            "Prop up, oxygen, stop fluids, ventilate early; high mortality"
+          ]
+        },
+        {
+          "id": "r-hypo-c",
+          "cells": [
+            "Hypoglycaemia",
+            "Children, pregnant women, patients on quinine",
+            "10% dextrose, then a dextrose infusion; recheck often"
+          ]
+        },
+        {
+          "id": "r-acidosis-c",
+          "cells": [
+            "Lactic acidosis",
+            "Children and adults; hypoperfusion and reduced lactate clearance",
+            "Treat the cause; it is the strongest predictor of death with coma"
+          ]
+        },
+        {
+          "id": "r-shock-c",
+          "cells": [
+            "Shock (algid malaria)",
+            "Cold, clammy, hypotensive; often a coexisting Gram-negative bacteraemia",
+            "Blood cultures, broad-spectrum antibiotics, careful fluids, vasopressors"
+          ]
+        },
+        {
+          "id": "r-jaundice-c",
+          "cells": [
+            "Jaundice",
+            "Mostly adults; haemolysis plus liver cell dysfunction",
+            "Rarely liver failure: look for other causes if transaminases are very high"
+          ]
+        },
+        {
+          "id": "r-dic",
+          "cells": [
+            "Bleeding, DIC",
+            "Under 5% of adults; gum, nose, gut bleeding",
+            "Blood products, vitamin K"
+          ]
+        },
+        {
+          "id": "r-blackwater",
+          "cells": [
+            "Blackwater fever",
+            "Massive intravascular haemolysis with dark urine; G6PD deficiency, quinine or primaquine",
+            "Supportive; watch for AKI; stop the trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-msv-hypoglycaemia",
+      "content": [
+        {
+          "text": "Hypoglycaemia",
+          "bold": true
+        },
+        {
+          "text": " comes from three directions: the parasites consume glucose, a sick liver fails to make it, and "
+        },
+        {
+          "text": "quinine stimulates insulin release from the pancreas",
+          "bold": true
+        },
+        {
+          "text": ". Pregnant women are most at risk, and it can recur after a first correction. In a conscious patient it causes sweating, anxiety and a fast pulse, which look like malaria itself; in coma it only deepens the coma, or causes fits. So it is caught by "
+        },
+        {
+          "text": "measuring, not by looking",
+          "bold": true
+        },
+        {
+          "text": ": glucose at least 4-hourly, and at once if consciousness falls or a fit occurs."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-msv-ards-pearl",
+      "content": [
+        {
+          "text": "Pulmonary oedema can appear "
+        },
+        {
+          "text": "on the second or third day of treatment, when the smear is already clearing",
+          "bold": true
+        },
+        {
+          "text": ". Watch the respiratory rate and SpO2 daily, especially in pregnant women and anyone who has had a lot of IV fluid. A rising respiratory rate in a patient who looked better is the warning."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-quinine-hypo",
+      "questionId": "q-msv-quinine-hypo"
+    },
+    {
+      "type": "text",
+      "id": "b-msv-vivax",
+      "content": [
+        {
+          "text": "Severe vivax malaria",
+          "bold": true
+        },
+        {
+          "text": " is real, and India reports more of it than most countries: AKI, ARDS, jaundice, shock, severe anaemia and, less often, coma. WHO applies the same criteria as for falciparum but "
+        },
+        {
+          "text": "without the parasite density thresholds",
+          "bold": true
+        },
+        {
+          "text": ", since vivax parasitaemia is rarely high. Exclude a mixed infection, which an RDT that detects only one species can miss. Treatment is the same: parenteral artesunate, then an ACT, then a G6PD test and primaquine to clear hypnozoites. "
+        },
+        {
+          "text": "P. knowlesi",
+          "italic": true
+        },
+        {
+          "text": " multiplies every 24 hours and is treated as falciparum; WHO's thresholds for it are hyperparasitaemia above 100,000/µL and jaundice with more than 20,000/µL."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-msv-age-pearl",
+      "content": [
+        {
+          "text": "Children and adults die of different things.",
+          "bold": true
+        },
+        {
+          "text": " Children: coma, seizures, severe anaemia, acidotic breathing and hypoglycaemia. Adults: the same coma and acidosis, plus kidney failure, jaundice and pulmonary oedema, which are rare in children. Pregnant women share the adult list and add hypoglycaemia and pulmonary oedema."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-vivax",
+      "questionId": "q-msv-vivax"
+    },
+    {
+      "type": "heading",
+      "id": "h-msv-treatment",
+      "level": 1,
+      "text": "Treatment: artesunate now, then a full ACT",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-msv-artesunate",
+      "content": [
+        {
+          "text": "Give "
+        },
+        {
+          "text": "artesunate 2.4 mg/kg IV (or IM) at 0, 12 and 24 hours, then once daily",
+          "bold": true
+        },
+        {
+          "text": " until the patient can take tablets; children under 20 kg get 3 mg/kg a dose. Give at least 24 hours (3 doses) of parenteral treatment, whatever the patient looks like at 12 hours. Artesunate replaced quinine because it "
+        },
+        {
+          "text": "kills young ring forms before they mature and sequester",
+          "bold": true
+        },
+        {
+          "text": ", and because two large trials showed it saves lives: SEAQUAMAT in Asian adults (deaths 15% vs 22%) and AQUAMAT in African children (8.5% vs 10.9%). It is also simpler: a bolus over 1 to 2 minutes, no hypoglycaemia, no ECG monitoring."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-msv-parenteral",
+      "caption": "Parenteral antimalarials for severe malaria",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Place and notes"
+      ],
+      "rows": [
+        {
+          "id": "r-as",
+          "cells": [
+            "Artesunate (first choice)",
+            "2.4 mg/kg IV or IM at 0, 12, 24 h, then daily; 3 mg/kg if under 20 kg",
+            "Reconstitute the 60 mg vial in its 5% bicarbonate, then dilute in 5% dextrose or saline; give within an hour of mixing"
+          ]
+        },
+        {
+          "id": "r-am",
+          "cells": [
+            "Artemether",
+            "3.2 mg/kg IM on day 1, then 1.6 mg/kg IM daily",
+            "Only if artesunate is not available; oily, so absorption is erratic in shock"
+          ]
+        },
+        {
+          "id": "r-ae",
+          "cells": [
+            "Arteether (alpha-beta)",
+            "150 mg IM daily for 3 days, adults only",
+            "Listed in Indian guidance; not in WHO's; slow, erratic absorption"
+          ]
+        },
+        {
+          "id": "r-qn",
+          "cells": [
+            "Quinine",
+            "20 mg/kg salt in 5% dextrose over 4 hours, then 10 mg/kg over 4 hours every 8 hours",
+            "When no artemisinin is available; never an IV push; omit the loading dose if quinine or mefloquine was taken in the last 12 to 24 hours; watch glucose and QT; complete with doxycycline or clindamycin for 7 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-msv-followon",
+      "content": [
+        {
+          "text": "Once at least 24 hours of parenteral treatment has been given and the patient can swallow, "
+        },
+        {
+          "text": "finish with a full 3-day course of an ACT",
+          "bold": true
+        },
+        {
+          "text": ": artesunate alone given for a few days leaves too many parasites behind, and the partner drug prevents recrudescence. In India the ACT follows the national map, "
+        },
+        {
+          "text": "artesunate plus sulfadoxine-pyrimethamine in most states and artemether-lumefantrine in the north-east",
+          "bold": true
+        },
+        {
+          "text": ", where SP resistance is common. For vivax or ovale, add primaquine for 14 days once G6PD status is known. If a patient cannot swallow, continue daily parenteral artesunate up to 7 days."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-msv-supportive",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fluids",
+          "text": [
+            {
+              "text": "Fluids carefully.",
+              "bold": true
+            },
+            {
+              "text": " Correct dehydration, then hold back: adults with severe malaria are easily tipped into pulmonary oedema. In children without shock, do not give fluid boluses (the FEAST trial: boluses increased deaths in African children with severe febrile illness)."
+            }
+          ]
+        },
+        {
+          "id": "i-glucose-s",
+          "text": [
+            {
+              "text": "Glucose",
+              "bold": true
+            },
+            {
+              "text": " at least 4-hourly; treat below 40 mg/dL with 10% dextrose, then an infusion."
+            }
+          ]
+        },
+        {
+          "id": "i-fits",
+          "text": [
+            {
+              "text": "Seizures:",
+              "bold": true
+            },
+            {
+              "text": " a benzodiazepine (IV or rectal diazepam, IV lorazepam or midazolam); prophylactic phenobarbital increased deaths in children."
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Transfusion:",
+              "bold": true
+            },
+            {
+              "text": " in adults below Hb 7 g/dL; in children WHO uses below 5 g/dL in high-transmission areas and a higher threshold where transmission is low."
+            }
+          ]
+        },
+        {
+          "id": "i-kidney",
+          "text": [
+            {
+              "text": "Kidneys:",
+              "bold": true
+            },
+            {
+              "text": " start dialysis or haemofiltration early for oliguria, fluid overload, acidosis or a rising potassium; haemofiltration outperformed peritoneal dialysis."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Antibiotics",
+              "bold": true
+            },
+            {
+              "text": " after blood cultures for shock (algid malaria), suspected sepsis or pneumonia, and for children with severe malaria in high-transmission areas."
+            }
+          ]
+        },
+        {
+          "id": "i-care",
+          "text": [
+            {
+              "text": "Paracetamol for fever; turn and protect the airway in coma; nasogastric feeding; catheter and fluid chart; daily parasite count, Hb and creatinine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-artesunate",
+      "questionId": "q-msv-artesunate"
+    },
+    {
+      "type": "trap",
+      "id": "b-msv-harmful",
+      "title": "Where people go wrong: treatments that do harm",
+      "content": [
+        {
+          "text": "Several things look sensible and are not: "
+        },
+        {
+          "text": "corticosteroids, mannitol, heparin, adrenaline, low-molecular-weight dextran and prophylactic anticonvulsants",
+          "bold": true
+        },
+        {
+          "text": " were tried and did no good or did harm. "
+        },
+        {
+          "text": "Exchange transfusion",
+          "bold": true
+        },
+        {
+          "text": " is not recommended, even for very high parasitaemia: artesunate clears parasites quickly enough. Avoid aspirin and NSAIDs (bleeding, kidneys). And never stop parenteral artesunate early because the patient's fever has settled."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-fluids",
+      "questionId": "q-msv-fluids"
+    },
+    {
+      "type": "text",
+      "id": "b-msv-padh",
+      "content": [
+        {
+          "text": "Post-artesunate delayed haemolysis",
+          "bold": true
+        },
+        {
+          "text": " appears 1 to 3 weeks after treatment, typically after a high parasitaemia, when the smear is already negative. Artesunate kills parasites inside red cells; the spleen then removes the dead parasite and returns the 'pitted' cell to the circulation, and those once-infected cells are destroyed together days later. The Hb falls, LDH rises and haptoglobin falls, and the patient may be breathless or have dark urine. It is "
+        },
+        {
+          "text": "not treatment failure and not drug resistance",
+          "bold": true
+        },
+        {
+          "text": ": most cases need only monitoring, a few need transfusion. "
+        },
+        {
+          "text": "Check Hb weekly for 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " after severe malaria treated with artesunate, and tell the patient to return if they feel weak or breathless."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-msv-lesson",
+      "title": "A severe case, the first hours to the fourth week",
+      "minutes": 6,
+      "reason": "Sorting real findings into criteria and choosing each next step teaches the threshold rules and the order of care better than reading the tables.",
+      "intro": "Walk one patient from the emergency room to follow-up, deciding at each step.",
+      "case": [
+        {
+          "text": "A 34-year-old farm worker from Odisha, fever for 5 days, brought in confused. RDT positive for "
+        },
+        {
+          "text": "P. falciparum",
+          "italic": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each finding: a severe-malaria criterion, or not on its own?",
+          "adds": [
+            {
+              "text": "Smear: 6% parasitised red cells. Labs below."
+            }
+          ],
+          "hint": "Look at each number against its threshold, and remember that one feature is never on the list.",
+          "why": [
+            {
+              "text": "GCS 9, creatinine 3.8 and jaundice with this parasite load are each criteria; one is enough. Platelets and glucose 58 are not criteria, but the glucose must be rechecked."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-severe",
+              "label": "Severe criterion"
+            },
+            {
+              "id": "bin-not",
+              "label": "Not on its own"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-gcs",
+              "text": "GCS 9",
+              "bin": "bin-severe",
+              "why": "GCS below 11 in an adult is impaired consciousness."
+            },
+            {
+              "id": "it-creat",
+              "text": "Creatinine 3.8 mg/dL",
+              "bin": "bin-severe",
+              "why": "Creatinine above 3 mg/dL is renal impairment."
+            },
+            {
+              "id": "it-bili",
+              "text": "Bilirubin 4.5 mg/dL with 6% parasitaemia",
+              "bin": "bin-severe",
+              "why": "Above 3 mg/dL with more than 100,000/µL; 6% is roughly 250,000 to 300,000/µL."
+            },
+            {
+              "id": "it-plt",
+              "text": "Platelets 32,000/µL, no bleeding",
+              "bin": "bin-not",
+              "why": "Thrombocytopenia counts only with significant bleeding."
+            },
+            {
+              "id": "it-glu",
+              "text": "Glucose 58 mg/dL",
+              "bin": "bin-not",
+              "why": "The threshold is below 40 mg/dL; but it is low, so recheck soon."
+            },
+            {
+              "id": "it-temp",
+              "text": "Temperature 39.8 °C",
+              "bin": "bin-not",
+              "why": "Fever height is not a severity criterion."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-drug",
+          "prompt": "What antimalarial, and when?",
+          "hint": "One criterion is enough; the drug that kills ring forms is first choice.",
+          "why": [
+            {
+              "text": "IV artesunate 2.4 mg/kg now, then at 12 and 24 hours, then daily: it is the first choice in every adult with severe malaria."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-as",
+              "text": "IV artesunate 2.4 mg/kg now",
+              "right": true
+            },
+            {
+              "id": "op-act",
+              "text": "Oral artesunate plus SP, as he has a positive RDT",
+              "why": "Oral treatment is for uncomplicated malaria; he is in coma with organ failure."
+            },
+            {
+              "id": "op-qn",
+              "text": "IV quinine 20 mg/kg loading dose",
+              "why": "Quinine is the fallback when no artemisinin is available; artesunate saves more lives."
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait for the repeat parasite count",
+              "why": "Every hour of delay costs; a positive RDT and one criterion are enough to treat."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-sweat",
+          "prompt": "Six hours later he is sweating and less responsive. What first?",
+          "adds": [
+            {
+              "text": "Hour 6: sweaty, GCS falls from 9 to 7."
+            }
+          ],
+          "hint": "One cause of a falling GCS is checked in seconds at the bedside.",
+          "why": [
+            {
+              "text": "Check capillary glucose and give 10% dextrose if it is low. Hypoglycaemia deepens malarial coma and looks like it."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-glu",
+              "text": "Check glucose, give dextrose if low",
+              "right": true
+            },
+            {
+              "id": "op-mannitol",
+              "text": "IV mannitol for raised pressure",
+              "why": "Mannitol did not help in cerebral malaria, and a low glucose is the likelier, treatable cause."
+            },
+            {
+              "id": "op-dexa",
+              "text": "IV dexamethasone",
+              "why": "Steroids prolonged coma in cerebral malaria and are not given."
+            },
+            {
+              "id": "op-ct",
+              "text": "CT head before anything else",
+              "why": "Imaging may come later; the glucose is checked first because it takes seconds and is treatable."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-course",
+          "prompt": "Put his antimalarial course in order.",
+          "hint": "At least 24 hours of injections, then tablets, then follow-up.",
+          "why": [
+            {
+              "text": "Three doses of artesunate over 24 hours, daily until he can swallow, a full 3-day ACT, then weekly Hb for delayed haemolysis."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-three",
+              "text": "IV artesunate at 0, 12 and 24 hours"
+            },
+            {
+              "id": "o-daily",
+              "text": "Daily IV artesunate until he can swallow"
+            },
+            {
+              "id": "o-act",
+              "text": "A full 3-day course of oral ACT"
+            },
+            {
+              "id": "o-hb",
+              "text": "Hb checked weekly for 4 weeks"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-day14",
+          "prompt": "Day 14: tired and breathless, Hb 6.8 g/dL (10.1 at discharge), dark urine, smear negative. What is it?",
+          "why": [
+            {
+              "text": "A falling Hb 1 to 3 weeks after artesunate, with no parasites, is the timing and picture of delayed haemolysis."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Post-artesunate delayed haemolysis",
+              "bold": true
+            },
+            {
+              "text": ": once-infected 'pitted' red cells are being destroyed. Not treatment failure. Check LDH and haptoglobin, transfuse if symptomatic, and keep checking Hb."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "This patient has three severity criteria: GCS 9 (below 11), creatinine 3.8 mg/dL (above 3) and bilirubin 4.5 mg/dL with 6% parasitaemia (jaundice with over 100,000/µL). Platelets of 32,000/µL without bleeding, a glucose of 58 mg/dL and a high fever are not criteria. He gets IV artesunate 2.4 mg/kg at once, at 12 and 24 hours, then daily until he can swallow, then a full 3-day ACT. When his GCS falls and he sweats, check glucose first and give dextrose; do not give mannitol or steroids. On day 14 a falling Hb with a negative smear is post-artesunate delayed haemolysis, so Hb is checked weekly for 4 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-padh",
+      "questionId": "q-msv-padh"
+    },
+    {
+      "type": "heading",
+      "id": "h-msv-special",
+      "level": 1,
+      "text": "Pregnancy, children and practice in India",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-msv-pregnancy",
+      "content": [
+        {
+          "text": "Pregnant women without immunity, which in India means most of them, get severe malaria more often and die of it more often, especially in the second and third trimesters. "
+        },
+        {
+          "text": "Hypoglycaemia, pulmonary oedema and severe anaemia",
+          "bold": true
+        },
+        {
+          "text": " are the particular dangers, and the fetus may be lost, born early or small. "
+        },
+        {
+          "text": "WHO recommends parenteral artesunate in all three trimesters",
+          "bold": true
+        },
+        {
+          "text": ", including the first: the danger of severe malaria to mother and baby far outweighs any risk from the drug. India's national drug policy also allows artemisinin derivatives for severe malaria in any trimester (older Indian guidance preferred quinine in the first); do not delay treatment to choose. Check glucose more often, be strict with fluids, and involve the obstetrician: fetal distress usually improves as the mother is treated, and delivery follows obstetric reasons."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-msv-children",
+      "content": [
+        {
+          "text": "Children are treated with the same drugs, with "
+        },
+        {
+          "text": "3 mg/kg of artesunate a dose under 20 kg",
+          "bold": true
+        },
+        {
+          "text": ", because small children reach lower blood levels at 2.4 mg/kg. Coma is scored on the "
+        },
+        {
+          "text": "Blantyre scale",
+          "bold": true
+        },
+        {
+          "text": " (5 points, below 3 is coma). Where an injection cannot be given, WHO recommends "
+        },
+        {
+          "text": "one rectal dose of artesunate (10 mg/kg) for children under 6 years",
+          "bold": true
+        },
+        {
+          "text": " before referral, and the referral must happen: rectal artesunate alone is not treatment. No fluid boluses unless the child is in shock; give antibiotics when bacterial infection cannot be excluded; and watch glucose closely, as children become hypoglycaemic quickly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-msv-blantyre",
+      "caption": "Blantyre coma scale for young children",
+      "rowHeaders": true,
+      "columns": [
+        "Response",
+        "Score"
+      ],
+      "rows": [
+        {
+          "id": "r-eyes",
+          "cells": [
+            "Eyes",
+            "1: follow a face or object; 0: do not"
+          ]
+        },
+        {
+          "id": "r-motor",
+          "cells": [
+            "Best motor response to pain",
+            "2: localises; 1: withdraws limb; 0: none or non-specific"
+          ]
+        },
+        {
+          "id": "r-verbal",
+          "cells": [
+            "Best verbal response to pain",
+            "2: cries appropriately; 1: moans or abnormal cry; 0: none"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-pregnancy",
+      "questionId": "q-msv-pregnancy"
+    },
+    {
+      "type": "india",
+      "id": "b-msv-india",
+      "content": [
+        {
+          "text": "Under NCVBDC, "
+        },
+        {
+          "text": "every severe malaria case is treated free",
+          "bold": true
+        },
+        {
+          "text": " at public facilities and every malaria death is reviewed. Injectable artesunate is supplied through the programme to hospitals that treat severe malaria; the follow-on ACT is chosen by region (AS+SP in most states, artemether-lumefantrine in the north-eastern states). Where a patient cannot be treated on site, a "
+        },
+        {
+          "text": "pre-referral dose",
+          "bold": true
+        },
+        {
+          "text": " (IM or rectal artesunate, as available) is given before transfer, never after. Arteether is still found in Indian practice and in the national list; WHO does not include it. India aims to eliminate malaria by 2030 (National Framework for Malaria Elimination 2016-2030), so each case is also notified for investigation."
+        }
+      ],
+      "sources": [
+        "NCVBDC National Drug Policy on Malaria",
+        "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India",
+        "National Framework for Malaria Elimination in India 2016-2030"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-msv-referral-trap",
+      "title": "Where people go wrong: the referral",
+      "content": [
+        {
+          "text": "A peripheral doctor sees a confused child with a positive RDT and refers to the district hospital, hours away, "
+        },
+        {
+          "text": "without a first dose",
+          "bold": true
+        },
+        {
+          "text": ". That journey is when children die. Give the first dose of artesunate, IM if no line can be placed (rectal in a child under 6 if nothing else), check and correct glucose, and send a note with the time and dose."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-msv-q-child",
+      "questionId": "q-msv-child"
+    },
+    {
+      "type": "summary",
+      "id": "b-msv-summary",
+      "points": [
+        {
+          "id": "p-one",
+          "text": [
+            {
+              "text": "One WHO criterion makes it severe: coma, prostration, convulsions, acidosis, glucose below 40, Hb below 7 (adults), creatinine above 3, jaundice with high parasites, pulmonary oedema, bleeding, shock, parasitaemia above 10%."
+            }
+          ]
+        },
+        {
+          "id": "p-plt",
+          "text": [
+            {
+              "text": "Thrombocytopenia alone is not a criterion; bleeding is."
+            }
+          ]
+        },
+        {
+          "id": "p-cerebral",
+          "text": [
+            {
+              "text": "Cerebral malaria: GCS below 11 or Blantyre below 3; check glucose, wait out a fit, exclude meningitis; retinopathy points to malaria."
+            }
+          ]
+        },
+        {
+          "id": "p-as",
+          "text": [
+            {
+              "text": "IV or IM artesunate 2.4 mg/kg (3 mg/kg under 20 kg) at 0, 12, 24 h, then daily; at least 24 h, then a full 3-day ACT."
+            }
+          ]
+        },
+        {
+          "id": "p-supp",
+          "text": [
+            {
+              "text": "Glucose 4-hourly; fluids cautious (no boluses in children without shock); early dialysis; antibiotics for shock."
+            }
+          ]
+        },
+        {
+          "id": "p-no",
+          "text": [
+            {
+              "text": "No steroids, mannitol, heparin, prophylactic phenobarbital or exchange transfusion."
+            }
+          ]
+        },
+        {
+          "id": "p-padh",
+          "text": [
+            {
+              "text": "Delayed haemolysis 1 to 3 weeks after artesunate: Hb weekly for 4 weeks."
+            }
+          ]
+        },
+        {
+          "id": "p-preg",
+          "text": [
+            {
+              "text": "Pregnancy: artesunate in every trimester (WHO); watch glucose and lungs. Children under 6: rectal artesunate before referral."
+            }
+          ]
+        },
+        {
+          "id": "p-vivax",
+          "text": [
+            {
+              "text": "Severe vivax is treated like falciparum, then primaquine after a G6PD test."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-msv-criteria",
+      "stem": "A 28-year-old man from Jharkhand has fever for 4 days and a positive falciparum smear. He is alert and talking. Which single finding makes this severe malaria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum creatinine 3.4 mg/dL"
+        },
+        {
+          "key": "B",
+          "text": "Platelet count 45,000/µL"
+        },
+        {
+          "key": "C",
+          "text": "Temperature 40.2 °C with rigors"
+        },
+        {
+          "key": "D",
+          "text": "Parasitaemia of 3%"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low platelets look alarming, but thrombocytopenia is a criterion only with significant bleeding.",
+          "C": "High fever feels dangerous, but fever height is not a WHO criterion.",
+          "D": "3% is a real load, but WHO's hyperparasitaemia threshold is above 10%."
+        },
+        "whyRight": "A creatinine above 3 mg/dL (265 µmol/L) is renal impairment, one of the WHO criteria, and one criterion is enough to call it severe and give parenteral artesunate.",
+        "memoryCues": [
+          "Kidney: creatinine above 3. Liver: bilirubin above 3 with over 100,000 parasites.",
+          "Platelets never count alone."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not a criterion without bleeding.",
+          "C": "Not a criterion.",
+          "D": "Below the 10% threshold."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "severe-malaria",
+        "criteria"
+      ],
+      "teaches": [
+        "b-msv-criteria-table"
+      ]
+    },
+    {
+      "id": "q-msv-platelets",
+      "stem": "A 40-year-old woman with falciparum malaria is alert, eating, and has no bleeding. Her platelet count is 28,000/µL and all other results are normal. What is the right treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A full oral ACT, with a platelet count repeated"
+        },
+        {
+          "key": "B",
+          "text": "IV artesunate, as the platelets make it severe"
+        },
+        {
+          "key": "C",
+          "text": "Platelet transfusion, then an oral ACT"
+        },
+        {
+          "key": "D",
+          "text": "IV quinine with doxycycline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A very low count feels like organ failure, but WHO counts it only with significant bleeding.",
+          "C": "Transfusion is for bleeding; the count recovers with treatment of the malaria.",
+          "D": "Quinine is a severe-malaria fallback, and this is not severe."
+        },
+        "whyRight": "With no severity criterion, this is uncomplicated falciparum malaria: a full oral ACT, with the count rechecked. Thrombocytopenia is near universal and recovers as parasites clear.",
+        "memoryCues": [
+          "Low platelets: watch. Bleeding: severe."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Not severe without bleeding.",
+          "C": "No transfusion without bleeding.",
+          "D": "Wrong drug and wrong category."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "severe-malaria",
+        "thrombocytopenia"
+      ],
+      "teaches": [
+        "b-msv-not-criteria"
+      ]
+    },
+    {
+      "id": "q-msv-cerebral",
+      "stem": "A 22-year-old with falciparum malaria had a generalised seizure 20 minutes ago and now has a GCS of 8. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Check capillary glucose"
+        },
+        {
+          "key": "B",
+          "text": "Give IV mannitol"
+        },
+        {
+          "key": "C",
+          "text": "Give IV dexamethasone"
+        },
+        {
+          "key": "D",
+          "text": "Diagnose cerebral malaria and record the GCS"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Raised pressure occurs, but mannitol did not improve survival in cerebral malaria.",
+          "C": "Steroids for brain swelling is a reflex, but in cerebral malaria they prolonged coma.",
+          "D": "Coma within 30 minutes of a fit may be post-ictal, and hypoglycaemia has not been excluded."
+        },
+        "whyRight": "Hypoglycaemia mimics and deepens malarial coma and is corrected in minutes. Cerebral malaria is diagnosed only when the coma persists more than 30 minutes after a seizure, with low glucose and meningitis excluded.",
+        "memoryCues": [
+          "Coma in malaria: glucose first, then wait 30 minutes after a fit, then exclude meningitis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "No benefit.",
+          "C": "Harmful.",
+          "D": "Too early to call it."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "WHO Management of severe malaria: a practical handbook (3rd ed., 2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "cerebral-malaria"
+      ],
+      "teaches": [
+        "b-msv-cerebral"
+      ]
+    },
+    {
+      "id": "q-msv-quinine-hypo",
+      "stem": "A pregnant woman at 30 weeks is being treated with IV quinine for severe malaria because artesunate is out of stock. On day 2 she becomes restless and sweaty. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hypoglycaemia from quinine-induced insulin release"
+        },
+        {
+          "key": "B",
+          "text": "Cinchonism"
+        },
+        {
+          "key": "C",
+          "text": "Post-artesunate delayed haemolysis"
+        },
+        {
+          "key": "D",
+          "text": "Recrudescence of the infection"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Cinchonism is the quinine side-effect everyone remembers, but it is tinnitus, deafness and nausea, not sweating.",
+          "C": "Delayed haemolysis follows artesunate, not quinine, and appears 1 to 3 weeks later.",
+          "D": "Recrudescence appears weeks later, not on day 2 of treatment."
+        },
+        "whyRight": "Quinine stimulates insulin release, and pregnancy adds to the risk. Sweating and restlessness look like malaria, so glucose is measured, not guessed.",
+        "memoryCues": [
+          "Quinine plus pregnancy: the two big causes of hypoglycaemia in malaria."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Tinnitus and deafness.",
+          "C": "Wrong drug and timing.",
+          "D": "Wrong timing."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "WHO Management of severe malaria: a practical handbook (3rd ed., 2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "hypoglycaemia",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-msv-hypoglycaemia"
+      ]
+    },
+    {
+      "id": "q-msv-vivax",
+      "stem": "A 35-year-old man from Bikaner has a smear showing only P. vivax at a low density. He is breathless with SpO2 88% on room air, respiratory rate 34, and bilateral infiltrates. What is the right treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV artesunate, then an ACT, then primaquine after a G6PD test"
+        },
+        {
+          "key": "B",
+          "text": "Chloroquine, as vivax in India is chloroquine-sensitive"
+        },
+        {
+          "key": "C",
+          "text": "Treat the pneumonia only; vivax does not cause severe disease"
+        },
+        {
+          "key": "D",
+          "text": "IV artesunate is not used until parasitaemia exceeds 10%"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Chloroquine is right for uncomplicated vivax in India, but this patient meets a severe criterion.",
+          "C": "Vivax was once called benign, but it causes ARDS, AKI and shock, especially in India.",
+          "D": "In vivax, WHO's criteria apply without the parasite density thresholds."
+        },
+        "whyRight": "Pulmonary oedema (SpO2 below 92% with RR above 30) is a severe criterion. Severe vivax is treated like severe falciparum, and primaquine follows to clear hypnozoites once G6PD status is known.",
+        "memoryCues": [
+          "Severe vivax: same criteria, no density thresholds, same artesunate."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Oral treatment for severe disease.",
+          "C": "Misses the malaria.",
+          "D": "Density thresholds do not apply."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "severe-malaria",
+        "vivax"
+      ],
+      "teaches": [
+        "b-msv-vivax"
+      ]
+    },
+    {
+      "id": "q-msv-artesunate",
+      "stem": "A 45-year-old with severe falciparum malaria improves quickly on IV artesunate and is alert and eating 12 hours after the first dose. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the 24-hour dose, then a full 3-day oral ACT"
+        },
+        {
+          "key": "B",
+          "text": "Switch now to oral ACT for 3 days"
+        },
+        {
+          "key": "C",
+          "text": "Switch now to oral artesunate alone for 3 days"
+        },
+        {
+          "key": "D",
+          "text": "Stop treatment, as he has recovered"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He can swallow, which is one condition for switching, but at least 24 hours of parenteral treatment is the other.",
+          "C": "Artesunate alone for a short course leaves parasites behind; the partner drug prevents recrudescence.",
+          "D": "Clinical recovery is not cure; parasites remain."
+        },
+        "whyRight": "Parenteral artesunate is given for at least 24 hours (doses at 0, 12 and 24 hours) and until the patient can take tablets, then completed with a full 3-day ACT.",
+        "memoryCues": [
+          "Severe malaria: 24 hours of injections minimum, then a complete ACT."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too early.",
+          "C": "Monotherapy.",
+          "D": "Recrudescence follows."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "severe-malaria",
+        "artesunate"
+      ],
+      "teaches": [
+        "b-msv-artesunate",
+        "b-msv-followon"
+      ]
+    },
+    {
+      "id": "q-msv-fluids",
+      "stem": "A 6-year-old with severe falciparum malaria is in coma with deep breathing and a lactate of 7 mmol/L. Capillary refill is 2 seconds and BP is normal. Which is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maintenance fluids only, with no fluid bolus"
+        },
+        {
+          "key": "B",
+          "text": "A 20 mL/kg saline bolus to wash out the lactate"
+        },
+        {
+          "key": "C",
+          "text": "IV sodium bicarbonate to correct the acidosis"
+        },
+        {
+          "key": "D",
+          "text": "Exchange transfusion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Acidosis from poor perfusion seems to call for fluid, but FEAST showed boluses increased deaths in such children without shock.",
+          "C": "Bicarbonate treats a number, not the cause, and is not recommended.",
+          "D": "Exchange transfusion is no longer recommended; artesunate clears parasites fast enough."
+        },
+        "whyRight": "She has no shock (normal capillary refill and BP), so she gets maintenance fluids with careful monitoring, artesunate and glucose checks. Boluses in children with severe febrile illness without shock raised mortality in FEAST.",
+        "memoryCues": [
+          "Children with severe malaria: no bolus unless in shock."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "FEAST: harm.",
+          "C": "Not recommended.",
+          "D": "Not recommended."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "Maitland K et al. FEAST trial, N Engl J Med 2011"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "severe-malaria",
+        "fluids",
+        "children"
+      ],
+      "teaches": [
+        "b-msv-supportive"
+      ]
+    },
+    {
+      "id": "q-msv-padh",
+      "stem": "A traveller was treated with IV artesunate for falciparum malaria with 12% parasitaemia and recovered. On day 16 she has fatigue, Hb 7.1 g/dL (11.0 at discharge), high LDH and low haptoglobin. Her smear is negative. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Post-artesunate delayed haemolysis"
+        },
+        {
+          "key": "B",
+          "text": "Recrudescence from artemisinin resistance"
+        },
+        {
+          "key": "C",
+          "text": "Iron deficiency from blood loss"
+        },
+        {
+          "key": "D",
+          "text": "Relapse from hypnozoites"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A falling Hb after malaria makes people think of failure, but the smear is negative.",
+          "C": "Iron deficiency does not raise LDH or lower haptoglobin; this is haemolysis.",
+          "D": "Falciparum has no hypnozoites; relapse belongs to vivax and ovale."
+        },
+        "whyRight": "Haemolysis 1 to 3 weeks after artesunate, with a negative smear, after a high parasitaemia, is post-artesunate delayed haemolysis: destruction of once-infected pitted red cells.",
+        "memoryCues": [
+          "Artesunate, high parasitaemia, week 2 to 3, haemolysis, no parasites: delayed haemolysis."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Smear negative.",
+          "C": "Not haemolytic.",
+          "D": "No hypnozoites in falciparum."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "artesunate",
+        "haemolysis"
+      ],
+      "teaches": [
+        "b-msv-padh"
+      ]
+    },
+    {
+      "id": "q-msv-pregnancy",
+      "stem": "A woman at 10 weeks of pregnancy has falciparum malaria with a GCS of 9. Artesunate and quinine are both available. What does WHO recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV artesunate"
+        },
+        {
+          "key": "B",
+          "text": "IV quinine, as artesunate is avoided in the first trimester"
+        },
+        {
+          "key": "C",
+          "text": "Oral artemether-lumefantrine"
+        },
+        {
+          "key": "D",
+          "text": "Wait for an obstetric opinion before any antimalarial"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Older guidance preferred quinine in the first trimester, but WHO recommends artesunate in every trimester for severe malaria.",
+          "C": "Oral treatment is for uncomplicated malaria; she is in coma.",
+          "D": "Involve the obstetrician, but never delay the antimalarial."
+        },
+        "whyRight": "Severe malaria is a far greater danger to mother and fetus than any theoretical drug risk. WHO recommends parenteral artesunate in all trimesters.",
+        "memoryCues": [
+          "Severe malaria in pregnancy: artesunate, any trimester."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Outdated preference.",
+          "C": "Not for severe disease.",
+          "D": "Delay kills."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          },
+          {
+            "source": "NCVBDC Guidelines for Diagnosis and Treatment of Malaria in India"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malaria",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-msv-pregnancy"
+      ]
+    },
+    {
+      "id": "q-msv-child",
+      "stem": "A 3-year-old weighing 12 kg has severe falciparum malaria. What dose of IV artesunate does she get?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 mg/kg (36 mg) at 0, 12 and 24 hours, then daily"
+        },
+        {
+          "key": "B",
+          "text": "2.4 mg/kg (about 29 mg) at 0, 12 and 24 hours, then daily"
+        },
+        {
+          "key": "C",
+          "text": "10 mg/kg once, rectally, then refer"
+        },
+        {
+          "key": "D",
+          "text": "4 mg/kg once daily for 3 days"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "2.4 mg/kg is the adult and older-child dose, but children under 20 kg get 3 mg/kg.",
+          "C": "Rectal artesunate is a pre-referral dose where injections cannot be given, not treatment in a hospital.",
+          "D": "4 mg/kg daily is the oral artesunate dose within an ACT for uncomplicated malaria."
+        },
+        "whyRight": "Children under 20 kg reach lower artesunate levels at 2.4 mg/kg, so WHO gives them 3 mg/kg a dose on the same schedule.",
+        "memoryCues": [
+          "Under 20 kg: 3 mg/kg. Over: 2.4 mg/kg."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Under-dose for her weight.",
+          "C": "Pre-referral only.",
+          "D": "Oral ACT dose."
+        },
+        "references": [
+          {
+            "source": "WHO Guidelines for malaria (consolidated, 2024/2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "malaria",
+        "children",
+        "artesunate"
+      ],
+      "teaches": [
+        "b-msv-children"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-msv-one",
+      "front": "How many WHO criteria make malaria severe?",
+      "back": "One, with asexual parasites and no other cause.",
+      "sourceBlockId": "b-msv-one-pearl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-renal",
+      "front": "Severe malaria: renal and jaundice thresholds?",
+      "back": "Creatinine above 3 mg/dL (265 µmol/L). Bilirubin above 3 mg/dL with over 100,000 parasites/µL.",
+      "sourceBlockId": "b-msv-criteria-table",
+      "kind": "manual",
+      "sourcePart": "r-renal"
+    },
+    {
+      "id": "c-msv-acidosis",
+      "front": "Severe malaria: acidosis thresholds?",
+      "back": "Base deficit above 8, bicarbonate below 15 or lactate 5 mmol/L or more.",
+      "sourceBlockId": "b-msv-criteria-table",
+      "kind": "manual",
+      "sourcePart": "r-acidosis"
+    },
+    {
+      "id": "c-msv-hyper",
+      "front": "WHO hyperparasitaemia threshold in falciparum?",
+      "back": "More than 10% of red cells parasitised.",
+      "sourceBlockId": "b-msv-criteria-table",
+      "kind": "manual",
+      "sourcePart": "r-hyperpara"
+    },
+    {
+      "id": "c-msv-platelets",
+      "front": "Is thrombocytopenia a severe-malaria criterion?",
+      "back": "Not on its own; only with significant bleeding.",
+      "sourceBlockId": "b-msv-not-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-cerebral",
+      "front": "Define cerebral malaria.",
+      "back": "Unrousable coma (GCS below 11, Blantyre below 3) with falciparum parasites, other causes excluded, lasting over 30 minutes after a seizure.",
+      "sourceBlockId": "b-msv-cerebral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-retina",
+      "front": "Malarial retinopathy: what does it show?",
+      "back": "Retinal whitening, orange or white vessels, white-centred haemorrhages; highly specific for malarial coma.",
+      "sourceBlockId": "b-msv-retinopathy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-hypo-causes",
+      "front": "Three causes of hypoglycaemia in malaria?",
+      "back": "Parasite glucose use, failed hepatic gluconeogenesis, quinine-induced insulin release (worse in pregnancy).",
+      "sourceBlockId": "b-msv-hypoglycaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-algid",
+      "front": "Algid malaria?",
+      "back": "Shock in malaria, often with Gram-negative bacteraemia: cultures and antibiotics.",
+      "sourceBlockId": "b-msv-organ-table",
+      "kind": "manual",
+      "sourcePart": "r-shock-c"
+    },
+    {
+      "id": "c-msv-vivax",
+      "front": "Severe vivax: how do WHO criteria differ?",
+      "back": "Same criteria, no parasite density thresholds; treat the same, then primaquine after G6PD test.",
+      "sourceBlockId": "b-msv-vivax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-asdose",
+      "front": "Artesunate dose in severe malaria?",
+      "back": "2.4 mg/kg IV or IM at 0, 12, 24 h, then daily; 3 mg/kg if under 20 kg.",
+      "sourceBlockId": "b-msv-artesunate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-trials",
+      "front": "Trials that made artesunate first choice?",
+      "back": "SEAQUAMAT (Asian adults, deaths 15% vs 22%) and AQUAMAT (African children, 8.5% vs 10.9%).",
+      "sourceBlockId": "b-msv-artesunate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-followon",
+      "front": "After parenteral artesunate, then what?",
+      "back": "At least 24 h of injections, then a full 3-day ACT once able to swallow.",
+      "sourceBlockId": "b-msv-followon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-harmful",
+      "front": "Treatments to avoid in severe malaria?",
+      "back": "Steroids, mannitol, heparin, adrenaline, dextran, prophylactic phenobarbital, exchange transfusion, NSAIDs.",
+      "sourceBlockId": "b-msv-harmful",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-padh",
+      "front": "Post-artesunate delayed haemolysis: when, and what to do?",
+      "back": "1 to 3 weeks after treatment, smear negative. Hb weekly for 4 weeks; transfuse if needed.",
+      "sourceBlockId": "b-msv-padh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-preg",
+      "front": "Severe malaria in the first trimester: drug?",
+      "back": "IV artesunate (WHO: all trimesters).",
+      "sourceBlockId": "b-msv-pregnancy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-rectal",
+      "front": "Pre-referral rectal artesunate: who and how much?",
+      "back": "Children under 6 years, 10 mg/kg once, then refer.",
+      "sourceBlockId": "b-msv-children",
+      "kind": "manual"
+    },
+    {
+      "id": "c-msv-blantyre",
+      "front": "Blantyre coma scale: range and coma cut-off?",
+      "back": "0 to 5 (eyes 1, motor 2, verbal 2); below 3 is coma.",
+      "sourceBlockId": "b-msv-blantyre",
+      "kind": "manual"
+    }
+  ]
+}

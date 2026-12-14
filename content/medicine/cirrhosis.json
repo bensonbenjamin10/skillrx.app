@@ -1,0 +1,1862 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "cirrhosis",
+    "title": "Cirrhosis: causes, assessment and compensated disease",
+    "book": "harrisons-21e",
+    "chapter": 344,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 14
+      },
+      {
+        "segment": "pg",
+        "minutes": 13
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 10
+      }
+    ],
+    "aliases": [
+      "Liver cirrhosis",
+      "Chronic liver disease",
+      "Compensated cirrhosis",
+      "cACLD",
+      "Child-Pugh score",
+      "MELD score",
+      "FibroScan"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2624,
+      "to": 2632
+    },
+    "guidelines": [
+      "Baveno VII consensus on portal hypertension, 2022",
+      "EASL Clinical Practice Guidelines for decompensated cirrhosis, 2018",
+      "EASL-ALEH Clinical Practice Guidelines on non-invasive tests, 2021",
+      "AASLD Practice Guidance on hepatocellular carcinoma, 2023",
+      "INASL consensus statements (alcohol-related liver disease, MASLD, HCC)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-cir-childpugh",
+    "q-cir-nsbb"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cir-causes",
+      "level": 1,
+      "text": "What cirrhosis is, and what causes it",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cir-definition",
+      "content": [
+        {
+          "text": "Cirrhosis is the end stage shared by many chronic liver diseases. It is defined by its structure: "
+        },
+        {
+          "text": "diffuse fibrosis with regenerative nodules",
+          "bold": true
+        },
+        {
+          "text": " that replace the normal lobular architecture. Two consequences follow from that structure. Scar and nodules obstruct blood flow through the liver, which causes "
+        },
+        {
+          "text": "portal hypertension",
+          "bold": true
+        },
+        {
+          "text": "; and the shrinking mass of working hepatocytes causes "
+        },
+        {
+          "text": "liver failure",
+          "bold": true
+        },
+        {
+          "text": ". Most complications of cirrhosis come from one or both. Nodules under 3 mm (micronodular) are typical of alcohol; larger, irregular nodules (macronodular) are typical of viral hepatitis, but the pattern does not reliably tell the cause."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cir-causes",
+      "caption": "The main causes of cirrhosis and the test that points to each",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Who",
+        "The test or clue"
+      ],
+      "rows": [
+        {
+          "id": "r-cir-alcohol",
+          "cells": [
+            "Alcohol",
+            "Long, heavy drinking; men more than women, but women at lower doses",
+            [
+              {
+                "text": "AST about twice ALT or more",
+                "bold": true
+              },
+              {
+                "text": ", raised GGT and MCV; the history"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cir-masld",
+          "cells": [
+            "MASLD (formerly NAFLD)",
+            "Obesity, type 2 diabetes, dyslipidaemia, hypertension",
+            "Metabolic risk factors with steatosis; MetALD when moderate alcohol adds to it"
+          ]
+        },
+        {
+          "id": "r-cir-hbv",
+          "cells": [
+            "Hepatitis B",
+            "Infection at birth or in childhood; the commonest cause of cirrhosis and HCC in much of Asia",
+            "HBsAg, HBV DNA"
+          ]
+        },
+        {
+          "id": "r-cir-hcv",
+          "cells": [
+            "Hepatitis C",
+            "Unsafe injections, transfusion before screening, injecting drug use",
+            "Anti-HCV, then HCV RNA"
+          ]
+        },
+        {
+          "id": "r-cir-aih",
+          "cells": [
+            "Autoimmune hepatitis",
+            "Often young or middle-aged women",
+            [
+              {
+                "text": "Raised IgG",
+                "bold": true
+              },
+              {
+                "text": ", ANA, anti-smooth muscle or anti-LKM1 antibodies; biopsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cir-chol",
+          "cells": [
+            "Primary biliary cholangitis, primary sclerosing cholangitis",
+            "PBC: middle-aged women with itch; PSC: men with ulcerative colitis",
+            [
+              {
+                "text": "PBC: "
+              },
+              {
+                "text": "anti-mitochondrial antibody",
+                "bold": true
+              },
+              {
+                "text": ", raised ALP; PSC: beaded ducts on MRCP"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cir-wilson",
+          "cells": [
+            "Wilson disease",
+            "Children and adults under about 40",
+            "Low ceruloplasmin, raised 24-hour urine copper, Kayser-Fleischer rings"
+          ]
+        },
+        {
+          "id": "r-cir-hh",
+          "cells": [
+            "Hereditary haemochromatosis",
+            "Mostly people of northern European descent (HFE C282Y); rare in India",
+            [
+              {
+                "text": "Transferrin saturation above 45%",
+                "bold": true
+              },
+              {
+                "text": " with a raised ferritin, then HFE genotype"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cir-other",
+          "cells": [
+            "Others",
+            "Alpha-1 antitrypsin deficiency, Budd-Chiari syndrome, long right heart failure (cardiac cirrhosis), drugs",
+            "A1AT level and phenotype; Doppler of the hepatic veins; echo"
+          ]
+        },
+        {
+          "id": "r-cir-crypto",
+          "cells": [
+            "Cryptogenic",
+            "No cause found",
+            "Many are burnt-out MASH, where the fat has gone by the time of cirrhosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-pathology",
+      "content": [
+        {
+          "text": "Whatever the injury, the path to scar is shared. Injured hepatocytes and Kupffer cells release signals, chief among them "
+        },
+        {
+          "text": "TGF-beta",
+          "bold": true
+        },
+        {
+          "text": ", that activate the "
+        },
+        {
+          "text": "hepatic stellate cells",
+          "bold": true
+        },
+        {
+          "text": " (Ito cells) in the space of Disse. Resting, these cells store vitamin A. Activated, they become contractile "
+        },
+        {
+          "text": "myofibroblasts",
+          "bold": true
+        },
+        {
+          "text": " that lay down collagen. Collagen in the space of Disse and loss of the endothelial fenestrae ("
+        },
+        {
+          "text": "capillarisation of the sinusoids",
+          "bold": true
+        },
+        {
+          "text": ") block exchange between blood and hepatocytes. Contracting stellate cells and scar raise intrahepatic resistance. Fibrosis can regress if the cause is removed early, for example after HCV cure or abstinence, but established cirrhosis rarely returns to normal."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cir-india",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "alcohol and hepatitis B are the leading causes of cirrhosis",
+          "bold": true
+        },
+        {
+          "text": " in most hospital series, and "
+        },
+        {
+          "text": "MASLD is rising fast",
+          "bold": true
+        },
+        {
+          "text": " with obesity and diabetes; it is now a common cause of cryptogenic cirrhosis. Hepatitis C is common in pockets, notably Punjab, Haryana and parts of the north-east. Under the "
+        },
+        {
+          "text": "National Viral Hepatitis Control Programme",
+          "bold": true
+        },
+        {
+          "text": " (2018), hepatitis B and C are tested and treated free in public facilities, which makes testing every patient with cirrhosis for both a step that pays."
+        }
+      ],
+      "sources": [
+        "INASL consensus statements on alcohol-related liver disease and on MASLD",
+        "National Viral Hepatitis Control Programme (NVHCP), MoHFW, 2018",
+        "Harrison's 21e, Cirrhosis and Its Complications"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-stellate",
+      "questionId": "q-cir-stellate",
+      "segments": [
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cir-wilson-pearl",
+      "content": [
+        {
+          "text": "Think of Wilson disease in anyone under 40 with unexplained liver disease, more so with haemolysis.",
+          "bold": true
+        },
+        {
+          "text": " A Coombs-negative haemolytic anaemia, a low alkaline phosphatase for the bilirubin and Kayser-Fleischer rings on slit-lamp examination are the clues. Ceruloplasmin is the first test; it is treatable, and the family needs screening."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cir-masld-trap",
+      "title": "Where people go wrong: a normal ALT is not a normal liver",
+      "content": [
+        {
+          "text": "In MASLD and in burnt-out cirrhosis of any cause, the ALT is often normal or only a little raised. Enzymes measure ongoing injury, not how much scar there is. A diabetic with a normal ALT can have cirrhosis; fibrosis is staged with platelets, FIB-4 and elastography, not with the ALT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-wilson",
+      "questionId": "q-cir-wilson"
+    },
+    {
+      "type": "heading",
+      "id": "h-cir-clinical",
+      "level": 1,
+      "text": "Signs and laboratory clues",
+      "minutes": 3
+    },
+    {
+      "type": "table",
+      "id": "b-cir-signs",
+      "caption": "Signs of chronic liver disease, and why each appears",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Why it appears"
+      ],
+      "rows": [
+        {
+          "id": "r-cir-spider",
+          "cells": [
+            [
+              {
+                "text": "Spider naevi",
+                "bold": true
+              },
+              {
+                "text": " (in the territory of the superior vena cava), palmar erythema"
+              }
+            ],
+            "Excess oestrogen relative to testosterone, from reduced hepatic clearance and more peripheral conversion of androgens"
+          ]
+        },
+        {
+          "id": "r-cir-gyn",
+          "cells": [
+            "Gynaecomastia, testicular atrophy, loss of body hair",
+            "The same hormone imbalance; spironolactone makes gynaecomastia worse"
+          ]
+        },
+        {
+          "id": "r-cir-nails",
+          "cells": [
+            "White nails (leukonychia, Terry's nails), clubbing",
+            "Low albumin; clubbing especially with hepatopulmonary syndrome"
+          ]
+        },
+        {
+          "id": "r-cir-jaundice",
+          "cells": [
+            "Jaundice",
+            "Failing excretion of bilirubin: a late sign in most causes, an early one in PBC and PSC"
+          ]
+        },
+        {
+          "id": "r-cir-portal",
+          "cells": [
+            [
+              {
+                "text": "Splenomegaly, "
+              },
+              {
+                "text": "caput medusae",
+                "bold": true
+              },
+              {
+                "text": ", ascites"
+              }
+            ],
+            "Portal hypertension: a congested spleen, collaterals through the umbilical vein, fluid"
+          ]
+        },
+        {
+          "id": "r-cir-asterixis",
+          "cells": [
+            "Asterixis, fetor hepaticus",
+            "Hepatic encephalopathy; fetor from dimethyl sulphide"
+          ]
+        },
+        {
+          "id": "r-cir-alc-signs",
+          "cells": [
+            "Dupuytren's contracture, parotid enlargement",
+            "Suggest alcohol as the cause"
+          ]
+        },
+        {
+          "id": "r-cir-liver",
+          "cells": [
+            "A small, hard, nodular liver; or an enlarged left lobe",
+            "The shrunken, scarred liver; the left and caudate lobes often hypertrophy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-labs",
+      "content": [
+        {
+          "text": "The blood tests read the liver's two failures. "
+        },
+        {
+          "text": "Synthetic failure",
+          "bold": true
+        },
+        {
+          "text": ": low albumin and a "
+        },
+        {
+          "text": "prolonged INR that does not correct with vitamin K",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Excretory failure",
+          "bold": true
+        },
+        {
+          "text": ": a rising bilirubin. "
+        },
+        {
+          "text": "Portal hypertension",
+          "bold": true
+        },
+        {
+          "text": ": a "
+        },
+        {
+          "text": "low platelet count",
+          "bold": true
+        },
+        {
+          "text": ", often the first abnormal test, from splenic pooling and less thrombopoietin from the liver; leucopenia and anaemia follow. Transaminases are often only mildly raised, and in cirrhosis of most causes "
+        },
+        {
+          "text": "AST exceeds ALT",
+          "bold": true
+        },
+        {
+          "text": "; an AST:ALT ratio of 2 or more favours alcohol. Hyponatraemia and a raised immunoglobulin level are common. Each abnormal result also asks for the cause: viral markers, autoantibodies, iron studies, ceruloplasmin and A1AT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-signs",
+      "questionId": "q-cir-signs",
+      "segments": [
+        "mbbs",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cir-inr-trap",
+      "title": "Where people go wrong: a high INR does not mean the patient will bleed",
+      "content": [
+        {
+          "text": "In cirrhosis the liver makes fewer clotting factors, but also fewer natural anticoagulants (protein C, antithrombin) and more factor VIII and von Willebrand factor. Haemostasis is "
+        },
+        {
+          "text": "rebalanced",
+          "bold": true
+        },
+        {
+          "text": ", not simply weakened, and these patients also clot: portal vein thrombosis is common. The INR does not predict bleeding from a procedure. Do not give fresh frozen plasma to 'correct' an INR before a paracentesis or an endoscopy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-platelets",
+      "questionId": "q-cir-platelets"
+    },
+    {
+      "type": "text",
+      "id": "b-cir-imaging",
+      "content": [
+        {
+          "text": "Ultrasound",
+          "bold": true
+        },
+        {
+          "text": " is the first image: a coarse liver with a "
+        },
+        {
+          "text": "nodular surface",
+          "bold": true
+        },
+        {
+          "text": ", an enlarged caudate lobe, splenomegaly, ascites and portosystemic collaterals; Doppler checks flow in the portal and hepatic veins and looks for thrombosis. CT and MRI show the same and stage a liver mass. A normal scan does not exclude cirrhosis. "
+        },
+        {
+          "text": "Liver biopsy",
+          "bold": true
+        },
+        {
+          "text": " was the reference standard for fibrosis, but it is now needed mainly when the cause is unclear or two causes may coexist; the stage of fibrosis is usually measured without a needle."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cir-ultrasound-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "05556db876da6000b20c0c9587360c5c1681e61263ba636889a3b8c0e5e2f6bc",
+        "width": 750,
+        "height": 587
+      },
+      "alt": "Grayscale ultrasound of the liver: a grainy, coarse liver outlined by black free fluid (asterisk) above it; a yellow arrow marks the coarse echotexture.",
+      "caption": "Cirrhotic liver on ultrasound: coarse, heterogeneous echotexture (arrow) with ascites (asterisk) around the liver, which makes its outline easy to see.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound of a cirrhotic liver with coarse echotexture and ascites (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12237079/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2025;17(6):e85488, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "heading",
+      "id": "h-cir-staging",
+      "level": 1,
+      "text": "Staging the disease: Child-Pugh, MELD and non-invasive tests",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-cir-cp",
+      "caption": "The Child-Pugh score: add the points, then read the class",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-cp-bili",
+          "cells": [
+            "Bilirubin (mg/dL)",
+            "Under 2",
+            "2 to 3",
+            "Over 3"
+          ]
+        },
+        {
+          "id": "r-cp-alb",
+          "cells": [
+            "Albumin (g/dL)",
+            "Over 3.5",
+            "2.8 to 3.5",
+            "Under 2.8"
+          ]
+        },
+        {
+          "id": "r-cp-inr",
+          "cells": [
+            "INR",
+            "Under 1.7",
+            "1.7 to 2.3",
+            "Over 2.3"
+          ]
+        },
+        {
+          "id": "r-cp-ascites",
+          "cells": [
+            "Ascites",
+            "None",
+            "Mild, or controlled with diuretics",
+            "Moderate to severe, or refractory"
+          ]
+        },
+        {
+          "id": "r-cp-he",
+          "cells": [
+            "Encephalopathy",
+            "None",
+            "Grade 1 to 2, or controlled",
+            "Grade 3 to 4"
+          ]
+        },
+        {
+          "id": "r-cp-class",
+          "cells": [
+            "Class (total)",
+            [
+              {
+                "text": "A: 5 to 6",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "B: 7 to 9",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "C: 10 to 15",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cir-cp-pearl",
+      "content": [
+        {
+          "text": "Child-Pugh is A, B, C, D, E: albumin, bilirubin, coagulation (INR), distension (ascites), encephalopathy.",
+          "bold": true
+        },
+        {
+          "text": " Two of the five, ascites and encephalopathy, are bedside judgements, which is why the score is easy to use and why it is not used to rank patients for a liver."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-meld",
+      "content": [
+        {
+          "text": "MELD",
+          "bold": true
+        },
+        {
+          "text": " (Model for End-stage Liver Disease) uses only numbers: "
+        },
+        {
+          "text": "bilirubin, INR and creatinine",
+          "bold": true
+        },
+        {
+          "text": ". It was built to predict death after TIPS and now predicts "
+        },
+        {
+          "text": "death within 90 days",
+          "bold": true
+        },
+        {
+          "text": " in chronic liver disease. "
+        },
+        {
+          "text": "MELD-Na",
+          "bold": true
+        },
+        {
+          "text": " adds the serum sodium, which improves it; in the United States, "
+        },
+        {
+          "text": "MELD 3.0",
+          "bold": true
+        },
+        {
+          "text": " (which also adds sex and albumin) has been used for liver allocation since 2023. Because it has no subjective items and no ceiling, MELD ranks patients on the transplant list. A patient whose MELD reaches about 15, or who has a first decompensation, should be referred to a transplant centre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-childpugh",
+      "questionId": "q-cir-childpugh"
+    },
+    {
+      "type": "text",
+      "id": "b-cir-nit",
+      "content": [
+        {
+          "text": "Fibrosis is now staged mostly without a biopsy. "
+        },
+        {
+          "text": "FIB-4",
+          "bold": true
+        },
+        {
+          "text": " uses age, AST, ALT and platelets (age x AST / platelets x the square root of ALT). It is free and is the first step in primary care and in MASLD: "
+        },
+        {
+          "text": "below 1.3 makes advanced fibrosis unlikely",
+          "bold": true
+        },
+        {
+          "text": "; above 2.67 makes it likely; between the two needs a second test. The second test is usually "
+        },
+        {
+          "text": "vibration-controlled transient elastography",
+          "bold": true
+        },
+        {
+          "text": " (VCTE, FibroScan), which measures "
+        },
+        {
+          "text": "liver stiffness (LSM) in kilopascals",
+          "bold": true
+        },
+        {
+          "text": "; the blood-based ELF test is an alternative. Stiffness reads falsely high with hepatitis flares, recent food, congestion, cholestasis and heavy alcohol use, so it is measured fasting and in a stable state."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cir-baveno",
+      "caption": "Baveno VII: what liver stiffness tells you (the 'rule of five')",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "What it means",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-bv-10",
+          "cells": [
+            "LSM under 10 kPa",
+            [
+              {
+                "text": "cACLD ruled out",
+                "bold": true
+              },
+              {
+                "text": " (without other signs)"
+              }
+            ],
+            "Repeat the non-invasive test over time while the cause persists"
+          ]
+        },
+        {
+          "id": "r-bv-15",
+          "cells": [
+            "LSM 10 to 15 kPa; over 15 kPa",
+            "Suggests cACLD; over 15 kPa makes it highly likely",
+            "Treat the cause; assess for portal hypertension"
+          ]
+        },
+        {
+          "id": "r-bv-rule-out",
+          "cells": [
+            [
+              {
+                "text": "LSM 15 kPa or less and platelets 150,000 or more",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CSPH ruled out",
+                "bold": true
+              }
+            ],
+            "No screening endoscopy needed; repeat LSM and platelets yearly"
+          ]
+        },
+        {
+          "id": "r-bv-20",
+          "cells": [
+            "LSM under 20 kPa and platelets over 150,000",
+            "Varices needing treatment are unlikely",
+            "Screening endoscopy can be avoided"
+          ]
+        },
+        {
+          "id": "r-bv-rule-in",
+          "cells": [
+            [
+              {
+                "text": "LSM 25 kPa or more",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "CSPH ruled in",
+                "bold": true
+              },
+              {
+                "text": " (in viral, alcohol and non-obese MASLD)"
+              }
+            ],
+            "Start a non-selective beta-blocker to prevent decompensation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-hvpg",
+      "content": [
+        {
+          "text": "The reference measure of portal pressure is the "
+        },
+        {
+          "text": "hepatic venous pressure gradient (HVPG)",
+          "bold": true
+        },
+        {
+          "text": ": the wedged minus the free hepatic vein pressure, taken through a jugular catheter. "
+        },
+        {
+          "text": "Normal is 1 to 5 mmHg.",
+          "bold": true
+        },
+        {
+          "text": " Above 5 is portal hypertension; "
+        },
+        {
+          "text": "10 or more is clinically significant portal hypertension (CSPH)",
+          "bold": true
+        },
+        {
+          "text": ", the level at which varices form and the risk of decompensation rises; 12 or more is the threshold for variceal bleeding. Few centres measure HVPG, which is why Baveno VII lets stiffness and platelets stand in for it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-baveno",
+      "questionId": "q-cir-baveno",
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cir-compensated",
+      "level": 1,
+      "text": "Compensated cirrhosis: keep it compensated",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-cir-stages",
+      "content": [
+        {
+          "text": "The single most important division is "
+        },
+        {
+          "text": "compensated versus decompensated",
+          "bold": true
+        },
+        {
+          "text": ". Decompensation is the first appearance of "
+        },
+        {
+          "text": "ascites, variceal bleeding or overt hepatic encephalopathy",
+          "bold": true
+        },
+        {
+          "text": " (jaundice in some definitions). Median survival is "
+        },
+        {
+          "text": "more than 12 years in compensated",
+          "bold": true
+        },
+        {
+          "text": " cirrhosis and "
+        },
+        {
+          "text": "about 2 years once decompensated",
+          "bold": true
+        },
+        {
+          "text": ". Baveno VII calls compensated disease identified by stiffness "
+        },
+        {
+          "text": "compensated advanced chronic liver disease (cACLD)",
+          "bold": true
+        },
+        {
+          "text": ", because a stiff liver and a biopsy-proven cirrhosis carry the same risks. It also recognises "
+        },
+        {
+          "text": "recompensation",
+          "bold": true
+        },
+        {
+          "text": ": when the cause is removed or suppressed (abstinence, HBV suppression, HCV cure), ascites and encephalopathy resolve off treatment, there is no bleed for 12 months and liver tests improve and stay improved."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-cause",
+      "content": [
+        {
+          "text": "Every patient gets the same base of care. "
+        },
+        {
+          "text": "Treat the cause",
+          "bold": true
+        },
+        {
+          "text": ": stop alcohol completely; suppress HBV with tenofovir or entecavir; cure HCV with direct-acting antivirals; lose weight and control diabetes in MASLD; immunosuppress autoimmune hepatitis; chelate copper in Wilson disease; venesect in haemochromatosis. Then "
+        },
+        {
+          "text": "protect the liver",
+          "bold": true
+        },
+        {
+          "text": ": vaccinate against hepatitis A and B if not immune, avoid NSAIDs and unneeded sedatives, keep up protein intake (malnutrition and sarcopenia are common and predict death), and screen for portal hypertension and for liver cancer."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-decomp",
+      "questionId": "q-cir-decomp",
+      "segments": [
+        "mbbs",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cir-nsbb",
+      "content": [
+        {
+          "text": "Baveno VII changed the aim of beta-blockers. Once "
+        },
+        {
+          "text": "CSPH",
+          "bold": true
+        },
+        {
+          "text": " is present, a "
+        },
+        {
+          "text": "non-selective beta-blocker (NSBB)",
+          "bold": true
+        },
+        {
+          "text": " is given "
+        },
+        {
+          "text": "to prevent decompensation",
+          "bold": true
+        },
+        {
+          "text": ", not only to prevent a variceal bleed. In the "
+        },
+        {
+          "text": "PREDESCI",
+          "bold": true
+        },
+        {
+          "text": " trial, propranolol or carvedilol in patients with CSPH but without high-risk varices lowered decompensation, chiefly by preventing ascites. "
+        },
+        {
+          "text": "Carvedilol is preferred",
+          "bold": true
+        },
+        {
+          "text": ": start 6.25 mg once daily and raise it to 6.25 mg twice daily (12.5 mg a day) if blood pressure allows. A patient on an NSBB for CSPH does not need a screening endoscopy, because the result would not change treatment; a patient who cannot take one has an endoscopy and band ligation of high-risk varices."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cir-nsbb-pearl",
+      "content": [
+        {
+          "text": "Carvedilol lowers portal pressure more than propranolol",
+          "bold": true
+        },
+        {
+          "text": " because it adds alpha-1 blockade, which relaxes the intrahepatic vascular bed, to beta-blockade, which cuts splanchnic inflow. It is also taken once or twice a day at a low dose."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cir-nsbb-trap",
+      "title": "Where people go wrong: a beta-blocker for every cirrhotic",
+      "content": [
+        {
+          "text": "Beta-blockers help when portal hypertension is clinically significant, because then the hyperdynamic splanchnic circulation drives the pressure. Before that, with HVPG between 5 and 10 mmHg, they do not prevent varices: a large trial of timolol in patients without varices showed no benefit and more side effects. Measure first (stiffness and platelets, or HVPG), then treat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-nsbb",
+      "questionId": "q-cir-nsbb"
+    },
+    {
+      "type": "text",
+      "id": "b-cir-hcc",
+      "content": [
+        {
+          "text": "Cirrhosis of any cause raises the risk of "
+        },
+        {
+          "text": "hepatocellular carcinoma (HCC)",
+          "bold": true
+        },
+        {
+          "text": ", by "
+        },
+        {
+          "text": "about 1 to 4% a year",
+          "bold": true
+        },
+        {
+          "text": ", higher with HBV, HCV, alcohol and older age. Small tumours can be cured, so every patient with cirrhosis who could be treated if a tumour were found has "
+        },
+        {
+          "text": "ultrasound every 6 months, with or without AFP",
+          "bold": true
+        },
+        {
+          "text": ". Surveillance continues "
+        },
+        {
+          "text": "after HCV cure and on HBV suppression",
+          "bold": true
+        },
+        {
+          "text": ": the risk falls but does not vanish. When ultrasound cannot see the liver well, as in obesity, CT or MRI is used. Some people with "
+        },
+        {
+          "text": "hepatitis B without cirrhosis",
+          "bold": true
+        },
+        {
+          "text": " also need surveillance (for example, older patients with high viral loads or a family history of HCC)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cir-india-hcc",
+      "content": [
+        {
+          "text": "In India, "
+        },
+        {
+          "text": "hepatitis B is the commonest cause of HCC",
+          "bold": true
+        },
+        {
+          "text": ", and a part of HBV-related HCC arises in a liver that is not yet cirrhotic. HCC is still often found at an advanced stage, when only palliative treatment is possible. Six-monthly ultrasound is cheap and widely available; the gap is in recalling patients for it."
+        }
+      ],
+      "sources": [
+        "INASL consensus on hepatocellular carcinoma",
+        "National Viral Hepatitis Control Programme (NVHCP), MoHFW, 2018"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cir-q-hcc",
+      "questionId": "q-cir-hcc"
+    },
+    {
+      "type": "summary",
+      "id": "b-cir-summary",
+      "points": [
+        {
+          "id": "p-cir-def",
+          "text": [
+            {
+              "text": "Cirrhosis: diffuse fibrosis with regenerative nodules. It causes portal hypertension and liver failure."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-causes",
+          "text": [
+            {
+              "text": "Alcohol, HBV and MASLD lead in India; test every patient for HBV, HCV, autoimmunity, iron, copper (under 40) and A1AT."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-stellate",
+          "text": [
+            {
+              "text": "Activated stellate cells (TGF-beta) make the collagen; early fibrosis can regress when the cause goes."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-labs",
+          "text": [
+            {
+              "text": "Low platelets are the first sign of portal hypertension; AST over ALT; a high INR does not predict bleeding."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-scores",
+          "text": [
+            {
+              "text": "Child-Pugh A 5-6, B 7-9, C 10-15. MELD (bilirubin, INR, creatinine, plus sodium) predicts 90-day death and ranks for transplant."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-nit",
+          "text": [
+            {
+              "text": "FIB-4 below 1.3 rules out advanced fibrosis. Baveno VII: LSM under 10 kPa rules out cACLD; 15 kPa or less with platelets 150,000 or more rules out CSPH; 25 kPa or more rules it in."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-decomp",
+          "text": [
+            {
+              "text": "Decompensation (ascites, variceal bleeding, overt encephalopathy) cuts median survival from over 12 years to about 2."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-nsbb",
+          "text": [
+            {
+              "text": "CSPH: carvedilol to prevent decompensation. No CSPH: beta-blockers do not help."
+            }
+          ]
+        },
+        {
+          "id": "p-cir-hcc",
+          "text": [
+            {
+              "text": "HCC surveillance: ultrasound with or without AFP every 6 months, continued after HCV cure."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cir-stellate",
+      "stem": "In a liver evolving towards cirrhosis, which cell lays down most of the new collagen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kupffer cell"
+        },
+        {
+          "key": "B",
+          "text": "Hepatic stellate cell"
+        },
+        {
+          "key": "C",
+          "text": "Hepatocyte"
+        },
+        {
+          "key": "D",
+          "text": "Sinusoidal endothelial cell"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Kupffer cells are central to the injury: they release TGF-beta and other signals. But they send the signal; they do not make the scar.",
+          "C": "Hepatocytes are the cells being injured and lost. Their damage starts the process, but they do not become fibrogenic.",
+          "D": "Endothelial cells do change, losing their fenestrae, which is part of the damage. They are not the main source of collagen."
+        },
+        "whyRight": "Activated by TGF-beta and other signals, the vitamin A-storing stellate (Ito) cells of the space of Disse turn into contractile myofibroblasts. They lay down the collagen and, by contracting, raise intrahepatic resistance.",
+        "memoryCues": [
+          "Stellate cells: store vitamin A at rest, store scar when activated.",
+          "Kupffer signals, stellate scars."
+        ],
+        "allOptions": {
+          "A": "Signals (TGF-beta), not collagen.",
+          "B": "Correct: activated stellate cells become myofibroblasts.",
+          "C": "The injured cell, not the scarring one.",
+          "D": "Loses fenestrae (capillarisation); not the main collagen source."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cirrhosis",
+        "pathology"
+      ],
+      "teaches": [
+        "b-cir-pathology"
+      ]
+    },
+    {
+      "id": "q-cir-wilson",
+      "stem": "A 19-year-old student has jaundice, a Coombs-negative haemolytic anaemia and a firm liver. Her alkaline phosphatase is low for the bilirubin. Which test should come first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum ceruloplasmin and a slit-lamp examination"
+        },
+        {
+          "key": "B",
+          "text": "Transferrin saturation and ferritin"
+        },
+        {
+          "key": "C",
+          "text": "Anti-smooth muscle antibody and IgG"
+        },
+        {
+          "key": "D",
+          "text": "Alpha-1 antitrypsin level"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Iron overload also damages the liver, but haemochromatosis rarely shows before middle age, is rare in India and does not cause haemolysis.",
+          "C": "Autoimmune hepatitis is common in young women and is worth testing. It does not explain a Coombs-negative haemolysis or a low ALP.",
+          "D": "A1AT deficiency causes liver disease in the young, often with emphysema in adults, but no haemolysis."
+        },
+        "whyRight": "Young age, liver disease, Coombs-negative haemolysis (copper released from dying hepatocytes damages red cells) and a low ALP for the bilirubin point to Wilson disease. A low ceruloplasmin and Kayser-Fleischer rings support it; 24-hour urine copper and ATP7B testing confirm it.",
+        "memoryCues": [
+          "Under 40, liver plus haemolysis: think copper.",
+          "Low ALP, high bilirubin: Wilson until proven otherwise."
+        ],
+        "allOptions": {
+          "A": "Correct: the first tests for Wilson disease.",
+          "B": "Haemochromatosis: older, no haemolysis.",
+          "C": "Autoimmune hepatitis: no haemolysis.",
+          "D": "A1AT: liver and lung, no haemolysis."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          },
+          {
+            "source": "EASL-ERN Clinical Practice Guidelines on Wilson's disease, 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cirrhosis",
+        "wilson-disease"
+      ],
+      "teaches": [
+        "b-cir-wilson-pearl",
+        "b-cir-causes"
+      ]
+    },
+    {
+      "id": "q-cir-signs",
+      "stem": "Which sign of chronic liver disease in a man comes mainly from excess oestrogen relative to testosterone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caput medusae"
+        },
+        {
+          "key": "B",
+          "text": "Spider naevi"
+        },
+        {
+          "key": "C",
+          "text": "Asterixis"
+        },
+        {
+          "key": "D",
+          "text": "Splenomegaly"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Caput medusae is a classic bedside sign of cirrhosis, so it feels right. It comes from portal hypertension: collaterals through the umbilical vein.",
+          "C": "Asterixis is a sign of hepatic encephalopathy, from toxins the failing liver does not clear.",
+          "D": "Splenomegaly comes from portal hypertension congesting the spleen."
+        },
+        "whyRight": "Spider naevi, palmar erythema, gynaecomastia and testicular atrophy all come from the hormone imbalance: the liver clears less oestrogen and more androgen is converted to oestrogen in the periphery.",
+        "memoryCues": [
+          "Hormones: spiders, palms, breasts, testes.",
+          "Pressure: spleen, caput, ascites."
+        ],
+        "allOptions": {
+          "A": "Portal hypertension.",
+          "B": "Correct: oestrogen excess.",
+          "C": "Encephalopathy.",
+          "D": "Portal hypertension."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cirrhosis",
+        "clinical-signs"
+      ],
+      "teaches": [
+        "b-cir-signs"
+      ]
+    },
+    {
+      "id": "q-cir-platelets",
+      "stem": "A 52-year-old man with type 2 diabetes and obesity has routine tests: ALT 48 U/L, AST 55 U/L, albumin 3.8 g/dL, platelets 105,000 per microlitre, and a fatty liver on ultrasound. Which result most suggests advanced fibrosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The raised ALT"
+        },
+        {
+          "key": "B",
+          "text": "The low platelet count"
+        },
+        {
+          "key": "C",
+          "text": "The normal albumin"
+        },
+        {
+          "key": "D",
+          "text": "The fatty liver on ultrasound"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The ALT is the abnormal result the referral was written for. But enzymes show ongoing injury, not the amount of scar; many cirrhotics have a normal ALT.",
+          "C": "A normal albumin is reassuring about synthesis, but synthetic failure comes late; it does not exclude cirrhosis.",
+          "D": "Steatosis names the disease, not its stage. Fat often disappears as fibrosis advances."
+        },
+        "whyRight": "A low platelet count is often the first sign of portal hypertension, from splenic pooling and less thrombopoietin. With AST above ALT it gives a high FIB-4; the next step is elastography.",
+        "memoryCues": [
+          "Platelets fall before albumin does.",
+          "ALT measures fire, not scar."
+        ],
+        "allOptions": {
+          "A": "Injury, not fibrosis.",
+          "B": "Correct: the earliest clue to portal hypertension.",
+          "C": "Late to fall.",
+          "D": "Steatosis, not stage."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          },
+          {
+            "source": "EASL-EASD-EASO Clinical Practice Guidelines on MASLD, 2024"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cirrhosis",
+        "masld",
+        "laboratory"
+      ],
+      "teaches": [
+        "b-cir-labs",
+        "b-cir-masld-trap"
+      ]
+    },
+    {
+      "id": "q-cir-childpugh",
+      "stem": "A man with alcohol-related cirrhosis has a bilirubin of 2.5 mg/dL, albumin 3.0 g/dL, INR 1.5, mild ascites controlled with diuretics and no encephalopathy. What is his Child-Pugh class?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Class A"
+        },
+        {
+          "key": "B",
+          "text": "Class B"
+        },
+        {
+          "key": "C",
+          "text": "Class C"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be scored without the creatinine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Each result looks only mildly abnormal, so A feels right. But three of the five score 2 points each.",
+          "C": "Ascites and a raised bilirubin feel like advanced disease. The total is still under 10.",
+          "D": "Creatinine belongs to MELD, not to Child-Pugh."
+        },
+        "whyRight": "Bilirubin 2 to 3 scores 2; albumin 2.8 to 3.5 scores 2; INR under 1.7 scores 1; mild or controlled ascites scores 2; no encephalopathy scores 1. Total 8: class B (7 to 9).",
+        "memoryCues": [
+          "A, B, C, D, E: albumin, bilirubin, coagulation, distension, encephalopathy.",
+          "Child-Pugh: 5-6 A, 7-9 B, 10-15 C."
+        ],
+        "allOptions": {
+          "A": "5 to 6 points.",
+          "B": "Correct: 8 points.",
+          "C": "10 to 15 points.",
+          "D": "Creatinine is in MELD."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          },
+          {
+            "source": "Pugh RN et al. Br J Surg 1973"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cirrhosis",
+        "scoring"
+      ],
+      "teaches": [
+        "b-cir-cp",
+        "b-cir-cp-pearl"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Score each line on its own",
+          "body": "Child-Pugh has five lines, each worth 1, 2 or 3 points. Score them one at a time, then add."
+        },
+        {
+          "kind": "concept",
+          "title": "The numbers",
+          "body": "Bilirubin: under 2, 2 to 3, over 3 mg/dL. Albumin: over 3.5, 2.8 to 3.5, under 2.8 g/dL. INR: under 1.7, 1.7 to 2.3, over 2.3."
+        },
+        {
+          "kind": "concept",
+          "title": "The judgements",
+          "body": "Ascites: none 1, mild or controlled 2, tense or refractory 3. Encephalopathy: none 1, grade 1 to 2 2, grade 3 to 4 3."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "This man: 2 + 2 + 1 + 2 + 1 = 8, class B. Creatinine is MELD, not Child-Pugh."
+        }
+      ]
+    },
+    {
+      "id": "q-cir-baveno",
+      "stem": "A 50-year-old with chronic hepatitis C has never bled or had ascites. Liver stiffness is 27 kPa and platelets are 110,000 per microlitre. He has no contraindication to beta-blockers. What does Baveno VII advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CSPH is ruled in: start carvedilol to prevent decompensation"
+        },
+        {
+          "key": "B",
+          "text": "cACLD is ruled out: repeat stiffness in a year"
+        },
+        {
+          "key": "C",
+          "text": "Measure HVPG before any treatment decision"
+        },
+        {
+          "key": "D",
+          "text": "CSPH is ruled out: no screening endoscopy is needed"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This would be true below 10 kPa. 27 kPa is far above it.",
+          "C": "HVPG is the reference standard, so it feels like the safe step. Baveno VII lets stiffness of 25 kPa or more rule CSPH in without it, and few centres can measure HVPG.",
+          "D": "Ruling CSPH out needs stiffness of 15 kPa or less and platelets of 150,000 or more. He has neither."
+        },
+        "whyRight": "In viral, alcohol-related and non-obese MASLD cACLD, a liver stiffness of 25 kPa or more rules in clinically significant portal hypertension. Such patients should start a non-selective beta-blocker, carvedilol preferred, to prevent decompensation; once on it, a screening endoscopy is not needed.",
+        "memoryCues": [
+          "Rule of five: 10 rules out cACLD, 15 with 150 rules out CSPH, 25 rules it in.",
+          "CSPH: carvedilol, not a camera."
+        ],
+        "allOptions": {
+          "A": "Correct: 25 kPa or more rules in CSPH; treat.",
+          "B": "Rule-out for cACLD is under 10 kPa.",
+          "C": "Not needed when non-invasive tests rule CSPH in.",
+          "D": "Rule-out needs 15 kPa or less and platelets 150,000 or more."
+        },
+        "references": [
+          {
+            "source": "de Franchis R et al. Baveno VII: renewing consensus in portal hypertension. J Hepatol 2022"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cirrhosis",
+        "portal-hypertension",
+        "baveno"
+      ],
+      "teaches": [
+        "b-cir-baveno",
+        "b-cir-nsbb"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two questions, two cut-offs",
+          "body": "Is there advanced chronic liver disease? Is portal hypertension clinically significant? Stiffness answers both."
+        },
+        {
+          "kind": "concept",
+          "title": "cACLD",
+          "body": "Under 10 kPa rules it out. 10 to 15 suggests it; over 15 makes it highly likely."
+        },
+        {
+          "kind": "concept",
+          "title": "CSPH",
+          "body": "15 kPa or less with platelets 150,000 or more rules it out. 25 kPa or more rules it in."
+        },
+        {
+          "kind": "case",
+          "title": "This patient",
+          "body": "27 kPa: CSPH is in. Carvedilol now; no screening endoscopy while he takes it."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "10, 15, 20, 25: the rule of five."
+        }
+      ]
+    },
+    {
+      "id": "q-cir-decomp",
+      "stem": "Which of these marks the move from compensated to decompensated cirrhosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A platelet count falling below 100,000 per microlitre"
+        },
+        {
+          "key": "B",
+          "text": "The first episode of ascites"
+        },
+        {
+          "key": "C",
+          "text": "Small oesophageal varices found at endoscopy"
+        },
+        {
+          "key": "D",
+          "text": "Liver stiffness rising to 30 kPa"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Falling platelets show worsening portal hypertension, but not decompensation.",
+          "C": "Varices show portal hypertension. Decompensation is a variceal bleed, not the varices themselves.",
+          "D": "A very stiff liver predicts decompensation; it is not one."
+        },
+        "whyRight": "Decompensation is defined by an event: ascites, variceal bleeding or overt hepatic encephalopathy. Ascites is the commonest first one. It cuts median survival from more than 12 years to about 2.",
+        "memoryCues": [
+          "Decompensation is an event: fluid, blood or confusion.",
+          "Over 12 years to about 2."
+        ],
+        "allOptions": {
+          "A": "Portal hypertension, still compensated.",
+          "B": "Correct: the commonest first decompensating event.",
+          "C": "Varices without bleeding: compensated.",
+          "D": "A risk marker, not an event."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          },
+          {
+            "source": "de Franchis R et al. Baveno VII: renewing consensus in portal hypertension. J Hepatol 2022"
+          },
+          {
+            "source": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis, 2018"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cirrhosis",
+        "natural-history"
+      ],
+      "teaches": [
+        "b-cir-stages"
+      ]
+    },
+    {
+      "id": "q-cir-nsbb",
+      "stem": "A 55-year-old man with alcohol-related cirrhosis has been abstinent for a year. He has never had ascites or a bleed. Liver stiffness is 32 kPa and platelets are 95,000 per microlitre. Pulse 82, BP 124/78. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carvedilol, raised to 12.5 mg a day as tolerated"
+        },
+        {
+          "key": "B",
+          "text": "Endoscopy, and band ligation of any varices found"
+        },
+        {
+          "key": "C",
+          "text": "Wait for large varices before any treatment"
+        },
+        {
+          "key": "D",
+          "text": "No treatment until the first decompensation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Screening endoscopy was the old routine. Baveno VII starts an NSBB when CSPH is ruled in, and then endoscopy does not change treatment. Banding prevents a bleed but not ascites.",
+          "C": "Treating only large varices aimed at preventing a bleed. With CSPH the aim is to prevent any decompensation, mostly ascites.",
+          "D": "Waiting gives away the benefit shown in PREDESCI, where beta-blockers cut decompensation in CSPH."
+        },
+        "whyRight": "Stiffness over 25 kPa rules in CSPH. A non-selective beta-blocker, carvedilol preferred (6.25 mg once daily, then twice daily), prevents decompensation. An endoscopy is kept for patients who cannot take an NSBB.",
+        "memoryCues": [
+          "CSPH: carvedilol to stay compensated.",
+          "On an NSBB, skip the screening scope."
+        ],
+        "allOptions": {
+          "A": "Correct: Baveno VII, PREDESCI.",
+          "B": "For those who cannot take an NSBB.",
+          "C": "An outdated aim.",
+          "D": "Loses a proven benefit."
+        },
+        "references": [
+          {
+            "source": "de Franchis R et al. Baveno VII: renewing consensus in portal hypertension. J Hepatol 2022"
+          },
+          {
+            "source": "Villanueva C et al. PREDESCI. Lancet 2019"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cirrhosis",
+        "portal-hypertension",
+        "beta-blockers"
+      ],
+      "teaches": [
+        "b-cir-nsbb",
+        "b-cir-nsbb-pearl"
+      ]
+    },
+    {
+      "id": "q-cir-hcc",
+      "stem": "A 60-year-old woman with Child-Pugh A cirrhosis from hepatitis C was cured with direct-acting antivirals a year ago. How should she be watched for hepatocellular carcinoma?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound every 6 months, with or without AFP, continued after cure"
+        },
+        {
+          "key": "B",
+          "text": "AFP once a year"
+        },
+        {
+          "key": "C",
+          "text": "Contrast CT every 3 months"
+        },
+        {
+          "key": "D",
+          "text": "No surveillance: HCV cure removes the risk"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "AFP is cheap and familiar, but alone it misses many small tumours and once a year is too seldom.",
+          "C": "CT is more sensitive, but every 3 months adds radiation and cost without proven benefit; it is kept for when ultrasound cannot see the liver.",
+          "D": "Cure lowers the risk but does not remove it once cirrhosis is established."
+        },
+        "whyRight": "All patients with cirrhosis who could be treated for HCC have ultrasound every 6 months, with or without AFP. A tumour that doubles in about 4 to 6 months is caught small at that interval. Surveillance continues after HCV cure.",
+        "memoryCues": [
+          "Six months, sound waves, for life.",
+          "Cured virus, scarred liver: still screen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Too insensitive and too seldom.",
+          "C": "Too frequent; not first line.",
+          "D": "Risk persists after cure."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Cirrhosis and Its Complications"
+          },
+          {
+            "source": "AASLD Practice Guidance on prevention, diagnosis and treatment of hepatocellular carcinoma, 2023"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cirrhosis",
+        "hcc",
+        "surveillance"
+      ],
+      "teaches": [
+        "b-cir-hcc"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cir-definition",
+      "front": "What defines cirrhosis?",
+      "back": "Diffuse fibrosis with regenerative nodules replacing the normal architecture; it causes portal hypertension and liver failure.",
+      "sourceBlockId": "b-cir-definition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-stellate",
+      "front": "Which cell makes the scar in cirrhosis, and what activates it?",
+      "back": "The hepatic stellate (Ito) cell, activated mainly by TGF-beta into a collagen-making myofibroblast.",
+      "sourceBlockId": "b-cir-pathology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-wilson",
+      "front": "Liver disease under 40 with Coombs-negative haemolysis and a low ALP?",
+      "back": "Wilson disease: check ceruloplasmin and look for Kayser-Fleischer rings.",
+      "sourceBlockId": "b-cir-wilson-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cir-hh",
+      "front": "First test for haemochromatosis?",
+      "back": "Transferrin saturation above 45% with a raised ferritin, then HFE genotype.",
+      "sourceBlockId": "b-cir-causes",
+      "kind": "manual",
+      "sourcePart": "r-cir-hh"
+    },
+    {
+      "id": "c-cir-india",
+      "front": "Leading causes of cirrhosis in India?",
+      "back": "Alcohol and hepatitis B; MASLD rising fast; HCV in pockets (Punjab, Haryana, north-east).",
+      "sourceBlockId": "b-cir-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-spider",
+      "front": "Why do spider naevi appear in cirrhosis?",
+      "back": "Excess oestrogen relative to testosterone; they lie in the superior vena cava territory.",
+      "sourceBlockId": "b-cir-signs",
+      "kind": "manual",
+      "sourcePart": "r-cir-spider"
+    },
+    {
+      "id": "c-cir-platelets",
+      "front": "Often the first abnormal blood test of portal hypertension?",
+      "back": "A low platelet count (splenic pooling, less thrombopoietin).",
+      "sourceBlockId": "b-cir-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-ast-alt",
+      "front": "AST:ALT ratio that favours alcohol?",
+      "back": "2 or more. In cirrhosis of most causes AST exceeds ALT.",
+      "sourceBlockId": "b-cir-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-inr",
+      "front": "Does a high INR in cirrhosis predict procedural bleeding?",
+      "back": "No. Haemostasis is rebalanced; do not give FFP to correct the INR before paracentesis or endoscopy.",
+      "sourceBlockId": "b-cir-inr-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-child-pugh",
+      "front": "Child-Pugh: the five items and the class cut-offs?",
+      "back": "Albumin, bilirubin, coagulation (INR), distension (ascites), encephalopathy. A 5-6, B 7-9, C 10-15 points.",
+      "sourceBlockId": "b-cir-cp-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-cir-meld",
+      "front": "What goes into MELD, and what does it predict?",
+      "back": "Bilirubin, INR and creatinine (MELD-Na adds sodium); death within 90 days. Refer for transplant at about 15.",
+      "sourceBlockId": "b-cir-meld",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-fib4",
+      "front": "FIB-4 cut-off that makes advanced fibrosis unlikely?",
+      "back": "Below 1.3 (above 2.67 makes it likely).",
+      "sourceBlockId": "b-cir-nit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-csph",
+      "front": "Baveno VII: what rules CSPH out, and what rules it in?",
+      "back": "Out: liver stiffness 15 kPa or less with platelets 150,000 or more. In: 25 kPa or more.",
+      "sourceBlockId": "b-cir-baveno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-hvpg",
+      "front": "HVPG that defines CSPH?",
+      "back": "10 mmHg or more (normal 1 to 5; bleeding risk from 12).",
+      "sourceBlockId": "b-cir-hvpg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-decomp",
+      "front": "Events that define decompensation, and median survival before and after?",
+      "back": "Ascites, variceal bleeding, overt encephalopathy. Over 12 years compensated; about 2 years decompensated.",
+      "sourceBlockId": "b-cir-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-carvedilol",
+      "front": "Baveno VII: drug to prevent decompensation in CSPH, and its dose?",
+      "back": "Carvedilol, 6.25 mg once daily raised to 6.25 mg twice daily.",
+      "sourceBlockId": "b-cir-nsbb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cir-hcc",
+      "front": "HCC surveillance in cirrhosis?",
+      "back": "Ultrasound with or without AFP every 6 months; continue after HCV cure.",
+      "sourceBlockId": "b-cir-hcc",
+      "kind": "manual"
+    }
+  ]
+}

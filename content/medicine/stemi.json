@@ -1,0 +1,2281 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "stemi",
+    "title": "STEMI: recognise it and open the artery",
+    "book": "harrisons-21e",
+    "chapter": 275,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "STEMI",
+      "Acute myocardial infarction",
+      "Heart attack",
+      "Primary PCI",
+      "Thrombolysis",
+      "Sgarbossa criteria",
+      "Wellens syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2053,
+      "to": 2065
+    },
+    "guidelines": [
+      "ESC 2023 Guidelines for the management of acute coronary syndromes",
+      "2025 ACC/AHA ACS guideline",
+      "Fourth Universal Definition of Myocardial Infarction (2018)",
+      "STEMI India; Tamil Nadu STEMI programme"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-stemi-posterior",
+    "q-stemi-strategy"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-stemi-what",
+      "level": 1,
+      "text": "What a STEMI is, and how it presents",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-patho",
+      "content": [
+        {
+          "text": "Almost every STEMI starts with a "
+        },
+        {
+          "text": "plaque that ruptures or erodes",
+          "bold": true
+        },
+        {
+          "text": ". Platelets stick to the exposed core, thrombin forms, and an "
+        },
+        {
+          "text": "occlusive thrombus",
+          "bold": true
+        },
+        {
+          "text": " shuts the epicardial artery. With no flow, myocardium dies in a "
+        },
+        {
+          "text": "wavefront",
+          "bold": true
+        },
+        {
+          "text": ": the subendocardium first, then outward to the epicardium over the next few hours. That is why the ECG shows ST elevation (injury through the full wall) and why "
+        },
+        {
+          "text": "time is muscle",
+          "bold": true
+        },
+        {
+          "text": ": the sooner the artery opens, the less of the wall dies. Most of the salvage happens in the first 2 to 3 hours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-definition",
+      "content": [
+        {
+          "text": "Myocardial infarction is defined (Fourth Universal Definition) as a "
+        },
+        {
+          "text": "rise or fall of cardiac troponin with at least one value above the 99th percentile",
+          "bold": true
+        },
+        {
+          "text": ", together with evidence of ischaemia: symptoms, new ischaemic ECG changes, new Q waves, imaging loss of viable muscle, or thrombus at angiography. "
+        },
+        {
+          "text": "Type 1",
+          "bold": true
+        },
+        {
+          "text": " is the plaque event above. "
+        },
+        {
+          "text": "Type 2",
+          "bold": true
+        },
+        {
+          "text": " is a supply and demand mismatch with no thrombus (anaemia, tachyarrhythmia, hypotension, hypoxia). STEMI is the type 1 infarct with persistent ST elevation, or an equivalent, on the ECG: an artery that is shut "
+        },
+        {
+          "text": "now",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-stemi-time-pearl",
+      "content": [
+        {
+          "text": "STEMI is diagnosed on "
+        },
+        {
+          "text": "symptoms plus the ECG",
+          "bold": true
+        },
+        {
+          "text": ". Troponin confirms the infarct later; it never decides whether to open the artery. Waiting for a troponin result in a patient with ST elevation only loses muscle."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-presentation",
+      "content": [
+        {
+          "text": "The classic story is "
+        },
+        {
+          "text": "retrosternal pressure or heaviness lasting more than 20 minutes",
+          "bold": true
+        },
+        {
+          "text": ", spreading to the left arm, jaw or neck, with sweating, nausea and breathlessness, not relieved by rest. Inferior infarcts often bring vagal features: bradycardia, hypotension, vomiting. "
+        },
+        {
+          "text": "Atypical presentations",
+          "bold": true
+        },
+        {
+          "text": " are common in diabetics, women and the elderly: breathlessness alone, epigastric pain mistaken for gastritis, fatigue, syncope or confusion. Examination may be normal, or show sweating, an S4, a new mitral regurgitant murmur, crackles or shock."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-type2",
+      "questionId": "q-stemi-type2"
+    },
+    {
+      "type": "india",
+      "id": "b-stemi-india-epi",
+      "content": [
+        {
+          "text": "In India, STEMI strikes "
+        },
+        {
+          "text": "younger",
+          "bold": true
+        },
+        {
+          "text": ": Indian patients are several years younger on average than Western ones, and STEMI makes up a larger share of acute coronary syndromes. The CREATE registry showed long "
+        },
+        {
+          "text": "delays to hospital",
+          "bold": true
+        },
+        {
+          "text": ", and poorer patients were less often given evidence-based treatment and died more often. Diabetes, smoking (including bidi) and dyslipidaemia with low HDL and high triglycerides are the main drivers. Many first contacts are with a general practitioner or a small hospital, so every doctor needs to read the ECG and start the clock."
+        }
+      ],
+      "sources": [
+        "Xavier D et al. CREATE registry. Lancet 2008",
+        "ESC 2023 Guidelines for the management of acute coronary syndromes"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-atypical",
+      "questionId": "q-stemi-atypical"
+    },
+    {
+      "type": "heading",
+      "id": "h-stemi-ecg",
+      "level": 1,
+      "text": "The ECG: criteria, territories and equivalents",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-ecg-criteria",
+      "content": [
+        {
+          "text": "Take a 12-lead ECG "
+        },
+        {
+          "text": "within 10 minutes of first medical contact",
+          "bold": true
+        },
+        {
+          "text": ". STEMI criteria (new ST elevation at the J point in "
+        },
+        {
+          "text": "two contiguous leads",
+          "bold": true
+        },
+        {
+          "text": "): "
+        },
+        {
+          "text": "at least 1 mm in any lead except V2 and V3",
+          "bold": true
+        },
+        {
+          "text": ". In V2 and V3 the bar is higher because healthy young men show some elevation there: "
+        },
+        {
+          "text": "2 mm in men aged 40 or over, 2.5 mm in men under 40, 1.5 mm in women",
+          "bold": true
+        },
+        {
+          "text": " of any age. Look for "
+        },
+        {
+          "text": "reciprocal ST depression",
+          "bold": true
+        },
+        {
+          "text": " in the opposite leads: it strongly favours infarction over a mimic. If the first ECG is not diagnostic and pain goes on, "
+        },
+        {
+          "text": "repeat it every 15 to 30 minutes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-territories",
+      "caption": "Where the elevation is, and which artery it points to",
+      "rowHeaders": true,
+      "columns": [
+        "Territory",
+        "Leads with ST elevation",
+        "Usual artery",
+        "Reciprocal change"
+      ],
+      "rows": [
+        {
+          "id": "r-anterior",
+          "cells": [
+            "Anterior and septal",
+            "V1 to V4",
+            "Left anterior descending (LAD)",
+            "Inferior leads"
+          ]
+        },
+        {
+          "id": "r-lateral",
+          "cells": [
+            "Lateral",
+            "I, aVL, V5, V6",
+            "Circumflex or diagonal",
+            "II, III, aVF"
+          ]
+        },
+        {
+          "id": "r-inferior",
+          "cells": [
+            "Inferior",
+            "II, III, aVF",
+            "Right coronary (most) or circumflex",
+            "I, aVL"
+          ]
+        },
+        {
+          "id": "r-posterior",
+          "cells": [
+            "Posterior",
+            "V7 to V9 (none in standard leads)",
+            "Circumflex or RCA",
+            "ST depression with tall R in V1 to V3"
+          ]
+        },
+        {
+          "id": "r-rv",
+          "cells": [
+            "Right ventricle",
+            "V1, V4R (with inferior STEMI)",
+            "Proximal RCA",
+            "None reliable"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-stemi-inferior-ecg-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2487ef7718c4858b30d1713e0c241b7ab070265cb48864ca1d30bfbbc25419f1",
+        "width": 750,
+        "height": 394
+      },
+      "alt": "12-lead ECG in sinus rhythm with ST elevation in leads II, III and aVF, largest in III, and ST depression in leads I and aVL.",
+      "caption": "Acute inferior STEMI: ST elevation in II, III and aVF (larger in III than II) with reciprocal ST depression in I and aVL. The culprit was a total occlusion of the right coronary artery.",
+      "source": {
+        "origin": "open-licence",
+        "title": "12-lead ECG of acute inferior ST-elevation myocardial infarction (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242271/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(5):e108451, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-equivalents",
+      "content": [
+        {
+          "text": "Some occlusions do not meet the classic criteria but are treated as STEMI ("
+        },
+        {
+          "text": "STEMI equivalents",
+          "bold": true
+        },
+        {
+          "text": "). "
+        },
+        {
+          "text": "Posterior MI",
+          "bold": true
+        },
+        {
+          "text": ": horizontal ST depression in V1 to V3 with tall R waves and upright T waves; record "
+        },
+        {
+          "text": "V7 to V9",
+          "bold": true
+        },
+        {
+          "text": ", where elevation of 0.5 mm or more confirms it. "
+        },
+        {
+          "text": "Left bundle branch block or a paced rhythm",
+          "bold": true
+        },
+        {
+          "text": ": the baseline ST is already abnormal, so use the "
+        },
+        {
+          "text": "Sgarbossa criteria",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "De Winter pattern",
+          "bold": true
+        },
+        {
+          "text": ": 1 to 3 mm of "
+        },
+        {
+          "text": "upsloping ST depression",
+          "bold": true
+        },
+        {
+          "text": " at the J point in V1 to V6 with "
+        },
+        {
+          "text": "tall, symmetrical T waves",
+          "bold": true
+        },
+        {
+          "text": ", often with slight elevation in aVR: a proximal LAD occlusion with no ST elevation at all. "
+        },
+        {
+          "text": "Hyperacute T waves",
+          "bold": true
+        },
+        {
+          "text": ", broad and tall, can be the earliest sign. In a patient with ongoing ischaemic pain, ESC 2023 says these, and bundle branch block with suspected ischaemia, go down the STEMI pathway."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-thresholds",
+      "questionId": "q-stemi-thresholds"
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-sgarbossa",
+      "caption": "Sgarbossa criteria: STEMI in LBBB or a paced rhythm",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-concordant-ste",
+          "cells": [
+            "ST elevation of 1 mm or more in a lead where the QRS is positive (concordant)",
+            "5"
+          ]
+        },
+        {
+          "id": "r-concordant-std",
+          "cells": [
+            "ST depression of 1 mm or more in V1, V2 or V3 (concordant)",
+            "3"
+          ]
+        },
+        {
+          "id": "r-discordant-ste",
+          "cells": [
+            "ST elevation of 5 mm or more where the QRS is negative (excessively discordant)",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-stemi-sgarbossa-pearl",
+      "content": [
+        {
+          "text": "In LBBB, the ST segment normally points "
+        },
+        {
+          "text": "away",
+          "bold": true
+        },
+        {
+          "text": " from the QRS. "
+        },
+        {
+          "text": "ST that goes the same way as the QRS (concordant) is the alarm.",
+          "bold": true
+        },
+        {
+          "text": " A score of 3 or more is highly specific for acute MI. The Smith-modified rule swaps the 5 mm cut-off for a proportion: discordant ST elevation at least a quarter of the preceding S wave depth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-posterior",
+      "questionId": "q-stemi-posterior"
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-avr",
+      "content": [
+        {
+          "text": "A different pattern: "
+        },
+        {
+          "text": "ST depression of 1 mm or more in six or more leads with ST elevation in aVR",
+          "bold": true
+        },
+        {
+          "text": " (and often V1). This is diffuse subendocardial ischaemia, from left main or three-vessel disease, or from global hypoperfusion. It is not a STEMI by the rules, but with ongoing pain or instability it is very high risk and goes for "
+        },
+        {
+          "text": "immediate angiography",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-mimics",
+      "caption": "Not STEMI: the differentials of ST and T changes",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What you see",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "id": "r-wellens",
+          "cells": [
+            "Wellens syndrome",
+            "Biphasic or deep, symmetrical T inversion in V2 and V3 in a pain-free patient; R waves preserved; troponin normal or slightly raised",
+            "Critical proximal LAD stenosis, about to occlude. Not a STEMI: no lysis. Admit for early angiography; never a stress test"
+          ]
+        },
+        {
+          "id": "r-pericarditis",
+          "cells": [
+            "Acute pericarditis",
+            "Diffuse concave ST elevation, PR depression, no reciprocal change except aVR and V1",
+            "Inflammation; no reperfusion"
+          ]
+        },
+        {
+          "id": "r-er",
+          "cells": [
+            "Early repolarisation",
+            "Concave elevation with J-point notching, tall T waves, mostly V2 to V5, in young men; stable on repeat",
+            "Normal variant"
+          ]
+        },
+        {
+          "id": "r-lvh",
+          "cells": [
+            "Left ventricular hypertrophy",
+            "Deep S waves with discordant ST elevation in V1 to V3",
+            "Secondary repolarisation change"
+          ]
+        },
+        {
+          "id": "r-aneurysm",
+          "cells": [
+            "Old LV aneurysm",
+            "Persistent ST elevation with deep Q waves after an old anterior MI",
+            "Scar, not new occlusion; compare with an old ECG"
+          ]
+        },
+        {
+          "id": "r-takotsubo",
+          "cells": [
+            "Takotsubo",
+            "ST elevation, often after emotional stress, in older women; apical ballooning",
+            "Coronaries normal at angiography; a diagnosis made in the cath lab"
+          ]
+        },
+        {
+          "id": "r-brugada",
+          "cells": [
+            "Brugada pattern",
+            "Coved ST elevation in V1 and V2 with incomplete RBBB pattern",
+            "Channelopathy; risk of ventricular fibrillation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-stemi-wellens-trap",
+      "title": "Where people go wrong: treating Wellens as a STEMI, or as nothing",
+      "content": [
+        {
+          "text": "Wellens T waves are seen when the pain has gone, so the patient looks well and the troponin may be normal. Two errors follow. One is to "
+        },
+        {
+          "text": "thrombolyse",
+          "bold": true
+        },
+        {
+          "text": ": the artery is open, and lysis adds bleeding risk for no gain. The other is to send the patient for a "
+        },
+        {
+          "text": "treadmill test",
+          "bold": true
+        },
+        {
+          "text": ", which can close the critical LAD lesion and cause a large anterior infarct. The right move is admission, antithrombotic therapy and "
+        },
+        {
+          "text": "early angiography",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-wellens",
+      "questionId": "q-stemi-wellens"
+    },
+    {
+      "type": "heading",
+      "id": "h-stemi-reperfusion",
+      "level": 1,
+      "text": "Open the artery: choosing the reperfusion",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-reperf-who",
+      "content": [
+        {
+          "text": "Reperfusion is indicated for "
+        },
+        {
+          "text": "every STEMI within 12 hours of symptom onset",
+          "bold": true
+        },
+        {
+          "text": ". Between 12 and 48 hours, primary PCI is still advised if pain, heart failure, shock or arrhythmia persist (ESC 2023); after 48 hours in a stable, pain-free patient, routine PCI of an occluded culprit artery does not help (the OAT trial). The question is not whether to reperfuse, but "
+        },
+        {
+          "text": "how",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "primary PCI",
+          "bold": true
+        },
+        {
+          "text": " (balloon and stent, the preferred route) or "
+        },
+        {
+          "text": "fibrinolysis",
+          "bold": true
+        },
+        {
+          "text": " (a clot-dissolving drug, when PCI cannot be done in time)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-targets",
+      "caption": "The clock: time targets from the guidelines",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "ESC 2023",
+        "ACC/AHA 2025"
+      ],
+      "rows": [
+        {
+          "id": "r-ecg",
+          "cells": [
+            "First medical contact to ECG and diagnosis",
+            "10 minutes or less",
+            "10 minutes or less"
+          ]
+        },
+        {
+          "id": "r-choose",
+          "cells": [
+            "The cut-off for choosing primary PCI",
+            "Expected diagnosis-to-wire crossing 120 minutes or less",
+            "Expected first contact to device 120 minutes or less"
+          ]
+        },
+        {
+          "id": "r-pci",
+          "cells": [
+            "Target for primary PCI",
+            "Diagnosis to wire: 60 minutes in a PCI centre, 90 minutes with transfer",
+            "First contact to device: 90 minutes, or 120 minutes with transfer"
+          ]
+        },
+        {
+          "id": "r-lysis",
+          "cells": [
+            "Target for fibrinolysis, when PCI is too far",
+            "Diagnosis to bolus: 10 minutes",
+            "Door to needle: 30 minutes"
+          ]
+        },
+        {
+          "id": "r-after-lysis",
+          "cells": [
+            "After fibrinolysis",
+            "ECG at 60 to 90 minutes; rescue PCI at once if it failed; angiography 2 to 24 hours if it worked",
+            "Transfer to a PCI centre; rescue PCI for failed lysis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-stemi-120-pearl",
+      "content": [
+        {
+          "text": "The one number to carry: "
+        },
+        {
+          "text": "120 minutes",
+          "bold": true
+        },
+        {
+          "text": ". If the artery can be opened by PCI within 120 minutes of diagnosis, go for primary PCI. If not, "
+        },
+        {
+          "text": "give the lytic now",
+          "bold": true
+        },
+        {
+          "text": " (within 10 minutes of diagnosis by ESC, 30 minutes of arrival by ACC/AHA) and transfer afterwards."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-pharmacoinvasive",
+      "content": [
+        {
+          "text": "Pharmaco-invasive strategy",
+          "bold": true
+        },
+        {
+          "text": ": give the fibrinolytic at the first hospital, then transfer every patient to a PCI centre. If lysis "
+        },
+        {
+          "text": "fails",
+          "bold": true
+        },
+        {
+          "text": " (ST elevation falls by less than half at 60 to 90 minutes, or pain or instability persists), do "
+        },
+        {
+          "text": "rescue PCI",
+          "bold": true
+        },
+        {
+          "text": " at once; do not give a second lytic. If it "
+        },
+        {
+          "text": "works",
+          "bold": true
+        },
+        {
+          "text": ", do angiography and PCI of the culprit artery "
+        },
+        {
+          "text": "2 to 24 hours",
+          "bold": true
+        },
+        {
+          "text": " later. The STREAM trial showed this gives outcomes close to primary PCI when the patient presents early and PCI is delayed. Signs that lysis worked: pain eases, ST elevation resolves by more than 50%, and a burst of "
+        },
+        {
+          "text": "accelerated idioventricular rhythm",
+          "bold": true
+        },
+        {
+          "text": ", a benign reperfusion arrhythmia."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-pci-details",
+      "content": [
+        {
+          "text": "In the cath lab: "
+        },
+        {
+          "text": "radial access",
+          "bold": true
+        },
+        {
+          "text": " is preferred over femoral (less bleeding, lower mortality). Stent the culprit with a drug-eluting stent. Routine thrombus aspiration is not advised. In "
+        },
+        {
+          "text": "cardiogenic shock, open the culprit only",
+          "bold": true
+        },
+        {
+          "text": " and stage the rest (CULPRIT-SHOCK). Without shock, "
+        },
+        {
+          "text": "complete revascularisation",
+          "bold": true
+        },
+        {
+          "text": " of other significant lesions, during the same admission or staged within 45 days, cuts later infarcts (COMPLETE)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-strategy",
+      "questionId": "q-stemi-strategy"
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-contra",
+      "caption": "Fibrinolysis: contraindications",
+      "rowHeaders": false,
+      "columns": [
+        "Absolute: never lyse",
+        "Relative: weigh the risk"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "Intracranial haemorrhage at any time, or stroke of unknown cause",
+            "TIA in the past 6 months"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "Ischaemic stroke in the past 6 months (3 months in ACC/AHA)",
+            "Oral anticoagulant therapy"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "Brain tumour, arteriovenous malformation or other CNS lesion",
+            "Pregnancy or within a week after delivery"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "Major trauma, surgery or head injury in the past month",
+            "Uncontrolled hypertension: systolic above 180 or diastolic above 110 mmHg"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            "Gastrointestinal bleeding in the past month",
+            "Advanced liver disease, active peptic ulcer, infective endocarditis"
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            "Known bleeding disorder; suspected aortic dissection",
+            "Prolonged or traumatic CPR"
+          ]
+        },
+        {
+          "id": "r-7",
+          "cells": [
+            "Non-compressible punctures in the past 24 hours (liver biopsy, lumbar puncture)",
+            "Previous streptokinase (for streptokinase only)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-agents",
+      "caption": "Fibrinolytic agents",
+      "rowHeaders": true,
+      "columns": [
+        "Agent",
+        "Dose",
+        "Points to know"
+      ],
+      "rows": [
+        {
+          "id": "r-sk",
+          "cells": [
+            "Streptokinase",
+            "1.5 million units IV over 30 to 60 minutes",
+            "Not fibrin-specific; cheapest and still widely used in India. Antigenic: never give twice, as antibodies block it and cause allergy. Hypotension during infusion: slow it, raise the legs"
+          ]
+        },
+        {
+          "id": "r-tnk",
+          "cells": [
+            "Tenecteplase",
+            "Single IV bolus by weight: 30 mg below 60 kg, rising 5 mg per 10 kg to 50 mg at 90 kg or more",
+            "Fibrin-specific; one bolus suits the ambulance and the small hospital. Half dose should be considered over 75 years (ESC 2023, from STREAM-2)"
+          ]
+        },
+        {
+          "id": "r-tpa",
+          "cells": [
+            "Alteplase",
+            "Accelerated 90-minute regimen: 15 mg bolus, then 0.75 mg/kg over 30 minutes, then 0.5 mg/kg over 60 minutes",
+            "Fibrin-specific; the longer infusion makes it harder to use outside hospital"
+          ]
+        },
+        {
+          "id": "r-rpa",
+          "cells": [
+            "Reteplase",
+            "10 units IV, then 10 units 30 minutes later",
+            "Fibrin-specific; double bolus"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-contra",
+      "questionId": "q-stemi-contra"
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-reperf-signs",
+      "content": [
+        {
+          "text": "Fibrinolysis opens the artery in only about half to two thirds of patients, and it works best in the "
+        },
+        {
+          "text": "first 2 to 3 hours",
+          "bold": true
+        },
+        {
+          "text": ", when the clot is fresh. Its gravest risk is "
+        },
+        {
+          "text": "intracranial haemorrhage",
+          "bold": true
+        },
+        {
+          "text": ", up to about 1%, higher in the old, the light, women and the hypertensive. That is why PCI is preferred when it can be done in time, and why every lysed patient still goes to a PCI centre."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-failed",
+      "questionId": "q-stemi-failed"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-stemi-algorithm",
+      "title": "STEMI diagnosed: choosing the reperfusion",
+      "nodes": [
+        {
+          "id": "n-onset",
+          "text": "How long since symptoms began?",
+          "branches": [
+            {
+              "label": "12 hours or less",
+              "to": "n-pci-time"
+            },
+            {
+              "label": "12 to 48 hours",
+              "to": "n-late"
+            },
+            {
+              "label": "More than 48 hours, stable",
+              "outcome": "No routine PCI of an occluded culprit; medical therapy and assessment for ischaemia."
+            }
+          ]
+        },
+        {
+          "id": "n-late",
+          "text": "Ongoing pain, heart failure, shock or arrhythmia?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Primary PCI, whatever the time."
+            },
+            {
+              "label": "No",
+              "outcome": "Primary PCI may still be considered up to 48 hours (ESC 2023); no fibrinolysis this late."
+            }
+          ]
+        },
+        {
+          "id": "n-pci-time",
+          "text": "Can PCI open the artery within 120 minutes of diagnosis?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Primary PCI: wire within 60 minutes in a PCI centre, 90 minutes with transfer."
+            },
+            {
+              "label": "No",
+              "to": "n-contra"
+            }
+          ]
+        },
+        {
+          "id": "n-contra",
+          "text": "Any absolute contraindication to fibrinolysis?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Transfer for primary PCI however long it takes."
+            },
+            {
+              "label": "No",
+              "to": "n-lysed"
+            }
+          ]
+        },
+        {
+          "id": "n-lysed",
+          "text": "Fibrinolytic within 10 minutes of diagnosis and transfer. ECG at 60 to 90 minutes: ST elevation down by half or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Angiography and PCI of the culprit 2 to 24 hours after the lytic."
+            },
+            {
+              "label": "No, or pain or instability persists",
+              "outcome": "Rescue PCI at once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-stemi-lesson",
+      "title": "STEMI at a hospital with no cath lab",
+      "minutes": 6,
+      "reason": "STEMI care is a run of timed decisions: read the ECG, choose the route, check for bleeding risk, then act and check. Making each call in order teaches it better than reading the targets.",
+      "intro": "Walk one patient from the first ECG to the PCI centre, making each time-critical call.",
+      "case": [
+        {
+          "text": "A 54-year-old man with diabetes reaches a district hospital with "
+        },
+        {
+          "text": "2 hours of crushing chest pain",
+          "bold": true
+        },
+        {
+          "text": ". The nearest cath lab is a "
+        },
+        {
+          "text": "3-hour",
+          "bold": true
+        },
+        {
+          "text": " drive away."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-ecg",
+          "prompt": "Before his ECG prints, sort these ECG patterns: start the STEMI pathway, or not on this ECG alone?",
+          "hint": "Ask whether the pattern means an artery is shut now.",
+          "why": [
+            {
+              "text": "Inferior elevation with reciprocal change, posterior depression with tall R waves and concordant ST in LBBB all mean an occluded artery. Wellens T waves mean a critical but open LAD, and diffuse concave elevation with PR depression is pericarditis."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-stemi",
+              "label": "STEMI pathway now"
+            },
+            {
+              "id": "bin-not",
+              "label": "Not STEMI on this ECG alone"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-inferior",
+              "text": "3 mm ST elevation in II, III and aVF with ST depression in aVL",
+              "bin": "bin-stemi",
+              "why": "Classic inferior STEMI with reciprocal change: reperfuse."
+            },
+            {
+              "id": "it-posterior",
+              "text": "Horizontal ST depression in V1 to V3 with tall R waves during pain",
+              "bin": "bin-stemi",
+              "why": "A posterior STEMI equivalent; V7 to V9 will show the elevation."
+            },
+            {
+              "id": "it-lbbb",
+              "text": "LBBB with 2 mm concordant ST elevation in V5 and V6",
+              "bin": "bin-stemi",
+              "why": "Concordant elevation scores 5 on Sgarbossa: acute MI."
+            },
+            {
+              "id": "it-wellens",
+              "text": "Deep symmetrical T inversion in V2 and V3, pain-free, troponin normal",
+              "bin": "bin-not",
+              "why": "Wellens: an open but critical LAD. Early angiography, not lysis."
+            },
+            {
+              "id": "it-pericarditis",
+              "text": "Diffuse concave ST elevation with PR depression",
+              "bin": "bin-not",
+              "why": "Pericarditis: no reciprocal change, no artery to open."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-route",
+          "prompt": "His ECG shows the inferior STEMI. PCI is 3 hours away. What now?",
+          "adds": "ECG at 8 minutes: inferior STEMI with reciprocal change in I and aVL.",
+          "hint": "Compare the transfer time with the 120-minute rule.",
+          "why": [
+            {
+              "text": "PCI cannot happen within 120 minutes, so give a fibrinolytic now and transfer afterwards: the "
+            },
+            {
+              "text": "pharmaco-invasive",
+              "bold": true
+            },
+            {
+              "text": " route."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-transfer",
+              "text": "Transfer now for primary PCI",
+              "why": "Three hours to the lab is well past the 120-minute limit; the muscle is lost on the road."
+            },
+            {
+              "id": "op-lyse",
+              "text": "Fibrinolysis here now, then transfer to the PCI centre",
+              "right": true
+            },
+            {
+              "id": "op-troponin",
+              "text": "Send troponin and decide on the result",
+              "why": "STEMI is diagnosed on the ECG; waiting for troponin only delays reperfusion."
+            },
+            {
+              "id": "op-heparin",
+              "text": "Heparin and aspirin, and observe",
+              "why": "Antithrombotics alone do not open an occluded artery."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-contra",
+          "prompt": "Which one finding in his history stops you giving the lytic?",
+          "hint": "Only one is an absolute contraindication.",
+          "why": [
+            {
+              "text": "An intracranial haemorrhage "
+            },
+            {
+              "text": "at any time",
+              "bold": true
+            },
+            {
+              "text": " is an absolute contraindication. The others are relative or no bar at all."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ich",
+              "text": "A brain haemorrhage 5 years ago",
+              "right": true
+            },
+            {
+              "id": "op-bp",
+              "text": "Blood pressure 165/95 mmHg",
+              "why": "Relative only above 180 systolic or 110 diastolic; treat the pain and recheck."
+            },
+            {
+              "id": "op-aspirin",
+              "text": "He takes aspirin daily",
+              "why": "Aspirin is part of the treatment, not a bar to it."
+            },
+            {
+              "id": "op-age",
+              "text": "He is 54 with diabetes",
+              "why": "Diabetes and age are no contraindication; diabetic retinopathy is not one either."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "No contraindication after all. Put the next steps in order.",
+          "hint": "The antiplatelets and anticoagulant go in with the lytic, and the check comes later.",
+          "why": [
+            {
+              "text": "Loading drugs with the lytic, the bolus within 10 minutes of diagnosis, an ECG at 60 to 90 minutes to judge success, then transfer for angiography."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-load",
+              "text": "Aspirin, clopidogrel 300 mg and enoxaparin"
+            },
+            {
+              "id": "o-tnk",
+              "text": "Tenecteplase bolus by weight"
+            },
+            {
+              "id": "o-ecg",
+              "text": "Repeat ECG at 60 to 90 minutes"
+            },
+            {
+              "id": "o-transfer",
+              "text": "Transfer to the PCI centre for angiography"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-failed",
+          "prompt": "At 90 minutes the pain persists and the ST elevation has fallen by only 20%. What now?",
+          "adds": "ECG at 90 minutes: ST elevation down by about 20%; still in pain.",
+          "why": [
+            {
+              "text": "Less than 50% ST resolution with ongoing pain means failed lysis."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Failed fibrinolysis: rescue PCI at once.",
+              "bold": true
+            },
+            {
+              "text": " Transfer immediately to the cath lab. Do not give a second lytic."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Read the ECG within 10 minutes: an occluded artery shows ST elevation in contiguous leads with reciprocal change, or an equivalent (posterior depression in V1 to V3, concordant ST in LBBB). Wellens and pericarditis are not STEMI. If PCI is more than 120 minutes away, give a fibrinolytic within 10 minutes of diagnosis after checking for absolute contraindications such as any previous brain haemorrhage. Load aspirin, clopidogrel 300 mg and enoxaparin with it. Recheck the ECG at 60 to 90 minutes: if ST elevation has not fallen by half, do rescue PCI at once; if it has, angiography within 2 to 24 hours."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-stemi-drugs",
+      "level": 1,
+      "text": "The first hour: antiplatelets, anticoagulants and comfort",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-stemi-antithrombotics",
+      "caption": "Loading doses by route of reperfusion",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "With primary PCI",
+        "With fibrinolysis"
+      ],
+      "rows": [
+        {
+          "id": "r-aspirin",
+          "cells": [
+            "Aspirin",
+            "150 to 300 mg chewed (ESC 2023)",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-p2y12",
+          "cells": [
+            "P2Y12 inhibitor",
+            "Prasugrel 60 mg or ticagrelor 180 mg, preferred over clopidogrel; clopidogrel 600 mg if neither can be used",
+            "Clopidogrel 300 mg; 75 mg with no loading dose over 75 years. Prasugrel and ticagrelor are not studied with lytics"
+          ]
+        },
+        {
+          "id": "r-anticoag",
+          "cells": [
+            "Anticoagulant",
+            "Unfractionated heparin 70 to 100 U/kg IV bolus in the lab; enoxaparin IV or bivalirudin are alternatives",
+            "Enoxaparin: 30 mg IV bolus, then 1 mg/kg SC every 12 hours. Over 75: no bolus, 0.75 mg/kg. Continue until revascularisation or up to 8 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-stemi-clopidogrel-pearl",
+      "content": [
+        {
+          "text": "With a lytic, the P2Y12 drug is clopidogrel.",
+          "bold": true
+        },
+        {
+          "text": " Prasugrel and ticagrelor were tested with PCI, not with fibrinolysis, so the stronger drugs are kept for the cath lab. Over 75, give 75 mg with no loading dose, to limit bleeding."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-prasugrel",
+      "content": [
+        {
+          "text": "Prasugrel is "
+        },
+        {
+          "text": "contraindicated after a stroke or TIA",
+          "bold": true
+        },
+        {
+          "text": "; at 75 or older, or under 60 kg, its maintenance dose falls to 5 mg. Ticagrelor causes breathlessness and bradyarrhythmias and needs low-dose aspirin (75 to 100 mg) with it. Fondaparinux is not used alone in primary PCI, as catheter thrombosis occurs."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-stemi-supportive",
+      "content": [
+        {
+          "text": "The rest of the first hour. "
+        },
+        {
+          "text": "Oxygen only if SpO2 is below 90%",
+          "bold": true
+        },
+        {
+          "text": ": routine oxygen does not help (DETO2X-AMI) and may harm. "
+        },
+        {
+          "text": "Nitrates",
+          "bold": true
+        },
+        {
+          "text": " ease pain and pulmonary congestion, but avoid them with "
+        },
+        {
+          "text": "hypotension, suspected right ventricular infarction or a PDE5 inhibitor",
+          "bold": true
+        },
+        {
+          "text": " (sildenafil within 24 hours, tadalafil within 48). "
+        },
+        {
+          "text": "IV opioids",
+          "bold": true
+        },
+        {
+          "text": " relieve pain, but morphine slows the absorption of oral P2Y12 inhibitors, so give it only for severe pain. An IV beta-blocker may be considered in primary PCI when there is no heart failure and systolic pressure is above 120 mmHg; withhold it in Killip class II or more. Monitor the rhythm with a defibrillator at hand: ventricular fibrillation is the commonest cause of death in the first hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-clopidogrel",
+      "questionId": "q-stemi-clopidogrel"
+    },
+    {
+      "type": "trap",
+      "id": "b-stemi-nitrate-trap",
+      "title": "Where people go wrong: the reflex nitrate",
+      "content": [
+        {
+          "text": "Sublingual nitrate feels harmless, so it is given to every chest pain. In an "
+        },
+        {
+          "text": "inferior STEMI with right ventricular involvement",
+          "bold": true
+        },
+        {
+          "text": ", the right ventricle depends on preload, and a nitrate can drop the pressure sharply. Check the pressure, record V4R in every inferior STEMI, and ask about sildenafil or tadalafil before the tablet goes under the tongue."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-stemi-india-systems",
+      "content": [
+        {
+          "text": "Indian STEMI care is shaped by distance and cost. Most patients first reach a hospital with no cath lab, so the "
+        },
+        {
+          "text": "pharmaco-invasive",
+          "bold": true
+        },
+        {
+          "text": " route matters more here than in the West. The "
+        },
+        {
+          "text": "Tamil Nadu STEMI programme",
+          "bold": true
+        },
+        {
+          "text": " linked spoke hospitals and ambulances to PCI hubs, with ambulance ECGs shared across the network and fibrinolysis given at the spoke. Reperfusion rates were already high and stayed so, while angiography and PCI after lysis rose and 1-year mortality fell. The "
+        },
+        {
+          "text": "STEMI India",
+          "bold": true
+        },
+        {
+          "text": " model spread this hub-and-spoke design to other states. "
+        },
+        {
+          "text": "Streptokinase",
+          "bold": true
+        },
+        {
+          "text": " is still common because it is cheap; generic tenecteplase has made a fibrin-specific bolus affordable, and many state schemes and PM-JAY cover primary PCI. Whatever the hospital, the 10-minute ECG and the 120-minute rule are the same."
+        }
+      ],
+      "sources": [
+        "Alexander T et al. Tamil Nadu STEMI programme. JAMA Cardiol 2017",
+        "STEMI India",
+        "ESC 2023 Guidelines for the management of acute coronary syndromes"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-stemi-q-nitrate",
+      "questionId": "q-stemi-nitrate"
+    },
+    {
+      "type": "summary",
+      "id": "b-stemi-summary",
+      "points": [
+        {
+          "id": "p-patho",
+          "text": [
+            {
+              "text": "Plaque rupture, occlusive thrombus, a necrosis wavefront from endocardium out: time is muscle."
+            }
+          ]
+        },
+        {
+          "id": "p-diagnosis",
+          "text": [
+            {
+              "text": "Diagnose on symptoms and the ECG within 10 minutes; troponin never delays reperfusion."
+            }
+          ]
+        },
+        {
+          "id": "p-criteria",
+          "text": [
+            {
+              "text": "ST elevation 1 mm in two contiguous leads; in V2 and V3, 2 mm (men 40 or over), 2.5 mm (men under 40), 1.5 mm (women)."
+            }
+          ]
+        },
+        {
+          "id": "p-equivalents",
+          "text": [
+            {
+              "text": "Equivalents: posterior (V1 to V3 depression, V7 to V9), Sgarbossa in LBBB or pacing, de Winter, hyperacute T. Wellens is not a STEMI: early angiography, no lysis, no stress test."
+            }
+          ]
+        },
+        {
+          "id": "p-120",
+          "text": [
+            {
+              "text": "PCI within 120 minutes of diagnosis: primary PCI. Otherwise lytic within 10 minutes (ESC) or 30 minutes door to needle (ACC/AHA), then transfer."
+            }
+          ]
+        },
+        {
+          "id": "p-after-lysis",
+          "text": [
+            {
+              "text": "After lysis: ECG at 60 to 90 minutes; under 50% ST resolution means rescue PCI; success means angiography in 2 to 24 hours."
+            }
+          ]
+        },
+        {
+          "id": "p-contra",
+          "text": [
+            {
+              "text": "Absolute bars to lysis: any brain haemorrhage, recent ischaemic stroke, CNS lesion, recent major trauma or bleeding, dissection."
+            }
+          ]
+        },
+        {
+          "id": "p-agents",
+          "text": [
+            {
+              "text": "Streptokinase is cheap and antigenic; tenecteplase is one weight-based bolus, half dose over 75."
+            }
+          ]
+        },
+        {
+          "id": "p-loading",
+          "text": [
+            {
+              "text": "Load aspirin; prasugrel or ticagrelor for PCI, clopidogrel 300 mg with a lytic; heparin for PCI, enoxaparin with a lytic."
+            }
+          ]
+        },
+        {
+          "id": "p-comfort",
+          "text": [
+            {
+              "text": "Oxygen only below 90%; no nitrate in hypotension, RV infarct or after a PDE5 inhibitor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-stemi-type2",
+      "stem": "A 68-year-old woman with a haemoglobin of 5.8 g/dL from a bleeding ulcer has chest tightness, ST depression in V4 to V6 and a troponin above the 99th percentile that rises on repeat. Angiography later shows mild, non-obstructive plaque. How is this infarct classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Type 1 myocardial infarction"
+        },
+        {
+          "key": "B",
+          "text": "Type 2 myocardial infarction"
+        },
+        {
+          "key": "C",
+          "text": "Myocardial injury without infarction"
+        },
+        {
+          "key": "D",
+          "text": "STEMI equivalent"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rising troponin with symptoms and ECG change sounds like the usual heart attack. But type 1 needs an atherothrombotic event, and her arteries show no thrombus or culprit.",
+          "C": "Injury without infarction is a troponin rise with no evidence of ischaemia. She has symptoms and ischaemic ECG change, so it is infarction.",
+          "D": "ST depression in lateral leads is not a STEMI equivalent; the equivalents are posterior depression in V1 to V3, de Winter, and LBBB or paced rhythm by Sgarbossa."
+        },
+        "whyRight": "She has a rise and fall of troponin above the 99th percentile with ischaemic symptoms and ECG change: infarction. The cause is too little oxygen delivery (severe anaemia) with no thrombus: **type 2**. Treat the cause: transfuse and stop the bleeding; antithrombotics would make it worse.",
+        "memoryCues": [
+          "Type 1: the plaque. Type 2: the supply.",
+          "Type 2 is treated by fixing the mismatch, not by opening an artery."
+        ],
+        "allOptions": {
+          "A": "Plaque rupture or erosion with thrombus.",
+          "B": "Correct: supply and demand mismatch.",
+          "C": "Troponin rise without ischaemic evidence.",
+          "D": "Not an equivalent pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "Fourth Universal Definition of Myocardial Infarction (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stemi",
+        "definition"
+      ],
+      "teaches": [
+        "b-stemi-definition"
+      ]
+    },
+    {
+      "id": "q-stemi-atypical",
+      "stem": "Which patient is most likely to have an acute MI that presents without chest pain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 35-year-old male smoker"
+        },
+        {
+          "key": "B",
+          "text": "A 72-year-old woman with long-standing diabetes"
+        },
+        {
+          "key": "C",
+          "text": "A 50-year-old man with hypertension"
+        },
+        {
+          "key": "D",
+          "text": "A 45-year-old man with familial hypercholesterolaemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Young smokers do get STEMI, but they usually present with classic pain.",
+          "C": "Hypertension raises risk but does not blunt the pain.",
+          "D": "Familial hypercholesterolaemia brings early, often classic, infarcts."
+        },
+        "whyRight": "Older age, female sex and diabetes (autonomic neuropathy) each make **painless or atypical MI** more likely: breathlessness, fatigue, epigastric discomfort, syncope or confusion. An ECG for an elderly diabetic woman with new breathlessness is how these infarcts are found.",
+        "memoryCues": [
+          "Old, female, diabetic: the quiet MI.",
+          "New breathlessness in an elderly diabetic: get an ECG."
+        ],
+        "allOptions": {
+          "A": "Usually classic pain.",
+          "B": "Correct: all three atypical features.",
+          "C": "Usually classic pain.",
+          "D": "Early but usually classic."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stemi",
+        "presentation"
+      ],
+      "teaches": [
+        "b-stemi-presentation"
+      ]
+    },
+    {
+      "id": "q-stemi-thresholds",
+      "stem": "A 45-year-old woman has 45 minutes of chest pain. Her ECG shows new J-point elevation of 1.5 mm in V2 and V3 and 0.5 mm in V4, with no other change. By the Fourth Universal Definition, does she meet the STEMI ECG criteria?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: V2 and V3 need at least 2 mm"
+        },
+        {
+          "key": "B",
+          "text": "No: two contiguous leads need at least 1 mm each, and V4 has 0.5 mm"
+        },
+        {
+          "key": "C",
+          "text": "Yes: 1.5 mm in V2 and V3 meets the criterion for women"
+        },
+        {
+          "key": "D",
+          "text": "No: STEMI needs reciprocal ST depression"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "2 mm is the bar for men aged 40 or over. Women have a lower threshold in V2 and V3: 1.5 mm.",
+          "B": "V2 and V3 are themselves two contiguous leads, and each passes the women's threshold; V4 is not needed.",
+          "D": "Reciprocal change supports the diagnosis, but it is not required."
+        },
+        "whyRight": "In V2 and V3 the threshold is **1.5 mm in women** of any age, 2 mm in men 40 or over and 2.5 mm in men under 40. Elsewhere it is 1 mm. Two contiguous leads at threshold make the ECG diagnostic: activate reperfusion.",
+        "memoryCues": [
+          "V2 and V3: 2 for men, 2.5 for young men, 1.5 for women.",
+          "Reciprocal change helps; it is not required."
+        ],
+        "allOptions": {
+          "A": "The men's threshold.",
+          "B": "V2 and V3 already qualify.",
+          "C": "Correct.",
+          "D": "Supportive, not required."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "Fourth Universal Definition of Myocardial Infarction (2018)"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stemi",
+        "ecg"
+      ],
+      "teaches": [
+        "b-stemi-ecg-criteria"
+      ]
+    },
+    {
+      "id": "q-stemi-posterior",
+      "stem": "A 60-year-old man has 1 hour of chest pain. His ECG shows 2 mm horizontal ST depression in V1 to V3 with tall R waves and upright T waves, and no ST elevation in the standard 12 leads. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as NSTE-ACS and plan angiography within 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "Record V7 to V9 and treat as STEMI if they show elevation"
+        },
+        {
+          "key": "C",
+          "text": "Repeat troponin at 3 hours before deciding"
+        },
+        {
+          "key": "D",
+          "text": "Treat as pericarditis with NSAIDs"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "ST depression usually means NSTE-ACS, so this feels right. But depression in V1 to V3 with tall R waves is the mirror image of posterior elevation: an occluded artery.",
+          "C": "Troponin never decides whether to reperfuse; a posterior STEMI loses muscle while you wait.",
+          "D": "Pericarditis gives diffuse elevation and PR depression, not anterior depression with tall R waves."
+        },
+        "whyRight": "This is a **posterior STEMI equivalent**, usually a circumflex or RCA occlusion. Posterior leads V7 to V9 show the elevation directly (0.5 mm or more). It is managed as STEMI: immediate reperfusion.",
+        "memoryCues": [
+          "Flip V1 to V3 upside down: depression becomes elevation, tall R becomes Q.",
+          "Anterior depression with tall R: think posterior, record V7 to V9."
+        ],
+        "allOptions": {
+          "A": "Misses an occlusion.",
+          "B": "Correct.",
+          "C": "Delays reperfusion.",
+          "D": "Wrong pattern."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stemi",
+        "ecg",
+        "equivalents"
+      ],
+      "teaches": [
+        "b-stemi-equivalents",
+        "b-stemi-territories"
+      ]
+    },
+    {
+      "id": "q-stemi-wellens",
+      "stem": "A 52-year-old man had chest pain yesterday that has now settled. Today he is pain-free; troponin is just above the upper limit. The ECG shows deep, symmetrical T inversion in V2 and V3 with preserved R waves. What is the most appropriate plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tenecteplase now"
+        },
+        {
+          "key": "B",
+          "text": "Treadmill stress test to judge ischaemia"
+        },
+        {
+          "key": "C",
+          "text": "Admit, antithrombotic therapy and early coronary angiography"
+        },
+        {
+          "key": "D",
+          "text": "Discharge with aspirin and outpatient review"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The T waves look dramatic, but there is no ST elevation and the artery is open. Lysis adds bleeding risk with nothing to dissolve.",
+          "B": "He is pain-free, so a stress test seems a sensible way to look for ischaemia. With a critical LAD stenosis it can provoke a large anterior MI.",
+          "D": "The patient looks well, which is exactly what makes Wellens dangerous: the LAD may occlude within days."
+        },
+        "whyRight": "These are **Wellens T waves**: a critical proximal LAD stenosis that has reperfused. Treat as high-risk NSTE-ACS: admit, antiplatelets and anticoagulation, and **early angiography**. Never a stress test; never lysis.",
+        "memoryCues": [
+          "Wellens: well now, LAD about to close.",
+          "No stress, no lysis: go to the cath lab."
+        ],
+        "allOptions": {
+          "A": "No occlusion to lyse.",
+          "B": "Dangerous in a critical LAD lesion.",
+          "C": "Correct.",
+          "D": "Misses an imminent anterior MI."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stemi",
+        "ecg",
+        "differential"
+      ],
+      "teaches": [
+        "b-stemi-mimics"
+      ]
+    },
+    {
+      "id": "q-stemi-strategy",
+      "stem": "A 58-year-old man with 90 minutes of chest pain and an anterior STEMI arrives at a hospital without a cath lab. The PCI centre is about 3 hours away by road. He has no contraindication to fibrinolysis. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transfer at once for primary PCI"
+        },
+        {
+          "key": "B",
+          "text": "Fibrinolysis within 10 minutes, then transfer to the PCI centre"
+        },
+        {
+          "key": "C",
+          "text": "Fibrinolysis and keep him here unless it fails"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin and heparin, and transfer for PCI when a bed is free"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Primary PCI is the preferred route, so it feels right. But it is preferred only if the wire can cross within 120 minutes; at 3 hours, lysis now saves more muscle.",
+          "C": "Lysis is right, but every lysed patient should go to a PCI centre: angiography within 2 to 24 hours if it worked, rescue PCI if it failed.",
+          "D": "Antithrombotics alone do not open the artery; this is no reperfusion at all."
+        },
+        "whyRight": "When PCI cannot be done within **120 minutes** of diagnosis, give a fibrinolytic within 10 minutes (ESC 2023) and **transfer every patient**: the pharmaco-invasive strategy. Rescue PCI if it fails, routine angiography in 2 to 24 hours if it works.",
+        "memoryCues": [
+          "120 minutes to the wire, or lyse now.",
+          "Lysis is the start of the journey, not the end."
+        ],
+        "allOptions": {
+          "A": "Too slow: beyond 120 minutes.",
+          "B": "Correct: pharmaco-invasive.",
+          "C": "Leaves out routine transfer.",
+          "D": "No reperfusion."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stemi",
+        "reperfusion"
+      ],
+      "teaches": [
+        "b-stemi-120-pearl",
+        "b-stemi-pharmacoinvasive"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two routes, one clock",
+          "body": "Primary PCI is better than lysis, but only if it happens quickly."
+        },
+        {
+          "kind": "concept",
+          "title": "The 120-minute rule",
+          "body": "If the wire can cross within 120 minutes of diagnosis: primary PCI. If not: lytic within 10 minutes of diagnosis."
+        },
+        {
+          "kind": "concept",
+          "title": "After the lytic",
+          "body": "Transfer everyone. ECG at 60 to 90 minutes: failed lysis means rescue PCI now; success means angiography in 2 to 24 hours."
+        },
+        {
+          "kind": "recap",
+          "title": "Recap",
+          "body": "Far from the lab: lyse now, then transfer. Near the lab: straight to PCI."
+        }
+      ]
+    },
+    {
+      "id": "q-stemi-contra",
+      "stem": "Which of these is an absolute contraindication to fibrinolysis in a patient with STEMI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood pressure 175/100 mmHg on arrival"
+        },
+        {
+          "key": "B",
+          "text": "A haemorrhagic stroke 4 years ago"
+        },
+        {
+          "key": "C",
+          "text": "Warfarin with an INR of 2.4"
+        },
+        {
+          "key": "D",
+          "text": "Diabetic proliferative retinopathy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Raised pressure does increase bleeding risk, but it is relative, and only above 180 systolic or 110 diastolic.",
+          "C": "Oral anticoagulation raises bleeding risk but is a relative contraindication.",
+          "D": "Retinopathy was once feared, but the risk of eye bleeding is very low and it is not a contraindication."
+        },
+        "whyRight": "Any previous **intracranial haemorrhage**, however long ago, is an absolute contraindication. Others: ischaemic stroke in the past 6 months, CNS tumour or malformation, major trauma, surgery or head injury in the past month, GI bleeding in the past month, a bleeding disorder, aortic dissection.",
+        "memoryCues": [
+          "Brain bleed ever: never lyse.",
+          "Ischaemic stroke: absolute only if recent."
+        ],
+        "allOptions": {
+          "A": "Relative only above 180/110.",
+          "B": "Correct: absolute.",
+          "C": "Relative.",
+          "D": "Not a contraindication."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stemi",
+        "fibrinolysis"
+      ],
+      "teaches": [
+        "b-stemi-contra"
+      ]
+    },
+    {
+      "id": "q-stemi-failed",
+      "stem": "A 61-year-old woman received tenecteplase for an inferior STEMI at a district hospital. At 90 minutes she still has pain, and the ST elevation has fallen by only 30%. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give a second dose of tenecteplase"
+        },
+        {
+          "key": "B",
+          "text": "Transfer at once for rescue PCI"
+        },
+        {
+          "key": "C",
+          "text": "Wait and repeat the ECG at 3 hours"
+        },
+        {
+          "key": "D",
+          "text": "Start an IV nitrate infusion and observe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "If one dose did not work, a second dose feels logical. It doubles the bleeding risk without good evidence of benefit.",
+          "C": "Waiting only lets more muscle die; the 60 to 90 minute check exists to act on.",
+          "D": "Nitrates ease pain but do not open an occluded artery, and they are risky in inferior MI with RV involvement."
+        },
+        "whyRight": "Less than 50% ST resolution at 60 to 90 minutes, or ongoing pain or instability, means **failed fibrinolysis**. Rescue PCI at once improves outcomes; a second lytic does not.",
+        "memoryCues": [
+          "Under half the ST gone: lysis failed.",
+          "Failed lysis goes to the lab, not back to the drug."
+        ],
+        "allOptions": {
+          "A": "More bleeding, no proven gain.",
+          "B": "Correct: rescue PCI.",
+          "C": "Delay.",
+          "D": "No reperfusion; risky in RV infarct."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stemi",
+        "fibrinolysis"
+      ],
+      "teaches": [
+        "b-stemi-pharmacoinvasive"
+      ]
+    },
+    {
+      "id": "q-stemi-clopidogrel",
+      "stem": "A 66-year-old man with anterior STEMI is to receive tenecteplase at a hospital with no cath lab. Which P2Y12 inhibitor and dose goes with it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ticagrelor 180 mg"
+        },
+        {
+          "key": "B",
+          "text": "Prasugrel 60 mg"
+        },
+        {
+          "key": "C",
+          "text": "Clopidogrel 300 mg"
+        },
+        {
+          "key": "D",
+          "text": "Clopidogrel 75 mg with no loading dose"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ticagrelor is preferred for primary PCI, so it feels like the stronger, better choice. It has not been established with fibrinolytics, and bleeding is the worry.",
+          "B": "Prasugrel too is a PCI drug and was not studied with lytics.",
+          "D": "75 mg without a load is for patients over 75 years; he is 66."
+        },
+        "whyRight": "With a fibrinolytic, the P2Y12 inhibitor is **clopidogrel: 300 mg up to 75 years, 75 mg with no load over 75**. Prasugrel and ticagrelor are kept for PCI.",
+        "memoryCues": [
+          "Lytic plus clopidogrel; PCI plus prasugrel or ticagrelor.",
+          "Over 75 with a lytic: no clopidogrel load."
+        ],
+        "allOptions": {
+          "A": "PCI drug.",
+          "B": "PCI drug.",
+          "C": "Correct.",
+          "D": "Only over 75 years."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stemi",
+        "antiplatelets"
+      ],
+      "teaches": [
+        "b-stemi-antithrombotics",
+        "b-stemi-clopidogrel-pearl"
+      ]
+    },
+    {
+      "id": "q-stemi-nitrate",
+      "stem": "A 58-year-old man has an inferior STEMI with BP 92/60 mmHg, raised JVP, clear lungs, and 1 mm ST elevation in V4R. He took sildenafil last night. Which drug should be withheld?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aspirin"
+        },
+        {
+          "key": "B",
+          "text": "Sublingual nitrate"
+        },
+        {
+          "key": "C",
+          "text": "Unfractionated heparin"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous fluid"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Aspirin is given to every STEMI unless there is a true allergy.",
+          "C": "Anticoagulation is part of reperfusion and is not affected by RV infarction.",
+          "D": "Fluid feels wrong with a raised JVP, but the right ventricle in RV infarction needs preload: cautious fluid is part of treatment."
+        },
+        "whyRight": "Three reasons to withhold the nitrate here: **hypotension**, **right ventricular infarction** (ST elevation in V4R with raised JVP and clear lungs) and a **PDE5 inhibitor** in the past 24 hours. Each makes a nitrate drop the pressure dangerously.",
+        "memoryCues": [
+          "Nitrates: no to low pressure, the right ventricle, and sildenafil.",
+          "Inferior STEMI: record V4R before the nitrate."
+        ],
+        "allOptions": {
+          "A": "Give it.",
+          "B": "Correct: withhold.",
+          "C": "Give it.",
+          "D": "Cautious fluid helps an RV infarct."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, ST-Segment Elevation Myocardial Infarction"
+          },
+          {
+            "source": "ESC 2023 Guidelines for the management of acute coronary syndromes"
+          },
+          {
+            "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of acute coronary syndromes"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stemi",
+        "drugs"
+      ],
+      "teaches": [
+        "b-stemi-supportive",
+        "b-stemi-nitrate-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-stemi-wavefront",
+      "front": "How does necrosis spread after a coronary occlusion?",
+      "back": "As a wavefront from the subendocardium to the epicardium over hours; time is muscle.",
+      "sourceBlockId": "b-stemi-patho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-type2",
+      "front": "Type 1 vs type 2 MI?",
+      "back": "Type 1: plaque rupture or erosion with thrombus. Type 2: supply-demand mismatch without thrombus (anaemia, arrhythmia, hypotension).",
+      "sourceBlockId": "b-stemi-definition",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-troponin",
+      "front": "Does troponin decide reperfusion in STEMI?",
+      "back": "No. Symptoms and the ECG decide; troponin confirms the infarct later.",
+      "sourceBlockId": "b-stemi-time-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-stemi-atypical",
+      "front": "Who gets atypical or painless MI?",
+      "back": "The elderly, women and diabetics: breathlessness, epigastric pain, fatigue, syncope.",
+      "sourceBlockId": "b-stemi-presentation",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-v2v3",
+      "front": "STEMI thresholds in V2 and V3?",
+      "back": "2 mm in men 40 or over, 2.5 mm in men under 40, 1.5 mm in women; 1 mm in other leads.",
+      "sourceBlockId": "b-stemi-ecg-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-posterior",
+      "front": "Posterior MI on a standard ECG?",
+      "back": "ST depression in V1 to V3 with tall R and upright T; confirm with 0.5 mm elevation in V7 to V9.",
+      "sourceBlockId": "b-stemi-equivalents",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-dewinter",
+      "front": "De Winter pattern?",
+      "back": "Upsloping J-point ST depression in V1 to V6 with tall symmetrical T waves: proximal LAD occlusion, a STEMI equivalent.",
+      "sourceBlockId": "b-stemi-equivalents",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-sgarbossa",
+      "front": "Sgarbossa: what scores 5 points?",
+      "back": "Concordant ST elevation of 1 mm or more. A total of 3 or more is highly specific for acute MI in LBBB.",
+      "sourceBlockId": "b-stemi-sgarbossa",
+      "kind": "manual",
+      "sourcePart": "r-concordant-ste"
+    },
+    {
+      "id": "c-stemi-wellens",
+      "front": "Wellens T waves mean what, and what do you avoid?",
+      "back": "Critical proximal LAD stenosis. Early angiography; no lysis and no stress test.",
+      "sourceBlockId": "b-stemi-mimics",
+      "kind": "manual",
+      "sourcePart": "r-wellens"
+    },
+    {
+      "id": "c-stemi-120",
+      "front": "Primary PCI or lysis: the deciding number?",
+      "back": "120 minutes from diagnosis to wire crossing; beyond that, lyse within 10 minutes.",
+      "sourceBlockId": "b-stemi-120-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-stemi-failed",
+      "front": "Failed fibrinolysis: definition and action?",
+      "back": "ST elevation down by less than 50% at 60 to 90 minutes, or ongoing pain or instability: rescue PCI at once. If it worked: angiography in 2 to 24 hours.",
+      "sourceBlockId": "b-stemi-pharmacoinvasive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-contra",
+      "front": "Absolute contraindications to fibrinolysis (four)?",
+      "back": "Any previous brain haemorrhage; ischaemic stroke in the past 6 months; CNS tumour or AVM; suspected aortic dissection (also recent major trauma or GI bleeding, bleeding disorder).",
+      "sourceBlockId": "b-stemi-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-sk",
+      "front": "Why is streptokinase never given twice?",
+      "back": "It is antigenic: antibodies neutralise it and cause allergic reactions.",
+      "sourceBlockId": "b-stemi-agents",
+      "kind": "manual",
+      "sourcePart": "r-sk"
+    },
+    {
+      "id": "c-stemi-tnk",
+      "front": "Tenecteplase dose?",
+      "back": "Single weight-based bolus, 30 to 50 mg; consider half dose over 75.",
+      "sourceBlockId": "b-stemi-agents",
+      "kind": "manual",
+      "sourcePart": "r-tnk"
+    },
+    {
+      "id": "c-stemi-p2y12-lysis",
+      "front": "P2Y12 inhibitor with a fibrinolytic?",
+      "back": "Clopidogrel 300 mg (75 mg, no load, over 75 years).",
+      "sourceBlockId": "b-stemi-clopidogrel-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-stemi-enox",
+      "front": "Enoxaparin with a lytic, over 75 years?",
+      "back": "No IV bolus; 0.75 mg/kg SC every 12 hours.",
+      "sourceBlockId": "b-stemi-antithrombotics",
+      "kind": "manual",
+      "sourcePart": "r-anticoag"
+    },
+    {
+      "id": "c-stemi-o2",
+      "front": "When is oxygen given in STEMI?",
+      "back": "Only if SpO2 is below 90%.",
+      "sourceBlockId": "b-stemi-supportive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stemi-nitrate",
+      "front": "Three reasons to withhold nitrates in STEMI?",
+      "back": "Hypotension, right ventricular infarction, a PDE5 inhibitor in the past 24 to 48 hours.",
+      "sourceBlockId": "b-stemi-nitrate-trap",
+      "kind": "auto"
+    }
+  ]
+}
