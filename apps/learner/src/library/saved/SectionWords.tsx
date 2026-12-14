@@ -1,6 +1,6 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Callout } from '../../reader/blocks/Callout';
 import { Heading } from '../../reader/blocks/Heading';
@@ -37,16 +37,33 @@ function blockOf(b: Block, room: number): ReactNode {
 /**
  * A section's own words as the live note has them, in the note's type (Library › Saved, Search's preview): the blocks
  * after its level-1 heading (`anchor`; '' for the note's opening) up to the next one. Nothing when none can be drawn here.
+ * `at` / `onAt`: where the block `at` stands from the top of these words, once laid out (Search opens at the passage).
  */
-export function SectionWords({ blocks, anchor }: { blocks: readonly Block[]; anchor: string }) {
+export function SectionWords({ blocks, anchor, at, onAt }: { blocks: readonly Block[]; anchor: string; at?: string | null; onAt?: (y: number) => void }) {
   const [room, setRoom] = useState(0);
+  const box = useRef<ComponentRef<typeof View>>(null);
+  const atBlock = useRef<ComponentRef<typeof View>>(null);
+  // The block's place is read again whenever the words change size (a table drawn once the room is known moves what
+  // follows it, and a move alone fires no layout on the web).
+  const place = () => {
+    if (onAt && atBlock.current && box.current) atBlock.current.measureLayout(box.current, (_x, y) => onAt(y), () => undefined);
+  };
   const shown = sectionBlocks(blocks, anchor)
     .map((b) => ({ b, view: blockOf(b, room) }))
     .filter((x) => x.view !== null || (x.b.type === 'table' && room === 0));
   return shown.length ? (
-    <View style={styles.blocks} onLayout={(e) => setRoom(Math.round(e.nativeEvent.layout.width))}>
+    <View
+      ref={box}
+      style={styles.blocks}
+      onLayout={(e) => {
+        setRoom(Math.round(e.nativeEvent.layout.width));
+        place();
+      }}
+    >
       {shown.map(({ b, view }) => (
-        <View key={b.id}>{view}</View>
+        <View key={b.id} ref={b.id === at ? atBlock : undefined} onLayout={b.id === at ? place : undefined}>
+          {view}
+        </View>
       ))}
     </View>
   ) : null;

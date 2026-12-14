@@ -32,6 +32,7 @@ const toCard = (r: CardRow): StoredCard => ({
   correctOption: r.correctOption as OptionKey | null,
   optionKeys: (r.optionKeys as OptionKey[] | null) ?? null,
   pickedText: (r.pickedText as Span[] | null) ?? null,
+  blockType: r.blockType,
   step: r.step,
   dueOn: r.dueOn,
   suspendedAt: r.suspendedAt,

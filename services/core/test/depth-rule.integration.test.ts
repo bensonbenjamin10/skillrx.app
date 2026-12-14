@@ -206,4 +206,34 @@ describe('one depth rule: Search and Ask Rx show a doctor what the reader shows 
     // A doctor the note does not serve read every block, so every card is theirs.
     expect(await made('practice')).toEqual(['card:c-pearl', 'card:c-mnemonic', 'block:b-trap']);
   });
+
+  it('7. recall shows a card as her reader shows the note: the heading she sees, and a card her depth now hides keeps the faces it was made with (R1-103)', async () => {
+    // A pearl for everyone under the heading kept for pg; the note comes to serve doctors in practice, whose reader then hides the mnemonic.
+    await publish(doc((d) => (d.topic.segments.push({ segment: 'practice', minutes: 5 }), d.blocks.splice(d.blocks.findIndex((b: Json) => b.id === 'b-case'), 0, { type: 'pearl', id: 'b-late', content: `A late ${token} pearl.` }))));
+    const L = `/v1/learning/topics/${slug}`;
+    const front = (c: Json | undefined) => (c?.front as Json[] | undefined)?.map((x) => x.text).join('');
+    const recalled = async (who: keyof typeof doctors) => {
+      expect((await call('POST', `${L}/complete`, {}, doctors[who])).status).toBe(200);
+      const id = (await call('GET', '/v1/me', undefined, doctors[who])).json.id as string;
+      await sql`update learning.cards set due_on = due_on - 1 where doctor_id = ${id}`; // tomorrow's recall, today
+      const r = await call('GET', '/v1/recall/today', undefined, doctors[who]);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      return Object.fromEntries((r.json.cards as Json[]).map((c) => [`${c.source.kind}:${c.source.id}`, c])) as Record<string, Json>;
+    };
+    const [resident, pg, practice] = [await recalled('resident'), await recalled('pg'), await recalled('practice')];
+    // The same pearl: a pg aspirant reads it under the heading kept for them, a resident under the heading her reader shows above it.
+    expect(front(pg['block:b-late'])).toBe(`Pearl · Deeper ${token} detail`);
+    expect(front(resident['block:b-late'])).toBe(`Pearl · ${fixture.blocks.find((b: Json) => b.type === 'heading').text}`);
+    expect(Object.keys(resident).sort()).toEqual(['block:b-late', 'block:b-trap', 'card:c-pearl']);
+    // Made when the note did not serve doctors in practice; now hidden at that depth: still asked, with the faces stored then.
+    const [stored] = await sql`select front, block_type from learning.cards where id = ${practice['card:c-mnemonic']!.id}`;
+    // It keeps its kind too (R1-104): the block's type was stored on the card when it was made.
+    expect([stored!.block_type, stored!.front]).not.toContain(null);
+    expect(practice['card:c-mnemonic']).toMatchObject({ blockType: 'mnemonic', front: stored!.front });
+    expect(pg['card:c-mnemonic']!.blockType).toBe('mnemonic');
+    // A report says what she was shown: the stored faces for the card her depth hides, the live note's for one it shows.
+    for (const [who, card] of [['practice', practice['card:c-mnemonic']!], ['pg', pg['card:c-mnemonic']!]] as const) expect((await call('POST', `/v1/cards/${card.id}/report`, {}, doctors[who])).status).toBe(200);
+    const shown = await sql`select card_id, shown from learning.card_reports where card_id in ${sql([practice['card:c-mnemonic']!.id, pg['card:c-mnemonic']!.id])}`;
+    expect(Object.fromEntries(shown.map((r) => [r.card_id, r.shown]))).toEqual({ [practice['card:c-mnemonic']!.id]: 'pinned', [pg['card:c-mnemonic']!.id]: 'live' });
+  });
 });
