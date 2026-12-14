@@ -1,4 +1,4 @@
-import type { MarkOutcome, Place, PlaceNow, StoredHighlight } from '../domain/highlights';
+import type { MarkIn, MarkOutcome, PlaceNow, StoredHighlight } from '../domain/highlights';
 
 /** One call that kept highlights, as stored. A tombstone (an Undo that arrived before its call) has no body or outcome. */
 export interface StoredBatch {
@@ -20,7 +20,7 @@ export interface NewBatch {
   bodyHash: string;
   origin: 'doctor' | 'rx';
   askId: string | null;
-  marks: ReadonlyArray<{ n: number; place: Place; label: string | null }>;
+  marks: readonly MarkIn[];
   /** Parallel to `marks`. Null: the call's version is not the live one, so every mark is dropped (`noteChanged`). */
   now: readonly PlaceNow[] | null;
   /** The doctor's highlights in this note that no longer fit (not counted against the limit); null: not asked yet. */
@@ -48,15 +48,16 @@ export interface Highlights {
   batch(id: string): Promise<StoredBatch | null>;
   /**
    * Judges the call against what the doctor has in the note and writes it with its outcome, in one transaction: new
-   * highlights, a highlight that no longer fits replaced by the mark on its place, and the call's record.
+   * highlights (with the app's ids when it sent them), a highlight that no longer fits replaced by the mark on its
+   * place, a highlight restyled, and the call's record.
    */
   keep(batch: NewBatch, now: Date): Promise<KeepResult>;
   /**
-   * Undo of a call: its highlights go and the call is marked undone, for good (an undone call's record is never
+   * Undo of a call: its highlights go, those it restyled take their old look back, and the call is marked undone, for good (an undone call's record is never
    * purged). An id never seen is recorded as undone, so the call writes nothing when it arrives. Another doctor's id:
-   * nothing happens. Returns how many highlights went.
+   * nothing happens. Returns how many highlights went, and how many took their old look back.
    */
-  undo(batchId: string, doctorId: string, now: Date): Promise<number>;
+  undo(batchId: string, doctorId: string, now: Date): Promise<{ removed: number; restored: number }>;
   /** Removes one highlight of the doctor's; how many went (0 or 1). */
   remove(id: string, doctorId: string, now: Date): Promise<number>;
 }
