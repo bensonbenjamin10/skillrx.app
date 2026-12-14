@@ -16,8 +16,8 @@ import { route } from './route';
  * (queued offline, two devices): what shows does not depend on it. A stroke shows when the change that added it is
  * applied and no applied change erases it; a highlight shows when no applied change hides it.
  *
- * SERVED: these routes are declared here for the app to build against; each joins `routes` (and is served) with its
- * server piece: list, summary and change in part 4, sync and `hide` in part 5. Until then the app stubs them.
+ * SERVED (ADR-0026): list, summary and change (in `routes.ink`) since part 4. `hide` is recorded from part 4 and takes
+ * effect on the highlights list with part 5, as does sync (declared here, not yet in `routes`).
  */
 
 /** Per note, per doctor: strokes and points that show. A stroke that would pass either is dropped with `limit`. */
@@ -178,8 +178,8 @@ export type InkStroke = z.infer<typeof InkStroke>;
  * The doctor's ink on one note: the strokes that show, in no set order (the app sorts by block), with each change's
  * frame once. `used` may pass `limit` (caps are judged when a change first arrives). Highlights an applied change hid
  * are left out of the highlights list. ETag `"<rev>.<liveVersion>.b1"` with `Cache-Control: private, no-cache`; a GET
- * with If-None-Match is 304 when unchanged (the typed client learns 304 with part 4; until then the platform's HTTP
- * cache answers it).
+ * with If-None-Match is 304 when unchanged. The typed client never sends If-None-Match itself: the platform's HTTP
+ * cache does, and hands the client its stored copy on a 304.
  */
 export const InkResponse = z.object({
   topic: Slug,

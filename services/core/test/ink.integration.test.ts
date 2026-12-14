@@ -1,0 +1,224 @@
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { encodeInkPoints, routes, TERMS_VERSION } from '@skillrx/contracts';
+import { runMigrations } from '@skillrx/db';
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildTestApp } from '../src/test-app';
+
+// Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
+const url = process.env.TEST_DATABASE_URL;
+if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres (a Neon branch or a local one)');
+
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+const CODE = '000000';
+const run = String(Date.now()).slice(-8);
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+const book = `ink-book-${run}`;
+const slug = `ink-topic-${run}`;
+const other = `ink-other-${run}`;
+const doc = (s: string, order: number, edit: (d: Json) => void = () => undefined): Json => {
+  const d = structuredClone(fixture);
+  Object.assign(d.topic, { slug: s, book, order });
+  edit(d);
+  return d;
+};
+const block = (d: Json, id: string) => d.blocks.find((b: Json) => b.id === id) as Json;
+
+let app: NestFastifyApplication;
+let sql: postgres.Sql;
+let admin = '';
+const asha = { tok: '', id: '' };
+const ravi = { tok: '', id: '' };
+
+const call = async (method: Method, path: string, body?: unknown, tok = asha.tok, headers: Record<string, string> = {}) => {
+  const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: { ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...headers } });
+  return { status: res.statusCode, json: (res.body ? res.json() : null) as Json, headers: res.headers };
+};
+const signIn = async (phone: string) => {
+  await call('POST', '/v1/auth/start', { phone }, '');
+  const s = (await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION }, '')).json;
+  return { tok: s.accessToken as string, id: s.doctor.id as string };
+};
+const A = '/v1/admin/content';
+const publish = async (d: Json, extra: Json = {}) => {
+  const imported = await call('POST', `${A}/import`, d, admin);
+  expect(imported.status, JSON.stringify(imported.json)).toBe(200);
+  const p = await call('POST', `${A}/topics/${d.topic.slug}/publish`, { contentHash: imported.json.draft.contentHash, note: 'Checked.', ...extra }, admin);
+  expect(p.status, JSON.stringify(p.json)).toBe(200);
+};
+const I = routes.ink;
+const code = (r: { json: Json }) => r.json?.error?.code as string | undefined;
+const frame = { width: 600, textScale: 1, platform: 'ios', layout: 1, device: 'tablet' };
+const pts = (n = 3, x0 = 0) => encodeInkPoints(Array.from({ length: n }, (_, i) => ({ x: x0 + i * 10, y: i })));
+const stroke = (block = 'b-definition', extra: Json = {}) => ({ id: randomUUID(), block, tool: 'pen', colour: 'ink', size: 20, space: 'px', points: pts(), ...extra });
+const put = (changeId: string, body: Json, tok = asha.tok) => call('PUT', I.change.path.replace(':changeId', changeId), { topic: slug, ...body }, tok);
+const list = async (tok = asha.tok, topic = slug) => call('GET', I.list.path.replace(':slug', topic), undefined, tok);
+const shown = async (tok = asha.tok) => ((await list(tok)).json.strokes as Json[]).map((s) => s.id as string).sort();
+
+beforeAll(async () => {
+  await runMigrations(url);
+  sql = postgres(url, { max: 1, onnotice: () => undefined });
+  await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
+  await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+91942${run.slice(1)}`] });
+  admin = (await signIn(`+91942${run.slice(1)}`)).tok;
+  await call('PATCH', '/v1/me', { displayName: 'Ink Admin' }, admin);
+  await call('PUT', `${A}/books/${book}`, { title: 'Ink Textbook', edition: '1e', shortLabel: 'IN1', specialtyId: 'general-medicine' }, admin);
+  await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Writing', pages: { from: 1, to: 50 } }, admin);
+  await publish(doc(slug, 1));
+  await publish(doc(other, 2));
+  Object.assign(asha, await signIn(`+91943${run.slice(1)}`));
+  Object.assign(ravi, await signIn(`+91944${run.slice(1)}`));
+});
+afterAll(async () => {
+  // Off the map, so later suites do not plan over these notes.
+  if (sql) await sql`update content.topics set live_version_id = null, withdrawn_at = now() where slug in (${slug}, ${other})`;
+  await app?.close();
+  await sql?.end();
+});
+
+describe('Ink (R1-24b): a doctor writes on a note, undoes and redoes, erases, and finds her ink again after the note changes', () => {
+  const a = randomUUID();
+  const s1 = stroke();
+  const s2 = stroke('b-kinds');
+
+  it('1. nothing yet; a signed-in doctor, a live note and a well-formed change', async () => {
+    const empty = await list();
+    expect(empty.status).toBe(200);
+    expect(empty.json).toMatchObject({ topic: slug, rev: 0, liveVersion: 1, used: { strokes: 0, points: 0 }, frames: [], strokes: [] });
+    expect((await list('')).status).toBe(401);
+    expect(code(await list(asha.tok, `none-${run}`))).toBe('NOT_FOUND');
+    expect((await put(randomUUID(), { version: 1, step: 1, add: [stroke()] })).status).toBe(400); // no frame
+    expect(code(await put(randomUUID(), { topic: `none-${run}`, version: 1, step: 1, frame, add: [stroke()] }))).toBe('NOT_FOUND');
+  });
+
+  it('2. two strokes are kept; the list shows them with their frame, and its ETag answers 304 until something changes', async () => {
+    const r = await put(a, { version: 1, step: 1, frame, add: [s1, s2] });
+    expect(r.json).toEqual({ applied: true, step: 1, rev: 1, dropped: [] });
+    const l = await list();
+    const rows = (l.json.strokes as Json[]).map((s) => [s.id, s.block, s.section, s.version, s.fits, s.frame, s.points]).sort();
+    expect(rows).toEqual([[s1.id, 'b-definition', 'h-what', 1, true, a, s1.points], [s2.id, 'b-kinds', 'h-what', 1, true, a, s2.points]].sort());
+    expect(l.json.frames).toEqual([{ id: a, ...frame }]);
+    expect(l.json.used).toEqual({ strokes: 2, points: 6 });
+    expect(l.headers.etag).toBe('"1.1.b1"');
+    expect(l.headers['cache-control']).toBe('private, no-cache');
+    expect((await call('GET', I.list.path.replace(':slug', slug), undefined, asha.tok, { 'if-none-match': '"1.1.b1"' })).status).toBe(304);
+    expect((await call('GET', I.list.path.replace(':slug', slug), undefined, asha.tok, { 'if-none-match': '"0.1.b1"' })).status).toBe(200);
+    // Another doctor sees none of it.
+    expect((await list(ravi.tok)).json.strokes).toEqual([]);
+  });
+
+  it('3. the same send again answers the same and writes nothing; the id with another body is a conflict', async () => {
+    expect((await put(a, { version: 1, step: 1, frame, add: [s1, s2] })).json).toEqual({ applied: true, step: 1, rev: 1, dropped: [] });
+    expect(code(await put(a, { version: 1, step: 2, frame, add: [s1] }))).toBe('CONFLICT');
+    expect(code(await put(a, { topic: other, step: 2, applied: false }))).toBe('CONFLICT');
+    // Another doctor's change with the same id is hers alone.
+    expect((await put(a, { version: 1, step: 1, frame, add: [stroke()] }, ravi.tok)).json.dropped).toEqual([]);
+  });
+
+  it('4. Undo and Redo move only the step; a lower step changes nothing', async () => {
+    expect((await put(a, { step: 2, applied: false })).json).toMatchObject({ applied: false, step: 2, dropped: [] });
+    expect(await shown()).toEqual([]);
+    expect((await put(a, { step: 2, applied: false })).json).toMatchObject({ applied: false, step: 2 });
+    expect((await put(a, { version: 1, step: 3, frame, add: [s1, s2] })).json).toMatchObject({ applied: true, step: 3 });
+    expect(await shown()).toEqual([s1.id, s2.id].sort());
+    expect((await put(a, { step: 2, applied: false })).json).toMatchObject({ applied: true, step: 3 });
+  });
+
+  it('5. an Undo that arrives before its change: the change then writes nothing; its Redo is the first arrival', async () => {
+    const b = randomUUID();
+    const s3 = stroke();
+    expect((await put(b, { step: 2, applied: false })).json).toMatchObject({ applied: false, step: 2 });
+    expect((await put(b, { version: 1, step: 1, frame, add: [s3] })).json).toMatchObject({ applied: false, step: 2, dropped: [] });
+    expect(await shown()).not.toContain(s3.id);
+    expect((await sql`select count(*)::int as n from learning.ink_strokes where id = ${s3.id}`)[0]!.n).toBe(0);
+    expect((await put(b, { version: 1, step: 3, frame, add: [s3] })).json).toMatchObject({ applied: true, step: 3 });
+    expect(await shown()).toContain(s3.id);
+  });
+
+  it('6. erasing is order-free: an erase sent before its stroke still erases it, and undoing one of two erases leaves it erased', async () => {
+    const e1 = randomUUID();
+    const e2 = randomUUID();
+    expect((await put(e1, { version: 1, step: 1, erase: [s1.id] })).json.dropped).toEqual([]);
+    expect((await put(e2, { version: 1, step: 1, erase: [s1.id] })).json.dropped).toEqual([]);
+    expect(await shown()).not.toContain(s1.id);
+    await put(e1, { step: 2, applied: false });
+    expect(await shown()).not.toContain(s1.id);
+    await put(e2, { step: 2, applied: false });
+    expect(await shown()).toContain(s1.id);
+    const late = stroke();
+    await put(randomUUID(), { version: 1, step: 1, erase: [late.id] });
+    expect((await put(randomUUID(), { version: 1, step: 1, frame, add: [late] })).json.dropped).toEqual([]);
+    expect(await shown()).not.toContain(late.id);
+  });
+
+  it('7. what cannot be taken is dropped with its reason: already, place, space, invalid, noteChanged, notFound', async () => {
+    const onOther = stroke();
+    await call('PUT', I.change.path.replace(':changeId', randomUUID()), { topic: other, version: 1, step: 1, frame, add: [onOther] });
+    const bad = [stroke('b-definition', { id: s2.id }), stroke('b-nowhere'), stroke('b-definition', { space: 'box' }), stroke('b-definition', { points: 'AQ' })];
+    const r = await put(randomUUID(), { version: 1, step: 1, frame, add: bad, erase: [onOther.id] });
+    expect(r.json.dropped).toEqual([
+      { id: s2.id, why: 'already' },
+      { id: bad[1]!.id, why: 'place' },
+      { id: bad[2]!.id, why: 'space' },
+      { id: bad[3]!.id, why: 'invalid' },
+      { id: onOther.id, why: 'notFound' },
+    ]);
+    const never = stroke();
+    expect((await put(randomUUID(), { version: 9, step: 1, frame, add: [never] })).json.dropped).toEqual([{ id: never.id, why: 'noteChanged' }]);
+  });
+
+  it('8. the note changes: ink on a changed block no longer fits (dimmed); "Keep here" anchors it to the new version', async () => {
+    await publish(doc(slug, 1, (d) => (block(d, 'b-definition').content[0].text = 'In short, a fixture is ')));
+    const l = (await list()).json;
+    expect(l.liveVersion).toBe(2);
+    const fit = (id: string) => l.strokes.find((s: Json) => s.id === id)?.fits;
+    expect([fit(s1.id), fit(s2.id)]).toEqual([false, true]);
+    const sum = (await call('GET', I.summary.path.replace(':slug', slug))).json;
+    expect(sum.blocks.find((b: Json) => b.block === 'b-definition')).toMatchObject({ dimmed: sum.blocks.find((b: Json) => b.block === 'b-definition').strokes });
+    expect(sum.blocks.find((b: Json) => b.block === 'b-kinds')).toMatchObject({ strokes: 1, dimmed: 0 });
+    const k = randomUUID();
+    expect((await put(k, { version: 2, step: 1, keep: [s1.id] })).json.dropped).toEqual([]);
+    const after = (await list()).json.strokes.find((s: Json) => s.id === s1.id);
+    expect([after.fits, after.version]).toEqual([true, 2]);
+    await put(k, { step: 2, applied: false });
+    expect((await list()).json.strokes.find((s: Json) => s.id === s1.id).fits).toBe(false);
+  });
+
+  it('9. a withdrawn note: the list is 404, but a change queued against a version she saw is still kept', async () => {
+    expect((await call('POST', `${A}/topics/${slug}/withdraw`, { reason: 'A reported error.' }, admin)).status).toBe(200);
+    expect(code(await list())).toBe('NOT_FOUND');
+    const q = stroke('b-kinds');
+    expect((await put(randomUUID(), { version: 2, step: 1, frame, add: [q] })).json.dropped).toEqual([]);
+    await publish(doc(slug, 1, (d) => (block(d, 'b-definition').content[0].text = 'In short, a fixture is ')));
+    expect(await shown()).toContain(q.id);
+  });
+
+  it('10. at once: ten sends of one change write it once; changes racing for the last room keep the note within its limit', async () => {
+    const c = randomUUID();
+    const s = stroke('b-kinds');
+    const many = await Promise.all(Array.from({ length: 10 }, () => put(c, { version: 3, step: 1, frame, add: [s] })));
+    expect(many.every((r) => r.status === 200 && r.json.applied)).toBe(true);
+    expect((await sql`select count(*)::int as n from learning.ink_strokes where id = ${s.id}`)[0]!.n).toBe(1);
+    // Scaffolding: 149 strokes of 2,000 points written straight in (298,000 points), deleted below.
+    const fill = randomUUID();
+    await sql`insert into learning.ink_changes (id, doctor_id, topic_slug, applied, step, body_hash) values (${fill}, ${ravi.id}, ${slug}, true, 1, 'scaffold')`;
+    const bytes = Buffer.from(encodeInkPoints(Array.from({ length: 2000 }, (_, i) => ({ x: i % 50, y: i }))), 'base64url');
+    for (let i = 0; i < 149; i++)
+      await sql`insert into learning.ink_strokes (id, doctor_id, topic_slug, block, section, topic_version, block_print, tool, colour, size, space, points, point_count, change_id)
+        values (${randomUUID()}, ${ravi.id}, ${slug}, 'b-kinds', 'h-what', 3, 'b1:x', 'pen', 'ink', 20, 'px', ${bytes}, 2000, ${fill})`;
+    const big = () => stroke('b-kinds', { points: encodeInkPoints(Array.from({ length: 1000 }, (_, i) => ({ x: i % 50, y: i }))) });
+    const race = await Promise.all(Array.from({ length: 6 }, () => put(randomUUID(), { version: 3, step: 1, frame, add: [big()] }, ravi.tok)));
+    const kept = race.filter((r) => r.json.dropped.length === 0).length;
+    // 298,003 points show (her one stroke of 3 from step 3): one more stroke of 1,000 fits, a second would pass 300,000.
+    expect(kept).toBe(1);
+    expect(race.filter((r) => r.json.dropped[0]?.why === 'limit').length).toBe(5);
+    const used = (await list(ravi.tok)).json.used;
+    expect(used.points).toBeLessThanOrEqual(300_000);
+    await sql`delete from learning.ink_strokes where change_id = ${fill}`;
+    await sql`delete from learning.ink_changes where id = ${fill}`;
+  });
+});

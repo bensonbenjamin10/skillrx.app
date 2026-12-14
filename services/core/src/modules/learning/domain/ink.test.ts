@@ -1,0 +1,116 @@
+import { encodeInkPoints, type InkChangeBody } from '@skillrx/contracts';
+import { describe, expect, it } from 'vitest';
+import { type BlocksAt, changeBodyKey, hiddenHighlights, inkFits, type InkState, judgeChange, shownInk, type StoredChange, type StoredItem, type StoredStroke } from './ink';
+
+const T0 = new Date('2026-12-14T10:00:00Z');
+const at = (min: number) => new Date(T0.getTime() + min * 60_000);
+const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const frame = { width: 600, textScale: 1, platform: 'ios', layout: 1, device: 'tablet' } as const;
+const pts = (n = 3) => encodeInkPoints(Array.from({ length: n }, (_, i) => ({ x: i * 10, y: i })));
+
+const stroke = (n: number, change: number, extra: Partial<StoredStroke> = {}): StoredStroke => ({
+  id: id(n), topicSlug: 'fuo', block: 'b-t', section: 'h', after: 'h', topicVersion: 3, blockPrint: 'b1:old', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: pts(), pointCount: 3, changeId: id(change), createdAt: T0, ...extra,
+});
+const change = (n: number, applied: boolean, min = 0): [string, StoredChange] => [id(n), { id: id(n), topicSlug: 'fuo', topicVersion: 3, bodyHash: 'h', frame, outcome: [], applied, step: 1, createdAt: at(min) }];
+const item = (change: number, target: number, kind: StoredItem['kind'], version: number | null = null, print: string | null = null): StoredItem => ({ changeId: id(change), targetId: id(target), kind, version, print });
+
+describe('what shows (order-free)', () => {
+  it('a stroke shows when its change is applied and no applied change erases it; two erases need two undos', () => {
+    const strokes = [stroke(1, 100), stroke(2, 100), stroke(3, 101)];
+    const changes = new Map([change(100, true), change(101, false), change(102, true), change(103, true)]);
+    const items = [item(102, 1, 'erase'), item(103, 1, 'erase'), item(102, 2, 'erase')];
+    expect(shownInk(strokes, changes, items).map((s) => s.stroke.id)).toEqual([]);
+    changes.set(id(102), { ...changes.get(id(102))!, applied: false });
+    expect(shownInk(strokes, changes, items).map((s) => s.stroke.id)).toEqual([id(2)]);
+    changes.set(id(103), { ...changes.get(id(103))!, applied: false });
+    expect(shownInk(strokes, changes, items).map((s) => s.stroke.id)).toEqual([id(1), id(2)]);
+  });
+  it('an erase that arrived before its stroke still erases it; a cleared stroke never shows', () => {
+    const changes = new Map([change(100, true), change(102, true)]);
+    expect(shownInk([stroke(1, 100)], changes, [item(102, 1, 'erase')])).toEqual([]);
+    expect(shownInk([stroke(1, 100, { points: null })], new Map([change(100, true)]), [])).toEqual([]);
+  });
+  it('is anchored where written, or to the applied keep with the highest version (ties: the change made last)', () => {
+    const changes = new Map([change(100, true), change(110, true, 1), change(111, true, 2), change(112, true, 3), change(113, false, 4)]);
+    const s = [stroke(1, 100)];
+    expect(shownInk(s, changes, [])[0]!.anchor).toEqual({ version: 3, print: 'b1:old' });
+    const items = [item(110, 1, 'keep', 5, 'b1:five'), item(111, 1, 'keep', 4, 'b1:four'), item(112, 1, 'keep', 5, 'b1:five-later'), item(113, 1, 'keep', 9, 'b1:undone')];
+    expect(shownInk(s, changes, items)[0]!.anchor).toEqual({ version: 5, print: 'b1:five-later' });
+    expect(inkFits({ version: 5, print: 'b1:x' }, 'b1:x')).toBe(true);
+    expect(inkFits({ version: 5, print: 'b1:x' }, 'b1:y')).toBe(false);
+    expect(inkFits({ version: 5, print: 'b1:x' }, undefined)).toBe(false);
+  });
+  it('highlights hidden by applied changes only', () => {
+    const changes = new Map([change(100, true), change(101, false)]);
+    expect([...hiddenHighlights(changes, [item(100, 7, 'hide'), item(101, 8, 'hide'), item(100, 9, 'erase')])]).toEqual([id(7)]);
+  });
+});
+
+const blocks: BlocksAt = {
+  known: true,
+  blocks: new Map([
+    ['b-t', { type: 'text', print: 'b1:text', section: 'h', after: 'h' }],
+    ['b-img', { type: 'image', print: 'b1:img', section: 'h', after: 'b-t' }],
+  ]),
+};
+const empty: InkState = { shown: { strokes: 0, points: 0 }, stored: 0, strokeIds: new Set(), noteOf: new Map(), blockOf: new Map() };
+const add = (n: number, extra: Record<string, unknown> = {}) => ({ id: id(n), block: 'b-t', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: pts(), ...extra }) as NonNullable<InkChangeBody['add']>[number];
+const body = (b: Partial<InkChangeBody>): InkChangeBody => ({ topic: 'fuo', version: 3, step: 1, frame, ...b });
+
+describe('a change’s first arrival', () => {
+  it('keeps strokes on blocks the version has, with that version’s print, section and block before; points spelled once', () => {
+    const j = judgeChange(id(100), body({ add: [add(1), add(2, { block: 'b-img', space: 'box' })] }), blocks, empty, T0);
+    expect(j.dropped).toEqual([]);
+    expect(j.add.map((s) => [s.id, s.block, s.blockPrint, s.section, s.after, s.topicVersion, s.pointCount, s.changeId])).toEqual([
+      [id(1), 'b-t', 'b1:text', 'h', 'h', 3, 3, id(100)],
+      [id(2), 'b-img', 'b1:img', 'h', 'b-t', 3, 3, id(100)],
+    ]);
+    expect(j.add[0]!.points).toBe(pts());
+  });
+  it('drops in order: noteChanged, already, place, space, invalid, limit', () => {
+    expect(judgeChange(id(100), body({ add: [add(1)] }), { known: false, blocks: new Map() }, empty, T0).dropped).toEqual([{ id: id(1), why: 'noteChanged' }]);
+    const state = { ...empty, strokeIds: new Set([id(1)]) };
+    const j = judgeChange(id(100), body({ add: [add(1), add(2, { block: 'b-gone' }), add(3, { space: 'box' }), add(4, { block: 'b-img' }), add(5, { points: 'AQ' }), add(6, { points: encodeInkPoints([{ x: 99999, y: 0 }]) })] }), blocks, state, T0);
+    expect(j.dropped).toEqual([
+      { id: id(1), why: 'already' },
+      { id: id(2), why: 'place' },
+      { id: id(3), why: 'space' },
+      { id: id(4), why: 'space' },
+      { id: id(5), why: 'invalid' },
+      { id: id(6), why: 'invalid' },
+    ]);
+    expect(j.add).toEqual([]);
+  });
+  it('the note’s limits: shown strokes, shown points and stored strokes; the change’s own points', () => {
+    const near = (s: Partial<InkState>) => judgeChange(id(100), body({ add: [add(1), add(2)] }), blocks, { ...empty, ...s }, T0).dropped;
+    expect(near({ shown: { strokes: 1499, points: 0 } })).toEqual([{ id: id(2), why: 'limit' }]);
+    expect(near({ shown: { strokes: 0, points: 299_997 } })).toEqual([{ id: id(2), why: 'limit' }]);
+    expect(near({ stored: 2999 })).toEqual([{ id: id(2), why: 'limit' }]);
+    const big = encodeInkPoints(Array.from({ length: 2000 }, (_, i) => ({ x: i % 50, y: i })));
+    const many = Array.from({ length: 11 }, (_, i) => add(i + 1, { points: big }));
+    expect(judgeChange(id(100), body({ add: many }), blocks, empty, T0).dropped).toEqual([{ id: id(11), why: 'invalid' }]);
+  });
+  it('erases and hides what is hers on this note or not seen yet; her ink elsewhere is notFound', () => {
+    const state = { ...empty, noteOf: new Map([[id(1), 'fuo'], [id(2), 'aki'], [id(7), 'aki']]) };
+    const j = judgeChange(id(100), body({ erase: [id(1), id(2), id(3)], hide: [id(7), id(8)] }), { known: false, blocks: new Map() }, state, T0);
+    expect(j.items.map((i) => [i.kind, i.targetId])).toEqual([['erase', id(1)], ['erase', id(3)], ['hide', id(8)]]);
+    expect(j.dropped).toEqual([{ id: id(2), why: 'notFound' }, { id: id(7), why: 'notFound' }]);
+  });
+  it('keeps her strokes where their block is now, against the version on screen', () => {
+    const state = { ...empty, noteOf: new Map([[id(1), 'fuo'], [id(2), 'fuo'], [id(3), 'aki']]), blockOf: new Map([[id(1), 'b-t'], [id(2), 'b-gone'], [id(3), 'b-t']]) };
+    const j = judgeChange(id(100), body({ version: 5, keep: [id(1), id(2), id(3), id(4)] }), blocks, state, T0);
+    expect(j.items).toEqual([{ changeId: id(100), targetId: id(1), kind: 'keep', version: 5, print: 'b1:text' }]);
+    expect(j.dropped).toEqual([{ id: id(2), why: 'place' }, { id: id(3), why: 'notFound' }, { id: id(4), why: 'notFound' }]);
+    expect(judgeChange(id(100), body({ keep: [id(1)] }), { known: false, blocks: new Map() }, state, T0).dropped).toEqual([{ id: id(1), why: 'noteChanged' }]);
+  });
+});
+
+describe('the body that names a change', () => {
+  it('leaves out step and applied; a bare Undo has none', () => {
+    const b = body({ erase: [id(1)] });
+    expect(changeBodyKey({ ...b, step: 7 })).toBe(changeBodyKey(b));
+    expect(changeBodyKey({ ...b, step: 2, applied: false })).toBe(changeBodyKey(b));
+    expect(changeBodyKey({ ...b, erase: [id(2)] })).not.toBe(changeBodyKey(b));
+    expect(changeBodyKey({ topic: 'fuo', step: 2, applied: false })).toBeNull();
+  });
+});
