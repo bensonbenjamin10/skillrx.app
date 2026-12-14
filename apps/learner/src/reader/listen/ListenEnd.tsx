@@ -1,3 +1,4 @@
+import type { WatchLaterItem } from '@skillrx/contracts';
 import { font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { Button, ButtonRow, useReaderLayout } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -5,6 +6,7 @@ import { readerButtons, useReaderTheme } from '../theme';
 import { finishFailedLine, type FinishState } from '../useFinish';
 import { endLine, limitLine, type ListenEnding } from './endCopy';
 import { RxSays } from './RxSays';
+import { WatchLaterList } from './WatchLaterList';
 
 
 interface Props {
@@ -18,15 +20,18 @@ interface Props {
   finish?: FinishState;
   /** The end: the topic was finished before, so the one way on is Back to Today (as the note's own end). */
   finishedBefore?: boolean;
+  /** The end: what waits in Watch later in this note (R1-163); each opens its place. */
+  watchLater?: readonly WatchLaterItem[];
+  onOpen?: (block: string) => void;
 }
 
 /**
  * Where Listen ends (board ListenStates2 "End of the note", ListenCheckStates "Free reading used"): at the note's end,
- * "That's the note" with the minutes listened and the checks right, Back to Today | Finish topic; at today's limit,
+ * "That's the note" with the minutes listened and the checks right, the note's Watch later, Back to Today | Finish topic; at today's limit,
  * Rx's line on a light card that the voice stopped, Back to Today | See plans. It stands where the player was, until
  * the doctor closes it.
  */
-export function ListenEnd({ ending, onToday, onPrimary, onClose, finish, finishedBefore }: Props) {
+export function ListenEnd({ ending, onToday, onPrimary, onClose, finish, finishedBefore, watchLater = [], onOpen = () => {} }: Props) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
   const wide = layoutClass !== 'phone';
@@ -52,6 +57,7 @@ export function ListenEnd({ ending, onToday, onPrimary, onClose, finish, finishe
             <Text style={[styles.x, { color: t.muted }]}>✕</Text>
           </Pressable>
         </View>
+        {end ? <WatchLaterList items={watchLater} onOpen={onOpen} /> : null}
         {end && failed ? <Text style={[styles.line, { color: t.ink }]}>{finishFailedLine(finish.offline)}</Text> : null}
         <ButtonRow>
           {onlyToday ? null : <Button label="Back to Today" variant="secondary" colors={colors} onPress={onToday} />}

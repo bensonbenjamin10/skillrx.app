@@ -13,6 +13,7 @@ import { ResumeListening } from './ResumeListening';
 import { useListenedTime } from './useListenedTime';
 import { useListenMeter, type ListenMeterLink } from './useListenMeter';
 import { useListenPlace } from './useListenPlace';
+import { useWatchLater } from './useWatchLater';
 import { useSpokenCheck } from './useSpokenCheck';
 import { pickedLine } from './askLine';
 import { BackToLinePill } from './BackToLinePill';
@@ -58,6 +59,8 @@ interface Args {
   covered: boolean;
   /** The reader head's "min left": the resume card says the same figure, one source (re-walk N2). */
   minutesLeft: number;
+  /** Opened from Today's "Resume listening" (R1-163): Listen starts at the stored place at once, one tap in all. */
+  listenNow?: boolean;
 }
 
 /**
@@ -72,9 +75,10 @@ interface Args {
  * note's end shows the minutes, the checks right and Finish topic. While Listen is on or its limit card stands, the
  * reader's limit never opens the plans or cuts the page (`quiet`, `shownTo`; UX U2), and an answer never opens the
  * reading explanation (`on`; U1). Still to come: the lock screen and screen-off play
- * (background audio mode, a new build), a speech recogniser, Watch later (P6) and Today's resume line (P7).
+ * (background audio mode, a new build) and a speech recogniser. Part 3 (R1-163): Watch later (`useWatchLater`) and
+ * Today's "Resume listening", which opens the note with `listenNow`.
  */
-export function useListenInReader({ slug, version, blocks, ids, current, firstInView, online, scrollTo, ask, checks, meter, resume, finish, covered, minutesLeft }: Args) {
+export function useListenInReader({ slug, version, blocks, ids, current, firstInView, online, scrollTo, ask, checks, meter, resume, finish, covered, minutesLeft, listenNow = false }: Args) {
   const [following, setFollowing] = useState(true);
   const [menu, setMenu] = useState(false);
   const ownUntil = useRef(0);
@@ -91,12 +95,14 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   );
   const lastBlock = useRef<string | null>(null);
   // The parts below need the engine; the engine's callbacks reach them through this.
-  const late = useRef<{ meter?: ReturnType<typeof useListenMeter>; place?: ReturnType<typeof useListenPlace>; end?: () => void }>({});
+  const late = useRef<{ meter?: ReturnType<typeof useListenMeter>; place?: ReturnType<typeof useListenPlace>; watch?: ReturnType<typeof useWatchLater>; end?: () => void }>({});
   const onLine = useCallback(
     (s: TimedSentence | null) => {
       // At the meter's stop the voice stops there, says so, and Listen ends on its limit card.
       if (late.current.meter?.onLine(s)) return;
       if (s) late.current.place?.moved(s.block);
+      // Part 3 (R1-163): a video or lesson the line goes past is added to Watch later.
+      if (s) late.current.watch?.line(s.block);
       if (!s || s.block === lastBlock.current) return void (lastBlock.current = s?.block ?? null);
       lastBlock.current = s.block;
       if (follow.current) goTo(s.block);
@@ -120,11 +126,14 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const check = useSpokenCheck(engine, sayer, state, checks);
   const talking = useSyncExternalStore(sayer.subscribe, sayer.speaking, sayer.speaking);
   const listened = useListenedTime(slug, state.phase === 'playing');
+  const watch = useWatchLater(slug, engine, sayer, ids);
   late.current = {
     meter: metered,
     place,
+    watch,
     end: () => {
       place.ended();
+      watch.ended();
       const asked = checkIds(engine.manifest());
       setEnding({ kind: 'end', minutes: Math.round(listened.read() / 60_000), right: asked.filter((q) => checks.answerOf(q)?.correct === true).length, checks: asked.length });
     },
@@ -157,11 +166,20 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     setFollowing(true);
     setEnding(null);
     place.dismiss();
+    watch.reset();
     const inView = firstInView();
     // Listening from the note's top starts the minutes listened again (U6).
     if (!from && (inView === null || inView === ids[0])) listened.reset();
     engine.start(ids, inView, from);
   };
+  // From Today's line: Listen starts at the stored place once the note is here (a refused autoplay waits for play).
+  const auto = useRef(listenNow);
+  useEffect(() => {
+    if (!auto.current || !LISTEN_ON || !stored) return;
+    auto.current = false;
+    router.setParams({ listen: undefined });
+    start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId });
+  });
   const stop = () => {
     sayer.cut();
     setEnding(null);
@@ -174,6 +192,7 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     if (talking) {
       metered.keepPaused();
       check.keepPaused();
+      watch.keepPaused();
       return sayer.cut();
     }
     if (state.phase === 'playing') engine.pause();
@@ -222,9 +241,9 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     foot: live && check.active ? (
       <CheckBar line={check.line ?? ''} confirm={check.confirm} mic={check.mic} onYes={check.yes} onNo={check.no} onSkip={check.skip} onShowAnswer={check.showAnswer} onStop={stop} />
     ) : live ? (
-      <PlayerBar engine={engine} state={state} menu={speedMenu} onToggle={toggle} onSkip={skip} onStop={stop} onAsk={onAsk} onRate={setRate} say={check.line ?? metered.line} talking={talking} />
+      <PlayerBar engine={engine} state={state} menu={speedMenu} onToggle={toggle} onSkip={skip} onStop={stop} onAsk={onAsk} onRate={setRate} say={check.line ?? metered.line ?? watch.caption?.line} undo={check.line ?? metered.line ? null : (watch.caption?.undo ?? null)} talking={talking} />
     ) : !on && ending ? (
-      <ListenEnd ending={ending} finish={finish.state} finishedBefore={finish.before} onToday={() => router.replace('/today')} onPrimary={ending.kind === 'end' ? finish.onFinish : openPlans} onClose={() => setEnding(null)} />
+      <ListenEnd ending={ending} watchLater={watch.items} onOpen={goTo} finish={finish.state} finishedBefore={finish.before} onToday={() => router.replace('/today')} onPrimary={ending.kind === 'end' ? finish.onFinish : openPlans} onClose={() => setEnding(null)} />
     ) : on && (!loading || slow) ? (
       <ListenNotice
         phase={state.phase}

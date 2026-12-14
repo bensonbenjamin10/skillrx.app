@@ -280,6 +280,20 @@ lengths); no depth check, as for Saved.
   or no answer passes the video and adds it ("Added to Watch later." with Undo); with the screen off it adds without
   asking. To the server each is an add with `source: 'listen'`.
 
+**The app (R1-163, Listen app part 3).** Listen adds each video and lesson the reading line goes past, forward
+(`reader/listen/media.ts` `passedMedia`: the line leaving the block, a +15 s skip over it, or the note's end; never a
+move back or the first line), once a visit (an Undo is never added back by passing again), with a fresh add id. Once
+the server answers the item `waiting`, the player's Rx line says "Added to Watch later." with Undo (`POST …/undo`) for
+the toast's time, and Rx says the recorded `watchLater` phrase between the note's sentences. A failed add is let go
+(nothing is claimed); `WATCH_LATER_LIMIT` puts "Your Watch later is full." in the line instead. A video whose sound
+stands alone (`playable`) is added the same way for now: its "Play its sound (1 min) | Skip" needs a player for the
+video's own sound (Stream or Vimeo) that the app does not have, and silence adds it under ADR-0028. The end card ("That's
+the note") reads `GET …/watch-later` after the adds still on their way, and lists what waits and is still in the note
+(title · length: "1:08", "6 min"); a tap scrolls to its place. My marks' "Watch later" heading, a list across notes, and
+any Watch later on Today or Saved wait for boards (none draws one yet). Today's "Resume listening" (`path.md`) opens the
+note with `?listen=1`, and Listen starts at the note state's `listening` place at once (one tap; a refused autoplay waits
+for play). The place's `at` is never shown as a date (a listen-made place can carry the epoch).
+
 ## Cards and recall (R1-07, canon 07 part 7)
 
 Boards Recall, RecallDone and RecallWeb (approved by Benson, 11 Dec 2026); the screens are in the learner app

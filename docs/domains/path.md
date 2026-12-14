@@ -723,6 +723,11 @@ she taps it and Listen opens there (the app part) → she listens to the end →
   window for a note that is not Today's topic, and leaving out a note finished with Finish topic after the place was
   saved. So in a note she finished by reading, the note's top still says "Resume listening from <section>" (she may
   want to hear it), while Today offers nothing (she has moved on).
+- **The app (R1-163).** Under the day's session (board ListenStates2): headphones, "Resume listening", the note's
+  title and section (Today has no minutes left of that note, so not the board's "· 6 min left"; `at` is never shown),
+  and ✕ (put away for this visit of the app, by note and place; a new place brings it back). Shown only when the
+  build has Listen on (`EXPO_PUBLIC_LISTEN=1`). A tap opens `/topic/<slug>?listen=1`: the note starts Listen at its own
+  state's place at once (`today/listening.ts`, `today/ListeningCard.tsx`).
 
 ## Preview
 

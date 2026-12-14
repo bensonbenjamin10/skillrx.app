@@ -50,6 +50,7 @@ interface Props {
   slug: string;
   /** A recall card's source to open the note at ("Open in note", R1-07), instead of the saved place. */
   openAt?: string;
+  /** Opened from Today's "Resume listening": Listen starts at the stored place (R1-163). */ listenNow?: boolean;
   data: TopicData;
   pref: ThemePref;
   onPref: (p: ThemePref) => void;
@@ -63,7 +64,7 @@ interface Props {
  * with quick checks inside it. Answers go to the server, which grades them; its verdict opens the explanation as a
  * sheet on phones and in the side panel on tablet and web. The place is saved as the doctor reads.
  */
-export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReload }: Props) {
+export function ReadingView({ slug, openAt, listenNow, data, pref, onPref, onClose, onReload }: Props) {
   const { topic, state, segment } = data;
   const t = useReaderTheme();
   // Whether the window has room for the side panel at all (the same open or closed); the frame as drawn is below.
@@ -158,7 +159,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left, listenNow });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
   // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
   const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);

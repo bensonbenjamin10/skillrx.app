@@ -4,6 +4,9 @@ import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DayNote } from './DayNote';
+import { ListeningCard } from './ListeningCard';
+import { listeningLine, putListeningAway } from './listening';
+import { LISTEN_ON } from '../reader/listen/flag';
 import { sessionKicker } from './dayOff';
 import { SEGMENT_LABEL } from './labels';
 import { PathCard } from './PathCard';
@@ -25,6 +28,8 @@ import { useStartRecall } from '../recall/useStartRecall';
 import { takeFlash } from '../states/flash';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
+// Today's "Resume listening" (R1-163): the note opens and Listen starts at her place, one tap.
+const listenOn = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug, listen: '1' } });
 
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
@@ -56,6 +61,7 @@ export function TodayScreen() {
     }, []),
   );
   const hideFlash = useCallback(() => setFlash(null), []);
+  const [, putAway] = useState(0);
   const name = load.state === 'ready' ? load.data.name : null;
   const ready = view.kind === 'ready' && load.state === 'ready' && !!load.data.today;
   // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
@@ -111,6 +117,8 @@ export function TodayScreen() {
       onYourWeeks={() => router.push('/your-weeks')}
     />
   );
+  const listening = listeningLine(today.listening, LISTEN_ON);
+  const resume = listening ? <ListeningCard line={listening} onResume={() => listenOn(listening.slug)} onDismiss={() => (putListeningAway(listening.key), putAway((n) => n + 1))} /> : null;
   const two = layout.columns === 2;
   return (
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>
@@ -122,7 +130,11 @@ export function TodayScreen() {
           <TodayHeader today={today} name={name} segment={segment ? (SEGMENT_LABEL[segment] ?? null) : null} layoutClass={lc} onSwitch={openSwitch} />
         </View>
         <View style={two ? styles.row : styles.stack}>
-          <View style={two ? styles.main : undefined}>{main}</View>
+          {/* "Resume listening" stands under the day's session (board ListenStates2). */}
+          <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
+            {main}
+            {resume}
+          </View>
           {/* One grid at every width with two columns (round 2, A39): the week, then the path, beside the session. */}
           <View style={[two ? styles.side : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             <WeekCard today={today} layoutClass={lc} />
