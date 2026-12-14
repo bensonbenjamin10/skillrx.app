@@ -174,7 +174,8 @@ counted answer (the note phase over the warm-up), counting only answers graded a
 signed (`concept_questions.correct`, migration 0049).
 `carded`: she has a concept card for it kept with its current home (after the home moves, her card stays with the
 old note and is held back, so the peek offers Save again, which moves it). `homeInYourBook`: its home's book is of the specialty she learns on
-(`DOCTOR_STUDY`). `opensNow`: the reading gate would let her record a place at the home's block now (`READING_GATE`
+(`DOCTOR_STUDY`); when false the term reads as plain text in other notes, with no peek and no Save as card, until the
+note is in her book again (D-77; the app's `linkLookFor`, which also reads a missing standing as false). `opensNow`: the reading gate would let her record a place at the home's block now (`READING_GATE`
 `opens`: the taster, a plan, free time left, or no further than where free time ran out or she had reached), asked
 without charging the meter. It runs on every note open, so it reads a fixed handful of queries whatever the number of
 concepts or notes (content's rows, her answers in those notes in one read with the key each was graded against, her
