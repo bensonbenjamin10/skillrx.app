@@ -39,7 +39,9 @@ describe('the home page', () => {
     const html = await render(null);
     expect(text(html)).toContain('Prices are not loading right now.');
     expect(html).toContain('href="https://app.test/sign-in"');
-    expect(text(html)).not.toContain('What doctors ask us'); // its answer needs the server's numbers
+    expect(text(html)).toContain('What doctors ask us'); // answers that need no number still show (review of PR 134, L5)
+    expect(text(html)).toContain('you get free reading');
+    expect(text(html)).not.toContain('Which exams does it plan for?');
   });
 
   it('labels the stored plan an example, and claims no questions a visitor cannot ask', async () => {

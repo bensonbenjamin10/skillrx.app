@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TERMS_VERSION, type CodeChannel } from '@skillrx/contracts';
+import { AD_NOTICE_VERSION, TERMS_VERSION, type CodeChannel } from '@skillrx/contracts';
 import { ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
 import type { RotateResult, Sessions } from '../repository/sessions';
 import { SignInService } from './sign-in.service';
@@ -9,7 +9,7 @@ import type { CheckOutcome, StartOutcome, VerificationPort } from './verificatio
 const phone = '+919812345678';
 const ip = '1.2.3.4';
 const now = new Date('2026-12-11T10:00:00Z');
-const doctor: DoctorRow = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phoneE164: phone, displayName: null, credentials: null, termsVersion: 'v' };
+const doctor: DoctorRow = { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', phoneE164: phone, displayName: null, credentials: null, termsVersion: 'v', adMeasurement: false };
 
 interface Opts {
   start?: (c: CodeChannel) => StartOutcome;
@@ -34,6 +34,7 @@ function setup(opts: Opts = {}) {
   const started: CodeChannel[] = [];
   const revoked: string[] = [];
   const reserved: string[] = [];
+  const signedIn: Parameters<Accounts['signIn']>[3][] = [];
   const released: string[] = [];
   const settled: string[] = [];
   const checkReleased: string[] = [];
@@ -44,7 +45,11 @@ function setup(opts: Opts = {}) {
     check: async () => { checks += 1; return opts.check ?? 'approved'; },
   };
   const accounts: Accounts = {
-    signIn: async () => ({ ...doctor, isNew: true }),
+    signIn: async (_p, _t, _n, ad) => {
+      signedIn.push(ad);
+      return { ...doctor, adMeasurement: ad.ifNew.allowed, isNew: true };
+    },
+    setAdMeasurement: async () => ({ doctor, changed: false }),
     findById: async () => doctor,
     findByPhone: async () => doctor,
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),
@@ -81,7 +86,7 @@ function setup(opts: Opts = {}) {
     liveSuccessor: async () => null,
   };
   const svc = new SignInService(verification, accounts, sessions, new TokenService({ JWT_SECRET: 'k'.repeat(32) }));
-  return { svc, started, revoked, reserved, released, settled, checkReleased, checks: () => checks, purgedBefore: () => purgedBefore };
+  return { svc, signedIn, started, revoked, reserved, released, settled, checkReleased, checks: () => checks, purgedBefore: () => purgedBefore };
 }
 
 describe('SignInService.start', () => {
@@ -195,6 +200,22 @@ describe('SignInService.verify and refresh', () => {
     const s = setup({ rotate: { kind: 'reused', familyId: 'f1', rotatedAt: new Date('2026-12-10T10:00:00Z') } });
     await expect(s.svc.refresh('x'.repeat(43), new Date('2026-12-10T10:05:00Z'))).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
     expect(s.revoked).toEqual(['f1']);
+  });
+  it('the notice\'s switch goes to the account write as rules, and the session carries the value (ADR-0023)', async () => {
+    const s = setup();
+    // An older build sends nothing: a new account starts off.
+    expect((await s.svc.verify(phone, '111111', TERMS_VERSION, ip, now)).adMeasurement).toEqual({ allowed: false });
+    // Untouched under the notice the server holds: on, and nothing that could turn an existing account on.
+    const on = await s.svc.verify(phone, '111111', TERMS_VERSION, ip, now, { allowed: true, touched: false, notice: AD_NOTICE_VERSION, app: '1.0.0' });
+    expect(on.adMeasurement).toEqual({ allowed: true });
+    expect(s.signedIn[1]).toMatchObject({ ifNew: { allowed: true, source: 'sign_up', termsVersion: TERMS_VERSION }, turnOff: null });
+    expect(s.signedIn[1]!.ifNew.noticeHash).toMatch(/^[0-9a-f]{64}$/);
+    // Turned off in the notice: off for a new account, and the row that turns an existing one off.
+    await s.svc.verify(phone, '111111', TERMS_VERSION, ip, now, { allowed: false, touched: true, notice: AD_NOTICE_VERSION, app: '1.0.0' });
+    expect(s.signedIn[2]).toMatchObject({ ifNew: { allowed: false }, turnOff: { allowed: false, source: 'sign_in', touched: true } });
+    // A notice this server does not hold never makes a yes.
+    await s.svc.verify(phone, '111111', TERMS_VERSION, ip, now, { allowed: true, touched: false, notice: '2031-01-01', app: '9.0.0' });
+    expect(s.signedIn[3]).toMatchObject({ ifNew: { allowed: false, noticeVersion: '2031-01-01', noticeHash: null }, turnOff: null });
   });
   it('a sign-in or a refresh that loses the race with the account\'s deletion is refused, never a 500', async () => {
     await expect(setup({ doctorGone: true }).svc.verify(phone, '111111', TERMS_VERSION, ip)).rejects.toMatchObject({ code: 'CODE_EXPIRED' });

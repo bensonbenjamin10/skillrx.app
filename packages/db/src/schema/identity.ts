@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, date, index, pgSchema, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { bigint, boolean, check, date, index, pgSchema, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /** The identity context owns this schema. No other context reads these tables (CLAUDE.md §2). */
 export const identity = pgSchema('identity');
@@ -14,6 +14,11 @@ export const doctors = identity.table('doctors', {
   /** The terms version the doctor last accepted, and when. Set at every sign-in. */
   termsVersion: text('terms_version'),
   termsAcceptedAt: timestamp('terms_accepted_at', { withTimezone: true }),
+  /**
+   * Ad measurement (ADR-0023): whether SkillRx may tell Meta and Google about this doctor. Off for every account made
+   * before the terms line named it; each change is a row in `ad_measurement_changes`.
+   */
+  adMeasurement: boolean('ad_measurement').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -34,6 +39,33 @@ export const refreshTokens = identity.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('refresh_tokens_family_idx').on(t.familyId), index('refresh_tokens_doctor_idx').on(t.doctorId)],
+);
+
+/**
+ * Every change of a doctor's ad measurement choice, and the choice a new account started with (ADR-0023): the proof
+ * of what she agreed to. **Only ever inserted into.** `seq` is the order (the database's own, taken after the account's
+ * row is locked), so the newest row always equals `doctors.ad_measurement`. `source`: `sign_up` (the account was
+ * made), `sign_in` (she turned it off in the notice while signing in again), `me` (the Me screen). `touched`: whether
+ * she moved the notice's switch herself; null from Me. `notice_version` and `notice_hash` name the words she was
+ * shown (contracts' AD_NOTICES): both null from an app build that showed none, the hash null for a version this
+ * server did not hold. Deleted with the account (cascade), like everything else kept by doctor id (ADR-0019).
+ */
+export const adMeasurementChanges = identity.table(
+  'ad_measurement_changes',
+  {
+    seq: bigint('seq', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    doctorId: uuid('doctor_id').notNull().references(() => doctors.id, { onDelete: 'cascade' }),
+    allowed: boolean('allowed').notNull(),
+    source: text('source').notNull(),
+    touched: boolean('touched'),
+    noticeVersion: text('notice_version'),
+    noticeHash: text('notice_hash'),
+    appVersion: text('app_version'),
+    /** The terms version agreed to in the same step (sign-up and sign-in rows). */
+    termsVersion: text('terms_version'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().default(sql`clock_timestamp()`),
+  },
+  (t) => [index('ad_measurement_changes_doctor_idx').on(t.doctorId, t.seq), check('ad_measurement_changes_source_ck', sql`${t.source} in ('sign_up', 'sign_in', 'me')`)],
 );
 
 /** One row per code sent, for the server's own send limits (per phone, per phone from one source, per client IP). Purged after 30 days. */

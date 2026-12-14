@@ -54,6 +54,11 @@ WhatsApp message that needs an approved template.
 
 ## Open for Benson
 
+On 14 Dec 2026 Benson asked the website thread to settle these itself and bring them to him on one list for his
+yes. The thread's answers, which this ADR adopts once he says yes (until then it stays Proposed and the route stays
+off): **1. yes, 2. yes, 3. (b) double opt-in.**
+
+
 - May the website collect numbers before the opening message's template is approved (the list fills, nothing is sent
   until it is)? Recommended: yes, once the privacy policy covers it.
 - Is one message, then deletion, the right promise? (Recommended: yes; the number is never used for anything else.)
