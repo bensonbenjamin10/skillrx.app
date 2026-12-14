@@ -3,13 +3,17 @@ import { color, space } from '@skillrx/tokens';
 import { AppScreen, Button, StatusStrip, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
 import { useAppChrome } from '../../today/useAppChrome';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
+import { LibraryHead } from '../LibraryHead';
+import { NotePreview } from '../NotePreview';
+import { AllPartsRow } from './AllPartsRow';
 import { BackToLibrary } from './BackToLibrary';
+import { PartOverview } from './PartOverview';
 import { CompactHead } from './CompactHead';
 import { FindArea } from './FindArea';
 import { FindField } from './FindField';
@@ -32,7 +36,8 @@ const openNote = (slug: string) => router.push({ pathname: '/topic/[slug]', para
  * holds the tools and the filter. Sections jumps to a section and switches part; `at` in the URL opens at a section.
  */
 export function PartScreen({ wide }: { wide: boolean }) {
-  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; at?: string }>();
+  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; at?: string; note?: string }>();
+  const chosen = typeof params.note === 'string' ? params.note : null;
   const number = partFrom(params.number);
   const show = showFrom(params);
   const at = partFrom(params.at);
@@ -41,6 +46,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
   const layout = useAppLayout();
+  const two = layout.columns === 2;
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const [chapterOpen, setChapterOpen] = useState<number | null>(null);
   const [drawer, setDrawer] = useState(false);
@@ -63,6 +69,17 @@ export function PartScreen({ wide }: { wide: boolean }) {
     jumped.current = key;
     setTimeout(() => void jumper.jump(at), 50);
   }, [part, at, number, jumper]);
+
+  // Web: Esc closes the preview back to the part's overview (rule 9).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !chosen) return;
+    type Key = { key: string };
+    type Doc = { addEventListener(t: 'keydown', f: (e: Key) => void): void; removeEventListener(t: 'keydown', f: (e: Key) => void): void };
+    const doc = (globalThis as { document?: Doc }).document;
+    const on = (e: Key) => e.key === 'Escape' && router.setParams({ note: undefined });
+    doc?.addEventListener('keydown', on);
+    return () => doc?.removeEventListener('keydown', on);
+  }, [chosen]);
 
   if (load.state === 'ready' && !load.data) return <Redirect href="/today" />;
 
@@ -91,6 +108,10 @@ export function PartScreen({ wide }: { wide: boolean }) {
     setHere(n);
     setTimeout(() => void jumper.jump(n), 50);
   };
+  // Two columns: a row chooses the note the pane shows, replacing the history entry (rule 8); pressed again, it opens.
+  const onNote = (n: LibraryNoteRow) => (!two || chosen === n.slug ? openNote(n.slug) : router.setParams({ note: n.slug }));
+  const unchoose = () => router.setParams({ note: undefined });
+  const note = two && part && chosen ? (part.chapters.flatMap((c) => c.notes).find((n) => n.slug === chosen) ?? null) : null;
   const toggleRun = (from: number) =>
     setOpened((o) => {
       const next = new Set(o);
@@ -106,14 +127,21 @@ export function PartScreen({ wide }: { wide: boolean }) {
     <>
       <AppScreen
         nav={nav}
-        header={strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : undefined}
+        header={
+          two ? (
+            <LibraryHead strip={strip} onRefresh={refresh} line={part ? `${part.book.shortLabel} · ${part.own ? `your ${part.subject.name} textbook` : part.subject.name}` : null} meanwhile={null} />
+          ) : strip ? (
+            <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} />
+          ) : undefined
+        }
+        aside={two ? part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : <View /> : undefined}
         refreshing={refreshing}
         onRefresh={refresh}
         // packages/ui resolves its own copy of react-native's types: the same ScrollView at run time.
         scrollRef={jumper.scroll as never}
         onScroll={jumper.onScroll}
         overlay={
-          part && jumper.compact && !finding ? (
+          part && !two && jumper.compact && !finding ? (
             <View style={[styles.overlay, { paddingHorizontal: layout.gutter }]}>
               <View style={{ width: layout.contentWidth }}>
                 <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections()} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={tools} />
@@ -124,7 +152,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
       >
         <View style={styles.page}>
           <View style={styles.top}>
-            <BackToLibrary onPress={back} />
+            {two && part ? <AllPartsRow number={part.number} title={partTitle(part)} onBack={back} /> : <BackToLibrary onPress={back} />}
             {part ? <PartTools ref={tools} sections={sections} onFind={openFind} onSections={() => void openSections()} /> : null}
           </View>
           {finding && part ? (
@@ -132,7 +160,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
               <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => undefined} placeholder={`Find in ${partTitle(part)}`} />
               {searching ? (
                 <>
-                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} inPart={part.number} onSection={toSection} />
+                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} inPart={part.number} onSection={toSection} wide={two} />
                   <Button variant="link" label={`Search all of ${part.book.shortLabel}`} onPress={() => router.push({ pathname: '/library', params: { q: query } })} style={styles.all} />
                 </>
               ) : null}
@@ -149,12 +177,14 @@ export function PartScreen({ wide }: { wide: boolean }) {
               items={items}
               opened={opened}
               onRun={toggleRun}
-              onNote={(n: LibraryNoteRow) => openNote(n.slug)}
+              onNote={onNote}
               onToday={openNote}
               chapter={finding ? null : chapterOpen}
               onChapter={setChapterOpen}
               onPart={toPart}
               headRef={jumper.headRef}
+              two={two}
+              selected={chosen}
             />
           )}
         </View>

@@ -31,13 +31,16 @@ interface Props {
   onChapter: (n: number | null) => void;
   onPart: (n: number) => void;
   headRef: (n: number) => (node: ComponentRef<typeof View> | null) => void;
+  /** Two columns: the part's head is in the pane, and rows choose (`selected`). */
+  two: boolean;
+  selected: string | null;
 }
 
 /**
  * A part's page under its tools, in every state (board LibStates): loading shapes, not found, couldn't load, a part
  * with no notes yet, a filter with nothing in it, and the list with the parts on either side.
  */
-export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef }: Props) {
+export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, two, selected }: Props) {
   if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
     return <StatePanel title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." actions={[{ label: 'Back to the Library', onPress: () => router.replace('/library') }]} />;
   if (load.state === 'loading') return <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} />;
@@ -57,14 +60,14 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
   const card = part.chapters.find((c) => c.number === chapter) ?? null;
   return (
     <View style={styles.body}>
-      <PartHead part={part} onToday={onToday} />
+      {two ? null : <PartHead part={part} onToday={onToday} />}
       {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
       {part.counts.notes === 0 ? (
         <StatePanel level={2} announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
       ) : empty ? (
         <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
       ) : null}
-      <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} filteredHead={filtered(show)} />
+      <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} filteredHead={filtered(show)} selected={two ? selected : undefined} />
       <PartFoot part={part} onPart={onPart} />
       <ChapterSheet
         part={part.number}

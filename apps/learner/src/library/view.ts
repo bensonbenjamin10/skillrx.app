@@ -99,3 +99,6 @@ export function comingCopy(l: Pick<Library, 'subject' | 'elsewhere'>): { title: 
     action: l.elsewhere ? `Open ${l.elsewhere.name}` : null,
   };
 }
+
+/** The book's chapter as printed, in the preview and the reader's first screen (rule 3): "From the book: Ch 128 · Infective Endocarditis · pp 1022–1033". */
+export const bookLine = (n: LibraryNote): string => `From the book: Ch ${n.chapter.number} · ${n.chapter.title} · ${pages(n.chapter.pages)}`;

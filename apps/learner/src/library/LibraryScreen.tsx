@@ -1,9 +1,8 @@
 import { color, font, space, type } from '@skillrx/tokens';
-import { AppScreen, Button, StatePanel, StatusStrip, useAppLayout } from '@skillrx/ui';
+import { AppScreen, StatePanel, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
-import { TabHead } from '../nav/TabHead';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
@@ -15,14 +14,15 @@ import { findBlocks } from './book/findView';
 import { HomeParts } from './book/HomeParts';
 import { showFrom, showParams } from './book/params';
 import { ShowChips } from './book/ShowChips';
+import { StandPane, type StandRow } from './book/StandPane';
 import { continueText, countOf, homeEyebrow, homeTally, type Show } from './book/show';
 import { useLibraryHome } from './book/useBook';
 import { useFind } from './book/useFind';
 import { ContinueCard } from './ContinueCard';
+import { LibraryHead } from './LibraryHead';
 import { LibraryStates } from './LibraryStates';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
-import { BACK_TO_OWN, meanwhileLine } from './view';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
@@ -81,23 +81,14 @@ export function LibraryScreen() {
   const toPart = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
   const strip = !home ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
 
+  const two = layout.columns === 2;
   const header = (
-    <View style={styles.header}>
-      {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
-      <TabHead>
-        <View style={styles.head}>
-          <Text accessibilityRole="header" aria-level={1} style={styles.title}>
-            Library
-          </Text>
-          {subject && toOwn ? (
-            <View style={styles.meanwhile}>
-              <Text style={styles.sub}>{meanwhileLine(home?.subject.name ?? subject.name)}</Text>
-              <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
-            </View>
-          ) : null}
-        </View>
-      </TabHead>
-    </View>
+    <LibraryHead
+      strip={strip}
+      onRefresh={refresh}
+      line={two && home ? `${home.book!.shortLabel} · ${home.own ? `your ${home.subject.name} textbook` : home.subject.name}` : null}
+      meanwhile={subject && toOwn ? { name: home?.subject.name ?? subject.name, onBack: toOwn } : null}
+    />
   );
 
   if (!home) {
@@ -118,6 +109,18 @@ export function LibraryScreen() {
   }
 
   const wide = layout.layoutClass !== 'phone';
+  // On two columns a note opens in its part, chosen beside the list (rule 8: the part's URL names it).
+  const choose = (slug: string, part: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(part), note: slug } });
+  const more = (slugs: string[]): StandRow[] => {
+    const c = find.contents;
+    if (!c) return [];
+    return slugs.flatMap((slug) => {
+      const n = c.notes.find((x) => x.slug === slug);
+      const ch = n ? c.chapters.find((x) => x.number === n.chapter) : undefined;
+      return n && ch ? [{ slug, title: n.title, part: ch.part, chapter: ch.number, minutes: find.stateOf(slug).minutes }] : [];
+    });
+  };
+  const partOfNote = (slug: string): number | null => home.stand.first.find((n) => n.slug === slug)?.part ?? (home.today?.slug === slug ? home.today.part : null) ?? more([slug])[0]?.part ?? null;
   const c = home.counts;
   const cancel = () => {
     setQuery('');
@@ -127,7 +130,7 @@ export function LibraryScreen() {
   };
   const submit = () => {
     const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), null).find((b) => b.kind === 'row') : undefined;
-    if (first?.kind === 'row') openRow(first.row, setChapter);
+    if (first?.kind === 'row') openRow(first.row, setChapter, two);
   };
   const searching = query.trim().length > 0;
   const matching = home.parts.filter((p) => countOf(p.counts, show) > 0).length;
@@ -135,10 +138,28 @@ export function LibraryScreen() {
   const carry = home.continue;
   return (
     <>
-      <AppScreen nav={nav} header={header} refreshing={refreshing} onRefresh={refresh}>
+      <AppScreen
+        nav={nav}
+        header={header}
+        refreshing={refreshing}
+        onRefresh={refresh}
+        aside={
+          two ? (
+            <StandPane
+              home={home}
+              more={more}
+              onNote={(slug) => {
+                const part = partOfNote(slug);
+                if (part === null) open(slug);
+                else choose(slug, part);
+              }}
+            />
+          ) : undefined
+        }
+      >
         <View style={styles.list}>
           <FindField ref={field} value={query} onChange={setQuery} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
-          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} /> : null}
+          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} /> : null}
           {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
           {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
           {searching ? null : empty ? (
@@ -166,12 +187,6 @@ export function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: space.xl },
-  head: { gap: space.xs },
-  title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
-  sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
-  meanwhile: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
-  back: { marginLeft: -space.xs * 2 },
   list: { gap: space.lg },
   parts: { gap: space.sm },
   eyebrowRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md },

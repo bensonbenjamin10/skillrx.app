@@ -17,6 +17,8 @@ interface Props {
   onNote: (note: LibraryNoteRow) => void;
   onChapter: (chapter: number) => void;
   /** Each section head's node, for a jump from Sections. */
+  /** Two columns: the note the pane shows (null: none yet). Undefined on one column, where a tap opens the note. */
+  selected?: string | null;
   /** A filter is on: the compact head is taller. */
   filteredHead?: boolean;
   headRef?: (n: number) => (node: ComponentRef<typeof View> | null) => void;
@@ -27,7 +29,7 @@ interface Props {
  * or more notes heads them once; chapters with no note wait as one quiet line; sections a filter empties join one
  * line. The book's order throughout; sections never fold.
  */
-export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, filteredHead }: Props) {
+export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, filteredHead, selected }: Props) {
   const out: ReactNode[] = [];
   let card: ReactNode[] = [];
   for (const item of items) {
@@ -41,7 +43,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
     else {
       const gap = card.length > 0 && (item.kind === 'run' || item.kind === 'chapter') ? <View key={`${item.key}-gap`} style={styles.gap} /> : null;
       if (gap) card.push(gap);
-      if (item.kind === 'note') card.push(<NoteLine key={item.key} note={item.note} hideHighYield={highYield} onPress={() => onNote(item.note)} />);
+      if (item.kind === 'note') card.push(<NoteLine key={item.key} note={item.note} hideHighYield={highYield} onPress={() => onNote(item.note)} selected={selected === undefined ? undefined : selected === item.note.slug} />);
       else if (item.kind === 'chapter')
         card.push(
           <Text key={item.key} accessibilityRole="header" aria-level={3} style={styles.chapter}>
