@@ -93,16 +93,26 @@ function fromBase64url(text: string): number[] | null {
   return out;
 }
 
-/** The points as their string. Throws on a point that is not whole, or on no points or too many (an app bug). */
-export function encodeInkPoints(points: readonly InkPoint[]): string {
+/** The largest zigzag value a varint may carry (four bytes). */
+const VARINT_MAX = 0x80 ** VARINT_BYTES_MAX - 1;
+
+/**
+ * The points as their string. Throws (an app bug) on what the reader would refuse: no points or too many, a point that
+ * is not whole, a jump too long for a varint and, given `bounds`, a point outside them. The app passes the stroke's
+ * bounds, so a stroke it sends is never dropped as `invalid` for its points.
+ */
+export function encodeInkPoints(points: readonly InkPoint[], bounds?: InkBounds): string {
   if (points.length < 1 || points.length > INK_POINTS_MAX) throw new RangeError(`a stroke has 1 to ${INK_POINTS_MAX} points`);
   const out: number[] = [INK_POINTS_FORMAT];
   let px = 0;
   let py = 0;
   for (const p of points) {
     if (!Number.isSafeInteger(p.x) || !Number.isSafeInteger(p.y)) throw new RangeError('ink points are whole numbers');
-    pushVarint(out, zigzag(p.x - px));
-    pushVarint(out, zigzag(p.y - py));
+    if (bounds && (p.x < bounds.minX || p.x > bounds.maxX || p.y < bounds.minY || p.y > bounds.maxY)) throw new RangeError('an ink point is outside its bounds');
+    const [zx, zy] = [zigzag(p.x - px), zigzag(p.y - py)];
+    if (zx > VARINT_MAX || zy > VARINT_MAX) throw new RangeError('an ink point jumps too far');
+    pushVarint(out, zx);
+    pushVarint(out, zy);
     px = p.x;
     py = p.y;
   }

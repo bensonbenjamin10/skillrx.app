@@ -603,7 +603,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   base64url string per stroke (format byte, zigzag-delta varints, first point absolute, 1 to 2,000 points, bounds
   checked as read); the server re-encodes what it keeps. `px` ink (text, tables, algorithms) shows in place only at
   its frame, else as a card beside its section; `box` ink (pictures) scales. A stroke whose block changed since
-  (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Limits per note per doctor:
+  (print differs) reads `fits: false` and is shown dimmed beside it, never over the words. Every change names its
+  note, an Undo too. Replies are read leniently (an older build skips a stroke it cannot draw). Limits per note per doctor:
   1,500 strokes and 300,000 points that show. Typed notes: plain text per section, 1 to 2,000 characters, 200 a note
   (`NOTES_LIMIT`). The routes join `routes` only when served (part 4: list, summary, change; part 5: sync, hide).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and

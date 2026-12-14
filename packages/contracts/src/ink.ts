@@ -32,11 +32,12 @@ export const INK_CHANGE_IDS_MAX = 3000;
 export const INK_SYNC_CHANGES_MAX = 100;
 export const INK_BODY_LIMIT = 512 * 1024;
 
-/** The app's id for a stroke or a change: any case, answered in lower case; never the nil uuid. */
-const AppId = z
+/** The app's id for a stroke, a change or a typed note: any case, answered in lower case; never the nil or max uuid. */
+export const InkAppId = z
   .uuid()
-  .refine((id) => !/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(id), { message: 'the nil uuid is not an id' })
+  .refine((id) => !/^(0{8}-0{4}-0{4}-0{4}-0{12}|f{8}-f{4}-f{4}-f{4}-f{12})$/i.test(id), { message: 'the nil and max uuids are not ids' })
   .transform((id) => id.toLowerCase());
+const AppId = InkAppId;
 
 /** The pen, or the highlighter (a highlighter stroke here is one the app could not match to words, or one on a picture). */
 export const INK_TOOLS = ['pen', 'highlighter'] as const;
@@ -86,18 +87,20 @@ const unique = (ids: readonly string[] | undefined) => !ids || new Set(ids).size
 const Ids = z.array(AppId).min(1).max(INK_CHANGE_IDS_MAX);
 
 /**
- * One change. `step` orders the sends of one change: first 1, then one more for each Undo or Redo. The highest step
- * wins; a lower one is answered with how the change stands and writes nothing. `applied: false` is the Undo: it needs
- * nothing else (it may come before the change itself, which then writes nothing). A Redo sends the whole body again
- * with the next step. Otherwise `topic` and `version` (the note version on screen) are needed, and at least one of:
+ * One change, always naming its note (`topic`). `step` orders the sends of one change: first 1, then one more for each
+ * Undo or Redo. The highest step wins; a lower one is answered with how the change stands and writes nothing.
+ * `applied: false` is the Undo: it needs nothing else but the note (it may come before the change itself, which then
+ * writes nothing). A Redo sends the whole body again with the next step. Otherwise `version` (the note version on
+ * screen) is needed, and at least one of:
  * - `add`: new strokes (needs `frame`); ids unique within the change;
  * - `erase`: strokes to take away (an id not seen yet is kept, so a stroke added later stays erased);
  * - `hide`: highlights to take away with the same Undo (the app's word mark ids, R1-24a);
  * - `keep`: dimmed strokes to show again where the block is now, against `version` ("Keep here").
+ * An id is in at most one of `erase` and `keep`. One change may name ink of one note only.
  */
 export const InkChangeBody = z
   .strictObject({
-    topic: Slug.optional(),
+    topic: Slug,
     version: z.number().int().min(1).optional(),
     step: z.number().int().min(1).max(1_000_000),
     applied: z.literal(false).optional(),
@@ -107,33 +110,40 @@ export const InkChangeBody = z
     hide: Ids.optional(),
     keep: Ids.optional(),
   })
-  .refine((b) => b.applied === false || (b.topic !== undefined && b.version !== undefined), { path: ['topic'], message: 'a change names its note and version' })
+  .refine((b) => b.applied === false || b.version !== undefined, { path: ['version'], message: 'a change names the version on screen' })
   .refine((b) => b.applied === false || Boolean(b.add || b.erase || b.hide || b.keep), { path: ['add'], message: 'a change adds, erases, hides or keeps something' })
   .refine((b) => !b.add || b.frame !== undefined, { path: ['frame'], message: 'strokes are added with their frame' })
-  .refine((b) => unique(b.add?.map((s) => s.id)) && unique(b.erase) && unique(b.hide) && unique(b.keep), { path: ['add'], message: 'each id once in a change' });
+  .refine((b) => unique(b.add?.map((s) => s.id)) && unique(b.erase) && unique(b.hide) && unique(b.keep), { path: ['add'], message: 'each id once in a change' })
+  .refine((b) => !b.erase || !b.keep || !b.keep.some((id) => b.erase!.includes(id)), { path: ['keep'], message: 'a stroke is erased or kept, not both' });
 export type InkChangeBody = z.infer<typeof InkChangeBody>;
 
 /**
- * Why one stroke or id of a change was not taken, in `dropped`, judged on the change's first arrival only (a replay
- * answers the same):
+ * Why one stroke or id of a change was not taken, in `dropped`. Judged on the change's first arrival (a replay answers
+ * the same), except `gone`, which an Undo or Redo can add:
  * - `invalid`: its points do not decode, are outside the bounds, or are too many for the change;
  * - `space`: `box` on a block that is not a picture, or `px` on a picture;
  * - `place`: the version she wrote on has no such block;
  * - `noteChanged`: `version` was never published (a draft, or no such version); every stroke of the change drops;
  * - `limit`: the note is full of ink ("This note is full of ink. Erase some to write more."); the stroke is not kept;
  * - `already`: a stroke with this id was added by another change;
- * - `notFound`: `keep` names a stroke she does not have;
+ * - `notFound`: `keep` names a stroke she does not have, or `erase`, `hide` or `keep` names her ink or highlight on
+ *   another note (an id not seen yet at all is kept for later, not dropped);
  * - `gone`: an Undo of an erase that cannot bring the stroke back (its points were cleared 30 days after the erase).
  */
 export const INK_DROPS = ['invalid', 'space', 'place', 'noteChanged', 'limit', 'already', 'notFound', 'gone'] as const;
 export type InkDrop = (typeof INK_DROPS)[number];
 
-/** How a change stands. `rev`: the doctor's ink counter for the note after it (the list's ETag moves with it). */
+/**
+ * How a change stands. `rev`: the doctor's ink counter for the note after it (the list's ETag moves with it).
+ * Read leniently, as every ink reply (review M7): her other device may run a newer app that knows more reasons,
+ * colours, tools or spaces than this build: an unknown reason reads `invalid`, an unknown colour `ink`, and a stroke
+ * with an unknown tool or space is left out of the list.
+ */
 export const InkChangeResponse = z.object({
   applied: z.boolean(),
   step: z.number().int(),
   rev: z.number().int().nonnegative(),
-  dropped: z.array(z.object({ id: z.uuid(), why: z.enum(INK_DROPS) })),
+  dropped: z.array(z.object({ id: z.uuid(), why: z.enum(INK_DROPS).catch('invalid') })),
 });
 export type InkChangeResponse = z.infer<typeof InkChangeResponse>;
 
@@ -143,8 +153,8 @@ export type InkFrameEntry = z.infer<typeof InkFrameEntry>;
 
 /**
  * A stroke that shows. `section` (the level-1 heading it was under, '' before the first) and `after` (the block before
- * its block) place it when the block has gone. `version`: the note version it is anchored to (the one she wrote on, or
- * the latest "Keep here"). `fits`: false when the live note no longer has the block, or the block has changed since
+ * its block) place it when the block has gone. `version`: the note version it is anchored to (the one she wrote on,
+ * or, after "Keep here", the highest version a keep anchored it to). `fits`: false when the live note no longer has the block, or the block has changed since
  * (its print differs): the app shows it dimmed beside the block with "Keep here" and "Delete", never over the words.
  */
 export const InkStroke = z.object({
@@ -153,7 +163,7 @@ export const InkStroke = z.object({
   section: z.string(),
   after: ContentId.nullable(),
   tool: InkTool,
-  colour: HighlightColour,
+  colour: HighlightColour.catch('ink'),
   size: z.number().int(),
   space: InkSpace,
   points: z.string(),
@@ -167,7 +177,9 @@ export type InkStroke = z.infer<typeof InkStroke>;
 /**
  * The doctor's ink on one note: the strokes that show, in no set order (the app sorts by block), with each change's
  * frame once. `used` may pass `limit` (caps are judged when a change first arrives). Highlights an applied change hid
- * are left out of the highlights list. ETag `"<rev>.<liveVersion>.b1"`; a GET with If-None-Match is 304 when unchanged.
+ * are left out of the highlights list. ETag `"<rev>.<liveVersion>.b1"` with `Cache-Control: private, no-cache`; a GET
+ * with If-None-Match is 304 when unchanged (the typed client learns 304 with part 4; until then the platform's HTTP
+ * cache answers it).
  */
 export const InkResponse = z.object({
   topic: Slug,
@@ -176,37 +188,43 @@ export const InkResponse = z.object({
   limit: z.object({ strokes: z.number().int(), points: z.number().int() }),
   used: z.object({ strokes: z.number().int(), points: z.number().int() }),
   frames: z.array(InkFrameEntry),
-  strokes: z.array(InkStroke),
+  /** Strokes this build cannot draw (a tool or space it does not know) are left out (M7). */
+  strokes: z.array(z.unknown()).transform((xs) => xs.flatMap((x) => { const r = InkStroke.safeParse(x); return r.success ? [r.data] : []; })),
 });
 export type InkResponse = z.infer<typeof InkResponse>;
 
-/** For "My marks (n)" without points: strokes per block, whether they fit, and the typed notes counted. */
+/**
+ * For "My marks (n)" without points: per block with ink, the strokes that show and how many of them are dimmed (do
+ * not fit), and the typed notes counted. No ETag (typed notes have their own counter).
+ */
 export const InkSummaryResponse = z.object({
   topic: Slug,
   rev: z.number().int().nonnegative(),
-  blocks: z.array(z.object({ block: ContentId, section: z.string(), strokes: z.number().int().positive(), fits: z.boolean() })),
+  blocks: z.array(z.object({ block: ContentId, section: z.string(), strokes: z.number().int().positive(), dimmed: z.number().int().nonnegative() })),
   notes: z.number().int().nonnegative(),
 });
 export type InkSummaryResponse = z.infer<typeof InkSummaryResponse>;
 
-/** Changes queued offline, in the order made, sent at once. */
+/** Changes queued offline, in the order made, sent at once. One change id may come twice (drawn, then undone): run in order. */
 export const InkSyncBody = z.strictObject({ changes: z.array(z.object({ id: AppId, change: InkChangeBody })).min(1).max(INK_SYNC_CHANGES_MAX) });
 export type InkSyncBody = z.infer<typeof InkSyncBody>;
 
 /**
- * One result per change sent, in order, each in its own transaction. `error`: that change was refused as a lone PUT
- * would refuse it (`CONFLICT`: the id was used for another body; `NOT_FOUND`: the note is not and was never live).
- * `resumeAt`: the rate limit stopped the call at this index; send the rest from there after `retryAfterSeconds`.
+ * One result per change run, in order, each in its own transaction. `error`: that change was refused as a lone PUT
+ * would refuse it (`CONFLICT`: the id was used for another body; `NOT_FOUND`: the note was never published); an error
+ * this build does not know reads `CONFLICT` (send it again with a new id). `resumeAt`: the rate limit stopped the call
+ * at this index (results hold the changes before it); send the rest from there after `retryAfterSeconds`. When the
+ * limit stops the very first change, the call is a plain 429 with `retryAfterSeconds`.
  */
 export const InkSyncResponse = z.object({
-  results: z.array(z.union([z.object({ id: z.uuid(), ok: z.literal(true), answer: InkChangeResponse }), z.object({ id: z.uuid(), ok: z.literal(false), error: z.enum(['CONFLICT', 'NOT_FOUND']) })])),
+  results: z.array(z.union([z.object({ id: z.uuid(), ok: z.literal(true), answer: InkChangeResponse }), z.object({ id: z.uuid(), ok: z.literal(false), error: z.enum(['CONFLICT', 'NOT_FOUND']).catch('CONFLICT') })])),
   resumeAt: z.number().int().nonnegative().optional(),
   retryAfterSeconds: z.number().int().positive().optional(),
 });
 export type InkSyncResponse = z.infer<typeof InkSyncResponse>;
 
 const SlugOnly = z.object({ slug: Slug }).strict();
-const ChangeId = z.object({ changeId: z.uuid() }).strict();
+const ChangeId = z.object({ changeId: AppId }).strict();
 
 /**
  * Retries (M7): 5xx, 408, 429 and no network: send again with the same id and step. 409 CONFLICT: the id was used for

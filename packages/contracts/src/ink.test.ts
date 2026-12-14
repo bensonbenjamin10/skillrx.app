@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds } from './ink-codec';
-import { InkChangeBody, InkFrame, InkSyncBody, NewInkStroke } from './ink';
+import { InkChangeBody, InkChangeResponse, InkFrame, InkResponse, InkSyncBody, NewInkStroke } from './ink';
 import { SectionNoteBody } from './section-notes';
 
 const PX = inkBounds('px', 600);
@@ -35,6 +35,10 @@ describe('the ink points codec', () => {
     expect(() => encodeInkPoints([...far, { x: 0, y: 0 }])).toThrow(RangeError);
     expect(() => encodeInkPoints([])).toThrow(RangeError);
     expect(() => encodeInkPoints([{ x: 0.5, y: 0 }])).toThrow(RangeError);
+    // What the reader refuses, the writer refuses first.
+    expect(() => encodeInkPoints([{ x: 2 ** 30, y: 0 }])).toThrow(RangeError);
+    expect(() => encodeInkPoints([{ x: 12001, y: 0 }], PX)).toThrow(RangeError);
+    expect(encodeInkPoints([{ x: 12000, y: 0 }], PX)).toBe(encodeInkPoints([{ x: 12000, y: 0 }]));
     const tooMany = b64([1, ...Array.from({ length: (INK_POINTS_MAX + 1) * 2 }, () => 0)]);
     expect(read(tooMany)).toEqual({ ok: false, why: 'count' });
   });
@@ -78,8 +82,9 @@ describe('the ink change', () => {
     expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 2, keep: [id(1)] }).success).toBe(true);
   });
   it('an Undo needs only its step', () => {
-    expect(InkChangeBody.safeParse({ step: 2, applied: false }).success).toBe(true);
-    expect(InkChangeBody.safeParse({ step: 2, applied: true }).success).toBe(false);
+    expect(InkChangeBody.safeParse({ topic: 'fuo', step: 2, applied: false }).success).toBe(true);
+    expect(InkChangeBody.safeParse({ step: 2, applied: false }).success).toBe(false);
+    expect(InkChangeBody.safeParse({ topic: 'fuo', step: 2, applied: true }).success).toBe(false);
   });
   it('refuses a change with nothing, no note, strokes without a frame, an id twice, the nil id or an unknown field', () => {
     for (const bad of [
@@ -91,6 +96,8 @@ describe('the ink change', () => {
       { topic: 'fuo', version: 3, step: 1, erase: ['00000000-0000-0000-0000-000000000000'] },
       { topic: 'fuo', version: 3, step: 0, erase: [id(1)] },
       { topic: 'fuo', version: 3, step: 1, erase: [id(1)], pressure: true },
+      { topic: 'fuo', version: 3, step: 1, erase: [id(1)], keep: [id(1)] },
+      { topic: 'fuo', version: 3, step: 1, erase: ['ffffffff-ffff-ffff-ffff-ffffffffffff'] },
     ]) expect(InkChangeBody.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
   });
   it('a frame is whole px, a text scale to 0.01, and never the web', () => {
@@ -113,14 +120,25 @@ describe('the ink change', () => {
   });
 });
 
+describe('ink replies, read by an older build of her other device', () => {
+  const s = { id: id(1), block: 'b-t', section: 'h', after: null, tool: 'pen', colour: 'ink', size: 20, space: 'px', points: 'AQAA', frame: id(2), version: 3, fits: true, at: '2026-12-14T10:00:00.000Z' };
+  it('leaves out a stroke it cannot draw, draws an unknown colour as ink, and reads an unknown reason as invalid', () => {
+    const list = InkResponse.parse({ topic: 'fuo', rev: 4, liveVersion: 3, limit: { strokes: 1500, points: 300000 }, used: { strokes: 3, points: 9 }, frames: [], strokes: [s, { ...s, id: id(3), tool: 'brush' }, { ...s, id: id(4), space: 'page' }, { ...s, id: id(5), colour: 'green' }] });
+    expect(list.strokes.map((x) => [x.id, x.colour])).toEqual([[id(1), 'ink'], [id(5), 'ink']]);
+    expect(InkChangeResponse.parse({ applied: true, step: 1, rev: 4, dropped: [{ id: id(1), why: 'tooLate' }] }).dropped[0]!.why).toBe('invalid');
+  });
+});
+
 describe('a typed note', () => {
   it('is written with its note, version, section and words, or deleted with a step', () => {
     expect(SectionNoteBody.safeParse({ topic: 'fuo', version: 3, section: 'h-what', text: 'Ask about travel.', step: 1 }).success).toBe(true);
     expect(SectionNoteBody.safeParse({ topic: 'fuo', version: 3, section: '', text: 'Before the first heading.', step: 1 }).success).toBe(true);
     expect(SectionNoteBody.safeParse({ step: 2, deleted: true }).success).toBe(true);
+    expect(SectionNoteBody.safeParse({ topic: 'fuo', version: 3, section: 'h-what', text: 'Two lines\nand a\ttab.', step: 1 }).success).toBe(true);
     for (const bad of [
       { topic: 'fuo', version: 3, section: 'h-what', text: '   ', step: 1 },
       { topic: 'fuo', version: 3, section: 'h-what', text: 'x'.repeat(2001), step: 1 },
+      { topic: 'fuo', version: 3, section: 'h-what', text: 'a\u0000b', step: 1 },
       { step: 1, deleted: true },
       { step: 2, deleted: false },
     ]) expect(SectionNoteBody.safeParse(bad).success, JSON.stringify(bad)).toBe(false);

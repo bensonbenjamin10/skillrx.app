@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
+import { InkAppId } from './ink';
 import { route } from './route';
 
 /**
@@ -18,8 +19,11 @@ export const SECTION_NOTES_PER_TOPIC_MAX = 200;
  * Deleted text is cleared 30 days after the delete. `version`: the note version on screen, kept with the heading's
  * words so a section changed since shows the note as "from an earlier version".
  */
+/** Plain text: line breaks and tabs are fine; no other control character (Postgres cannot store a NUL at all). */
+const NOTE_TEXT = /^(?:[^\p{Cc}]|[\n\t])*$/u;
+
 export const SectionNoteBody = z.union([
-  z.strictObject({ topic: Slug, version: z.number().int().min(1), section: z.union([ContentId, z.literal('')]), text: z.string().trim().min(1).max(SECTION_NOTE_TEXT_MAX), step: z.number().int().min(1) }),
+  z.strictObject({ topic: Slug, version: z.number().int().min(1), section: z.union([ContentId, z.literal('')]), text: z.string().trim().min(1).max(SECTION_NOTE_TEXT_MAX).regex(NOTE_TEXT, 'a note is plain text'), step: z.number().int().min(1) }),
   z.strictObject({ step: z.number().int().min(2), deleted: z.literal(true) }),
 ]);
 export type SectionNoteBody = z.infer<typeof SectionNoteBody>;
@@ -45,7 +49,7 @@ export const SectionNotesResponse = z.object({ topic: Slug, liveVersion: z.numbe
 export type SectionNotesResponse = z.infer<typeof SectionNotesResponse>;
 
 const SlugOnly = z.object({ slug: Slug }).strict();
-const Id = z.object({ id: z.uuid() }).strict();
+const Id = z.object({ id: InkAppId }).strict();
 
 export const sectionNoteRoutes = {
   /** 404 when the note is not live. */

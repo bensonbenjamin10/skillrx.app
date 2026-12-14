@@ -26,12 +26,13 @@ export const inkPrintOf = (block: Block, doc: Pick<TopicDocument, 'questions'>):
 export const inkBlocks = (doc: TopicDocument): Map<string, InkBlock> => inkBlocksOf(doc, inkPrinter);
 
 /**
- * What the ink of a doctor needs of blocks (R1-24): for the live version, and for the version she wrote on when that is
- * another. `at.known`: that version was published (live, or since replaced or withdrawn); a version never published is
- * not one ink is accepted against. A block the version does not have is left out of `blocks`. No text crosses.
+ * What the ink of a doctor needs of blocks (R1-24): for the version she wrote on (by default the live one). `at.known`:
+ * that version was published and signed off (live, since replaced, or withdrawn); a draft or a version never made is
+ * not one ink is accepted against. `liveVersion`: null while the note is withdrawn (her ink is still accepted against
+ * the version she names, Pen plan v2.1 N-M2). A block the version does not have is left out. No text crosses.
  */
 export interface InkBlocksAnswer {
-  liveVersion: number;
+  liveVersion: number | null;
   at: { version: number; known: boolean };
   blocks: Map<string, InkBlock>;
 }
@@ -47,20 +48,23 @@ export class PlaceReadService {
   constructor(@Inject(TOPICS) private readonly topics: Topics) {}
 
   /**
-   * The blocks `ids` of the note, at `version` (left out: the live one), each with its type, its ink print, its section
-   * and the block before it. Null when the note is not live. Each version's document is read once per call.
+   * The blocks `ids` of the note at `version` (left out: the live one), each with its type, its ink print, its section
+   * and the block before it. Null when the note was never published, or when no version is named and none is live.
+   * Only the version asked is read.
    */
   async inkBlocks(slug: string, ids: readonly string[], version?: number): Promise<InkBlocksAnswer | null> {
-    const live = await this.topics.live(slug);
-    if (!live || !live.version.signOff) return null;
-    const pick = (all: Map<string, InkBlock>) => new Map(ids.flatMap((id) => (all.has(id) ? [[id, all.get(id)!] as const] : [])));
-    const liveVersion = live.version.version;
-    if (version === undefined || version === liveVersion) return { liveVersion, at: { version: liveVersion, known: true }, blocks: pick(inkBlocks(live.document)) };
     const state = await this.topics.find(slug);
-    const then = state?.versions.find((v) => v.version === version && v.status === 'published' && v.signOff);
-    const doc = then && then.id !== liveOf(state)?.id ? await this.topics.document(then.id) : null;
-    if (!doc) return { liveVersion, at: { version, known: false }, blocks: new Map() };
-    return { liveVersion, at: { version, known: true }, blocks: pick(inkBlocks(doc)) };
+    const published = (state?.versions ?? []).filter((v) => v.status === 'published' && v.signOff);
+    if (!published.length) return null;
+    const live = liveOf(state);
+    const liveVersion = live?.signOff ? live.version : null;
+    const want = version ?? liveVersion;
+    if (want === null) return null;
+    const then = published.find((v) => v.version === want);
+    const doc = then ? await this.topics.document(then.id) : null;
+    if (!doc) return { liveVersion, at: { version: want, known: false }, blocks: new Map() };
+    const all = inkBlocks(doc);
+    return { liveVersion, at: { version: want, known: true }, blocks: new Map(ids.flatMap((id) => (all.has(id) ? [[id, all.get(id)!] as const] : []))) };
   }
 
   /** Null: the note is not live. Otherwise the live version and, for each place asked, in order, what the note has there. */
