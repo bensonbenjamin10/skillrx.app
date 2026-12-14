@@ -805,6 +805,27 @@ last chapter must; an alias equal to the printed chapter name turns "In Ch 130 �
 document cannot know the chapter's name, so part b's import warns of it); no note may carry `aliases` on an
 environment until this build is deployed there (an older server refuses the key).
 
+### The Library at full-book scale, the screens (R1-144, `apps/learner/src/library/book/`)
+
+- **Home** (`/library`) lists the book's numbered parts with "n of m notes read" and a 4 px bar once one is read, the
+  Continue card, the Show chips (All, To read, Read, and High yield as a switch; counts on tablet and web), and Find.
+  Under a filter the parts re-count and the parts with none join one line. The filter is the URL
+  (`?show=to-read&hy=1`) and comes with the doctor into a part. On two columns the pane is "Where you stand".
+- **A part** (`/library/part/5`) is its own page on a phone and an upright tablet, and the left column on two columns
+  (with "‹ All parts" and the part's overview in the pane, or the chosen note's preview: `?note=slug`, replacing the
+  history entry; ✕ or Esc goes back to the overview). Sections head their notes; a chapter with two or more notes
+  heads them once; chapters with no note are one quiet run ("List them") whose chapters each open a chapter card with
+  the nearest note (`?at=12` opens at section 12). Sections is a drawer from the right with "You're here", Today and
+  the part switcher; past the part's head a compact head holds the tools and the filter (two fixed states, switched
+  at a line). `AppScreen` takes `scrollRef` and `onScroll` for the jump and the compact head.
+- **Find** runs `findInLibrary` on the device over the contents, kept per subject for the run and fetched again only
+  when Home's `contentsHash` moves; the states are read when the page opens. Groups of three with "Show all" when
+  words reach several parts; Enter opens the first result. "Inside the notes" is the first three hits of Search
+  (`POST /v1/search`, scope notes, 350 ms after the last key; offline says it needs a connection). Inside a part the
+  magnifier finds in that part, with "Search all of Harrison's" handing the words to Home (`?q=`). "See all" and
+  "Ask Rx about …" hand the words to the Search results screen once it is built (src/search, next).
+- Every number is the server's; the app only filters and groups what it was sent.
+
 ## The Path (R1-37, `domain/path-plan.ts`, pure)
 
 Actor: a doctor who wants to see the whole of their plan: how far along they are, what this week holds, what is coming,
