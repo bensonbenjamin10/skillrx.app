@@ -1,6 +1,6 @@
 import { font, touchTarget, type } from '@skillrx/tokens';
-import { READER_BAR, useReaderContents, useReaderLayout } from '@skillrx/ui';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { READER_BAR, useReaderContents, useReaderLayout, useReaderMoved } from '@skillrx/ui';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from './theme';
 
 interface Props {
@@ -28,7 +28,9 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
   // A tablet held upright (ADR-0013): Contents opens the section list as a drawer, beside Aa.
   const contents = useReaderContents();
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
-  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left: barLeft, width: barWidth };
+  // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
+  const left = useReaderMoved(barLeft);
+  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width: barWidth };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}
@@ -37,13 +39,13 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
       <Pressable accessibilityRole="button" accessibilityLabel="Close topic" onPress={onClose} style={styles.icon}>
         <Text style={[styles.x, { color: t.ink }]}>✕</Text>
       </Pressable>
-      <View style={[styles.where, column]}>
+      <Animated.View style={[styles.where, column]}>
         <View style={styles.line}>
           <Text numberOfLines={1} style={[styles.title, { color: t.secondary }]}>{title}</Text>
           <Text style={[styles.meta, { color: t.muted }]}>{`${minutesLeft} min left`}</Text>
         </View>
         <View style={[styles.track, { backgroundColor: t.track }]}><View style={[styles.track, fill]} /></View>
-      </View>
+      </Animated.View>
       {phone ? null : <View style={styles.flex} />}
       {contents ? (
         <Pressable ref={contents.anchor} accessibilityRole="button" accessibilityLabel="Contents" aria-expanded={contents.expanded} {...(Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' as const } : null)} onPress={contents.open} style={styles.icon}>

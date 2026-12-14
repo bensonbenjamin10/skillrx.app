@@ -1,10 +1,10 @@
 import { color } from '@skillrx/tokens';
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentsDrawer, ReaderContents } from './ContentsDrawer';
-import { SectionsRail } from './SectionsRail';
-import { READER_PILL, readerPillBottom } from './layout';
+import { READER_PILL, readerPillBottom } from './readerLayout';
+import { SideSlot } from './SideSlot';
 import { ReaderPanelOpen, useReaderLayout } from './useLayout';
 
 /** The most of the column's height a docked card takes: the note keeps the rest. */
@@ -29,12 +29,11 @@ export interface ReaderScreenProps {
    */
   strip?: ReactNode;
   /**
-   * The section list, left of the column where the window has room (width from the seam). On a tablet with the panel
-   * open it collapses to a rail; given as a function, it is told how to close the list opened from that rail (a pick).
+   * The section list, left of the column where the window has room (width from the seam). While an open panel needs
+   * its room it gives way, and Contents opens it as a drawer over the note; given as a function, it is told how to
+   * close that drawer (a pick).
    */
   sections?: ReactNode | ((close: () => void) => ReactNode);
-  /** The rail's contents icon, in the reading theme (a `readerTheme` token). */
-  muted?: string;
   /**
    * The explanation panel, right of the column where the window has room (width from the seam). Null until there is
    * something in it: the space stays open page, with no placeholder.
@@ -81,18 +80,14 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, pill, overlay, edge, muted, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
-  const { gutter, contentWidth, markLane, sectionsWidth, sectionsRail, sectionsFlyout, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
+function ReaderFrame({ children, background, header, strip, sections, panel, dock, foot, pill, overlay, edge, scrim, ink, scrollRef, onScroll, onViewHeight }: ReaderScreenProps) {
+  const { gutter, contentWidth, markLane, sectionsWidth, panelWidth, contentsDrawer, rxWidth } = useReaderLayout();
   const line = edge ? { borderColor: edge } : null;
   const insets = useSafeAreaInsets();
   // Something is docked under the note: the pill stands clear of it, not of the screen's edge.
   const docked = !!foot || (!!dock && rxWidth > 0);
-  const [railOpen, setRailOpen] = useState(false);
-  const rail = sectionsRail > 0 && !!panel && !!sections;
-  useEffect(() => {
-    if (!rail) setRailOpen(false);
-  }, [rail]);
-  // Where the section list is not beside the column (a tablet held upright, ADR-0013): Contents opens it as a drawer.
+  // Where the section list is not beside the column (a tablet held upright, ADR-0013; or while an open panel has its
+  // room, board ReaderLayout rule 3): Contents opens it as a drawer.
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawer = contentsDrawer && !!sections;
   useEffect(() => {
@@ -100,11 +95,7 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
   }, [drawer]);
   const anchor = useRef<ComponentRef<typeof View>>(null);
   const contents = useMemo(() => (drawer ? { open: () => setDrawerOpen(true), expanded: drawerOpen, anchor } : null), [drawer, drawerOpen]);
-  const closeAll = useCallback(() => {
-    setRailOpen(false);
-    setDrawerOpen(false);
-  }, []);
-  const list = typeof sections === 'function' ? sections(closeAll) : sections;
+  const list = typeof sections === 'function' ? sections(() => setDrawerOpen(false)) : sections;
   return (
     <ReaderContents.Provider value={contents}>
       <SafeAreaView style={[styles.root, { backgroundColor: background }]} edges={['top', 'bottom', 'left', 'right']}>
@@ -112,21 +103,10 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
         <View style={styles.fill} importantForAccessibility={drawerOpen ? 'no-hide-descendants' : 'auto'}>
           {header}
           <View style={styles.row}>
-            {sectionsWidth > 0 && list ? <View style={[styles.sections, line, { width: sectionsWidth }]}>{list}</View> : null}
-            {rail ? (
-              <SectionsRail
-                width={sectionsRail}
-                flyout={sectionsFlyout}
-                open={railOpen}
-                onToggle={() => setRailOpen((o) => !o)}
-                onClose={() => setRailOpen(false)}
-                background={background}
-                edge={edge}
-                tint={muted}
-              >
-                {list}
-              </SectionsRail>
-            ) : null}
+            {/* The list and the panel open and close in one movement with the note between them (rule 3). */}
+            <SideSlot side="left" width={list ? sectionsWidth : 0} style={[styles.sections, line]}>
+              {sectionsWidth > 0 ? list : null}
+            </SideSlot>
             <View style={styles.fill}>
               {strip}
               <View style={styles.fill}>
@@ -157,7 +137,9 @@ function ReaderFrame({ children, background, header, strip, sections, panel, doc
               {foot}
             </View>
             {/* No panel yet (nothing to explain): no space is held for it; the column is centred (A3-10). */}
-            {panelWidth > 0 && panel ? <View style={[styles.panel, line, { width: panelWidth }]}>{panel}</View> : null}
+            <SideSlot side="right" width={panel ? panelWidth : 0} style={[styles.panel, line]}>
+              {panelWidth > 0 ? panel : null}
+            </SideSlot>
           </View>
         </View>
         {drawer ? (

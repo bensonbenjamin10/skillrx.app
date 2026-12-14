@@ -240,7 +240,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           ) : null}
         </>
       }
-      muted={t.muted}
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
@@ -270,7 +269,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
-        {layout.sectionsWidth > 0 || layout.sectionsRail > 0 ? null : <TrustLineView trust={topic.trust} />}
+        {layout.listBeside ? null : <TrustLineView trust={topic.trust} />}
         {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
       </View>
       <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>

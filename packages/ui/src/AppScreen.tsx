@@ -129,9 +129,11 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
     },
     [onScroll, track, lead],
   );
-  // Only a held island is ever over the pane's foot. Until the head is measured the pane has no limit, as before the
-  // page's own room is known: never one frame at a height it then leaves.
-  const ahead = under ? lead - Math.min(past, lead) : 0;
+  // The window's foot cuts the pane as the held island does (a page that draws no island: Search). Only a window too
+  // short to hold an island keeps the pane's whole room from the start, and the page scrolls to its foot. Until the
+  // head is measured the pane has no limit, as before the page's own room is known: never one frame at a height it
+  // then leaves.
+  const ahead = l.navPinned ? lead - Math.min(past, lead) : 0;
   const measured = !header || head !== null;
   // Top-aligned at every size (round 2, A38): a centred column jumps whenever its content changes height.
   const scroller =

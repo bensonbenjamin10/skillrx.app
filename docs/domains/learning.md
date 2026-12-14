@@ -710,6 +710,30 @@ has not run on a device**; until it has, a number missing or a line off in the a
 the apps a mark on words of a heading or of an algorithm's step (`Anchored`, a run inside its caller's text) has its
 tint and line but no number beside it. On Android the number is outside its block's own view, as a margin mark is.
 
+**The note keeps its width when a panel opens** (R1-81; board ReaderLayout rule 3; `packages/ui/src/readerLayout.ts`,
+`SideSlot.tsx`, `readerMove.ts`). The reader's frame is the layout seam's (`readerLayoutFor`, now in its own file
+beside `layout.ts`). A panel beside the note (an explanation, or Ask Rx) is never given more than the full column
+leaves: the column stays 600 on a tablet and 680 on the web, so no line of the note is wrapped again when a panel opens
+or closes, and the doctor does not lose her line. What moves is the column: with no panel it is centred in the room
+right of the section list (at 407 of 1194, at 520 of 1440); with a panel open the list gives way and the note is
+centred in what is left (at 132 beside an explanation and at 77 beside Ask Rx at 1194; at 160 beside Ask Rx at 1440).
+The list stays beside an open panel only where the list, the full column and the panel all fit: the web from 1420 wide
+with an explanation (the note at 330 of 1440) and from 1480 with Ask Rx; no tablet. While the list is away the top
+bar's Contents button opens it as the drawer. There is no 48 rail any more (`SectionsRail` is gone). Where even the
+panel at its drawn width does not fit beside the full column, the panel takes what is left, never the note (the design
+thread's ruling of 14 Dec 2026; no board draws these widths): Ask Rx's 440 panel is the window less 664 on a tablet
+1000 to 1103 wide (336 to 439); an explanation's 330 panel is the window less 664 from 964 to 993 wide (300 to 329),
+and under 964 an explanation opens as the sheet (it was a panel from 900, beside a narrowed note). The list, the note
+and the panel move together in one movement of 250 ms (`READER_MOVE`): each side slot's width moves and what it holds
+keeps its full width and slides with it, and the top bar's title moves with the column (`useReaderMoved`). The
+movement is only for a panel opening or closing: a window resized or turned is a cut, and so is every change where the
+doctor has asked for less motion (`useReducedMotion`, one hook now for the Rx mark, the pill and the frame). While a
+slot slides away it takes no touch and a screen reader skips it. The trust line is drawn in the note only where the
+window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: the Contents
+drawer opens from the right, over an open panel and not over the note (the new Contents list is the next item); a
+table wider than the column may still change width when a panel opens (it runs into the room the panel takes); not run
+on a device.
+
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
 one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
