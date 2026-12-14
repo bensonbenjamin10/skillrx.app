@@ -3,6 +3,7 @@ import type { CheckoutResponse, CheckoutStatusResponse, Entitlement, Entitlement
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { DirectoryService } from '../../identity';
+import { planViewOf } from './account-plan.service';
 import { ENTITLEMENTS, type Applied, type Entitlements, type RecordedEvent, type StoredCheckout, type WebGrant } from '../repository/entitlements';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { PAYMENTS, type GatewayPayment, type PaymentsPort } from './payments';
@@ -33,8 +34,14 @@ export class CheckoutService {
   ) {}
 
   async entitlement(doctorId: string, now = new Date()): Promise<EntitlementResponse> {
-    const [entitlement, pending] = await Promise.all([this.current(doctorId, now), this.store.hasPending(doctorId, new Date(now.getTime() - PENDING_MS))]);
-    return { entitlement, pending: pending && !entitlement.active };
+    const [entitlement, pending, plan] = await Promise.all([
+      this.current(doctorId, now),
+      this.store.hasPending(doctorId, new Date(now.getTime() - PENDING_MS)),
+      planViewOf(this.store, this.config, doctorId, now),
+    ]);
+    // Me's "Your plan" row (R1-180) reads the delete screen's own answer: name, who bills it, renewal, paid until.
+    const yourPlan = plan ? { ...plan, paidUntil: plan.paidUntil.toISOString() } : null;
+    return { entitlement, pending: pending && !entitlement.active, yourPlan };
   }
 
   async start(doctorId: string, planId: string, now = new Date()): Promise<CheckoutResponse> {
