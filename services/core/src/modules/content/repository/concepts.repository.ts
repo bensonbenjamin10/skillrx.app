@@ -6,7 +6,7 @@ import { and, asc, countDistinct, eq, inArray, isNotNull, ne, notInArray, type S
 import { DB } from '../../../platform/database.module';
 import { conceptRows, ConceptTaken } from '../domain/concepts';
 import type { Tx } from './audit.repository';
-import type { Concepts, LinkRow, LiveHome } from './concepts';
+import type { Concepts, LinkRow, LiveHome, Reader, RowCount } from './concepts';
 
 type Q = DbHandle['db'] | Tx;
 /** From the version's stored summary when it has one (a few bytes), not the whole document. */
@@ -65,10 +65,11 @@ export async function dropConcepts(tx: Tx, topicId: string): Promise<void> {
 }
 
 /**
- * Live links a doctor at `segment` sees, in book order. The reader's depth rule as Search has it: a block that names
- * segments is for those, and for a doctor whose segment its note does not serve (she is shown every block).
+ * Live links she sees, in book order: in her book (or in the note `from`, whatever its book), and at her depth by the
+ * reader's rule as Search has it: a block that names segments is for those, and for a doctor whose segment its note
+ * does not serve (she is shown every block).
  */
-const linkRows = (q: Q, where: SQL, segment: string | null) =>
+const linkRows = (q: Q, where: SQL, { specialtyId, segment }: Reader, from?: string) =>
   q
     .select({
       slug: conceptLinks.slug,
@@ -89,6 +90,7 @@ const linkRows = (q: Q, where: SQL, segment: string | null) =>
     .where(
       and(
         where,
+        from ? sql`(${books.specialtyId} = ${specialtyId} or ${topics.slug} = ${from})` : eq(books.specialtyId, specialtyId),
         segment ? sql`(${conceptLinks.segments} is null or ${segment} = any(${conceptLinks.segments}) or ${segment} <> all(${conceptLinks.topicSegments}))` : undefined,
       ),
     )
@@ -120,14 +122,14 @@ export class DrizzleConcepts implements Concepts {
       .where(inArray(conceptQuestions.slug, slugs));
   }
 
-  linksTo(slug: string, segment: string | null): Promise<LinkRow[]> {
-    return linkRows(this.handle.db, eq(conceptLinks.slug, slug), segment);
+  linksTo(slug: string, reader: Reader, from?: string): Promise<LinkRow[]> {
+    return linkRows(this.handle.db, eq(conceptLinks.slug, slug), reader, from);
   }
 
-  linksHomedAt(topic: string, segment: string | null): Promise<LinkRow[]> {
+  linksHomedAt(topic: string, reader: Reader): Promise<LinkRow[]> {
     // The concepts the live note teaches, by its own live rows; links in the note itself are not backlinks.
     const taught = sql`(select h.slug from ${conceptHomes} h join ${topics} ht on ht.id = h.topic_id and ht.live_version_id = h.version_id where ht.slug = ${topic})`;
-    return linkRows(this.handle.db, and(sql`${conceptLinks.slug} in ${taught}`, ne(topics.slug, topic))!, segment);
+    return linkRows(this.handle.db, and(sql`${conceptLinks.slug} in ${taught}`, ne(topics.slug, topic))!, reader);
   }
 
   rebuild(topic: string): Promise<{ homes: number; links: number; questions: number } | null> {
@@ -147,6 +149,24 @@ export class DrizzleConcepts implements Concepts {
   async liveTopics(): Promise<string[]> {
     const rows = await this.handle.db.select({ slug: topics.slug }).from(topics).where(isNotNull(topics.liveVersionId)).orderBy(asc(topics.slug));
     return rows.map((r) => r.slug);
+  }
+
+  async rowCounts(topic?: string): Promise<RowCount[] | null> {
+    // Counted per note from its live rows; `declared` from the signed document (concepts arrived with document v2, so no upgrade is needed).
+    const live = (t: SQL) => sql`${t}.topic_id = ${topics.id} and ${t}.version_id = ${topics.liveVersionId}`;
+    const rows = await this.handle.db
+      .select({
+        topic: topics.slug,
+        declared: sql<number>`case when jsonb_typeof(${topicVersions.document}->'concepts') = 'array' then jsonb_array_length(${topicVersions.document}->'concepts') else 0 end`.mapWith(Number),
+        homes: sql<number>`(select count(*) from ${conceptHomes} h where ${live(sql`h`)})`.mapWith(Number),
+        links: sql<number>`(select count(*) from ${conceptLinks} l where ${live(sql`l`)})`.mapWith(Number),
+        questions: sql<number>`(select count(*) from ${conceptQuestions} q where ${live(sql`q`)})`.mapWith(Number),
+      })
+      .from(topics)
+      .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
+      .where(topic ? eq(topics.slug, topic) : undefined)
+      .orderBy(asc(topics.slug));
+    return topic && !rows.length ? null : rows;
   }
 
   async declaredBy(topic: string): Promise<string[]> {

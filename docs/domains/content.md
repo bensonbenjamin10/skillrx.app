@@ -528,10 +528,17 @@ connector shows all of this on `validate_topic`, `get_topic_draft` and the `publ
 concept before the card is made (`MCP_CONCEPT_TAKEN`); `get_topic_live` shows what the live note teaches and the
 concepts it links that are taught elsewhere. The rows are derived once, at sign-off: a change to how they are derived
 needs the rows written again from the live documents: `POST /v1/admin/content/concepts/rebuild` `{topic?}` (admin;
-the connector's `rebuild_concepts`, confirmed on its card) rewrites one live note's rows or every live note's, each
-under the topic's row lock as a sign-off takes it, and answers `{ notes, homes, links, questions, refused }`; a note
-whose concept another live note teaches keeps its old rows and is listed (`CONTENT_CONCEPT_TAKEN`). Logged
-`CONTENT_CONCEPTS_REBUILT`.
+the connector's `rebuild_concepts`, a draft-tier write: the model confirms it after the admin's yes in chat) rewrites
+one live note's rows or every live note's, each under the topic's row lock as a sign-off takes it, and answers
+`{ notes, homes, links, questions, refused, failed }`. A note whose concept another live note teaches keeps its old
+rows and is listed in `refused` (`CONTENT_CONCEPT_TAKEN`; refused notes get one more try after the others, since a
+note rewritten later may have given the concept up); a note whose rewrite fails otherwise keeps its old rows, is listed
+in `failed` with its code (`CONTENT_CONCEPTS_REBUILD_FAILED`, logged with the Postgres code, never the message) and the
+others go on. Logged `CONTENT_CONCEPTS_REBUILT` with the admin. `GET /v1/admin/content/concepts` `?topic=` (admin; the
+connector's `check_concepts`, shown on `rebuild_concepts`' Done card) counts the live rows against the documents:
+`{ liveNotes, teaching, homes, links, questions, behind }`, `behind` the notes that teach fewer concepts than their
+document declares. All notes are rewritten in one request (about 11 short statements a note): page it before a book of
+hundreds of notes teaches concepts.
 
 The rows are written from the signed document inside the publish transaction (`CONTENT_CONCEPTS_WRITTEN`), replaced
 at the next sign-off and deleted at withdrawal, so a withdrawn home's concept reads as plain text everywhere. The note

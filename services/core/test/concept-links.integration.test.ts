@@ -324,7 +324,7 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     await sql`update content.concept_links set line = 'stale' where topic_id = (select id from content.topics where slug = ${note('p')})`;
     const one = await call('POST', `${A}/concepts/rebuild`, { topic: note('p') });
     expect(one.status, JSON.stringify(one.json)).toBe(200);
-    expect(one.json).toEqual({ notes: 1, homes: 0, links: 2, questions: 0, refused: [] });
+    expect(one.json).toEqual({ notes: 1, homes: 0, links: 2, questions: 0, refused: [], failed: [] });
     expect((await sql`select line from content.concept_links l join content.topics t on t.id = l.topic_id where t.slug = ${note('p')} order by seq`).map((r) => r.line)).toEqual(['See one.', 'See two.']);
     const every = await call('POST', `${A}/concepts/rebuild`, {});
     expect(every.status).toBe(200);
@@ -333,5 +333,33 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     expect(await sql`select count(*)::int as n from content.concept_homes where slug = ${Z}`).toEqual([{ n: 1 }]);
     expect((await call('POST', `${A}/concepts/rebuild`, { topic: note('a') })).status).toBe(404);
     expect((await call('POST', `${A}/concepts/rebuild`, {}, doctor)).status).toBe(403);
+  });
+
+  it('12. the rows are counted against the documents; a note that cannot be rewritten is reported, the rest go on (R1-20c review M1, M2)', async () => {
+    const rows = async (topic?: string) => {
+      const r = await call('GET', `${A}/concepts${topic ? `?topic=${topic}` : ''}`, undefined);
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      return r.json;
+    };
+    expect(await rows(note('h'))).toEqual({ liveNotes: 1, teaching: 1, homes: 1, links: 1, questions: 0, behind: [] });
+    expect((await rows(note('p'))).links).toBe(2);
+    // H's row of Z is lost (as if a sign-off never wrote it): H is behind until it is written again.
+    await sql`delete from content.concept_homes where slug = ${Z}`;
+    expect((await rows()).behind).toEqual(expect.arrayContaining([{ topic: note('h'), declared: 1, homes: 0 }]));
+    // Q's stored document cannot be read: the rebuild of every note reports it with its code and writes the others.
+    const [q] = await sql`select v.id, v.document from content.topic_versions v join content.topics t on t.live_version_id = v.id where t.slug = ${note('q')}`;
+    await sql`update content.topic_versions set document = jsonb_set(document, '{blocks}', '"broken"'), meta = null, outline = null, checks = null where id = ${q!.id}`;
+    const every = await call('POST', `${A}/concepts/rebuild`, {});
+    expect(every.status, JSON.stringify(every.json)).toBe(200);
+    expect(every.json.failed).toEqual(expect.arrayContaining([{ topic: note('q'), code: 'CONTENT_CONCEPTS_REBUILD_FAILED' }]));
+    expect(every.json.notes).toBeGreaterThanOrEqual(5);
+    expect((await rows(note('h'))).behind).toEqual([]);
+    await sql`update content.topic_versions set document = ${sql.json(q!.document)}, meta = null, outline = null, checks = null where id = ${q!.id}`;
+    // A withdrawn note leaves "Also in" with its rows.
+    expect((await call('POST', `${A}/topics/${note('q')}/withdraw`, { reason: 'Rewritten.' })).status).toBe(200);
+    const fromP = await call('GET', `/v1/concepts/${Z}/places?from=${note('p')}`, undefined, doctor);
+    expect([fromP.json.otherNotes, fromP.json.otherNotesTotal]).toEqual([[], 0]);
+    expect((await call('GET', `${A}/concepts?topic=${note('q')}`, undefined)).status).toBe(404);
+    expect((await call('GET', `${A}/concepts`, undefined, doctor)).status).toBe(403);
   });
 });
