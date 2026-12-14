@@ -192,7 +192,8 @@ export class AccountDeletionService {
   private async forgetPhone(doctorId: string): Promise<void> {
     if (!this.phoneErasers.length) return;
     const doctor = await this.accounts.findById(doctorId);
-    if (!doctor) return;
+    // An admin's account is held, not deleted (ERASURE_HELD_FOR_DUTIES): what it keeps by number stays with it.
+    if (!doctor || this.roles.roleOfPhone(doctor.phoneE164) === 'admin') return;
     for (const eraser of this.phoneErasers) {
       const rows = await eraser.forgetPhone(doctor.phoneE164).catch((err: unknown) => {
         log.error('ERASURE_PHONE_FAILED', "a context could not forget the doctor's number; the deletion waits for the next tick", { doctorId, context: eraser.context, pg: pgCode(err) });

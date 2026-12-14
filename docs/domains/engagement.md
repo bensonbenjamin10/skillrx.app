@@ -123,7 +123,9 @@ an Indian mobile and ticks one line ("Send me one WhatsApp message when it opens
 - **What is kept.** The number's keyed hash (HMAC-SHA-256) and the number encrypted (AES-256-GCM), both under keys
   derived from `WAITLIST_KEY` (`PhoneSealer` port, `adapters/crypto/aes-gcm-phone-sealer.ts`; the seal is bound to the
   hash); the specialty; the consent wording's date; when.
-  No address, cookie or visitor id. Logs carry the specialty and row counts, never a number.
+  No address, cookie or visitor id. Logs carry the specialty and row counts, never a number. A changed `WAITLIST_KEY`
+  finds nothing under the old hashes: leaving, and account deletion's `forgetPhone`, then miss the old rows, so re-key
+  them when the key changes (or the 18-month purge takes them).
 - **Shares of an India day.** 10 joins per address (IPv4, or IPv6 /48) and `WAITLIST_PER_DAY` (1,000) joins in all,
   counted exactly in one transaction (as the demo's counts); 30 leaves per address, a share of their own. No address,
   nothing kept. Over a share: 429 RATE_LIMITED with `retryAfterSeconds` to the India midnight and `cap` (`visitor`:

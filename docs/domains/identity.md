@@ -244,7 +244,10 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 - **What is kept by number, not by id** (the website's waitlist, ADR-0022) goes through `PHONE_ERASERS`
   (`platform/erasure.ts`, bound in `app.module.ts`): as an erasure begins, while the doctor's row and so the number
   still stand, each one forgets the number. A failure throws, so nothing is begun and the next tick tries again; it is
-  safe to repeat. A number listed again after the deletion is a new request and stays.
+  safe to repeat. A number listed again after the deletion is a new request and stays. An admin's account is held,
+  not deleted, so its number stays listed. Known and accepted: if the doctor presses Keep in the seconds between the
+  tick reading the request and beginning it, her number is already off the list while the account stays; she can list
+  herself again.
 - **An eraser waits for the doctor's own writes.** A phone whose access token still has minutes to live can go on
   reading, saving and asking. Billing's eraser takes the meter's per-doctor lock and learning's takes its four
   (reports, asks, saved, highlights), so such a write waits for the erasure instead of failing it (a beat landing between the

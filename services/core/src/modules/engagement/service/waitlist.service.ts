@@ -58,10 +58,6 @@ export class WaitlistService implements PhoneEraser {
   }
 
   /**
-   * Deletes counts of days gone by, numbers listed more than about 18 months ago, and numbers whose message went a
-   * week ago (the scheduler's tick). Runs whether or not the list is switched on.
-   */
-  /**
    * Account deletion (PHONE_ERASERS): takes a deleted doctor's number off every list, with no cap and whether or not
    * the list is switched on now. With no sealer the list was never kept, so there is nothing to find.
    */
@@ -70,6 +66,10 @@ export class WaitlistService implements PhoneEraser {
     return this.store.leave(this.sealer.find(phoneE164));
   }
 
+  /**
+   * Deletes counts of days gone by, numbers listed more than about 18 months ago, and numbers whose message went a
+   * week ago (the scheduler's tick). Runs whether or not the list is switched on.
+   */
   async purge(now = new Date()): Promise<{ counts: number; rows: number }> {
     const gone = await this.store.purge(indiaToday(now), keepCutoffs(now));
     if (gone.counts || gone.rows) log.info('WAITLIST_PURGED', 'old waitlist counts and rows were deleted', gone);
