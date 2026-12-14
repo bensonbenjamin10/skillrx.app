@@ -1,0 +1,116 @@
+import { z } from 'zod';
+import { ContentId, ReadRichText, RichText, Slug } from './content-blocks';
+
+/**
+ * Concept links (R1-20, ADR-0025: a concept is declared by the note that teaches it). The home note declares each
+ * concept it teaches in `concepts`; any note links one by a span's `concept` slug; a question names what it tests in
+ * `concepts`. The rows behind the routes are written from the signed document when it goes live (content context).
+ * The whole contract is here so the app can build against it; the routes come with their rows (R1-20b, R1-20c).
+ */
+
+/** A definition is read whole in the peek, never cut: on a 390 phone this is about four lines (design, 14 Dec). */
+export const CONCEPT_DEFINITION_MAX = 200;
+/** Links are sparse (board rule C1): in one part (a paragraph, a row, an item) at most this many concept spans. */
+export const CONCEPT_SPANS_PER_PART = 2;
+
+/** A concept as its home note declares it. Signed off with the note (canon 06). */
+export const ConceptDecl = z
+  .object({
+    slug: Slug,
+    name: z.string().min(1).max(80),
+    /** Plain words with bold and italic only; at most CONCEPT_DEFINITION_MAX characters of text. */
+    definition: RichText,
+    /** The block of this note that teaches it: "Open in note" lands there. Shown at every depth. */
+    block: ContentId,
+  })
+  .strict();
+export type ConceptDecl = z.infer<typeof ConceptDecl>;
+
+// ---- The note read, GET /v1/topics/:slug (the same for every doctor) ----
+
+/**
+ * A concept linked or declared in the note, with its home. Only concepts whose home note is live are listed: a link
+ * to any other reads as plain text.
+ */
+export const ConceptPeek = z.object({
+  slug: Slug,
+  name: z.string(),
+  definition: ReadRichText,
+  home: z.object({
+    topic: Slug,
+    title: z.string(),
+    /** The section (level-1 heading) the teaching block sits in; null before the note's first section. */
+    section: z.string().nullable(),
+    block: ContentId,
+  }),
+  /** Its home is this note: the peek offers "Go to section". */
+  here: z.boolean(),
+});
+export type ConceptPeek = z.infer<typeof ConceptPeek>;
+
+// ---- Her standing, GET /v1/learning/topics/:slug/state (per doctor; sent from R1-20b) ----
+
+/**
+ * One row per concept of the note read's `concepts`. `missed` and `right`: questions naming the concept (in any live
+ * note) whose latest counted answer is wrong or right. The app draws the missed link from two misses.
+ */
+export const ConceptStanding = z.object({
+  slug: Slug,
+  missed: z.number().int().min(0),
+  right: z.number().int().min(0),
+  /** "In your cards". */
+  carded: z.boolean(),
+  /** False: "Its note isn't in your book" (no Open in note). */
+  homeInYourBook: z.boolean(),
+  /** False: its home note would not open now ("Opens tomorrow"), by the reading gate's rule. */
+  opensNow: z.boolean(),
+});
+export type ConceptStanding = z.infer<typeof ConceptStanding>;
+
+// ---- Loaded after the peek opens, and at the note's end (R1-20c) ----
+
+/** A place a concept is linked: her book, her depth. */
+export const ConceptPlace = z.object({
+  topic: Slug,
+  title: z.string(),
+  section: z.string().nullable(),
+  block: ContentId,
+  part: z.string().nullable(),
+});
+export type ConceptPlace = z.infer<typeof ConceptPlace>;
+
+/** GET /v1/concepts/:slug/places?from=<topic>: "Also in". Never its home note (that is "Taught in"). */
+export const ConceptPlaces = z.object({
+  /** Other sections of `from` that link it. */
+  inThisNote: z.array(ConceptPlace.omit({ topic: true, title: true })),
+  /** One per note. */
+  otherNotes: z.array(ConceptPlace).max(20),
+  otherNotesTotal: z.number().int().min(0),
+});
+export type ConceptPlaces = z.infer<typeof ConceptPlaces>;
+
+/** GET /v1/topics/:slug/backlinks: links in other notes to concepts this note teaches, one per (note, section). */
+export const Backlinks = z.object({
+  places: z.array(ConceptPlace.extend({ line: z.string() })).max(20),
+  /** "This note comes up in N other places". */
+  total: z.number().int().min(0),
+});
+export type Backlinks = z.infer<typeof Backlinks>;
+
+/** POST /v1/cards/concepts/:slug (Save as card): 200 again with `created: false`; NOT_FOUND when it has no live home. */
+export const ConceptCardMade = z.object({ cardId: z.uuid(), created: z.boolean() });
+export type ConceptCardMade = z.infer<typeof ConceptCardMade>;
+
+// ---- Admin: what a document does with concepts (validate, the draft, the live version) ----
+
+export const ConceptCheck = z.object({
+  /** Declared by this note. */
+  declared: z.array(Slug),
+  /** Linked here, not declared here, and no live note teaches it yet: plain text until its home goes live. */
+  notYetDefined: z.array(Slug),
+  /** Declared here but already taught by another live note: sign-off refuses until one of them gives it up. */
+  taken: z.array(z.object({ slug: Slug, topic: Slug, title: z.string() })),
+  /** Declared by the live version but not by this one: the live notes linking it read it as plain text once this is signed off. */
+  noLongerDeclared: z.array(z.object({ slug: Slug, linkedBy: z.number().int().min(0) })),
+});
+export type ConceptCheck = z.infer<typeof ConceptCheck>;

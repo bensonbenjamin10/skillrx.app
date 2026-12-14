@@ -5,6 +5,8 @@ import { SegmentId } from './curriculum';
 import { warmupReturnIssues } from './warmup';
 import { mediaIssues } from './content-media-issues';
 import { foldForFind } from './library-fold';
+import { ConceptDecl } from './concepts';
+import { conceptIssues } from './concept-issues';
 
 /** Option keys, in the order shown. */
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
@@ -44,6 +46,8 @@ function defineParts(obj: Obj, RichText: typeof AuthoringRichText) {
     tags: z.array(z.string().min(1).max(60)).max(20).default([]),
     /** The blocks that teach this. A wrong pick links back to the first. */
     teaches: z.array(ContentId).min(1).max(10),
+    /** The concepts it tests (R1-20): a doctor's record on a concept is read from her answers to the questions naming it. */
+    concepts: z.array(Slug).min(1).max(5).optional(),
   });
 
   /**
@@ -123,6 +127,11 @@ export const TopicDocumentShape = z
     blocks: z.array(Block).min(1).max(300),
     questions: z.array(Question).max(100).default([]),
     cards: z.array(Card).max(200).default([]),
+    /**
+     * The concepts this note teaches (R1-20, ADR-0025): other notes link them, and the peek shows the definition.
+     * Left out when there are none (an empty list is refused, so one meaning has one hash).
+     */
+    concepts: z.array(ConceptDecl).min(1).max(30).optional(),
   })
   .strict();
 
@@ -254,6 +263,7 @@ export function documentIssues(d: Doc): Issue[] {
   out.push(...warmupReturnIssues(d));
   d.cards.forEach((c, i) => !blockIdx.has(c.sourceBlockId) && add(['cards', i, 'sourceBlockId'], `no block "${c.sourceBlockId}" in this topic`));
   mediaIssues(d, add);
+  conceptIssues(d, add);
   return out;
 }
 

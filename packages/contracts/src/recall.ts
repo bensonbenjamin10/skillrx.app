@@ -40,6 +40,8 @@ export const RecallCard = z.object({
   source: z.object({ kind: z.enum(['block', 'card', 'question']), id: ContentId }),
   /** The block type a block card came from (pearl, mnemonic, trap), else null. */
   blockType: z.string().nullable(),
+  /** A card saved from a concept's peek (R1-20b): its slug. Its `source` is { kind: 'card', id: <slug> }. */
+  concept: Slug.optional(),
   front: z.array(ReadSpan),
   back: z.array(ReadSpan),
   /** A question card: the option the doctor picked, its text, and whether they were sure. Null otherwise. */

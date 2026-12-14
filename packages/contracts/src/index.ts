@@ -14,6 +14,8 @@ export * from './path-weeks';
 export * from './path-weeks-preview';
 export * from './path-weeks-say';
 export * from './content';
+export * from './concepts';
+export { conceptSpans, sectionsOf, type ConceptSpan } from './concept-issues';
 export * from './book-contents';
 export * from './book-contents-import';
 export * from './book-contents-reviewed';

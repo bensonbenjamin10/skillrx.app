@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { OptionKey } from './content-document';
+import { ConceptStanding } from './concepts';
 import { LessonRun, LessonRunParams, LessonRunResponse, PutLessonRunBody } from './lesson-run';
 import { route } from './route';
 
@@ -64,6 +65,8 @@ export const TopicLearningState = z.object({
   warmupReturns: z.array(z.object({ questionId: ContentId, returnAfterBlockId: ContentId, inNoteBlockId: ContentId.nullable() })),
   /** The doctor's runs through this note's active lessons (ADR-0012 §3), one per lesson they started. */
   lessons: z.array(LessonRun).default([]),
+  /** Her standing on each concept of the note read's `concepts` (R1-20b); left out until then and by older servers. */
+  concepts: z.array(ConceptStanding).optional(),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
