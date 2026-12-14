@@ -45,6 +45,13 @@ describe('reader themes', () => {
   it.each(Object.entries(readerTheme))('%s: the kept tab’s edge is 3:1 on the page and on a card', (_name, t) => {
     for (const bg of [t.page, t.surface]) expect(contrast(t.keptEdge, bg)).toBeGreaterThanOrEqual(3);
   });
+
+  // The list's rail (board ReaderLayout, rule 4): the ring of a section still ahead is a mark, and the amber of a missed check is text.
+  it.each(Object.entries(readerTheme))('%s: the list’s ring is 3:1 on the page, and a missed check reads on the page and the current row', (_name, t) => {
+    expect(contrast(t.ring, t.page)).toBeGreaterThanOrEqual(3);
+    for (const bg of [t.page, t.tealTint]) expect(contrast(t.amberText, bg)).toBeGreaterThanOrEqual(4.5);
+    for (const bg of [t.page, t.tealTint]) expect(contrast(t.muted, bg)).toBeGreaterThanOrEqual(4.5);
+  });
 });
 
 describe('site tokens', () => {
