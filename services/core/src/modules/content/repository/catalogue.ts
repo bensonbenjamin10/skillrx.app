@@ -19,7 +19,15 @@ export interface TocTopic {
   reviewedAt: Date | null;
   /** How long the note has been there to read: its first sign-off since it was last withdrawn (a revision does not move it). */
   liveSince: Date | null;
+  /** Other names a doctor may type for it (`topic.aliases`); empty when the note has none. */
+  aliases: string[];
 }
+
+/** A chapter in a book's table of contents, with the numbers of the part and section it sits in (null: in none). */
+export type TocChapter = ChapterRecord & { partNumber: number | null; sectionNumber: number | null; topics: TocTopic[] };
+
+/** A book's numbered parts in order, each with its sections in order. */
+export type BookParts = Array<{ number: number; title: string; sections: Array<{ number: number; title: string }> }>;
 
 export interface AuditRecord {
   at: Date;
@@ -52,7 +60,9 @@ export interface Catalogue {
   /** Every book, with how many of its topics are live. */
   books(): Promise<Array<BookRecord & { liveTopics: number }>>;
   /** A book's chapters, each with its live topics in order; null when there is no such book. */
-  toc(bookSlug: string): Promise<{ book: BookRecord; chapters: Array<ChapterRecord & { topics: TocTopic[] }> } | null>;
+  toc(bookSlug: string): Promise<{ book: BookRecord; chapters: TocChapter[] } | null>;
+  /** The book's numbered parts and their sections; empty for a book whose contents were never imported. */
+  parts(bookId: string): Promise<BookParts>;
   /**
    * Stores the summary (`meta`, `outline`, `checks`) of up to `limit` versions that have none, of any status, oldest
    * first, derived from their documents by `summaryOf`. Answers how many it stored; null when another instance is

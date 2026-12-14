@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { readingDate, type BookToc, type SegmentId } from '@skillrx/contracts';
+import { readingDate, type BookMap, type BookToc, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
 import { noteMinutes, type Finished, type MapTopic } from '../domain/planner';
@@ -52,6 +52,11 @@ export class PlanSources {
   /** The live topic map of the textbook the goal learns on; null when nothing is published for it. */
   map(specialtyId: string | null): Promise<BookToc | null> {
     return this.maps.liveMap(this.catalogue.learningSpecialtyId(specialtyId));
+  }
+
+  /** The same textbook, whole: its parts and sections and every chapter (the Library at full-book scale). */
+  book(specialtyId: string | null): Promise<BookMap | null> {
+    return this.maps.liveBook(this.catalogue.learningSpecialtyId(specialtyId));
   }
 
   /** The live topics of the textbook the goal learns on, with their chapters. Empty when none is published. */

@@ -129,10 +129,10 @@ describe('the contents the app keeps', () => {
   });
 });
 
-describe('the routes the screens are written against', () => {
-  it('are declared but not yet served: none is in `routes`', () => {
-    const served = new Set(Object.values(routes).flatMap((group) => Object.values(group).map((r) => `${r.method} ${r.path}`)));
-    for (const r of Object.values(libraryBookRoutes)) expect(served.has(`${r.method} ${r.path}`)).toBe(false);
+describe('the routes of the full-book Library', () => {
+  it('are among the path context’s routes, beside the old pair, with the subject and the part in the path', () => {
+    for (const [name, r] of Object.entries(libraryBookRoutes)) expect(routes.path[name as keyof typeof libraryBookRoutes]).toBe(r);
+    expect(routes.path.library.path).toBe('/v1/library');
     expect(fillPath(libraryBookRoutes.libraryPart.path, { subject: 'own', number: 5 })).toBe('/v1/library/subjects/own/parts/5');
   });
 

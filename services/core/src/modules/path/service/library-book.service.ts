@@ -1,0 +1,94 @@
+import { createHash } from 'node:crypto';
+import { Inject, Injectable } from '@nestjs/common';
+import { type BookMap, canonicalLibraryContents, LIBRARY_OWN_SUBJECT, type LibraryContentsResponse, type LibraryHomeResponse, type LibraryPartResponse, type LibraryStatesResponse, tocOfBook } from '@skillrx/contracts';
+import { AppError } from '../../../platform/errors';
+import { CatalogueService } from '../../curriculum';
+import { ShelfService } from '../../learning';
+import { type BookInput, contentsFrom, emptyHome, homeFrom, partFrom, statesFrom } from '../domain/library-book';
+import { LaidPlanService, type SavedGoal } from './laid-plan.service';
+import { PlanSources, topicsOf } from './plan-sources.service';
+
+/**
+ * The Library at full-book scale (R1-95): Home, one part, the book's contents for Find, and the doctor's states.
+ * Each request reads the whole book ONCE through content's service, lays the plan over that same read (the planner
+ * Today uses, so "today" and every minute agree with Today and the Path), and asks learning for the doctor's shelf.
+ * A fixed number of queries whatever the size of the book. Every answer is null until onboarding is finished, or
+ * while the goal cannot be planned (the same doctors Today has no plan for).
+ */
+@Injectable()
+export class LibraryBookService {
+  constructor(
+    @Inject(LaidPlanService) private readonly plans: LaidPlanService,
+    @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+    @Inject(PlanSources) private readonly sources: PlanSources,
+    @Inject(ShelfService) private readonly shelves: ShelfService,
+  ) {}
+
+  async home(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryHomeResponse> {
+    const at = await this.place(doctorId, subjectParam, now);
+    if (!at) return { home: null };
+    const book = await this.sources.book(at.subject.id);
+    if (!book) return { home: emptyHome(at.subject, at.own, await this.elsewhere(at.subject.id)) };
+    return { home: homeFrom(await this.input(doctorId, at, book), this.hashOf(book)) };
+  }
+
+  async part(doctorId: string, subjectParam: string, number: number, now = new Date()): Promise<LibraryPartResponse> {
+    const at = await this.place(doctorId, subjectParam, now);
+    if (!at) return { part: null };
+    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id)), number);
+    if (!part) throw new AppError('NOT_FOUND', 'No such part in this book.');
+    return { part };
+  }
+
+  /** The same for every doctor: nothing of theirs is read once the subject is known. */
+  async contents(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryContentsResponse> {
+    const at = await this.place(doctorId, subjectParam, now);
+    if (!at) return { contents: null };
+    const contents = contentsFrom(await this.bookOf(at.subject.id));
+    return { contents: { hash: hash(contents), ...contents } };
+  }
+
+  async states(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryStatesResponse> {
+    const at = await this.place(doctorId, subjectParam, now);
+    if (!at) return { states: null };
+    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id))) };
+  }
+
+  /** The doctor's goal and the subject asked for: `own`, or a specialty id. Null: no plan yet. */
+  private async place(doctorId: string, subjectParam: string, now: Date): Promise<{ mine: SavedGoal; subject: BookInput['subject']; own: boolean } | null> {
+    const mine = await this.plans.saved(doctorId, now);
+    if (!mine) return null;
+    const ownId = this.catalogue.learningSpecialtyId(mine.goal.specialtyId);
+    const subject = this.catalogue.specialty(subjectParam === LIBRARY_OWN_SUBJECT ? ownId : subjectParam);
+    if (!subject) throw new AppError('NOT_FOUND', 'No such subject.');
+    return { mine, subject: { id: subject.id, name: subject.name, textbook: subject.textbook }, own: subject.id === ownId };
+  }
+
+  private async bookOf(subjectId: string): Promise<BookMap> {
+    const book = await this.sources.book(subjectId);
+    if (!book) throw new AppError('NOT_FOUND', 'Nothing is published for this subject yet.');
+    return book;
+  }
+
+  /** The plan laid over the book just read, and the doctor's shelf for this book's notes only. */
+  private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap): Promise<BookInput> {
+    const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: tocOfBook(book) });
+    const shelf = await this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished });
+    return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf };
+  }
+
+  private hashOf(book: BookMap): string {
+    return hash(contentsFrom(book));
+  }
+
+  /** While a subject has no notes: the pilot subject, when it is another one and has notes to open meanwhile. */
+  private async elsewhere(subjectId: string): Promise<{ id: string; name: string; notes: number } | null> {
+    const pilot = this.catalogue.specialty(this.catalogue.defaultSpecialtyId());
+    if (!pilot || pilot.id === subjectId) return null;
+    const notes = topicsOf(await this.sources.map(pilot.id)).length;
+    return notes ? { id: pilot.id, name: pilot.name, notes } : null;
+  }
+}
+
+/** The contents' name: the SHA-256 of everything in them, as the contract defines it. */
+const hash = (contents: Parameters<typeof canonicalLibraryContents>[0]): string => createHash('sha256').update(canonicalLibraryContents(contents)).digest('hex');
