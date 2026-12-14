@@ -4,8 +4,8 @@
  * words and Ask can send them as the anchor.
  *
  * A full stop ends a sentence only when a space (or the end) follows it and what follows is not lower case, and the word
- * before it is not a known abbreviation ("e.g.", "Dr.", "vs."), a single letter ("S. aureus", an initial) or a list
- * number at the start of a line ("1. Fever"). A decimal ("38.3") never splits, since no space follows its point.
+ * before it is not a known abbreviation ("e.g.", "Dr.", "vs."), a single letter ("S. aureus", an initial; but not after
+ * a word that names the letter: "vitamin K. Then") or a list number at the start of a line ("1. Fever"). A decimal ("38.3") never splits, since no space follows its point.
  * "!", "?" and "…" end a sentence the same way; a line break always does.
  */
 
@@ -14,6 +14,14 @@
 export const ABBREVIATIONS: ReadonlySet<string> = new Set([
   'e.g', 'eg', 'i.e', 'ie', 'vs', 'viz', 'cf', 'approx', 'ca', 'al', 'dr', 'drs', 'mr', 'mrs', 'ms', 'prof', 'st', 'sr', 'jr', 'fig', 'figs',
   'vol', 'ed', 'eds', 'resp', 'incl', 'esp', 'sp', 'spp', 'var', 'ref', 'refs', 'dept', 'univ', 'inc', 'ltd', 'co',
+]);
+
+/**
+ * Words after which a single capital letter is a name, not an initial, so its full stop can end a sentence ("Give
+ * vitamin K. Then check INR.", "Hepatitis B. It spreads by blood."). Compared in lower case. PR 186 review L1.
+ */
+export const LETTER_NAMERS: ReadonlySet<string> = new Set([
+  'vitamin', 'hepatitis', 'group', 'type', 'factor', 'class', 'grade', 'stage', 'phase', 'lead', 'zone', 'schedule', 'list', 'protein', 'complex', 'variant', 'antigen', 'strain',
 ]);
 
 /** How long a piece of text is, for the split: [from, to) of `text`. */
@@ -35,12 +43,20 @@ function wordBefore(text: string, end: number): { word: string; start: number } 
   return { word: text.slice(i, end), start: i };
 }
 
+/** The word before the one starting at `start`, in lower case and without punctuation ("Vitamin" → "vitamin"). */
+function previousWord(text: string, start: number): string {
+  let i = start;
+  while (i > 0 && isSpace(text[i - 1])) i--;
+  return i === start ? '' : wordBefore(text, i).word.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+}
+
 /** True when the full stop at `dot` belongs to its word, not to the sentence. */
 function dotIsPartOfWord(text: string, dot: number): boolean {
   const { word, start } = wordBefore(text, dot);
   const bare = word.replace(/^[("'“‘[]+/, '');
   if (ABBREVIATIONS.has(bare.toLowerCase())) return true;
-  if (/^\p{L}$/u.test(bare)) return true; // an initial or a genus: "S. aureus", "J. Smith"
+  // An initial or a genus ("S. aureus", "J. Smith"), unless a word before it names the letter ("vitamin K.").
+  if (/^\p{L}$/u.test(bare)) return !LETTER_NAMERS.has(previousWord(text, start));
   // "1." or "2)" opening a line or the text: a list number, not an end.
   const lineStart = start === 0 || text[start - 1] === '\n';
   if (lineStart && /^\d{1,2}$/.test(bare)) return true;

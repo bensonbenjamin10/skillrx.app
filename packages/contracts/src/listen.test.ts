@@ -29,6 +29,8 @@ const manifest: z.input<typeof ListenManifest> = {
         { id: 'b-fuo-definition:1', block: 'b-fuo-definition', range: [0, 244], at: { standard: [1800, 16_000] } },
         { id: 'b-fuo-categories#r1:1', block: 'b-fuo-categories', part: 'r1', at: { standard: [16_000, 30_000] } },
         { id: 'b-fuo-neutropenic-pearl:L1', block: 'b-fuo-neutropenic-pearl', line: true, at: { standard: [30_000, 30_700] } },
+        { id: 'b-case#s1:2', block: 'b-case', part: 's1', reveals: 'q-fuo-duration', at: { standard: [30_700, 33_000] } },
+        { id: 'b-case#s2:2', block: 'b-case', part: 's2', reveal: true, at: { standard: [33_000, 35_000] } },
       ],
       cues: [
         { kind: 'check', block: 'b-fuo-q-duration', questionId: 'q-fuo-duration', keys: { '1': 'A', '2': 'B' }, at: { standard: 61_000 }, clip: { standard: clip } },
@@ -65,6 +67,12 @@ describe('ListenManifest (R1-25, plan v2.5)', () => {
     const back = structuredClone(manifest);
     back.sections[0]!.sentences[1]!.range = [10, 5];
     expect(ListenManifest.safeParse(back).success).toBe(false);
+    const both = structuredClone(manifest);
+    both.sections[0]!.sentences[4]!.reveal = true;
+    expect(ListenManifest.safeParse(both).success).toBe(false);
+    const lineReveal = structuredClone(manifest);
+    lineReveal.sections[0]!.sentences[3]!.reveal = true;
+    expect(ListenManifest.safeParse(lineReveal).success).toBe(false);
     const span = structuredClone(manifest);
     span.sections[0]!.sentences[0]!.at = { standard: [900, 100] };
     expect(ListenManifest.safeParse(span).success).toBe(false);
@@ -77,6 +85,14 @@ describe('ListenItem', () => {
     expect(ListenItem.safeParse({ kind: 'check', block: 'b', questionId: 'q', keys: { '1': 'A', '2': 'F' } }).success).toBe(false);
     expect(ListenItem.safeParse({ kind: 'check', block: 'b', questionId: 'q', keys: { one: 'A' } }).success).toBe(false);
     expect(ListenItem.safeParse({ kind: 'media', block: 'b', media: 'audio', durationSec: 5, playable: true }).success).toBe(false);
+  });
+
+  it('a case reveal waits for its question (`reveals`) or follows a pause line (`reveal`), never both (review M1)', () => {
+    const reveal = { kind: 'sentence', id: 'c#s1:2', block: 'c', part: 's1', text: 'Doxycycline.', spoken: 'Doxycycline.' } as const;
+    expect(ListenItem.parse({ ...reveal, reveals: 'q-one' })).toMatchObject({ reveals: 'q-one' });
+    expect(ListenItem.parse({ ...reveal, reveal: true })).toMatchObject({ reveal: true });
+    expect(ListenItem.safeParse({ ...reveal, reveals: 'q-one', reveal: true }).success).toBe(false);
+    expect(ListenItem.safeParse({ ...reveal, reveal: false }).success).toBe(false);
   });
 });
 

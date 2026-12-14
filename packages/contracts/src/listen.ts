@@ -19,6 +19,18 @@ const CharRange = z.tuple([z.number().int().nonnegative(), z.number().int().posi
 /** Milliseconds from the start of a file: [start, end]. */
 const MsSpan = z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).refine((s) => s[0] <= s[1], 'a span ends at or after it starts');
 const Ms = z.number().int().nonnegative();
+/** The number a doctor may say → the option's letter on screen, in screen order ("2" → "B"). One schema everywhere. */
+export const ListenKeys = z.record(z.string().regex(/^[1-9]$/), OptionKey);
+/**
+ * A case's reveal ("what happened next"), which the reader hides until the doctor asks for it, so Listen must not say
+ * it before the doctor has had their turn (PR 186 review M1). `reveals`: the step asks this question first; the app
+ * holds the sentence until that check is answered or skipped, and with the screen off (the check waits) skips it.
+ * `reveal`: a step with no question; a line ("Think about it, then listen on.") comes just before it. At most one.
+ */
+const RevealMark = { reveals: ContentId.optional(), reveal: z.literal(true).optional() };
+const oneRevealMark = (x: { reveals?: string; reveal?: true }, ctx: z.RefinementCtx) => {
+  if (x.reveals !== undefined && x.reveal) ctx.addIssue({ code: 'custom', path: ['reveal'], message: 'a reveal waits for its question (`reveals`) or for nothing (`reveal`), not both' });
+};
 
 /**
  * One item of a section's script, in the order it is heard.
@@ -29,27 +41,33 @@ const Ms = z.number().int().nonnegative();
  * - `line`: words we wrote, not in the note ("Pearl.", "The picture is in your note.").
  * - `check`: an in-note question (or a case step's) is asked here. `keys`: the number a doctor may say → the option's
  *   letter on screen, in screen order ("2" → "B").
+ * - A case step's reveal sentence carries `reveals: <questionId>` or `reveal: true` (see `RevealMark`).
  * - `media`: a video or an active lesson is here; the app acts on it (plays its sound, or adds it to Watch later).
  *   `playable`: its sound stands alone and its host can play sound alone.
  * Ids: a sentence is `<block>[#<part>][@<cell>]:<n>`, a line `<block>:L<n>`; both stay the same while the block's text does.
  * `spoken` is what the voice is given: the text after the pronunciation lexicon ("Rx" → "Rex").
  */
-export const ListenItem = z.discriminatedUnion('kind', [
-  z.object({
-    kind: z.literal('sentence'),
-    id: z.string().min(1),
-    block: ContentId,
-    part: ContentId.optional(),
-    cell: z.number().int().nonnegative().optional(),
-    range: CharRange.optional(),
-    /** The words as the note writes them (before the lexicon), for people checking the script. */
-    text: z.string().min(1),
-    spoken: z.string().min(1),
-  }),
-  z.object({ kind: z.literal('line'), id: z.string().min(1), block: ContentId, spoken: z.string().min(1) }),
-  z.object({ kind: z.literal('check'), block: ContentId, questionId: ContentId, keys: z.record(z.string().regex(/^[1-9]$/), OptionKey) }),
-  z.object({ kind: z.literal('media'), block: ContentId, media: z.enum(['video', 'lesson']), durationSec: z.number().int().positive(), playable: z.boolean() }),
-]);
+export const ListenItem = z
+  .discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('sentence'),
+      id: z.string().min(1),
+      block: ContentId,
+      part: ContentId.optional(),
+      cell: z.number().int().nonnegative().optional(),
+      range: CharRange.optional(),
+      /** The words as the note writes them (before the lexicon), for people checking the script. */
+      text: z.string().min(1),
+      spoken: z.string().min(1),
+      ...RevealMark,
+    }),
+    z.object({ kind: z.literal('line'), id: z.string().min(1), block: ContentId, spoken: z.string().min(1) }),
+    z.object({ kind: z.literal('check'), block: ContentId, questionId: ContentId, keys: ListenKeys }),
+    z.object({ kind: z.literal('media'), block: ContentId, media: z.enum(['video', 'lesson']), durationSec: z.number().int().positive(), playable: z.boolean() }),
+  ])
+  .superRefine((i, ctx) => {
+    if (i.kind === 'sentence') oneRevealMark(i, ctx);
+  });
 export type ListenItem = z.infer<typeof ListenItem>;
 
 /** A named piece of a small recorded file (a question's stem, "confirm.B", "wrong.C"; a fixed phrase). */
@@ -82,7 +100,7 @@ export const ListenScriptSection = z.object({
 });
 export type ListenScriptSection = z.infer<typeof ListenScriptSection>;
 
-export const ListenScriptQuestion = z.object({ id: ContentId, hash: Hash, keys: z.record(z.string(), OptionKey), segments: z.array(ListenSegment) });
+export const ListenScriptQuestion = z.object({ id: ContentId, hash: Hash, keys: ListenKeys, segments: z.array(ListenSegment) });
 export type ListenScriptQuestion = z.infer<typeof ListenScriptQuestion>;
 
 export const ListenScriptResponse = z.object({
@@ -134,16 +152,25 @@ export const ListenManifestVoice = z.discriminatedUnion('voice', [
   }),
 ]);
 
-/** A sentence's place in the note and its time in each voice's section file. `line`: words we wrote (no range). */
-export const ListenManifestSentence = z.object({
-  id: z.string().min(1),
-  block: ContentId,
-  part: ContentId.optional(),
-  cell: z.number().int().nonnegative().optional(),
-  range: CharRange.optional(),
-  line: z.literal(true).optional(),
-  at: perVoice(MsSpan),
-});
+/**
+ * A sentence's place in the note and its time in each voice's section file. `line`: words we wrote (no range).
+ * `reveals` / `reveal`: a case's reveal, held as `RevealMark` says (never on a line).
+ */
+export const ListenManifestSentence = z
+  .object({
+    id: z.string().min(1),
+    block: ContentId,
+    part: ContentId.optional(),
+    cell: z.number().int().nonnegative().optional(),
+    range: CharRange.optional(),
+    line: z.literal(true).optional(),
+    ...RevealMark,
+    at: perVoice(MsSpan),
+  })
+  .superRefine((x, ctx) => {
+    oneRevealMark(x, ctx);
+    if (x.line && (x.reveals !== undefined || x.reveal)) ctx.addIssue({ code: 'custom', path: ['line'], message: 'a reveal is the note’s words, not a line' });
+  });
 
 /**
  * Where the app pauses (screen on) to run a check or act on a media block: `at` is the time in the section file.
@@ -151,7 +178,7 @@ export const ListenManifestSentence = z.object({
  * its question file is recorded in that voice; without it the app shows the check on screen.
  */
 export const ListenCue = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('check'), block: ContentId, questionId: ContentId, keys: z.record(z.string(), OptionKey), at: perVoice(Ms), clip: perVoice(ListenClip).optional() }),
+  z.object({ kind: z.literal('check'), block: ContentId, questionId: ContentId, keys: ListenKeys, at: perVoice(Ms), clip: perVoice(ListenClip).optional() }),
   z.object({ kind: z.literal('media'), block: ContentId, media: z.enum(['video', 'lesson']), durationSec: z.number().int().positive(), playable: z.boolean(), at: perVoice(Ms) }),
 ]);
 

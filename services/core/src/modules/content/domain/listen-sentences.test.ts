@@ -24,6 +24,14 @@ describe('Listen: the sentence split', () => {
   it('a single letter with a dot is an initial or a genus, not an end', () => {
     expect(cut('S. Aureus is the commonest. E. coli is rare.')).toEqual(['S. Aureus is the commonest.', 'E. coli is rare.']);
     expect(cut('C. difficile follows antibiotics.')).toEqual(['C. difficile follows antibiotics.']);
+    expect(cut('As J. Smith wrote. Then stop.')).toEqual(['As J. Smith wrote.', 'Then stop.']);
+  });
+
+  it('a single capital named by the word before it ends a sentence: vitamin K, hepatitis B, group A (review L1)', () => {
+    expect(cut('Give vitamin K. Then check INR.')).toEqual(['Give vitamin K.', 'Then check INR.']);
+    expect(cut('Hepatitis B. It spreads by blood.')).toEqual(['Hepatitis B.', 'It spreads by blood.']);
+    expect(cut('Think of group A. Strep is the cause.')).toEqual(['Think of group A.', 'Strep is the cause.']);
+    expect(cut('Give vitamin K. aureus is not a word here.')).toEqual(['Give vitamin K. aureus is not a word here.']);
   });
 
   it('ends at a sentence-ending abbreviation like "etc." or "min." when a capital follows', () => {

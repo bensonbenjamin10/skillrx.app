@@ -11,7 +11,7 @@ const depthWord = (d: string | null) => (d === null ? 'every block (a segment th
 function itemRow(section: string, i: ListenItem): string[] {
   switch (i.kind) {
     case 'sentence':
-      return [section, i.id, i.range ? 'Note' : 'Note, composed', i.spoken];
+      return [section, i.id, `${i.range ? 'Note' : 'Note, composed'}${i.reveals ? `, held until ${i.reveals} is answered` : i.reveal ? ', a reveal' : ''}`, i.spoken];
     case 'line':
       return [section, i.id, 'Our line', i.spoken];
     case 'check':

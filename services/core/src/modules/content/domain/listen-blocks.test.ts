@@ -1,7 +1,7 @@
 import { Block, BLOCK_TYPES, type BlockInput, type ListenItem } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { selectedLine } from './grounding-places';
-import { type BlockContext, blockItems, LISTEN_TABLE_ROWS_MAX, spokenLength } from './listen-blocks';
+import { type BlockContext, blockItems, LISTEN_REVEAL_CUE, LISTEN_TABLE_ROWS_MAX, spokenLength } from './listen-blocks';
 import { LISTEN_LEXICON } from './listen-lexicon';
 
 const sha = (c: string) => c.repeat(64);
@@ -111,6 +111,8 @@ describe('Listen: what each block says', () => {
     expect(spoken(items({ type: 'trap', id: 't2', title: 'Where people go wrong: the Widal', content: 'One titre.' }))).toEqual(['Where people go wrong: the Widal.', 'One titre.']);
     expect(spoken(items({ type: 'trap', id: 't3', content: 'No title.' }))).toEqual(['Where people go wrong.', 'No title.']);
     expect(spoken(items(EXAMPLES.india))).toEqual(['India versus the textbook.', 'Rule out malaria first.']);
+    // Under a heading that already says it, the line is not said again (review L5).
+    expect(spoken(items(EXAMPLES.india, { ...ctx, sectionTitle: 'India vs the textbook' }))).toEqual(['Rule out malaria first.']);
     expect(items(EXAMPLES.trap)[1]).not.toHaveProperty('range');
     expect(items(EXAMPLES.pearl)[0]).toEqual({ kind: 'line', id: 'b-pearl:L1', block: 'b-pearl', spoken: 'Pearl.' });
   });
@@ -155,12 +157,28 @@ describe('Listen: what each block says', () => {
 
   it('case: title, presentation, each step’s prompt, its check, then its reveal; only the first prompt carries a range', () => {
     const xs = items(EXAMPLES.case);
-    expect(spoken(xs)).toEqual(['A farmer with fever.', 'A 40-year-old has fever for 4 weeks.', 'What do you look for?', '[check]', 'An eschar in the axilla.', 'What next?', 'Doxycycline.']);
+    expect(spoken(xs)).toEqual(['A farmer with fever.', 'A 40-year-old has fever for 4 weeks.', 'What do you look for?', '[check]', 'An eschar in the axilla.', 'What next?', LISTEN_REVEAL_CUE, 'Doxycycline.']);
     expect(xs[2]).toMatchObject({ id: 'b-case#s1:1', part: 's1', range: [0, 21] });
     expect(xs[3]).toEqual({ kind: 'check', block: 'b-case', questionId: 'q-one', keys: { '1': 'A', '2': 'B', '3': 'C' } });
     expect(xs[4]).toMatchObject({ id: 'b-case#s1:2', part: 's1' });
     expect(xs[4]).not.toHaveProperty('range');
     expect(xs[5]).not.toHaveProperty('range');
+  });
+
+  it('case: a reveal is never said before the doctor’s turn (review M1): held for its check, or after a pause line', () => {
+    const xs = items(EXAMPLES.case);
+    // After a check: marked with the question it waits for, so the app holds it until the check is answered or skipped.
+    expect(xs[4]).toMatchObject({ kind: 'sentence', text: 'An eschar in the axilla.', reveals: 'q-one' });
+    expect(xs[4]).not.toHaveProperty('reveal');
+    // No question: our pause line first, then the reveal, marked so the app can hold it.
+    expect(xs[6]).toMatchObject({ kind: 'line', id: 'b-case:L1', spoken: 'Think about it, then listen on.' });
+    expect(xs[7]).toMatchObject({ kind: 'sentence', text: 'Doxycycline.', reveal: true });
+    // Prompts and the presentation are never marked.
+    for (const i of xs.slice(0, 3)) expect(i).not.toHaveProperty('reveals');
+    // A question the note does not have asks nothing, so its reveal is held like a step with no question.
+    const lost = items({ ...EXAMPLES.case, id: 'b-case2', steps: [{ id: 's9', prompt: 'And now?', questionId: 'q-none', reveal: 'Biopsy.' }] });
+    expect(spoken(lost).slice(-2)).toEqual([LISTEN_REVEAL_CUE, 'Biopsy.']);
+    expect(lost.at(-1)).toMatchObject({ reveal: true });
   });
 
   it('question: a check with the numbers a doctor may say for the letters on screen; an unknown question says nothing', () => {

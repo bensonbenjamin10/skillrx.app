@@ -151,4 +151,58 @@ describe('Listen: the phrases and the "Rx" check', () => {
     expect(allItems(s).find((i) => 'id' in i && i.id === 'b-fuo-gca:1')).toMatchObject({ text: 'Ask Rx when unsure.', spoken: 'Ask Rex when unsure.' });
     expect(rxSaid(pilot('fever-of-unknown-origin'), build(pilot('fever-of-unknown-origin')))).toEqual([]);
   });
+
+  it('lists "RX" and "rx" too, and a lesson title our line says (review L2, L3)', () => {
+    const doc = structuredClone(pilot('fever-of-unknown-origin'));
+    const b = doc.blocks.find((x) => x.id === 'b-fuo-gca')!;
+    if (b.type !== 'text') throw new Error('fixture');
+    b.content = [{ text: 'Write the RX. Then the rx again. SkillRx is fine.' }];
+    const lesson = doc.blocks.find((x) => x.type === 'active-lesson');
+    if (lesson?.type === 'active-lesson') lesson.title = 'Rx for FUO';
+    const s = build(doc);
+    const said = rxSaid(doc, s);
+    expect(said).toEqual(expect.arrayContaining(['b-fuo-gca:1', 'b-fuo-gca:2']));
+    expect(said).not.toContain('b-fuo-gca:3');
+    if (lesson) expect(said).toContain(`${lesson.id}:L1`);
+  });
+});
+
+describe('Listen: a case never says its answer before the doctor’s turn (review M1)', () => {
+  const doc = pilot('diabetic-ketoacidosis');
+  const items = allItems(build(doc));
+  const cases = doc.blocks.filter((b) => b.type === 'case');
+
+  it('diabetic-ketoacidosis: every reveal is marked, after its check or after the pause line, and nothing else is', () => {
+    expect(cases.length).toBeGreaterThan(0);
+    let held = 0;
+    let paused = 0;
+    for (const c of cases) {
+      if (c.type !== 'case') continue;
+      const xs = items.filter((i) => i.block === c.id);
+      for (const step of c.steps) {
+        const reveal = xs.filter((i) => i.kind === 'sentence' && i.part === step.id && (i.reveals || i.reveal));
+        expect(reveal.length, step.id).toBeGreaterThan(0);
+        const first = xs.indexOf(reveal[0]!);
+        const before = xs[first - 1]!;
+        if (step.questionId) {
+          held++;
+          expect(before).toMatchObject({ kind: 'check', questionId: step.questionId });
+          for (const r of reveal) expect(r).toMatchObject({ reveals: step.questionId });
+        } else {
+          paused++;
+          expect(before).toMatchObject({ kind: 'line', spoken: 'Think about it, then listen on.' });
+          for (const r of reveal) expect(r).toMatchObject({ reveal: true });
+        }
+        // The prompt is not marked: it is said before the doctor's turn, as the reader shows it.
+        for (const i of xs) if (i.kind === 'sentence' && i.part === step.id && !reveal.includes(i)) expect(i.reveals ?? i.reveal).toBeUndefined();
+      }
+    }
+    expect(held).toBeGreaterThan(0);
+    // "What comes first?" no longer runs straight into "One litre of isotonic crystalloid…".
+    const fluid = items.findIndex((i) => i.kind === 'sentence' && i.text.startsWith('One litre of isotonic crystalloid'));
+    expect(fluid).toBeGreaterThan(0);
+    const it0 = items[fluid]!;
+    expect(it0.kind === 'sentence' && (it0.reveals !== undefined || it0.reveal === true)).toBe(true);
+    expect(paused + held).toBeGreaterThan(1);
+  });
 });

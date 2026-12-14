@@ -23,7 +23,8 @@ export const LISTEN_RECORDING_VERSION = 1;
 export const LISTEN_PHRASES = {
   right: 'Right.',
   yes: 'Yes.',
-  sayNumber: 'Say the number, or tap.',
+  // v2 L1: a doctor may say the letter, the number or "option two"; the letter is what the screen shows.
+  sayLetter: 'Say the letter, or tap.',
   notCaught: "I didn't catch that.",
   watchLater: 'Added to Watch later.',
   fiveLeft: 'Five minutes of free listening left.',
@@ -139,7 +140,7 @@ export function buildListenScript(doc: TopicDocument, opts: ScriptOptions): List
   const options = new Map(doc.questions.map((q) => [q.id, q.options] as const));
   const depths: Depth[] = [null, ...doc.topic.segments.map((s) => s.segment)];
   const sections: ListenSection[] = sectionsOf(doc).map((s) => {
-    const ctx = { lex, sectionNumber: s.number, options, videoHost: opts.videoHost ?? (() => undefined) };
+    const ctx = { lex, sectionNumber: s.number, sectionTitle: s.title, options, videoHost: opts.videoHost ?? (() => undefined) };
     const said = s.blocks.map((b) => ({ b, items: blockItems(b, ctx) }));
     const variants: ListenVariant[] = [];
     for (const depth of depths) {
@@ -171,11 +172,23 @@ export function buildListenScript(doc: TopicDocument, opts: ScriptOptions): List
 /** The variant of a section a doctor at `depth` hears (see `depthIn`). */
 export const variantAt = (s: ListenSection, depth: Depth): ListenVariant => s.variants.find((v) => v.depths.includes(depth)) ?? s.variants[0]!;
 
-const RX = /(?<![\p{L}\p{N}])Rx(?![\p{L}\p{N}])/u;
-/** Where the note itself writes "Rx" (always said "Rex"): sentence ids, and `question:<id>` for a question's words. */
+/** "Rx" as a whole word in any case ("Rx", "RX", "rx"): the lexicon says each "Rex"; a person checks each place. */
+const RX = /(?<![\p{L}\p{N}])rx(?![\p{L}\p{N}])/iu;
+/** The note's words that a line of ours says: an active lesson's title ("There's a short lesson here: <title>."). */
+const titleOf = (b: TopicDocument['blocks'][number] | undefined): string => (b?.type === 'active-lesson' ? b.title : '');
+/**
+ * Where the note itself writes "Rx" in any case (always said "Rex"): sentence ids, a line's id when it says a block's
+ * title, and `question:<id>` for a question's words.
+ */
 export function rxSaid(doc: TopicDocument, script: ListenScript): string[] {
   const ids = new Set<string>();
-  for (const s of script.sections) for (const v of s.variants) for (const i of v.items) if (i.kind === 'sentence' && RX.test(i.text)) ids.add(i.id);
+  const blocks = new Map(doc.blocks.map((b) => [b.id, b] as const));
+  for (const s of script.sections)
+    for (const v of s.variants)
+      for (const i of v.items) {
+        if (i.kind === 'sentence' && RX.test(i.text)) ids.add(i.id);
+        if (i.kind === 'line' && RX.test(titleOf(blocks.get(i.block)))) ids.add(i.id);
+      }
   for (const q of script.questions) {
     const src = doc.questions.find((x) => x.id === q.id);
     const words = src ? [join(src.stem), ...src.options.map((o) => join(o.text)), ...Object.values(src.explanation.whyYourPickFeltRight).map((w) => join(w ?? [])), join(src.explanation.whyRight)] : [];

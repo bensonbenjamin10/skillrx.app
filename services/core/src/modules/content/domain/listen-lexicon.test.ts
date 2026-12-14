@@ -9,6 +9,16 @@ describe('Listen: the pronunciation lexicon', () => {
     expect(say("Rx's answer, and Rx.")).toBe("Rex's answer, and Rex.");
     expect(say('SkillRx walks it with you.')).toBe('Skill Rex walks it with you.');
     expect(say('RxAnchor and Rxn stay as they are; so does TRx.')).toBe('RxAnchor and Rxn stay as they are; so does TRx.');
+    expect(say('RX, rx and Rx.')).toBe('Rex, Rex and Rex.');
+  });
+
+  it('an arrow, a chain of numbers and a capital "E.g." (review L4)', () => {
+    expect(say('Fever -> rash -> shock.')).toBe('Fever leads to rash leads to shock.');
+    expect(say('x > 3 and y → z.')).toBe('x more than 3 and y leads to z.');
+    expect(say('The 1-2-3 rule; on 2026-12-14.')).toBe('The 1-2-3 rule; on 2026-12-14.');
+    expect(say('pH 7.0-7.2, 12–15 days.')).toBe('pH 7.0 to 7.2, 12 to 15 days.');
+    expect(say('E.g. Malaria.')).toBe('For example Malaria.');
+    expect(say('10 mg/kg/day, then 5 mg/kg.')).toBe('10 milligrams per kilogram a day, then 5 milligrams per kilogram.');
   });
 
   it('says ranges, signs and units the way a doctor says them', () => {

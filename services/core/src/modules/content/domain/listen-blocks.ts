@@ -23,6 +23,8 @@ export interface BlockContext {
   lex: CompiledLexicon;
   /** A level-1 heading's number in the note (1, 2, …), as the reader numbers sections. */
   sectionNumber: number;
+  /** The section's title (its level-1 heading without the number), or the note's title for the opening. */
+  sectionTitle?: string;
   /** The note's questions' options, in screen order, by question id. */
   options: ReadonlyMap<string, ReadonlyArray<{ key: OptionKey }>>;
   /** The host of a pinned video, by its manifest sha256 (`cloudflare-stream`, `vimeo`, `youtube`); unknown: not playable. */
@@ -56,6 +58,15 @@ interface At {
   cell?: number;
 }
 
+/** A case reveal's mark (review M1): held until its question is answered, or after a pause line. */
+type Mark = { reveals: string } | { reveal: true } | Record<string, never>;
+
+/** Said just before a case reveal whose step asks no question, so the doctor has a moment before the answer. */
+export const LISTEN_REVEAL_CUE = 'Think about it, then listen on.';
+
+/** A section headed "India vs the textbook" has already said what each India block's line would say. */
+const INDIA_HEADING = /\bindia\s+(?:vs\.?|versus)\s+the\s+textbook\b/i;
+
 /** Collects one block's items, numbering its sentences per anchor and its lines per block. */
 class Say {
   readonly items: ListenItem[] = [];
@@ -73,7 +84,7 @@ class Say {
     return `${key}:${n}`;
   }
 
-  private sentence(at: At, text: string, range: [number, number] | null, prefix = '') {
+  private sentence(at: At, text: string, range: [number, number] | null, prefix = '', mark: Mark = {}) {
     const spoken = stop(speak(`${prefix}${text}`, this.lex));
     if (!hasWords(text)) return;
     this.items.push({
@@ -85,6 +96,7 @@ class Say {
       ...(range ? { range } : {}),
       text,
       spoken,
+      ...mark,
     });
   }
 
@@ -95,8 +107,8 @@ class Say {
   /** A piece's length as the voice gets it: after the lexicon. */
   private readonly size = (t: string, from: number, to: number) => speak(t.slice(from, to), this.lex).length;
 
-  words(text: string, at: At, anchored: boolean, prefix = '') {
-    listenRanges(text, LISTEN_SENTENCE_MAX, this.size).forEach(([from, to], i) => this.sentence(at, text.slice(from, to), anchored ? [from, to] : null, i === 0 ? prefix : ''));
+  words(text: string, at: At, anchored: boolean, prefix = '', mark: Mark = {}) {
+    listenRanges(text, LISTEN_SENTENCE_MAX, this.size).forEach(([from, to], i) => this.sentence(at, text.slice(from, to), anchored ? [from, to] : null, i === 0 ? prefix : '', mark));
   }
 
   /** A sentence we composed from the note's words: no range; split at its clauses when long. */
@@ -152,7 +164,7 @@ export function blockItems(b: Block, ctx: BlockContext): ListenItem[] {
       say.words(join(b.content), {}, true);
       break;
     case 'india':
-      say.line('India versus the textbook.');
+      if (!INDIA_HEADING.test(ctx.sectionTitle ?? '')) say.line('India versus the textbook.');
       say.words(join(b.content), {}, true);
       break;
     case 'mnemonic':
@@ -181,8 +193,13 @@ export function blockItems(b: Block, ctx: BlockContext): ListenItem[] {
       b.steps.forEach((s, i) => {
         // Only the first step's prompt is a text the reader's anchor can cut (as Ask Rx and highlights read a case).
         say.words(join(s.prompt), { part: s.id }, i === 0);
-        if (s.questionId) say.check(s.questionId, ctx);
-        say.words(join(s.reveal), { part: s.id }, false);
+        // The reader hides a reveal until the doctor asks (CaseView); Listen holds it the same way (review M1): after its
+        // question's check, marked so the app waits for the answer, or after a pause line when the step asks nothing.
+        const reveal = join(s.reveal);
+        const asked = s.questionId !== undefined && ctx.options.has(s.questionId);
+        if (asked) say.check(s.questionId!, ctx);
+        else if (hasWords(reveal)) say.line(LISTEN_REVEAL_CUE);
+        say.words(reveal, { part: s.id }, false, '', asked ? { reveals: s.questionId! } : { reveal: true });
       });
       break;
     case 'question':
