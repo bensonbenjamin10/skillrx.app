@@ -7,14 +7,15 @@ export const anchorKey = (a: { topicSlug: string; kind: string; anchorId: string
 /**
  * Where a doctor stands on each question: their latest counted answer to it, warm-up or in the note (the rule the
  * margin marks follow). Keyed by `anchorKey` of the question. A question with no counted answer is not in the map;
- * practice answers are never counted, so they do not move it.
+ * practice answers are never counted, so they do not move it. Two answers with one time: the later in the list wins,
+ * and the list comes oldest first (by time answered, then time stored), as the margin's list does.
  */
 export function standings(answers: readonly CountedAnswer[]): Map<string, 'right' | 'wrong'> {
   const latest = new Map<string, CountedAnswer>();
   for (const a of answers) {
     const key = anchorKey({ topicSlug: a.topicSlug, kind: 'question', anchorId: a.questionId });
     const seen = latest.get(key);
-    if (!seen || a.answeredAt.getTime() > seen.answeredAt.getTime()) latest.set(key, a);
+    if (!seen || a.answeredAt.getTime() >= seen.answeredAt.getTime()) latest.set(key, a);
   }
   return new Map([...latest].map(([key, a]) => [key, a.correct ? 'right' : 'wrong']));
 }

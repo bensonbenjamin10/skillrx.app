@@ -89,8 +89,8 @@ export class SearchService {
     if (hits.length) {
       try {
         standing = standings(await this.attempts.countedIn(doctorId, [...new Set(hits.map((h) => h.topic.slug))]));
-      } catch {
-        log.warn('SEARCH_STANDING_FAILED', 'her answers could not be read for the questions found; the rows say not tried');
+      } catch (e) {
+        log.warn('SEARCH_STANDING_FAILED', 'her answers could not be read for the questions found; the rows say not tried', { error: e instanceof Error ? e.name : 'unknown' });
       }
     }
     return (h) => ({ ...h, standing: standing.get(anchorKey({ topicSlug: h.topic.slug, kind: 'question', anchorId: h.questionId })) ?? 'notTried' });
