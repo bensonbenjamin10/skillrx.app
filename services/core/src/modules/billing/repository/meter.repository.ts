@@ -1,10 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Db, DbHandle } from '@skillrx/db';
-import { meterBeats, meterCredits, meterDays, meterStops } from '@skillrx/db/schema/billing';
-import { and, desc, eq, gt, lte, sql } from 'drizzle-orm';
+import { meterBeats, meterCredits, meterDays, meterListenSpans, meterStops } from '@skillrx/db/schema/billing';
+import { and, asc, count, desc, eq, gt, inArray, lt, lte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { BeatDecision, Charge, DayOpening, StoredDay, StoredStop } from '../domain/model';
-import type { BeatOutcome, MeterStore } from './meter';
+import { countSpan, SPANS_PER_DAY } from '../domain/listened';
+import { remaining } from '../domain/meter';
+import type { BeatDecision, Charge, DayOpening, PreparedSpan, SpanResult, StoredDay, StoredStop } from '../domain/model';
+import type { BeatOutcome, ListenedOutcome, MeterStore } from './meter';
+import { MAX_LISTEN_SPAN_SECONDS } from '@skillrx/contracts';
 import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
@@ -78,6 +81,7 @@ export class DrizzleMeterStore implements MeterStore {
           dayId: running.id,
           topicSlug: charge.topicSlug,
           blockId: beat.blockId,
+          mode: beat.mode,
           claimedSeconds: charge.claimedSeconds,
           countedSeconds: d.counted,
           receivedAt: now,
@@ -96,6 +100,102 @@ export class DrizzleMeterStore implements MeterStore {
     });
   }
 
+  listened(
+    doctorId: string,
+    spans: readonly PreparedSpan[],
+    dayFor: (t: Date, prev: { startsAt: Date; endsAt: Date } | null, next: { startsAt: Date } | null) => DayOpening | null,
+    now: Date,
+  ): Promise<ListenedOutcome> {
+    return this.handle.db.transaction(async (tx): Promise<ListenedOutcome> => {
+      await tx.execute(sql`select pg_advisory_xact_lock(${METER_LOCK}, hashtext(${doctorId}))`);
+      const ids = spans.map((s) => s.id);
+      const seen = ids.length
+        ? await tx.select({ id: meterListenSpans.id, doctorId: meterListenSpans.doctorId, counted: meterListenSpans.countedSeconds }).from(meterListenSpans).where(inArray(meterListenSpans.id, ids))
+        : [];
+      if (seen.some((r) => r.doctorId !== doctorId)) return { kind: 'foreign' };
+      const kept = new Map(seen.map((r) => [r.id, r.counted]));
+      const results: SpanResult[] = [];
+      let crossedToday = false;
+      for (const span of [...spans].sort((a, b) => a.start.getTime() - b.start.getTime())) {
+        const done = (r: Omit<SpanResult, 'spanId'>) => results.push({ spanId: span.id, ...r });
+        if (kept.has(span.id)) {
+          done({ outcome: 'replayed', countedSeconds: kept.get(span.id)!, reason: null });
+          continue;
+        }
+        const day = (await currentDay(tx, doctorId, span.start)) ?? (await this.backDay(tx, doctorId, span.start, dayFor));
+        if (!day) {
+          done({ outcome: 'dropped', countedSeconds: 0, reason: 'no_day' });
+          continue;
+        }
+        const [n] = await tx.select({ n: count() }).from(meterListenSpans).where(eq(meterListenSpans.dayId, day.id));
+        if (Number(n?.n ?? 0) >= SPANS_PER_DAY) {
+          done({ outcome: 'dropped', countedSeconds: 0, reason: 'too_many' });
+          continue;
+        }
+        const end = new Date(span.start.getTime() + span.seconds * 1000);
+        // Another span can cover this one only if it started at most a span's length before it.
+        const others = await tx
+          .select({ start: meterListenSpans.startedAt, seconds: meterListenSpans.seconds })
+          .from(meterListenSpans)
+          .where(and(eq(meterListenSpans.doctorId, doctorId), gt(meterListenSpans.startedAt, new Date(span.start.getTime() - MAX_LISTEN_SPAN_SECONDS * 1000)), lt(meterListenSpans.startedAt, end)));
+        const left = remaining(day);
+        const c = countSpan({ start: span.start, end }, span.seconds, others.map((o) => ({ start: o.start, end: new Date(o.start.getTime() + o.seconds * 1000) })), left);
+        await tx.insert(meterListenSpans).values({
+          id: span.id,
+          doctorId,
+          dayId: day.id,
+          topicSlug: span.topicSlug,
+          blockId: span.blockId,
+          startedAt: span.start,
+          seconds: span.seconds,
+          countedSeconds: c.counted,
+          receivedAt: now,
+        });
+        if (c.counted > 0) {
+          // The cursor moves to the span's end, so a beat right after it does not count the same minutes again.
+          await tx
+            .update(meterDays)
+            .set({ usedSeconds: sql`${meterDays.usedSeconds} + ${c.counted}`, lastBeatAt: sql`greatest(${meterDays.lastBeatAt}, ${end.toISOString()}::timestamptz)` })
+            .where(eq(meterDays.id, day.id));
+          const today = day.startsAt <= now && now < day.endsAt;
+          if (today && left - c.counted === 0) {
+            crossedToday = true;
+            await tx
+              .insert(meterStops)
+              .values({ dayId: day.id, topicSlug: span.topicSlug, doctorId, blockId: span.stopAt.blockId, blockIndex: span.stopAt.blockIndex })
+              .onConflictDoNothing();
+          }
+        }
+        done({ outcome: 'counted', countedSeconds: c.counted, reason: c.reason });
+      }
+      const order = new Map(ids.map((id, i) => [id, i]));
+      return { kind: 'done', results: results.sort((a, b) => order.get(a.spanId)! - order.get(b.spanId)!), crossedToday };
+    });
+  }
+
+  /** A day for a span from a gap between stored days (domain/day.ts `dayContaining`), opened with its free credit. */
+  private async backDay(
+    tx: Tx,
+    doctorId: string,
+    t: Date,
+    dayFor: (t: Date, prev: { startsAt: Date; endsAt: Date } | null, next: { startsAt: Date } | null) => DayOpening | null,
+  ): Promise<StoredDay | null> {
+    const [prev] = await tx
+      .select({ startsAt: meterDays.startsAt, endsAt: meterDays.endsAt })
+      .from(meterDays)
+      .where(and(eq(meterDays.doctorId, doctorId), lte(meterDays.endsAt, t)))
+      .orderBy(desc(meterDays.endsAt))
+      .limit(1);
+    const [next] = await tx
+      .select({ startsAt: meterDays.startsAt })
+      .from(meterDays)
+      .where(and(eq(meterDays.doctorId, doctorId), gt(meterDays.startsAt, t)))
+      .orderBy(asc(meterDays.startsAt))
+      .limit(1);
+    const opening = dayFor(t, prev ?? null, next ?? null);
+    return opening ? this.insertDay(tx, doctorId, opening) : null;
+  }
+
   /** Opens the doctor's next day with its free credit (under the doctor's lock, so once). */
   private async openDay(tx: Tx, doctorId: string, open: (last: { startsAt: Date; endsAt: Date } | null) => DayOpening): Promise<StoredDay> {
     const [last] = await tx
@@ -104,7 +204,10 @@ export class DrizzleMeterStore implements MeterStore {
       .where(eq(meterDays.doctorId, doctorId))
       .orderBy(desc(meterDays.endsAt))
       .limit(1);
-    const { window, freeSeconds } = open(last ?? null);
+    return this.insertDay(tx, doctorId, open(last ?? null));
+  }
+
+  private async insertDay(tx: Tx, doctorId: string, { window, freeSeconds }: DayOpening): Promise<StoredDay> {
     const [d] = await tx
       .insert(meterDays)
       .values({ doctorId, localDate: window.localDate, timezone: window.timezone, startsAt: window.startsAt, endsAt: window.endsAt })

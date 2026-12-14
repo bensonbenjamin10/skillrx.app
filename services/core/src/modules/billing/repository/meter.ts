@@ -1,4 +1,4 @@
-import type { BeatDecision, Charge, DayOpening, StoredDay, StoredStop } from '../domain/model';
+import type { BeatDecision, Charge, DayOpening, PreparedSpan, SpanResult, StoredDay, StoredStop } from '../domain/model';
 
 /** `recorded` with the day after the charge; a beat's `replayed` (the caller's own id again) and `foreign` change nothing. */
 export type BeatOutcome = { kind: 'recorded'; day: StoredDay } | { kind: 'replayed' | 'foreign' };
@@ -23,5 +23,20 @@ export interface MeterStore {
     decide: (day: StoredDay) => BeatDecision,
     now: Date,
   ): Promise<BeatOutcome>;
+  /**
+   * Offline listening spans (R1-25 P4), under the same lock as beats so a beat and a span never count at once, in one
+   * transaction: a span id of another doctor is `foreign` and nothing is written; a span already kept is `replayed`;
+   * otherwise each (in order of its start) is charged to the stored day that holds its start, or to the day `dayFor`
+   * fits there (opened with its free credit; null drops the span), never for time another span of the doctor covers
+   * and never past the day's allowance. A span that uses up the day running at `now` records the stop in its topic.
+   */
+  listened(
+    doctorId: string,
+    spans: readonly PreparedSpan[],
+    dayFor: (t: Date, prev: { startsAt: Date; endsAt: Date } | null, next: { startsAt: Date } | null) => DayOpening | null,
+    now: Date,
+  ): Promise<ListenedOutcome>;
 }
+/** `done` with each span's result and whether one used up today; `foreign` when a span id is another doctor's. */
+export type ListenedOutcome = { kind: 'done'; results: SpanResult[]; crossedToday: boolean } | { kind: 'foreign' };
 export const METER_STORE = Symbol('METER_STORE');

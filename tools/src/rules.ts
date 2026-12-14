@@ -301,8 +301,9 @@ export function resolveRel(fromPath: string, spec: string): string {
 export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
-  // Size budgets apply to source, not to generated JSON snapshots; the migration rule reads the snapshots.
-  const snapshot = (f: SourceFile) => f.path.endsWith('.json') && f.path.includes('/drizzle/meta/') && !f.path.endsWith('_journal.json');
+  // Size budgets apply to source, not to drizzle's generated metadata (the snapshots and, ADR-0029, the journal, which
+  // grows a few lines with every migration); the migration rule still reads both.
+  const snapshot = (f: SourceFile) => f.path.endsWith('.json') && f.path.includes('/drizzle/meta/');
   const all = [...files.filter((f) => !snapshot(f)).flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];
   return all.filter((v) => !ALLOWLIST.some((a) => a.rule === v.rule && a.path === v.path));
 }

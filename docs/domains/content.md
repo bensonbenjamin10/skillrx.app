@@ -369,7 +369,11 @@ Listen reads a published note aloud, section by section, from audio recorded at 
 sentence being said (server plan and its review: project files `skillrx/design/reviews/listen/server-plan.md`, its
 "v2 (after the review)" section wins, and `server-plan-review.md`; decision: ADR-0028). Built in parts P1 to P7 (plan
 §v2.9). **Built so far: P1, the script, pure; P2a, the recorder and the manifest with the local dev voice; P2b, the
-Google Standard voice and signed bucket links (reviewed, PR 190; gated before production, see "Gates before production").** The Standard voice is bound only where its key and
+Google Standard voice and signed bucket links (reviewed, PR 190; gated before production, see "Gates before production");
+P4, listening on the meter and offline spans (billing; review pending): `billing.md`, "Listening".** The manifest is
+not metered (the meter counts time, not access); the time a doctor listens is counted by billing from listen beats and
+offline spans, and the stop at the limit (`TopicMeter.stopBlockId`, block or section end by `listenStop`) uses this
+note's level-1 headings as sections, the same as the script's sections. The Standard voice is bound only where its key and
 voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailable` everywhere.
 
 - **One builder** (`domain/listen-script.ts`, `listen-blocks.ts`, `listen-sentences.ts`, `listen-lexicon.ts`): the

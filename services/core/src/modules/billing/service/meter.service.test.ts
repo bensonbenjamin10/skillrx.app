@@ -10,6 +10,8 @@ import { ReadingAccessService } from './reading-access.service';
 
 const DOC = '00000000-0000-4000-8000-000000000001';
 const BLOCKS = ['b1', 'b2', 'b3', 'b4', 'b5'];
+/** Two sections: b1–b3 and b4–b5 (b1 and b4 are level-1 headings). */
+const SECTIONS = ['b1', 'b4'];
 
 /** An in-memory store with the repository's semantics (one day at a time, beats once by id, one stop per topic). */
 class FakeStore implements MeterStore {
@@ -38,19 +40,22 @@ class FakeStore implements MeterStore {
     if (r.stop && !this.stops.has(`${day.id}/${b.topicSlug}`)) this.stops.set(`${day.id}/${b.topicSlug}`, { topicSlug: b.topicSlug, ...b.stopAt });
     return { kind: 'recorded', day };
   }
+  async listened(): Promise<never> {
+    throw new Error('offline spans are tested against Postgres (listen-meter.integration.test.ts)');
+  }
 }
 
-function setup(plan: ActiveEntitlement | null = null, on: { store?: FakeStore; dayStartsAtHour?: number } = {}) {
+function setup(plan: ActiveEntitlement | null = null, on: { store?: FakeStore; dayStartsAtHour?: number; listenStop?: 'block' | 'section' } = {}) {
   const store = on.store ?? new FakeStore();
   const ents = { active: async () => plan } as Pick<Entitlements, 'active'> as Entitlements;
   const taster = { isTaster: (s: string) => s === 'taster' } as unknown as TasterService;
   const zones = { zoneOf: async () => 'Asia/Kolkata' } as unknown as DoctorZoneService;
-  const keys = { liveKey: async (slug: string) => (slug === 'gone' ? null : { blockIds: BLOCKS }) } as unknown as AnswerKeyService;
+  const keys = { liveKey: async (slug: string) => (slug === 'gone' ? null : { blockIds: BLOCKS, sectionIds: SECTIONS }) } as unknown as AnswerKeyService;
   // How far learning holds the doctor reached, per topic (the READING_PLACES port).
   const reached = new Map<string, string>([['topic', 'b3']]);
   const places = { furthestBlockId: async (_d: string, slug: string) => reached.get(slug) ?? null };
   const base = billingConfig(undefined);
-  const config = on.dayStartsAtHour === undefined ? base : { ...base, meter: { ...base.meter, dayStartsAtHour: on.dayStartsAtHour } };
+  const config = { ...base, meter: { ...base.meter, dayStartsAtHour: on.dayStartsAtHour ?? base.meter.dayStartsAtHour, listenStop: on.listenStop ?? base.meter.listenStop } };
   const meter = new MeterService(store, ents, config, taster, zones, keys, places);
   return { store, meter, reached, access: new ReadingAccessService(meter) };
 }
@@ -108,6 +113,58 @@ describe('the meter', () => {
     const { meter } = setup();
     await expect(meter.beat(DOC, { beatId: id(), topicSlug: 'gone', blockId: 'b1', seconds: 30 }, at(1))).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await expect(meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: 'zz', seconds: 30 }, at(1))).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+  });
+});
+
+describe('listening on the meter (R1-25 P4)', () => {
+  const listen = (meter: MeterService, from: number, minutes: number, block: string) =>
+    (async () => {
+      let last;
+      for (let i = 1; i <= minutes * 2; i++) last = await meter.beat(DOC, { beatId: id(), topicSlug: 'topic', blockId: block, seconds: 30, mode: 'listen' }, at(from + i / 2));
+      return last!;
+    })();
+
+  it('listen beats count by clock like reading; the topic meter says when the warning is due and the stop rule', async () => {
+    const { meter, store } = setup();
+    const start = await meter.topicMeter(DOC, 'topic', at(0));
+    expect(start).toMatchObject({ state: 'free', warnInSeconds: 600, listenStop: 'block' });
+    expect(await listen(meter, 0, 4, 'b2')).toMatchObject({ state: 'free', usedSeconds: 240, warnInSeconds: 360 });
+    expect(await listen(meter, 4, 6, 'b2')).toMatchObject({ state: 'lastFive', warnInSeconds: 0 });
+    expect(store.beats.size).toBe(20);
+  });
+
+  it('block rule (the default): listening stops at the end of the block playing, as reading does', async () => {
+    const { meter } = setup();
+    expect(await listen(meter, 0, 15, 'b2')).toMatchObject({ state: 'limit', usedSeconds: 900, stopBlockId: 'b2', warnInSeconds: 0 });
+  });
+
+  it('section rule (the switch): listening stops at the end of the section playing, and reading does not inherit it', async () => {
+    const { meter } = setup(null, { listenStop: 'section' });
+    expect(await listen(meter, 0, 15, 'b2')).toMatchObject({ state: 'limit', stopBlockId: 'b3', listenStop: 'section' });
+    const reading = setup(null, { listenStop: 'section' });
+    expect(await read(reading.meter, 'topic', 0, 15, 'b2')).toMatchObject({ state: 'limit', stopBlockId: 'b2' });
+  });
+
+  it('the section rule is still capped by reach: a listen beat naming a far block stops at the end of the section reached', async () => {
+    const { meter, reached } = setup(null, { listenStop: 'section' });
+    reached.set('topic', 'b1');
+    expect(await listen(meter, 0, 15, 'b5')).toMatchObject({ state: 'limit', stopBlockId: 'b3' });
+  });
+
+  it('a listen-place save (mode listen) uses the listen rule at the gate; a reading save keeps the block rule', async () => {
+    const { meter, access } = setup(null, { listenStop: 'section' });
+    await read(meter, 'topic', 0, 15, 'b2'); // reading ran out at b2
+    const step = (atBlockId: string, mode?: 'listen') => ({ topicSlug: 'topic', blockIds: BLOCKS, atBlockId, furthestBlockId: 'b2', mode, sectionIds: SECTIONS });
+    await expect(access.record(DOC, step('b3'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+    await expect(access.record(DOC, step('b3', 'listen'), at(16))).resolves.toEqual({ metered: true });
+    await expect(access.record(DOC, step('b4', 'listen'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+  });
+
+  it('the taster and a plan: nothing counted, no warning due', async () => {
+    const { meter } = setup();
+    expect(await meter.topicMeter(DOC, 'taster', at(0))).toMatchObject({ state: 'exempt', warnInSeconds: null });
+    const paid = setup({ plan: 'yearly', periodEnd: at(60 * 24 * 365), source: 'grant', willRenew: false });
+    expect(await listen(paid.meter, 0, 2, 'b2')).toMatchObject({ state: 'unlimited', warnInSeconds: null });
   });
 });
 

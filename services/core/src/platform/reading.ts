@@ -13,6 +13,12 @@ export interface ReadingStep {
   atBlockId: string;
   /** The furthest block the server holds as reached in this topic before this step, if any. */
   furthestBlockId: string | null;
+  /**
+   * `listen` for a listen-place save (R1-25: built by P5): the stop follows billing's listen rule, which may run to the
+   * end of the section (`sectionIds`, the note's level-1 headings, is then needed). Left out: reading's block rule.
+   */
+  mode?: 'read' | 'listen';
+  sectionIds?: readonly string[];
 }
 
 /** The gate's answer: `metered` when this doctor's reading in this topic is counted (no plan, not the taster). */

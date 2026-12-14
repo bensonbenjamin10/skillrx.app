@@ -37,7 +37,26 @@ export interface Charge {
   /** Where free time ends in this topic if this charge uses up the day (capped: domain/meter.ts `stopIndex`). */
   stopAt: BlockAt;
   /** The reader's beat, kept once per id; null for a charge made by a position save or an answer (not stored). */
-  beat: { id: string; blockId: string } | null;
+  beat: { id: string; blockId: string; mode: 'read' | 'listen' } | null;
+}
+
+/** An offline listening span, checked and on the server's clock, ready to charge (R1-25 P4). */
+export interface PreparedSpan {
+  id: string;
+  topicSlug: string;
+  blockId: string;
+  start: Date;
+  seconds: number;
+  /** Where free time ends in the topic if this span uses up today (capped by reach, by the listen rule). */
+  stopAt: BlockAt;
+}
+
+/** What a stored or a new span came to. */
+export interface SpanResult {
+  spanId: string;
+  outcome: 'counted' | 'replayed' | 'dropped';
+  countedSeconds: number;
+  reason: 'no_day' | 'too_many' | 'overlap' | 'over_allowance' | null;
 }
 
 /** What to do with a beat on the day it falls in (decided by the service, applied by the store in one transaction). */
