@@ -61,3 +61,49 @@ describe('PlaceReadService.places', () => {
     expect((await service([text('Short.')], 4).places('n', range))!.places[0]).toEqual({ ok: false });
   });
 });
+
+describe('the blocks a doctor writes on (ink)', () => {
+  const h1 = b({ type: 'heading', id: 'h1', level: 1, text: 'One' });
+  const v3 = [h1, text('Three words here.'), table];
+  const v2 = [h1, text('Two words here.'), list('Read it')];
+  const versions = [
+    { id: 'ver-3', version: 3, status: 'published', signOff: { by: 'd' } },
+    { id: 'ver-2', version: 2, status: 'published', signOff: { by: 'd' } },
+    { id: 'ver-4', version: 4, status: 'draft', signOff: null },
+  ];
+  const docs: Record<string, Block[]> = { 'ver-2': v2, 'ver-4': v3 };
+  const read: string[] = [];
+  const ink = (liveBlocks: Block[] | null) =>
+    new PlaceReadService({
+      live: async () => (liveBlocks ? live(liveBlocks, 3) : null),
+      find: async () => ({ topic: { liveVersionId: 'ver-3' }, versions }),
+      document: async (id: string) => (read.push(id), docs[id] ? { topic: { title: 'N' }, blocks: docs[id], questions: [] } : null),
+    } as unknown as Topics);
+
+  it('gives the live version’s blocks asked for, with their section and the block before; a block it lacks is left out', async () => {
+    const a = (await ink(v3).inkBlocks('n', ['b-t', 'b-k', 'b-gone']))!;
+    expect(a.liveVersion).toBe(3);
+    expect(a.at).toEqual({ version: 3, known: true });
+    expect([...a.blocks.keys()]).toEqual(['b-t', 'b-k']);
+    expect(a.blocks.get('b-k')).toMatchObject({ type: 'table', section: 'h1', after: 'b-t' });
+    expect(a.blocks.get('b-t')!.print).toMatch(/^b1:[0-9a-f]{32}$/);
+    expect((await ink(v3).inkBlocks('n', ['b-t'], 3))!.blocks.get('b-t')).toEqual(a.blocks.get('b-t'));
+  });
+  it('gives an older published version’s blocks, read from that version, with their own prints', async () => {
+    read.length = 0;
+    const a = (await ink(v3).inkBlocks('n', ['b-t', 'b-l', 'b-k'], 2))!;
+    expect(read).toEqual(['ver-2']);
+    expect(a).toMatchObject({ liveVersion: 3, at: { version: 2, known: true } });
+    expect([...a.blocks.keys()]).toEqual(['b-t', 'b-l']);
+    const now = (await ink(v3).inkBlocks('n', ['b-t']))!;
+    expect(a.blocks.get('b-t')!.print).not.toBe(now.blocks.get('b-t')!.print);
+  });
+  it('a version never published (a draft) or never made is not known, and reads no document for the draft', async () => {
+    read.length = 0;
+    for (const v of [4, 9]) expect(await ink(v3).inkBlocks('n', ['b-t'], v)).toEqual({ liveVersion: 3, at: { version: v, known: false }, blocks: new Map() });
+    expect(read).toEqual([]);
+  });
+  it('null when the note is not live', async () => {
+    expect(await ink(null).inkBlocks('n', ['b-t'])).toBeNull();
+  });
+});

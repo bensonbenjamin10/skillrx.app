@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import { decodeInkPoints, encodeInkPoints, INK_POINTS_MAX, INK_POINTS_TEXT_MAX, type InkPoint, inkBounds } from './ink-codec';
+import { InkChangeBody, InkFrame, InkSyncBody, NewInkStroke } from './ink';
+import { SectionNoteBody } from './section-notes';
+
+const PX = inkBounds('px', 600);
+const read = (text: string) => decodeInkPoints(text, PX);
+const b64 = (bytes: number[]) => Buffer.from(bytes).toString('base64url');
+
+describe('the ink points codec', () => {
+  it('is pinned: the app and the server spell one stroke the same way', () => {
+    const stroke = [{ x: 0, y: 0 }, { x: 10, y: -5 }, { x: 125, y: 300 }];
+    // Bytes 01 | 00 00 | 14 09 (+10, -5) | E6 01, E2 04 (+115 = 230, +305 = 610, as varints).
+    expect(encodeInkPoints(stroke)).toBe('AQAAFAnmAeIE');
+    expect(read('AQAAFAnmAeIE')).toEqual({ ok: true, points: stroke });
+  });
+  it('reads back what it wrote, and the same string again (one spelling a stroke)', () => {
+    let seed = 7;
+    const rnd = (n: number) => ((seed = (seed * 1103515245 + 12345) % 2 ** 31), seed % n);
+    for (let t = 0; t < 200; t++) {
+      const pts: InkPoint[] = Array.from({ length: 1 + rnd(400) }, () => ({ x: rnd(12001) - 6000, y: rnd(220001) - 20000 }));
+      const text = encodeInkPoints(pts);
+      expect(text).toMatch(/^[A-Za-z0-9_-]+$/);
+      const back = read(text);
+      expect(back).toEqual({ ok: true, points: pts });
+      if (back.ok) expect(encodeInkPoints(back.points)).toBe(text);
+      expect(text).toBe(b64([...Buffer.from(text, 'base64url')]));
+    }
+  });
+  it('fits 2,000 points at the widest jumps in the text limit; one more point is refused both ways', () => {
+    const far = Array.from({ length: INK_POINTS_MAX }, (_, i) => ({ x: i % 2 ? 12000 : -6000, y: i % 2 ? 200000 : -20000 }));
+    const text = encodeInkPoints(far);
+    expect(text.length).toBeLessThan(INK_POINTS_TEXT_MAX);
+    expect(read(text).ok).toBe(true);
+    expect(() => encodeInkPoints([...far, { x: 0, y: 0 }])).toThrow(RangeError);
+    expect(() => encodeInkPoints([])).toThrow(RangeError);
+    expect(() => encodeInkPoints([{ x: 0.5, y: 0 }])).toThrow(RangeError);
+    const tooMany = b64([1, ...Array.from({ length: (INK_POINTS_MAX + 1) * 2 }, () => 0)]);
+    expect(read(tooMany)).toEqual({ ok: false, why: 'count' });
+  });
+  it('refuses every other spelling', () => {
+    const good = encodeInkPoints([{ x: 3, y: 4 }]);
+    expect(read(good).ok).toBe(true);
+    const spelling: Array<[string, string]> = [
+      ['nothing', ''],
+      ['padding', `${good}=`],
+      ['the other alphabet', good.replace(/.$/, '+')],
+      ['a length base64 never has', `${good}AAAAA`.slice(0, good.length + 1)],
+      ['another format', b64([2, 6, 8])],
+      ['half a point', b64([1, 6])],
+      ['a varint longer than it needs', b64([1, 0x86, 0x00, 8])],
+      ['a varint past four bytes', b64([1, 0x80, 0x80, 0x80, 0x80, 0x01, 0])],
+      ['a continuation with nothing after', b64([1, 6, 0x88])],
+      ['bits past the last byte', b64([1, 6, 8, 2]).slice(0, -1) + 'B'],
+    ];
+    for (const [why, text] of spelling) expect(read(text), why).toEqual({ ok: false, why: 'spelling' });
+    expect(read(b64([1]))).toEqual({ ok: false, why: 'count' });
+  });
+  it('stops at the first point outside the bounds; a picture has its own', () => {
+    expect(read(encodeInkPoints([{ x: 0, y: 0 }, { x: 12001, y: 0 }]))).toEqual({ ok: false, why: 'bounds' });
+    expect(read(encodeInkPoints([{ x: -6001, y: 0 }]))).toEqual({ ok: false, why: 'bounds' });
+    expect(read(encodeInkPoints([{ x: 0, y: 200001 }]))).toEqual({ ok: false, why: 'bounds' });
+    const box = inkBounds('box', 600);
+    expect(decodeInkPoints(encodeInkPoints([{ x: -5000, y: 15000 }]), box).ok).toBe(true);
+    expect(decodeInkPoints(encodeInkPoints([{ x: 15001, y: 0 }]), box)).toEqual({ ok: false, why: 'bounds' });
+  });
+});
+
+const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const frame = { width: 600, textScale: 1.15, platform: 'ios', layout: 3, device: 'tablet' } as const;
+const stroke = (n: number) => ({ id: id(n), block: 'b-definition', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: encodeInkPoints([{ x: 1, y: 2 }]) });
+
+describe('the ink change', () => {
+  it('a change adds with its frame, or erases, hides or keeps; ids are lower-cased', () => {
+    const add = InkChangeBody.parse({ topic: 'fuo', version: 3, step: 1, frame, add: [{ ...stroke(1), id: id(1).toUpperCase() }] });
+    expect(add.add![0]!.id).toBe(id(1));
+    expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 1, erase: [id(1)], hide: [id(2)] }).success).toBe(true);
+    expect(InkChangeBody.safeParse({ topic: 'fuo', version: 3, step: 2, keep: [id(1)] }).success).toBe(true);
+  });
+  it('an Undo needs only its step', () => {
+    expect(InkChangeBody.safeParse({ step: 2, applied: false }).success).toBe(true);
+    expect(InkChangeBody.safeParse({ step: 2, applied: true }).success).toBe(false);
+  });
+  it('refuses a change with nothing, no note, strokes without a frame, an id twice, the nil id or an unknown field', () => {
+    for (const bad of [
+      { topic: 'fuo', version: 3, step: 1 },
+      { step: 1, erase: [id(1)] },
+      { topic: 'fuo', version: 3, step: 1, add: [stroke(1)] },
+      { topic: 'fuo', version: 3, step: 1, frame, add: [stroke(1), stroke(1)] },
+      { topic: 'fuo', version: 3, step: 1, erase: [id(1), id(1)] },
+      { topic: 'fuo', version: 3, step: 1, erase: ['00000000-0000-0000-0000-000000000000'] },
+      { topic: 'fuo', version: 3, step: 0, erase: [id(1)] },
+      { topic: 'fuo', version: 3, step: 1, erase: [id(1)], pressure: true },
+    ]) expect(InkChangeBody.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+  });
+  it('a frame is whole px, a text scale to 0.01, and never the web', () => {
+    expect(InkFrame.safeParse(frame).success).toBe(true);
+    expect(InkFrame.safeParse({ ...frame, textScale: 1.155 }).success).toBe(false);
+    expect(InkFrame.safeParse({ ...frame, platform: 'web' }).success).toBe(false);
+    expect(InkFrame.safeParse({ ...frame, width: 600.5 }).success).toBe(false);
+  });
+  it('a stroke names a block, a tool, a colour and a space; its points are base64url (their meaning is judged by the server)', () => {
+    expect(NewInkStroke.safeParse(stroke(1)).success).toBe(true);
+    expect(NewInkStroke.safeParse({ ...stroke(1), points: 'AQ==' }).success).toBe(false);
+    expect(NewInkStroke.safeParse({ ...stroke(1), tool: 'lasso' }).success).toBe(false);
+    expect(NewInkStroke.safeParse({ ...stroke(1), colour: 'green' }).success).toBe(false);
+  });
+  it('a sync carries 1 to 100 changes, each with its id', () => {
+    const change = { topic: 'fuo', version: 3, step: 1, erase: [id(1)] };
+    expect(InkSyncBody.safeParse({ changes: [{ id: id(9), change }] }).success).toBe(true);
+    expect(InkSyncBody.safeParse({ changes: [] }).success).toBe(false);
+    expect(InkSyncBody.safeParse({ changes: Array.from({ length: 101 }, (_, i) => ({ id: id(i + 1), change })) }).success).toBe(false);
+  });
+});
+
+describe('a typed note', () => {
+  it('is written with its note, version, section and words, or deleted with a step', () => {
+    expect(SectionNoteBody.safeParse({ topic: 'fuo', version: 3, section: 'h-what', text: 'Ask about travel.', step: 1 }).success).toBe(true);
+    expect(SectionNoteBody.safeParse({ topic: 'fuo', version: 3, section: '', text: 'Before the first heading.', step: 1 }).success).toBe(true);
+    expect(SectionNoteBody.safeParse({ step: 2, deleted: true }).success).toBe(true);
+    for (const bad of [
+      { topic: 'fuo', version: 3, section: 'h-what', text: '   ', step: 1 },
+      { topic: 'fuo', version: 3, section: 'h-what', text: 'x'.repeat(2001), step: 1 },
+      { step: 1, deleted: true },
+      { step: 2, deleted: false },
+    ]) expect(SectionNoteBody.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+  });
+});

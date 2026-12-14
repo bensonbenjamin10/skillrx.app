@@ -345,6 +345,15 @@ through content's exported service (R1-23 part 3).
   `place(block, part, quote)`: the part, table cell and character range of a quote in a block
   (`domain/grounding-places.ts`). Null when the note is not live or the anchor is not a block, part, cell or range
   this doctor is shown. `liveVersion(slug)` reads the version number without the document.
+- **What ink needs of blocks (R1-24b, Pen plan v2.1).** `PlaceReadService.inkBlocks(slug, ids, version?)` gives, for
+  the live version or for the published version a doctor wrote on (`at.known: false` for a draft or a version never
+  made), each asked block that version has: its type, its section (level-1 heading id, '' before the first), the block
+  before it, and its ink print. No text crosses. The print (`domain/ink-print.ts`, scheme `b1:` + 32 hex of sha256)
+  is a projection of only what moves a drawing: drawn words with bold and italic in order (parts, cells, items, steps),
+  a heading's level, a table's columns; a picture's file hash and size (and a labelled picture's label ids and
+  places); a video's media pin; a question block's question words. Never a page, depth, concept/go/play link, source,
+  licence, alt, caption of a picture, listen line or switch. Pinned by `service/ink-print.test.ts` on the v2 sample
+  note and on the note stored as v1 (read upgraded): a change of projection is a new scheme read beside `b1`.
 
 ## The import format (authoring spec)
 
