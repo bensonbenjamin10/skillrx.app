@@ -83,6 +83,7 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
         onRow={(r) => openRow(r, onChapter, wide, here)}
         onMore={onMore}
         onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
+        onSeeAll={() => router.push({ pathname: '/search', params: { q: query.trim(), scope: 'notes' } })}
       />
       <ChapterSheet
         part={card?.part ?? 0}

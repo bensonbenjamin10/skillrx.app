@@ -1,40 +1,11 @@
 import type { SavedItem } from "@skillrx/contracts";
 import { color, font, radius, space, type } from "@skillrx/tokens";
 import { Button, Skeleton } from "@skillrx/ui";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Callout } from "../../reader/blocks/Callout";
-import { Heading } from "../../reader/blocks/Heading";
-import { ListView } from "../../reader/blocks/ListView";
-import { Prose } from "../../reader/blocks/Prose";
 import { Rich } from "../../reader/blocks/Rich";
-import { TableView } from "../../reader/blocks/TableView";
-import { sectionBlocks } from "./sectionBlocks";
+import { SectionWords } from "./SectionWords";
 import { useSavedTopic } from "./useSavedTopic";
-
-type Block = ReturnType<typeof sectionBlocks>[number];
-
-function blockOf(b: Block): ReactNode {
-  switch (b.type) {
-    case "heading":
-      return <Heading block={b} pageRef={null} />;
-    case "text":
-      return <Prose spans={b.content} pageRef={null} />;
-    case "pearl":
-    case "trap":
-    case "india":
-    case "mnemonic":
-      return <Callout block={b} pageRef={null} />;
-    case "list":
-    case "summary":
-      return <ListView block={b} pageRef={null} />;
-    case "table":
-      return <TableView block={b} pageRef={null} />;
-    default:
-      // Pictures, video, lessons, cases and checks wait in the note, one tap away ("Open in note").
-      return null;
-  }
-}
 
 /**
  * What a saved item holds, opened (boards SavedMoreStatesOpen, LibSavedTablet; rule 4): a section's own words as the
@@ -67,18 +38,8 @@ export function SavedBody({ item }: { item: SavedItem }) {
         gap={space.sm}
       />
     );
-  if (item.kind === "section") {
-    const blocks = sectionBlocks(topic.blocks, item.anchor)
-      .map((b) => ({ b, view: blockOf(b) }))
-      .filter((x) => x.view !== null);
-    return blocks.length ? (
-      <View style={styles.blocks}>
-        {blocks.map(({ b, view }) => (
-          <View key={b.id}>{view}</View>
-        ))}
-      </View>
-    ) : null;
-  }
+  if (item.kind === "section")
+    return <SectionWords blocks={topic.blocks} anchor={item.anchor} />;
   const q = topic.questions.find((x) => x.id === item.anchor);
   if (!q) return null;
   const tried = item.standing !== "notTried";

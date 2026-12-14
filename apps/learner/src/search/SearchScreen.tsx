@@ -1,0 +1,174 @@
+import type { SavedItem, SavedLabel } from '@skillrx/contracts';
+import { color, font, radius, readerTheme, space, type } from '@skillrx/tokens';
+import { AppScreen, BackButton, Sheet, Toast, useAppLayout } from '@skillrx/ui';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FindField } from '../library/book/FindField';
+import { CREAM } from '../library/saved/savedNav';
+import { useSavedRemove } from '../library/saved/useSavedRemove';
+import { usePageTitle } from '../nav/usePageTitle';
+import { useOnline } from '../network/useOnline';
+import { SAVE_COPY, type SaveTarget } from '../saved/model';
+import { SaveSheet } from '../saved/SaveSheet';
+import { useSavedList } from '../saved/useSavedList';
+import { useSaveSheet } from '../saved/useSaveSheet';
+import { scopeFrom, type SearchPick, type SearchRow } from './model';
+import { RecentList } from './RecentList';
+import { ScopeChips } from './ScopeChips';
+import { SearchBody } from './SearchBody';
+import { SearchOpen } from './SearchOpen';
+import { useRecent } from './useRecent';
+import { useSearch } from './useSearch';
+
+const ios = Platform.OS === 'ios';
+
+/** The reader at the block a result points to (a question opens at the question). */
+const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', params: row.block ? { slug: row.slug, at: row.block } : { slug: row.slug } });
+
+/**
+ * Search (boards SearchStartPhone, SearchResultsPhone/Portrait/Tablet/Web, SearchAskStates): her words in every note
+ * she can read, in All, Notes, Questions or Saved. The words and the chip are the page's URL (/search?q=…&scope=notes).
+ * A note result opens the section beside the results on two columns, over them on an upright tablet, and the note
+ * itself on a phone. Rx's short answer and "Ask Rx a follow-up" wait for Benson's choice (design ask-rx-from-search).
+ */
+export function SearchScreen() {
+  const params = useLocalSearchParams<{ q?: string; scope?: string }>();
+  const scope = scopeFrom(params.scope);
+  const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '');
+  const [focused, setFocused] = useState(!params.q);
+  const [opened, setOpened] = useState<SearchRow | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
+  const field = useRef<ComponentRef<typeof TextInput>>(null);
+  const layout = useAppLayout();
+  const two = layout.columns === 2;
+  const phone = layout.layoutClass === 'phone';
+  const online = useOnline();
+  const recent = useRecent();
+  const { search, words, more, retry } = useSearch(query, scope);
+  usePageTitle(words ? `Search: ${words}` : 'Search');
+
+  // The words she searched stay in the URL, so Back, a reload and a shared link come back to them.
+  useEffect(() => {
+    const t = setTimeout(() => router.setParams({ q: words || undefined }), 400);
+    return () => clearTimeout(t);
+  }, [words]);
+  // A new search chooses afresh.
+  useEffect(() => setPick(null), [words, scope]);
+
+  const saved = useSavedList();
+  const removal = useSavedRemove(saved, useCallback(() => undefined, []));
+  const { setToast, offer } = removal;
+  const sheet = useSaveSheet({
+    saved,
+    onSaved: useCallback((_i: SavedItem, label: SavedLabel | null, was: 'new' | 'changed') => setToast({ text: was === 'changed' ? SAVE_COPY.changed : label ? `${SAVE_COPY.savedTo} ${label.name}.` : SAVE_COPY.saved }), [setToast]),
+    onRemoved: useCallback((item: SavedItem, limit: number) => offer(item, limit), [offer]),
+  });
+
+  const rows = search.state === 'ready' ? search.page.rows : [];
+  // Two columns: the pane shows the chosen note result, or the first (board SearchResultsTablet).
+  const chosen = two ? (rows.find((r) => r.key === pick && r.kind === 'note') ?? rows.find((r) => r.kind === 'note') ?? null) : opened;
+  const open = (row: SearchRow) => {
+    recent.add(words);
+    if (row.kind === 'question' || phone) return openAt(row);
+    if (two) setPick(row.key);
+    else setOpened(row);
+  };
+  const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
+  const save = (target: SaveTarget) => {
+    // One modal at a time: the opened result's sheet goes before the save sheet comes.
+    setOpened(null);
+    setTimeout(() => sheet.start(target), !two && ios ? 400 : 0);
+  };
+  const opener = (row: SearchRow) => (
+    <SearchOpen
+      row={row}
+      onSave={save}
+      onOpen={() => {
+        setOpened(null);
+        setTimeout(() => openAt(row), !two && ios ? 400 : 0);
+      }}
+    />
+  );
+  const setScope = (s: SearchPick) => router.setParams({ scope: s === 'all' ? undefined : s });
+  const start = words.length < 2 || search.state === 'offline';
+  return (
+    <>
+      <AppScreen
+        nav={() => null}
+        header={
+          <View style={styles.head}>
+            <View style={styles.fieldRow}>
+              <BackButton onPress={leave} />
+              <View style={styles.field}>
+                <FindField
+                  ref={field}
+                  value={query}
+                  onChange={setQuery}
+                  active={focused}
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setFocused(false)}
+                  onCancel={leave}
+                  onSubmit={() => words.length >= 2 && recent.add(words)}
+                  placeholder="Search your notes"
+                  label="Search your notes"
+                  hint="Searches every note you can read as you type"
+                  noCancel
+                  maxLength={300}
+                />
+              </View>
+            </View>
+            <ScopeChips scope={scope} onPick={setScope} />
+          </View>
+        }
+        aside={two && !start ? chosen ? <View style={styles.pane}>{opener(chosen)}</View> : <View /> : undefined}
+        overlay={<Toast text={removal.toast?.text ?? null} action={removal.toast?.action} onDone={() => setToast(null)} />}
+      >
+        {start ? (
+          <View style={styles.start}>
+            {!online ? <Text style={styles.strip}>Search needs the network. Your recent searches are below.</Text> : null}
+            <RecentList
+              words={recent.words}
+              onPick={(w) => {
+                setQuery(w);
+                recent.add(w);
+                field.current?.blur();
+              }}
+              onClear={recent.clear}
+            />
+          </View>
+        ) : (
+          <SearchBody
+            search={search}
+            words={words}
+            scope={scope}
+            chosen={two ? (chosen?.key ?? null) : null}
+            onRow={open}
+            onMore={more}
+            onRetry={retry}
+            onClear={() => {
+              setQuery('');
+              field.current?.focus();
+            }}
+            onScope={setScope}
+          />
+        )}
+      </AppScreen>
+      {two || phone ? null : (
+        <Sheet open={!!opened} onClose={() => setOpened(null)} colors={CREAM} accessibilityLabel={opened?.title ?? undefined} closeLabel="Close the result">
+          {opened ? opener(opened) : null}
+        </Sheet>
+      )}
+      <SaveSheet view={sheet.view} onClose={sheet.close} onPick={sheet.pick} onType={sheet.type} onName={sheet.name} onTypeName={sheet.typeName} onSave={() => void sheet.save()} onRemove={sheet.remove} onRetry={sheet.retry} />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  head: { gap: space.lg },
+  fieldRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  field: { flex: 1, minWidth: 0 },
+  start: { gap: space.lg },
+  strip: { padding: space.md, borderRadius: radius.md, backgroundColor: color.amberTint, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.amberText },
+  pane: { flexShrink: 1, minHeight: 0, backgroundColor: readerTheme.paper.page, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xxl },
+});
