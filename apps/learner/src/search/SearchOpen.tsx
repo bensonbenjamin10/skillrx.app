@@ -1,7 +1,7 @@
 import { sectionAt } from '@skillrx/contracts';
 import { color, font, readerTheme, space, type } from '@skillrx/tokens';
 import { Button, Skeleton } from '@skillrx/ui';
-import { useEffect, useMemo, useRef, type ComponentRef } from 'react';
+import { useLayoutEffect, useMemo, useRef, type ComponentRef } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FindWordsContext, findRanges, findTerms } from '../reader/blocks/findWords';
 import { markedHere, sectionBlocks } from '../library/saved/sectionBlocks';
@@ -50,24 +50,32 @@ export function SearchOpen({ row, words, onOpen, onSave, isSaved }: Props) {
   const go = () => {
     const p = place.current;
     if (p.top === null || p.at === null || Date.now() - p.since > 1200) return;
-    scroll.current?.scrollTo({ y: p.at > 0 ? Math.max(0, p.top + p.at - space.lg) : 0, animated: false });
+    scroll.current?.scrollTo({ y: p.at > 0 ? p.top + p.at : 0, animated: false });
   };
-  useEffect(() => {
+  // A new row starts from nothing, before its words lay out (reset in the render, ahead of any layout).
+  const was = useRef<string | null>(null);
+  if (was.current !== row.key) {
+    was.current = row.key;
     place.current = { top: null, at: null, since: Date.now() };
+  }
+  useLayoutEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [row.key]);
   const target: SaveTarget | null = section && row.block ? { topic: { slug: row.slug, title: row.topicTitle }, block: row.block, section } : null;
   return (
     <View style={styles.root} {...(web ? { role: 'region' as const, 'aria-label': 'The chosen result' } : null)}>
       <Text style={styles.kicker}>{`Section · ${row.topicTitle}${found ? ` · ${found} ${found === 1 ? 'match' : 'matches'}` : ''}`}</Text>
+      {/* The head names the section and stays; the words scroll under it (design pass on PR 153, reading 1). */}
+      <Text accessibilityRole="header" aria-level={2} style={styles.title} {...(web ? { 'aria-live': 'polite' as const } : null)}>
+        {section?.title || row.title || row.topicTitle}
+      </Text>
       <View style={styles.scroll}>
       <ScrollView ref={scroll} style={styles.scroll} contentContainerStyle={styles.body}>
-        <Text accessibilityRole="header" aria-level={2} style={styles.title} {...(web ? { 'aria-live': 'polite' as const } : null)}>
-          {section?.title || row.title || row.topicTitle}
-        </Text>
         {topic ? (
           section ? (
+            // A row chosen in the same section (the keys) draws afresh, so its passage is measured again (design F1).
             <View
+              key={row.key}
               onLayout={(e) => {
                 place.current.top = e.nativeEvent.layout.y;
                 go();
