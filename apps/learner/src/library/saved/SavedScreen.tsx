@@ -2,7 +2,7 @@ import type { SavedItem } from "@skillrx/contracts";
 import { color, readerTheme, space } from "@skillrx/tokens";
 import { AppScreen, Sheet, Toast, useAppLayout } from "@skillrx/ui";
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { Platform, StyleSheet, TextInput, View } from "react-native";
 import { usePageTitle } from "../../nav/usePageTitle";
 import { useOnline } from "../../network/useOnline";
@@ -24,30 +24,13 @@ import { SavedList } from "./SavedList";
 import { SavedOpen } from "./SavedOpen";
 import { useSavedLibrary } from "./useSavedLibrary";
 import { useSavedRemove } from "./useSavedRemove";
-
-const CREAM = {
-  surface: readerTheme.paper.page,
-  scrim: color.scrim,
-  handle: color.control,
-  close: color.textSecondary,
-};
-const openNote = (i: SavedItem) =>
-  router.push({
-    pathname: "/topic/[slug]",
-    params:
-      i.state === "changed"
-        ? { slug: i.topic.slug }
-        : {
-            slug: i.topic.slug,
-            at: i.kind === "section" ? (i.fromBlock ?? i.anchor) : i.anchor,
-          },
-  });
+import { CREAM, openNote } from "./savedNav";
 
 /**
  * Library › Saved (boards LibSavedPhone, LibSavedTablet, SavedLibrary*, SavedStates, SavedMoreStates*): Notes · Saved
  * at the head, "Find in Saved", the doctor's labels and Show, the saved sections and questions newest first. A row
  * opens a sheet over the list on a phone, the centred card on an upright tablet, the pane on two columns (rule 6).
- * The label, Show and words are the page's URL (/library?view=saved&label=…&kind=wrong&q=…).
+ * The label and Show are the page's URL (/library?view=saved&label=…&kind=wrong); words come in as `q` from a link.
  */
 export function SavedScreen() {
   const params = useLocalSearchParams<{
@@ -89,8 +72,11 @@ export function SavedScreen() {
       setOpened(null);
       router.setParams({ item: undefined });
     }, []),
+    useCallback((back: SavedItem) => {
+      if (two) router.setParams({ item: back.id });
+    }, [two]),
   );
-  const { setToast } = removal;
+  const { setToast, offer } = removal;
   const sheet = useSaveSheet({
     saved: store,
     onSaved: useCallback(
@@ -98,11 +84,19 @@ export function SavedScreen() {
       [setToast],
     ),
     onRemoved: useCallback(
-      () => setToast({ text: SAVE_COPY.removed }),
-      [setToast],
+      (item: SavedItem, limit: number) => {
+        setOpened(null);
+        offer(item, limit);
+      },
+      [offer],
     ),
   });
 
+  // A label deleted (in Your labels, or on another device) while the page was filtered by it: All again (review M5).
+  const lost = !!list && filter.label !== null && !list.labels.some((l) => l.id === filter.label);
+  useEffect(() => {
+    if (lost) router.setParams({ label: undefined });
+  }, [lost]);
   const live = { ...filter, query };
   const items = list ? shownItems(list.items, live) : [];
   // Two columns: the pane shows the item in the URL, or the first row (board LibSavedTablet).
@@ -138,12 +132,15 @@ export function SavedScreen() {
     <SavedOpen
       item={i}
       label={label}
-      onOpen={() => openNote(i)}
+      onOpen={() => {
+        // The sheet (a modal) goes before the reader comes (review H3).
+        setOpened(null);
+        setTimeout(() => openNote(i), !two && Platform.OS === "ios" ? 400 : 0);
+      }}
       onRemove={() => removal.remove(i)}
       onChange={change}
       removing={removal.removing === i.id}
       fault={removal.fault}
-      onClose={two ? () => router.setParams({ item: undefined }) : undefined}
     />
   );
   const strip = !list

@@ -90,6 +90,7 @@ export function SavedBody({ item }: { item: SavedItem }) {
           return (
             <View
               key={o.key}
+              accessible={right}
               accessibilityLabel={
                 right
                   ? `${o.key}. ${o.text.map((s) => s.text).join("")}, the answer`
@@ -125,6 +126,7 @@ export function SavedBody({ item }: { item: SavedItem }) {
             label="Hide the answer"
             onPress={() => setShown(false)}
             expanded
+            style={styles.left}
           />
         </>
       ) : (
@@ -133,6 +135,7 @@ export function SavedBody({ item }: { item: SavedItem }) {
           label="Show the answer"
           onPress={() => setShown(true)}
           expanded={false}
+          style={styles.left}
         />
       )}
     </View>
@@ -177,6 +180,8 @@ const styles = StyleSheet.create({
     fontSize: type.small.size,
     color: color.tealText,
   },
+  // At the left under the options, as on the board (design pass L2).
+  left: { alignSelf: "flex-start" },
   why: { gap: space.xs },
   whyHead: {
     fontFamily: font.uiSemibold,

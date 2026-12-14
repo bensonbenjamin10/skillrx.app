@@ -1,5 +1,5 @@
 import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
-import { BackButton, Screen, StatePanel, Toast } from '@skillrx/ui';
+import { BackButton, BONES, Screen, Skeleton, StatePanel, Toast } from '@skillrx/ui';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -20,8 +20,6 @@ export function YourLabelsScreen() {
   const edit = useYourLabels(store);
   const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/library', params: { view: 'saved' } }));
   const action = useMemo(() => edit.toast?.action, [edit.toast]);
-  const max = list?.limits.labels ?? 4;
-  const left = max - edit.labels.length - (edit.fresh ? 1 : 0);
   return (
     <Screen kind="form" overlay={<Toast text={edit.toast?.text ?? null} action={action} onDone={() => edit.setToast(null)} />}>
       <View style={styles.top}>
@@ -29,18 +27,17 @@ export function YourLabelsScreen() {
         <Text accessibilityRole="header" aria-level={1} style={styles.h1}>Your labels</Text>
       </View>
       {!list ? (
-        failure ? <StatePanel title="Couldn’t load your labels" body="Something went wrong, on our side or with the connection." actions={[{ label: 'Try again', onPress: retry, kind: 'secondary' }]} /> : null
+        failure ? <StatePanel title="Couldn’t load your labels" body="Something went wrong, on our side or with the connection." actions={[{ label: 'Try again', onPress: retry, kind: 'secondary' }]} /> : <Skeleton bones={BONES.library} label="Loading your labels" gap={space.lg} />
       ) : (
         <View style={styles.list}>
-          <Text style={styles.lede}>{`Up to ${max} labels. Names save as you type. Deleting a label keeps everything in it saved.`}</Text>
-          {edit.labels.map((l) => (
-            <LabelEditRow key={l.id} name={edit.nameOf(l)} colour={l.colour} count={labelCount(list.items, l.id)} onType={(t) => edit.type(l.id, t)} onLeave={() => edit.leave(l.id)} onColour={(c) => edit.recolour(l.id, c)} onDelete={() => edit.remove(l)} />
+          <Text style={styles.lede}>{`Up to ${edit.max} labels. Names save as you type. Deleting a label keeps everything in it saved.`}</Text>
+          {edit.rows.map((r) => (
+            <LabelEditRow key={r.id} name={edit.nameOf(r)} colour={r.colour} count={r.label ? labelCount(list.items, r.id) : null} autoFocus={r.fresh} onType={(t) => edit.type(r.id, t)} onLeave={() => edit.leave(r.id)} onColour={(c) => edit.recolour(r.id, c)} onDelete={r.label ? () => edit.remove(r.label!) : null} />
           ))}
-          {edit.fresh ? <LabelEditRow key={edit.fresh.id} name={edit.fresh.name} colour={edit.fresh.colour} count={null} autoFocus onType={(t) => edit.type(edit.fresh!.id, t)} onLeave={() => edit.leave(edit.fresh!.id)} onColour={(c) => edit.recolour(edit.fresh!.id, c)} onDelete={null} /> : null}
           {edit.fault ? <Text accessibilityRole="alert" style={styles.fault}>{edit.fault}</Text> : null}
-          {left > 0 && !edit.fresh ? (
+          {edit.left > 0 && !edit.rows.some((r) => r.fresh) ? (
             <Pressable accessibilityRole="button" onPress={edit.add} style={({ pressed }) => [styles.add, pressed && styles.pressed]}>
-              <Text style={styles.addText}>{`+ New label (${left} left)`}</Text>
+              <Text style={styles.addText}>{`+ New label (${edit.left} left)`}</Text>
             </Pressable>
           ) : null}
         </View>

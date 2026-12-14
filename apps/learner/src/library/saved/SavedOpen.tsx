@@ -1,6 +1,6 @@
 import type { SavedItem, SavedLabel } from "@skillrx/contracts";
 import { color, font, radius, space, type } from "@skillrx/tokens";
-import { Button, CloseButton } from "@skillrx/ui";
+import { Button } from "@skillrx/ui";
 import {
   Platform,
   Pressable,
@@ -25,7 +25,6 @@ interface Props {
   onChange?: () => void;
   removing: boolean;
   /** The pane on two columns draws its own ✕; the house sheet draws one itself. */
-  onClose?: () => void;
   /** "Couldn't remove it. It is still saved." */
   fault: string | null;
 }
@@ -43,7 +42,6 @@ export function SavedOpen({
   onRemove,
   onChange,
   removing,
-  onClose,
   fault,
 }: Props) {
   const gone = item.state === "changed";
@@ -59,23 +57,14 @@ export function SavedOpen({
   return (
     <View
       style={styles.root}
-      {...(web && onClose
+      {...(web
         ? { role: "region" as const, "aria-label": "The chosen saved item" }
         : null)}
     >
       <View style={styles.top}>
         <Text
           style={[styles.kicker, wrong(item) && styles.wrong]}
-        >{`${item.kind === "section" ? "Saved section" : "Saved question"} · ${kicker(item).split(" · ").slice(1).join(" · ")}`}</Text>
-        {onClose ? (
-          <View style={styles.x}>
-            <CloseButton
-              onPress={onClose}
-              accessibilityLabel="Close the saved item"
-              inset={0}
-            />
-          </View>
-        ) : null}
+        >{kicker(item)}</Text>
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
         <Text
@@ -151,9 +140,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     minHeight: 32,
-    paddingRight: 40,
   },
-  x: { position: "absolute", right: -space.md, top: -6, width: 44, height: 44 },
   kicker: {
     flexShrink: 1,
     fontFamily: font.ui,

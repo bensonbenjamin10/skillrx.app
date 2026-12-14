@@ -5,6 +5,7 @@ import { network } from '../../network/status';
 import { useWhenBackOnline } from '../../network/useOnline';
 import type { SavedListStore } from '../../saved/useSavedList';
 import { useSession } from '../../session/context';
+import { labelWritesSettled } from './labels/labelWrites';
 import { loadFailureOf, type LoadFailure } from '../../states/failure';
 
 /**
@@ -24,7 +25,8 @@ export function useSavedLibrary() {
 
   const read = useCallback(() => {
     const mine = ++newest.current;
-    return client.saved.list().then(
+    // A label write from Your labels lands first, so coming back never shows the list from before it (review M4).
+    return labelWritesSettled().then(() => client.saved.list()).then(
       (l) => {
         if (newest.current === mine) {
           had.current = true;
