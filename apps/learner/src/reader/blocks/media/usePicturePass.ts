@@ -6,6 +6,9 @@ import { createPassStore } from './picturePass';
 
 let store: ReturnType<typeof createPassStore> | null = null;
 
+/** The doctor's media pass, shared by pictures and Listen's files (`/media/listen/…`, the same pass, R1-25). */
+export const mediaPassStore = (fetchPass: Parameters<typeof createPassStore>[0]) => (store ??= createPassStore(fetchPass));
+
 export interface PicturePass {
   /** The pass, once known. */
   pass: string | null;
@@ -21,7 +24,7 @@ export interface PicturePass {
  */
 export function usePicturePass(): PicturePass {
   const { client, doctor } = useSession();
-  store ??= createPassStore(() => client.media.pass());
+  mediaPassStore(() => client.media.pass());
   const doctorId = doctor?.id ?? '';
   const [state, setState] = useState<{ pass: string | null; failed: boolean }>(() => ({ pass: store!.peek(doctorId), failed: false }));
   const [attempt, setAttempt] = useState(0);

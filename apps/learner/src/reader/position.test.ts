@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -10,6 +10,15 @@ const heights = new Map([
 ]);
 
 describe('reading position', () => {
+  it('Listen’s door is the first block whose top is in view, not the one cut at the top edge (R1-161 review U2)', () => {
+    // b runs 120–420 under a base of 0: scrolled to 200, its top is gone and c (420) is the first top in view.
+    expect(firstBlockInView(ids, heights, 0, 200, 600)).toBe('c');
+    expect(firstBlockInView(ids, heights, 0, 0, 600)).toBe('a');
+    expect(firstBlockInView(ids, heights, 0, 108, 600)).toBe('b');
+    // One long block fills the view (d from 500, view 300 tall at 520): no top in view, the block on the reading line.
+    expect(firstBlockInView(ids, heights, 0, 520, 300)).toBe('d');
+  });
+
   it('a block’s top is the sum of the heights above it, unknown while one of them is unmeasured', () => {
     expect(blockTop(ids, heights, 'a')).toBe(0);
     expect(blockTop(ids, heights, 'c')).toBe(420);

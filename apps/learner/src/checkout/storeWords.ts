@@ -98,6 +98,33 @@ export function figuresFor(plans: Plan[], source: { kind: 'server' } | { kind: '
   return out;
 }
 
+/** The store's prices as the plans hold them: `off` before the plans ask, `loading` while they wait (rule 2). */
+export type StorePricesLoad = { kind: 'off' } | { kind: 'loading' } | StorePrices;
+
+/** Rule 2's wait ran out: still loading counts as not reached; anything already answered stays. */
+export const afterPriceWait = (l: StorePricesLoad): StorePricesLoad => (l.kind === 'loading' ? { kind: 'unreachable' } : l);
+
+/**
+ * The store's answer, whenever it comes (review L2): prices replace anything, a late answer after "not reached"
+ * included; a failed answer never takes away prices already shown.
+ */
+export const afterPricesAnswer = (l: StorePricesLoad, r: StorePrices): StorePricesLoad => (l.kind === 'prices' && r.kind !== 'prices' ? l : r);
+
+/**
+ * What the plans offer from the store's state (rules 1, 2 and 8; reviews M4 and U5): while the store is asked (or the
+ * server's word on a plan she holds, H1), every plan with its price in bones; once the store's prices are there, only
+ * the plans it sells, at its prices, however late they came; with no store (the web, no keys, no product), every plan
+ * at the server's prices.
+ */
+export function plansOffer<P extends Plan>(plans: P[], o: { storeOn: boolean; load: StorePricesLoad; heldChecking: boolean }) {
+  const waiting = o.storeOn && (o.load.kind === 'loading' || o.load.kind === 'off' || o.heldChecking);
+  const unreachable = o.storeOn && o.load.kind === 'unreachable';
+  const storePrices = o.storeOn && o.load.kind === 'prices' ? o.load.prices : null;
+  const offered = plansOnSale(plans, storePrices);
+  const figures = figuresFor(offered, storePrices ? { kind: 'store', prices: storePrices } : waiting ? { kind: 'loading' } : { kind: 'server' });
+  return { waiting, unreachable, storePrices, offered, figures };
+}
+
 /** The plan's quiet line (boards Main, PlansTablet): "₹333 a month, billed yearly", or "Billed monthly, cancel any time". */
 export function planDetail(plan: Pick<Plan, 'period'>, figures: PlanFigures): string {
   if (plan.period !== 'year') return 'Billed monthly, cancel any time';
@@ -120,6 +147,21 @@ export function heldPlanLine(e: Pick<Entitlement, 'planName' | 'source' | 'perio
   if (!e.periodEnd) return name;
   return `${name} · ${e.source === 'web' ? 'paid until' : 'open until'} ${dateLabel(e.periodEnd)}`;
 }
+
+/**
+ * `held`: an open plan no store bills (a web plan or a grant); `store`: an open store plan; `none`: no open plan (or the
+ * read failed).
+ */
+export type HeldPlan = { kind: 'checking' } | { kind: 'none' } | { kind: 'store' } | { kind: 'held'; entitlement: Entitlement };
+
+/** What the server's entitlement says about the plans' store purchase (review H1, design pass F2). Pure, for tests. */
+export function heldFrom(e: Entitlement): HeldPlan {
+  if (!e.active || e.source === null) return { kind: 'none' };
+  return e.source === 'store' ? { kind: 'store' } : { kind: 'held', entitlement: e };
+}
+
+/** The doctor has an open plan of any kind: the plans offer no Restore purchases (design pass F2). */
+export const planOpen = (h: HeldPlan): boolean => h.kind === 'held' || h.kind === 'store';
 
 /** Rule 10: the web's second line under the pay line. */
 export const BOUGHT_IN_APP = 'Bought in the app? Sign in here with the same number and it opens here too.';

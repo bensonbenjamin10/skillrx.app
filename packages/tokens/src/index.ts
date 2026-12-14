@@ -93,6 +93,7 @@ const paper = {
   floatPressed: 'rgba(255,255,255,0.22)',
   floatShadow: 'rgba(15,27,45,0.25)', // 0 6px 20px, as every pill and toast that floats over the note
   linkLit: '#E9DFD0', // the words that teach a concept, for a moment when a link opened the note there (board LinkOpenedPhone)
+  listenLine: '#DDF0EC', // the sentence Listen is reading (boards Listen*, D-50): the reading line, behind the words
   keptWash: '#FFF1C2', // the doctor's own highlight on words (Decision Log D-59): yellow, with no number
   keptTab: '#FFD54A', // the tab on a kept whole thing, and the disc under Rx's number on one
   keptEdge: '#B8860B', // their 1 px edge: 3:1 on the page
@@ -143,6 +144,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     floatLit: 'rgba(255,255,255,0.14)',
     floatPressed: 'rgba(255,255,255,0.22)',
     floatShadow: 'rgba(0,0,0,0.5)',
+    listenLine: '#1F3B36',
     keptWash: 'rgba(255,213,74,0.26)',
     keptTab: '#D9B23A',
     keptEdge: '#F0D36B',

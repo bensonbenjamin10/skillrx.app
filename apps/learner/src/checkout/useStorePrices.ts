@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from '../session/context';
 import { store } from './store/store';
-import type { StorePrices } from './store/port';
-import { PRICE_WAIT_MS } from './storeWords';
+import { afterPricesAnswer, afterPriceWait, PRICE_WAIT_MS, type StorePricesLoad } from './storeWords';
 
-export type StorePricesLoad = { kind: 'off' } | { kind: 'loading' } | StorePrices;
+export type { StorePricesLoad };
 
 /**
  * The store's prices for the plans (R1-160, rules 1 and 2), asked when the plans open in an app that sells through the
@@ -21,12 +20,12 @@ export function useStorePrices(active: boolean): { load: StorePricesLoad; retry:
     if (!active || !doctorId) return;
     let live = true;
     setLoad((l) => (l.kind === 'prices' ? l : { kind: 'loading' }));
-    const late = setTimeout(() => live && setLoad((l) => (l.kind === 'loading' ? { kind: 'unreachable' } : l)), PRICE_WAIT_MS);
+    const late = setTimeout(() => live && setLoad(afterPriceWait), PRICE_WAIT_MS);
     void store.prices(doctorId).then((r) => {
       clearTimeout(late);
       if (!live) return;
-      // A failed answer never takes away prices already shown.
-      setLoad((l) => (l.kind === 'prices' && r.kind !== 'prices' ? l : r));
+      // A late answer still lands; a failed answer never takes away prices already shown.
+      setLoad((l) => afterPricesAnswer(l, r));
     });
     return () => {
       live = false;

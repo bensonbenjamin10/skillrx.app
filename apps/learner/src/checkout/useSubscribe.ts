@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
+import { planChanged } from './planChanged';
 import { afterRestore } from './restore';
 import { store } from './store/store';
 
@@ -85,6 +86,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   useEffect(() => () => void (live.current = false), []);
 
   const finish = useCallback((e: Entitlement) => {
+    planChanged.bump();
     if (!live.current) return;
     setPhase({ kind: 'done', entitlement: e });
     done.current(e);

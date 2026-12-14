@@ -110,7 +110,7 @@ describe('reader frame', () => {
   it('the bar’s title clears the Contents button wherever there is one', () => {
     for (const w of [1000, 1024, 1100, 1194, 1280, 1440]) {
       const l = readerLayoutFor(w, false, 700);
-      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 2);
+      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 3);
     }
   });
   it('a phone on its side gets no Contents drawer: there is no room for one under 600 tall (review M4)', () => {
@@ -120,11 +120,11 @@ describe('reader frame', () => {
     expect(readerLayoutFor(852, false, 393, true).contentsDrawer).toBe(true);
   });
   it('the top bar keeps to the column, and ends before the buttons at the window edge (review H2)', () => {
-    // Upright tablets: ✕ on the left, Aa and Contents on the right, each 44 with a 12 gap, 20 from the edge.
+    // Upright tablets: ✕ on the left, Listen, Contents and Aa on the right, each 44 with a 12 gap, 20 from the edge.
     for (const [w, h] of [[744, 1133], [768, 1024], [820, 1180], [834, 1194]] as const) {
       const l = readerLayoutFor(w, false, h);
       expect(l.barLeft).toBeGreaterThanOrEqual(20 + 44 + 12);
-      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 2);
+      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 3);
       expect(l.barWidth).toBeGreaterThan(300);
     }
     // Room to spare: the bar is the column itself.
