@@ -1,3 +1,4 @@
+import { spaceKey } from '@skillrx/ui';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -21,7 +22,9 @@ export function ChoiceCard({ title, subtitle, detail, selected, onPress, disable
       accessibilityRole="radio"
       accessibilityState={{ selected, checked: selected, disabled: !!disabled }}
       accessibilityLabel={[title, subtitle, detail].filter(Boolean).join('. ')}
+      aria-checked={selected}
       onPress={onPress}
+      {...spaceKey(disabled ? null : onPress)}
       disabled={disabled}
       style={({ pressed }) => [styles.card, selected && styles.on, pressed && styles.pressed]}
     >

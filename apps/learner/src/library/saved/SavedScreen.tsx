@@ -197,11 +197,18 @@ export function SavedScreen() {
           ) : undefined
         }
         overlay={
-          <Toast
-            text={removal.toast?.text ?? null}
-            action={removal.toast?.action}
-            onDone={() => setToast(null)}
-          />
+          // On two panes the message stands at the foot of the list's column, clear of the pane's Remove (design L3).
+          <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, styles.toastRoom, { paddingHorizontal: layout.gutter }]}>
+            <View pointerEvents="box-none" style={[styles.grow, { width: layout.contentWidth }]}>
+              <View pointerEvents="box-none" style={[styles.fill, { width: two ? (layout.contentWidth - space.xxl) / 2 : layout.contentWidth }]}>
+                <Toast
+                  text={removal.toast?.text ?? null}
+                  action={removal.toast?.action}
+                  onDone={() => setToast(null)}
+                />
+              </View>
+            </View>
+          </View>
         }
       >
         <View style={styles.page}>
@@ -277,6 +284,9 @@ export function SavedScreen() {
 
 const styles = StyleSheet.create({
   page: { gap: space.lg },
+  toastRoom: { alignItems: "center" },
+  grow: { flex: 1 },
+  fill: { flex: 1, alignSelf: "flex-start" },
   // Shrinks to the room the sticky pane leaves, so the item's words scroll and its foot stays in view.
   pane: {
     flexShrink: 1,

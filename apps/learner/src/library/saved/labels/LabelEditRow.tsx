@@ -1,3 +1,4 @@
+import { spaceKey } from '@skillrx/ui';
 import { SAVED_LABEL_NAME_MAX, type SavedLabelColour } from '@skillrx/contracts';
 import { color, font, radius, savedLabelDot, space, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
@@ -45,7 +46,7 @@ export function LabelEditRow({ name, colour, count, autoFocus, onType, onLeave, 
       {open ? (
         <View accessibilityRole="radiogroup" aria-label="Colour" style={styles.colours}>
           {COLOURS.map((c) => (
-            <Pressable key={c} accessibilityRole="radio" accessibilityLabel={NAMES[c]} accessibilityState={{ checked: c === colour }} onPress={() => onColour(c)} style={[styles.swatch, c === colour && { borderColor: savedLabelDot[c] }]}>
+            <Pressable key={c} accessibilityRole="radio" accessibilityLabel={NAMES[c]} accessibilityState={{ checked: c === colour }} aria-checked={c === colour} onPress={() => onColour(c)} {...spaceKey(() => onColour(c))} style={[styles.swatch, c === colour && { borderColor: savedLabelDot[c] }]}>
               <View style={[styles.fill, { backgroundColor: savedLabelDot[c] }]} />
             </Pressable>
           ))}

@@ -104,8 +104,9 @@ export function findBlocks(c: LibraryContents, found: LibraryFound, query: strin
   if (!rows.length) return out;
   const parts = [...new Set(rows.map((r) => r.part))];
   const grouped = found.kind === 'words' && parts.length > 1 && rows.length > 6;
+  if (found.kind === 'number') return numberBlocks(out, rows, Number(/\d+/.exec(query)?.[0] ?? NaN), open, (r) => row(rowOf(r, withPart)));
   if (!grouped) {
-    const cap = found.kind === 'number' && !open.has('rows') ? 10 : rows.length;
+    const cap = rows.length;
     out.push({ kind: 'head', key: 'h-rows', text: `In the contents · ${rows.length}` });
     for (const r of rows.slice(0, cap)) out.push(row(rowOf(r, withPart)));
     if (cap < rows.length) out.push({ kind: 'more', key: 'more-rows', text: `Show all ${rows.length}`, open: 'rows' });
@@ -126,6 +127,32 @@ export function findBlocks(c: LibraryContents, found: LibraryFound, query: strin
   else {
     const more = rows.filter((r) => r.part !== parts[0]).length;
     out.push({ kind: 'eyebrow', key: 'e-others', text: `${more} more in ${plural(rest.length, 'other part')}`.toUpperCase() }, { kind: 'more', key: 'more-others', text: 'Show them', open: 'others' });
+  }
+  return out;
+}
+
+/**
+ * A number (board LibFindPortrait, rule 11): "Chapter 13" and its rows, then the chapters that begin with it as one
+ * group, "Chapters 130 to 139", three rows until "Show all 10, chapters 130 to 139".
+ */
+function numberBlocks(out: FindBlock[], rows: FoundRow[], n: number, open: ReadonlySet<string>, block: (r: FoundRow) => FindBlock): FindBlock[] {
+  const exact = rows.filter((r) => r.chapter === n);
+  const rest = rows.filter((r) => r.chapter !== n);
+  if (exact.length) {
+    out.push({ kind: 'head', key: 'h-exact', text: `Chapter ${n}` });
+    for (const r of exact) out.push(block(r));
+  }
+  // One group per length: "1" gives Chapters 10 to 19, then Chapters 100 to 199.
+  for (const len of [...new Set(rest.map((r) => String(r.chapter).length))].sort((x, y) => x - y)) {
+    const mine = rest.filter((r) => String(r.chapter).length === len);
+    const chapters = mine.map((r) => r.chapter);
+    const lo = Math.min(...chapters);
+    const hi = Math.max(...chapters);
+    const span = lo === hi ? `chapter ${lo}` : `chapters ${lo} to ${hi}`;
+    out.push({ kind: 'head', key: `h-rows-${len}`, text: span.charAt(0).toUpperCase() + span.slice(1) });
+    const all = open.has(`rows-${len}`) || mine.length <= FIND_EACH;
+    for (const r of all ? mine : mine.slice(0, FIND_EACH)) out.push(block(r));
+    if (!all) out.push({ kind: 'more', key: `more-rows-${len}`, text: `Show all ${mine.length}, ${span}`, open: `rows-${len}` });
   }
   return out;
 }
