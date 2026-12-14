@@ -51,6 +51,19 @@ WhatsApp message that needs an approved template.
 6. **The message is a later item.** When a specialty opens, each listed number gets one WhatsApp message through
    messaging's port, with a template Benson has approved; then `notified_at` is set. That send is not built here: no
    template exists yet, and the route stays off until it does or Benson decides the list may fill first.
+7. **The site's side (LEDGER R1-120).** The plan card's "not open yet" state offers "Tell me when it opens", and
+   `/take-my-number-off` is its own page, both from the boards in the row "Tell me when it opens" (canvas "SkillRx
+   website mockup"). The browser posts only to the site's `/waitlist` and `/waitlist/leave`; the site adds the key, the
+   consent wording's date (`WAITLIST_CONSENT_VERSION` in `apps/website/src/waitlist/reply.ts`; a new wording gets a
+   new date) and the trusted address, and answers the same for every number. All of it is behind the site's own
+   setting `SKILLRX_WAITLIST=on` (with `WEBSITE_API_KEY`): off, the card shows only the open specialty and the page
+   and routes answer 404. Both settings, the site's and the API's `WAITLIST_ENABLED`, are switched on together, only
+   once the release conditions above hold, and these three as well: (i) if Benson confirms double opt-in (open
+   question 3, answer b), the consent line and the "You're on the list" panel say two messages, not one (content
+   review M1's wording), `WAITLIST_CONSENT_VERSION` gets the new date and the changed boards are approved again;
+   (ii) the privacy paragraph that links `/take-my-number-off` is live, so the page can be found after the visit;
+   (iii) after switching on, one test join and one leave from the live site succeed (a missing trusted address shows
+   "That didn't go through." and logs `website.waitlist_join_failed code=NO_ADDRESS`, never a cap).
 
 ## Open for Benson
 
