@@ -66,13 +66,29 @@ the reading line, Ask Rx's anchor, resume and the meter all key off them.
 ### What this supersedes
 
 - **ADR-0008 §7** — *Labelled image:* the spoken self-test ("What is label 3?") is deferred; Listen reads each label.
-  *Video:* "says the title and length and asks whether to play" becomes E7's line "Video, 1 minute 8 seconds." (then the
-  `listen` line if written) and a media cue; there is no 5-second auto-skip: the app waits for "play", "skip" or a tap,
-  and with the screen off adds the video to Watch later.
+  *Video* (amended 14 Dec 2026, see "Amendment: the video cue waits 5 seconds" below): "says the title and length and
+  asks whether to play" becomes E7's line "Video, 1 minute 8 seconds." (then the `listen` line if written) and a media
+  cue asking "Play its sound? Say play, or skip." The app waits **5 seconds**; "skip" or no answer passes the video and
+  adds it to Watch later, with Undo; with the screen off it adds without asking.
 - **ADR-0009 §3** — "only the doctor's tap records an attempt": the doctor's **spoken** answer to a `check.run` prompt
   also records one (`source: "voice"`, from R1-25 P5). Rx still never answers for the doctor; spoken commands ("pause",
   "again", "skip") dispatch view actions only.
 - **Canon 07** ("every answer records confidence") changes with P5: a spoken answer records `unasked`.
+
+### Amendment: the video cue waits 5 seconds (14 Dec 2026, PR 197 review M3)
+
+This ADR first recorded "no 5-second auto-skip". The approved board (E7: "Play its sound | Skip"; with no answer in
+5 s, Rx skips and adds it) wins over our ADRs, so that line was the bug and is corrected here:
+
+> *Video:* E7's line "Video, 1 minute 8 seconds." (then the `listen` line if written) and a media cue asking "Play its
+> sound? Say play, or skip." The app waits **5 seconds** for "play", "skip" or a tap. "Play" plays the sound only when
+> `audioStandsAlone`. "Skip" or **no answer in 5 seconds** passes the video and adds it to Watch later (`source:
+> 'listen'`), saying "Added to Watch later." with **Undo** in the caption line. With the screen off it does not ask: it
+> adds the video and moves on. An active lesson is always added and passed. The automatic add is the doctor's own
+> player acting on her silence, visible and undoable, not an Rx mark under ADR-0009 §3.
+
+The server is unchanged by this: every one of these is an add with `source: 'listen'` (`docs/domains/learning.md`,
+Watch later).
 
 ## Consequences
 

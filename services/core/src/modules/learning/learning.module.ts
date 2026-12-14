@@ -66,11 +66,15 @@ import { SavedLabelsService } from './service/saved-labels.service';
 import { SavedService } from './service/saved.service';
 import { SearchService } from './service/search.service';
 import { LearningEraser } from './repository/eraser.repository';
+import { WatchLaterController } from './http/watch-later.controller';
+import { WATCH_LATER } from './repository/watch-later';
+import { DrizzleWatchLater } from './repository/watch-later.repository';
+import { WatchLaterService } from './service/watch-later.service';
 
-/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService, as the doctor's reader shows the note at her depth (CardNotesService, with her segment from the DOCTOR_STUDY port), and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. Saved (R1-22) keeps a doctor's saved sections and questions and their labels, and reads where a save lands and whether the live note still has it through content's SavedReadService. Highlights (R1-51) keeps a doctor's highlights as places in a note, and asks content's PlaceReadService whether the live note has a place and for a fingerprint of the words there. The website's Ask Rx demo (ADR-0021) answers a visitor's question about one line of one note through the same two services, reading that note alone, and keeps only its day's counts in rx_demo_counts. */
+/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService, as the doctor's reader shows the note at her depth (CardNotesService, with her segment from the DOCTOR_STUDY port), and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. Saved (R1-22) keeps a doctor's saved sections and questions and their labels, and reads where a save lands and whether the live note still has it through content's SavedReadService. Highlights (R1-51) keeps a doctor's highlights as places in a note, and asks content's PlaceReadService whether the live note has a place and for a fingerprint of the words there. The website's Ask Rx demo (ADR-0021) answers a visitor's question about one line of one note through the same two services, reading that note alone, and keeps only its day's counts in rx_demo_counts. Watch later (R1-25 P6) keeps a doctor's videos and lessons to come back to, per note, and reads which blocks are videos and lessons through content's WatchMediaReadService. */
 @Module({
   imports: [ContentModule, AiModule],
-  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AskDemoController, AdminRxReportsController, SavedController, SavedLabelsController, HighlightsController, InkController, SectionNotesController, ConceptCardsController],
+  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AskDemoController, AdminRxReportsController, SavedController, SavedLabelsController, HighlightsController, InkController, SectionNotesController, ConceptCardsController, WatchLaterController],
   providers: [
     LearningService,
     ProgressService,
@@ -93,6 +97,7 @@ import { LearningEraser } from './repository/eraser.repository';
     InkService,
     SectionNotesService,
     SectionNotesScheduler,
+    WatchLaterService,
     { provide: CARDS, useClass: DrizzleCards },
     { provide: CARD_REPORTS, useClass: DrizzleCardReports },
     { provide: ATTEMPTS, useClass: DrizzleAttempts },
@@ -108,6 +113,7 @@ import { LearningEraser } from './repository/eraser.repository';
     { provide: HIGHLIGHTS, useClass: DrizzleHighlights },
     { provide: INK, useClass: DrizzleInk },
     { provide: SECTION_NOTES, useClass: DrizzleSectionNotes },
+    { provide: WATCH_LATER, useClass: DrizzleWatchLater },
     LearningEraser,
   ],
   exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService, LearningEraser],

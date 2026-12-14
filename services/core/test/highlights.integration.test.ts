@@ -298,6 +298,7 @@ describe('Highlights: the limits', () => {
     expect(now.json.dropped).toEqual([]);
   });
 
+  // Timeout 30 s: it fires the whole burst bucket of service calls, each a database round trip, past vitest's 5 s default on a slow CI runner.
   it('13. ink’s weighted rate (a mark or a removal costs as one ink change); an Undo is never the call that is refused', async () => {
     const service = app.get(HighlightsService);
     const doctorId = randomUUID();
@@ -319,7 +320,7 @@ describe('Highlights: the limits', () => {
     expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 1_000))).toEqual({ removed: 0 });
     await sql`delete from learning.highlight_batches where doctor_id = ${doctorId}`;
     await sql`delete from learning.highlights where doctor_id = ${doctorId}`;
-  });
+  }, 30_000);
 
   it('14. an Undo is final however late its call is sent again; the record of a call that stands goes after a month, and only its own doctor\'s', async () => {
     const service = app.get(HighlightsService);
