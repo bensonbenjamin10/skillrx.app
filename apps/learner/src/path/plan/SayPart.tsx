@@ -15,6 +15,8 @@ interface Props {
   draft: WeeksSettingsBody | null;
   /** Rx moved her on (a preview, or question 2): "Change what I said" comes back here. */
   onMoved: () => void;
+  /** She chose the questions instead: what Rx read no longer stands. */
+  onQuestions: () => void;
   onClose: () => void;
   onGoal: () => void;
 }
@@ -24,7 +26,7 @@ interface Props {
  * moves her on by itself: a change to the preview (`kind: preview`, or a chip she taps), a missing "how long" to
  * question 2 on the days she named. "Other days" and "Answer 3 questions instead" open question 1.
  */
-export function SayPart({ flow: f, say, examples, draft, onMoved, onClose, onGoal }: Props) {
+export function SayPart({ flow: f, say, examples, draft, onMoved, onQuestions, onClose, onGoal }: Props) {
   const toPreview = (c: Pick<WeeksSayChoice, 'settings' | 'occasion'>) => {
     f.setOccasion(c.occasion);
     f.setChosen(c.settings);
@@ -50,6 +52,8 @@ export function SayPart({ flow: f, say, examples, draft, onMoved, onClose, onGoa
   }, [answer]);
   const questions = () => {
     say.clear();
+    f.setOccasion(null);
+    onQuestions();
     f.setStep('days');
   };
   return (
@@ -66,8 +70,13 @@ export function SayPart({ flow: f, say, examples, draft, onMoved, onClose, onGoa
         onExample={say.setText}
         onChoice={toPreview}
         onOtherDays={() => {
-          if (answer?.kind === 'ask') f.setOccasion(answer.occasion);
+          const named = answer?.kind === 'ask' ? answer : null;
           questions();
+          // "Which nights?": the days are hers to pick, still nights, at the length she said.
+          if (named) {
+            f.setOccasion(named.occasion);
+            if (named.minutes !== null) f.setMinutes(named.minutes);
+          }
         }}
         onGoal={onGoal}
       />

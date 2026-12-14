@@ -152,11 +152,16 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
         examples={options.examples}
         draft={draft}
         onMoved={() => setBySay(true)}
+        onQuestions={() => {
+          setBySay(false);
+          setDraft(null);
+        }}
         onClose={close}
         onGoal={() => {
           close();
           // Your goal is the switch sheet on the Path (`?goal=1` opens it).
-          setTimeout(() => router.navigate({ pathname: '/path', params: { goal: '1' } }), panel ? 0 : 50);
+          // One modal at a time: the sheet over the Path goes before Your goal comes (an iPad's modals).
+          setTimeout(() => router.navigate({ pathname: '/path', params: { goal: '1' } }), panel?.place === 'panel' ? 0 : Platform.OS === 'ios' ? 400 : 50);
         }}
       />
     );
@@ -183,12 +188,19 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
         fresh={fresh}
         failed={failed}
         applying={applying}
-        minutes={f.minutes}
+        minutes={bySay ? (p?.settings.days[0]?.minutes ?? null) : f.minutes}
         onClose={close}
         onApply={() => void apply()}
         onRetry={f.previewAgain}
         onStartOver={() => {
           setApplying({ state: 'idle' });
+          // What she said is read again over the plan as it now stands: back to the box with her words (review M3).
+          if (bySay) {
+            setDraft(null);
+            say.again();
+            f.readAgain();
+            return f.setStep('say');
+          }
           f.startOver();
         }}
         onPickAgain={() => {

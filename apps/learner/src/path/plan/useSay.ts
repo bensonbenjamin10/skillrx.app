@@ -17,12 +17,15 @@ export function useSay() {
   const [s, setS] = useState<SayState>({ state: 'idle' });
   const turns = useRef<string[]>([]);
   const asked = useRef(0);
+  // Her last line sent: put back in the box when the plan moved under it and she has to say it again.
+  const lastSent = useRef('');
   const send = useCallback(
     (draft: WeeksSettingsBody | null) => {
       const line = text.trim();
       if (line.length < 2 || s.state === 'sending') return;
       if (!network.online()) return setS({ state: 'offline', line });
       const mine = ++asked.current;
+      lastSent.current = line;
       setS({ state: 'sending', line });
       client.path
         .sayWeeks({ text: line, ...(draft ? { draft } : {}), ...(turns.current.length ? { turns: turns.current } : {}) })
@@ -39,5 +42,14 @@ export function useSay() {
     },
     [client, text, s.state],
   );
-  return { text, setText, say: s, send, clear: useCallback(() => setS({ state: 'idle' }), []) };
+  // Leaving the box drops any answer still on its way, so it can never move her later (review H1).
+  const clear = useCallback(() => {
+    asked.current += 1;
+    setS({ state: 'idle' });
+  }, []);
+  const again = useCallback(() => {
+    clear();
+    setText(lastSent.current);
+  }, [clear]);
+  return { text, setText, say: s, send, clear, again };
 }
