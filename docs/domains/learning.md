@@ -176,7 +176,15 @@ twice (a retry, a replay or a second finish changes nothing):
   repairs itself.
 - **From a finished topic.** Every finish call makes the note's written cards (the document's `cards`, `source_kind`
   `card`), then a card for each `pearl`, `mnemonic` and `trap` block that no written card already covers by
-  `sourceBlockId` (`source_kind` `block`). Other block types never become cards on their own.
+  `sourceBlockId` (`source_kind` `block`). Other block types never become cards on their own. Only from what her
+  reader shows at her depth (R1-53, the one depth rule, `depthIn` and `visibleAt`, asked of content with her segment
+  from the `DOCTOR_STUDY` port): a block the note keeps for other doctors, and a written card made from such a block,
+  make her no card; a doctor whose segment the note does not serve read every block, so every card is theirs. A card
+  made from her wrong answer is not asked this: she saw the question. Known limits: cards made before this rule, and
+  cards made at a depth she has since left, stay (a card is shown from the whole live note); a block that comes to be
+  shown at her depth in a later version makes its card only when she finishes the note again; and recall works a
+  card's face out again from the whole live note, so a pearl's or trap's front can name the nearest heading above it
+  even when that heading is kept for another depth (R1-103; no pilot note has such a heading).
 - **Faces** (rich text): pearl "Pearl · *section*" → the pearl; mnemonic "*letters* · what does it stand for?" → the
   expansion; trap "Where people go wrong · *title, else section*" → the trap; a written card its own front and back;
   a question its stem → "*key*. *right option* · *why it is right*", with `youPicked` (the option, its text, Sure or not).

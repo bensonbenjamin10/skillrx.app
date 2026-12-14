@@ -190,4 +190,20 @@ describe('one depth rule: Search and Ask Rx show a doctor what the reader shows 
     expect((await call('POST', R.openers.path, onDeep, doctors.practice)).json.error.code).toBe('NOT_FOUND');
     expect(await notes(`${token} deeply`, doctors.pg)).toContain(DEEP);
   });
+
+  it('6. a finished note makes cards only from what the reader showed: no card from the block kept for another depth (R1-53)', async () => {
+    await publish(doc()); // serves residents and pg again; the mnemonic, and the card written from it, are for pg
+    const made = async (who: keyof typeof doctors) => {
+      const L = `/v1/learning/topics/${slug}`;
+      const at = new Date().toISOString();
+      expect((await call('PUT', `${L}/position`, { blockId: 'b-algorithm', at, sentAt: at }, doctors[who])).status).toBe(200);
+      expect((await call('POST', `${L}/complete`, {}, doctors[who])).status).toBe(200);
+      const id = (await call('GET', '/v1/me', undefined, doctors[who])).json.id as string;
+      return (await sql`select source_kind || ':' || source_id as s from learning.cards where doctor_id = ${id} and topic_slug = ${slug} order by created_at`).map((r) => r.s as string);
+    };
+    expect(await made('resident')).toEqual(['card:c-pearl', 'block:b-trap']);
+    expect(await made('pg')).toEqual(['card:c-pearl', 'card:c-mnemonic', 'block:b-trap']);
+    // A doctor the note does not serve read every block, so every card is theirs.
+    expect(await made('practice')).toEqual(['card:c-pearl', 'card:c-mnemonic', 'block:b-trap']);
+  });
 });
