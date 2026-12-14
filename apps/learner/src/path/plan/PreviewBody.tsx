@@ -45,10 +45,16 @@ export function PreviewBody({ preview }: { preview: WeeksPreview }) {
           ))}
         </View>
       ) : null}
-      {preview.changed && preview.moves.length && onRail ? (
+      {preview.changed && moving && onRail ? (
         <View>
           <Text style={styles.head}>What moves</Text>
           <Text style={styles.railLine}>{`${preview.movesSummary?.line ?? ""}. They’re marked on your path, beside this panel.`}</Text>
+        </View>
+      ) : preview.changed && !preview.moves.length && preview.movesSummary ? (
+        // Every move lies past the listed weeks (leave next month): the summary as one sentence, no rows, no fold, no "more".
+        <View>
+          <Text style={styles.head}>What moves</Text>
+          <Text style={styles.railLine}>{`${preview.movesSummary.line}.`}</Text>
         </View>
       ) : preview.changed && preview.moves.length ? (
         <View>
