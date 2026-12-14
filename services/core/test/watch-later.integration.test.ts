@@ -21,17 +21,23 @@ afterAll(async () => {
 
 const W = `/v1/learning/topics/${slug}/watch-later`;
 const videoId = `wl-murmur-${run}`;
+const otherVideoId = `wl-click-${run}`;
 const source = { origin: 'youtube', title: 'MR murmur', licence: 'youtube-embed', credit: 'Video: Heart Sounds on YouTube', from: 'https://www.youtube.com/watch?v=abcdefghijk', retrievedAt: '2026-12-12' };
 const lesson = {
   type: 'active-lesson', id: 'b-lesson', title: 'Sort the shapes', minutes: 4, reason: 'Doing the sort teaches the rule.', intro: 'Sort one case.', fallback: 'Round things are circles.',
   steps: [{ kind: 'reveal', id: 'st-one', prompt: 'How many sides has a hexagon?', why: 'Hex is six.', answer: 'Six.' }],
 };
 let pin: Json = {};
-/** The note with the video after its first text block and the lesson closing section 1; `drop` leaves blocks out (a republish). */
-const note = (drop: string[] = []) =>
+let otherPin: Json = {};
+/**
+ * The note with the video after its first text block and the lesson closing section 1; `drop` leaves blocks out (a
+ * republish); `other` puts another video at `b-video` (a republish that changes the video, review M2).
+ */
+const note = (drop: string[] = [], other = false) =>
   doc(slug, (d) => {
     d.blocks.splice(d.blocks.findIndex((b: Json) => b.id === 'h-writing'), 0, lesson);
-    d.blocks.splice(d.blocks.findIndex((b: Json) => b.type === 'text') + 1, 0, { type: 'video', id: 'b-video', title: 'MR murmur', video: pin, durationSec: 258, source });
+    const video = other ? { type: 'video', id: 'b-video', title: 'Mid-systolic click', video: otherPin, durationSec: 90, source } : { type: 'video', id: 'b-video', title: 'MR murmur', video: pin, durationSec: 258, source };
+    d.blocks.splice(d.blocks.findIndex((b: Json) => b.type === 'text') + 1, 0, video);
     d.blocks = d.blocks.filter((b: Json) => !drop.includes(b.id));
   });
 const add = (blockId: string, id: string, src = 'listen', token = doctor) => call('PUT', `${W}/${blockId}`, { id, source: src }, token);
@@ -47,6 +53,8 @@ const republishWithout = async (drop: string[]) => {
   expect([200, 201], JSON.stringify(draft.json)).toContain(draft.status);
   return call('POST', `${A}/topics/${slug}/publish`, { contentHash: draft.json.draft.contentHash, note: 'Trimmed.', acceptRemovedBlockIds: drop });
 };
+/** Her items' states at one block (other blocks of the note may hold items of their own). */
+const states = async (blockId: string) => (await list()).items.filter((i) => i.blockId === blockId).map((i) => i.state);
 const idOf = async (token: string) => (await call('GET', '/v1/me', undefined, token)).json.id as string;
 
 describe('a doctor keeps what Listen could not play in Watch later, watches it, and it stops waiting', () => {
@@ -57,6 +65,9 @@ describe('a doctor keeps what Listen could not play in Watch later, watches it, 
     const v = await call('PUT', `/v1/admin/media/videos/${videoId}`, { provider: 'youtube', ref: 'abcdefghijk', title: 'MR murmur', durationSec: 258, transcript: `The murmur (run ${run}).`, captions: true, source });
     expect(v.status, JSON.stringify(v.json)).toBe(200);
     pin = { id: videoId, sha256: v.json.sha256 };
+    const o = await call('PUT', `/v1/admin/media/videos/${otherVideoId}`, { provider: 'youtube', ref: 'bcdefghijkl', title: 'Mid-systolic click', durationSec: 90, transcript: `The click (run ${run}).`, captions: true, source });
+    expect(o.status, JSON.stringify(o.json)).toBe(200);
+    otherPin = { id: otherVideoId, sha256: o.json.sha256 };
     const p = await publish(note());
     expect(p.status, JSON.stringify(p.json)).toBe(200);
     await settle();
@@ -78,7 +89,7 @@ describe('a doctor keeps what Listen could not play in Watch later, watches it, 
     expect(await list()).toMatchObject({ items: [], waiting: 0 });
     // The add sent again after its Undo (a lost reply retried) changes nothing: an Undo is final.
     const again = await add('b-lesson', lessonAdd);
-    expect(again.json).toMatchObject({ added: true, item: { state: 'undone' } });
+    expect(again.json).toMatchObject({ added: false, item: { state: 'undone' } });
     expect((await list()).items).toEqual([]);
     expect((await undo('b-lesson', lessonAdd)).json).toEqual({ undone: false });
   });
@@ -121,8 +132,28 @@ describe('a doctor keeps what Listen could not play in Watch later, watches it, 
   it('an Undo that comes before its add is kept, and the add then changes nothing', async () => {
     const early = randomUUID();
     expect((await undo('b-lesson', early, resident)).json).toEqual({ undone: true });
-    expect((await add('b-lesson', early, 'listen', resident)).json).toMatchObject({ added: true, item: { state: 'undone' } });
+    expect((await add('b-lesson', early, 'listen', resident)).json).toMatchObject({ added: false, item: { state: 'undone', title: 'Sort the shapes' } });
     expect((await list(resident)).items).toEqual([]);
+    // Nothing was written for it: the add id is kept apart from the items.
+    expect((await sql`select count(*)::int as n from learning.watch_later where add_id = ${early}`)[0]!.n).toBe(0);
+  });
+
+  it('an early Undo over an item she undid sticks, and a late retry of an undone add after a newer add changes nothing (M1)', async () => {
+    // Her lesson was undone above. A second listen: the Undo of the new add arrives before the add.
+    const early = randomUUID();
+    expect((await undo('b-lesson', early)).json).toEqual({ undone: true });
+    expect((await add('b-lesson', early)).json).toMatchObject({ added: false, item: { state: 'undone' } });
+    expect(await states('b-lesson')).toEqual([]);
+    // A newer add puts the lesson back; then the first, undone add is retried late (a lost reply): nothing changes.
+    const newer = randomUUID();
+    expect((await add('b-lesson', newer, 'tap')).json).toMatchObject({ added: true, item: { state: 'waiting' } });
+    expect((await add('b-lesson', lessonAdd)).json).toMatchObject({ added: false, item: { state: 'waiting', source: 'tap' } });
+    expect((await undo('b-lesson', lessonAdd)).json).toEqual({ undone: false });
+    expect(await states('b-lesson')).toEqual(['waiting']);
+    // Undo of the newer add takes it out; retried afterwards, the add stays out.
+    expect((await undo('b-lesson', newer)).json).toEqual({ undone: true });
+    expect((await add('b-lesson', newer, 'tap')).json).toMatchObject({ added: false, item: { state: 'undone' } });
+    expect(await states('b-lesson')).toEqual([]);
   });
 
   it('holds 200 waiting at most; one waiting already is never refused', async () => {
@@ -158,6 +189,14 @@ describe('a doctor keeps what Listen could not play in Watch later, watches it, 
     expect((await list()).items.map((i) => [i.blockId, i.state])).toEqual([['b-video', 'watched']]);
   });
 
+  it('an Undo that arrives before its add over a watched item keeps it watched, in either order (M1)', async () => {
+    const early = randomUUID();
+    expect((await undo('b-video', early)).json).toEqual({ undone: true });
+    expect((await add('b-video', early)).json).toMatchObject({ added: false, item: { state: 'watched' } });
+    expect((await undo('b-video', early)).json).toEqual({ undone: false });
+    expect((await list()).items.map((i) => [i.blockId, i.state])).toEqual([['b-video', 'watched']]);
+  });
+
   it('a republish that drops the lesson and the video keeps her items, marked gone; she can remove one', async () => {
     expect((await add('b-lesson', randomUUID(), 'tap')).json.item.state).toBe('waiting');
     const p = await republishWithout(['b-video', 'b-lesson']);
@@ -176,5 +215,43 @@ describe('a doctor keeps what Listen could not play in Watch later, watches it, 
     // Put back, the block is hers again, not gone.
     expect((await publish(note())).status).toBe(200);
     expect((await list()).items.map((i) => [i.blockId, i.gone])).toEqual([['b-video', false]]);
+    // An early Undo over the lesson she removed sticks too: the add after it does not put it back (M1).
+    const early = randomUUID();
+    expect((await undo('b-lesson', early)).json).toEqual({ undone: true });
+    expect((await add('b-lesson', early)).json).toMatchObject({ added: false, item: { state: 'removed' } });
+    expect((await list()).items.map((i) => i.blockId)).toEqual(['b-video']);
+  });
+
+  it('a republish that puts another video at the block: Undo never carries "watched" across; a gone waiting item is replaced (M2)', async () => {
+    expect((await publish(note([], true))).status).toBe(200);
+    expect((await list()).items.map((i) => [i.blockId, i.state, i.gone, i.title])).toEqual([['b-video', 'watched', true, 'MR murmur']]);
+    // She adds the new video over the one she watched; its Undo leaves it out, not watched (she never saw this one).
+    const over = randomUUID();
+    expect((await add('b-video', over, 'tap')).json).toMatchObject({ added: true, item: { state: 'waiting', gone: false, title: 'Mid-systolic click', durationSec: 90 } });
+    expect((await undo('b-video', over)).json).toEqual({ undone: true });
+    expect((await list()).items).toEqual([]);
+    // The old video comes back and waits; a republish changes it again, so the waiting item reads gone.
+    expect((await publish(note())).status).toBe(200);
+    expect((await add('b-video', randomUUID())).json).toMatchObject({ added: true, item: { title: 'MR murmur', state: 'waiting' } });
+    expect((await publish(note([], true))).status).toBe(200);
+    expect((await list()).items.map((i) => [i.state, i.gone])).toEqual([['waiting', true]]);
+    // Listen passing the new video adds it: the gone item is replaced, not kept as "already" waiting.
+    const now = randomUUID();
+    expect((await add('b-video', now)).json).toMatchObject({ added: true, item: { title: 'Mid-systolic click', gone: false, state: 'waiting' } });
+    const after = await list();
+    expect([after.waiting, after.items.map((i) => [i.title, i.gone])]).toEqual([1, [['Mid-systolic click', false]]]);
+    // Its Undo takes it out (what it replaced was waiting: nothing is carried back).
+    expect((await undo('b-video', now)).json).toEqual({ undone: true });
+    expect((await list()).waiting).toBe(0);
+  });
+
+  it('the caption’s Undo is never the call the write guard refuses (L1)', async () => {
+    const id = randomUUID();
+    expect((await add('b-lesson', id, 'tap', resident)).status).toBe(200);
+    let refused = 0;
+    for (let i = 0; i < 61 && !refused; i++) if ((await call('DELETE', `${W}/b-nowhere`, undefined, resident)).status === 429) refused = i + 1;
+    expect(refused).toBeGreaterThan(0);
+    expect((await undo('b-lesson', id, resident)).json).toEqual({ undone: true });
+    expect((await list(resident)).items.map((i) => i.blockId)).not.toContain('b-lesson');
   });
 });

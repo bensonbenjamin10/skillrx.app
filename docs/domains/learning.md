@@ -18,6 +18,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess` · `unasked`), `source` (`tap` · `voice`, default `tap`; R1-25 P5, migration 0057), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. `attempts_source_ck`: a tap is `sure` or `guess`, a spoken answer is `unasked`. |
 | `learning.listen_places` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `section_id`, `sentence_id`, `voice` (`standard` · `teacher`), `at`, `finished_at`, `updated_at` | Where a doctor stopped listening to a note (R1-25 P5, migration 0057): a section and a sentence of the live note's Listen script. Last write wins by `at` (server time), as for positions, except `finished_at` (the server's time), set only when the end was accepted and then kept by later saves in the same version (Listening, below); `topic_version` is the live version the ids were checked against. |
 | `learning.watch_later` | `doctor_id`, `topic_slug`, `block_id` (pk together), `add_id` (made by the app, unique), `kind` (`video` · `lesson`), `media_ref` (a video's library id, a lesson's block id), `title`, `duration_sec`, `topic_version`, `source` (`listen` · `tap`), `state` (`waiting` · `watched` · `removed` · `undone`), `prior_state`, `prior_at`, `added_at`, `state_at` | A doctor's Watch later (R1-25 P6, migration 0058): the videos and active lessons of a note she means to come back to, one row per block. `kind`, `media_ref`, `title` and `duration_sec` are the live note's at the last add, kept so an item a republish dropped still reads as itself. `add_id` is the add that last put it in her list; `prior_state` / `prior_at` are what that add replaced, so its Undo puts it back. At most 200 `waiting` a doctor (`WATCH_LATER_LIMIT`). Watch later, below. |
+| `learning.watch_later_spent` | `add_id` (pk), `doctor_id`, `topic_slug`, `block_id`, `at`, `undone_at` | Watch later add ids that no longer sit on the item's row (R1-25 P6, PR 197 review M1/L3; migration 0058): an add that was undone (`undone_at`; also an Undo that came before its add), one that changed nothing, and one a later add replaced. A send again of such an add never writes. Undone ids are kept; the others go after 30 days (swept under the doctor's Watch later lock). Watch later, below. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. A day's rows are deleted once that day is over (hourly, by `AskDemoScheduler`). Holds no doctor: account deletion does not touch it. Migration `0042`. |
@@ -27,7 +28,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.highlights` | `id`, `doctor_id`, `batch_id`, `n`, `topic_slug`, `topic_version`, `block`, `part`, `cell`, `range_start`, `range_end`, `print` (`v1:<hex>`; null without a range), `origin` (`doctor` · `rx`), `ask_id` (set exactly when `rx`), `label` (1–200, only with `rx`), `created_at`; unique per doctor, note and place; unique `(batch_id, n)` | A doctor's highlight in a note (R1-51): a place, never words. `print` is content's fingerprint of the words under a range when it was made. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them) and `0057` (`attempts.source`, `listen_places`) and `0058` (`watch_later`), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them) and `0057` (`attempts.source`, `listen_places`) and `0058` (`watch_later`, `watch_later_spent`), generated.
 
 ## Endpoints
 
@@ -41,13 +42,11 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 | `PUT /v1/learning/topics/:slug/lessons/:blockId` `{stepId, outcomes, finished, at, sentAt}` | Saves a run through an active lesson, whole (200): `{ run }` as stored (a newer device's when this save was older). The block must be an active lesson of the live version and every step id its own (`VALIDATION_FAILED` at `blockId`, `stepId` or `outcomes.<id>`); a finished run has an outcome for every step. A run counts as reading its note (D-39): it is metered as a reading place at the lesson's block, with no extra charge, and refused past the meter's stop (402 `METER_LIMIT`). |
 | `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, source?, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct`, `counted` and `source`), the right option it was graded against, the marks after it, and the misses on this question. `source: 'voice'` is a check answered aloud in Listen, with `confidence: 'unasked'` (Listening, below). |
 | `PUT /v1/learning/topics/:slug/listen-place` `{sectionId, sentenceId, voice, at, sentAt, finished?}` | Saves where listening is (R1-25 P5; Listening, below). Returns `{ place, furthestBlockId }`: `place` `{ version, sectionId, sentenceId, voice, at, finishedAt }` as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. `NOT_FOUND` when the note is not live or its Listen script is not built yet; a section, or a sentence of that section, not in the live script at the doctor's depth is `VALIDATION_FAILED` at `sentenceId`; past the meter's stop, 402 `METER_LIMIT` and nothing written. |
-
 | `GET /v1/learning/topics/:slug/watch-later` | Her Watch later for the note (R1-25 P6; Watch later, below): `{ topic, version, items, waiting, limit: 200 }`, `items` `{ blockId, kind, title, durationSec, source, state, gone, version, addedAt, watchedAt }` waiting and watched, in the live note's order (gone ones last, oldest first). |
-| `PUT /v1/learning/topics/:slug/watch-later/:blockId` `{id, source}` | Adds a video or active lesson of the live note (`id`: the app's id of this add). `{ item, added }`. A send again of the same `id` is the same call. `VALIDATION_FAILED` at `blockId` when the block is not a video or lesson of the live version; 409 `CONFLICT` for another doctor's or block's id; 409 `WATCH_LATER_LIMIT` at 200 waiting. |
-| `POST /v1/learning/topics/:slug/watch-later/:blockId/undo` `{id}` | Undo of that add: `{ undone }`, always 200. |
+| `PUT /v1/learning/topics/:slug/watch-later/:blockId` `{id, source}` | Adds a video or active lesson of the live note (`id`: the app's id of this add). `{ item, added }`. A send again of the same `id` is the same call; an add that was undone (also by an Undo that came first), changed nothing or was replaced never writes again (`added: false`, the item as it is now). `VALIDATION_FAILED` at `blockId` when the block is not a video or lesson of the live version; 409 `CONFLICT` for another doctor's or block's id; 409 `WATCH_LATER_LIMIT` at 200 waiting. |
+| `POST /v1/learning/topics/:slug/watch-later/:blockId/undo` `{id}` | Undo of that add: `{ undone }`, always 200, never refused by the write guard. |
 | `POST /v1/learning/topics/:slug/watch-later/:blockId/watched` | Marks it watched: `{ item }`; 404 when it is not in her list. |
 | `DELETE /v1/learning/topics/:slug/watch-later/:blockId` | Takes it out of her list: `{ removed: true }`, also when it was not there. |
-
 | `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
 | `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. `readingSeconds` (how long the note was open in this sitting) only makes the planner's estimates personal; the app sends it only for a sitting that began at the note's start (within its first tenth, not opened at a recall card), so the last sitting of a note read in pieces never passes for the whole note (path.md, planner rule 5). **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth), **or a listen place finished in the live version** (R1-25 P5: listening to the end counts as reading it); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
 
@@ -86,8 +85,8 @@ note with the same right option). The Library is built from it; nothing here kno
 - **Account deletion.** `LearningEraser` (`platform/erasure.ts`) deletes everything learning holds by doctor id: places,
   lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, the cards
   they reported, what they asked Rx (with Rx's answers and their reports of an answer), what they saved with its
-  labels, their highlights with the calls that kept them, where they stopped listening (`listen_places`) and their Watch later (`watch_later`), under the per-doctor locks (reports, asks, saved,
-  highlights) so that a write arriving meanwhile waits. Learning
+  labels, their highlights with the calls that kept them, where they stopped listening (`listen_places`) and their Watch later (`watch_later`, `watch_later_spent`), under learning's seven per-doctor locks (reports,
+  asks, saved, highlights, ink, notes, Watch later) so that a write arriving meanwhile waits. Learning
   keeps nothing about a doctor who is gone; `rx_openers` holds no doctor (`identity.md`, "Account
   deletion").
 
@@ -221,14 +220,21 @@ lengths); no depth check, as for Saved.
 - **One item per block.** A row per doctor, note and block, with the add that last put it in her list (`add_id`, the
   app's uuid). Only a video or active lesson **of the live version** can be added (else `VALIDATION_FAILED` at
   `blockId`; a note that is not live is 404).
-- **Adds are idempotent.** A send again of the same `id` answers the item as it is now (`added: true`), without asking
-  the note or charging the guard: after its Undo it is `undone`, so an Undo is final. A new add of an item already
-  waiting changes nothing (`added: false`; its Undo undoes nothing). A new add of an item watched, removed or undone
-  puts it back waiting and remembers what it replaced (`prior_state`).
+- **Adds are idempotent.** A send again of the same `id` answers the item as it is now, without asking the note or
+  charging the guard (`added: true` while the add stands; `false` once it is undone). A new add of the same video or
+  lesson already waiting changes nothing (`added: false`; its Undo undoes nothing). A new add of an item watched,
+  removed or undone puts it back waiting and remembers what it replaced (`prior_state`).
+- **A spent add never writes (PR 197 review M1, L3).** Add ids that no longer sit on the item's row are kept in
+  `watch_later_spent`: an add that was undone, an Undo that came before its add, an add that changed nothing, and an add
+  a later add replaced. Whatever the block's row holds by then (nothing, waiting, watched, removed or undone), a late
+  or retried send of such an add answers `added: false` with the item at that block as it is now (`undone`, from the
+  live facts, when she has none there) and writes nothing. So an Undo is final in every order: before its add, after
+  it, and after a newer add has replaced it on the row. Undone ids are kept for good; the others for 30 days.
 - **Undo** names the add's `id`: the item goes back to what that add replaced (out of the list as `undone`, or watched
-  again at its old time). `undone: false` when there is nothing to undo: another add's item, or she has marked,
-  removed or undone it since (her later act wins). An Undo that arrives before its add (with no item at that block) is
-  kept as an `undone` row under that `id` (source recorded as `listen`), so the add, when it comes, changes nothing.
+  again at its old time). `undone: false` when there is nothing to undo: another doctor's or block's add, an add that
+  changed nothing or was replaced, an Undo again, or she has marked, removed or undone it since (her later act wins).
+  An Undo of an id not known yet is the Undo that came first: `undone: true`, kept, and the add then changes nothing.
+  Undo is never refused by the 60-a-minute guard (review L1): the caption's Undo is never the call that is refused.
 - **Watched and removed.** `watched` only from `waiting` (again: the same answer; anything else 404). Remove takes a
   waiting or watched item out (`removed`); it is never listed again until a new add. Neither asks the note, so a gone
   item can be marked or removed.
@@ -237,12 +243,24 @@ lengths); no depth check, as for Saved.
   (so it counts in `waiting`), and cannot be added again while the live note lacks it. If a later version puts the same
   video back at that block, it is hers again, not gone. Nothing is written at publish: `gone` is read against the live
   note.
+- **A republish that puts another video or block type at the block (review M2).** An add of the new one replaces a
+  waiting item of the old one (it is not `already` waiting: the live facts replace the kept ones, and the limit counts
+  it once). An add over a watched item of the old video remembers it as `removed`, not watched, so its Undo never
+  carries "watched" across to a video she has not seen.
 - **Limits.** At most 200 waiting a doctor over every note (`WATCH_LATER_MAX`, 409 `WATCH_LATER_LIMIT`); an add of an
   item already waiting is never refused. Writes run under the doctor's lock `WATCH_LATER_LOCK` (2404), which the account
-  eraser takes after `NOTES_LOCK`. 60 writes a minute a doctor (`RATE_LIMITED`), a replay not counted.
+  eraser takes after `NOTES_LOCK`. 60 adds, marks and removals a minute a doctor (`RATE_LIMITED`); a replay, a spent
+  add and an Undo are not counted. Items on a note that is withdrawn (not live) still count toward the 200, but
+  `GET …/watch-later` for that note is 404, so the app can neither see nor remove them until the note is live again or
+  the Library's list across notes is built (review L4; accepted as a guard).
+- **Access (review L7).** An add reaches any live, signed-off note by slug, with no depth or segment check (as Saved);
+  only titles and lengths cross. A Watch later add is a bookmark that reads no note text, so it neither counts against
+  nor is refused at the meter's limit: P4/P7 must not add a gate here. Playing the video later goes through the gated
+  media route.
 - **Not built here:** a list across notes (the Library), and the app's caption, end card and My marks rows (app part).
-  The approved board's "no answer in 5 s, Rx skips and adds it" is the app's timer; ADR-0028 records no auto-skip, so
-  the app part reconciles the two before it ships. To the server both are an add with `source: 'listen'`.
+  The video cue follows ADR-0028's amendment of 14 Dec 2026 (the approved board wins): the app waits 5 seconds; "skip"
+  or no answer passes the video and adds it ("Added to Watch later." with Undo); with the screen off it adds without
+  asking. To the server each is an add with `source: 'listen'`.
 
 ## Cards and recall (R1-07, canon 07 part 7)
 

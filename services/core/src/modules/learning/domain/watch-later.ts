@@ -45,20 +45,47 @@ export interface AddAsk {
 }
 
 /**
- * What an add does. `replay`: this add was made already (its answer is the item as it is now, an Undo since included).
- * `conflict`: the id is another doctor's or another block's add. `already`: the item waits from an earlier add; nothing
- * changes. `put`: the item goes into her list (new, or back from watched, removed or undone), so it counts against the
- * limit.
+ * An add id that no longer sits on the item's row (PR 197 review M1/L3): undone (`undoneAt`; also an Undo that came
+ * before its add), an add that changed nothing, or an add a later add replaced. A send again of it never writes.
  */
-export type AddStep = 'replay' | 'conflict' | 'already' | 'put';
-
-export function decideAdd(byId: StoredWatch | null, atBlock: StoredWatch | null, ask: AddAsk): AddStep {
-  if (byId) return byId.doctorId === ask.doctorId && byId.topicSlug === ask.topicSlug && byId.blockId === ask.blockId ? 'replay' : 'conflict';
-  return atBlock?.state === 'waiting' ? 'already' : 'put';
+export interface SpentAdd {
+  addId: string;
+  doctorId: string;
+  topicSlug: string;
+  blockId: string;
+  at: Date;
+  undoneAt: Date | null;
 }
 
-/** The row an add writes (`put`): the live note's facts now, and what it replaces so its Undo can put it back. */
+/** Whether an add record names the same doctor, note and block as the ask. */
+export const sameBlock = (x: { doctorId: string; topicSlug: string; blockId: string }, y: { doctorId: string; topicSlug: string; blockId: string }) =>
+  x.doctorId === y.doctorId && x.topicSlug === y.topicSlug && x.blockId === y.blockId;
+
+/**
+ * What an add does. `replay`: this add is the one on the item's row (its answer is the item as it is now, an Undo since
+ * included). `spent`: this add was undone, changed nothing, or was replaced by a later add: nothing is written, whatever
+ * the row holds now, so a late or retried add never puts the item back. `conflict`: the id is another doctor's or another
+ * block's add. `already`: the same video or lesson waits from an earlier add; nothing changes (the id is kept as spent).
+ * `put`: the item goes into her list (new; back from watched, removed or undone; or replacing a waiting item whose block
+ * a republish gave another video or kind), so it counts against the limit.
+ */
+export type AddStep = 'replay' | 'spent' | 'conflict' | 'already' | 'put';
+
+export function decideAdd(byId: StoredWatch | null, spent: SpentAdd | null, atBlock: StoredWatch | null, ask: AddAsk, media: MediaFacts): AddStep {
+  if (byId) return sameBlock(byId, ask) ? 'replay' : 'conflict';
+  if (spent) return sameBlock(spent, ask) ? 'spent' : 'conflict';
+  return atBlock?.state === 'waiting' && sameMedia(atBlock, media) ? 'already' : 'put';
+}
+
+const sameMedia = (row: Pick<StoredWatch, 'kind' | 'mediaRef'>, media: MediaFacts) => row.kind === media.kind && row.mediaRef === media.ref;
+
+/**
+ * The row an add writes (`put`): the live note's facts now, and what it replaces so its Undo can put it back. A watched
+ * item of another video (a republish changed the block) is put back as `removed`, never as watched: an Undo does not
+ * carry "watched" across to a video she has not seen (review M2). A waiting one of another video is replaced outright.
+ */
 export function addedRow(ask: AddAsk, media: MediaFacts, version: number, before: StoredWatch | null, now: Date): StoredWatch {
+  const prior = before && before.state !== 'waiting' ? { ...before, state: before.state } : null;
   return {
     ...ask,
     kind: media.kind,
@@ -67,25 +94,28 @@ export function addedRow(ask: AddAsk, media: MediaFacts, version: number, before
     durationSec: media.durationSec,
     topicVersion: version,
     state: 'waiting',
-    priorState: before && before.state !== 'waiting' ? before.state : null,
-    priorAt: before && before.state !== 'waiting' ? before.stateAt : null,
+    priorState: prior ? (prior.state === 'watched' && !sameMedia(prior, media) ? 'removed' : prior.state) : null,
+    priorAt: prior ? prior.stateAt : null,
     addedAt: now,
     stateAt: now,
   };
 }
 
 /**
- * What an Undo of the add `addId` does. `back`: the item goes back to what the add replaced (out of her list, or watched
- * again). `before`: no item at that block yet (the Undo came before its add): an `undone` row is kept under that add's id,
- * so the add, when it comes, changes nothing. `none`: nothing to undo (another add's item, or she has marked, removed or
- * undone it since: her later act wins).
+ * What an Undo of the add `addId` does. `byId` is the row that id sits on (any doctor's), `spent` its spent record.
+ * `back`: the item goes back to what the add replaced (out of her list, or watched again), and the id is kept as undone.
+ * `before`: the id is not known yet (the Undo came before its add): it is kept as undone, so the add, when it comes,
+ * changes nothing. `none`: nothing to undo (another doctor's or block's add, an add that changed nothing or was replaced,
+ * an Undo again, or she has marked, removed or undone it since: her later act wins).
  */
 export type UndoStep = { kind: 'back'; state: Exclude<WatchLaterState, 'waiting'>; at: Date } | { kind: 'before' } | { kind: 'none' };
 
-export function decideUndo(atBlock: StoredWatch | null, addId: string, now: Date): UndoStep {
-  if (!atBlock) return { kind: 'before' };
-  if (atBlock.addId !== addId || atBlock.state !== 'waiting') return { kind: 'none' };
-  return { kind: 'back', state: atBlock.priorState ?? 'undone', at: atBlock.priorAt ?? now };
+export function decideUndo(byId: StoredWatch | null, spent: SpentAdd | null, ask: Omit<AddAsk, 'source'>, now: Date): UndoStep {
+  if (byId) {
+    if (!sameBlock(byId, ask) || byId.state !== 'waiting') return { kind: 'none' };
+    return { kind: 'back', state: byId.priorState ?? 'undone', at: byId.priorAt ?? now };
+  }
+  return spent ? { kind: 'none' } : { kind: 'before' };
 }
 
 /**
@@ -94,7 +124,7 @@ export function decideUndo(atBlock: StoredWatch | null, addId: string, now: Date
  */
 export function stillThere(row: Pick<StoredWatch, 'blockId' | 'kind' | 'mediaRef'>, live: ReadonlyMap<string, MediaFacts> | null): MediaFacts | null {
   const m = live?.get(row.blockId);
-  return m && m.kind === row.kind && m.ref === row.mediaRef ? m : null;
+  return m && sameMedia(row, m) ? m : null;
 }
 
 /** The item on the wire: the live note's title and length while it has it, else the words kept when it was added. */

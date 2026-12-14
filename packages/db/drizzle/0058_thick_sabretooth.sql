@@ -22,5 +22,15 @@ CREATE TABLE "learning"."watch_later" (
 	CONSTRAINT "watch_later_duration_ck" CHECK ("learning"."watch_later"."duration_sec" >= 0)
 );
 --> statement-breakpoint
+CREATE TABLE "learning"."watch_later_spent" (
+	"add_id" uuid PRIMARY KEY NOT NULL,
+	"doctor_id" uuid NOT NULL,
+	"topic_slug" text NOT NULL,
+	"block_id" text NOT NULL,
+	"at" timestamp with time zone NOT NULL,
+	"undone_at" timestamp with time zone
+);
+--> statement-breakpoint
 CREATE UNIQUE INDEX "watch_later_add_uq" ON "learning"."watch_later" USING btree ("add_id");--> statement-breakpoint
-CREATE INDEX "watch_later_waiting_idx" ON "learning"."watch_later" USING btree ("doctor_id") WHERE "learning"."watch_later"."state" = 'waiting';
+CREATE INDEX "watch_later_waiting_idx" ON "learning"."watch_later" USING btree ("doctor_id") WHERE "learning"."watch_later"."state" = 'waiting';--> statement-breakpoint
+CREATE INDEX "watch_later_spent_doctor_idx" ON "learning"."watch_later_spent" USING btree ("doctor_id");

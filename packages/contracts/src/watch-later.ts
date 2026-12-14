@@ -59,18 +59,24 @@ export const AddWatchLaterBody = z.strictObject({ id: InkAppId, source: WatchLat
 export type AddWatchLaterBody = z.infer<typeof AddWatchLaterBody>;
 
 /**
- * The item after the add. `added`: this add (by its id) is the one that put the item in her list; false when it was
- * waiting already from an earlier add (nothing changed, and an Undo of this add will change nothing either). A send
- * again of an add returns the item as it is now: `undone` after its Undo (an Undo is final), or as she left it since.
+ * The item after the add. `added`: this add (by its id) is the one that put the item in her list and it is not undone;
+ * false when the same video or lesson was waiting already from an earlier add (nothing changed, and an Undo of this add
+ * will change nothing either), and for an add that was undone. A send again of an add returns the item as it is now. An
+ * add that was undone (also by an Undo that came before it), that changed nothing, or that a later add replaced never
+ * puts the item back, however late it is sent again: it answers `added: false` with the item at that block as it is
+ * now (`undone` when she has none there). When a republish has put another video or kind of block at that block, an add
+ * replaces a waiting item of the old one (it reads `gone` until then).
  */
 export const AddWatchLaterResponse = z.object({ item: WatchLaterItem, added: z.boolean() });
 export type AddWatchLaterResponse = z.infer<typeof AddWatchLaterResponse>;
 
 /**
  * Undo of one add (the caption's Undo), by the add's id. The item goes back to what it was before that add: out of her
- * list, or watched again if the add had put a watched one back. `undone: false` when there was nothing to undo: the add
- * changed nothing, or she has marked or removed the item since. An Undo that arrives before its add is kept, and the add
- * then changes nothing. Always 200 for a well-formed call.
+ * list, or watched again if the add had put back the same video she had watched (an add over another video, after a
+ * republish, is undone to out of her list). `undone: false` when there was nothing to undo: the add changed nothing, was
+ * replaced by a later add or undone already, or she has marked or removed the item since. An Undo that arrives before
+ * its add is kept, whatever the block holds, and the add then changes nothing. Always 200 for a well-formed call; never
+ * refused by the write guard.
  */
 export const UndoWatchLaterBody = z.strictObject({ id: InkAppId });
 export type UndoWatchLaterBody = z.infer<typeof UndoWatchLaterBody>;

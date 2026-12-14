@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addedRow, decideAdd, decideUndo, listed, type MediaFacts, stillThere, type StoredWatch, watchView } from './watch-later';
+import { addedRow, decideAdd, decideUndo, listed, type MediaFacts, type SpentAdd, stillThere, type StoredWatch, watchView } from './watch-later';
 
 const T0 = new Date('2026-12-14T08:00:00Z');
 const T1 = new Date('2026-12-14T08:05:00Z');
@@ -9,21 +9,35 @@ const lesson: MediaFacts = { blockId: 'b-lesson', kind: 'lesson', ref: 'b-lesson
 const ask = { doctorId: 'd1', topicSlug: 'fuo', blockId: 'b-video', addId: 'a1', source: 'listen' as const };
 const row = (over: Partial<StoredWatch> = {}): StoredWatch => ({ ...addedRow(ask, video, 3, null, T0), ...over });
 
+const spentOf = (over: Partial<SpentAdd> = {}): SpentAdd => ({ addId: 'a1', doctorId: 'd1', topicSlug: 'fuo', blockId: 'b-video', at: T0, undoneAt: null, ...over });
+
 describe('decideAdd', () => {
   it('a new add puts the item in her list; the same add again is a replay', () => {
-    expect(decideAdd(null, null, ask)).toBe('put');
-    expect(decideAdd(row(), row(), ask)).toBe('replay');
+    expect(decideAdd(null, null, null, ask, video)).toBe('put');
+    expect(decideAdd(row(), null, row(), ask, video)).toBe('replay');
   });
   it('an item waiting from an earlier add is left as it is', () => {
-    expect(decideAdd(null, row({ addId: 'a0' }), { ...ask, addId: 'a2' })).toBe('already');
+    expect(decideAdd(null, null, row({ addId: 'a0' }), { ...ask, addId: 'a2' }, video)).toBe('already');
   });
   it('a watched, removed or undone item is put back by a new add', () => {
-    for (const state of ['watched', 'removed', 'undone'] as const) expect(decideAdd(null, row({ addId: 'a0', state }), { ...ask, addId: 'a2' })).toBe('put');
+    for (const state of ['watched', 'removed', 'undone'] as const) expect(decideAdd(null, null, row({ addId: 'a0', state }), { ...ask, addId: 'a2' }, video)).toBe('put');
+  });
+  it('a waiting item whose block a republish gave another video or kind is replaced by the new add (M2)', () => {
+    const other = { ...video, ref: 'another' };
+    expect(decideAdd(null, null, row({ addId: 'a0' }), { ...ask, addId: 'a2' }, other)).toBe('put');
+    expect(decideAdd(null, null, row({ addId: 'a0' }), { ...ask, addId: 'a2' }, { ...video, kind: 'lesson', ref: 'b-video' })).toBe('put');
+  });
+  it('a spent add (undone, early Undo, changed nothing, replaced) never writes, whatever the row holds (M1)', () => {
+    for (const state of ['waiting', 'watched', 'removed', 'undone'] as const) {
+      expect(decideAdd(null, spentOf({ undoneAt: T1 }), row({ addId: 'a0', state }), ask, video)).toBe('spent');
+    }
+    expect(decideAdd(null, spentOf(), null, ask, video)).toBe('spent');
   });
   it("an id that is another doctor's, another note's or another block's is a conflict", () => {
-    expect(decideAdd(row({ doctorId: 'd2' }), null, ask)).toBe('conflict');
-    expect(decideAdd(row({ topicSlug: 'aki' }), null, ask)).toBe('conflict');
-    expect(decideAdd(row({ blockId: 'b-lesson' }), null, ask)).toBe('conflict');
+    expect(decideAdd(row({ doctorId: 'd2' }), null, null, ask, video)).toBe('conflict');
+    expect(decideAdd(row({ topicSlug: 'aki' }), null, null, ask, video)).toBe('conflict');
+    expect(decideAdd(row({ blockId: 'b-lesson' }), null, null, ask, video)).toBe('conflict');
+    expect(decideAdd(null, spentOf({ doctorId: 'd2' }), null, ask, video)).toBe('conflict');
   });
 });
 
@@ -34,22 +48,31 @@ describe('addedRow', () => {
     const back = addedRow({ ...ask, addId: 'a2' }, video, 4, row({ state: 'watched', stateAt: T1 }), T2);
     expect(back).toMatchObject({ addId: 'a2', state: 'waiting', priorState: 'watched', priorAt: T1, topicVersion: 4 });
   });
+  it('never carries "watched" across to another video: its Undo leaves it removed (M2)', () => {
+    const other = { ...video, ref: 'another', title: 'Another' };
+    const over = addedRow({ ...ask, addId: 'a2' }, other, 4, row({ state: 'watched', stateAt: T1 }), T2);
+    expect(over).toMatchObject({ mediaRef: 'another', title: 'Another', priorState: 'removed', priorAt: T1 });
+    expect(addedRow({ ...ask, addId: 'a2' }, other, 4, row(), T2)).toMatchObject({ priorState: null, priorAt: null });
+  });
 });
 
 describe('decideUndo', () => {
+  const at = { doctorId: 'd1', topicSlug: 'fuo', blockId: 'b-video', addId: 'a1' };
   it('an Undo of the add that made the item takes it out of her list', () => {
-    expect(decideUndo(row(), 'a1', T1)).toEqual({ kind: 'back', state: 'undone', at: T1 });
+    expect(decideUndo(row(), null, at, T1)).toEqual({ kind: 'back', state: 'undone', at: T1 });
   });
   it('an Undo of an add that put a watched item back makes it watched again, at its old time', () => {
     const back = addedRow({ ...ask, addId: 'a2' }, video, 3, row({ state: 'watched', stateAt: T0 }), T1);
-    expect(decideUndo(back, 'a2', T2)).toEqual({ kind: 'back', state: 'watched', at: T0 });
+    expect(decideUndo(back, null, { ...at, addId: 'a2' }, T2)).toEqual({ kind: 'back', state: 'watched', at: T0 });
   });
-  it('changes nothing for another add, or once she marked, removed or undid it', () => {
-    expect(decideUndo(row(), 'a9', T1)).toEqual({ kind: 'none' });
-    for (const state of ['watched', 'removed', 'undone'] as const) expect(decideUndo(row({ state }), 'a1', T1)).toEqual({ kind: 'none' });
+  it('changes nothing once she marked, removed or undid it, for a spent add, or for another doctor’s or block’s add', () => {
+    for (const state of ['watched', 'removed', 'undone'] as const) expect(decideUndo(row({ state }), null, at, T1)).toEqual({ kind: 'none' });
+    expect(decideUndo(null, spentOf(), at, T1)).toEqual({ kind: 'none' });
+    expect(decideUndo(row({ doctorId: 'd2' }), null, at, T1)).toEqual({ kind: 'none' });
+    expect(decideUndo(row({ blockId: 'b-lesson' }), null, at, T1)).toEqual({ kind: 'none' });
   });
-  it('an Undo before its add is kept', () => {
-    expect(decideUndo(null, 'a1', T1)).toEqual({ kind: 'before' });
+  it('an Undo of an add not known yet is kept, whatever the block holds (M1)', () => {
+    expect(decideUndo(null, null, at, T1)).toEqual({ kind: 'before' });
   });
 });
 
