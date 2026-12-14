@@ -1,55 +1,49 @@
 import type { VideoPart } from '@skillrx/contracts';
-import { useCallback, useState } from 'react';
-import { atPartEnd, outsidePart, ownTime, resumeAt } from './videoPart';
+import { useCallback, useEffect, useMemo, useReducer } from 'react';
+import { activeLink, clipStep, resumeOf, showsEnd, showsOutside, startFlow, type ClipConfig, type ClipEvent, type ClipFlow, type Playing } from './clipFlow';
+import type { PlayLink, PlayRange } from './videoTime';
 
-/** Where she was in each part this session, in its own time, for "Resume 1:20" (kept while the app runs). */
+/**
+ * Where she was in each part this session, in its own time, for "Resume 1:20" (kept while the app runs). Keyed by the
+ * note and the block (review L5): block ids like `v1` repeat across notes.
+ */
 const positions = new Map<string, number>();
 
-export interface ClipState {
-  /** The part has played to its end: the end card takes the player's place. */
+export interface Clip {
+  playing: Playing | null;
+  /** The end card takes the player's place. */
   ended: boolean;
-  /** A YouTube part's player is outside the part (she scrubbed away). */
+  /** "Outside the checked part." shows under the player. */
   outside: boolean;
   /** Where to offer to resume, in the part's own time, or null. */
   resume: number | null;
+  /** The play link that plays its range now (its chip reads "Playing …"). */
+  active: Playing | null;
+  granted: (range: PlayRange, link: PlayLink | null) => void;
+  stopped: () => void;
   onTime: (playerSec: number) => void;
   onEnd: () => void;
-  /** A new play, or the end card closed: no end card and no outside row. */
-  reset: () => void;
+  onPlaying: (on: boolean) => void;
 }
 
 /**
- * The part a video block plays (R1-159): what its player reports, read in the part's own time. A whole video (`part`
- * null) is never asked, so it keeps its behaviour.
+ * A video block's play state (R1-159): the rules live in `clipFlow.ts`, pure and tested as a story; this only feeds
+ * them and keeps the resume point. A whole video (`part` null) only plays and stops, so it keeps its behaviour.
  */
-export function useClip(id: string, part: VideoPart | null | undefined, durationSec: number, youtube: boolean): ClipState {
-  const [ended, setEnded] = useState(false);
-  const [outside, setOutside] = useState(false);
-  const onTime = useCallback(
-    (sec: number) => {
-      // A YouTube embed's first word can be 0:00, before it has moved to the part: that is not her scrubbing away.
-      if (!part || (youtube && sec < 0.5 && part.from > 1)) return;
-      const away = youtube && outsidePart(part, sec);
-      setOutside(away);
-      if (away) return;
-      const own = Math.min(durationSec, Math.max(0, ownTime(part, youtube, sec)));
-      positions.set(id, own);
-      if (atPartEnd(durationSec, own)) {
-        positions.delete(id);
-        setEnded(true);
-      }
-    },
-    [id, part, durationSec, youtube],
-  );
-  const onEnd = useCallback(() => {
+export function useClip(topic: string, blockId: string, part: VideoPart | null | undefined, durationSec: number, youtube: boolean): Clip {
+  const key = `${topic}:${blockId}`;
+  const config = useMemo<ClipConfig>(() => ({ part: part ?? null, durationSec, youtube }), [part, durationSec, youtube]);
+  const reducer = useCallback((s: ClipFlow, e: ClipEvent) => clipStep(config, s, e), [config]);
+  const [s, dispatch] = useReducer(reducer, null, () => startFlow(part ? (positions.get(key) ?? null) : null));
+  useEffect(() => {
     if (!part) return;
-    positions.delete(id);
-    setOutside(false);
-    setEnded(true);
-  }, [id, part]);
-  const reset = useCallback(() => {
-    setEnded(false);
-    setOutside(false);
-  }, []);
-  return { ended, outside, resume: part ? resumeAt(durationSec, positions.get(id)) : null, onTime, onEnd, reset };
+    if (s.position === null) positions.delete(key);
+    else positions.set(key, s.position);
+  }, [part, key, s.position]);
+  const granted = useCallback((range: PlayRange, link: PlayLink | null) => dispatch({ type: 'granted', range, link }), []);
+  const stopped = useCallback(() => dispatch({ type: 'stopped' }), []);
+  const onTime = useCallback((sec: number) => dispatch({ type: 'time', sec }), []);
+  const onEnd = useCallback(() => dispatch({ type: 'ended' }), []);
+  const onPlaying = useCallback((on: boolean) => (on ? undefined : dispatch({ type: 'paused' })), []);
+  return { playing: s.playing, ended: showsEnd(config, s), outside: showsOutside(config, s), resume: resumeOf(config, s), active: activeLink(s), granted, stopped, onTime, onEnd, onPlaying };
 }

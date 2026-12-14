@@ -1,6 +1,6 @@
 import type { Block } from '@skillrx/contracts';
-import { font, touchTarget, type } from '@skillrx/tokens';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { font, stage, touchTarget, type } from '@skillrx/tokens';
+import { useCallback, useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useOnline } from '../../../../network/useOnline';
 import { ringOfBox } from '../../../rx/ring';
@@ -12,7 +12,7 @@ import { CueChip } from './CueChip';
 import { usePictureWidth } from '../usePictureWidth';
 import { VideoChapters } from './VideoChapters';
 import { noteVideo } from './nowPlaying';
-import { useVideoLinks } from './VideoLinks';
+import { type ActiveLink, useVideoLinks } from './VideoLinks';
 import { VideoPlayer } from './VideoPlayer';
 import { VideoPoster } from './VideoPoster';
 import { VideoTranscript } from './VideoTranscript';
@@ -20,6 +20,8 @@ import { useTranscript } from './useTranscript';
 import { useVideoGrant } from './useVideoGrant';
 import { useVideoPoster } from './useVideoPoster';
 import { useClip } from './useClip';
+import { ResumeChoice } from './ResumeChoice';
+import { VideoKeys } from './VideoKeys';
 import { CHECKED_LINE, endLine, partMeta, playerRange, posterBadge, wholeLabel } from './videoPart';
 import { VideoEndCard } from './VideoEndCard';
 import { VideoNotice } from './VideoNotice';
@@ -47,11 +49,11 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const poster = useVideoPoster(topic, block.video.id);
   const g = useVideoGrant(topic, block.video.id);
   const transcript = useTranscript(topic, block.video.id);
-  const [playing, setPlaying] = useState<{ range: PlayRange; n: number; link: PlayLink | null } | null>(null);
   const youtube = block.source.origin === 'youtube';
   const part = block.part ?? null;
-  const clip = useClip(block.id, part, block.durationSec, youtube);
-  const { reset } = clip;
+  // What plays, and a part's end card, outside row, chip and resume: the rules are clipFlow's, tested as a story (M4).
+  const clip = useClip(topic, block.id, part, block.durationSec, youtube);
+  const { playing, granted, stopped } = clip;
   // Offline the video says it plays when online, whatever happened before (board "Reader with media offline").
   const problem = online ? g.problem : 'offline';
 
@@ -64,24 +66,25 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const me = noteVideo(block.id);
   const halt = useCallback(() => {
     tap.current += 1;
-    setPlaying(null);
-  }, []);
+    stopped();
+  }, [stopped]);
+  // Nothing on screen changes until the grant arrives (review M1): Replay keeps the end card till then, so no stale
+  // player is mounted with the old range in between.
   const play = useCallback(
     (range: PlayRange, again = false, link: PlayLink | null = null) => {
       if (!again) retried.current = false;
       const mine = ++tap.current;
-      reset();
       now?.claim(me, halt);
       void fresh().then((grant) => {
         if (mine !== tap.current) return;
-        if (grant) setPlaying((p) => ({ range, n: (p?.n ?? 0) + 1, link }));
+        if (grant) granted(range, link);
         else {
-          setPlaying(null);
+          stopped();
           now?.leave(me, true);
         }
       });
     },
-    [fresh, now, me, halt, reset],
+    [fresh, now, me, halt, granted, stopped],
   );
   const onPlayerError = useCallback(() => {
     drop();
@@ -90,37 +93,51 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
       play(playing.range, true, playing.link);
       return;
     }
-    setPlaying(null);
+    stopped();
     now?.leave(me, true);
     fail();
-  }, [drop, fail, play, playing, now, me]);
-  const onPlaying = useCallback((on: boolean) => (on ? now?.claim(me, halt) : now?.leave(me)), [now, me, halt]);
+  }, [drop, fail, play, playing, now, me, stopped]);
+  const { onPlaying: clipPlaying } = clip;
+  const onPlaying = useCallback(
+    (on: boolean) => {
+      clipPlaying(on);
+      if (on) now?.claim(me, halt);
+      else now?.leave(me);
+    },
+    [now, me, halt, clipPlaying],
+  );
   useEffect(() => () => now?.forget(me), [now, me]);
 
   // A play link elsewhere in the note asks for this block by id; only links tapped after the video was drawn count.
+  // Its player comes into view only when it is not already, so the link's "Playing" chip stays in sight (review U1).
   const request = links?.request;
+  const reveal = links?.reveal;
   const seen = useRef(request?.n ?? 0);
   useEffect(() => {
     if (!request || request.n <= seen.current) return;
     seen.current = request.n;
-    if (request.link.block === block.id) play(rangeOf(request.link, block.chapters), false, request.link);
-  }, [request, block.id, block.chapters, play]);
+    if (request.link.block !== block.id) return;
+    reveal?.(block.id, height);
+    play(rangeOf(request.link, block.chapters), false, request.link);
+  }, [request, reveal, height, block.id, block.chapters, play]);
 
   // A part's play link reads "Playing 0:12–0:40" while its range plays (boards ClipPlayingPhone, ClipWeb): a YouTube
-  // part's in the lecture's time, as YouTube's own player shows it; a clip's in its own.
+  // part's in the lecture's time, as YouTube's own player shows it; a clip's in its own. It goes back to "Play" when the
+  // range stops, the player pauses, the part ends, or the block goes (review L3, U3).
   const setActive = links?.setActive;
-  const linkOn = part && playing?.link && !clip.ended ? playing : null;
+  const linkOn = clip.active;
   useEffect(() => {
     if (!setActive) return;
+    const mine = (a: ActiveLink | null) => (a && a.link.block === block.id ? null : a);
     if (linkOn?.link) setActive({ link: linkOn.link, label: `Playing ${rangeLabel(playerRange(part, youtube, linkOn.range))}` });
-    else setActive((a) => (a && a.link.block === block.id ? null : a));
+    else setActive(mine);
+    return () => setActive(mine);
   }, [setActive, linkOn, part, youtube, block.id]);
   const keepReading = useCallback(() => {
     tap.current += 1;
-    setPlaying(null);
-    reset();
+    stopped();
     now?.leave(me);
-  }, [reset, now, me]);
+  }, [stopped, now, me]);
   const fromStart = () => play({ start: 0, end: null });
 
   // The part Rx's answer points at (boards Rx2VideoWeb, Rx2VideoPhone): the player offers that part, says so on the
@@ -129,6 +146,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const cue = useRxClip(block.id);
   const cuePart = cue ? `${clock(cue.from)} to ${clock(cue.to)}` : null;
   const resumeAt = clip.resume;
+  const offersResume = resumeAt !== null && !cue && !problem;
   const cueChapter = cue?.chapter ? block.chapters.findIndex((c) => c.id === cue.chapter) + 1 : 0;
   const onCue = !!cue && (!playing || (playing.range.start === cue.from && playing.range.end === cue.to));
 
@@ -141,12 +159,12 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
     <View style={[styles.figure, { marginLeft: shift }]}>
       {/* The outer view is the player's box and nothing more, so Rx's ring round a whole video is not cut off. */}
       <View style={{ width, height }}>
-        {part && playing && clip.ended ? (
+        {part && clip.ended ? (
           <VideoEndCard width={width} height={height} line={endLine(part, block.durationSec, youtube)} onReplay={fromStart} onDone={keepReading} />
         ) : (
           <View style={[styles.frame, { width, height }]}>
             {playing && g.grant ? (
-              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} />
+              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} />
             ) : (
               <VideoPoster
                 width={width}
@@ -159,7 +177,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
                 part={cuePart}
                 clip={!!part}
                 badge={part ? posterBadge(part, block.durationSec, youtube) : undefined}
-                resume={resumeAt !== null && !cue ? { at: resumeAt, onStart: fromStart, onResume: () => play({ start: resumeAt, end: null }) } : null}
+                resting={offersResume}
                 onPlay={() => (cue ? cue.onPlay() : fromStart())}
               />
             )}
@@ -168,10 +186,11 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         )}
         <RxRing marks={rings} shape={ringOfBox(FRAME_RADIUS)} />
       </View>
-      {part && youtube && playing && clip.outside ? (
+      {offersResume ? <ResumeChoice at={resumeAt} onStart={fromStart} onResume={() => play({ start: resumeAt, end: null })} inset={inset} /> : null}
+      {clip.outside && part ? (
         <VideoNotice words="Outside the checked part." action={`Back to ${clock(part.from)}`} actionLabel={`Back to ${clock(part.from)}, the start of the checked part`} onAction={fromStart} inset={inset} />
       ) : null}
-      {part && problem === 'offline' ? <VideoNotice words="Offline. Plays when you’re online." action="Try again" actionLabel="Try the clip again" onAction={fromStart} inset={inset} /> : null}
+      {part && problem === 'offline' && !playing ? <VideoNotice words="Offline. Plays when you’re online." action="Try again" actionLabel="Try the clip again" onAction={fromStart} inset={inset} /> : null}
       {cueLine ? (
         <View style={[styles.cueHead, { paddingHorizontal: inset }]}>
           <View style={styles.cueWords}>
@@ -195,6 +214,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
           {youtube ? <PageRef label={pageRef} /> : null}
         </Text>
         {part && youtube ? <Text style={[styles.meta, { color: t.muted }]}>{CHECKED_LINE}</Text> : null}
+        {part && youtube ? <Text style={[styles.credit, { color: t.muted }]}>Credit: {block.source.credit}</Text> : null}
       </View>
       {youtube ? null : (
         <Text style={[styles.credit, { color: t.muted, paddingHorizontal: inset }]}>
@@ -202,6 +222,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
           <PageRef label={pageRef} />
         </Text>
       )}
+      {part && !youtube ? <VideoKeys inset={inset} /> : null}
       <VideoChapters chapters={block.chapters} inset={inset} disabled={problem === 'offline'} onPlay={(c) => play({ start: c.from, end: null })} heading={part ? 'In this clip' : undefined} />
       <VideoTranscript state={transcript.state} toggle={transcript.toggle} inset={inset} link={!youtube} />
     </View>
@@ -210,7 +231,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
 
 const styles = StyleSheet.create({
   figure: { gap: 8 },
-  frame: { borderRadius: FRAME_RADIUS, overflow: 'hidden', backgroundColor: '#000000' },
+  frame: { borderRadius: FRAME_RADIUS, overflow: 'hidden', backgroundColor: stage.black },
   head: { gap: 2 },
   cueHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cueWords: { flex: 1, minWidth: 0, gap: 2 },

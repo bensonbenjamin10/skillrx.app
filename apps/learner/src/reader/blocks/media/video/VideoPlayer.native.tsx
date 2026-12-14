@@ -1,11 +1,12 @@
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useEffect, useMemo, useRef } from 'react';
+import { stage } from '@skillrx/tokens';
+import { type ComponentRef, useEffect, useMemo, useRef } from 'react';
 import { Linking } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { PLAYER_ORIGIN, type PlayerProps } from './playerProps';
 import { createRangeStop, opensOutside, staysInPlayer } from './playerRules';
-import { playerRange, readTubeMessage, TUBE_LISTEN, withJsApi } from './videoPart';
+import { readTubeMessage, TUBE_LISTEN, TUBE_ORIGIN, TUBE_PAUSE, tubeRange, withJsApi } from './videoPart';
 import { embedFor, type PlayRange } from './videoTime';
 
 /**
@@ -17,8 +18,10 @@ import { embedFor, type PlayRange } from './videoTime';
 export function VideoPlayer({ grant, range, n, width, height, title, onError, onPlaying, onTime, onEnd }: PlayerProps) {
   const part = grant.part ?? null;
   const track = part ? { onTime, onEnd } : null;
-  if (grant.play.kind === 'youtube')
-    return <TubePlayer embedUrl={part ? withJsApi(grant.play.embedUrl) : grant.play.embedUrl} range={playerRange(part, true, range)} n={n} width={width} height={height} title={title} onError={onError} track={track} />;
+  if (grant.play.kind === 'youtube') {
+    const r = tubeRange(part, range);
+    return <TubePlayer embedUrl={part ? withJsApi(grant.play.embedUrl) : grant.play.embedUrl} range={r.embed} stopAt={r.stopAt} n={n} width={width} height={height} title={title} onError={onError} track={track} />;
+  }
   return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} track={track} />;
 }
 
@@ -35,23 +38,31 @@ interface Box {
 }
 
 const page = (src: string, title: string, track: boolean): string =>
-  `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%;vertical-align:top}</style></head><body><iframe src="${src.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" title="${title.replace(/[<>"&]/g, '')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${track ? BRIDGE : ''}</body></html>`;
+  `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:${stage.black}}iframe{border:0;width:100%;height:100%;vertical-align:top}</style></head><body><iframe src="${src.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" title="${title.replace(/[<>"&]/g, '')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${track ? BRIDGE : ''}</body></html>`;
 
 /**
  * A part's page tells the embed it listens (the IFrame API's handshake, said three times as the embed can miss it while
- * loading) and passes what the embed reports on to the app.
+ * loading) and passes what the embed reports on to the app. It hears only YouTube's own frame and origin, and speaks
+ * only to that origin (review L2).
  */
-const BRIDGE = `<script>(function(){var f=document.querySelector('iframe');var say=function(){f.contentWindow&&f.contentWindow.postMessage(${JSON.stringify(TUBE_LISTEN)},'*')};f.addEventListener('load',function(){say();setTimeout(say,500);setTimeout(say,1500)});window.addEventListener('message',function(e){if(e.source!==f.contentWindow||!window.ReactNativeWebView)return;window.ReactNativeWebView.postMessage(typeof e.data==='string'?e.data:JSON.stringify(e.data))})})();</script>`;
+const BRIDGE = `<script>(function(){var o=${JSON.stringify(TUBE_ORIGIN)};var f=document.querySelector('iframe');var say=function(){f.contentWindow&&f.contentWindow.postMessage(${JSON.stringify(TUBE_LISTEN)},o)};f.addEventListener('load',function(){say();setTimeout(say,500);setTimeout(say,1500)});window.addEventListener('message',function(e){if(e.source!==f.contentWindow||e.origin!==o||!window.ReactNativeWebView)return;window.ReactNativeWebView.postMessage(typeof e.data==='string'?e.data:JSON.stringify(e.data))})})();</script>`;
 
-function TubePlayer({ embedUrl, range, n, width, height, title, onError, track }: Box & { embedUrl: string; track: Track }) {
+/** Run in the page by the app at a range's end: the embed pauses (it ends only at the part's end, review L4). */
+const PAUSE = `(function(){var f=document.querySelector('iframe');f&&f.contentWindow&&f.contentWindow.postMessage(${JSON.stringify(TUBE_PAUSE)},${JSON.stringify(TUBE_ORIGIN)})})();true;`;
+
+function TubePlayer({ embedUrl, range, stopAt, n, width, height, title, onError, track }: Box & { embedUrl: string; stopAt: number | null; track: Track }) {
   // The page is built once per request, so a re-render never reloads a playing video.
   const tracked = track !== null;
+  const view = useRef<ComponentRef<typeof WebView>>(null);
+  const stop = useRef(createRangeStop()).current;
+  useEffect(() => stop.arm(stopAt), [n]);
   const source = useMemo(() => ({ html: page(embedFor(embedUrl, range, PLAYER_ORIGIN), title, tracked), baseUrl: PLAYER_ORIGIN }), [n, embedUrl]);
   return (
     <WebView
+      ref={view}
       key={n}
       source={source}
-      style={{ width, height, backgroundColor: '#000' }}
+      style={{ width, height, backgroundColor: stage.black }}
       accessibilityLabel={title}
       allowsInlineMediaPlayback
       mediaPlaybackRequiresUserAction={false}
@@ -61,7 +72,10 @@ function TubePlayer({ embedUrl, range, n, width, height, title, onError, track }
       onError={onError}
       onMessage={(e) => {
         const m = track ? readTubeMessage(e.nativeEvent.data) : null;
-        if (m?.time != null) track?.onTime?.(m.time);
+        if (m?.time != null) {
+          if (stop.tick(m.time)) view.current?.injectJavaScript(PAUSE);
+          track?.onTime?.(m.time);
+        }
         if (m?.ended) track?.onEnd?.();
       }}
       // The page itself never leaves the player: YouTube's logo or a link in the player opens YouTube or the browser.
@@ -102,5 +116,5 @@ function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying,
     track?.onTime?.(currentTime);
   });
   useEventListener(player, 'playToEnd', () => track?.onEnd?.());
-  return <VideoView player={player} style={{ width, height, backgroundColor: '#000' }} accessibilityLabel={title} nativeControls fullscreenOptions={{ enable: true }} />;
+  return <VideoView player={player} style={{ width, height, backgroundColor: stage.black }} accessibilityLabel={title} nativeControls fullscreenOptions={{ enable: true }} />;
 }

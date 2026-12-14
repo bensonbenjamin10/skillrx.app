@@ -1273,8 +1273,21 @@ part." with "Back to 12:40" (its time comes from the embed's own postMessage rep
 minutes or more left part-way offers "Start again" | "Resume 1:20" (kept while the app runs, not across launches).
 Offline a part keeps its poster with "Offline. Plays when you're online." and Try again; a failed grant says "This
 clip won't play right now." A play link playing a part's range reads "Playing 0:12–0:40" (a YouTube part's in the
-lecture's time, as its player and board ClipPlayingPhone show). ← → move a clip 5 s (web). Rx's "Whole video" reads
-"Whole clip". A whole video is unchanged.
+lecture's time, as its player and board ClipPlayingPhone show); it goes back to "Play" when the range stops, the
+player pauses, the part ends or the block goes. ← → move a clip 5 s on the web, Space pauses, C captions, T the
+transcript, F full screen, and a hint row under the credit says so (board ClipWeb). Rx's "Whole video" reads "Whole
+clip". A whole video is unchanged.
+
+Decided on review (code review 1H 4M 6L, UX pass U1–U7): the end card shows only at the PART's end (near `part.to` on
+YouTube, the clip's end on Stream; `clipFlow.ts`, tested as a story in `clipFlow.test.ts`). A YouTube part's embed
+always ends at `part.to`; a play link's or Rx's range that ends earlier is paused by the app (the IFrame API's
+`pauseVideo`, `tubeRange`), as a Stream clip pauses, and keeps the resume point. A new play changes nothing on screen
+until its grant arrives, so Replay keeps the card till then. Rx's clip card ends a part on the same card. The resume
+point is keyed by note and block. "Start again" | "Resume 1:20" sit in a row under the poster, which is then a picture
+with no play button. The end card and the amber rows are said as they appear on every platform, and focus moves to
+Replay. The embed's messages are heard only from YouTube's frame at `https://www.youtube-nocookie.com`, and spoken only
+to it. A play link brings its player into view only when it is not already wholly in view (`playerOffset`). A YouTube
+part carries its credit line under the checked line. The offline row shows only over the poster.
 
 **Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected

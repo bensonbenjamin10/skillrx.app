@@ -20,6 +20,8 @@ export interface PlayerProps {
    */
   onTime?: (playerSec: number) => void;
   onEnd?: () => void;
+  /** A clip on the web: its T key opens or closes the transcript (board ClipWeb's hint row). */
+  onTranscript?: () => void;
 }
 
 /**

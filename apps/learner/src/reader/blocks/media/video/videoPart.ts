@@ -72,12 +72,46 @@ export function keyStep(key: string, currentSec: number, durationSec: number): n
   return null;
 }
 
+/** The clip's other keys on the web (board ClipWeb's hint row: Space pause · C captions · T transcript · F full screen). */
+export type ClipKey = 'pause' | 'captions' | 'transcript' | 'fullscreen';
+export function clipKey(key: string): ClipKey | null {
+  if (key === ' ') return 'pause';
+  const k = key.toLowerCase();
+  return k === 'c' ? 'captions' : k === 't' ? 'transcript' : k === 'f' ? 'fullscreen' : null;
+}
+
+/** The hint row under a clip on the web (board ClipWeb): each key, and what it does. Only keys the clip answers. */
+export const CLIP_KEYS: readonly { keys: string; does: string }[] = [
+  { keys: 'Space', does: 'pause' },
+  { keys: '← →', does: '5 s' },
+  { keys: 'C', does: 'captions' },
+  { keys: 'T', does: 'transcript' },
+  { keys: 'F', does: 'full screen' },
+];
+
 /** The range the player is told: a YouTube part's own range mapped into the lecture (`hostRange`); anything else as it is. */
 export function playerRange(part: VideoPart | null | undefined, youtube: boolean, range: PlayRange): PlayRange {
   if (!part || !youtube) return range;
   const r = hostRange(part, range);
   return { start: r.start, end: r.end };
 }
+
+/**
+ * What a YouTube part's embed is given (decision on review L4/U2): it always ends at the part's end, so only the part's
+ * end raises YouTube's ended state (and our end card); a link's or Rx's range that ends earlier is a stop the player
+ * makes itself (`stopAt`, lecture seconds), a pause, as a clip of our own pauses. Anything else plays as it is.
+ */
+export function tubeRange(part: VideoPart | null | undefined, range: PlayRange): { embed: PlayRange; stopAt: number | null } {
+  if (!part) return { embed: range, stopAt: null };
+  const r = hostRange(part, range);
+  return { embed: { start: r.start, end: part.to }, stopAt: range.end !== null && r.end < part.to - 0.5 ? r.end : null };
+}
+
+/** YouTube's privacy-enhanced embed, the only origin our page talks to (review L2). */
+export const TUBE_ORIGIN = 'https://www.youtube-nocookie.com';
+
+/** A message really comes from YouTube's embed: the frame's own window, and YouTube's origin. */
+export const fromTube = (origin: string): boolean => origin === TUBE_ORIGIN;
 
 /**
  * What YouTube's embed says about itself over postMessage (its `infoDelivery` events, once it is told we listen):
@@ -103,6 +137,9 @@ export function readTubeMessage(data: unknown): { time: number | null; ended: bo
 
 /** What a page tells YouTube's embed so it starts reporting (the IFrame API's own handshake). */
 export const TUBE_LISTEN = JSON.stringify({ event: 'listening', id: 1, channel: 'widget' });
+
+/** What a page tells YouTube's embed to pause it (the IFrame API's own command): a range's end. */
+export const TUBE_PAUSE = JSON.stringify({ event: 'command', func: 'pauseVideo', args: [], id: 1, channel: 'widget' });
 
 /** The embed with its JS API on, so it reports its time (only a part asks for it; a whole video is left as it was). */
 export function withJsApi(embedUrl: string): string {

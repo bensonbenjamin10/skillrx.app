@@ -77,6 +77,20 @@ export function wholeOffset(y: number, view: number, top: number, height: number
   return Math.max(0, top + lead - under);
 }
 
+/** How much of the note stays above a video's player when a play link brings it into view: about two lines of text. */
+export const PLAYER_ABOVE = 72;
+
+/**
+ * Where to scroll when a play link plays a video (R1-159, review U1): null when the player is already wholly in view, so
+ * the page, and the link's chip that now reads "Playing 0:12–0:40", stay where they are; otherwise the offset that puts
+ * the player `above` px below the top of the view, so the line just above it (often the link's own) stays in sight.
+ * `top`, `height`: the player's box in the scroll content. `view` 0 (not known yet): it scrolls.
+ */
+export function playerOffset(y: number, view: number, top: number, height: number, above = PLAYER_ABOVE): number | null {
+  if (view > 0 && top >= y && top + height <= y + view) return null;
+  return Math.max(0, top - above);
+}
+
 /** Of two blocks (either may be missing), the one further into the note; null when neither is in it. */
 export function laterOf(ids: readonly string[], a: string | null, b: string | null): string | null {
   const ia = a ? ids.indexOf(a) : -1;

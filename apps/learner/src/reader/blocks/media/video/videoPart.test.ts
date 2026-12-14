@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { atPartEnd, endLine, keyStep, lectureLength, outsidePart, ownTime, partMeta, playerRange, posterBadge, readTubeMessage, resumeAt, wholeLabel, withJsApi } from './videoPart';
+import { atPartEnd, CLIP_KEYS, clipKey, endLine, fromTube, keyStep, lectureLength, outsidePart, ownTime, partMeta, playerRange, posterBadge, readTubeMessage, resumeAt, TUBE_PAUSE, tubeRange, wholeLabel, withJsApi } from './videoPart';
 
 const part = { from: 760, to: 828, sourceSec: 48 * 60 };
 
@@ -79,5 +79,26 @@ describe('a play link', () => {
     expect(sameLink({ block: 'v', from: 12, to: 40 }, { block: 'v', from: 12, to: 40 })).toBe(true);
     expect(sameLink({ block: 'v', from: 12, to: 40 }, { block: 'v', from: 12 })).toBe(false);
     expect(sameLink({ block: 'v', chapter: 'c1' }, { block: 'w', chapter: 'c1' })).toBe(false);
+  });
+});
+
+describe('the YouTube embed of a part, and the clip keys (review L2, L4, U7)', () => {
+  it('ends the embed at the part end and stops a shorter range itself', () => {
+    expect(tubeRange(part, { start: 0, end: null })).toEqual({ embed: { start: 760, end: 828 }, stopAt: null });
+    expect(tubeRange(part, { start: 12, end: 68 })).toEqual({ embed: { start: 772, end: 828 }, stopAt: null });
+    expect(tubeRange(part, { start: 12, end: 40 }).stopAt).toBe(800);
+  });
+  it('hears only YouTube’s privacy embed', () => {
+    expect(fromTube('https://www.youtube-nocookie.com')).toBe(true);
+    expect(fromTube('https://evil.example')).toBe(false);
+    expect(TUBE_PAUSE).toContain('pauseVideo');
+  });
+  it('reads the clip keys its hint row names', () => {
+    expect(clipKey(' ')).toBe('pause');
+    expect(clipKey('C')).toBe('captions');
+    expect(clipKey('t')).toBe('transcript');
+    expect(clipKey('f')).toBe('fullscreen');
+    expect(clipKey('x')).toBeNull();
+    expect(CLIP_KEYS.map((k) => k.keys)).toEqual(['Space', '← →', 'C', 'T', 'F']);
   });
 });
