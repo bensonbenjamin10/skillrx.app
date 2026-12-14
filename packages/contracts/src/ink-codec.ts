@@ -1,6 +1,7 @@
 /**
  * The points of one ink stroke on the wire (R1-24b, Pen plan v2 "Wire size", v2.1 N-L2): one string per stroke, about
- * two bytes a point, so a note at its limits reads in about 600 KB.
+ * two to three bytes a point. A note at its limits (1,500 strokes, 300,000 points) lists in about 1.6 MB of JSON before
+ * compression (about 250 bytes a stroke around its points).
  *
  * Layout: base64url (no padding) of bytes. The first byte is the format, {@link INK_POINTS_FORMAT}. Then, per point,
  * x and y as zigzag varints (LEB128): the first point absolute, every later one as the difference from the one before.
@@ -36,10 +37,12 @@ export interface InkBounds {
 /**
  * Where a stroke's points may be (H5c): margins and overflow are allowed; the bounds catch garbage, not drawing.
  * `px` (tenths of a px): x from minus the frame's width to twice it, y from −2,000 px to 20,000 px below the block's top.
- * `box`: half a picture beyond each edge.
+ * `box`: the picture's frame and a twentieth of it beyond each edge. Its caption, credit, legend and title are text that
+ * reflows and is not in the picture's print, so a stroke starting there is out of bounds: the app keeps picture ink on
+ * the picture (M3).
  */
 export function inkBounds(space: 'px' | 'box', frameWidth: number): InkBounds {
-  if (space === 'box') return { minX: -5000, maxX: 15000, minY: -5000, maxY: 15000 };
+  if (space === 'box') return { minX: -500, maxX: 10_500, minY: -500, maxY: 10_500 };
   const w = Math.round(frameWidth * 10);
   return { minX: -w, maxX: 2 * w, minY: -20_000, maxY: 200_000 };
 }

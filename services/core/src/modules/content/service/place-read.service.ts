@@ -61,6 +61,8 @@ export class PlaceReadService {
     const want = version ?? liveVersion;
     if (want === null) return null;
     const then = published.find((v) => v.version === want);
+    // No blocks asked (the list's ETag, a change naming none): the versions are enough, the document is not read.
+    if (!ids.length) return { liveVersion, at: { version: want, known: !!then }, blocks: new Map() };
     const doc = then ? await this.topics.document(then.id) : null;
     if (!doc) return { liveVersion, at: { version: want, known: false }, blocks: new Map() };
     const all = inkBlocks(doc);

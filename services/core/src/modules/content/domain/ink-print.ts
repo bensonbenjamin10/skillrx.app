@@ -6,11 +6,13 @@ import { type Block, sectionsOf, type TopicDocument } from '@skillrx/contracts';
  * and so what can move a drawing, counts (an ALLOW-list, so a field added later moves no print until it is named here):
  * - text-like blocks: the drawn words with bold and italic, in order (parts, cells, items, steps, nodes, branches), a
  *   heading's level, a list's style, a table's columns, caption and row headers; a case step's or question block's
- *   question words (stem, option letters and words);
+ *   question words (stem, option letters and words); an India box's sources (drawn after its words); whether a span
+ *   carries a play link (drawn as a chip; not its range);
  * - pictures (`box` ink): the stored file's hash and size, and a labelled picture's label ids and places;
  * - a video (`px` ink, drawn over the poster and the lines under it): its media pin, title, length, chapters and the
  *   source's origin, author and credit (the meta and credit lines);
- * - a lesson: its card at rest (title, minutes, intro); the steps open in their own runner.
+ * - a lesson: its card at rest (title, minutes, intro) and its words as text (the fallback); the steps open in their
+ *   own runner.
  * Never a page, the depths that see it, a concept, go or play link, an id, alt text, a picture's caption or source, a
  * listen line, a default switch, or anything the reader never shows (a heading's minutes, a lesson's reason).
  * A false or absent switch are the same. Every key of every block schema is named in `INK_DRAWN` or `INK_NOT_DRAWN`:
@@ -23,18 +25,18 @@ export const INK_PRINT_SCHEME = 'b1';
 export const INK_DRAWN: ReadonlySet<string> = new Set([
   'type', 'text', 'bold', 'italic', 'content', 'level', 'title', 'columns', 'rowHeaders', 'rows', 'cells', 'caption', 'style',
   'items', 'mnemonic', 'expansion', 'presentation', 'steps', 'prompt', 'reveal', 'questionId', 'points', 'nodes', 'branches',
-  'label', 'to', 'outcome',
+  'label', 'to', 'outcome', 'sources', 'play',
 ]);
 /**
  * Keys it leaves out: never drawn, drawn only by a block with its own projection below (pictures, video, lesson), or
  * not moving a drawing.
  */
 export const INK_NOT_DRAWN: ReadonlySet<string> = new Set([
-  'id', 'page', 'segments', 'concept', 'go', 'play', 'block', 'part', 'chapter', 'from', 'card', 'selfTest', 'zoom', 'listen',
+  'id', 'page', 'segments', 'concept', 'go', 'block', 'part', 'chapter', 'from', 'card', 'selfTest', 'zoom', 'listen',
   'audioStandsAlone', 'minutes', 'reason', 'teaches', 'wants', 'brief', 'alt', 'longDescription', 'source', 'asset', 'video',
   'durationSec', 'chapters', 'labels', 'x', 'y', 'detail', 'kind', 'intro', 'case', 'fallback', 'hint', 'answer', 'options',
   'bins', 'bin', 'adds', 'why', 'right', 'width', 'height', 'sha256', 'origin', 'author', 'credit', 'licence', 'agreement',
-  'redrawnFrom', 'retrievedAt', 'stated', 'sources',
+  'redrawnFrom', 'retrievedAt', 'stated',
 ]);
 
 type Questions = Pick<TopicDocument, 'questions'>;
@@ -46,7 +48,8 @@ function project(value: unknown, doc: Questions): unknown {
   return Object.keys(o)
     .filter((k) => INK_DRAWN.has(k) && o[k] !== undefined && o[k] !== false)
     .sort()
-    .map((k) => [k, k === 'questionId' ? question(o[k], doc) : project(o[k], doc)]);
+    // A play link is drawn as a chip in its own face: its presence moves words, its range does not.
+    .map((k) => [k, k === 'questionId' ? question(o[k], doc) : k === 'play' ? true : project(o[k], doc)]);
 }
 
 /** A question as it is drawn: its stem, then each option's letter and words. Null when the note has no such question. */
@@ -70,7 +73,7 @@ export function inkLayout(block: Block, doc: Questions): unknown {
     case 'question':
       return ['question', question(block.questionId, doc)];
     case 'active-lesson':
-      return ['active-lesson', block.title, block.minutes, block.intro];
+      return ['active-lesson', block.title, block.minutes, block.intro, project(block.fallback, doc)];
     case 'media-slot':
       return ['media-slot'];
     default:

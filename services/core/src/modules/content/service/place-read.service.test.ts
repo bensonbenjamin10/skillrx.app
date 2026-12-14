@@ -112,6 +112,12 @@ describe('the blocks a doctor writes on (ink)', () => {
     expect([...a.blocks.keys()]).toEqual(['b-t']);
     expect(await ink(null).inkBlocks('n', ['b-t'])).toBeNull();
   });
+  it('with no blocks asked, answers from the versions alone and reads no document (the list’s ETag)', async () => {
+    read.length = 0;
+    expect(await ink('ver-3').inkBlocks('n', [])).toEqual({ liveVersion: 3, at: { version: 3, known: true }, blocks: new Map() });
+    expect(await ink('ver-3').inkBlocks('n', [], 4)).toEqual({ liveVersion: 3, at: { version: 4, known: false }, blocks: new Map() });
+    expect(read).toEqual([]);
+  });
   it('null for a note never published, or no note', async () => {
     expect(await ink(null, all.filter((v) => v.status !== 'published' || !v.signOff)).inkBlocks('n', ['b-t'], 4)).toBeNull();
     expect(await new PlaceReadService({ find: async () => null } as unknown as Topics).inkBlocks('n', ['b-t'], 3)).toBeNull();
