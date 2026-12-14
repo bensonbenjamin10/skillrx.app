@@ -18,6 +18,8 @@ import { TERMS_VERSION } from '@skillrx/contracts';
  *   approved by Benson 14 Dec 2026, 00:45 IST). Leave it off until all three hold: the privacy text that names Meta and
  *   Google is live, the app's Me → Ad measurement exists, and the ad accounts are set up. No tag loads either way
  *   until a visitor allows it (src/consent.ts).
+ * - SKILLRX_WAITLIST: "on" shows "Tell me when it opens" on a specialty that is not open yet, and the
+ *   /take-my-number-off page (ADR-0022). Needs WEBSITE_API_KEY too. Off until ADR-0022's release conditions hold.
  *
  * In production both URLs are required: `/healthz` fails while one is missing, so a deploy without them never goes
  * live. Locally they default to the dev servers.
@@ -34,6 +36,12 @@ export interface SiteConfig {
   clientIpHeader: string | null;
   /** The consent banner, panel and footer link are shown (SKILLRX_AD_MEASUREMENT=on). */
   adMeasurement: boolean;
+  /**
+   * "Tell me when it opens" and the take-my-number-off page are shown (SKILLRX_WAITLIST=on, and the key and API are
+   * set). Off until ADR-0022's release conditions hold: Benson's answers, the privacy text, account deletion taking
+   * the number off, and the approved boards.
+   */
+  waitlist: boolean;
   /** Settings that are missing or not an http(s) address; empty when the site is set up. */
   problems: readonly string[];
 }
@@ -68,6 +76,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     websiteKey: env.WEBSITE_API_KEY?.trim() || null,
     clientIpHeader: ipHeader(env.SKILLRX_CLIENT_IP_HEADER),
     adMeasurement: env.SKILLRX_AD_MEASUREMENT === 'on',
+    waitlist: env.SKILLRX_WAITLIST === 'on' && Boolean(env.WEBSITE_API_KEY?.trim()) && api !== null,
     problems,
   };
 }

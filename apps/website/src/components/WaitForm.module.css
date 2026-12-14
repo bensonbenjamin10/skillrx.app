@@ -1,0 +1,42 @@
+/* "Tell me when it opens" and "Take my number off" (boards WaitWeb, WaitTablet, WaitUpright, WaitPhone). */
+.form { display: flex; flex-direction: column; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.box {
+  height: 52px; box-sizing: border-box; border: 1.5px solid var(--control); border-radius: 12px; background: var(--surface);
+  display: flex; align-items: center; overflow: hidden;
+}
+.box:focus-within { border-color: var(--teal); box-shadow: 0 0 0 4px var(--focus-ring); }
+.boxBad { composes: box; border: 2px solid var(--danger); }
+.boxBad:focus-within { border-color: var(--danger); box-shadow: none; }
+.prefix {
+  height: 100%; display: flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--line);
+  background: var(--field-locked); font-size: 16px; font-weight: 600; color: var(--text);
+}
+.input {
+  flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; padding: 0 14px; background: transparent;
+  font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.input::placeholder { color: var(--muted); }
+.tick { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding-top: 10px; cursor: pointer; }
+.check { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.tickText { font-size: 15px; line-height: 1.5; color: var(--ink); }
+.bad { font-size: 14px; line-height: 1.45; color: var(--danger); }
+.badTick { composes: bad; margin: -6px 0 0 36px; }
+.send { display: flex; margin-top: 4px; }
+.note { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.noteLink { display: inline-block; padding: 13px 0; margin: -13px 0; color: var(--teal-text); font-weight: 600; white-space: nowrap; }
+.done, .warn { border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; outline: none; }
+.done { background: var(--teal-tint); }
+.warn { background: var(--trap-tint); }
+.title { font-family: var(--font-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--ink); }
+.line { font-size: 15px; line-height: 1.5; color: var(--text); }
+.link {
+  min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--teal-text);
+  text-decoration: none; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer;
+}
+.link:hover { text-decoration: underline; }
+.linkStart { composes: link; align-self: flex-start; }
+.linkCentre { composes: link; align-self: center; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.checkBad { composes: check; outline: 2px solid var(--danger); outline-offset: 1px; border-radius: 4px; }

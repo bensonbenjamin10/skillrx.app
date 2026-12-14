@@ -10,7 +10,7 @@ import { ENV, type Env } from './config/env';
 import { AiModule } from './modules/ai';
 import { AccountPlanService, BillingEraser, BillingModule, ReadingAccessService } from './modules/billing';
 import { ContentModule } from './modules/content';
-import { EngagementEraser, EngagementModule } from './modules/engagement';
+import { EngagementEraser, EngagementModule, WaitlistService } from './modules/engagement';
 import { CurriculumModule } from './modules/curriculum';
 import { IdentityModule } from './modules/identity';
 import { LearningEraser, LearningModule, ProgressService, ReadingPlaceService } from './modules/learning';
@@ -21,7 +21,7 @@ import { ACCOUNT_PLAN } from './platform/account-plan';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
 import { FIRST_NOTE } from './platform/first-note';
-import { DOCTOR_ERASERS, type DoctorEraser } from './platform/erasure';
+import { DOCTOR_ERASERS, PHONE_ERASERS, type DoctorEraser, type PhoneEraser } from './platform/erasure';
 import { READING_ALLOWANCE, READING_GATE, READING_PLACES } from './platform/reading';
 import { DOCTOR_STUDY } from './platform/study';
 import { DOCTOR_ZONES } from './platform/zones';
@@ -71,12 +71,14 @@ export class AppModule {
         // Account deletion (platform/erasure.ts): one eraser per context that keeps rows by doctor id. Identity and
         // content are not here: identity erases its own rows when the erasure begins, and content keeps an admin's acts.
         { provide: DOCTOR_ERASERS, useFactory: (...erasers: DoctorEraser[]) => erasers, inject: [...ERASERS] },
+        // ...and one per context that keeps rows by phone number: the website's waitlist (ADR-0022).
+        { provide: PHONE_ERASERS, useFactory: (...erasers: PhoneEraser[]) => erasers, inject: [WaitlistService] },
         // The delete screen (identity) shows the doctor's plan, which billing keeps (platform/account-plan.ts).
         { provide: ACCOUNT_PLAN, useExisting: AccountPlanService },
         // Me (identity) says whether the doctor has finished a note yet, which learning keeps (platform/first-note.ts).
         { provide: FIRST_NOTE, useExisting: ProgressService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
     };
   }
 }

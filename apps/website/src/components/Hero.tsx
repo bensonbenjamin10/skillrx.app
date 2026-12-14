@@ -14,10 +14,12 @@ interface Props {
   preview: PublicPathPreview | null;
   freeMinutes: number | null;
   links: AppLinks;
+  /** "Tell me when it opens" is switched on (SKILLRX_WAITLIST). */
+  waitlist?: boolean;
 }
 
 /** The hero: the promise on the left, the plan it makes on the right (stacked below 1024). */
-export function Hero({ preview, freeMinutes, links }: Props) {
+export function Hero({ preview, freeMinutes, links, waitlist = false }: Props) {
   return (
     <section id="plan" aria-labelledby="hero-title" className={styles.hero}>
       <div className={`${ui.wrap} ${styles.grid}`}>
@@ -36,7 +38,7 @@ export function Hero({ preview, freeMinutes, links }: Props) {
           </p>
         </div>
         {preview ? (
-          <PlanPlanner initial={preview} start={links.start} freeMinutes={freeMinutes} />
+          <PlanPlanner initial={preview} start={links.start} freeMinutes={freeMinutes} waitlist={waitlist} />
         ) : (
           <PlanCard plan={EXAMPLE_PLAN} start={links.start} foot={footFor(15, freeMinutes)} />
         )}
