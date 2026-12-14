@@ -13,6 +13,12 @@ export interface SheetColors {
   close: string;
 }
 
+/** Where a sheet of steps keeps its top on tablet and web (boards PlanPortrait, PlanSayPortrait). */
+export const SHEET_STEPS_TOP = 96;
+
+/** A click handler for a View on the web (the apps' View has no such prop). */
+const WEB_CLICK = (onClick: () => void): object => ({ onClick });
+
 const APP_SHEET: SheetColors = { surface: color.surface, scrim: color.scrim, handle: color.control, close: color.textSecondary };
 
 export interface SheetProps {
@@ -27,6 +33,14 @@ export interface SheetProps {
   onDismiss?: () => void;
   /** The content draws the ✕ itself, beside its own title (Ask Rx's header): the sheet draws none and leaves no room for one. */
   ownClose?: boolean;
+  /** A phone's sheet is as tall as a sheet may be whatever is in it (My marks: a list that grows and shrinks under the hand). */
+  tall?: boolean;
+  /**
+   * A flow of steps (Plan with Rx, boards PlanPortrait, PlanSayPortrait): on tablet and web the card's top holds at
+   * {@link SHEET_STEPS_TOP} on every step and it grows downward, to 32 short of the window's foot, so nothing above
+   * what changes moves under her finger. Phones are unchanged.
+   */
+  steps?: boolean;
   children: ReactNode;
 }
 
@@ -36,19 +50,27 @@ export interface SheetProps {
  * the safe area under a phone's sheet and the card's padding; the content lays itself out inside (a ScrollView may
  * fill it: the card never grows past 90% of the window). No sheet sizes itself.
  */
-export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, children }: SheetProps) {
+export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel, colors = APP_SHEET, onDismiss, ownClose, tall, steps, children }: SheetProps) {
   const l = useSheetLayout();
   const { bottom } = useSafeAreaInsets();
   const phone = l.kind === 'sheet';
+  const top = steps && !phone;
   return (
     <Modal visible={open} transparent animationType={phone ? 'slide' : 'fade'} onRequestClose={onClose} onDismiss={onDismiss}>
       {/* A field in the sheet (the reminder's "Other…" time, a search) stays above the keyboard: the sheet is padded up on
           iOS and on Android (edge to edge, the window no longer resizes for the keyboard); the web has no keyboard inset. */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'web' ? undefined : 'padding'}
-        style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : styles.center]}
+        style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : top ? styles.top : styles.center]}
       >
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        {/* A tap outside closes. On the web the scrim is a plain click target, not a button: a button there took the
+            keyboard as the sheet opened, with nothing to show where it was, and a screen reader met "close" twice. Now
+            the sheet opens on its first real control (the ✕ where it draws one). Esc or the ✕ closes from the keys. */}
+        {Platform.OS === 'web' ? (
+          <View {...WEB_CLICK(onClose)} style={[StyleSheet.absoluteFill, styles.scrim]} />
+        ) : (
+          <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        )}
         <View
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}
@@ -56,6 +78,8 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
             phone ? styles.sheet : styles.card,
             { width: l.width, backgroundColor: colors.surface, paddingHorizontal: l.gutter, paddingBottom: phone ? space.xl + bottom : space.xxl },
             ownClose && !phone ? styles.ownClose : null,
+            tall && phone ? styles.tall : null,
+            top ? styles.topCard : null,
           ]}
         >
           {phone ? (
@@ -73,8 +97,11 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  scrim: { cursor: 'pointer' },
   bottom: { justifyContent: 'flex-end', alignItems: 'center' },
   center: { justifyContent: 'center', alignItems: 'center', padding: space.xxl },
+  top: { justifyContent: 'flex-start', alignItems: 'center', paddingTop: SHEET_STEPS_TOP, paddingBottom: space.xxxl },
+  topCard: { maxHeight: '100%' },
   sheet: { borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingTop: 10, maxHeight: '90%' },
   card: {
     borderRadius: radius.sheet,
@@ -87,6 +114,7 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   ownClose: { paddingTop: space.xl },
+  tall: { height: '90%' },
   handleRow: { alignItems: 'center', paddingBottom: space.sm + 2 },
   handle: { width: 40, height: 5, borderRadius: 3 },
 });

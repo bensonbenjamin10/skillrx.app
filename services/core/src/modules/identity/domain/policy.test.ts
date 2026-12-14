@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { afterWrongTry, CHECK_LIMITS, checkRefusal, ipKey, SEND_LIMITS, sendRefusal, type CheckCounts, type SendCounts } from './policy';
+import { afterWrongTry, CHECK_LIMITS, checkRefusal, SEND_LIMITS, sendRefusal, type CheckCounts, type SendCounts } from './policy';
 
 const sends = (o: Partial<SendCounts> = {}): SendCounts => ({ phone10Min: 0, phoneDay: 0, source10Min: 0, sourceDay: 0, ipHour: 0, ...o });
 
@@ -42,19 +42,5 @@ describe('tries at a code', () => {
     expect(checkRefusal(checks(3, 3, 3, ago(120)), now)).toEqual({ message: 'Too many wrong codes for this number. Try again in 8 minutes.', retryAfterSeconds: 480 });
     expect(checkRefusal(checks(CHECK_LIMITS.perPhone, 0, 0, ago(590)), now)).toMatchObject({ retryAfterSeconds: 10, message: /a minute/ });
     expect(checkRefusal(checks(0, 0, CHECK_LIMITS.perIpHour, ago(30 * 60)), now)).toMatchObject({ retryAfterSeconds: 1800, message: /network.*30 minutes/ });
-  });
-});
-
-describe('ipKey', () => {
-  it('keeps IPv4 (and IPv4-mapped IPv6) as the address', () => {
-    expect(ipKey('49.36.10.5')).toBe('49.36.10.5');
-    expect(ipKey('::ffff:49.36.10.5')).toBe('49.36.10.5');
-  });
-  it('counts IPv6 by its /48, however it is written, so rotating /64s inside one site is one source', () => {
-    expect(ipKey('2401:4900:1c2a:7f3e:1:2:3:4')).toBe('2401:4900:1c2a::/48');
-    expect(ipKey('2401:4900:1c2a:7f3e::9')).toBe('2401:4900:1c2a::/48');
-    expect(ipKey('2401:4900:1c2a:ffff::1')).toBe('2401:4900:1c2a::/48');
-    expect(ipKey('2401:4900::1')).toBe('2401:4900:0::/48');
-    expect(ipKey('2401:4900:1c2b::1')).not.toBe(ipKey('2401:4900:1c2a::1'));
   });
 });

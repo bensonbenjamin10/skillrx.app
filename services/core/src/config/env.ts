@@ -17,6 +17,11 @@ const Env = z.object({
    * they share a site (skillrx.app and api.skillrx.app), set `lax` or `strict`.
    */
   AUTH_COOKIE_SAMESITE: z.enum(['none', 'lax', 'strict']).default('none'),
+  /**
+   * The site the website's sign-in hint cookie is set for (`skillrx.app`: the public site and the app share it). Unset:
+   * no hint, and the website's header always offers Sign in. It holds no token (contracts SESSION_HINT_COOKIE).
+   */
+  SESSION_HINT_DOMAIN: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, 'SESSION_HINT_DOMAIN is a host name, like skillrx.app').optional()),
   /** Proxies in front of the API (Railway's edge = 1). Only that many X-Forwarded-For hops are trusted, so a client cannot set its own IP. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
   /**
@@ -121,6 +126,38 @@ const Env = z.object({
    * off and call the tick themselves.
    */
   ACCOUNT_DELETION_TICK_ENABLED: flagOn,
+  /**
+   * The website's Ask Rx demo (learning, ADR-0021). The secret the public website's server sends as `x-website-key`:
+   * 32 characters or more. Two may be listed (comma-separated) while the key is being changed. Unset: the demo route
+   * is switched off and answers 503. Set it only once the ADR's release conditions hold.
+   */
+  WEBSITE_API_KEY: z
+    .string()
+    .default('')
+    .transform((s) => s.split(',').map((k) => k.trim()).filter(Boolean))
+    .pipe(z.array(z.string().min(32, 'WEBSITE_API_KEY is 32 characters or more')).max(2, 'WEBSITE_API_KEY lists two keys at most')),
+  /** The most model calls the demo makes in an India day: its cost ceiling (500, Benson's choice, D-66). 0 answers nothing. */
+  ASK_DEMO_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(10_000).default(500)),
+  /**
+   * The demo's clock: on, this process deletes the demo's counts of days gone by, each hour. On by default and meant
+   * to stay on (the privacy text promises it); tests turn it off and call the purge themselves.
+   */
+  ASK_DEMO_PURGE_ENABLED: flagOn,
+  /**
+   * The website's "Tell me when it opens" list (engagement, ADR-0022). Off by default: on, the site's server may add a
+   * visitor's number to a specialty's list. Needs WAITLIST_KEY and WEBSITE_API_KEY. Turn on only once Benson has
+   * answered on the ADR and the privacy policy says what the list keeps.
+   */
+  WAITLIST_ENABLED: flag,
+  /**
+   * The list's own secret: 32 random bytes, base64 (44 characters). It encrypts each number at rest and keys the hash
+   * a number is found by. Fixed: changed, every number already listed is lost to the list (ADR-0022).
+   */
+  WAITLIST_KEY: z.string().regex(/^[A-Za-z0-9+/]{43}=$/, 'WAITLIST_KEY is 32 random bytes in base64 (openssl rand -base64 32)').optional(),
+  /** Requests (joins and leaves) the list takes in an India day, in all. */
+  WAITLIST_PER_DAY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).max(100_000).default(1000)),
+  /** The list's clock: each hour, deletes counts of days gone by and rows past their keeping time. On by default; tests turn it off. */
+  WAITLIST_PURGE_ENABLED: flagOn,
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */
@@ -164,6 +201,7 @@ function problems(env: Env): string[] {
   }
   if (env.REMINDERS_ENABLED && env.APP_ENV !== 'local' && !env.LEARNER_WEB_URL)
     out.push('LEARNER_WEB_URL (required when REMINDERS_ENABLED is on outside local: the reminder links to <LEARNER_WEB_URL>/today)');
+  if (env.WAITLIST_ENABLED && (!env.WAITLIST_KEY || env.WEBSITE_API_KEY.length === 0)) out.push('WAITLIST_KEY, WEBSITE_API_KEY (required when WAITLIST_ENABLED is on)');
   return out;
 }
 

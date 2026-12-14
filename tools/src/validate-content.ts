@@ -17,12 +17,19 @@
  * section naming its heading id and what media it has, or "none" and why. A missing plan, or a section it does not
  * name, is listed as advice for the reviewer, never a failure.
  *
+ * `<book>.contents.json` is the book's numbered contents (R1-61, R1-93): every part, section and chapter as printed.
+ * It is checked against its schema and its rules (`BookContentsFile`, `contentsIssues`), its hash must be the one
+ * recorded beside it in `<book>.contents.sha256` (what an admin confirms when importing it, so the file and the hash
+ * change together in a reviewed commit), and book.json's chapters must say what it says: the printed title, the
+ * printed part name and the pages.
+ *
  *   pnpm content:validate
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AuthoringTuning, MEDIA_BLOCK_TYPES, mediaSlots, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
+import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -33,8 +40,54 @@ const fail = (file: string, msg: string) => {
   process.stderr.write(`✗ ${file}: ${msg}` + "\n");
 };
 
+type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; part?: string; pages: { from: number; to?: number } }[] };
+
+/** The book's contents file, if it has one, and book.json's chapters against it. */
+function checkContents(dir: string, subject: string, bookFile: BookFile): void {
+  const name = `${bookFile.slug}.contents.json`;
+  const hashName = `${bookFile.slug}.contents.sha256`;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.contents.json') && f !== name)) fail(`${subject}/${f}`, `is not the contents of this folder's book (${name})`);
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.sha256') && f !== hashName)) fail(`${subject}/${f}`, `is not the hash of this folder's contents file (${hashName})`);
+  if (!existsSync(join(dir, name))) {
+    if (existsSync(join(dir, hashName))) fail(`${subject}/${hashName}`, `there is no ${name} for it to be the hash of`);
+    return;
+  }
+  const at = `${subject}/${name}`;
+  const r = BookContentsFile.safeParse(JSON.parse(readFileSync(join(dir, name), 'utf8')));
+  if (!r.success) {
+    for (const i of r.error.issues.slice(0, 50)) fail(at, `${i.path.join('.')}: ${i.message}`);
+    return;
+  }
+  const file = r.data;
+  if (file.slug !== bookFile.slug) fail(at, `slug "${file.slug}" is not "${bookFile.slug}"`);
+  const issues = contentsIssues(file);
+  for (const i of issues.slice(0, 50)) fail(at, `${i.path}: ${i.message}`);
+  if (issues.length) return;
+
+  const hash = createHash('sha256').update(canonicalContents(file)).digest('hex');
+  const hashFile = join(dir, hashName);
+  const recorded = existsSync(hashFile) ? readFileSync(hashFile, 'utf8').trim() : null;
+  if (recorded !== hash) fail(at, `its hash is ${hash}; ${hashName} ${recorded === null ? 'is missing' : `says ${recorded}`}. Record the new hash in the same commit as the change.`);
+  // The server imports only the file the build records (R1-94): the two records of the hash never part.
+  if (REVIEWED_CONTENTS[file.slug] !== hash)
+    fail(at, `its hash is ${hash}; REVIEWED_CONTENTS in packages/contracts/src/book-contents-reviewed.ts ${REVIEWED_CONTENTS[file.slug] ? `says ${REVIEWED_CONTENTS[file.slug]}` : 'has no entry for it'}. Record it there in the same commit.`);
+
+  const rows = new Map(contentsChapters(file).map((c) => [c.number, c] as const));
+  const partTitle = new Map(file.parts.map((p) => [p.number, p.title] as const));
+  for (const c of bookFile.chapters) {
+    const row = rows.get(c.number);
+    if (!row) {
+      fail(`${subject}/book.json`, `chapter ${c.number} is not in ${name}`);
+      continue;
+    }
+    const printed = { title: row.title, part: partTitle.get(row.part), from: row.pageFrom, to: row.pageTo ?? undefined };
+    const said = { title: c.title, part: c.part, from: c.pages.from, to: c.pages.to };
+    if (JSON.stringify(said) !== JSON.stringify(printed)) fail(`${subject}/book.json`, `chapter ${c.number} says ${JSON.stringify(said)}; the contents say ${JSON.stringify(printed)}`);
+  }
+  process.stdout.write(`✓ ${name}: ${file.parts.length} parts, ${file.parts.reduce((n, p) => n + (p.sections?.length ?? 0), 0)} sections, ${rows.size} chapters, hash ${hash}\n`);
+}
+
 function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | undefined): number {
-  type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; part?: string; pages: { from: number; to?: number } }[] };
   const bookFile = JSON.parse(readFileSync(join(dir, 'book.json'), 'utf8')) as BookFile;
   const book = UpsertBookBody.safeParse(bookFile.book);
   if (!book.success) fail(`${subject}/book.json`, JSON.stringify(book.error.issues));
@@ -43,7 +96,8 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
     if (!r.success) fail(`${subject}/book.json`, `chapter ${c.number}: ${JSON.stringify(r.error.issues)}`);
   }
 
-  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'book.json').sort();
+  checkContents(dir, subject, bookFile);
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'book.json' && !f.endsWith('.contents.json')).sort();
   for (const f of files) {
     const raw: unknown = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const r = TopicDocument.safeParse(raw);

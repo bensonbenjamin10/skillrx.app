@@ -115,7 +115,7 @@ const clip = mediaStep([{ type: 'point', text: 'Watch the leaflet.', mark: 1 }, 
 
 describe('Show me: the picture label or video part an answer points at', () => {
   it('names a label by its number on the picture, and a video part by its chapter and times', () => {
-    expect(label).toEqual({ kind: 'label', block: 'b-film', label: 'l-fissure', text: 'Label 2, Horizontal fissure' });
+    expect(label).toEqual({ kind: 'label', block: 'b-film', label: 'l-fissure', n: 2, text: 'Label 2, Horizontal fissure' });
     expect(clip).toEqual({ kind: 'clip', block: 'b-echo', chapter: 'c2', from: 42, to: 90, text: 'Finding a vegetation, 0:42 to 1:30' });
     // Without a chapter the video's own title; a label whose picture is not shown keeps its words.
     expect(mediaStep([{ ...CLIP, chapter: null }], [])).toMatchObject({ chapter: null, text: 'Finding a vegetation on echo, 0:42 to 1:30' });
@@ -158,6 +158,10 @@ describe('Show me: the picture label or video part an answer points at', () => {
     const byItself = next(at(shown('t', [mark(1, 'One')], true, clip)), true);
     expect(onMedia(byItself)).toBe(true);
     expect(stepAction(byItself)).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-echo' } } });
+    // The doctor started the part from the answer and it plays now: the step brings it into view, and does not start it again.
+    expect(stepAction(tapped, true)).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-echo' } } });
+    // That is about a video only: a mark or a label is opened as ever.
+    expect(stepAction(at(shown('t', [mark(1, 'One')], false, clip)), true)).toEqual(stepAction(at(shown('t', [mark(1, 'One')], false, clip))));
     // Rx has nowhere further to go by itself.
     expect(stepsItself(byItself)).toBe(false);
   });

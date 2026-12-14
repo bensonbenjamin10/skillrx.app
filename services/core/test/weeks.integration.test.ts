@@ -4,6 +4,7 @@ import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { workOf } from '../src/modules/engagement/domain/message';
+import { dayWord } from '../src/modules/path/domain/weeks-view';
 import { PathPlanService } from '../src/modules/path/service/path-plan.service';
 import { PLAN_SETTINGS, type PlanSettings } from '../src/modules/path/repository/plan-settings';
 import { SwitchService } from '../src/modules/path/service/switch.service';
@@ -90,7 +91,7 @@ beforeAll(async () => {
   T = readingDate(new Date(), 'Asia/Kolkata');
   await call('PATCH', '/v1/me', { displayName: 'Weeks Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Obstetrics fixture book', edition: '1e', shortLabel: 'OB1', specialtyId: 'obgyn' }, admin);
-  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [404, 'Diabetes mellitus', null]] as const)
+  for (const [n, title, part] of [[126, 'Pneumonia', 'Infectious diseases'], [128, 'Endocarditis', 'Heart'], [310, 'Acute kidney injury', 'Kidney'], [405, 'Diabetes mellitus', null]] as const)
     expect((await call('PUT', `${A}/books/${book}/chapters/${n}`, { title, pages: { from: n * 7, to: n * 8 + 100 }, part }, admin)).status).toBe(200);
 });
 afterAll(async () => {
@@ -150,7 +151,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     expect(p.yourWeeks).toEqual({ ...r.json.yourWeeks, version: 1 });
     // Today's two topics stay today's; then Kidney comes first, on the short day; the last note the day after.
     expect([order(p), p.finishBy]).toEqual([[CAP, IE, AKI, DKA], day(3)]);
-    expect(p.line).toMatch(/^With your new weeks you finish all 4 by \d{1,2} \w{3}( \d{4})?, /);
+    expect(p.line).toMatch(new RegExp(`^With your new weeks you finish all 4 by ${dayWord(day(3))}, `));
     const t = await today();
     expect(t).toMatchObject({ status: 'ready', session: { topic: { slug: CAP } }, day: { minutes: 30, set: false } });
   });
@@ -196,7 +197,7 @@ describe('a resident bends her plan to her weeks: a day off, a short day, a subj
     await finish(CAP, 'b-cap-summary', 'meera');
     await finish(CAP, 'b-cap-summary', 'plain');
     const t = await todayOn(1);
-    expect(t).toMatchObject({ date: day(1), session: null, next: { slug: AKI }, day: { minutes: 0, set: true, resumes: day(2) } });
+    expect(t).toMatchObject({ status: 'dayOff', date: day(1), session: null, next: { slug: AKI }, day: { minutes: 0, set: true, resumes: day(2) } });
     expect(workOf(t as never)).toBeNull();
     expect((t.week.days as Json[]).find((d) => d.date === day(1))).toMatchObject({ off: true, active: false });
     // The doctor beside her, with no day set, is asked for her topic as on any day.
@@ -283,13 +284,31 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
     const w = await weeks('paid');
     expect((w.settings.days as Json[]).map((r) => `${r.from} ${r.minutes}`)).toEqual([`${day(1)} 60`, `${day(3)} 60`, `${day(4)} 45`, `${day(8)} 45`]);
     expect((w.options.minutes as Json[]).filter((m) => !m.allowed).map((m) => m.minutes)).toEqual([45, 60]);
+    // Me says what she set and what it is for now, with the reason once at the card's foot. The Path says only what
+    // will happen: every one of these days is an ordinary 30 min day, so it has no sentence and its pace line is plain.
+    expect((w.yourWeeks.rows as Json[]).map((r) => `${r.value}, ${r.cut}, ${r.note}`)).toEqual(Array.from({ length: 4 }, (_, n) => `${n < 2 ? 60 : 45} min, true, 30 min for now.`));
+    expect([w.yourWeeks.line, w.yourWeeks.note]).toEqual([null, '45 and 60 min need a subscription.']);
+    const p = await plan('paid');
+    expect(p.yourWeeks).toMatchObject({ line: null, note: w.yourWeeks.note, version: 1 });
+    expect(p.line).toMatch(/^At 30 min a day you finish /);
     // She may clear one and keep the others; she may not raise a day.
     expect((await put(long(), null, 1, 'paid')).json).toMatchObject({ version: 2 });
     expect((await put([...long(), { date: day(5), minutes: 45 }], null, 2, 'paid')).json.error.code).toBe('NEEDS_SUBSCRIPTION');
-    // Clear, then Undo: the long days come back, though she could not set them today.
-    const cleared = await call('POST', `${W}/clear`, { version: 2 }, token.paid);
-    expect(cleared.json).toMatchObject({ version: 3, settings: { days: [] } });
-    expect((await put(cleared.json.previous.days, cleared.json.previous.first, 3, 'paid')).json).toMatchObject({ version: 4, settings: { days: [{ minutes: 60 }, { minutes: 60 }, { minutes: 45 }] } });
+    // The Path's Clear leaves them alone (its sentence does not count them): nothing changes.
+    const days = [{ minutes: 60 }, { minutes: 60 }, { minutes: 45 }];
+    expect((await call('POST', `${W}/clear`, { version: 2 }, token.paid)).json).toMatchObject({ version: 2, settings: { days }, yourWeeks: { line: null } });
+    // With a short day beside them the Path has a sentence again, and its Clear takes that day only.
+    const short = await put([...long(), { date: day(6), minutes: 15 }], null, 2, 'paid');
+    expect(short.json).toMatchObject({ version: 3, yourWeeks: { line: `Your weeks: 15 min on ${dayWord(day(6))}` } });
+    expect((await plan('paid')).yourWeeks.line).toBe(short.json.yourWeeks.line);
+    const cleared = { version: 4, settings: { days }, yourWeeks: { line: null, rows: [{ cut: true }, { cut: true }, { cut: true }] } };
+    expect((await call('POST', `${W}/clear`, { version: 3 }, token.paid)).json).toMatchObject(cleared);
+    // The same Clear sent again (a retry) answers the same and changes nothing.
+    expect((await call('POST', `${W}/clear`, { version: 3 }, token.paid)).json).toMatchObject(cleared);
+    // Her own Clear on a row in Me is a write without it. Undo puts the long day back, though she could not set it today.
+    const without = await put(long().slice(1), null, 4, 'paid');
+    expect(without.json).toMatchObject({ version: 5, settings: { days: days.slice(1) } });
+    expect((await put(without.json.previous.days, without.json.previous.first, 5, 'paid')).json).toMatchObject({ version: 6, settings: { days } });
     // A day before the next long day nothing is cut yet, and nothing is kept for it.
     expect((await todayOn(2, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
     expect((await row('paid'))!.days).toEqual(long());
@@ -314,6 +333,10 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
 
   it('a day stays as the morning laid it: she subscribes again at noon, and the next day her plan lapses at noon', async () => {
     await grant();
+    // Subscribed again: the lines and the foot are gone at the next read, and the days ahead are as she set them.
+    const w = (await weeks('paid')).yourWeeks as Json;
+    expect([(w.rows as Json[]).map((r) => `${r.value}, ${r.cut}, ${r.note}`), w.note]).toEqual([['60 min, false, null', '45 min, false, null'], null]);
+    expect(w.line).toBe(`Your weeks: 60 min on ${dayWord(day(1))}, 45 min on ${dayWord(day(4))}`);
     expect((await todayOn(3, 'paid')).day).toEqual({ minutes: 30, set: false, resumes: null });
     expect((await todayOn(4, 'paid')).day).toEqual({ minutes: 45, set: true, resumes: null });
     await lapse();
@@ -322,10 +345,10 @@ describe('a subscriber sets longer days; when the plan lapses they are laid at w
 
   it('settings that do not read are laid as none, logged, and never written over; her goal still saves', async () => {
     await sql`update path.plan_settings set days = '[{"date":"not a date"}]'::jsonb where doctor_id = ${id.paid!}`;
-    expect(await weeks('paid')).toMatchObject({ version: 4, settings: { days: [] } });
+    expect(await weeks('paid')).toMatchObject({ version: 6, settings: { days: [] } });
     expect((await today('paid')).day).toMatchObject({ minutes: 30, set: false });
-    expect(await put([{ date: day(9), minutes: 0 }], null, 4, 'paid')).toMatchObject({ status: 500, json: { error: { code: 'INTERNAL' } } });
+    expect(await put([{ date: day(9), minutes: 0 }], null, 6, 'paid')).toMatchObject({ status: 500, json: { error: { code: 'INTERNAL' } } });
     expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 45, complete: true }, token.paid)).status).toBe(200);
-    expect(await row('paid')).toMatchObject({ version: 4, days: [{ date: 'not a date' }] });
+    expect(await row('paid')).toMatchObject({ version: 6, days: [{ date: 'not a date' }] });
   });
 });

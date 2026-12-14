@@ -4,12 +4,13 @@ import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
+import { DELETION_WINDOW_DAYS, meRowDetail } from '../me/deletion/words';
 import { MenuRow } from './MenuRow';
 import { ShortcutsRow } from './ShortcutsRow';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch, R1-10), the daily reminder, the keyboard shortcuts'
- * switch on the web (board WebIslandKeys), and sign out. A list sheet
+ * Me, for now: who is signed in, change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
+ * switch on the web (board WebIslandKeys), delete my account (D-55), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
  */
@@ -37,6 +38,15 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
           <MenuRow label="Change my goal" detail="Stage, exam, date or daily time" onPress={() => closeThen(onChangeGoal)} />
           <View style={styles.rule} />
           <MenuRow
+            label="Your weeks"
+            detail="Days that differ from your daily time"
+            onPress={() => {
+              onClose();
+              router.push('/your-weeks');
+            }}
+          />
+          <View style={styles.rule} />
+          <MenuRow
             label="Reminder"
             detail="When Rx reminds you each day"
             onPress={() => {
@@ -52,6 +62,16 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
               <View style={styles.rule} />
             </>
           ) : null}
+          {/* Opens a screen that says what happens first; it does nothing by itself, so it is ink, not red (D-55). */}
+          <MenuRow
+            label="Delete my account"
+            detail={meRowDetail(DELETION_WINDOW_DAYS)}
+            onPress={() => {
+              onClose();
+              router.push('/delete-account');
+            }}
+          />
+          <View style={styles.rule} />
           <MenuRow
             label="Sign out"
             destructive

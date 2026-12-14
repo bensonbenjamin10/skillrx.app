@@ -80,7 +80,7 @@ describe('an admin builds a topic; a doctor reads only what a doctor signed off'
 
   it('every admin route needs a signed-in admin: none is 401, a doctor is 403', async () => {
     const adminRoutes = Object.values(routes.content).filter((r) => 'admin' in r && r.admin);
-    expect(adminRoutes.length).toBe(12);
+    expect(adminRoutes.length).toBe(15);
     for (const r of adminRoutes) {
       const path = r.path.replace(':slug', slug).replace(':number', '1');
       expect((await call(r.method, path, r.method === 'GET' || r.method === 'DELETE' ? undefined : {}, '')).status).toBe(401);

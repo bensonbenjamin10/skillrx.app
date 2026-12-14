@@ -20,6 +20,7 @@ export const color = {
   teal: '#0B7A6B', // Rx, primary actions
   tealText: '#075E52',
   tealTint: '#E7F3F1',
+  tealWash: '#F4FAF8', // the lightest teal: a preview's moves on the Path's rail (board PlanTablet)
   tealLine: '#9FD3CA',
   amber: '#B45309', // traps and misses only: the meter is neutral (canon 07, board "Last 5 free minutes")
   amberText: '#9A4508',
@@ -35,6 +36,7 @@ export const color = {
   asideText: '#B6BFCC',
   asideMuted: '#8C97A8',
   asideLine: '#4C5B72',
+  inkOutline: '#66768E', // an outlined button on the ink card (Today's day card): 3.7:1 on ink, where asideLine is 2.5:1 (D-53)
   asideActive: '#7FD4C6',
   // Today's session card (boards "Today", "Today, tablet", "Today, web"): an ink card with these on it.
   sessionLine: '#2C3B52', // the rail between steps, the divider above Rx's line
@@ -75,6 +77,7 @@ const paper = {
   amber: '#B45309',
   amberText: '#9A4508',
   amberTint: '#FFF7ED',
+  amberLine: '#F5D7B0', // the edge of an amber strip that floats over the note
   india: '#3B4A9E',
   indiaTint: '#EEF1FB',
   danger: '#D92D20',
@@ -88,6 +91,10 @@ const paper = {
   floatLit: 'rgba(255,255,255,0.14)', // under the pointer
   floatPressed: 'rgba(255,255,255,0.22)',
   floatShadow: 'rgba(15,27,45,0.25)', // 0 6px 20px, as every pill and toast that floats over the note
+  keptWash: '#FFF1C2', // the doctor's own highlight on words (Decision Log D-59): yellow, with no number
+  keptTab: '#FFD54A', // the tab on a kept whole thing, and the disc under Rx's number on one
+  keptEdge: '#B8860B', // their 1 px edge: 3:1 on the page
+  onKept: '#0F1B2D',
   scrim: 'rgba(15,27,45,0.32)',
   meter: '#EEF0F3', // the neutral meter pill in the last free minutes (never amber)
 } as const;
@@ -119,6 +126,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     amber: '#E3A55E',
     amberText: '#E3A55E',
     amberTint: '#2E2418',
+    amberLine: '#5C4526',
     india: '#B3BCF2',
     indiaTint: '#24273A',
     danger: '#F08A7E',
@@ -132,10 +140,17 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     floatLit: 'rgba(255,255,255,0.14)',
     floatPressed: 'rgba(255,255,255,0.22)',
     floatShadow: 'rgba(0,0,0,0.5)',
+    keptWash: 'rgba(255,213,74,0.26)',
+    keptTab: '#D9B23A',
+    keptEdge: '#F0D36B',
+    onKept: '#0F1B2D',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
   },
 };
+
+/** The four dots a doctor's own label can wear (board SavedLabelsPhone; contracts' `SavedLabelColour`). Dots, never text. */
+export const savedLabelDot = { purple: '#7A4CC2', amber: '#B45309', blue: '#2F5FD0', teal: '#0B7A6B' } as const;
 
 /**
  * Font families, one per weight: React Native picks a font file by family name, not by fontWeight, so screens

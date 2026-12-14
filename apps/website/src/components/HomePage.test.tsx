@@ -1,10 +1,11 @@
-import type { PublicPlansResponse } from '@skillrx/contracts';
+import type { PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { SiteConfig } from '../config';
+import { PREVIEW } from '../data/preview.fixture';
 import { HomePage } from './HomePage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'year', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Paid once for a year' },
@@ -16,7 +17,7 @@ const PLANS: PublicPlansResponse = {
 };
 
 const render = async (plans: PublicPlansResponse | null) =>
-  renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans }, now: new Date('2026-12-13T12:00:00Z') }));
+  renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null, askDemo: async () => ({ kind: 'unavailable' as const }) }, now: new Date('2026-12-13T12:00:00Z') }));
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('the home page', () => {
@@ -65,5 +66,63 @@ describe('the plans section at its edges', () => {
     expect(t).toContain('Free reading every day');
     expect(t).not.toContain('0 minutes');
     expect(t).toContain('₹499 a month');
+  });
+});
+
+describe('the live plan card', () => {
+  const renderWith = async (preview: PublicPathPreview | null, plans: PublicPlansResponse | null = PLANS) =>
+    text(renderToStaticMarkup(await HomePage({ config, source: { plans: async () => plans, pathPreview: async () => preview, pathPreviewFor: async () => preview, askDemo: async () => ({ kind: 'unavailable' as const }) }, now: new Date('2026-12-13T12:00:00Z') })));
+
+  it('shows the server plan as "Your plan", with its answers to change', async () => {
+    const t = await renderWith(PREVIEW);
+    expect(t).toContain('Your plan');
+    expect(t).not.toContain('Example plan');
+    expect(t).toMatch(/I am a.*Specialty.*Year of residency.*Each night/);
+    expect(t).toContain('Tonight: Fever of unknown origin');
+    expect(t).toContain('Start tonight’s topic');
+  });
+
+  it('with nothing live: no Tonight, no Up next, and the button says Start free', async () => {
+    const t = await renderWith({ ...PREVIEW, tonight: null, upNext: [], live: { count: 0, line: 'Medicine notes are being written.' } });
+    expect(t).not.toMatch(/Tonight:|Start tonight/);
+    expect(t).toContain('Medicine notes are being written.');
+  });
+
+  it('above the free minutes the foot says so', async () => {
+    const t = await renderWith({ ...PREVIEW, chosen: { ...PREVIEW.chosen, dailyMinutes: 45 } });
+    expect(t).toContain('Free for 15 minutes a day. No card.');
+  });
+
+  it('falls back to the stored example when the preview cannot be read', async () => {
+    expect(await renderWith(null)).toContain('Example plan');
+  });
+});
+
+describe('the Ask Rx demo on the home page', () => {
+  const page = async (websiteKey: string | null) =>
+    renderToStaticMarkup(
+      await HomePage({
+        config: { ...config, websiteKey },
+        source: { plans: async () => PLANS, pathPreview: async () => null, pathPreviewFor: async () => null, askDemo: async () => ({ kind: 'unavailable' as const }) },
+        now: new Date('2026-12-13T12:00:00Z'),
+      }),
+    );
+  it('with the demo off, shows the stored answer and no field', async () => {
+    const html = await page(null);
+    expect(html).not.toContain('id="ask-rx-demo"');
+    expect(text(html)).not.toContain('of 3 left');
+  });
+  it('with the demo on, offers the field at 3 of 3, the privacy line and the next questions, and never the key', async () => {
+    const html = await page('s3cret-key');
+    const t = text(html);
+    expect(html).toContain('id="ask-rx-demo"');
+    expect(t).toContain('3 of 3 left');
+    expect(t).toContain('so don’t type patient details');
+    expect(t).toContain('a random cookie are kept for 2 days');
+    expect(html).toContain('href="/privacy"');
+    expect(t).not.toContain('Ask next');
+    expect(t).not.toContain('Cookie choices');
+    expect(html).not.toContain('s3cret-key');
+    expect(t).not.toMatch(/\bRex\b/);
   });
 });

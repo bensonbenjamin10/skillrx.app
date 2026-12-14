@@ -15,6 +15,8 @@ const PHONE_SECTIONS = 2;
 
 interface Props {
   session: Session;
+  /** The kicker: "Today’s session", with " · a short day" or " · a long day" on a day the doctor set (D-53). */
+  kicker: { text: string; spoken: string };
   /** Today's recall whatever the session holds: shown as done once today's cards are all rated. */
   recall: Today['recall'];
   firstDay: boolean;
@@ -36,7 +38,7 @@ interface Props {
  * note" (boards TodaySkip*, D-52), opens the note at once; the cards stay due. The steps are never tappable: the two
  * doors are Start and the link.
  */
-export function SessionCard({ session, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall, skip }: Props) {
+export function SessionCard({ session, kicker, recall, firstDay, layoutClass, onStart, onStartRecall, startingRecall, skip }: Props) {
   const large = layoutClass !== 'phone';
   const t = session.topic;
   const doneRecall = !session.recall && !!recall && recall.answered > 0;
@@ -60,7 +62,7 @@ export function SessionCard({ session, recall, firstDay, layoutClass, onStart, o
   return (
     <View style={[styles.card, large && styles.cardLarge, skips && styles.cardSkip]}>
       <View style={styles.head}>
-        <Text style={[styles.kicker, large && styles.kickerLarge]}>Today’s session</Text>
+        <Text style={[styles.kicker, large && styles.kickerLarge]} accessibilityLabel={kicker.spoken}>{kicker.text}</Text>
         {steps.length > 1 ? <Text style={[styles.minutes, large && styles.minutesLarge]}>{`${session.minutes} min`}</Text> : null}
       </View>
       <View>

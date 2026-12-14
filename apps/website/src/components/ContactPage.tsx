@@ -15,12 +15,12 @@ import { Slot } from './Slot';
  * 22:41 IST). Every fact comes from @skillrx/contracts (company.ts), as the terms and privacy pages do, so the pages
  * cannot disagree; a fact nobody has given yet is an amber slot. The grievance promise is the privacy policy's.
  */
-export async function ContactPage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
+export async function ContactPage({ config, source, now, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   const officer = GRIEVANCE_OFFICER;
   return (
-    <SiteShell links={links} page="contact" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="contact" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead kicker="Contact and support" title="Talk to us." sub="Write about your account, a payment or a note." />
       <PageSection tone="paper" flush>
         <div className={styles.grid}>

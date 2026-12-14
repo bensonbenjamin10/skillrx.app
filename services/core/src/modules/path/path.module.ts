@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ContentModule } from '../content';
 import { CurriculumModule } from '../curriculum';
 import { LearningModule } from '../learning';
+import { LibraryBookController } from './http/library-book.controller';
 import { LibraryController } from './http/library.controller';
 import { PathPlanController } from './http/path-plan.controller';
 import { ProfileController } from './http/profile.controller';
@@ -16,6 +17,7 @@ import { DrizzleProfiles } from './repository/profiles.repository';
 import { DoctorStudyService } from './service/doctor-study.service';
 import { DoctorZoneService } from './service/doctor-zone.service';
 import { LaidPlanService } from './service/laid-plan.service';
+import { LibraryBookService } from './service/library-book.service';
 import { LibraryService } from './service/library.service';
 import { PathPlanService } from './service/path-plan.service';
 import { PlanSources } from './service/plan-sources.service';
@@ -25,6 +27,7 @@ import { PublicPreviewService } from './service/public-preview.service';
 import { SwitchService } from './service/switch.service';
 import { TasterService } from './service/taster.service';
 import { TodayService } from './service/today.service';
+import { WeeksPreviewService } from './service/weeks-preview.service';
 import { WeeksService } from './service/weeks.service';
 import { PathEraser } from './repository/eraser.repository';
 
@@ -46,8 +49,8 @@ export class PathCoreModule {}
  */
 @Module({
   imports: [PathCoreModule, CurriculumModule, ContentModule, LearningModule],
-  controllers: [ProfileController, TodayController, SwitchController, LibraryController, PathPlanController, WeeksController, PublicPreviewController],
-  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, PathPlanService, WeeksService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
+  controllers: [ProfileController, TodayController, SwitchController, LibraryController, LibraryBookController, PathPlanController, WeeksController, PublicPreviewController],
+  providers: [ProfileService, LaidPlanService, TodayService, PlanSources, SwitchService, LibraryService, LibraryBookService, PathPlanService, WeeksService, WeeksPreviewService, PublicPreviewService, { provide: PLAN_SETTINGS, useClass: DrizzlePlanSettings }],
   // Engagement's reminder reads Today and the reminder audience (R1-13).
   exports: [PathCoreModule, TodayService],
 })

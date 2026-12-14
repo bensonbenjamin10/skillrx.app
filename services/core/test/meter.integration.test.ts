@@ -84,7 +84,7 @@ beforeAll(async () => {
   await call('PATCH', '/v1/me', { displayName: 'Meter Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Sample Textbook', edition: '1e', shortLabel: 'SF1', specialtyId: 'general-medicine' }, admin);
   await call('PUT', `${A}/books/${book}/chapters/1`, { title: 'Fixtures', pages: { from: 1, to: 50 } }, admin);
-  await call('PUT', `${A}/books/${book}/chapters/20`, { title: 'Fever of Unknown Origin', pages: { from: 134, to: 140 } }, admin);
+  await call('PUT', `${A}/books/${book}/chapters/20`, { title: 'Fever of Unknown Origin', pages: { from: 145, to: 151 } }, admin);
   const topic = structuredClone(fixture);
   topic.topic.slug = slug;
   topic.topic.book = book;
@@ -117,11 +117,12 @@ describe('a doctor reads free, reaches the limit at a block boundary, and gets t
     const res = await app.getHttpAdapter().getInstance().inject({ method: 'GET', url: routes.billing.publicPlans.path });
     expect(res.statusCode).toBe(200);
     expect(res.headers['cache-control']).toBe('public, max-age=300');
-    const { storeAvailable: _store, ...open } = signedIn;
-    expect(res.json()).toEqual(open);
-    expect(res.json()).toMatchObject({ checkoutAvailable: false, benefits: expect.any(Array) });
+    // The same prices; the paid cards' lines are the website board's own (Ask Rx named, as on its Free card).
+    const { storeAvailable: _store, benefits: _app, ...open } = signedIn;
+    expect(res.json()).toEqual({ ...open, benefits: ['No daily reading limit', 'Every note and question', 'Ask Rx, 30 answers a day', 'Phone, tablet and web'] });
+    expect(res.json()).toMatchObject({ checkoutAvailable: false });
     // A token changes nothing, and only GET is served.
-    expect((await call('GET', routes.billing.publicPlans.path)).json).toEqual(open);
+    expect((await call('GET', routes.billing.publicPlans.path)).json).toEqual(res.json());
     expect((await call('POST', routes.billing.publicPlans.path, {}, '')).status).toBe(404);
   });
 

@@ -15,6 +15,7 @@ import { DrizzleSessions } from './repository/sessions.repository';
 import { AccountDeletionAdminService } from './service/account-deletion-admin.service';
 import { AccountDeletionScheduler } from './service/account-deletion.scheduler';
 import { AccountDeletionService } from './service/account-deletion.service';
+import { AdMeasurementService } from './service/ad-measurement.service';
 import { DirectoryService } from './service/directory.service';
 import { RolesService } from './service/roles.service';
 import { SignInService } from './service/sign-in.service';
@@ -40,6 +41,7 @@ import { TokenService } from './service/tokens';
     AccountDeletionService,
     AccountDeletionAdminService,
     AccountDeletionScheduler,
+    AdMeasurementService,
   ],
   exports: [TokenService, AuthGuard, AdminGuard, RolesService, DirectoryService, AccountDeletionService],
 })

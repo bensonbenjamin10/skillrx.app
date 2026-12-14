@@ -148,7 +148,7 @@ describe('sign-off is of the bytes reviewed, under the rules in force', () => {
   it('a stored draft that no longer matches its hash is refused at sign-off', async () => {
     const slug = `tamper-${run}`;
     const d = await call('POST', `${A}/import`, doc(slug));
-    await sql`update content.topic_versions v set document = jsonb_set(document, '{topic,title}', '"Edited in the database"')
+    await sql`update content.topic_versions v set document = jsonb_set(document, '{topic,title}', '"Edited in the database"'), meta = null, outline = null, checks = null
               from content.topics t where t.id = v.topic_id and t.slug = ${slug} and v.status = 'draft'`;
     const p = await call('POST', `${A}/topics/${slug}/publish`, { contentHash: d.json.draft.contentHash, note: 'Read it.' });
     expect([p.status, p.json.error.code]).toEqual([409, 'CONFLICT']);
@@ -172,7 +172,7 @@ describe('sign-off is of the bytes reviewed, under the rules in force', () => {
     const [row] = await sql<{ document: Json }[]>`select v.document from content.topic_versions v join content.topics t on t.id = v.topic_id where t.slug = ${slug} and v.status = 'draft'`;
     const v1 = asV1(row!.document);
     const hash = hashDocument(v1 as never);
-    await sql`update content.topic_versions v set document = ${sql.json(v1)}, content_hash = ${hash}
+    await sql`update content.topic_versions v set document = ${sql.json(v1)}, content_hash = ${hash}, meta = null, outline = null, checks = null
               from content.topics t where t.id = v.topic_id and t.slug = ${slug} and v.status = 'draft'`;
     return hash;
   };

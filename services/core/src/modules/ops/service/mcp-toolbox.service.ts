@@ -34,6 +34,8 @@ const INSTRUCTIONS = `SkillRx admin runs SkillRx's content work for an admin doc
 Every result is shown as a card. Reply in at most two lines and do not redraw the card as a table. Each result also gives you its rows as data with ids, for follow-ups.
 Writes are two steps: a tool returns a PREVIEW card and nothing changes until the admin confirms. For a draft change, call confirm_change only after they clearly say yes to that preview. A publish (learners will see it) and a withdrawal are confirmed by the admin on the card, or by a code only the card shows that they type to you; never guess a code.
 To import a note, read the topic's JSON file (content/<specialty>/<slug>.json) and pass the whole object as "document" to validate_topic, then import_topic_draft. Before publish_topic, show the draft with get_topic_draft (includeDocument: true to review it) and pass the contentHash the admin reviewed.
+To import a book's contents, read its contents file (content/<specialty>/<book>.contents.json) and pass the whole file as "file" to import_book_contents, exactly as it is; SkillRx refuses any file but the reviewed one, so never retype, shorten or correct it. The admin confirms it on the card.
+To check that doctors will find a note by the names they use, call try_library_find with those words: it lists what the Library's Find box lists. A note's other names take effect when it is published.
 Account deletion: list_account_deletions shows doctors' requests. delete_doctor_account starts one only for a doctor who asked the SkillRx team from their own number; the admin gives you that number and confirms on the card. Never suggest or start a deletion yourself, and never look for a doctor by anything but the number the admin gave.`;
 
 const json = (s: z.ZodType): Record<string, unknown> => {
@@ -222,18 +224,20 @@ export class McpToolbox {
   private async outcome(o: ChangeOutcome, session: McpSession): Promise<McpCallResult> {
     let after: CardView | null = null;
     let data: unknown = undefined;
+    let shows = '';
     const tool = o.after ? this.tools.find((t) => t.name === o.after!.tool) : undefined;
     if (o.status === 'committed' && tool?.tier === 'read') {
       try {
         const r = await tool.run({ api: session.api, doctorId: session.doctorId }, tool.input.parse(o.after!.args));
         after = r.view;
         data = r.data;
+        shows = ` ${r.summary}`;
       } catch {
         after = null;
       }
     }
     const done = o.status === 'committed';
-    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.` : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
+    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.${shows}` : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
     const view: CardView = { kind: 'notice', title: done ? 'Done' : 'Not done', subtitle: o.headline, tone: done ? 'good' : 'danger', notes: o.error ? [o.error.message] : [], after };
     return result(text, view, { data, isError: !done });
   }

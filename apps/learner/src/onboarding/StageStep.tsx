@@ -47,6 +47,8 @@ export function StageStep() {
         <Button size="md" variant="secondary" label="Stay" disabled={signingOut} onPress={() => setLeaving(false)} style={styles.half} />
         <Button size="md" label={signingOut ? 'Signing out…' : 'Sign out'} busy={signingOut} disabled={signingOut} onPress={leave} style={styles.half} />
       </View>
+      {/* No Me before setup is done: the way out of setup offers deletion too (D-55, rule 9a). */}
+      <Button variant="link" label="Delete my account" disabled={signingOut} onPress={() => router.push('/delete-account')} />
     </View>
   );
 

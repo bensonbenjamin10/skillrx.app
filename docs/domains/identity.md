@@ -7,10 +7,11 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. |
+| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `ad_measurement` (boolean, default false), `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. `ad_measurement`: "Ad measurement" below. |
 | `identity.refresh_tokens` | `id`, `doctor_id` → doctors (cascade), `family_id`, `token_hash` unique, `expires_at`, `rotated_at`, `revoked_at`, `created_at` | Only the SHA-256 of a token is stored. One family per sign-in. |
 | `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. `ip` is the source key (IPv4 address, IPv6 /48). Purged after 30 days. |
 | `identity.code_checks` | `id`, `phone_e164`, `ip`, `outcome` (`wrong` until settled, `approved`, `expired`), `created_at` | One row per check of a code; feeds the try limits. Purged after 30 days. |
+| `identity.ad_measurement_changes` | `seq` bigint identity pk, `doctor_id` → doctors (cascade), `allowed`, `source` (`sign_up` · `sign_in` · `me`), `touched`, `notice_version`, `notice_hash`, `app_version`, `terms_version`, `created_at` (the database's `clock_timestamp()`) | Every change of a doctor's ad measurement choice, and the choice a new account started with. Only ever inserted into. Ordered by `seq`. Deleted with the account. |
 | `identity.erasures` | `doctor_id` uuid pk (no foreign key: the row outlives the doctor), `request_id`, `requested_at`, `requested_by` (`doctor` · `admin`), `admin_id`, `due_on` (date), `erase_after`, `state` (`pending` · `erasing` · `finished`), `erasing_since`, `finished_at` | One request to delete an account ("Account deletion" below). Keep deletes the row. Holds no phone or name. Kept after the deletion as the record that it was asked for and done. |
 
 ## Endpoints
@@ -19,11 +20,12 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | --- | --- | --- |
 | `GET /v1/terms` | none | The current terms version and the URL of its text. The app shows that text and sends the version back on verify. |
 | `POST /v1/auth/start` `{phone, channel?}` | none | Sends a code. Returns the channel used and `alternatives` (after WhatsApp: `['sms']`). `CODE_DELAYED` means sending timed out and the code may still arrive. A number that is not a mobile is `VALIDATION_FAILED`. |
-| `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
-| `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
+| `POST /v1/auth/verify` `{phone, code, termsVersion, adMeasurement?}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew` and `adMeasurement {allowed}` (the value after this sign-in; see "Ad measurement"). A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
+| `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family (with `adMeasurement {allowed}`, as verify). A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
 | `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
-| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), and `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null. |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null, and `adMeasurement {allowed, firstNoteDone}` ("Ad measurement"). |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
+| `PUT /v1/me/ad-measurement` `{allowed, notice, app?}` | bearer | Me's ad measurement switch (ADR-0023): the value itself. Returns `{allowed, firstNoteDone}`. The same value twice changes nothing. `allowed: true` under a notice version the server does not hold: `VALIDATION_FAILED` on `notice`. An account whose deletion has begun: `ACCOUNT_DELETED` (410). |
 | `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
 | `POST /v1/account/deletion` `{requestId}` | bearer | Asks to delete the account. Ends every session at once and returns `{requestedAt, dueOn}`. A request that already stands is answered as it is. An admin: `ACCOUNT_HAS_DUTIES` (409). |
 | `POST /v1/account/deletion/keep` | bearer | Keep my account: withdraws the request. `{kept: true}`, also when there was none. Once the deletion has started: `ACCOUNT_DELETED` (410). |
@@ -36,6 +38,37 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 
 Other contexts guard routes with `AuthGuard` (any signed-in doctor) or `AdminGuard` (an admin), and read the doctor
 with `@CurrentDoctor()`, all from `modules/identity`'s index.
+
+## Ad measurement (ADR-0023; boards AdOn*, D-68 and D-70)
+
+On unless she turns it off. SkillRx will tell Meta and Google when a doctor signs up, finishes her first note, pays or
+gets a refund; **nothing in core sends anything yet**. This context keeps her choice and the proof of what she agreed
+to. Rules in `domain/ad-measurement.ts`; the words she is shown, by notice version, in contracts' `AD_NOTICES`.
+
+- **At the code step** the app sends `adMeasurement {allowed, touched, notice, app}` with `POST /v1/auth/verify`: the
+  notice's switch, whether she moved it, the notice's version and the app's version. A **new account** takes `allowed`
+  as sent. With no field (an older build) a new account starts **off**. For an **account that exists**, only "off" is
+  applied; "on" is ignored. Accounts from before this shipped are off (the column's default). A field that is not
+  whole is `VALIDATION_FAILED` before the code is checked, and spends none of its tries. The meaning of the field is
+  worked out before the account is read, so nothing about an account's own value shows before the code is right.
+- **A yes needs words the server holds.** A sign-up under a notice version that is not in `AD_NOTICES` starts off, and
+  "on" from Me under one is refused; both log `AD_NOTICE_UNKNOWN` with the version. Off is always taken.
+- **The session** (`verify`, `refresh`, the refresh answered twice, the web's cookie refresh) carries
+  `adMeasurement {allowed}`. **`GET /v1/me`** and `PATCH /v1/me` carry `adMeasurement {allowed, firstNoteDone}`;
+  `firstNoteDone` (any finished note, asked of learning through the `FIRST_NOTE` port) picks the Me screen's lede.
+- **Me's switch** is `PUT /v1/me/ad-measurement`. It may be set while a request to delete the account waits.
+- **The history** (`ad_measurement_changes`): one row for the choice an account started with, then one per real
+  change, never for the same value again. A row keeps the notice's version and the SHA-256 of that version's words on
+  the surface she saw (`signIn` for `sign_up` and `sign_in` rows, `me` for `me` rows; null for words the server does
+  not hold or a build that showed none), the app's version, and for sign-up and sign-in rows the terms version. The
+  account's row is locked before a row is added (`Accounts.signIn`, `Accounts.setAdMeasurement`), so the newest row by
+  `seq` always equals `doctors.ad_measurement`. `service/ad-notices.test.ts` pins the hashes: editing the words of a
+  version fails the build; a change of words is a new version.
+- **For a sender, when one is built:** ask the pure gate `maySend(standing, event, occurredAt)` each time an event is
+  about to be sent, a retry included: on now, the event happened after her latest turn-on (the sign-up: she has been
+  on since the account was made, `onSource` is `sign_up`), her notice names the event, no deletion waiting, not an
+  admin. The rest of the sender's duties (production only, the exact fields, the deletion
+  calls to Meta and Google) are in ADR-0023 §7. `maySend` has no caller yet.
 
 ## Public name
 
@@ -150,7 +183,8 @@ because a request without its tick is a promise nobody keeps.
   subscription goes on charging until the person cancels it in the store (ADR-0019; `billing.md`, "An account that
   is gone").
 - **After the deletion** the old access token gets `UNAUTHENTICATED` from `GET /v1/me` and from a refresh, and
-  `ACCOUNT_DELETED` (410) from the read and from Keep.
+  `ACCOUNT_DELETED` (410) from the read, from Keep and from `PUT /v1/me/ad-measurement` (the app treats that 410 as
+  signed out).
 - **A sign-in or a refresh that loses the race with step 1** (the doctor's row goes between its two statements)
   fails on the token's foreign key and is refused: verify answers `CODE_EXPIRED` ("That code has expired. Ask for a
   new one."; the code is spent, and the next sign-in starts a new account), refresh answers `UNAUTHENTICATED`.
@@ -220,7 +254,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
-| identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
+| identity | the `doctors` row with its refresh tokens and its ad measurement history (`ad_measurement_changes`, by cascade), and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
 | path | `profiles`, `plan_settings`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |
@@ -229,6 +263,21 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 | ops | the admin connector's sign-ins, grants (their used refresh tokens go with them) and confirmations; also any admin's preview of a change to this doctor (`set_doctor_credentials`, `delete_doctor_account`, `keep_doctor_account`: it holds their name and id) | `mcp_tool_calls`: what an admin did through the connector (the arguments only as a keyed hash) |
 | content | no eraser | who edited, signed off and added media, and the audit trail: an admin's acts on the notes. A signer's public name as learners saw it (`reviewer_display`) stays on every note they signed: the privacy text must say so |
 
+
+### In the app (R1-140, boards "Delete my account", D-55)
+
+- **Me → Delete my account** (ink row, above Sign out) opens `/delete-account`: what happens and the date, the
+  doctor's plan first, what is deleted and kept, then one red button and "Not now". No second confirm. One `requestId`
+  per open of the screen, reused on every retry. A doctor still in setup has no Me: the leave box on the first setup
+  step and Welcome's failure box carry the same link. Signed out on the web, `/delete-account` goes to sign-in and
+  comes back (the address Google Play asks for).
+- **After the ask** the app shows `/account-set-to-delete` (the date, carried in memory from the answer; no session)
+  and then forgets the session as any sign-out does. "Not signed in" on a retry after an ask was sent counts as done.
+- **The hold.** While `me.deletion` is set, `SignedInOnly` sends every signed-in route to `/keep-account` ("Keep your
+  account?": Keep, or Sign out). Sign-in and Welcome's resume note the hold from the `/v1/me` they already read and go
+  there directly; any other screen reads `/v1/me` once per run of the app and moves there when it says so. Keep goes on
+  to the doctor's own step, with a toast on Today.
+- Not built yet: the "Your account has been deleted" notice on the device that asked (needs its server route).
 ## Admins
 
 Identity decides who is an admin. `ADMIN_PHONES` is a comma-separated list of E.164 phones, read and validated at
@@ -303,10 +352,14 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   `CODE_EXPIRED` (ask for a new one).
 - `termsVersion` must equal the server's `TERMS_VERSION`, or verify returns `TERMS_OUTDATED` (409) before the code is
   checked. An installed app then fetches `GET /v1/terms`, shows them, and retries.
-- **Where the terms and the privacy policy are read.** `https://skillrx.app/terms/<version>` and
-  `https://skillrx.app/privacy`, plain HTML pages served by the learner web's own server (`apps/learner/serve.mjs`,
-  listed in `apps/learner/legal-pages.json`, files in `apps/learner/public/legal/`), never the app shell. Installed
-  apps keep these addresses for good, so an address in that list never moves and an old terms version keeps its
+- **Where the terms and the privacy policy are read.** The text has one copy, in `apps/learner/public/legal/`
+  (listed in `apps/learner/legal-pages.json`). The learner web's own server serves each file as a plain HTML page at
+  `/terms/<version>` and `/privacy` (`apps/learner/serve.mjs`), never the app shell. Since the domain move (13 Dec
+  2026) `skillrx.app` is the public website: it lays the same text out in its legal layout at those addresses,
+  fetching the app's file for each request (`apps/website/src/legal`, R1-114), and sends the visitor to the app's own
+  page whenever it cannot read the file whole. A change to these files must still pass
+  `apps/website/src/legal/parse.test.ts` (the site's reader takes only the tags and links it knows). Installed apps
+  keep these addresses for good, so an address in that list never moves and an old terms version keeps its
   page. A new `TERMS_VERSION` needs its page in the same PR (`legalPages.test.ts` fails otherwise). **Both pages are
   placeholders today** (R1-45): they say the text is not published yet, and are marked `noindex`. The text comes from
   Benson or a reviewed draft (website plan v2, section 9); until it is in, a doctor who signs up accepts terms they
@@ -326,6 +379,11 @@ on their next call, with the same token. No token is `UNAUTHENTICATED` (401); a 
   cross-site fetch that does needs a preflight CORS refuses) and an `Origin` in `CORS_ORIGINS`, else `FORBIDDEN`.
   CORS allows credentials for those exact origins only (`*` fails boot). A cookie that no longer works is cleared.
   Native apps never send the header: body tokens, unchanged.
+- The website's hint: with `SESSION_HINT_DOMAIN` set (`skillrx.app`), every set and clear of the refresh cookie also
+  sets or clears `skillrx_session_hint=1` (`Domain=skillrx.app; Path=/; HttpOnly; Secure; SameSite=Lax`, same 30
+  days). It holds no token and grants nothing: the public website's server reads it only to offer "Open SkillRx" in
+  its header instead of Sign in and Start free (boards SignedWeb, SignedPhone). It never redirects; a hint that
+  outlived its session only means the app asks the doctor to sign in.
 - Cross-site today: learner web and core are two `*.up.railway.app` hosts, and that suffix is on the Public Suffix
   List, so each is its own site and the cookie is third-party (hence `SameSite=None`). Browsers that block
   third-party cookies (Safari, Firefox strict, Chrome with the setting) drop it. The app then falls back to a

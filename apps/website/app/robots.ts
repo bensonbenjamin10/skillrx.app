@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { readConfig } from '../src/config';
+import { robotsFor } from '../src/seo/robots';
 
 export const dynamic = 'force-dynamic';
 
-/** Only production is indexed (SKILLRX_SITE_INDEXABLE=true); staging asks every crawler to stay away. */
 export default function robots(): MetadataRoute.Robots {
-  return readConfig().indexable ? { rules: { userAgent: '*', allow: '/' } } : { rules: { userAgent: '*', disallow: '/' } };
+  const { indexable, siteUrl } = readConfig();
+  return robotsFor(indexable, siteUrl);
 }

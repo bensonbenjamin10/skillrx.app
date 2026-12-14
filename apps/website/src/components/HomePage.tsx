@@ -1,11 +1,13 @@
-import { appLinks, type SiteConfig } from '../config';
-import { EXAMPLE_PLAN, SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
+import { appLinks, sitePaths, type SiteConfig } from '../config';
+import { SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
 import { FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
+import { faqPage } from '../seo/structured-data';
 import { AskDemo } from './AskDemo';
 import { ClosingCta } from './ClosingCta';
 import { Faq } from './Faq';
 import { Hero } from './Hero';
+import { JsonLd } from './JsonLd';
 import { PlansSection } from './PlansSection';
 import { SiteShell } from './SiteShell';
 import { WhySection } from './WhySection';
@@ -14,17 +16,23 @@ import { WhySection } from './WhySection';
  * The home page (boards Main, HomeTablet, HomePortrait, HomePhone; approved by Benson 13 Dec 2026, 21:19 IST). It
  * composes only: every section is its own component, and every read goes through the PublicSource port.
  */
-export async function HomePage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
+export async function HomePage({ config, source, now, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
-  const plans = await source.plans();
+  const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
   const freeMinutes = freeMinutesOf(plans);
   return (
-    <SiteShell links={links} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
-      <Hero plan={EXAMPLE_PLAN} example links={links} />
-      <AskDemo note={SAMPLE_NOTE} question={SAMPLE_QUESTION} answer={SAMPLE_ANSWER} />
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
+      <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
+      <AskDemo
+        note={SAMPLE_NOTE}
+        question={SAMPLE_QUESTION}
+        answer={SAMPLE_ANSWER}
+        live={config.websiteKey && config.apiUrl ? { start: links.start, privacy: sitePaths.privacy } : null}
+      />
       <WhySection />
       <PlansSection plans={plans} start={links.start} />
       {freeMinutes !== null && <Faq items={FAQ} freeMinutes={freeMinutes} />}
+      {freeMinutes !== null && <JsonLd data={faqPage(FAQ, freeMinutes)} />}
       <ClosingCta start={links.start} freeMinutes={freeMinutes} />
     </SiteShell>
   );

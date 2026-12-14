@@ -4,7 +4,7 @@ import { Text, type StyleProp, type TextStyle } from 'react-native';
 import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
-import { useAnchorProps, usePartMarks } from '../rx/select';
+import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useReaderTheme } from '../theme';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
@@ -14,12 +14,13 @@ import { PlayLinkSpan } from './PlayLinkSpan';
  * the UI face. `spanStyle` goes on every run (each run is its own element on the web, so a wrap rule must reach it).
  * `anchor`: these runs are a part of the note Ask Rx can be asked about; they are then held in one element of their
  * own, apart from `children` (a page ref is not the note's text). Where Rx marked words of the part, its runs are cut
- * there and the marked ones drawn as Rx's mark (`RxMarked`).
+ * there and the marked ones drawn as Rx's mark (`RxMarked`); words the doctor has kept are drawn on their yellow.
  */
 export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spans: readonly Span[]; style?: StyleProp<TextStyle>; spanStyle?: StyleProp<TextStyle>; serif?: boolean; anchor?: PartAnchor; children?: React.ReactNode }) {
   const t = useReaderTheme();
   const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
   const marks = usePartMarks(anchor);
+  const kept = usePartKept(anchor);
   const run = (s: Span, key: string | number) =>
     s.play ? (
       <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />
@@ -37,9 +38,17 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
       </Text>
     );
   const runs =
-    marks.length === 0
+    marks.length === 0 && kept.length === 0
       ? spans.map(run)
-      : cutSpans(spans, marks).map((p, i) => (p.marks.length > 0 ? <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text}>{p.spans.map(run)}</RxMarked> : p.spans.map((s, j) => run(s, `${i}.${j}`))));
+      : cutSpans(spans, marks, kept).map((p, i) =>
+          p.marks.length > 0 ? (
+            <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text} kept={p.kept}>{p.spans.map(run)}</RxMarked>
+          ) : p.kept ? (
+            <Text key={i} style={{ backgroundColor: t.keptWash }}>{p.spans.map(run)}</Text>
+          ) : (
+            p.spans.map((s, j) => run(s, `${i}.${j}`))
+          ),
+        );
   return (
     <Text style={style}>
       {part ? <Text {...part}>{runs}</Text> : runs}

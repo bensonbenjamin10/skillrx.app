@@ -13,6 +13,14 @@ describe('Rx’s ring round a whole thing (boards RxBlockStates, RxBlockRowPhone
     expect(ringOfBlock('pearl', 1)).toEqual(ringOfBlock('list', 1));
   });
 
+  it('on a phone a pearl or a mnemonic runs to the margin on its rule: the 3 px ring, so the number keeps clear of the screen’s edge', () => {
+    for (const type of ['pearl', 'mnemonic']) expect(ringOfBlock(type, 1, true)).toEqual({ box: { top: -5, left: -5, right: -5, bottom: -5 }, radius: 11, numberY: 1, lead: 5 });
+    // A list is words: it does not move to the margin, and keeps its 6 px.
+    expect(ringOfBlock('list', 1, true)).toEqual(ringOfBlock('list', 1));
+    // A box with an edge has the 3 px ring everywhere.
+    expect(ringOfBlock('trap', 1, true)).toEqual(ringOfBlock('trap', 1));
+  });
+
   it('a box with its own padding: the number sits beside its first line, on the ring’s left line', () => {
     // A Trap: 11 px of padding, an 18 px label line. From the ring's outer top: 3 clear + 2 line + 11 + 9.
     expect(ringOfBlock('trap', 1)).toMatchObject({ radius: 17, numberY: 25 });

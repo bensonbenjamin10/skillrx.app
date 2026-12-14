@@ -18,6 +18,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
+| `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. A day's rows are deleted once that day is over (hourly, by `AskDemoScheduler`). Holds no doctor: account deletion does not touch it. Migration `0042`. |
 | `learning.saved_labels` | `id` (made by the app), `doctor_id`, `name` (1–24), `colour` (`purple` · `amber` · `blue` · `teal`), `created_at`, `deleted_at` | A doctor's own labels (R1-22): at most 4 in use. `deleted_at` set: deleted, kept so the delete can be undone; only the label deleted last is kept that way. Names need not differ. |
 | `learning.saved_items` | `id` (made by the app), `doctor_id`, `kind` (`section` · `question`), `topic_slug`, `anchor_id`, `from_block`, `topic_title`, `title` (1–300), `line` (1–80), `label_id` → `saved_labels.id` on delete set null, `topic_version`, `created_at`, `updated_at`, `removed_at` | What a doctor saved (R1-22). Unique per (doctor, kind, topic, anchor): at most 300 a doctor. `anchor_id`: a section's level-1 heading block id (`''` for the note's opening) or a question's id. `title` and `topic_title` are the words at the last save, shown when the live note no longer has the anchor. No note text is kept. A deleted label stays on its items (they read as unlabelled) until it is removed for good. `removed_at` set: removed by the doctor and kept only so the remove can be undone (one such row a doctor at most, for a day); never listed, counted, changed or searched. |
 | `learning.highlight_batches` | `id` (made by the app: one per call), `doctor_id`, `topic_slug`, `body_hash`, `outcome` (jsonb: per mark, the highlight's id and `already`, or the reason it was dropped), `created_at`, `undone_at` | One call that kept highlights (R1-51). The record makes the call safe to send twice and its Undo final. A row with `undone_at` and no body is an Undo that arrived before its call. The record of a call that was not undone goes after 30 days, at the doctor's next write; an undone one is kept. |
@@ -58,6 +59,7 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 | `PUT /v1/learning/highlights/batches/:batchId` `{topic, version, origin, marks: [{n, anchor, label?}]}` | Keeps 1 to 20 marks in one call (`batchId` is the app's uuid): `{ kept: [{ n, highlight, already }], dropped: [{ n, reason }] }`, always 200 for a well-formed call on a live note. 409 `CONFLICT`: the id was used for another call or by another doctor. |
 | `DELETE /v1/learning/highlights/batches/:batchId` | Undo of that call: `{ removed: n }`. |
 | `DELETE /v1/learning/highlights/:id` | Removes one: `{ removed: 0 \| 1 }`. |
+| `POST /v1/public/ask-demo` `{question, visitor, ip?}` | The website's Ask Rx demo (no sign-in; the site's key): see "The website's demo". |
 
 `GET …/state` also carries `completedAt` (null until finished).
 
@@ -503,8 +505,8 @@ optional line, and finds it in Library › Saved. Flow: in the reader, Save on a
 
 A doctor's own highlights in a note. The first caller is **"Keep them"** under an Ask Rx answer: Rx's marks are an
 overlay that goes when Rx is done, unless the doctor keeps them, and then they are the doctor's highlights "through
-the ordinary route, with `origin: rx` recorded" (ADR-0009). The doctor's own highlighter and My marks use the same
-routes when they are built. Flow: Ask Rx answers with three marks → "Keep them" → one
+the ordinary route, with `origin: rx` recorded" (ADR-0009). My marks lists and removes through the same routes; the
+doctor's own highlighter will keep through them when it is built. Flow: Ask Rx answers with three marks → "Keep them" → one
 `PUT /v1/learning/highlights/batches/:batchId` → the toast "3 marks kept." with Undo → Undo is
 `DELETE …/batches/:batchId` → on every later open of the note, on any device, `GET /v1/learning/topics/:slug/highlights`
 gives the places to draw → one is removed with `DELETE /v1/learning/highlights/:id`.
@@ -576,6 +578,85 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   every mark `already` (Undo then removes nothing), and for the doctor's own highlighter a reader left open over a
   republish. Sent to the main build and the design thread, 13 Dec 2026.
 
+## The website's demo (R1-90, ADR-0021)
+
+A visitor to skillrx.app, with no account, types a question about one line of one note and Rx answers it. This is the
+only public route that spends model calls, so everything about it is a limit. Contract:
+`packages/contracts/src/public-site.ts` (`ASK_DEMO`, `AskDemoBody`, `AskDemoResponse`, `routes.publicSite.askDemo`).
+Code: `http/ask-demo.controller.ts`, `platform/website-key.guard.ts` (shared with the waitlist, ADR-0022), `service/ask-demo.service.ts`,
+`service/ask-demo.scheduler.ts`, `domain/rx-demo.ts`, `repository/rx-demo*.ts`.
+
+| Route | Behaviour |
+| --- | --- |
+| `POST /v1/public/ask-demo` `{question, visitor, ip?}`, header `x-website-key` | `{state, answer, notInNote, left}` (200, `no-store`). `state` is `answer` or `notInNote`; `left` is what this visitor has left today. Never `reading`: the site waits for the answer (the model has 8 s; the site allows 15). |
+
+- **Who may call.** Only the website's own server: the header must be one of the accepted `WEBSITE_API_KEY`s (two may
+  be set while the key is changed), compared in constant time. A wrong or missing key: `401 UNAUTHENTICATED`. With no
+  key set on the API the route is **off**: `503 DEPENDENCY_UNAVAILABLE`, whatever is sent. The key is set on an
+  environment only when ADR-0021's release conditions hold.
+- **What is asked about** is fixed: `ASK_DEMO` (the note, the block, the character range of one sentence, resident
+  depth). The body carries no topic and no anchor (an extra field is `VALIDATION_FAILED`). The site shows that
+  paragraph from its own stored copy, so the server checks that the live note still reads as `ASK_DEMO.selected` at
+  that range. While it does not (the note was republished with other words, or withdrawn) the route answers
+  `503 DEPENDENCY_UNAVAILABLE`, counts nothing, and logs `ASK_DEMO_NOTE` (an error): `ASK_DEMO` and the site's copy
+  are then updated together. A read that fails (the database is down) answers the same 503 and is not held. The note is read at most once a minute per process, so for up to a minute after a
+  republish the reading already held is what answers.
+- **What Rx reads.** That note alone (`GroundingReadService.open`): the selected line first, its neighbours, then
+  the rest, as for a doctor. No search of other notes and no embedding call. One model call a question
+  (`GroundedAskService.ask`, logged as purpose `ask.demo`), checked for grounding exactly as a doctor's answer is.
+  The reply has 1,024 output tokens (`DEMO_MAX_OUTPUT_TOKENS`, thinking included; a doctor's has 4,096), because the
+  day's ceiling counts calls, not tokens: a reply cut short is a failed call.
+- **The answer** is a doctor's answer without marks (`domain/rx-demo.ts`, `demoReply`): `marks` is empty, every
+  `mark` is null, a label becomes its text and a clip is dropped, because the site shows one paragraph, not the note.
+  Sources stay. `notInNote` is the model's own "the note does not give that"; an answer that could not be kept as
+  resting on the note reads "I can't answer that from this note without guessing." Both count: a call was made.
+- **The shares of a day** (an India calendar day, midnight to midnight), counted in `rx_demo_counts`:
+
+  | Share | Most | Past it |
+  | --- | --- | --- |
+  | One visitor (the site's cookie id) | 3 (`ASK_DEMO.perVisitor`) | `429 DEMO_LIMIT`, `cap: 'visitor'`, `left: 0` |
+  | One address (an IPv4 address or an IPv6 /48, platform's `ipKey`) | 30 (`DEMO_PER_ADDRESS`) | `429 DEMO_LIMIT`, `cap: 'shared'` |
+  | Everyone | `ASK_DEMO_PER_DAY` (env; 500, Benson's choice, D-66) | `429 DEMO_LIMIT`, `cap: 'shared'` |
+
+  `DEMO_LIMIT` carries `left` (the visitor's own, untouched by someone else's cap), `cap` and `retryAfterSeconds`
+  (to midnight in India; also the `retry-after` header). The site shows its stored example on either cap.
+- **Counting is exact and a refusal is free.** One short transaction raises the three rows in the fixed order
+  visitor, address, all, each only while it is under its cap (an insert-or-update that takes the row's lock); if one
+  is full the whole transaction is rolled back. So ten questions sent at once by one visitor are three answers, and
+  a refused call costs nobody anything. The model is called after the transaction, never inside it.
+- **The day's total counts calls made and is never given back**: it is the cost ceiling. The address's share is not
+  given back either. When the model fails (slow, down, its code throws, or its reply cannot be shaped and sent) only
+  the visitor's count is given back, on the day it was taken, never below 0, and the route answers
+  `503 DEPENDENCY_UNAVAILABLE`.
+- **Before the database.** In this order: no `ip` in the body is `DEMO_LIMIT` with `cap: 'shared'`, `left: 0` (no
+  address, no call: without it a visitor could take the whole day by clearing a cookie); more than 6 questions a
+  minute from one address is `429 RATE_LIMITED` (`retryAfterSeconds: 60`); the note check above; and more than 3 demo
+  calls in flight in this process is `503 DEPENDENCY_UNAVAILABLE`, so the demo cannot use the model quota doctors'
+  own questions need. None of these counts anything. These three are per process (a guard, not an authority).
+- **The address is the site's word.** The site sends the visitor's address as its trusted proxy hop wrote it, never a
+  header a browser can set, and nothing when it does not know it. If the site sent its own proxy's address for
+  everyone, the demo would stop at 30 a day: the website's probe after each deploy checks this.
+- **Nothing a visitor types is kept.** No question, answer, visitor id or address is stored or logged. The counts
+  sit under HMAC-SHA256 hashes whose key is derived from `JWT_SECRET`, the label `ask-demo` and the day, so a day's
+  rows cannot be matched to the next day's, and changing `JWT_SECRET` starts the day's counts again. Yesterday's
+  rows count nothing today, so a day's rows are deleted at the first hourly tick after its midnight in India
+  (`AskDemoScheduler`, on unless `ASK_DEMO_PURGE_ENABLED=false`; it runs whether or not the route is on): a row lives
+  a day or so, inside the 2 days the privacy policy gives (section 4).
+- **Logs** (never a question, an id or an address): `ASK_DEMO_ANSWERED` (state, latency, the day's count),
+  `ASK_DEMO_FAILED` (the failure code), `ASK_DEMO_LIMIT` twice a day at most (a warning when four fifths of the day
+  is used and when all of it is), `ASK_DEMO_NOTE`, `ASK_DEMO_PURGED`, `ASK_DEMO_PURGE_FAILED`, and the model's own
+  `AI_CALL` with purpose `ask.demo` (tokens, for the cost).
+- **Known limits.** (1) The in-flight and burst guards are per process: with N replicas, N times as many. The caps
+  that cost money are in the database. (2) With the model key unset (`AI_NOT_CONFIGURED`) a question still uses the
+  address's and the day's count, though nothing was spent. (3) A visitor who clears the cookie gets 3 more, inside
+  the address's 30 and the day's total. (4) The site answers its own suggested questions from stored, reviewed
+  answers (ADR-0021 §7): they never reach this route, so `ASK_DEMO` holds no suggestions. (5) While 3 calls are in
+  flight, a visitor who has used their 3 is told "busy" (503), not `DEMO_LIMIT`: the in-flight guard comes before
+  the database. (6) A visitor can steer the words of `notInNote.missing` (checked only for numbers it invents), so
+  the site shows the reply as text, under the question that was asked. (7) Someone holding `JWT_SECRET` could try
+  every IPv4 address against a day's hashes: the hashes are personal data (ADR-0021 §5), not anonymous. (8) A call
+  that runs past the model's 8 s gives the visitor's count back, so one visitor can cost their address up to its 30.
+
 ## Clients
 
 The reader (`apps/learner/app/topic/[slug].tsx`, R1-04) loads the topic (`content`) and this state together; restores
@@ -585,17 +666,40 @@ doctor has scrolled; then saves it (debounced, and at once on close, tab hidden 
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
 
+**A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
+phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
+stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
+line: a pearl or a mnemonic on its rule, a trap, India, a summary, a case, an algorithm, a quick check, the lesson at
+rest and running, a table's frame and its row cards (the table's title line is words), the warm-up card, the line and
+the button at the note's end and at the limit. Pictures and videos already did (`usePictureWidth`). `BlockView` moves
+the block (`edgeShift`); each box sets its own side padding to the lane less its border (`useBoxPad`), so its words
+stand at 34 and a box's lines are 322 wide (a pearl or a mnemonic has no right edge: on its rule its lines run to the
+note's right edge, 336 wide); a grid table gives its first column the one pixel its cell padding lacks
+(`firstColumnShort`), and chooses cards or a grid against the wider frame. What is drawn inside another box (a quick
+check in a case's step) fills no lane and keeps its own padding (`InsideBox`).
+A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
+`markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
+mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge; on a
+phone a pearl or a mnemonic on its rule takes the same 3 px ring, so the number is never nearer than 8 px to the
+screen's edge; a list keeps its 6 px). On a
+tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
+and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
+the frame's edge (no note has a marked one today; the design thread has the rule for when one does); Rx's number on
+marked words is still drawn in the line, before the words, not in the lane (rule 2's second half, the next item); the
+looks of the boxes (a trap's rule, India's tint) stay as built (the board drew plain cards only to show edges and
+words: design pass); on Android a touch in the 20 to 34 strip of a moved block lands outside the column's own view
+(not checked on a device; pictures have moved the same way since they were built).
+
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
 one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
 sending a word of the note: on the web from the browser's selection (`domSelection.ts`; a run drawn differently from
 its stored text carries the stored text), in the apps by a long press on the whole part. What can be done with the
-selection is on one dark pill docked at the foot of the note (`SelectionBar`, in the reader's pill slot,
+selection is on one dark pill docked at the foot of the note (`pill/SelectionPill`, in the reader's pill slot,
 `READER_PILL` in the layout seam; D-63, which replaced the bar that floated above the words): centred on the note's
 column, 30 px above the screen's bottom edge, or 12 px above whatever is docked under the note (Rx's strip, the docked
-card), the same at every size. Each action is a mark and a word; Ask Rx is led by the circle Rx mark (D-58), and is the
-only action until Highlight and Save section are built; while it holds one action the whole pill is that action (the
-pointer and the press lighten all of it). On the web the pill waits while the selection is being dragged and rises
+card), the same at every size. Each action is a mark and a word: Ask Rx, led by the circle Rx mark (D-58), then one
+divider, then Highlight and Save section (D-65; below). On the web the pill waits while the selection is being dragged and rises
 when the doctor lets go; it goes when the selection does, when every selected word is scrolled out of sight, and on
 Esc (which lets the selection go while the keyboard is on the page, in the note or on the pill; Esc in a menu, a
 sheet or the top bar is that thing's own). Tab from a selection goes to the pill first, and a screen reader is told
@@ -628,7 +732,9 @@ number touches the block above (`clearAbove`); a row of a real table has the rin
 frame, radius 6, and is cut at the frame where the table runs on sideways (its number then stands 4 px outside the
 frame, clear of the row's name). A row's waiting number stands whole on the lit ring of its table. A mark on a row
 the table no longer has (the note changed under an older answer) is shown round the whole table (`tableRings`). While
-a block's ring is lit, the block's own margin mark steps aside. A
+a block's ring is lit, the block's own margin mark steps aside where it stands in the lane (Rx's number takes its
+place); a box that carries its mark in its label line on a phone keeps it (R1-78: the number is on the box's left
+edge, the mark at the right end of the label). A
 paragraph or a heading marked whole is words, as is one table cell or a list item. The ring is the last child of the
 view it goes round, laid out outside it (`RxRing`), so nothing moves when it shows; it is decoration to a screen
 reader, and its number is not a control. When Rx shows a whole thing the page does not move if the ring is already in
@@ -657,9 +763,195 @@ is still there is not seen: its mark draws nothing), past the doctor's free limi
 (`ACTION_REFUSED_ACCESS`), Rx's own steps faster or more than the caps (`ACTION_RATE_LIMITED`), an input off the
 contract (`ACTION_REFUSED_INPUT`) and an action it cannot run for that origin (`ACTION_UNAVAILABLE`); it keeps the
 last 200 events and their inverses, and never lets go of a mark that is still drawn. Handlers reach the screen only through `ReaderSurface`
-(`useReaderActions.ts` implements it for the reading view). **Not built:** "Keep them" (its routes are on the server since R1-51,
-"Highlights" above; the app's part is not built), sending Rx's events to the server (`learning.rx_actions`), "What Rx did", Undo as a control, and the older
-callers of the note's scroll (R1-49). On the web a selection is cut to whole words (`wholeWords`), and tinted teal.
+(`useReaderActions.ts` implements it for the reading view). **Not built:** sending Rx's events to the server
+(`learning.rx_actions`), "What Rx did", Undo as a control, and the older callers of the note's scroll (R1-49). On the
+web a selection is cut to whole words (`wholeWords`), and tinted teal.
+
+**Keep them** (R1-70; D-59; boards KeepSomePhone, KeepSomePortrait, KeepSomeTablet, KeepSomeWeb, KeepAllWeb,
+KeepStatesAnswers, KeepStatesFaults, KeepLook; `keep.ts`, `kept.ts`, `useKeep`, `useHighlights`, `KeepRow`,
+`KeepFloat`, `KeptTab`; the wire is "Highlights" above). While Rx's marks are in the note the strip's last line reads
+"Marks go when you finish." with "Keep them". The tap sends every mark Rx is showing, in Rx's number order, as one
+call with a new batch id and `origin: rx` (`marksToKeep`; a lit picture label goes too, numbered after the marks), and
+the line reads "Keeping your marks…". Nothing turns yellow on the tap: the kept marks are drawn when the server
+answers. What was kept is said by a dark toast 12 px above the strip, as wide as the strip, with Undo for 6 seconds
+("3 marks kept.", "2 of 3 marks kept."; the count is the marks the reply kept, of the marks sent; Undo is offered when
+at least one was new; the timer waits while the pointer or the keyboard is on it). What was not kept is said on the
+strip's line, in amber, starting "Not kept", with the way out where "Keep them" stood, and the row keeps its height
+through every state. Every answer has a line (`lineOf`, pinned by `keep.test.ts`): some dropped (`place`, `limit`),
+none kept (the note is full, was updated, was taken down, the call refused), offline and a fault ("Try again", which
+sends the same id and body again, only after a failure with no answer), every mark already the doctor's ("These are
+already your highlights.", no toast), Undo failed ("Not undone. The marks are still kept." with Undo). A lit picture
+label that was left out is named by its number on the picture ("Not kept: label 2. It goes when you finish.").
+Undo takes back only what that tap added (`DELETE` of the batch) and offers "Keep them" again. The row is read
+against the highlights the note draws (`shownState`): an answer shown again whose marks are all kept says "Kept marks
+stay when you finish." and offers nothing, and "already your highlights" gives way to the offer once an Undo has
+taken them back. On the one-row strip (beside the note, before the walk) the quiet lines are said to a screen reader
+and not drawn: the link alone, a grey "Keeping…" in its place while the call is out, then a quiet "Kept"; an amber
+line is drawn left of Stop, on two lines at most, and gives way before the strip's title, which is never cut. When
+Rx is done before the answer comes, the toast (kept) or an amber strip for 6 seconds (not kept) stands above the
+bottom edge in the same slot, and a call left in doubt is withdrawn with the batch's `DELETE` (three tries, and
+again when the device is back online); "Not undone" there stays, with Undo, until it works or the doctor leaves.
+**Keyboard and screen reader.** On the web a link pressed from the keyboard goes with the press, so the keyboard is
+put on the link that takes its place or on the row's line, and on the toast's Undo when the toast comes (its timer
+waits while the keyboard is in it). In the apps the toast waits 20 seconds while a screen reader is on, and the
+toast's and the row's lines are said one after the other. **What a kept mark looks like** (`keptOf`, `cutSpans`, `ringsOn`): kept words are on the highlight yellow
+(`keptWash`), under Rx's line and number while Rx shows them; a kept whole thing (a table row, a table, a list, a
+picture, a box) carries Rx's number on a yellow disc while Rx shows it, and when Rx is done a 20 px yellow tab with the
+highlighter's sign where the number stood (`KeptTab`; nothing inside the block is tinted); a kept picture label has a
+yellow ring on its pin and a yellow number in its legend row. The note's highlights are listed when it opens and
+again when Rx is done (`useHighlights`; a listing that was in flight while a keep landed is thrown away and asked
+again; one that failed is asked again when the connection is back); a highlight that no longer fits (`fits: false`)
+and one in a block the note no longer shows are not drawn, and a listing judged against another version than the one
+on screen (the note was republished while it was open) draws nothing over the older words. **Not built:** the
+doctor's own highlighter, a haptic on a failure, a spoken name for kept words, and highlights for a note read offline
+(they are not cached).
+
+**My marks** (R1-71; D-50 and D-59; boards PenMarksPhone, PenMarksPortrait, PenMarksTablet, AaMenuPhone, AaMenuTablet,
+KeepLook; rules 4, 5, 8 and 10 to 12 of `design/reviews/keep-marks/spec.md`; `reader/marks/`: `markRows.ts` (pure,
+pinned by `markRows.test.ts`), `MyMarks`, `MarkRowView`, `useMyMarks`, `MarksDoor`; `reader/NoteToast`,
+`reader/noteToasts.ts`; `SideDrawer` in `packages/ui`). The doctor's highlights in the open note, as a list in the note's order (`placeOf`: block, the whole
+thing before its parts, part, cell, range). Flow: a doctor with kept marks opens the Aa menu → "My marks (5)" → the
+list → taps a row → the note opens at that place; or taps "Remove" → the mark leaves the list and the note at once →
+"Removed from My marks." with Undo for 6 seconds → Undo puts it back, or the toast goes and
+`DELETE /v1/learning/highlights/:id` is sent. **Where it opens:** beside the note where Ask Rx is a side panel (a
+tablet on its side, the web; it takes Ask Rx's place and the explanation's, and each keeps its state), a drawer from
+the right, 420 wide, on a tablet held upright, a tall sheet on a phone. **Doors:** "My marks (5)" under the themes in
+the Aa menu (the one way to it on a phone; the menu closes first), the same row at the foot of the section list and
+of the Contents drawer, the yellow tab of a kept whole thing in the note (a 44 px button named for what it is on:
+"Kept from Rx: Row, Inflammatory. Opens in My marks"; the row it opens is edged for 2.4 seconds), and the link
+"My marks" on the strip where "Keep them" found the note full. **A row** says where the mark came from and its section
+("Kept from Rx · The four causes", "Highlight · …"), then the words on the highlight yellow, or for a whole thing the
+yellow tab, what it is in bold and its name ("Row · Inflammatory", "Table · caption", "Trap · title") with Rx's line
+under it ("Rx: …"). A highlight the note no longer has is a dashed row: "Not shown. The note has changed here." (it
+still opens its block) or "Not shown. This part was removed from the note." (it opens nothing); a highlight in a part
+the note has for another depth than this doctor's reads "Not shown. This part is not in the note for where you stand." All
+keep Rx's line and can be removed. **Remove is held, not sent:** while the toast offers Undo the highlight is off the screen and kept
+off through any listing (`HighlightList.hold`), and the server is told when the toast goes, when another mark is
+removed, when My marks closes or when the doctor leaves the note. So Undo is never a new keep, which the server could
+refuse. A removal that does not get through puts the mark back and says "Not removed. The mark is still here." (or
+"You’re offline."): in My marks while it is open (after the Undo on offer, when another removal's toast is up), in the
+note's own floating slot once My marks has closed (a row tap on a phone closes it). A mark that "Keep them" keeps
+again while its removal is held stays kept: the removal is dropped and its toast goes (`HighlightList.holds`). **One
+toast at a time** (`noteToasts.ts`): the keep's toast over the note and the removal's toast in My marks never stand
+together; the new one takes the slot and the other goes, which settles what it held (a kept batch stays kept, a held
+removal is sent). Once the server has taken a removal (`freed`), a strip that said "This note is full." offers
+"Keep them" again for the marks left out (`afterRoom`). **States** (one centred card, board PenStates "My marks,
+nothing yet"): loading (bones), "Couldn’t load your marks" with Try again (loading again while it asks), "This note
+was updated" with Reload (the listing was judged against another version than the one on screen), and "No marks in
+this note yet" / "Highlights and what you keep from Rx collect here." The foot says "Only you see your marks. Rx
+reads them only when you ask." The list moves for a row the tab opened or an Undo brought back only when part of it
+is out of view (`nudge`), and while a toast stands the last row can be scrolled clear of it."
+**Keyboard (web):** beside the note the keyboard goes into My marks as it opens, Esc closes it while the keyboard is in
+it, and on closing the keyboard goes back to what opened it; a Remove pressed from the keyboard puts the keyboard on
+Undo, and an Undo pressed from it on the row that came back; when a row or the toast leaves with the keyboard on it,
+the keyboard stays in My marks. The drawer and the sheet trap Tab and give the keyboard back as Contents and the
+other sheets do. On the web the tab in the note is a 44 px box (the web knows no `hitSlop`); beside the note on
+Android, Back closes My marks. **Known limits:** a held removal is not sent if the app is killed or the browser tab
+closed while its toast is up (the toast waits while the pointer or the keyboard is on it), so the mark is there next
+time; a failure of the removal sent as the doctor leaves the note is not said; a highlight on a block type with no
+name here (a question) reads "The note has changed here". **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
+typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
+highlighter of the pen (Highlight in the selection pill is built, below), My marks across notes, and the new reader
+layout the boards draw round it (one Contents button, the list that gives way).
+
+**Highlight and Save section in the selection pill** (R1-72; D-63, D-65; boards AskRxSelectPhone and its states,
+SavedSavePhone, SavedStates; rules `design/reviews/ask-rx-selection-bar/spec.md` 6, 7, 19, 23, 25 and
+`design/reviews/saved-more-states/spec.md` 2, 3, 5, 10, 11; `reader/pill/*`, `reader/marks/highlighter.ts`,
+`useHighlighter.ts`, `apps/learner/src/saved/*`). Flow: a doctor selects words in the note → the pill offers Ask Rx,
+Highlight and Save section → **Highlight** sends the selection as the doctor's own highlight
+(`PUT /v1/learning/highlights/batches/:batchId`, `origin: doctor`), the words turn yellow when the server says they are
+kept, and a dark line says "Highlighted." with Undo for about 6 seconds (Undo is the batch's `DELETE`) → **Save
+section** opens "Save this section" for the section the selection is in (`sectionAt`): what is saved (`Section · the
+note` over the section's name), the doctor's labels as chips, their own line, Save (`PUT /v1/saved/items/:id`); a
+section saved already opens as "Your saved section" with Remove (`DELETE`, then "Removed from Saved." with Undo,
+`POST …/restore`) and Save changes (`PATCH`). Both actions let go of the selection as they are taken, so what answers
+stands alone where the pill was. On a phone the pill is centred on the screen (the column's box), not on the words.
+**The pill's words** give way to the room (`pillFit.ts`): "Save section" from a 412 window (the pill stays within the
+window less 32), "Save" on narrower phones, Highlight and Save as icons alone at about 320 or with very large system
+type; names for a screen reader never shorten. On the web it is a toolbar named "Selected
+text": Tab reaches it, the arrow keys, Home and End move along it. **What was not highlighted** is said on the amber
+line in the same place: "Not saved. This note is full." with "My marks", "Not saved. This note was updated." with
+"Reload", "Not saved. You’re offline.", "Not saved. Something went wrong." (a call with no answer is undone on the
+server, `useBury`, so a late arrival keeps nothing), "Not saved. This can’t be saved."; an Undo that fails says "Not
+undone. The highlight is still there." and keeps its Undo until it works. **The save sheet** (`saved/SaveSheet`, the
+house `Sheet`: a bottom sheet on a phone, the centred card on a tablet and the web, in the reading theme's colours)
+reads `GET /v1/saved` as it opens (labels, and whether this section is saved); a doctor with no label is offered
+"Night before", "Ward round" and "Confusing", each made (`POST /v1/saved/labels`) only when something is saved under
+it; every call keeps its id, so "Try again" is a replay. States: loading (two placeholders, Save off), labels not
+read ("Couldn’t load your labels." with Try again), save failed ("Couldn’t save. Your label and line are kept." with
+Try again), 300 saved (the grey line, "Not now", the chips dimmed as she set them), the note changed under the doctor
+(`NOT_FOUND`, or `VALIDATION_FAILED` on `block`: the amber strip and Close), the chosen label deleted elsewhere
+(`VALIDATION_FAILED` on `labelId`: the labels are read again, none is chosen, "That label was deleted. Pick another,
+or save with none."), the saved item removed elsewhere (`NOT_FOUND` on the change: the list is read again and the
+sheet becomes a new save), remove failed ("Couldn’t remove it. It is still saved.", with Remove to try again). What
+the doctor types while the sheet loads is kept. An answer that arrives after the sheet was closed is still said
+("Saved.", "Removed from Saved." with Undo). One toast at a time in the reader (`noteToasts.ts`);
+a toast under a pointer at rest is not held (it counts a pointer only once it moves on it).
+
+**Labels in the save sheet, and a section that is saved already** (R1-73; D-74; boards SaveLabelNew*,
+SaveLabelStates, SaveSectionAfter; rules 1 to 17 of `design/reviews/save-highlight-pill/spec.md`; `saved/model.ts`,
+`useSaveSheet.ts`, `useSavedList.ts`, `NameField.tsx`). Flow: a doctor taps "+ New label" → the name field takes the
+chips' place, with "Back to labels" → she types a name and saves → the label is made (`POST /v1/saved/labels`), the
+section is saved under it, and the line says "Saved to ● Viva." → she selects in that section again → the pill's last
+action reads "Saved" → it opens "Your saved section". **Naming:** the colour is the first of purple, amber, blue,
+teal that none of her labels uses; the field stops at 24 characters and counts from 20 ("20 of 24"); a name she has
+(capitals and the spaces at the ends aside) goes to that label, and the grey line says so ("You already have “Night
+before”. This goes there."); a suggestion on offer typed by hand is made as that suggestion; a blank name saves as if
+she had gone back. Nothing is made until Save; once the label call has answered, the label is hers whatever the save
+then does (the field becomes her chip, chosen). If she closes the sheet while the label is being made, nothing is
+saved: closing is "Close without saving", and the label stays hers. Once the save itself is sent, its answer counts,
+open or closed. The sequence is `saved/saveFlow.ts` (`runSave`), with its own tests. `CONFLICT` on the label's id:
+the amber line, and "Try again" sends a new id. `LABEL_LIMIT`: the labels are read again and the chips come back with "You have 4 labels, the most you can
+have. Delete one in Your labels to add another."; with four labels there is no "+ New label". **Suggestions** have a
+hollow dot and are named "…, suggestion" for a screen reader; the ones not taken keep showing after her own labels
+for as long as every label she has is one of the three, and the grey line names them. **The keyboard:** "next" in
+the name field moves to Your line; in the apps "done" in Your line only drops the keyboard (on the web Enter there
+saves, as before); what is between the title and Save scrolls when the keyboard leaves too little room. **After
+Save:** "Saved to ● label." with the label's dot, "Saved." with none, "Changes saved." after Save changes; "Open
+Saved" joins these lines when Library › Saved is built. A line's action takes no tap for its first 400 ms. A new
+selection takes the standing line away. **The Saved list** is read when the note opens and after each save, removal
+and Undo (`useSavedList`; a change is shown at once and the list read again), so on a section that is saved the
+pill reads "Saved" with the ribbon filled (name "Saved. Change or remove"); until the list has arrived it reads "Save
+section". While the save sheet is open the selected words keep their tint, with no pill, and are let go when it
+closes. On the web a tap or a field in the sheet takes the browser's selection, so the tint is held by a CSS custom
+highlight on the range (`holdSelectionTint`; a browser without that API keeps the tint until the first tap in the
+sheet). On the web, when a line goes with the keyboard in it by keys, or the save sheet closes, the keyboard goes to
+the note; the note is no stop for a click afterwards. A name or a line that is pasted loses every control character
+and line break the server would refuse. If the label a typed name stood for was deleted, the chips come back with
+"That label was deleted. Pick another, or save with none." At 300 saved the name field takes no typing and "Back to
+labels" still works. On the web the "Label" radio group holds the chips only; "+ New label" is a button beside it.
+**Accepted for release 1:** the suggestions show again if she deletes the only label she named (the rule looks at
+her labels as they are); a label call that got no answer, followed by a changed name, can leave two labels (each
+name keeps its own id; she can delete one in Your labels). **Highlight, every way it ends** (R1-74;
+rules 18 to 23; board HighlightStates; `marks/highlighter.ts` the rules, `marks/useHighlighter.ts` the calls,
+`rx/useHighlights.ts` `pend` / `unpend`, `rx/carry.ts` `putMark` / `takeMark`). The words turn yellow at once
+(a pending highlight drawn in the note, not listed in My marks) and the keep is sent. **Made:** "Highlighted." with
+Undo. **Already there:** "Already highlighted." with "Remove"; a selection that lies wholly inside a highlight the
+note already draws (same place) is answered without a call, in the apps too. Remove takes the yellow off and says
+"Highlight removed." with Undo; the removal is sent only when that line goes (as My marks holds it), Undo before
+then sends nothing, a mark already gone counts as removed (the server answers `removed: 0`), and a removal that
+fails puts the yellow back and says "Not removed. The highlight is still there." (or "You’re offline."). **Refused for good, the yellow
+goes:** the note is full ("Not saved. This note is full." with "My marks"), the note was taken down (404), anything
+else that a second try will not pass (409, 400, `place`: "Not saved. This can’t be saved."). **It may still go
+through, the yellow waits** and the amber line stays: offline or no verdict from the server (network, timeout, 5xx,
+429, the same reading as Keep them) offer "Try again", which sends the same batch id; the note updated while she
+read offers "Reload", which reloads the note at her place and highlights the words again if they are still there
+(if they changed, she is told once: "Not saved. This can’t be saved."). If she selects again or leaves while it waits, the
+yellow goes and a batch whose outcome is unknown is withdrawn (`useBury`). **Undo that does not go through:** "Not
+undone. The highlight is still there." with Undo. There is no "Remove highlight" in the pill (rule 20). A line is
+held open only by a pointer on it or by keyboard focus that came by keys; each line's action is its own control, so
+a press on "Remove" does not hold the next line's "Undo". Whoever puts a line in the note's slot is told when it
+leaves (`say(line, onGone)` in `useSelectionActions`), which is what sends a held removal or lets a waiting yellow
+go. Each waiting line answers only for its own call, so two highlights out at once never leave a yellow that was
+not saved. A selection inside a yellow that still waits for its answer says "Already highlighted." with no action
+and sends nothing. A call that answers after she has left the note says nothing. **Accepted for release 1:** a
+highlight whose call fails after she has left the note is lost without a word (it is not withdrawn either: a call
+that may have been saved is left to stand); a removal held when she signs out within its 6 seconds may not be sent
+(My marks has the same); an answer that comes after she has selected again shows its line over the new pill; the
+same line twice in a row is not announced again; after Reload the note opens at the block, not at the same height
+on the screen. **Not walked:** the apps (no device here), a screen reader, and a line standing over Rx's strip.
+Library › Saved (the list, the labels screen, an opened item) is the second builder's, under `src/library`, on these
+pieces.
 
 **Answers with a picture or a video** (R1-50; ADR-0009 section 6a; boards Rx2PicturePhone, Rx2PictureTablet,
 Rx2VideoPhone, Rx2VideoWeb, Rx2States2; `reader/rx/showMe.ts` `mediaStep`, `RxClipCard`, `RxClipRow`,
@@ -668,8 +960,10 @@ most one `label` or `clip` part, and it points into the open note. It becomes th
 (`Show.media`); an answer with no marks and one such part still offers "Show me". The app asks the dispatcher first
 (`dispatcher.check`): a label or a video that is not in the note the doctor has is said in words instead
 (`partInWords`), and is no step. **A label:** Rx lights it on the note's own picture through `image.showLabel` (a teal
-pin with a halo and an "Rx" tag; its legend row tinted), at once beside the note, at "Show me" on a phone; the strip
-names it ("Label 2, Horizontal fissure"); the step is a `reader.open` at the label. "Test me" does not hide a lit
+pin inside a 2 px white line and two crisp rings, with an "Rx" tag, `blocks/media/LitPin.tsx`; its legend row tinted),
+at once beside the note, at "Show me" on a phone; the strip names it ("Label 2, Horizontal fissure"); the step is a
+`reader.open` at the label. The zoom viewer draws the same lit pin (R1-76), so the label is not lost on a doctor who
+has zoomed in. "Test me" does not hide a lit
 label, and does not count it as named. Done, Stop, a new question or closing Ask Rx un-lights it. **A video part:** on a phone the answer carries the
 part as a card under its first line (the poster, the chip "Plays 0:42 to 1:30", the part drawn on a bar, the title,
 "Chapter 2 · 0:42 to 1:30 of 6:12", "Whole video") and it plays in the sheet with its own play grant; beside the note
@@ -685,9 +979,18 @@ new question stops a card that is playing. Rx never starts a video by itself: th
 "Let Rx move the screen" on, its step at a video only brings it into view; a step the doctor takes plays it. Stop,
 Done or closing Ask Rx stops the video. On a phone a grant that fails shows "The video won’t load right now. Here is
 the answer in words." and "Try again"; offline uses the video's own words. A show that only plays a video has no
-"Marks go when you finish." line. **Not built:** "More" under an answer (it waits for a board of the open menu), "Keep them". **Known:** going back a
-step from the video leaves it playing; the zoom viewer does not show the lit label; a show is not laid out again when
-the window changes from wide to narrow; a lit legend row can sit under the strip on a short tablet on its side.
+"Marks go when you finish." line. **Steps and the video (R1-76):** a step away from the video (Back to a mark) stops
+it, and the marks and the lit label stay; a step onto a part that is already playing only brings it into view, it is
+not started again from its beginning; a walk that starts at a mark while the doctor's part plays leaves it playing.
+**When the frame changes under a show** between a sheet and beside the note (a window resized, a split view): a walk
+goes on, and its step is brought into view again once the note is laid out at its new width (400 ms; a part of a
+video is not started again for that); what was only drawn or playing beside the note ends when a sheet takes the
+panel's place, and the answer in the sheet offers "Show me" again. A tablet turned between the panel and the docked
+card keeps the same column, so nothing is taken again. When Ask Rx beside the note closes on the web, the keyboard
+goes to the part of the note at the top of the view (`focusNoteIfLost`), so Tab goes on from the reading. In the zoom
+Rx's tag keeps inside the picture as in the note: above the pin near the picture's lower edge or the room's. **Not built:** "More" under an answer (it waits for a board of the open menu).
+**Known:** a lit legend row can sit under the strip on a short tablet on its side; while a part plays, its row in the
+answer still draws a play triangle and a tap starts it again (pause is not offered there).
 
 **Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected
@@ -719,7 +1022,10 @@ check would mean covering the note, and a board); a pick made while another pick
 way is not sent, and the card stays open for a second tap; more than 30 practice answers in ten minutes are refused
 by the server (429) and the app keeps such a pick as waiting (as for any question, older than this item); the row
 arrives with the opening questions, so the sheet grows by one row when there is a check; options carry their
-letters, as everywhere a question is asked; Space does not pick an option on the web, only Enter (every question);
+letters, as everywhere a question is asked; Space picks an option on the web as Enter does (R1-77, `spaceKey` in
+`packages/ui`: every question, the label chips, a plan, a reminder's switch row; only on the control itself, so a link
+inside an option keeps its own keys), and on the web a sheet or the Aa menu opens with the keyboard on its first real
+control, since the tap-outside target is a plain click area there and not a button;
 `check.run` dispatched with Ask Rx closed is recorded as done and opens nothing (only Ask Rx dispatches it today).
 
 **Recall** (R1-07; `apps/learner/app/recall.tsx`, `src/recall/*`; boards Recall, RecallDone, RecallWeb). Flow (doctor):

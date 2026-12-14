@@ -3,6 +3,7 @@ import { AiModule } from '../ai';
 import { CurriculumModule } from '../curriculum';
 import { AdminSearchController } from './http/admin-search.controller';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
+import { AdminContentsController } from './http/admin-contents.controller';
 import { AdminMediaController } from './http/admin-media.controller';
 import { MediaFilesController } from './http/media-files.controller';
 import { MediaPassController } from './http/media-pass.controller';
@@ -10,6 +11,8 @@ import { MediaVideoController } from './http/media-video.controller';
 import { AdminTopicsController } from './http/admin-topics.controller';
 import { ReaderController } from './http/reader.controller';
 import { CATALOGUE } from './repository/catalogue';
+import { BOOK_CONTENTS } from './repository/contents';
+import { DrizzleBookContents } from './repository/contents.repository';
 import { MEDIA } from './repository/media';
 import { DrizzleMedia } from './repository/media.repository';
 import { DrizzleCatalogue } from './repository/catalogue.repository';
@@ -20,12 +23,15 @@ import { DrizzleTopics } from './repository/topics.repository';
 import { AnswerKeyService } from './service/answer-key.service';
 import { CardMaterialService } from './service/card-material.service';
 import { BooksService } from './service/catalogue.service';
+import { ContentsImportService } from './service/contents-import.service';
+import { REVIEWED, reviewedContents } from './service/reviewed-contents';
 import { DraftsService } from './service/drafts.service';
 import { MediaService } from './service/media.service';
 import { VideoService } from './service/video.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
+import { VersionSummaryFill } from './service/version-summary-fill.service';
 import { SearchIndexer } from './service/search-indexer.service';
 import { SearchIndexService } from './service/search-index.service';
 import { SearchProbeService } from './service/search-probe.service';
@@ -40,15 +46,17 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 /** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController],
   providers: [
     ReaderService,
     AnswerKeyService,
     CardMaterialService,
     TopicMapService,
+    VersionSummaryFill,
     DraftsService,
     PublishingService,
     BooksService,
+    ContentsImportService,
     MediaService,
     VideoService,
     SearchIndexer,
@@ -62,6 +70,8 @@ import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
     { provide: TOPICS, useClass: DrizzleTopics },
     { provide: SEARCH_INDEX, useClass: DrizzleSearchIndex },
     { provide: CATALOGUE, useClass: DrizzleCatalogue },
+    { provide: BOOK_CONTENTS, useClass: DrizzleBookContents },
+    { provide: REVIEWED, useFactory: reviewedContents },
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],

@@ -2,6 +2,7 @@ import { color, font, space, touchTarget, type } from '@skillrx/tokens';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, defaultSize, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
+import { spaceKey } from './spaceKey';
 
 export interface ButtonProps {
   label: string;
@@ -66,6 +67,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
       accessibilityRole={accessibilityRole}
       accessibilityState={state}
       {...(expanded === undefined ? null : { 'aria-expanded': expanded })}
+      {...(accessibilityRole === 'radio' ? { 'aria-checked': !!selected, ...spaceKey(disabled || busy ? null : onPress) } : null)}
       accessibilityLabel={accessibilityLabel ?? (hint ? `${label}, ${hint}` : undefined)}
       accessibilityHint={accessibilityHint}
       testID={testID}

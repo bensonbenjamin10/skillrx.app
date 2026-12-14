@@ -31,7 +31,8 @@ import { SAVED_LOCK } from './saved.repository';
  * finished topics; cards, recall sessions with their answers, checks, angles and notes; what they asked Rx, with
  * Rx's answers and their reports of an answer; the cards they reported (the reason is their own words); what they
  * saved and their labels (items first: an item points at its label); their highlights and the calls that kept them.
- * Learning keeps nothing about a doctor who is gone; `rx_openers` holds no doctor.
+ * Learning keeps nothing about a doctor who is gone; `rx_openers` holds no doctor, nor does
+ * `rx_demo_counts` (the website demo's visitors have no account).
  *
  * Under learning's four per-doctor locks, always in this order, so that a save, a report, an ask or a highlight from
  * a phone whose token still has minutes to live waits for the erasure and cannot deadlock with it (PR 72 review, L3). What such a

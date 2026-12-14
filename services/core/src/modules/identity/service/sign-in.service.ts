@@ -1,16 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { TERMS_VERSION, type CodeChannel, type Me, type Session, type StartSignInResponse, type Terms } from '@skillrx/contracts';
+import { TERMS_VERSION, type AdMeasurementAtSignIn, type CodeChannel, type Me, type Session, type StartSignInResponse, type Terms } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
+import { ipKey } from '../../../platform/ip-key';
 import { log } from '../../../platform/log';
 import { pgCode } from '../../../platform/pg-code';
+import { atSignIn } from '../domain/ad-measurement';
 import {
   afterWrongTry,
   CODE_LOG_PURGE_EVERY_MS,
   CODE_LOG_RETENTION_DAYS,
   CODE_WINDOW_SECONDS,
   checkRefusal,
-  ipKey,
   minutesText,
   REFRESH_TTL_SECONDS,
   RESEND_AFTER_SECONDS,
@@ -19,6 +20,7 @@ import {
   sendRefusal,
 } from '../domain/policy';
 import { ACCOUNTS, ReservationBusy, type Accounts, type DoctorRow } from '../repository/accounts';
+import { noticeHash } from './ad-notices';
 import { normalisePhone } from './phone';
 import { SESSIONS, type RotateResult, type Sessions } from '../repository/sessions';
 import { TokenService } from './tokens';
@@ -26,6 +28,9 @@ import { VERIFICATION, type StartOutcome, type VerificationPort } from './verifi
 
 /** Postgres: a foreign key was violated (here: the doctor's row went while a session was being written). */
 const FOREIGN_KEY = '23503';
+
+/** The doctor as `/v1/me` starts from: the controller adds the role, the public name, an open deletion and the ad measurement view. */
+export type MeBase = Omit<Me, 'role' | 'publicName' | 'deletion' | 'adMeasurement'> & { adAllowed: boolean };
 
 /** Logs keep the country code and the last two digits only. */
 export const maskPhone = (p: string): string => (p.length > 6 ? `${p.slice(0, 3)}****${p.slice(-2)}` : '***');
@@ -72,7 +77,8 @@ export class SignInService {
     return outcome;
   }
 
-  async verify(typed: string, code: string, termsVersion: string, ip: string, now = new Date()): Promise<Session> {
+  /** `ad`: the notice's switch as the code step sent it (ADR-0023); nothing from an older build. */
+  async verify(typed: string, code: string, termsVersion: string, ip: string, now = new Date(), ad?: AdMeasurementAtSignIn): Promise<Session> {
     // Checked before the code, so an app with old terms does not spend one of the code's tries.
     if (termsVersion !== TERMS_VERSION) throw new AppError('TERMS_OUTDATED', 'The terms have changed. Read the new terms to continue.');
     const phone = mobileOrRefuse(typed);
@@ -101,8 +107,11 @@ export class SignInService {
       log.error('CODE_CHECK_SETTLE_FAILED', e instanceof Error ? e.message : String(e), { outcome: result });
     });
     if (result === 'expired') throw new AppError('CODE_EXPIRED', 'That code has expired. Ask for a new one.');
-    const doctor = await this.accounts.signIn(phone, termsVersion, now);
-    log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`);
+    // Worked out before the account is read, so nothing about an account's own choice shows before the code is right.
+    const choice = atSignIn(ad, termsVersion, noticeHash);
+    if (choice.unknownNotice) log.warn('AD_NOTICE_UNKNOWN', `ad measurement: sign-in under notice ${choice.unknownNotice}, which this server does not hold`, { notice: choice.unknownNotice });
+    const doctor = await this.accounts.signIn(phone, termsVersion, now, choice);
+    log.info(doctor.isNew ? 'DOCTOR_SIGNED_UP' : 'DOCTOR_SIGNED_IN', `doctor ${doctor.id}`, { adMeasurement: doctor.adMeasurement });
     const refresh = this.newRefresh(now);
     await this.sessions.issue(doctor.id, randomUUID(), refresh.hash, refresh.expiresAt).catch((e: unknown) => {
       // The account's deletion ran between the two statements (R1-43): the doctor's row is gone. The code is spent, so
@@ -160,18 +169,18 @@ export class SignInService {
     return n;
   }
 
-  async me(doctorId: string): Promise<Omit<Me, 'role' | 'publicName' | 'deletion'>> {
+  async me(doctorId: string): Promise<MeBase> {
     return this.toMe(await this.accounts.findById(doctorId));
   }
 
   /** What Rx calls the doctor (onboarding's first question; changeable later). */
-  async rename(doctorId: string, displayName: string): Promise<Omit<Me, 'role' | 'publicName' | 'deletion'>> {
+  async rename(doctorId: string, displayName: string): Promise<MeBase> {
     return this.toMe(await this.accounts.setDisplayName(doctorId, displayName));
   }
 
-  private toMe(d: DoctorRow | null): Omit<Me, 'role' | 'publicName' | 'deletion'> {
+  private toMe(d: DoctorRow | null): MeBase {
     if (!d) throw new AppError('UNAUTHENTICATED', 'This session has ended. Sign in again.');
-    return { id: d.id, phone: d.phoneE164, displayName: d.displayName, credentials: d.credentials, termsVersion: d.termsVersion };
+    return { id: d.id, phone: d.phoneE164, displayName: d.displayName, credentials: d.credentials, termsVersion: d.termsVersion, adAllowed: d.adMeasurement };
   }
 
   terms(): Terms {
@@ -190,6 +199,7 @@ export class SignInService {
       refreshToken: refresh.token,
       refreshExpiresAt: refresh.expiresAt.toISOString(),
       doctor: { id: doctor.id, displayName: doctor.displayName, isNew },
+      adMeasurement: { allowed: doctor.adMeasurement },
     };
   }
 }

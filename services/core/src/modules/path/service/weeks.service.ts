@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ClearWeeksBody, PutWeeksBody, WeeksResponse, WeeksWritten } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { firstMockFrom } from '../domain/preview';
+import { firstMockAhead } from '../domain/preview';
 import { NOT_FINISHED } from '../domain/switch';
-import { decideWrite, firstNow, settingsOf, type StoredWeeks, type WeeksWrite } from '../domain/weeks';
+import { daysClearLeaves, decideWrite, firstNow, freeOf, settingsOf, type StoredWeeks, type WeeksContext, type WeeksWrite } from '../domain/weeks';
 import { optionsOf, yourWeeksOf } from '../domain/weeks-view';
 import { PLAN_SETTINGS, type PlanSettings } from '../repository/plan-settings';
 import { LaidPlanService } from './laid-plan.service';
@@ -30,20 +30,19 @@ export class WeeksService {
     const [laid, context] = await Promise.all([this.plans.lay(doctorId, mine.goal, mine.when), this.plans.context(doctorId, mine.goal, mine.when)]);
     const { kept, topics } = laid.weeks;
     const settings = settingsOf(kept, context);
-    const mock = firstMockFrom(mine.when.start, mine.goal.targetDate);
     // The path's order, as the plan has it today: what the doctor reads next comes first.
     const order = new Map(laid.plan.queue.map((t, n) => [t.slug, n] as const));
     const inOrder = [...topics].sort((a, b) => (order.get(a.slug) ?? 0) - (order.get(b.slug) ?? 0));
     return {
       weeks: {
-        yourWeeks: yourWeeksOf(settings, kept, topics, context.today),
+        yourWeeks: yourWeeksOf(settings, kept, topics, { today: context.today, dailyMinutes: context.dailyMinutes, free: freeOf(context) }),
         settings,
         version: kept.version,
         options: optionsOf({
           context,
           dailyMinutes: mine.goal.dailyMinutes,
           freeMinutesPerDay: context.freeMinutesPerDay,
-          firstMock: mock > context.today && mock < mine.goal.targetDate ? mock : null,
+          firstMock: firstMockAhead(mine.when.start, context.today, mine.goal.targetDate),
           topics: inOrder,
           tasterSlug: this.taster.slug(),
         }),
@@ -56,12 +55,15 @@ export class WeeksService {
     return this.write(doctorId, () => body, now);
   }
 
-  /** Clears every set day from tomorrow on; what is first stays. */
+  /**
+   * Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time (the Path's
+   * sentence, where Clear sits, does not count it; see `daysClearLeaves`).
+   */
   clear(doctorId: string, body: ClearWeeksBody, now = new Date()): Promise<WeeksWritten> {
-    return this.write(doctorId, (kept) => ({ settings: { days: [], first: firstNow(kept) }, version: body.version }), now);
+    return this.write(doctorId, (kept, context) => ({ settings: { days: daysClearLeaves(kept, context), first: firstNow(kept) }, version: body.version }), now);
   }
 
-  private async write(doctorId: string, asked: (kept: StoredWeeks) => WeeksWrite, now: Date): Promise<WeeksWritten> {
+  private async write(doctorId: string, asked: (kept: StoredWeeks, context: WeeksContext) => WeeksWrite, now: Date): Promise<WeeksWritten> {
     const mine = await this.plans.saved(doctorId, now);
     if (!mine) throw new AppError('VALIDATION_FAILED', NOT_FINISHED);
     // The map and the doctor's allowance are read before the lock; a switch of goal in between moves the version,
@@ -70,7 +72,7 @@ export class WeeksService {
     const outcome = await this.settings.update(
       doctorId,
       (kept) => {
-        const decided = decideWrite(kept, asked(kept), context, laid.weeks.topics);
+        const decided = decideWrite(kept, asked(kept, context), context, laid.weeks.topics);
         return { write: decided.ok ? decided.write : null, result: decided };
       },
       now,
@@ -82,7 +84,7 @@ export class WeeksService {
     }
     if (outcome.write) log.info('WEEKS_CHANGED', 'a doctor changed their weeks', { version: outcome.kept.version, days: outcome.settings.days.length, first: outcome.settings.first?.kind ?? null });
     return {
-      yourWeeks: yourWeeksOf(outcome.settings, outcome.kept, laid.weeks.topics, context.today),
+      yourWeeks: yourWeeksOf(outcome.settings, outcome.kept, laid.weeks.topics, { today: context.today, dailyMinutes: context.dailyMinutes, free: freeOf(context) }),
       settings: outcome.settings,
       version: outcome.kept.version,
       previous: outcome.previous,

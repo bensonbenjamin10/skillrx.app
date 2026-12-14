@@ -15,7 +15,7 @@ export const REUSE_GRACE_SECONDS = 20;
 /**
  * The server's own send limits, on top of Twilio Verify's. They protect cost and stop number-pumping.
  *
- * A "source" is the client's network (its ipKey: the IPv4 address, or the IPv6 /48). A phone's limits are shared out
+ * A "source" is the client's network (platform's `ipKey`: the IPv4 address, or the IPv6 /48). A phone's limits are shared out
  * per source: one source may spend at most `perSource*` of them, so a stranger on one network cannot use up the
  * budget of the real owner, who asks from another. That protection holds against one network, not against a
  * determined attacker with several: two sources together can spend a phone's whole 10-minute send budget (3 + 3 > 5),
@@ -120,22 +120,6 @@ export function afterWrongTry(c: CheckCounts, now: Date): { triesLeft: number; r
 export const CODE_LOG_RETENTION_DAYS = 30;
 /** The purge runs at most this often per process, on the sign-in path (no scheduler needed). */
 export const CODE_LOG_PURGE_EVERY_MS = 60 * 60 * 1000;
-
-/**
- * The source key the limits count by. IPv4 as is; IPv6 by its /48, since a subscriber or site may be given a /56 or
- * a /48 and could otherwise rotate through /64s for fresh limits. One key for the per-phone shares and the per-network
- * caps alike. Trade-off: everyone behind one /48 shares a share, generous numbers absorb that.
- */
-export function ipKey(ip: string): string {
-  const v4 = /^(?:::ffff:)?(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
-  if (v4) return v4[1]!;
-  if (!ip.includes(':')) return ip;
-  const [head = '', tail = ''] = ip.toLowerCase().split('::');
-  const h = head ? head.split(':') : [];
-  const t = tail ? tail.split(':') : [];
-  const groups = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
-  return `${groups.slice(0, 3).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/48`;
-}
 
 /** A resend within this window after a WhatsApp send goes by SMS: WhatsApp cannot tell us it failed to arrive. */
 export const SMS_AFTER_WHATSAPP_SECONDS = 10 * 60;

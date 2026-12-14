@@ -18,6 +18,11 @@ export const PathNote = z.object({
   checks: z.number().int().nonnegative(),
   checksAnswered: z.number().int().nonnegative(),
   checksRight: z.number().int().nonnegative(),
+  /**
+   * The day the plan lays an unread note on (two notes can share today); null once it is read. Always sent; optional
+   * here only until the app's own fixtures carry it.
+   */
+  on: z.iso.date().nullable().optional(),
 });
 export type PathNote = z.infer<typeof PathNote>;
 
@@ -42,6 +47,12 @@ export const PathWeek = z.object({
   read: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
   notes: z.array(PathNote),
+  /**
+   * The words for the days set in this week from tomorrow on, at the minutes they will be laid at ("15 min on Tue 15
+   * to Thu 17 Dec"); null when none is, and for a past week. The rail marks such a week "Changed". Always sent;
+   * optional here only until the app's own fixtures carry it.
+   */
+  set: z.string().nullable().optional(),
 });
 export type PathWeek = z.infer<typeof PathWeek>;
 
@@ -50,10 +61,10 @@ export type PathWeek = z.infer<typeof PathWeek>;
  * Rx line are the server's, from the same planner as Today and the Library.
  *
  * `status` is Today's: `ready`, `doneToday`, `noTopics` (nothing is published for the doctor's textbook yet: no weeks),
- * `pathDone` (every live note is read: the weeks are the ones the doctor read in).
+ * `pathDone` (every live note is read: the weeks are the ones the doctor read in), `dayOff` (today is set off).
  */
 export const PathPlan = z.object({
-  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone']),
+  status: z.enum(['ready', 'doneToday', 'noTopics', 'pathDone', 'dayOff']),
   /** The doctor's date today, in their time zone. */
   date: z.iso.date(),
   exam: z.object({ id: z.string(), name: z.string(), date: z.iso.date(), daysLeft: z.number().int().nonnegative() }),

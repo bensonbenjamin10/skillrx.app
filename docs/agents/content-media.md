@@ -6,8 +6,8 @@ note from day one, not an attachment: a picture sits where it teaches.
 
 **Today:** a draft may hold media blocks and slots, and `content:validate` and import check them. Pictures go into
 the media library first: `import_image` on the admin connector (an open-licence url) or `PUT /v1/admin/media/images/:id`
-(a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (`list_media` shows
-them). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
+(a url or the bytes), then copy the entry's `sha256`, `width` and `height` into the block's `asset` (the confirmed import's result and `list_media`
+both state them in words; `list_media` with an `id` shows that one entry). Sign-off refuses a picture the library does not hold at that exact size or that the block credits differently from
 the import, and refuses media types the reader cannot show yet (`MEDIA_LIVE_TYPES`: pictures since R1-28 part 2b,
 video since R1-31; active lessons are our own steps in the note, ADR-0012, and join with their reader view). A video block's `video` pin is the `{id, sha256}` that `list_media` gives; sign-off
 refuses it unless the library holds that entry ready on its host, the block's `durationSec` is within 2 seconds of the
@@ -44,8 +44,8 @@ needs nothing gets nothing.
 SkillRx sources pictures the way Medico's notes and mock papers already do (Drive: "SOP — PG notes correction to
 print-ready book", Pictures; "figure-job-report-2026-10-05"). Real images first; removal is the last resort.
 
-1. **Real images, open licence:** Wikimedia Commons, PMC open access, Europe PMC (`import_image` fetches from these by
-   url). Licences: `cc-by` and `cc-by-sa` (3.0, 4.0; with attribution), `cc0`, `public-domain`; and, as Medico does,
+1. **Real images, open licence:** Wikimedia Commons, PMC open access (including its bucket
+   `pmc-oa-opendata.s3.amazonaws.com`), Europe PMC (`import_image` fetches from these by url). Licences: `cc-by` and `cc-by-sa` (3.0, 4.0; with attribution), `cc0`, `public-domain`; and, as Medico does,
    non-commercial and no-derivatives (`cc-by-nc`, `-nc-sa`, `-nd`, `-nc-nd`, 3.0 and 4.0): Benson obtains the
    permission for each, and the library lists them as "needs permission" (ADR-0011). A no-derivatives picture is shown
    as it is: never cropped, redrawn or generated from (labels drawn over it in the reader are fine).

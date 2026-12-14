@@ -65,7 +65,10 @@ apply. Tools build paths only from fixed route templates and URL-encoded segment
 | `try_search` | read | `POST /v1/search` as the connected admin (their own specialty's notes and depth): the passages and questions a doctor would get, and how each was found. Scope `saved` searches only inside what the admin saved in the app themselves |
 | `probe_search` | read | `POST /v1/admin/search/probe` (the nearest passages by meaning with distances, keyword matches, and what the floor lets through; for tuning search) |
 | `try_ask_rx` | read, `spends` (ADR-0015) | `POST /v1/rx/ask` as the connected admin, then `GET /v1/rx/asks/:id` about twice a second for the app's own wait (`RX_ANSWER_WAIT_MS`); if the wait runs out or a poll fails it stops the ask (`POST …/cancel`), so nothing is left running. Shows the answer's lines, marks, sources and time. A real ask with the real model: it uses one of the admin's own 30 answers for the day and stays in their own ask history; nothing a learner sees changes, so it has no preview, but it is listed as neither read-only nor repeatable and, like a write, is not listed or callable while writes are off |
-| `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter |
+| `try_library_find` | read | `GET /v1/library/subjects/:subject/contents` as the connected admin (`own`, or a specialty id), then `findInLibrary`, the app's own Find rule from `@skillrx/contracts`, over that answer: the rows the Library's Find box lists for what was typed, in the app's order, each with why it was found (another name, or the printed chapter it sits in), and the parts and sections matched by name. `part` looks inside one part. An admin with no plan of their own has no Library and is told so |
+| `get_book_contents` | read | `GET /v1/admin/content/books/:slug/contents`: the book's parts with their sections and chapter counts and its last contents import; with `part`, that part's chapters |
+| `upsert_book`, `upsert_chapter` | draft | `PUT` book / chapter. `upsert_chapter` is refused before any card for a book whose contents were imported (`MCP_BOOK_IMPORTED`) |
+| `import_book_contents` | live | `POST …/books/:slug/contents/preview`, then `PUT …/books/:slug/contents` with the preview's `hash` and `base` (`content.md`, "The contents import"). Takes the whole contents file and nothing else. The server refuses any file but the reviewed one its build records, and the tool passes that refusal on without a card (`MCP_CONTENTS_INVALID`), so a retyped file cannot be imported whatever the model sends. The card is built from the server's preview alone: the file's short hash, the counts, each renamed part, every chapter that has notes before and after, and the warnings; nothing the sender typed about the file's source or who checked it. Nothing to change: no card. A card made before the book or its notes moved fails at confirm with "Preview the file again" |
 | `import_topic_draft`, `replace_topic_draft`, `discard_topic_draft` | draft | draft routes (learners see nothing) |
 | `set_doctor_credentials` | draft | `GET` then `PUT /v1/admin/doctors/:id/credentials`; the preview names the doctor and shows their current credentials |
 | `keep_doctor_account` | live | `POST /v1/admin/account-deletions/preview` (the account behind the number), then `POST /v1/admin/doctors/:id/deletion/keep`: withdraws a request **an admin made** that is still waiting. Refused before any card when there is none (`MCP_NOT_ASKED`) or when the doctor made it themselves in the app (`MCP_DOCTORS_OWN_REQUEST`: only they keep the account). Confirmed only from the card, like the deletion |
@@ -110,7 +113,9 @@ guessed by trying; a missing one is refused without cancelling. Key and code are
    card shows the app, what it may do and the exact callback URL; Allow. `/connect-ai` also lists connections with
    Disconnect.
 3. **Importing a note pack** (`content/medicine/*.json`): attach or paste `content/medicine/book.json` and say
-   "create this book and its chapters" (`upsert_book`, `upsert_chapter` → confirm). Then for each topic file:
+   "create this book and its chapters" (`upsert_book`, `upsert_chapter` → confirm; a book that has a contents
+   file, `<book>.contents.json`, gets its chapters from that file instead: attach `<book>.contents.json` and say "import this book's contents"
+   (`import_book_contents`; you confirm on the card; only the reviewed file the build records is accepted). Then for each topic file:
    "validate this topic" (`validate_topic`, fix any issues), "import it as a draft" (`import_topic_draft` → confirm).
    Learners see nothing yet.
 4. **Sign-off.** "Show me the draft of <slug>" (`get_topic_draft`: blocks, questions, cards and the content hash).
@@ -156,6 +161,18 @@ does not serve.
 
 - Every response carries `x-trace-id`; a caller's id is kept only if it matches `[A-Za-z0-9-]{8,64}`.
 - Every failure is an `ApiError` with a typed `code` and the same trace id, and is logged as one JSON line with both.
+- A client that gets a response which breaks its contract (`BAD_RESPONSE` in `packages/api-client`) says which
+  route and which fields: one warning, `BAD_RESPONSE` and a JSON report (method, the route's declared path, status,
+  trace id, `json`, and up to ten `{ path, message }`). A path is the contract's own field names, with list
+  positions as `[]` and any key the server sent (a record's key) as `{}`; a message is zod's code and what the
+  contract wanted (`rows.[].id` / `invalid_type: expected string`, `at` / `invalid_format: datetime`); a fault
+  inside a union is named by the member that came closest. The same list is on the thrown `ApiCallError.issues`.
+  No value, no key the server chose and none of zod's own messages is copied, because a response can hold a
+  doctor's own words. An error that is not ours is reported the same way: a page from the host in front of the API
+  (`json: false`), or an error code this build does not know (`error.code` / `invalid_value`). A host can take the
+  report itself with the client's `onBadResponse` option; if that throws, the warning is written and the caller
+  still gets `BAD_RESPONSE`. The learner app does not send these anywhere yet: a release build on a phone keeps
+  them on the device (R1-75).
 - Admin audit: until ops has its platform audit log, each context records its own admin writes in its own schema and
   serves them on its own admin route (`content.audit`, `GET /v1/admin/content/audit`). Ops will gather them through
   those services, never by reading their tables.

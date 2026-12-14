@@ -1,4 +1,4 @@
-import type { Confidence, OptionKey } from '@skillrx/contracts';
+import type { Confidence, OptionKey, RxAnchor } from '@skillrx/contracts';
 import { font, readerTheme, type } from '@skillrx/tokens';
 import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
@@ -7,19 +7,26 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
+import { doorLabel } from './marks/markRows';
+import { MarksDoorContext } from './marks/MarksDoor';
+import { useMyMarks } from './marks/useMyMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExplanationSheet } from './ExplanationSheet';
 import { beginsAtStart, laterOf } from './position';
-import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionsOf, topicMinutes, visibleBlocks } from './model';
+import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex, sectionIndexAt, sectionMarks, sectionsOf, topicMinutes, visibleBlocks } from './model';
 import { QuestionCard } from './QuestionCard';
+import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
 import { NOTE_MARK, RxSelectContext } from './rx/select';
+import { useHighlights } from './rx/useHighlights';
+import { useNoteSelection } from './rx/useNoteSelection';
 import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
+import { useNoteToasts } from './noteToasts';
 import { readerPalette, useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
@@ -58,7 +65,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const { topic, state, segment } = data;
   const t = useReaderTheme();
   // Whether the window has room for the side panel at all (the same open or closed); the frame as drawn is below.
-  const panel = useReaderLayout(false).panelWidth > 0;
+  const wide = useReaderLayout(false);
+  const panel = wide.panelWidth > 0;
   const blocks = useMemo(() => visibleBlocks(topic, segment), [topic, segment]);
   const ids = useMemo(() => blocks.map((b) => b.id), [blocks]);
   const sections = useMemo(() => sectionsOf(blocks), [blocks]);
@@ -108,29 +116,16 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const progress = ids.length > 1 ? at / (ids.length - 1) : 0;
   const left = minutesLeft(sections, at, ids.length, topicMinutes(topic, segment));
   const sectionAt = sectionIndexAt(sections, at);
-  const sectionMarks = sections.map((s, i) => {
-    const inside = ids.slice(s.start, sections[i + 1]?.start ?? ids.length).map((id) => markOf.get(id));
-    return inside.includes('missed') ? 'missed' : inside.includes('knew') ? 'knew' : undefined;
-  });
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    rx.onScroll();
+    selection.reread();
   };
 
   // Opening or closing the side panel moves the column and re-wraps it: the question's block is held where it is on
   // screen through that, so the doctor's line does not jump (review M4). A sheet over the note moves nothing.
   const { keepInView } = pos;
-  // Ask Rx (R1-21) and the explanation share the side panel: opening one closes the other, the asked line held in place.
-  const onRxOpen = useCallback(
-    (block: string, beside: boolean) => {
-      if (!beside) return;
-      keepInView(block);
-      setExplaining(null);
-    },
-    [keepInView],
-  );
   // An explanation takes the panel while it is open; Ask Rx, kept meanwhile, has it back when the explanation closes.
   const explains = panel && explaining !== null && questions.has(explaining) && answers[answerKey('note', explaining)]?.status === 'done';
   const videoLinks = useVideoLinkState(scrollTo);
@@ -140,7 +135,27 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     () => ({ question: (id) => questions.get(id), answerOf: (id) => answers[answerKey('note', id)], answer: (id, chosen, c, attemptId) => void answer('note', id, chosen, c, attemptId), retry: (id) => void retry('note', id) }),
     [questions, answers, answer, retry],
   );
-  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains });
+  const mine = useHighlights(slug, topic.version.number, blocks);
+  const { dispatcher } = actions;
+  const { current } = pos;
+  const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
+  // My marks, Ask Rx and the explanation share the side panel: opening one takes it, and Ask Rx, kept meanwhile, has it back after.
+  const toasts = useNoteToasts();
+  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
+  const { close: closeMarks } = myMarks;
+  const onRxOpen = useCallback(
+    (block: string, beside: boolean) => {
+      if (!beside) return;
+      keepInView(block);
+      setExplaining(null);
+      closeMarks();
+    },
+    [keepInView, closeMarks],
+  );
+  const selection = useNoteSelection();
+  const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
+  const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
+  const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -150,9 +165,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     (qid: string | null, about: string | null) => {
       const held = about ? askingBlock(blocks, about) : undefined;
       if (panel && held) keepInView(held);
+      if (panel && qid) closeMarks();
       setExplaining(qid);
     },
-    [blocks, keepInView, panel],
+    [blocks, keepInView, panel, closeMarks],
   );
   const answerInNote = useCallback(
     (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && explain(qid, qid)),
@@ -194,7 +210,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       />
     ) : null;
   // The frame as ReaderScreen will draw it, panel open or not: the trust line and the offline strip follow it (M3).
-  const rxBeside = explains ? null : rx.panel;
+  const rxBeside = myMarks.panel ?? (explains ? null : rx.panel);
   const layout = useReaderLayout(rxBeside ? 'rx' : panel && !!explanation);
 
   const warmup = topic.warmup.flatMap((id) => questions.get(id) ?? []);
@@ -227,12 +243,12 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       muted={t.muted}
       scrim={t.scrim}
       ink={t.ink}
-      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} />}
+      sections={(close) => <SectionList sections={sections} current={sectionAt} marks={sectionMarks(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ ...marksDoor, onOpen: () => { close(); myMarks.open(); } }} />}
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
       foot={rx.foot}
-      pill={rx.pill}
+      pill={picked.pill}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -241,12 +257,15 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
               {explanation ? <View onStartShouldSetResponderCapture={touched}>{explanation}</View> : null}
             </ExplanationSheet>
           )}
-          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} />
+          <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
           {rx.overlay}
+          {picked.overlay}
+          {myMarks.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
+      <MarksDoorContext.Provider value={myMarks.door}>
       <RxSelectContext.Provider value={rx.select}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
@@ -262,6 +281,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
       </RxSelectContext.Provider>
+      </MarksDoorContext.Provider>
     </ReaderScreen>
     </VideoLinksProvider>
   );

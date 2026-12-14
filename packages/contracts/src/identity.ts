@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { route } from './route';
 import { DeletionRequest } from './account';
+import { AdMeasurement, AdMeasurementAtSignIn, SessionAdMeasurement } from './ad-measurement';
 import { ExpoPushToken } from './messaging';
 
 /** A phone number in E.164: a plus, a country code, and the number. The app formats it before sending. */
@@ -45,6 +46,8 @@ export const VerifySignInBody = z.object({
   code: z.string().regex(/^\d{4,8}$/, 'code is 4 to 8 digits'),
   /** The terms version the app showed. Not the current one: TERMS_OUTDATED. */
   termsVersion: z.string().min(1),
+  /** The notice's switch, sent by every build that shows ad measurement in the terms line (contracts/ad-measurement.ts). */
+  adMeasurement: AdMeasurementAtSignIn.optional(),
 });
 export type VerifySignInBody = z.infer<typeof VerifySignInBody>;
 
@@ -63,6 +66,12 @@ export type DoctorSummary = z.infer<typeof DoctorSummary>;
  */
 export const CLIENT_HEADER = 'x-skillrx-client';
 export const WEB_CLIENT = 'web';
+/**
+ * A harmless cookie, value `1`, that the API sets beside the web refresh cookie for the whole site (`Domain` from
+ * core's SESSION_HINT_DOMAIN), and clears with it. It holds no token: it only lets the public website's header offer
+ * "Open SkillRx" instead of Sign in and Start free (website plan v2, section 7). Never a reason to redirect.
+ */
+export const SESSION_HINT_COOKIE = 'skillrx_session_hint';
 
 /** A signed-in session: a short access token and a rotating refresh token. */
 export const Session = z.object({
@@ -75,6 +84,8 @@ export const Session = z.object({
   refreshToken: z.string().optional(),
   refreshExpiresAt: z.iso.datetime(),
   doctor: DoctorSummary,
+  /** The account's ad measurement choice (contracts/ad-measurement.ts); missing from a server one deploy behind. */
+  adMeasurement: SessionAdMeasurement.optional(),
 });
 export type Session = z.infer<typeof Session>;
 
@@ -114,6 +125,11 @@ export const Me = z.object({
    * so an app built with this contract still opens against a server one deploy behind.
    */
   deletion: DeletionRequest.nullable().default(null),
+  /**
+   * The account's ad measurement choice (D-70). Missing or null until the server keeps it, so an app built with this
+   * contract still opens against a server one deploy behind (Me then shows no row).
+   */
+  adMeasurement: AdMeasurement.nullable().optional(),
 });
 export type Me = z.infer<typeof Me>;
 

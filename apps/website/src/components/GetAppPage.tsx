@@ -17,11 +17,11 @@ const STEPS = [
  * Get the app (boards AppWeb, AppTablet, AppUpright, AppPhone; approved by Benson 13 Dec 2026, 22:41 IST). The app runs
  * in the browser today; the store apps are "being built" with no date and no store badges (content review H1, M5).
  */
-export async function GetAppPage({ config, source, now }: { config: SiteConfig; source: PublicSource; now: Date }) {
+export async function GetAppPage({ config, source, now, signedIn = false }: { config: SiteConfig; source: PublicSource; now: Date; signedIn?: boolean }) {
   const links = appLinks(config.appUrl);
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
-    <SiteShell links={links} page="app" freeMinutes={freeMinutes} year={now.getFullYear()}>
+    <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="app" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead
         kicker="Get the app"
         title={<><BrandName /> on your phone, tablet and computer.</>}

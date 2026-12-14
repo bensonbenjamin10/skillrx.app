@@ -11,3 +11,5 @@ export const focusIn = (_id: string): void => {};
 export const partText = (_a: { block: string; part?: string; cell?: number }): string => '';
 export const watchWheel = (_node: unknown, _onWheel: () => void): (() => void) => () => {};
 export const tintSelection = (_tint: string): (() => void) => () => {};
+export const holdSelectionTint = (): (() => void) => () => {};
+export const focusNoteIfLost = (): void => {};

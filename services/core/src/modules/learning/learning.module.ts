@@ -3,6 +3,7 @@ import { AiModule } from '../ai';
 import { ContentModule } from '../content';
 import { AdminCardReportsController } from './http/admin-card-reports.controller';
 import { AdminRxReportsController } from './http/admin-rx-reports.controller';
+import { AskDemoController } from './http/ask-demo.controller';
 import { AskRxController } from './http/ask-rx.controller';
 import { LearningController } from './http/learning.controller';
 import { RecallRxController } from './http/recall-rx.controller';
@@ -21,6 +22,11 @@ import { PROGRESS } from './repository/progress';
 import { RECALL_RX } from './repository/recall-rx';
 import { DrizzleRecallRx } from './repository/recall-rx.repository';
 import { RX_ASKS } from './repository/rx-asks';
+import { RX_DEMO } from './repository/rx-demo';
+import { DrizzleRxDemo } from './repository/rx-demo.repository';
+import { AskDemoScheduler } from './service/ask-demo.scheduler';
+import { AskDemoService } from './service/ask-demo.service';
+import { WebsiteKeyGuard } from '../../platform/website-key.guard';
 import { DrizzleRxAsks } from './repository/rx-asks.repository';
 import { AskRxService } from './service/ask-rx.service';
 import { DrizzleProgress } from './repository/progress.repository';
@@ -45,10 +51,10 @@ import { SavedService } from './service/saved.service';
 import { SearchService } from './service/search.service';
 import { LearningEraser } from './repository/eraser.repository';
 
-/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. Saved (R1-22) keeps a doctor's saved sections and questions and their labels, and reads where a save lands and whether the live note still has it through content's SavedReadService. Highlights (R1-51) keeps a doctor's highlights as places in a note, and asks content's PlaceReadService whether the live note has a place and for a fingerprint of the words there. */
+/** Owns reading positions, answers and finished topics cards and daily recall (R1-07), and Rx in recall (R1-26) through the ai context's AiService. Reads a topic's answer key through content's service; asks the reading gate (billing's meter, bound by the composition root) before it records progress, and tells the meter how far a doctor reached (ReadingPlaceService). Cards read their material through content's CardMaterialService and the doctor's zone through the DOCTOR_ZONES port. Search (R1-23) reads content's index through its SearchReadService, embeds the query through ai's EmbeddingService, and scopes to the doctor's textbook and depth through the DOCTOR_STUDY port. Ask Rx (R1-21) reads what Rx may answer from through content's GroundingReadService, asks ai's GroundedAskService, and keeps each ask and the day's count in its own rx_asks. Saved (R1-22) keeps a doctor's saved sections and questions and their labels, and reads where a save lands and whether the live note still has it through content's SavedReadService. Highlights (R1-51) keeps a doctor's highlights as places in a note, and asks content's PlaceReadService whether the live note has a place and for a fingerprint of the words there. The website's Ask Rx demo (ADR-0021) answers a visitor's question about one line of one note through the same two services, reading that note alone, and keeps only its day's counts in rx_demo_counts. */
 @Module({
   imports: [ContentModule, AiModule],
-  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AdminRxReportsController, SavedController, SavedLabelsController, HighlightsController],
+  controllers: [LearningController, RecallController, RecallRxController, AdminCardReportsController, SearchController, AskRxController, AskDemoController, AdminRxReportsController, SavedController, SavedLabelsController, HighlightsController],
   providers: [
     LearningService,
     ProgressService,
@@ -59,6 +65,9 @@ import { LearningEraser } from './repository/eraser.repository';
     RecallRxService,
     SearchService,
     AskRxService,
+    AskDemoService,
+    AskDemoScheduler,
+    WebsiteKeyGuard,
     SavedService,
     SavedLabelsService,
     HighlightsService,
@@ -70,6 +79,7 @@ import { LearningEraser } from './repository/eraser.repository';
     { provide: PROGRESS, useClass: DrizzleProgress },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },
+    { provide: RX_DEMO, useClass: DrizzleRxDemo },
     { provide: SAVED, useClass: DrizzleSaved },
     { provide: HIGHLIGHTS, useClass: DrizzleHighlights },
     LearningEraser,

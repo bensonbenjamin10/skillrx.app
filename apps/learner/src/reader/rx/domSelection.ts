@@ -145,6 +145,44 @@ export function focusIn(id: string): void {
   if (el && !el.contains(document.activeElement)) el.focus();
 }
 
+/**
+ * The keyboard's place when the thing it was on has gone from the page (a row that was removed, a toast that left):
+ * the element `id`, so its Esc and Tab still work. Does nothing while the keyboard is on something.
+ */
+export function focusIfLost(id: string): void {
+  const at = document.activeElement;
+  if (!at || at === document.body) document.getElementById(id)?.focus();
+}
+
+/**
+ * The keyboard's place when what had it over the note has gone (a line whose action was taken from the keyboard, the
+ * save sheet, Ask Rx beside the note): the part of the note at the top of the view, so Tab goes on from the reading
+ * (from the note's start it would take the page back to its top) and the scroll keys still work. That part takes the
+ * keyboard only for this: it is no stop for a click once the keyboard has moved on. Does nothing while the keyboard is
+ * on something.
+ */
+export function focusNoteIfLost(): void {
+  const at = document.activeElement;
+  const note = document.querySelector<HTMLElement>(NOTE);
+  if (!note || (at && at !== document.body)) return;
+  const place = Array.from(note.querySelectorAll<HTMLElement>(PART)).find((e) => e.getBoundingClientRect().top >= 0) ?? note;
+  if (!place.hasAttribute('tabindex')) {
+    place.setAttribute('tabindex', '-1');
+    place.style.outline = 'none';
+    place.addEventListener('blur', () => place.removeAttribute('tabindex'), { once: true });
+  }
+  place.focus({ preventScroll: true });
+}
+
+/** What has the keyboard now, and a way to give it back later if it is still on the page and the keyboard is nowhere. */
+export function rememberFocus(): () => void {
+  const from = document.activeElement;
+  return () => {
+    const at = document.activeElement;
+    if (from instanceof HTMLElement && from.isConnected && (!at || at === document.body)) from.focus();
+  };
+}
+
 /** The words of a part as the page holds them (for the quote when Ask Rx reopens on a reloaded note); '' if it is not there. */
 export function partText(a: { block: string; part?: string; cell?: number }): string {
   const all = Array.from(document.querySelectorAll<HTMLElement>(PART));
@@ -164,13 +202,31 @@ export function watchWheel(node: unknown, onWheel: () => void): () => void {
   return () => el.removeEventListener('wheel', onWheel);
 }
 
+/** The name of the tint that stands in for a selection the browser has let go of (`holdSelectionTint`). */
+const HELD = 'rx-held';
+type Highlights = { set: (name: string, highlight: unknown) => void; delete: (name: string) => void };
+
 /**
  * The colour of selected text in the note (the browser's own blue otherwise): Rx's tint, as the apps show a selected
- * part (design pass on PR 63, M1). One rule on the page while the reader is open.
+ * part (design pass on PR 63, M1). The same tint for words that are held. The rules are on the page while the reader is open.
  */
 export function tintSelection(tint: string): () => void {
   const style = document.createElement('style');
-  style.textContent = `${NOTE} ::selection{background:${tint}}`;
+  style.textContent = `${NOTE} ::selection{background:${tint}} ::highlight(${HELD}){background-color:${tint}}`;
   document.head.appendChild(style);
   return () => style.remove();
+}
+
+/**
+ * Keeps the selected words tinted while something over the note takes the browser's selection from them (the save
+ * sheet: a tap or a field in it clears the page's selection). Returns what ends it. A browser without the CSS custom
+ * highlight API keeps its selection for as long as it does, as before.
+ */
+export function holdSelectionTint(): () => void {
+  const sel = window.getSelection();
+  const css = (globalThis as unknown as { CSS?: { highlights?: Highlights } }).CSS?.highlights;
+  const Make = (globalThis as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !css || !Make) return () => undefined;
+  css.set(HELD, new Make(sel.getRangeAt(0).cloneRange()));
+  return () => css.delete(HELD);
 }

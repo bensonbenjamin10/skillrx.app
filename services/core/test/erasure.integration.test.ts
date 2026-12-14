@@ -71,6 +71,7 @@ const TABLES: Record<string, Entry> = {
   'identity.refresh_tokens': identity('sign-ins: deleted when the request is made'),
   'identity.code_sends': identity('by phone number: deleted with the account'),
   'identity.code_checks': identity('by phone number: deleted with the account'),
+  'identity.ad_measurement_changes': identity('her ad measurement choices: deleted with the account (cascade, ADR-0023)'),
   'identity.erasures': kept(
     'the request to delete the account and when it was done: the record that it was asked for and carried out',
     'doctor_id request_id requested_at requested_by admin_id due_on erase_after state erasing_since finished_at',
@@ -98,6 +99,7 @@ const TABLES: Record<string, Entry> = {
   'learning.highlight_batches': erased('the calls that kept their highlights', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, body_hash: 'h', outcome: j([]) })),
   'learning.highlights': erased('their highlights in notes', (d) => ({ id: randomUUID(), doctor_id: d.id, batch_id: randomUUID(), n: 1, topic_slug: topic.topic_slug, topic_version: 1, block: 'b1', origin: 'doctor' })),
   'learning.rx_openers': stays('none', "Rx's suggested questions for a passage, the same for every doctor", 'topic_slug topic_version block_id part segment suggestions created_at'),
+  'learning.rx_demo_counts': stays('none', "the website demo's counts for a day (ADR-0021): visitors with no account, under hashes, deleted once the day is over", 'day kind key count'),
 
   'billing.meter_days': erased('their reading days', (d) => ({ id: d.day, doctor_id: d.id, local_date: '2026-12-13', timezone: 'Asia/Kolkata', starts_at: NOW, ends_at: LATER })),
   'billing.meter_credits': erased("a day's free minutes", (d) => ({ day_id: d.day, doctor_id: d.id, source: 'free_daily', seconds: 900 })),
@@ -108,6 +110,8 @@ const TABLES: Record<string, Entry> = {
   'billing.payment_events': kept("the gateway's and the stores' events: ids, amounts and dates, never the person", 'id provider event_id type doctor_id ref outcome payload received_at', (d) => ({ provider: 'razorpay', event_id: `evt_${d.tag}`, type: 'payment.captured', doctor_id: d.id, ref: `order_${d.tag}`, outcome: 'granted', payload: j({ event: 'payment.captured', amount: 49_900 }) })),
 
   'engagement.reminders': erased('the reminders sent to them', (d) => ({ doctor_id: d.id, reading_day: '2026-12-13', due_at: NOW })),
+  'engagement.waitlist': stays('none', "the website's \"Tell me when it opens\" list (ADR-0022): numbers typed by visitors with no account, sealed, never linked to a doctor; a number leaves from the site", 'id phone_key phone_sealed specialty_id consent_version created_at notified_at'),
+  'engagement.waitlist_counts': stays('none', "the website waitlist's counts for a day (ADR-0022): under hashes, deleted once the day is over", 'day kind key count'),
   'messaging.push_devices': erased("their installs' push tokens", (d) => ({ doctor_id: d.id, platform: 'android', token: `ExponentPushToken[${d.tag}]` })),
 
   'ops.mcp_clients': stays('none', "an AI app that registered itself with the admin connector: the app's name and its return addresses", 'id client_name redirect_uris created_at'),
@@ -118,12 +122,14 @@ const TABLES: Record<string, Entry> = {
   'ops.mcp_tool_calls': kept('what an admin did through the connector: the audit trail, as content keeps its own', 'id doctor_id grant_id client_name tool tier phase outcome args_hash error_code duration_ms trace_id created_at', (d) => ({ doctor_id: d.id, grant_id: d.grant, client_name: 'Claude', tool: 'list_topics', tier: 'read', phase: 'read', outcome: 'ok', args_hash: 'h', duration_ms: 5, trace_id: `trace-${d.tag}` })),
 
   'content.books': stays('none', 'the textbooks', 'id slug title short_label edition specialty_id created_at updated_at'),
-  'content.chapters': stays('none', 'their chapters', 'id book_id number part title page_from page_to created_at updated_at'),
+  'content.book_parts': stays('none', "a book's numbered parts, as printed", 'id book_id number title created_at updated_at'),
+  'content.book_sections': stays('none', 'the numbered sections inside a part, as printed', 'id part_id number title created_at updated_at'),
+  'content.chapters': stays('none', 'their chapters', 'id book_id number part part_id section_id title page_from page_to created_at updated_at'),
   'content.topics': stays('none', 'the topics', 'id slug chapter_id sort_order live_version_id withdrawn_at created_at updated_at'),
   'content.topic_versions': stays(
     'staff',
     "who edited and who signed off a note (`edited_by`, `signed_off_by`), and the signer's public name as learners saw it (`reviewer_display`)",
-    'id topic_id version status schema_version document content_hash source_book_slug source_book_title source_book_short_label source_edition source_chapter_number source_chapter_title source_page_from source_page_to drafting_model drafted_at review_model edited_by signed_off_by self_reviewed reviewer_display sign_off_note signed_off_at withdrawn_at withdraw_reason created_at updated_at',
+    'id topic_id version status schema_version document content_hash source_book_slug source_book_title source_book_short_label source_edition source_chapter_number source_chapter_title source_page_from source_page_to drafting_model drafted_at review_model meta outline checks edited_by signed_off_by self_reviewed reviewer_display sign_off_note signed_off_at withdrawn_at withdraw_reason created_at updated_at',
   ),
   'content.audit': stays('staff', "the content audit trail: an admin's acts on a note or a file (`actor_id`)", 'id at actor_id action target version detail trace_id'),
   'content.media': stays('staff', 'who added a picture or a video (`created_by`)', 'id kind status sha256 width height bytes content_type variants provenance provider provider_ref title duration_sec created_by created_at updated_at'),

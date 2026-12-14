@@ -24,7 +24,7 @@ export class AuthController {
   constructor(
     @Inject(SignInService) private readonly signIn: SignInService,
     @Inject(DEVICE_SIGN_OUT) private readonly devices: DeviceSignOut,
-    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'AUTH_LOG_FORWARDED'>,
+    @Inject(ENV) env: Pick<Env, 'CORS_ORIGINS' | 'AUTH_COOKIE_SAMESITE' | 'AUTH_LOG_FORWARDED' | 'SESSION_HINT_DOMAIN'>,
   ) {
     this.web = new WebSession(env);
     this.logForwarded = env.AUTH_LOG_FORWARDED;
@@ -49,7 +49,7 @@ export class AuthController {
     logForwarded(this.logForwarded, 'verify', req);
     const b = parseBody(r.verifySignIn.body, body);
     const web = this.web.wants(req);
-    const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip);
+    const session = await this.signIn.verify(b.phone, b.code, b.termsVersion, req.ip, new Date(), b.adMeasurement);
     if (web) this.web.set(reply, session.refreshToken!);
     return r.verifySignIn.response.parse(session);
   }
@@ -60,7 +60,11 @@ export class AuthController {
     const b = parseBody(r.refresh.body, body);
     const web = this.web.wants(req);
     const token = this.web.tokenOf(req, b, web);
-    if (!token) throw new AppError('UNAUTHENTICATED', ENDED);
+    if (!token) {
+      // A web tab with no cookie left: the site's hint goes too, so the website stops offering "Open SkillRx".
+      if (web) this.web.clear(reply);
+      throw new AppError('UNAUTHENTICATED', ENDED);
+    }
     try {
       const session = await this.signIn.refresh(token);
       if (web) this.web.set(reply, session.refreshToken!);

@@ -1,13 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { audit, books, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, asc, count, desc, eq, gt, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
+import { audit, bookParts, books, bookSections, chapters, topics, topicVersions } from '@skillrx/db/schema/content';
+import type { TopicDocument, TopicDocumentV1 } from '@skillrx/contracts';
+import { and, asc, count, desc, eq, gt, inArray, isNotNull, isNull, max, min, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
+import { summaryOf, type VersionSummary } from '../domain/version-summary';
 import { writeAudit } from './audit.repository';
-import type { AuditRecord, Catalogue, TocTopic } from './catalogue';
+import type { AuditRecord, BookParts, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
+
+/** One instance at a time stores the summaries of old versions. */
+const FILL_LOCK = [1202, 1] as const;
 
 const bookCols = {
   id: books.id,
@@ -65,8 +70,12 @@ export class DrizzleCatalogue implements Catalogue {
 
   async upsertChapter(bookSlug: string, number: number, { part, ...c }: { title: string; pageFrom: number; pageTo: number | null; part?: string | null }, actor: Actor, now: Date) {
     return this.handle.db.transaction(async (tx) => {
-      const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).limit(1);
+      // The book's lock is shared with other chapter saves and waits for a contents import (which takes it whole).
+      const [book] = await tx.select({ id: books.id }).from(books).where(eq(books.slug, bookSlug)).for('share').limit(1);
       if (!book) return null;
+      // A book whose contents were imported has parts: its chapters change with its contents file, all at once.
+      const [imported] = await tx.select({ id: bookParts.id }).from(bookParts).where(eq(bookParts.bookId, book.id)).limit(1);
+      if (imported) return 'imported' as const;
       const ins = await tx
         .insert(chapters)
         .values({ bookId: book.id, number, ...c, part: part ?? null, createdAt: now, updatedAt: now })
@@ -104,19 +113,23 @@ export class DrizzleCatalogue implements Catalogue {
   async toc(bookSlug: string) {
     const book = await this.book(bookSlug);
     if (!book) return null;
-    const chs = await this.handle.db.select(chapterCols).from(chapters).where(eq(chapters.bookId, book.id)).orderBy(asc(chapters.number));
-    // Only the topic's metadata is read out of the live document, never the whole note.
-    const meta = sql<{ title: string; highYield: boolean; segments: TocTopic['segments'] }>`${topicVersions.document}->'topic'`;
-    // The numbered sections (level-1 headings) and the number of quick checks, for Today; computed in the database.
-    const sections = sql<string[]>`coalesce((select jsonb_agg(b->>'text' order by i) from jsonb_array_elements(${topicVersions.document}->'blocks') with ordinality as x(b, i) where b->>'type' = 'heading' and b->>'level' = '1'), '[]'::jsonb)`;
-    const checks = sql<number>`(select count(*) from jsonb_array_elements(${topicVersions.document}->'blocks') as b where b->>'type' = 'question')::int`;
+    const chs = await this.handle.db
+      .select({ ...chapterCols, partNumber: bookParts.number, sectionNumber: bookSections.number })
+      .from(chapters)
+      .leftJoin(bookParts, eq(bookParts.id, chapters.partId))
+      .leftJoin(bookSections, eq(bookSections.id, chapters.sectionId))
+      .where(eq(chapters.bookId, book.id))
+      .orderBy(asc(chapters.number));
+    // Each live note's summary (title, depth, sections, checks) is read from its own columns, never from the document.
     const rows = await this.handle.db
-      .select({ id: topics.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta, sections, checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
+      .select({ id: topics.id, versionId: topicVersions.id, chapterId: topics.chapterId, slug: topics.slug, order: topics.sortOrder, version: topicVersions.version, meta: topicVersions.meta, outline: topicVersions.outline, checks: topicVersions.checks, reviewedBy: topicVersions.reviewerDisplay, reviewedAt: topicVersions.signedOffAt })
       .from(topics)
       .innerJoin(topicVersions, eq(topicVersions.id, topics.liveVersionId))
       .innerJoin(chapters, eq(chapters.id, topics.chapterId))
       .where(eq(chapters.bookId, book.id))
       .orderBy(asc(topics.sortOrder), asc(topics.slug));
+    const derived = await this.summariesFor(rows.filter((r) => r.meta === null || r.outline === null || r.checks === null).map((r) => r.versionId));
+    const summary = (r: (typeof rows)[number]): VersionSummary => derived.get(r.versionId) ?? { meta: r.meta as VersionSummary['meta'], outline: r.outline as string[], checks: r.checks! };
     // How long each note has been there to read: its first sign-off since it was last withdrawn, whatever was revised
     // since. (A withdrawn note was not there; publishing it again starts it afresh.)
     const w = alias(topicVersions, 'w');
@@ -139,13 +152,56 @@ export class DrizzleCatalogue implements Catalogue {
       .where(and(eq(chapters.bookId, book.id), eq(topicVersions.status, 'published'), or(isNull(withdrawn.at), gt(topicVersions.signedOffAt, withdrawn.at))))
       .groupBy(topicVersions.topicId);
     const liveSince = new Map(firsts.map((f) => [f.topicId, f.at] as const));
-    const chaptersOut = chs.map((c) => ({
-      ...c,
-      topics: rows
-        .filter((r) => r.chapterId === c.id)
-        .map((r) => ({ slug: r.slug, title: r.meta.title, order: r.order, highYield: r.meta.highYield, segments: r.meta.segments, version: r.version, sections: r.sections, checks: Number(r.checks), reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null })),
-    }));
-    return { book, chapters: chaptersOut };
+    const byChapter = new Map<string, TocTopic[]>();
+    for (const r of rows) {
+      const s = summary(r);
+      const list = byChapter.get(r.chapterId) ?? [];
+      if (!list.length) byChapter.set(r.chapterId, list);
+      list.push({ slug: r.slug, title: s.meta.title, order: r.order, highYield: s.meta.highYield, segments: s.meta.segments, version: r.version, sections: s.outline, checks: s.checks, reviewedBy: r.reviewedBy ?? '', reviewedAt: r.reviewedAt, liveSince: liveSince.get(r.id) ?? null, aliases: s.meta.aliases ?? [] });
+    }
+    return { book, chapters: chs.map((c) => ({ ...c, topics: byChapter.get(c.id) ?? [] })) };
+  }
+
+  async parts(bookId: string): Promise<BookParts> {
+    const rows = await this.handle.db
+      .select({ number: bookParts.number, title: bookParts.title, section: bookSections.number, sectionTitle: bookSections.title })
+      .from(bookParts)
+      .leftJoin(bookSections, eq(bookSections.partId, bookParts.id))
+      .where(eq(bookParts.bookId, bookId))
+      .orderBy(asc(bookParts.number), asc(bookSections.number));
+    const parts: BookParts = [];
+    for (const r of rows) {
+      const part = parts[parts.length - 1]?.number === r.number ? parts[parts.length - 1]! : parts[parts.push({ number: r.number, title: r.title, sections: [] }) - 1]!;
+      if (r.section !== null && r.sectionTitle !== null) part.sections.push({ number: r.section, title: r.sectionTitle });
+    }
+    return parts;
+  }
+
+  /**
+   * The summaries of versions written before the summary columns existed, derived from their documents by the one
+   * function that defines them. Nothing is written here: {@link fillSummaries} stores them, and until it has, a read
+   * answers this way.
+   */
+  private async summariesFor(versionIds: string[]): Promise<Map<string, VersionSummary>> {
+    if (!versionIds.length) return new Map();
+    const docs = await this.handle.db.select({ id: topicVersions.id, document: topicVersions.document }).from(topicVersions).where(inArray(topicVersions.id, versionIds));
+    return new Map(docs.map((d) => [d.id, summaryOf(d.document as TopicDocument | TopicDocumentV1)] as const));
+  }
+
+  async fillSummaries(limit: number): Promise<number | null> {
+    return this.handle.db.transaction(async (tx) => {
+      const [row] = (await tx.execute(sql`select pg_try_advisory_xact_lock(${FILL_LOCK[0]}, ${FILL_LOCK[1]}) as got`)) as unknown as [{ got: boolean }];
+      if (!row?.got) return null;
+      const todo = await tx
+        .select({ id: topicVersions.id, document: topicVersions.document })
+        .from(topicVersions)
+        .where(or(isNull(topicVersions.meta), isNull(topicVersions.outline), isNull(topicVersions.checks)))
+        .orderBy(asc(topicVersions.createdAt), asc(topicVersions.id))
+        .limit(limit);
+      // `updated_at` is left alone: the version itself did not change.
+      for (const v of todo) await tx.update(topicVersions).set(summaryOf(v.document as TopicDocument | TopicDocumentV1)).where(eq(topicVersions.id, v.id));
+      return todo.length;
+    });
   }
 
   async audit(limit: number): Promise<AuditRecord[]> {

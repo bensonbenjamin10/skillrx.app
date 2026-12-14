@@ -13,15 +13,119 @@ This page is the authoring guide; where it and the contract disagree, the contra
 | Table | Holds | Notes |
 | --- | --- | --- |
 | `content.books` | `slug` (unique), `title`, `edition`, `short_label`, `specialty_id` | `specialty_id` is a curriculum catalogue id, checked by the service (no cross-context key). `short_label` is how page refs name the book ("H21" in "H21 p.134"). |
-| `content.chapters` | `book_id`, `number` (unique per book), `title`, `part`, `page_from`, `page_to` | `part` (nullable): the part of the book the chapter sits in ("Infectious diseases"); the Library groups by it (R1-36). Set through `PUT …/chapters/:number` (connector `upsert_chapter`): left out keeps it, `null` clears it. |
+| `content.book_parts` | `book_id`, `number` (unique per book, from 1), `title` as printed | A numbered part of the book (R1-93). Written only by the import of the book's contents file (R1-94), never one at a time. `(id, book_id)` is unique so a chapter's key can hold its part to its own book. |
+| `content.book_sections` | `part_id`, `number` (unique per part, from 1), `title` as printed | A numbered section inside a part; half of Harrison's parts have none. `(id, part_id)` is unique for the chapter's key. |
+| `content.chapters` | `book_id`, `number` (unique per book), `title`, `part`, `part_id`, `section_id`, `page_from`, `page_to` | `part_id`, `section_id` (nullable): the numbered part and section, null until the book's contents are imported. `(part_id, book_id)` references `book_parts (id, book_id)` and `(section_id, part_id)` references `book_sections (id, part_id)`, with a check that a section never stands without its part (a composite key with a null in it is not checked). `part` (nullable text): the part's name, which the Library of R1-36, the Path and Your weeks group by; set through `PUT …/chapters/:number` (connector `upsert_chapter`: left out keeps it, `null` clears it), and by the contents import, which writes the printed name. It goes once those read `part_id`; a stored "first" of kind part names its part by this text and must be re-keyed by part number first. `page_to` null: open-ended (the book's last chapter). |
 | `content.topics` | `slug` (unique, for good), `chapter_id`, `sort_order`, `live_version_id`, `withdrawn_at` | Placement is the live version's, copied on publish (before the first publish, the draft's). `(id, live_version_id)` references `topic_versions (topic_id, id)`, so the live version is always one of the topic's own. |
-| `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason` | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
+| `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason`, the summary (`meta`, `outline`, `checks`) | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
 | `content.media` | `id` (ours, for good), `kind` (`image` · `video`), `status` (`ready` · `processing` · `unavailable`), `sha256` (unique: the original file's), `width`, `height`, `bytes`, `content_type`, `variants` (jsonb `[{width, height, bytes}]`), `provenance` (the MediaSource it was imported under), `provider`, `provider_ref`, `created_by` | The media library (ADR-0008 §4, R1-28). An id never changes its file: the same file again is a retry, another file is `CONFLICT`. A note pins an image by `asset {sha256, width, height}`, so a signed-off picture cannot change behind its pin. Bytes live in the media bucket (`OBJECT_STORE`, the `ObjectStoragePort` of ADR-0001/0008; S3-compatible: a Railway bucket on staging, R2 or S3 by env only), keys `media/<sha256>/original` and `media/<sha256>/<width>.webp`. Migration `0025`. |
 | `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `topic_segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031`, `0035` (`section_id`) and `0040` (`topic_segments`). |
 | `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
 
 Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
 key; a separate migration because the generator orders a foreign key before the unique key it needs), all generated.
+
+### A version's summary (R1-93)
+
+Lists (the book's map for Today, the Path and the Library) need three things of every live note: its `topic` object
+(title, high yield, segments), its numbered sections (the level-1 headings, in order) and how many quick checks it
+has. They are stored beside the document in `meta`, `outline` and `checks`, written whenever the document is written,
+so a book of 500 notes is listed without opening 500 documents. One function defines them (`summaryOf`,
+`domain/version-summary.ts`); there is no SQL copy of it.
+
+- A version written before the columns existed has nulls. The map's reader (`Catalogue.toc`) derives the summary of
+  such a live row from its document with the same function and writes nothing: a read never changes a row.
+- The stored fill is `VersionSummaryFill` (`service/version-summary-fill.service.ts`): a few seconds after the API
+  starts it stores the summary of every version, of ANY status, that has none (a draft or a withdrawn version can be
+  published later, so live rows alone are not enough), oldest first, in batches of 50 under an advisory lock so two
+  instances never fill at once, and logs `CONTENT_VERSION_SUMMARY_FILLED` with the count
+  (`CONTENT_VERSION_SUMMARY_FILL_FAILED` on an error; the next start tries again). It writes `meta`, `outline` and
+  `checks` only, never the document, so it is the one write a published row takes after publish.
+- The fill and the reader's derive branch go when the fill logs a count of 0 at start-up on every environment (no row
+  of any status is left without a summary).
+- Nothing but the write of a document sets them: a test or a repair that edits `document` by SQL must set them to null
+  in the same statement, or the lists go on reading the old summary.
+
+### The book's contents file (R1-61, R1-93)
+
+`content/<subject>/<book>.contents.json` holds a book's numbered contents as printed: every part, the sections inside
+a part (or its chapters, when it has no sections), every chapter with its number, printed title and start page. It is
+read by a script from the publisher's contents and checked by a person, never typed from a summary. Its schema and
+rules are pure functions in `packages/contracts/src/book-contents.ts` (the learner app imports that package, so
+nothing there uses a Node module):
+
+- `BookContentsFile`: the schema. A part holds sections or chapters, one of the two; a part's name is 120 characters
+  at most (a part can be chosen "first" in Your weeks, which names it by its title); online-only items are listed
+  apart and are not imported.
+- `contentsIssues(file)`: parts numbered 1, 2, 3… with no gap; sections the same inside a part; chapters the same
+  across the whole book; start pages rise (no two chapters start on one page); an `endPage`, where given, is not
+  before the chapter's start nor after the next chapter's start; `counts` says what the file holds; no stray spaces.
+- `contentsChapters(file)`: every chapter with its part number, its section number (null in a part with no sections)
+  and its pages. A chapter ends where the file says (`endPage`) or else on the page before the next chapter starts;
+  the book's last chapter is open-ended (`page_to` null) unless the file says otherwise. A derived end can be a page
+  short where a chapter ends on the page the next begins: the fix is that chapter's `endPage` in the file.
+- `canonicalContents(file)`: the string whose SHA-256 names the file (slug, parts, sections, chapters; not the notes
+  about its source and who checked it). The server (`hashContents`) and `pnpm content:validate` hash the same string.
+
+`pnpm content:validate` (CI) checks the file against all of this, holds its hash equal to the one recorded beside it
+in `<book>.contents.sha256` (the file and its hash change in one reviewed commit; the hash is what an admin confirms
+at import), and holds `book.json`'s chapters to the file: printed title, printed part name, pages.
+
+Harrison's 21e: 20 parts, 58 sections in 10 of them, 492 chapters, 35 online-only items; chapter 492 is open-ended
+(Benson, 14 Dec 2026: its last page is not needed).
+
+### The contents import (R1-94)
+
+The file reaches the database in two steps, as every admin write that learners can see. Nothing else writes
+`book_parts` or `book_sections`.
+
+1. **Preview** (`POST …/books/:slug/contents/preview`, body = the file): answers what would change and writes
+   nothing. `hash` names the file (`hashContents`); `base` is a fingerprint of what the difference was taken
+   against: the book's stored contents and the notes that hang off them (`baseString`, hashed). It lists the counts (in the file, new, changed, and the stored
+   chapters the file does not name), the parts that are new or renamed, every chapter that has a live note or a
+   draft with its before and after whatever happens to it, then other changed and new chapters (60 at most, with
+   `more`), and warnings (200 at most, with `warningsLeftOut`).
+2. **Import** (`PUT …/books/:slug/contents` `{file, hash, base}`): refused with `CONFLICT` when `hash` is not the
+   file's, or when the stored contents or the notes are no longer the ones `base` names (preview again; the two
+   refusals share the code and differ in their message). Otherwise, in ONE
+   transaction under a lock on the book row: parts and sections are added or renamed, chapters are added or
+   updated (title, pages, `part_id`, `section_id`, and the printed part name in `part`), and ONE audit row
+   `content.book.contents.import` is written (the hash, the counts, the before and after of every changed chapter
+   that has notes; nothing the sender wrote about the file's source or who checked it, which its hash does not cover). A failure leaves nothing. A file that is already what is stored answers
+   `changed: false` and writes nothing, audit row included, whatever `base` was sent.
+
+Rules (decided in `domain/contents-import.ts`, pure, so the preview and the import cannot disagree: the import
+runs the same plan again under the lock):
+
+- **Only the reviewed file.** Both steps refuse (`VALIDATION_FAILED`) a file that does not hash to the entry the
+  build records for the book in `REVIEWED_CONTENTS` (`packages/contracts/src/book-contents-reviewed.ts`), and any
+  file for a book with no entry. `pnpm content:validate` holds that entry equal to the file in the repository and to
+  `<book>.contents.sha256`, so what reaches learners is the file that was reviewed, whoever or whatever sends it: a
+  retyped or shortened copy is refused, and the refusal does not say what the hash should be. A corrected file is
+  imported after the build that records its hash is deployed. (The value is injected, `REVIEWED`, so a test records
+  its own file.)
+- **Nothing is deleted.** A stored part, section or chapter the file does not name stays, and the preview says so.
+  Known limit: once the book is imported, a chapter the file does not name can no longer be changed through any
+  route (single saves are refused, and the file cannot name it without renumbering); it keeps its old part name and
+  pages. Staging and production hold no such chapter (Harrison's stored chapters are all within 1 to 492). If one
+  ever appears, the remedy is a small route that removes a chapter with no notes: a later row.
+- **No note is touched.** A version keeps the chapter title and pages it was written under (its provenance, what
+  the trust line shows) until it is replaced and signed off again. The preview warns of a live note or a draft
+  written from pages outside its chapter's new pages, or under the chapter's old name (a draft is held to the
+  chapter it was written for, which it moves to at sign-off). Sign-off does NOT check a
+  draft's pages against its chapter again (only import and replace do), so such a draft must be replaced first.
+- **A part's name that goes warns.** A doctor's "read this part first" choice is kept by the part's name (path).
+  When a chapter that had a part name gets another and no part in the file carries the old name any more, the
+  preview says the choice is lost and names the chapters. A first name (the stored `part` is null) warns nothing,
+  and neither does a chapter that moves between two parts that both remain.
+- **Once imported, one way in.** A book that has parts no longer takes `PUT …/chapters/:number` (`CONFLICT`): its
+  chapters change with its file. Chapter saves take the book's lock shared, the import takes it whole.
+- `GET …/books/:slug/contents` shows what is stored (parts with their sections and chapter counts, every chapter
+  with its notes) and the last import's hash and time, read from the audit trail.
+
+After the first import on an environment, the notes that were live keep their old pages and chapter names on the
+trust line until each is replaced from the repo and signed off (the content thread prepares the drafts; Benson
+signs off) before the Library screens R1-63 to R1-65 ship there.
 
 ## Endpoints
 
@@ -35,7 +139,10 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
 | `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks, `reviewedBy` and `reviewedAt` from the live version's sign-off, `liveSince`: the topic's first sign-off since it was last withdrawn, which a revision does not move, so the planner knows how long a note has been there to read), each chapter with its `part`. Empty chapters left out. |
 | `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
-| `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. |
+| `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. A book whose contents were imported: `CONFLICT` (its chapters change with its contents file). |
+| `GET /v1/admin/content/books/:slug/contents` | admin | The book's contents as stored: parts with their sections and chapter counts, every chapter (title, part, section, pages, live notes and drafts), and the last import (`hash`, `at`) or null. |
+| `POST /v1/admin/content/books/:slug/contents/preview` (the contents file) | admin | What importing the file would change; writes nothing. A file for another book or one that breaks a rule: `VALIDATION_FAILED` with the issues. See "The contents import". |
+| `PUT /v1/admin/content/books/:slug/contents` `{file, hash, base}` | admin | Imports the file in one transaction. `CONFLICT`: `hash` is not the file's, or the stored contents changed since the preview. |
 | `GET /v1/admin/content/topics` | admin | Every topic: title, book, chapter, order, `learnerState` (`live` · `withdrawn` · `unpublished`), live version and reviewer, draft version and hash. |
 | `GET /v1/admin/content/audit` | admin | The newest 100 audit rows. |
 | `POST /v1/admin/content/validate` (any body) | admin | Dry run of an import. Always 200: `{valid, issues:[{path, message}] (up to 50), summary}`; the summary has the hash and the block ids kept, added and removed against the last published version. Writes nothing. |
@@ -46,7 +153,7 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `DELETE /v1/admin/content/topics/:slug/draft` | admin | Discards the draft (kept as `discarded`). The live version is untouched. |
 | `POST /v1/admin/content/topics/:slug/publish` `{contentHash, note, acceptRemovedBlockIds?}` | admin | The sign-off: the calling admin signs off the draft whose hash they reviewed; it becomes the live version. The trust line names them from identity. |
 | `POST /v1/admin/content/topics/:slug/withdraw` `{reason}` | admin | Takes the topic away from learners. |
-| `PUT /v1/admin/media/images/:id` `{url \| data, source}` | admin | Imports a picture (R1-28): from an https `url` on Wikimedia Commons, PMC (including `cdn.ncbi.nlm.nih.gov`) or Europe PMC (redirects only within those hosts; at most 8 MB), or as base64 `data` (body up to 12 MiB). JPEG, PNG or WebP, long side at least 640 px, at most 50 megapixels. Every size is made before anything is stored, so a damaged file is `VALIDATION_FAILED` and leaves nothing behind. Stores the original and WebP sizes (each of 640, 1280, 1920 narrower than the original, then the original's width capped at 1920; never upscaled; EXIF orientation applied, metadata stripped; a size up to 1280 wide steps quality 82 → 72 → 62 to stay under 350 KB, ADR-0008 §5), then records it `ready` with an audit row (`media.import`). No bucket configured: `DEPENDENCY_UNAVAILABLE`. |
+| `PUT /v1/admin/media/images/:id` `{url \| data, source}` | admin | Imports a picture (R1-28): from an https `url` on Wikimedia Commons, PMC (including `cdn.ncbi.nlm.nih.gov` and the PMC open-access bucket `pmc-oa-opendata.s3.amazonaws.com`) or Europe PMC (redirects only within those hosts; at most 8 MB), or as base64 `data` (body up to 12 MiB). JPEG, PNG or WebP, long side at least 640 px, at most 50 megapixels. Every size is made before anything is stored, so a damaged file is `VALIDATION_FAILED` and leaves nothing behind. Stores the original and WebP sizes (each of 640, 1280, 1920 narrower than the original, then the original's width capped at 1920; never upscaled; EXIF orientation applied, metadata stripped; a size up to 1280 wide steps quality 82 → 72 → 62 to stay under 350 KB, ADR-0008 §5), then records it `ready` with an audit row (`media.import`). No bucket configured: `DEPENDENCY_UNAVAILABLE`. |
 | `PUT /v1/admin/media/videos/:id` `{provider, ref, title, durationSec, transcript, captions: true, source}` | admin | Adds a video (R1-30, D-33). `youtube`: an 11-character id, origin `youtube`, licence `youtube-embed`, played in YouTube's own player and never downloaded; `cloudflare-stream` (a 32-hex uid) and `vimeo` (a number): our own, commissioned or a partner's recording. The host is asked what it knows (Stream and Vimeo: the length, which must match within 2 s, and whether it is ready; YouTube: nothing, no key). Our reviewed transcript (required, English captions confirmed) is kept in the bucket under the pin; the pin `sha256` is taken over `videoManifest(provider, ref, durationSec, sha256(transcript))`, so the same import again is a retry and a changed transcript is a new entry under a new id. Audit `media.import`. A host without keys, or no bucket: `DEPENDENCY_UNAVAILABLE`. A video Stream is still encoding is recorded `processing` (an import retried later, or a play, asks Stream again and promotes it). A Stream video that does not require signed urls is refused: anyone could play it without our grant. |
 | `GET /v1/admin/media` · `GET /v1/admin/media/:id` | admin | The library, newest first (200), or one entry. |
 | `POST /v1/admin/media/held` `{sha256: [...]}` (up to 64) | admin | `held`: the ready pictures among these files, with the size, licence, credit and tablet-size weight they were imported with; `videos`: the videos among these manifest hashes (ready or still processing on their host), with our id, length, licence and credit. Sign-off and the connector's preview check a draft's pins with it. |
@@ -250,7 +357,8 @@ How to draft one is `docs/agents/content-drafting.md`; how to plan and source it
     "chapter": 20,                              // a chapter number in that book (PUT it first)
     "order": 1,                                 // position in the chapter
     "highYield": true,
-    "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }]
+    "segments": [{ "segment": "resident", "minutes": 15 }, { "segment": "pg", "minutes": 10 }],
+    "aliases": ["FUO", "PUO"]                   // optional: other names a doctor types in the Library's Find (rule 10)
   },
   "source": { "pages": { "from": 134, "to": 140 }, "guidelines": ["ICMR 2024", "NTEP 2025"] },
   "drafting": { "model": "gemini-2.5-pro", "draftedAt": "2026-12-10T09:00:00Z", "reviewModel": "gemini-2.5-pro" },
@@ -415,6 +523,19 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
    tree (see above).
 8. A block's `segments` are among the topic's; a segment is listed once in `topic.segments`.
 9. `source.pages` lie within the chapter's pages. Unknown fields anywhere are refused.
+10. `topic.aliases` (optional, R1-95): up to 12 other names for the note, each 1 to 60 characters: abbreviations
+    ("AKI"), eponyms, old names. They are what the Library's Find matches besides the title and the printed chapter
+    name, so they are judged as Find reads them (`foldForFind`: case, accents and punctuation set aside): no stray
+    spaces, a letter or digit in each, no two that read the same, and none that is only the title again. Leave the key
+    out when there are none (an empty list is refused, so one meaning has one hash). And none that is the printed name
+    of the note's chapter again: Find reads that name already and words the row "In Ch 130 · Infectious Arthritis",
+    which another name would turn into "Also called …". Only content knows the chapter, so this one is checked where
+    the pages are (rule 9), when the note is validated, imported or replaced and again at sign-off (`placement.ts`).
+    So a draft written before a contents import renamed its chapter can be refused at sign-off with a message that
+    names the alias to take out. A note already live is not looked at again (the contents import does not warn of
+    it): its row reads "Also called …" until it is next imported. They are part
+    of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
+    moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 
 ### Additive fields
 
@@ -439,6 +560,15 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
 - The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMap(specialtyId)` (content's index):
   the TOC of that specialty's book with the most live topics, or null when none is live.
+- The Library at full-book scale (path, R1-95) reads the same book WHOLE through `TopicMapService.liveBook(specialtyId)`:
+  `BookMap` (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with
+  the part and section it sits in (null: in none) and its pages, and each chapter's live notes with their other names
+  (`aliases`). `tocOfBook(map)` is exactly what `liveMap` answers, so one read serves the Library and the planner.
+  A fixed number of queries whatever the size of the book: six (the books, then `Catalogue.toc`'s four, which now
+  also read each chapter's part and section number, then `Catalogue.parts`), seven while old versions' summaries are
+  still being filled. A chapter saved without a last page (the admin's route allows it) is answered as ending where
+  the next chapter begins (`lastPage`), the rule a contents file is read by, so only the book's last chapter is ever
+  open-ended.
 - The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
   null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's

@@ -1,10 +1,23 @@
+import { TERMS_VERSION } from '@skillrx/contracts';
+
 /**
- * The site's settings, read on the server only. None is a secret: the site holds no credential (ADR-0020).
+ * The site's settings, read on the server only. One is a secret, the demo's key; it never reaches the browser.
  *
  * - SKILLRX_API_URL: the API's origin, for the public routes (staging: https://core.skillrx.app).
  * - SKILLRX_APP_URL: the learner app's origin, where "Start free" and "Sign in" go. Today the app answers at
  *   skillrx.app; after the domain move it is app.skillrx.app (option A, ADR-0020) and only this setting changes.
  * - SKILLRX_SITE_INDEXABLE: "true" only on production. Anything else tells search engines to stay away.
+ * - SKILLRX_SITE_URL: the site's own origin, for canonical links, the sitemap and structured data. Defaults to
+ *   https://skillrx.app in production; staging may leave it, because staging is never indexed.
+ *
+ * - WEBSITE_API_KEY: the key the Ask Rx demo sends to the API (ADR-0021). Unset: the demo is off and the page shows
+ *   the stored answer with no field. Set on Railway only, never in the repo.
+ * - SKILLRX_CLIENT_IP_HEADER: the header the site's trusted proxy writes the visitor's address into, which the browser
+ *   cannot set (Railway's edge: `x-real-ip`, the default). "none" sends no address, so the demo answers nothing.
+ * - SKILLRX_AD_MEASUREMENT: "on" shows the cookie banner, the Cookie choices panel and its footer link (consent boards,
+ *   approved by Benson 14 Dec 2026, 00:45 IST). Leave it off until all three hold: the privacy text that names Meta and
+ *   Google is live, the app's Me → Ad measurement exists, and the ad accounts are set up. No tag loads either way
+ *   until a visitor allows it (src/consent.ts).
  *
  * In production both URLs are required: `/healthz` fails while one is missing, so a deploy without them never goes
  * live. Locally they default to the dev servers.
@@ -13,6 +26,14 @@ export interface SiteConfig {
   apiUrl: string | null;
   appUrl: string;
   indexable: boolean;
+  /** The site's own origin, no trailing slash. */
+  siteUrl: string;
+  /** The Ask Rx demo's key; null when the demo is off. Server only. */
+  websiteKey: string | null;
+  /** The trusted header with the visitor's address, lower case; null for none. */
+  clientIpHeader: string | null;
+  /** The consent banner, panel and footer link are shown (SKILLRX_AD_MEASUREMENT=on). */
+  adMeasurement: boolean;
   /** Settings that are missing or not an http(s) address; empty when the site is set up. */
   problems: readonly string[];
 }
@@ -27,6 +48,11 @@ const origin = (v: string | undefined): string | null => {
   }
 };
 
+const ipHeader = (v: string | undefined): string | null => {
+  const h = (v ?? 'x-real-ip').trim().toLowerCase();
+  return h === 'none' || !/^[a-z0-9-]+$/.test(h) ? null : h;
+};
+
 export function readConfig(env: Record<string, string | undefined> = process.env): SiteConfig {
   const local = env.NODE_ENV !== 'production';
   const api = origin(env.SKILLRX_API_URL);
@@ -38,6 +64,10 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     apiUrl: api ?? (local ? 'http://localhost:3000' : null),
     appUrl: app ?? (local ? 'http://localhost:8081' : '/'),
     indexable: env.SKILLRX_SITE_INDEXABLE === 'true',
+    siteUrl: origin(env.SKILLRX_SITE_URL) ?? (local ? 'http://localhost:3002' : 'https://skillrx.app'),
+    websiteKey: env.WEBSITE_API_KEY?.trim() || null,
+    clientIpHeader: ipHeader(env.SKILLRX_CLIENT_IP_HEADER),
+    adMeasurement: env.SKILLRX_AD_MEASUREMENT === 'on',
     problems,
   };
 }
@@ -63,4 +93,7 @@ export const sitePaths = {
   plans: '/plans',
   app: '/get-the-app',
   contact: '/contact',
+  /** The legal pages, laid out by the site from the app's own text (src/legal); the terms keep their versioned address. */
+  terms: `/terms/${TERMS_VERSION}`,
+  privacy: '/privacy',
 } as const;

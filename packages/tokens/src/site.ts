@@ -28,6 +28,11 @@ export const siteColor = {
   trapText: '#7A5300',
   slotLine: '#E7C66B', // the dashed edge of a fact Benson still has to supply (amber slot)
   danger: '#B42318',
+  fieldLocked: '#F6F7F9', // the Ask Rx field while Rx answers (board DemoWeb, state 1)
+  fieldLockedEdge: '#D0D5DD',
+  skeleton: '#D9DDE3', // the bars while Rx reads
+  tealTrack: 'rgba(11,122,107,.15)', // the track under the mark's reading arc
+  scrim: 'rgba(15,27,45,.45)', // behind the Cookie choices panel (consent boards, version 1797189715-a151)
 } as const;
 
 /** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */
@@ -38,6 +43,9 @@ export const siteShadow = {
   lifted: '0 30px 60px -30px rgba(15,27,45,.25), 0 8px 20px -10px rgba(15,27,45,.12)',
   liftedSoft: '0 30px 60px -30px rgba(15,27,45,.25)',
   quiet: '0 1px 2px rgba(16,24,40,.05), 0 4px 12px -4px rgba(16,24,40,.06)',
+  banner: '0 24px 48px -12px rgba(15,27,45,.28), 0 4px 12px -4px rgba(15,27,45,.12)', // the cookie banner
+  panel: '0 30px 60px -20px rgba(15,27,45,.35)', // the Cookie choices panel
+  knob: '0 1px 3px rgba(16,24,40,.25)', // a switch's knob
 } as const;
 
 /** The widest content column (1440 board: 120 px each side) and the side gutters below it. */

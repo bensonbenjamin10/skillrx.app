@@ -4,6 +4,7 @@ import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DayNote } from './DayNote';
+import { sessionKicker } from './dayOff';
 import { SEGMENT_LABEL } from './labels';
 import { PathCard } from './PathCard';
 import { SessionCard } from './SessionCard';
@@ -83,6 +84,7 @@ export function TodayScreen() {
   const main = today.session ? (
     <SessionCard
       session={today.session}
+      kicker={sessionKicker(today)}
       recall={today.recall}
       firstDay={today.firstDay}
       layoutClass={lc}
@@ -100,6 +102,7 @@ export function TodayScreen() {
       onRefresh={refreshAll}
       onStartRecall={recall.start}
       startingRecall={recall.starting}
+      onYourWeeks={() => router.push('/your-weeks')}
     />
   );
   const two = layout.columns === 2;

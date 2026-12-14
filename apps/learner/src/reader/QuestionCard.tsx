@@ -2,6 +2,7 @@ import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useBoxPad } from './blocks/useBoxPad';
 import { ConfidenceButtons } from './ConfidenceButtons';
 import { ChoiceList } from './ChoiceList';
 import { optionState } from './options';
@@ -31,8 +32,10 @@ export function QuestionCard({ question: q, answer, backFromWarmup, seenInWarmup
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const done = answer?.status === 'done';
   const open = !answer;
+  // On a phone the card runs from margin to margin and its words stay on the note's line (board ReaderLayout, rule 1).
+  const pad = useBoxPad(styles.card.borderWidth);
   return (
-    <View style={[styles.card, { borderColor: t.tealLine, backgroundColor: t.check }]}>
+    <View style={[styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { borderColor: t.tealLine, backgroundColor: t.check }]}>
       <View style={styles.head}>
         <Text style={[styles.label, { color: t.tealText }]}>{backFromWarmup ? 'Quick check · back from your warm-up' : seenInWarmup ? 'Warm-up again · see if it stuck' : 'Quick check'}</Text>
         {done ? <Text style={[styles.note, { color: t.muted }]}>{answer.confidence === 'sure' ? 'You were sure' : 'You were guessing'}</Text> : null}

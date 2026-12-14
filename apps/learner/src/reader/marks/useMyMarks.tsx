@@ -1,0 +1,222 @@
+import type { Block, Highlight, RxAnchor } from '@skillrx/contracts';
+import { SideDrawer, Sheet } from '@skillrx/ui';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { BackHandler, Platform, type Text } from 'react-native';
+import { useOnline } from '../../network/useOnline';
+import { useSession } from '../../session/context';
+import type { Section } from '../model';
+import type { NoteToastLine } from '../NoteToast';
+import type { NoteToasts } from '../noteToasts';
+import { focusIfLost, focusIn, rememberFocus, watchEscape } from '../rx/domSelection';
+import type { HighlightList, HighlightsStatus } from '../rx/useHighlights';
+import { useReaderTheme } from '../theme';
+import type { MarksDoor } from './MarksDoor';
+import { markRows, tabName, type MarkRow } from './markRows';
+import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
+
+const WEB = Platform.OS === 'web';
+/** The drawer's width on a tablet held upright (board PenMarksPortrait). */
+const DRAWER_WIDTH = 420;
+/** How long the row the note's tab opened stays edged. */
+const LIT_MS = 2400;
+
+interface Args {
+  /** How Ask Rx opens in this window (the layout seam): My marks takes the same place beside the note, a drawer where Ask Rx docks, the sheet elsewhere. */
+  rx: 'sheet' | 'panel' | 'dock';
+  mine: { all: readonly Highlight[]; status: HighlightsStatus; list: HighlightList };
+  /** The blocks this doctor is shown, every block of the note, and the note's sections over the shown ones. */
+  blocks: readonly Block[];
+  every: readonly Block[];
+  sections: readonly Section[];
+  /** The reader's toasts: one at a time. */
+  toasts: NoteToasts;
+  /** Opens a place in the note: the doctor's own move. */
+  go: (anchor: RxAnchor) => void;
+  /** Loads the note again (it was republished while open). */
+  onReload: () => void;
+  /** My marks is opening; `beside`: as the side panel, which takes the place of whatever is there. */
+  onOpen: (beside: boolean) => void;
+}
+
+/**
+ * My marks in the reader (boards PenMarksPhone, PenMarksPortrait, PenMarksTablet; "Keep them" rules 8 and 10 to 12):
+ * the list, its doors, and Remove. A removal is held here while its toast offers Undo (about 6 seconds): the mark is
+ * off the note and the list at once, and the server is told only when the toast goes, when My marks closes, when
+ * another mark is removed, when another toast takes its place or when the doctor leaves the note. So Undo is never a
+ * new keep, which the server could refuse. A removal that does not get through puts the mark back and says so: in My
+ * marks while it is open (after the Undo on offer, if there is one), in the note's own floating slot once it has
+ * closed. A mark that "Keep them" keeps again while its removal is held is kept: the removal is dropped.
+ */
+export function useMyMarks({ rx, mine, blocks, every, sections, toasts, go, onReload, onOpen }: Args) {
+  const t = useReaderTheme();
+  const { client } = useSession();
+  const online = useOnline();
+  const frame: MarksFrame = rx === 'panel' ? 'panel' : rx === 'dock' ? 'drawer' : 'sheet';
+  const { all, status, list } = mine;
+  const rows = useMemo(() => markRows(all, blocks, sections, every), [all, blocks, sections, every]);
+  const [isOpen, setOpen] = useState(false);
+  const [lit, setLit] = useState<{ id: string; keys: boolean } | null>(null);
+  const [toast, setToast] = useState<NoteToastLine | null>(null);
+  const now = useRef({ online, rows, isOpen, client, list, onOpen });
+  now.current = { online, rows, isOpen, client, list, onOpen };
+
+  const title = useRef<ComponentRef<typeof Text>>(null);
+  /** The removal whose Undo is on offer. */
+  const pending = useRef<Highlight | null>(null);
+  /** A failure that came while another removal's Undo was on offer: said when that toast has gone. */
+  const late = useRef<NoteToastLine | null>(null);
+  /** Tells the server of the held removal. If it does not get through, the mark is back, and the doctor is told where they are. */
+  const flush = useCallback(() => {
+    const h = pending.current;
+    pending.current = null;
+    const { client: api, list: marks } = now.current;
+    // "Keep them" kept it again meanwhile: it stays.
+    if (!h || !marks.holds(h.id)) return;
+    api.highlights.remove({ id: h.id }).then(
+      () => marks.back(h.id),
+      () => {
+        marks.back(h.id, h);
+        const line = { lead: 'Not removed.', text: now.current.online ? 'The mark is still here.' : 'You’re offline.' };
+        if (!now.current.isOpen) toasts.say(line);
+        else if (pending.current) late.current = { kind: 'amber', ...line };
+        else setToast({ kind: 'amber', ...line });
+      },
+    );
+  }, [toasts]);
+  // Leaving the note sends what is held.
+  useEffect(() => flush, [flush]);
+  /** The toast goes: a failure that waited behind it is said now. */
+  const clear = useCallback(() => {
+    setToast(late.current);
+    late.current = null;
+  }, []);
+  /** The toast timed out, or another toast took its place: the removal is sent. */
+  const settle = useCallback(() => {
+    flush();
+    clear();
+  }, [flush, clear]);
+  // A mark "Keep them" brought back while its removal was held is the doctor's again: its Undo has nothing to undo.
+  useEffect(() => {
+    const h = pending.current;
+    if (!h || list.holds(h.id)) return;
+    pending.current = null;
+    clear();
+  }, [all, list, clear]);
+
+  const undo = useCallback(
+    (byKeys: boolean) => {
+      const h = pending.current;
+      pending.current = null;
+      clear();
+      if (!h) return;
+      list.back(h.id, h);
+      setLit({ id: h.id, keys: byKeys });
+    },
+    [list, clear],
+  );
+  const remove = useCallback(
+    (row: MarkRow, byKeys: boolean) => {
+      flush();
+      const h = all.find((x) => x.id === row.id);
+      if (!h) return;
+      pending.current = h;
+      list.hold(h.id);
+      setLit(null);
+      toasts.take(settle);
+      setToast({ kind: 'toast', text: 'Removed from My marks.', action: { label: 'Undo', onPress: undo }, keys: byKeys });
+    },
+    [all, list, flush, undo, settle, toasts],
+  );
+
+  const close = useCallback(() => {
+    flush();
+    // A failure that waited for the toast is said over the note: My marks is going.
+    if (late.current) toasts.say({ lead: late.current.lead ?? '', text: late.current.text });
+    late.current = null;
+    setToast(null);
+    setLit(null);
+    setOpen(false);
+  }, [flush, toasts]);
+  /** Opens My marks; `key`: at the mark the note's tab stands for. */
+  const open = useCallback(
+    (key?: string) => {
+      now.current.onOpen(frame === 'panel');
+      const at = key ? now.current.rows.find((r) => r.key === key) : undefined;
+      setLit(at ? { id: at.id, keys: false } : null);
+      setOpen(true);
+      if (status === 'failed') list.refresh();
+    },
+    [frame, status, list],
+  );
+  useEffect(() => {
+    if (!lit) return;
+    const id = setTimeout(() => setLit(null), LIT_MS);
+    return () => clearTimeout(id);
+  }, [lit]);
+
+  // Beside the note on the web: the keyboard goes into My marks as it opens, and Esc closes it while the keyboard is in it.
+  const beside = WEB && isOpen && frame === 'panel';
+  useEffect(() => {
+    if (!beside) return;
+    const giveBack = rememberFocus();
+    focusIn(MY_MARKS_ID);
+    const unwatch = watchEscape(MY_MARKS_ID, close);
+    return () => {
+      unwatch();
+      // The panel leaves the page with this render: the keyboard goes back to what opened it, once it is nowhere.
+      setTimeout(giveBack, 0);
+    };
+  }, [beside, close]);
+  // Android's Back closes My marks beside the note, as it closes the drawer and the sheet.
+  const besideApp = !WEB && isOpen && frame === 'panel';
+  useEffect(() => {
+    if (!besideApp) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      close();
+      return true;
+    });
+    return () => sub.remove();
+  }, [besideApp, close]);
+  // A row that is removed, or a toast that goes, takes the keyboard with it: it stays in My marks.
+  const shown = WEB && isOpen;
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => focusIfLost(MY_MARKS_ID), 0);
+    return () => clearTimeout(id);
+  }, [shown, rows.length, toast, status]);
+
+  const openRow = useCallback(
+    (row: MarkRow) => {
+      if (!row.opens) return;
+      if (frame !== 'panel') close();
+      go(row.opens);
+    },
+    [frame, close, go],
+  );
+  const surface = isOpen ? (
+    <MyMarks frame={frame} rows={rows} status={status} lit={lit} toast={toast} onToastDone={settle} onOpen={openRow} onRemove={remove} onRetry={list.refresh} onReload={onReload} onClose={close} titleRef={title} />
+  ) : null;
+  const door = useMemo<MarksDoor>(() => ({ open, nameOf: (key, byRx) => tabName(now.current.rows.find((r) => r.key === key), byRx) }), [open]);
+
+  return {
+    /** How many marks the list holds: the doors say it ("My marks (5)"). */
+    count: status === 'ready' ? rows.length : 0,
+    isOpen,
+    open,
+    close,
+    door,
+    /** Beside the note (a tablet on its side, the web). */
+    panel: frame === 'panel' ? surface : null,
+    /** Over the note: the drawer on a tablet held upright, the sheet on a phone. */
+    overlay:
+      frame === 'drawer' ? (
+        <SideDrawer open={isOpen} onClose={close} label="My marks" width={DRAWER_WIDTH} background={t.sheet} scrim={t.scrim} edge={t.sheetBorder} heading={title}>
+          {surface}
+        </SideDrawer>
+      ) : frame === 'sheet' ? (
+        <Sheet open={isOpen} onClose={close} ownClose tall closeLabel="Close My marks" accessibilityLabel="My marks" colors={{ surface: t.sheet, scrim: t.scrim, handle: t.control, close: t.secondary }}>
+          {surface}
+        </Sheet>
+      ) : null,
+  };
+}

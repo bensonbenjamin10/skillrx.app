@@ -31,6 +31,18 @@ describe('WebSession', () => {
     new WebSession({ ...env, AUTH_COOKIE_SAMESITE: 'lax' }).set({ header: (_k: string, v: string) => lax.push(v) } as unknown as FastifyReply, 't');
     expect(lax[0]).toMatch(/SameSite=Lax$/);
   });
+  it('with SESSION_HINT_DOMAIN, also sets and clears the website hint for the whole site, never with the token', () => {
+    const sent: unknown[] = [];
+    const reply = { header: (_k: string, v: unknown) => sent.push(v) } as unknown as FastifyReply;
+    const hinted = new WebSession({ ...env, SESSION_HINT_DOMAIN: 'skillrx.app' });
+    hinted.set(reply, 'tok');
+    hinted.clear(reply);
+    const [set, cleared] = sent as [string[], string[]];
+    expect(set[0]).toBe('skillrx_refresh=tok; Max-Age=2592000; Path=/v1/auth; HttpOnly; Secure; SameSite=None');
+    expect(set[1]).toBe('skillrx_session_hint=1; Max-Age=2592000; Domain=skillrx.app; Path=/; HttpOnly; Secure; SameSite=Lax');
+    expect(cleared[1]).toBe('skillrx_session_hint=; Max-Age=0; Domain=skillrx.app; Path=/; HttpOnly; Secure; SameSite=Lax');
+    expect(set[1]).not.toContain('tok');
+  });
   it('leaves the token out of a cookie refresh', () => {
     const s = { accessToken: 'a', accessExpiresAt: '2026-12-11T10:15:00.000Z', refreshToken: 'r', refreshExpiresAt: '2027-01-10T10:00:00.000Z', doctor: { id: '6f1c0c8e-2b9a-4b8e-9d4e-0d2a5f3c1a11', displayName: null, isNew: false } };
     expect(webBody(s, true)).not.toHaveProperty('refreshToken');
