@@ -70,8 +70,9 @@ const styles = StyleSheet.create({
   row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.sm, paddingHorizontal: space.lg },
   pressed: { opacity: 0.7 },
   // Previewed beside the results (board LibFindWeb): a teal wash and a teal rule at its left edge.
-  // The rule takes 3 of the row's padding, so the words do not move when it is lit.
-  lit: { backgroundColor: color.tealTint, borderLeftWidth: 3, borderLeftColor: color.teal, borderRadius: radius.md, paddingLeft: space.lg - 3 },
+  // Lit, the row sits inset in its card with its own corners (board LibFindWeb, design L8); the inset and the rule come
+  // out of its padding, so the words do not move.
+  lit: { marginHorizontal: space.sm, backgroundColor: color.tealTint, borderLeftWidth: 3, borderLeftColor: color.teal, borderRadius: radius.md, paddingLeft: space.lg - space.sm - 3, paddingRight: space.lg - space.sm },
   words: { flex: 1, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   quiet: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },

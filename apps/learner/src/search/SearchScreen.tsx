@@ -19,6 +19,7 @@ import { ScopeChips } from './ScopeChips';
 import { SearchBody } from './SearchBody';
 import { SearchOpen } from './SearchOpen';
 import { takeWords } from './handoff';
+import { useAskOnArrival } from './useAskOnArrival';
 import { canFollowUp, SearchAskRx, SearchAskRxSheet, SearchRxCard, useSearchRx } from '../reader/rx/search';
 import { FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
@@ -57,6 +58,7 @@ export function SearchScreen() {
   const now = rxWords(search, answered);
   if (now !== answered) setAnswered(now);
   const rx = useSearchRx(now);
+  useAskOnArrival(rx, rx.thread.query);
   const asking = rx.layer === 'open';
   const followUp = useRef<ComponentRef<typeof Pressable>>(null);
   const toSource: Parameters<typeof SearchRxCard>[0]['onSource'] = (src) => router.push({ pathname: '/topic/[slug]', params: { slug: src.topic.slug, at: src.block } });
