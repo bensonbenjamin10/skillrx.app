@@ -19,6 +19,7 @@ import { LESSON_RUNS } from './repository/lesson-runs';
 import { LISTEN_PLACES } from './repository/listen-places';
 import { DrizzleListenPlaces } from './repository/listen-places.repository';
 import { ListenPlaceService } from './service/listen-place.service';
+import { ListeningTodayService } from './service/listening-today.service';
 import { DrizzleLessonRuns } from './repository/lesson-runs.repository';
 import { POSITIONS } from './repository/positions';
 import { DrizzlePositions } from './repository/positions.repository';
@@ -105,6 +106,7 @@ import { WatchLaterService } from './service/watch-later.service';
     { provide: LESSON_RUNS, useClass: DrizzleLessonRuns },
     { provide: LISTEN_PLACES, useClass: DrizzleListenPlaces },
     ListenPlaceService,
+    ListeningTodayService,
     { provide: PROGRESS, useClass: DrizzleProgress },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },
@@ -116,6 +118,6 @@ import { WatchLaterService } from './service/watch-later.service';
     { provide: WATCH_LATER, useClass: DrizzleWatchLater },
     LearningEraser,
   ],
-  exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService, LearningEraser],
+  exports: [ProgressService, ReadingPlaceService, ShelfService, RecallService, ListeningTodayService, LearningEraser],
 })
 export class LearningModule {}

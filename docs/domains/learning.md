@@ -74,8 +74,8 @@ Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers
 `ProgressService` (exported) gives path the doctor's finished topics (with reading seconds, for the planner's pace)
 and `activeDates(doctorId, tz, from, to)`: the reading days (they turn at 4 am in `tz`) with any answer, position save or finish.
 
-`ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in four queries
-(`domain/shelf.ts`, pure): finished or not, how far the saved place is through the live version's blocks (null on the
+`ShelfService` (exported, R1-36) gives path the doctor's standing in every note they have touched, in five queries
+(`domain/shelf.ts`, pure): finished or not, how far the saved place (reading's or, when later, listening's: R1-25 P7) is through the live version's blocks (null on the
 first block or with no place), when the place was saved, and how many of the note's checks they answered and got right
 first time, by the same rule as the summary (`stillApplies`: an answer counts only while its question is in the live
 note with the same right option). The Library is built from it; nothing here knows what a Library is.
@@ -178,15 +178,32 @@ device the note's top says "Resume listening from <section>" → resumes there �
   (`domain/reach.ts`: at most one block per 10 s for a metered doctor, a minute banked), so the meter's stop is capped
   by how far she listened, as `billing.md` (Reach while listening) expects. Reach lives on `learning.positions`; a
   doctor who has only listened gets a reading place opened at the note's **first** block (so listening never moves
-  where the reader opens, nor is a reading place at the end by itself), whose `at` is the listen save's. Known effect
-  (review L5, recorded): a reading save made offline on another device earlier than that listen save, synced later, is
-  older and so ignored, and the Library's shelf shows a note listened far through as opened at its first block (it
-  reads reading places only). An epoch `at` would fix the first but sort listen-only notes last on the shelf; both wait
-  for P7, which teaches the shelf and Today to read listen places.
-- **Resume.** The note state's `listening`: the stored place, with its section's title, while its section is in the
-  live script; null when there is none, it is finished on the last sentence, or the section left the note (a finished
-  place moved back by a replay resumes there). The script is read only when a
-  place exists. Today's line ("Resume listening from <section>") is R1-25 P7 (path), read through learning's service.
+  where the reader opens, nor is a reading place at the end by itself), dated the **epoch** (PR 195 review L5, fixed in
+  P7), so any real reading save wins over it, even one made offline on another device before the listen save and
+  synced after it. So for a note she has only listened to, the note state's `position.at` is
+  `1970-01-01T00:00:00.000Z` (PR 199 review L5). It is sent as is, not as `position: null`: the reader opens at
+  `position.blockId` (with reach), and no client reads `position.at`. A client must not show it as a date. The Library's shelf reads listen places (below), so a note only listened to is not sorted last.
+- **Resume.** The note state's `listening`: the stored place, with its section's title; null when there is none, or
+  it is finished on the last sentence or in an older version (she listened that note to its end). A finished place
+  moved back by a replay in the same version resumes there. A sentence a republish removed falls back to its
+  section's first; a section a republish removed (R1-25 P7) to that sentence in the section it now sits in, else to
+  the note's start (its first section with something said). The script is read only when a place exists.
+- **Today's line** (R1-25 P7, v2 L7): `ListeningTodayService.forToday(doctorId, todaySlug, now, finished?)`, exported
+  for path's Today (path.md, Resume listening on Today): today's topic's place first, else the latest of the last 7
+  days (`domain/listen-place.ts` `todayListenOrder`, pure), skipping a note finished (Finish topic) after the place was
+  saved; unfinished places before places finished by listening (PR 199 review L1); at most `TODAY_LISTEN_TRIES` (3)
+  scripts read (through content's `ListenOutlineService.reader`, which reads the doctor's depth once), and the first
+  that still resumes (`resumeOf`, the same rule as the note state) is the line, with the note's title (content's
+  outline now carries it). A note not live has no outline and is passed over. A note whose script throws (wrong shape,
+  failed read) is logged `LEARNING_TODAY_LISTEN_FAILED` with its slug and passed over (PR 199 review M2).
+- **The shelf** (`ShelfService`, R1-36) reads listen places too (P7, review L5): each note is dated by the later of
+  its reading place and its listen place, and measured by the further of the two that the live version still has
+  (`domain/shelf.ts` `latestPlaces` and `furthestFacts`; PR 199 review M1: content's `noteFacts` is asked once per
+  place, still one query). A listen place stands at its section's heading block (a Listen section id is that block's
+  id; the opening is the note's first block and adds nothing), so a note listened far through reads as far through,
+  never further than her section; a replay of the opening or an earlier section never takes back how far she read;
+  a listen place on a heading a republish removed falls back to the reading place; `placedAt` is when she last read
+  or listened.
 - **The end (v2 L6).** `finished: true` is kept as `finished_at` only when the sentence is the last thing the doctor
   hears in her variant (a sentence or one of our lines) **and** the server's reach after the save is at or past its
   block; otherwise the place is saved without it (logged `LEARNING_LISTEN_END_NOT_ACCEPTED`). **Once kept, the end
@@ -203,8 +220,9 @@ device the note's top says "Resume listening from <section>" → resumes there �
 - **Active days.** A listen-place save is a day of study (`activeDates`, Today's streak), like a reading save.
 - **Minutes listened** (E9's end-of-note line) is the device's own count (v2 L8): it decides nothing.
 - **Cost (review L8, recorded).** Each listen-place save, spoken answer and note state with a place reads the whole
-  stored script (`liveScript`) and the doctor's study. Fine at pilot scale; P7 (Today's line across notes) should add a
-  small per-version outline cache.
+  stored script (`liveScript`) and the doctor's study. Fine at pilot scale. P7 bounds Today's share instead of
+  caching: one query for her places, and at most three script reads a Today, none for a doctor who never listened. A
+  per-version outline cache in content is still the fix if listening grows (not built).
 
 ## Watch later (R1-25 P6; server plan §7, v2 L5; ADR-0008 §7 as amended by ADR-0028)
 

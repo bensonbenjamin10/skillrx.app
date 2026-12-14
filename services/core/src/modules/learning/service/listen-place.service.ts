@@ -11,6 +11,9 @@ import { advance, furthestBlock, type Reach, reachIn } from '../domain/reach';
 import { LISTEN_PLACES, type ListenPlaces } from '../repository/listen-places';
 import { POSITIONS, type Positions } from '../repository/positions';
 
+/** The date of a reading place opened by a listen save: older than any real reading save (PR 195 review L5). */
+const OPENED_BY_LISTENING = new Date(0);
+
 const placeWire = (p: StoredListenPlace): ListenPlace => ({
   version: p.topicVersion,
   sectionId: p.sectionId,
@@ -42,7 +45,7 @@ export class ListenPlaceService {
     const target = key.blockIds.indexOf(said.block);
     if (target < 0) throw new AppError('VALIDATION_FAILED', 'That is not a sentence of this note.', [{ path: 'sentenceId', message: 'its block is not in the live version' }]);
     const at = onServerClock(new Date(body.at), new Date(body.sentAt), now);
-    const next = await this.reachTo(doctorId, slug, key, said.block, target, at, now);
+    const next = await this.reachTo(doctorId, slug, key, said.block, target, now);
     const end = body.finished === true && endAccepted(outline, body.sentenceId, key.blockIds, next.index);
     if (body.finished && !end) log.info('LEARNING_LISTEN_END_NOT_ACCEPTED', `topic ${slug}`, { sentenceId: body.sentenceId });
     // An end once accepted is kept for this version: a later save without it (the player's own stop or background save
@@ -82,7 +85,7 @@ export class ListenPlaceService {
     if (target < 0) return false;
     let next;
     try {
-      next = await this.reachTo(doctorId, slug, key, last.block, target, place.at, now);
+      next = await this.reachTo(doctorId, slug, key, last.block, target, now);
     } catch (e) {
       if (e instanceof AppError && e.code === 'METER_LIMIT') return false;
       throw e;
@@ -110,7 +113,7 @@ export class ListenPlaceService {
    * (the reader's own start, so listening never moves where the reader opens, nor proves reading by itself), so reach
    * has a row to live on and the note counts as opened.
    */
-  private async reachTo(doctorId: string, slug: string, key: AnswerKey, block: string, target: number, at: Date, now: Date): Promise<Reach> {
+  private async reachTo(doctorId: string, slug: string, key: AnswerKey, block: string, target: number, now: Date): Promise<Reach> {
     const before = await this.positions.find(doctorId, slug);
     const verdict = await this.access.record(
       doctorId,
@@ -120,7 +123,9 @@ export class ListenPlaceService {
     const prev = reachIn(key.blockIds, before?.furthestBlockId ?? null, before?.blockId ?? null, before?.furthestAt ?? null);
     const next = advance(prev, target, now, verdict.metered);
     if (next !== prev && next.at) {
-      if (!before) await this.positions.save(doctorId, slug, { blockId: key.blockIds[0]!, topicVersion: key.version, at }, now);
+      // Dated the epoch (PR 195 review L5, fixed in P7): any real reading save wins over it, even one made offline
+      // before this listen save and synced after it. The shelf dates a listened note by its listen place instead.
+      if (!before) await this.positions.save(doctorId, slug, { blockId: key.blockIds[0]!, topicVersion: key.version, at: OPENED_BY_LISTENING }, now);
       await this.positions.reach(doctorId, slug, key.blockIds[next.index]!, next.at);
     }
     return next;

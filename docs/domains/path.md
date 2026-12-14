@@ -684,6 +684,46 @@ metered: billing's meter (R1-08) asks `TasterService.isTaster(slug)` and exempts
 `POST /v1/learning/topics/:slug/complete`, which needs the doctor's place at the note's end) returns
 `firstFinish: true` when that call recorded their first finished topic, which the app turns into the First win screen.
 
+## Resume listening on Today (R1-25 P7; server plan §6, v2 L7; ADR-0028)
+
+Flow (doctor): stops listening part way through a note → the next day Today says "Resume listening from <section>" →
+she taps it and Listen opens there (the app part) → she listens to the end → the line goes.
+
+- `Today.listening` (`TodayListening` in `packages/contracts/src/path.ts`): `{ slug, title, sectionId, sectionTitle,
+  sentenceId, voice, at, today }` or null, filled by `TodayService` from learning's `ListeningTodayService` (through
+  learning's index; path never reads `learning.listen_places`). Asked once the plan has picked Today's topic.
+- **Which note (v2 L7).** The topic Today offers (`session.topic`, else `next`) when the doctor has a listen place in
+  it, whatever its age (`today: true`); otherwise the latest listen place of the last 7 days in any live note
+  (`today: false`, so the line names its note by `title`). Unfinished places are tried before places finished by
+  listening (PR 199 review L1), so notes heard to the end do not use up the tries. At most three notes' scripts are
+  read for one Today (`TODAY_LISTEN_TRIES`), in that order, the first that still resumes wins; the doctor's depth is
+  read once (PR 199 review L2).
+- **"The last 7 days"** is 7 × 24 hours by the server's clock, rolling by the hour (a place saved at 21:00 leaves
+  Today at 21:00 seven days later), not seven of the doctor's 4 am reading days as the plan, the meter and the streak
+  count them (PR 199 review L6). That is on purpose: it is a recency window for an offer, not a day count, so it is
+  not a timezone bug to fix.
+- **Fails quietly (PR 199 review M2).** The line only offers to resume. A note whose script cannot be read or resumed
+  (a stored script of the wrong shape, a failed read) is passed over and logged `LEARNING_TODAY_LISTEN_FAILED` with its
+  slug; any other failure in the line is logged `PATH_TODAY_LISTEN_FAILED` and Today is sent with `listening: null`.
+  `GET /v1/today` never fails because of it.
+- **Not in a goal-switch preview** (PR 199 review L2): `POST /v1/path/switch/preview` sends `today.listening: null`;
+  the preview does not show the line, so it does not pay for it.
+- **One slot, listening only.** Today has no "continue reading" line, so nothing is ordered against reading: reading
+  another note afterwards does not take the line away (the Library's Continue is reading's and listening's, below).
+  This is the smallest change that keeps Today's shape: one optional field, the session untouched.
+- **Never offered:** a note no longer live (withdrawn or unpublished: it has no Listen script), a note whose script is
+  not built yet (the seconds after a republish; the line comes back once it is), a place finished by listening on the
+  last sentence or in an older version, and a note finished with Finish topic after the place was saved. The meter is
+  not asked: a free doctor out of time today is still told where she stopped.
+- **A republish** that removed her sentence resumes at its section's start; one that removed her section resumes at
+  that sentence in the section it now sits in, else at the note's start. (Server plan §6 said null for a removed
+  section; P7 changed it to this fallback, so a republish never silently drops a doctor's place: PR 199 review L4.)
+- **The line and the note's top can differ.** Both use the same place and the same fallback (`resumeOf`), so where
+  they point is the same. Today adds two rules the note's own state (`listening`, learning) does not: the 7-day
+  window for a note that is not Today's topic, and leaving out a note finished with Finish topic after the place was
+  saved. So in a note she finished by reading, the note's top still says "Resume listening from <section>" (she may
+  want to hear it), while Today offers nothing (she has moved on).
+
 ## Preview
 
 Computed by the server (`domain/preview.ts`) whenever there is a date and a daily time; the app never computes it.
@@ -802,7 +842,11 @@ notes, saved places, first answers to the checks).
 - `checks`, `checksAnswered`, `checksRight`: the note's quick checks, how many the doctor answered (first answers that
   still apply to the live version) and how many of those were right: the same three numbers as the first win's
   summary, so a read note says "5 of 5 checks right" on both, and nothing about a score when none was answered.
-- `continue`: the unfinished, part-read note the doctor read in most recently.
+- `continue`: the unfinished, part-read note the doctor read in most recently. Listening counts (R1-25 P7, PR 195 review
+  L5): the shelf dates a note by the later of its reading place and its listen place, and measures it by the further
+  of the two (a listen place at its section's heading; PR 199 review M1), so a note only listened to is part-read from
+  its second section and sorts by when she listened, and replaying a read note's opening by audio never shows it as
+  `new` or drops it from `continue`.
 - A subject with nothing published returns `book: null`, no parts, and `elsewhere`: the pilot subject, when it has
   notes, to read meanwhile.
 

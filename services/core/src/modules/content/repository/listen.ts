@@ -79,6 +79,8 @@ export interface LiveScript {
   slug: string;
   version: number;
   versionId: string;
+  /** The live note's title (its document's), for a line that names the note (Today's "Resume listening", R1-25 P7). */
+  title: string;
   lexiconHash: string;
   /** Null until the recorder has built it, or when its build failed. */
   script: StoredListenScript | null;
