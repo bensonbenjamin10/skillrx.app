@@ -58,6 +58,10 @@ describe('what becomes of each mark of a call', () => {
     const j = judge([mark(2, b, 'The clue')], [here('v1:new')], [stored('h-b', b, 'v1:old')], 300);
     expect(j).toEqual([{ n: 2, add: { n: 2, place: b, print: 'v1:new', label: 'The clue', replaces: 'h-b', id: null, look: YELLOW } }]);
   });
+  it('a highlight there that her eraser hid is replaced by the new mark, even where it still fits (Pen part 5b)', () => {
+    const j = judge([mark(1, a)], [here()], [stored('h-a', a)], 300, new Set(), new Set(['h-a']));
+    expect(j).toEqual([{ n: 1, add: { n: 1, place: a, print: null, label: null, replaces: 'h-a', id: null, look: YELLOW } }]);
+  });
   it('a second mark of the call on the same place is the first one, whether that was added or already there', () => {
     expect(judge([mark(1, a), mark(2, a)], [here(), here()], [], 300)[1]).toEqual({ n: 2, sameAs: 1 });
     expect(judge([mark(1, a), mark(2, a)], [here(), here()], [stored('h-a', a)], 300)).toEqual([

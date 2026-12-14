@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
 import { highlightBatches, highlights } from '@skillrx/db/schema/learning';
-import { and, asc, eq, inArray, isNull, lt, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, inArray, isNull, lt, ne, not, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { judge, type Look, type MarkOutcome, outcomeOf, type StoredHighlight } from '../domain/highlights';
 import type { Highlights, KeepResult, NewBatch, StoredBatch } from './highlights';
@@ -24,6 +24,14 @@ const toHighlight = ({ rangeStart, rangeEnd, ...r }: typeof highlights.$inferSel
 const toBatch = (r: typeof highlightBatches.$inferSelect): StoredBatch => ({ ...r, outcome: r.outcome as MarkOutcome[] | null });
 
 const inNote = (doctorId: string, topicSlug: string) => and(eq(highlights.doctorId, doctorId), eq(highlights.topicSlug, topicSlug));
+/**
+ * A highlight hidden by her eraser (R1-24b part 5b, N-H3): an applied ink change on its note names it in a `hide` item.
+ * Not drawn, not listed, not counted against the note's limit; a mark on its place replaces it. The ink tables are
+ * this context's own; an Undo of the sweep brings it back.
+ */
+const hiddenByInk = sql`exists (select 1 from learning.ink_items i join learning.ink_changes c on c.doctor_id = i.doctor_id and c.id = i.change_id and c.applied
+  where i.doctor_id = learning.highlights.doctor_id and i.topic_slug = learning.highlights.topic_slug and i.target_id = learning.highlights.id and i.kind = 'hide')`;
+const shown = not(hiddenByInk);
 const inOrder = [asc(highlights.createdAt), asc(highlights.n), asc(highlights.id)] as const;
 
 @Injectable()
@@ -50,7 +58,7 @@ export class DrizzleHighlights implements Highlights {
     const rows = await this.db
       .select()
       .from(highlights)
-      .where(inNote(doctorId, topicSlug))
+      .where(and(inNote(doctorId, topicSlug), shown))
       .orderBy(...inOrder);
     return rows.map(toHighlight);
   }
@@ -60,7 +68,7 @@ export class DrizzleHighlights implements Highlights {
     const rows = await this.db
       .select()
       .from(highlights)
-      .where(and(eq(highlights.doctorId, doctorId), inArray(highlights.id, [...ids])));
+      .where(and(eq(highlights.doctorId, doctorId), inArray(highlights.id, [...ids]), shown));
     return rows.map(toHighlight);
   }
 
@@ -73,18 +81,22 @@ export class DrizzleHighlights implements Highlights {
     return this.locked(b.doctorId, now, async (tx): Promise<KeepResult> => {
       const [prior] = await tx.select().from(highlightBatches).where(eq(highlightBatches.id, b.id)).limit(1);
       if (prior) return { kind: 'existing', batch: toBatch(prior) };
-      const existing = (await tx.select().from(highlights).where(inNote(b.doctorId, b.topicSlug))).map(toHighlight);
+      const read = await tx.select({ ...getTableColumns(highlights), hidden: hiddenByInk.mapWith(Boolean) }).from(highlights).where(inNote(b.doctorId, b.topicSlug));
+      const existing = read.map(({ hidden: _, ...r }) => toHighlight(r));
+      // Hidden by her eraser: not counted, and a mark on its place replaces it (N-H3, N-M5).
+      const hidden = new Set(read.filter((r) => r.hidden).map((r) => r.id));
+      const counted = existing.filter((h) => !hidden.has(h.id));
       // Near the limit, what no longer fits must be known first (it is not counted): the caller asks content and comes back.
-      if (b.now && !b.unfit && existing.length + b.marks.length > b.max) return { kind: 'near' };
+      if (b.now && !b.unfit && counted.length + b.marks.length > b.max) return { kind: 'near' };
       // The call's record first. The id is the app's: another doctor writing the same id at this moment (their lock,
       // not ours) holds us here until they are done, and then nothing is inserted and nothing else is written.
       const [mine] = await tx.insert(highlightBatches).values({ id: b.id, doctorId: b.doctorId, topicSlug: b.topicSlug, bodyHash: b.bodyHash, outcome: [], createdAt: now }).onConflictDoNothing({ target: highlightBatches.id }).returning({ id: highlightBatches.id });
       if (!mine) return { kind: 'conflict' };
-      const room = b.max - existing.filter((h) => !b.unfit?.has(h.id)).length;
+      const room = b.max - counted.filter((h) => !b.unfit?.has(h.id)).length;
       // The app's ids already used, by anyone (R1-24a): such a mark is not written under another highlight's id.
       const asked = b.marks.flatMap((m) => (m.id ? [m.id] : []));
       const taken = new Set(asked.length ? (await tx.select({ id: highlights.id }).from(highlights).where(inArray(highlights.id, asked))).map((r) => r.id) : []);
-      const judged = b.now ? judge(b.marks, b.now, existing, room, taken) : b.marks.map((m) => ({ n: m.n, reason: 'noteChanged' as const }));
+      const judged = b.now ? judge(b.marks, b.now, existing, room, taken, hidden) : b.marks.map((m) => ({ n: m.n, reason: 'noteChanged' as const }));
       const adds = judged.flatMap((j) => ('add' in j ? [j.add] : []));
       const replaced = adds.flatMap((a) => (a.replaces ? [a.replaces] : []));
       if (replaced.length) await tx.delete(highlights).where(and(eq(highlights.doctorId, b.doctorId), inArray(highlights.id, replaced)));
