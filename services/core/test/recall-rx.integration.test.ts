@@ -23,7 +23,8 @@ const doctorPhone = `+91972${run.slice(1)}`;
 const otherPhone = `+91971${run.slice(1)}`;
 const book = `rx-book-${run}`;
 const slug = `rx-topic-${run}`;
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8')) as Json;
+// This story's doctor is a resident and the sample note keeps one block for pg: here every block is for every depth (cards at a depth: depth-rule.integration.test.ts).
+const fixture = JSON.parse(readFileSync(new URL('./fixtures/sample-topic.json', import.meta.url), 'utf8'), (k, v) => (k === 'segments' && typeof v[0] === 'string' ? undefined : v)) as Json;
 const A = '/v1/admin/content';
 const L = `/v1/learning/topics/${slug}`;
 

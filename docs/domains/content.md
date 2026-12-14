@@ -588,7 +588,9 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   that is live and signed off, whether the section's heading or the question is still there and its words now; a
   note that is not live is left out). Titles and stems only: no note text crosses this seam, and never a draft.
 - Learning's cards (R1-07) read a live topic's title, blocks, questions and written cards through
-  `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables, and
+  `CardMaterialService.material(slug)` (content's index; null when the topic is not live), never content's tables
+  (with `{ segment }` it is the note as that doctor's reader shows it: only the blocks of her depth and the written
+  cards made from them, which is what a finished note's cards are made from, R1-53), and
   which of a doctor's card topics are live through `CardMaterialService.liveSlugs(slugs)` (one query, the same rule:
   live, published and signed off), so recall filters held-back cards in SQL. A written card's `sourceBlockId` tells
   learning which pearl, mnemonic or trap block it already covers (`learning.md`).

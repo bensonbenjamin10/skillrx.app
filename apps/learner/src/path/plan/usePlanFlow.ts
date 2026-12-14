@@ -1,11 +1,11 @@
-import type { PreviewWeeksBody, WeekMinutes, Weeks, WeeksFirst, WeeksSettings } from '@skillrx/contracts';
+import type { PreviewWeeksBody, WeekMinutes, Weeks, WeeksFirst, WeeksOccasion, WeeksSettings } from '@skillrx/contracts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { onboardingError } from '../../onboarding/errors';
 import { useSession } from '../../session/context';
 import { anchorOf, asEntries, datesOf, type PlanStep, type WeekAnchor, withFirst } from './flow';
 import { usePreview } from './usePreview';
 
-/** Where the questions start: Path's "Change this" (question 1), a day row's Change (question 2), Read first's (3). */
+/** Where Plan with Rx starts: Path's "Change this" (what she types, then question 1 if she prefers), a day row's Change (question 2), Read first's (3). */
 export type PlanStart = { kind: 'days' } | { kind: 'row'; from: string; to: string } | { kind: 'first' };
 
 type Load = { state: 'loading' } | { state: 'failed'; message: string } | { state: 'ready'; weeks: Weeks | null; anchor: WeekAnchor | null };
@@ -19,12 +19,14 @@ export function usePlanFlow(start: PlanStart) {
   const { client } = useSession();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [step, setStep] = useState<PlanStep>(start.kind === 'row' ? 'minutes' : start.kind === 'first' ? 'first' : 'days');
+  const [step, setStep] = useState<PlanStep>(start.kind === 'row' ? 'minutes' : start.kind === 'first' ? 'first' : 'say');
   const [days, setDays] = useState<string[]>(start.kind === 'row' ? datesOf(start) : []);
   const [minutes, setMinutes] = useState<WeekMinutes | null>(null);
   const [chosen, setChosen] = useState<WeeksSettings | null>(null);
   const [first, setFirst] = useState<WeeksFirst | null | undefined>(undefined);
   const [previewAttempt, setPreviewAttempt] = useState(0);
+  // How Rx named what she said ("nights"): sent back with each preview of those settings so the words stay hers.
+  const [occasion, setOccasion] = useState<WeeksOccasion | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -55,11 +57,12 @@ export function usePlanFlow(start: PlanStart) {
   const firstNow = first === undefined ? (base?.first ?? null) : first;
 
   const body: PreviewWeeksBody | null = useMemo(() => {
-    if (!base || !settled) return null;
-    if (step === 'days') return entries.length ? { settings: withFirst(base, base.first), step: 'days', days: entries } : null;
-    if (step === 'minutes') return entries.length ? { settings: withFirst(base, base.first), step: 'minutes', days: entries } : null;
-    return { settings: withFirst(settled, firstNow), step };
-  }, [base, settled, step, entries, firstNow]);
+    if (!base || !settled || step === 'say') return null;
+    const said = occasion ? { occasion } : {};
+    if (step === 'days') return entries.length ? { settings: withFirst(base, base.first), step: 'days', days: entries, ...said } : null;
+    if (step === 'minutes') return entries.length ? { settings: withFirst(base, base.first), step: 'minutes', days: entries, ...said } : null;
+    return { settings: withFirst(settled, firstNow), step, ...said };
+  }, [base, settled, step, entries, firstNow, occasion]);
   const preview = usePreview(body, previewAttempt);
 
   const toggleDay = useCallback((date: string) => setDays((d) => (d.includes(date) ? d.filter((x) => x !== date) : [...d, date])), []);
@@ -74,6 +77,9 @@ export function usePlanFlow(start: PlanStart) {
     setStep,
     days,
     toggleDay,
+    setDays,
+    occasion,
+    setOccasion,
     minutes,
     setMinutes,
     chosen,

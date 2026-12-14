@@ -28,7 +28,7 @@ const mockLabel = (d: string | null): string | null => (d ? `First mock, ${dayWo
  * `below` (QuestionRx), so a tablet keeps it in view beside the buttons.
  */
 export function PlanQuestion({ flow: f, options, grid, onLater, daysLabel, start, onPlans }: Props) {
-  const step = f.step === 'final' ? 'first' : f.step;
+  const step = f.step === 'final' ? 'first' : f.step === 'say' ? 'days' : f.step;
   const n = step === 'days' ? 1 : step === 'minutes' ? 2 : 3;
   // A cut row's Change says the row's own words under the question (D-67 rule 7).
   const row = start.kind === 'row' ? f.weeks?.yourWeeks?.rows.find((r) => r.from === start.from && r.to === start.to) : null;
