@@ -1,0 +1,1807 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "tb-diagnosis",
+    "title": "Diagnosing tuberculosis, active and latent",
+    "book": "harrisons-21e",
+    "chapter": 178,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "CBNAAT",
+      "GeneXpert",
+      "Truenat",
+      "Mantoux test",
+      "IGRA",
+      "Line probe assay"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1357,
+      "to": 1381
+    },
+    "guidelines": [
+      "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update",
+      "WHO consolidated guidelines on tuberculosis, Module 1: prevention, 2024",
+      "NTEP Training Modules 2021 and NTEP updates 2024 to 2025",
+      "Guidelines for Programmatic Management of Drug Resistant TB in India 2021",
+      "ATS/IDSA/CDC Diagnosis of Tuberculosis in Adults and Children 2017"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T19:00:00Z"
+  },
+  "warmup": [
+    "q-tbd-naat",
+    "q-tbd-igra"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tbd-presumptive",
+      "level": 1,
+      "text": "Who to test, and the first sample",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-presumptive",
+      "content": [
+        {
+          "text": "NTEP calls a person "
+        },
+        {
+          "text": "presumptive TB",
+          "bold": true
+        },
+        {
+          "text": " when they have any of: cough for two weeks or more, fever for two weeks or more, significant weight loss, haemoptysis, or any abnormality on a chest X-ray. In people living with HIV the bar is lower: any one of current cough, fever, weight loss or night sweats (the WHO four-symptom screen). Presumptive extrapulmonary TB is an organ-specific complaint (a neck lump, a stiff neck, a back with a gibbus, an effusion) with or without constitutional symptoms. Presumptive is a reason to test, not a diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbd-presumptive-pearl",
+      "content": [
+        {
+          "text": "Every presumptive patient gets "
+        },
+        {
+          "text": "a good sample to a rapid molecular test before any treatment starts",
+          "bold": true
+        },
+        {
+          "text": ". A result, not a symptom or a film, is what starts TB treatment wherever a sample can be had."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-sputum",
+      "content": [
+        {
+          "text": "A good specimen is coughed up from deep in the chest: 2 to 5 mL, mucoid or purulent, not saliva. Two specimens are usual, and "
+        },
+        {
+          "text": "the early-morning specimen has the highest yield",
+          "bold": true
+        },
+        {
+          "text": ". Show the patient how to cough, in the open air or a ventilated room, away from others. When no sputum comes: induced sputum with nebulised hypertonic saline, or bronchoscopy with lavage for NAAT and culture. Children rarely produce sputum: gastric aspirate, induced sputum, nasopharyngeal aspirate and stool are used instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-presumptive",
+      "questionId": "q-tbd-presumptive"
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-smear",
+      "content": [
+        {
+          "text": "Sputum smear microscopy",
+          "bold": true
+        },
+        {
+          "text": " stains the bacilli with Ziehl-Neelsen (red rods on blue) or with auramine under LED fluorescence. Mycolic acid in the cell wall holds the stain against acid-alcohol: hence acid-fast. A smear turns positive only at about "
+        },
+        {
+          "text": "5,000 to 10,000 bacilli per mL",
+          "bold": true
+        },
+        {
+          "text": ", so it misses roughly half of culture-positive pulmonary TB, and more in HIV, children and extrapulmonary disease. LED fluorescence microscopy reads faster and is about 10% more sensitive than Ziehl-Neelsen. A smear cannot tell M. tuberculosis from non-tuberculous mycobacteria (NTM), live bacilli from dead ones, or susceptible from resistant. What it does show is infectiousness: smear-positive patients transmit most."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tbd-zn-image",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "36a7b240fad0ece919fd8ac05e52c90c0fa92954d52ad140444bb53e73bb766d",
+        "width": 992,
+        "height": 1038
+      },
+      "alt": "Ziehl-Neelsen stained tissue at high power: a blue background of cells with one thin red-purple rod marked by an arrow labelled acid-fast bacillus.",
+      "caption": "An acid-fast bacillus on Ziehl-Neelsen stain: a thin red rod on a blue background. A whole field may hold one, which is why a smear needs thousands of bacilli per mL to turn positive.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ziehl-Neelsen stain showing an acid-fast bacillus (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653138/",
+        "licence": "cc-by-4.0",
+        "credit": "Stain: Clin Case Rep 2026;14(10):e73713, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-tbd-fq-trap",
+      "title": "Where people go wrong: the fluoroquinolone trial",
+      "content": [
+        {
+          "text": "A cough that has not settled on amoxicillin tempts a course of levofloxacin or moxifloxacin. "
+        },
+        {
+          "text": "Never give a fluoroquinolone to a cough that has not been tested for TB.",
+          "bold": true
+        },
+        {
+          "text": " Fluoroquinolones are active against M. tuberculosis: the patient improves for a while, the diagnosis is delayed, sputum turns negative, and fluoroquinolone resistance is selected, which costs the patient the backbone of the drug-resistant regimens. Test first; if an antibiotic is needed meanwhile, use one without anti-TB activity."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tbd-india-serology",
+      "content": [
+        {
+          "text": "Serological (antibody) tests for TB are banned in India",
+          "bold": true
+        },
+        {
+          "text": ": the Government of India prohibited their import, manufacture, sale and use in 2012, and WHO advises against them. They are inaccurate in both directions and led to many wrong treatments. A private report of \"TB IgG positive\" is not a diagnosis: send sputum for NAAT."
+        }
+      ],
+      "sources": [
+        "Ministry of Health and Family Welfare, Government of India: notification prohibiting TB serodiagnostic tests, 2012",
+        "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-smear",
+      "questionId": "q-tbd-smear"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbd-molecular",
+      "level": 1,
+      "text": "Rapid molecular tests, culture and drug susceptibility",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-naat",
+      "content": [
+        {
+          "text": "WHO recommends a "
+        },
+        {
+          "text": "rapid molecular test as the first test for everyone with presumptive TB",
+          "bold": true
+        },
+        {
+          "text": ", in place of smear. NTEP calls these tests NAAT. "
+        },
+        {
+          "text": "Xpert MTB/RIF",
+          "bold": true
+        },
+        {
+          "text": " (CBNAAT) runs a sputum sample in a closed cartridge on the GeneXpert machine and in about two hours reports M. tuberculosis and "
+        },
+        {
+          "text": "rifampicin resistance",
+          "bold": true
+        },
+        {
+          "text": ", read from mutations in the 81-base-pair core region of the "
+        },
+        {
+          "text": "rpoB",
+          "bold": true
+        },
+        {
+          "text": " gene, where about 95% of rifampicin resistance lies. "
+        },
+        {
+          "text": "Xpert MTB/RIF Ultra",
+          "bold": true
+        },
+        {
+          "text": " adds two multicopy targets (IS6110 and IS1081), so it detects far fewer bacilli and approaches culture in smear-negative TB. Rifampicin resistance is also the best marker of multidrug resistance, because most rifampicin-resistant strains are isoniazid-resistant too."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-truenat",
+      "content": [
+        {
+          "text": "Truenat",
+          "bold": true
+        },
+        {
+          "text": " is an Indian chip-based real-time PCR test, battery-operated and built for a peripheral laboratory. Truenat MTB Plus detects the organism first; if positive, Truenat MTB-RIF Dx is run on the same DNA extract for rifampicin resistance. WHO endorsed it as an initial test in 2020, and NTEP places it down to primary health centre level, which brings molecular diagnosis closer to the patient than a GeneXpert in a district laboratory."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tbd-naat-trap",
+      "title": "Where people go wrong: reading a NAAT as proof of live bacilli",
+      "content": [
+        {
+          "text": "NAAT finds DNA, and "
+        },
+        {
+          "text": "DNA from dead bacilli can stay detectable for months or years after cure",
+          "bold": true
+        },
+        {
+          "text": ". So NAAT is not used to monitor treatment, and a positive NAAT in someone treated before needs a culture and clinical judgement before it is called a relapse. Ultra adds a \"trace\" result (very few bacilli, rifampicin result indeterminate). WHO counts trace as bacteriological confirmation in people living with HIV, in children and in extrapulmonary samples; in an adult without HIV, especially one treated before, a trace result is weighed with the clinical picture and often repeated."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-naat",
+      "questionId": "q-tbd-naat"
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-culture",
+      "content": [
+        {
+          "text": "Culture is the reference standard.",
+          "bold": true
+        },
+        {
+          "text": " It detects as few as 10 to 100 bacilli per mL, proves the bacilli are alive and gives an isolate for drug susceptibility testing (DST). Solid Lowenstein-Jensen medium takes 4 to 8 weeks. "
+        },
+        {
+          "text": "Liquid culture (MGIT)",
+          "bold": true
+        },
+        {
+          "text": " is faster, usually positive in 10 to 14 days, and is reported negative only after 42 days. A rapid MPT64 antigen test on the growth separates M. tuberculosis complex from NTM. Culture is needed when NAAT is negative but suspicion stays high, for phenotypic DST, and to monitor drug-resistant TB on treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbd-dst-table",
+      "caption": "Tests for drug resistance: what each one reads",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it detects",
+        "Time",
+        "Where it fits"
+      ],
+      "rows": [
+        {
+          "id": "r-xpert",
+          "cells": [
+            "Xpert MTB/RIF or Ultra; Truenat MTB-RIF Dx",
+            "M. tuberculosis and rifampicin resistance (rpoB)",
+            "About 1 to 2 hours",
+            "First test for every presumptive TB"
+          ]
+        },
+        {
+          "id": "r-xdr",
+          "cells": [
+            "Xpert MTB/XDR",
+            "Isoniazid, fluoroquinolone, ethionamide and amikacin resistance",
+            "About 90 minutes",
+            "Follow-on test on a sample already positive for TB"
+          ]
+        },
+        {
+          "id": "r-fl-lpa",
+          "cells": [
+            "First-line line probe assay (FL-LPA)",
+            "Rifampicin (rpoB) and isoniazid: katG (high-level) and inhA promoter (low-level, with ethionamide cross-resistance)",
+            "1 to 3 days",
+            "Smear-positive sputum or a culture isolate"
+          ]
+        },
+        {
+          "id": "r-sl-lpa",
+          "cells": [
+            "Second-line line probe assay (SL-LPA)",
+            "Fluoroquinolones (gyrA, gyrB) and amikacin (rrs)",
+            "1 to 3 days",
+            "Every rifampicin-resistant patient"
+          ]
+        },
+        {
+          "id": "r-pdst",
+          "cells": [
+            "Liquid culture DST",
+            "Phenotypic resistance to most drugs, including bedaquiline, linezolid and pyrazinamide",
+            "2 to 6 weeks after growth",
+            "Drugs with no molecular test; confirms the molecular result"
+          ]
+        },
+        {
+          "id": "r-tngs",
+          "cells": [
+            "Targeted next-generation sequencing",
+            "Resistance to many drugs at once from one sample",
+            "Days",
+            "Added by WHO in 2024; in reference laboratories"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbd-katg-pearl",
+      "content": [
+        {
+          "text": "Two genes, two meanings for isoniazid. "
+        },
+        {
+          "text": "katG mutation: high-level isoniazid resistance, ethionamide still works. inhA promoter mutation: low-level isoniazid resistance and cross-resistance to ethionamide.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-udst",
+      "content": [
+        {
+          "text": "Universal drug susceptibility testing",
+          "bold": true
+        },
+        {
+          "text": " is NTEP policy: every person diagnosed with TB is tested at least for rifampicin resistance at diagnosis. If rifampicin is susceptible, FL-LPA looks for isoniazid resistance, so isoniazid-resistant TB is not treated as fully susceptible. If rifampicin is resistant, FL-LPA, SL-LPA and liquid culture DST follow on the same or a fresh sample. "
+        },
+        {
+          "text": "The fluoroquinolone result decides the regimen",
+          "bold": true
+        },
+        {
+          "text": ": resistance to it makes the disease pre-XDR and rules out the regimens built on it (Treating and preventing TB covers the regimens)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-katg",
+      "questionId": "q-tbd-katg"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tbd-algorithm",
+      "title": "Presumptive pulmonary TB: the NTEP path from sample to diagnosis",
+      "nodes": [
+        {
+          "id": "n-naat",
+          "text": "Presumptive pulmonary TB: sputum NAAT (Truenat or CBNAAT). M. tuberculosis detected?",
+          "branches": [
+            {
+              "label": "Detected",
+              "to": "n-rif"
+            },
+            {
+              "label": "Not detected",
+              "to": "n-cxr"
+            }
+          ]
+        },
+        {
+          "id": "n-rif",
+          "text": "Rifampicin resistance?",
+          "branches": [
+            {
+              "label": "Not detected",
+              "outcome": "Bacteriologically confirmed, rifampicin-susceptible TB. Notify on Ni-kshay, start the drug-susceptible regimen and send FL-LPA for isoniazid."
+            },
+            {
+              "label": "Detected",
+              "outcome": "Rifampicin-resistant TB. Notify, send FL-LPA, SL-LPA and liquid culture DST, and start the drug-resistant regimen the results allow."
+            },
+            {
+              "label": "Indeterminate",
+              "outcome": "Repeat NAAT on a fresh sample."
+            }
+          ]
+        },
+        {
+          "id": "n-cxr",
+          "text": "Chest X-ray suggestive of TB?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-clinical"
+            },
+            {
+              "label": "No",
+              "outcome": "TB not shown. Treat other causes with an antibiotic that is not a fluoroquinolone and review; test again if symptoms persist."
+            }
+          ]
+        },
+        {
+          "id": "n-clinical",
+          "text": "Does the medical officer, weighing the history and the film, judge TB likely?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Clinically diagnosed TB. Notify, treat, and send a sample for liquid culture and DST."
+            },
+            {
+              "label": "No",
+              "outcome": "Work up further: culture, CT, bronchoscopy with lavage for NAAT; refer if needed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tbd-india-naat",
+      "content": [
+        {
+          "text": "NTEP aims for "
+        },
+        {
+          "text": "upfront NAAT for every presumptive TB patient",
+          "bold": true
+        },
+        {
+          "text": ". Where a centre still starts with smear and X-ray, key groups go straight to NAAT: people living with HIV, children, contacts, previously treated patients, extrapulmonary samples, and smear-negative patients with an abnormal film. Tests are free in the programme, including for patients of private doctors, and "
+        },
+        {
+          "text": "every diagnosed case must be notified on Ni-kshay",
+          "bold": true
+        },
+        {
+          "text": ", public or private. The 2024 to 2025 intensified campaigns screened vulnerable groups with chest X-ray, including handheld units, and sent abnormal films for NAAT."
+        }
+      ],
+      "sources": [
+        "NTEP Training Modules 2021",
+        "Guidelines for Programmatic Management of Drug Resistant TB in India 2021",
+        "NTEP updates 2024 to 2025"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-rr",
+      "questionId": "q-tbd-rr"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbd-cxr-eptb",
+      "level": 1,
+      "text": "Chest X-ray and extrapulmonary samples",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-tbd-cxr",
+      "caption": "Chest X-ray patterns of TB",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What the film shows",
+        "Where you meet it"
+      ],
+      "rows": [
+        {
+          "id": "r-primary",
+          "cells": [
+            "Primary TB",
+            "A consolidation in the mid or lower zone (Ghon focus) with hilar or paratracheal lymph nodes: the primary complex",
+            "Children; adults newly infected"
+          ]
+        },
+        {
+          "id": "r-post-primary",
+          "cells": [
+            "Post-primary TB",
+            "Patchy infiltrates, cavities and fibrosis with volume loss in the **apical and posterior segments of the upper lobes** or the superior segment of a lower lobe; the hilum is pulled up",
+            "Adults: reactivation or reinfection"
+          ]
+        },
+        {
+          "id": "r-spread",
+          "cells": [
+            "Endobronchial spread",
+            "Scattered small nodules; tree-in-bud on CT",
+            "With an active cavity"
+          ]
+        },
+        {
+          "id": "r-miliary",
+          "cells": [
+            "Miliary TB",
+            "Innumerable 1 to 3 mm nodules throughout both lungs; the film can be normal early, and CT sees them sooner",
+            "Disseminated TB, HIV, the very young and the old"
+          ]
+        },
+        {
+          "id": "r-pleural",
+          "cells": [
+            "TB pleurisy",
+            "A unilateral effusion, often with a normal lung behind it",
+            "Young adults"
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            "Advanced HIV",
+            "Lower-zone infiltrates, lymph nodes, no cavities, or a normal film",
+            "CD4 low; the film looks like primary TB"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tbd-cxr-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4ce235910430bb492189794b7d7700964b93044af490c1051eb9fb5952931406",
+        "width": 750,
+        "height": 615
+      },
+      "alt": "Frontal chest X-ray with red arrows on patchy opacities in the right upper zone and the left upper and mid zones.",
+      "caption": "Post-primary TB on chest X-ray: patchy upper-zone opacities in both lungs (arrows), in a patient with culture-confirmed cavitary TB. CT showed the cavities more clearly than the X-ray.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiograph: right upper-lobe and left upper-zone opacities in cavitary TB (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453317/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e112415, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-tbd-cxr-trap",
+      "title": "Where people go wrong: treating the film",
+      "content": [
+        {
+          "text": "A chest X-ray is a sensitive screen (WHO recommends it, with or without computer-aided reading, for screening people aged 15 and over), but "
+        },
+        {
+          "text": "no pattern proves TB",
+          "bold": true
+        },
+        {
+          "text": ". Old fibrosis and calcification look the same whether the disease is active or long healed, and bronchiectasis, NTM, fungal infection and cancer all cavitate. A normal film does not exclude TB in advanced HIV. Send a sample every time; clinical diagnosis is for when the sample is negative or cannot be had."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbd-eptb-table",
+      "caption": "Extrapulmonary TB: what to sample and what supports it",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Sample",
+        "What supports TB"
+      ],
+      "rows": [
+        {
+          "id": "r-node",
+          "cells": [
+            "Lymph node",
+            "Fine-needle aspirate or excision biopsy",
+            "Granulomas with caseation, acid-fast bacilli; NAAT and culture on the aspirate"
+          ]
+        },
+        {
+          "id": "r-pleural",
+          "cells": [
+            "Pleural",
+            "Fluid, and pleural biopsy where possible",
+            "Lymphocytic exudate, **ADA above about 40 U/L**, few mesothelial cells. Smear is almost always negative and NAAT and culture often are; biopsy (histology and culture) has the highest yield"
+          ]
+        },
+        {
+          "id": "r-tbm",
+          "cells": [
+            "TB meningitis",
+            "CSF, as large a volume as is safe; MRI brain",
+            "Lymphocytic pleocytosis, high protein, low glucose (CSF to blood ratio below 0.5). **Xpert Ultra on CSF is the first test**, but a negative result does not exclude TBM. MRI: basal meningeal enhancement, hydrocephalus, infarcts, tuberculomas"
+          ]
+        },
+        {
+          "id": "r-abdomen",
+          "cells": [
+            "Abdominal",
+            "Ascitic fluid; CT; laparoscopic peritoneal biopsy",
+            "Lymphocytic exudate with a serum-ascites albumin gradient below 1.1 g/dL and a high ADA; thickened ileocaecal region and necrotic nodes on CT"
+          ]
+        },
+        {
+          "id": "r-pericardial",
+          "cells": [
+            "Pericardial",
+            "Pericardial fluid; biopsy",
+            "Lymphocytic exudate, high ADA or unstimulated interferon-gamma"
+          ]
+        },
+        {
+          "id": "r-spine",
+          "cells": [
+            "Spine and bone",
+            "CT-guided biopsy",
+            "Paradiscal destruction with a paraspinal or psoas abscess on MRI; histology, NAAT and culture on the biopsy"
+          ]
+        },
+        {
+          "id": "r-gu",
+          "cells": [
+            "Genitourinary",
+            "Three to five early-morning urine samples, whole first void",
+            "Sterile pyuria; culture and NAAT on urine"
+          ]
+        },
+        {
+          "id": "r-disseminated",
+          "cells": [
+            "Miliary or disseminated",
+            "Sputum, urine, bone marrow or liver biopsy; mycobacterial blood culture in advanced HIV; fundus",
+            "Choroid tubercles on fundoscopy; granulomas and bacilli in the biopsy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-cxr",
+      "questionId": "q-tbd-cxr"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbd-biopsy-pearl",
+      "content": [
+        {
+          "text": "Split every biopsy: one part in formalin for histology, one fresh in saline for NAAT and culture.",
+          "bold": true
+        },
+        {
+          "text": " Formalin kills the bacilli, so a tissue sent only in formalin can never give a culture or a DST. Caseating granulomas support TB but do not prove it: fungi, NTM and others form them too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-pleural",
+      "questionId": "q-tbd-pleural"
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-lam",
+      "content": [
+        {
+          "text": "Urine LF-LAM",
+          "bold": true
+        },
+        {
+          "text": " detects lipoarabinomannan, a cell-wall antigen, on a lateral flow strip in about 25 minutes, at the bedside. It is useful only in "
+        },
+        {
+          "text": "people living with HIV",
+          "bold": true
+        },
+        {
+          "text": ", and the lower the CD4 count the better it works, because it picks up disseminated disease. WHO recommends it for inpatients with HIV who have symptoms of TB, advanced HIV disease or a serious illness, or a CD4 count below 200; and for outpatients with symptoms or a serious illness, or a CD4 count below 100. "
+        },
+        {
+          "text": "A positive LAM is enough to start treatment",
+          "bold": true
+        },
+        {
+          "text": ", and using it lowers deaths in hospitalised patients; send a sample for NAAT as well, because LAM says nothing about rifampicin resistance. It is not a screening test and is not used in people without HIV."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-children",
+      "content": [
+        {
+          "text": "Children are diagnosed with fewer bacilli and poorer samples. Send whatever can be had for Xpert Ultra: gastric aspirate, induced sputum, nasopharyngeal aspirate, or "
+        },
+        {
+          "text": "stool, which WHO now accepts as a first sample",
+          "bold": true
+        },
+        {
+          "text": ". A negative test does not exclude TB in a child, and many children are treated on a clinical diagnosis: contact history, symptoms, chest X-ray and the WHO treatment-decision algorithms for children."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-lam",
+      "questionId": "q-tbd-lam"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbd-latent",
+      "level": 1,
+      "text": "Latent TB infection: TST, IGRA and Cy-Tb",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tbd-latent-intro",
+      "content": [
+        {
+          "text": "Tests for TB infection detect "
+        },
+        {
+          "text": "T-cell memory of TB antigens, not the bacillus",
+          "bold": true
+        },
+        {
+          "text": ". A positive test says the person was infected at some time. It cannot tell latent infection from active disease, predicts poorly who will progress, and "
+        },
+        {
+          "text": "is not used to diagnose active TB",
+          "bold": true
+        },
+        {
+          "text": ": in India a large share of adults would test positive. Test for infection where treatment of it is planned: household contacts, people living with HIV, before anti-TNF therapy, dialysis or a transplant, and in silicosis. "
+        },
+        {
+          "text": "Active TB is excluded first",
+          "bold": true
+        },
+        {
+          "text": " (symptom screen, and chest X-ray where available), because preventive treatment given to active disease breeds resistance."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbd-tests-table",
+      "caption": "Three tests for TB infection",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "TST (Mantoux)",
+        "IGRA",
+        "Cy-Tb"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What it is",
+            "PPD injected intradermally on the forearm (2 TU PPD RT23 or 5 TU PPD-S)",
+            "Blood test: T cells stimulated with ESAT-6 and CFP-10, interferon-gamma measured (QuantiFERON-TB Gold Plus, T-SPOT.TB)",
+            "Skin test with recombinant ESAT-6 and CFP-10, made by the Serum Institute of India; a TB antigen-based skin test recommended by WHO"
+          ]
+        },
+        {
+          "id": "r-reading",
+          "cells": [
+            "Reading",
+            "Induration, not redness, in mm across the forearm at 48 to 72 hours",
+            "Positive, negative or indeterminate, from the laboratory",
+            "Induration at 48 to 72 hours; 5 mm or more is positive"
+          ]
+        },
+        {
+          "id": "r-bcg",
+          "cells": [
+            "BCG and NTM",
+            "**BCG and many NTM give false positives**",
+            "Not affected by BCG or most NTM (M. kansasii, M. marinum and M. szulgai excepted)",
+            "Not affected by BCG"
+          ]
+        },
+        {
+          "id": "r-practical",
+          "cells": [
+            "Practical points",
+            "Cheap; two visits; reader-dependent",
+            "One visit; needs a laboratory; costlier; indeterminate in lymphopenia",
+            "Cheap like a skin test, specific like an IGRA; two visits"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-active",
+      "questionId": "q-tbd-active"
+    },
+    {
+      "type": "list",
+      "id": "b-tbd-tst-cutoffs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-who",
+          "text": [
+            {
+              "text": "WHO:",
+              "bold": true
+            },
+            {
+              "text": " 10 mm or more is positive; "
+            },
+            {
+              "text": "5 mm or more in people living with HIV",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-5mm",
+          "text": [
+            {
+              "text": "ATS/CDC, 5 mm or more:",
+              "bold": true
+            },
+            {
+              "text": " HIV, recent contacts, fibrotic scars of old TB on the film, transplant and other immunosuppression (prednisolone 15 mg a day or more for a month, anti-TNF)."
+            }
+          ]
+        },
+        {
+          "id": "i-10mm",
+          "text": [
+            {
+              "text": "ATS/CDC, 10 mm or more:",
+              "bold": true
+            },
+            {
+              "text": " people from high-burden countries, injection drug use, diabetes, CKD, silicosis, children under 4, residents and staff of high-risk settings."
+            }
+          ]
+        },
+        {
+          "id": "i-15mm",
+          "text": [
+            {
+              "text": "ATS/CDC, 15 mm or more:",
+              "bold": true
+            },
+            {
+              "text": " no risk factor at all."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tbd-tst-trap",
+      "title": "Where people go wrong: a negative TST that rules out nothing",
+      "content": [
+        {
+          "text": "A negative skin test feels reassuring, but "
+        },
+        {
+          "text": "TST is falsely negative in exactly the sick patients who matter",
+          "bold": true
+        },
+        {
+          "text": ": advanced HIV, severe undernutrition, miliary TB and TB meningitis, steroids and other immunosuppression, recent live vaccines such as measles, sarcoidosis, the very young and the old, and the first 2 to 8 weeks after infection. Poor technique (a subcutaneous injection, redness read as induration) adds errors both ways. A negative TST never excludes active TB."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-igra",
+      "questionId": "q-tbd-igra"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbd-booster-pearl",
+      "content": [
+        {
+          "text": "The booster effect:",
+          "bold": true
+        },
+        {
+          "text": " in someone infected or vaccinated long ago, a first TST can be negative but restore the waned response, so a second test weeks later reads positive and looks like a new infection. Where TST is repeated (health workers), a two-step baseline separates boosting from true conversion. IGRA has no booster effect."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-tbd-q-tst",
+      "questionId": "q-tbd-tst"
+    },
+    {
+      "type": "summary",
+      "id": "b-tbd-summary",
+      "points": [
+        {
+          "id": "p-presumptive",
+          "text": [
+            {
+              "text": "Presumptive TB: cough or fever for two weeks or more, weight loss, haemoptysis or any abnormal chest X-ray; in HIV, any one of cough, fever, weight loss or night sweats."
+            }
+          ]
+        },
+        {
+          "id": "p-naat",
+          "text": [
+            {
+              "text": "NAAT (Xpert Ultra or Truenat) is the first test: TB and rifampicin resistance (rpoB) in hours. It finds dead bacilli too, so it does not monitor treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-smear",
+          "text": [
+            {
+              "text": "Smear needs 5,000 to 10,000 bacilli per mL and misses about half; it cannot see resistance or tell TB from NTM."
+            }
+          ]
+        },
+        {
+          "id": "p-culture",
+          "text": [
+            {
+              "text": "Liquid culture (MGIT) is the reference: 10 to 14 days, negative only at 42 days; needed for phenotypic DST and DR-TB monitoring."
+            }
+          ]
+        },
+        {
+          "id": "p-udst",
+          "text": [
+            {
+              "text": "Universal DST: rifampicin for all; FL-LPA for isoniazid if rifampicin-susceptible; FL-LPA, SL-LPA and culture DST if resistant. katG high-level, inhA low-level plus ethionamide."
+            }
+          ]
+        },
+        {
+          "id": "p-eptb",
+          "text": [
+            {
+              "text": "Extrapulmonary: lymphocytic exudate with high ADA; Xpert Ultra on CSF; split every biopsy, formalin and saline."
+            }
+          ]
+        },
+        {
+          "id": "p-lam",
+          "text": [
+            {
+              "text": "LF-LAM: only in HIV, best at low CD4; positive means treat."
+            }
+          ]
+        },
+        {
+          "id": "p-latent",
+          "text": [
+            {
+              "text": "TST, IGRA and Cy-Tb show infection, not disease. BCG fools only the TST. Exclude active TB before preventive treatment."
+            }
+          ]
+        },
+        {
+          "id": "p-ban",
+          "text": [
+            {
+              "text": "Never a fluoroquinolone trial for an untested cough; antibody tests are banned in India."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tbd-presumptive",
+      "stem": "A 45-year-old farmer has had a cough for 3 weeks with evening fevers. A 5-day course of amoxicillin made no difference. His chest is clear on examination. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sputum for NAAT (Truenat or CBNAAT)"
+        },
+        {
+          "key": "B",
+          "text": "A 10-day course of levofloxacin, then review"
+        },
+        {
+          "key": "C",
+          "text": "A tuberculin skin test"
+        },
+        {
+          "key": "D",
+          "text": "Serum IgG and IgM antibodies for TB"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A second antibiotic feels like the natural next step after amoxicillin fails. But a fluoroquinolone partly treats TB, delays the diagnosis and selects resistance.",
+          "C": "A skin test sounds like a TB test, but it shows infection, not disease, and many Indian adults are positive.",
+          "D": "A blood test feels quick and easy, but TB antibody tests are inaccurate and banned in India."
+        },
+        "whyRight": "Cough and fever for more than two weeks make him presumptive TB. The next step is a good sputum sample to a rapid molecular test, which gives TB and rifampicin resistance in hours.",
+        "memoryCues": [
+          "Two weeks of cough: test the sputum, do not treat the cough.",
+          "Presumptive TB means NAAT."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Masks TB and breeds fluoroquinolone resistance.",
+          "C": "Tests infection, not disease.",
+          "D": "Banned; inaccurate."
+        },
+        "references": [
+          {
+            "source": "NTEP Training Modules 2021"
+          },
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-tbd-presumptive"
+      ]
+    },
+    {
+      "id": "q-tbd-smear",
+      "stem": "Which statement about sputum smear microscopy for TB is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It turns positive only at about 5,000 to 10,000 bacilli per mL of sputum"
+        },
+        {
+          "key": "B",
+          "text": "A positive smear proves the organism is M. tuberculosis"
+        },
+        {
+          "key": "C",
+          "text": "It shows whether the bacilli are rifampicin-resistant"
+        },
+        {
+          "key": "D",
+          "text": "It is more sensitive in people with advanced HIV"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Acid-fast bacilli in sputum usually are TB in India, but NTM are acid-fast too, and the smear cannot tell them apart.",
+          "C": "A lab report feels like it should say everything, but microscopy sees shape and stain only, never resistance.",
+          "D": "Advanced HIV means more disease, so more bacilli seem likely; in fact cavities are rare and smears are more often negative."
+        },
+        "whyRight": "A smear needs many bacilli to be seen, about 5,000 to 10,000 per mL, so it misses about half of culture-positive TB and more in HIV, children and extrapulmonary disease.",
+        "memoryCues": [
+          "Smear sees thousands; culture sees tens.",
+          "Acid-fast is not the same as TB."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "NTM are acid-fast too.",
+          "C": "Needs NAAT, LPA or DST.",
+          "D": "Less sensitive in advanced HIV."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "microscopy"
+      ],
+      "teaches": [
+        "b-tbd-smear"
+      ]
+    },
+    {
+      "id": "q-tbd-naat",
+      "stem": "Besides detecting M. tuberculosis, what does Xpert MTB/RIF Ultra report?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rifampicin resistance, from mutations in the rpoB gene"
+        },
+        {
+          "key": "B",
+          "text": "Isoniazid resistance, from mutations in katG"
+        },
+        {
+          "key": "C",
+          "text": "Whether the bacilli are alive"
+        },
+        {
+          "key": "D",
+          "text": "Fluoroquinolone resistance, from mutations in gyrA"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Isoniazid is the other key first-line drug, but katG and inhA are read by FL-LPA or Xpert MTB/XDR, not by Ultra.",
+          "C": "A positive molecular test feels like active infection, but it detects DNA, which dead bacilli also leave.",
+          "D": "gyrA is a real resistance gene, but it is read by SL-LPA or Xpert MTB/XDR."
+        },
+        "whyRight": "Ultra reports M. tuberculosis and rifampicin resistance, read from the 81-base-pair core region of rpoB, where about 95% of rifampicin resistance lies. Rifampicin resistance also marks most multidrug resistance.",
+        "memoryCues": [
+          "RIF in the name: rpoB in the cartridge.",
+          "NAAT finds DNA, not life."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "FL-LPA or Xpert MTB/XDR.",
+          "C": "Culture shows viability.",
+          "D": "SL-LPA or Xpert MTB/XDR."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "naat"
+      ],
+      "teaches": [
+        "b-tbd-naat"
+      ]
+    },
+    {
+      "id": "q-tbd-katg",
+      "stem": "A patient with rifampicin-susceptible TB has a first-line line probe assay showing an inhA promoter mutation and a normal katG gene. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low-level isoniazid resistance, with likely cross-resistance to ethionamide"
+        },
+        {
+          "key": "B",
+          "text": "High-level isoniazid resistance; ethionamide still works"
+        },
+        {
+          "key": "C",
+          "text": "Rifampicin resistance that the NAAT missed"
+        },
+        {
+          "key": "D",
+          "text": "Nothing: inhA mutations do not affect treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "High-level resistance and spared ethionamide is the pattern of katG, the other isoniazid gene; it is easy to swap them.",
+          "C": "Any resistance on an LPA can feel like a threat to rifampicin, but rpoB, not inhA, is the rifampicin gene.",
+          "D": "Low-level resistance sounds minor, but it changes the regimen and rules out ethionamide."
+        },
+        "whyRight": "inhA codes the target that isoniazid and ethionamide share, so its promoter mutation gives low-level isoniazid resistance and ethionamide cross-resistance. katG activates isoniazid; its mutation gives high-level isoniazid resistance and leaves ethionamide working.",
+        "memoryCues": [
+          "inhA: low INH, lose ethionamide.",
+          "katG: high INH, keep ethionamide."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "That is katG.",
+          "C": "rpoB is the rifampicin gene.",
+          "D": "It changes the regimen."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          },
+          {
+            "source": "Guidelines for Programmatic Management of Drug Resistant TB in India 2021"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "tuberculosis",
+        "drug-resistance"
+      ],
+      "teaches": [
+        "b-tbd-dst-table",
+        "b-tbd-katg-pearl"
+      ]
+    },
+    {
+      "id": "q-tbd-rr",
+      "stem": "A 32-year-old with no previous TB has sputum Truenat showing M. tuberculosis detected, rifampicin resistance detected. Under NTEP, what is done next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send FL-LPA, SL-LPA and liquid culture DST, and start the drug-resistant regimen the results allow"
+        },
+        {
+          "key": "B",
+          "text": "Start the drug-susceptible regimen, since he has never been treated"
+        },
+        {
+          "key": "C",
+          "text": "Repeat a sputum smear to confirm TB before anything else"
+        },
+        {
+          "key": "D",
+          "text": "Wait 6 weeks for a culture before notifying or treating"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A new patient feels like a drug-susceptible patient, but resistance is transmitted, and the test has already found it.",
+          "C": "Smear feels like the traditional confirmation, but NAAT is more sensitive and has already confirmed TB.",
+          "D": "Culture is the reference, but waiting six weeks to treat or notify lets the disease spread and progress."
+        },
+        "whyRight": "Rifampicin-resistant TB is notified on Ni-kshay and tested further at once: FL-LPA for isoniazid, SL-LPA for fluoroquinolones and amikacin, liquid culture DST for the rest. The fluoroquinolone result decides which drug-resistant regimen he gets.",
+        "memoryCues": [
+          "RR on NAAT: LPA both lines, culture DST, notify, treat.",
+          "The fluoroquinolone result picks the regimen."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Treats resistant TB with drugs it resists.",
+          "C": "Adds nothing to NAAT.",
+          "D": "Unsafe delay."
+        },
+        "references": [
+          {
+            "source": "Guidelines for Programmatic Management of Drug Resistant TB in India 2021"
+          },
+          {
+            "source": "NTEP Training Modules 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "drug-resistance",
+        "india"
+      ],
+      "teaches": [
+        "b-tbd-udst",
+        "b-tbd-algorithm"
+      ]
+    },
+    {
+      "id": "q-tbd-cxr",
+      "stem": "Where does post-primary (reactivation) pulmonary TB most often appear on a chest X-ray?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apical and posterior segments of the upper lobes"
+        },
+        {
+          "key": "B",
+          "text": "Basal segments of the lower lobes"
+        },
+        {
+          "key": "C",
+          "text": "Anterior segment of an upper lobe"
+        },
+        {
+          "key": "D",
+          "text": "Middle lobe and lingula"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Aspiration and many bacterial pneumonias favour the bases, and primary TB sits lower, so the bases feel plausible.",
+          "C": "It is in the upper lobe, but the anterior segment is the classic site for other diseases, not reactivation TB.",
+          "D": "The middle lobe is famous in TB for compression by nodes (middle lobe syndrome), not for reactivation."
+        },
+        "whyRight": "Post-primary TB favours the apical and posterior segments of the upper lobes and the superior segment of the lower lobes, where oxygen tension is high and lymphatic clearance poor.",
+        "memoryCues": [
+          "Reactivation goes up to the apex.",
+          "Primary sits low with nodes; post-primary sits high with cavities."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Aspiration and primary TB.",
+          "C": "Not the reactivation site.",
+          "D": "Middle lobe syndrome, a different story."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Tuberculosis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "imaging"
+      ],
+      "teaches": [
+        "b-tbd-cxr"
+      ]
+    },
+    {
+      "id": "q-tbd-pleural",
+      "stem": "A 28-year-old has a right pleural effusion. The fluid is a lymphocytic exudate with ADA 78 U/L. Smear and Xpert Ultra on the fluid are negative. What follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TB pleurisy is likely; a pleural biopsy for histology, NAAT and culture gives the highest yield"
+        },
+        {
+          "key": "B",
+          "text": "TB is excluded because Xpert Ultra is negative"
+        },
+        {
+          "key": "C",
+          "text": "Repeat Xpert Ultra on the fluid every week until it turns positive"
+        },
+        {
+          "key": "D",
+          "text": "Treat as a parapneumonic effusion with a fluoroquinolone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative molecular test feels final, but pleural TB has few bacilli in the fluid and NAAT misses most of it.",
+          "C": "Repeating a test feels thorough, but the fluid is paucibacillary; the tissue is where the yield is.",
+          "D": "An effusion with fever suggests pneumonia, but a lymphocytic exudate with high ADA points to TB, and a fluoroquinolone would mask it."
+        },
+        "whyRight": "A lymphocytic exudate with ADA above about 40 U/L in a young adult in India makes TB pleurisy likely. Fluid smear, NAAT and culture are often negative, so pleural biopsy (histology and culture) is the best confirmation.",
+        "memoryCues": [
+          "Pleural TB: high ADA, lymphocytes, few bacilli: biopsy the pleura.",
+          "Negative fluid NAAT does not exclude pleural TB."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "NAAT on fluid misses most.",
+          "C": "Low yield; take tissue.",
+          "D": "Wrong diagnosis; masks TB."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "extrapulmonary"
+      ],
+      "teaches": [
+        "b-tbd-eptb-table"
+      ]
+    },
+    {
+      "id": "q-tbd-lam",
+      "stem": "A man with HIV, admitted with fever and weight loss, has a CD4 count of 60 cells per microlitre and cannot produce sputum. Which test gives the quickest useful answer for TB?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urine LF-LAM, with any sample that can be had sent for NAAT"
+        },
+        {
+          "key": "B",
+          "text": "An interferon-gamma release assay"
+        },
+        {
+          "key": "C",
+          "text": "A tuberculin skin test"
+        },
+        {
+          "key": "D",
+          "text": "Sputum smear after three days of attempts"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "IGRA uses TB antigens and avoids BCG problems, but it shows infection, not disease, and is often indeterminate at low CD4.",
+          "C": "The skin test is cheap and familiar, but at CD4 60 it is very often falsely negative.",
+          "D": "Smear is a classic first test, but he has no sputum and smear is least sensitive in advanced HIV."
+        },
+        "whyRight": "LF-LAM is a bedside urine test that works best in exactly this patient: an inpatient with HIV and a low CD4 count. A positive result is enough to start treatment; a sample for NAAT still goes, for rifampicin resistance.",
+        "memoryCues": [
+          "Low CD4, inpatient: check the urine for LAM.",
+          "LAM positive: treat; NAAT for rifampicin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Infection, not disease; indeterminate.",
+          "C": "Anergic at low CD4.",
+          "D": "No sputum; insensitive."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "hiv"
+      ],
+      "teaches": [
+        "b-tbd-lam"
+      ]
+    },
+    {
+      "id": "q-tbd-active",
+      "stem": "A 35-year-old nurse has had a cough for 3 weeks. Her interferon-gamma release assay is positive. What does the positive result tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She has been infected with M. tuberculosis at some time; it does not show whether the disease is active"
+        },
+        {
+          "key": "B",
+          "text": "She has active pulmonary TB and should start treatment"
+        },
+        {
+          "key": "C",
+          "text": "The result reflects her BCG vaccination at birth"
+        },
+        {
+          "key": "D",
+          "text": "She has latent infection only, so active TB is excluded"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A positive TB test with a cough feels like TB, but IGRA cannot separate latent infection from disease; her sputum decides.",
+          "C": "BCG is the classic false positive, but for the TST; IGRA antigens are absent from BCG.",
+          "D": "IGRA is called a latent TB test, but it is positive in active disease too and cannot exclude it."
+        },
+        "whyRight": "IGRA shows T-cell memory of ESAT-6 and CFP-10, so it means infection at some time. With a 3-week cough she is presumptive TB and needs sputum NAAT; infection tests are not used to diagnose active TB.",
+        "memoryCues": [
+          "Infection tests show memory, not disease.",
+          "Cough plus a positive IGRA: still send sputum."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Needs bacteriological testing.",
+          "C": "IGRA ignores BCG.",
+          "D": "Cannot exclude active TB."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 3: diagnosis, 2024 update"
+          },
+          {
+            "source": "ATS/IDSA/CDC Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "latent"
+      ],
+      "teaches": [
+        "b-tbd-latent-intro"
+      ]
+    },
+    {
+      "id": "q-tbd-igra",
+      "stem": "A nursing student vaccinated with BCG at birth needs a test for TB infection. Which tests will her BCG not affect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IGRA and Cy-Tb, which use ESAT-6 and CFP-10"
+        },
+        {
+          "key": "B",
+          "text": "TST only, as BCG effects wane by adulthood"
+        },
+        {
+          "key": "C",
+          "text": "None: BCG affects every test of TB infection"
+        },
+        {
+          "key": "D",
+          "text": "IGRA only, as Cy-Tb is a skin test made from PPD"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "BCG effects on the TST do wane, but not reliably, and the TST is still the test BCG fools.",
+          "C": "All three tests are of the immune response, so BCG feels like it should affect them all; but ESAT-6 and CFP-10 are missing from BCG.",
+          "D": "Cy-Tb is read like a skin test, which suggests PPD, but it uses the same recombinant antigens as IGRA."
+        },
+        "whyRight": "ESAT-6 and CFP-10 are coded in a region deleted from BCG and absent from most NTM. IGRA measures the blood response to them and Cy-Tb the skin response, so neither is affected by BCG. PPD in the TST shares antigens with BCG.",
+        "memoryCues": [
+          "ESAT-6 and CFP-10: not in BCG.",
+          "Only the TST is fooled by BCG."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "TST is the one BCG affects.",
+          "C": "IGRA and Cy-Tb are spared.",
+          "D": "Cy-Tb uses ESAT-6 and CFP-10, not PPD."
+        },
+        "references": [
+          {
+            "source": "WHO consolidated guidelines on tuberculosis, Module 1: prevention, 2024"
+          },
+          {
+            "source": "ATS/IDSA/CDC Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tuberculosis",
+        "latent"
+      ],
+      "teaches": [
+        "b-tbd-tests-table"
+      ]
+    },
+    {
+      "id": "q-tbd-tst",
+      "stem": "A 30-year-old, severely undernourished, has miliary nodules on the chest X-ray. His tuberculin skin test reads 2 mm at 72 hours. How should it be read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A likely false negative: disseminated TB and undernutrition blunt the response"
+        },
+        {
+          "key": "B",
+          "text": "TB is unlikely, because the test is negative"
+        },
+        {
+          "key": "C",
+          "text": "The test was read too late; it should be read at 24 hours"
+        },
+        {
+          "key": "D",
+          "text": "BCG in infancy has made the test unreliable in the negative direction"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A negative test feels like evidence against TB, but the sickest patients often cannot mount a skin reaction.",
+          "C": "Timing does matter, but 48 to 72 hours is the correct window.",
+          "D": "BCG is the classic source of TST error, but it causes false positives, not false negatives."
+        },
+        "whyRight": "Miliary TB, TB meningitis, advanced HIV, severe undernutrition and immunosuppression all cause anergy. A negative TST never excludes active TB; this man needs samples (sputum, urine, bone marrow) for NAAT and culture.",
+        "memoryCues": [
+          "The sicker the patient, the less the TST means.",
+          "BCG: false positive. Anergy: false negative."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Anergy, not absence.",
+          "C": "48 to 72 hours is right.",
+          "D": "BCG gives false positives."
+        },
+        "references": [
+          {
+            "source": "ATS/IDSA/CDC Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children, 2017"
+          },
+          {
+            "source": "Harrison's 21e, Tuberculosis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "tuberculosis",
+        "latent"
+      ],
+      "teaches": [
+        "b-tbd-tst-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tbd-presumptive",
+      "front": "Presumptive pulmonary TB under NTEP?",
+      "back": "Cough or fever for two weeks or more, significant weight loss, haemoptysis, or any abnormality on chest X-ray. In HIV: any one of cough, fever, weight loss or night sweats.",
+      "sourceBlockId": "b-tbd-presumptive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-smear-threshold",
+      "front": "How many bacilli does a sputum smear need to turn positive?",
+      "back": "About 5,000 to 10,000 per mL; it misses about half of culture-positive TB.",
+      "sourceBlockId": "b-tbd-smear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-fq",
+      "front": "Why no fluoroquinolone for an untested chronic cough?",
+      "back": "It partly treats TB, delays diagnosis and breeds fluoroquinolone resistance.",
+      "sourceBlockId": "b-tbd-fq-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-serology",
+      "front": "TB antibody (serology) tests in India?",
+      "back": "Banned since 2012; WHO advises against them. Send sputum for NAAT.",
+      "sourceBlockId": "b-tbd-india-serology",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-rpob",
+      "front": "Which gene does Xpert MTB/RIF read for rifampicin resistance?",
+      "back": "rpoB, its 81-base-pair core region, where about 95% of rifampicin resistance lies.",
+      "sourceBlockId": "b-tbd-naat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-dead-dna",
+      "front": "Why is NAAT not used to monitor TB treatment?",
+      "back": "It detects DNA, which dead bacilli leave for months or years after cure.",
+      "sourceBlockId": "b-tbd-naat-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-mgit",
+      "front": "Liquid culture (MGIT): time to positive, and when is it reported negative?",
+      "back": "Usually 10 to 14 days; negative only after 42 days.",
+      "sourceBlockId": "b-tbd-culture",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-katg-inha",
+      "front": "katG vs inhA promoter mutation?",
+      "back": "katG: high-level isoniazid resistance, ethionamide works. inhA: low-level isoniazid resistance plus ethionamide cross-resistance.",
+      "sourceBlockId": "b-tbd-katg-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-tbd-udst",
+      "front": "Universal DST under NTEP?",
+      "back": "Rifampicin for everyone at diagnosis; FL-LPA for isoniazid if rifampicin-susceptible; FL-LPA, SL-LPA and liquid culture DST if rifampicin-resistant.",
+      "sourceBlockId": "b-tbd-udst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-post-primary",
+      "front": "Post-primary TB on chest X-ray: where?",
+      "back": "Apical and posterior segments of the upper lobes, or the superior segment of a lower lobe.",
+      "sourceBlockId": "b-tbd-cxr",
+      "kind": "manual",
+      "sourcePart": "r-post-primary"
+    },
+    {
+      "id": "c-tbd-pleural-ada",
+      "front": "Pleural fluid pointing to TB?",
+      "back": "Lymphocytic exudate with ADA above about 40 U/L and few mesothelial cells; biopsy gives the highest yield.",
+      "sourceBlockId": "b-tbd-eptb-table",
+      "kind": "manual",
+      "sourcePart": "r-pleural"
+    },
+    {
+      "id": "c-tbd-tbm-csf",
+      "front": "TB meningitis: CSF picture and first test?",
+      "back": "Lymphocytes, high protein, glucose below half of blood. Xpert Ultra on CSF first; a negative does not exclude TBM.",
+      "sourceBlockId": "b-tbd-eptb-table",
+      "kind": "manual",
+      "sourcePart": "r-tbm"
+    },
+    {
+      "id": "c-tbd-biopsy-split",
+      "front": "Biopsy for suspected TB: how to send it?",
+      "back": "Split it: formalin for histology, fresh in saline for NAAT and culture.",
+      "sourceBlockId": "b-tbd-biopsy-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-tbd-lam",
+      "front": "Urine LF-LAM: in whom, and what does a positive mean?",
+      "back": "People living with HIV, best at low CD4: inpatients with symptoms, advanced HIV, serious illness or CD4 below 200; outpatients with symptoms, serious illness or CD4 below 100. Positive: start treatment; still send NAAT.",
+      "sourceBlockId": "b-tbd-lam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-infection-not-disease",
+      "front": "Can TST, IGRA or Cy-Tb diagnose active TB?",
+      "back": "No. They show infection at some time; exclude active TB before preventive treatment.",
+      "sourceBlockId": "b-tbd-latent-intro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-bcg",
+      "front": "Which tests of TB infection does BCG affect?",
+      "back": "Only the TST. IGRA and Cy-Tb use ESAT-6 and CFP-10, absent from BCG.",
+      "sourceBlockId": "b-tbd-tests-table",
+      "kind": "manual",
+      "sourcePart": "r-bcg"
+    },
+    {
+      "id": "c-tbd-cytb",
+      "front": "Cy-Tb: what is it?",
+      "back": "A skin test with recombinant ESAT-6 and CFP-10, made by the Serum Institute of India; read at 48 to 72 hours, 5 mm or more positive; not affected by BCG.",
+      "sourceBlockId": "b-tbd-tests-table",
+      "kind": "manual",
+      "sourcePart": "r-what"
+    },
+    {
+      "id": "c-tbd-tst-false-neg",
+      "front": "False-negative TST: causes?",
+      "back": "Advanced HIV, severe undernutrition, miliary TB and TBM, steroids, live vaccines, sarcoidosis, extremes of age, first 2 to 8 weeks after infection.",
+      "sourceBlockId": "b-tbd-tst-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbd-booster",
+      "front": "Booster effect in TST?",
+      "back": "A first test restores a waned response, so a repeat reads positive; two-step baseline testing separates it from conversion.",
+      "sourceBlockId": "b-tbd-booster-pearl",
+      "kind": "auto"
+    }
+  ]
+}
