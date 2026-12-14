@@ -142,17 +142,19 @@ function numberBlocks(out: FindBlock[], rows: FoundRow[], n: number, open: Reado
     out.push({ kind: 'head', key: 'h-exact', text: `Chapter ${n}` });
     for (const r of exact) out.push(block(r));
   }
-  // One group per length: "1" gives Chapters 10 to 19, then Chapters 100 to 199.
+  // One group per length: "1" gives Chapters 10 to 19, then Chapters 100 to 199. A group counts and folds by chapter
+  // (a chapter with two notes is still one of the ten), so the first three chapters show whole (review M1).
   for (const len of [...new Set(rest.map((r) => String(r.chapter).length))].sort((x, y) => x - y)) {
     const mine = rest.filter((r) => String(r.chapter).length === len);
-    const chapters = mine.map((r) => r.chapter);
+    const chapters = [...new Set(mine.map((r) => r.chapter))];
     const lo = Math.min(...chapters);
     const hi = Math.max(...chapters);
     const span = lo === hi ? `chapter ${lo}` : `chapters ${lo} to ${hi}`;
     out.push({ kind: 'head', key: `h-rows-${len}`, text: span.charAt(0).toUpperCase() + span.slice(1) });
-    const all = open.has(`rows-${len}`) || mine.length <= FIND_EACH;
-    for (const r of all ? mine : mine.slice(0, FIND_EACH)) out.push(block(r));
-    if (!all) out.push({ kind: 'more', key: `more-rows-${len}`, text: `Show all ${mine.length}, ${span}`, open: `rows-${len}` });
+    const all = open.has(`rows-${len}`) || chapters.length <= FIND_EACH;
+    const first = new Set(chapters.slice(0, FIND_EACH));
+    for (const r of all ? mine : mine.filter((x) => first.has(x.chapter))) out.push(block(r));
+    if (!all) out.push({ kind: 'more', key: `more-rows-${len}`, text: `Show all ${chapters.length}, ${span}`, open: `rows-${len}` });
   }
   return out;
 }

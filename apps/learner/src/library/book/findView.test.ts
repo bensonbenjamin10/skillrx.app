@@ -35,6 +35,8 @@ describe('Find’s results', () => {
     expect(text(blocks('13', ['rows-3'])).some((x) => x.startsWith('more'))).toBe(false);
     const one = text(blocks('1'));
     expect(one.filter((x) => x.startsWith('head'))).toEqual(['head: Chapter 1', 'head: Chapters 10 to 19', 'head: Chapters 100 to 199']);
+    // Ch 126 has two notes: the group still counts a hundred chapters.
+    expect(one).toContain('more: Show all 100, chapters 100 to 199');
   });
   it('groups a common word by part, three each', () => {
     const t = text(blocks('infection'));
