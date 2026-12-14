@@ -21,12 +21,12 @@ export function askLine(missing: 'days' | 'minutes', occasion: WeeksOccasion | n
 
 /**
  * "A new exam date changes your whole goal, so it goes through Your goal. I've opened it with June 2027. Pick the
- * day there." (the board). With no month said, the first sentence alone; the stage and the everyday time have their
+ * day there." (the board). With no month said, the first sentence alone; the stage and the daily time have their
  * own (not on the board).
  */
 export function goalLine(field: 'exam' | 'stage' | 'daily', month: number | null, year: number | null): string {
   if (field === 'stage') return 'Your stage is part of your goal, so it changes in Your goal.';
-  if (field === 'daily') return 'Your reading time for every day is part of your goal, so it changes in Your goal. Here I can make single days shorter, longer or off.';
+  if (field === 'daily') return 'Your daily time is part of your goal, so it changes in Your goal. Here I can make single days shorter, longer or off.';
   const lead = 'A new exam date changes your whole goal, so it goes through Your goal.';
   return month === null || year === null ? lead : `${lead} I’ve opened it with ${MONTHS[month - 1]} ${year}. Pick the day there.`;
 }
@@ -52,5 +52,5 @@ export const firstOffer = (part: string): string => `${part} first`;
 
 export const BUSY_NOTE = 'Your plan hasn’t changed.';
 /** "Rx is busy. Try again in a minute." (the board); the day's limit has its own line (not on the board). */
-export const busyLine = (today: boolean): string => (today ? `Rx has read ${WEEKS_SAY_PER_DAY} requests for you today. Use the questions, or try again tomorrow.` : 'Rx is busy. Try again in a minute.');
+export const busyLine = (today: boolean): string => (today ? `Rx has read ${WEEKS_SAY_PER_DAY} requests for you today. Pick from the choices, or type again tomorrow.` : 'Rx is busy. Try again in a minute.');
 export const UNAVAILABLE_LINE = 'I couldn’t work that out this time. What you typed is kept.';

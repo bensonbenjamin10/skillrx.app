@@ -11,7 +11,7 @@ import {
 } from '@skillrx/contracts';
 import { type KeywordHit, type MeaningHit, type Merged, mergeHits, preview } from '../domain/search-merge';
 import { allWordsQuery, anyWordQuery, excerpt, matchRanges, prefixQuery, quickRank, terms } from '../domain/search-text';
-import { type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope, type Within } from '../repository/search-reads';
+import { blockKey, type KeywordRow, type MeaningRow, type PassageHit, SEARCH_READS, SearchLegFailed, type SearchReads, type SearchScope, type Within } from '../repository/search-reads';
 
 /**
  * The relevance floor (cosine distance, gemini-embedding-001 at 768): a doctor asking about what no note covers gets
@@ -64,13 +64,32 @@ interface Part {
 
 type Found = Merged & { hit: PassageHit; topic: string };
 
-const noteHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[]): SearchNoteHit => ({
+/** Block kinds whose passage opens with the block's own title ("title: body", `blockPieces`). */
+const TITLED = new Set(['trap']);
+
+const flat = (s: string): string => s.replace(/\s+/g, ' ').trim();
+
+/**
+ * A callout's passage without its own title: the body after "title: " in its first passage (compared with white
+ * space flattened, as long text is rejoined when it is cut), nothing when the passage holds only the title or a part
+ * of it, and a later passage of a long callout as it is.
+ */
+export function bodyOf(text: string, title: string | null): string {
+  if (title === null) return text;
+  const [t, own] = [flat(text), flat(title)];
+  if (own.startsWith(t)) return '';
+  return t.startsWith(`${own}: `) ? t.slice(own.length + 2) : text;
+}
+
+/** `title`: the block's own, when it has one; the excerpt is then cut from the body (`bodyOf`). */
+const noteHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[], title: string | null = null): SearchNoteHit => ({
   topic: { slug: h.topicSlug, title: h.topicTitle },
   chapter: { number: h.chapterNumber, title: h.chapterTitle },
   anchor: { block: h.anchorId, part: h.part },
   blockType: h.blockType,
   section: h.section,
-  ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
+  blockTitle: title === null ? null : { text: title, matches: matchRanges(title, ts) },
+  ...excerpt(bodyOf(h.text, title), ts, SEARCH_EXCERPT_MAX),
   page: h.pageFrom === null ? null : `${h.bookShortLabel} p.${h.pageFrom}`,
   matchedBy,
 });
@@ -133,7 +152,7 @@ export class SearchReadService {
    * that scope alone) or a page of {@link SEARCH_PAGE} from `offset`.
    */
   notes(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchNoteHit>> {
-    return this.section(scope, 'block', q, vector, page, noteHit);
+    return this.section(scope, 'block', q, vector, page, (h, by, ts, titles) => noteHit(h, by, ts, titles.get(blockKey(h.topicSlug, h.anchorId)) ?? null));
   }
 
   questions(scope: SearchScope, q: string, vector: Promise<QueryVector | null>, page: { preview: boolean; offset: number }): Promise<SectionResult<SearchQuestionHit>> {
@@ -154,8 +173,11 @@ export class SearchReadService {
     if (!parts.length) return { state: 'no_match', items: [], next: null, meaningFailed: false, partial: false };
     const { ts, merged, meaningFailed, unanswered } = await this.found(scope, parts, q, vector, CANDIDATES);
     if (unanswered && !merged.length) return { state: 'unavailable', items: [], next: null, meaningFailed, partial: false };
-    const shape = (m: Found): SearchSavedHit => (m.hit.kind === 'block' ? { kind: 'note', ...noteHit(m.hit, m.matchedBy, ts) } : { kind: 'question', ...questionHit(m.hit, m.matchedBy, ts) });
-    return { ...paged(merged, { preview: false, offset }, shape), meaningFailed, partial: unanswered > 0 };
+    const { chosen, ...list } = paged(merged, { preview: false, offset });
+    const titles = await this.titles(chosen);
+    const shape = (m: Found): SearchSavedHit =>
+      m.hit.kind === 'block' ? { kind: 'note', ...noteHit(m.hit, m.matchedBy, ts, titles.get(blockKey(m.hit.topicSlug, m.hit.anchorId)) ?? null) } : { kind: 'question', ...questionHit(m.hit, m.matchedBy, ts) };
+    return { ...list, items: chosen.map(shape), meaningFailed, partial: unanswered > 0 };
   }
 
   /**
@@ -210,12 +232,24 @@ export class SearchReadService {
     q: string,
     vector: Promise<QueryVector | null>,
     page: { preview: boolean; offset: number },
-    shape: (h: PassageHit, matchedBy: 'keyword' | 'meaning' | 'both', ts: string[]) => T,
+    shape: (h: PassageHit, matchedBy: 'keyword' | 'meaning' | 'both', ts: string[], titles: ReadonlyMap<string, string>) => T,
   ): Promise<SectionResult<T>> {
     const { ts, merged, meaningFailed, unanswered } = await this.found(scope, [{ kind }], q, vector, page.preview ? PREVIEW_CANDIDATES : CANDIDATES);
     // Unavailable only when no leg answered: keywords failed, and meaning failed or did not run.
     if (unanswered) return { state: 'unavailable', items: [], next: null, meaningFailed };
-    return { ...paged(merged, page, (m) => shape(m.hit, m.matchedBy, ts)), meaningFailed };
+    const { chosen, ...list } = paged(merged, page);
+    const titles = await this.titles(chosen);
+    return { ...list, items: chosen.map((m) => shape(m.hit, m.matchedBy, ts, titles)), meaningFailed };
+  }
+
+  /** The own titles of the callouts among the hits shown; a read that fails only leaves those rows titled by their section. */
+  private async titles(shown: readonly Found[]): Promise<ReadonlyMap<string, string>> {
+    const blocks = shown.filter((m) => m.hit.kind === 'block' && TITLED.has(m.hit.blockType)).map((m) => ({ slug: m.hit.topicSlug, block: m.hit.anchorId }));
+    if (!blocks.length) return new Map();
+    return this.reads.blockTitles(blocks).catch((e: unknown) => {
+      if (e instanceof SearchLegFailed) return new Map<string, string>();
+      throw e;
+    });
   }
 
   /**
@@ -267,13 +301,13 @@ export class SearchReadService {
   }
 }
 
-/** A preview of {@link SEARCH_PREVIEW} (`next` "0" when there are more) or a page of {@link SEARCH_PAGE} from `offset`. */
-function paged<T>(merged: readonly Found[], page: { preview: boolean; offset: number }, shape: (m: Found) => T): Pick<SectionResult<T>, 'state' | 'items' | 'next'> {
-  if (!merged.length) return { state: 'no_match', items: [], next: null };
+/** A preview of {@link SEARCH_PREVIEW} (`next` "0" when there are more) or a page of {@link SEARCH_PAGE} from `offset`: the hits to show (`chosen`). */
+function paged(merged: readonly Found[], page: { preview: boolean; offset: number }): { state: 'ok' | 'no_match'; chosen: Found[]; next: string | null } {
+  if (!merged.length) return { state: 'no_match', chosen: [], next: null };
   const chosen = page.preview ? preview(merged, SEARCH_PREVIEW, PREVIEW_PER_TOPIC) : merged.slice(page.offset, page.offset + SEARCH_PAGE);
   const end = page.offset + SEARCH_PAGE;
   const next = page.preview ? (merged.length > chosen.length ? '0' : null) : end < merged.length && end <= SEARCH_CURSOR_MAX ? String(end) : null;
-  return { state: chosen.length ? 'ok' : 'no_match', items: chosen.map(shape), next };
+  return { state: chosen.length ? 'ok' : 'no_match', chosen, next };
 }
 
 /**

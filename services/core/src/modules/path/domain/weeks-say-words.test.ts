@@ -17,7 +17,7 @@ describe('Rx’s lines when she types (board PlanStates)', () => {
     expect(goalLine('exam', 6, 2027)).toBe('A new exam date changes your whole goal, so it goes through Your goal. I’ve opened it with June 2027. Pick the day there.');
     expect(goalLine('exam', null, null)).toBe('A new exam date changes your whole goal, so it goes through Your goal.');
     expect(goalLine('stage', null, null)).toBe('Your stage is part of your goal, so it changes in Your goal.');
-    expect(goalLine('daily', null, null)).toMatch(/^Your reading time for every day is part of your goal/);
+    expect(goalLine('daily', null, null)).toMatch(/^Your daily time is part of your goal/);
     // A month with no year is the next one to come.
     expect([yearOf(6, '2026-12-12'), yearOf(12, '2026-12-12'), yearOf(1, '2026-12-12'), yearOf(7, '2026-06-30')]).toEqual([2027, 2027, 2027, 2026]);
   });
@@ -37,7 +37,7 @@ describe('Rx’s lines when she types (board PlanStates)', () => {
 
   it('busy: this minute, or the day’s requests are used', () => {
     expect(busyLine(false)).toBe('Rx is busy. Try again in a minute.');
-    expect(busyLine(true)).toBe('Rx has read 20 requests for you today. Use the questions, or try again tomorrow.');
+    expect(busyLine(true)).toBe('Rx has read 20 requests for you today. Pick from the choices, or type again tomorrow.');
   });
 });
 
