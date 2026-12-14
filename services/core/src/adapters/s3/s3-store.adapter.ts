@@ -1,9 +1,10 @@
 import { type ObjectStore, StorageFailure, type StoredObject } from '../../modules/content';
-import { sha256Hex, signV4 } from './sigv4';
+import { presignGetV4, sha256Hex, signV4 } from './sigv4';
 
 /**
  * An S3-compatible bucket over its REST API (fetch + SigV4, no SDK): Railway's buckets today, R2 or S3 by changing
- * STORAGE_S3_* only. PUT and GET Object: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+ * STORAGE_S3_* only. PUT, GET and DELETE Object: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html;
+ * presigned GET links: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
  */
 export interface S3Config {
   endpoint: string;
@@ -42,7 +43,18 @@ export class S3Store implements ObjectStore {
     return { bytes: new Uint8Array(await res.arrayBuffer()), contentType: res.headers.get('content-type') ?? 'application/octet-stream' };
   }
 
-  private async send(method: 'GET' | 'PUT', key: string, body: Uint8Array | undefined, headers: Record<string, string>): Promise<Response> {
+  /** DELETE Object: S3 answers 204 whether or not the key was there; 404 counts as deleted too. */
+  async delete(key: string): Promise<void> {
+    const res = await this.send('DELETE', key, undefined, {});
+    if (!res.ok && res.status !== 404) throw this.failure('DELETE', res.status);
+  }
+
+  /** A presigned GET link (SigV4 in the query; signed here, no call to the store). */
+  async signedGetUrl(key: string, expiresInSec: number): Promise<string> {
+    return presignGetV4({ url: this.urlOf(key), region: this.cfg.region, accessKeyId: this.cfg.accessKeyId, secretAccessKey: this.cfg.secretAccessKey, now: this.clock(), expiresInSec }).href;
+  }
+
+  private async send(method: 'GET' | 'PUT' | 'DELETE', key: string, body: Uint8Array | undefined, headers: Record<string, string>): Promise<Response> {
     const url = this.urlOf(key);
     const signed = signV4({ method, url, headers, payloadSha256: sha256Hex(body ?? ''), region: this.cfg.region, accessKeyId: this.cfg.accessKeyId, secretAccessKey: this.cfg.secretAccessKey, now: this.clock() });
     const { host: _host, ...sendHeaders } = signed;

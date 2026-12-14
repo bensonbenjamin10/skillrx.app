@@ -69,6 +69,29 @@ describe('loadEnv', () => {
     expect(paymentsFor(loadEnv({ ...base, DEV_CHECKOUT: 'true' }))?.constructor.name).toBe('DevPaymentsAdapter');
     expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_CHECKOUT: 'true' })).toThrow(/DEV_CHECKOUT/);
   });
+  it('Listen: the recorder is on by default; the dev voice binds only locally and is refused elsewhere', async () => {
+    const { voicesFor } = await import('../adapters/voice.provider');
+    const env = loadEnv(base);
+    expect([env.LISTEN_RECORDER_ENABLED, env.LISTEN_DAILY_CHARS_STANDARD, env.LISTEN_MAX_SECTION_CHARS, env.DEV_VOICE]).toEqual([true, 1_000_000, 20_000, false]);
+    expect(voicesFor(env)).toEqual({ standard: null, teacher: null });
+    expect(voicesFor(loadEnv({ ...base, DEV_VOICE: 'true' })).standard?.constructor.name).toBe('DevVoice');
+    expect(() => loadEnv({ ...base, APP_ENV: 'staging', ...twilio, DEV_VOICE: 'true' })).toThrow(/DEV_VOICE/);
+  });
+  it('Listen: Google binds the Standard voice with its key and a pinned voice; placeholders are unset; it wins over the dev voice', async () => {
+    const { voicesFor } = await import('../adapters/voice.provider');
+    const google = { GOOGLE_TTS_API_KEY: 'AIza-test', GOOGLE_TTS_VOICE: 'en-IN-Neural2-A' };
+    const staging = { ...base, APP_ENV: 'staging', ...twilio };
+    const bound = voicesFor(loadEnv({ ...staging, ...google })).standard;
+    expect([bound?.constructor.name, bound?.key(null)]).toEqual(['GoogleTtsVoice', 'google:en-IN-Neural2-A:1.00:mp3-24000']);
+    expect(voicesFor(loadEnv({ ...staging, ...google, GOOGLE_TTS_SPEAKING_RATE: '0.9' })).standard?.key(null)).toBe('google:en-IN-Neural2-A:0.90:mp3-24000');
+    expect(voicesFor(loadEnv({ ...base, ...google, DEV_VOICE: 'true' })).standard?.constructor.name).toBe('GoogleTtsVoice');
+    // No key, a placeholder, or no voice: no Standard voice (the voice is never defaulted).
+    expect(voicesFor(loadEnv(staging)).standard).toBeNull();
+    expect(voicesFor(loadEnv({ ...staging, GOOGLE_TTS_API_KEY: 'REPLACE_ME', GOOGLE_TTS_VOICE: '' })).standard).toBeNull();
+    expect(() => loadEnv({ ...staging, GOOGLE_TTS_API_KEY: 'AIza-test' })).toThrow(/GOOGLE_TTS_VOICE/);
+    expect(() => loadEnv({ ...staging, ...google, GOOGLE_TTS_VOICE: 'en-IN-Chirp3-HD-Achernar' })).toThrow(/GOOGLE_TTS_VOICE/);
+    expect(() => loadEnv({ ...staging, ...google, GOOGLE_TTS_SPEAKING_RATE: '3' })).toThrow(/GOOGLE_TTS_SPEAKING_RATE/);
+  });
   it('refuses Razorpay test keys in production; staging may use them', () => {
     const prod = { ...base, ...twilio, APP_ENV: 'production' };
     expect(() => loadEnv({ ...prod, RAZORPAY_KEY_ID: 'rzp_test_1', RAZORPAY_KEY_SECRET: 's' })).toThrow(/test keys are not allowed in production/);

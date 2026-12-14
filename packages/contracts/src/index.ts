@@ -40,6 +40,7 @@ export * from './highlights';
 export * from './ink';
 export * from './ink-codec';
 export * from './section-notes';
+export * from './listen';
 export * from './account';
 export * from './ad-measurement';
 export * from './ad-measurement-notice';
@@ -69,6 +70,7 @@ import { adMeasurementRoutes } from './ad-measurement';
 import { publicSiteRoutes } from './public-site';
 import { conceptRoutes } from './concepts';
 import { sectionNoteRoutes } from './section-notes';
+import { listenRoutes } from './listen';
 
 /** Every /v1 route, by context. services/core's routes test asserts each is served; the client maps over this. */
-export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes } as const;
+export const routes = { ops: opsRoutes, identity: identityRoutes, curriculum: curriculumRoutes, path: pathRoutes, content: contentRoutes, media: mediaRoutes, learning: learningRoutes, recall: recallRoutes, recallRx: recallRxRoutes, messaging: messagingRoutes, billing: billingRoutes, ai: aiRoutes, search: searchRoutes, rxAsk: rxAskRoutes, saved: savedRoutes, highlights: highlightRoutes, ink: inkRoutes, notes: sectionNoteRoutes, account: accountRoutes, adMeasurement: adMeasurementRoutes, publicSite: publicSiteRoutes, concepts: conceptRoutes, listen: listenRoutes } as const;

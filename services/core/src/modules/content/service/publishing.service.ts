@@ -17,6 +17,7 @@ import { validationFailed } from './issues';
 import { resolveDocument } from './placement';
 import { DOCUMENT_SCHEMA, type DocumentSchema } from './rules';
 import { SearchIndexer } from './search-indexer.service';
+import { ListenRecorder } from './listen-recorder.service';
 import { ConceptsService } from './concepts.service';
 import { toDetail, toSummary } from './wire';
 
@@ -30,6 +31,7 @@ export class PublishingService {
     @Inject(DOCUMENT_SCHEMA) private readonly schema: DocumentSchema,
     @Inject(MEDIA) private readonly media: MediaLibrary,
     @Inject(SearchIndexer) private readonly indexer: SearchIndexer,
+    @Inject(ListenRecorder) private readonly recorder: ListenRecorder,
     @Inject(ConceptsService) private readonly concepts: ConceptsService,
   ) {}
 
@@ -69,6 +71,9 @@ export class PublishingService {
       if (declared || links) log.info('CONTENT_CONCEPTS_WRITTEN', `topic ${slug}`, { declared, links });
       // Its passages went into the index with the publish; their vectors come with the next tick, started now.
       this.indexer.nudge();
+      // Listen's recorder builds the script and records it after this commit; nothing of Listen is in the publish
+      // transaction, so a publish never fails because of it (server plan v2 M9).
+      this.recorder.nudge();
     }
     return toDetail(res.state);
   }

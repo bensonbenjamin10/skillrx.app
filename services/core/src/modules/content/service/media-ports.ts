@@ -27,6 +27,14 @@ export interface ObjectStore {
   put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
   /** The object, or null when there is none. */
   get(key: string): Promise<StoredObject | null>;
+  /** Deletes the object; deleting one that is not there is not an error. Listen's sweep and retired voices use it. */
+  delete(key: string): Promise<void>;
+  /**
+   * A link that GETs the object straight from the bucket (Range requests too) for `expiresInSec` seconds, signed so it
+   * opens that one object and nothing else; null when this store cannot sign one (the in-memory bucket). Listen's audio
+   * route answers a 302 to it, so the bytes never pass through the API.
+   */
+  signedGetUrl(key: string, expiresInSec: number): Promise<string | null>;
 }
 
 /** The image library: reads a picture's size and makes WebP sizes of it. */

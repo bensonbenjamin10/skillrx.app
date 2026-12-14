@@ -144,6 +144,11 @@ stuck, done; host commands point, show me, replay). Three ways to embed one:
 
 ### 7. Listen mode with pictures, video and lessons
 
+> **Superseded in part by [ADR-0028](ADR-0028-listen-audio-is-recorded-at-publish-behind-a-voice-port.md)** (14 Dec 2026):
+> the labelled-image spoken self-test is deferred (Listen reads each label), and a video's line is E7's "Video, 1 minute
+> 8 seconds." with a media cue: no auto-skip; the app waits for "play", "skip" or a tap, and with the screen off adds it
+> to Watch later. The rest of this section stands.
+
 Listen mode reads the note aloud and moves the reading line with it (an action, ADR-0009). With media:
 
 - **Image:** reads the block's `listen` line if written, else the caption, else the alt text; then "the picture is in

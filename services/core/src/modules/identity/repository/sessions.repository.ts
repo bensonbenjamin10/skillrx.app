@@ -4,10 +4,11 @@ import { refreshTokens } from '@skillrx/db/schema/identity';
 import { and, eq, gt, isNotNull, isNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { RotateResult, Sessions } from './sessions';
+import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 /** Advisory-lock namespace for refresh families (identity's send locks use 1001 and 1002). A deletion request takes it too. */
-export const FAMILY_LOCK = 1003;
+export const FAMILY_LOCK = LOCKS.identityFamily;
 const lockFamily = (tx: Tx, familyId: string) => tx.execute(sql`select pg_advisory_xact_lock(${FAMILY_LOCK}, hashtext(${familyId}))`);
 
 @Injectable()

@@ -10,9 +10,10 @@ import { summaryOf, type VersionSummary } from '../domain/version-summary';
 import { writeAudit } from './audit.repository';
 import type { AuditRecord, BookParts, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
+import { LOCKS } from '../../../platform/locks';
 
 /** One instance at a time stores the summaries of old versions. */
-const FILL_LOCK = [1202, 1] as const;
+const FILL_LOCK = [LOCKS.contentCatalogueFill, 1] as const;
 
 const bookCols = {
   id: books.id,

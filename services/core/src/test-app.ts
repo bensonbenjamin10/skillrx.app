@@ -29,6 +29,11 @@ export async function buildTestApp(
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
     SEARCH_INDEXER_ENABLED: false, // tests call SearchIndexer.tick(now) themselves
+    LISTEN_RECORDER_ENABLED: false, // tests call ListenRecorder.tick(now) themselves
+    LISTEN_DAILY_CHARS_STANDARD: 1_000_000,
+    LISTEN_MAX_SECTION_CHARS: 20_000,
+    DEV_VOICE: false, // no voice unless a test binds the dev voice
+    GOOGLE_TTS_SPEAKING_RATE: 1, // no Google key in tests: no vendor is ever called
     ACCOUNT_DELETION_WINDOW_DAYS: 30,
     ACCOUNT_DELETION_TICK_ENABLED: false, // tests call AccountDeletionService.tick(now) themselves
     WEBSITE_API_KEY: [], // the website's demo is off unless a test sets a key

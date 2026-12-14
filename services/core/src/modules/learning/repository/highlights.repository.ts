@@ -5,11 +5,12 @@ import { and, asc, eq, getTableColumns, inArray, isNull, lt, ne, not, sql } from
 import { DB } from '../../../platform/database.module';
 import { judge, type Look, type MarkOutcome, outcomeOf, type StoredHighlight } from '../domain/highlights';
 import type { Highlights, KeepResult, NewBatch, StoredBatch } from './highlights';
+import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
 /** Advisory lock namespace for one doctor's highlights and the calls that kept them. */
-export const HIGHLIGHT_LOCK = 2401;
+export const HIGHLIGHT_LOCK = LOCKS.learningHighlights;
 /** How long the record of a call that was not undone is kept: long past any retry of it. */
 export const BATCH_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
 

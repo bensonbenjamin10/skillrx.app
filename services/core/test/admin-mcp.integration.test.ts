@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'check_concepts', 'rebuild_concepts', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find', 'try_plan_with_rx', 'listen_script', 'listen_status', 'record_listen']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -251,6 +251,20 @@ describe('an admin connects Claude and runs content work through it', () => {
     // One live note's index, by slug (a query value, never part of the path).
     const one = await tool(conn.access, 'check_search_index', { topic: slug });
     expect([one.isError ?? false, one.structuredContent.view.facts[0].label]).toEqual([false, 'Live notes indexed']);
+    // What Listen will say (R1-25 P1): read from the live version, nothing recorded; a note that is not live is NOT_FOUND.
+    const said = await tool(conn.access, 'listen_script', { slug, segment: 'pg' });
+    expect([said.isError ?? false, said.structuredContent.view.facts[0].label, said.structuredContent.view.table.columns]).toEqual([false, 'Sections', ['Section', 'Item', 'Kind', 'Says']]);
+    expect(said.structuredContent.view.table.rows.length).toBeGreaterThan(5);
+    const unsaid = await tool(conn.access, 'listen_script', { slug: 'no-such-live-topic' });
+    expect([unsaid.isError, unsaid.structuredContent.view.code]).toEqual([true, 'NOT_FOUND']);
+    // Its recordings (R1-25 P2a): no voice is bound in this app, so the card says so; a re-record is previewed, and refused on confirm.
+    const heard = await tool(conn.access, 'listen_status', { slug });
+    expect([heard.isError ?? false, heard.structuredContent.view.facts[0]]).toEqual([false, { label: 'Standard voice', value: 'not bound on this server: nothing is recorded' }]);
+    const rerecord = await tool(conn.access, 'record_listen', { slug });
+    expect([rerecord.structuredContent.view.kind, rerecord.structuredContent.view.title]).toEqual(['confirm', `Try “${slug}”’s failed Listen files again`]);
+    const refused = await tool(conn.access, 'confirm_change', { confirmationId: rerecord.structuredContent.view.confirmationId });
+    expect([refused.structuredContent.view.title, refused.structuredContent.view.notes]).toEqual(['Not done', ['No standard voice is bound on this server.']]);
+    expect((await tool(conn.access, 'listen_status', { slug: 'no-such-live-topic' })).structuredContent.view.code).toBe('NOT_FOUND');
   });
 
   it('a draft holding media says it cannot be signed off yet, and its sign-off is refused before any code card', async () => {

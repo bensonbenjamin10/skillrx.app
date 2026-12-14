@@ -2,6 +2,7 @@ import { type DynamicModule, Module } from '@nestjs/common';
 import { aiProvider } from './adapters/ai.provider';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
 import { imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
+import { voicesProvider } from './adapters/voice.provider';
 import { pushProvider, whatsappProvider } from './adapters/messaging.provider';
 import { phoneSealerProvider } from './adapters/phone-sealer.provider';
 import { paymentsProvider, storeEntitlementsProvider } from './adapters/payments.provider';
@@ -55,6 +56,7 @@ export class AppModule {
         objectStoreProvider,
         imageToolsProvider,
         videoHostsProvider,
+        voicesProvider,
         remoteFilesProvider,
         // Ports across contexts bind here: learning asks billing's meter before it records progress; the meter asks
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
@@ -78,7 +80,7 @@ export class AppModule {
         // Me (identity) says whether the doctor has finished a note yet, which learning keeps (platform/first-note.ts).
         { provide: FIRST_NOTE, useExisting: ProgressService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, voicesProvider, DEVICE_SIGN_OUT, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
     };
   }
 }
