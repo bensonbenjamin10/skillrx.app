@@ -1,10 +1,10 @@
 import { sectionAt } from '@skillrx/contracts';
 import { color, font, readerTheme, space, type } from '@skillrx/tokens';
 import { Button, Skeleton } from '@skillrx/ui';
-import { useMemo, useRef, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, type ComponentRef } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FindWordsContext, findRanges, findTerms } from '../reader/blocks/findWords';
-import { sectionBlocks } from '../library/saved/sectionBlocks';
+import { markedHere, sectionBlocks } from '../library/saved/sectionBlocks';
 import type { SaveTarget } from '../saved/model';
 import { SectionWords } from '../library/saved/SectionWords';
 import { useSavedTopic } from '../library/saved/useSavedTopic';
@@ -37,10 +37,25 @@ export function SearchOpen({ row, words, onOpen, onSave, isSaved }: Props) {
   const { failed, retry } = read;
   const section = topic && row.block ? sectionAt(topic.blocks, row.block, topic.topic.title) : null;
   const terms = useMemo(() => findTerms(words), [words]);
-  const found = useMemo(() => (topic && section ? wordsOf(sectionBlocks(topic.blocks, section.id)).reduce((n, t) => n + findRanges(t, terms).length, 0) : 0), [topic, section, terms]);
+  const sectionId = section?.id ?? null;
+  // Counted as Rich marks them: the drawn blocks' words, each rich text whole (review M3).
+  const found = useMemo(
+    () => (topic && sectionId !== null ? wordsOf(sectionBlocks(topic.blocks, sectionId).filter(markedHere)).reduce((n, t) => n + findRanges(t, terms).length, 0) : 0),
+    [topic, sectionId, terms],
+  );
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  // Opens at the passage the row shows (design M2): its block's place in the words, below the title.
-  const top = useRef(0);
+  // Opens at the passage the row shows (design M2): the words' place under the title plus the block's place in them,
+  // whichever arrives last. Once she has had a moment with it, a later layout no longer moves her (review M5).
+  const place = useRef<{ top: number | null; at: number | null; since: number }>({ top: null, at: null, since: 0 });
+  const go = () => {
+    const p = place.current;
+    if (p.top === null || p.at === null || Date.now() - p.since > 1200) return;
+    scroll.current?.scrollTo({ y: p.at > 0 ? Math.max(0, p.top + p.at - space.lg) : 0, animated: false });
+  };
+  useEffect(() => {
+    place.current = { top: null, at: null, since: Date.now() };
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [row.key]);
   const target: SaveTarget | null = section && row.block ? { topic: { slug: row.slug, title: row.topicTitle }, block: row.block, section } : null;
   return (
     <View style={styles.root} {...(web ? { role: 'region' as const, 'aria-label': 'The chosen result' } : null)}>
@@ -52,9 +67,23 @@ export function SearchOpen({ row, words, onOpen, onSave, isSaved }: Props) {
         </Text>
         {topic ? (
           section ? (
-            <View onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
+            <View
+              onLayout={(e) => {
+                place.current.top = e.nativeEvent.layout.y;
+                go();
+              }}
+            >
               <FindWordsContext.Provider value={terms}>
-                <SectionWords key={`${row.slug}:${section.id}`} blocks={topic.blocks} anchor={section.id} at={row.block} onAt={(y) => y > 0 && scroll.current?.scrollTo({ y: Math.max(0, top.current + y - space.lg), animated: false })} />
+                <SectionWords
+                  key={`${row.slug}:${section.id}`}
+                  blocks={topic.blocks}
+                  anchor={section.id}
+                  at={row.block}
+                  onAt={(y) => {
+                    place.current.at = y;
+                    go();
+                  }}
+                />
               </FindWordsContext.Provider>
             </View>
           ) : (
@@ -89,7 +118,7 @@ export function SearchOpen({ row, words, onOpen, onSave, isSaved }: Props) {
 const styles = StyleSheet.create({
   root: { gap: space.md, flexShrink: 1, minHeight: 0 },
   scroll: { flexGrow: 0, flexShrink: 1, minHeight: 0 },
-  body: { gap: space.md },
+  body: { gap: space.md, paddingBottom: 24 },
   kicker: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
   title: { fontFamily: font.heading, fontSize: type.title.size, lineHeight: type.title.line, color: color.ink },
   quiet: { gap: space.xs },

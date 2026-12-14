@@ -8,60 +8,70 @@ type Key = {
   ctrlKey: boolean;
   metaKey: boolean;
   preventDefault: () => void;
+  stopPropagation: () => void;
 };
 type El = {
+  getAttribute?: (name: string) => string | null;
   tagName?: string;
   focus?: (o?: { preventScroll?: boolean }) => void;
   scrollIntoView?: (o: { block: 'nearest' }) => void;
 };
 type Doc = {
-  addEventListener(t: 'keydown', f: (e: Key) => void): void;
-  removeEventListener(t: 'keydown', f: (e: Key) => void): void;
+  addEventListener(t: 'keydown', f: (e: Key) => void, capture: boolean): void;
+  removeEventListener(t: 'keydown', f: (e: Key) => void, capture: boolean): void;
   activeElement?: El | null;
   querySelector(s: string): El | null;
 };
 
 /**
  * Web keys on the results (board SearchResultsWeb, design M5): ↑ ↓ move the chosen row, from the field too, and put
- * the keyboard on it, so Enter opens it as a tap does; Enter in the field opens the chosen row once one is chosen.
- * Esc goes back (the field's own Esc does the same). Nothing in the apps.
+ * the keyboard on it; Enter opens the chosen row in its note, from the row, or from the field once ↑ ↓ chose one
+ * (`picked`; before that the field's Enter only searches). Esc goes back (the
+ * field's own Esc does the same). Read in the capture phase: the field stops its keys before they reach the page.
+ * `off`: a sheet or the save sheet is open, and its own keys are left alone. Nothing in the apps.
  */
 export function useResultKeys(
   keys: readonly string[],
   at: string | null,
+  picked: string | null,
   o: {
     onMove: (key: string) => void;
     onEnter: (key: string) => void;
     onBack: () => void;
   },
+  off: boolean,
 ): void {
-  const live = useRef({ keys, at, o });
-  live.current = { keys, at, o };
+  const live = useRef({ keys, at, picked, o, off });
+  live.current = { keys, at, picked, o, off };
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const doc = (globalThis as { document?: Doc }).document;
     if (!doc) return;
     const on = (e: Key) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      const { keys: ks, at: now, o: act } = live.current;
+      if (e.altKey || e.ctrlKey || e.metaKey || live.current.off) return;
+      const { keys: ks, at: now, picked: chose, o: act } = live.current;
       const tag = doc.activeElement?.tagName;
+      const row = doc.activeElement?.getAttribute?.('data-srow') ?? null;
       if (tag === 'TEXTAREA') return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         const next = stepTo(ks, now, e.key === 'ArrowDown' ? 1 : -1);
         if (!next) return;
         e.preventDefault();
+        e.stopPropagation();
         act.onMove(next);
-        const row = doc.querySelector(`[data-srow=${JSON.stringify(next)}]`);
-        row?.focus?.({ preventScroll: true });
-        row?.scrollIntoView?.({ block: 'nearest' });
-      } else if (e.key === 'Enter' && tag === 'INPUT' && now) {
+        const el = doc.querySelector(`[data-srow=${JSON.stringify(next)}]`);
+        el?.focus?.({ preventScroll: true });
+        el?.scrollIntoView?.({ block: 'nearest' });
+      } else if (e.key === 'Enter' && (row || (tag === 'INPUT' && chose))) {
+        // The row's own Enter would only choose it again on two columns: it opens in its note, as the hint says.
         e.preventDefault();
-        act.onEnter(now);
+        e.stopPropagation();
+        act.onEnter(row ?? chose!);
       } else if (e.key === 'Escape' && tag !== 'INPUT') {
         act.onBack();
       }
     };
-    doc.addEventListener('keydown', on);
-    return () => doc.removeEventListener('keydown', on);
+    doc.addEventListener('keydown', on, true);
+    return () => doc.removeEventListener('keydown', on, true);
   }, []);
 }

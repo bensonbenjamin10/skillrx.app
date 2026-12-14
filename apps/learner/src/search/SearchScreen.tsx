@@ -84,6 +84,7 @@ export function SearchScreen() {
   useResultKeys(
     rows.map((r) => r.key),
     lit,
+    picked?.key ?? null,
     {
       onMove: setPick,
       onEnter: (k) => {
@@ -91,8 +92,9 @@ export function SearchScreen() {
         if (row && two && row.kind === 'note') openAt(row);
         else if (row) open(row);
       },
-      onBack: () => (opened ? setOpened(null) : leave()),
+      onBack: leave,
     },
+    !!opened || sheet.view !== null,
   );
   const save = (target: SaveTarget) => {
     // One modal at a time: the opened result's sheet goes before the save sheet comes.

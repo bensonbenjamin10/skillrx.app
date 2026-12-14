@@ -40,7 +40,7 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
       </Text>
     );
   const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
-  // Searched words (Search's and Saved's pane only): drawn where no mark cuts the runs.
+  // Searched words (Search's pane only): drawn where no mark cuts the runs.
   const found = useFindWords(spans);
   // The apps place each mark's number by this text's lines; the runs are its first characters.
   const lined = useMarkLines(pieces);

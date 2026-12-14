@@ -130,13 +130,15 @@ export function stepTo(
   return keys[Math.min(keys.length - 1, Math.max(0, i + by))]!;
 }
 
-/** Every run of words in a block, however deep (prose, list items, table cells, a callout's body): what `Rich` draws. */
+const isRuns = (v: unknown): v is { text: string }[] => Array.isArray(v) && v.length > 0 && v.every((x) => !!x && typeof x === 'object' && typeof (x as { text?: unknown }).text === 'string');
+
+/**
+ * Every run of words `Rich` draws in a block, however deep (prose, list items, table cells, a callout's body): each
+ * rich text joined into one string, as Rich looks for her words in it.
+ */
 export function wordsOf(node: unknown, out: string[] = []): string[] {
-  if (Array.isArray(node)) for (const n of node) wordsOf(n, out);
-  else if (node && typeof node === 'object')
-    for (const [k, v] of Object.entries(node)) {
-      if (k === 'text' && typeof v === 'string') out.push(v);
-      else if (typeof v === 'object') wordsOf(v, out);
-    }
+  if (isRuns(node)) out.push(node.map((r) => r.text).join(''));
+  else if (Array.isArray(node)) for (const n of node) wordsOf(n, out);
+  else if (node && typeof node === 'object') for (const v of Object.values(node)) if (typeof v === 'object') wordsOf(v, out);
   return out;
 }

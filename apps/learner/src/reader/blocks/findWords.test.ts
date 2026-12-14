@@ -7,6 +7,7 @@ describe('Found words in a note', () => {
     expect(findRanges('Ferritin high; ferritin low', ['ferritin'])).toEqual([[0, 8], [15, 23]]);
     expect(findRanges('ferritins', ['ferritin', 'ferritins'])).toEqual([[0, 9]]);
     expect(findRanges('nothing', [])).toEqual([]);
+    expect(findRanges('ferritin is in the blood', ['in'])).toEqual([[12, 14]]);
   });
 
   it('cuts runs at the found words and keeps their own style', () => {

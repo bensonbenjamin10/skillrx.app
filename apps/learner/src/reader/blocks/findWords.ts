@@ -11,12 +11,17 @@ export const FindWordsContext = createContext<readonly string[]>([]);
 /** The words as they are looked for: lower case, two letters or more, each once. */
 export const findTerms = (words: string): string[] => [...new Set(words.toLowerCase().split(/\s+/).filter((w) => w.length >= 2))];
 
-/** Where the terms stand in a text, case aside, longest first where two overlap; sorted, never overlapping. */
+/** A letter or digit: a term is found only where a word starts ("in" is not found inside "ferritin"). */
+const WORDY = /[\p{L}\p{N}]/u;
+
+/** Where the terms stand in a text, case aside, at the start of a word, longest first where two overlap; sorted, never overlapping. */
 export function findRanges(text: string, terms: readonly string[]): [number, number][] {
   if (!terms.length) return [];
   const low = text.toLowerCase();
   const all: [number, number][] = [];
-  for (const t of terms) for (let i = low.indexOf(t); i >= 0; i = low.indexOf(t, i + t.length)) all.push([i, i + t.length]);
+  // Lower case must keep every character's place, or the marks would drift (a few letters change length).
+  if (low.length !== text.length) return [];
+  for (const t of terms) for (let i = low.indexOf(t); i >= 0; i = low.indexOf(t, i + 1)) if (i === 0 || !WORDY.test(low[i - 1]!)) all.push([i, i + t.length]);
   all.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const out: [number, number][] = [];
   for (const r of all) if (!out.length || r[0] >= out[out.length - 1]![1]) out.push(r);
