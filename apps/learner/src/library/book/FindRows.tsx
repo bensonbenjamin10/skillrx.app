@@ -10,7 +10,7 @@ import { Marked } from './Marked';
  * line, High yield), a chapter with no note yet (a dashed ring, "no note yet"), or a section (its number in teal).
  * Parts are drawn as Home's part rows by the card.
  */
-export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'part' }>; onPress: () => void }) {
+export function FindRowView({ row, lit, onPress }: { row: Exclude<FindRow, { kind: 'part' }>; lit?: boolean; onPress: () => void }) {
   // A phone's meta line is the short one, so it never wraps (design pass M1).
   const phone = useAppLayout().layoutClass === 'phone';
   if (row.kind === 'section')
@@ -40,7 +40,8 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
       accessibilityRole="button"
       accessibilityLabel={`${row.title}.${row.also ? ` ${row.also.text}.` : ''} ${row.line.replace(/ · /g, ', ')}${row.highYield ? ', high yield' : ''}.`}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      accessibilityState={{ selected: !!lit }}
+      style={({ pressed }) => [styles.row, lit && styles.lit, pressed && styles.pressed]}
     >
       <StateMark state={row.state} />
       <View style={styles.words}>
@@ -63,6 +64,8 @@ export function FindRowView({ row, onPress }: { row: Exclude<FindRow, { kind: 'p
 const styles = StyleSheet.create({
   row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: space.sm, paddingHorizontal: space.lg },
   pressed: { opacity: 0.7 },
+  // Previewed beside the results (board LibFindWeb): a teal wash and a teal rule at its left edge.
+  lit: { backgroundColor: color.tealTint, borderLeftWidth: 3, borderLeftColor: color.teal, borderRadius: radius.md },
   words: { flex: 1, gap: 2 },
   title: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   quiet: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.ink },

@@ -17,6 +17,7 @@ import { PartOverview } from './PartOverview';
 import { CompactHead } from './CompactHead';
 import { HeldSection } from './HeldSection';
 import { FindArea, submitFind, type InPart } from './FindArea';
+import { FoundNote } from './FoundNote';
 import { FindField } from './FindField';
 import { partFrom, showFrom, showParams } from './params';
 import { partItems } from './part';
@@ -59,6 +60,9 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [here, setHere] = useState<number | null>(null);
   const [finding, setFinding] = useState(false);
   const [query, setQuery] = useState('');
+  // Two columns: a note found previews beside Find's results, whichever part it is in (design pass M3).
+  const [peek, setPeek] = useState<{ slug: string; part: number } | null>(null);
+  const onPeek = (slug: string, p: number) => (peek?.slug === slug ? openNote(slug) : setPeek({ slug, part: p }));
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
   const compactTools = useRef<ComponentRef<typeof View>>(null);
@@ -124,6 +128,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   }
   function closeFind() {
     setQuery('');
+    setPeek(null);
     setFinding(false);
     setChapterOpen(null);
   }
@@ -167,7 +172,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
         },
       }
     : undefined;
-  const pane = part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
+  const pane = searching && peek ? <FoundNote subject={subject?.id ?? null} part={peek.part} slug={peek.slug} onClose={() => setPeek(null)} /> : part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
   // The list's column: the whole column on one, the left pane on two, whose top in the apps is under the page's head.
   const column = two ? (layout.contentWidth - space.xxl) / 2 : layout.contentWidth;
   const columnTop = two && !web ? layout.top + headH + space.xl : 0;
@@ -215,10 +220,10 @@ export function PartScreen({ wide }: { wide: boolean }) {
           </View>
           {finding && part ? (
             <View style={styles.find}>
-              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart)} placeholder={`Find in ${partTitle(part)}`} />
+              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart, onPeek)} placeholder={`Find in ${partTitle(part)}`} />
               {searching ? (
                 <>
-                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} />
+                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} peeked={peek?.slug ?? null} onPeek={onPeek} />
                   <Button variant="link" label={`Search all of ${part.book.shortLabel}`} onPress={() => router.push({ pathname: '/library', params: { q: query } })} style={styles.all} />
                 </>
               ) : null}

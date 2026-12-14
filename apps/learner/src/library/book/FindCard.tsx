@@ -21,6 +21,8 @@ interface Props {
   notes: NotesHits;
   parts: LibraryHome['parts'];
   onRow: (row: FindRow) => void;
+  /** The note previewed beside the results: its row is lit. */
+  lit?: string | null;
   onMore: (open: string) => void;
   onHit: (hit: SearchNoteHit) => void;
   /** "See all ›": Search, in Notes, with these words. */
@@ -32,7 +34,7 @@ interface Props {
  * hits inside the notes with "See all ›" (Search, in Notes). Nothing found in the contents says so, and the notes still
  * answer. "Ask Rx about …" joins once Benson chooses how Rx answers a search (design ask-rx-from-search).
  */
-export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, parts, onRow, onMore, onHit, onSeeAll }: Props) {
+export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, parts, onRow, lit = null, onMore, onHit, onSeeAll }: Props) {
   const q = query.trim();
   if (short) return null;
   return (
@@ -63,7 +65,7 @@ export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, 
             const p = parts.find((x) => x.number === row.number);
             return p ? <PartRow key={b.key} number={p.number} title={p.title ?? 'Other chapters'} counts={p.counts} show={SHOW_ALL} tag={p.today ? 'today' : null} onPress={() => onRow(row)} /> : null;
           }
-          return <FindRowView key={b.key} row={row} onPress={() => onRow(row)} />;
+          return <FindRowView key={b.key} row={row} lit={row.kind === 'note' && row.slug === lit} onPress={() => onRow(row)} />;
         })
       )}
       <Notes notes={notes} onHit={onHit} onSeeAll={onSeeAll} />
