@@ -119,23 +119,25 @@ export function SearchScreen() {
   const chosen = two ? (picked ? (picked.kind === 'note' ? picked : null) : (rows.find((r) => r.kind === 'note') ?? null)) : opened;
   const lit = two ? (picked?.key ?? chosen?.key ?? null) : (picked?.key ?? null);
   const open = (row: SearchRow) => {
+    setOnFollow(false);
     recent.add(words);
     if (row.kind === 'question' || phone) return openAt(row);
     if (two) {
       // A result tapped beside Rx's pane puts the preview back; the thread is kept.
       rx.close();
-      setOnFollow(false);
       setPick(row.key);
     } else setOpened(row);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
   // ↑ ↓ reach "Ask Rx a follow-up" too, as Search's last row (design P1; review L1 on PR 157): Enter opens the layer.
-  const follows = canFollowUp(rx.thread);
-  useEffect(() => setOnFollow(false), [words, scope]);
+  // Only under results that are shown: while a new search looks, the row is not drawn and the keys do not reach it.
+  const follows = canFollowUp(rx.thread) && words.length >= 2 && search.state === 'ready' && rows.length > 0;
+  const onRow = onFollow && follows;
+  useEffect(() => setOnFollow(false), [words, scope, rx.thread.query]);
   useResultKeys(
     follows ? [...rows.map((r) => r.key), FOLLOW_UP_KEY] : rows.map((r) => r.key),
-    onFollow && follows ? FOLLOW_UP_KEY : lit,
-    picked?.key ?? null,
+    onRow ? FOLLOW_UP_KEY : lit,
+    onRow ? null : (picked?.key ?? null),
     {
       onMove: (k) => {
         setOnFollow(k === FOLLOW_UP_KEY);
@@ -239,7 +241,7 @@ export function SearchScreen() {
             search={search}
             words={words}
             scope={scope}
-            chosen={lit}
+            chosen={onRow || (asking && two) ? null : lit}
             onRow={open}
             onMore={more}
             onRetry={retry}
@@ -249,7 +251,7 @@ export function SearchScreen() {
             }}
             onScope={setScope}
             card={<SearchRxCard rx={rx} online={online} onSource={toSource} />}
-            last={follows ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} /> : null}
+            last={follows ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} onFocus={() => setOnFollow(true)} onBlur={() => setOnFollow(false)} /> : null}
           />
         )}
       </AppScreen>
