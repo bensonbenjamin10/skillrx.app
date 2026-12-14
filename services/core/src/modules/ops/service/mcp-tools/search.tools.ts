@@ -1,4 +1,4 @@
-import { type RxReportList, type SearchIndexStatus, SearchReindexMode, Slug } from '@skillrx/contracts';
+import { type ConceptRowsStatus, type RxReportList, type SearchIndexStatus, SearchReindexMode, Slug } from '@skillrx/contracts';
 import { z } from 'zod';
 import { callJson } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, writeTool } from '../mcp-tool-types';
@@ -96,4 +96,63 @@ const listRxReports = readTool({
   },
 });
 
-export const SEARCH_TOOLS: AdminTool[] = [checkIndex, listRxReports, reindex];
+const conceptRows = (api: Parameters<typeof callJson>[0], topic?: string) =>
+  callJson<ConceptRowsStatus>(api, { method: 'GET', path: '/v1/admin/content/concepts', ...(topic ? { query: { topic } } : {}) });
+
+const conceptFacts = (s: ConceptRowsStatus) => [
+  { label: 'Live notes', value: String(s.liveNotes) },
+  { label: 'Notes that teach a concept', value: String(s.teaching) },
+  { label: 'Concepts taught', value: String(s.homes) },
+  { label: 'Links', value: String(s.links) },
+  { label: 'Questions naming a concept', value: String(s.questions) },
+];
+
+const checkConcepts = readTool({
+  name: 'check_concepts',
+  title: 'Check the concept links of live notes',
+  description:
+    'For every live note, or one (by slug): how many notes teach a concept, how many concepts, links and questions naming one the live rows hold, and which notes teach fewer concepts than their signed document declares (another live note teaches the concept, or the rows were never written). Run it after rebuild_concepts to see what it wrote.',
+  capability: 'content.read',
+  tier: 'read',
+  input: z.object({ topic: Slug.optional() }),
+  async run({ api }, input) {
+    const s = await conceptRows(api, input.topic);
+    return {
+      summary: s.behind.length ? `${s.behind.length} note${s.behind.length === 1 ? '' : 's'} teach fewer concepts than their document declares.` : `Every live note's concept rows match its document: ${s.homes} concepts, ${s.links} links.`,
+      view: {
+        kind: 'card',
+        title: s.behind.length ? 'Some concept links are missing' : 'Concept links match the notes',
+        tone: s.behind.length ? 'warn' : 'good',
+        facts: conceptFacts(s),
+        ...(s.behind.length ? { table: { columns: ['Note', 'Declared', 'Taught'], rows: s.behind.map((b) => [b.topic, String(b.declared), String(b.homes)]) } } : {}),
+      },
+      data: s,
+    };
+  },
+});
+
+const rebuildConcepts = writeTool({
+  name: 'rebuild_concepts',
+  title: 'Write the concept links of a note or all notes again',
+  description:
+    'For one live note (by its slug) or every live note: writes its concepts, links and the questions naming them again from the signed document, as a sign-off would. Needed only after SkillRx changes how links are read from a note (an engineer says when). Nothing a doctor signed changes; a note whose concept another live note teaches, or whose rewrite fails, keeps its old rows; check_concepts shows the result.',
+  capability: 'content.write',
+  tier: 'draft',
+  input: z.object({ topic: Slug.optional() }),
+  async prepare({ api }, input): Promise<PreparedChange> {
+    // Also refuses a note that is not live (404), before anything is proposed.
+    const s = await conceptRows(api, input.topic);
+    const what = input.topic ? `“${input.topic}”` : 'every live note';
+    return {
+      headline: `Write the concept links of ${what} again`,
+      facts: [{ label: 'Notes', value: input.topic ?? `all ${s.liveNotes}` }, ...conceptFacts(s), ...(s.behind.length ? [{ label: 'Teaching fewer concepts than declared', value: s.behind.map((b) => b.topic).join(', ') }] : [])],
+      impact: 'Each note is rewritten in its own short step, as a sign-off would write it. Doctors see the same links, or the corrected ones.',
+      warnings: [],
+      undo: 'Nothing to undo: the rows always follow the signed documents.',
+      steps: [{ method: 'POST', path: '/v1/admin/content/concepts/rebuild', body: input.topic ? { topic: input.topic } : {}, label: 'Write the concept links again' }],
+      after: { tool: 'check_concepts', args: input.topic ? { topic: input.topic } : {} },
+    };
+  },
+});
+
+export const SEARCH_TOOLS: AdminTool[] = [checkIndex, listRxReports, reindex, checkConcepts, rebuildConcepts];

@@ -1,6 +1,6 @@
 import { TopicDocument, type TopicDocumentInput } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { conceptCheck, conceptRows, LINE_MAX, lineAround, takenIssues } from './concepts';
+import { conceptCheck, conceptRows, LINE_MAX, lineAround, rowLine, takenIssues } from './concepts';
 
 /** A small note (fictional words): A teaches "alpha" in section One, links "beta" twice in two sections, Q names "alpha". */
 const doc = (change: (d: TopicDocumentInput) => void = () => undefined) => {
@@ -74,6 +74,40 @@ describe('the words around a link', () => {
     expect(lineAround(spaced, at, at + 4)).toContain('LINK');
     // At the start, nothing is cut before it.
     expect(lineAround(words, 0, 2).startsWith('w0 w1')).toBe(true);
+  });
+});
+
+describe('the line of a link in a table cell: its row read across (design thread, 14 Dec 2026)', () => {
+  it('a short row is read whole, cells joined with " · ", empty cells skipped', () => {
+    expect(rowLine(['Meningococcal', ' Ceftriaxone  2 g IV ', '', '7 days'], 1, 1, 12)).toBe('Meningococcal · Ceftriaxone 2 g IV · 7 days');
+  });
+
+  it('a long row keeps the linked cell whole and drops the cells farthest from it first, marked "…"', () => {
+    const cell = (n: number) => `c${n} ${'x'.repeat(30)}`;
+    const cells = Array.from({ length: 8 }, (_, i) => (i === 4 ? 'LINKED cell' : cell(i)));
+    const line = rowLine(cells, 4, 0, 6);
+    expect(line.length).toBeLessThanOrEqual(LINE_MAX);
+    expect(line).toContain(' · LINKED cell · ');
+    // The nearest neighbours stay whole; the farthest go; each side that lost cells says so at its end.
+    expect(line).toContain(cell(3));
+    expect(line).toContain(cell(5));
+    expect(line).not.toContain('c0 ');
+    expect(line).not.toContain('c7 ');
+    expect(line.startsWith('…')).toBe(true);
+    expect(line.endsWith('…')).toBe(true);
+  });
+
+  it('only the last cell kept on a side is cut, at a word, and the linked cell never', () => {
+    const words = (p: string) => Array.from({ length: 40 }, (_, i) => `${p}${i}`).join(' ');
+    const line = rowLine([words('l'), 'LINKED', words('r')], 1, 0, 6);
+    expect(line.length).toBeLessThanOrEqual(LINE_MAX);
+    expect(line).toMatch(/^…l\d+ .* · LINKED · r0 .*r\d+…$/);
+    // A cut keeps the words nearest the link: the left cell's last words, the right cell's first.
+    expect(line).toContain('l39 · LINKED · r0');
+    // A linked cell too long to stand whole is cut around the link like any other line.
+    const long = `${'a '.repeat(100)}LINK${' b'.repeat(100)}`;
+    const at = long.indexOf('LINK');
+    expect(rowLine(['x', long], 1, at, at + 4)).toBe(lineAround(long, at, at + 4));
   });
 });
 
