@@ -16,7 +16,7 @@ export type SearchState =
   | { state: 'looking' }
   | { state: 'offline' }
   | { state: 'failed' }
-  | { state: 'ready'; page: SearchPage; degraded: boolean; book: string | null; loadingMore: boolean; moreFailed: boolean };
+  | { state: 'ready'; key: string; page: SearchPage; degraded: boolean; book: string | null; loadingMore: boolean; moreFailed: boolean };
 
 /** Searches `query` in `scope` a moment after the doctor stops typing; `more()` loads the scope's next page. */
 export function useSearch(query: string, scope: SearchPick) {
@@ -45,7 +45,7 @@ export function useSearch(query: string, scope: SearchPick) {
           if (!live) return;
           asked.current = key;
           const page = pageOf(r, scope);
-          setS(page.unavailable && !page.rows.length ? { state: 'failed' } : { state: 'ready', page, degraded: r.degraded, book: r.book, loadingMore: false, moreFailed: false });
+          setS(page.unavailable && !page.rows.length ? { state: 'failed' } : { state: 'ready', key, page, degraded: r.degraded, book: r.book, loadingMore: false, moreFailed: false });
         })
         .catch(() => live && setS({ state: online ? 'failed' : 'offline' }));
     }, WAIT);
@@ -56,15 +56,16 @@ export function useSearch(query: string, scope: SearchPick) {
   }, [client, words, scope, online, attempt]);
 
   const more = useCallback(() => {
-    if (s.state !== 'ready' || !s.page.next || s.loadingMore) return;
     const key = `${scope}:${words}`;
+    // The list on screen answers older words (she typed on): its cursor is not this search's (review M1).
+    if (s.state !== 'ready' || !s.page.next || s.loadingMore || s.key !== key) return;
     const cursor = s.page.next;
     setS({ ...s, loadingMore: true, moreFailed: false });
     client.search
       .search({ q: words, scope, cursor })
       .then((r) => {
         if (asked.current !== key) return;
-        setS((was) => (was.state === 'ready' ? { ...was, page: morePage(was.page, pageOf(r, scope)), loadingMore: false } : was));
+        setS((was) => (was.state === 'ready' && was.key === key ? { ...was, page: morePage(was.page, pageOf(r, scope)), loadingMore: false } : was));
       })
       .catch(() => asked.current === key && setS((was) => (was.state === 'ready' ? { ...was, loadingMore: false, moreFailed: true } : was)));
   }, [client, s, scope, words]);

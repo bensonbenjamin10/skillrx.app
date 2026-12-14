@@ -48,7 +48,7 @@ export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetr
     return (
       <View style={styles.card}>
         <Text style={styles.cardHead}>{`Nothing in your ${scope === 'saved' ? 'saved items' : scope === 'questions' ? 'questions' : 'notes'} for “${words}”`}</Text>
-        <Text style={styles.cardBody}>{scope === 'saved' ? 'Nothing you saved mentions it. Try All.' : 'Your notes don’t mention it. Check the spelling, or try a wider word.'}</Text>
+        <Text style={styles.cardBody}>{scope === 'saved' ? 'Nothing you saved mentions it. Try All.' : scope === 'questions' ? 'No question mentions it. Check the spelling, or try Notes.' : 'Your notes don’t mention it. Check the spelling, or try a wider word.'}</Text>
         <Button variant="secondary" label="Clear search" onPress={onClear} />
       </View>
     );

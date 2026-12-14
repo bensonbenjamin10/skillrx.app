@@ -1,4 +1,4 @@
-import { color, font, space, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SCOPE_LABEL, SEARCH_SCOPES, type SearchPick } from './model';
@@ -30,7 +30,7 @@ export function ScopeChips({ scope, onPick }: { scope: SearchPick; onPick: (s: S
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: space.lg, borderRadius: 22, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
+  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: space.lg, borderRadius: radius.pill, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
   on: { backgroundColor: color.ink, borderColor: color.ink },
   pressed: { opacity: 0.7 },
   text: { fontFamily: font.ui, fontSize: type.label.size, color: color.ink },

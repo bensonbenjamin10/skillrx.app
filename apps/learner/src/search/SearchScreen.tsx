@@ -18,6 +18,7 @@ import { RecentList } from './RecentList';
 import { ScopeChips } from './ScopeChips';
 import { SearchBody } from './SearchBody';
 import { SearchOpen } from './SearchOpen';
+import { takeWords } from './handoff';
 import { useRecent } from './useRecent';
 import { useSearch } from './useSearch';
 
@@ -28,15 +29,15 @@ const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', para
 
 /**
  * Search (boards SearchStartPhone, SearchResultsPhone/Portrait/Tablet/Web, SearchAskStates): her words in every note
- * she can read, in All, Notes, Questions or Saved. The words and the chip are the page's URL (/search?q=…&scope=notes).
+ * she can read, in All, Notes, Questions or Saved. The words and the chip are the page's URL (/search?scope=notes; the words are kept out of it).
  * A note result opens the section beside the results on two columns, over them on an upright tablet, and the note
  * itself on a phone. Rx's short answer and "Ask Rx a follow-up" wait for Benson's choice (design ask-rx-from-search).
  */
 export function SearchScreen() {
-  const params = useLocalSearchParams<{ q?: string; scope?: string }>();
+  const params = useLocalSearchParams<{ scope?: string }>();
   const scope = scopeFrom(params.scope);
-  const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '');
-  const [focused, setFocused] = useState(!params.q);
+  const [query, setQuery] = useState(takeWords);
+  const [focused, setFocused] = useState(false);
   const [opened, setOpened] = useState<SearchRow | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
@@ -46,13 +47,13 @@ export function SearchScreen() {
   const online = useOnline();
   const recent = useRecent();
   const { search, words, more, retry } = useSearch(query, scope);
-  usePageTitle(words ? `Search: ${words}` : 'Search');
-
-  // The words she searched stay in the URL, so Back, a reload and a shared link come back to them.
+  // The words stay out of the URL and the title (the contract's rule: they never sit in logs or history).
+  usePageTitle('Search');
+  // Opened with no words: the field is ready for them (board SearchStartPhone).
   useEffect(() => {
-    const t = setTimeout(() => router.setParams({ q: words || undefined }), 400);
-    return () => clearTimeout(t);
-  }, [words]);
+    if (!query) field.current?.focus();
+    // Only on opening.
+  }, []);
   // A new search chooses afresh.
   useEffect(() => setPick(null), [words, scope]);
 
@@ -121,7 +122,7 @@ export function SearchScreen() {
             <ScopeChips scope={scope} onPick={setScope} />
           </View>
         }
-        aside={two && !start ? chosen ? <View style={styles.pane}>{opener(chosen)}</View> : <View /> : undefined}
+        aside={two ? !start && chosen ? <View style={styles.pane}>{opener(chosen)}</View> : <View /> : undefined}
         overlay={<Toast text={removal.toast?.text ?? null} action={removal.toast?.action} onDone={() => setToast(null)} />}
       >
         {start ? (
@@ -170,5 +171,5 @@ const styles = StyleSheet.create({
   field: { flex: 1, minWidth: 0 },
   start: { gap: space.lg },
   strip: { padding: space.md, borderRadius: radius.md, backgroundColor: color.amberTint, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.amberText },
-  pane: { flexShrink: 1, minHeight: 0, backgroundColor: readerTheme.paper.page, borderWidth: 1, borderColor: color.border, borderRadius: 20, padding: space.xxl },
+  pane: { flexShrink: 1, minHeight: 0, backgroundColor: readerTheme.paper.page, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl },
 });

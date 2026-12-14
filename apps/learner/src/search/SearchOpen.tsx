@@ -22,7 +22,10 @@ interface Props {
  * section beside Open in note. The words scroll; the foot stays in view.
  */
 export function SearchOpen({ row, onOpen, onSave }: Props) {
-  const { topic, failed, retry } = useSavedTopic(row.slug);
+  const read = useSavedTopic(row.slug);
+  // Another note's words never stand in for this one's while it loads (review M2).
+  const topic = read.topic?.topic.slug === row.slug ? read.topic : null;
+  const { failed, retry } = read;
   const section = topic && row.block ? sectionAt(topic.blocks, row.block, topic.topic.title) : null;
   const target: SaveTarget | null = section && row.block ? { topic: { slug: row.slug, title: row.topicTitle }, block: row.block, section } : null;
   return (

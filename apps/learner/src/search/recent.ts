@@ -9,7 +9,8 @@ export interface RecentHeld {
 
 /** `words` put first, an older entry with the same words (any case) dropped, the list cut to `RECENT_MAX`. */
 export function withRecent(list: readonly string[], words: string): string[] {
-  const w = words.trim();
+  // Six searches stay well inside the device store's 2 KB (review L8).
+  const w = words.trim().slice(0, 100);
   if (w.length < 2) return [...list];
   const key = w.toLowerCase();
   return [w, ...list.filter((x) => x.toLowerCase() !== key)].slice(0, RECENT_MAX);
