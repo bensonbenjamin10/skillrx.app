@@ -20,6 +20,9 @@ This page is the authoring guide; where it and the contract disagree, the contra
 | `content.topic_versions` | `version` (per topic, from 1), `status` (`draft` · `published` · `discarded`), `document` (jsonb, the validated import document), `content_hash`, provenance (`source_book_slug/title/short_label`, `source_edition`, `source_chapter_number/title`, `source_page_from/to`, `drafting_model`, `drafted_at`, `review_model`), `edited_by`, sign-off (`signed_off_by`, `reviewer_display`, `sign_off_note`, `signed_off_at`, `self_reviewed`), `withdrawn_at`, `withdraw_reason`, the summary (`meta`, `outline`, `checks`) | At most one `draft` per topic (partial unique index). A `published` row must carry its sign-off, `self_reviewed` included (check constraint) and is never edited again, except to record a withdrawal. Discarded drafts are kept so version numbers and the audit trail stay unambiguous. |
 | `content.media` | `id` (ours, for good), `kind` (`image` · `video`), `status` (`ready` · `processing` · `unavailable`), `sha256` (unique: the original file's), `width`, `height`, `bytes`, `content_type`, `variants` (jsonb `[{width, height, bytes}]`), `provenance` (the MediaSource it was imported under), `provider`, `provider_ref`, `created_by` | The media library (ADR-0008 §4, R1-28). An id never changes its file: the same file again is a retry, another file is `CONFLICT`. A note pins an image by `asset {sha256, width, height}`, so a signed-off picture cannot change behind its pin. Bytes live in the media bucket (`OBJECT_STORE`, the `ObjectStoragePort` of ADR-0001/0008; S3-compatible: a Railway bucket on staging, R2 or S3 by env only), keys `media/<sha256>/original` and `media/<sha256>/<width>.webp`. Migration `0025`. |
 | `content.search_passages` | `topic_id`, `version_id` (the live version), `book_id`, `kind` (`block` · `question`), `anchor_id`, `part`, `seq`, `block_type`, `title`, `section`, `section_id`, `text`, `page_from/to`, `segments`, `topic_segments`, `text_hash`, `tsv` (generated), `embedding vector(768)`, `embed_model`, `embedded_at`, `embed_failures` | The search index (ADR-0014): see "Search index" below. Migrations `0030` (custom: `CREATE EXTENSION IF NOT EXISTS vector`, the one allowlisted non-generated migration), `0031`, `0035` (`section_id`) and `0040` (`topic_segments`). |
+| `content.concept_homes` | `slug` (the key), `topic_id`, `version_id`, `book_id`, `block_id`, `section`, `name`, `definition` (jsonb spans) | Where each concept is taught: the live note that declares it (R1-20, ADR-0025). The slug is the key, so two live notes never teach one concept. Migration `0048`, with the two below. |
+| `content.concept_links` | `topic_id`, `version_id`, `book_id`, `slug`, `block_id`, `part`, `section_id`, `section`, `line` (≤ 160 characters around the link), `seq`, `segments`, `topic_segments` | Each place a live note links a concept. `segments` and `topic_segments` as `search_passages`, so places and backlinks follow her depth. |
+| `content.concept_questions` | `topic_id`, `version_id`, `slug`, `question_id` | The questions of live notes that name a concept (`Question.concepts`): her record on a concept is read from them. |
 | `content.audit` | `at`, `actor_id` (the admin's doctor id), `action`, `target` (`topic:<slug>`, `book:<slug>`, `book:<slug>/chapter:<n>`), `version`, `detail` (jsonb), `trace_id` | Written in the same transaction as the change. `ops` owns the platform audit log (`ops.md`); until it exists, each context keeps its own, readable through its own route. |
 
 Migrations `0003`, `0004` (short label, chapter provenance, self-review, credentials) and `0005` (the composite live-version
@@ -135,7 +138,7 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 
 | Route | Who | Does |
 | --- | --- | --- |
-| `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards. Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
+| `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards, and `concepts` (the concepts it links or declares that have a live home; see "Concepts"). Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
 | `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks, `reviewedBy` and `reviewedAt` from the live version's sign-off, `liveSince`: the topic's first sign-off since it was last withdrawn, which a revision does not move, so the planner knows how long a note has been there to read), each chapter with its `part`. Empty chapters left out. |
 | `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
@@ -377,8 +380,8 @@ A complete, valid example using every text block type (fictional, not medical co
 
 Wherever a block says *rich*, give either a plain string or a list of spans:
 `[{ "text": "Fever above " }, { "text": "38.3 °C", "bold": true }, { "text": "adult Still's", "concept": "adult-onset-stills", "italic": true }]`.
-`bold` and `italic` are `true` or left out. `concept` is a concept slug from the curriculum map (the peek card,
-R1-20); link sparingly, only what is worth a detour. Two more links (v2): `go` is a place in this note
+`bold` and `italic` are `true` or left out. `concept` links a concept by its slug (the peek card, R1-20; see
+"Concepts" below); link sparingly, only what is worth a detour. Two more links (v2): `go` is a place in this note
 (`{ "block": "b-duke", "part": "r-major-1" }`: "see the Duke table"), and `play` is a range of a video block in this
 note (`{ "block": "b-murmur", "chapter": "c-early" }` or `{ "block": "b-murmur", "from": 40, "to": 70 }`, seconds). A
 span has at most one of `concept`, `go` and `play`; both must resolve in the document. No HTML or Markdown.
@@ -497,6 +500,43 @@ end of that path); the tree has no loops and every node can be reached from the 
 }
 ```
 
+A question may name the concepts it tests: `"concepts": ["slug", …]` (optional, 1 to 5, each once). A doctor's record
+on a concept (R1-20b) is read from her counted answers to the questions of live notes that name it.
+
+### Concepts (R1-20, ADR-0025)
+
+A concept is declared by the note that teaches it, in the optional top-level list
+`"concepts": [{ "slug": "adult-onset-stills", "name": "Adult-onset Still's disease", "definition": rich, "block": "b-stills" }]`
+(1 to 30; leave the key out when there are none). The doctor who signs the note off signs its definitions with it.
+`definition`: words with `bold` and `italic` only, at most 200 characters, read whole in the peek. `block`: the block of
+this note that teaches it ("Open in note" lands there), one every depth reads (no `segments`), not a media slot.
+
+Any note links a declared concept by a span's `concept`, only inside its blocks (a question names concepts in its
+`concepts`; a card shows no links). Links are sparse: at most two concept spans in one part (a paragraph, a table row,
+a list item) and a concept once per section as one doctor reads it (two links in blocks no depth shows together do
+not count against each other).
+
+A concept has one live home. Sign-off refuses a note that declares a concept another live note teaches
+(`VALIDATION_FAILED` at `concepts.N.slug`, "already taught in …"), checked before the lock and again by the key of
+`concept_homes` inside the publish transaction, so two sign-offs at once cannot both win (`CONTENT_CONCEPT_TAKEN`).
+A link to a concept that no live note teaches is allowed: it reads as plain text until its home goes live (validate
+and the draft list it as "not yet defined"). A draft that stops declaring a concept its live version teaches is shown
+with how many other live notes link it ("Concepts given up"): their links turn to plain text at its sign-off. The admin
+connector shows all of this on `validate_topic`, `get_topic_draft` and the `publish_topic` card, which refuses a taken
+concept before the card is made (`MCP_CONCEPT_TAKEN`); `get_topic_live` shows what the live note teaches and the
+concepts it links that are taught elsewhere. The rows are derived once, at sign-off: a change to how they are derived
+needs a rebuild from the live documents, which R1-20c adds before spans go into live notes (review M1).
+
+The rows are written from the signed document inside the publish transaction (`CONTENT_CONCEPTS_WRITTEN`), replaced
+at the next sign-off and deleted at withdrawal, so a withdrawn home's concept reads as plain text everywhere. The note
+read `GET /v1/topics/:slug` carries `concepts`: every concept the note links or declares that has a live home, with its
+name, definition and home (`topic`, `title`, `section`: the level-1 heading above the block, `block`) and `here` (its
+home is this note). It is the same for every doctor; her standing on each comes with her topic state (R1-20b).
+
+**Release order (review M5):** a learner build before the one that draws links underlines a `concept` span in teal.
+Spans go into live notes only once the build that draws links is the one doctors run (staging: once the main build's
+link work is live there). Declarations and `Question.concepts` change nothing on screen and may go in first.
+
 ### Cards
 
 `{ "id": "c-…", "front": rich, "back": rich, "sourceBlockId": "b-…", "sourcePart"?: "r-…", "kind": "auto" | "manual" }`.
@@ -540,6 +580,8 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
     it): its row reads "Also called …" until it is next imported. They are part
     of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
     moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
+11. Concepts (R1-20): see "Concepts" above (declared block, definition, links only in blocks and sparse, a concept named
+    once per question). A concept another live note teaches is refused at sign-off, not at import.
 
 ### Additive fields
 

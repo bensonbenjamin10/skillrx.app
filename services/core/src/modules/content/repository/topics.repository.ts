@@ -9,6 +9,7 @@ import { summaryOf } from '../domain/version-summary';
 import type { TopicRecord, TopicState, VersionRecord, VersionStatus } from '../domain/model';
 import { writeAudit, type Tx } from './audit.repository';
 import { indexLiveVersion, unindexTopic } from './search-index.repository';
+import { dropConcepts, writeConcepts } from './concepts.repository';
 import type { Actor, LiveTopic, MutateResult, NoteFacts, SavedAsk, SavedFact, Topics } from './topics';
 
 type Q = DbHandle['db'] | Tx;
@@ -237,7 +238,7 @@ export class DrizzleTopics implements Topics {
       case 'discardDraft':
         await tx.update(topicVersions).set({ status: 'discarded', updatedAt: now }).where(eq(topicVersions.id, draft!.id));
         break;
-      case 'publish':
+      case 'publish': {
         await tx
           .update(topicVersions)
           .set({
@@ -251,13 +252,17 @@ export class DrizzleTopics implements Topics {
           })
           .where(eq(topicVersions.id, draft!.id));
         await setTopic({ liveVersionId: draft!.id, withdrawnAt: null, chapterId: d.placement.chapterId, sortOrder: d.placement.sortOrder });
-        // The search index changes with the live version, in the same transaction (ADR-0014).
-        await indexLiveVersion(tx, t.id, draft!.id, d.placement.chapterId, (await this.documentIn(tx, draft!.id))!, now);
+        // The search index and the concept rows change with the live version, in the same transaction (ADR-0014, ADR-0025).
+        const doc = (await this.documentIn(tx, draft!.id))!;
+        await indexLiveVersion(tx, t.id, draft!.id, d.placement.chapterId, doc, now);
+        await writeConcepts(tx, t.id, draft!.id, d.placement.chapterId, doc);
         break;
+      }
       case 'withdraw':
         await tx.update(topicVersions).set({ withdrawnAt: now, withdrawReason: d.reason, updatedAt: now }).where(eq(topicVersions.id, t.liveVersionId!));
         await setTopic({ liveVersionId: null, withdrawnAt: now });
         await unindexTopic(tx, t.id);
+        await dropConcepts(tx, t.id);
         break;
     }
     await writeAudit(tx, actor, { action: d.audit.action, target: `topic:${t.slug}`, version: d.audit.version, detail: d.audit.detail }, now);
