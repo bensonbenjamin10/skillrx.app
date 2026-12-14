@@ -1,11 +1,14 @@
 import { Body, Controller, Get, Headers, Inject, Param, Put, Res, UseGuards } from '@nestjs/common';
-import { type InkChangeResponse, type InkResponse, type InkSummaryResponse, routes } from '@skillrx/contracts';
+import { type InkChangeResponse, InkResponse, InkStroke, type InkSummaryResponse, routes } from '@skillrx/contracts';
+import { z } from 'zod';
 import type { FastifyReply } from 'fastify';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { InkService } from '../service/ink.service';
 
 const r = routes.ink;
+/** The list as served: the strict stroke, not the lenient one older apps read with (L7). */
+const Served = InkResponse.extend({ strokes: z.array(InkStroke) });
 
 /** A doctor's handwriting on a note (R1-24b): the list (with its ETag), the counts for My marks, and one change. Meters nothing. */
 @Controller()
@@ -13,16 +16,19 @@ const r = routes.ink;
 export class InkController {
   constructor(@Inject(InkService) private readonly ink: InkService) {}
 
-  /** `ETag` with `Cache-Control: private, no-cache`; 304 and no body when the app's copy is current. */
+  /**
+   * `ETag` with `Cache-Control: private, no-cache`; 304 and no body when the app's copy is current (weak comparison).
+   * Parsed strictly: a stroke this server built that breaks the contract is a 500 here, not a stroke silently dropped.
+   */
   @Get(r.list.path)
   async list(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Headers('if-none-match') seen: string | undefined, @Res({ passthrough: true }) reply: FastifyReply): Promise<InkResponse | undefined> {
-    const { etag, body } = await this.ink.list(doctorId, parseParams(r.list.params, params).slug);
+    const { etag, body } = await this.ink.list(doctorId, parseParams(r.list.params, params).slug, seen);
     reply.header('etag', etag).header('cache-control', 'private, no-cache');
-    if (seen && seen.split(',').some((t) => t.trim() === etag)) {
+    if (!body) {
       reply.code(304);
       return undefined;
     }
-    return r.list.response.parse(body);
+    return Served.parse(body);
   }
 
   @Get(r.summary.path)

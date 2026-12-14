@@ -221,4 +221,40 @@ describe('Ink (R1-24b): a doctor writes on a note, undoes and redoes, erases, an
     await sql`delete from learning.ink_strokes where change_id = ${fill}`;
     await sql`delete from learning.ink_changes where id = ${fill}`;
   });
+
+  it('11. lists read while she writes never carry an ETag ahead of their ink; a weakened tag and * answer 304 too', async () => {
+    const path = I.list.path.replace(':slug', slug);
+    const before = (await list(ravi.tok)).json;
+    for (const h of [`W/"${before.rev}.${before.liveVersion}.b1"`, '*']) expect((await call('GET', path, undefined, ravi.tok, { 'if-none-match': h })).status).toBe(304);
+    let writing = true;
+    const writer = (async () => {
+      for (let i = 0; i < 12; i++) expect((await put(randomUUID(), { version: 3, step: 1, frame, add: [stroke()] }, ravi.tok)).json.dropped).toEqual([]);
+      writing = false;
+    })();
+    const seen: Json[] = [];
+    const reader = async () => {
+      while (writing) seen.push((await list(ravi.tok)).json);
+    };
+    await Promise.all([writer, reader(), reader(), reader()]);
+    expect(seen.length).toBeGreaterThan(0);
+    // Each change adds one stroke and one to the counter: a list never counts more changes than the strokes it shows.
+    for (const l of seen) expect(l.rev - before.rev).toBeLessThanOrEqual(l.strokes.length - before.strokes.length);
+  });
+
+  it('12. the weighted guard stops a flood of ids, and ids not seen yet are kept up to 3,000 a note', async () => {
+    const mira = await signIn(`+91945${run.slice(1)}`);
+    const ids = () => Array.from({ length: 3000 }, () => randomUUID());
+    const first = randomUUID();
+    const sent = [await put(first, { version: 3, step: 1, erase: ids() }, mira.tok)];
+    while (sent.length < 15 && sent.at(-1)!.status === 200) sent.push(await put(randomUUID(), { version: 3, step: 1, erase: ids() }, mira.tok));
+    // 30,100 a change against a burst of 300,000 refilled at 500 a second: the 10th or 11th is refused.
+    const refused = sent.at(-1)!;
+    expect([sent.length, refused.status, code(refused), refused.json.error.retryAfterSeconds]).toEqual([expect.toSatisfy((n: number) => n === 10 || n === 11), 429, 'RATE_LIMITED', 60]);
+    expect(sent[0]!.json.dropped).toEqual([]);
+    expect(sent[1]!.json.dropped.length).toBe(3000);
+    expect(sent[1]!.json.dropped.every((d: Json) => d.why === 'notFound')).toBe(true);
+    expect((await sql`select count(*)::int as n from learning.ink_items where doctor_id = ${mira.id}`)[0]!.n).toBe(3000);
+    // An Undo of a change the server holds is never limited.
+    expect((await put(first, { step: 2, applied: false }, mira.tok)).status).toBe(200);
+  });
 });

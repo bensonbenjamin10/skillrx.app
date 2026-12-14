@@ -1,10 +1,12 @@
 import type { InkChangeBody } from '@skillrx/contracts';
-import type { Dropped, InkState, JudgedChange, StoredChange, StoredItem, StoredStroke } from '../domain/ink';
+import type { Dropped, InkState, JudgedChange, StoredChange, StoredItem, StrokeHead } from '../domain/ink';
 
-/** Everything of a doctor's ink on one note: strokes (cleared ones too), the changes that touch it, their items. */
+/**
+ * What the list needs of a doctor's ink on one note: her strokes there without their points (cleared ones too), the
+ * erase and keep items that name them, and the changes those come from. Hide items and ids not seen yet are not read.
+ */
 export interface InkNote {
-  rev: number;
-  strokes: StoredStroke[];
+  strokes: StrokeHead[];
   changes: Map<string, StoredChange>;
   items: StoredItem[];
 }
@@ -33,7 +35,11 @@ export type InkSendResult = { kind: 'conflict' } | { kind: 'stale' | 'done'; cha
  * when it is written. Only InkService injects it.
  */
 export interface Ink {
+  /** Her ink counter on the note, bumped by every change written (0 before any). Read before the rest (M1). */
+  rev(doctorId: string, topicSlug: string): Promise<number>;
   note(doctorId: string, topicSlug: string): Promise<InkNote>;
+  /** The points of her strokes among `ids` that still hold them, by id. */
+  points(doctorId: string, ids: readonly string[]): Promise<Map<string, string>>;
   /** Her strokes among `ids`, by id: the note and block each is on (to ask content for the blocks a keep needs). */
   strokesOf(doctorId: string, ids: readonly string[]): Promise<Map<string, { topicSlug: string; block: string }>>;
   change(doctorId: string, changeId: string): Promise<StoredChange | null>;

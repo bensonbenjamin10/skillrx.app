@@ -7,6 +7,21 @@ import { decodeInkPoints, encodeInkPoints, INK_CHANGE_POINTS_MAX, INK_POINTS_SHO
 
 /** Most strokes kept with their points per note per doctor, shown or not (N-H1); the rest are cleared when erased. */
 export const INK_STROKES_STORED_MAX = 3000;
+/**
+ * Most erase and hide ids per note that name nothing of hers yet (kept so a stroke that arrives later stays erased).
+ * Past it such an id drops with `notFound`; part 5's compaction ages them out after 30 days.
+ */
+export const INK_PENDING_MAX = 3000;
+
+/**
+ * The guard's weights (the contract's): a change costs 100, each id it names 10, each point it adds 1; 30,000 a minute
+ * with a burst of 300,000. Charged on a change's first send only.
+ */
+export const INK_COST = { change: 100, id: 10, point: 1, perMinute: 30_000, burst: 300_000 } as const;
+
+/** What one change costs against the guard, given the points its strokes add. */
+export const inkChangeCost = (body: InkChangeBody, points: number): number =>
+  INK_COST.change + INK_COST.id * ((body.add?.length ?? 0) + (body.erase?.length ?? 0) + (body.hide?.length ?? 0) + (body.keep?.length ?? 0)) + INK_COST.point * points;
 
 export interface StoredStroke {
   id: string;
@@ -58,8 +73,11 @@ export interface Anchor {
   print: string;
 }
 
-export interface Shown {
-  stroke: StoredStroke & { points: string };
+/** A stored stroke as the list first reads it: without its points (fetched for the strokes that show only, M2). */
+export type StrokeHead = Omit<StoredStroke, 'points'> & { cleared: boolean };
+
+export interface Shown<S extends StrokeHead = StrokeHead> {
+  stroke: S;
   anchor: Anchor;
 }
 
@@ -68,10 +86,10 @@ const appliedItems = (items: readonly StoredItem[], changes: ReadonlyMap<string,
 
 /**
  * The strokes that show (H3a, b; order-free): the change that added it is applied, and no applied change erases it.
- * A cleared stroke never shows. Its anchor is the applied keep with the highest version (ties: the change made last),
- * else where it was written (N-M1).
+ * A cleared stroke never shows. Its anchor is the highest version among where it was written and its applied keeps
+ * (ties: the change made last; one version has one print for a block, N-M1).
  */
-export function shownInk(strokes: readonly StoredStroke[], changes: ReadonlyMap<string, StoredChange>, items: readonly StoredItem[]): Shown[] {
+export function shownInk<S extends StrokeHead>(strokes: readonly S[], changes: ReadonlyMap<string, StoredChange>, items: readonly StoredItem[]): Shown<S>[] {
   const erased = new Set(appliedItems(items, changes, 'erase').map((i) => i.targetId));
   const keeps = new Map<string, { anchor: Anchor; at: number }>();
   for (const k of appliedItems(items, changes, 'keep')) {
@@ -79,9 +97,11 @@ export function shownInk(strokes: readonly StoredStroke[], changes: ReadonlyMap<
     const was = keeps.get(k.targetId);
     if (!was || k.version! > was.anchor.version || (k.version === was.anchor.version && at > was.at)) keeps.set(k.targetId, { anchor: { version: k.version!, print: k.print! }, at });
   }
-  return strokes.flatMap((s) =>
-    s.points !== null && changes.get(s.changeId)?.applied && !erased.has(s.id) ? [{ stroke: s as StoredStroke & { points: string }, anchor: keeps.get(s.id)?.anchor ?? { version: s.topicVersion, print: s.blockPrint } }] : [],
-  );
+  return strokes.flatMap((s) => {
+    if (s.cleared || !changes.get(s.changeId)?.applied || erased.has(s.id)) return [];
+    const kept = keeps.get(s.id)?.anchor;
+    return [{ stroke: s, anchor: kept && kept.version >= s.topicVersion ? kept : { version: s.topicVersion, print: s.blockPrint } }];
+  });
 }
 
 /** Highlights an applied change hid (one eraser sweep over ink and words is one change, one Undo: H6). */
@@ -109,6 +129,8 @@ export interface InkState {
   shown: { strokes: number; points: number };
   /** Her strokes on this note that still hold points (N-H1). */
   stored: number;
+  /** Erase and hide ids on this note that name no stroke or highlight of hers yet. */
+  pending: number;
   /** Ids of strokes she has on any note (a stroke id added twice is `already`). */
   strokeIds: ReadonlySet<string>;
   /** Her strokes and highlights among the ids named, by id: the note each is on. */
@@ -129,7 +151,7 @@ const PICTURES = new Set(['image', 'labelled-image']);
  * A change's first arrival (never again: a replay answers its stored outcome). Strokes in order: `noteChanged` (the
  * version was never published), `already`, `place`, `space`, `invalid` (points, or past the change's points), `limit`
  * (the note's shown strokes or points, or its stored strokes). Erase and hide name ids of hers on this note or not seen
- * yet; one on another note is `notFound`. A keep names a stroke of hers on this note whose block the version has.
+ * yet; one on another note is `notFound`, and so is one not seen yet once the note holds INK_PENDING_MAX of those. A keep names a stroke of hers on this note whose block the version has.
  * Points are stored as the codec spells them again (one spelling a stroke).
  */
 export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt, state: InkState, now: Date): JudgedChange {
@@ -140,6 +162,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
   const elsewhere = (id: string) => state.noteOf.has(id) && state.noteOf.get(id) !== body.topic;
   let { strokes, points } = state.shown;
   let stored = state.stored;
+  let pending = state.pending;
   let changePoints = 0;
   for (const s of body.add ?? []) {
     const block = at.blocks.get(s.block);
@@ -164,6 +187,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
   for (const [kind, ids] of [['erase', body.erase], ['hide', body.hide]] as const)
     for (const id of ids ?? []) {
       if (elsewhere(id)) drop(id, 'notFound');
+      else if (!state.noteOf.has(id) && ++pending > INK_PENDING_MAX) drop(id, 'notFound');
       else items.push({ changeId, targetId: id, kind, version: null, print: null });
     }
   for (const id of body.keep ?? []) {

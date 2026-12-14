@@ -4,18 +4,30 @@ import { INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, type InkChangeBody, type I
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { INK_PRINT_SCHEME, PlaceReadService } from '../../content';
-import { type BlocksAt, changeBodyKey, inkFits, judgeChange, type Shown, shownInk } from '../domain/ink';
-import { RateWindow } from '../domain/rate-window';
+import { type BlocksAt, changeBodyKey, INK_COST, inkChangeCost, inkFits, judgeChange, shownInk } from '../domain/ink';
+import { TokenBucket } from '../domain/token-bucket';
 import { INK, type Ink } from '../repository/ink';
-
-/** Changes one doctor may send in a minute before the weighted rate (part 5): a guard against a runaway app. */
-export const INK_CHANGES_PER_MINUTE = 240;
 
 const gone = () => new AppError('NOT_FOUND', 'This topic is not available.');
 const unique = <T>(xs: Iterable<T>): T[] => [...new Set(xs)];
 
 /** The list's ETag: her ink counter, the live version its `fits` were judged against, and the print scheme. */
 export const inkEtag = (rev: number, liveVersion: number): string => `"${rev}.${liveVersion}.${INK_PRINT_SCHEME}"`;
+
+/** If-None-Match by weak comparison (RFC 9110): `W/` is ignored (an edge that compresses weakens tags), `*` matches. */
+export const etagMatches = (header: string | undefined, etag: string): boolean =>
+  !!header && header.split(',').some((t) => {
+    const tag = t.trim();
+    return tag === '*' || tag.replace(/^W\//, '') === etag;
+  });
+
+/** The points a stroke's string adds: two varints a point, each ending on a byte under 0x80 (the format byte aside). */
+export const pointsIn = (text: string): number => {
+  const bytes = Buffer.from(text, 'base64url');
+  let ends = 0;
+  for (let i = 1; i < bytes.length; i++) if (bytes[i]! < 0x80) ends += 1;
+  return Math.ceil(ends / 2);
+};
 
 /**
  * A doctor's handwriting on a note (R1-24b, Pen plan v2.1). Ink is hers alone: Rx never writes it, nothing here is
@@ -24,17 +36,27 @@ export const inkEtag = (rev: number, liveVersion: number): string => `"${rev}.${
  */
 @Injectable()
 export class InkService {
-  private readonly writes = new RateWindow(INK_CHANGES_PER_MINUTE, 60_000);
+  private readonly writes = new TokenBucket(INK_COST.perMinute, INK_COST.burst);
 
   constructor(
     @Inject(INK) private readonly ink: Ink,
     @Inject(PlaceReadService) private readonly notes: PlaceReadService,
   ) {}
 
-  /** Her strokes that show on the live note, each judged against it; 404 when the note is not live. */
-  async list(doctorId: string, slug: string): Promise<{ etag: string; body: InkResponse }> {
-    const { rev, liveVersion, shown, fits, frames } = await this.view(doctorId, slug);
-    const strokes = shown.map(({ stroke: s, anchor }, i) => ({
+  /**
+   * Her strokes that show on the live note, each judged against it; 404 when the note is not live. `body` is null when
+   * `seen` (If-None-Match) holds the ETag: that answer reads her counter and the note's versions only (M2).
+   */
+  async list(doctorId: string, slug: string, seen?: string): Promise<{ etag: string; body: InkResponse | null }> {
+    const rev = await this.ink.rev(doctorId, slug);
+    const now = await this.notes.inkBlocks(slug, []);
+    if (!now || now.liveVersion === null) throw gone();
+    const etag = inkEtag(rev, now.liveVersion);
+    if (etagMatches(seen, etag)) return { etag, body: null };
+    const { liveVersion, shown: heads, fits: judged, frames } = await this.view(doctorId, slug);
+    const points = await this.ink.points(doctorId, heads.map((s) => s.stroke.id));
+    const kept = heads.flatMap((s, i) => (points.has(s.stroke.id) ? [{ ...s, points: points.get(s.stroke.id)!, fits: judged[i]! }] : []));
+    const strokes = kept.map(({ stroke: s, anchor, points, fits }) => ({
       id: s.id,
       block: s.block,
       section: s.section,
@@ -43,20 +65,21 @@ export class InkService {
       colour: s.colour,
       size: s.size,
       space: s.space,
-      points: s.points,
+      points,
       frame: s.changeId,
       version: anchor.version,
-      fits: fits[i]!,
+      fits,
       at: s.createdAt.toISOString(),
     }));
-    const used = { strokes: shown.length, points: shown.reduce((n, s) => n + s.stroke.pointCount, 0) };
+    const used = { strokes: kept.length, points: kept.reduce((n, s) => n + s.stroke.pointCount, 0) };
     const body = { topic: slug, rev, liveVersion, limit: { strokes: INK_STROKES_SHOWN_MAX, points: INK_POINTS_SHOWN_MAX }, used, frames, strokes };
-    return { etag: inkEtag(rev, liveVersion), body };
+    return { etag, body };
   }
 
   /** For "My marks": per block with ink, the strokes that show and how many are dimmed. Typed notes come with part 6. */
   async summary(doctorId: string, slug: string): Promise<InkSummaryResponse> {
-    const { rev, shown, fits } = await this.view(doctorId, slug);
+    const rev = await this.ink.rev(doctorId, slug);
+    const { shown, fits } = await this.view(doctorId, slug);
     const blocks = new Map<string, { block: string; section: string; strokes: number; dimmed: number }>();
     shown.forEach(({ stroke: s }, i) => {
       const b = blocks.get(s.block) ?? { block: s.block, section: s.section, strokes: 0, dimmed: 0 };
@@ -69,13 +92,13 @@ export class InkService {
 
   /**
    * Apply, undo or redo one change. Its first arrival is judged and kept; later sends only move `step` and `applied`.
-   * The first send of an id counts against the minute; an Undo or Redo of a change held here never does.
+   * The first send of an id is charged to the weighted guard; an Undo or Redo of a change held here never is.
    */
   async change(doctorId: string, changeId: string, body: InkChangeBody, now = new Date()): Promise<InkChangeResponse> {
     const key = changeBodyKey(body);
     const bodyHash = key ? createHash('sha256').update(key).digest('hex') : null;
     const held = await this.ink.change(doctorId, changeId);
-    if (!held) this.guard(doctorId, now);
+    if (!held) this.guard(doctorId, inkChangeCost(body, (body.add ?? []).reduce((n, a) => n + pointsIn(a.points), 0)), now);
     let at: BlocksAt = { known: false, blocks: new Map() };
     if (bodyHash && !held?.bodyHash && (!held || body.step > held.step)) {
       const kept = await this.ink.strokesOf(doctorId, body.keep ?? []);
@@ -108,10 +131,10 @@ export class InkService {
     return { applied: r.change.applied, step: r.change.step, rev: r.rev, dropped };
   }
 
-  /** What shows on the live note, with `fits` per stroke and the frames of the changes that added them. */
+  /** What shows on the live note (without points), with `fits` per stroke and the frames of the changes that added them. */
   private async view(doctorId: string, slug: string) {
     const note = await this.ink.note(doctorId, slug);
-    const shown: Shown[] = shownInk(note.strokes, note.changes, note.items);
+    const shown = shownInk(note.strokes, note.changes, note.items);
     const live = await this.notes.inkBlocks(slug, unique(shown.map((s) => s.stroke.block)));
     if (!live || live.liveVersion === null) throw gone();
     const fits = shown.map((s) => inkFits(s.anchor, live.blocks.get(s.stroke.block)?.print));
@@ -119,12 +142,12 @@ export class InkService {
       const frame = note.changes.get(id)?.frame;
       return frame ? [{ id, ...frame }] : [];
     });
-    return { rev: note.rev, liveVersion: live.liveVersion, shown, fits, frames };
+    return { liveVersion: live.liveVersion, shown, fits, frames };
   }
 
-  private guard(doctorId: string, now: Date): void {
-    if (this.writes.take(doctorId, now.getTime())) return;
-    log.warn('LEARNING_INK_RATE_LIMITED', 'too many ink changes in a minute');
-    throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.');
+  private guard(doctorId: string, cost: number, now: Date): void {
+    if (this.writes.take(doctorId, cost, now.getTime())) return;
+    log.warn('LEARNING_INK_RATE_LIMITED', 'too much ink in a minute', { cost });
+    throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.', undefined, { retryAfterSeconds: 60 });
   }
 }

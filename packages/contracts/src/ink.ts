@@ -45,8 +45,9 @@ export const InkTool = z.enum(INK_TOOLS);
 export type InkTool = z.infer<typeof InkTool>;
 
 /**
- * Where a stroke's numbers are measured. `box`: shares of a picture's drawn frame (not its title or caption), in
- * ten-thousandths; only on `image` and `labelled-image`, so ink on a picture scales with it. `px`: tenths of a px
+ * Where a stroke's numbers are measured. `box`: shares of a picture's drawn frame (not its title, caption, credit or
+ * legend: ink may not start there), in ten-thousandths, with a twentieth of a margin; only on `image` and
+ * `labelled-image`, so ink on a picture scales with it. `px`: tenths of a px
  * from the block's top left, at the frame it was written in; every other block (text, tables, algorithms).
  */
 export const INK_SPACES = ['px', 'box'] as const;
@@ -90,7 +91,8 @@ const Ids = z.array(AppId).min(1).max(INK_CHANGE_IDS_MAX);
  * One change, always naming its note (`topic`). `step` orders the sends of one change: first 1, then one more for each
  * Undo or Redo. The highest step wins; a lower one is answered with how the change stands and writes nothing.
  * `applied: false` is the Undo: it needs nothing else but the note (it may come before the change itself, which then
- * writes nothing). A Redo sends the whole body again with the next step. Otherwise `version` (the note version on
+ * writes nothing). A Redo, and any resend, sends the body exactly as first sent (the same `version` and `frame`
+ * too), with only `step` changed; an app that cannot keep it sends a new change with new stroke ids. Otherwise `version` (the note version on
  * screen) is needed, and at least one of:
  * - `add`: new strokes (needs `frame`); ids unique within the change;
  * - `erase`: strokes to take away (an id not seen yet is kept, so a stroke added later stays erased);
@@ -101,7 +103,7 @@ const Ids = z.array(AppId).min(1).max(INK_CHANGE_IDS_MAX);
 export const InkChangeBody = z
   .strictObject({
     topic: Slug,
-    version: z.number().int().min(1).optional(),
+    version: z.number().int().min(1).max(2_147_483_647).optional(),
     step: z.number().int().min(1).max(1_000_000),
     applied: z.literal(false).optional(),
     frame: InkFrame.optional(),
@@ -230,13 +232,16 @@ const ChangeId = z.object({ changeId: AppId }).strict();
  * Retries (M7): 5xx, 408, 429 and no network: send again with the same id and step. 409 CONFLICT: the id was used for
  * another body: a new id. 400: an app bug; logged, the gesture dropped ("Couldn't save"). 429 carries
  * `retryAfterSeconds`; an Undo or Redo of a change the server holds is never limited. The rate is weighted: each point
- * added, 10 per id named, 100 per change; 30,000 a minute with a burst of 300,000.
+ * added, 10 per id (added, erased, hidden or kept), 100 per change; 30,000 a minute with a burst of 300,000.
  */
 export const inkRoutes = {
   /** 404 when the note is not live. The web reads ink too. */
   list: route({ method: 'GET', path: '/v1/learning/topics/:slug/ink', params: SlugOnly, response: InkResponse, auth: true }),
   summary: route({ method: 'GET', path: '/v1/learning/topics/:slug/ink/summary', params: SlugOnly, response: InkSummaryResponse, auth: true }),
-  /** Apply, undo or redo one change. 200 for a well-formed body naming a note that is or was live; what was not taken is in `dropped`. */
+  /**
+   * Apply, undo or redo one change. 200 for a well-formed body naming a note that is or was live; what was not taken is
+   * in `dropped`. A bare Undo (nothing but the note) is taken for any well-formed slug: it may come before its change.
+   */
   change: route({ method: 'PUT', path: '/v1/learning/ink/changes/:changeId', params: ChangeId, body: InkChangeBody, response: InkChangeResponse, auth: true, bodyLimit: INK_BODY_LIMIT }),
   /** A malformed change makes the whole call 400 (then send them one by one). */
   sync: route({ method: 'POST', path: '/v1/learning/ink/sync', body: InkSyncBody, response: InkSyncResponse, auth: true, bodyLimit: INK_BODY_LIMIT }),

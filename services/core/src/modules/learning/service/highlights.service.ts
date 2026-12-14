@@ -141,7 +141,7 @@ export class HighlightsService {
   private guard(doctorId: string, now: Date): void {
     if (this.writes.take(doctorId, now.getTime())) return;
     log.warn('HIGHLIGHTS_RATE_LIMITED', 'too many highlight changes in a minute');
-    throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.');
+    throw new AppError('RATE_LIMITED', 'That is a lot of changes in a minute. Wait a moment and try again.', undefined, { retryAfterSeconds: 60 });
   }
 }
 

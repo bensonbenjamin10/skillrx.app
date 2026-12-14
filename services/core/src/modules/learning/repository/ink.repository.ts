@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { InkFrame } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { highlights, inkChanges, inkItems, inkRevs, inkStrokes } from '@skillrx/db/schema/learning';
-import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, eq, exists, getTableColumns, inArray, isNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { Dropped, InkState, StoredChange, StoredItem, StoredStroke } from '../domain/ink';
+import type { Dropped, InkState, StoredChange, StoredItem, StrokeHead } from '../domain/ink';
 import type { Ink, InkNote, InkSend, InkSendResult } from './ink';
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -12,13 +12,9 @@ type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 /** Advisory lock namespace for one doctor's ink (taken after HIGHLIGHT_LOCK when both are needed). */
 export const INK_LOCK = 2402;
 
-const toStroke = ({ doctorId: _d, points, ...r }: typeof inkStrokes.$inferSelect): StoredStroke => ({
-  ...r,
-  tool: r.tool as StoredStroke['tool'],
-  colour: r.colour as StoredStroke['colour'],
-  space: r.space as StoredStroke['space'],
-  points: points ? Buffer.from(points).toString('base64url') : null,
-});
+const { doctorId: _doctor, points: _points, ...headColumns } = getTableColumns(inkStrokes);
+type HeadRow = Omit<typeof inkStrokes.$inferSelect, 'doctorId' | 'points'> & { cleared: boolean };
+const toHead = (r: HeadRow): StrokeHead => ({ ...r, tool: r.tool as StrokeHead['tool'], colour: r.colour as StrokeHead['colour'], space: r.space as StrokeHead['space'] });
 const toChange = ({ doctorId: _d, changedAt: _c, ...r }: typeof inkChanges.$inferSelect): StoredChange => ({ ...r, frame: r.frame as InkFrame | null, outcome: r.outcome as Dropped[] | null });
 const toItem = (r: typeof inkItems.$inferSelect): StoredItem => ({ changeId: r.changeId, targetId: r.targetId, kind: r.kind as StoredItem['kind'], version: r.version, print: r.print });
 
@@ -30,14 +26,41 @@ export class DrizzleInk implements Ink {
     return this.handle.db;
   }
 
+  rev(doctorId: string, topicSlug: string): Promise<number> {
+    return revOf(this.db, doctorId, topicSlug);
+  }
+
+  /**
+   * Read after `rev` (M1): a change that lands in between gives an older ETag on newer ink, which only costs a 200 next
+   * time, never a stale copy kept behind a 304.
+   */
   async note(doctorId: string, topicSlug: string): Promise<InkNote> {
-    const [strokes, changes, items, rev] = await Promise.all([
-      this.db.select().from(inkStrokes).where(and(eq(inkStrokes.doctorId, doctorId), eq(inkStrokes.topicSlug, topicSlug))),
-      this.db.select().from(inkChanges).where(and(eq(inkChanges.doctorId, doctorId), eq(inkChanges.topicSlug, topicSlug))),
-      this.db.select().from(inkItems).where(and(eq(inkItems.doctorId, doctorId), eq(inkItems.topicSlug, topicSlug))),
-      this.db.select({ rev: inkRevs.rev }).from(inkRevs).where(and(eq(inkRevs.doctorId, doctorId), eq(inkRevs.topicSlug, topicSlug))),
+    const hers = this.db
+      .select({ one: sql`1` })
+      .from(inkStrokes)
+      .where(and(eq(inkStrokes.doctorId, inkItems.doctorId), eq(inkStrokes.id, inkItems.targetId), eq(inkStrokes.topicSlug, inkItems.topicSlug)));
+    const [strokes, items] = await Promise.all([
+      this.db
+        .select({ ...headColumns, cleared: sql<boolean>`${inkStrokes.points} is null` })
+        .from(inkStrokes)
+        .where(and(eq(inkStrokes.doctorId, doctorId), eq(inkStrokes.topicSlug, topicSlug))),
+      this.db
+        .select()
+        .from(inkItems)
+        .where(and(eq(inkItems.doctorId, doctorId), eq(inkItems.topicSlug, topicSlug), inArray(inkItems.kind, ['erase', 'keep']), exists(hers))),
     ]);
-    return { rev: rev[0]?.rev ?? 0, strokes: strokes.map(toStroke), changes: new Map(changes.map((c) => [c.id, toChange(c)])), items: items.map(toItem) };
+    const ids = [...new Set([...strokes.map((s) => s.changeId), ...items.map((i) => i.changeId)])];
+    const changes = ids.length ? await this.db.select().from(inkChanges).where(and(eq(inkChanges.doctorId, doctorId), inArray(inkChanges.id, ids))) : [];
+    return { strokes: strokes.map(toHead), changes: new Map(changes.map((c) => [c.id, toChange(c)])), items: items.map(toItem) };
+  }
+
+  async points(doctorId: string, ids: readonly string[]): Promise<Map<string, string>> {
+    if (!ids.length) return new Map();
+    const rows = await this.db
+      .select({ id: inkStrokes.id, points: inkStrokes.points })
+      .from(inkStrokes)
+      .where(and(eq(inkStrokes.doctorId, doctorId), inArray(inkStrokes.id, [...ids])));
+    return new Map(rows.flatMap((r) => (r.points ? [[r.id, Buffer.from(r.points).toString('base64url')] as const] : [])));
   }
 
   async strokesOf(doctorId: string, ids: readonly string[]): Promise<Map<string, { topicSlug: string; block: string }>> {
@@ -108,6 +131,10 @@ export class DrizzleInk implements Ink {
         coalesce(sum(s.point_count) filter (where ${shows}), 0)::int as points
       from learning.ink_strokes s left join learning.ink_changes c on c.doctor_id = s.doctor_id and c.id = s.change_id
       where s.doctor_id = ${doctorId} and s.topic_slug = ${body.topic} and s.points is not null`)) as unknown as [{ stored: number; shown: number; points: number }];
+    const [waiting] = (await tx.execute(sql`select count(*)::int as pending from learning.ink_items i
+      where i.doctor_id = ${doctorId} and i.topic_slug = ${body.topic} and i.kind in ('erase', 'hide')
+        and not exists (select 1 from learning.ink_strokes s where s.doctor_id = i.doctor_id and s.id = i.target_id)
+        and not exists (select 1 from learning.highlights h where h.doctor_id = i.doctor_id and h.id = i.target_id)`)) as unknown as [{ pending: number }];
     const added = (body.add ?? []).map((a) => a.id);
     const named = [...(body.erase ?? []), ...(body.keep ?? [])];
     const mine = added.length || named.length ? await tx.select({ id: inkStrokes.id, topicSlug: inkStrokes.topicSlug, block: inkStrokes.block }).from(inkStrokes).where(and(eq(inkStrokes.doctorId, doctorId), inArray(inkStrokes.id, [...added, ...named]))) : [];
@@ -116,6 +143,7 @@ export class DrizzleInk implements Ink {
     return {
       shown: { strokes: counts?.shown ?? 0, points: counts?.points ?? 0 },
       stored: counts?.stored ?? 0,
+      pending: waiting?.pending ?? 0,
       strokeIds: new Set(mine.map((m) => m.id)),
       noteOf: new Map([...mine.filter((m) => namedSet.has(m.id)), ...marks].map((m) => [m.id, m.topicSlug])),
       blockOf: new Map(mine.filter((m) => namedSet.has(m.id)).map((m) => [m.id, m.block])),
@@ -133,7 +161,7 @@ export class DrizzleInk implements Ink {
   }
 }
 
-const revOf = async (tx: Tx, doctorId: string, topicSlug: string): Promise<number> =>
+const revOf = async (tx: Tx | DbHandle['db'], doctorId: string, topicSlug: string): Promise<number> =>
   (await tx.select({ rev: inkRevs.rev }).from(inkRevs).where(and(eq(inkRevs.doctorId, doctorId), eq(inkRevs.topicSlug, topicSlug))))[0]?.rev ?? 0;
 
 async function bump(tx: Tx, doctorId: string, topicSlug: string): Promise<number> {

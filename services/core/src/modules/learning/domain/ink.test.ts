@@ -1,6 +1,6 @@
 import { encodeInkPoints, type InkChangeBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { type BlocksAt, changeBodyKey, hiddenHighlights, inkFits, type InkState, judgeChange, shownInk, type StoredChange, type StoredItem, type StoredStroke } from './ink';
+import { type BlocksAt, changeBodyKey, hiddenHighlights, inkChangeCost, inkFits, INK_PENDING_MAX, type InkState, judgeChange, shownInk, type StoredChange, type StoredItem, type StrokeHead } from './ink';
 
 const T0 = new Date('2026-12-14T10:00:00Z');
 const at = (min: number) => new Date(T0.getTime() + min * 60_000);
@@ -8,8 +8,8 @@ const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')
 const frame = { width: 600, textScale: 1, platform: 'ios', layout: 1, device: 'tablet' } as const;
 const pts = (n = 3) => encodeInkPoints(Array.from({ length: n }, (_, i) => ({ x: i * 10, y: i })));
 
-const stroke = (n: number, change: number, extra: Partial<StoredStroke> = {}): StoredStroke => ({
-  id: id(n), topicSlug: 'fuo', block: 'b-t', section: 'h', after: 'h', topicVersion: 3, blockPrint: 'b1:old', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: pts(), pointCount: 3, changeId: id(change), createdAt: T0, ...extra,
+const stroke = (n: number, change: number, extra: Partial<StrokeHead> = {}): StrokeHead => ({
+  id: id(n), topicSlug: 'fuo', block: 'b-t', section: 'h', after: 'h', topicVersion: 3, blockPrint: 'b1:old', tool: 'pen', colour: 'ink', size: 20, space: 'px', cleared: false, pointCount: 3, changeId: id(change), createdAt: T0, ...extra,
 });
 const change = (n: number, applied: boolean, min = 0): [string, StoredChange] => [id(n), { id: id(n), topicSlug: 'fuo', topicVersion: 3, bodyHash: 'h', frame, outcome: [], applied, step: 1, createdAt: at(min) }];
 const item = (change: number, target: number, kind: StoredItem['kind'], version: number | null = null, print: string | null = null): StoredItem => ({ changeId: id(change), targetId: id(target), kind, version, print });
@@ -28,7 +28,7 @@ describe('what shows (order-free)', () => {
   it('an erase that arrived before its stroke still erases it; a cleared stroke never shows', () => {
     const changes = new Map([change(100, true), change(102, true)]);
     expect(shownInk([stroke(1, 100)], changes, [item(102, 1, 'erase')])).toEqual([]);
-    expect(shownInk([stroke(1, 100, { points: null })], new Map([change(100, true)]), [])).toEqual([]);
+    expect(shownInk([stroke(1, 100, { cleared: true })], new Map([change(100, true)]), [])).toEqual([]);
   });
   it('is anchored where written, or to the applied keep with the highest version (ties: the change made last)', () => {
     const changes = new Map([change(100, true), change(110, true, 1), change(111, true, 2), change(112, true, 3), change(113, false, 4)]);
@@ -36,6 +36,8 @@ describe('what shows (order-free)', () => {
     expect(shownInk(s, changes, [])[0]!.anchor).toEqual({ version: 3, print: 'b1:old' });
     const items = [item(110, 1, 'keep', 5, 'b1:five'), item(111, 1, 'keep', 4, 'b1:four'), item(112, 1, 'keep', 5, 'b1:five-later'), item(113, 1, 'keep', 9, 'b1:undone')];
     expect(shownInk(s, changes, items)[0]!.anchor).toEqual({ version: 5, print: 'b1:five-later' });
+    // A keep below the version it was written on does not take it back (L4).
+    expect(shownInk([stroke(2, 100, { topicVersion: 6, blockPrint: 'b1:six' })], changes, [item(110, 2, 'keep', 5, 'b1:five')])[0]!.anchor).toEqual({ version: 6, print: 'b1:six' });
     expect(inkFits({ version: 5, print: 'b1:x' }, 'b1:x')).toBe(true);
     expect(inkFits({ version: 5, print: 'b1:x' }, 'b1:y')).toBe(false);
     expect(inkFits({ version: 5, print: 'b1:x' }, undefined)).toBe(false);
@@ -53,7 +55,7 @@ const blocks: BlocksAt = {
     ['b-img', { type: 'image', print: 'b1:img', section: 'h', after: 'b-t' }],
   ]),
 };
-const empty: InkState = { shown: { strokes: 0, points: 0 }, stored: 0, strokeIds: new Set(), noteOf: new Map(), blockOf: new Map() };
+const empty: InkState = { shown: { strokes: 0, points: 0 }, stored: 0, pending: 0, strokeIds: new Set(), noteOf: new Map(), blockOf: new Map() };
 const add = (n: number, extra: Record<string, unknown> = {}) => ({ id: id(n), block: 'b-t', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: pts(), ...extra }) as NonNullable<InkChangeBody['add']>[number];
 const body = (b: Partial<InkChangeBody>): InkChangeBody => ({ topic: 'fuo', version: 3, step: 1, frame, ...b });
 
@@ -96,12 +98,25 @@ describe('a change’s first arrival', () => {
     expect(j.items.map((i) => [i.kind, i.targetId])).toEqual([['erase', id(1)], ['erase', id(3)], ['hide', id(8)]]);
     expect(j.dropped).toEqual([{ id: id(2), why: 'notFound' }, { id: id(7), why: 'notFound' }]);
   });
+  it('ids not seen yet are kept up to the note’s pending limit, then drop as notFound; ids of hers on the note always count', () => {
+    const state = { ...empty, pending: INK_PENDING_MAX - 1, noteOf: new Map([[id(1), 'fuo']]) };
+    const j = judgeChange(id(100), body({ erase: [id(1), id(2), id(3)], hide: [id(4)] }), blocks, state, T0);
+    expect(j.items.map((i) => i.targetId)).toEqual([id(1), id(2)]);
+    expect(j.dropped).toEqual([{ id: id(3), why: 'notFound' }, { id: id(4), why: 'notFound' }]);
+  });
   it('keeps her strokes where their block is now, against the version on screen', () => {
     const state = { ...empty, noteOf: new Map([[id(1), 'fuo'], [id(2), 'fuo'], [id(3), 'aki']]), blockOf: new Map([[id(1), 'b-t'], [id(2), 'b-gone'], [id(3), 'b-t']]) };
     const j = judgeChange(id(100), body({ version: 5, keep: [id(1), id(2), id(3), id(4)] }), blocks, state, T0);
     expect(j.items).toEqual([{ changeId: id(100), targetId: id(1), kind: 'keep', version: 5, print: 'b1:text' }]);
     expect(j.dropped).toEqual([{ id: id(2), why: 'place' }, { id: id(3), why: 'notFound' }, { id: id(4), why: 'notFound' }]);
     expect(judgeChange(id(100), body({ keep: [id(1)] }), { known: false, blocks: new Map() }, state, T0).dropped).toEqual([{ id: id(1), why: 'noteChanged' }]);
+  });
+});
+
+describe('what a change costs the guard', () => {
+  it('100 a change, 10 an id named, 1 a point added', () => {
+    expect(inkChangeCost({ topic: 'fuo', step: 2, applied: false }, 0)).toBe(100);
+    expect(inkChangeCost(body({ add: [add(1), add(2)], erase: [id(3)], hide: [id(4)], keep: [id(5)] }), 6)).toBe(100 + 50 + 6);
   });
 });
 

@@ -28,8 +28,8 @@ the doctor's alone.
    projection is a new scheme (`b2:`) read beside `b1:`.
 5. **Every gesture is a change with the app's id and a step**; what shows never depends on the order changes arrive
    in (offline queues, two devices), and Undo and Redo send the same change again with the next step.
-6. **Rx never writes ink**: `reader.ink` is dispatched with origin doctor only (`rxMay: false`). Rx's marks are the
-   anchored ring, underline and arrow of ADR-0009, kept as highlights.
+6. **Rx never writes ink**: `reader.ink` is dispatched with origin doctor only (`rxMay: false`, when the pen app's
+   action lands). Rx's marks are the anchored ring, underline and arrow of ADR-0009, kept as highlights.
 
 ## Consequences
 
