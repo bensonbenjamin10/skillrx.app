@@ -283,8 +283,11 @@ your plan. Opening it…" with the running check, while the app reads `GET /v1/b
 purchase (the server, told by RevenueCat's webhook or TRANSFER, is the only authority), then the Subscribed banner;
 if the server has not opened it after 30 s, the built "Your store is confirming the purchase" words with Try again
 (restore again), buying and Restore work again, and the app keeps checking every 30 s; nothing: "No SkillRx plan on
-this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again. A plan moved from
-another SkillRx number says nothing extra. A plan the store does not sell is left out of the plans in the apps. The
+this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again; a store plan that
+belongs to another SkillRx account: the same compact notice with no Try again, the buy button and pay lines staying
+below it (Restore again from the link). A plan moved from another SkillRx number says nothing extra. Restore purchases
+is not offered to a doctor with an open plan of any kind (store, web or grant; "Not now" stays). A plan the store does
+not sell is left out of the plans in the apps, however late the store's prices arrive. The
 per-month line is the store's own per-month string; only without one is it worked out (en-IN, the store's currency,
 whole units from 100). In the apps the plans also read `GET /v1/billing/entitlement`: a doctor whose open plan is a web
 plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's buy button (the store cannot be refused,
@@ -295,9 +298,10 @@ can't be bought in the app yet. **Me, "Your plan"** (first row, board MePlan): "
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
 "Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
 "open until …", it is information only, with no chevron). A plan bought or restored from Me's plans shows the
-Subscribed banner and Today reads its meter again. The row reads the plan from `GET /v1/account/deletion`'s `plan` (it
-names the store; `GET /v1/billing/entitlement` does not yet): it moves to billing's read once `Entitlement` carries
-`store` and the queued paid-until (asked of the server thread).
+Subscribed banner and Today reads its meter again. Me reads yourPlan from billing since R1-180: the row is one read
+of `GET /v1/billing/entitlement`'s `yourPlan` (the delete screen's own plan answer, naming the store and the queued
+paid-until), each time Me opens and again after a purchase or restore on the device; only a doctor with no plan also
+reads `GET /v1/plans`, for the free minutes. `GET /v1/account/deletion` is the delete screen's read alone.
 **Store listing** (App Store Connect and Play Console, D-83): product names "SkillRx Yearly", "SkillRx Monthly";
 descriptions "Unlimited reading on phone, tablet and web, for a year." and "Unlimited reading on phone, tablet and web,
 month by month." (the repo keeps no store metadata files; these are entered in the consoles). Today shows "Free reading today · N of 15 min left ·

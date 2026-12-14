@@ -33,6 +33,9 @@ describe('Restore purchases (R1-160 rules 4 to 7)', () => {
     expect(sheetParts({ kind: 'restoreNothing' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
     expect(sheetParts({ kind: 'restoreFailed' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
     expect(sheetParts({ kind: 'failed' }).button).toBe(false);
+    // A store plan that belongs to another SkillRx account (F1): buying with another store account stays below the notice.
+    expect(sheetParts({ kind: 'otherAccount' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
+    expect(restoreLink({ kind: 'otherAccount' }, 'android')).toEqual({ label: 'Restore purchases', disabled: false });
     // Waited too long for the server (M2): buying and Restore work again under the notice.
     expect(sheetParts({ kind: 'restoreSlow' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
     expect(restoreLink({ kind: 'restoreSlow' }, 'ios')).toEqual({ label: 'Restore purchases', disabled: false });

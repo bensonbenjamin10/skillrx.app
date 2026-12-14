@@ -36,7 +36,7 @@ describe('reader themes', () => {
       [t.body, t.page], [t.muted, t.page], [t.muted, t.panel], [t.muted, t.surface], [t.muted, t.check], [t.muted, t.sheet],
       [t.ink, t.surface], [t.secondary, t.panel], [t.tealText, t.tealTint], [t.tealText, t.check], [t.tealText, t.panel],
       [t.tealText, t.surface], [t.tealText, t.page], [t.amberText, t.amberTint], [t.india, t.indiaTint], [t.ink, t.dangerTint],
-      [t.onAccent, t.teal], [t.secondary, t.meter], [t.onFloat, t.float], [t.onKept, t.keptTab], [t.amber, t.sheet],
+      [t.onAccent, t.teal], [t.secondary, t.meter], [t.onFloat, t.float], [t.onKept, t.keptTab], [t.amber, t.sheet], [t.body, t.listenLine],
     ] as const)
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

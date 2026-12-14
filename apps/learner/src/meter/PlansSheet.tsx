@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { restoreLink } from '../checkout/restore';
 import { PlansNotice } from '../checkout/PlansNotice';
-import { defaultChoice, figuresFor, footLines, heldPlanLine, plansOnSale, renewalLine, storeOsOf, storeWords, waitingFoot, type PlanFigures } from '../checkout/storeWords';
+import { defaultChoice, footLines, heldPlanLine, planOpen, plansOffer, renewalLine, storeOsOf, storeWords, waitingFoot, type PlanFigures } from '../checkout/storeWords';
 import { useHeldPlan } from '../checkout/useHeldPlan';
 import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
@@ -38,7 +38,8 @@ interface Props {
  * payment or restore in progress, failed or found shows its state here (board "States"). At the limit, cards due today
  * are one tap away ("Do your N due cards now · free", R1-07): recall is never metered. In the apps a plan the store does
  * not sell is left out (review M4), and a doctor whose open plan is a web plan or a grant is shown that plan's line in
- * place of the store's buy button (review H1: a store purchase would start a second plan over it).
+ * place of the store's buy button (review H1: a store purchase would start a second plan over it). Restore purchases is
+ * not offered to a doctor with an open plan of any kind (design pass F2).
  */
 export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
@@ -60,12 +61,9 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   const prices = useStorePrices(open && storeOn);
   const held = useHeldPlan(open && storeOn);
   const heldLine = held.kind === 'held' ? heldPlanLine(held.entitlement) : null;
-  // Waiting for the store's prices, or for the server's word on a plan the doctor may already have (H1).
-  const waiting = storeOn && (prices.load.kind === 'loading' || prices.load.kind === 'off' || held.kind === 'checking');
-  const unreachable = storeOn && prices.load.kind === 'unreachable';
-  const storePrices = storeOn && prices.load.kind === 'prices' ? prices.load.prices : null;
-  const offered = data ? plansOnSale(data.plans, storePrices) : [];
-  const figures = data ? figuresFor(offered, storePrices ? { kind: 'store', prices: storePrices } : waiting ? { kind: 'loading' } : { kind: 'server' }) : {};
+  // Waiting for the store's prices, or for the server's word on a plan the doctor may already have (H1); once the
+  // prices are there, only the plans the store sells (U5, F3).
+  const { waiting, unreachable, storePrices, offered, figures } = plansOffer(data?.plans ?? [], { storeOn, load: prices.load, heldChecking: held.kind === 'checking' });
   // The first choice is the recommended plan the store sells, else the first it sells (M4); a plan it stops offering is let go.
   const choice = defaultChoice(offered, chosen);
   useEffect(() => {
@@ -74,7 +72,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
 
   const plan = offered.find((p) => p.id === choice);
   const planFigures = plan ? figures[plan.id] ?? null : null;
-  const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices && held.kind === 'none' : !!data?.checkoutAvailable);
+  const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices && (held.kind === 'none' || held.kind === 'store') : !!data?.checkoutAvailable);
   const { phase } = subscribe;
   const busy = phase.kind === 'busy';
   const label = waiting
@@ -86,7 +84,8 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         : `Continue with ${plan?.name ?? 'a plan'}`;
   const renewal = storePrices && plan && planFigures ? renewalLine(plan.name, plan.period, planFigures.price, os) : null;
   const foot = unreachable || heldLine ? null : waiting ? waitingFoot(Platform.OS, wide) : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
-  const restore = subscribe.canRestore && !!data?.storeAvailable ? restoreLink(phase, os) : null;
+  // No Restore purchases over an open plan of any kind (design pass F2); "Not now" stays.
+  const restore = subscribe.canRestore && !!data?.storeAvailable && !planOpen(held) ? restoreLink(phase, os) : null;
 
   return (
     <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={title}>

@@ -34,6 +34,7 @@ import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
+import { useListenInReader } from './listen/useListenInReader';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
@@ -77,7 +78,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onLimit = useCallback(() => limitRef.current(), []);
   const { answers, marks, misses, answer, retry, retryAll, waiting } = useAnswers(slug, state, onLimit);
   // Offline (board "States"): the note stays open, picks wait on the device and are sent by themselves once back.
-  const offline = readerBanner(useOnline(), waiting);
+  const online = useOnline();
+  const offline = readerBanner(online, waiting);
   useWhenBackOnline(retryAll, waiting > 0);
   const [opened] = useState(() => (openAt ? blockFor(topic, openAt, ids) : null));
   // Opened at a recall card: the doctor's own place (the later of where they were and the furthest they reached) is
@@ -122,6 +124,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
+    listen.onScroll();
     selection.reread();
   };
 
@@ -157,6 +160,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
+  const answered = useCallback((q: string) => answers[answerKey('note', q)]?.status === 'done', [answers]);
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, readable: m.readable, online, scrollTo, moved, ask: rx.asking.onAsk, answered, covered: !!rx.foot });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
@@ -229,7 +234,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       onViewHeight={pos.onViewHeight}
       header={
         <>
-          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} />
+          <ReaderTopBar title={topic.topic.title} minutesLeft={left} progress={progress} onClose={onClose} onTheme={() => setThemeOpen(true)} listen={listen.bar} />
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
@@ -241,8 +246,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       panel={rxBeside ?? (panel && explanation ? <ExplanationPanel>{explanation}</ExplanationPanel> : null)}
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
-      foot={rx.foot}
-      pill={<>{picked.pill}{concepts.pill}</>}
+      foot={rx.foot ?? listen.foot}
+      pill={<>{picked.pill}{concepts.pill}{listen.pill}</>}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
