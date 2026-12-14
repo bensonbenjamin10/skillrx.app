@@ -101,6 +101,8 @@ const questionHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[]
   section: h.section,
   ...excerpt(h.text, ts, SEARCH_EXCERPT_MAX),
   matchedBy,
+  // Content knows no doctor's answers: learning sets it for the doctor who searched.
+  standing: 'notTried',
 });
 
 export interface SectionResult<T> {
