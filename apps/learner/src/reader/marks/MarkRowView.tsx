@@ -1,16 +1,16 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useEffect, useRef, type ComponentRef } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
 import { useReaderTheme } from '../theme';
-import { bodyLine, spokenRow, type MarkRow } from './markRows';
+import { bodyLine, LIT_FADE, spokenRow, type MarkRow } from './markRows';
 
 const WEB = Platform.OS === 'web';
 type Focusable = { focus?: () => void; matches?: (selector: string) => boolean } | null;
 
 interface Props {
   row: MarkRow;
-  /** The tab in the note opened My marks at this row, or its Remove was undone: it is edged for a moment. `keys`: the keyboard is put on it (the web). */
+  /** The tab in the note opened My marks at this row, it is a note just sent, or its Remove was undone: it lights teal and fades. `keys`: the keyboard is put on it (the web). */
   lit?: { keys: boolean } | null;
   /** Opens the row's place in the note. */
   onOpen: () => void;
@@ -33,6 +33,17 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;
+  // A lit row wears teal (tealLine edge over tealTint) and fades back to a plain row; amber is only for traps and misses
+  // (design pass T1). The light sits behind the row's words, so nothing moves while it fades.
+  const glow = useRef(new Animated.Value(0)).current;
+  const on = !!lit;
+  useEffect(() => {
+    glow.setValue(on ? 1 : 0);
+    if (!on) return;
+    const fade = Animated.sequence([Animated.delay(LIT_FADE.holdMs), Animated.timing(glow, { toValue: 0, duration: LIT_FADE.fadeMs, useNativeDriver: !WEB })]);
+    fade.start();
+    return () => fade.stop();
+  }, [on, lit, glow]);
   useEffect(() => {
     if (keys) ((row.opens ? openRef.current : removeRef.current) as Focusable)?.focus?.();
   }, [keys, row.opens]);
@@ -59,7 +70,8 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
     </>
   );
   return (
-    <View style={[styles.card, { backgroundColor: t.sheet, borderColor: lit ? t.keptEdge : t.sheetBorder }, gone && styles.dashed, lit && styles.lit]}>
+    <View style={[styles.card, { backgroundColor: t.sheet, borderColor: t.sheetBorder }, gone && styles.dashed]}>
+      <Animated.View pointerEvents="none" style={[styles.lit, { backgroundColor: t.tealTint, borderColor: t.tealLine, opacity: glow }]} />
       {row.opens ? (
         <Pressable ref={openRef} accessibilityRole="button" accessibilityLabel={`${spokenRow(row)}. Opens in the note`} onPress={onOpen} style={({ pressed }) => [styles.open, pressed && styles.pressed]}>
           {inside}
@@ -89,8 +101,8 @@ const PAD_TOP = 12;
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.lg },
   dashed: { borderStyle: 'dashed' },
-  // The edge is 1 px wider while lit: the padding gives it back, so nothing in the row moves.
-  lit: { borderWidth: 2, margin: -1 },
+  // The light covers the card's own 1 px edge with a 2 px teal one, behind the words.
+  lit: { position: 'absolute', left: -1, right: -1, top: -1, bottom: -1, borderWidth: 2, borderRadius: radius.lg },
   open: { paddingVertical: PAD_TOP, paddingHorizontal: PAD, gap: 6, borderRadius: radius.lg - 1 },
   // The heading's line ends clear of "Remove".
   heading: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, paddingRight: 72 },

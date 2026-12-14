@@ -1,7 +1,7 @@
 import type { Block, Highlight } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { sectionsOf } from '../model';
-import { bodyLine, countLine, doorLabel, firstWords, markRows, nudge, partText, spokenRow, tabName } from './markRows';
+import { bodyLine, countLine, doorLabel, firstWords, markRows, LIT_FADE, nudge, partText, spokenRow, tabName } from './markRows';
 
 const t = (text: string) => [{ text }];
 const BLOCKS = [
@@ -164,5 +164,12 @@ describe('My marks: the list moves only for a row that is not wholly in view', (
   });
   it('does nothing before the list is measured', () => {
     expect(nudge({ y: 900, h: 90 }, { y: 0, h: 0 })).toBeNull();
+  });
+});
+
+describe('a lit row (design pass T1)', () => {
+  it('holds long enough to be found, then fades back within a few seconds', () => {
+    expect(LIT_FADE.holdMs).toBeGreaterThanOrEqual(800);
+    expect(LIT_FADE.holdMs + LIT_FADE.fadeMs).toBeLessThanOrEqual(4000);
   });
 });

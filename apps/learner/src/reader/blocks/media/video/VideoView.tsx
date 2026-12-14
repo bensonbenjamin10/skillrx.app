@@ -23,6 +23,7 @@ import { useClip } from './useClip';
 import { ResumeChoice } from './ResumeChoice';
 import { VideoKeys } from './VideoKeys';
 import { CHECKED_LINE, endLine, partMeta, playerRange, posterBadge, wholeLabel } from './videoPart';
+import { clipLength, currentChapter } from './videoFoot';
 import { VideoEndCard } from './VideoEndCard';
 import { VideoNotice } from './VideoNotice';
 import { clock, type PlayLink, type PlayRange, rangeLabel, rangeOf } from './videoTime';
@@ -51,8 +52,10 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const transcript = useTranscript(topic, block.video.id);
   const youtube = block.source.origin === 'youtube';
   const part = block.part ?? null;
+  // The clip's own length, the one every line, badge and foot says (design pass V3): a part's to − from.
+  const length = clipLength(part, block.durationSec);
   // What plays, and a part's end card, outside row, chip and resume: the rules are clipFlow's, tested as a story (M4).
-  const clip = useClip(topic, block.id, part, block.durationSec, youtube);
+  const clip = useClip(topic, block.id, part, length, youtube);
   const { playing, granted, stopped } = clip;
   // Offline the video says it plays when online, whatever happened before (board "Reader with media offline").
   const problem = online ? g.problem : 'offline';
@@ -150,9 +153,10 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const cueChapter = cue?.chapter ? block.chapters.findIndex((c) => c.id === cue.chapter) + 1 : 0;
   const onCue = !!cue && (!playing || (playing.range.start === cue.from && playing.range.end === cue.to));
 
-  const length = clock(block.durationSec);
-  const cueLine = cuePart ? `${cueChapter > 0 ? `Chapter ${cueChapter} · ` : ''}${cuePart} of ${clock(block.durationSec)}` : null;
-  const meta = part ? `${partMeta(part, block.durationSec, youtube, problem === 'offline')}${youtube ? ' · ' : ''}` : youtube ? `${length} · ${block.source.author ? `${block.source.author} on YouTube` : 'On YouTube'} (may show ads) · ` : problem === 'offline' ? `Video · ${length}` : `Video · ${length} · captions and transcript`;
+  const said = clock(length);
+  const cueLine = cuePart ? `${cueChapter > 0 ? `Chapter ${cueChapter} · ` : ''}${cuePart} of ${said}` : null;
+  const stretch = cue && playing && onCue ? { from: cue.from, to: cue.to } : null;
+  const meta = part ? `${partMeta(part, length, youtube, problem === 'offline')}${youtube ? ' · ' : ''}` : youtube ? `${said} · ${block.source.author ? `${block.source.author} on YouTube` : 'On YouTube'} (may show ads) · ` : problem === 'offline' ? `Video · ${said}` : `Video · ${said} · captions and transcript`;
   const open = transcript.state.status === 'open' || transcript.state.status === 'loading';
   const rings = useRings(block.id);
   return (
@@ -160,28 +164,29 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
       {/* The outer view is the player's box and nothing more, so Rx's ring round a whole video is not cut off. */}
       <View style={{ width, height }}>
         {part && clip.ended ? (
-          <VideoEndCard width={width} height={height} line={endLine(part, block.durationSec, youtube)} onReplay={fromStart} onDone={keepReading} />
+          <VideoEndCard width={width} height={height} line={endLine(part, length, youtube)} onReplay={fromStart} onDone={keepReading} />
         ) : (
           <View style={[styles.frame, { width, height }]}>
             {playing && g.grant ? (
-              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} />
+              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} length={length} stretch={stretch} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} />
             ) : (
               <VideoPoster
                 width={width}
                 height={height}
                 title={block.title}
-                durationSec={block.durationSec}
+                durationSec={length}
                 poster={poster}
                 youtube={youtube}
                 problem={problem}
                 part={cuePart}
                 clip={!!part}
-                badge={part ? posterBadge(part, block.durationSec, youtube) : undefined}
+                badge={part ? posterBadge(part, length, youtube) : undefined}
                 resting={offersResume}
+                waiting={g.asking}
                 onPlay={() => (cue ? cue.onPlay() : fromStart())}
               />
             )}
-            {onCue && cuePart && !problem ? <CueChip part={cuePart} youtube={youtube} /> : null}
+            {onCue && cuePart && !problem ? <CueChip part={cuePart} youtube={youtube} playing={!!playing} /> : null}
           </View>
         )}
         <RxRing marks={rings} shape={ringOfBox(FRAME_RADIUS)} />
@@ -223,7 +228,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         </Text>
       )}
       {part && !youtube ? <VideoKeys inset={inset} /> : null}
-      <VideoChapters chapters={block.chapters} inset={inset} disabled={problem === 'offline'} onPlay={(c) => play({ start: c.from, end: null })} heading={part ? 'In this clip' : undefined} />
+      <VideoChapters chapters={block.chapters} inset={inset} disabled={problem === 'offline'} onPlay={(c) => play({ start: c.from, end: null })} heading={part ? 'In this clip' : undefined} current={currentChapter(block.chapters, clip.at)} />
       <VideoTranscript state={transcript.state} toggle={transcript.toggle} inset={inset} link={!youtube} />
     </View>
   );

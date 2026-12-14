@@ -15,6 +15,8 @@ export type GrantProblem = 'offline' | 'preparing' | 'update' | 'failed';
 export interface VideoGrantState {
   grant: VideoGrant | null;
   problem: GrantProblem | null;
+  /** A grant is being asked for (the doctor tapped play): the poster shows that it is loading (board ClipStates "Loading"). */
+  asking: boolean;
   /** The grant to play with: the one in hand while its stream link has a minute left, else a new one (null: see `problem`). */
   fresh: () => Promise<VideoGrant | null>;
   /** The player could not use the grant (an expired link, a stream error): the next play asks for a new one. */
@@ -32,11 +34,13 @@ export function useVideoGrant(topic: string, id: string): VideoGrantState {
   const { client } = useSession();
   const [grant, setGrant] = useState<VideoGrant | null>(null);
   const [problem, setProblem] = useState<GrantProblem | null>(null);
+  const [asking, setAsking] = useState(false);
   const latest = useRef<VideoGrant | null>(null);
 
   const fresh = useCallback(async (): Promise<VideoGrant | null> => {
     const g = latest.current;
     if (g && linkFresh(g.play.kind === 'youtube' ? null : g.play.expiresAt, Date.now())) return g;
+    setAsking(true);
     try {
       const next = await client.media.playVideo({ topic, id }, { parts: true });
       latest.current = next;
@@ -46,13 +50,15 @@ export function useVideoGrant(topic: string, id: string): VideoGrantState {
     } catch (e) {
       setProblem(isNetworkError(e) ? 'offline' : problemOf(e instanceof ApiCallError ? e.code : null));
       return null;
+    } finally {
+      setAsking(false);
     }
   }, [client, topic, id]);
   const drop = useCallback(() => {
     latest.current = null;
   }, []);
   const fail = useCallback(() => setProblem('failed'), []);
-  return { grant, problem, fresh, drop, fail };
+  return { grant, problem, asking, fresh, drop, fail };
 }
 
 const problemOf = (code: string | null): GrantProblem => (code === 'VIDEO_NOT_READY' ? 'preparing' : code === 'VIDEO_NEEDS_UPDATE' ? 'update' : 'failed');

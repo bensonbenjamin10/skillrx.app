@@ -19,6 +19,8 @@ export interface Clip {
   resume: number | null;
   /** The play link that plays its range now (its chip reads "Playing …"). */
   active: Playing | null;
+  /** Where a part's player is now, in its own seconds (its chapter lights), or null when nothing plays yet. */
+  at: number | null;
   granted: (range: PlayRange, link: PlayLink | null) => void;
   stopped: () => void;
   onTime: (playerSec: number) => void;
@@ -45,5 +47,5 @@ export function useClip(topic: string, blockId: string, part: VideoPart | null |
   const onTime = useCallback((sec: number) => dispatch({ type: 'time', sec }), []);
   const onEnd = useCallback(() => dispatch({ type: 'ended' }), []);
   const onPlaying = useCallback((on: boolean) => (on ? undefined : dispatch({ type: 'paused' })), []);
-  return { playing: s.playing, ended: showsEnd(config, s), outside: showsOutside(config, s), resume: resumeOf(config, s), active: activeLink(s), granted, stopped, onTime, onEnd, onPlaying };
+  return { playing: s.playing, ended: showsEnd(config, s), outside: showsOutside(config, s), resume: resumeOf(config, s), active: activeLink(s), at: s.playing ? s.last : null, granted, stopped, onTime, onEnd, onPlaying };
 }

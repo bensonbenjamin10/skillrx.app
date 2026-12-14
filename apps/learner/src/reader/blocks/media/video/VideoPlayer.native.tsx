@@ -1,8 +1,10 @@
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { stage } from '@skillrx/tokens';
-import { type ComponentRef, useEffect, useMemo, useRef } from 'react';
-import { Linking } from 'react-native';
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { Linking, View } from 'react-native';
+import { ClipFoot, type FootState } from './ClipFoot';
+import { clipLength } from './videoFoot';
 import { WebView } from 'react-native-webview';
 import { PLAYER_ORIGIN, type PlayerProps } from './playerProps';
 import { createRangeStop, opensOutside, staysInPlayer } from './playerRules';
@@ -11,18 +13,18 @@ import { embedFor, type PlayRange } from './videoTime';
 
 /**
  * The player on phones and tablets (boards "Reader with media: video"): YouTube in its own embed inside a WebView loaded
- * as the web app's https page (the embed refuses a page without one), our own recordings in the system player with its
- * controls, captions and full screen. Plays `range` and stops once at its end. A part (R1-159): a YouTube part's range
+ * as the web app's https page (the embed refuses a page without one), our own recordings in the system player under our
+ * own foot (play, the clip's time, captions, sound, full screen; design pass V1). Plays `range` and stops once at its end. A part (R1-159): a YouTube part's range
  * is mapped into the lecture (`hostRange`) and its page passes the embed's reports on; a clip of our own reports its time.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, onError, onPlaying, onTime, onEnd }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd }: PlayerProps) {
   const part = grant.part ?? null;
   const track = part ? { onTime, onEnd } : null;
   if (grant.play.kind === 'youtube') {
     const r = tubeRange(part, range);
     return <TubePlayer embedUrl={part ? withJsApi(grant.play.embedUrl) : grant.play.embedUrl} range={r.embed} stopAt={r.stopAt} n={n} width={width} height={height} title={title} onError={onError} track={track} />;
   }
-  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} track={track} />;
+  return <StreamPlayer url={grant.play.url} range={range} n={n} width={width} height={height} title={title} onError={onError} onPlaying={onPlaying} track={track} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} />;
 }
 
 /** A part's player reports its time and its end; a whole video's is not asked (null). */
@@ -88,15 +90,28 @@ function TubePlayer({ embedUrl, range, stopAt, n, width, height, title, onError,
   );
 }
 
-function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying, track }: Box & { url: string; onPlaying?: (on: boolean) => void; track: Track }) {
+interface Stream extends Box {
+  url: string;
+  onPlaying?: (on: boolean) => void;
+  track: Track;
+  length: number;
+  stretch: { from: number; to: number } | null;
+}
+
+/** Our own recording in the system player, with OUR foot over it (design pass V1), never the system's controls or the file's time. */
+function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying, track, length, stretch }: Stream) {
   const player = useVideoPlayer({ uri: url }, (p) => {
     p.timeUpdateEventInterval = 0.5;
   });
+  const view = useRef<ComponentRef<typeof VideoView>>(null);
   const stop = useRef(createRangeStop()).current;
   const start = useRef<number | null>(null);
+  const [foot, setFoot] = useState<FootState>({ at: range.start, paused: true, muted: false, captions: false });
+  const put = (p: Partial<FootState>) => setFoot((f) => ({ ...f, ...p }));
   // Each new request arms its end and seeks to its start once the player can (iOS ignores a seek before it is ready).
   useEffect(() => {
     stop.arm(range.end);
+    put({ at: range.start });
     if (player.status === 'readyToPlay') {
       player.currentTime = range.start;
       player.play();
@@ -110,11 +125,36 @@ function StreamPlayer({ url, range, n, width, height, title, onError, onPlaying,
       player.play();
     }
   });
-  useEventListener(player, 'playingChange', ({ isPlaying }) => onPlaying?.(isPlaying));
+  useEventListener(player, 'playingChange', ({ isPlaying }) => {
+    put({ paused: !isPlaying });
+    onPlaying?.(isPlaying);
+  });
+  useEventListener(player, 'mutedChange', ({ muted }) => put({ muted }));
+  useEventListener(player, 'subtitleTrackChange', ({ subtitleTrack }) => put({ captions: subtitleTrack !== null }));
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
     if (stop.tick(currentTime)) player.pause();
+    put({ at: currentTime });
     track?.onTime?.(currentTime);
   });
   useEventListener(player, 'playToEnd', () => track?.onEnd?.());
-  return <VideoView player={player} style={{ width, height, backgroundColor: stage.black }} accessibilityLabel={title} nativeControls fullscreenOptions={{ enable: true }} />;
+  const act = {
+    onToggle: () => (player.playing ? player.pause() : player.play()),
+    onSeek: (sec: number) => {
+      player.currentTime = sec;
+      put({ at: sec });
+    },
+    onCaptions: () => {
+      player.subtitleTrack = player.subtitleTrack ? null : (player.availableSubtitleTracks[0] ?? null);
+    },
+    onSound: () => {
+      player.muted = !player.muted;
+    },
+    onFullScreen: () => void view.current?.enterFullscreen().catch(() => undefined),
+  };
+  return (
+    <View style={{ width, height, backgroundColor: stage.black }}>
+      <VideoView ref={view} player={player} style={{ width, height }} accessibilityLabel={title} nativeControls={false} fullscreenOptions={{ enable: true }} />
+      <ClipFoot {...foot} {...act} length={length} stretch={stretch} />
+    </View>
+  );
 }
