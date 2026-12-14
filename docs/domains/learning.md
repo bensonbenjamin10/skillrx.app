@@ -974,6 +974,23 @@ minutes listened (the device's count, v2 L8) and the checks right of the checks 
 topic (the finish accepts the listen place). Not yet: the lock screen and screen-off play, a recogniser, Watch later (P6),
 Today's resume line (P7), the "spoken" label and "Heard" mark on the question card.
 
+*After review (R1-162):* a beat that failed is sent again on every tick, also across a change of kind (`meterTick`), and
+listen seconds count by the wall clock between ticks (a hidden tab's throttled timers), capped at the server's 60 s a
+beat. The stop mirrors the server's `mayRecordAtListen`: the later of the stop block (or, with `section`, the end of its
+section) and the furthest block reached; while Listen is on, the page shows blocks to that stop and to the block the
+voice was in when it stopped, so it never cuts what was said or jumps. While Listen is on or its limit card stands, the
+plans never open by themselves: a limit or a 402 (a listen-place save, a position save, an answer) ends Listen on its
+limit card ("…stopped at the end of this section", or "…of this paragraph" under the default block rule), which offers
+See plans. An answer given while listening never opens the reading explanation; the bar says the verdict with its
+takeaway ("Right. <first memory cue>" / "Not quite: it's B. <why it's right>"), and "See why" on the card opens it as when
+reading. Show answer closes that question for answering in this visit. The bar reads "Listening" with a pause control
+while Rx speaks (a phrase, a stem, a verdict); pause stops Rx and the voice then waits for play. Nothing is saved before
+the first sentence has played; in the last free minutes the place is saved at every block. "Resume listening" shows
+"<section> · N min left" at the note's top and, when the note opens further down, over the foot. Listen's end card
+replaces the note's own end block, shows a failed Finish with Try again, honours a topic finished before, and can be
+closed. "N minutes listened" is counted on the device per note across visits (reset when Listen starts from the top);
+"N of M checks right" counts the note's answers to the checks the voice asks, including answers given before Listen.
+
 **A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
 phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
 stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's

@@ -6,6 +6,12 @@ import { useReadingClock } from './useReadingClock';
 
 export type FinishState = { state: 'idle' } | { state: 'sending' } | { state: 'failed'; offline: boolean };
 
+/** What a failed Finish says, at the note's end and on Listen's end card (review M6). */
+export const finishFailedLine = (offline: boolean): string =>
+  offline
+    ? 'Couldn’t reach SkillRx to mark this topic done. Check your connection and try again. Nothing you’ve done is lost.'
+    : 'Couldn’t mark this topic done. Your place and answers are saved.';
+
 /**
  * Finish at the end of the note (spine steps 8 → 9 → 10): saves the doctor's place at the note's end (`saveEnd`; the
  * server finishes only a note read to its end), then tells the server the doctor finished, then goes to the first win

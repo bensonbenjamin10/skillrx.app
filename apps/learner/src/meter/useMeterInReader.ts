@@ -12,29 +12,26 @@ import { useReadingMeter } from './useReadingMeter';
  * (402 METER_LIMIT on a save or an answer) is the limit too: `reachedLimit` reads the meter again and opens the plans.
  * Subscribing from the plans (R1-09) closes them, reads the meter again (now unlimited, so the whole note opens without
  * a restart) and keeps the plan for the Subscribed banner (`subscribed`, cleared by `seenSubscribed`). `listening`
- * tells it Listen is playing a block (listen beats, R1-162).
+ * tells it Listen is playing a block (listen beats, R1-162). While Listen is on or its limit card stands (`quiet`), the
+ * plans never open by themselves: a limit, or a refusal, goes to Listen, which ends on its limit card (UX U2, L7).
  */
 export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: readonly string[], current: string | null, furthest: string | null, saveHere: () => Promise<void>) {
   const at = useRef(current);
   at.current = current;
-  const { meter, moved, refresh, listening: listenBeat } = useReadingMeter(slug, initial, () => at.current, saveHere);
-  // While Listen plays, the page following the voice to the last open block does not open the plans: Listen ends on its
-  // own limit card after the block (or section) is said (R1-162).
-  const listenOn = useRef(false);
-  const listening = useCallback(
-    (block: string | null) => {
-      listenOn.current = block !== null;
-      listenBeat(block);
-    },
-    [listenBeat],
-  );
+  const { meter, moved, refresh, listening } = useReadingMeter(slug, initial, () => at.current, saveHere);
+  // Set while Listen is on or its limit card stands: a limit reached then is Listen's to show, never the plans (U2).
+  const quietTo = useRef<(() => void) | null>(null);
+  const quiet = useCallback((to: (() => void) | null) => {
+    quietTo.current = to;
+  }, []);
   const readable = readableIndex(ids, meter, [furthest]);
   const [plansOpen, setPlansOpen] = useState(false);
   const shown = useRef(false);
   const here = ids.indexOf(current ?? '');
   useEffect(() => {
     if (readable === null) shown.current = false; // a new reading day: the next limit opens the plans again
-    if (readable === null || shown.current || listenOn.current) return;
+    if (readable === null || shown.current) return;
+    if (quietTo.current) return; // Listen plays to its stop and ends on its own card
     if (readable < 0 || here >= readable) {
       shown.current = true;
       setPlansOpen(true);
@@ -57,13 +54,16 @@ export function useMeterInReader(slug: string, initial: TopicMeter | null, ids: 
   // Several refusals at once (a batch of waiting answers synced at the limit, a save beside them) read the meter once.
   const reading = useRef(false);
   const reachedLimit = useCallback(() => {
-    shown.current = true;
-    setPlansOpen(true);
+    if (quietTo.current) quietTo.current();
+    else {
+      shown.current = true;
+      setPlansOpen(true);
+    }
     if (reading.current) return;
     reading.current = true;
     void refresh().finally(() => {
       reading.current = false;
     });
   }, [refresh]);
-  return { meter, moved, listening, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
+  return { meter, moved, listening, quiet, furthest, pill: showsMeter(meter), limit: meter?.state === 'limit', readable, plansOpen, openPlans, closePlans, reachedLimit, subscribe, subscribed, seenSubscribed };
 }

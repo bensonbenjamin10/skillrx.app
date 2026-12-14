@@ -10,8 +10,8 @@ import { listenStopIndex, pastStop, warningDue } from './stop';
 /** What the reader's meter gives Listen (`useMeterInReader`). */
 export interface ListenMeterLink {
   meter: TopicMeter | null;
-  /** The last block the reader may show at the limit; null: no limit. */
-  readable: number | null;
+  /** The furthest block the server holds as reached (the stop is never before it). */
+  furthest: string | null;
   /** Listen plays a sentence in this block (null: not playing): the meter sends listen beats. */
   listening: (block: string | null) => void;
 }
@@ -25,15 +25,21 @@ const WARN_LINE = 'You have five minutes of free reading left today.';
  * the block being said; once the last five minutes start (`warnInSeconds` 0) Rx says so once a reading day (the recorded
  * phrase when the voice has it; the line in the bar always); at the limit the voice stops at the end of the block, or of
  * the section with the server's `section` rule, says the limit phrase, and Listen ends on its limit card. The server
- * stays the only authority: it counts the beats and sets the stop; the app only stops where it says.
+ * stays the only authority: it counts the beats and sets the stop; the app only stops where it says. A refusal from
+ * the server while listening (402) ends Listen the same way (`stopAtLimit`, UX U2). `shownTo` is the last block the
+ * reader shows while Listen is on or ended at the limit: the stop, and the block the voice was in when it stopped, so
+ * the page never cuts what was just said and never jumps (U2, M4).
  */
 export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: ListenState, ids: readonly string[], link: ListenMeterLink, atLimit: () => void) {
-  const { meter, readable, listening } = link;
+  const { meter, furthest, listening } = link;
   const playing = state.phase === 'playing';
   const block = useRef<string | null>(null);
   const [line, setLine] = useState<string | null>(null);
   const stopAt = useRef<number | null>(null);
-  stopAt.current = listenStopIndex(ids, readable, meter, engine.tracks());
+  stopAt.current = listenStopIndex(ids, meter, furthest, engine.tracks());
+  const [heardTo, setHeardTo] = useState(-1);
+  /** Paused for the warning (not by the doctor): the voice goes on after it (review L2). */
+  const warned = useRef(false);
 
   // Beats: listening while the voice plays, at the block being said.
   useEffect(() => {
@@ -41,22 +47,31 @@ export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: Listen
   }, [playing, listening]);
   useEffect(() => () => listening(null), [listening]);
 
+  /** Listen ends at today's limit: the voice stops, says so, and its limit card stands. */
+  const stopAtLimit = useCallback(() => {
+    const said = block.current ? ids.indexOf(block.current) : -1;
+    setHeardTo((h) => Math.max(h, said));
+    if (engine.get().phase !== 'off') {
+      engine.stop();
+      const clip = phraseClip(engine.manifest(), engine.get().voice, 'limit');
+      if (clip) void sayer.say(clip, engine.get().rate);
+    }
+    listening(null);
+    atLimit();
+  }, [ids, engine, sayer, listening, atLimit]);
+
   /** The line moved: the beat's block follows it; past the stop the voice stops. True when it stopped. */
   const onLine = useCallback(
     (s: TimedSentence | null): boolean => {
-      block.current = s?.block ?? null;
       if (s && pastStop(ids, s.block, stopAt.current)) {
-        engine.stop();
-        listening(null);
-        const clip = phraseClip(engine.manifest(), engine.get().voice, 'limit');
-        if (clip) void sayer.say(clip, engine.get().rate);
-        atLimit();
+        stopAtLimit();
         return true;
       }
+      block.current = s?.block ?? null;
       if (engine.get().phase === 'playing') listening(block.current);
       return false;
     },
-    [ids, engine, sayer, listening, atLimit],
+    [ids, engine, listening, stopAtLimit],
   );
 
   // The warning, once a reading day: the bar's line, and the phrase between the note's sentences.
@@ -72,9 +87,11 @@ export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: Listen
       const clip = phraseClip(engine.manifest(), engine.get().voice, 'fiveLeft');
       if (!clip) return;
       engine.pause();
+      warned.current = true;
       void sayer.say(clip, engine.get().rate).then(() => {
         const now = engine.get();
-        if (now.phase === 'paused' && !now.held) engine.resume();
+        if (warned.current && now.phase === 'paused' && !now.held) engine.resume();
+        warned.current = false;
       });
     });
     return () => {
@@ -87,5 +104,13 @@ export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: Listen
     return () => clearTimeout(timer);
   }, [line]);
 
-  return { onLine, line };
+  const stop = stopAt.current;
+  return {
+    onLine,
+    line,
+    stopAtLimit,
+    shownTo: stop === null && heardTo < 0 ? null : Math.max(stop ?? -1, heardTo),
+    /** The doctor paused while Rx said the warning: the voice stays paused after it (review L2). */
+    keepPaused: () => void (warned.current = false),
+  };
 }

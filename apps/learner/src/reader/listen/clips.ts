@@ -1,4 +1,4 @@
-import type { ListenManifest, ListenVoice } from '@skillrx/contracts';
+import type { ListenManifest, ListenVoice, OptionKey } from '@skillrx/contracts';
 
 /**
  * The small recorded files Listen says between sections (R1-162): the fixed phrases (`phrases`: `fiveLeft`, `limit`,
@@ -33,4 +33,10 @@ export function checkClip(m: ListenManifest | null, voice: ListenVoice | null, q
 export function checkIds(m: ListenManifest | null): string[] {
   if (!m) return [];
   return [...new Set(m.sections.flatMap((s) => s.cues.flatMap((c) => (c.kind === 'check' ? [c.questionId] : []))))];
+}
+
+/** The number a doctor may say → the option's letter, from the check's cue (server plan v2 L1; review L6), or null. */
+export function checkKeys(m: ListenManifest | null, questionId: string): Readonly<Record<string, OptionKey>> | null {
+  for (const s of m?.sections ?? []) for (const c of s.cues) if (c.kind === 'check' && c.questionId === questionId) return c.keys;
+  return null;
 }

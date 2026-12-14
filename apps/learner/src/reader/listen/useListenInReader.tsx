@@ -1,12 +1,14 @@
 import type { Block, ListeningResume } from '@skillrx/contracts';
 import { useReducedMotion } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Picked } from '../rx/anchor';
 import type { CheckData } from '../rx/useRxChecks';
+import type { FinishState } from '../useFinish';
 import { CheckBar } from './CheckBar';
 import { checkIds } from './clips';
-import { ListenEnd, type ListenEnding } from './ListenEnd';
+import type { ListenEnding } from './endCopy';
+import { ListenEnd } from './ListenEnd';
 import { ResumeListening } from './ResumeListening';
 import { useListenedTime } from './useListenedTime';
 import { useListenMeter, type ListenMeterLink } from './useListenMeter';
@@ -17,7 +19,7 @@ import { BackToLinePill } from './BackToLinePill';
 import { LISTEN_ON } from './flag';
 import { listenLine } from './line';
 import { ListenNotice } from './ListenNotice';
-import { SKIP_MS, SPEEDS, type TimedSentence } from './plan';
+import { leftLabel, SKIP_MS, SPEEDS, type TimedSentence } from './plan';
 import { PlayerBar } from './PlayerBar';
 import { useListen } from './useListen';
 import { useListenKeys } from './useListenKeys';
@@ -46,11 +48,11 @@ interface Args {
   /** The note's questions and the doctor's answers, answered by the same route as in the note. */
   checks: CheckData;
   /** The reader's meter: listen beats, the warning and the stop (R1-162). */
-  meter: ListenMeterLink & { openPlans: () => void; reachedLimit: () => void };
+  meter: ListenMeterLink & { openPlans: () => void; reachedLimit: () => void; quiet: (to: (() => void) | null) => void };
   /** Where listening stopped last time (the note's state), for "Resume listening from <section>". */
   resume: ListeningResume | null;
   /** Finish topic at the end of the note (listening to the end proves reading, R1-25 P5). */
-  finish: { onFinish: () => void; busy: boolean };
+  finish: { onFinish: () => void; state: FinishState; before: boolean };
   /** Something else holds the foot of the note (Rx's strip on a phone): one voice at a time, so the voice pauses (M5). */
   covered: boolean;
 }
@@ -64,7 +66,9 @@ interface Args {
  * Part 2 (R1-162): listening counts on the meter by the clock (`useListenMeter`: listen beats, the spoken warning, the
  * stop at the server's rule and the limit card); a quick check turns the player into the check's bar
  * (`useSpokenCheck`); the place is kept on the server and offered back at the note's top (`useListenPlace`); the
- * note's end shows the minutes, the checks right and Finish topic. Still to come: the lock screen and screen-off play
+ * note's end shows the minutes, the checks right and Finish topic. While Listen is on or its limit card stands, the
+ * reader's limit never opens the plans or cuts the page (`quiet`, `shownTo`; UX U2), and an answer never opens the
+ * reading explanation (`on`; U1). Still to come: the lock screen and screen-off play
  * (background audio mode, a new build), a speech recogniser, Watch later (P6) and Today's resume line (P7).
  */
 export function useListenInReader({ slug, version, blocks, ids, current, firstInView, online, scrollTo, ask, checks, meter, resume, finish, covered }: Args) {
@@ -89,7 +93,7 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     (s: TimedSentence | null) => {
       // At the meter's stop the voice stops there, says so, and Listen ends on its limit card.
       if (late.current.meter?.onLine(s)) return;
-      if (s) late.current.place?.moved();
+      if (s) late.current.place?.moved(s.block);
       if (!s || s.block === lastBlock.current) return void (lastBlock.current = s?.block ?? null);
       lastBlock.current = s.block;
       if (follow.current) goTo(s.block);
@@ -101,22 +105,46 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const onEnd = useCallback(() => late.current.end?.(), []);
   const { engine, sayer, state, setRate } = useListen(slug, version, { onLine, onHold, answered, onEnd });
   const [ending, setEnding] = useState<ListenEnding | null>(null);
-  const { openPlans, reachedLimit } = meter;
+  const { openPlans, reachedLimit, quiet } = meter;
   const listenStop = meter.meter?.listenStop ?? null;
   const atLimit = useCallback(() => setEnding({ kind: 'limit', section: listenStop === 'section' }), [listenStop]);
   const metered = useListenMeter(engine, sayer, state, ids, meter, atLimit);
-  const place = useListenPlace(slug, engine, state, resume, reachedLimit);
+  // In the last free minutes the place is saved at every block, so the server's reach keeps up (review M5).
+  const meterNow = useRef(meter.meter);
+  meterNow.current = meter.meter;
+  const eager = useCallback(() => meterNow.current?.warnInSeconds === 0 && meterNow.current.state === 'lastFive', []);
+  const place = useListenPlace(slug, version, engine, state, resume, reachedLimit, eager);
   const check = useSpokenCheck(engine, sayer, state, checks);
-  const listened = useListenedTime(state.phase === 'playing');
+  const talking = useSyncExternalStore(sayer.subscribe, sayer.speaking, sayer.speaking);
+  const listened = useListenedTime(slug, state.phase === 'playing');
   late.current = {
     meter: metered,
     place,
     end: () => {
       place.ended();
       const asked = checkIds(engine.manifest());
-      setEnding({ kind: 'end', minutes: Math.round(listened() / 60_000), right: asked.filter((q) => checks.answerOf(q)?.correct === true).length, checks: asked.length });
+      setEnding({ kind: 'end', minutes: Math.round(listened.read() / 60_000), right: asked.filter((q) => checks.answerOf(q)?.correct === true).length, checks: asked.length });
     },
   };
+  // While Listen is on or its limit card stands, a limit or a refusal is Listen's: it ends on its limit card (U2, L7).
+  const { stopAtLimit } = metered;
+  const quietOn = state.phase !== 'off' || ending?.kind === 'limit';
+  useEffect(() => {
+    quiet(quietOn ? () => engine.get().phase !== 'off' && stopAtLimit() : null);
+  }, [quiet, quietOn, engine, stopAtLimit]);
+  useEffect(() => () => quiet(null), [quiet]);
+  // "Resume listening · 6 min left": the time from the stored place, once the note's recording is read (U11).
+  const stored = place.resume;
+  const [leftMs, setLeftMs] = useState<number | null>(null);
+  useEffect(() => {
+    setLeftMs(null);
+    if (!LISTEN_ON || !stored) return;
+    let live = true;
+    void engine.leftFrom(stored).then((ms) => live && setLeftMs(ms));
+    return () => {
+      live = false;
+    };
+  }, [engine, stored]);
   // Rx's strip takes the foot: the voice pauses; the player, paused, is back when the strip closes.
   useEffect(() => {
     if (covered) engine.pause();
@@ -133,10 +161,14 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const on = state.phase !== 'off';
   const live = state.phase === 'playing' || state.phase === 'paused';
   const start = (from?: { sectionId: string; sentenceId: string | null }) => {
+    sayer.prime();
     setFollowing(true);
     setEnding(null);
     place.dismiss();
-    engine.start(ids, firstInView(), from);
+    const inView = firstInView();
+    // Listening from the note's top starts the minutes listened again (U6).
+    if (!from && (inView === null || inView === ids[0])) listened.reset();
+    engine.start(ids, inView, from);
   };
   const stop = () => {
     sayer.cut();
@@ -145,7 +177,16 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     setMenu(false);
     setFollowing(true);
   };
-  const toggle = () => (state.phase === 'playing' ? engine.pause() : engine.resume());
+  // While Rx talks the bar shows pause, and pause stops Rx; the voice then waits for play (U4, L2).
+  const toggle = () => {
+    if (talking) {
+      metered.keepPaused();
+      check.keepPaused();
+      return sayer.cut();
+    }
+    if (state.phase === 'playing') engine.pause();
+    else engine.resume();
+  };
   const skip = (dir: -1 | 1) => engine.skipBy(dir * SKIP_MS);
   const backToLine = () => {
     setFollowing(true);
@@ -163,24 +204,44 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const speedMenu = { open: menu, toggle: () => setMenu((o) => !o), close: () => setMenu(false) };
   useListenKeys(LISTEN_ON && live && !covered, { toggle, skip, speed: nextSpeed, ask: onAsk, stop, menu: speedMenu });
 
-  if (!LISTEN_ON) return { bar: undefined, foot: null, pill: null, top: null, onScroll: () => {} };
-  const stored = place.resume;
+  const none = { bar: undefined, foot: null, pill: null, top: null, onScroll: () => {}, on: false, endShown: false, revealed: check.revealed, shownTo: null };
+  if (!LISTEN_ON) return none;
+  const left = leftMs === null ? null : leftLabel(leftMs, state.rate);
+  const resumeCard = (floating: boolean) =>
+    stored && !on && !ending ? <ResumeListening section={stored.sectionTitle} left={left} floating={floating} onResume={() => start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId })} onDismiss={place.dismiss} /> : null;
+  // Opened part way down: the card floats over the foot, where she lands (U3); at the top it stands in the note's head.
+  const away = ids.indexOf(current ?? '') > 0;
   return {
-    /** For the reader bar: Listen lit while on; the time slot reads "Listening", or "Paused" while the voice waits. */
-    bar: { on, paused: state.phase === 'paused', onPress: on ? stop : () => start() },
-    /** "Resume listening from <section>" at the note's top, while Listen is off. */
-    top: stored && !on && !ending ? <ResumeListening section={stored.sectionTitle} onResume={() => start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId })} onDismiss={place.dismiss} /> : null,
+    /** For the reader bar: Listen lit while on; the time slot reads "Listening" while any voice speaks, else "Paused". */
+    bar: { on, paused: state.phase === 'paused' && !talking, onPress: on ? stop : () => start() },
+    /** "Resume listening" at the note's top, while Listen is off. */
+    top: resumeCard(false),
+    /** Listen is on: an answer then never opens the reading explanation; the bar carries the verdict (U1). */
+    on,
+    /** Listen's end card stands at the note's end: the reader's own end block steps aside (U5). */
+    endShown: ending?.kind === 'end',
+    revealed: check.revealed,
+    /** The last block the reader shows while Listen is on or ended at the limit (null: the reader's own rule). */
+    shownTo: quietOn ? metered.shownTo : null,
     /** The foot of the note: the player (the check's bar at a check), where Listen ended, or what it says when it cannot play. */
     foot: live && check.active ? (
       <CheckBar line={check.line ?? ''} confirm={check.confirm} mic={check.mic} onYes={check.yes} onNo={check.no} onSkip={check.skip} onShowAnswer={check.showAnswer} onStop={stop} />
     ) : live ? (
-      <PlayerBar engine={engine} state={state} menu={speedMenu} onToggle={toggle} onSkip={skip} onStop={stop} onAsk={onAsk} onRate={setRate} say={check.line ?? metered.line} />
+      <PlayerBar engine={engine} state={state} menu={speedMenu} onToggle={toggle} onSkip={skip} onStop={stop} onAsk={onAsk} onRate={setRate} say={check.line ?? metered.line} talking={talking} />
     ) : !on && ending ? (
-      <ListenEnd ending={ending} busy={finish.busy} onToday={() => router.replace('/today')} onPrimary={ending.kind === 'end' ? finish.onFinish : openPlans} />
+      <ListenEnd ending={ending} finish={finish.state} finishedBefore={finish.before} onToday={() => router.replace('/today')} onPrimary={ending.kind === 'end' ? finish.onFinish : openPlans} onClose={() => setEnding(null)} />
     ) : on && (!loading || slow) ? (
-      <ListenNotice phase={state.phase} rest={state.rest} onRetry={() => engine.retry(ids, firstInView())} onClose={stop} />
+      <ListenNotice
+        phase={state.phase}
+        rest={state.rest}
+        onRetry={() => {
+          sayer.prime();
+          engine.retry(ids, firstInView());
+        }}
+        onClose={stop}
+      />
     ) : null,
-    pill: live && !following ? <BackToLinePill ids={ids} here={current} onPress={backToLine} /> : null,
+    pill: live && !following ? <BackToLinePill ids={ids} here={current} onPress={backToLine} /> : away ? resumeCard(true) : null,
     /** Every scroll of the note: one the doctor made while listening stops the page following the line. */
     onScroll: () => {
       const now = Date.now();

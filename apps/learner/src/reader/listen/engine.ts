@@ -294,6 +294,22 @@ export function createListenEngine(deps: EngineDeps) {
       ensurePlayer().prime();
       void begin(ids, inView, from);
     },
+    /**
+     * Time left (ms at 1×) from a stored listen place to the note's end, for "Resume listening · 6 min left" (UX U11).
+     * Reads the manifest when it has not been read; null when it cannot be, or the place is not playable here.
+     */
+    async leftFrom(from: { sectionId: string; sentenceId: string | null }): Promise<number | null> {
+      try {
+        manifest ??= await deps.manifest();
+      } catch {
+        return null;
+      }
+      const pick = pickVoice(manifest);
+      if (!pick.voice) return null;
+      const all = tracksOf(manifest, pick.voice);
+      const at = resumeAt(all, from.sectionId, from.sentenceId);
+      return at ? leftMs(all, at) : null;
+    },
     /** The manifest playing (its phrases and checks' files), or null; and its recorded sections in the voice. */
     manifest: () => manifest,
     tracks: (): readonly Track[] => tracks,
@@ -319,10 +335,13 @@ export function createListenEngine(deps: EngineDeps) {
       set({ phase: 'paused', held: null });
     },
     resume,
-    /** The doctor answered a question on screen: its holds open, and a voice waiting at one goes on. */
-    answered(questionId: string) {
+    /**
+     * The doctor answered a question on screen: its holds open, and a voice waiting at one goes on (unless `goOn` is
+     * false: the doctor paused while Rx said the verdict, so it waits for play; review L2).
+     */
+    answered(questionId: string, goOn = true) {
       for (const t of tracks) for (const h of t.holds) if (h.question === questionId) release(t, h);
-      if (state.phase === 'paused' && state.held?.question === questionId) resume();
+      if (goOn && state.phase === 'paused' && state.held?.question === questionId) resume();
     },
     /** ±15 s (the bar, ← → on the web), across section ends; forward never past an open reveal. */
     skipBy(delta: number) {

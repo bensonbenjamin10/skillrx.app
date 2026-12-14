@@ -70,3 +70,17 @@ export function checkLine(s: CheckStep, said: (key: OptionKey) => string, letter
       return s.denied ? 'SkillRx can’t use the microphone. Tap your answer. I’ll wait.' : 'Tap your answer. I’ll wait.';
   }
 }
+
+/** A text's first sentence ("Stop, wait, re-culture, re-examine."), or the whole of it when it has no full stop. */
+export const firstSentence = (s: string): string => (s.trim().match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s.trim());
+
+/**
+ * Rx's verdict in the bar after an answer (board ListenCheckStates "Check: right / not right"; UX U9): "Right." or
+ * "Not quite: it's B.", then the line the clip says: the takeaway (`because`, the question's first memory cue when
+ * right, the first sentence of why the answer is right when not).
+ */
+export function verdictLine(right: boolean, key: string | null, because: string | null): string {
+  const head = right ? 'Right.' : `Not quite: it’s ${key ?? 'another answer'}.`;
+  const tail = because ? firstSentence(because) : '';
+  return tail ? `${head} ${tail}` : head;
+}

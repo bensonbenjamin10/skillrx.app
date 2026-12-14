@@ -2,18 +2,21 @@ import type { TopicMeter } from '@skillrx/contracts';
 import type { Track } from './plan';
 
 /**
- * Where listening stops at today's limit (R1-25 P4, server plan v2 M4; R1-162): the server's `listenStop` rule, applied
- * to the last block the reader may show (`readable`, the later of the stop block and the furthest reached). `block`: the
- * voice stops when it would start a block past it (the end of that block, as reading). `section`: it plays on to the end
- * of the section (the recorded track) holding that block. The index is in the note's block order; null: no stop. Pure.
+ * Where listening stops at today's limit (R1-25 P4, server plan v2 M4; R1-162), the server's own rule
+ * (`mayRecordAtListen`, review M4): `block`: the later of the stop block and the furthest block reached, as reading;
+ * `section`: the later of the end of the stop block's section (the recorded track holding it) and the furthest block
+ * reached. Never the section end of the furthest block. The voice stops when it would start a block past it. The index
+ * is in the note's block order; -1: nothing here is open; null: no stop. Pure.
  */
-export function listenStopIndex(ids: readonly string[], readable: number | null, meter: Pick<TopicMeter, 'listenStop'> | null, tracks: readonly Track[]): number | null {
-  if (readable === null) return null;
-  if (meter?.listenStop !== 'section' || readable < 0) return readable;
-  const id = ids[readable];
+export function listenStopIndex(ids: readonly string[], meter: Pick<TopicMeter, 'state' | 'stopBlockId' | 'listenStop'> | null, furthest: string | null, tracks: readonly Track[]): number | null {
+  if (meter?.state !== 'limit') return null;
+  const stop = meter.stopBlockId ? ids.indexOf(meter.stopBlockId) : -1;
+  const far = furthest ? ids.indexOf(furthest) : -1;
+  if (meter.listenStop !== 'section' || stop < 0) return Math.max(-1, stop, far);
+  const id = ids[stop];
   const t = tracks.find((x) => x.sentences.some((s) => s.block === id));
-  if (!t) return readable;
-  return Math.max(readable, ...t.sentences.map((s) => ids.indexOf(s.block)));
+  const end = t ? Math.max(stop, ...t.sentences.map((s) => ids.indexOf(s.block))) : stop;
+  return Math.max(end, far);
 }
 
 /** Whether the voice, about to say a sentence in `block`, has passed the stop. */

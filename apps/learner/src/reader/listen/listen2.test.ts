@@ -97,10 +97,16 @@ describe('the meter while listening', () => {
     expect(beatMode('unlimited', true, true, 0)).toBeNull();
   });
   it('stops at the block end by default, at the section end with the section rule', () => {
-    expect(listenStopIndex(IDS, null, { listenStop: 'block' }, tracks)).toBeNull();
-    expect(listenStopIndex(IDS, 3, { listenStop: 'block' }, tracks)).toBe(3);
-    expect(listenStopIndex(IDS, 3, { listenStop: 'section' }, tracks)).toBe(5);
-    expect(listenStopIndex(IDS, -1, { listenStop: 'section' }, tracks)).toBe(-1);
+    const lim = (stopBlockId: string | null, listenStop: 'block' | 'section') => ({ state: 'limit' as const, stopBlockId, listenStop });
+    expect(listenStopIndex(IDS, null, null, tracks)).toBeNull();
+    expect(listenStopIndex(IDS, { state: 'free', stopBlockId: null, listenStop: 'block' }, 'r', tracks)).toBeNull();
+    expect(listenStopIndex(IDS, lim('p', 'block'), null, tracks)).toBe(3);
+    expect(listenStopIndex(IDS, lim('p', 'block'), 'q', tracks)).toBe(4);
+    expect(listenStopIndex(IDS, lim('p', 'section'), null, tracks)).toBe(5);
+    expect(listenStopIndex(IDS, lim(null, 'section'), null, tracks)).toBe(-1);
+    // The server's rule (review M4): the section end of the stop block only, never of the furthest block.
+    expect(listenStopIndex(IDS, lim('a', 'section'), 'h', tracks)).toBe(2);
+    expect(listenStopIndex(IDS, lim('a', 'block'), 'h', tracks)).toBe(2);
     expect(pastStop(IDS, 'r', 3)).toBe(true);
     expect(pastStop(IDS, 'p', 3)).toBe(false);
   });

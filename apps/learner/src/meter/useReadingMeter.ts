@@ -3,10 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { newAttemptId } from '../reader/model';
 import { useSession } from '../session/context';
-import { beatMode } from './beat';
+import { beatMode, meterTick } from './beat';
 
-/** A beat goes after this much active reading or listening. */
-const BEAT_SECONDS = 30;
 type Mode = 'read' | 'listen';
 
 const inFront = (): boolean =>
@@ -19,7 +17,8 @@ const inFront = (): boolean =>
  * it. No beats for the taster, with a plan, or at the limit. Offline, seconds wait (up to a minute) for the next send.
  * The server also charges position saves and answers against the same clock, so blocking beats gains nothing.
  * While Listen plays (`listening` set to the block of the sentence being said), the beats are `listen` beats instead
- * (R1-25 P4, R1-162): counted by the clock, at that block, with no "moved lately" rule.
+ * (R1-25 P4, R1-162): counted by the wall clock (a hidden tab's throttled timers still count what played; review
+ * M1), at that block, with no "moved lately" rule. A beat that failed is sent again on every tick (`meterTick`, H1).
  */
 export function useReadingMeter(slug: string, initial: TopicMeter | null, currentBlock: () => string | null, beforeLimit: () => Promise<void>) {
   const { client } = useSession();
@@ -31,6 +30,7 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
   /** The seconds counted since the last beat are of this kind; a change of kind sends them first. */
   const kind = useRef<Mode>('read');
   const listenAt = useRef<string | null>(null);
+  const lastTick = useRef(Date.now());
   const sending = useRef(false);
   const block = useRef(currentBlock);
   block.current = currentBlock;
@@ -56,7 +56,7 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
   const send = useCallback(async () => {
     if (sending.current) return;
     if (!pending.current) {
-      const s = Math.min(MAX_BEAT_SECONDS, seconds.current);
+      const s = Math.floor(Math.min(MAX_BEAT_SECONDS, seconds.current));
       if (s < 1) return;
       const listen = kind.current === 'listen';
       pending.current = { beatId: newAttemptId(), seconds: s, mode: kind.current, blockId: listen ? listenAt.current : null };
@@ -79,16 +79,14 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
 
   useEffect(() => {
     const tick = setInterval(() => {
-      const mode = beatMode(state.current, listenAt.current !== null, inFront(), Date.now() - movedAt.current);
-      if (!mode) return;
-      if (mode !== kind.current) {
-        // Seconds of the other kind go first, as their own beat.
-        if (seconds.current >= 1 && !pending.current) void send();
-        if (pending.current || seconds.current >= 1) return;
-        kind.current = mode;
-      }
-      seconds.current = Math.min(MAX_BEAT_SECONDS, seconds.current + 1);
-      if (seconds.current >= BEAT_SECONDS || pending.current) void send();
+      const now = Date.now();
+      const mode = beatMode(state.current, listenAt.current !== null, inFront(), now - movedAt.current);
+      const add = mode === 'listen' ? (now - lastTick.current) / 1000 : 1;
+      lastTick.current = now;
+      const next = meterTick({ kind: kind.current, seconds: seconds.current, pending: pending.current !== null }, mode, add, MAX_BEAT_SECONDS);
+      kind.current = next.kind;
+      seconds.current = next.seconds;
+      if (next.send) void send();
     }, 1000);
     return () => clearInterval(tick);
   }, [send]);
@@ -122,6 +120,8 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
 
   /** Listen plays a sentence in `block` (null: it stopped or paused): seconds count as listening there. */
   const listening = useCallback((block: string | null) => {
+    // Listening starts now: the clock counts from here, not from a tick before it (a pause is never counted).
+    if (block !== null && listenAt.current === null) lastTick.current = Date.now();
     listenAt.current = block;
   }, []);
 
