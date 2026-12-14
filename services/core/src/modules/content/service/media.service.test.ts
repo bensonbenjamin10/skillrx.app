@@ -21,6 +21,7 @@ class FakeLibrary implements MediaLibrary {
     return true;
   }
   async markReady() {}
+  async markUnavailable() {}
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
   async heldVideos() { return []; }

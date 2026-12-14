@@ -29,6 +29,12 @@ export class AdminMediaController {
     return r.importVideo.response.parse(await this.videos.importVideo(p.id, parseBody(r.importVideo.body, body), actorOf(doctorId)));
   }
 
+  @Post(r.checkVideo.path)
+  @HttpCode(200)
+  async checkVideo(@Param() params: unknown) {
+    return r.checkVideo.response.parse(await this.videos.check(parseParams(r.checkVideo.params, params).id));
+  }
+
   @Get(r.list.path)
   async list() {
     return r.list.response.parse({ media: await this.media.list() });

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminMedia, type ImportVideoBody, type PlayVideoBody, type VideoGrant, videoManifest } from '@skillrx/contracts';
+import { type AdminMedia, hostRange, type ImportVideoBody, type ImportVideoPart, type PlayVideoBody, type VideoGrant, type VideoPart, videoManifest, videoPartManifest } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { type MediaRecord, transcriptKey } from '../domain/media';
@@ -10,6 +10,7 @@ import { TOPICS, type Topics } from '../repository/topics';
 import { OBJECT_STORE, type ObjectStore } from './media-ports';
 import { toAdminMedia } from './media.service';
 import { validationFailed } from './issues';
+import { clipName, partProblems } from './video-part';
 import { VIDEO_HOSTS, type VideoHost, VideoHostFailure, type VideoHosts } from './video-ports';
 
 /** The host's length and ours may differ by rounding; past this they are two different videos. */
@@ -42,12 +43,14 @@ export class VideoService {
    * again is a retry and answers the entry, and a changed transcript is a new entry under a new id.
    */
   async importVideo(id: string, body: ImportVideoBody, actor: Actor, now = new Date()): Promise<AdminMedia> {
+    if (body.part) return this.importPart(id, body, body.part, actor, now);
     const store = this.store;
     if (!store) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Media storage is not set up on this server (STORAGE_S3_*); transcripts are kept there.');
     const host = this.host(body.provider);
+    const ref = body.ref!;
     const transcript = Buffer.from(body.transcript, 'utf8');
     const transcriptSha = createHash('sha256').update(transcript).digest('hex');
-    const sha256 = createHash('sha256').update(videoManifest(body.provider, body.ref, body.durationSec, transcriptSha)).digest('hex');
+    const sha256 = createHash('sha256').update(videoManifest(body.provider, ref, body.durationSec, transcriptSha)).digest('hex');
 
     const byId = await this.library.byId(id);
     if (byId) {
@@ -57,18 +60,13 @@ export class VideoService {
     const bySha = await this.library.bySha(sha256);
     if (bySha) throw new AppError('CONFLICT', `This video and transcript are already in the library as "${bySha.id}"; pin that one.`);
 
-    const facts = await this.ask(() => host.facts(body.ref), { id, provider: body.provider });
+    const facts = await this.ask(() => host.facts(ref), { id, provider: body.provider });
     if (facts.publicPlayback)
       throw validationFailed([{ path: 'ref', message: `this ${body.provider} video plays without a signed link; turn on signed urls (Stream: requireSignedURLs) so only signed-in doctors can watch it` }]);
     if (facts.durationSec !== null && Math.abs(facts.durationSec - body.durationSec) > LENGTH_SLACK_SECONDS)
       throw validationFailed([{ path: 'durationSec', message: `${body.provider} says this video is ${facts.durationSec} s long, not ${body.durationSec} s` }]);
 
-    try {
-      await store.put(transcriptKey(sha256), transcript, 'text/plain; charset=utf-8');
-    } catch (e) {
-      log.error('MEDIA_STORE_FAILED', 'could not store a transcript', { id, sha256, cause: (e as Error).name, error: (e as Error).message });
-      throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not store the transcript just now. Try again.');
-    }
+    await this.storeTranscript(store, id, sha256, transcript);
     const record: Omit<MediaRecord, 'createdAt' | 'updatedAt'> = {
       id,
       kind: 'video',
@@ -81,7 +79,7 @@ export class VideoService {
       variants: [],
       provenance: body.source,
       provider: body.provider,
-      providerRef: body.ref,
+      providerRef: ref,
       title: body.title,
       durationSec: body.durationSec,
     };
@@ -95,11 +93,84 @@ export class VideoService {
   }
 
   /**
+   * Imports a part of a library video as its own entry (R1-105, ADR-0027). Every check and the transcript come first;
+   * only then is a Stream video cut, named so a retry finds that cut instead of making another. YouTube needs no host
+   * call: the part plays the lecture's id inside its range. Same body again: the entry; a race lost: our cut deleted.
+   */
+  private async importPart(id: string, body: ImportVideoBody, part: ImportVideoPart, actor: Actor, now: Date): Promise<AdminMedia> {
+    const store = this.store;
+    if (!store) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Media storage is not set up on this server (STORAGE_S3_*); transcripts are kept there.');
+    const source = await this.library.byId(part.of);
+    const problems = partProblems(body, part, source);
+    if (problems.length) throw validationFailed(problems);
+    const src = source!;
+    const transcript = Buffer.from(body.transcript, 'utf8');
+    const transcriptSha = createHash('sha256').update(transcript).digest('hex');
+    const sha256 = createHash('sha256').update(videoPartManifest(body.provider, body.durationSec, transcriptSha, part)).digest('hex');
+
+    const byId = await this.library.byId(id);
+    if (byId) {
+      if (byId.sha256 === sha256) return toAdminMedia(await this.refreshed(byId, now));
+      throw new AppError('CONFLICT', `"${id}" already holds another video or transcript. A media id never changes; import this one under a new id.`);
+    }
+    const bySha = await this.library.bySha(sha256);
+    if (bySha) throw new AppError('CONFLICT', `This part and transcript are already in the library as "${bySha.id}"; pin that one.`);
+    const host = this.host(src.provider!);
+    await this.storeTranscript(store, id, sha256, transcript);
+
+    let ref = src.providerRef!;
+    let cut = false;
+    if (src.provider !== 'youtube') {
+      if (!host.clip) throw new AppError('DEPENDENCY_UNAVAILABLE', `${src.provider} cannot cut a part on this server.`);
+      const name = clipName(id, sha256);
+      const found = host.findClip ? await this.ask(() => host.findClip!(name), { id, provider: src.provider }) : null;
+      ref = found ?? (await this.ask(() => host.clip!(src.providerRef!, { from: part.from, to: part.to }, name), { id, provider: src.provider })).ref;
+      cut = !found;
+      log.info('MEDIA_VIDEO_CLIPPED', found ? 'a part found its earlier cut on the host' : 'a part was cut on the host', { id, of: part.of, from: part.from, to: part.to, ref, adopted: !!found });
+    }
+    const record: Omit<MediaRecord, 'createdAt' | 'updatedAt'> = {
+      id,
+      kind: 'video',
+      status: src.provider === 'youtube' ? 'ready' : 'processing',
+      sha256,
+      width: null,
+      height: null,
+      bytes: transcript.byteLength,
+      contentType: 'text/plain; charset=utf-8',
+      variants: [],
+      provenance: body.source,
+      provider: src.provider,
+      providerRef: ref,
+      title: body.title,
+      durationSec: body.durationSec,
+      part: { of: part.of, from: part.from, to: part.to, sourceSec: src.durationSec! },
+    };
+    if (!(await this.library.create(record, actor, now))) {
+      const raced = await this.library.byId(id);
+      if (cut && raced?.providerRef !== ref) await this.removeCut(host, ref, id);
+      if (raced?.sha256 === sha256) return toAdminMedia(raced);
+      throw new AppError('CONFLICT', `"${id}" or this part was taken while importing; list the library and pin the entry there.`);
+    }
+    log.info('MEDIA_VIDEO_IMPORTED', 'video part imported', { id, sha256, provider: src.provider, of: part.of, from: part.from, to: part.to, durationSec: body.durationSec });
+    return toAdminMedia((await this.library.byId(id))!);
+  }
+
+  /**
+   * Asks the host again about a video still being prepared (the admin connector's check_video): ready once the host
+   * is ready and measures the length we hold (within 2 s); unavailable when the host gave up. Whatever else: as it is.
+   */
+  async check(id: string, now = new Date()): Promise<AdminMedia> {
+    const v = await this.video(id);
+    return toAdminMedia(await this.refreshed(v, now, true));
+  }
+
+  /**
    * A signed-in doctor's grant to play a video, or a range of it, from a note. ADR-0008 §4: the same access rule as
    * reading the topic, so the topic must be live (signed off) and pin exactly this entry (id and hash).
    */
   async play(topic: string, id: string, range: PlayVideoBody, doctorId: string, now = new Date()): Promise<VideoGrant> {
     const found = await this.inNote(topic, id);
+    this.needsUpdate(found, range.parts === true);
     this.spendGrant(doctorId, now);
     const v = await this.refreshed(found, now);
     if (v.status !== 'ready') throw new AppError('VIDEO_NOT_READY', 'This video is still being prepared. Try again in a few minutes.');
@@ -107,7 +178,8 @@ export class VideoService {
     if ((range.start ?? 0) >= duration) throw validationFailed([{ path: 'start', message: `the video is ${duration} s long` }]);
     const end = range.end === undefined ? undefined : Math.min(range.end, duration);
     const host = this.host(v.provider!);
-    const p = await this.ask(() => host.playback(v.providerRef!, { start: range.start, end }, now), { id, provider: v.provider });
+    const at = this.onHost(v, { start: range.start, end });
+    const p = await this.ask(() => host.playback(v.providerRef!, at, now), { id, provider: v.provider });
     log.info('MEDIA_VIDEO_GRANT', 'video play granted', { id, provider: v.provider, doctorId, topic, start: range.start ?? null, end: end ?? null });
     return {
       id: v.id,
@@ -119,6 +191,7 @@ export class VideoService {
       poster: p.poster,
       credit: v.provenance.credit,
       play: p.play,
+      part: wirePart(v),
     };
   }
 
@@ -127,16 +200,31 @@ export class VideoService {
    * and it is counted apart from play grants, with room for a note's videos opened many times. A video not ready yet,
    * or a host that cannot answer, has no poster: the note still shows the video, on black.
    */
-  async poster(topic: string, id: string, doctorId: string, now = new Date()): Promise<{ id: string; poster: string | null }> {
+  async poster(topic: string, id: string, doctorId: string, now = new Date(), parts = false): Promise<{ id: string; poster: string | null; part: VideoPart | null }> {
     const v = await this.inNote(topic, id);
+    this.needsUpdate(v, parts);
     this.spend(this.posters, POSTERS_PER_WINDOW, doctorId, now);
-    if (v.status !== 'ready') return { id, poster: null };
+    const part = wirePart(v);
+    if (v.status !== 'ready') return { id, poster: null, part };
     try {
-      const p = await this.ask(() => this.host(v.provider!).playback(v.providerRef!, {}, now), { id, provider: v.provider });
-      return { id, poster: p.poster };
+      const p = await this.ask(() => this.host(v.provider!).playback(v.providerRef!, this.onHost(v, {}), now), { id, provider: v.provider });
+      return { id, poster: p.poster, part };
     } catch {
-      return { id, poster: null };
+      return { id, poster: null, part };
     }
+  }
+
+  /**
+   * A YouTube part plays the lecture, so an app must map its times (`hostRange`); one that does not say it can would
+   * play the lecture from its start. A Stream part is its own cut and plays anywhere.
+   */
+  private needsUpdate(v: MediaRecord, parts: boolean): void {
+    if (v.part && v.provider === 'youtube' && !parts) throw new AppError('VIDEO_NEEDS_UPDATE', 'Update the app to play this clip.');
+  }
+
+  /** The range to ask the host for: a YouTube part's own time mapped into its lecture, always ending at the part's end. */
+  private onHost(v: MediaRecord, range: { start?: number; end?: number }): { start?: number; end?: number } {
+    return v.part && v.provider === 'youtube' ? hostRange(v.part, range) : range;
   }
 
   /** Our reviewed transcript of a video in a note (the same rule as playing it). */
@@ -158,13 +246,42 @@ export class VideoService {
   }
 
   /** A `processing` video asks its host again, and is recorded ready once the host is. */
-  private async refreshed(v: MediaRecord, now: Date): Promise<MediaRecord> {
+  private async refreshed(v: MediaRecord, now: Date, strict = false): Promise<MediaRecord> {
     if (v.status !== 'processing') return v;
     const facts = await this.ask(() => this.host(v.provider!).facts(v.providerRef!), { id: v.id, provider: v.provider });
+    if (facts.failed) {
+      await this.library.markUnavailable(v.id, now);
+      log.warn('MEDIA_VIDEO_FAILED', 'the host gave up preparing a video', { id: v.id, provider: v.provider });
+      return { ...v, status: 'unavailable', updatedAt: now };
+    }
     if (!facts.ready) return v;
+    if (facts.durationSec !== null && v.durationSec !== null && Math.abs(facts.durationSec - v.durationSec) > LENGTH_SLACK_SECONDS) {
+      log.warn('MEDIA_VIDEO_LENGTH_MISMATCH', 'the host measured another length than the library holds', { id: v.id, host: facts.durationSec, ours: v.durationSec });
+      if (strict) throw validationFailed([{ path: 'durationSec', message: `${v.provider} says this video is ${facts.durationSec} s long, not ${v.durationSec} s; it stays processing` }]);
+      return v;
+    }
     await this.library.markReady(v.id, now);
     log.info('MEDIA_VIDEO_READY', 'a video the host was preparing is ready', { id: v.id, provider: v.provider });
     return { ...v, status: 'ready', updatedAt: now };
+  }
+
+  private async storeTranscript(store: ObjectStore, id: string, sha256: string, transcript: Buffer): Promise<void> {
+    try {
+      await store.put(transcriptKey(sha256), transcript, 'text/plain; charset=utf-8');
+    } catch (e) {
+      log.error('MEDIA_STORE_FAILED', 'could not store a transcript', { id, sha256, cause: (e as Error).name, error: (e as Error).message });
+      throw new AppError('DEPENDENCY_UNAVAILABLE', 'We could not store the transcript just now. Try again.');
+    }
+  }
+
+  /** Best effort: a cut nobody will pin costs storage on the host, so it goes; a failure is logged with its id. */
+  private async removeCut(host: VideoHost, ref: string, id: string): Promise<void> {
+    try {
+      await host.remove?.(ref);
+      log.info('MEDIA_VIDEO_CLIP_REMOVED', 'a cut whose import lost a race was deleted', { id, ref });
+    } catch (e) {
+      log.warn('MEDIA_VIDEO_CLIP_ORPHANED', 'a cut whose import lost a race could not be deleted', { id, ref, error: (e as Error).message });
+    }
   }
 
   private spendGrant(doctorId: string, now: Date): void {
@@ -217,3 +334,6 @@ export class VideoService {
     }
   }
 }
+
+/** Where a part sits in its lecture, as the grant and poster say it; null for a whole video. */
+const wirePart = (v: MediaRecord): VideoPart | null => (v.part ? { from: v.part.from, to: v.part.to, sourceSec: v.part.sourceSec } : null);

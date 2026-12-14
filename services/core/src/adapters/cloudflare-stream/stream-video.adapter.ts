@@ -25,7 +25,13 @@ export interface StreamConfig {
 }
 
 interface StreamVideo {
-  result?: { duration?: number; readyToStream?: boolean; requireSignedURLs?: boolean };
+  result?: { duration?: number; readyToStream?: boolean; requireSignedURLs?: boolean; status?: { state?: string } };
+}
+interface StreamClip {
+  result?: { uid?: string };
+}
+interface StreamList {
+  result?: Array<{ uid?: string; created?: string; meta?: { name?: string } }>;
 }
 
 const b64url = (v: Buffer | string): string => Buffer.from(v).toString('base64url');
@@ -49,7 +55,35 @@ export class StreamVideoHost implements VideoHost {
       durationSec: typeof d === 'number' && d > 0 ? Math.round(d) : null,
       ready: body.result?.readyToStream === true,
       publicPlayback: body.result?.requireSignedURLs !== true,
+      failed: body.result?.status?.state === 'error',
     };
+  }
+
+  /** A clip is a new Stream video (https://developers.cloudflare.com/stream/edit-videos/video-clipping/), signed urls on. */
+  async clip(ref: string, part: { from: number; to: number }, name: string): Promise<{ ref: string }> {
+    this.check(ref);
+    const body = (await hostJson(this.fetchImpl, `${API}/${this.cfg.accountId}/stream/clip`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${this.cfg.apiToken}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ clippedFromVideoUID: ref, startTimeSeconds: part.from, endTimeSeconds: part.to, requireSignedURLs: true, meta: { name } }),
+    })) as StreamClip;
+    const uid = body.result?.uid;
+    if (!uid || !VIDEO_REF['cloudflare-stream'].test(uid)) throw new VideoHostFailure('VIDEO_HOST_UNAVAILABLE', 'Stream answered the clip without a video id');
+    return { ref: uid };
+  }
+
+  async findClip(name: string): Promise<string | null> {
+    const q = new URLSearchParams({ search: name });
+    const body = (await hostJson(this.fetchImpl, `${API}/${this.cfg.accountId}/stream?${q.toString()}`, { headers: { authorization: `Bearer ${this.cfg.apiToken}` } })) as StreamList;
+    // `search` matches part of a name: keep only this exact name, newest first.
+    const hits = (body.result ?? []).filter((v) => v.meta?.name === name && v.uid && VIDEO_REF['cloudflare-stream'].test(v.uid));
+    hits.sort((a, b) => (b.created ?? '').localeCompare(a.created ?? ''));
+    return hits[0]?.uid ?? null;
+  }
+
+  async remove(ref: string): Promise<void> {
+    this.check(ref);
+    await hostJson(this.fetchImpl, `${API}/${this.cfg.accountId}/stream/${ref}`, { method: 'DELETE', headers: { authorization: `Bearer ${this.cfg.apiToken}` } });
   }
 
   async playback(ref: string, range: { start?: number; end?: number }, now: Date): Promise<VideoPlayback> {

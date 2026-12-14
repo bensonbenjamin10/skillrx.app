@@ -12,6 +12,8 @@ export interface MediaLibrary {
   create(r: Omit<MediaRecord, 'createdAt' | 'updatedAt'>, actor: Actor, now: Date): Promise<boolean>;
   /** A video the host has finished preparing: `processing` → `ready`. */
   markReady(id: string, now: Date): Promise<void>;
+  /** A video its host failed to prepare (a Stream cut whose encode failed): `processing` → `unavailable`. */
+  markUnavailable(id: string, now: Date): Promise<void>;
   /** Newest first. */
   list(limit: number): Promise<MediaRecord[]>;
   /** The ready pictures among these files (by sha256), with the size, licence and credit they were imported with. */

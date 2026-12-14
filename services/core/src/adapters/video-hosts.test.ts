@@ -64,7 +64,7 @@ describe('StreamVideoHost', () => {
   it('reads the length, readiness and whether it needs signed urls with the API token', async () => {
     const f = fake(reply(200, { result: { duration: 600.4, readyToStream: true, requireSignedURLs: true } }));
     const host = new StreamVideoHost(cfg, f as unknown as typeof fetch);
-    expect(await host.facts(uid)).toEqual({ durationSec: 600, ready: true, publicPlayback: false });
+    expect(await host.facts(uid)).toEqual({ durationSec: 600, ready: true, publicPlayback: false, failed: false });
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(`https://api.cloudflare.com/client/v4/accounts/acc/stream/${uid}`);
     expect(init.headers).toMatchObject({ authorization: 'Bearer cf' });
@@ -85,7 +85,34 @@ describe('StreamVideoHost', () => {
   });
   it('says a video still encoding is not ready (duration -1), and one without signed urls is public', async () => {
     const host = new StreamVideoHost(cfg, fake(reply(200, { result: { duration: -1, readyToStream: false } })) as unknown as typeof fetch);
-    expect(await host.facts(uid)).toEqual({ durationSec: null, ready: false, publicPlayback: true });
+    expect(await host.facts(uid)).toEqual({ durationSec: null, ready: false, publicPlayback: true, failed: false });
+  });
+  it('says an encode that failed has failed', async () => {
+    const host = new StreamVideoHost(cfg, fake(reply(200, { result: { duration: -1, readyToStream: false, requireSignedURLs: true, status: { state: 'error' } } })) as unknown as typeof fetch);
+    expect((await host.facts(uid)).failed).toBe(true);
+  });
+  it('cuts a part as a new video with signed urls and its name, and finds a cut by its exact name, newest first', async () => {
+    const clipUid = 'b'.repeat(32);
+    const f = fake(reply(200, { result: { uid: clipUid } }));
+    const host = new StreamVideoHost(cfg, f as unknown as typeof fetch);
+    expect(await host.clip(uid, { from: 760, to: 828 }, 'skillrx:mr-clip:0123')).toEqual({ ref: clipUid });
+    const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/acc/stream/clip');
+    expect(init.method).toBe('POST');
+    expect(JSON.parse(init.body as string)).toEqual({ clippedFromVideoUID: uid, startTimeSeconds: 760, endTimeSeconds: 828, requireSignedURLs: true, meta: { name: 'skillrx:mr-clip:0123' } });
+    const list = { result: [
+      { uid: 'c'.repeat(32), created: '2026-12-14T10:00:00Z', meta: { name: 'skillrx:mr-clip:0123-old' } },
+      { uid: 'd'.repeat(32), created: '2026-12-14T09:00:00Z', meta: { name: 'skillrx:mr-clip:0123' } },
+      { uid: clipUid, created: '2026-12-14T11:00:00Z', meta: { name: 'skillrx:mr-clip:0123' } },
+    ] };
+    const g = fake(reply(200, list));
+    expect(await new StreamVideoHost(cfg, g as unknown as typeof fetch).findClip('skillrx:mr-clip:0123')).toBe(clipUid);
+    expect((g.mock.calls[0] as unknown as [string])[0]).toBe('https://api.cloudflare.com/client/v4/accounts/acc/stream?search=skillrx%3Amr-clip%3A0123');
+    expect(await new StreamVideoHost(cfg, fake(reply(200, { result: [] })) as unknown as typeof fetch).findClip('x')).toBeNull();
+  });
+  it('refuses a clip answer without a video id', async () => {
+    const host = new StreamVideoHost(cfg, fake(reply(200, { result: {} })) as unknown as typeof fetch);
+    await expect(host.clip(uid, { from: 0, to: 10 }, 'n')).rejects.toMatchObject({ code: 'VIDEO_HOST_UNAVAILABLE' });
   });
 });
 

@@ -14,6 +14,8 @@ const Hash = z.string().regex(/^[0-9a-f]{64}$/, 'a sha256 is 64 lowercase hex ch
 const line = (max: number) => z.string().min(1).max(max);
 /** Seconds into a video. Two hours is far past the 30-minute budget, so a typo in minutes is caught by the budget. */
 export const Seconds = z.number().int().min(0).max(7200);
+/** Seconds into a whole lecture a part is taken from: up to the library's longest video (4 hours, `VIDEO_MAX_SECONDS`). */
+export const SourceSeconds = z.number().int().min(0).max(4 * 60 * 60);
 
 /**
  * The licences the library knows by name (ADR-0008 §3, ADR-0011). Non-commercial and no-derivatives licences are
@@ -121,10 +123,17 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
 
   /** A chapter of a video, in seconds. */
   const VideoChapter = obj({ id: Id, from: Seconds, to: Seconds, title: line(120) });
+  /**
+   * Where a part sits in the lecture it was taken from (R1-105, ADR-0027): from and to in the lecture's own seconds,
+   * and the lecture's length, for "Plays 12:40 to 13:48 · of a 48 min lecture". The block's length, chapters and play
+   * links are in the part's own time (0 to `durationSec`). Required by sign-off exactly when the pinned entry is a part.
+   */
+  const VideoPart = obj({ from: SourceSeconds, to: SourceSeconds, sourceSec: SourceSeconds });
   /** A hosted video by our media id. Captions, transcript, poster and the provider reference live in the library entry. */
   const VideoBlock = block('video', {
     title: line(200),
     video: MediaPin,
+    part: VideoPart.optional(),
     durationSec: z.number().int().min(5).max(1800),
     chapters: z.array(VideoChapter).max(20).default([]),
     source: MediaSource,
@@ -136,7 +145,7 @@ export function defineMedia<B extends z.ZodRawShape, R extends z.ZodType>(obj: O
   /** Drafts only: where a picture, video or lesson should go before the asset is ready. Publish refuses any. */
   const MediaSlotBlock = block('media-slot', { wants: z.enum(MEDIA_WANTS), brief: line(600), teaches: line(200) });
 
-  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoBlock, MediaSlotBlock };
+  return { ImageLabel, ImageBlock, LabelledImageBlock, VideoChapter, VideoPart, VideoBlock, MediaSlotBlock };
 }
 
 /** The authoring (strict) links, for use outside a block schema. */

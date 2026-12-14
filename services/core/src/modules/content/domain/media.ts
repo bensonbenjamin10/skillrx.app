@@ -36,6 +36,14 @@ export interface ImageVariant {
 }
 
 export type MediaKind = 'image' | 'video';
+
+/** Where a part sits in the lecture it is taken from (R1-105, ADR-0027). */
+export interface MediaPart {
+  of: string;
+  from: number;
+  to: number;
+  sourceSec: number;
+}
 export type MediaStatus = 'ready' | 'processing' | 'unavailable';
 
 export interface MediaRecord {
@@ -54,6 +62,8 @@ export interface MediaRecord {
   providerRef: string | null;
   title: string | null;
   durationSec: number | null;
+  /** A part of another library video (R1-105): its id, the part's place in it (its seconds) and its length. */
+  part?: MediaPart | null;
   createdAt: Date;
   updatedAt: Date;
 }
