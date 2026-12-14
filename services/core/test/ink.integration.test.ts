@@ -298,19 +298,30 @@ describe('Ink, part 5: a queue sent at once, and room made on a full note (R1-24
     expect([again.status, code(again), again.json.error.retryAfterSeconds]).toEqual([429, 'RATE_LIMITED', 60]);
   });
 
-  it('15. a full note clears the strokes erased longest ago, only as many as it keeps; that erase’s Undo then answers gone', async () => {
+  it('15. a full note clears the strokes erased longest ago, only as many as it keeps, never an undone drawing; that erase’s Undo answers gone', async () => {
     const pia = await signIn(`+91948${run.slice(1)}`);
-    // Scaffolding: 2,999 stored strokes written straight in by a change since undone (stored, not shown); the oldest 5
-    // erased by an applied change made now, the next 5 by one made two hours ago (the older erase); deleted below.
-    const [drawn, erasing, erasedBefore] = [randomUUID(), randomUUID(), randomUUID()];
+    // Scaffolding, deleted below: 2,998 strokes of an applied drawing, all but the last 10 erased (the oldest 5 by an
+    // erase made now, the next 5 by one made two hours ago, the rest now); and one stroke of a drawing since undone,
+    // erased four hours ago, which must keep its points for a Redo (5a review L1). 2,999 stored.
+    const [drawn, undone, erasing, erasedBefore, erasedFirst, erasedRest] = [randomUUID(), randomUUID(), randomUUID(), randomUUID(), randomUUID(), randomUUID()];
     const bytes = Buffer.from(pts(), 'base64url');
-    await sql`insert into learning.ink_changes (id, doctor_id, topic_slug, applied, step, body_hash, created_at, changed_at) values (${drawn}, ${pia.id}, ${slug}, false, 2, 'scaffold', now() - interval '3 hours', now() - interval '3 hours'),
-      (${erasing}, ${pia.id}, ${slug}, true, 1, 'scaffold', now(), now()), (${erasedBefore}, ${pia.id}, ${slug}, true, 1, 'scaffold', now() - interval '2 hours', now() - interval '2 hours')`;
+    await sql`insert into learning.ink_changes (id, doctor_id, topic_slug, applied, step, body_hash, created_at, changed_at) values
+      (${drawn}, ${pia.id}, ${slug}, true, 1, 'scaffold', now() - interval '5 hours', now() - interval '5 hours'),
+      (${undone}, ${pia.id}, ${slug}, false, 2, 'scaffold', now() - interval '6 hours', now() - interval '1 hour'),
+      (${erasedFirst}, ${pia.id}, ${slug}, true, 1, 'scaffold', now() - interval '4 hours', now() - interval '4 hours'),
+      (${erasedBefore}, ${pia.id}, ${slug}, true, 1, 'scaffold', now() - interval '2 hours', now() - interval '2 hours'),
+      (${erasing}, ${pia.id}, ${slug}, true, 1, 'scaffold', now(), now()), (${erasedRest}, ${pia.id}, ${slug}, true, 1, 'scaffold', now(), now())`;
     await sql`insert into learning.ink_strokes (id, doctor_id, topic_slug, block, section, topic_version, block_print, tool, colour, size, space, points, point_count, change_id, created_at)
-      select gen_random_uuid(), ${pia.id}, ${slug}, 'b-kinds', 'h-what', 3, 'b1:x', 'pen', 'ink', 20, 'px', ${bytes}, 3, ${drawn}, now() - interval '3 hours' + n * interval '1 second' from generate_series(1, 2999) n`;
-    const oldest = (await sql`select id from learning.ink_strokes where doctor_id = ${pia.id} order by created_at limit 10`).map((x) => x.id as string);
-    await sql`insert into learning.ink_items (doctor_id, change_id, target_id, kind, topic_slug) select ${pia.id}, ${erasing}, t, 'erase', ${slug} from unnest(${oldest.slice(0, 5)}::uuid[]) t`;
-    await sql`insert into learning.ink_items (doctor_id, change_id, target_id, kind, topic_slug) select ${pia.id}, ${erasedBefore}, t, 'erase', ${slug} from unnest(${oldest.slice(5)}::uuid[]) t`;
+      select gen_random_uuid(), ${pia.id}, ${slug}, 'b-kinds', 'h-what', 3, 'b1:x', 'pen', 'ink', 20, 'px', ${bytes}, 3, ${drawn}, now() - interval '3 hours' + n * interval '1 second' from generate_series(1, 2998) n`;
+    const [held] = await sql`insert into learning.ink_strokes (id, doctor_id, topic_slug, block, section, topic_version, block_print, tool, colour, size, space, points, point_count, change_id, created_at)
+      values (gen_random_uuid(), ${pia.id}, ${slug}, 'b-kinds', 'h-what', 3, 'b1:x', 'pen', 'ink', 20, 'px', ${bytes}, 3, ${undone}, now() - interval '6 hours') returning id`;
+    const all = (await sql`select id from learning.ink_strokes where doctor_id = ${pia.id} and change_id = ${drawn} order by created_at`).map((x) => x.id as string);
+    const oldest = all.slice(0, 10);
+    const erase = (change: string, ids: string[]) => sql`insert into learning.ink_items (doctor_id, change_id, target_id, kind, topic_slug) select ${pia.id}, ${change}, t, 'erase', ${slug} from unnest(${ids}::uuid[]) t`;
+    await erase(erasing, oldest.slice(0, 5));
+    await erase(erasedBefore, oldest.slice(5));
+    await erase(erasedRest, all.slice(10, -10));
+    await erase(erasedFirst, [held!.id as string]);
     // Four strokes kept and one dropped for its place: room is made for the four (3 past the cap), not five.
     const nowhere = stroke('b-nowhere');
     const r = await put(randomUUID(), { version: 3, step: 1, frame, add: [stroke(), stroke(), nowhere, stroke(), stroke()] }, pia.tok);

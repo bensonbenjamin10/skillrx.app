@@ -630,10 +630,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   in its own transaction; a change refused for its id (`CONFLICT`) or its note (`NOT_FOUND`) is an error in its place
   and the rest go on; the guard stops the call where it runs out (`resumeAt`, `retryAfterSeconds`), and when that is
   the first change the call is a 429. **Compaction** (part 5, `repository/ink-compaction.repository.ts`, under the INK lock at
-  her next first-arriving change on the note): strokes whose adding change has stood undone 30 days lose their points
-  (a later Redo answers `gone`); erase and hide ids still naming nothing of hers after 30 days are deleted; a change
-  that would pass the 3,000 stored strokes first clears the points of her oldest erased strokes there (an Undo of that
-  erase answers `gone`), and only what is left over drops with `limit`. Change records stay while the account lives.
+  her next first-arriving change on the note, at most once a day per note, `ink_revs.swept_at`): strokes whose adding
+  change has stood undone 30 days lose their points (a later Redo answers `gone`; with no new change on the note since,
+  a later Redo can still bring them back); erase and hide ids still naming nothing of hers after 30 days are deleted.
+  A change that would pass the 3,000 stored strokes (counting only the strokes it will keep) first clears the points
+  of her erased strokes there, those erased longest ago first, never a stroke whose drawing stands undone (an Undo of
+  that erase answers `gone`), and only what is left over drops with `limit`. Change records stay while the account lives.
   Hiding word marks with the eraser (part 5b) is not applied yet: hide items are stored but the highlights list does
   not read them, so the pen app does not ship before part 5b.
   Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by

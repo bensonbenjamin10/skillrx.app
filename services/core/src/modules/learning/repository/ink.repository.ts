@@ -8,7 +8,6 @@ import { type Dropped, INK_STROKES_STORED_MAX, type InkState, type StoredChange,
 import type { Ink, InkNote, InkSend, InkSendResult } from './ink';
 import { makeInkRoom, sweepInk, type Tx } from './ink-compaction.repository';
 
-
 /** Advisory lock namespace for one doctor's ink (taken after HIGHLIGHT_LOCK when both are needed). */
 export const INK_LOCK = 2402;
 

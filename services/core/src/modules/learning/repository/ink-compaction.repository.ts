@@ -35,8 +35,8 @@ export async function sweepInk(tx: Tx, doctorId: string, topicSlug: string, now:
 /**
  * Room for `need` more stored strokes on the note (N-H1): the points of her erased strokes there are cleared, those
  * erased longest ago first (5a review M2: an old erase is the one least likely to be undone; a stroke erased twice
- * counts from its first erase), and an Undo of that erase then answers `gone`. Strokes that show, and undone ones still
- * in their 30 days, are never cleared; when too few are erased, what is left over drops with `limit`. Returns how many
+ * counts from its first erase), and an Undo of that erase then answers `gone`. Strokes that show, and strokes whose
+ * drawing stands undone (still in their 30 days for a Redo; 5a review L1), are never cleared; when too few are erased, what is left over drops with `limit`. Returns how many
  * it cleared.
  */
 export async function makeInkRoom(tx: Tx, doctorId: string, topicSlug: string, need: number): Promise<number> {
@@ -45,7 +45,8 @@ export async function makeInkRoom(tx: Tx, doctorId: string, topicSlug: string, n
     select s.id from learning.ink_strokes s
       join lateral (select min(e.changed_at) as erased_at from learning.ink_items i
         join learning.ink_changes e on e.doctor_id = i.doctor_id and e.id = i.change_id and e.applied
-        where i.doctor_id = s.doctor_id and i.target_id = s.id and i.kind = 'erase') x on x.erased_at is not null
+        where i.doctor_id = s.doctor_id and i.topic_slug = s.topic_slug and i.target_id = s.id and i.kind = 'erase') x on x.erased_at is not null
+      join learning.ink_changes c on c.doctor_id = s.doctor_id and c.id = s.change_id and c.applied
       where s.doctor_id = ${doctorId} and s.topic_slug = ${topicSlug} and s.points is not null
       order by x.erased_at, s.created_at, s.id limit ${need})`);
   return countOf(r);

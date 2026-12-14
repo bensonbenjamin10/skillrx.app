@@ -129,6 +129,11 @@ describe('what a change costs the guard', () => {
 });
 
 describe('the body that names a change', () => {
+  it('reads a frame’s drawn widths in one order, so a queue spelled again is the same change (5a review L3)', () => {
+    const a = changeBodyKey(body({ frame: { ...frame, blockWidths: { 'b-t': 900, 'b-img': 700 } }, add: [add(1), add(2, { block: 'b-img', space: 'box' })] }));
+    const b = changeBodyKey(body({ frame: { ...frame, blockWidths: { 'b-img': 700, 'b-t': 900 } }, add: [add(1), add(2, { block: 'b-img', space: 'box' })] }));
+    expect(a).toBe(b);
+  });
   it('leaves out step and applied; a bare Undo has none', () => {
     const b = body({ erase: [id(1)] });
     expect(changeBodyKey({ ...b, step: 7 })).toBe(changeBodyKey(b));

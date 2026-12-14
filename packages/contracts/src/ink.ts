@@ -138,7 +138,8 @@ export type InkChangeBody = z.infer<typeof InkChangeBody>;
  * - `notFound`: `keep` names a stroke she does not have, or `erase`, `hide` or `keep` names her ink or highlight on
  *   another note (an id not seen yet at all is kept for later, not dropped);
  * - `gone`: an Undo or Redo that cannot bring a stroke back: an Undo of an erase whose stroke's points were cleared to
- *   make room, or a Redo of strokes whose points were cleared after their change stood undone for 30 days.
+ *   make room, or a Redo of strokes whose points were cleared after their change stood undone for 30 days (cleared at
+ *   her next new change on that note, at most once a day).
  */
 export const INK_DROPS = ['invalid', 'space', 'place', 'noteChanged', 'limit', 'already', 'notFound', 'gone'] as const;
 export type InkDrop = (typeof INK_DROPS)[number];
