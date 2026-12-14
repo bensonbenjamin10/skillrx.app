@@ -32,6 +32,6 @@ import { WaitlistService } from './service/waitlist.service';
     WebsiteKeyGuard,
     { provide: WAITLIST_STORE, useClass: DrizzleWaitlist },
   ],
-  exports: [RemindersService, EngagementEraser],
+  exports: [RemindersService, EngagementEraser, WaitlistService],
 })
 export class EngagementModule {}

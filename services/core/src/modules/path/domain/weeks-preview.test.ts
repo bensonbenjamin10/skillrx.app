@@ -1,61 +1,8 @@
-import { addDays, WEEKS_AFTER_WEEKS, WEEKS_MOVES_LISTED, WeeksPreview, type WeeksSettingsBody } from '@skillrx/contracts';
+import { addDays, WEEKS_AFTER_WEEKS, WEEKS_MOVES_LISTED, type WeeksSettingsBody } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { plan, type Finished, type MapTopic } from './planner';
-import { firstMockFrom } from './preview';
-import { choicesOf, decideWrite, minutesByDate, NO_WEEKS, type PathTopic, type StoredWeeks, type WeeksContext } from './weeks';
-import { previewOf, type PreviewAsk, type PreviewOutcome, type PreviewWorld } from './weeks-preview';
-
-/**
- * The approved boards' doctor (design/generators/fixture.py and plan.py): 48 topics at 30 min a day from Tue 1 Dec,
- * two read every day, so on Sat 12 Dec 22 are read, Hyperkalaemia and Cirrhosis are today's, and the rest ends on
- * Thu 24 Dec, three days before the first mock on Sun 27 Dec. Nights on Tue 15 to Thu 17 Dec at 15 min move 19 topics
- * and the finish to Sat 26 Dec.
- */
-const MINUTES = [12, 13, 14, 14, 14, 13, 14, 14, 13, 12, 14, 14, 13, 12, 12, 12, 14, 12, 13, 13, 14, 13, 12, 14, 13, 12, 14, 14, 13, 12, 13, 12, 13, 13, 13, 14, 13, 12, 14, 12, 13, 12, 12, 12, 13, 12, 12, 12];
-const TITLES: Record<number, string> = { 22: 'Hyperkalaemia', 23: 'Cirrhosis', 28: 'Thyroid storm and hypothyroidism', 29: 'Adrenal crisis', 30: 'Anaemia: the approach', 31: 'Thrombocytopenia', 47: 'Anaphylaxis' };
-const PARTS: Array<[string, number]> = [['Core', 24], ['GI', 3], ['Endocrine', 3], ['Haematology', 4], ['Rheumatology', 4], ['Neurology', 6], ['Toxicology', 3], ['Emergencies', 1]];
-const partOf = (n: number): string => {
-  let upTo = 0;
-  for (const [title, count] of PARTS) if (n < (upTo += count)) return title;
-  return 'Emergencies';
-};
-const START = '2026-12-01';
-const TODAY = '2026-12-12';
-const EXAM = { name: 'Exit exam', date: '2027-05-15' };
-
-interface Doctor {
-  minutes?: readonly number[];
-  read?: number;
-  dailyMinutes?: number;
-  limit?: number | null;
-  freeMinutesPerDay?: number;
-  kept?: StoredWeeks;
-  exam?: string;
-}
-
-function world(d: Doctor = {}): PreviewWorld {
-  const minutes = d.minutes ?? MINUTES;
-  const read = d.read ?? 22;
-  const dailyMinutes = d.dailyMinutes ?? 30;
-  const map: MapTopic[] = minutes.map((m, n) => ({ slug: `t${n}`, title: TITLES[n] ?? `Topic ${n}`, chapter: { number: n + 1, title: partOf(n) }, order: 0, highYield: true, segments: [{ segment: 'resident', minutes: m }], sections: [], checks: 0 }));
-  // Two a day from the plan's first day, no reading time kept (so no pace is read from them).
-  const finished: Finished[] = Array.from({ length: read }, (_, n) => ({ slug: `t${n}`, date: addDays(START, Math.floor(n / 2)), readingSeconds: null }));
-  const topics: PathTopic[] = map.map((t, n) => ({ slug: t.slug, title: t.title, part: partOf(n), unread: n >= read }));
-  const context: WeeksContext & { freeMinutesPerDay: number } = { today: TODAY, start: START, exam: d.exam ?? EXAM.date, dailyMinutes, limit: d.limit ?? null, freeMinutesPerDay: d.freeMinutesPerDay ?? 15 };
-  const lay = (s: StoredWeeks) => plan({ topics: map, tasterSlug: null, segment: 'resident', dailyMinutes, start: START, today: TODAY, finished, set: minutesByDate(s, context).set, firsts: choicesOf(s.firsts, topics) });
-  const kept = d.kept ?? NO_WEEKS;
-  const mock = firstMockFrom(START, context.exam);
-  return { kept, context, topics, before: lay(kept), lay, firstMock: mock > TODAY && mock < context.exam ? mock : null, exam: { ...EXAM, date: context.exam } };
-}
-
-const NIGHTS: WeeksSettingsBody = { days: [{ from: '2026-12-15', to: '2026-12-17', minutes: 15 }], first: null };
-const ask = (settings: WeeksSettingsBody, more: Partial<PreviewAsk> = {}): PreviewAsk => ({ settings, step: 'final', days: null, occasion: null, ...more });
-const seen = (o: PreviewOutcome): WeeksPreview => {
-  if (!o.ok) throw new Error(`refused: ${o.code}`);
-  // What goes out must read as the contract.
-  return WeeksPreview.parse(o.preview);
-};
-const see = (settings: WeeksSettingsBody, more: Partial<PreviewAsk> = {}, d: Doctor = {}): WeeksPreview => seen(previewOf(ask(settings, more), world(d)));
+import { decideWrite, NO_WEEKS, type StoredWeeks } from './weeks';
+import { previewOf } from './weeks-preview';
+import { ask, MINUTES, NIGHTS, see, seen, START, TODAY, world } from './weeks-preview.fixture';
 
 describe('the preview of a change, on the boards’ own example', () => {
   it('says what the board says: one topic a night, the rest a day or two, still before the first mock', () => {
@@ -227,35 +174,6 @@ describe('what is first, in the preview', () => {
 });
 
 describe('when nothing would change, or it cannot fit', () => {
-  it('days off after the path ends are already free', () => {
-    const p = see({ days: [{ from: '2026-12-28', to: '2026-12-31', minutes: 0 }], first: null });
-    expect(p).toMatchObject({ changed: false, reason: 'afterPathEnds', moves: [], movesSummary: null, afterWeeks: [] });
-    expect(p.line).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Your plan stays as it is.');
-    expect(p.effect.tiles[0]).toEqual({ label: 'Path done', was: null, value: 'Thu 24 Dec', note: 'Unchanged' });
-  });
-
-  it('the day the path ends on is not free: a day off there moves its topics', () => {
-    const last = see({ days: [{ date: '2026-12-24', minutes: 0 }], first: null });
-    expect(last).toMatchObject({ changed: true, reason: null, effect: { finishBefore: '2026-12-24', finishAfter: '2026-12-25' } });
-    expect(see({ days: [{ date: '2026-12-25', minutes: 0 }], first: null })).toMatchObject({ changed: false, reason: 'afterPathEnds' });
-  });
-
-  it('only days off are "already free" there: a longer day, or one cleared, is a change to apply though nothing moves', () => {
-    const long = see({ days: [{ date: '2026-12-28', minutes: 60 }], first: null });
-    expect(long).toMatchObject({ changed: true, reason: null, moves: [], settings: { days: [{ from: '2026-12-28', to: '2026-12-28', minutes: 60 }] } });
-    expect(long.line).toBe('No new topic starts on that day. No topic moves, and you still finish before your first mock.');
-    const keptOff: StoredWeeks = { ...NO_WEEKS, days: [{ date: '2026-12-28', minutes: 0 }], version: 1 };
-    expect(see({ days: [], first: null }, {}, { kept: keptOff })).toMatchObject({ changed: true, reason: null, moves: [], settings: { days: [] } });
-    // One more day off next to a kept one is still free.
-    expect(see({ days: [{ from: '2026-12-28', to: '2026-12-29', minutes: 0 }], first: null }, {}, { kept: keptOff })).toMatchObject({ changed: false, reason: 'afterPathEnds' });
-  });
-
-  it('a path with no topics yet says so', () => {
-    const none = see({ days: [{ date: '2026-12-15', minutes: 15 }], first: null }, { step: 'minutes', days: [{ date: '2026-12-15' }] }, { minutes: [], read: 0 });
-    expect(none.variants![1]!.line).toBe('Your path has no topics yet, so there is nothing to move. Your plan stays as it is.');
-    expect(none.effect).toMatchObject({ finishBefore: null, finishAfter: null, fits: null });
-  });
-
   it('the settings as they are already', () => {
     const kept: StoredWeeks = { ...NO_WEEKS, days: [15, 16, 17].map((d) => ({ date: `2026-12-${d}`, minutes: 15 })), version: 4 };
     expect(see(NIGHTS, {}, { kept })).toMatchObject({ changed: false, reason: 'same', version: 4, line: 'Your weeks are like that already. Your plan stays as it is.' });

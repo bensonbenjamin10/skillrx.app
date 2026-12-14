@@ -52,7 +52,8 @@ export interface PreviewWorld {
   exam: { name: string; date: string };
 }
 
-export type PreviewOutcome = { ok: true; preview: WeeksPreview } | { ok: false; code: 'VALIDATION_FAILED' | 'WEEKS_STALE'; message: string };
+/** `afterEnd`: the change is days off that all lie after the last unread topic (kept by Apply, D-75); for the log. */
+export type PreviewOutcome = { ok: true; preview: WeeksPreview; afterEnd: boolean } | { ok: false; code: 'VALIDATION_FAILED' | 'WEEKS_STALE'; message: string };
 
 type Refusal = Extract<PreviewOutcome, { ok: false }>;
 
@@ -97,6 +98,8 @@ interface Laid {
   /** The days whose minutes differ from what is kept. */
   changedDays: string[];
   first: FirstTold;
+  /** Every changed day is a day off after the last unread topic (or nothing is unread): nothing moves. */
+  free: boolean;
   over: Told['over'];
 }
 
@@ -104,7 +107,7 @@ interface Laid {
 function layOne(w: PreviewWorld, body: WeeksSettingsBody): Laid | Refusal {
   const c = w.context;
   const now = settingsOf(w.kept, c);
-  const none = { settings: now, skipped: [], stored: w.kept, plan: w.before, shifts: [], changedDays: [], first: { change: 'none' } as const, over: null };
+  const none = { free: false, settings: now, skipped: [], stored: w.kept, plan: w.before, shifts: [], changedDays: [], first: { change: 'none' } as const, over: null };
   const decided = decideWrite(w.kept, { settings: body, version: w.kept.version }, c, w.topics);
   if (!decided.ok) {
     if (decided.code !== 'NEEDS_SUBSCRIPTION') return { ok: false, code: decided.code === 'WEEKS_STALE' ? 'WEEKS_STALE' : 'VALIDATION_FAILED', message: decided.message };
@@ -125,10 +128,10 @@ function layOne(w: PreviewWorld, body: WeeksSettingsBody): Laid | Refusal {
   const plan = w.lay(decided.write);
   const shifts = shiftsOf(w.before, plan);
   const end = finishBy(w.before, c.start);
-  // Days off that lie after the last unread topic are free already (the board: only Done, nothing to apply). A day
-  // set longer or shorter there, or one cleared, is not "free": it is a change to apply, though no topic moves.
-  const free = first.change === 'none' && changedDays.every((d) => will.get(d) === 0 && (end === null || d > end));
-  return { kind: free ? 'afterPathEnds' : 'changed', settings: decided.settings, skipped: decided.skipped, stored: decided.write, plan, shifts, changedDays, first, over: null };
+  // Days off that lie after the last unread topic are free already: no topic moves. They are a change all the same,
+  // and Apply keeps them for the day her path runs longer (Benson, 14 Dec 2026, D-75); `free` picks their sentence.
+  const free = first.change === 'none' && changedDays.length > 0 && changedDays.every((d) => will.get(d) === 0 && (end === null || d > end));
+  return { kind: 'changed', free, settings: decided.settings, skipped: decided.skipped, stored: decided.write, plan, shifts, changedDays, first, over: null };
 }
 
 const finishOf = (w: PreviewWorld, l: Laid, total: number): Finish => ({
@@ -170,6 +173,7 @@ function toldOf(w: PreviewWorld, l: Laid, step: WeeksPreviewStep, those: readonl
     finish: finishOf(w, l, w.before.queue.length),
     shifts: l.kind === 'changed' ? spread(l.shifts) : null,
     first: l.first,
+    free: l.free,
     over: l.over,
   };
 }
@@ -275,6 +279,7 @@ export function previewOf(ask: PreviewAsk, w: PreviewWorld): PreviewOutcome {
   const { moves, summary } = movesOf(w, base.kind === 'changed' ? base.shifts : []);
   return {
     ok: true,
+    afterEnd: base.free,
     preview: {
       version: w.kept.version,
       settings: base.settings,

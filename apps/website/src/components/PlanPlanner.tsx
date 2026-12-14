@@ -14,6 +14,8 @@ interface Props {
   initial: PublicPathPreview;
   start: string;
   freeMinutes: number | null;
+  /** "Tell me when it opens" is switched on (SKILLRX_WAITLIST, ADR-0022). */
+  waitlist?: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ interface Props {
  * sits in the same place as the plan, over it, so the card keeps its height. On a phone the answers fold under the
  * summary and "Change" opens them in place.
  */
-export function PlanPlanner({ initial, start, freeMinutes }: Props) {
+export function PlanPlanner({ initial, start, freeMinutes, waitlist = false }: Props) {
   const [preview, setPreview] = useState(initial);
   // The last plan that is open: it stays, hidden, under "not open yet", so the card keeps that plan's height.
   const [shown, setShown] = useState(initial);
@@ -86,6 +88,8 @@ export function PlanPlanner({ initial, start, freeMinutes }: Props) {
         {closed && (
           <div className={styles.layer}>
             <PlanSoon
+              key={closed.picked.id}
+              waitFor={waitlist ? closed.picked.id : null}
               name={closed.picked.name}
               short={closed.picked.short}
               open={closed.open.name}

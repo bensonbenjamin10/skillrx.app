@@ -58,6 +58,13 @@ site's cookie lives 2 days at the most and its key goes only on this route's cal
 environment fit the reply's limit (the `AI_CALL` lines of purpose `ask.demo` show no `AI_BAD_OUTPUT` from a cut-off
 reply).
 
+Staging was switched on 14 Dec 2026 (website thread, at Benson's direction to settle blocked items itself). The
+address condition was checked this way: Railway's http logs for the `website` service showed real visitor addresses
+as `srcIp` on requests to skillrx.app (no Cloudflare or other proxy in front), so Railway's edge writes the visitor's
+address into `x-real-ip`, the site's default `SKILLRX_CLIENT_IP_HEADER`. Production sits behind a different edge:
+repeat the check there before setting its key. The reply-limit condition is read from the first real questions'
+`AI_CALL` lines (server thread).
+
 ## Consequences
 
 - The most the demo can cost in a day is `ASK_DEMO_PER_DAY` calls of one note's length: at Google's listed price for

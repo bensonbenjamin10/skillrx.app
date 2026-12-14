@@ -35,7 +35,7 @@ export class WeeksPreviewService {
       throw new AppError(outcome.code, outcome.message);
     }
     const p = outcome.preview;
-    log.info('WEEKS_PREVIEWED', 'a doctor saw what a change to their weeks would do', { step, changed: p.changed, reason: p.reason, moves: p.movesSummary?.count ?? 0, alternative: p.alternative !== null });
+    log.info('WEEKS_PREVIEWED', 'a doctor saw what a change to their weeks would do', { step, changed: p.changed, reason: p.reason, moves: p.movesSummary?.count ?? 0, afterEnd: outcome.afterEnd, alternative: p.alternative !== null });
     return { preview: p };
   }
 }
