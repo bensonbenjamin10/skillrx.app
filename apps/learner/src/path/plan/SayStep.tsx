@@ -78,7 +78,7 @@ export function SayStep({ say, examples, onExample, onChoice, onOtherDays, onGoa
       ) : null}
       {say.state === 'sending' ? (
         <View style={styles.answer}>
-          <View style={styles.rx} accessibilityLabel="Rx is working out your weeks">
+          <View style={styles.rx} accessibilityLiveRegion="polite" aria-live="polite">
             <RxMark size={24} />
             <View style={styles.bones}>
               <Text style={styles.note}>Rx is working out your weeks…</Text>
