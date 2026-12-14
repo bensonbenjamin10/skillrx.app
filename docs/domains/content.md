@@ -532,6 +532,9 @@ at the next sign-off and deleted at withdrawal, so a withdrawn home's concept re
 read `GET /v1/topics/:slug` carries `concepts`: every concept the note links or declares that has a live home, with its
 name, definition and home (`topic`, `title`, `section`: the level-1 heading above the block, `block`) and `here` (its
 home is this note). It is the same for every doctor; her standing on each comes with her topic state (R1-20b).
+Learning reads concepts through `ConceptReadService` (exported): `ofNote(slug)` (the note read's concepts with live
+homes, each with the live questions naming it, from `concept_questions`) and `homes(slugs)` (name, definition, block,
+the home note and its book's specialty). The card material a note offers recall carries the concepts it declares.
 
 **Release order (review M5):** a learner build before the one that draws links underlines a `concept` span in teal.
 Spans go into live notes only once the build that draws links is the one doctors run (staging: once the main build's

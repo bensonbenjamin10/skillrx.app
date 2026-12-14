@@ -1,11 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type ConceptCheck, type ConceptPeek, conceptSpans, type TopicDocument } from '@skillrx/contracts';
+import type { ConceptCheck, ConceptPeek, TopicDocument } from '@skillrx/contracts';
 import { log } from '../../../platform/log';
-import { conceptCheck } from '../domain/concepts';
+import { conceptCheck, conceptSlugsOf as slugsOf } from '../domain/concepts';
 import { CONCEPTS, type Concepts } from '../repository/concepts';
 
-/** The slugs a note declares or links, each once, declarations first, then links in reading order. */
-const slugsOf = (doc: TopicDocument): string[] => [...new Set([...(doc.concepts ?? []).map((c) => c.slug), ...conceptSpans(doc).map((s) => s.slug)])];
 
 /** Concepts as a note's reader and its admin see them (R1-20, ADR-0025). */
 @Injectable()

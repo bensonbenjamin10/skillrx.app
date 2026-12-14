@@ -126,6 +126,23 @@ describe('reading access at the limit', () => {
     await expect(access.record(DOC, step('b5', null, 'taster'), at(17))).resolves.toEqual({ metered: false });
   });
 
+  it('`opens` answers as `record` would, without charging: a concept peek\'s "Opens tomorrow" (R1-20b)', async () => {
+    const { meter, access, store } = setup();
+    const steps = [step('b5'), step('b3'), step('b4', 'b4'), step('b1', null, 'other'), step('b5', null, 'taster')];
+    expect(await access.opens(DOC, steps, at(1))).toEqual([true, true, true, true, true]);
+    expect(await access.openEverywhere(DOC, at(1))).toBe(true);
+    expect(store.days).toHaveLength(0);
+    await read(meter, 'topic', 1, 15, 'b3');
+    const used = store.days[0]!.usedSeconds;
+    expect(await access.opens(DOC, steps, at(17))).toEqual([false, true, true, false, true]);
+    expect(await access.openEverywhere(DOC, at(17))).toBe(false);
+    expect(await access.opens(DOC, [], at(17))).toEqual([]);
+    expect(store.days[0]!.usedSeconds).toBe(used);
+    const paid = setup({ plan: 'yearly', periodEnd: at(60 * 24 * 365), source: 'grant', willRenew: false });
+    expect(await paid.access.opens(DOC, steps, at(17))).toEqual([true, true, true, true, true]);
+    expect(await paid.access.openEverywhere(DOC, at(17))).toBe(true);
+  });
+
   it('scrolling back does not shrink what is open: the furthest reached still counts (M1)', async () => {
     const { meter, access } = setup();
     await read(meter, 'topic', 0, 15, 'b2');

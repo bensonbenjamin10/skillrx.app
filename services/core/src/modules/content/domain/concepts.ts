@@ -29,6 +29,8 @@ export interface LinkRow {
 export interface QuestionRow {
   slug: string;
   questionId: string;
+  /** The right option as signed: her answer counts on the concept only while it was graded against this (R1-20b). */
+  correct: string;
 }
 export interface ConceptRows {
   homes: HomeRow[];
@@ -96,9 +98,12 @@ export function conceptRows(doc: TopicDocument): ConceptRows {
       segments: doc.blocks[s.block]!.segments ?? null,
     };
   });
-  const questions = doc.questions.flatMap((q) => (q.concepts ?? []).map((slug) => ({ slug, questionId: q.id })));
+  const questions = doc.questions.flatMap((q) => (q.concepts ?? []).map((slug) => ({ slug, questionId: q.id, correct: q.correct })));
   return { homes, links, questions };
 }
+
+/** The slugs a note declares or links, each once: declarations first, then links in reading order. */
+export const conceptSlugsOf = (doc: TopicDocument): string[] => [...new Set([...(doc.concepts ?? []).map((c) => c.slug), ...conceptSpans(doc).map((s) => s.slug)])];
 
 /** Where a concept is taught now (its live home), as the admin checks see it. */
 export interface LiveHomeRef {

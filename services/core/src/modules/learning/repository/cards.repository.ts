@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { cards, recallAnswers, recallSessions } from '@skillrx/db/schema/learning';
+import { cardReports, cards, recallAnswers, recallChecks, recallSessions } from '@skillrx/db/schema/learning';
 import { and, asc, count, eq, inArray, isNull, lt, lte, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import type { NewCard, StoredCard, StoredRecallAnswer, StoredSession } from '../domain/model';
 import { PRIORITY } from '../domain/cards';
 import { pendingTurns } from '../domain/recall';
-import type { Cards, Decide, DueQuery, RateInput, RateResult } from './cards';
+import type { Cards, Decide, DueQuery, RateInput, RateResult, UndoResult } from './cards';
 
 type CardRow = typeof cards.$inferSelect;
 /** The note's own cards' priority (domain/cards.ts PRIORITY.note); question cards rank above it. */
@@ -89,6 +89,56 @@ export class DrizzleCards implements Cards {
         },
         setWhere: sql`excluded.priority < ${cards.priority}`,
       });
+  }
+
+  async saveConcept(c: NewCard, tries = 2): Promise<{ id: string; created: boolean }> {
+    const db = this.handle.db;
+    const mine = and(eq(cards.doctorId, c.doctorId), eq(cards.sourceKind, 'concept'), eq(cards.sourceId, c.sourceId));
+    // Insert, doing nothing on the concept's unique key (a second save, or two at once); then take the current home.
+    const [made] = await db.insert(cards).values(c).onConflictDoNothing().returning({ id: cards.id });
+    if (made) return { id: made.id, created: true };
+    const [kept] = await db
+      .update(cards)
+      .set({ topicSlug: c.topicSlug, topicVersion: c.topicVersion, front: c.front, back: c.back, updatedAt: sql`now()` })
+      .where(mine)
+      .returning({ id: cards.id });
+    // Undone between the two statements: save it again (once more at most).
+    if (!kept) {
+      if (tries > 1) return this.saveConcept(c, tries - 1);
+      throw new Error('a concept card neither inserted nor found');
+    }
+    return { id: kept.id, created: false };
+  }
+
+  undoConcept(doctorId: string, id: string): Promise<UndoResult> {
+    return this.handle.db.transaction(async (tx): Promise<UndoResult> => {
+      // The rating path takes the same row lock (`rate`), so no rating lands between these checks and the delete.
+      const [c] = await tx.select().from(cards).where(and(eq(cards.id, id), eq(cards.doctorId, doctorId))).for('update');
+      if (!c) return 'notFound';
+      if (c.sourceKind !== 'concept') return 'notConcept';
+      if (c.reviews > 0 || c.lastRating !== null) return 'used';
+      const one = { one: sql<number>`1` };
+      const [rated] = await tx.select(one).from(recallAnswers).where(eq(recallAnswers.cardId, id)).limit(1);
+      const [reported] = await tx.select(one).from(cardReports).where(eq(cardReports.cardId, id)).limit(1);
+      const [checked] = await tx.select(one).from(recallChecks).where(eq(recallChecks.cardId, id)).limit(1);
+      const [queued] = await tx
+        .select(one)
+        .from(recallSessions)
+        .where(and(eq(recallSessions.doctorId, doctorId), sql`${recallSessions.queue} @> ${JSON.stringify([id])}::jsonb`))
+        .limit(1);
+      if (rated || reported || checked || queued) return 'used';
+      await tx.delete(cards).where(eq(cards.id, id));
+      return 'undone';
+    });
+  }
+
+  async conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Map<string, string>> {
+    if (!slugs.length) return new Map();
+    const rows = await this.handle.db
+      .select({ s: cards.sourceId, topic: cards.topicSlug })
+      .from(cards)
+      .where(and(eq(cards.doctorId, doctorId), eq(cards.sourceKind, 'concept'), inArray(cards.sourceId, [...slugs]), isNull(cards.retiredAt)));
+    return new Map(rows.map((r) => [r.s, r.topic] as const));
   }
 
   async due(q: DueQuery): Promise<StoredCard[]> {

@@ -10,8 +10,8 @@ export const anchorKey = (a: { topicSlug: string; kind: string; anchorId: string
  * practice answers are never counted, so they do not move it. Two answers with one time: the later in the list wins,
  * and the list comes oldest first (by time answered, then time stored), as the margin's list does.
  */
-export function standings(answers: readonly CountedAnswer[]): Map<string, 'right' | 'wrong'> {
-  const latest = new Map<string, CountedAnswer>();
+export function standings(answers: ReadonlyArray<Pick<CountedAnswer, 'topicSlug' | 'questionId' | 'correct' | 'answeredAt'>>): Map<string, 'right' | 'wrong'> {
+  const latest = new Map<string, (typeof answers)[number]>();
   for (const a of answers) {
     const key = anchorKey({ topicSlug: a.topicSlug, kind: 'question', anchorId: a.questionId });
     const seen = latest.get(key);

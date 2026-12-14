@@ -18,7 +18,7 @@ import { grade, marksFor, notAfter, onServerClock, stillApplies } from '../domai
 import { lessonRunProblem, runStillFits } from '../domain/lessons';
 import type { AnswerKey, StoredAttempt, StoredLessonRun, StoredPosition } from '../domain/model';
 import { answerBlock, practiceAllowed, practiceWindowStart } from '../domain/practice';
-import { advance, reachIn } from '../domain/reach';
+import { advance, furthestBlock, reachIn } from '../domain/reach';
 import { warmupReturns } from '../domain/warmup';
 import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { LESSON_RUNS, type LessonRuns } from '../repository/lesson-runs';
@@ -26,6 +26,7 @@ import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { READING_GATE, type ReadingGate } from '../../../platform/reading';
 import { CardsService } from './cards.service';
+import { ConceptStateService } from './concept-state.service';
 
 const toWire = (a: StoredAttempt): RecordedAttempt => ({
   questionId: a.questionId,
@@ -44,10 +45,7 @@ const runWire = (r: StoredLessonRun): LessonRun => ({
 });
 const positionWire = (p: StoredPosition) => ({ blockId: p.blockId, version: p.topicVersion, at: p.at.toISOString() });
 /** The furthest block reached, as a block of the live note (null if none). */
-const furthestOf = (key: AnswerKey, p: StoredPosition | null): string | null => {
-  const r = reachIn(key.blockIds, p?.furthestBlockId ?? null, p?.blockId ?? null, null);
-  return r.index < 0 ? null : key.blockIds[r.index]!;
-};
+const furthestOf = (key: AnswerKey, p: StoredPosition | null): string | null => furthestBlock(key.blockIds, p);
 
 /**
  * A doctor's reading of a topic (spine step 11): where they are, what they answered, and the margin marks that follow.
@@ -64,16 +62,18 @@ export class LearningService {
     @Inject(READING_GATE) private readonly access: ReadingGate,
     @Inject(CardsService) private readonly cards: CardsService,
     @Inject(LESSON_RUNS) private readonly runs: LessonRuns,
+    @Inject(ConceptStateService) private readonly concepts: ConceptStateService,
   ) {}
 
   async state(doctorId: string, slug: string): Promise<TopicLearningState> {
     const key = await this.key(slug);
-    const [position, counted, misses, finished, runs] = await Promise.all([
+    const [position, counted, misses, finished, runs, concepts] = await Promise.all([
       this.positions.find(doctorId, slug),
       this.applying(doctorId, slug, key),
       this.attempts.misses(doctorId, slug),
       this.progress.completion(doctorId, slug),
       this.runs.list(doctorId, slug),
+      this.concepts.of(doctorId, slug),
     ]);
     return {
       slug,
@@ -88,6 +88,8 @@ export class LearningService {
       warmupReturns: warmupReturns(key, counted),
       // A run whose lesson or steps a later version changed is no place to resume: the lesson starts again.
       lessons: runs.filter((r) => runStillFits(key, r)).map(runWire),
+      // One row per concept of the note read (R1-20b); left out when it has none, or they could not be read.
+      ...(concepts?.length ? { concepts } : {}),
     };
   }
 

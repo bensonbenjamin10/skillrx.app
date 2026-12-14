@@ -43,6 +43,9 @@ export interface DueQuery {
   limit: number;
 }
 
+/** What Undo did with a concept card: deleted it, or refused (none of hers, not a saved concept card, already used). */
+export type UndoResult = 'undone' | 'notFound' | 'notConcept' | 'used';
+
 /** Port: a doctor's cards and recall sessions. Implemented by cards.repository.ts. */
 export interface Cards {
   /**
@@ -51,6 +54,18 @@ export interface Cards {
    * day, goes back to the first rung, and is no longer retired.
    */
   make(card: NewCard): Promise<void>;
+  /**
+   * Saves a concept card (R1-20b): one per doctor and concept (`source_id`), whatever note was its home. A card already
+   * there takes the current home, version and faces (nothing else changes, not even a set-aside) and is `created: false`.
+   */
+  saveConcept(card: NewCard): Promise<{ id: string; created: boolean }>;
+  /**
+   * Deletes the doctor's concept card while it was never used: no rating (none stored, `reviews` 0), no report, no
+   * check, and no recall session lists it. Under the card's row lock, so a rating cannot slip in between.
+   */
+  undoConcept(doctorId: string, id: string): Promise<UndoResult>;
+  /** Of these concept slugs, the ones the doctor has a card for, with the note it is kept with (retired ones aside; a set-aside card still counts). */
+  conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Map<string, string>>;
   /** The doctor's askable cards (not suspended, not retired) due on or before `date`, in recall order, at most `limit`. */
   due(q: DueQuery): Promise<StoredCard[]>;
   /** The topics the doctor has cards in (retired ones aside). */

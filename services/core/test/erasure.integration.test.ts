@@ -141,7 +141,7 @@ const TABLES: Record<string, Entry> = {
   ),
   'content.concept_homes': stays('none', 'where each concept is taught: the live note that declares it (ADR-0025)', 'slug topic_id version_id book_id block_id section name definition created_at'),
   'content.concept_links': stays('none', 'where live notes link a concept', 'id topic_id version_id book_id slug block_id part section_id section line seq segments topic_segments created_at'),
-  'content.concept_questions': stays('none', 'the questions of live notes that name a concept', 'topic_id version_id slug question_id'),
+  'content.concept_questions': stays('none', 'the questions of live notes that name a concept', 'topic_id version_id slug question_id correct'),
 };
 
 let app: NestFastifyApplication;
