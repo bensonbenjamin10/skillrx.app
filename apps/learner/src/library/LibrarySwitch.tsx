@@ -1,10 +1,11 @@
+import { spaceKey } from '@skillrx/ui';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 /** Notes · Saved at the Library's head (boards LibSaved*, SavedLibrary*): two tabs; the page's URL says which. */
 export function LibrarySwitch({ saved, onPick }: { saved: boolean; onPick: (saved: boolean) => void }) {
   const tab = (on: boolean, text: string, pick: boolean) => (
-    <Pressable accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => !on && onPick(pick)} style={({ pressed }) => [styles.tab, on && styles.on, pressed && !on && styles.pressed]}>
+    <Pressable accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={() => !on && onPick(pick)} {...spaceKey(on ? null : () => onPick(pick))} style={({ pressed }) => [styles.tab, on && styles.on, pressed && !on && styles.pressed]}>
       <Text style={[styles.text, on && styles.onText]}>{text}</Text>
     </Pressable>
   );

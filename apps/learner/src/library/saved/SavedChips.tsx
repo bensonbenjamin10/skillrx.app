@@ -1,6 +1,6 @@
 import type { SavedItem, SavedLabel } from "@skillrx/contracts";
 import { color, font, savedLabelDot, space, type } from "@skillrx/tokens";
-import { Button } from "@skillrx/ui";
+import { Button, spaceKey } from "@skillrx/ui";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import {
   KIND_PICKS,
@@ -44,8 +44,10 @@ export function SavedChips({
       key={key}
       accessibilityRole={role}
       accessibilityState={{ checked: on }}
+      aria-checked={on}
       accessibilityLabel={`${text}, ${n}`}
       onPress={onPress}
+      {...spaceKey(onPress)}
       style={({ pressed }) => [
         styles.chip,
         on && styles.on,

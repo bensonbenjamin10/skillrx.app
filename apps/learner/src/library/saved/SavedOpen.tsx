@@ -64,7 +64,7 @@ export function SavedOpen({
       <View style={styles.top}>
         <Text
           style={[styles.kicker, wrong(item) && styles.wrong]}
-        >{kicker(item)}</Text>
+        >{`${item.kind === "section" ? "Saved section" : "Saved question"} · ${kicker(item).split(" · ").slice(1).join(" · ")}`}</Text>
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
         <Text

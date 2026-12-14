@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Button } from '@skillrx/ui';
+import { Button, spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { DayCell, WeekRow } from './flow';
 
@@ -52,8 +52,10 @@ function Day({ cell, on, onPress }: { cell: DayCell; on: boolean; onPress: () =>
       accessibilityRole="checkbox"
       accessibilityLabel={`${name}${cell.mock ? ', first mock' : ''}`}
       accessibilityState={{ checked: on, disabled: !cell.open }}
+      aria-checked={on}
       disabled={!cell.open}
       onPress={onPress}
+      {...spaceKey(cell.open ? onPress : null)}
       style={({ pressed }) => [styles.slot, styles.day, cell.today && styles.today, on && styles.on, pressed && styles.pressed]}
     >
       <Text style={[styles.weekday, on && styles.onText, cell.today && styles.todayText]}>{cell.weekday}</Text>
