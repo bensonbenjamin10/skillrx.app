@@ -1,6 +1,6 @@
 # ADR-0027 — A video part is its own library entry
 
-- **Status:** Accepted (server thread, 14 Dec 2026, under Benson's standing approval to build what was planned and merge it after a separate review, D-42; the boards it serves are D-50: ClipPhone, ClipEndPhone, ClipPortrait, ClipTablet, ClipWeb, ClipStates). One point differs from the design plan's wording (the cut happens at import, not at publish; see 2) and goes to Benson as a Proposed row in the Decision Log; he may overturn it.
+- **Status:** Accepted (server thread, 14 Dec 2026, under Benson's standing approval to build what was planned and merge it after a separate review, D-42; the boards it serves are D-50: ClipPhone, ClipEndPhone, ClipPortrait, ClipTablet, ClipWeb, ClipStates). One point differs from the design plan's wording (the cut happens at import, not at publish; see 2). Benson confirmed it on 15 Dec 2026 (Decision Log D-82, Decided: "do as you suggested").
 - **Date:** 2026-12-14
 - **Deciders:** server thread, after a separate review of its plan (`design/reviews/video-part/server-plan-review.md`, go with conditions, every finding taken)
 

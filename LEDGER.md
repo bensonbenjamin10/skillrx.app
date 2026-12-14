@@ -240,6 +240,8 @@ The Decision Log (Drive) holds the full wording of each; this list is what a bui
 - **Picture and video import (D-81, ADR-0024):** the content head decides what goes in; any licence, or none stated, is
   accepted and recorded; one not on our list is recorded as `agreement` / `LEGAL-PENDING` with the source's words kept. The
   legal team clears every `LEGAL-PENDING` entry in the image register before production.
+- **A part of our own recording is cut at import (D-82, ADR-0027):** Benson, 15 Dec 2026 ("do as you suggested");
+  built in R1-105 (PR 183).
 - **Order after the current build list:** Listen (Google TTS and ElevenLabs adapters, audio recorded at publish), then
   live classes, which start only with Benson at his desk.
 
