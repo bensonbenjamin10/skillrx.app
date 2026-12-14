@@ -1,0 +1,3084 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vte-treatment",
+    "title": "Treating DVT and PE: anticoagulation, reperfusion and prevention",
+    "book": "harrisons-21e",
+    "chapter": 279,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "VTE treatment",
+      "DOAC for DVT",
+      "PE thrombolysis",
+      "Cancer-associated thrombosis",
+      "IVC filter",
+      "VTE prophylaxis",
+      "CTEPH",
+      "PERT"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2091,
+      "to": 2100
+    },
+    "guidelines": [
+      "ESC 2019 Guidelines on acute pulmonary embolism",
+      "2026 AHA/ACC guideline for acute pulmonary embolism",
+      "ASH 2020 guidelines on treatment of DVT and PE",
+      "ASH 2021 guidelines on VTE in patients with cancer",
+      "CHEST 2021 antithrombotic therapy for VTE (2nd update)",
+      "ASH 2018 guidelines on VTE prophylaxis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-vtet-dabigatran",
+    "q-vtet-peitho"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vtet-start",
+      "level": 1,
+      "text": "Starting anticoagulation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-aim",
+      "content": [
+        {
+          "text": "Anticoagulants do not dissolve a clot. They "
+        },
+        {
+          "text": "stop it growing and stop new clot forming",
+          "bold": true
+        },
+        {
+          "text": ", while the body's own fibrinolysis clears it over weeks. That is enough for almost everyone with DVT and for most with PE. Start early: when clinical probability of PE is "
+        },
+        {
+          "text": "high or intermediate",
+          "bold": true
+        },
+        {
+          "text": ", give a parenteral anticoagulant or a DOAC "
+        },
+        {
+          "text": "while imaging is awaited",
+          "bold": true
+        },
+        {
+          "text": ", unless bleeding risk forbids it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vtet-drugs",
+      "caption": "Choosing the anticoagulant: regimens for acute VTE (normal renal function)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it starts",
+        "Then",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-apix",
+          "cells": [
+            [
+              {
+                "text": "Apixaban",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10 mg twice daily for 7 days"
+              }
+            ],
+            [
+              {
+                "text": "5 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "No heparin lead-in needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-riva",
+          "cells": [
+            [
+              {
+                "text": "Rivaroxaban",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "15 mg twice daily for 21 days"
+              }
+            ],
+            [
+              {
+                "text": "20 mg once daily, with food"
+              }
+            ],
+            [
+              {
+                "text": "No heparin lead-in needed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dabi",
+          "cells": [
+            [
+              {
+                "text": "Dabigatran",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At least 5 days of heparin first"
+              }
+            ],
+            [
+              {
+                "text": "150 mg twice daily"
+              }
+            ],
+            [
+              {
+                "text": "Reversal: idarucizumab"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-edox",
+          "cells": [
+            [
+              {
+                "text": "Edoxaban",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At least 5 days of heparin first"
+              }
+            ],
+            [
+              {
+                "text": "60 mg once daily"
+              }
+            ],
+            [
+              {
+                "text": "30 mg if CrCl 15 to 50, weight 60 kg or less, or some P-gp inhibitors"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lmwh",
+          "cells": [
+            [
+              {
+                "text": "LMWH (enoxaparin)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 mg/kg twice daily or 1.5 mg/kg once daily, subcutaneous"
+              }
+            ],
+            [
+              {
+                "text": "Continue, or switch to an oral drug"
+              }
+            ],
+            [
+              {
+                "text": "Choice in pregnancy; anti-Xa levels in extremes of weight and renal impairment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ufh",
+          "cells": [
+            [
+              {
+                "text": "Unfractionated heparin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "80 units/kg bolus, then 18 units/kg/hour"
+              }
+            ],
+            [
+              {
+                "text": "Adjust to aPTT 1.5 to 2.5 times control"
+              }
+            ],
+            [
+              {
+                "text": "Short half-life, fully reversible with protamine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vka",
+          "cells": [
+            [
+              {
+                "text": "Warfarin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "With heparin from day 1"
+              }
+            ],
+            [
+              {
+                "text": "INR 2 to 3"
+              }
+            ],
+            [
+              {
+                "text": "Overlap at least 5 days and until INR 2 or more for 24 hours"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vtet-doac-pearl",
+      "content": [
+        {
+          "text": "For most patients a "
+        },
+        {
+          "text": "DOAC is preferred over warfarin",
+          "bold": true
+        },
+        {
+          "text": " (ESC 2019, ASH 2020, CHEST 2021): as effective, with less major bleeding, and no INR checks. "
+        },
+        {
+          "text": "Apixaban and rivaroxaban",
+          "bold": true
+        },
+        {
+          "text": " can start on day 1 alone, with a higher dose at first; "
+        },
+        {
+          "text": "dabigatran and edoxaban",
+          "bold": true
+        },
+        {
+          "text": " need "
+        },
+        {
+          "text": "5 days of a parenteral drug",
+          "bold": true
+        },
+        {
+          "text": " first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-ufh",
+      "content": [
+        {
+          "text": "Unfractionated heparin",
+          "bold": true
+        },
+        {
+          "text": " is still the right drug in three places: "
+        },
+        {
+          "text": "high-risk PE",
+          "bold": true
+        },
+        {
+          "text": " or a patient who may need thrombolysis or a procedure soon (it can be stopped and reversed quickly); "
+        },
+        {
+          "text": "severe renal failure",
+          "bold": true
+        },
+        {
+          "text": " (creatinine clearance below 30 mL/min), where LMWH and most DOACs accumulate; and very high bleeding risk where an off-switch matters. Watch the platelet count for "
+        },
+        {
+          "text": "heparin-induced thrombocytopenia (HIT)",
+          "bold": true
+        },
+        {
+          "text": ", typically a fall of more than 50% at day 5 to 10, which is a clotting, not a bleeding, emergency."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vtet-doac-trap",
+      "title": "Where people go wrong: a DOAC where it does not belong",
+      "content": [
+        {
+          "text": "DOACs are the default, not universal. Avoid them in "
+        },
+        {
+          "text": "pregnancy and breastfeeding",
+          "bold": true
+        },
+        {
+          "text": "; in "
+        },
+        {
+          "text": "antiphospholipid syndrome",
+          "bold": true
+        },
+        {
+          "text": ", especially triple-positive, where warfarin prevents more arterial clots; with "
+        },
+        {
+          "text": "severe renal failure",
+          "bold": true
+        },
+        {
+          "text": "; with "
+        },
+        {
+          "text": "mechanical heart valves",
+          "bold": true
+        },
+        {
+          "text": "; and with strong interacting drugs. The commonest interaction in India is "
+        },
+        {
+          "text": "rifampicin",
+          "bold": true
+        },
+        {
+          "text": ", which induces CYP3A4 and P-glycoprotein and can cut DOAC levels enough to fail. In a patient on TB treatment, use LMWH or warfarin with close INR checks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-dabigatran",
+      "questionId": "q-vtet-dabigatran"
+    },
+    {
+      "type": "india",
+      "id": "b-vtet-india-drugs",
+      "content": [
+        {
+          "text": "In India the choice is often about money and follow-up. "
+        },
+        {
+          "text": "Warfarin",
+          "bold": true
+        },
+        {
+          "text": " is very cheap and on the National List of Essential Medicines, but needs regular INR tests that rural patients may not reach, and Indian diets and frequent antibiotic or antitubercular courses make the INR swing. "
+        },
+        {
+          "text": "Generic DOACs",
+          "bold": true
+        },
+        {
+          "text": " (rivaroxaban and dabigatran especially) have brought prices down sharply, so a fixed-dose DOAC is often both safer and affordable today. Ask about cost, travel to a lab and other medicines before you choose."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines, India 2022",
+        "ESC 2019 Guidelines on acute pulmonary embolism"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-aps",
+      "questionId": "q-vtet-aps"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-rifampicin",
+      "questionId": "q-vtet-rifampicin"
+    },
+    {
+      "type": "heading",
+      "id": "h-vtet-duration",
+      "level": 1,
+      "text": "How long, and the patients who need a different plan",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-phases",
+      "content": [
+        {
+          "text": "Treatment has three phases. The "
+        },
+        {
+          "text": "initial",
+          "bold": true
+        },
+        {
+          "text": " phase (the first days to 3 weeks, the higher-dose start) controls the acute clot. The "
+        },
+        {
+          "text": "principal",
+          "bold": true
+        },
+        {
+          "text": " phase of at least "
+        },
+        {
+          "text": "3 months",
+          "bold": true
+        },
+        {
+          "text": " treats it; every VTE gets this. The "
+        },
+        {
+          "text": "extended",
+          "bold": true
+        },
+        {
+          "text": " phase, beyond 3 months with no planned stop, prevents a new clot; it is chosen per patient by weighing "
+        },
+        {
+          "text": "recurrence risk against bleeding risk",
+          "bold": true
+        },
+        {
+          "text": ", and reviewed every year."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vtet-duration-table",
+      "caption": "How long to anticoagulate",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "id": "r-major",
+          "cells": [
+            [
+              {
+                "text": "First VTE after a "
+              },
+              {
+                "text": "major transient",
+                "bold": true
+              },
+              {
+                "text": " factor (surgery, trauma, plaster)"
+              }
+            ],
+            [
+              {
+                "text": "3 months",
+                "bold": true
+              },
+              {
+                "text": ", then stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-minor",
+          "cells": [
+            [
+              {
+                "text": "After a minor transient factor (travel, hormones, minor injury)"
+              }
+            ],
+            [
+              {
+                "text": "3 months; extended may be considered"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-unprov",
+          "cells": [
+            [
+              {
+                "text": "Unprovoked",
+                "bold": true
+              },
+              {
+                "text": " first VTE, low bleeding risk"
+              }
+            ],
+            [
+              {
+                "text": "Extended",
+                "bold": true
+              },
+              {
+                "text": ", with no planned stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-persist",
+          "cells": [
+            [
+              {
+                "text": "Persistent factor (active cancer, APS, IBD)"
+              }
+            ],
+            [
+              {
+                "text": "Extended while the factor lasts"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-recurrent",
+          "cells": [
+            [
+              {
+                "text": "Recurrent VTE not tied to a major transient factor"
+              }
+            ],
+            [
+              {
+                "text": "Indefinite"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-distal",
+          "cells": [
+            [
+              {
+                "text": "Isolated distal (calf) DVT, provoked"
+              }
+            ],
+            [
+              {
+                "text": "3 months if treated; or serial ultrasound"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-extended",
+      "content": [
+        {
+          "text": "For extended treatment after the first 6 months, a "
+        },
+        {
+          "text": "lower dose",
+          "bold": true
+        },
+        {
+          "text": " works: "
+        },
+        {
+          "text": "apixaban 2.5 mg twice daily",
+          "bold": true
+        },
+        {
+          "text": " or "
+        },
+        {
+          "text": "rivaroxaban 10 mg once daily",
+          "bold": true
+        },
+        {
+          "text": ", with recurrence prevention close to the full dose and bleeding no higher than aspirin. Aspirin is a weaker fallback for patients who refuse or cannot take an anticoagulant. Men with unprovoked VTE, and those with a raised D-dimer after stopping, have higher recurrence."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-duration",
+      "questionId": "q-vtet-duration"
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-cancer",
+      "content": [
+        {
+          "text": "Cancer-associated VTE",
+          "bold": true
+        },
+        {
+          "text": ": a DOAC ("
+        },
+        {
+          "text": "apixaban, edoxaban or rivaroxaban",
+          "bold": true
+        },
+        {
+          "text": ") is preferred to LMWH by ASH 2021, CHEST and ESC, as trials showed fewer recurrences with similar or modestly more bleeding. The exceptions are "
+        },
+        {
+          "text": "luminal gastrointestinal or genitourinary cancers",
+          "bold": true
+        },
+        {
+          "text": " with high bleeding risk (edoxaban and rivaroxaban bled more there; apixaban did not in its trial), unresected tumours, thrombocytopenia, and chemotherapy with interactions: "
+        },
+        {
+          "text": "LMWH",
+          "bold": true
+        },
+        {
+          "text": " suits them. Treat for at least 6 months and "
+        },
+        {
+          "text": "as long as the cancer is active",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-pregnancy",
+      "content": [
+        {
+          "text": "Pregnancy",
+          "bold": true
+        },
+        {
+          "text": ": therapeutic "
+        },
+        {
+          "text": "LMWH",
+          "bold": true
+        },
+        {
+          "text": " by weight throughout pregnancy and for "
+        },
+        {
+          "text": "at least 6 weeks after delivery",
+          "bold": true
+        },
+        {
+          "text": ", with a minimum of 3 months in total. Warfarin crosses the placenta and is teratogenic in the first trimester; DOACs cross too and are not used. Plan delivery: stop therapeutic LMWH "
+        },
+        {
+          "text": "24 hours",
+          "bold": true
+        },
+        {
+          "text": " before induction or neuraxial anaesthesia. After delivery, "
+        },
+        {
+          "text": "warfarin or LMWH",
+          "bold": true
+        },
+        {
+          "text": " are both safe in breastfeeding; DOACs are not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-small",
+      "content": [
+        {
+          "text": "Two small clots need judgement, not reflex. "
+        },
+        {
+          "text": "Isolated distal (calf) DVT",
+          "bold": true
+        },
+        {
+          "text": " without severe symptoms or risk factors for extension can be followed with "
+        },
+        {
+          "text": "serial ultrasound for 2 weeks",
+          "bold": true
+        },
+        {
+          "text": ", treating only if it reaches the popliteal vein (CHEST 2021). "
+        },
+        {
+          "text": "Subsegmental PE",
+          "bold": true
+        },
+        {
+          "text": " with no leg DVT and no ongoing risk factor can be watched (CHEST 2021), after a leg ultrasound; ESC and most clinicians still treat it, especially in cancer or if inpatient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-home",
+      "content": [
+        {
+          "text": "Low-risk PE can be treated at home.",
+          "bold": true
+        },
+        {
+          "text": " A patient with "
+        },
+        {
+          "text": "sPESI 0",
+          "bold": true
+        },
+        {
+          "text": " (or no Hestia criteria), no RV dysfunction, good support and no other reason to stay can be discharged early on a DOAC (ESC 2019). This frees beds and has proven safe in trials."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-cancer",
+      "questionId": "q-vtet-cancer"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-pregnancy",
+      "questionId": "q-vtet-pregnancy"
+    },
+    {
+      "type": "heading",
+      "id": "h-vtet-highrisk",
+      "level": 1,
+      "text": "High-risk PE: reperfusion and support",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-support",
+      "content": [
+        {
+          "text": "In shock, support the right ventricle before and during reperfusion. Give "
+        },
+        {
+          "text": "oxygen",
+          "bold": true
+        },
+        {
+          "text": "; avoid intubation if possible, because induction drugs and positive pressure can collapse an RV that is barely coping. Be "
+        },
+        {
+          "text": "cautious with fluid",
+          "bold": true
+        },
+        {
+          "text": ": a small bolus only if filling pressure is low, since volume dilates the RV further. "
+        },
+        {
+          "text": "Norepinephrine",
+          "bold": true
+        },
+        {
+          "text": " restores pressure and RV perfusion; dobutamine may help output. Start "
+        },
+        {
+          "text": "unfractionated heparin",
+          "bold": true
+        },
+        {
+          "text": " at once. In refractory shock or arrest, "
+        },
+        {
+          "text": "VA-ECMO",
+          "bold": true
+        },
+        {
+          "text": " can bridge to reperfusion in centres that have it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-lysis",
+      "content": [
+        {
+          "text": "Systemic thrombolysis",
+          "bold": true
+        },
+        {
+          "text": " is the treatment of "
+        },
+        {
+          "text": "high-risk PE",
+          "bold": true
+        },
+        {
+          "text": " (ESC class I). It clears clot fast, lowers pulmonary pressure within hours and reduces death and haemodynamic collapse in unstable patients. The ESC regimens: "
+        },
+        {
+          "text": "alteplase 100 mg over 2 hours",
+          "bold": true
+        },
+        {
+          "text": " (or 0.6 mg/kg over 15 minutes, maximum 50 mg, in arrest or extremis); "
+        },
+        {
+          "text": "streptokinase",
+          "bold": true
+        },
+        {
+          "text": " 250,000 units over 30 minutes then 100,000 units per hour for 12 to 24 hours, or 1.5 million units over 2 hours; urokinase. Benefit is greatest within "
+        },
+        {
+          "text": "48 hours",
+          "bold": true
+        },
+        {
+          "text": " of symptoms but persists up to about "
+        },
+        {
+          "text": "14 days",
+          "bold": true
+        },
+        {
+          "text": ". Heparin can continue during alteplase; it is paused during streptokinase or urokinase."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vtet-lysis-contra",
+      "caption": "Contraindications to thrombolysis in PE (after ESC 2019)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-abs",
+          "cells": [
+            [
+              {
+                "text": "Absolute",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Haemorrhagic stroke or stroke of unknown cause at any time; ischaemic stroke in the last 6 months; CNS tumour; major trauma, surgery or head injury in the last 3 weeks; bleeding disorder; active bleeding"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rel",
+          "cells": [
+            [
+              {
+                "text": "Relative",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "TIA in the last 6 months; oral anticoagulation; pregnancy or first week after delivery; non-compressible puncture; traumatic resuscitation; refractory hypertension (systolic above 180); advanced liver disease; infective endocarditis; active peptic ulcer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-highrisk",
+      "questionId": "q-vtet-highrisk"
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-intermediate",
+      "content": [
+        {
+          "text": "Intermediate-high PE",
+          "bold": true
+        },
+        {
+          "text": " is the grey zone. The "
+        },
+        {
+          "text": "PEITHO",
+          "bold": true
+        },
+        {
+          "text": " trial gave full-dose tenecteplase to these normotensive patients: fewer went into shock, but major bleeding and "
+        },
+        {
+          "text": "haemorrhagic stroke",
+          "bold": true
+        },
+        {
+          "text": " rose, and mortality did not fall. So "
+        },
+        {
+          "text": "routine thrombolysis is not given",
+          "bold": true
+        },
+        {
+          "text": ". Anticoagulate (unfractionated heparin for the first 2 to 3 days is sensible), monitor closely, and give "
+        },
+        {
+          "text": "rescue reperfusion",
+          "bold": true
+        },
+        {
+          "text": " if the patient decompensates. Trials of reduced-dose lysis and of catheter therapy in this group are under way."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-catheter",
+      "content": [
+        {
+          "text": "When lysis is contraindicated or has failed, there are two mechanical routes. "
+        },
+        {
+          "text": "Catheter-directed therapy",
+          "bold": true
+        },
+        {
+          "text": " fragments or aspirates clot, or drips a small dose of lytic into it, with less systemic bleeding. "
+        },
+        {
+          "text": "Surgical embolectomy",
+          "bold": true
+        },
+        {
+          "text": " removes central clot on bypass. Both need experienced teams, so many hospitals now run a "
+        },
+        {
+          "text": "PE response team (PERT)",
+          "bold": true
+        },
+        {
+          "text": " of intensivists, cardiologists, interventional radiologists and surgeons who decide together within the hour."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vtet-highrisk-algo",
+      "title": "Confirmed PE: matching treatment to risk",
+      "nodes": [
+        {
+          "id": "n-shock",
+          "text": "Haemodynamically unstable?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-lysis-ok"
+            },
+            {
+              "label": "No",
+              "to": "n-class"
+            }
+          ]
+        },
+        {
+          "id": "n-lysis-ok",
+          "text": "Contraindication to thrombolysis?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "UFH and systemic thrombolysis; RV support."
+            },
+            {
+              "label": "Yes, or lysis failed",
+              "outcome": "Surgical embolectomy or catheter-directed therapy (PERT); ECMO if available."
+            }
+          ]
+        },
+        {
+          "id": "n-class",
+          "text": "ESC class?",
+          "branches": [
+            {
+              "label": "Intermediate-high",
+              "outcome": "Anticoagulate (UFH first days), monitor; rescue reperfusion if it deteriorates."
+            },
+            {
+              "label": "Intermediate-low",
+              "outcome": "Anticoagulate in hospital; no reperfusion."
+            },
+            {
+              "label": "Low",
+              "outcome": "Anticoagulate with a DOAC; early discharge if suitable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vtet-lysis-trap",
+      "title": "Where people go wrong: lysing the CT, not the patient",
+      "content": [
+        {
+          "text": "A large clot on CT, a dilated RV and a raised troponin in a normotensive patient tempt immediate lysis. That is the PEITHO patient: lysis prevents some collapse at the cost of strokes, with no survival gain. "
+        },
+        {
+          "text": "Lyse instability, not imaging.",
+          "bold": true
+        },
+        {
+          "text": " The opposite error is hesitating in a truly shocked patient because of a relative contraindication; there, the risk of death usually outweighs the risk of bleeding."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-peitho",
+      "questionId": "q-vtet-peitho"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-contra",
+      "questionId": "q-vtet-contra"
+    },
+    {
+      "type": "heading",
+      "id": "h-vtet-after",
+      "level": 1,
+      "text": "Filters, prevention and life after the clot",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-filter",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "inferior vena cava filter",
+          "bold": true
+        },
+        {
+          "text": " catches leg emboli but treats nothing, and the filter itself can clot. It is used only when anticoagulation is "
+        },
+        {
+          "text": "absolutely contraindicated",
+          "bold": true
+        },
+        {
+          "text": " (for example active major bleeding) or VTE "
+        },
+        {
+          "text": "recurs despite adequate anticoagulation",
+          "bold": true
+        },
+        {
+          "text": ". Adding a filter to anticoagulation does not lower PE deaths (PREPIC2). Use a "
+        },
+        {
+          "text": "retrievable",
+          "bold": true
+        },
+        {
+          "text": " filter and remove it as soon as anticoagulation can start; forgotten filters cause late DVT and IVC occlusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-prophylaxis",
+      "content": [
+        {
+          "text": "Most hospital VTE is preventable. Assess every admission. "
+        },
+        {
+          "text": "Medical patients",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "Padua score",
+          "bold": true
+        },
+        {
+          "text": " (4 or more is high risk) or IMPROVE identifies who needs it; give "
+        },
+        {
+          "text": "enoxaparin 40 mg once daily",
+          "bold": true
+        },
+        {
+          "text": ", unfractionated heparin 5000 units two or three times daily, or fondaparinux 2.5 mg daily. Where bleeding risk is high, use "
+        },
+        {
+          "text": "intermittent pneumatic compression",
+          "bold": true
+        },
+        {
+          "text": "; graduated stockings alone did not work after stroke. "
+        },
+        {
+          "text": "Surgical patients",
+          "bold": true
+        },
+        {
+          "text": ": the "
+        },
+        {
+          "text": "Caprini score",
+          "bold": true
+        },
+        {
+          "text": " guides it; after hip or knee replacement, prophylaxis runs for weeks (LMWH, a DOAC, or aspirin after an initial course). Major cancer surgery merits 4 weeks of LMWH."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-filter",
+      "questionId": "q-vtet-filter"
+    },
+    {
+      "type": "india",
+      "id": "b-vtet-india-proph",
+      "content": [
+        {
+          "text": "Prophylaxis is the cheapest VTE treatment there is, and in India it is under-used. The "
+        },
+        {
+          "text": "ENDORSE",
+          "bold": true
+        },
+        {
+          "text": " study found that many at-risk inpatients in Indian hospitals did not receive it. Indian consensus guidance on VTE prophylaxis recommends the same risk-assessment approach and drugs as international guidelines; heparin and enoxaparin (including generics) are widely available and cheap. Make a written VTE risk assessment part of every admission and post-operative order set."
+        }
+      ],
+      "sources": [
+        "Cohen AT et al. ENDORSE study. Lancet 2008",
+        "Indian consensus guidelines on VTE prophylaxis (Parakh R et al.)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-cteph",
+      "content": [
+        {
+          "text": "Follow every PE patient at "
+        },
+        {
+          "text": "3 to 6 months",
+          "bold": true
+        },
+        {
+          "text": ". Persistent breathlessness or poor exercise tolerance raises "
+        },
+        {
+          "text": "chronic thromboembolic pulmonary hypertension (CTEPH)",
+          "bold": true
+        },
+        {
+          "text": ", which follows a few percent of PEs. Start with "
+        },
+        {
+          "text": "echo",
+          "bold": true
+        },
+        {
+          "text": "; if it suggests pulmonary hypertension, a "
+        },
+        {
+          "text": "V/Q scan",
+          "bold": true
+        },
+        {
+          "text": " is the screening test of choice (more sensitive than CT for chronic clot), then refer to a CTEPH centre. "
+        },
+        {
+          "text": "Pulmonary endarterectomy",
+          "bold": true
+        },
+        {
+          "text": " can cure it; balloon pulmonary angioplasty and riociguat help when surgery is not possible. CTEPH needs lifelong anticoagulation."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vtet-pts",
+      "content": [
+        {
+          "text": "After DVT, up to a third or more develop "
+        },
+        {
+          "text": "post-thrombotic syndrome",
+          "bold": true
+        },
+        {
+          "text": ": aching, swelling, skin changes and, at worst, venous ulcers, from damaged valves and persistent obstruction. Routine compression stockings to prevent it were not effective in the SOX trial, but stockings "
+        },
+        {
+          "text": "relieve symptoms",
+          "bold": true
+        },
+        {
+          "text": " in those who have it. Prompt, adequate anticoagulation is the best prevention."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vtet-cteph-pearl",
+      "content": [
+        {
+          "text": "Breathless 3 months after a PE? Think CTEPH, and order a V/Q scan",
+          "bold": true
+        },
+        {
+          "text": ", not just another CT."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vtet-cteph",
+      "questionId": "q-vtet-cteph"
+    },
+    {
+      "type": "summary",
+      "id": "b-vtet-summary",
+      "points": [
+        {
+          "id": "p-aim",
+          "text": [
+            {
+              "text": "Anticoagulants stop growth; the body lyses the clot. Start while awaiting imaging if probability is high."
+            }
+          ]
+        },
+        {
+          "id": "p-doac",
+          "text": [
+            {
+              "text": "DOAC first for most. Apixaban, rivaroxaban start alone with a loading phase; dabigatran, edoxaban after 5 days of heparin."
+            }
+          ]
+        },
+        {
+          "id": "p-ufh",
+          "text": [
+            {
+              "text": "UFH for high-risk PE, possible lysis, CrCl below 30."
+            }
+          ]
+        },
+        {
+          "id": "p-nodoac",
+          "text": [
+            {
+              "text": "No DOAC in pregnancy, triple-positive APS, severe renal failure, mechanical valves, or with rifampicin."
+            }
+          ]
+        },
+        {
+          "id": "p-duration",
+          "text": [
+            {
+              "text": "At least 3 months for all. Major transient trigger: stop. Unprovoked or persistent: extended."
+            }
+          ]
+        },
+        {
+          "id": "p-extended",
+          "text": [
+            {
+              "text": "Extended: apixaban 2.5 mg twice daily or rivaroxaban 10 mg daily after 6 months."
+            }
+          ]
+        },
+        {
+          "id": "p-cancer",
+          "text": [
+            {
+              "text": "Cancer: DOAC, or LMWH in GI or GU cancer with bleeding risk; while cancer active."
+            }
+          ]
+        },
+        {
+          "id": "p-preg",
+          "text": [
+            {
+              "text": "Pregnancy: LMWH till at least 6 weeks postpartum."
+            }
+          ]
+        },
+        {
+          "id": "p-lysis",
+          "text": [
+            {
+              "text": "High-risk PE: UFH and lysis (alteplase 100 mg over 2 h); barred or failed: surgery or catheter."
+            }
+          ]
+        },
+        {
+          "id": "p-int",
+          "text": [
+            {
+              "text": "Intermediate-high: monitor, rescue reperfusion only on decline (PEITHO)."
+            }
+          ]
+        },
+        {
+          "id": "p-filter",
+          "text": [
+            {
+              "text": "IVC filter only if anticoagulation impossible or failing; retrieve it."
+            }
+          ]
+        },
+        {
+          "id": "p-proph",
+          "text": [
+            {
+              "text": "Assess every admission: Padua, Caprini; enoxaparin 40 mg daily."
+            }
+          ]
+        },
+        {
+          "id": "p-cteph",
+          "text": [
+            {
+              "text": "Breathless at 3 to 6 months: echo, then V/Q scan for CTEPH."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vtet-dabigatran",
+      "stem": [
+        {
+          "text": "A 50-year-old man with a proximal DVT is to be treated with dabigatran. How should treatment begin?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Dabigatran 150 mg twice daily from day 1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "At least 5 days of LMWH, then dabigatran 150 mg twice daily"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Dabigatran 220 mg twice daily for 7 days, then 150 mg twice daily"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Warfarin and dabigatran together until the INR is 2"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Apixaban and rivaroxaban can start alone, so all DOACs feel the same. Dabigatran was tested after a parenteral lead-in and is used that way."
+            }
+          ],
+          "C": [
+            {
+              "text": "A loading phase is how apixaban (10 mg) and rivaroxaban (15 mg twice daily) start, not dabigatran."
+            }
+          ],
+          "D": [
+            {
+              "text": "Overlap with an INR target is the warfarin pattern; a DOAC never needs an INR."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Dabigatran and edoxaban",
+            "bold": true
+          },
+          {
+            "text": " follow "
+          },
+          {
+            "text": "at least 5 days of parenteral anticoagulation",
+            "bold": true
+          },
+          {
+            "text": ", as in their trials. Only apixaban and rivaroxaban have a single-drug start with a higher initial dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "D and E need a lead-in; A and R start alone."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Missing the lead-in."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Invented loading dose."
+            }
+          ],
+          "D": [
+            {
+              "text": "Warfarin pattern."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "CHEST 2021 antithrombotic therapy for VTE (2nd update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulation",
+        "doac"
+      ],
+      "teaches": [
+        "b-vtet-drugs",
+        "b-vtet-doac-pearl"
+      ]
+    },
+    {
+      "id": "q-vtet-aps",
+      "stem": [
+        {
+          "text": "A 36-year-old woman has an unprovoked DVT and is found to be positive for lupus anticoagulant, anticardiolipin and anti-beta-2-glycoprotein I antibodies on repeat testing 12 weeks apart. Which long-term anticoagulant is preferred?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Rivaroxaban"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Apixaban"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Warfarin, INR 2 to 3"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Aspirin"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "DOACs are preferred for most VTE, so it feels modern and safe. In triple-positive APS a trial with rivaroxaban was stopped early for excess clots, mostly arterial."
+            }
+          ],
+          "B": [
+            {
+              "text": "Apixaban also did worse than warfarin in high-risk APS; the class problem is the same."
+            }
+          ],
+          "D": [
+            {
+              "text": "Aspirin protects arteries a little and veins far less; it is not treatment for VTE in APS."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Triple-positive antiphospholipid syndrome",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "warfarin",
+            "bold": true
+          },
+          {
+            "text": " (INR 2 to 3) is preferred; DOACs had more thrombotic events in trials."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Triple-positive APS: warfarin, not a DOAC."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Excess thrombosis in APS trials."
+            }
+          ],
+          "B": [
+            {
+              "text": "Same concern."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inadequate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "ASH 2020 guidelines on treatment of DVT and PE"
+          },
+          {
+            "source": "Pengo V et al. TRAPS trial, Blood 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aps",
+        "doac"
+      ],
+      "teaches": [
+        "b-vtet-doac-trap"
+      ]
+    },
+    {
+      "id": "q-vtet-rifampicin",
+      "stem": [
+        {
+          "text": "A 42-year-old man on a rifampicin-based regimen for pulmonary TB develops a proximal DVT. His renal function is normal. Which anticoagulant plan is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Apixaban at the standard dose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Rivaroxaban at double the dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "LMWH, or warfarin with close INR monitoring"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No anticoagulation until TB treatment ends"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Apixaban is a sensible default in most patients. Rifampicin induces CYP3A4 and P-glycoprotein and can lower its levels enough to fail."
+            }
+          ],
+          "B": [
+            {
+              "text": "Doubling the dose to offset an interaction sounds clever, but no dose has been tested and levels are unpredictable."
+            }
+          ],
+          "D": [
+            {
+              "text": "Untreated proximal DVT risks PE; TB is no reason to wait."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Rifampicin "
+          },
+          {
+            "text": "lowers DOAC levels",
+            "bold": true
+          },
+          {
+            "text": ". Use "
+          },
+          {
+            "text": "LMWH",
+            "bold": true
+          },
+          {
+            "text": ", or "
+          },
+          {
+            "text": "warfarin",
+            "bold": true
+          },
+          {
+            "text": " with frequent INR checks (rifampicin also lowers the INR, so doses often need to rise)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rifampicin + DOAC = underdosed."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Interaction lowers levels."
+            }
+          ],
+          "B": [
+            {
+              "text": "Untested."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsafe delay."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "NTEP Guidelines for Programmatic Management of TB in India"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "doac",
+        "interaction",
+        "india"
+      ],
+      "teaches": [
+        "b-vtet-doac-trap"
+      ]
+    },
+    {
+      "id": "q-vtet-duration",
+      "stem": [
+        {
+          "text": "A 40-year-old man completes 3 months of rivaroxaban for a PE that followed a total knee replacement. He has no other risk factors. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop anticoagulation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue lifelong full dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Switch to reduced-dose rivaroxaban 10 mg daily indefinitely"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Test for thrombophilia to decide"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "PE feels serious enough to justify lifelong treatment. But after a major transient trigger the yearly recurrence risk is low, below the bleeding risk of indefinite therapy."
+            }
+          ],
+          "C": [
+            {
+              "text": "Reduced-dose extended therapy is for unprovoked or persistent-risk VTE, not after a clear surgical trigger."
+            }
+          ],
+          "D": [
+            {
+              "text": "Thrombophilia tests rarely change the decision after a clearly provoked clot."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "VTE after "
+          },
+          {
+            "text": "major surgery",
+            "bold": true
+          },
+          {
+            "text": " (a major transient factor): "
+          },
+          {
+            "text": "3 months, then stop",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Surgery: 3 months and stop. Unprovoked: think extended."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Bleeding risk outweighs benefit."
+            }
+          ],
+          "C": [
+            {
+              "text": "For unprovoked VTE."
+            }
+          ],
+          "D": [
+            {
+              "text": "Rarely useful here."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "ASH 2020 guidelines on treatment of DVT and PE"
+          },
+          {
+            "source": "CHEST 2021 antithrombotic therapy for VTE (2nd update)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "duration"
+      ],
+      "teaches": [
+        "b-vtet-duration-table"
+      ]
+    },
+    {
+      "id": "q-vtet-cancer",
+      "stem": [
+        {
+          "text": "A 63-year-old woman on chemotherapy for metastatic breast cancer has a symptomatic proximal DVT. Platelets are normal and she has no GI lesion. What is the preferred treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Warfarin, INR 2 to 3, for 3 months"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Apixaban, continued while the cancer is active"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "LMWH for 3 months only"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "IVC filter, as anticoagulation in cancer fails"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Warfarin is cheap and familiar, but in cancer it has more recurrence than LMWH or DOACs and INR control is poor during chemotherapy."
+            }
+          ],
+          "C": [
+            {
+              "text": "LMWH is a valid drug, but 3 months is too short: treatment continues while the cancer is active."
+            }
+          ],
+          "D": [
+            {
+              "text": "Filters do not treat VTE and add clot risk; they are only for patients who cannot be anticoagulated."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cancer-associated VTE without a high bleeding risk lesion: a "
+          },
+          {
+            "text": "DOAC",
+            "bold": true
+          },
+          {
+            "text": " (apixaban, edoxaban, rivaroxaban) is preferred, for "
+          },
+          {
+            "text": "at least 6 months and while cancer is active",
+            "bold": true
+          },
+          {
+            "text": "."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cancer clot: DOAC first, LMWH if GI or GU bleeding risk; as long as the cancer lasts."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Inferior in cancer."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too short."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASH 2021 guidelines on VTE in patients with cancer"
+          },
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Agnelli G et al. Caravaggio, N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cancer",
+        "vte"
+      ],
+      "teaches": [
+        "b-vtet-cancer"
+      ]
+    },
+    {
+      "id": "q-vtet-pregnancy",
+      "stem": [
+        {
+          "text": "A woman at 14 weeks of pregnancy has a confirmed proximal DVT. Which treatment is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Rivaroxaban until delivery"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Warfarin from now until 6 weeks postpartum"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Therapeutic LMWH through pregnancy and for at least 6 weeks after delivery"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Aspirin until delivery, then LMWH"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "DOACs are first choice outside pregnancy, but they cross the placenta and have no safety data in pregnancy."
+            }
+          ],
+          "B": [
+            {
+              "text": "Warfarin is fine after delivery and in breastfeeding, but it crosses the placenta and can harm the fetus."
+            }
+          ],
+          "D": [
+            {
+              "text": "Aspirin is not treatment for DVT."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "LMWH",
+            "bold": true
+          },
+          {
+            "text": " does not cross the placenta: therapeutic dose throughout pregnancy and "
+          },
+          {
+            "text": "at least 6 weeks postpartum",
+            "bold": true
+          },
+          {
+            "text": " (3 months minimum in total)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Pregnancy clot: LMWH, till 6 weeks after the baby."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not in pregnancy."
+            }
+          ],
+          "B": [
+            {
+              "text": "Teratogenic."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not treatment."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "ASH 2020 guidelines on treatment of DVT and PE"
+          },
+          {
+            "source": "RCOG Green-top Guideline 37b"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pregnancy",
+        "vte"
+      ],
+      "teaches": [
+        "b-vtet-pregnancy"
+      ]
+    },
+    {
+      "id": "q-vtet-highrisk",
+      "stem": [
+        {
+          "text": "A 55-year-old man with CT-confirmed PE has a BP of 82/50 mmHg despite norepinephrine and cold, mottled peripheries. He has no bleeding history or recent surgery. What is the treatment of choice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "LMWH and monitoring"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "IVC filter"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Unfractionated heparin and systemic thrombolysis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Rivaroxaban 15 mg twice daily"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "LMWH is right for stable PE. In shock it is too slow, and LMWH is not studied with lysis; the clot needs removing."
+            }
+          ],
+          "B": [
+            {
+              "text": "A filter stops new emboli from the legs but does nothing for the clot already blocking the lungs."
+            }
+          ],
+          "D": [
+            {
+              "text": "An oral drug does not reverse obstructive shock."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "High-risk PE (obstructive shock) with no contraindication: "
+          },
+          {
+            "text": "UFH plus systemic thrombolysis",
+            "bold": true
+          },
+          {
+            "text": " (alteplase 100 mg over 2 hours)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Shock + PE + no contraindication = lyse."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "For stable PE."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not reperfusion."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too slow."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Harrison's 21e, Deep-Venous Thrombosis and Pulmonary Thromboembolism"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pe",
+        "thrombolysis"
+      ],
+      "teaches": [
+        "b-vtet-lysis"
+      ]
+    },
+    {
+      "id": "q-vtet-peitho",
+      "stem": [
+        {
+          "text": "A 59-year-old woman with PE is normotensive with an RV/LV ratio of 1.4 and a raised troponin. On day 2 she remains stable. What is correct?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Give full-dose systemic thrombolysis now"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue anticoagulation with close monitoring; reperfuse only if she deteriorates"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Insert an IVC filter"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Discharge on a DOAC"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Her RV is big and the troponin is up, so lysis feels protective. PEITHO showed fewer collapses but more haemorrhagic strokes and no survival gain."
+            }
+          ],
+          "C": [
+            {
+              "text": "Filters are for patients who cannot be anticoagulated, not for a large clot."
+            }
+          ],
+          "D": [
+            {
+              "text": "Intermediate-high PE needs monitored care, not early discharge."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Intermediate-high PE",
+            "bold": true
+          },
+          {
+            "text": ": anticoagulate and "
+          },
+          {
+            "text": "monitor",
+            "bold": true
+          },
+          {
+            "text": "; "
+          },
+          {
+            "text": "rescue reperfusion",
+            "bold": true
+          },
+          {
+            "text": " only if haemodynamics worsen (ESC 2019)."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Intermediate-high: watch closely, lyse only on decline."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No routine lysis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not indicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsafe."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "Meyer G et al. PEITHO, N Engl J Med 2014"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pe",
+        "peitho"
+      ],
+      "teaches": [
+        "b-vtet-intermediate"
+      ]
+    },
+    {
+      "id": "q-vtet-contra",
+      "stem": [
+        {
+          "text": "A 70-year-old man in shock from CT-confirmed PE had an ischaemic stroke 2 months ago. What is the best reperfusion option?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Alteplase 100 mg over 2 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Half-dose streptokinase"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Surgical embolectomy or catheter-directed therapy"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Heparin alone; reperfusion is not possible"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Lysis is the standard for high-risk PE, but an ischaemic stroke within 6 months is an absolute contraindication."
+            }
+          ],
+          "B": [
+            {
+              "text": "A smaller dose of a lytic is still a lytic; the contraindication stands."
+            }
+          ],
+          "D": [
+            {
+              "text": "Heparin alone leaves the obstruction; mechanical options exist when lysis is barred."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "High-risk PE with an "
+          },
+          {
+            "text": "absolute contraindication",
+            "bold": true
+          },
+          {
+            "text": " to lysis: "
+          },
+          {
+            "text": "surgical embolectomy",
+            "bold": true
+          },
+          {
+            "text": " or "
+          },
+          {
+            "text": "catheter-directed",
+            "bold": true
+          },
+          {
+            "text": " clot removal."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Lysis barred: take the clot out mechanically."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Absolutely contraindicated."
+            }
+          ],
+          "B": [
+            {
+              "text": "Still a lytic."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Leaves him in shock."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pe",
+        "contraindication"
+      ],
+      "teaches": [
+        "b-vtet-lysis-contra",
+        "b-vtet-catheter"
+      ]
+    },
+    {
+      "id": "q-vtet-filter",
+      "stem": [
+        {
+          "text": "A 68-year-old man has a proximal DVT 3 days after a craniotomy for a meningioma, with fresh haemorrhage at the operative site. Which is appropriate?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Full-dose LMWH"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A retrievable IVC filter, removed once anticoagulation is safe"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Thrombolysis"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Aspirin"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Proximal DVT normally means anticoagulation, but active intracranial bleeding makes full-dose LMWH dangerous."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lysis carries even more bleeding risk and is not for DVT here."
+            }
+          ],
+          "D": [
+            {
+              "text": "Aspirin neither treats DVT nor is safe with fresh intracranial bleeding."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Acute proximal DVT with an "
+          },
+          {
+            "text": "absolute contraindication",
+            "bold": true
+          },
+          {
+            "text": " to anticoagulation: a "
+          },
+          {
+            "text": "retrievable IVC filter",
+            "bold": true
+          },
+          {
+            "text": ", then anticoagulate and remove the filter when bleeding risk allows."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Filter only if you cannot anticoagulate; then take it out."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Contraindicated now."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Contraindicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Inadequate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "CHEST 2021 antithrombotic therapy for VTE (2nd update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ivc-filter"
+      ],
+      "teaches": [
+        "b-vtet-filter"
+      ]
+    },
+    {
+      "id": "q-vtet-cteph",
+      "stem": [
+        {
+          "text": "Four months after an intermediate-risk PE treated with apixaban, a 52-year-old woman is breathless on one flight of stairs. Echo suggests pulmonary hypertension. Which test is preferred next to look for CTEPH?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat CTPA"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ventilation-perfusion scan"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "D-dimer"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Lower-limb ultrasound"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "CTPA diagnosed the original PE, so it feels like the natural repeat. But it can miss chronic, organised clot that a V/Q scan shows as perfusion defects."
+            }
+          ],
+          "C": [
+            {
+              "text": "D-dimer reflects fresh clot and says nothing about chronic obstruction."
+            }
+          ],
+          "D": [
+            {
+              "text": "Leg veins do not answer whether the pulmonary arteries remain blocked."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "V/Q scan",
+            "bold": true
+          },
+          {
+            "text": " is the screening test for CTEPH: a normal perfusion scan essentially excludes it. Mismatched defects lead to right heart catheterisation and a CTEPH centre."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Chronic clot: V/Q."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Less sensitive for chronic clot."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not useful."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not useful."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC 2019 Guidelines on acute pulmonary embolism"
+          },
+          {
+            "source": "ESC/ERS 2022 Guidelines for pulmonary hypertension"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cteph"
+      ],
+      "teaches": [
+        "b-vtet-cteph"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vtet-apix",
+      "front": [
+        {
+          "text": "Apixaban for acute VTE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 mg twice daily for 7 days, then 5 mg twice daily."
+        }
+      ],
+      "sourceBlockId": "b-vtet-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-riva",
+      "front": [
+        {
+          "text": "Rivaroxaban for acute VTE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "15 mg twice daily for 21 days, then 20 mg once daily with food."
+        }
+      ],
+      "sourceBlockId": "b-vtet-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-leadin",
+      "front": [
+        {
+          "text": "Which DOACs need 5 days of heparin first?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dabigatran and edoxaban."
+        }
+      ],
+      "sourceBlockId": "b-vtet-doac-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-vtet-ufh",
+      "front": [
+        {
+          "text": "Three reasons to choose UFH over LMWH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-risk PE or possible lysis, CrCl below 30, need for rapid reversal."
+        }
+      ],
+      "sourceBlockId": "b-vtet-ufh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-rif",
+      "front": [
+        {
+          "text": "Why avoid DOACs with rifampicin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It induces CYP3A4 and P-gp and lowers DOAC levels."
+        }
+      ],
+      "sourceBlockId": "b-vtet-doac-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-major",
+      "front": [
+        {
+          "text": "VTE after major surgery: duration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 months, then stop."
+        }
+      ],
+      "sourceBlockId": "b-vtet-duration-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-unprov",
+      "front": [
+        {
+          "text": "Unprovoked VTE, low bleeding risk: duration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Extended, no planned stop; review yearly."
+        }
+      ],
+      "sourceBlockId": "b-vtet-duration-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-reduced",
+      "front": [
+        {
+          "text": "Reduced-dose extended therapy?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Apixaban 2.5 mg twice daily or rivaroxaban 10 mg daily, after 6 months."
+        }
+      ],
+      "sourceBlockId": "b-vtet-extended",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-cancer",
+      "front": [
+        {
+          "text": "Cancer-associated VTE: drug and duration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "DOAC (apixaban, edoxaban, rivaroxaban), LMWH if GI or GU bleeding risk; at least 6 months and while cancer is active."
+        }
+      ],
+      "sourceBlockId": "b-vtet-cancer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-preg",
+      "front": [
+        {
+          "text": "VTE in pregnancy: treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Therapeutic LMWH through pregnancy and at least 6 weeks postpartum (3 months total minimum)."
+        }
+      ],
+      "sourceBlockId": "b-vtet-pregnancy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-alteplase",
+      "front": [
+        {
+          "text": "Alteplase dose in high-risk PE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "100 mg over 2 hours (accelerated 0.6 mg/kg over 15 minutes, max 50 mg)."
+        }
+      ],
+      "sourceBlockId": "b-vtet-lysis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-window",
+      "front": [
+        {
+          "text": "Time window for lysis in PE?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Best within 48 hours; benefit up to about 14 days."
+        }
+      ],
+      "sourceBlockId": "b-vtet-lysis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-fluid",
+      "front": [
+        {
+          "text": "Fluids in PE shock?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Cautious, small bolus only; volume can worsen RV dilatation. Use norepinephrine."
+        }
+      ],
+      "sourceBlockId": "b-vtet-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-abs",
+      "front": [
+        {
+          "text": "Absolute contraindications to lysis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Any haemorrhagic stroke, ischaemic stroke within 6 months, CNS tumour, major trauma or surgery within 3 weeks, bleeding disorder, active bleeding."
+        }
+      ],
+      "sourceBlockId": "b-vtet-lysis-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-peitho",
+      "front": [
+        {
+          "text": "What did PEITHO show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Lysis in intermediate-high PE: fewer collapses, more haemorrhagic strokes, no mortality gain."
+        }
+      ],
+      "sourceBlockId": "b-vtet-intermediate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-filter",
+      "front": [
+        {
+          "text": "Indications for an IVC filter?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Absolute contraindication to anticoagulation, or recurrence despite adequate anticoagulation."
+        }
+      ],
+      "sourceBlockId": "b-vtet-filter",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-padua",
+      "front": [
+        {
+          "text": "Medical inpatient prophylaxis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Padua 4 or more: enoxaparin 40 mg daily (or UFH, fondaparinux); IPC if bleeding risk."
+        }
+      ],
+      "sourceBlockId": "b-vtet-prophylaxis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vtet-cteph",
+      "front": [
+        {
+          "text": "Screening test for CTEPH?"
+        }
+      ],
+      "back": [
+        {
+          "text": "V/Q scan (after echo suggests PH)."
+        }
+      ],
+      "sourceBlockId": "b-vtet-cteph-pearl",
+      "kind": "auto"
+    }
+  ]
+}

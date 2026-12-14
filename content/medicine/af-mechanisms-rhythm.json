@@ -1,0 +1,2417 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "af-mechanisms-rhythm",
+    "title": "Atrial fibrillation: mechanisms, diagnosis, rate and rhythm",
+    "book": "harrisons-21e",
+    "chapter": 251,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "AF",
+      "Rate control in AF",
+      "Rhythm control",
+      "Cardioversion",
+      "Catheter ablation",
+      "Pulmonary vein isolation",
+      "EAST-AFNET 4",
+      "Pre-excited AF"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1903,
+      "to": 1909
+    },
+    "guidelines": [
+      "ESC 2024 Guidelines for the management of atrial fibrillation",
+      "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T20:00:00Z"
+  },
+  "warmup": [
+    "q-afr-ratedrug",
+    "q-afr-cv"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-afr-what",
+      "level": 1,
+      "text": "What AF is and why it starts",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-afr-def",
+      "content": [
+        {
+          "text": "Atrial fibrillation (AF) is "
+        },
+        {
+          "text": "disorganised electrical activity in the atria",
+          "bold": true
+        },
+        {
+          "text": ", firing at roughly 350 to 600 times a minute. No wave of activation spreads in order, so the atria quiver instead of contracting. The AV node lets through only some of these impulses, at random intervals, so the ventricles beat "
+        },
+        {
+          "text": "irregularly irregularly",
+          "bold": true
+        },
+        {
+          "text": ". AF is the commonest sustained arrhythmia in adults. It becomes more common with every decade of age, and in European-ancestry cohorts about one adult in three over 55 will have it in their lifetime."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afr-mech",
+      "content": [
+        {
+          "text": "Three things combine. "
+        },
+        {
+          "text": "Triggers",
+          "bold": true
+        },
+        {
+          "text": ": rapid ectopic beats, most often from muscle sleeves that run into the "
+        },
+        {
+          "text": "pulmonary veins",
+          "bold": true
+        },
+        {
+          "text": "; this is why ablation isolates them. "
+        },
+        {
+          "text": "Substrate",
+          "bold": true
+        },
+        {
+          "text": ": an atrium that is stretched, scarred or inflamed (hypertension, valve disease, heart failure, age, obesity) holds re-entrant wavelets and rotors that keep AF going. "
+        },
+        {
+          "text": "Modulators",
+          "bold": true
+        },
+        {
+          "text": ": vagal and sympathetic tone, alcohol and thyroid hormone tip the balance. Once AF starts, it shortens atrial refractoriness within days and adds fibrosis over months: "
+        },
+        {
+          "text": "AF begets AF",
+          "bold": true
+        },
+        {
+          "text": ". That is why episodes grow longer over time, and why early rhythm control works better than late."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-afr-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": [
+            {
+              "text": "Age",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "hypertension",
+              "bold": true
+            },
+            {
+              "text": ": the two commonest partners of AF."
+            }
+          ]
+        },
+        {
+          "id": "i-heart",
+          "text": [
+            {
+              "text": "Structural heart disease",
+              "bold": true
+            },
+            {
+              "text": ": heart failure, mitral valve disease (rheumatic mitral stenosis above all), coronary disease, cardiomyopathy, congenital disease."
+            }
+          ]
+        },
+        {
+          "id": "i-metab",
+          "text": [
+            {
+              "text": "Metabolic and lifestyle",
+              "bold": true
+            },
+            {
+              "text": ": obesity, diabetes, obstructive sleep apnoea, alcohol, smoking, and long-term endurance sport."
+            }
+          ]
+        },
+        {
+          "id": "i-acute",
+          "text": [
+            {
+              "text": "Acute and reversible triggers",
+              "bold": true
+            },
+            {
+              "text": ": thyrotoxicosis, pneumonia and sepsis, pulmonary embolism, surgery (above all cardiac surgery), acute alcohol excess."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Others",
+              "bold": true
+            },
+            {
+              "text": ": chronic kidney disease, COPD, a family history of AF."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afr-consequences",
+      "content": [
+        {
+          "text": "AF harms in four ways. The atria stop pumping, so the "
+        },
+        {
+          "text": "atrial kick",
+          "bold": true
+        },
+        {
+          "text": " is lost: cardiac output falls by up to about a fifth, more in a stiff ventricle. A "
+        },
+        {
+          "text": "fast, irregular rate",
+          "bold": true
+        },
+        {
+          "text": " causes palpitations, breathlessness and fatigue, and if it runs for weeks it can cause "
+        },
+        {
+          "text": "tachycardia-induced cardiomyopathy",
+          "bold": true
+        },
+        {
+          "text": ", which recovers once the rate or rhythm is controlled. Blood pools in the "
+        },
+        {
+          "text": "left atrial appendage",
+          "bold": true
+        },
+        {
+          "text": ", where most thrombi form: AF raises stroke risk about "
+        },
+        {
+          "text": "fivefold",
+          "bold": true
+        },
+        {
+          "text": ", and AF strokes are large and disabling. AF also raises the risk of heart failure, dementia and death. Many patients, especially the elderly, have "
+        },
+        {
+          "text": "no symptoms at all",
+          "bold": true
+        },
+        {
+          "text": ", and the first sign is a stroke."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-trigger",
+      "questionId": "q-afr-trigger"
+    },
+    {
+      "type": "pearl",
+      "id": "b-afr-kick-pearl",
+      "content": [
+        {
+          "text": "Losing the atrial kick hurts most where the ventricle fills poorly: "
+        },
+        {
+          "text": "mitral stenosis, hypertrophic cardiomyopathy, severe aortic stenosis and diastolic dysfunction",
+          "bold": true
+        },
+        {
+          "text": ". A patient with tight mitral stenosis can go into pulmonary oedema the day AF starts, because the fast rate also shortens the diastole the valve needs."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-afr-class",
+      "caption": "Patterns of AF (ESC 2024; ACC/AHA 2023 stages in brackets)",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What defines it"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "First diagnosed",
+            "AF found for the first time, whatever its duration or symptoms"
+          ]
+        },
+        {
+          "id": "r-parox",
+          "cells": [
+            "Paroxysmal (stage 3A)",
+            "Stops by itself or with treatment within 7 days of onset; most stop within 48 hours"
+          ]
+        },
+        {
+          "id": "r-pers",
+          "cells": [
+            "Persistent (stage 3B)",
+            "Lasts more than 7 days, including episodes cardioverted after 7 days"
+          ]
+        },
+        {
+          "id": "r-long",
+          "cells": [
+            "Long-standing persistent (stage 3C)",
+            "Continuous for 12 months or more, with rhythm control still the aim"
+          ]
+        },
+        {
+          "id": "r-perm",
+          "cells": [
+            "Permanent (stage 4)",
+            "Patient and doctor have decided not to restore sinus rhythm; a decision, not a duration"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "At risk and pre-AF (ACC/AHA stages 1 and 2)",
+            "Risk factors (stage 1) or atrial enlargement and frequent atrial ectopy (stage 2) before any AF: care starts here"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afr-class-trap",
+      "title": "Where people go wrong: letting the pattern decide anticoagulation",
+      "content": [
+        {
+          "text": "\"Paroxysmal\" sounds milder, so it feels as if a patient whose AF comes and goes needs less protection. But "
+        },
+        {
+          "text": "stroke risk depends on the patient's risk factors, not on the pattern of AF",
+          "bold": true
+        },
+        {
+          "text": ". A 76-year-old with paroxysmal AF needs an anticoagulant as much as one with permanent AF. The pattern guides rhythm strategy; the stroke score guides the anticoagulant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-class",
+      "questionId": "q-afr-class"
+    },
+    {
+      "type": "heading",
+      "id": "h-afr-eval",
+      "level": 1,
+      "text": "Diagnosis and the first evaluation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-afr-signs",
+      "content": [
+        {
+          "text": "At the bedside: an "
+        },
+        {
+          "text": "irregularly irregular pulse",
+          "bold": true
+        },
+        {
+          "text": " whose volume varies beat to beat; a "
+        },
+        {
+          "text": "pulse deficit",
+          "bold": true
+        },
+        {
+          "text": " (the apex rate counted with a stethoscope is higher than the radial rate, because short-cycle beats are too weak to reach the wrist); a "
+        },
+        {
+          "text": "first heart sound of varying loudness",
+          "bold": true
+        },
+        {
+          "text": "; and "
+        },
+        {
+          "text": "no a wave",
+          "bold": true
+        },
+        {
+          "text": " in the jugular venous pulse. An S4 cannot occur, as it needs an atrial contraction. Symptoms range from none to palpitations, breathlessness, fatigue, chest discomfort, dizziness or syncope."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afr-ecg",
+      "content": [
+        {
+          "text": "The diagnosis needs an ECG. AF shows "
+        },
+        {
+          "text": "no P waves",
+          "bold": true
+        },
+        {
+          "text": ", an "
+        },
+        {
+          "text": "irregularly irregular RR interval",
+          "bold": true
+        },
+        {
+          "text": ", and a baseline of fine or coarse "
+        },
+        {
+          "text": "fibrillatory (f) waves",
+          "bold": true
+        },
+        {
+          "text": ". The QRS is narrow unless there is bundle branch block, aberration or an accessory pathway. ESC 2024 accepts "
+        },
+        {
+          "text": "a 12-lead ECG, or a single-lead or multi-lead tracing of 30 seconds or more",
+          "bold": true
+        },
+        {
+          "text": ", including from a smartwatch or handheld device, once a doctor has reviewed the trace. A pulse check or a watch alert alone is not a diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-afr-ecg-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5bd74fc5c905640f898c3044f0760f08a831e7e3c2a1fa5c6187ebd834a2ce8f",
+        "width": 1600,
+        "height": 1002
+      },
+      "alt": "Four 12-lead ECGs from one patient, labelled A to D. A and C show a P wave before each narrow QRS. B shows a fast, irregular narrow-complex rhythm with no P waves at a stated rate of 130; D shows an irregular rhythm with no P waves at 90.",
+      "caption": "The same patient before and during AF. A: sinus rhythm a month earlier, a P wave before every QRS. B: new AF on admission, no P waves and an irregularly irregular, fast narrow-complex rhythm. C and D: later tracings; D shows AF with the rate controlled. Compare the RR intervals of A and B with a ruler or a card.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Serial ECGs: sinus rhythm, then new atrial fibrillation with a rapid ventricular rate (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502879/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Medicine (Baltimore) 2026;105(34):e50388, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-afr-mimics",
+      "caption": "Irregular or fast narrow-complex rhythms that look like AF",
+      "rowHeaders": true,
+      "columns": [
+        "Rhythm",
+        "Clues on the ECG"
+      ],
+      "rows": [
+        {
+          "id": "r-af",
+          "cells": [
+            "Atrial fibrillation",
+            "No P waves, f waves, RR irregularly irregular"
+          ]
+        },
+        {
+          "id": "r-flutter",
+          "cells": [
+            "Atrial flutter",
+            "Sawtooth F waves at about 300 a minute, best seen in II, III, aVF and V1; often regular at 150 with 2:1 block, irregular only when the block varies"
+          ]
+        },
+        {
+          "id": "r-mat",
+          "cells": [
+            "Multifocal atrial tachycardia",
+            "Rate above 100, at least three P-wave shapes with varying PR; seen in severe lung disease; treat the lung, not with cardioversion"
+          ]
+        },
+        {
+          "id": "r-ectopics",
+          "cells": [
+            "Sinus rhythm with frequent atrial ectopics",
+            "Normal P waves before most beats, with early beats that have a different P wave"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-afr-workup",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ecg",
+          "text": [
+            {
+              "text": "12-lead ECG",
+              "bold": true
+            },
+            {
+              "text": ": confirms AF; shows rate, QRS width, pre-excitation, LVH, old infarction, QT before antiarrhythmic drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-echo",
+          "text": [
+            {
+              "text": "Transthoracic echo",
+              "bold": true
+            },
+            {
+              "text": " in every patient: left atrial size, LV function, valve disease (above all "
+            },
+            {
+              "text": "mitral stenosis",
+              "bold": true
+            },
+            {
+              "text": "), hypertrophy. It changes both the anticoagulant and the drug choice."
+            }
+          ]
+        },
+        {
+          "id": "i-bloods",
+          "text": [
+            {
+              "text": "Bloods",
+              "bold": true
+            },
+            {
+              "text": ": TSH, full blood count, creatinine with creatinine clearance, electrolytes, liver function, glucose or HbA1c; these choose and dose the drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-holter",
+          "text": [
+            {
+              "text": "Ambulatory ECG",
+              "bold": true
+            },
+            {
+              "text": " (Holter or patch): to judge rate control over a day, link symptoms to rhythm, and measure AF burden."
+            }
+          ]
+        },
+        {
+          "id": "i-more",
+          "text": [
+            {
+              "text": "When indicated",
+              "bold": true
+            },
+            {
+              "text": ": transoesophageal echo (before cardioversion, for valve detail), a sleep study for suspected apnoea, ischaemia testing, cardiac MRI."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-ecg",
+      "questionId": "q-afr-ecg"
+    },
+    {
+      "type": "text",
+      "id": "b-afr-afcare",
+      "content": [
+        {
+          "text": "ESC 2024 organises all of AF care as "
+        },
+        {
+          "text": "AF-CARE",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": "omorbidity and risk factor management; "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "void stroke and thromboembolism; "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "educe symptoms by rate and rhythm control; "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "valuation and dynamic reassessment. Risk factors come first because treating them reduces AF itself. "
+        },
+        {
+          "text": "Weight loss of 10% or more",
+          "bold": true
+        },
+        {
+          "text": " in obese patients cuts AF burden and recurrence. "
+        },
+        {
+          "text": "Abstaining from alcohol",
+          "bold": true
+        },
+        {
+          "text": " reduced recurrence in regular drinkers in a randomised trial. Control blood pressure and diabetes, treat sleep apnoea, and encourage moderate exercise. Reassess regularly: AF patterns, risk factors and kidney function all change."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-afr-india-rhd",
+      "content": [
+        {
+          "text": "In India, think of "
+        },
+        {
+          "text": "rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " in every AF patient under 50, and above all in a young woman. In the RE-LY AF registry, Indian patients with AF were about a decade younger than those in Europe and the Americas, and about a third had rheumatic heart disease. In the large KERALA-AF registry, only about two in five patients were on an oral anticoagulant at enrolment. This is why "
+        },
+        {
+          "text": "the echo matters more here than anywhere",
+          "bold": true
+        },
+        {
+          "text": ": finding moderate or severe mitral stenosis changes the anticoagulant to a vitamin K antagonist, and may lead to balloon mitral valvotomy. Indian data also show hypertension, diabetes and heart failure as frequent partners of AF, and oral anticoagulants used in far fewer patients than need them."
+        }
+      ],
+      "sources": [
+        "RE-LY AF Registry: Oldgren J et al., Circulation 2014 (emergency AF presentations in 47 countries, including India)",
+        "REMEDY registry of rheumatic heart disease: Zuhlke L et al., Eur Heart J 2015 (Indian sites included)",
+        "KERALA-AF registry: Gopalan BC et al., BMJ Open 2019;9:e025901"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-alcohol",
+      "questionId": "q-afr-alcohol"
+    },
+    {
+      "type": "pearl",
+      "id": "b-afr-thyroid-pearl",
+      "content": [
+        {
+          "text": "Check TSH in every new AF.",
+          "bold": true
+        },
+        {
+          "text": " An elderly patient with thyrotoxicosis may have no tremor or goitre and present with AF alone. Treat the thyroid, slow the rate with a beta-blocker, and decide on the anticoagulant by the stroke score as usual. Many return to sinus rhythm once euthyroid."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-rhd",
+      "questionId": "q-afr-rhd"
+    },
+    {
+      "type": "heading",
+      "id": "h-afr-rate",
+      "level": 1,
+      "text": "Rate control, and when to choose rhythm",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-afr-unstable",
+      "content": [
+        {
+          "text": "The first bedside question is always: "
+        },
+        {
+          "text": "is the patient unstable because of AF?",
+          "bold": true
+        },
+        {
+          "text": " Hypotension or shock, ongoing ischaemic chest pain, acute pulmonary oedema or a falling level of consciousness from a fast AF calls for "
+        },
+        {
+          "text": "immediate synchronised DC cardioversion",
+          "bold": true
+        },
+        {
+          "text": ", with heparin given but not waited for. A stable patient gives you time to slow the rate, look for the cause and plan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-afr-rate-drugs",
+      "caption": "Rate-control drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "When to use",
+        "Cautions"
+      ],
+      "rows": [
+        {
+          "id": "r-bb",
+          "cells": [
+            "Beta-blocker (metoprolol, bisoprolol, carvedilol, esmolol IV)",
+            "First line at any LVEF; also treats HFrEF, thyrotoxicosis and ischaemia",
+            "Bronchospasm in severe asthma; acute decompensated heart failure; hypotension"
+          ]
+        },
+        {
+          "id": "r-ccb",
+          "cells": [
+            "Diltiazem or verapamil",
+            "LVEF above 40%; useful in COPD and asthma",
+            "**Avoid if LVEF is 40% or less** (negative inotropy); raise digoxin levels; constipation with verapamil"
+          ]
+        },
+        {
+          "id": "r-dig",
+          "cells": [
+            "Digoxin",
+            "Add-on, or alone in a sedentary patient or with hypotension; any LVEF",
+            "Slows the rate at rest, not with exertion; narrow window: toxicity rises with renal failure, hypokalaemia, age; aim for a low level"
+          ]
+        },
+        {
+          "id": "r-amio",
+          "cells": [
+            "Amiodarone IV",
+            "Acute rate control in heart failure or hypotension when others fail",
+            "May convert to sinus rhythm, so anticoagulation rules for cardioversion apply; long-term toxicity"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-afr-target-pearl",
+      "content": [
+        {
+          "text": "Start with a "
+        },
+        {
+          "text": "lenient target: a resting heart rate below 110 a minute",
+          "bold": true
+        },
+        {
+          "text": " (RACE II showed this was no worse than a strict target below 80). Tighten it only if symptoms persist or LV function falls. Combine drugs if one is not enough, usually a beta-blocker with digoxin."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afr-hfref-trap",
+      "title": "Where people go wrong: verapamil for fast AF in a failing heart",
+      "content": [
+        {
+          "text": "IV verapamil or diltiazem slows AF quickly, so it feels like the obvious drug. In a patient with "
+        },
+        {
+          "text": "LVEF of 40% or less, or acute pulmonary oedema",
+          "bold": true
+        },
+        {
+          "text": ", its negative inotropy can tip the patient into shock. Use a beta-blocker cautiously, digoxin, or IV amiodarone instead. And if the AF is "
+        },
+        {
+          "text": "pre-excited",
+          "bold": true
+        },
+        {
+          "text": " (broad, bizarre and very fast QRS complexes), no AV-nodal blocker at all: see cardioversion."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-ratedrug",
+      "questionId": "q-afr-ratedrug"
+    },
+    {
+      "type": "text",
+      "id": "b-afr-trials",
+      "content": [
+        {
+          "text": "For two decades rate and rhythm control looked equal. "
+        },
+        {
+          "text": "AFFIRM",
+          "bold": true
+        },
+        {
+          "text": " (2002) found no survival gain from drug-based rhythm control in older patients; the drugs' side effects offset the benefit. Then "
+        },
+        {
+          "text": "EAST-AFNET 4",
+          "bold": true
+        },
+        {
+          "text": " (2020) tested "
+        },
+        {
+          "text": "early rhythm control, started within one year of diagnosis",
+          "bold": true
+        },
+        {
+          "text": ", with drugs or ablation, in patients with cardiovascular risk factors. It "
+        },
+        {
+          "text": "reduced the combined risk of cardiovascular death, stroke and hospitalisation for heart failure or acute coronary syndrome",
+          "bold": true
+        },
+        {
+          "text": " by about a fifth over five years, including in patients with few symptoms. In heart failure with reduced ejection fraction, "
+        },
+        {
+          "text": "CASTLE-AF",
+          "bold": true
+        },
+        {
+          "text": " (2018) found that catheter ablation lowered death and heart-failure admissions compared with medical therapy."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-afr-who-rhythm",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-symp",
+          "text": [
+            {
+              "text": "Symptoms that persist despite good rate control."
+            }
+          ]
+        },
+        {
+          "id": "i-early",
+          "text": [
+            {
+              "text": "AF diagnosed within the past year, in a patient with cardiovascular risk factors (EAST-AFNET 4)."
+            }
+          ]
+        },
+        {
+          "id": "i-young",
+          "text": [
+            {
+              "text": "Younger patients, a first episode, or a clear reversible trigger."
+            }
+          ]
+        },
+        {
+          "id": "i-hf",
+          "text": [
+            {
+              "text": "Heart failure, especially when AF may have caused it (tachycardia-induced cardiomyopathy)."
+            }
+          ]
+        },
+        {
+          "id": "i-hard",
+          "text": [
+            {
+              "text": "Rate that is hard to control, or the patient's own preference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-east",
+      "questionId": "q-afr-east"
+    },
+    {
+      "type": "table",
+      "id": "b-afr-aad",
+      "caption": "Drugs that keep sinus rhythm",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Who can take it",
+        "What to watch"
+      ],
+      "rows": [
+        {
+          "id": "r-flec",
+          "cells": [
+            "Flecainide, propafenone (class IC)",
+            "**Structurally normal heart only**: no coronary disease, no LV dysfunction, no significant LVH",
+            "Proarrhythmia in a scarred heart (CAST); give with an AV-nodal blocker. Also used as a single \"pill in the pocket\" dose for rare episodes, after a first dose under monitoring"
+          ]
+        },
+        {
+          "id": "r-amio2",
+          "cells": [
+            "Amiodarone",
+            "Any heart, including HFrEF and coronary disease; most effective drug",
+            "Thyroid, lung, liver, skin and eye toxicity; raises INR and digoxin levels; usually for older or sicker patients"
+          ]
+        },
+        {
+          "id": "r-dron",
+          "cells": [
+            "Dronedarone",
+            "Paroxysmal or persistent AF with normal or mildly reduced LV function, including coronary disease",
+            "**Not in NYHA class III or IV or recently decompensated heart failure, nor in permanent AF** (raised mortality)"
+          ]
+        },
+        {
+          "id": "r-sotalol",
+          "cells": [
+            "Sotalol",
+            "Coronary disease with preserved LV function",
+            "QT prolongation and torsades; start in hospital with ECG monitoring; dose by kidney function"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afr-flec-trap",
+      "title": "Where people go wrong: flecainide without an AV-nodal blocker",
+      "content": [
+        {
+          "text": "Flecainide can slow AF into "
+        },
+        {
+          "text": "atrial flutter at about 200 a minute",
+          "bold": true
+        },
+        {
+          "text": ". Without a beta-blocker or calcium-channel blocker, the AV node may now conduct "
+        },
+        {
+          "text": "1:1",
+          "bold": true
+        },
+        {
+          "text": ", giving a broad, fast, dangerous tachycardia. Always pair a class IC drug with an AV-nodal blocker, and never use it after a myocardial infarction or with a scarred or weak ventricle."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-aad",
+      "questionId": "q-afr-aad"
+    },
+    {
+      "type": "heading",
+      "id": "h-afr-cv",
+      "level": 1,
+      "text": "Cardioversion and ablation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-afr-cv-rules",
+      "content": [
+        {
+          "text": "Restoring sinus rhythm carries a "
+        },
+        {
+          "text": "stroke risk",
+          "bold": true
+        },
+        {
+          "text": ": a thrombus already in the appendage can be ejected, and the atrium stays stunned for days to weeks afterwards, so new thrombus can form even after a successful shock. ESC 2024 sets the line at "
+        },
+        {
+          "text": "24 hours",
+          "bold": true
+        },
+        {
+          "text": ": in AF lasting longer, or of unknown duration, give "
+        },
+        {
+          "text": "at least 3 weeks of therapeutic anticoagulation first, or do a transoesophageal echo (TOE)",
+          "bold": true
+        },
+        {
+          "text": " to exclude thrombus. ACC/AHA 2023 keeps the older "
+        },
+        {
+          "text": "48-hour",
+          "bold": true
+        },
+        {
+          "text": " line, and advises anticoagulation before cardioversion even under 48 hours when stroke risk is high. After cardioversion, "
+        },
+        {
+          "text": "anticoagulate for at least 4 weeks in everyone (ACC/AHA 2023 makes this optional only under 48 hours with low stroke risk)",
+          "bold": true
+        },
+        {
+          "text": "; after that, the stroke score, not the rhythm, decides."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-afr-cv-table",
+      "caption": "Anticoagulation around cardioversion",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "ESC 2024",
+        "ACC/AHA 2023"
+      ],
+      "rows": [
+        {
+          "id": "r-unstable",
+          "cells": [
+            "Unstable",
+            "Cardiovert now; start anticoagulation as soon as possible",
+            "Cardiovert now; start anticoagulation as soon as possible"
+          ]
+        },
+        {
+          "id": "r-short",
+          "cells": [
+            "Short duration",
+            "Under 24 hours: early cardioversion acceptable with anticoagulation started",
+            "Under 48 hours: may cardiovert; anticoagulate first if CHA2DS2-VASc is 2 or more in men, 3 or more in women"
+          ]
+        },
+        {
+          "id": "r-long",
+          "cells": [
+            "Longer or unknown duration",
+            "24 hours or more: 3 weeks of anticoagulation, or TOE",
+            "48 hours or more: 3 weeks of anticoagulation, or TOE"
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "After cardioversion",
+            "At least 4 weeks, then by CHA2DS2-VA",
+            "At least 4 weeks (optional if under 48 hours and low stroke risk), then by stroke risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-afr-cv-pearl",
+      "content": [
+        {
+          "text": "The anticoagulant "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " a cardioversion is the one people forget. "
+        },
+        {
+          "text": "At least 4 weeks for everyone",
+          "bold": true
+        },
+        {
+          "text": ", because the stunned atrium makes clots after the shock. And if the stroke score calls for an anticoagulant, it continues for life, "
+        },
+        {
+          "text": "however well the sinus rhythm holds",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afr-cv-how",
+      "content": [
+        {
+          "text": "Electrical cardioversion",
+          "bold": true
+        },
+        {
+          "text": ": a QRS-"
+        },
+        {
+          "text": "synchronised",
+          "bold": true
+        },
+        {
+          "text": " biphasic shock under brief sedation, with pads anteroposterior or anterolateral; it works in about 9 of 10 patients. "
+        },
+        {
+          "text": "Drug cardioversion",
+          "bold": true
+        },
+        {
+          "text": ": flecainide or propafenone in a structurally normal heart, amiodarone when there is structural disease (slower), or ibutilide. In a stable patient with recent-onset AF, a "
+        },
+        {
+          "text": "wait-and-see",
+          "bold": true
+        },
+        {
+          "text": " approach with rate control alone is reasonable, because many episodes stop within 48 hours by themselves (RACE 7 ACWAS). If AF recurs early, start a rhythm drug or consider ablation before repeating the shock."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-cv",
+      "questionId": "q-afr-cv"
+    },
+    {
+      "type": "text",
+      "id": "b-afr-wpw",
+      "content": [
+        {
+          "text": "Pre-excited AF",
+          "bold": true
+        },
+        {
+          "text": " occurs when an accessory pathway (Wolff-Parkinson-White) conducts AF straight to the ventricles. The ECG shows a "
+        },
+        {
+          "text": "very fast (often above 200), irregular, broad-complex tachycardia with QRS shapes that change beat to beat",
+          "bold": true
+        },
+        {
+          "text": ". The pathway can conduct fast enough to cause ventricular fibrillation. "
+        },
+        {
+          "text": "Never give AV-nodal blockers",
+          "bold": true
+        },
+        {
+          "text": ": adenosine, beta-blockers, verapamil, diltiazem, digoxin, and (ACC/AHA 2023) IV amiodarone; blocking the node pushes more impulses down the pathway. If unstable, "
+        },
+        {
+          "text": "DC cardioversion",
+          "bold": true
+        },
+        {
+          "text": "; if stable, "
+        },
+        {
+          "text": "procainamide or ibutilide",
+          "bold": true
+        },
+        {
+          "text": ", or DC cardioversion. Then refer for "
+        },
+        {
+          "text": "ablation of the pathway",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-afr-wpw-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7ddde22a513d485e7cfb806099ef5a01715f2bfe621f57e6dad1480664844d42",
+        "width": 760,
+        "height": 417
+      },
+      "alt": "Three panels. A: a 12-lead ECG with a very fast, irregular tachycardia of broad QRS complexes that vary in shape, some circled. B: a regular 12-lead ECG after cardioversion. C: a colour three-dimensional electroanatomical map of the right atrium.",
+      "caption": "Pre-excited AF. A: a fast, irregular, broad-complex tachycardia whose QRS shape keeps changing, as AF races down an accessory pathway. B: after cardioversion, sinus rhythm with delta waves of the pathway. C: the map used to find and ablate it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Pre-excited atrial fibrillation and the post-cardioversion ECG with delta waves (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12461249/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG and map: Eur Heart J Case Rep 2025;9(9):ytaf424, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-afr-wpw-trap",
+      "title": "Where people go wrong: reaching for adenosine or verapamil",
+      "content": [
+        {
+          "text": "A very fast tachycardia in a young patient prompts the usual reflex: adenosine or IV verapamil. In pre-excited AF this can trigger "
+        },
+        {
+          "text": "ventricular fibrillation",
+          "bold": true
+        },
+        {
+          "text": ". Clues: irregular rhythm, broad QRS complexes that keep changing shape, rates above 200. When in doubt, shock."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-wpw",
+      "questionId": "q-afr-wpw"
+    },
+    {
+      "type": "text",
+      "id": "b-afr-ablation",
+      "content": [
+        {
+          "text": "Catheter ablation",
+          "bold": true
+        },
+        {
+          "text": " isolates the pulmonary veins electrically ("
+        },
+        {
+          "text": "pulmonary vein isolation",
+          "bold": true
+        },
+        {
+          "text": "), by radiofrequency, cryoballoon or the newer "
+        },
+        {
+          "text": "pulsed field",
+          "bold": true
+        },
+        {
+          "text": " energy. It keeps sinus rhythm better than drugs. ESC 2024 recommends it as a "
+        },
+        {
+          "text": "first-line option for symptomatic paroxysmal AF",
+          "bold": true
+        },
+        {
+          "text": " (shared decision with the patient), after failure or intolerance of a drug in paroxysmal or persistent AF, and in "
+        },
+        {
+          "text": "AF with HFrEF when tachycardia-induced cardiomyopathy is likely",
+          "bold": true
+        },
+        {
+          "text": ". ACC/AHA 2023 also supports first-line ablation in selected, generally younger patients with paroxysmal AF. Serious complications are uncommon: tamponade, stroke, vascular injury, phrenic nerve palsy, and the rare but often fatal "
+        },
+        {
+          "text": "atrio-oesophageal fistula",
+          "bold": true
+        },
+        {
+          "text": " (fever, sepsis or stroke-like signs two to four weeks later)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-afr-abl-trap",
+      "title": "Where people go wrong: stopping the anticoagulant after a successful ablation",
+      "content": [
+        {
+          "text": "A patient in sinus rhythm after ablation feels cured, and stopping the anticoagulant seems logical. But AF often recurs without symptoms, and the stroke risk factors are still there. "
+        },
+        {
+          "text": "Anticoagulation after ablation follows the CHA2DS2-VA score, not the procedure's success.",
+          "bold": true
+        },
+        {
+          "text": " Give it for at least two months after ablation in everyone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-afr-avn",
+      "content": [
+        {
+          "text": "Ablate and pace",
+          "bold": true
+        },
+        {
+          "text": ": when permanent AF stays fast and symptomatic despite drugs, usually in older patients, implant a pacemaker first (biventricular or conduction-system pacing), then ablate the AV node. Rate control becomes perfect, but the patient is "
+        },
+        {
+          "text": "pacemaker-dependent for life",
+          "bold": true
+        },
+        {
+          "text": ", and still needs the anticoagulant."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-afr-ablation",
+      "questionId": "q-afr-ablation"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-afr-lesson",
+      "title": "Fast AF in the emergency department",
+      "minutes": 6,
+      "reason": "Managing new AF is a run of decisions in a fixed order: stable or not, slow the rate safely, decide whether it is safe to cardiovert, then decide on long-term anticoagulation. Making each call in turn teaches the order better than reading the rules.",
+      "intro": "Walk one patient from the triage desk to discharge, making each call.",
+      "case": [
+        {
+          "text": "A 62-year-old man with "
+        },
+        {
+          "text": "hypertension and type 2 diabetes",
+          "bold": true
+        },
+        {
+          "text": " has had palpitations and breathlessness \"since yesterday, or maybe the day before\". Pulse 148, irregularly irregular."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-stable",
+          "prompt": "Sort these findings: does each one, caused by the fast AF, call for an immediate shock?",
+          "hint": "Ask whether the finding threatens organ perfusion right now.",
+          "why": [
+            {
+              "text": "Shock, ischaemic chest pain, pulmonary oedema and a falling level of consciousness mean "
+            },
+            {
+              "text": "instability: synchronised DC cardioversion now",
+              "bold": true
+            },
+            {
+              "text": ". Palpitations, anxiety and a fast rate with a normal pressure give you time."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bin-shock",
+              "label": "Unstable: shock now"
+            },
+            {
+              "id": "bin-time",
+              "label": "Stable: time to plan"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-bp",
+              "text": "BP 78/50 with cold peripheries",
+              "bin": "bin-shock",
+              "why": "Hypotension with poor perfusion is instability."
+            },
+            {
+              "id": "it-edema",
+              "text": "Crackles to the mid-zones and SpO2 86%",
+              "bin": "bin-shock",
+              "why": "Acute pulmonary oedema from fast AF is instability."
+            },
+            {
+              "id": "it-pain",
+              "text": "Ongoing chest pain with new ST depression",
+              "bin": "bin-shock",
+              "why": "Ongoing ischaemia from the rate is instability."
+            },
+            {
+              "id": "it-palp",
+              "text": "Palpitations and anxiety, BP 132/84",
+              "bin": "bin-time",
+              "why": "Unpleasant, but the circulation is holding."
+            },
+            {
+              "id": "it-rate",
+              "text": "Heart rate 148 with a normal pressure and clear chest",
+              "bin": "bin-time",
+              "why": "A fast rate alone is not instability."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-rate",
+          "prompt": "He is stable: BP 132/84, clear chest. Echo at the bedside: LVEF 55%, no mitral stenosis. How do you slow the rate?",
+          "adds": "Bedside echo: LVEF 55%, normal valves, mildly dilated left atrium.",
+          "hint": "His LVEF is normal, and there is no pre-excitation on the ECG.",
+          "why": [
+            {
+              "text": "With normal LV function and no pre-excitation, an "
+            },
+            {
+              "text": "IV or oral beta-blocker",
+              "bold": true
+            },
+            {
+              "text": " (or diltiazem) is first line. Aim for a resting rate below 110."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-bb",
+              "text": "IV metoprolol, then oral beta-blocker",
+              "right": true
+            },
+            {
+              "id": "op-adeno",
+              "text": "IV adenosine",
+              "why": "Adenosine blocks the node for seconds; AF continues once it wears off. It is a diagnostic tool, not a treatment."
+            },
+            {
+              "id": "op-dig",
+              "text": "Digoxin alone",
+              "why": "Digoxin is slow to act and weak when adrenergic drive is high; it is an add-on here."
+            },
+            {
+              "id": "op-dc",
+              "text": "Synchronised DC shock now",
+              "why": "He is stable and the AF may have lasted over 48 hours with no anticoagulation: shocking now risks a stroke."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-cv",
+          "prompt": "Rate is now 96. He wants to be back in normal rhythm. The onset is uncertain. What now?",
+          "hint": "Unknown duration counts as long duration.",
+          "why": [
+            {
+              "text": "AF of unknown duration is treated as "
+            },
+            {
+              "text": "more than 24 to 48 hours",
+              "bold": true
+            },
+            {
+              "text": ". Start an anticoagulant, then either cardiovert after "
+            },
+            {
+              "text": "3 weeks of therapeutic anticoagulation",
+              "bold": true
+            },
+            {
+              "text": " or sooner after a "
+            },
+            {
+              "text": "TOE",
+              "bold": true
+            },
+            {
+              "text": " shows no thrombus."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-now",
+              "text": "Cardiovert today, since he is rate-controlled",
+              "why": "Uncertain onset means thrombus may already be there; cardioversion now risks a stroke."
+            },
+            {
+              "id": "op-toe",
+              "text": "Start a DOAC; TOE-guided cardioversion, or cardioversion after 3 weeks",
+              "right": true
+            },
+            {
+              "id": "op-hep",
+              "text": "A heparin bolus, then cardiovert today",
+              "why": "A single bolus does not dissolve a thrombus already in the appendage."
+            },
+            {
+              "id": "op-never",
+              "text": "Rate control only: cardioversion is never safe after 48 hours",
+              "why": "It is safe after 3 weeks of anticoagulation or a clear TOE; recent AF with symptoms is when early rhythm control helps most."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "He chooses the TOE route. Put the steps in order.",
+          "hint": "The anticoagulant brackets the shock on both sides.",
+          "why": [
+            {
+              "text": "Anticoagulate first, exclude thrombus, shock in synchrony with the QRS, then "
+            },
+            {
+              "text": "at least 4 weeks",
+              "bold": true
+            },
+            {
+              "text": " of anticoagulation, after which the score decides."
+            }
+          ],
+          "items": [
+            {
+              "id": "o-doac",
+              "text": "Start a DOAC at full dose"
+            },
+            {
+              "id": "o-toe",
+              "text": "TOE: no thrombus in the left atrial appendage"
+            },
+            {
+              "id": "o-shock",
+              "text": "Synchronised biphasic DC cardioversion under sedation"
+            },
+            {
+              "id": "o-4wk",
+              "text": "Continue the anticoagulant for at least 4 weeks, then decide by CHA2DS2-VA"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-longterm",
+          "prompt": "He is in sinus rhythm at 4 weeks. Can he stop the anticoagulant?",
+          "adds": "Clinic at 4 weeks: sinus rhythm, BP 128/78.",
+          "why": [
+            {
+              "text": "Hypertension 1 plus diabetes 1 gives a CHA2DS2-VA of 2. Age 62 adds nothing yet."
+            }
+          ],
+          "answer": [
+            {
+              "text": "No. CHA2DS2-VA is 2, so he continues the anticoagulant long term",
+              "bold": true
+            },
+            {
+              "text": ", even in sinus rhythm. Recurrence is often silent. Treat his blood pressure, sugar and weight too."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "First decide whether fast AF is making the patient unstable (shock, ischaemia, pulmonary oedema, falling consciousness): if so, synchronised DC cardioversion now. If stable, slow the rate with a beta-blocker or diltiazem (not in LVEF 40% or less), aiming below 110. AF of unknown duration counts as long: anticoagulate, then cardiovert after 3 weeks or after a TOE shows no thrombus. Continue anticoagulation for at least 4 weeks after the shock, then long term if CHA2DS2-VA is 2 or more, whatever the rhythm."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-afr-summary",
+      "points": [
+        {
+          "id": "p-mech",
+          "text": [
+            {
+              "text": "Triggers (pulmonary veins) plus substrate (stretched, scarred atria); AF begets AF."
+            }
+          ]
+        },
+        {
+          "id": "p-harm",
+          "text": [
+            {
+              "text": "Harms: lost atrial kick, fast rate, tachycardia cardiomyopathy, appendage thrombus and stroke (about fivefold)."
+            }
+          ]
+        },
+        {
+          "id": "p-class",
+          "text": [
+            {
+              "text": "Paroxysmal stops within 7 days; persistent lasts beyond 7; permanent is a decision. The pattern never decides the anticoagulant."
+            }
+          ]
+        },
+        {
+          "id": "p-ecg",
+          "text": [
+            {
+              "text": "Diagnosis: no P waves, irregularly irregular RR, on a 12-lead or 30 seconds of a reviewed single-lead trace."
+            }
+          ]
+        },
+        {
+          "id": "p-workup",
+          "text": [
+            {
+              "text": "Echo every patient (mitral stenosis in India), TSH, kidney function; AF-CARE puts risk factors first."
+            }
+          ]
+        },
+        {
+          "id": "p-rate",
+          "text": [
+            {
+              "text": "Unstable: shock. Stable: beta-blocker or diltiazem (not if LVEF 40% or less), digoxin add-on; resting rate below 110."
+            }
+          ]
+        },
+        {
+          "id": "p-rhythm",
+          "text": [
+            {
+              "text": "EAST-AFNET 4: early rhythm control within a year cuts cardiovascular events. Class IC only in normal hearts, with an AV-nodal blocker."
+            }
+          ]
+        },
+        {
+          "id": "p-cv",
+          "text": [
+            {
+              "text": "Cardioversion: beyond 24 hours (ESC) or 48 hours (ACC/AHA), 3 weeks of anticoagulation or TOE; 4 weeks after in everyone."
+            }
+          ]
+        },
+        {
+          "id": "p-wpw",
+          "text": [
+            {
+              "text": "Pre-excited AF: no AV-nodal blockers; shock, procainamide or ibutilide, then ablate the pathway."
+            }
+          ]
+        },
+        {
+          "id": "p-ablation",
+          "text": [
+            {
+              "text": "Ablation: first-line option in paroxysmal AF; anticoagulation afterwards follows the score."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-afr-trigger",
+      "stem": "Catheter ablation for AF most often targets which structure, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The AV node, because it decides the ventricular rate"
+        },
+        {
+          "key": "B",
+          "text": "The pulmonary veins, because ectopic triggers arise in their muscle sleeves"
+        },
+        {
+          "key": "C",
+          "text": "The cavotricuspid isthmus, because the AF circuit runs through it"
+        },
+        {
+          "key": "D",
+          "text": "The sinus node, because AF starts from sinus node disease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ablating the AV node controls the rate but needs a pacemaker and leaves the atria fibrillating; it is not the standard AF ablation.",
+          "C": "The cavotricuspid isthmus is the circuit of typical atrial flutter, not AF.",
+          "D": "Sinus node disease can coexist with AF (tachy-brady syndrome) but is not where AF is triggered."
+        },
+        "whyRight": "Most AF is triggered by rapid firing from **muscle sleeves that extend into the pulmonary veins**. Isolating these veins electrically (pulmonary vein isolation) is the cornerstone of AF ablation.",
+        "memoryCues": [
+          "AF ablation: isolate the veins. Flutter ablation: cut the isthmus.",
+          "Node ablation is rate control with a pacemaker."
+        ],
+        "allOptions": {
+          "A": "Ablate and pace, a rate-control option.",
+          "B": "Correct: pulmonary vein isolation.",
+          "C": "Typical flutter.",
+          "D": "Not the trigger site."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Atrial Fibrillation"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "mechanism"
+      ],
+      "teaches": [
+        "b-afr-mech"
+      ]
+    },
+    {
+      "id": "q-afr-class",
+      "stem": "A 70-year-old has had continuous AF for 3 weeks. She was cardioverted on day 21 and is now in sinus rhythm. How is her AF classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paroxysmal"
+        },
+        {
+          "key": "B",
+          "text": "Persistent"
+        },
+        {
+          "key": "C",
+          "text": "Long-standing persistent"
+        },
+        {
+          "key": "D",
+          "text": "Permanent"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is in sinus rhythm now, so it feels paroxysmal. But paroxysmal AF stops within 7 days; hers lasted 21 days and needed cardioversion.",
+          "C": "Long-standing persistent means continuous AF for 12 months or more.",
+          "D": "Permanent AF is a joint decision to stop trying for sinus rhythm; she was cardioverted."
+        },
+        "whyRight": "AF lasting **more than 7 days**, including AF that is cardioverted after day 7, is **persistent**. The label goes by how long the episode lasted, not by the rhythm afterwards.",
+        "memoryCues": [
+          "Seven days: paroxysmal on one side, persistent on the other.",
+          "Permanent is a decision, not a duration."
+        ],
+        "allOptions": {
+          "A": "Ends within 7 days.",
+          "B": "Correct: beyond 7 days.",
+          "C": "12 months or more.",
+          "D": "Rhythm control abandoned."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "classification"
+      ],
+      "teaches": [
+        "b-afr-class"
+      ]
+    },
+    {
+      "id": "q-afr-ecg",
+      "stem": "A 68-year-old with COPD exacerbation has a rate of 124 with an irregular rhythm. The ECG shows P waves of at least three different shapes and a varying PR interval. What is the rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrial fibrillation"
+        },
+        {
+          "key": "B",
+          "text": "Atrial flutter with variable block"
+        },
+        {
+          "key": "C",
+          "text": "Multifocal atrial tachycardia"
+        },
+        {
+          "key": "D",
+          "text": "Sinus tachycardia with atrial ectopics"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The rhythm is irregular, which points to AF. But AF has no P waves; here there are distinct P waves of several shapes.",
+          "B": "Flutter shows sawtooth F waves at about 300; variable block makes it irregular, but the atrial waves are uniform.",
+          "D": "Sinus rhythm with ectopics has one dominant P-wave shape, with occasional early beats."
+        },
+        "whyRight": "Rate above 100, **three or more P-wave morphologies** and varying PR intervals: **multifocal atrial tachycardia**, typical of severe lung disease. Treat the lung disease and hypoxia; cardioversion does not work.",
+        "memoryCues": [
+          "Three shapes, three foci: MAT.",
+          "No P waves at all: AF."
+        ],
+        "allOptions": {
+          "A": "No P waves.",
+          "B": "Uniform sawtooth waves.",
+          "C": "Correct.",
+          "D": "One dominant P wave."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Atrial Fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "ecg"
+      ],
+      "teaches": [
+        "b-afr-mimics"
+      ]
+    },
+    {
+      "id": "q-afr-rhd",
+      "stem": "A 28-year-old woman from rural Odisha presents with new AF and breathlessness. Which investigation is most likely to change her anticoagulant choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thyroid function tests"
+        },
+        {
+          "key": "B",
+          "text": "Transthoracic echocardiography"
+        },
+        {
+          "key": "C",
+          "text": "24-hour Holter monitoring"
+        },
+        {
+          "key": "D",
+          "text": "Serum creatinine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "TSH is checked in every new AF, and thyrotoxicosis matters, but it does not choose between warfarin and a DOAC.",
+          "C": "A Holter guides rate control and burden, not the type of anticoagulant.",
+          "D": "Creatinine adjusts DOAC doses, but in this patient a structural cause is the bigger question."
+        },
+        "whyRight": "In a young Indian woman with AF, **rheumatic mitral stenosis** is a leading cause. If echo shows **moderate or severe mitral stenosis**, she needs a **vitamin K antagonist**, not a DOAC, whatever her stroke score, and may need balloon mitral valvotomy.",
+        "memoryCues": [
+          "Young Indian woman with AF: echo for mitral stenosis.",
+          "Mitral stenosis plus AF: warfarin, not a DOAC."
+        ],
+        "allOptions": {
+          "A": "Needed, but does not choose the drug.",
+          "B": "Correct.",
+          "C": "Rate and burden.",
+          "D": "Dose, not drug class."
+        },
+        "references": [
+          {
+            "source": "Harrison's 21e, Atrial Fibrillation"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "INVICTUS: Connolly SJ et al., N Engl J Med 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "india",
+        "rhd"
+      ],
+      "teaches": [
+        "b-afr-india-rhd"
+      ]
+    },
+    {
+      "id": "q-afr-alcohol",
+      "stem": "An obese 52-year-old with paroxysmal AF drinks about 20 standard drinks a week. Besides stroke prevention, which step has trial evidence for reducing his AF recurrences?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Daily aspirin"
+        },
+        {
+          "key": "B",
+          "text": "Abstaining from alcohol and losing weight"
+        },
+        {
+          "key": "C",
+          "text": "Omega-3 fatty acid supplements"
+        },
+        {
+          "key": "D",
+          "text": "Routine annual Holter monitoring"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Aspirin neither prevents AF nor adequately prevents AF strokes.",
+          "C": "Fish-oil supplements have not reduced AF; high doses were linked with more AF in trials.",
+          "D": "Monitoring documents recurrences but does not prevent them."
+        },
+        "whyRight": "Risk-factor treatment is the **C** of AF-CARE. In regular drinkers, **abstinence** reduced AF recurrence in a randomised trial, and **weight loss of 10% or more** in obese patients reduces AF burden. Blood pressure, diabetes and sleep apnoea are treated too.",
+        "memoryCues": [
+          "AF-CARE starts with C: comorbidities and risk factors.",
+          "Less alcohol, less weight, less AF."
+        ],
+        "allOptions": {
+          "A": "Not for AF or stroke.",
+          "B": "Correct.",
+          "C": "No benefit.",
+          "D": "Does not prevent recurrence."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "ALCOHOL-AF: Voskoboinik A et al., N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "risk-factors"
+      ],
+      "teaches": [
+        "b-afr-afcare"
+      ]
+    },
+    {
+      "id": "q-afr-ratedrug",
+      "stem": "A 66-year-old with ischaemic cardiomyopathy (LVEF 30%) presents with AF at 140 a minute, BP 118/76, mild ankle swelling and a clear chest. Which drug should be avoided for rate control?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bisoprolol"
+        },
+        {
+          "key": "B",
+          "text": "Digoxin"
+        },
+        {
+          "key": "C",
+          "text": "Diltiazem"
+        },
+        {
+          "key": "D",
+          "text": "Amiodarone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A beta-blocker is safe and useful at any LVEF once the patient is not in acute decompensated failure; it is also part of HFrEF therapy.",
+          "B": "Digoxin is safe in HFrEF and a common add-on.",
+          "D": "Amiodarone is reserved for when others fail, but it is safe in HFrEF."
+        },
+        "whyRight": "**Diltiazem and verapamil are negatively inotropic** and should be avoided when **LVEF is 40% or less**. Use a beta-blocker, add digoxin if needed, and keep IV amiodarone for resistant cases.",
+        "memoryCues": [
+          "Low EF, no non-dihydropyridine calcium-channel blocker.",
+          "Beta-blocker at any EF; digoxin as add-on."
+        ],
+        "allOptions": {
+          "A": "Safe; also HFrEF therapy.",
+          "B": "Safe add-on.",
+          "C": "Correct: avoid with LVEF 40% or less.",
+          "D": "Safe second line."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "rate-control"
+      ],
+      "teaches": [
+        "b-afr-rate-drugs"
+      ]
+    },
+    {
+      "id": "q-afr-east",
+      "stem": "A 64-year-old with hypertension and diabetes was diagnosed with AF 4 months ago. He has mild symptoms on a beta-blocker. Which trial supports offering him rhythm control now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AFFIRM"
+        },
+        {
+          "key": "B",
+          "text": "EAST-AFNET 4"
+        },
+        {
+          "key": "C",
+          "text": "RACE II"
+        },
+        {
+          "key": "D",
+          "text": "CAST"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "AFFIRM is the famous rhythm-versus-rate trial, but it found no advantage of rhythm control; its patients were not treated early.",
+          "C": "RACE II compared lenient and strict rate targets, not rhythm control.",
+          "D": "CAST showed harm from class IC drugs after myocardial infarction."
+        },
+        "whyRight": "**EAST-AFNET 4** randomised patients with AF diagnosed **within the past year** and cardiovascular conditions. **Early rhythm control** (drugs or ablation) cut the combined risk of cardiovascular death, stroke and hospitalisation for heart failure or acute coronary syndrome, even in patients with few symptoms.",
+        "memoryCues": [
+          "EAST: early AF therapy, stroke and death down.",
+          "AFFIRM: late, drug-based, no gain."
+        ],
+        "allOptions": {
+          "A": "No benefit, late rhythm control.",
+          "B": "Correct.",
+          "C": "Rate targets.",
+          "D": "Harm of IC drugs post-MI."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "EAST-AFNET 4: Kirchhof P et al., N Engl J Med 2020"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "rhythm-control",
+        "trials"
+      ],
+      "teaches": [
+        "b-afr-trials"
+      ]
+    },
+    {
+      "id": "q-afr-aad",
+      "stem": "A 70-year-old with an old anterior myocardial infarction and LVEF 30% has recurrent symptomatic persistent AF. Which antiarrhythmic drug can be used to keep sinus rhythm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flecainide"
+        },
+        {
+          "key": "B",
+          "text": "Dronedarone"
+        },
+        {
+          "key": "C",
+          "text": "Amiodarone"
+        },
+        {
+          "key": "D",
+          "text": "Propafenone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Flecainide works well in normal hearts, but after an infarct it raised mortality (CAST).",
+          "B": "Dronedarone is safer than amiodarone in many patients, but it raised mortality in severe or recently decompensated heart failure.",
+          "D": "Propafenone is class IC like flecainide and is avoided in structural heart disease."
+        },
+        "whyRight": "With **coronary disease and a weak ventricle**, class IC drugs are contraindicated and dronedarone is unsafe in significant heart failure. **Amiodarone** is the drug that can be used, with monitoring of thyroid, liver, lungs and eyes. Catheter ablation is the other strong option in HFrEF.",
+        "memoryCues": [
+          "Scarred or weak heart: no IC drugs.",
+          "Amiodarone goes anywhere, at a toxic price."
+        ],
+        "allOptions": {
+          "A": "Contraindicated after MI.",
+          "B": "Not in severe heart failure.",
+          "C": "Correct.",
+          "D": "Class IC: contraindicated."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "antiarrhythmic"
+      ],
+      "teaches": [
+        "b-afr-aad"
+      ]
+    },
+    {
+      "id": "q-afr-cv",
+      "stem": "A stable 58-year-old woman has had AF for an unknown time. She has never taken an anticoagulant. She wants cardioversion. What is required before an elective cardioversion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing if she is rate-controlled and has no symptoms"
+        },
+        {
+          "key": "B",
+          "text": "A single dose of low-molecular-weight heparin"
+        },
+        {
+          "key": "C",
+          "text": "Three weeks of therapeutic anticoagulation, or a TOE showing no thrombus"
+        },
+        {
+          "key": "D",
+          "text": "A normal transthoracic echo"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rate control makes her comfortable but does nothing about a thrombus that may already be in the appendage.",
+          "B": "One dose of heparin prevents new clot but does not remove one already formed.",
+          "D": "Transthoracic echo sees the appendage poorly and cannot exclude thrombus."
+        },
+        "whyRight": "AF of **unknown duration** is treated as long-lasting (beyond 24 hours in ESC 2024, 48 hours in ACC/AHA 2023). Before elective cardioversion she needs **3 weeks of therapeutic anticoagulation or a TOE** showing no thrombus, and **at least 4 weeks** of anticoagulation afterwards.",
+        "memoryCues": [
+          "Unknown duration is long duration.",
+          "Three weeks before, four weeks after."
+        ],
+        "allOptions": {
+          "A": "Does not address thrombus.",
+          "B": "Does not dissolve thrombus.",
+          "C": "Correct.",
+          "D": "Cannot exclude appendage thrombus."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "cardioversion"
+      ],
+      "teaches": [
+        "b-afr-cv-rules"
+      ]
+    },
+    {
+      "id": "q-afr-wpw",
+      "stem": "A 24-year-old has palpitations. BP 110/70. ECG: irregular broad-complex tachycardia at 240 a minute, the QRS shape changing from beat to beat. What is the best treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV adenosine"
+        },
+        {
+          "key": "B",
+          "text": "IV verapamil"
+        },
+        {
+          "key": "C",
+          "text": "IV procainamide, or synchronised DC cardioversion"
+        },
+        {
+          "key": "D",
+          "text": "IV digoxin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adenosine is the reflex for a fast regular tachycardia; here it blocks the AV node and sends more impulses down the accessory pathway.",
+          "B": "Verapamil slows AV-nodal conduction and can push pre-excited AF into ventricular fibrillation.",
+          "D": "Digoxin shortens the refractory period of the accessory pathway, making conduction faster."
+        },
+        "whyRight": "An irregular, very fast, broad-complex rhythm with changing QRS shapes is **pre-excited AF**. **Avoid every AV-nodal blocker**. Give **procainamide or ibutilide**, or cardiovert; if unstable, shock at once. Then ablate the pathway.",
+        "memoryCues": [
+          "Irregular, broad and bizarre at 240: pre-excited AF.",
+          "In WPW with AF, A B C D are all wrong: adenosine, beta-blocker, calcium-channel blocker, digoxin."
+        ],
+        "allOptions": {
+          "A": "Dangerous here.",
+          "B": "Dangerous here.",
+          "C": "Correct.",
+          "D": "Dangerous here."
+        },
+        "references": [
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          },
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "af",
+        "wpw"
+      ],
+      "teaches": [
+        "b-afr-wpw"
+      ]
+    },
+    {
+      "id": "q-afr-ablation",
+      "stem": "A 72-year-old with CHA2DS2-VA of 3 has been in sinus rhythm for a year after pulmonary vein isolation. He asks to stop apixaban. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop it: the AF has been cured"
+        },
+        {
+          "key": "B",
+          "text": "Switch to aspirin"
+        },
+        {
+          "key": "C",
+          "text": "Continue apixaban: the decision follows his stroke score"
+        },
+        {
+          "key": "D",
+          "text": "Stop it if a 24-hour Holter is normal"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A year in sinus rhythm feels like a cure, but AF often recurs silently, and his risk factors remain.",
+          "B": "Aspirin is not an adequate stroke-prevention drug in AF and still causes bleeding.",
+          "D": "A normal day of monitoring does not exclude silent recurrences."
+        },
+        "whyRight": "Long-term anticoagulation after ablation is decided by the **CHA2DS2-VA score, not by the rhythm**. With a score of 3, he continues apixaban.",
+        "memoryCues": [
+          "The score outlives the ablation.",
+          "Silent AF still makes clots."
+        ],
+        "allOptions": {
+          "A": "Wrong: risk factors remain.",
+          "B": "Inadequate.",
+          "C": "Correct.",
+          "D": "Does not exclude silent AF."
+        },
+        "references": [
+          {
+            "source": "ESC 2024 Guidelines for the management of atrial fibrillation"
+          },
+          {
+            "source": "2023 ACC/AHA/ACCP/HRS Guideline for the diagnosis and management of atrial fibrillation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "af",
+        "ablation",
+        "anticoagulation"
+      ],
+      "teaches": [
+        "b-afr-ablation"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-afr-mech",
+      "front": "Where do most AF triggers arise?",
+      "back": "Muscle sleeves in the pulmonary veins; ablation isolates them.",
+      "sourceBlockId": "b-afr-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-begets",
+      "front": "Why does early rhythm control work better than late?",
+      "back": "AF begets AF: electrical remodelling within days, fibrosis over months.",
+      "sourceBlockId": "b-afr-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-kick",
+      "front": "Who suffers most from losing the atrial kick?",
+      "back": "Mitral stenosis, HCM, severe aortic stenosis, diastolic dysfunction.",
+      "sourceBlockId": "b-afr-kick-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afr-class",
+      "front": "Paroxysmal vs persistent AF?",
+      "back": "Paroxysmal ends within 7 days; persistent lasts more than 7 days (including if cardioverted after day 7).",
+      "sourceBlockId": "b-afr-class",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-pattern",
+      "front": "Does the AF pattern decide anticoagulation?",
+      "back": "No. The stroke score does; paroxysmal AF carries the same need.",
+      "sourceBlockId": "b-afr-class-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afr-signs",
+      "front": "Bedside signs of AF?",
+      "back": "Irregularly irregular pulse, pulse deficit, variable S1, no a wave, no S4.",
+      "sourceBlockId": "b-afr-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-ecgdx",
+      "front": "What is enough ECG evidence of AF (ESC 2024)?",
+      "back": "A 12-lead ECG, or 30 seconds or more of a single-lead trace reviewed by a doctor.",
+      "sourceBlockId": "b-afr-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-mat",
+      "front": "MAT on the ECG?",
+      "back": "Rate above 100, three or more P-wave shapes, varying PR; treat the lung disease.",
+      "sourceBlockId": "b-afr-mimics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-tsh",
+      "front": "Which blood test in every new AF?",
+      "back": "TSH: thyrotoxicosis may present as AF alone in the elderly.",
+      "sourceBlockId": "b-afr-thyroid-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afr-afcare",
+      "front": "What does AF-CARE stand for?",
+      "back": "Comorbidities and risk factors; Avoid stroke; Reduce symptoms (rate and rhythm); Evaluation and reassessment.",
+      "sourceBlockId": "b-afr-afcare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-target",
+      "front": "Initial resting rate target in AF?",
+      "back": "Below 110 a minute (lenient, RACE II).",
+      "sourceBlockId": "b-afr-target-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afr-ccb",
+      "front": "When to avoid diltiazem and verapamil in AF?",
+      "back": "LVEF 40% or less, decompensated heart failure, pre-excited AF.",
+      "sourceBlockId": "b-afr-rate-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-east",
+      "front": "What did EAST-AFNET 4 show?",
+      "back": "Early rhythm control (within a year of diagnosis) cut cardiovascular death, stroke and HF or ACS admissions.",
+      "sourceBlockId": "b-afr-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-ic",
+      "front": "Who can take flecainide or propafenone?",
+      "back": "Only a structurally normal heart, and with an AV-nodal blocker.",
+      "sourceBlockId": "b-afr-aad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-dron",
+      "front": "When is dronedarone contraindicated?",
+      "back": "NYHA III or IV or recently decompensated heart failure, and permanent AF.",
+      "sourceBlockId": "b-afr-aad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-cv",
+      "front": "Anticoagulation around elective cardioversion?",
+      "back": "Beyond 24 h (ESC) or 48 h (ACC/AHA): 3 weeks before or TOE; at least 4 weeks after in everyone.",
+      "sourceBlockId": "b-afr-cv-rules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-wpw",
+      "front": "Pre-excited AF: what never to give?",
+      "back": "AV-nodal blockers: adenosine, beta-blockers, verapamil, diltiazem, digoxin, IV amiodarone. Use procainamide, ibutilide or a shock.",
+      "sourceBlockId": "b-afr-wpw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-afr-abl",
+      "front": "Anticoagulation after successful AF ablation?",
+      "back": "Follows the CHA2DS2-VA score, not the rhythm.",
+      "sourceBlockId": "b-afr-abl-trap",
+      "kind": "auto"
+    },
+    {
+      "id": "c-afr-fistula",
+      "front": "Fever or stroke-like signs 2 to 4 weeks after AF ablation?",
+      "back": "Think atrio-oesophageal fistula.",
+      "sourceBlockId": "b-afr-ablation",
+      "kind": "manual"
+    }
+  ]
+}

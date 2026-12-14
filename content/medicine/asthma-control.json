@@ -1,0 +1,2837 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "asthma-control",
+    "title": "Asthma: day-to-day treatment with GINA's two tracks",
+    "book": "harrisons-21e",
+    "chapter": 287,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "MART",
+      "Maintenance and reliever therapy",
+      "AIR therapy",
+      "Anti-inflammatory reliever",
+      "ICS-formoterol",
+      "GINA steps",
+      "Asthma control test",
+      "Inhaler technique",
+      "Asthma in pregnancy",
+      "Stepping down asthma treatment",
+      "SABA overuse"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 2147,
+      "to": 2159
+    },
+    "guidelines": [
+      "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention",
+      "ICS/NCCP(I) Guidelines for diagnosis and management of bronchial asthma, Lung India 2015",
+      "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-5",
+    "draftedAt": "2026-12-14T22:00:00Z"
+  },
+  "warmup": [
+    "q-asc-step1",
+    "q-asc-stepup"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-asc-goals",
+      "level": 1,
+      "text": "Goals: control today, fewer attacks tomorrow",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-asc-goals",
+      "content": [
+        {
+          "text": "Treatment has two aims, and they are judged separately. "
+        },
+        {
+          "text": "Symptom control",
+          "bold": true
+        },
+        {
+          "text": ": how the patient has been over the last 4 weeks. "
+        },
+        {
+          "text": "Future risk",
+          "bold": true
+        },
+        {
+          "text": ": of exacerbations, of fixed airflow limitation and of drug side effects. A patient can feel well and still be at high risk, for example a young man who uses salbutamol often, never takes an ICS, and had an emergency visit last year. Assess both at every review, along with "
+        },
+        {
+          "text": "inhaler technique, adherence",
+          "bold": true
+        },
+        {
+          "text": " and the patient's own goals."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-asc-control",
+      "caption": "GINA symptom control: in the past 4 weeks, has the patient had…",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Counts if"
+      ],
+      "rows": [
+        {
+          "id": "r-day",
+          "cells": [
+            [
+              {
+                "text": "Daytime symptoms"
+              }
+            ],
+            [
+              {
+                "text": "More than twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-night",
+          "cells": [
+            [
+              {
+                "text": "Night waking from asthma"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-reliever",
+          "cells": [
+            [
+              {
+                "text": "Reliever needed for symptoms"
+              }
+            ],
+            [
+              {
+                "text": "More than twice a week (not counting doses before exercise; not used when the reliever is ICS-formoterol)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-activity",
+          "cells": [
+            [
+              {
+                "text": "Activity limited by asthma"
+              }
+            ],
+            [
+              {
+                "text": "Any"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-score",
+          "cells": [
+            [
+              {
+                "text": "Score"
+              }
+            ],
+            [
+              {
+                "text": "None: well controlled. 1 to 2: partly controlled. 3 to 4: uncontrolled"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asc-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-uncontrolled",
+          "text": [
+            {
+              "text": "Uncontrolled symptoms",
+              "bold": true
+            },
+            {
+              "text": " now."
+            }
+          ]
+        },
+        {
+          "id": "i-prior",
+          "text": [
+            {
+              "text": "A severe exacerbation in the past year",
+              "bold": true
+            },
+            {
+              "text": ", and above all ever having been "
+            },
+            {
+              "text": "intubated or in intensive care",
+              "bold": true
+            },
+            {
+              "text": " for asthma."
+            }
+          ]
+        },
+        {
+          "id": "i-saba",
+          "text": [
+            {
+              "text": "High reliever use",
+              "bold": true
+            },
+            {
+              "text": ": 3 or more salbutamol canisters a year raises exacerbation risk; a canister a month or more raises the risk of death."
+            }
+          ]
+        },
+        {
+          "id": "i-noics",
+          "text": [
+            {
+              "text": "Too little ICS",
+              "bold": true
+            },
+            {
+              "text": ": not prescribed, not taken, or taken with poor technique."
+            }
+          ]
+        },
+        {
+          "id": "i-lung",
+          "text": [
+            {
+              "text": "Low FEV1",
+              "bold": true
+            },
+            {
+              "text": ", especially under 60% predicted, and high bronchodilator responsiveness."
+            }
+          ]
+        },
+        {
+          "id": "i-t2",
+          "text": [
+            {
+              "text": "Raised blood eosinophils or FeNO",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-exposure",
+          "text": [
+            {
+              "text": "Smoking, allergen or pollution exposure",
+              "bold": true
+            },
+            {
+              "text": "; obesity, chronic rhinosinusitis, food allergy, pregnancy, and major psychological or social problems."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-asc-saba-pearl",
+      "content": [
+        {
+          "text": "Count the salbutamol canisters.",
+          "bold": true
+        },
+        {
+          "text": " Three or more a year marks a patient at risk of an attack; one a month marks a patient at risk of dying. Pharmacy records tell you what the patient may not."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-control",
+      "questionId": "q-asc-control"
+    },
+    {
+      "type": "text",
+      "id": "b-asc-review",
+      "content": [
+        {
+          "text": "Questionnaires make the review quick. The "
+        },
+        {
+          "text": "Asthma Control Test",
+          "bold": true
+        },
+        {
+          "text": " (ACT) gives a score from 5 to 25: 20 or more is well controlled, 16 to 19 not well controlled, 15 or less very poorly controlled. Review 1 to 3 months after any change of treatment, then every 3 to 12 months, and within a week of any emergency visit. Record lung function at diagnosis, 3 to 6 months after starting treatment to find the personal best, and then from time to time."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-asc-tracks",
+      "level": 1,
+      "text": "Why no one should be on a reliever alone: GINA's two tracks",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-asc-saba-why",
+      "content": [
+        {
+          "text": "For decades mild asthma was treated with "
+        },
+        {
+          "text": "salbutamol alone",
+          "bold": true
+        },
+        {
+          "text": ". It relieves symptoms within minutes and does nothing for the inflammation underneath. Regular SABA use increases airway responsiveness and allergic inflammation, and a reliever that works teaches patients to wait out attacks. Since "
+        },
+        {
+          "text": "2019 GINA no longer recommends SABA-only treatment",
+          "bold": true
+        },
+        {
+          "text": " for adults and adolescents at any step: every patient with asthma should receive an "
+        },
+        {
+          "text": "ICS-containing",
+          "bold": true
+        },
+        {
+          "text": " treatment."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asc-evidence",
+      "content": [
+        {
+          "text": "The change rests on large trials in mild asthma. In "
+        },
+        {
+          "text": "SYGMA 1 and 2",
+          "bold": true
+        },
+        {
+          "text": ", "
+        },
+        {
+          "text": "as-needed budesonide-formoterol",
+          "bold": true
+        },
+        {
+          "text": " cut severe exacerbations compared with salbutamol alone, and matched daily budesonide for severe exacerbations with a much lower total steroid dose. "
+        },
+        {
+          "text": "Novel START",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "PRACTICAL",
+          "bold": true
+        },
+        {
+          "text": ", closer to real life, found fewer severe exacerbations with as-needed budesonide-formoterol than with daily ICS plus salbutamol. The reason is simple: the patient takes steroid "
+        },
+        {
+          "text": "exactly when the inflammation flares",
+          "bold": true
+        },
+        {
+          "text": ", because they reach for the inhaler then. Formoterol works within minutes, like salbutamol, which is why it can be a reliever; "
+        },
+        {
+          "text": "salmeterol cannot",
+          "bold": true
+        },
+        {
+          "text": ", because it starts too slowly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-asc-tracks",
+      "caption": "GINA 2025 steps for adults and adolescents (12 years and over)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Track 1 (preferred): reliever is ICS-formoterol",
+        "Track 2 (alternative): reliever is SABA, or ICS-SABA"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "Steps 1 and 2"
+              }
+            ],
+            [
+              {
+                "text": "As-needed low-dose ICS-formoterol only (anti-inflammatory reliever, AIR)"
+              }
+            ],
+            [
+              {
+                "text": "Step 1: take ICS whenever SABA is taken. Step 2: daily low-dose ICS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "Step 3"
+              }
+            ],
+            [
+              {
+                "text": "Low-dose maintenance ICS-formoterol plus the same inhaler as reliever (MART)"
+              }
+            ],
+            [
+              {
+                "text": "Daily low-dose ICS-LABA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "Step 4"
+              }
+            ],
+            [
+              {
+                "text": "Medium-dose MART"
+              }
+            ],
+            [
+              {
+                "text": "Daily medium or high-dose ICS-LABA"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s5",
+          "cells": [
+            [
+              {
+                "text": "Step 5"
+              }
+            ],
+            [
+              {
+                "text": "Add a LAMA; refer for phenotype and consider a biologic; consider high-dose ICS-formoterol"
+              }
+            ],
+            [
+              {
+                "text": "Add a LAMA; refer for phenotype and consider a biologic; consider high-dose ICS-LABA"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asc-mart",
+      "content": [
+        {
+          "text": "MART",
+          "bold": true
+        },
+        {
+          "text": " (maintenance and reliever therapy) uses "
+        },
+        {
+          "text": "one inhaler",
+          "bold": true
+        },
+        {
+          "text": " containing budesonide-formoterol (or beclometasone-formoterol) for both jobs: a fixed maintenance dose, and "
+        },
+        {
+          "text": "extra inhalations whenever symptoms come",
+          "bold": true
+        },
+        {
+          "text": ". For budesonide-formoterol 200/6 µg (160/4.5 µg delivered): 1 inhalation twice daily at step 3, 2 inhalations twice daily at step 4, and 1 inhalation as needed, up to a "
+        },
+        {
+          "text": "total of 12 inhalations in any day",
+          "bold": true
+        },
+        {
+          "text": ". For beclometasone-formoterol 100/6 µg the daily total is "
+        },
+        {
+          "text": "8 inhalations",
+          "bold": true
+        },
+        {
+          "text": ". A patient needing many extra doses for more than a day or two should be reviewed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-step1",
+      "questionId": "q-asc-step1"
+    },
+    {
+      "type": "trap",
+      "id": "b-asc-mart-trap",
+      "title": "Where people go wrong: MART with the wrong inhaler",
+      "content": [
+        {
+          "text": "MART only works with "
+        },
+        {
+          "text": "formoterol",
+          "bold": true
+        },
+        {
+          "text": "-containing combinations. Fluticasone-salmeterol or fluticasone-vilanterol cannot be used as a reliever: salmeterol is slow, and neither has been tested this way. A patient on MART carries "
+        },
+        {
+          "text": "only the ICS-formoterol inhaler",
+          "bold": true
+        },
+        {
+          "text": ", and does not need a separate salbutamol inhaler. Giving one quietly turns MART back into Track 2, and the patient will reach for the salbutamol in a flare."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-asc-ics-doses",
+      "caption": "Daily ICS doses for adults and adolescents (µg per day, GINA)",
+      "rowHeaders": true,
+      "columns": [
+        "Inhaled corticosteroid",
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "rows": [
+        {
+          "id": "r-bdp",
+          "cells": [
+            [
+              {
+                "text": "Beclometasone dipropionate, standard particle (pMDI)"
+              }
+            ],
+            [
+              {
+                "text": "200 to 500"
+              }
+            ],
+            [
+              {
+                "text": "over 500 to 1000"
+              }
+            ],
+            [
+              {
+                "text": "over 1000"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bdp-fine",
+          "cells": [
+            [
+              {
+                "text": "Beclometasone dipropionate, extrafine (pMDI or DPI)"
+              }
+            ],
+            [
+              {
+                "text": "100 to 200"
+              }
+            ],
+            [
+              {
+                "text": "over 200 to 400"
+              }
+            ],
+            [
+              {
+                "text": "over 400"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bud",
+          "cells": [
+            [
+              {
+                "text": "Budesonide (DPI or pMDI)"
+              }
+            ],
+            [
+              {
+                "text": "200 to 400"
+              }
+            ],
+            [
+              {
+                "text": "over 400 to 800"
+              }
+            ],
+            [
+              {
+                "text": "over 800"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cic",
+          "cells": [
+            [
+              {
+                "text": "Ciclesonide (pMDI)"
+              }
+            ],
+            [
+              {
+                "text": "80 to 160"
+              }
+            ],
+            [
+              {
+                "text": "over 160 to 320"
+              }
+            ],
+            [
+              {
+                "text": "over 320"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ff",
+          "cells": [
+            [
+              {
+                "text": "Fluticasone furoate (DPI)"
+              }
+            ],
+            [
+              {
+                "text": "100"
+              }
+            ],
+            [
+              {
+                "text": "(not defined)"
+              }
+            ],
+            [
+              {
+                "text": "200"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fp",
+          "cells": [
+            [
+              {
+                "text": "Fluticasone propionate (DPI or pMDI)"
+              }
+            ],
+            [
+              {
+                "text": "100 to 250"
+              }
+            ],
+            [
+              {
+                "text": "over 250 to 500"
+              }
+            ],
+            [
+              {
+                "text": "over 500"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-mart",
+      "questionId": "q-asc-mart"
+    },
+    {
+      "type": "text",
+      "id": "b-asc-uk",
+      "content": [
+        {
+          "text": "The UK guideline ("
+        },
+        {
+          "text": "BTS/NICE/SIGN 2024",
+          "bold": true
+        },
+        {
+          "text": ") runs the same way for people aged 12 and over: start with "
+        },
+        {
+          "text": "as-needed low-dose ICS-formoterol",
+          "bold": true
+        },
+        {
+          "text": " (AIR); if not controlled, "
+        },
+        {
+          "text": "low-dose MART",
+          "bold": true
+        },
+        {
+          "text": "; then "
+        },
+        {
+          "text": "moderate-dose MART",
+          "bold": true
+        },
+        {
+          "text": "; then check FeNO and eosinophils and add a leukotriene receptor antagonist or a LAMA, or refer. It does not offer SABA alone to anyone with asthma. "
+        },
+        {
+          "text": "Montelukast",
+          "bold": true
+        },
+        {
+          "text": " is a weaker add-on than an ICS and carries a warning about "
+        },
+        {
+          "text": "neuropsychiatric effects",
+          "bold": true
+        },
+        {
+          "text": " (sleep disturbance, depression, suicidal thoughts); oral "
+        },
+        {
+          "text": "theophylline",
+          "bold": true
+        },
+        {
+          "text": " has a narrow therapeutic window and many interactions, and has little place now."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-asc-steps",
+      "level": 1,
+      "text": "Stepping up and stepping down",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-asc-before-up",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-dx",
+          "text": [
+            {
+              "text": "Is it asthma?",
+              "bold": true
+            },
+            {
+              "text": " Was the diagnosis ever proved?"
+            }
+          ]
+        },
+        {
+          "id": "i-tech",
+          "text": [
+            {
+              "text": "Technique",
+              "bold": true
+            },
+            {
+              "text": ": watch the patient use the inhaler. Most make at least one error."
+            }
+          ]
+        },
+        {
+          "id": "i-adh",
+          "text": [
+            {
+              "text": "Adherence",
+              "bold": true
+            },
+            {
+              "text": ": prescription refills, a frank, non-judging question, cost and beliefs."
+            }
+          ]
+        },
+        {
+          "id": "i-expo",
+          "text": [
+            {
+              "text": "Exposures",
+              "bold": true
+            },
+            {
+              "text": ": smoking (including bidi and second-hand smoke), biomass smoke, work, pets, new drugs such as beta-blockers or NSAIDs."
+            }
+          ]
+        },
+        {
+          "id": "i-comorb",
+          "text": [
+            {
+              "text": "Comorbidities",
+              "bold": true
+            },
+            {
+              "text": ": rhinosinusitis, reflux, obesity, sleep apnoea, anxiety and depression, inducible laryngeal obstruction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asc-stepup",
+      "content": [
+        {
+          "text": "If all five are sorted and asthma is still uncontrolled, "
+        },
+        {
+          "text": "step up",
+          "bold": true
+        },
+        {
+          "text": " one step and review in 2 to 3 months. A short-term step-up for 1 to 2 weeks suits a cold or an allergen season. A patient on MART steps up automatically by taking more as-needed doses; on Track 2, the GINA action plan raises the ICS dose for a week or two (adults may quadruple it). If symptoms are severe or not settling in 2 to 3 days, the patient starts "
+        },
+        {
+          "text": "prednisolone 40 to 50 mg daily for 5 to 7 days",
+          "bold": true
+        },
+        {
+          "text": " and is seen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-stepup",
+      "questionId": "q-asc-stepup"
+    },
+    {
+      "type": "text",
+      "id": "b-asc-stepdown",
+      "content": [
+        {
+          "text": "Once asthma has been "
+        },
+        {
+          "text": "well controlled for 2 to 3 months",
+          "bold": true
+        },
+        {
+          "text": ", step down to find the lowest dose that keeps control: reduce the ICS dose by "
+        },
+        {
+          "text": "25 to 50%",
+          "bold": true
+        },
+        {
+          "text": " every 2 to 3 months. Choose a time with no infection, travel or pregnancy, and give a written plan for what to do if symptoms return. "
+        },
+        {
+          "text": "Do not stop the ICS completely",
+          "bold": true
+        },
+        {
+          "text": " in adults or adolescents: the risk of exacerbations rises sharply. A patient on low-dose MART or maintenance ICS can step down to "
+        },
+        {
+          "text": "as-needed ICS-formoterol",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asc-action-plan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ap-usual",
+          "text": [
+            {
+              "text": "Usual treatment",
+              "bold": true
+            },
+            {
+              "text": ": names of inhalers, doses and the personal best peak flow."
+            }
+          ]
+        },
+        {
+          "id": "i-ap-worse",
+          "text": [
+            {
+              "text": "When worse",
+              "bold": true
+            },
+            {
+              "text": ": what to increase and for how long (more ICS-formoterol doses on MART; more ICS on Track 2)."
+            }
+          ]
+        },
+        {
+          "id": "i-ap-oral",
+          "text": [
+            {
+              "text": "When to start prednisolone",
+              "bold": true
+            },
+            {
+              "text": " and how much, if the patient holds a supply."
+            }
+          ]
+        },
+        {
+          "id": "i-ap-help",
+          "text": [
+            {
+              "text": "When to get urgent help",
+              "bold": true
+            },
+            {
+              "text": ": reliever not lasting 3 hours, peak flow under 50% of best, too breathless to speak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-stepdown",
+      "questionId": "q-asc-stepdown"
+    },
+    {
+      "type": "heading",
+      "id": "h-asc-inhalers",
+      "level": 1,
+      "text": "Inhalers: choosing one and using it well",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-asc-devices",
+      "caption": "The main inhaler types",
+      "rowHeaders": true,
+      "columns": [
+        "Device",
+        "How to breathe in",
+        "Suits"
+      ],
+      "rows": [
+        {
+          "id": "r-pmdi",
+          "cells": [
+            [
+              {
+                "text": "Pressurised metered-dose inhaler (pMDI)"
+              }
+            ],
+            [
+              {
+                "text": "Slowly and deeply",
+                "bold": true
+              },
+              {
+                "text": " over 3 to 5 seconds, pressing the canister just after starting; hold the breath for up to 10 seconds"
+              }
+            ],
+            [
+              {
+                "text": "Patients who can coordinate pressing and breathing; cheap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-spacer",
+          "cells": [
+            [
+              {
+                "text": "pMDI with a spacer (with a mask in young children)"
+              }
+            ],
+            [
+              {
+                "text": "Slow breaths through the spacer; no need to coordinate; one puff at a time"
+              }
+            ],
+            [
+              {
+                "text": "Children, older adults, anyone who cannot coordinate, acute attacks, high-dose ICS (less in the mouth)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dpi",
+          "cells": [
+            [
+              {
+                "text": "Dry powder inhaler (DPI): multi-dose, or capsules (rotacaps)"
+              }
+            ],
+            [
+              {
+                "text": "Fast and forceful",
+                "bold": true
+              },
+              {
+                "text": " from the very start, then deep; never breathe out into the device"
+              }
+            ],
+            [
+              {
+                "text": "Patients who can generate a strong inspiration; not in a severe attack"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-smi",
+          "cells": [
+            [
+              {
+                "text": "Soft-mist inhaler"
+              }
+            ],
+            [
+              {
+                "text": "Slow and deep, like a pMDI; the mist is slower and lasts longer"
+              }
+            ],
+            [
+              {
+                "text": "Patients with weak inspiration who struggle with a DPI"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asc-pmdi-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-p1",
+          "text": [
+            {
+              "text": "Remove the cap and "
+            },
+            {
+              "text": "shake",
+              "bold": true
+            },
+            {
+              "text": " the inhaler."
+            }
+          ]
+        },
+        {
+          "id": "i-p2",
+          "text": [
+            {
+              "text": "Breathe "
+            },
+            {
+              "text": "out",
+              "bold": true
+            },
+            {
+              "text": " gently, away from the mouthpiece."
+            }
+          ]
+        },
+        {
+          "id": "i-p3",
+          "text": [
+            {
+              "text": "Seal the lips around the mouthpiece; start a "
+            },
+            {
+              "text": "slow, deep",
+              "bold": true
+            },
+            {
+              "text": " breath in and press the canister once."
+            }
+          ]
+        },
+        {
+          "id": "i-p4",
+          "text": [
+            {
+              "text": "Keep breathing in slowly to full; "
+            },
+            {
+              "text": "hold the breath",
+              "bold": true
+            },
+            {
+              "text": " for up to 10 seconds."
+            }
+          ]
+        },
+        {
+          "id": "i-p5",
+          "text": [
+            {
+              "text": "Wait about 30 seconds before a second puff; rinse the mouth and spit after an ICS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-asc-teachback",
+      "content": [
+        {
+          "text": "Watch, then teach back.",
+          "bold": true
+        },
+        {
+          "text": " Ask the patient to show you how they use the inhaler at every visit, correct one thing at a time, and ask them to show you again. Technique learnt once is lost within months; a physical demonstration beats any leaflet."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-asc-india",
+      "content": [
+        {
+          "text": "Indian guidance ("
+        },
+        {
+          "text": "ICS/NCCP",
+          "bold": true
+        },
+        {
+          "text": ") favours the "
+        },
+        {
+          "text": "inhaled route",
+          "bold": true
+        },
+        {
+          "text": " for both controller and reliever, and does not support "
+        },
+        {
+          "text": "oral salbutamol, oral theophylline",
+          "bold": true
+        },
+        {
+          "text": " or repeated oral steroid courses as routine asthma treatment. Inhaled generics are among the cheapest in the world, including "
+        },
+        {
+          "text": "budesonide-formoterol",
+          "bold": true
+        },
+        {
+          "text": " as a pMDI or as capsules for a rotahaler. Capsule DPIs need a strong inspiration and the capsule must be pierced and then emptied with one or two breaths; check that the patient is not swallowing the capsule. "
+        },
+        {
+          "text": "Spacers",
+          "bold": true
+        },
+        {
+          "text": " are cheap but underused; where none is to hand, GINA notes that a cut "
+        },
+        {
+          "text": "plastic bottle",
+          "bold": true
+        },
+        {
+          "text": " can serve as an improvised spacer. Patients may need reassurance that inhalers are "
+        },
+        {
+          "text": "not addictive",
+          "bold": true
+        },
+        {
+          "text": " and are not a sign of 'last-stage' disease."
+        }
+      ],
+      "sources": [
+        "Agarwal R et al. ICS/NCCP(I) asthma guidelines, Lung India 2015",
+        "GINA 2025 Global Strategy for Asthma Management and Prevention"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-asc-ics-se",
+      "content": [
+        {
+          "text": "ICS side effects are mostly "
+        },
+        {
+          "text": "local",
+          "bold": true
+        },
+        {
+          "text": ": oral "
+        },
+        {
+          "text": "thrush",
+          "bold": true
+        },
+        {
+          "text": " and a "
+        },
+        {
+          "text": "hoarse voice",
+          "bold": true
+        },
+        {
+          "text": " (dysphonia from vocal cord myopathy). Rinsing and spitting after each dose and using a spacer reduce both. At "
+        },
+        {
+          "text": "high doses for long periods",
+          "bold": true
+        },
+        {
+          "text": ", systemic effects appear: easy bruising, cataract, glaucoma, loss of bone density and, rarely, adrenal suppression. In children a small reduction in growth velocity occurs in the first year or two. These are reasons to use the "
+        },
+        {
+          "text": "lowest dose that controls asthma",
+          "bold": true
+        },
+        {
+          "text": ", never a reason to withhold an ICS."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-dpi",
+      "questionId": "q-asc-dpi"
+    },
+    {
+      "type": "heading",
+      "id": "h-asc-special",
+      "level": 1,
+      "text": "Pregnancy, exercise and surgery",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-asc-preg",
+      "content": [
+        {
+          "text": "Asthma changes in about a third of pregnancies in each direction, and in the rest it stays the same. "
+        },
+        {
+          "text": "Uncontrolled asthma and exacerbations",
+          "bold": true
+        },
+        {
+          "text": " are the danger: pre-eclampsia, preterm birth and low birth weight. The medicines are much safer for the baby than an attack. "
+        },
+        {
+          "text": "Continue the ICS",
+          "bold": true
+        },
+        {
+          "text": " (budesonide has the most safety data, but switching a well-controlled patient is not needed), continue "
+        },
+        {
+          "text": "ICS-formoterol or ICS-LABA",
+          "bold": true
+        },
+        {
+          "text": ", and do not step down during pregnancy. Treat an exacerbation "
+        },
+        {
+          "text": "as hard as outside pregnancy",
+          "bold": true
+        },
+        {
+          "text": ": oxygen to keep saturation at 95% or more, salbutamol and "
+        },
+        {
+          "text": "oral prednisolone",
+          "bold": true
+        },
+        {
+          "text": " if needed. In one trial, adjusting treatment to FeNO in pregnancy halved exacerbations. Omalizumab registry data are reassuring; data for other biologics are limited."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-asc-labour",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-l1",
+          "text": [
+            {
+              "text": "Attacks in labour are rare; the patient continues her usual inhalers."
+            }
+          ]
+        },
+        {
+          "id": "i-l2",
+          "text": [
+            {
+              "text": "After "
+            },
+            {
+              "text": "oral steroids for more than 2 weeks",
+              "bold": true
+            },
+            {
+              "text": " in the pregnancy, give parenteral "
+            },
+            {
+              "text": "hydrocortisone",
+              "bold": true
+            },
+            {
+              "text": " cover in labour or for a caesarean section."
+            }
+          ]
+        },
+        {
+          "id": "i-l3",
+          "text": [
+            {
+              "text": "For postpartum haemorrhage, use oxytocin, misoprostol or tranexamic acid; "
+            },
+            {
+              "text": "avoid carboprost",
+              "bold": true
+            },
+            {
+              "text": " (15-methyl prostaglandin F2-alpha), a bronchoconstrictor."
+            }
+          ]
+        },
+        {
+          "id": "i-l4",
+          "text": [
+            {
+              "text": "Regional anaesthesia is preferred to general anaesthesia."
+            }
+          ]
+        },
+        {
+          "id": "i-l5",
+          "text": [
+            {
+              "text": "Breastfeeding is safe with all usual asthma inhalers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-preg",
+      "questionId": "q-asc-preg"
+    },
+    {
+      "type": "text",
+      "id": "b-asc-exercise",
+      "content": [
+        {
+          "text": "Exercise",
+          "bold": true
+        },
+        {
+          "text": " should not be avoided; it is a sign of control when the patient can do it freely. Exercise-induced symptoms usually mean the underlying asthma needs better control. Before exercise, take "
+        },
+        {
+          "text": "ICS-formoterol",
+          "bold": true
+        },
+        {
+          "text": " (Track 1) or salbutamol (Track 2) and warm up. Before "
+        },
+        {
+          "text": "surgery",
+          "bold": true
+        },
+        {
+          "text": ", get asthma under control in the weeks ahead; a patient who has taken long-term or high-dose oral steroids needs steroid cover around the operation. Avoid non-selective beta-blockers, and NSAIDs in AERD."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-asc-q-pph",
+      "questionId": "q-asc-pph"
+    },
+    {
+      "type": "summary",
+      "id": "b-asc-summary",
+      "points": [
+        {
+          "id": "p-two",
+          "text": [
+            {
+              "text": "Judge two things at every review: symptom control over 4 weeks, and future risk."
+            }
+          ]
+        },
+        {
+          "id": "p-score",
+          "text": [
+            {
+              "text": "GINA control: daytime symptoms or reliever more than twice a week, any night waking, any limitation. 0 well, 1 to 2 partly, 3 to 4 uncontrolled."
+            }
+          ]
+        },
+        {
+          "id": "p-saba",
+          "text": [
+            {
+              "text": "No SABA alone. Three canisters a year: attack risk. One a month: death risk."
+            }
+          ]
+        },
+        {
+          "id": "p-track1",
+          "text": [
+            {
+              "text": "Track 1: as-needed low-dose ICS-formoterol at steps 1 and 2; MART at steps 3 and 4."
+            }
+          ]
+        },
+        {
+          "id": "p-mart",
+          "text": [
+            {
+              "text": "MART budesonide-formoterol 200/6: up to 12 inhalations a day in total; beclometasone-formoterol 100/6: up to 8. Never with salmeterol."
+            }
+          ]
+        },
+        {
+          "id": "p-before",
+          "text": [
+            {
+              "text": "Before stepping up: diagnosis, technique, adherence, exposures, comorbidities."
+            }
+          ]
+        },
+        {
+          "id": "p-down",
+          "text": [
+            {
+              "text": "Step down after 2 to 3 months of control, by 25 to 50%; never stop the ICS."
+            }
+          ]
+        },
+        {
+          "id": "p-device",
+          "text": [
+            {
+              "text": "pMDI: slow and deep. DPI: fast and forceful. Spacer for anyone who cannot coordinate and in attacks."
+            }
+          ]
+        },
+        {
+          "id": "p-preg",
+          "text": [
+            {
+              "text": "Pregnancy: continue the ICS; the attack, not the drug, harms the baby. Avoid carboprost."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-asc-control",
+      "stem": [
+        {
+          "text": "A 30-year-old woman on a low-dose ICS with salbutamol as needed reports, over the past 4 weeks: symptoms on 3 days each week, salbutamol on those days, and waking once at night with cough. She works and exercises normally. How is her asthma control classified (GINA)?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Uncontrolled"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Partly controlled"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Well controlled"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Cannot be classified without spirometry"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "She feels she is coping and is doing everything she wants, so it sounds partial. But she scores on three of the four questions."
+            }
+          ],
+          "C": [
+            {
+              "text": "She has no activity limitation and few symptoms per day, which sounds well. Control is counted by the four questions, not by how she feels."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lung function is part of risk assessment, not of the symptom control score."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Daytime symptoms "
+          },
+          {
+            "text": "more than twice a week",
+            "bold": true
+          },
+          {
+            "text": " (1), reliever "
+          },
+          {
+            "text": "more than twice a week",
+            "bold": true
+          },
+          {
+            "text": " (2), "
+          },
+          {
+            "text": "any night waking",
+            "bold": true
+          },
+          {
+            "text": " (3), no activity limitation. Three of four is "
+          },
+          {
+            "text": "uncontrolled",
+            "bold": true
+          },
+          {
+            "text": ". Check technique, adherence and exposures, then step up."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Four questions, four weeks: 0 well, 1 to 2 partly, 3 to 4 uncontrolled."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: 3 of 4."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is 1 or 2."
+            }
+          ],
+          "C": [
+            {
+              "text": "That is none."
+            }
+          ],
+          "D": [
+            {
+              "text": "Spirometry is not part of the control score."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asthma",
+        "control"
+      ],
+      "teaches": [
+        "b-asc-control"
+      ]
+    },
+    {
+      "id": "q-asc-step1",
+      "stem": [
+        {
+          "text": "A 24-year-old man has newly diagnosed asthma with symptoms about twice a month and no exacerbations. What is the GINA 2025 preferred treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "As-needed low-dose budesonide-formoterol"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "As-needed salbutamol alone"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Daily montelukast"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Daily low-dose ICS with as-needed salbutamol"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Symptoms twice a month sound too mild for a steroid, and salbutamol was the standard for decades. SABA alone leaves the inflammation untreated and raises the risk of severe attacks."
+            }
+          ],
+          "C": [
+            {
+              "text": "A tablet is easy to take and avoids inhaled steroid. It is less effective than an ICS and carries neuropsychiatric warnings."
+            }
+          ],
+          "D": [
+            {
+              "text": "This is a valid alternative (Track 2, step 2). Young adults with mild symptoms rarely take a daily ICS, and as-needed ICS-formoterol gives fewer severe attacks with less steroid."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "GINA Track 1 at steps 1 and 2 is "
+          },
+          {
+            "text": "as-needed low-dose ICS-formoterol",
+            "bold": true
+          },
+          {
+            "text": ": the patient gets steroid with every reliever dose. In SYGMA, Novel START and PRACTICAL it reduced severe exacerbations compared with SABA alone, and matched or beat daily ICS plus SABA, with far less total steroid."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Mild asthma: the reliever itself carries the steroid."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: Track 1, steps 1 and 2."
+            }
+          ],
+          "B": [
+            {
+              "text": "No longer recommended for anyone."
+            }
+          ],
+          "C": [
+            {
+              "text": "Weaker; not preferred."
+            }
+          ],
+          "D": [
+            {
+              "text": "Acceptable alternative, not preferred."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asthma",
+        "gina"
+      ],
+      "teaches": [
+        "b-asc-tracks",
+        "b-asc-evidence"
+      ]
+    },
+    {
+      "id": "q-asc-mart",
+      "stem": [
+        {
+          "text": "A 40-year-old man is moved to budesonide-formoterol maintenance and reliever therapy, 1 inhalation twice daily. What should he use when he becomes wheezy between doses?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "An extra inhalation of the same budesonide-formoterol inhaler"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Salbutamol by pMDI, kept as a separate reliever"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Fluticasone-salmeterol, 1 extra inhalation"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ipratropium by pMDI"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Every asthmatic used to carry a blue inhaler, and it feels safer to have one. On MART it replaces the steroid he would take in a flare with a bronchodilator alone."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is also a combination of steroid and bronchodilator. But salmeterol starts too slowly to relieve symptoms and is not used for MART."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ipratropium is a bronchodilator used in acute attacks in hospital; it is slow and not a reliever for daily asthma."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "On "
+          },
+          {
+            "text": "MART",
+            "bold": true
+          },
+          {
+            "text": ", the same ICS-formoterol inhaler is both maintenance and reliever: "
+          },
+          {
+            "text": "extra inhalations as needed",
+            "bold": true
+          },
+          {
+            "text": ", up to 12 in total a day for budesonide-formoterol 200/6. Each reliever dose adds steroid when inflammation is flaring."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "MART: one inhaler, two jobs."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: the MART inhaler."
+            }
+          ],
+          "B": [
+            {
+              "text": "Turns MART back into Track 2."
+            }
+          ],
+          "C": [
+            {
+              "text": "Salmeterol is too slow for relief."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not a day-to-day reliever."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "asthma",
+        "mart"
+      ],
+      "teaches": [
+        "b-asc-mart",
+        "b-asc-mart-trap"
+      ]
+    },
+    {
+      "id": "q-asc-stepup",
+      "stem": [
+        {
+          "text": "A 35-year-old teacher on low-dose budesonide-formoterol MART still has symptoms most days. She says she uses her inhaler as prescribed. What should be done first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ask her to show how she uses the inhaler, and check refills and exposures"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Increase to medium-dose MART"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Add montelukast"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Give a 5-day course of prednisolone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It is the next step on the GINA table, and she is uncontrolled. Stepping up before checking technique raises the dose of a drug that may not be reaching her lungs."
+            }
+          ],
+          "C": [
+            {
+              "text": "Adding a tablet seems simpler than changing her inhaler. Same problem: the basics have not been checked."
+            }
+          ],
+          "D": [
+            {
+              "text": "A burst of steroid will help for a week. She is not having an exacerbation, and oral steroids carry cumulative harm."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Before any step up, check the "
+          },
+          {
+            "text": "basics",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "inhaler technique",
+            "bold": true
+          },
+          {
+            "text": " (watch her), "
+          },
+          {
+            "text": "adherence",
+            "bold": true
+          },
+          {
+            "text": " (refills, cost, beliefs), "
+          },
+          {
+            "text": "exposures",
+            "bold": true
+          },
+          {
+            "text": " (smoke, work, drugs) and "
+          },
+          {
+            "text": "comorbidities",
+            "bold": true
+          },
+          {
+            "text": ", and whether the diagnosis was ever proved. Many uncontrolled patients need a fix, not a higher dose."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Before stepping up: watch them use it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: basics first."
+            }
+          ],
+          "B": [
+            {
+              "text": "Only after the basics are checked."
+            }
+          ],
+          "C": [
+            {
+              "text": "Same: basics first; also a weaker add-on."
+            }
+          ],
+          "D": [
+            {
+              "text": "Not for chronic poor control."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asthma",
+        "step-up"
+      ],
+      "teaches": [
+        "b-asc-before-up"
+      ]
+    },
+    {
+      "id": "q-asc-stepdown",
+      "stem": [
+        {
+          "text": "A 45-year-old man has had no asthma symptoms for 6 months on medium-dose ICS-LABA (Track 2) with salbutamol as needed. His FEV1 is normal and he has had no exacerbations. He asks to stop his inhaler. What should he be advised?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Reduce the ICS dose by 25 to 50%, keep the ICS, and review in 2 to 3 months"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop the ICS-LABA and use salbutamol as needed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop the ICS and continue the LABA alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Continue the same dose indefinitely, as asthma is lifelong"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "He is symptom-free and his lungs are normal, so it seems he no longer needs it. Stopping the ICS completely sharply raises the risk of exacerbations."
+            }
+          ],
+          "C": [
+            {
+              "text": "The LABA keeps him comfortable, so keeping it feels logical. A LABA without an ICS in asthma raises the risk of severe and fatal attacks."
+            }
+          ],
+          "D": [
+            {
+              "text": "Asthma is chronic, but the lowest effective dose is the goal; staying on medium dose exposes him to more steroid than he needs."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After "
+          },
+          {
+            "text": "2 to 3 months of good control",
+            "bold": true
+          },
+          {
+            "text": ", step down by "
+          },
+          {
+            "text": "25 to 50%",
+            "bold": true
+          },
+          {
+            "text": " of the ICS dose, at a calm time, with a written action plan, and review. Keep "
+          },
+          {
+            "text": "some ICS",
+            "bold": true
+          },
+          {
+            "text": ": either low-dose ICS-LABA or a switch to as-needed ICS-formoterol."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Step down slowly; never to zero ICS."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: gradual step-down, ICS kept."
+            }
+          ],
+          "B": [
+            {
+              "text": "Stopping the ICS raises exacerbation risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "LABA alone is dangerous in asthma."
+            }
+          ],
+          "D": [
+            {
+              "text": "More steroid than needed."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "asthma",
+        "step-down"
+      ],
+      "teaches": [
+        "b-asc-stepdown"
+      ]
+    },
+    {
+      "id": "q-asc-dpi",
+      "stem": [
+        {
+          "text": "A 50-year-old woman is started on budesonide-formoterol capsules for a rotahaler. Which instruction is correct for this device?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Breathe in quickly and forcefully from the start, then deeply"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Shake the device well before each dose"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Breathe in slowly over 3 to 5 seconds"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Attach a spacer to the mouthpiece"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Shaking is the first step for a pMDI, and patients often mix the instructions. A powder device needs no shaking; tilting it may spill the dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "Slow, steady inspiration is correct for a pMDI and soft-mist inhaler. A dry powder inhaler needs a fast airflow to break up the powder."
+            }
+          ],
+          "D": [
+            {
+              "text": "Spacers are for pMDIs. They do not fit or work with dry powder devices."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "dry powder inhaler",
+            "bold": true
+          },
+          {
+            "text": " has no propellant: the patient's own "
+          },
+          {
+            "text": "fast, forceful",
+            "bold": true
+          },
+          {
+            "text": " inspiration disperses the powder into fine particles. Breathe out away from the device first (moisture clumps the powder), then a quick, deep breath in, and hold."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "pMDI: slow and deep. DPI: fast and forceful."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct for a DPI."
+            }
+          ],
+          "B": [
+            {
+              "text": "pMDI step."
+            }
+          ],
+          "C": [
+            {
+              "text": "pMDI and soft-mist technique."
+            }
+          ],
+          "D": [
+            {
+              "text": "Spacers go with pMDIs."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asthma",
+        "inhalers"
+      ],
+      "teaches": [
+        "b-asc-devices"
+      ]
+    },
+    {
+      "id": "q-asc-preg",
+      "stem": [
+        {
+          "text": "A 26-year-old woman, 10 weeks pregnant, has well-controlled asthma on low-dose budesonide-formoterol MART. She wants to stop all inhalers to protect the baby. What is the best advice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Continue her current treatment; uncontrolled asthma is the bigger risk to the baby"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop the inhaler for the first trimester and restart in the second"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Change to salbutamol only until delivery"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Change to oral montelukast, which avoids steroid exposure"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Avoiding drugs during organogenesis sounds prudent. But ICS are not linked to malformations, while an exacerbation in early pregnancy harms mother and baby."
+            }
+          ],
+          "C": [
+            {
+              "text": "Salbutamol feels milder than a steroid. SABA alone leaves her at risk of attacks, which is what causes harm."
+            }
+          ],
+          "D": [
+            {
+              "text": "A tablet without steroid sounds gentler. It is less effective, and there is no reason to change a safe treatment that works."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Inhaled corticosteroids and ICS-formoterol are safe in pregnancy. "
+          },
+          {
+            "text": "Exacerbations and poor control",
+            "bold": true
+          },
+          {
+            "text": " cause pre-eclampsia, preterm birth and low birth weight. "
+          },
+          {
+            "text": "Continue",
+            "bold": true
+          },
+          {
+            "text": " her treatment, do not step down in pregnancy, and review her each trimester."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "In pregnancy the attack, not the inhaler, harms the baby."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Raises the risk of an attack."
+            }
+          ],
+          "C": [
+            {
+              "text": "SABA-only is unsafe."
+            }
+          ],
+          "D": [
+            {
+              "text": "Less effective; no reason to change."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "asthma",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-asc-preg"
+      ]
+    },
+    {
+      "id": "q-asc-pph",
+      "stem": [
+        {
+          "text": "A woman with asthma has a postpartum haemorrhage from uterine atony that has not responded to oxytocin. Which drug should be avoided?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Carboprost (15-methyl prostaglandin F2-alpha)"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Misoprostol"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Tranexamic acid"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ergometrine in a normotensive woman"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "It is also a prostaglandin, so it seems to share the risk. Misoprostol is a prostaglandin E1 analogue and does not constrict the airways."
+            }
+          ],
+          "C": [
+            {
+              "text": "An antifibrinolytic sounds unrelated, and it is: it is safe in asthma."
+            }
+          ],
+          "D": [
+            {
+              "text": "Ergometrine has real contraindications, but they are hypertension and pre-eclampsia, not asthma."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Prostaglandin F2-alpha",
+            "bold": true
+          },
+          {
+            "text": " analogues are "
+          },
+          {
+            "text": "bronchoconstrictors",
+            "bold": true
+          },
+          {
+            "text": " and can trigger severe bronchospasm in asthma. Use oxytocin, ergometrine (if not hypertensive), misoprostol and tranexamic acid first; carboprost only if nothing else will do and with great care."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "F2-alpha: F for 'falls' in FEV1."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: bronchoconstrictor."
+            }
+          ],
+          "B": [
+            {
+              "text": "PGE1: safe in asthma."
+            }
+          ],
+          "C": [
+            {
+              "text": "Safe in asthma."
+            }
+          ],
+          "D": [
+            {
+              "text": "Avoid in hypertension, not asthma."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Global Initiative for Asthma (GINA) 2025: Global Strategy for Asthma Management and Prevention"
+          },
+          {
+            "source": "BTS/NICE/SIGN 2024: Asthma, diagnosis, monitoring and chronic asthma management (NG245)"
+          },
+          {
+            "source": "Royal College of Obstetricians and Gynaecologists. Prevention and management of postpartum haemorrhage (Green-top 52)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "asthma",
+        "pregnancy"
+      ],
+      "teaches": [
+        "b-asc-labour"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-asc-two",
+      "front": [
+        {
+          "text": "The two domains of asthma assessment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Symptom control over the past 4 weeks, and future risk (exacerbations, fixed obstruction, side effects)."
+        }
+      ],
+      "sourceBlockId": "b-asc-goals",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-control",
+      "front": [
+        {
+          "text": "GINA symptom control: the four questions?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Daytime symptoms more than twice a week; any night waking; reliever more than twice a week; any activity limitation."
+        }
+      ],
+      "sourceBlockId": "b-asc-control",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-canisters",
+      "front": [
+        {
+          "text": "Salbutamol canisters and risk?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 or more a year: exacerbation risk. 1 a month or more: risk of death."
+        }
+      ],
+      "sourceBlockId": "b-asc-saba-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-asc-act",
+      "front": [
+        {
+          "text": "ACT score bands?"
+        }
+      ],
+      "back": [
+        {
+          "text": "20 to 25 well controlled; 16 to 19 not well controlled; 15 or less very poorly controlled."
+        }
+      ],
+      "sourceBlockId": "b-asc-review",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-nosaba",
+      "front": [
+        {
+          "text": "Since 2019, what does GINA say about SABA-only treatment?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Not recommended for adults or adolescents at any step; every patient gets ICS-containing treatment."
+        }
+      ],
+      "sourceBlockId": "b-asc-saba-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-salmeterol",
+      "front": [
+        {
+          "text": "Why formoterol, not salmeterol, as a reliever?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Formoterol acts within minutes; salmeterol starts too slowly."
+        }
+      ],
+      "sourceBlockId": "b-asc-evidence",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-track1",
+      "front": [
+        {
+          "text": "GINA Track 1, steps 1 to 4?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Steps 1 to 2: as-needed low-dose ICS-formoterol. Step 3: low-dose MART. Step 4: medium-dose MART."
+        }
+      ],
+      "sourceBlockId": "b-asc-tracks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-martmax",
+      "front": [
+        {
+          "text": "MART maximum daily inhalations?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Budesonide-formoterol 200/6: 12 in total. Beclometasone-formoterol 100/6: 8 in total."
+        }
+      ],
+      "sourceBlockId": "b-asc-mart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-buddose",
+      "front": [
+        {
+          "text": "Low, medium, high daily budesonide dose (adults)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "200 to 400; over 400 to 800; over 800 µg."
+        }
+      ],
+      "sourceBlockId": "b-asc-ics-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-before",
+      "front": [
+        {
+          "text": "Five checks before stepping up?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Diagnosis, technique, adherence, exposures, comorbidities."
+        }
+      ],
+      "sourceBlockId": "b-asc-before-up",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-down",
+      "front": [
+        {
+          "text": "How to step down ICS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After 2 to 3 months of control, cut by 25 to 50% every 2 to 3 months; never stop the ICS completely."
+        }
+      ],
+      "sourceBlockId": "b-asc-stepdown",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-pred",
+      "front": [
+        {
+          "text": "Prednisolone dose for an exacerbation in adults?"
+        }
+      ],
+      "back": [
+        {
+          "text": "40 to 50 mg daily for 5 to 7 days."
+        }
+      ],
+      "sourceBlockId": "b-asc-stepup",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-dpi",
+      "front": [
+        {
+          "text": "pMDI versus DPI inspiration?"
+        }
+      ],
+      "back": [
+        {
+          "text": "pMDI: slow and deep over 3 to 5 seconds. DPI: fast and forceful from the start."
+        }
+      ],
+      "sourceBlockId": "b-asc-devices",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-se",
+      "front": [
+        {
+          "text": "Local ICS side effects and prevention?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oral thrush and hoarse voice; rinse and spit, use a spacer."
+        }
+      ],
+      "sourceBlockId": "b-asc-ics-se",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-preg",
+      "front": [
+        {
+          "text": "Asthma in pregnancy: the rule on ICS?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Continue it, do not step down; the attack harms the baby, not the inhaler."
+        }
+      ],
+      "sourceBlockId": "b-asc-preg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-carboprost",
+      "front": [
+        {
+          "text": "Which PPH drug to avoid in asthma?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Carboprost (PGF2-alpha): a bronchoconstrictor."
+        }
+      ],
+      "sourceBlockId": "b-asc-labour",
+      "kind": "manual"
+    },
+    {
+      "id": "c-asc-labour-hc",
+      "front": [
+        {
+          "text": "Steroid cover in labour: who needs it?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Women who took oral steroids for more than 2 weeks in the pregnancy."
+        }
+      ],
+      "sourceBlockId": "b-asc-labour",
+      "kind": "manual"
+    }
+  ]
+}
