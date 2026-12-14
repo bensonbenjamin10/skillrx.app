@@ -527,7 +527,10 @@ pipeline from a pearl, a mnemonic or a block learners miss; `manual`: written by
     ("AKI"), eponyms, old names. They are what the Library's Find matches besides the title and the printed chapter
     name, so they are judged as Find reads them (`foldForFind`: case, accents and punctuation set aside): no stray
     spaces, a letter or digit in each, no two that read the same, and none that is only the title again. Leave the key
-    out when there are none (an empty list is refused, so one meaning has one hash). They are part
+    out when there are none (an empty list is refused, so one meaning has one hash). And none that is the printed name
+    of the note's chapter again: Find reads that name already and words the row "In Ch 130 · Infectious Arthritis",
+    which another name would turn into "Also called …". Only content knows the chapter, so this one is checked where
+    the pages are (rule 9), when the note is validated, imported or replaced (`placement.ts`). They are part
     of the document, so the doctor signs them off with the note. A document without the key is unchanged (no hash
     moves, no schema version): the field is additive, and the reader's `TopicRead` does not carry it.
 
@@ -554,6 +557,12 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
 - The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMap(specialtyId)` (content's index):
   the TOC of that specialty's book with the most live topics, or null when none is live.
+- The Library at full-book scale (path, R1-95) reads the same book WHOLE through `TopicMapService.liveBook(specialtyId)`:
+  `BookMap` (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with
+  the part and section it sits in (null: in none) and its pages, and each chapter's live notes with their other names
+  (`aliases`). `tocOfBook(map)` is exactly what `liveMap` answers, so one read serves the Library and the planner.
+  Three queries whatever the size of the book (`Catalogue.toc`, which now also reads each chapter's part and section
+  number, and `Catalogue.parts`).
 - The learning context grades answers and anchors positions through `AnswerKeyService.liveKey(slug)` (content's index):
   the live, signed-off version's number, block ids, warm-up ids and each question's options, answer and `teaches`;
   null when the topic is not live; also each block's type and the ids of the in-note checks (for a finished topic's
