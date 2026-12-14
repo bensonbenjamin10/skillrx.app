@@ -4,6 +4,7 @@ import { ReadCard, ReadQuestion, ReadTopicSegment, TopicDocument, TopicDocumentS
 import { BookContentsFile } from './book-contents';
 import { ContentsImportBody, ContentsImportResult, ContentsPreview, StoredBookContents } from './book-contents-import';
 import { route } from './route';
+import { ConceptCheck, ConceptPeek } from './concepts';
 
 export * from './content-blocks';
 export * from './content-document';
@@ -57,6 +58,8 @@ export const TopicRead = z.object({
   blocks: z.array(ReadBlock),
   questions: z.array(ReadQuestion),
   cards: z.array(ReadCard),
+  /** The concepts linked or declared in this note that have a live home (R1-20); left out by older servers. */
+  concepts: z.array(ConceptPeek).optional(),
 });
 export type TopicRead = z.infer<typeof TopicRead>;
 
@@ -165,6 +168,8 @@ export const AdminDraft = z.object({
   topic: AdminTopicSummary,
   draft: z.object({ version: z.number().int(), contentHash: ContentHash, updatedAt: z.iso.datetime(), document: TopicDocumentShape }),
   changes: BlockIdChanges,
+  /** What the draft does with concepts, against the live notes now (R1-20). */
+  concepts: ConceptCheck.optional(),
 });
 export type AdminDraft = z.infer<typeof AdminDraft>;
 
@@ -174,7 +179,7 @@ export const ValidateResponse = z.object({
   valid: z.boolean(),
   issues: z.array(ImportIssue),
   summary: z
-    .object({ slug: Slug, contentHash: ContentHash, blocks: z.number().int(), questions: z.number().int(), cards: z.number().int(), changes: BlockIdChanges })
+    .object({ slug: Slug, contentHash: ContentHash, blocks: z.number().int(), questions: z.number().int(), cards: z.number().int(), changes: BlockIdChanges, concepts: ConceptCheck.optional() })
     .nullable(),
 });
 export type ValidateResponse = z.infer<typeof ValidateResponse>;
