@@ -9,8 +9,8 @@ import { GUTTER, layoutClassFor, MAX_WIDTH, TABLET_MIN_SIDE, type Layout } from 
  * No empty space is held for a panel that is not open (round 3, A3-10): with the panel closed the column is centred in
  * the room right of the section list. The note never changes width when a panel opens (board ReaderLayout, rule 3,
  * D-50): she must not lose her line. The column moves, and where the list, the full column and the panel do not all
- * fit, the list gives way and Contents opens it as a drawer over the note; where even the panel at its drawn width
- * does not fit beside the full column, the panel takes what is left.
+ * fit, the list gives way and Contents opens it as a drawer over the note; where even Ask Rx's panel at its drawn
+ * width does not fit beside the full column, the panel takes what is left.
  */
 export interface ReaderLayout extends Layout {
   /** The section list's width now: 0 where there is no room, or while an open panel needs its room. */
@@ -64,13 +64,13 @@ function readerBar(width: number, columnLeft: number, contentWidth: number, cont
 export const READER_ASIDES = {
   tablet: { sections: 220, panel: 330 },
   desktop: { sections: 280, panel: 380 },
-  /** Narrower than this, a tablet has no section list beside the note. */
-  minWidthForSections: 1000,
-  /** The narrowest an explanation's panel is drawn: where the full column leaves less beside it, explanations open as the sheet. */
-  panelLeast: 300,
-  /** Ask Rx beside the note: its panel's width as drawn, the narrowest window that gets it, and the docked card's width. */
+  /**
+   * Narrower than this, a tablet has nothing beside the note: no section list, and an explanation and Ask Rx open as the
+   * sheet. One line for the list and every panel (design pass on PR 145); the web has them at every width.
+   */
+  minWidth: 1000,
+  /** Ask Rx beside the note: its panel's width as drawn, and the docked card's width. */
   rx: 440,
-  minWidthForRx: 1000,
   rxDock: 640,
 } as const;
 
@@ -118,21 +118,22 @@ export function readerLayoutFor(width: number, panelOpen: boolean | 'rx' = false
   const cap = MAX_WIDTH.reader[layoutClass]!;
   // What the full column leaves beside it: a panel is never given more, so the note keeps its width (rule 3).
   const beside = width - cap - gutter * 2;
-  const rx = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForRx ? 'panel' : 'sheet';
-  // Ask Rx's panel is wider than the explanation's; a window with no room for it opens Ask Rx as the sheet instead.
-  const rxOpen = panelOpen === 'rx' && rx === 'panel';
-  // From 1000 to 1103 wide a tablet's Ask Rx panel is what is left (336 to 439): the panel gives way, never the note.
-  const panelWidth = rxOpen ? Math.min(READER_ASIDES.rx, beside) : beside >= READER_ASIDES.panelLeast ? Math.min(sizes.panel, beside) : 0;
+  // One line for the list and every panel: a window with nothing beside the note opens explanations and Ask Rx as the sheet.
+  const asides = layoutClass === 'desktop' || width >= READER_ASIDES.minWidth;
+  const rx = asides ? 'panel' : 'sheet';
+  const rxOpen = panelOpen === 'rx' && asides;
+  // An explanation's panel is always as drawn: it fits beside the full column wherever there are panels. Ask Rx's is
+  // wider: from 1000 to 1103 wide a tablet's is what is left (336 to 439). The panel gives way, never the note.
+  const panelWidth = !asides ? 0 : rxOpen ? Math.min(READER_ASIDES.rx, beside) : sizes.panel;
   const open = (panelOpen === true || rxOpen) && panelWidth > 0;
-  const roomForSections = layoutClass === 'desktop' || width >= READER_ASIDES.minWidthForSections;
   // The list stays beside an open panel only where all three fit (the web from 1420 wide with an explanation, from
   // 1480 with Ask Rx; no tablet); otherwise it gives way until the panel closes.
-  const sectionsWidth = roomForSections && (!open || sizes.sections + panelWidth <= beside) ? sizes.sections : 0;
+  const sectionsWidth = asides && (!open || sizes.sections + panelWidth <= beside) ? sizes.sections : 0;
   const available = Math.max(0, width - sectionsWidth - (open ? panelWidth : 0) - gutter * 2);
   const contentWidth = Math.min(cap, available);
   const columnLeft = sectionsWidth + gutter + Math.max(0, (available - contentWidth) / 2);
   // A phone on its side (under 600 tall) keeps the phone's reader: no Contents drawer (ADR-0013 §2).
   const contentsDrawer = sectionsWidth === 0 && !(!web && height > 0 && height < TABLET_MIN_SIDE);
   const wideWidth = Math.max(contentWidth, Math.min(READER_TABLE.maxWidth[layoutClass], available));
-  return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: roomForSections, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer), rx, rxWidth: 0 };
+  return { layoutClass, gutter, markLane: 0, sectionsWidth, listBeside: asides, panelWidth, asideWidth: 0, contentWidth, columnLeft, wideWidth, contentsDrawer, ...readerBar(width, columnLeft, contentWidth, contentsDrawer), rx, rxWidth: 0 };
 }

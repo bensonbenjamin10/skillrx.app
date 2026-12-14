@@ -30,7 +30,8 @@ export function ReaderTopBar({ title, minutesLeft, progress, onClose, onTheme }:
   const fill = { width: `${Math.round(Math.min(1, Math.max(0.02, progress)) * 100)}%` as const, backgroundColor: t.teal };
   // The title follows the note's column, and moves with it when a panel opens or closes (the reader's one movement).
   const left = useReaderMoved(barLeft);
-  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width: barWidth };
+  const width = useReaderMoved(barWidth);
+  const column = phone ? null : { position: 'absolute' as const, top: 0, bottom: 0, justifyContent: 'center' as const, left, width };
   return (
     <View
       style={[styles.bar, phone ? styles.barPhone : styles.barWide, { borderBottomColor: t.bar }]}

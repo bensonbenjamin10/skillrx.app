@@ -15,22 +15,26 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1194, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 132, contentsDrawer: true });
   });
   it('the note never changes width when a panel opens, at any width that has a panel (rule 3)', () => {
-    for (let w = 964; w <= 1920; w += 7) {
+    for (let w = 1000; w <= 1920; w += 7) {
       const closed = readerLayoutFor(w, false, 700);
       expect(readerLayoutFor(w, true, 700).contentWidth).toBe(closed.contentWidth);
-      if (w >= 1000) expect(readerLayoutFor(w, 'rx', 700).contentWidth).toBe(closed.contentWidth);
+      expect(readerLayoutFor(w, 'rx', 700).contentWidth).toBe(closed.contentWidth);
     }
   });
-  it('narrow tablets: no list under 1000; an explanation\'s panel only where at least 300 is left beside the full note', () => {
+  it('one line for the list and every panel: under 1000 wide a tablet has nothing beside the note (design pass on PR 145)', () => {
     expect(readerLayoutFor(1024)).toMatchObject({ sectionsWidth: 220, contentWidth: 600 });
-    expect(readerLayoutFor(1024, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600 });
-    expect(readerLayoutFor(994, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600 });
-    // What is left beside the note is the panel's: 300 at 964 wide.
-    expect(readerLayoutFor(980, true)).toMatchObject({ panelWidth: 316, contentWidth: 600 });
-    expect(readerLayoutFor(964, true)).toMatchObject({ panelWidth: 300, contentWidth: 600 });
-    // Narrower: explanations open as the sheet, and the note is as it was.
-    expect(readerLayoutFor(960, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
+    // From 1000 an explanation's panel is always the drawn 330: the note is centred in what is left (47 at 1024).
+    expect(readerLayoutFor(1024, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 47 });
+    expect(readerLayoutFor(1000, true)).toMatchObject({ sectionsWidth: 0, panelWidth: 330, contentWidth: 600, columnLeft: 35, rx: 'panel' });
+    for (let w = 1000; w < 1200; w += 9) expect(readerLayoutFor(w, true, 700).panelWidth).toBe(330);
+    // Narrower: explanations and Ask Rx open as the sheet, and the note is as it was. No width has one as a panel and the other as a sheet.
+    for (const w of [999, 980, 964, 960]) {
+      expect(readerLayoutFor(w, true, 600)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600, rx: 'sheet', listBeside: false });
+      expect(readerLayoutFor(w, true, 600).columnLeft).toBe(readerLayoutFor(w, false, 600).columnLeft);
+    }
     expect(readerLayoutFor(744)).toMatchObject({ sectionsWidth: 0, panelWidth: 0, contentWidth: 600 });
+    // The web has its panels at every width of its class, each as drawn.
+    expect(readerLayoutFor(1200, true, 800)).toMatchObject({ layoutClass: 'desktop', panelWidth: 380, contentWidth: 680, rx: 'panel' });
   });
   it('Ask Rx opens as the sheet on a phone, a panel on a tablet on its side and the web, a docked card held upright', () => {
     expect(readerLayoutFor(390, false, 844)).toMatchObject({ rx: 'sheet', rxWidth: 0 });
