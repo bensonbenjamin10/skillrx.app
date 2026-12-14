@@ -1,9 +1,11 @@
-import type { Block } from '@skillrx/contracts';
+import type { Block, BlockMark } from '@skillrx/contracts';
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Anchored } from '../rx/Anchored';
 import { useReaderTheme } from '../theme';
+import { BoxLabel } from './BoxLabel';
+import { useBoxPad } from './useBoxPad';
 import { PageRef } from './PageRef';
 
 type AlgorithmBlock = Extract<Block, { type: 'algorithm' }>;
@@ -14,8 +16,9 @@ type Step = { nodeId: string; choice?: number };
  * its answers as buttons, then the next step or the outcome. Tapping a different answer higher up changes the path
  * from there; "Start again" goes back to the first step.
  */
-export function AlgorithmView({ block, pageRef }: { block: AlgorithmBlock; pageRef: string | null }) {
+export function AlgorithmView({ block, pageRef, mark }: { block: AlgorithmBlock; pageRef: string | null; mark?: BlockMark['mark'] }) {
   const t = useReaderTheme();
+  const pad = useBoxPad(styles.card.borderWidth);
   const [path, setPath] = useState<Step[]>([{ nodeId: block.nodes[0]!.id }]);
   const node = (id: string) => block.nodes.find((n) => n.id === id)!;
   const choose = (depth: number, choice: number) => {
@@ -26,11 +29,11 @@ export function AlgorithmView({ block, pageRef }: { block: AlgorithmBlock; pageR
   const last = path[path.length - 1]!;
   const outcome = last.choice !== undefined ? node(last.nodeId).branches[last.choice]?.outcome : undefined;
   return (
-    <View style={[styles.card, { borderColor: t.border, backgroundColor: t.surface }]}>
-      <Text style={[styles.label, { color: t.ink }]}>
+    <View style={[styles.card, pad === undefined ? null : { paddingHorizontal: pad }, { borderColor: t.border, backgroundColor: t.surface }]}>
+      <BoxLabel mark={mark} style={[styles.label, { color: t.ink }]}>
         {block.title ? `Algorithm · ${block.title}` : 'Algorithm'}
         <PageRef label={pageRef} />
-      </Text>
+      </BoxLabel>
       {path.map((step, depth) => {
         const n = node(step.nodeId);
         return (

@@ -1,7 +1,9 @@
 import type { Block, BlockMark } from '@skillrx/contracts';
+import { useReaderLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
+import { edgeShift, markInBox } from './blocks/boxEdge';
 import { Callout } from './blocks/Callout';
 import { CaseView } from './blocks/CaseView';
 import { Heading } from './blocks/Heading';
@@ -28,23 +30,30 @@ interface Props {
   onLayout: (id: string, height: number) => void;
 }
 
-/** One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here. */
+/**
+ * One block of the note, in reading order, with its margin mark. Every block type in the content schema renders here.
+ * On a phone a block with an edge runs into the mark lane, margin to margin, and a box that opens with a label line
+ * carries its mark in that line (board ReaderLayout, rules 1 and 2; `boxEdge`).
+ */
 export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props) {
   // Rx's number stands where the margin mark is: the mark steps aside while the block's ring is lit.
   const ringed = useRingLit(b.id);
+  const lane = useReaderLayout().markLane;
+  const shift = edgeShift(b.type, lane);
+  const inBox = markInBox(b.type, lane);
   return (
     <View style={styles.block} onLayout={(e) => onLayout(b.id, e.nativeEvent.layout.height)}>
-      <MarginMark mark={ringed ? undefined : mark} />
+      <MarginMark mark={ringed || inBox ? undefined : mark} />
       {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
-      <View>
-        {render(b, pageRef, question)}
+      <View style={shift ? { marginLeft: -shift } : null}>
+        {render(b, pageRef, question, inBox ? mark : undefined)}
         <RxBlockRing block={b} />
       </View>
     </View>
   );
 }
 
-function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode): ReactNode {
+function render(b: Block, pageRef: string | null, question: (id: string) => ReactNode, mark: BlockMark['mark'] | undefined): ReactNode {
   switch (b.type) {
     case 'heading':
       return <Heading block={b} pageRef={pageRef} />;
@@ -54,16 +63,16 @@ function render(b: Block, pageRef: string | null, question: (id: string) => Reac
     case 'trap':
     case 'india':
     case 'mnemonic':
-      return <Callout block={b} pageRef={pageRef} />;
+      return <Callout block={b} pageRef={pageRef} mark={mark} />;
     case 'table':
       return <TableView block={b} pageRef={pageRef} />;
     case 'list':
     case 'summary':
-      return <ListView block={b} pageRef={pageRef} />;
+      return <ListView block={b} pageRef={pageRef} mark={mark} />;
     case 'case':
-      return <CaseView block={b} pageRef={pageRef} question={question} />;
+      return <CaseView block={b} pageRef={pageRef} question={question} mark={mark} />;
     case 'algorithm':
-      return <AlgorithmView block={b} pageRef={pageRef} />;
+      return <AlgorithmView block={b} pageRef={pageRef} mark={mark} />;
     case 'question':
       return question(b.questionId);
     case 'image':

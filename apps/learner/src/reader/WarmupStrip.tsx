@@ -1,7 +1,9 @@
 import type { Confidence, OptionKey, Question } from '@skillrx/contracts';
 import { font, radius, type } from '@skillrx/tokens';
+import { useReaderLayout } from '@skillrx/ui';
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { boxPad } from './blocks/boxEdge';
 import { ConfidenceButtons } from './ConfidenceButtons';
 import { ChoiceList } from './ChoiceList';
 import { SendProblem } from './SendProblem';
@@ -27,11 +29,15 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
   const [picked, setPicked] = useState<OptionKey | null>(null);
   const settled = (q: Question) => answers[q.id]?.status === 'done' || answers[q.id]?.status === 'sending';
   const doneAtOpen = useRef(questions.every(settled));
+  // On a phone the card runs from margin to margin, into the mark lane, and its words stay on the note's line (board ReaderLayout, rule 1).
+  const lane = useReaderLayout().markLane;
+  const pad = boxPad(lane, styles.card.borderWidth);
+  const edge = pad === undefined ? null : { marginLeft: -lane, paddingHorizontal: pad };
   if (doneAtOpen.current || questions.length === 0) return null;
   const at = questions.findIndex((q) => !settled(q));
   if (at < 0)
     return (
-      <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.border }]}>
+      <View style={[styles.card, edge, { backgroundColor: t.surface, borderColor: t.border }]}>
         <Text style={[styles.title, { color: t.tealText }]}>Warm-up done</Text>
         <Text style={[styles.hint, { color: t.muted }]}>Your answers are marked in the margin as you read.</Text>
       </View>
@@ -44,7 +50,7 @@ export function WarmupStrip({ questions, answers, onAnswer, onRetry }: Props) {
     setPicked(null);
   };
   return (
-    <View style={[styles.card, { backgroundColor: t.surface, borderColor: t.border }]} accessibilityLabel="Warm-up, optional">
+    <View style={[styles.card, edge, { backgroundColor: t.surface, borderColor: t.border }]} accessibilityLabel="Warm-up, optional">
       <View style={styles.head}>
         <Text style={[styles.title, { color: t.tealText }]}>{questions.length > 1 ? `Warm-up · ${at + 1} of ${questions.length}` : 'Warm-up'}</Text>
         <View style={styles.flex} />
