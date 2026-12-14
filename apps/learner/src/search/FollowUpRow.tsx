@@ -6,6 +6,9 @@ import { SEARCH_RX, SEARCH_RX_ID } from '../reader/rx/search';
 
 const web = Platform.OS === 'web';
 
+/** The row's place among the results for ↑ ↓ (useResultKeys); no result's key looks like it. */
+export const FOLLOW_UP_KEY = 'rx-follow-up';
+
 /**
  * "Ask Rx a follow-up", Search's last row once Rx has answered (boards SearchResults*, AskSearchTap): opens the Ask Rx
  * layer with her search and that answer as its first turn. Lit (teal wash and border) while the layer is beside the results.
@@ -17,7 +20,7 @@ export const FollowUpRow = forwardRef<ComponentRef<typeof Pressable>, { lit: boo
       accessibilityRole="button"
       accessibilityLabel={SEARCH_RX.followUp}
       onPress={onPress}
-      {...(web ? { 'aria-controls': SEARCH_RX_ID, 'aria-expanded': open, ...(lit ? { 'aria-current': 'true' as const } : null) } : null)}
+      {...(web ? { dataSet: { srow: FOLLOW_UP_KEY }, 'aria-controls': SEARCH_RX_ID, 'aria-expanded': open, ...(lit ? { 'aria-current': 'true' as const } : null) } : null)}
       style={({ pressed }) => [styles.row, lit && styles.lit, pressed && styles.pressed]}
     >
       <RxMark size={28} />

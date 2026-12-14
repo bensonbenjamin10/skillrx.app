@@ -21,7 +21,7 @@ import { SearchOpen } from './SearchOpen';
 import { takeHanded } from './handoff';
 import { useAskOnArrival } from './useAskOnArrival';
 import { canFollowUp, SearchAskRx, SearchAskRxSheet, SearchRxCard, useSearchRx } from '../reader/rx/search';
-import { FollowUpRow } from './FollowUpRow';
+import { FOLLOW_UP_KEY, FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
 import { useResultKeys } from './useResultKeys';
 import { useSearch } from './useSearch';
@@ -47,6 +47,8 @@ export function SearchScreen() {
   const [focused, setFocused] = useState(false);
   const [opened, setOpened] = useState<SearchRow | null>(null);
   const [pick, setPick] = useState<string | null>(null);
+  // The keys stand on "Ask Rx a follow-up" (↑ ↓ past the last result).
+  const [onFollow, setOnFollow] = useState(false);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const layout = useAppLayout();
   const two = layout.columns === 2;
@@ -122,20 +124,27 @@ export function SearchScreen() {
     if (two) {
       // A result tapped beside Rx's pane puts the preview back; the thread is kept.
       rx.close();
+      setOnFollow(false);
       setPick(row.key);
     } else setOpened(row);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
+  // ↑ ↓ reach "Ask Rx a follow-up" too, as Search's last row (design P1; review L1 on PR 157): Enter opens the layer.
+  const follows = canFollowUp(rx.thread);
+  useEffect(() => setOnFollow(false), [words, scope]);
   useResultKeys(
-    rows.map((r) => r.key),
-    lit,
+    follows ? [...rows.map((r) => r.key), FOLLOW_UP_KEY] : rows.map((r) => r.key),
+    onFollow && follows ? FOLLOW_UP_KEY : lit,
     picked?.key ?? null,
     {
       onMove: (k) => {
+        setOnFollow(k === FOLLOW_UP_KEY);
+        if (k === FOLLOW_UP_KEY) return;
         if (asking) rx.close();
         setPick(k);
       },
       onEnter: (k) => {
+        if (k === FOLLOW_UP_KEY) return rx.open();
         const row = rows.find((r) => r.key === k);
         if (row && two && row.kind === 'note') openAt(row);
         else if (row) open(row);
@@ -240,7 +249,7 @@ export function SearchScreen() {
             }}
             onScope={setScope}
             card={<SearchRxCard rx={rx} online={online} onSource={toSource} />}
-            last={canFollowUp(rx.thread) ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} /> : null}
+            last={follows ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} /> : null}
           />
         )}
       </AppScreen>
