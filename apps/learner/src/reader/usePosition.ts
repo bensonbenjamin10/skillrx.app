@@ -233,6 +233,13 @@ export function usePosition(
     scrollRef.current?.scrollTo({ y: Math.max(0, contentY - markLine(view.current)), animated: true });
   }, []);
 
+  /** Moves the note by `dy` points, as the doctor would (a peek's sheet keeps its term in sight above it). */
+  const scrollBy = useCallback((dy: number) => {
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: Math.max(0, y.current + dy), animated: true });
+  }, []);
+
   /**
    * Rx shows a whole thing (its ring's box, `contentY` below the top of the note's content): nothing moves when it is
    * already in view between the bar and the strip; otherwise its top comes under the bar (`wholeOffset`). The view is
@@ -269,5 +276,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

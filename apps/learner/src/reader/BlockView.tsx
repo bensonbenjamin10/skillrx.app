@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { AlgorithmView } from './blocks/AlgorithmView';
 import { edgeShift, markInBox } from './blocks/boxEdge';
 import { Callout } from './blocks/Callout';
+import { LitWash } from './concepts/LitWash';
 import { CaseView } from './blocks/CaseView';
 import { Heading } from './blocks/Heading';
 import { LessonView } from './blocks/lesson/LessonView';
@@ -69,6 +70,7 @@ export function BlockView({ block: b, pageRef, mark, question, onLayout }: Props
         {/* Its own view, so Rx's ring is drawn round the block itself, clear of the space under it. */}
         <View style={shift ? { marginLeft: -shift } : null}>
           {render(b, pageRef, question, inBox ? mark : undefined)}
+          <LitWash id={b.id} />
           <RxBlockRing block={b} />
         </View>
         <RxLaneNumbers numbers={rx.numbers} edge={shift} />

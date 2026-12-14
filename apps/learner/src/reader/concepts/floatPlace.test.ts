@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { CARD_WIDTH, EDGE, floatPlace } from './floatPlace';
+
+const win = { width: 1194, height: 834 };
+
+describe('floatPlace', () => {
+  it('hangs the card under the term, centred on it, the pointer at the term', () => {
+    const p = floatPlace({ x: 500, y: 280, width: 230, height: 28 }, win, 400);
+    expect(p.above).toBe(false);
+    expect(p.top).toBe(280 + 28 + 2 + 8);
+    expect(p.left).toBe(615 - CARD_WIDTH / 2);
+    expect(p.pointerX).toBe(CARD_WIDTH / 2);
+  });
+
+  it('keeps the card inside the window and moves the pointer instead', () => {
+    const p = floatPlace({ x: 1100, y: 100, width: 60, height: 28 }, win, 300);
+    expect(p.left).toBe(win.width - EDGE - CARD_WIDTH);
+    expect(p.pointerX).toBe(1130 - p.left);
+  });
+
+  it('stands above a term near the foot of the window', () => {
+    const p = floatPlace({ x: 300, y: 700, width: 200, height: 28 }, win, 380);
+    expect(p.above).toBe(true);
+    expect(p.bottom).toBe(834 - 700 + 2 + 8);
+    expect(p.top).toBeUndefined();
+  });
+
+  it('hangs under while its height is not yet known', () => {
+    expect(floatPlace({ x: 300, y: 700, width: 200, height: 28 }, win, 0).above).toBe(false);
+  });
+
+  it('narrows to the window on a small one', () => {
+    const p = floatPlace({ x: 100, y: 100, width: 50, height: 28 }, { width: 380, height: 800 }, 300);
+    expect(p.left).toBe(EDGE);
+  });
+});
