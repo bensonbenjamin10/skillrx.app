@@ -8,6 +8,7 @@ import { ringOfRow, ringOfTable } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
 import { useRings, useRowRings } from '../rx/select';
 import { useReaderTheme } from '../theme';
+import { firstColumnShort } from './boxEdge';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 import { TableCards } from './TableCards';
@@ -33,16 +34,21 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
  */
 export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
   const t = useReaderTheme();
-  const { contentWidth, wideWidth, layoutClass } = useReaderLayout();
+  const { contentWidth: column, wideWidth, layoutClass, markLane: lane } = useReaderLayout();
   const scale = useFontScale();
   const n = block.columns.length;
-  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w, type.label.size, type.caption.size, scale, Platform.OS === 'web');
-  const natural = size(contentWidth).natural;
+  // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the
+  // first column's words stay on the note's line: `first` is what its side padding lacks (board ReaderLayout, rule 1).
+  const contentWidth = column + lane;
+  const first = firstColumnShort(lane, styles.card.borderWidth, styles.cell.paddingHorizontal);
+  const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w - first, type.label.size, type.caption.size, scale, Platform.OS === 'web');
+  const natural = size(contentWidth).natural + first;
   const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });
   const rowNames = block.rowHeaders === true;
   // As wide as the table needs, between the column's measure and the widest the seam allows.
-  const view = Math.min(wideWidth, Math.max(contentWidth, natural));
-  const { widths } = size(view);
+  const view = Math.min(wideWidth + lane, Math.max(contentWidth, natural));
+  const widths = size(view).widths.map((w, i) => (i === 0 ? w + first : w));
+  const firstPad = first ? { paddingLeft: styles.cell.paddingHorizontal + first } : null;
   const width = widths.reduce((a, b) => a + b, 0);
   const runsOn = width > view + 1;
   const [atEnd, setAtEnd] = useState(false);
@@ -56,7 +62,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   const rows = useRowBoxes(block.rows, rowRings.size > 0);
   // Drawn before the rows, so a row's waiting number stands whole on the lit ring's line.
   const tableRing = whole.length > 0 ? <RxRing marks={whole} shape={ringOfTable(!!block.caption)} /> : null;
-  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
+  const caption = block.caption ? <Text style={[styles.caption, { color: t.muted, paddingLeft: lane }]}>{block.caption}<PageRef label={pageRef} /></Text> : null;
   if (cards)
     return (
       <View style={styles.wrap}>
@@ -83,13 +89,13 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
             <View style={{ width }}>
               <View style={styles.row} onLayout={(e) => rows.onRow(null, e.nativeEvent.layout.height)}>
                 {block.columns.map((c, i) => (
-                  <Text key={i} style={[cell, { width: widths[i] }, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
+                  <Text key={i} style={[cell, { width: widths[i] }, i === 0 && firstPad, styles.head, WHOLE_WORDS, { color: t.ink }, i === n - 1 && styles.last]}>{c}</Text>
                 ))}
               </View>
               {block.rows.map((r, j) => (
                 <View key={r.id} style={styles.row} onLayout={(e) => rows.onRow(r.id, e.nativeEvent.layout.height)}>
                   {r.cells.map((c, i) => (
-                    <View key={i} style={[cell, { width: widths[i] }, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
+                    <View key={i} style={[cell, { width: widths[i] }, i === 0 && firstPad, i === r.cells.length - 1 && styles.last, j === block.rows.length - 1 && styles.bottom]}>
                       <Rich spans={c} spanStyle={WHOLE_WORDS} anchor={{ block: block.id, part: r.id, cell: i }} style={i === 0 && rowNames ? [text, styles.rowName] : text} />
                     </View>
                   ))}
