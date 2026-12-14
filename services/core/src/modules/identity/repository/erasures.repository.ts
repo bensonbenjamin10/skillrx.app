@@ -5,12 +5,10 @@ import { and, asc, desc, eq, gte, inArray, lte, ne, notInArray, or, sql } from '
 import { DB } from '../../../platform/database.module';
 import type { Begin, Erasure, Erasures, Kept, NewErasure } from './erasures';
 import { FAMILY_LOCK } from './sessions.repository';
+import { LOCKS } from '../../../platform/locks';
 
-/**
- * The deletion tick's advisory lock. Namespaces in use: identity 1001–1004 (sends, checks, refresh families) and
- * 1401 (this); billing 1101–1102; content 1201; engagement 1301; learning 2101, 2201, 2301.
- */
-const TICK_LOCK = [1401, 1] as const;
+/** The deletion tick's advisory lock. Every namespace in use is listed in platform/locks.ts. */
+const TICK_LOCK = [LOCKS.identityErasureTick, 1] as const;
 /**
  * Limits on the lock's own connection, as the reminders tick sets them (engagement's reminders.repository.ts). They
  * do not reach the erasers, which run on other connections: a tick that outlives the idle limit loses its lock and

@@ -11,4 +11,8 @@ export class MemoryStore implements ObjectStore {
   async get(key: string): Promise<StoredObject | null> {
     return this.objects.get(key) ?? null;
   }
+
+  async delete(key: string): Promise<void> {
+    this.objects.delete(key);
+  }
 }

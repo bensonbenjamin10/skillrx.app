@@ -17,6 +17,7 @@ export {
   StorageFailure,
   type StoredObject,
 } from './service/media-ports';
+export { type Synthesis, type SynthesisInput, type Voice, type VoiceMark, VoiceFailure, VOICES, type Voices } from './service/voice-ports';
 export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';
 export { type Grounding, type GroundingPassage, GroundingReadService } from './service/grounding-read.service';
 export { type AnchorAnswer, type SavedAnchor, type SavedAsk, type SavedNow, SavedReadService } from './service/saved-read.service';

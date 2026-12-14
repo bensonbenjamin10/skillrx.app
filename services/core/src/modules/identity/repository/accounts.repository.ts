@@ -6,10 +6,11 @@ import { DB } from '../../../platform/database.module';
 import type { AdChange } from '../domain/ad-measurement';
 import type { CheckCounts, Counted, SendCounts } from '../domain/policy';
 import { ReservationBusy, type Accounts, type CheckOutcomeRow, type CheckReservation, type DoctorRow, type Reservation } from './accounts';
+import { LOCKS } from '../../../platform/locks';
 
 const MIN = 60_000;
 /** Advisory-lock namespaces (first key of the two-key form), so each purpose has its own key space. */
-const LOCK_NS = { sendPhone: 1001, sendIp: 1002, checkPhone: 1003, checkIp: 1004 } as const;
+const LOCK_NS = { sendPhone: LOCKS.identitySendPhone, sendIp: LOCKS.identitySendIp, checkPhone: LOCKS.identityCheckPhone, checkIp: LOCKS.identityCheckIp } as const;
 const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, credentials: doctors.credentials, termsVersion: doctors.termsVersion, adMeasurement: doctors.adMeasurement };
 
 @Injectable()

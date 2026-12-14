@@ -5,6 +5,7 @@ import { content } from './content-namespace';
 
 export { content };
 export { conceptHomes, conceptLinks, conceptQuestions } from './content-concepts';
+export { listenRecordings, listenScripts } from './content-listen';
 
 /**
  * A licensed reference book, the source of notes (never the reading). `specialty_id` is the curriculum catalogue's

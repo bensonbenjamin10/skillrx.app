@@ -7,11 +7,12 @@ import type { PaidPlan } from '../domain/account-plan';
 import type { ActiveEntitlement } from '../domain/model';
 import { applyStoreEvent, OPEN_STATUSES, webPeriod, type EntitlementStatus, type PlanTail, type StoreEvent, type StoreName } from '../domain/subscription';
 import type { Applied, Entitlements, RecordedEvent, Reversal, StoredCheckout, WebGrant } from './entitlements';
+import { LOCKS } from '../../../platform/locks';
 
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 type Conn = Db | Tx;
 /** Advisory-lock namespace for a doctor's plans (the meter uses 1101). */
-const PLAN_LOCK = 1102;
+const PLAN_LOCK = LOCKS.billingPlan;
 
 const lock = (tx: Tx, doctorId: string) => tx.execute(sql`select pg_advisory_xact_lock(${PLAN_LOCK}, hashtext(${doctorId}))`);
 

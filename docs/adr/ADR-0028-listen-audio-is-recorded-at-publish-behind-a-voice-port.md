@@ -1,0 +1,94 @@
+# ADR-0028 — Listen audio is recorded at publish, per section, behind a voice port
+
+- **Status:** Accepted (server thread, 14 Dec 2026, under Benson's standing approval to build what was planned and merge
+  it after a separate review, D-42; the boards it serves are Listen's E1–E10, H1, H4, H5). Two points (the limit stop,
+  and which teacher's voice) are Benson's questions in the plan and are recorded below as open; he may overturn any part.
+- **Date:** 2026-12-14
+- **Deciders:** server thread, after a separate review of its plan (project files
+  `skillrx/design/reviews/listen/server-plan.md`, v2 wins; review `server-plan-review.md`, go with conditions, every
+  finding answered; P1 review `pr186-review.md`)
+- **Supersedes in part:** ADR-0008 §7 and ADR-0009 §3 (below).
+
+## Context
+
+Listen mode (R1-25, spine step 11) reads a published note aloud, section by section, with the reading line following the
+sentence being said, a spoken check where the note asks one, and media cues. The script (what is said, sentence by
+sentence) is built on the server only (P1, PR 186). The audio must exist before a doctor presses play, must survive the
+screen being off and the phone being offline, and must cost a bounded amount. Its sentence times must be exact, because
+the reading line, Ask Rx's anchor, resume and the meter all key off them.
+
+## Decision
+
+1. **Audio is recorded at publish, per section, per voice, content-addressed.** One MP3 file per distinct section
+   variant (depth), per question and for the fixed phrases, keyed by the sha256 of its spoken words, its kind and the
+   voice key. Same key, same file: reused across versions, variants and notes, so a republish re-records only the
+   sections whose words changed, with no diff code. Nothing waits for Benson beyond his sign-off.
+2. **A voice port we own, `VOICES`, in content.** `Voice.synthesize(sentences) → { mp3, marks, charsBilled }` with typed
+   `VoiceFailure` codes. The vendor lives only in `services/core/src/adapters/<vendor>` (`check:vendors`). No key, no
+   voice: the voice is null, the manifest says `unavailable`, boot never fails. P2a binds only the local **dev voice**
+   (silence in the shape of speech, `DEV_VOICE=true` with `APP_ENV=local`, refused elsewhere).
+3. **Standard voice: Google Cloud Text-to-Speech** (`v1beta1 text:synthesize`, SSML `<mark>` with
+   `enableTimePointing: SSML_MARK`, an en-IN Neural2 or WaveNet voice at 24 kHz) — P2b. **Teacher's voice: ElevenLabs**
+   (`with-timestamps`, a consented clone per teacher) — P3.
+4. **The recorder runs in process** (ADR-0006, ADR-0014's pattern), every minute and nudged after a publish commits.
+   **Nothing of Listen is written in the publish transaction**: the recorder is the only writer of `listen_scripts`, so
+   a publish can never fail because of Listen. A build that throws is recorded (`LISTEN_SCRIPT_FAILED`, three tries,
+   then it waits for `record_listen`).
+5. **Rows are claimed one at a time on a lease** (`claimed_until`, `lease_token`, 10 minutes) in a short transaction
+   under advisory lock 1203 (`platform/locks.ts`); vendor and bucket calls run outside any transaction under an
+   8-minute cap; a finish counts only while the lease holds. A crashed row is claimed again once its lease lapses. The
+   tick stops claiming after 4 minutes. Replicas share work through `skip locked`, not a tick lock.
+6. **MP3 durations come from every frame's own header** (version, layer, rate, bitrate, padding: MPEG-2 Layer III is
+   576 samples a frame, MPEG-1 1152). Chunks are joined frame by frame in pure TypeScript (no ffmpeg); chunks of
+   different formats are refused (`LISTEN_MP3_MIXED`).
+7. **Readiness is per section.** A voice is `ready`, `partial` (the phrases and at least one section), `recording`,
+   `none` or `unavailable`; the app plays ready sections and says "This part isn't recorded yet." for the rest. A
+   missing question file never blocks a voice: the app shows the check on screen.
+8. **Audio is served like pictures, through the media pass:** `GET /media/listen/<key>.mp3?p=<pass>` answers a 302 to
+   where the bytes are (a short-lived signed bucket URL from P2b; the local in-memory bucket's byte route in P2a), so
+   bytes and Range requests never pass through Railway.
+9. **Cost guard:** a daily character budget per voice (`LISTEN_DAILY_CHARS_STANDARD`, 1,000,000), a per-file cap
+   (`LISTEN_MAX_SECTION_CHARS`, 20,000: an outsized section fails alone), and a voice that refuses our key or quota
+   pauses for an hour without marking anything.
+10. **Speech recognition runs on the device** (P5 and the app): the server never hears audio; a spoken answer is graded
+    as a tap is.
+
+### What this supersedes
+
+- **ADR-0008 §7** — *Labelled image:* the spoken self-test ("What is label 3?") is deferred; Listen reads each label.
+  *Video:* "says the title and length and asks whether to play" becomes E7's line "Video, 1 minute 8 seconds." (then the
+  `listen` line if written) and a media cue; there is no 5-second auto-skip: the app waits for "play", "skip" or a tap,
+  and with the screen off adds the video to Watch later.
+- **ADR-0009 §3** — "only the doctor's tap records an attempt": the doctor's **spoken** answer to a `check.run` prompt
+  also records one (`source: "voice"`, from R1-25 P5). Rx still never answers for the doctor; spoken commands ("pause",
+  "again", "skip") dispatch view actions only.
+- **Canon 07** ("every answer records confidence") changes with P5: a spoken answer records `unasked`.
+
+## Consequences
+
+- A doctor can listen to a note within minutes of its sign-off; a republished note keeps its unchanged sections playable
+  and records the changed ones first (priority 0, new notes 1, backfill 2).
+- Two new content tables, no doctor data (`content.listen_scripts`, `content.listen_recordings`, erasure fate `none`).
+- Inserting a level-1 heading re-records every later section ("Section N." is spoken): a known cost, rare.
+- A monthly sweep deletes files no live or last-withdrawn version uses (rows and objects).
+- Locally the in-memory bucket is lost on a restart; the dev voice's key names its process, so a new process records
+  again instead of serving files it lost.
+
+## Open (Benson)
+
+1. Stop at the limit: the end of the block (reading's rule, the default) or of the section (E8). One constant (P4).
+2. Which teacher is cloned first, with written consent to a cloned voice for paid use and how to withdraw it (P3).
+3. "Rx" always said "Rex" (recommended), with `content:validate` warning on "Rx" meaning a prescription.
+4. Offline listening for free doctors (recommended: allowed, capped on the server later). Known limit: a free doctor can
+   download every pack, as with offline reading.
+5. Daily budgets as above, raised by env; list prices checked before the first full run.
+
+## Alternatives considered
+
+- **Device text-to-speech:** no teacher's voice, poor quality with the screen off, timings differ per device. Rejected.
+- **Gemini TTS:** returns raw PCM with no timings (one call per sentence, or a separate aligner, on a preview model).
+  Rejected.
+- **Recording on first play:** the first listener waits, and cost is unbounded. Rejected.
+- **Server speech recognition:** cost, and uploading a doctor's voice, for a five-way choice. Rejected.
+- **An outbox row in the publish transaction:** after-commit plus backfill needs no write in the publish path at all.
+- **Serving the previous version's audio for a changed section:** its anchors no longer match the live note. Rejected.

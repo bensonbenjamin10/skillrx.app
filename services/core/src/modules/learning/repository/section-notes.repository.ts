@@ -7,9 +7,10 @@ import { decideNote, NOTE_UNDO_GRACE_MS, NOTES_DELETED_PER_TOPIC_MAX, type Store
 
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 import type { NoteSend, NoteSendResult, SectionNotes } from './section-notes';
+import { LOCKS } from '../../../platform/locks';
 
 /** Advisory lock namespace for one doctor's typed notes (taken after INK_LOCK by the account eraser). */
-export const NOTES_LOCK = 2403;
+export const NOTES_LOCK = LOCKS.learningNotes;
 
 const inNote = (doctorId: string, topicSlug: string) => and(eq(sectionNotes.doctorId, doctorId), eq(sectionNotes.topicSlug, topicSlug));
 const toNote = ({ doctorId: _doctor, ...r }: typeof sectionNotes.$inferSelect): StoredNote => r;

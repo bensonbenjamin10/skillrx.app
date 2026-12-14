@@ -4,6 +4,12 @@ import { CurriculumModule } from '../curriculum';
 import { AdminSearchController } from './http/admin-search.controller';
 import { AdminListenController } from './http/admin-listen.controller';
 import { ListenScriptService } from './service/listen-script.service';
+import { ListenRecorder } from './service/listen-recorder.service';
+import { ListenService } from './service/listen.service';
+import { ListenController } from './http/listen.controller';
+import { ListenFilesController } from './http/listen-files.controller';
+import { LISTEN_STORE } from './repository/listen';
+import { DrizzleListenStore } from './repository/listen.repository';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminContentsController } from './http/admin-contents.controller';
 import { AdminMediaController } from './http/admin-media.controller';
@@ -51,10 +57,10 @@ import { ConceptsController } from './http/concepts.controller';
 import { CONCEPTS } from './repository/concepts';
 import { DrizzleConcepts } from './repository/concepts.repository';
 
-/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService), and Listen mode's script (R1-25). */
+/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService), and Listen mode (R1-25): its script, and its recordings by an in-process recorder behind the VOICES port (ADR-0028). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController, ListenController, ListenFilesController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -78,6 +84,9 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     ConceptPlacesService,
     ConceptReadService,
     ListenScriptService,
+    ListenRecorder,
+    ListenService,
+    { provide: LISTEN_STORE, useClass: DrizzleListenStore },
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
