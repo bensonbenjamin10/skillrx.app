@@ -38,9 +38,11 @@ export function LibraryScreen() {
   const { load, retry, refresh, refreshing, stale } = useLibraryHome(subject?.id ?? null);
   const online = useOnline();
   const layout = useAppLayout();
-  const show = showFrom(useLocalSearchParams<{ show?: string; hy?: string }>());
+  const params = useLocalSearchParams<{ show?: string; hy?: string; q?: string }>();
+  const show = showFrom(params);
   const name = load.state === 'ready' ? load.data.name : null;
-  const [query, setQuery] = useState('');
+  // "Search all of Harrison's" from a part's Find arrives with its words.
+  const [query, setQuery] = useState(() => (typeof params.q === 'string' ? params.q : ''));
   const [finding, setFinding] = useState(false);
   const [chapter, setChapter] = useState<number | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
@@ -120,6 +122,7 @@ export function LibraryScreen() {
   const cancel = () => {
     setQuery('');
     setFinding(false);
+    if (params.q) router.setParams({ q: undefined });
     field.current?.blur();
   };
   const submit = () => {
@@ -135,7 +138,7 @@ export function LibraryScreen() {
       <AppScreen nav={nav} header={header} refreshing={refreshing} onRefresh={refresh}>
         <View style={styles.list}>
           <FindField ref={field} value={query} onChange={setQuery} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
-          {searching ? <FindArea query={query} book={home.book!.shortLabel} home={home} find={find} chapter={chapter} onChapter={setChapter} /> : null}
+          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} /> : null}
           {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
           {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
           {searching ? null : empty ? (

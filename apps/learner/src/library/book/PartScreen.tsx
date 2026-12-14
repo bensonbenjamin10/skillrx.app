@@ -1,54 +1,96 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
-import { space } from '@skillrx/tokens';
-import { AppScreen, BONES, Skeleton, StatePanel, StatusStrip } from '@skillrx/ui';
+import { color, space } from '@skillrx/tokens';
+import { AppScreen, Button, StatusStrip, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { useOnline } from '../../network/useOnline';
-import { noAnswerCopy } from '../../states/failure';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../../states/copy';
 import { useAppChrome } from '../../today/useAppChrome';
 import { useMeanwhileSubject } from '../useMeanwhileSubject';
 import { BackToLibrary } from './BackToLibrary';
-import { ChapterSheet } from './ChapterSheet';
-import { filterEmpty } from './empty';
+import { CompactHead } from './CompactHead';
+import { FindArea } from './FindArea';
+import { FindField } from './FindField';
 import { partFrom, showFrom, showParams } from './params';
 import { partItems } from './part';
-import { PartFoot } from './PartFoot';
-import { PartHead } from './PartHead';
-import { PartList } from './PartList';
-import { ShowChips } from './ShowChips';
-import { partTitle, type Show } from './show';
+import { PartBody } from './PartBody';
+import { PartTools } from './PartTools';
+import { SectionsDrawer } from './SectionsDrawer';
+import { countOf, filtered, partTitle, type Show } from './show';
+import { useFind } from './useFind';
 import { useLibraryPart } from './useBook';
+import { usePartJump } from './usePartJump';
 
 const openNote = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
 /**
- * A part of the book on its own page (boards LibPartPhone, LibPartPortrait, LibPartFilteredPhone, LibStates; rules 2, 4,
- * 6 and 8): its head, the Show chips (the filter came with it from Home, and is the page's URL), then its sections and
- * notes in the book's order, chapters with no note as quiet runs that open their chapter's card, and the parts on
- * either side at its end. Every count is the server's.
+ * A part of the book on its own page (boards LibPartPhone, LibPartPortrait, LibPartFilteredPhone, LibSections*,
+ * LibPartSwitchPhone, LibStates; rules 2 to 8): "‹ Library" with Find in this part and Sections, the part's head and
+ * the Show chips (the filter is the page's URL), its list, and the parts on either side. Past its head a compact head
+ * holds the tools and the filter. Sections jumps to a section and switches part; `at` in the URL opens at a section.
  */
 export function PartScreen({ wide }: { wide: boolean }) {
-  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string }>();
+  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; at?: string }>();
   const number = partFrom(params.number);
   const show = showFrom(params);
+  const at = partFrom(params.at);
+  const jumper = usePartJump(filtered(show));
   const [subject] = useMeanwhileSubject();
   const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
   const online = useOnline();
+  const layout = useAppLayout();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const [chapterOpen, setChapterOpen] = useState<number | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [here, setHere] = useState<number | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [query, setQuery] = useState('');
+  const field = useRef<ComponentRef<typeof TextInput>>(null);
+  const tools = useRef<ComponentRef<typeof View>>(null);
   const { nav, sheets } = useAppChrome('library', null, () => router.replace('/library'));
   const part = load.state === 'ready' ? load.data : null;
+  const find = useFind(subject?.id ?? null, null, finding ? query : '', number);
   usePageTitle(part ? partTitle(part) : 'Library');
-
   const { pick, hy } = show;
   const items = useMemo(() => (part ? partItems(part, { pick, hy }) : []), [part, pick, hy]);
+  // Opened at a section (from Find, or Home's link): jump once the list is drawn.
+  const jumped = useRef<string | null>(null);
+  useEffect(() => {
+    const key = `${number}:${at}`;
+    if (!part || at === null || jumped.current === key) return;
+    jumped.current = key;
+    setTimeout(() => void jumper.jump(at), 50);
+  }, [part, at, number, jumper]);
+
+  if (load.state === 'ready' && !load.data) return <Redirect href="/today" />;
+
   const setShow = (s: Show) => router.setParams({ show: undefined, hy: undefined, ...showParams(s) });
   const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/library', params: showParams(show) }));
-  const toPart = (n: number) => router.replace({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
-  const onNote = (n: LibraryNoteRow) => openNote(n.slug);
+  const toPart = (n: number) => {
+    setDrawer(false);
+    router.replace({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
+  };
+  const openFind = () => {
+    jumper.toTop();
+    setFinding(true);
+    setTimeout(() => field.current?.focus(), 50);
+  };
+  const closeFind = () => {
+    setQuery('');
+    setFinding(false);
+  };
+  const openSections = async () => {
+    setHere((await jumper.here()) ?? at ?? part?.today?.section ?? null);
+    setDrawer(true);
+  };
+  const toSection = (n: number) => {
+    setDrawer(false);
+    closeFind();
+    setHere(n);
+    setTimeout(() => void jumper.jump(n), 50);
+  };
   const toggleRun = (from: number) =>
     setOpened((o) => {
       const next = new Set(o);
@@ -57,56 +99,67 @@ export function PartScreen({ wide }: { wide: boolean }) {
       return next;
     });
 
-  // Onboarding is not finished: Today decides where the doctor goes.
-  if (load.state === 'ready' && !load.data) return <Redirect href="/today" />;
   const strip = !part ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
-  let body;
-  if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
-    body = <StatePanel title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." actions={[{ label: 'Back to the Library', onPress: () => router.replace('/library') }]} />;
-  else if (load.state === 'loading') body = <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} />;
-  else if (load.state === 'failed') {
-    const none = noAnswerCopy(load.failure);
-    body = none ? (
-      <StatePanel announce="status" title={none.title} body={none.body} actions={[{ label: none.action, onPress: retry }]} />
-    ) : (
-      <StatePanel title="Couldn’t load this part" body="Something went wrong, on our side or with the connection. Your place in each note is safe." actions={[{ label: 'Try again', onPress: retry }]} />
-    );
-  } else if (part) {
-    const firstWeek = Math.min(...part.chapters.flatMap((c) => c.notes).filter((n) => n.state !== 'read' && (!show.hy || n.highYield)).map((n) => n.planWeek ?? Infinity));
-    const empty = filterEmpty(part.counts, show, part.number > 0 ? `Part ${part.number}` : 'these chapters', Number.isFinite(firstWeek) ? firstWeek : null);
-    body = (
-      <View style={styles.body}>
-        <PartHead part={part} onToday={openNote} />
-        {part.counts.notes > 0 ? <ShowChips show={show} onShow={setShow} counts={wide ? part.counts : undefined} /> : null}
-        {part.counts.notes === 0 ? (
-          <StatePanel level={2} announce="status" title="Notes for this part are on the way" body="Each note appears here as soon as a doctor has reviewed it. Your plan does not wait for them." />
-        ) : empty ? (
-          <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
-        ) : null}
-        <PartList items={items} highYield={show.hy} opened={opened} onRun={toggleRun} onNote={onNote} onChapter={setChapterOpen} />
-        <PartFoot part={part} onPart={toPart} />
-      </View>
-    );
-  }
-
-  const chapter = part?.chapters.find((c) => c.number === chapterOpen) ?? null;
+  const sections = !!part && part.sections.length > 0;
+  const searching = finding && query.trim().length > 0;
   return (
     <>
-      <AppScreen nav={nav} header={strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : undefined} refreshing={refreshing} onRefresh={refresh}>
+      <AppScreen
+        nav={nav}
+        header={strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : undefined}
+        refreshing={refreshing}
+        onRefresh={refresh}
+        // packages/ui resolves its own copy of react-native's types: the same ScrollView at run time.
+        scrollRef={jumper.scroll as never}
+        onScroll={jumper.onScroll}
+        overlay={
+          part && jumper.compact && !finding ? (
+            <View style={[styles.overlay, { paddingHorizontal: layout.gutter }]}>
+              <View style={{ width: layout.contentWidth }}>
+                <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections()} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={tools} />
+              </View>
+            </View>
+          ) : undefined
+        }
+      >
         <View style={styles.page}>
-          <BackToLibrary onPress={back} />
-          {body}
+          <View style={styles.top}>
+            <BackToLibrary onPress={back} />
+            {part ? <PartTools ref={tools} sections={sections} onFind={openFind} onSections={() => void openSections()} /> : null}
+          </View>
+          {finding && part ? (
+            <View style={styles.find}>
+              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => undefined} placeholder={`Find in ${partTitle(part)}`} />
+              {searching ? (
+                <>
+                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} inPart={part.number} onSection={toSection} />
+                  <Button variant="link" label={`Search all of ${part.book.shortLabel}`} onPress={() => router.push({ pathname: '/library', params: { q: query } })} style={styles.all} />
+                </>
+              ) : null}
+            </View>
+          ) : null}
+          {searching ? null : (
+            <PartBody
+              number={number}
+              load={load}
+              retry={retry}
+              show={show}
+              setShow={setShow}
+              wide={wide}
+              items={items}
+              opened={opened}
+              onRun={toggleRun}
+              onNote={(n: LibraryNoteRow) => openNote(n.slug)}
+              onToday={openNote}
+              chapter={finding ? null : chapterOpen}
+              onChapter={setChapterOpen}
+              onPart={toPart}
+              headRef={jumper.headRef}
+            />
+          )}
         </View>
       </AppScreen>
-      <ChapterSheet
-        part={part?.number ?? 0}
-        chapter={chapter}
-        onClose={() => setChapterOpen(null)}
-        onNote={(slug) => {
-          setChapterOpen(null);
-          openNote(slug);
-        }}
-      />
+      {part ? <SectionsDrawer part={part} open={drawer} onClose={() => setDrawer(false)} here={here} onSection={toSection} onPart={toPart} anchor={tools} /> : null}
       {sheets}
     </>
   );
@@ -114,5 +167,8 @@ export function PartScreen({ wide }: { wide: boolean }) {
 
 const styles = StyleSheet.create({
   page: { gap: space.sm },
-  body: { gap: space.lg },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  find: { gap: space.md },
+  all: { alignSelf: 'flex-start' },
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', backgroundColor: color.frame },
 });

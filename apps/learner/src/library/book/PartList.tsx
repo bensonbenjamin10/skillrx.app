@@ -1,6 +1,6 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { NoteLine } from './NoteLine';
 import type { PartItem } from './part';
@@ -16,6 +16,10 @@ interface Props {
   onRun: (from: number) => void;
   onNote: (note: LibraryNoteRow) => void;
   onChapter: (chapter: number) => void;
+  /** Each section head's node, for a jump from Sections. */
+  /** A filter is on: the compact head is taller. */
+  filteredHead?: boolean;
+  headRef?: (n: number) => (node: ComponentRef<typeof View> | null) => void;
 }
 
 /**
@@ -23,11 +27,11 @@ interface Props {
  * or more notes heads them once; chapters with no note wait as one quiet line; sections a filter empties join one
  * line. The book's order throughout; sections never fold.
  */
-export function PartList({ items, highYield, opened, onRun, onNote, onChapter }: Props) {
+export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, filteredHead }: Props) {
   const out: ReactNode[] = [];
   let card: ReactNode[] = [];
   for (const item of items) {
-    if (item.kind === 'section') out.push(<SectionHead key={item.key} number={item.number} title={item.title} line={item.line} />);
+    if (item.kind === 'section') out.push(<SectionHead key={item.key} ref={headRef?.(item.number)} filtered={filteredHead} number={item.number} title={item.title} line={item.line} />);
     else if (item.kind === 'empty')
       out.push(
         <Text key={item.key} style={styles.empty}>

@@ -24,10 +24,21 @@ export function openRow(row: FindRow, onChapter: (n: number) => void): void {
  * then the card. A note opens, a chapter with no note opens its card, a section opens its part at that section, a part
  * opens its page, a hit inside a note opens the note at that passage.
  */
-export function FindArea({ query, book, home, find, chapter, onChapter }: { query: string; book: string; home: LibraryHome; find: ReturnType<typeof useFind>; chapter: number | null; onChapter: (n: number | null) => void }) {
+export function FindArea({ query, book, parts, find, chapter, onChapter, inPart = null, onSection }: {
+  query: string;
+  book: string;
+  parts: LibraryHome['parts'];
+  find: ReturnType<typeof useFind>;
+  chapter: number | null;
+  onChapter: (n: number | null) => void;
+  /** Find inside one part (from its head): rows drop their part, and "Search all of …" follows. */
+  inPart?: number | null;
+  /** In a part, a section found jumps to its head instead of opening the part again. */
+  onSection?: (n: number) => void;
+}) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const { contents, found, stateOf } = find;
-  const blocks = useMemo(() => (contents && found ? findBlocks(contents, found, query, stateOf, open, null) : []), [contents, found, query, stateOf, open]);
+  const blocks = useMemo(() => (contents && found ? findBlocks(contents, found, query, stateOf, open, inPart) : []), [contents, found, query, stateOf, open, inPart]);
   const card = contents && chapter !== null ? chapterOf(contents, chapter, stateOf) : null;
   const onMore = (key: string) => {
     if (key.startsWith('part-open-')) return openPart(Number(key.slice('part-open-'.length)));
@@ -35,7 +46,7 @@ export function FindArea({ query, book, home, find, chapter, onChapter }: { quer
   };
   return (
     <View style={styles.area}>
-      <Text style={styles.results}>{`Results for “${query.trim()}” in ${book}`}</Text>
+      <Text style={styles.results}>{`Results for “${query.trim()}” in ${inPart !== null && inPart > 0 ? `Part ${inPart}` : book}`}</Text>
       <FindCard
         query={query}
         blocks={blocks}
@@ -43,8 +54,8 @@ export function FindArea({ query, book, home, find, chapter, onChapter }: { quer
         failed={find.contentsFailed}
         onRetry={find.retry}
         notes={find.notes}
-        parts={home.parts}
-        onRow={(r) => openRow(r, onChapter)}
+        parts={parts}
+        onRow={(r) => (r.kind === 'section' && onSection && r.part === inPart ? onSection(r.number) : openRow(r, onChapter))}
         onMore={onMore}
         onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
       />
@@ -58,7 +69,8 @@ export function FindArea({ query, book, home, find, chapter, onChapter }: { quer
         }}
         onShowInPart={card ? () => {
           onChapter(null);
-          openPart(card.part, card.chapter.section ?? undefined);
+          if (onSection && card.part === inPart && card.chapter.section !== null) onSection(card.chapter.section);
+          else openPart(card.part, card.chapter.section ?? undefined);
         } : undefined}
       />
     </View>
