@@ -16,7 +16,7 @@ type Method = 'GET' | 'POST' | 'PUT';
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9186${run}`;
+const adminPhone = `+91946${run.slice(1)}`; // a fixed mobile prefix: `+9186` and eight digits of the clock is not always a mobile number
 const book = `contents-book-${run}`;
 const other = `contents-other-${run}`;
 const slug = `contents-topic-${run}`;
