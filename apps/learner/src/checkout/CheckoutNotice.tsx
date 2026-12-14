@@ -12,7 +12,8 @@ import type { SubscribePhase } from './useSubscribe';
  * closed the checkout cancelled, which is not an error. Restore purchases (R1-160) has its own: found (the server
  * confirming, with the running check), still confirming after the wait (Try again), nothing to restore, and failed with
  * Try again, drawn as the board's compact centred notices (`PlansNotice`). Drawn inside the plans' own card, so
- * unframed. Try again after a restore that met another SkillRx account restores again (`retry`, review U2).
+ * unframed. A store plan that belongs to another SkillRx account is a compact notice too, with no Try again: the buy
+ * button stays below it and the Restore link restores again (design pass F1).
  */
 export function CheckoutNotice({ phase, os, onRetry, onRestore }: { phase: SubscribePhase; os: StoreOs; onRetry: () => void; onRestore: () => void }) {
   const since = phase.kind === 'pending' ? phase.since : null;
@@ -34,8 +35,8 @@ export function CheckoutNotice({ phase, os, onRetry, onRestore }: { phase: Subsc
     return <StatePanel framed={false} announce="status" {...NOTICE_COPY.pending} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
   if (kind === 'storePending')
     return <StatePanel framed={false} announce="status" {...NOTICE_COPY.storePending} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
-  if (kind === 'otherAccount')
-    return <StatePanel framed={false} announce="alert" {...NOTICE_COPY.otherAccount} actions={[{ label: 'Try again', onPress: onRetry }]} />;
+  // Design pass F1: the compact notice with no Try again; the buy button stays below it and the link restores again.
+  if (kind === 'otherAccount') return <PlansNotice announce="alert" {...NOTICE_COPY.otherAccount} />;
   if (kind === 'storeActive') return <StatePanel framed={false} announce="status" {...NOTICE_COPY.storeActive} />;
   if (kind === 'failed')
     return (

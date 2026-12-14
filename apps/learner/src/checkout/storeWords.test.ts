@@ -1,7 +1,7 @@
-import type { Plan } from '@skillrx/contracts';
+import type { Entitlement, Plan } from '@skillrx/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dateLabel } from './model';
-import { BOUGHT_IN_APP, defaultChoice, figuresFor, footLines, heldPlanLine, monthlyFrom, planDetail, plansOnSale, PRICE_WAIT_MS, renewalLine, serverFigures, storeFigures, storeName, storeOsOf, storeWords, trimZeroFraction, waitingFoot, withTimeout } from './storeWords';
+import { afterPricesAnswer, afterPriceWait, BOUGHT_IN_APP, defaultChoice, heldFrom, planOpen, plansOffer, figuresFor, footLines, heldPlanLine, monthlyFrom, planDetail, plansOnSale, PRICE_WAIT_MS, renewalLine, serverFigures, storeFigures, storeName, storeOsOf, storeWords, trimZeroFraction, waitingFoot, withTimeout } from './storeWords';
 
 const yearly: Plan = { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, perMonthInr: 333, perDayInr: 11, recommended: true, note: 'Best value' };
 const monthly: Plan = { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, perMonthInr: 499, perDayInr: 17, recommended: false, note: 'Cancel any time' };
@@ -72,6 +72,60 @@ describe('store prices on the plans (R1-160 rule 1)', () => {
     const end = '2027-12-11T06:00:00.000Z';
     expect(heldPlanLine({ planName: 'Yearly', source: 'web', periodEnd: end })).toBe(`Yearly · paid until ${dateLabel(end)}`);
     expect(heldPlanLine({ planName: 'Monthly', source: 'grant', periodEnd: end })).toBe(`Monthly · open until ${dateLabel(end)}`);
+  });
+});
+
+describe('what the plans offer, in every state of the store (U5, design pass F3)', () => {
+  const yearOnly = { kind: 'prices' as const, prices: { year: storeYear } };
+  const offer = (load: Parameters<typeof plansOffer>[1]['load'], o: { storeOn?: boolean; heldChecking?: boolean } = {}) =>
+    plansOffer([yearly, monthly], { storeOn: o.storeOn ?? true, load, heldChecking: o.heldChecking ?? false });
+  it('a store that sells Yearly only: Monthly is never drawn, with or without a price', () => {
+    const o = offer(yearOnly);
+    expect(o.offered.map((p) => p.id)).toEqual(['yearly']);
+    expect(o.figures).toEqual({ yearly: { price: '₹3,999', perMonth: '₹333.25' } });
+    expect(o.waiting).toBe(false);
+    // Still waiting for the server's word on her plan (H1): the store's prices already decide what is offered.
+    expect(offer(yearOnly, { heldChecking: true }).offered.map((p) => p.id)).toEqual(['yearly']);
+  });
+  it('prices that arrive after the 4 s wait still hide the plan the store does not sell', () => {
+    let load = afterPriceWait({ kind: 'loading' });
+    expect(load).toEqual({ kind: 'unreachable' });
+    expect(offer(load).unreachable).toBe(true);
+    load = afterPricesAnswer(load, yearOnly);
+    expect(offer(load).offered.map((p) => p.id)).toEqual(['yearly']);
+    // A failed answer after that never takes the prices away, nor brings Monthly back.
+    expect(offer(afterPricesAnswer(load, { kind: 'unreachable' })).offered.map((p) => p.id)).toEqual(['yearly']);
+    // The wait running out after the prices came changes nothing.
+    expect(afterPriceWait(load)).toBe(load);
+  });
+  it('while the store is asked every plan is there with its price in bones; with no store, every plan at the server’s prices', () => {
+    expect(offer({ kind: 'loading' }).figures).toEqual({ yearly: null, monthly: null });
+    expect(offer({ kind: 'off' }).waiting).toBe(true);
+    // No product (rule 8) and the web: both plans at the server's prices ("Checkout opens soon" in the apps).
+    for (const o of [offer({ kind: 'noProduct' }), offer(yearOnly, { storeOn: false })]) {
+      expect(o.offered.map((p) => p.id)).toEqual(['yearly', 'monthly']);
+      expect(o.figures.monthly).toEqual({ price: '₹499', perMonth: null });
+      expect(o.waiting).toBe(false);
+    }
+  });
+});
+
+describe('a plan she already has (H1, design pass F2)', () => {
+  const base: Entitlement = { active: true, plan: 'yearly', planName: 'Yearly', periodEnd: '2027-12-11T06:00:00.000Z', source: 'web', willRenew: false };
+  it('a web plan or a grant is held (no store purchase over it); a store plan is the store’s; none is none', () => {
+    expect(heldFrom(base)).toEqual({ kind: 'held', entitlement: base });
+    expect(heldFrom({ ...base, source: 'grant' }).kind).toBe('held');
+    expect(heldFrom({ ...base, source: 'store', willRenew: true })).toEqual({ kind: 'store' });
+    expect(heldFrom({ ...base, active: false })).toEqual({ kind: 'none' });
+    expect(heldFrom({ ...base, source: null })).toEqual({ kind: 'none' });
+  });
+  it('Restore purchases is offered only with no open plan of any kind', () => {
+    expect(planOpen(heldFrom(base))).toBe(true);
+    expect(planOpen(heldFrom({ ...base, source: 'grant' }))).toBe(true);
+    // A store plan, cancelled but open until its end, counts too.
+    expect(planOpen(heldFrom({ ...base, source: 'store', willRenew: false }))).toBe(true);
+    expect(planOpen(heldFrom({ ...base, active: false }))).toBe(false);
+    expect(planOpen({ kind: 'checking' })).toBe(false);
   });
 });
 

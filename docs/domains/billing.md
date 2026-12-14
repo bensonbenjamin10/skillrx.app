@@ -282,8 +282,11 @@ your plan. Opening it…" with the running check, while the app reads `GET /v1/b
 purchase (the server, told by RevenueCat's webhook or TRANSFER, is the only authority), then the Subscribed banner;
 if the server has not opened it after 30 s, the built "Your store is confirming the purchase" words with Try again
 (restore again), buying and Restore work again, and the app keeps checking every 30 s; nothing: "No SkillRx plan on
-this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again. A plan moved from
-another SkillRx number says nothing extra. A plan the store does not sell is left out of the plans in the apps. The
+this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again; a store plan that
+belongs to another SkillRx account: the same compact notice with no Try again, the buy button and pay lines staying
+below it (Restore again from the link). A plan moved from another SkillRx number says nothing extra. Restore purchases
+is not offered to a doctor with an open plan of any kind (store, web or grant; "Not now" stays). A plan the store does
+not sell is left out of the plans in the apps, however late the store's prices arrive. The
 per-month line is the store's own per-month string; only without one is it worked out (en-IN, the store's currency,
 whole units from 100). In the apps the plans also read `GET /v1/billing/entitlement`: a doctor whose open plan is a web
 plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's buy button (the store cannot be refused,
