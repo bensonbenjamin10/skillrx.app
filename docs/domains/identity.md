@@ -7,10 +7,11 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. |
+| `identity.doctors` | `id` uuid pk, `phone_e164` unique, `display_name`, `credentials`, `terms_version`, `terms_accepted_at`, `ad_measurement` (boolean, default false), `created_at` | Created by the first verified sign-in. Terms recorded at every sign-in. `ad_measurement`: "Ad measurement" below. |
 | `identity.refresh_tokens` | `id`, `doctor_id` → doctors (cascade), `family_id`, `token_hash` unique, `expires_at`, `rotated_at`, `revoked_at`, `created_at` | Only the SHA-256 of a token is stored. One family per sign-in. |
 | `identity.code_sends` | `id`, `phone_e164`, `ip`, `channel`, `created_at` | One row per code sent; feeds the send limits. `ip` is the source key (IPv4 address, IPv6 /48). Purged after 30 days. |
 | `identity.code_checks` | `id`, `phone_e164`, `ip`, `outcome` (`wrong` until settled, `approved`, `expired`), `created_at` | One row per check of a code; feeds the try limits. Purged after 30 days. |
+| `identity.ad_measurement_changes` | `seq` bigint identity pk, `doctor_id` → doctors (cascade), `allowed`, `source` (`sign_up` · `sign_in` · `me`), `touched`, `notice_version`, `notice_hash`, `app_version`, `terms_version`, `created_at` (the database's `clock_timestamp()`) | Every change of a doctor's ad measurement choice, and the choice a new account started with. Only ever inserted into. Ordered by `seq`. Deleted with the account. |
 | `identity.erasures` | `doctor_id` uuid pk (no foreign key: the row outlives the doctor), `request_id`, `requested_at`, `requested_by` (`doctor` · `admin`), `admin_id`, `due_on` (date), `erase_after`, `state` (`pending` · `erasing` · `finished`), `erasing_since`, `finished_at` | One request to delete an account ("Account deletion" below). Keep deletes the row. Holds no phone or name. Kept after the deletion as the record that it was asked for and done. |
 
 ## Endpoints
@@ -24,6 +25,7 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
 | `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), and `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null. |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
+| `PUT /v1/me/ad-measurement` `{allowed, notice, app?}` | bearer | Me's ad measurement switch (ADR-0023): the value itself. Returns `{allowed, firstNoteDone}`. The same value twice changes nothing. `allowed: true` under a notice version the server does not hold: `VALIDATION_FAILED` on `notice`. An account whose deletion has begun: `ACCOUNT_DELETED` (410). |
 | `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
 | `POST /v1/account/deletion` `{requestId}` | bearer | Asks to delete the account. Ends every session at once and returns `{requestedAt, dueOn}`. A request that already stands is answered as it is. An admin: `ACCOUNT_HAS_DUTIES` (409). |
 | `POST /v1/account/deletion/keep` | bearer | Keep my account: withdraws the request. `{kept: true}`, also when there was none. Once the deletion has started: `ACCOUNT_DELETED` (410). |
@@ -36,6 +38,36 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 
 Other contexts guard routes with `AuthGuard` (any signed-in doctor) or `AdminGuard` (an admin), and read the doctor
 with `@CurrentDoctor()`, all from `modules/identity`'s index.
+
+## Ad measurement (ADR-0023; boards AdOn*, D-68 and D-70)
+
+On unless she turns it off. SkillRx will tell Meta and Google when a doctor signs up, finishes her first note, pays or
+gets a refund; **nothing in core sends anything yet**. This context keeps her choice and the proof of what she agreed
+to. Rules in `domain/ad-measurement.ts`; the words she is shown, by notice version, in contracts' `AD_NOTICES`.
+
+- **At the code step** the app sends `adMeasurement {allowed, touched, notice, app}` with `POST /v1/auth/verify`: the
+  notice's switch, whether she moved it, the notice's version and the app's version. A **new account** takes `allowed`
+  as sent. With no field (an older build) a new account starts **off**. For an **account that exists**, only "off" is
+  applied; "on" is ignored. Accounts from before this shipped are off (the column's default). A field that is not
+  whole is `VALIDATION_FAILED` before the code is checked, and spends none of its tries. The meaning of the field is
+  worked out before the account is read, so nothing about an account's own value shows before the code is right.
+- **A yes needs words the server holds.** A sign-up under a notice version that is not in `AD_NOTICES` starts off, and
+  "on" from Me under one is refused; both log `AD_NOTICE_UNKNOWN` with the version. Off is always taken.
+- **The session** (`verify`, `refresh`, the refresh answered twice, the web's cookie refresh) carries
+  `adMeasurement {allowed}`. **`GET /v1/me`** and `PATCH /v1/me` carry `adMeasurement {allowed, firstNoteDone}`;
+  `firstNoteDone` (any finished note, asked of learning through the `FIRST_NOTE` port) picks the Me screen's lede.
+- **Me's switch** is `PUT /v1/me/ad-measurement`. It may be set while a request to delete the account waits.
+- **The history** (`ad_measurement_changes`): one row for the choice an account started with, then one per real
+  change, never for the same value again. A row keeps the notice's version and the SHA-256 of that version's words on
+  the surface she saw (`signIn` for `sign_up` and `sign_in` rows, `me` for `me` rows; null for words the server does
+  not hold or a build that showed none), the app's version, and for sign-up and sign-in rows the terms version. The
+  account's row is locked before a row is added (`Accounts.signIn`, `Accounts.setAdMeasurement`), so the newest row by
+  `seq` always equals `doctors.ad_measurement`. `service/ad-notices.test.ts` pins the hashes: editing the words of a
+  version fails the build; a change of words is a new version.
+- **For a sender, when one is built:** ask the pure gate `maySend(standing, event, occurredAt)` each time an event is
+  about to be sent, a retry included: on now, the event happened after her latest turn-on, her notice names the event,
+  no deletion waiting, not an admin. The rest of the sender's duties (production only, the exact fields, the deletion
+  calls to Meta and Google) are in ADR-0023 §7. `maySend` has no caller yet.
 
 ## Public name
 
@@ -220,7 +252,7 @@ interface DoctorEraser { readonly context: string; erase(doctorId: string): Prom
 
 | Context | Erased | Kept, and why |
 | --- | --- | --- |
-| identity | the `doctors` row with its refresh tokens, and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
+| identity | the `doctors` row with its refresh tokens and its ad measurement history (`ad_measurement_changes`, by cascade), and the number's `code_sends` and `code_checks` (step 1 above, not an eraser) | `erasures`: that the deletion was asked for and done (an id, dates, a state) |
 | path | `profiles`, `plan_settings`, `goal_changes` | nothing |
 | learning | places, lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, card reports, what was asked of Rx (with the answers and reports), saved items and labels, highlights and the calls that kept them | nothing |
 | billing | reading days with their credits, beats and stops | `entitlements`, `checkouts`, `payment_events`: the record of money taken, for tax and refunds. Pseudonymous: the doctor's id and the gateway's and the stores' own ids (which those companies can tie to the payer), no name, phone or email (`billing.md`) |

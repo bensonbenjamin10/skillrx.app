@@ -1,28 +1,52 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DbHandle } from '@skillrx/db';
-import { codeChecks, codeSends, doctors } from '@skillrx/db/schema/identity';
+import { adMeasurementChanges, codeChecks, codeSends, doctors } from '@skillrx/db/schema/identity';
 import { and, desc, eq, gt, gte, lt, ne, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
+import type { AdChange } from '../domain/ad-measurement';
 import type { CheckCounts, Counted, SendCounts } from '../domain/policy';
 import { ReservationBusy, type Accounts, type CheckOutcomeRow, type CheckReservation, type DoctorRow, type Reservation } from './accounts';
 
 const MIN = 60_000;
 /** Advisory-lock namespaces (first key of the two-key form), so each purpose has its own key space. */
 const LOCK_NS = { sendPhone: 1001, sendIp: 1002, checkPhone: 1003, checkIp: 1004 } as const;
-const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, credentials: doctors.credentials, termsVersion: doctors.termsVersion };
+const row = { id: doctors.id, phoneE164: doctors.phoneE164, displayName: doctors.displayName, credentials: doctors.credentials, termsVersion: doctors.termsVersion, adMeasurement: doctors.adMeasurement };
 
 @Injectable()
 export class DrizzleAccounts implements Accounts {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
-  async signIn(phone: string, termsVersion: string, now: Date): Promise<DoctorRow & { isNew: boolean }> {
-    // One statement, so two first sign-ins racing on one phone still make one doctor. xmax = 0 means inserted.
-    const [r] = await this.handle.db
-      .insert(doctors)
-      .values({ phoneE164: phone, termsVersion, termsAcceptedAt: now })
-      .onConflictDoUpdate({ target: doctors.phoneE164, set: { termsVersion, termsAcceptedAt: now } })
-      .returning({ ...row, isNew: sql<boolean>`(xmax = 0)` });
-    return r!;
+  async signIn(phone: string, termsVersion: string, now: Date, ad: { ifNew: AdChange; turnOff: AdChange | null }): Promise<DoctorRow & { isNew: boolean }> {
+    return this.handle.db.transaction(async (tx) => {
+      // One statement, so two first sign-ins racing on one phone still make one doctor. xmax = 0 means inserted.
+      // The choice is set only on insert: signing in again never turns it on (ADR-0023).
+      const [r] = await tx
+        .insert(doctors)
+        .values({ phoneE164: phone, termsVersion, termsAcceptedAt: now, adMeasurement: ad.ifNew.allowed })
+        .onConflictDoUpdate({ target: doctors.phoneE164, set: { termsVersion, termsAcceptedAt: now } })
+        .returning({ ...row, isNew: sql<boolean>`(xmax = 0)` });
+      const doctor = r!;
+      if (doctor.isNew) await tx.insert(adMeasurementChanges).values({ doctorId: doctor.id, ...ad.ifNew });
+      else if (ad.turnOff) {
+        // The doctor's row is locked by the statement above, so the history's order is the order of the changes.
+        const off = await tx.update(doctors).set({ adMeasurement: false }).where(and(eq(doctors.id, doctor.id), eq(doctors.adMeasurement, true))).returning({ id: doctors.id });
+        if (off.length) await tx.insert(adMeasurementChanges).values({ doctorId: doctor.id, ...ad.turnOff });
+        return { ...doctor, adMeasurement: false };
+      }
+      return doctor;
+    });
+  }
+
+  async setAdMeasurement(id: string, change: AdChange): Promise<DoctorRow | null> {
+    return this.handle.db.transaction(async (tx) => {
+      // Locks the doctor's row first, then writes only a real change: the same value twice adds no row.
+      const [before] = await tx.select(row).from(doctors).where(eq(doctors.id, id)).limit(1).for('update');
+      if (!before) return null;
+      if (before.adMeasurement === change.allowed) return before;
+      await tx.update(doctors).set({ adMeasurement: change.allowed }).where(eq(doctors.id, id));
+      await tx.insert(adMeasurementChanges).values({ doctorId: id, ...change });
+      return { ...before, adMeasurement: change.allowed };
+    });
   }
 
   async findById(id: string): Promise<DoctorRow | null> {
