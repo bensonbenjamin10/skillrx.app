@@ -16,6 +16,10 @@ import { useTerms } from '../../src/sign-in/useTerms';
 import { hrefFor } from '../../src/onboarding/resume';
 import { primeOnboarding } from '../../src/onboarding/useOnboarding';
 import { holdFor } from '../../src/me/deletion/hold';
+import { AdNotice } from '../../src/me/ad/AdNotice';
+import { APP_VERSION } from '../../src/me/ad/appVersion';
+import { atSignIn, clearSignInChoice } from '../../src/me/ad/signInChoice';
+import { adToastAfterSignIn } from '../../src/me/ad/afterSignIn';
 
 type Problem = { kind: 'invalid' | 'expired' | 'locked' | 'terms' | 'termsFailed' | 'sendRefused' | 'other'; message: string } | null;
 const SENT_BY: Record<CodeChannel, string> = { whatsapp: 'on WhatsApp', sms: 'by SMS' };
@@ -56,6 +60,10 @@ export default function CodeEntry() {
   const leaving = useRef(false);
   const inflight = useRef(false); // autofill and paste can fire twice before a render; check a code once
   const [problem, setProblem] = useState<Problem>(start?.delayed ? { kind: 'other', message: SLOW } : null);
+  // The code is not checked while the ad measurement notice is open (spec rule 9): a sixth digit that arrives then by
+  // paste or autofill waits for the notice to close.
+  const [notice, setNotice] = useState(false);
+  const waiting = useRef<string | null>(null);
 
   // Opened directly (a reload, a deep link) there is no number to check against: start sign-in again.
   if (!start) return <Redirect href={status === 'signedIn' ? '/' : '/sign-in'} />;
@@ -69,14 +77,17 @@ export default function CodeEntry() {
     inflight.current = true;
     setDoing({ kind: 'verify' });
     try {
-      const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion });
+      const ad = atSignIn(APP_VERSION);
+      const session = await client.identity.verifySignIn({ phone, code: digits, termsVersion, adMeasurement: ad });
       leaving.current = true;
       await signedIn(session);
       setPendingSignIn(null);
+      clearSignInChoice();
       // A page that sent the doctor here (the /connect-ai consent page) gets them back. Otherwise go straight to their
       // step with its data already loaded; if that load is slow or fails, Welcome works it out (with its own retry).
       const back = takeAfterSignIn();
-      const step = await stepHref(primeOnboarding(client, session.doctor.id));
+      // The ad measurement toast is left for the first screen after this one, so it is settled before leaving.
+      const [step] = await Promise.all([stepHref(primeOnboarding(client, session.doctor.id)), adToastAfterSignIn(client, session, ad.allowed)]);
       // An open request to delete this account comes before anything else, even a page that sent the doctor here.
       leaveSignIn(holdFor(session.doctor.id) ? '/keep-account' : back ? (back as Href) : step);
     } catch (e) {
@@ -116,7 +127,9 @@ export default function CodeEntry() {
     setCode(digits);
     if (problem?.kind === 'invalid' || problem?.kind === 'locked') setProblem(null);
     const waitingOnTerms = problem?.kind === 'terms' || problem?.kind === 'termsFailed';
-    if (digits.length === CODE_LENGTH && !waitingOnTerms) void verify(digits);
+    if (digits.length !== CODE_LENGTH || waitingOnTerms) return;
+    if (notice) waiting.current = digits;
+    else void verify(digits);
   };
 
   const resend = async (to?: CodeChannel) => {
@@ -187,8 +200,17 @@ export default function CodeEntry() {
         onResend={(c) => void resend(c)}
       />
       <View style={styles.note}>
-        <TermsNote termsUrl={terms.url} />
+        <TermsNote termsUrl={terms.url} onNotice={() => setNotice(true)} disabled={doing?.kind === 'verify' || leaving.current} />
       </View>
+      <AdNotice
+        open={notice}
+        onClose={() => {
+          setNotice(false);
+          const digits = waiting.current;
+          waiting.current = null;
+          if (digits) void verify(digits);
+        }}
+      />
     </SignInFrame>
   );
 }
