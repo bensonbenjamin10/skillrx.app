@@ -79,7 +79,7 @@ export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, 
 
 function Notes({ notes, onHit, onSeeAll }: { notes: NotesHits; onHit: (hit: SearchNoteHit) => void; onSeeAll: () => void }) {
   if (notes.state === 'idle') return null;
-  if (notes.state === 'offline') return <Text style={[styles.foot, styles.rule]}>Searching inside the notes needs a connection.</Text>;
+  if (notes.state === 'offline') return <Text style={[styles.foot, styles.rule]}>Searching inside the notes, and Ask Rx, need a connection.</Text>;
   if (notes.state === 'failed') return <Text style={[styles.foot, styles.rule]}>Couldn’t search inside the notes just now.</Text>;
   if (notes.state === 'loading')
     return (

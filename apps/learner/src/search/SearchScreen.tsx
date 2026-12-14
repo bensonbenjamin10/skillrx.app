@@ -21,7 +21,7 @@ import { SearchOpen } from './SearchOpen';
 import { takeHanded } from './handoff';
 import { useAskOnArrival } from './useAskOnArrival';
 import { canFollowUp, SearchAskRx, SearchAskRxSheet, SearchRxCard, useSearchRx } from '../reader/rx/search';
-import { FollowUpRow } from './FollowUpRow';
+import { FOLLOW_UP_KEY, FollowUpRow } from './FollowUpRow';
 import { useRecent } from './useRecent';
 import { useResultKeys } from './useResultKeys';
 import { useSearch } from './useSearch';
@@ -47,6 +47,8 @@ export function SearchScreen() {
   const [focused, setFocused] = useState(false);
   const [opened, setOpened] = useState<SearchRow | null>(null);
   const [pick, setPick] = useState<string | null>(null);
+  // The keys stand on "Ask Rx a follow-up" (↑ ↓ past the last result).
+  const [onFollow, setOnFollow] = useState(false);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const layout = useAppLayout();
   const two = layout.columns === 2;
@@ -117,6 +119,7 @@ export function SearchScreen() {
   const chosen = two ? (picked ? (picked.kind === 'note' ? picked : null) : (rows.find((r) => r.kind === 'note') ?? null)) : opened;
   const lit = two ? (picked?.key ?? chosen?.key ?? null) : (picked?.key ?? null);
   const open = (row: SearchRow) => {
+    setOnFollow(false);
     recent.add(words);
     if (row.kind === 'question' || phone) return openAt(row);
     if (two) {
@@ -126,16 +129,24 @@ export function SearchScreen() {
     } else setOpened(row);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
+  // ↑ ↓ reach "Ask Rx a follow-up" too, as Search's last row (design P1; review L1 on PR 157): Enter opens the layer.
+  // Only under results that are shown: while a new search looks, the row is not drawn and the keys do not reach it.
+  const follows = canFollowUp(rx.thread) && words.length >= 2 && search.state === 'ready' && rows.length > 0;
+  const onRow = onFollow && follows;
+  useEffect(() => setOnFollow(false), [words, scope, rx.thread.query]);
   useResultKeys(
-    rows.map((r) => r.key),
-    lit,
-    picked?.key ?? null,
+    follows ? [...rows.map((r) => r.key), FOLLOW_UP_KEY] : rows.map((r) => r.key),
+    onRow ? FOLLOW_UP_KEY : lit,
+    onRow ? null : (picked?.key ?? null),
     {
       onMove: (k) => {
+        setOnFollow(k === FOLLOW_UP_KEY);
+        if (k === FOLLOW_UP_KEY) return;
         if (asking) rx.close();
         setPick(k);
       },
       onEnter: (k) => {
+        if (k === FOLLOW_UP_KEY) return rx.open();
         const row = rows.find((r) => r.key === k);
         if (row && two && row.kind === 'note') openAt(row);
         else if (row) open(row);
@@ -230,7 +241,7 @@ export function SearchScreen() {
             search={search}
             words={words}
             scope={scope}
-            chosen={lit}
+            chosen={onRow || (asking && two) ? null : lit}
             onRow={open}
             onMore={more}
             onRetry={retry}
@@ -240,7 +251,7 @@ export function SearchScreen() {
             }}
             onScope={setScope}
             card={<SearchRxCard rx={rx} online={online} onSource={toSource} />}
-            last={canFollowUp(rx.thread) ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} /> : null}
+            last={follows ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} onFocus={() => setOnFollow(true)} onBlur={() => setOnFollow(false)} /> : null}
           />
         )}
       </AppScreen>
