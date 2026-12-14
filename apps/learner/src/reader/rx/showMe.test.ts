@@ -158,6 +158,10 @@ describe('Show me: the picture label or video part an answer points at', () => {
     const byItself = next(at(shown('t', [mark(1, 'One')], true, clip)), true);
     expect(onMedia(byItself)).toBe(true);
     expect(stepAction(byItself)).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-echo' } } });
+    // The doctor started the part from the answer and it plays now: the step brings it into view, and does not start it again.
+    expect(stepAction(tapped, true)).toEqual({ name: 'reader.open', input: { anchor: { block: 'b-echo' } } });
+    // That is about a video only: a mark or a label is opened as ever.
+    expect(stepAction(at(shown('t', [mark(1, 'One')], false, clip)), true)).toEqual(stepAction(at(shown('t', [mark(1, 'One')], false, clip))));
     // Rx has nowhere further to go by itself.
     expect(stepsItself(byItself)).toBe(false);
   });

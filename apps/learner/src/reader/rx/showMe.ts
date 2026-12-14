@@ -148,14 +148,16 @@ export const mediaAction = (m: MediaStep): Action => (m.kind === 'label' ? light
 /**
  * What shows the step Rx is on: a mark or a label is brought into view; a part of a video plays in place when the
  * doctor took the step, and is only brought into view when Rx took it by itself (Rx never starts sound unasked).
+ * `playing`: the doctor has started this part from the answer and it plays now, so it is brought into view and not
+ * started again from its beginning.
  */
-export function stepAction(s: Show): Action | null {
+export function stepAction(s: Show, playing = false): Action | null {
   const m = markAt(s);
   if (m) return openOf(m);
   if (!onMedia(s)) return null;
   const media = s.media!;
   if (media.kind === 'label') return { name: 'reader.open', input: { anchor: { block: media.block, part: media.label } } };
-  return s.auto ? { name: 'reader.open', input: { anchor: { block: media.block } } } : playOf(media);
+  return s.auto || playing ? { name: 'reader.open', input: { anchor: { block: media.block } } } : playOf(media);
 }
 /** Rx in the turn `turn`; `auto`: by itself, not on the doctor's tap. */
 export const byRx = (turn: string, auto = false): ActionOrigin => ({ by: 'rx', turn, ...(auto ? { auto: true } : {}) });
