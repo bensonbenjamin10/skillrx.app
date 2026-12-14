@@ -3,12 +3,14 @@ import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Sheet, StatePanel, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { CheckoutNotice } from '../checkout/CheckoutNotice';
-import { noticeFor, payLine } from '../checkout/model';
+import { restoreLink } from '../checkout/restore';
+import { figuresFor, footLines, renewalLine, storeOsOf, storeWords, type PlanFigures } from '../checkout/storeWords';
+import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
 import { freeResetLabel } from './model';
 import { PlanOption } from './PlanOption';
+import { PlansAction } from './PlansAction';
 import { usePlans } from './usePlans';
 import { DueCardsButton } from '../recall/DueCardsButton';
 
@@ -25,12 +27,14 @@ interface Props {
 }
 
 /**
- * The plans (boards "Limit" on phones, "Plans, web" on tablet and web): a bottom sheet over the note on phones, a
- * centred card on wider screens (the one `Sheet`). Plans and prices come from the server. "Continue with Yearly"
- * opens web checkout (R1-09) where the server has it configured and this app can take a payment (the web); otherwise
- * the main button says "Checkout opens soon" and does nothing, and the sheet says so plainly (native, until store
- * purchase exists). A payment in progress or failed shows its state here (board "States"). At the limit, cards due
- * today are one tap away ("Do your N due cards now · free", R1-07): recall is never metered.
+ * The plans (boards "Limit" on phones, "Plans, web" on tablet and web, "Store purchase" in the apps): a bottom sheet
+ * over the note on phones, a centred card on wider screens (the one `Sheet`). Plan names and the badge come from the
+ * server. In the apps the prices are the store's own (RevenueCat's offering, R1-160 rule 1): the plans draw at once and
+ * only the prices wait, at most 4 s, then "Couldn't reach the App Store" with Try again (rule 2). The web keeps the
+ * server's prices and pays by web checkout (R1-09). With no store product or keys the main button says "Checkout opens
+ * soon" at the server's prices (rule 8). Restore purchases sits beside the leave link in the apps (rules 4 to 7). A
+ * payment or restore in progress, failed or found shows its state here (board "States"). At the limit, cards due today
+ * are one tap away ("Do your N due cards now · free", R1-07): recall is never metered.
  */
 export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
@@ -41,53 +45,78 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
     if (data && !chosen) setChosen((data.plans.find((p) => p.recommended) ?? data.plans[0])?.id ?? null);
   }, [data, chosen]);
   const wide = d.kind === 'dialog';
+  const os = storeOsOf(Platform.OS);
+  const words = storeWords(os);
   const minutes = data?.freeMinutesPerDay ?? (meter ? Math.round(meter.allowanceSeconds / 60) : null);
   const title = reason === 'limit' ? (minutes ? `That’s today’s ${minutes} free minutes` : "That’s today’s free time") : 'Plans';
   const body =
     reason === 'limit'
       ? `Your place is saved. ${freeResetLabel(meter?.resetsAt ?? null, new Date())}.`
       : `${minutes === 0 ? '' : `Free reading is ${minutes ?? 15} minutes a day. `}A plan opens everything, on every device.`;
+
+  // The store sells here: a native build with its keys, and a server that hears of store purchases.
+  const storeOn = subscribe.via === 'store' && subscribe.supported && !!data?.storeAvailable;
+  const prices = useStorePrices(open && storeOn);
+  const waiting = storeOn && (prices.load.kind === 'loading' || prices.load.kind === 'off');
+  const unreachable = storeOn && prices.load.kind === 'unreachable';
+  const storePrices = storeOn && prices.load.kind === 'prices' ? prices.load.prices : null;
+  const figures = data ? figuresFor(data.plans, storePrices ? { kind: 'store', prices: storePrices } : waiting ? { kind: 'loading' } : { kind: 'server' }) : {};
+
   const plan = data?.plans.find((p) => p.id === chosen);
-  const canBuy = subscribe.supported && !!(subscribe.via === 'store' ? data?.storeAvailable : data?.checkoutAvailable);
+  const planFigures = plan ? figures[plan.id] ?? null : null;
+  const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices : !!data?.checkoutAvailable);
   const { phase } = subscribe;
   const busy = phase.kind === 'busy';
+  const label = waiting
+    ? words.gettingPrices
+    : !canBuy
+      ? 'Checkout opens soon'
+      : busy
+        ? subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…'
+        : `Continue with ${plan?.name ?? 'a plan'}`;
+  const renewal = storePrices && plan && planFigures ? renewalLine(plan.name, plan.period, planFigures.price, os) : null;
+  const foot = waiting || unreachable ? null : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
+  const restore = subscribe.canRestore && !!data?.storeAvailable ? restoreLink(phase, os) : null;
 
   return (
     <Sheet open={open} onClose={onClose} closeLabel="Close the plans" accessibilityLabel={title}>
-      {/* The ✕ at every size (the Sheet's, round 2 A43), and one text action at the foot. */}
+      {/* The ✕ at every size (the Sheet's, round 2 A43), and the text actions at the foot. */}
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
         <Text accessibilityRole="header" style={styles.title}>{title}</Text>
         <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
-        <Plans data={data} load={load} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
+        {unreachable ? (
+          <StatePanel framed={false} title={words.unreachable.title} body={words.unreachable.body} actions={[{ label: 'Try again', onPress: prices.retry }]} />
+        ) : (
+          <Plans data={data} load={load} figures={figures} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
+        )}
         {data ? (
           <>
             {/* What a plan opens, as a checklist (never a run-on line): two columns on tablet and web, one on phones. */}
-            <View style={styles.grid} accessibilityRole="list">
-              {data.benefits.map((b) => (
-                <View key={b} style={[styles.cell, wide && styles.half]}>
-                  <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
-                  <Text style={styles.benefit}>{b}</Text>
-                </View>
-              ))}
-            </View>
-            {noticeFor(phase) ? (
-              <CheckoutNotice phase={phase} onRetry={subscribe.retry} />
-            ) : (
-              <Button
-                label={!canBuy ? 'Checkout opens soon' : busy ? (subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…') : `Continue with ${plan?.name ?? 'a plan'}`}
-                busy={busy}
-                disabled={!canBuy || !plan}
-                onPress={() => plan && subscribe.start(plan)}
-              />
+            {unreachable ? null : (
+              <View style={styles.grid} accessibilityRole="list">
+                {data.benefits.map((b) => (
+                  <View key={b} style={[styles.cell, wide && styles.half]}>
+                    <Text style={styles.tick} aria-hidden accessibilityElementsHidden importantForAccessibility="no">✓</Text>
+                    <Text style={styles.benefit}>{b}</Text>
+                  </View>
+                ))}
+              </View>
             )}
-            <Text style={styles.small}>
-              {payLine(canBuy, subscribe.via, Platform.OS)}
-            </Text>
+            <PlansAction
+              subscribe={subscribe}
+              os={os}
+              label={label}
+              canPress={canBuy && !!plan && !!planFigures && !waiting}
+              onBuy={() => plan && subscribe.start(plan)}
+              showButton={!unreachable}
+              foot={foot}
+            />
           </>
         ) : null}
         {reason === 'limit' ? <DueCardsButton open={open} onLeave={onClose} /> : null}
         <View style={styles.links}>
           {reason === 'limit' && onLeave ? <Button variant="link" label="Back to Today" onPress={onLeave} /> : <Button variant="link" label="Not now" onPress={onClose} />}
+          {restore ? <Button variant="link" label={restore.label} disabled={restore.disabled} onPress={subscribe.restore} /> : null}
         </View>
       </ScrollView>
     </Sheet>
@@ -95,7 +124,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
 }
 
 /** The plan choices, or their loading shapes, or why they did not load with Try again. */
-function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansResponse | null; load: ReturnType<typeof usePlans>['load']; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
+function Plans({ data, load, figures, chosen, wide, onChoose, onRetry }: { data: PlansResponse | null; load: ReturnType<typeof usePlans>['load']; figures: Record<string, PlanFigures | null>; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
   if (load.state === 'loading')
     return (
       <View style={wide ? styles.plansWide : styles.plans} accessibilityRole="progressbar" accessibilityLabel="Loading the plans">
@@ -114,7 +143,7 @@ function Plans({ data, load, chosen, wide, onChoose, onRetry }: { data: PlansRes
     );
   return (
     <View accessibilityRole="radiogroup" style={wide ? styles.plansWide : styles.plans}>
-      {data!.plans.map((p) => <PlanOption key={p.id} plan={p} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
+      {data!.plans.map((p) => <PlanOption key={p.id} plan={p} figures={figures[p.id] ?? null} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
     </View>
   );
 }
@@ -133,6 +162,5 @@ const styles = StyleSheet.create({
   half: { width: '50%' },
   tick: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line, color: color.teal },
   benefit: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
-  small: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted, textAlign: 'center' },
   links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: space.lg },
 });

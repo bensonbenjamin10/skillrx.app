@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from '../session/context';
 import { gateway } from './gateway';
 import { isOffline, isStorePlanActive } from './model';
+import { afterRestore } from './restore';
 import { store } from './store/store';
 
 /**
@@ -20,9 +21,16 @@ export type SubscribePhase =
   | { kind: 'busy' }
   /**
    * A payment in progress: UPI waiting for the bank (`via: 'web'`), or a store purchase the server has not heard of yet
-   * (`via: 'store'`). The app checks every few seconds; the doctor may keep reading.
+   * (`via: 'store'`), or a plan Restore purchases found that the server has not opened yet (`via: 'restore'`). The app
+   * checks every few seconds; the doctor may keep reading.
    */
-  | { kind: 'pending'; since: number; via: 'web' | 'store' }
+  | { kind: 'pending'; since: number; via: 'web' | 'store' | 'restore' }
+  /** Restore purchases is asking the store (R1-160). */
+  | { kind: 'restoring' }
+  /** The store has no SkillRx subscription on this store account. */
+  | { kind: 'restoreNothing' }
+  /** The store could not be asked; nothing was charged. */
+  | { kind: 'restoreFailed' }
   | { kind: 'failed' }
   /** The doctor's App Store or Google Play plan already renews: no web purchase on top of it. */
   | { kind: 'storeActive' }
@@ -39,6 +47,10 @@ export interface Subscribe {
   start: (plan: Pick<Plan, 'id' | 'period'>) => void;
   /** Try again (or another method) with the last plan. */
   retry: () => void;
+  /** Restore purchases is offered: a native build with the store keys set (R1-160, rule 4). */
+  canRestore: boolean;
+  /** Asks the store for this store account's plan; a found one opens once the server confirms it (rule 5). */
+  restore: () => void;
 }
 
 /**
@@ -109,6 +121,18 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     [checkStore, doctor],
   );
 
+  const restore = useCallback(() => {
+    if (!doctor || !store.supported) return setPhase({ kind: 'restoreFailed' });
+    setPhase({ kind: 'restoring' });
+    void (async () => {
+      const next = afterRestore(await store.restore(doctor.id), Date.now());
+      if (!live.current) return;
+      // Found: the server may already hold the plan (an earlier webhook, a transfer); otherwise it is checked as after a purchase.
+      if (next.kind === 'pending' && (await checkStore()) === 'paid') return;
+      if (live.current) setPhase(next.kind === 'pending' ? { ...next, since: Date.now() } : next);
+    })();
+  }, [checkStore, doctor]);
+
   const start = useCallback(
     (plan: Pick<Plan, 'id' | 'period'>) => {
       lastPlan.current = plan;
@@ -157,7 +181,7 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     let last = 0;
     const timer = setInterval(() => {
       const late = Date.now() - pendingSince > POLL_FOR_MS;
-      if (pendingVia === 'store') {
+      if (pendingVia !== 'web') {
         if (late && Date.now() - last < SLOW_POLL_MS) return;
         last = Date.now();
         return void checkStore();
@@ -174,5 +198,5 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
     if (lastPlan.current) start(lastPlan.current);
   }, [start]);
 
-  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry };
+  return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry, canRestore: store.supported, restore };
 }

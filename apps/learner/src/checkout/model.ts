@@ -53,13 +53,14 @@ export function isCheckoutScript(src: string): boolean {
 }
 
 /** What the plans show for a payment's phase (board "States"); null: nothing (a closed checkout is not an error). */
-export type NoticeKind = 'pending' | 'storePending' | 'failed' | 'storeActive' | 'otherAccount';
-export function noticeFor(phase: { kind: string; via?: 'web' | 'store' }): NoticeKind | null {
-  if (phase.kind === 'pending') return phase.via === 'store' ? 'storePending' : 'pending';
-  return phase.kind === 'failed' || phase.kind === 'storeActive' || phase.kind === 'otherAccount' ? phase.kind : null;
+export type NoticeKind = 'pending' | 'storePending' | 'failed' | 'storeActive' | 'otherAccount' | 'restoreFound' | 'restoreNothing' | 'restoreFailed';
+export function noticeFor(phase: { kind: string; via?: 'web' | 'store' | 'restore' }): NoticeKind | null {
+  if (phase.kind === 'pending') return phase.via === 'restore' ? 'restoreFound' : phase.via === 'store' ? 'storePending' : 'pending';
+  if (phase.kind === 'failed' || phase.kind === 'storeActive' || phase.kind === 'otherAccount' || phase.kind === 'restoreNothing' || phase.kind === 'restoreFailed') return phase.kind;
+  return null;
 }
 
-/** The line under the plans' button: how this device pays (R1-09; the store line awaits Benson's copy approval). */
+/** The line under the plans' button: how this device pays (R1-09; approved with the store boards, D-83). */
 export function payLine(canBuy: boolean, via: 'web' | 'store', os: string): string {
   if (!canBuy) return "Plans can’t be bought in the app yet. Your free reading carries on every day until then.";
   if (via === 'web') return 'Secure web checkout · UPI or card · the same plan works in the app';
