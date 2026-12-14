@@ -220,10 +220,14 @@ export function PartScreen({ wide }: { wide: boolean }) {
           </View>
           {finding && part ? (
             <View style={styles.find}>
-              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart, onPeek)} placeholder={`Find in ${partTitle(part)}`} />
+              <FindField ref={field} value={query}
+                onChange={(q) => {
+                  setQuery(q);
+                  setPeek(null);
+                }} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart, onPeek)} placeholder={`Find in ${partTitle(part)}`} />
               {searching ? (
                 <>
-                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} peeked={peek?.slug ?? null} onPeek={onPeek} />
+                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} peeked={two ? (peek?.slug ?? null) : null} onPeek={onPeek} />
                   <Button variant="link" label={`Search all of ${part.book.shortLabel}`} onPress={() => router.push({ pathname: '/library', params: { q: query } })} style={styles.all} />
                 </>
               ) : null}

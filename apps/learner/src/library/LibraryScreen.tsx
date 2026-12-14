@@ -154,8 +154,12 @@ export function LibraryScreen() {
         }
       >
         <View style={styles.list}>
-          <FindField ref={field} value={query} onChange={setQuery} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
-          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} peeked={peek?.slug ?? null} onPeek={onPeek} /> : null}
+          <FindField ref={field} value={query}
+                onChange={(q) => {
+                  setQuery(q);
+                  setPeek(null);
+                }} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
+          {searching ? <FindArea query={query} book={home.book!.shortLabel} parts={home.parts} find={find} chapter={chapter} onChapter={setChapter} wide={two} peeked={two ? (peek?.slug ?? null) : null} onPeek={onPeek} /> : null}
           {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
           {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
           {searching ? null : empty ? (

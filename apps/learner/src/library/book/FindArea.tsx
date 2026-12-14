@@ -28,7 +28,7 @@ export function openRow(row: FindRow, onChapter: (n: number) => void, wide = fal
   // On two columns a note found previews beside the results, and Find stays (design pass M3, board LibFindWeb).
   if (row.kind === 'note' && wide && onPeek) return onPeek(row.slug, row.part);
   // On two columns a note is chosen in its part, beside the list (rule 8).
-  if (row.kind === 'note' && wide) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
+  if (row.kind === 'note' && wide && !onPeek) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
   else if (row.kind === 'note') openNote(row.slug);
   else if (row.kind === 'chapter') onChapter(row.number);
   else if (row.kind === 'section') openPart(row.part, row.number);
