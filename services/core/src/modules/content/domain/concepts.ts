@@ -1,0 +1,137 @@
+import { type ConceptCheck, conceptSpans, sectionsOf, type Span, type TopicDocument } from '@skillrx/contracts';
+
+/**
+ * What a live note says about concepts (R1-20, ADR-0025), as rows: what it teaches (its declarations), where it links
+ * concepts, and which of its questions name one. Pure; the publish transaction writes them.
+ */
+
+/** The words around a link shown in the note's "comes up in" list. */
+export const LINE_MAX = 160;
+
+export interface HomeRow {
+  slug: string;
+  blockId: string;
+  section: string | null;
+  name: string;
+  definition: Span[];
+}
+export interface LinkRow {
+  slug: string;
+  blockId: string;
+  part: string | null;
+  /** The id of the level-1 heading whose section holds it; '' before the note's first section. */
+  sectionId: string;
+  section: string | null;
+  line: string;
+  seq: number;
+  segments: string[] | null;
+}
+export interface QuestionRow {
+  slug: string;
+  questionId: string;
+}
+export interface ConceptRows {
+  homes: HomeRow[];
+  links: LinkRow[];
+  questions: QuestionRow[];
+}
+
+/** A sign-off would make a second live home for these concepts: another live note teaches each. */
+export class ConceptTaken extends Error {
+  constructor(readonly taken: ConceptCheck['taken']) {
+    super(`concepts already taught by another live note: ${taken.map((t) => t.slug).join(', ')}`);
+  }
+}
+
+/**
+ * At most LINE_MAX characters of `text` around [from, to): the link stays in view, cut at spaces where it can, with
+ * an ellipsis where words were left out.
+ */
+export function lineAround(text: string, from0: number, to0: number): string {
+  // Squeeze runs of spaces, moving the link's offsets with them (it must stay the same words).
+  const squeeze = (x: string) => x.replace(/\s+/g, ' ');
+  const t = squeeze(text);
+  const from = squeeze(text.slice(0, from0)).length;
+  const to = from + squeeze(text.slice(from0, to0)).length;
+  if (t.length <= LINE_MAX) return t.trim();
+  const room = LINE_MAX - 2; // two ellipses at most
+  const span = Math.min(to - from, room);
+  let start = Math.max(0, Math.min(from - Math.floor((room - span) / 2), t.length - room));
+  let end = start + room;
+  if (start > 0) {
+    const space = t.indexOf(' ', start);
+    if (space !== -1 && space < from) start = space + 1;
+  }
+  if (end < t.length) {
+    const space = t.lastIndexOf(' ', end);
+    if (space > Math.max(start, to)) end = space;
+  }
+  return `${start > 0 ? '…' : ''}${t.slice(start, end).trim()}${end < t.length ? '…' : ''}`;
+}
+
+export function conceptRows(doc: TopicDocument): ConceptRows {
+  const sections = sectionsOf(doc.blocks);
+  const heading = (i: number): { id: string; text: string | null } => {
+    const b = i < 0 ? undefined : doc.blocks[i];
+    return b?.type === 'heading' ? { id: b.id, text: b.text } : { id: '', text: null };
+  };
+  const index = new Map(doc.blocks.map((b, i) => [b.id, i] as const));
+  const homes = (doc.concepts ?? []).map((c) => ({
+    slug: c.slug,
+    blockId: c.block,
+    section: heading(sections[index.get(c.block)!] ?? -1).text,
+    name: c.name,
+    definition: c.definition,
+  }));
+  const links = conceptSpans(doc).map((s, seq) => {
+    const h = heading(s.section);
+    return {
+      slug: s.slug,
+      blockId: s.blockId,
+      part: s.part,
+      sectionId: h.id,
+      section: h.text,
+      line: lineAround(s.text, s.from, s.to),
+      seq,
+      segments: doc.blocks[s.block]!.segments ?? null,
+    };
+  });
+  const questions = doc.questions.flatMap((q) => (q.concepts ?? []).map((slug) => ({ slug, questionId: q.id })));
+  return { homes, links, questions };
+}
+
+/** Where a concept is taught now (its live home), as the admin checks see it. */
+export interface LiveHomeRef {
+  slug: string;
+  topic: string;
+  title: string;
+}
+
+/**
+ * What a document does with concepts against the live notes now: `homes`, the live homes of the concepts it declares
+ * or links; `wasDeclared`, the concepts its topic's live version declares; `linkedBy`, how many other live notes link
+ * each of those.
+ */
+export function conceptCheck(doc: TopicDocument, homes: LiveHomeRef[], wasDeclared: string[], linkedBy: Map<string, number>): ConceptCheck {
+  const home = new Map(homes.map((h) => [h.slug, h] as const));
+  const declared = (doc.concepts ?? []).map((c) => c.slug);
+  const mine = new Set(declared);
+  const linked = [...new Set(conceptSpans(doc).map((s) => s.slug))].filter((s) => !mine.has(s));
+  return {
+    declared,
+    // A concept this note links whose only home is this note's live version, and which this draft gives up, has no home after it.
+    notYetDefined: linked.filter((s) => !home.has(s) || home.get(s)!.topic === doc.topic.slug),
+    taken: declared.flatMap((s) => {
+      const h = home.get(s);
+      return h && h.topic !== doc.topic.slug ? [h] : [];
+    }),
+    noLongerDeclared: wasDeclared.filter((s) => !mine.has(s)).map((slug) => ({ slug, linkedBy: linkedBy.get(slug) ?? 0 })),
+  };
+}
+
+/** The import issues for concepts another live note teaches: sign-off refuses them, at the declaration to change. */
+export const takenIssues = (doc: TopicDocument, taken: ConceptCheck['taken']): Array<{ path: string; message: string }> =>
+  taken.map((t) => ({
+    path: `concepts.${(doc.concepts ?? []).findIndex((c) => c.slug === t.slug)}.slug`,
+    message: `"${t.slug}" is already taught in "${t.title}" (${t.topic}); a concept has one home note`,
+  }));

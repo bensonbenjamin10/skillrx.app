@@ -1,4 +1,4 @@
-import { type AdminDraft, type AdminTopicSummary, type HeldPicture, type HeldVideo, type MediaHeld, pictureAssets, videoPins } from '@skillrx/contracts';
+import { type AdminDraft, type AdminTopicSummary, type ConceptCheck, type HeldPicture, type HeldVideo, type MediaHeld, pictureAssets, videoPins } from '@skillrx/contracts';
 import { z } from 'zod';
 import { type ApiCaller, callJson, seg } from '../mcp-api';
 
@@ -29,6 +29,20 @@ export const listTopics = async (api: ApiCaller) =>
 /** How a draft differs from the live version, in one line. */
 export const changeLine = (c: AdminDraft['changes']): string =>
   `${c.kept.length} kept · ${c.added.length} added · ${c.removed.length} removed`;
+
+/** What a document does with concepts (R1-20), as card facts; nothing when it neither declares nor links any. */
+export function conceptFacts(c: ConceptCheck | undefined): Array<{ label: string; value: string }> {
+  if (!c) return [];
+  const out: Array<{ label: string; value: string }> = [];
+  if (c.declared.length) out.push({ label: 'Teaches (concepts)', value: c.declared.join(', ') });
+  if (c.notYetDefined.length) out.push({ label: 'Links not yet defined', value: `${c.notYetDefined.join(', ')}: plain text until a live note teaches them` });
+  if (c.taken.length) out.push({ label: 'Cannot be signed off yet', value: c.taken.map((t) => `"${t.slug}" is already taught in ${t.title}`).join('; ') });
+  return [...out, ...conceptWarnings(c).map((value) => ({ label: 'Concepts given up', value }))];
+}
+
+/** Concepts the live version teaches and this one does not: notes linking them lose the link at sign-off. */
+export const conceptWarnings = (c: ConceptCheck | undefined): string[] =>
+  (c?.noLongerDeclared ?? []).map((g) => `"${g.slug}" is no longer taught here; ${g.linkedBy} other live note${g.linkedBy === 1 ? '' : 's'} link it and will show plain text`);
 
 /** The draft's outline: its level-1 and level-2 headings, for the card. */
 export function outline(doc: AdminDraft['draft']['document']): string[][] {
