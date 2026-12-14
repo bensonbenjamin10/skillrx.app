@@ -119,6 +119,16 @@ describe('Today offers "Resume listening from <section>" for the note she stoppe
     expect(shelf.find((n) => n.slug === B)!.placedAt!.getTime()).toBeGreaterThan(shelf.find((n) => n.slug === slug)!.placedAt!.getTime());
   });
 
+  it('she replays the read note’s opening by audio: the Library keeps how far she read, dated by the replay (PR 199 review M1)', async () => {
+    const before = (await app.get(ShelfService).shelf(id, { slugs: [B] }))[0]!;
+    expect(before.readFraction).toBeGreaterThan(0);
+    // The top of the note: its first section (this note opens with a heading, so it has no '' opening section).
+    await listenAt(B, b[0]!.id, b[0]!.sentences[0]!.id, 150_000);
+    const after = (await app.get(ShelfService).shelf(id, { slugs: [B] }))[0]!;
+    expect(after.readFraction).toBe(before.readFraction);
+    expect(after.placedAt!.getTime()).toBeGreaterThan(before.placedAt!.getTime());
+  });
+
   it('she finishes the first note by listening: its line goes, even as today’s topic', async () => {
     const last = a.at(-1)!.sentences.at(-1)!;
     let ms = 180_000;
@@ -170,5 +180,83 @@ describe('Today offers "Resume listening from <section>" for the note she stoppe
     expect((await today()).listening).toBeNull();
     // As today's topic it still is.
     expect(await app.get(ListeningTodayService).forToday(id, C)).toMatchObject({ slug: C, today: true });
+  });
+});
+
+describe('the line through GET /v1/today when the note is the topic Today offers (PR 199 review L3)', () => {
+  const D = `${slug}-d`;
+  let other = '';
+  let otherId = '';
+
+  beforeAll(async () => {
+    const r = await publish(
+      doc(D, (d) => {
+        d.topic.title = `Republished keeping the words, run ${run}`;
+        d.topic.order = 4;
+      }),
+    );
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    await settle();
+    other = await signIn(`+9188${run}`);
+    otherId = (await call('GET', '/v1/me', undefined, other)).json.id as string;
+    await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'general-medicine' }, other);
+    const done = await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Kolkata' }, other);
+    expect(done.status, JSON.stringify(done.json)).toBe(200);
+  }, 120_000);
+
+  const offered = (t: Json) => (t.session?.topic.slug ?? t.next?.slug) as string;
+  const listenTo = async (s: string) => {
+    const sections = (await manifest(other, s)).m!.sections.filter((x) => x.sentences.length);
+    const sec = sections[sections.length > 1 ? 1 : 0]!;
+    const r = await call('PUT', `/v1/learning/topics/${s}/listen-place`, { sectionId: sec.id, sentenceId: sec.sentences[0]!.id, voice: 'standard', at: iso(), sentAt: iso() }, other);
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    return sec;
+  };
+
+  it('she listens part way through the topic Today offers: GET /v1/today names it with today: true', async () => {
+    const t = (await call('GET', '/v1/today', undefined, other)).json.today as Json;
+    const x = offered(t);
+    expect(x).toBeTruthy();
+    const sec = await listenTo(x);
+    expect((await call('GET', '/v1/today', undefined, other)).json.today.listening).toMatchObject({ slug: x, sectionId: sec.id, today: true });
+  });
+
+  it('she finishes it: Today’s next topic (session or next) is the one named with today: true once she listens to it', async () => {
+    const x = offered((await call('GET', '/v1/today', undefined, other)).json.today as Json);
+    const [row] = await sql`select tv.document->'blocks' as blocks from content.topics t join content.topic_versions tv on tv.id = t.live_version_id where t.slug = ${x}`;
+    const last = (row!.blocks as Json[]).at(-1)!.id as string;
+    expect((await call('PUT', `/v1/learning/topics/${x}/position`, { blockId: last, at: iso(1_000), sentAt: iso(1_000) }, other)).status).toBe(200);
+    expect((await call('POST', `/v1/learning/topics/${x}/complete`, {}, other)).status).toBe(200);
+    const t = (await call('GET', '/v1/today', undefined, other)).json.today as Json;
+    const y = offered(t);
+    expect(y).toBeTruthy();
+    expect(y).not.toBe(x);
+    // The finished note's place is no longer offered (finished after it was saved).
+    expect(t.listening?.slug ?? null).not.toBe(x);
+    await listenTo(y);
+    expect((await call('GET', '/v1/today', undefined, other)).json.today.listening).toMatchObject({ slug: y, today: true });
+  });
+
+  it('a republish that removes her section’s heading but keeps her sentence: the same sentence, in the section it now sits in', async () => {
+    const sections = (await manifest(other, D)).m!.sections;
+    const s = sections.find((x) => x.id === 'h-writing')!;
+    const kept = s.sentences.find((x) => x.block !== 'h-writing')!;
+    const r = await call('PUT', `/v1/learning/topics/${D}/listen-place`, { sectionId: s.id, sentenceId: kept.id, voice: 'standard', at: iso(5_000), sentAt: iso(5_000) }, other);
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    const edited = doc(D, (d) => {
+      d.topic.title = `Republished keeping the words, run ${run}`;
+      d.topic.order = 4;
+      d.blocks = d.blocks.filter((x: Json) => x.id !== 'h-writing');
+    });
+    const imported = await call('POST', `${A}/import`, edited);
+    const draft = imported.status === 200 || imported.status === 201 ? imported : await call('PUT', `${A}/topics/${D}/draft`, edited);
+    expect(draft.status, JSON.stringify(draft.json)).toBe(200);
+    const p = await call('POST', `${A}/topics/${D}/publish`, { contentHash: draft.json.draft.contentHash, note: 'Checked.', acceptRemovedBlockIds: ['h-writing'] });
+    expect(p.status, JSON.stringify(p.json)).toBe(200);
+    await settle();
+    const now = (await manifest(other, D)).m!.sections.find((x) => x.sentences.some((y) => y.id === kept.id))!;
+    expect(now.id).not.toBe('h-writing');
+    const line = await app.get(ListeningTodayService).forToday(otherId, null, later(10_000));
+    expect(line).toMatchObject({ slug: D, sectionId: now.id, sectionTitle: now.title, sentenceId: kept.id });
   });
 });

@@ -94,6 +94,14 @@ describe('Today’s order of listen places (R1-25 P7, v2 L7)', () => {
     expect(todayListenOrder(many, null, [], now)).toHaveLength(TODAY_LISTEN_TRIES);
   });
 
+  it('places finished by listening go after unfinished ones, so they do not use up the tries (PR 199 review L1)', () => {
+    const heard = (topicSlug: string, days: number) => ({ topicSlug, place: place({ at: ago(days), finishedAt: ago(days) }) });
+    const places = [heard('h1', 0.1), heard('h2', 0.2), heard('h3', 0.3), at('open', 3)];
+    expect(todayListenOrder(places, null, [], now)).toEqual(['open', 'h1', 'h2']);
+    // Today's topic still leads, finished by listening or not.
+    expect(todayListenOrder(places, 'h3', [], now)).toEqual(['h3', 'open', 'h1']);
+  });
+
   it('a note finished (Finish topic) after its place was saved is left out; one finished before and listened again is kept', () => {
     const places = [at('read-after', 2), at('listened-again', 1)];
     const finished = [

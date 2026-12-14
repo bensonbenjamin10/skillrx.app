@@ -180,7 +180,9 @@ device the note's top says "Resume listening from <section>" â†’ resumes there â
   doctor who has only listened gets a reading place opened at the note's **first** block (so listening never moves
   where the reader opens, nor is a reading place at the end by itself), dated the **epoch** (PR 195 review L5, fixed in
   P7), so any real reading save wins over it, even one made offline on another device before the listen save and
-  synced after it. The Library's shelf reads listen places (below), so a note only listened to is not sorted last.
+  synced after it. So for a note she has only listened to, the note state's `position.at` is
+  `1970-01-01T00:00:00.000Z` (PR 199 review L5). It is sent as is, not as `position: null`: the reader opens at
+  `position.blockId` (with reach), and no client reads `position.at`. A client must not show it as a date. The Library's shelf reads listen places (below), so a note only listened to is not sorted last.
 - **Resume.** The note state's `listening`: the stored place, with its section's title; null when there is none, or
   it is finished on the last sentence or in an older version (she listened that note to its end). A finished place
   moved back by a replay in the same version resumes there. A sentence a republish removed falls back to its
@@ -189,13 +191,19 @@ device the note's top says "Resume listening from <section>" â†’ resumes there â
 - **Today's line** (R1-25 P7, v2 L7): `ListeningTodayService.forToday(doctorId, todaySlug, now, finished?)`, exported
   for path's Today (path.md, Resume listening on Today): today's topic's place first, else the latest of the last 7
   days (`domain/listen-place.ts` `todayListenOrder`, pure), skipping a note finished (Finish topic) after the place was
-  saved; at most `TODAY_LISTEN_TRIES` (3) scripts read, and the first that still resumes (`resumeOf`, the same rule as
-  the note state) is the line, with the note's title (content's outline now carries it). A note not live has no
-  outline and is passed over.
-- **The shelf** (`ShelfService`, R1-36) reads listen places too (P7, review L5): each note stands at the later of its
-  reading place and its listen place (`domain/shelf.ts` `latestPlaces`); a listen place stands at its section's
-  heading block (a Listen section id is that block's id; the opening is the note's first block), so a note listened
-  far through reads as far through, never further than her section, and `placedAt` is when she listened.
+  saved; unfinished places before places finished by listening (PR 199 review L1); at most `TODAY_LISTEN_TRIES` (3)
+  scripts read (through content's `ListenOutlineService.reader`, which reads the doctor's depth once), and the first
+  that still resumes (`resumeOf`, the same rule as the note state) is the line, with the note's title (content's
+  outline now carries it). A note not live has no outline and is passed over. A note whose script throws (wrong shape,
+  failed read) is logged `LEARNING_TODAY_LISTEN_FAILED` with its slug and passed over (PR 199 review M2).
+- **The shelf** (`ShelfService`, R1-36) reads listen places too (P7, review L5): each note is dated by the later of
+  its reading place and its listen place, and measured by the further of the two that the live version still has
+  (`domain/shelf.ts` `latestPlaces` and `furthestFacts`; PR 199 review M1: content's `noteFacts` is asked once per
+  place, still one query). A listen place stands at its section's heading block (a Listen section id is that block's
+  id; the opening is the note's first block and adds nothing), so a note listened far through reads as far through,
+  never further than her section; a replay of the opening or an earlier section never takes back how far she read;
+  a listen place on a heading a republish removed falls back to the reading place; `placedAt` is when she last read
+  or listened.
 - **The end (v2 L6).** `finished: true` is kept as `finished_at` only when the sentence is the last thing the doctor
   hears in her variant (a sentence or one of our lines) **and** the server's reach after the save is at or past its
   block; otherwise the place is saved without it (logged `LEARNING_LISTEN_END_NOT_ACCEPTED`). **Once kept, the end
