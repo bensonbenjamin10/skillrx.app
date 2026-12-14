@@ -58,7 +58,7 @@ export const WeeksSaid = z.discriminatedUnion('kind', [
   /**
    * Too many requests this minute, or the day's `WEEKS_SAY_PER_DAY` are used (`today`). `note`: "Your plan hasn't
    * changed." `retryAfterSeconds` is the soonest another try is worth making; with `today` the line says when
-   * ("try again tomorrow": her reading day turns at 4 am) and the app shows no countdown.
+   * ("type again tomorrow": her reading day turns at 4 am) and the app shows no countdown.
    */
   z.object({ kind: z.literal('busy'), today: z.boolean(), line: z.string(), note: z.string(), retryAfterSeconds: z.number().int().positive() }),
   /** Rx did not answer, or what it answered could not be read. What she typed stays in the app. */

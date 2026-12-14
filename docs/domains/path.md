@@ -651,10 +651,12 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   connected admin, with the real model and the admin's own plan and day's count.
 - KNOWN LIMITS:
   - Words not on a board (the boards settle "Which nights?", the exam date's line and the one-subject line): "How
-    long on those days?" and its variants, the goal lines for the stage and the everyday time and for an exam with
-    no month, `cannot` for `other`, `outsideWindow` (with "I can only change tomorrow now." and "There is no day
-    left to change before your exam.") and `tooMany`, and the day's-limit line. They go to the design
-    thread with the composer's design pass.
+    long on those days?" and its variants, the goal lines for the stage and the daily time and for an exam with no
+    month, `cannot` for `other`, `outsideWindow` (with "I can only change tomorrow now." and "There is no day left
+    to change before your exam.") and `tooMany`, and the day's-limit line. The design thread read them on 14 Dec
+    2026 and passed them, with two changed at its word ("Your daily time is part of your goal…", as the app names
+    it everywhere; "Pick from the choices, or type again tomorrow.", since she sees choices, not questions). Its
+    readings, not Benson's.
   - A repeating wish ("weekends") is read four weeks ahead, not to the exam.
   - The minute's limit is per process: with several replicas a doctor could pass it by as many times. The day's
     count is the bound that holds.
@@ -663,7 +665,7 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   - Speech is not here: the app sends text. Voice is a later slice (R1 slice 6).
   - "I can put neurology first" lowers the first letter of a subject's title; a title that opens with a person's
     name ("Parkinson's disease") would be lowered too. Subjects are the book's parts, none of which does.
-  - `retryAfterSeconds` for the day's limit is an hour, not the time to 4 am: the line says "try again tomorrow"
+  - `retryAfterSeconds` for the day's limit is an hour, not the time to 4 am: the line says "type again tomorrow"
     and the app shows no countdown.
   - Her plan is laid before the limits are looked at, so a busy answer still costs a reading of the plan (no more
     than a preview costs); the model is what the limits guard.

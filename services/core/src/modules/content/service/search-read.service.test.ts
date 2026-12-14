@@ -6,7 +6,7 @@ import { SearchReadService } from './search-read.service';
 const hit = (key: string, topicSlug: string) => ({ key, topicSlug, topicTitle: 'T', chapterNumber: 1, chapterTitle: 'C', kind: 'block' as const, anchorId: key, part: null, blockType: 'text', section: null, text: 'x', pageFrom: null, bookShortLabel: 'B' });
 const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, whole: true, embedModel: 'm', rank: 1 });
 const mn = (key: string, topicSlug = 'a'): MeaningRow => ({ ...hit(key, topicSlug), distance: 0.3 });
-const reads = (keyword: () => Promise<KeywordRow[]>, meaning: () => Promise<MeaningRow[]>): SearchReads => ({ bookTitle: async () => null, quick: async () => [], keyword, meaning });
+const reads = (keyword: () => Promise<KeywordRow[]>, meaning: () => Promise<MeaningRow[]>, blockTitles: SearchReads['blockTitles'] = async () => new Map()): SearchReads => ({ bookTitle: async () => null, quick: async () => [], keyword, meaning, blockTitles });
 const down = async () => {
   throw new SearchLegFailed('down');
 };
@@ -87,6 +87,7 @@ describe('inside what a doctor saved (R1-22)', () => {
       quick: async () => [],
       keyword: (_s, kind, _q, _l, within) => (asked.push(['keyword', kind, within]), keyword[kind]()),
       meaning: (_s, kind, _v, _m, _f, _l, within) => (asked.push(['meaning', kind, within]), meaning[kind]()),
+      blockTitles: async () => new Map(),
     };
     return { asked, s: new SearchReadService(r) };
   };
@@ -145,3 +146,46 @@ describe('inside what a doctor saved (R1-22)', () => {
   });
 });
 
+describe('a callout’s own title on a note hit (design pass on the Search screen, 14 Dec 2026)', () => {
+  const trap = (key: string, text: string, topic = 'a'): KeywordRow => ({ ...kw(key, topic), blockType: 'trap', text });
+  const TITLE = 'Still’s is a diagnosis of exclusion';
+  const first = { preview: true, offset: 0 };
+
+  it('the title is sent apart, with her words marked in it, and the passage is cut from the callout’s body', async () => {
+    const asked: unknown[] = [];
+    const s = new SearchReadService(
+      reads(
+        async () => [trap('t1', `${TITLE}: Very high ferritin supports it but does not prove it.`), kw('p1'), trap('t2', 'A trap with no title of its own.', 'b')],
+        async () => [],
+        async (blocks) => (asked.push(blocks), new Map([['a:t1', TITLE]])),
+      ),
+    );
+    const out = await s.notes(scope, 'ferritin exclusion', Promise.resolve(null), first);
+    // Only the callouts among the rows shown are asked about, in one read.
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toEqual(expect.arrayContaining([{ slug: 'a', block: 't1' }, { slug: 'b', block: 't2' }]));
+    expect(asked[0]).toHaveLength(2);
+    const [one, plain, untitled] = ['t1', 'p1', 't2'].map((b) => out.items.find((i) => i.anchor.block === b));
+    expect(one!.blockTitle).toEqual({ text: TITLE, matches: [[26, 35]] });
+    expect([one!.excerpt, one!.matches]).toEqual(['Very high ferritin supports it but does not prove it.', [[10, 18]]]);
+    // A plain passage, and a callout with no title, keep their section's name: null.
+    expect([plain!.blockTitle, untitled!.blockTitle, untitled!.excerpt]).toEqual([null, null, 'A trap with no title of its own.']);
+  });
+
+  it('a later passage of a long callout keeps its words and still carries the title; no callout shown asks nothing', async () => {
+    let calls = 0;
+    const titles = async () => (calls++, new Map([['a:t1', TITLE]]));
+    const later = await new SearchReadService(reads(async () => [trap('t1', 'so the fever chart alone is never enough.')], async () => [], titles)).notes(scope, 'fever', Promise.resolve(null), first);
+    expect([later.items[0]!.blockTitle?.text, later.items[0]!.excerpt]).toEqual([TITLE, 'so the fever chart alone is never enough.']);
+    await new SearchReadService(reads(async () => [kw('p1')], async () => [], titles)).notes(scope, 'x', Promise.resolve(null), first);
+    expect(calls).toBe(1);
+  });
+
+  it('a read of the titles that fails costs only the titles; inside Saved the title is sent too', async () => {
+    const rows = async () => [trap('t1', `${TITLE}: Very high ferritin.`)];
+    const failed = await new SearchReadService(reads(rows, async () => [], down)).notes(scope, 'ferritin', Promise.resolve(null), first);
+    expect(failed).toMatchObject({ state: 'ok', items: [{ blockTitle: null, excerpt: `${TITLE}: Very high ferritin.` }] });
+    const saved = await new SearchReadService(reads(rows, async () => [], async () => new Map([['a:t1', TITLE]]))).saved(scope, 'ferritin', Promise.resolve(null), 0, { sections: [{ slug: 'a', id: '' }], questions: [] });
+    expect(saved.items[0]).toMatchObject({ kind: 'note', blockTitle: { text: TITLE }, excerpt: 'Very high ferritin.' });
+  });
+});
