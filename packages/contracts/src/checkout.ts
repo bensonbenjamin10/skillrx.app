@@ -26,6 +26,16 @@ export const Entitlement = z.object({
    * which is paid once per period, and for a cancelled one (open until `periodEnd`).
    */
   willRenew: z.boolean(),
+  /**
+   * Which store bills the plan (Me's "Your plan" row, D-83): null for a web plan or a grant, and for a store plan
+   * bought before the store was recorded. The server always sends it (R1-180); optional only for older builds' types.
+   */
+  store: z.enum(['app_store', 'play_store']).nullable().optional(),
+  /**
+   * The last moment that is paid for. Unlike `periodEnd` (the open plan's own end), plans queued one after another
+   * are one answer, with the last one's end, as on the delete screen. Null with no plan. Always sent (R1-180).
+   */
+  paidUntil: z.iso.datetime().nullable().optional(),
 });
 export type Entitlement = z.infer<typeof Entitlement>;
 

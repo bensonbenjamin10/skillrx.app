@@ -3,6 +3,7 @@ import type { CheckoutResponse, CheckoutStatusResponse, Entitlement, Entitlement
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { DirectoryService } from '../../identity';
+import { accountPlan } from '../domain/account-plan';
 import { ENTITLEMENTS, type Applied, type Entitlements, type RecordedEvent, type StoredCheckout, type WebGrant } from '../repository/entitlements';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { PAYMENTS, type GatewayPayment, type PaymentsPort } from './payments';
@@ -173,8 +174,20 @@ export class CheckoutService {
 
   private async current(doctorId: string, now: Date): Promise<Entitlement> {
     const e = await this.store.active(doctorId, now);
-    if (!e) return { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false };
+    if (!e) return { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false, store: null, paidUntil: null };
     const name = this.config.plans.find((p) => p.id === e.plan)?.name ?? null;
-    return { active: true, plan: e.plan, planName: name, periodEnd: e.periodEnd.toISOString(), source: e.source, willRenew: e.willRenew };
+    // The store and the paid-ahead end, read the way the delete screen reads them (one rule for both screens).
+    const ahead = accountPlan(await this.store.paidAhead(doctorId, now), now);
+    return {
+      active: true,
+      plan: e.plan,
+      planName: name,
+      periodEnd: e.periodEnd.toISOString(),
+      source: e.source,
+      willRenew: e.willRenew,
+      // Only when both reads name the same kind of plan; otherwise the open plan's own facts stand.
+      store: e.source === 'store' && ahead?.source === 'store' ? ahead.store : null,
+      paidUntil: (ahead?.source === e.source ? ahead.paidUntil : e.periodEnd).toISOString(),
+    };
   }
 }

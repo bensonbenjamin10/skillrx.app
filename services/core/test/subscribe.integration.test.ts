@@ -16,7 +16,6 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH';
-
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const RC = 'rc-test-secret';
 const run = String(Date.now()).slice(-8);
@@ -125,7 +124,7 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
 
   it('sees checkout open and no plan; checkout and the webhooks need their own credentials', async () => {
     expect((await call('GET', '/v1/plans')).json).toMatchObject({ checkoutAvailable: true, storeAvailable: true });
-    expect(await entitlement()).toEqual({ entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false }, pending: false });
+    expect(await entitlement()).toEqual({ entitlement: { active: false, plan: null, planName: null, periodEnd: null, source: null, willRenew: false, store: null, paidUntil: null }, pending: false });
     expect((await call('POST', '/v1/billing/checkout', { planId: 'yearly' }, '')).status).toBe(401);
     expect((await call('POST', '/v1/billing/checkout', { planId: 'lifetime' })).status).toBe(404);
   });
@@ -152,7 +151,7 @@ describe('a free doctor at the limit subscribes on the web, and the reader opens
   it('a valid signature grants Yearly at once; the meter is unlimited and the place past the stop is accepted', async () => {
     const r = await call('POST', '/v1/billing/checkout/verify', { orderId: order.orderId, paymentId: order.dev.paymentId, signature: order.dev.signature });
     expect(r.status).toBe(200);
-    expect(r.json.entitlement).toMatchObject({ active: true, plan: 'yearly', planName: 'Yearly', source: 'web', willRenew: false });
+    expect(r.json.entitlement).toMatchObject({ active: true, plan: 'yearly', planName: 'Yearly', source: 'web', willRenew: false, store: null, paidUntil: r.json.entitlement.periodEnd });
     const days = (new Date(r.json.entitlement.periodEnd).getTime() - Date.now()) / DAY;
     expect(days).toBeGreaterThan(364);
     expect(days).toBeLessThan(367);
@@ -272,8 +271,9 @@ describe('store purchases arrive by the RevenueCat webhook', () => {
   });
 
   it('a purchase grants; a renewal extends; a redelivery changes nothing', async () => {
-    expect(await storeHook('INITIAL_PURCHASE', storeId, { expiration_at_ms: t(30), event_timestamp_ms: t(0) })).toBe(200);
-    expect((await entitlement(store)).entitlement).toMatchObject({ active: true, plan: 'monthly', source: 'store', willRenew: true });
+    expect(await storeHook('INITIAL_PURCHASE', storeId, { expiration_at_ms: t(30), event_timestamp_ms: t(0), store: 'PLAY_STORE' })).toBe(200);
+    const bought = (await entitlement(store)).entitlement; // R1-180: the store and the paid end, for Me's "Your plan" row
+    expect(bought).toMatchObject({ active: true, plan: 'monthly', source: 'store', willRenew: true, store: 'play_store', paidUntil: bought.periodEnd });
     const id = randomUUID();
     expect(await storeHook('RENEWAL', storeId, { id, expiration_at_ms: t(60), event_timestamp_ms: t(0) + 1000 })).toBe(200);
     const end = (await entitlement(store)).entitlement.periodEnd as string;
