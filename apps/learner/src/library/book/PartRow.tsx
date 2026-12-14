@@ -16,12 +16,12 @@ export function PartRow({ number, title, counts, show, tag, onPress }: { number:
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Part ${number}, ${title}. ${line}${tagText ? `. ${tagText}` : ''}.`}
+      accessibilityLabel={`${number > 0 ? `Part ${number}, ` : ''}${title}. ${line}${tagText ? `. ${tagText}` : ''}.`}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={styles.tile}>
-        <Text style={styles.number}>{number}</Text>
+        <Text style={styles.number}>{number > 0 ? number : '–'}</Text>
       </View>
       <View style={styles.words}>
         <Text style={styles.title} numberOfLines={2}>{title}</Text>

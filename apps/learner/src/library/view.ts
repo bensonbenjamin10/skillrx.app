@@ -91,7 +91,7 @@ export function previewOf(n: LibraryNote, part: string | null): { kicker: string
 }
 
 /** No notes are published for the doctor's subject yet (board "No notes in your subject yet"). */
-export function comingCopy(l: Library): { title: string; body: string; action: string | null } {
+export function comingCopy(l: Pick<Library, 'subject' | 'elsewhere'>): { title: string; body: string; action: string | null } {
   const meanwhile = l.elsewhere ? ` ${l.elsewhere.name} notes are open to you meanwhile.` : '';
   return {
     title: 'Your notes are on the way',

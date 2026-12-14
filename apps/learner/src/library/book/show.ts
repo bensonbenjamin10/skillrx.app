@@ -91,3 +91,42 @@ export function noteMeta(n: LibraryNoteRow): string {
   if (n.state === 'continue') return `${ch} · Continue · ${n.minutesLeft ?? n.minutes} min left`;
   return n.checks > 0 ? `${ch} · ${n.minutes} min · ${plural(n.checks, 'check')}` : `${ch} · ${n.minutes} min`;
 }
+
+/** What a screen reader hears for a note row: its title, the meta line said as words, and High yield when tagged. */
+export function noteLabel(n: LibraryNoteRow, tagged: boolean): string {
+  return `${n.title}. ${noteMeta(n).replace(/^Ch /, 'Chapter ').replace(/ · /g, ', ')}${tagged ? ', high yield' : ''}.`;
+}
+
+const pagesOf = (p: { from: number; to: number | null }): string => (p.to === p.from ? `p ${p.from}` : p.to === null ? `pp ${p.from}–` : `pp ${p.from}–${p.to}`);
+
+/** "Part 5 · Section 2 · Ch 139 · pp 1110–1116" over a chapter's card (part 0 and a part with no sections say less). */
+export function chapterKicker(part: number, c: { number: number; section: number | null; pages: { from: number; to: number | null } }): string {
+  return [part > 0 ? `Part ${part}` : null, c.section !== null ? `Section ${c.section}` : null, `Ch ${c.number}`, pagesOf(c.pages)].filter(Boolean).join(' · ');
+}
+
+/** "Ch 138, the chapter before · about 12 min". */
+export function nearestLine(chapter: number, n: { chapter: number; minutes: number }): string {
+  const where = n.chapter === chapter - 1 ? `Ch ${n.chapter}, the chapter before` : n.chapter === chapter + 1 ? `Ch ${n.chapter}, the chapter after` : `Ch ${n.chapter}`;
+  return `${where} · about ${n.minutes} min`;
+}
+
+/** A part's printed name; part 0 is the chapters that sit in no part. */
+export const partTitle = (p: { title: string | null }): string => p.title ?? 'Other chapters';
+
+/** "12 of 64 notes read · notes for 52 of 117 chapters"; a part with no notes: "2 chapters · notes on the way". */
+export function partHeadLine(c: LibraryCounts): string {
+  if (c.notes === 0) return `${plural(c.chapters, 'chapter')} · notes on the way`;
+  const all = c.chaptersWithNotes === c.chapters ? `notes for all ${plural(c.chapters, 'chapter')}` : `notes for ${c.chaptersWithNotes} of ${plural(c.chapters, 'chapter')}`;
+  return `${c.read} of ${plural(c.notes, 'note')} read · ${all}`;
+}
+
+/** The Continue card's line on Home: "7 min left · Part 9 · Ch 310". */
+export function continueText(n: LibraryNoteRow): string {
+  const where = [n.part > 0 ? `Part ${n.part}` : null, `Ch ${n.chapter.number}`].filter(Boolean).join(' · ');
+  return n.minutesLeft !== null ? `${n.minutesLeft} min left · ${where}` : where;
+}
+
+/** "Parts 1, 3 and 18 · none to read": Home's parts a filter empties, joined into one line (rule 6). */
+export function emptyParts(numbers: number[], s: Show): string {
+  return emptySections(numbers, s).replace(/^Sections? /, numbers.length === 1 ? 'Part ' : 'Parts ');
+}

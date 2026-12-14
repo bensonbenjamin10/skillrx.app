@@ -1,41 +1,68 @@
-import { color, font, radius, space, type } from '@skillrx/tokens';
-import { AppScreen, Button, StatusStrip, useAppLayout } from '@skillrx/ui';
-import { Redirect, router } from 'expo-router';
-import { useState } from 'react';
-import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
+import { color, font, space, type } from '@skillrx/tokens';
+import { AppScreen, Button, StatePanel, StatusStrip, useAppLayout } from '@skillrx/ui';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { TabHead } from '../nav/TabHead';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
 import { useAppChrome } from '../today/useAppChrome';
+import { filterEmpty } from './book/empty';
+import { FindArea, openRow } from './book/FindArea';
+import { FindField } from './book/FindField';
+import { findBlocks } from './book/findView';
+import { HomeParts } from './book/HomeParts';
+import { showFrom, showParams } from './book/params';
+import { ShowChips } from './book/ShowChips';
+import { continueText, countOf, homeEyebrow, homeTally, type Show } from './book/show';
+import { useLibraryHome } from './book/useBook';
+import { useFind } from './book/useFind';
 import { ContinueCard } from './ContinueCard';
 import { LibraryStates } from './LibraryStates';
-import { NotePreview } from './NotePreview';
-import { PartList } from './PartList';
-import { useLibrary } from './useLibrary';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
-import { BACK_TO_OWN, findNote, firstPreview, headerLine, meanwhileLine, partOf } from './view';
+import { BACK_TO_OWN, meanwhileLine } from './view';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
 /**
- * The Library (boards Library*, R1-36): the doctor's textbook as its live notes, grouped by the book's parts, each with
- * where they stand in it, and the note to carry on with on top. On one column (phone, an upright tablet) a tap opens
- * the note; where the window has two columns the list scrolls beside a preview of the chosen note that stays in view
- * (the frame's two panes), and the preview, or a second press of the chosen row, opens it. A subject with no notes yet
- * says so and offers the one that has some; that subject is remembered while the app runs, with a way back. Every
- * state and number is the server's.
+ * The Library at full-book scale, Home (boards LibHomePhone, LibHomeHighYieldPhone, LibHomePortrait, LibStates; rules 1,
+ * 2, 6 and 8): the book's numbered parts with how much of each is read, the note to carry on with on top, and the Show
+ * chips (the parts re-count under a filter, which is the page's URL and comes with the doctor into a part). A subject
+ * with no notes yet says so and offers the one that has some; that subject is remembered while the app runs, with a
+ * way back. Every number is the server's.
  */
 export function LibraryScreen() {
-  // Null: the doctor's own subject; set when they open another subject's notes meanwhile.
   const [subject, setSubject] = useMeanwhileSubject();
-  const { load, retry, refresh, refreshing, stale } = useLibrary(subject?.id ?? null);
+  const { load, retry, refresh, refreshing, stale } = useLibraryHome(subject?.id ?? null);
   const online = useOnline();
   const layout = useAppLayout();
-  const [picked, setPicked] = useState<string | null>(null);
+  const show = showFrom(useLocalSearchParams<{ show?: string; hy?: string }>());
   const name = load.state === 'ready' ? load.data.name : null;
-  // A saved goal switch may change the subject: back to the doctor's own Library, loaded again.
+  const [query, setQuery] = useState('');
+  const [finding, setFinding] = useState(false);
+  const [chapter, setChapter] = useState<number | null>(null);
+  const field = useRef<ComponentRef<typeof TextInput>>(null);
+  const loaded = load.state === 'ready' ? load.data.home : null;
+  const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null);
+  // Web: "/" focuses Find (rule 9).
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    type Key = { key: string; preventDefault: () => void };
+    type Doc = { addEventListener(t: 'keydown', f: (e: Key) => void): void; removeEventListener(t: 'keydown', f: (e: Key) => void): void; activeElement?: { tagName?: string } };
+    const doc = (globalThis as { document?: Doc }).document;
+    if (!doc) return;
+    const on = (e: Key) => {
+      const tag = doc.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        field.current?.focus();
+      }
+    };
+    doc.addEventListener('keydown', on);
+    return () => doc.removeEventListener('keydown', on);
+  }, []);
   const { nav, sheets } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
@@ -43,26 +70,26 @@ export function LibraryScreen() {
   useTabBack();
   usePageTitle('Library');
 
-  const library = load.state === 'ready' ? load.data.library : null;
+  const data = load.state === 'ready' ? load.data : null;
   // Onboarding is not finished: Today decides where the doctor goes.
-  if (load.state === 'ready' && !library) return <Redirect href="/today" />;
-
+  if (data && !data.home) return <Redirect href="/today" />;
+  const home = data?.home?.book ? data.home : null;
   const toOwn = subject ? () => setSubject(null) : undefined;
-  const listed = library?.book ? library : null;
-  const strip = !listed ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
+  const setShow = (s: Show) => router.setParams({ show: undefined, hy: undefined, ...showParams(s) });
+  const toPart = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
+  const strip = !home ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
+
   const header = (
     <View style={styles.header}>
       {strip ? <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} /> : null}
       <TabHead>
         <View style={styles.head}>
-          <Text accessibilityRole="header" aria-level={1} style={styles.title}>Library</Text>
-          {listed ? <Text style={styles.sub}>{headerLine(listed, layout.layoutClass === 'phone')}</Text> : null}
-          {/* The book's line, as a shape while loading, and its room in every other state (a failure, notes on the way), so the first card never moves. */}
-          {listed ? null : <View style={load.state === 'loading' ? styles.subBone : styles.subRoom} />}
-          {/* In a subject opened meanwhile, in every state: the line stands while its list loads, so the list never drops under it. */}
+          <Text accessibilityRole="header" aria-level={1} style={styles.title}>
+            Library
+          </Text>
           {subject && toOwn ? (
             <View style={styles.meanwhile}>
-              <Text style={styles.sub}>{meanwhileLine(listed?.subject.name ?? subject.name)}</Text>
+              <Text style={styles.sub}>{meanwhileLine(home?.subject.name ?? subject.name)}</Text>
               <Button variant="link" label={BACK_TO_OWN} onPress={toOwn} style={styles.back} />
             </View>
           ) : null}
@@ -70,44 +97,64 @@ export function LibraryScreen() {
       </TabHead>
     </View>
   );
-  if (!listed)
+
+  if (!home) {
+    const coming = data?.home ?? undefined;
     return (
       <>
         <AppScreen nav={nav} header={header}>
           <LibraryStates
             failure={load.state === 'failed' ? load.failure : null}
             onRetry={retry}
-            coming={library ?? undefined}
-            onElsewhere={library?.elsewhere ? () => setSubject({ id: library.elsewhere!.id, name: library.elsewhere!.name }) : undefined}
+            coming={coming}
+            onElsewhere={coming?.elsewhere ? () => setSubject({ id: coming.elsewhere!.id, name: coming.elsewhere!.name }) : undefined}
           />
         </AppScreen>
         {sheets}
       </>
     );
+  }
 
-  const two = layout.columns === 2;
-  const carryOn = findNote(listed, listed.continue);
-  const shown = two ? (findNote(listed, picked) ?? findNote(listed, firstPreview(listed))) : null;
-  // Beside the pane a row chooses what it shows, and says so aloud; the chosen row pressed again opens the note.
-  const choose = (slug: string) => {
-    if (slug === shown?.slug) return open(slug);
-    setPicked(slug);
-    const chosen = findNote(listed, slug);
-    if (chosen && Platform.OS !== 'web') AccessibilityInfo.announceForAccessibility(`Showing ${chosen.title} beside the list`);
+  const wide = layout.layoutClass !== 'phone';
+  const c = home.counts;
+  const cancel = () => {
+    setQuery('');
+    setFinding(false);
+    field.current?.blur();
   };
-  // The sheets sit outside the frame: the frame's panes change with the window, and an open sheet must not start again.
+  const submit = () => {
+    const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), null).find((b) => b.kind === 'row') : undefined;
+    if (first?.kind === 'row') openRow(first.row, setChapter);
+  };
+  const searching = query.trim().length > 0;
+  const matching = home.parts.filter((p) => countOf(p.counts, show) > 0).length;
+  const empty = filterEmpty(c, show, null, null, !!home.today);
+  const carry = home.continue;
   return (
     <>
-      <AppScreen
-        nav={nav}
-        header={header}
-        aside={shown ? <NotePreview note={shown} part={partOf(listed, shown.slug)} onOpen={() => open(shown.slug)} /> : undefined}
-        refreshing={refreshing}
-        onRefresh={refresh}
-      >
+      <AppScreen nav={nav} header={header} refreshing={refreshing} onRefresh={refresh}>
         <View style={styles.list}>
-          {carryOn ? <ContinueCard note={carryOn} library={listed} onPress={() => open(carryOn.slug)} /> : null}
-          <PartList library={listed} selected={two ? (shown?.slug ?? null) : undefined} onNote={two ? choose : open} />
+          <FindField ref={field} value={query} onChange={setQuery} active={finding || searching} onFocus={() => setFinding(true)} onCancel={cancel} onSubmit={submit} placeholder="Find a chapter, topic or number" />
+          {searching ? <FindArea query={query} book={home.book!.shortLabel} home={home} find={find} chapter={chapter} onChapter={setChapter} /> : null}
+          {searching ? null : carry ? <ContinueCard title={carry.title} line={continueText(carry)} onPress={() => open(carry.slug)} /> : null}
+          {searching ? null : <ShowChips show={show} onShow={setShow} counts={wide ? c : undefined} />}
+          {searching ? null : empty ? (
+            <StatePanel
+              level={2}
+              announce="status"
+              title={empty.title}
+              body={empty.body ?? undefined}
+              actions={[{ label: empty.action.label, onPress: () => (empty.action.today && home.today ? open(home.today.slug) : setShow(empty.action.show)), kind: 'secondary' }]}
+            />
+          ) : (
+            <View style={styles.parts}>
+              <View style={styles.eyebrowRow}>
+                <Text style={styles.eyebrow}>{homeEyebrow(home.book!.shortLabel, home.parts.length, matching, show).toUpperCase()}</Text>
+                <Text style={styles.tally}>{homeTally(c, show)}</Text>
+              </View>
+              <HomeParts home={home} show={show} onPart={toPart} />
+            </View>
+          )}
         </View>
       </AppScreen>
       {sheets}
@@ -120,11 +167,11 @@ const styles = StyleSheet.create({
   head: { gap: space.xs },
   title: { fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   sub: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },
-  subBone: { height: 14, width: '60%', marginVertical: (type.label.line - 14) / 2, borderRadius: radius.xs, backgroundColor: color.skeleton },
-  subRoom: { height: type.label.line },
-  // The line and its link sit on one row where there is room, and stack on a phone.
   meanwhile: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
-  // The link's words line up with the text above it (the link pads its sides for its touch target).
-  back: { marginLeft: -space.sm },
+  back: { marginLeft: -space.xs * 2 },
   list: { gap: space.lg },
+  parts: { gap: space.sm },
+  eyebrowRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md },
+  eyebrow: { flexShrink: 1, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, letterSpacing: 0.6, color: color.tealText },
+  tally: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, color: color.muted },
 });
