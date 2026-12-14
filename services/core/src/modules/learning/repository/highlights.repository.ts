@@ -13,10 +13,12 @@ export const HIGHLIGHT_LOCK = 2401;
 /** How long the record of a call that was not undone is kept: long past any retry of it. */
 export const BATCH_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
 
-/** The origin was checked by the contract (and by a check constraint) before it was written. */
+/** The origin, style and colour were checked by the contract (and by check constraints) before they were written. */
 const toHighlight = ({ rangeStart, rangeEnd, ...r }: typeof highlights.$inferSelect): StoredHighlight => ({
   ...r,
   origin: r.origin as StoredHighlight['origin'],
+  style: r.style as StoredHighlight['style'],
+  colour: r.colour as StoredHighlight['colour'],
   range: rangeStart !== null && rangeEnd !== null ? [rangeStart, rangeEnd] : null,
 });
 const toBatch = (r: typeof highlightBatches.$inferSelect): StoredBatch => ({ ...r, outcome: r.outcome as MarkOutcome[] | null });
@@ -79,11 +81,16 @@ export class DrizzleHighlights implements Highlights {
       const [mine] = await tx.insert(highlightBatches).values({ id: b.id, doctorId: b.doctorId, topicSlug: b.topicSlug, bodyHash: b.bodyHash, outcome: [], createdAt: now }).onConflictDoNothing({ target: highlightBatches.id }).returning({ id: highlightBatches.id });
       if (!mine) return { kind: 'conflict' };
       const room = b.max - existing.filter((h) => !b.unfit?.has(h.id)).length;
-      const judged = b.now ? judge(b.marks, b.now, existing, room) : b.marks.map((m) => ({ n: m.n, reason: 'noteChanged' as const }));
+      // The app's ids already used, by anyone (R1-24a): such a mark is not written under another highlight's id.
+      const asked = b.marks.flatMap((m) => (m.id ? [m.id] : []));
+      const taken = new Set(asked.length ? (await tx.select({ id: highlights.id }).from(highlights).where(inArray(highlights.id, asked))).map((r) => r.id) : []);
+      const judged = b.now ? judge(b.marks, b.now, existing, room, taken) : b.marks.map((m) => ({ n: m.n, reason: 'noteChanged' as const }));
       const adds = judged.flatMap((j) => ('add' in j ? [j.add] : []));
       const replaced = adds.flatMap((a) => (a.replaces ? [a.replaces] : []));
       if (replaced.length) await tx.delete(highlights).where(and(eq(highlights.doctorId, b.doctorId), inArray(highlights.id, replaced)));
+      for (const j of judged) if ('restyle' in j && j.restyle) await tx.update(highlights).set(j.restyle.to).where(and(eq(highlights.id, j.already), eq(highlights.doctorId, b.doctorId)));
       const values = adds.map((a) => ({
+        ...(a.id ? { id: a.id } : {}),
         doctorId: b.doctorId,
         batchId: b.id,
         n: a.n,
@@ -98,13 +105,16 @@ export class DrizzleHighlights implements Highlights {
         origin: b.origin,
         askId: b.askId,
         label: a.label,
+        ...a.look,
         createdAt: now,
       }));
-      const added = values.length ? (await tx.insert(highlights).values(values).returning()).map(toHighlight) : [];
+      // Another doctor's highlight taking one of these ids at this moment (their lock, not ours): that mark is not written.
+      const added = values.length ? (await tx.insert(highlights).values(values).onConflictDoNothing({ target: highlights.id }).returning()).map(toHighlight) : [];
       const outcome = outcomeOf(judged, new Map(added.map((h) => [h.n, h.id])));
       await tx.update(highlightBatches).set({ outcome }).where(eq(highlightBatches.id, b.id));
       const already = new Set(outcome.filter((o) => o.already && o.id).map((o) => o.id!));
-      return { kind: 'kept', outcome, rows: [...added, ...existing.filter((h) => already.has(h.id))] };
+      const restyled = new Map(judged.flatMap((j) => ('restyle' in j && j.restyle ? [[j.already, j.restyle.to] as const] : [])));
+      return { kind: 'kept', outcome, rows: [...added, ...existing.filter((h) => already.has(h.id)).map((h) => ({ ...h, ...restyled.get(h.id) }))] };
     });
   }
 
@@ -117,6 +127,9 @@ export class DrizzleHighlights implements Highlights {
       }
       if (prior.doctorId !== doctorId) return 0;
       const gone = await tx.delete(highlights).where(and(eq(highlights.doctorId, doctorId), eq(highlights.batchId, batchId))).returning({ id: highlights.id });
+      // Those it restyled take their old look back (once: an undone call is not undone again).
+      if (!prior.undoneAt)
+        for (const o of (prior.outcome as MarkOutcome[] | null) ?? []) if (o.was && o.id) await tx.update(highlights).set(o.was).where(and(eq(highlights.id, o.id), eq(highlights.doctorId, doctorId)));
       if (!prior.undoneAt) await tx.update(highlightBatches).set({ undoneAt: now }).where(eq(highlightBatches.id, batchId));
       return gone.length;
     });

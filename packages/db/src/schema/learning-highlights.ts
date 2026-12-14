@@ -30,6 +30,7 @@ export const highlightBatches = learning.table(
  * fingerprint of the words under a range when it was made (`v1:<hex>`; null without a range), so the list can tell
  * whether the live note still has those words there; no note text is kept. One row per doctor, note and place.
  * `batch_id` and `n`: the call that added it and the mark's number in that call (its Undo removes the call's rows).
+ * `id` is the app's when it sent one (R1-24a), else made here.
  * `topic_slug` is content's slug and `ask_id` an ask's id, both carried without a foreign key: contexts never join,
  * and an ask is purged on its own clock.
  */
@@ -51,12 +52,17 @@ export const highlights = learning.table(
     origin: text('origin').notNull(),
     askId: uuid('ask_id'),
     label: text('label'),
+    /** How it is drawn (R1-24a, Pen): 'highlight', 'underline' or 'circle'; and its colour. Rows before them are yellow highlights. */
+    style: text('style').notNull().default('highlight'),
+    colour: text('colour').notNull().default('yellow'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex('highlights_place_uq').on(t.doctorId, t.topicSlug, t.block, sql`coalesce(${t.part}, '')`, sql`coalesce(${t.cell}, -1)`, sql`coalesce(${t.rangeStart}, -1)`, sql`coalesce(${t.rangeEnd}, -1)`),
     uniqueIndex('highlights_batch_n_uq').on(t.batchId, t.n),
     check('highlights_origin_ck', sql`${t.origin} in ('doctor', 'rx')`),
+    check('highlights_style_ck', sql`${t.style} in ('highlight', 'underline', 'circle')`),
+    check('highlights_colour_ck', sql`${t.colour} in ('yellow', 'ink', 'red', 'blue')`),
     check('highlights_ask_ck', sql`(${t.origin} = 'rx') = (${t.askId} is not null)`),
     check('highlights_label_ck', sql`${t.label} is null or (${t.origin} = 'rx' and char_length(${t.label}) between 1 and 200)`),
     check('highlights_range_ck', sql`(${t.rangeStart} is null and ${t.rangeEnd} is null and ${t.print} is null) or (${t.rangeStart} >= 0 and ${t.rangeStart} < ${t.rangeEnd} and ${t.print} is not null)`),

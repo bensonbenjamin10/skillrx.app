@@ -577,6 +577,16 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   the highlight that is there, `already: true` (it keeps its own origin), and undoing this call leaves it. A second
   mark of one call on the same place is the first one's highlight. A highlight at that place that no longer fits is
   replaced by the new mark: it was not drawn, and left there nothing new could be made at that place.
+- **Word marks drawn with the pen (R1-24a; Pen plan v2.1, H8).** A highlighter stroke, or a pen underline or circle
+  that the app matches to whole words, is a highlight with a `style` ('highlight', 'underline', 'circle') and a
+  `colour` ('yellow', 'ink', 'red', 'blue'), so it holds on to its words at any width or text size. Left out: a yellow
+  highlight (every row before R1-24a; an older app draws every mark that way). A mark may carry the app's own `id`
+  (a uuid), so a gesture queued offline (an eraser sweep, R1-24b) can name it before the reply; an id that already
+  names another highlight (another place, or another doctor's) drops that mark with `idTaken`, and nothing is
+  written under it. A mark in another style or colour on a place she already has restyles that highlight
+  (`already: true, restyled: true`); the call's Undo puts the old look back (stored in the call's outcome as `was`)
+  and removes nothing. A mark with no id or look hashes as before, so a call queued by an older app still matches its
+  record. A pen mark answered `noteChanged` stays free ink in the app.
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked

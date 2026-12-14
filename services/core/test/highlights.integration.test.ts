@@ -119,8 +119,8 @@ describe("Highlights (R1-51): a doctor keeps Rx's marks as their own highlights,
     expect(kept.status, JSON.stringify(kept.json)).toBe(200);
     expect(kept.json.dropped).toEqual([{ n: 3, reason: 'place' }]);
     expect(kept.json.kept).toEqual([
-      { n: 1, already: false, highlight: { id: expect.any(String), anchor: ROW, origin: 'rx', askId: turn, label: 'What a seed is for', version: 1, fits: true, at: expect.any(String) } },
-      { n: 2, already: false, highlight: { id: expect.any(String), anchor: WORDS, origin: 'rx', askId: turn, label: 'The definition', version: 1, fits: true, at: expect.any(String) } },
+      { n: 1, already: false, highlight: { id: expect.any(String), anchor: ROW, origin: 'rx', askId: turn, label: 'What a seed is for', style: 'highlight', colour: 'yellow', version: 1, fits: true, at: expect.any(String) } },
+      { n: 2, already: false, highlight: { id: expect.any(String), anchor: WORDS, origin: 'rx', askId: turn, label: 'The definition', style: 'highlight', colour: 'yellow', version: 1, fits: true, at: expect.any(String) } },
     ]);
     [rowId, wordsId] = kept.json.kept.map((k: Json) => k.highlight.id);
     // On the next open of the note, on any device: the same two, in the order made. No note text anywhere.
@@ -342,5 +342,28 @@ describe('Highlights: the limits', () => {
     expect(await service.undo(asha.id, young, later)).toEqual({ removed: 1 });
     expect(await service.remove(asha.id, kept.kept[0]!.highlight.id, later)).toEqual({ removed: 1 });
     expect((await ids(ravi.tok, fullSlug)).length).toBe(1);
+  });
+
+  it("15. word marks drawn with the pen (R1-24a): the app's id, a style and colour, a restyle its Undo puts back, an id that is not hers", async () => {
+    const service = app.get(HighlightsService);
+    const [me, them] = [randomUUID(), randomUUID()];
+    const at = new Date('2026-12-14T10:00:00Z');
+    const [mine, call1, call2] = [randomUUID(), randomUUID(), randomUUID()];
+    const { version } = await service.list(me, slug);
+    const body = (marks: Json[]) => ({ topic: slug, version, origin: { by: 'doctor' as const }, marks }) as Parameters<HighlightsService['keep']>[2];
+    const first = await service.keep(me, call1, body([{ n: 1, anchor: WORDS, id: mine, style: 'underline', colour: 'red' }]), at);
+    expect(first.kept).toEqual([{ n: 1, already: false, highlight: expect.objectContaining({ id: mine, style: 'underline', colour: 'red', fits: true }) }]);
+    // The same place in another look restyles it; the call's Undo puts the underline back and removes nothing.
+    const again = await service.keep(me, call2, body([{ n: 1, anchor: WORDS, style: 'circle', colour: 'blue' }]), at);
+    expect(again.kept).toEqual([{ n: 1, already: true, restyled: true, highlight: expect.objectContaining({ id: mine, style: 'circle', colour: 'blue' }) }]);
+    expect(await service.undo(me, call2, at)).toEqual({ removed: 0 });
+    expect((await service.list(me, slug)).highlights).toEqual([expect.objectContaining({ id: mine, style: 'underline', colour: 'red' })]);
+    // Her id, sent by another doctor, or by her for another place: dropped, nothing written under it.
+    expect((await service.keep(them, randomUUID(), body([{ n: 1, anchor: WORDS, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);
+    expect((await service.keep(me, randomUUID(), body([{ n: 1, anchor: ROW, id: mine }]), at)).dropped).toEqual([{ n: 1, reason: 'idTaken' }]);
+    expect((await service.list(them, slug)).highlights).toEqual([]);
+    expect((await keep([{ n: 1, anchor: ROW, style: 'scribble' }])).status).toBe(400);
+    await sql`delete from learning.highlight_batches where doctor_id in ${sql([me, them])}`;
+    await sql`delete from learning.highlights where doctor_id in ${sql([me, them])}`;
   });
 });

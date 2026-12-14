@@ -1,4 +1,4 @@
-import type { Highlight, HighlightDrop, KeepHighlightsBody, RxAnchor } from '@skillrx/contracts';
+import type { Highlight, HighlightColour, HighlightDrop, HighlightStyle, KeepHighlightsBody, RxAnchor } from '@skillrx/contracts';
 
 /**
  * A doctor's highlights in a note (R1-51), the pure part: what a place is, whether a stored highlight still fits the
@@ -24,7 +24,26 @@ export interface StoredHighlight extends Place {
   origin: 'doctor' | 'rx';
   askId: string | null;
   label: string | null;
+  style: HighlightStyle;
+  colour: HighlightColour;
   createdAt: Date;
+}
+
+/** How a mark is drawn (R1-24a). */
+export interface Look {
+  style: HighlightStyle;
+  colour: HighlightColour;
+}
+export const lookOf = (m: { style?: HighlightStyle; colour?: HighlightColour }): Look => ({ style: m.style ?? 'highlight', colour: m.colour ?? 'yellow' });
+const sameLook = (a: Look, b: Look) => a.style === b.style && a.colour === b.colour;
+
+/** A mark of one call, ready to judge: its place, Rx's line, the app's id for it (if any) and its look. */
+export interface MarkIn {
+  n: number;
+  place: Place;
+  label: string | null;
+  id: string | null;
+  look: Look;
 }
 
 /** What content says of a place in the live note. */
@@ -36,6 +55,8 @@ export interface MarkOutcome {
   id: string | null;
   already: boolean;
   reason: HighlightDrop | null;
+  /** An `already` highlight this call restyled, and its look before: the call's Undo puts it back. */
+  was?: Look;
 }
 
 export const placeOf = (a: RxAnchor): Place => ({ block: a.block, part: a.part ?? null, cell: a.cell ?? null, range: a.range ?? null });
@@ -57,6 +78,8 @@ export const highlightView = (h: StoredHighlight, fits: boolean): Highlight => (
   origin: h.origin,
   askId: h.askId,
   label: h.label,
+  style: h.style,
+  colour: h.colour,
   version: h.topicVersion,
   fits,
   at: h.createdAt.toISOString(),
@@ -70,7 +93,12 @@ export const labelOf = (origin: KeepHighlightsBody['origin'], label: string | un
  * call under the same id. The service hashes it.
  */
 export function bodyKey(b: KeepHighlightsBody): string {
-  const marks = [...b.marks].sort((x, y) => x.n - y.n).map((m) => [m.n, placeKey(placeOf(m.anchor)), labelOf(b.origin, m.label)]);
+  const marks = [...b.marks].sort((x, y) => x.n - y.n).map((m) => {
+    const look = lookOf(m);
+    // A mark without an id or a look hashes as before R1-24a, so a call queued by an older app still matches its record.
+    const extra = m.id || m.style || m.colour ? [m.id ?? null, look.style, look.colour] : [];
+    return [m.n, placeKey(placeOf(m.anchor)), labelOf(b.origin, m.label), ...extra];
+  });
   return JSON.stringify([b.topic, b.version, b.origin.by, b.origin.by === 'rx' ? b.origin.turn : null, marks]);
 }
 
@@ -81,20 +109,29 @@ export interface Addition {
   print: string | null;
   label: string | null;
   replaces: string | null;
+  /** The app's id for it; null: made here. */
+  id: string | null;
+  look: Look;
 }
 
-export type Judged = { n: number; reason: HighlightDrop } | { n: number; already: string } | { n: number; sameAs: number } | { n: number; add: Addition };
+export type Judged =
+  | { n: number; reason: HighlightDrop }
+  | { n: number; already: string; restyle?: { to: Look; was: Look } }
+  | { n: number; sameAs: number }
+  | { n: number; add: Addition };
 
 /**
  * What becomes of each mark, in the order sent.
  * - A place the note does not have is dropped (`place`).
- * - A place the doctor has highlighted, and that still fits, is `already`: nothing is added.
+ * - A place the doctor has highlighted, and that still fits, is `already`: nothing is added. In another style or
+ *   colour, that highlight is restyled (R1-24a).
  * - A highlight there that no longer fits (other words at the same range since a republish) is replaced: it was not
  *   drawn, and left in place it would let nothing new be made there.
  * - A second mark of the call on the same place is the first one's highlight.
+ * - An app id that names another highlight (`taken`: ids already used, by anyone) is dropped (`idTaken`).
  * - Past `room` (what the note's limit leaves), the rest are dropped (`limit`), never the whole call.
  */
-export function judge(marks: ReadonlyArray<{ n: number; place: Place; label: string | null }>, now: readonly PlaceNow[], existing: readonly StoredHighlight[], room: number): Judged[] {
+export function judge(marks: readonly MarkIn[], now: readonly PlaceNow[], existing: readonly StoredHighlight[], room: number, taken: ReadonlySet<string> = new Set()): Judged[] {
   const there = new Map(existing.map((h) => [placeKey(h), h]));
   const mine = new Map<string, number>();
   let left = room;
@@ -105,22 +142,27 @@ export function judge(marks: ReadonlyArray<{ n: number; place: Place; label: str
     const first = mine.get(key);
     if (first !== undefined) return { n: m.n, sameAs: first };
     const prior = there.get(key);
-    if (prior && fitsNow(prior, at)) return { n: m.n, already: prior.id };
+    if (prior && fitsNow(prior, at)) return sameLook(prior, m.look) ? { n: m.n, already: prior.id } : { n: m.n, already: prior.id, restyle: { to: m.look, was: { style: prior.style, colour: prior.colour } } };
+    if (m.id && taken.has(m.id)) return { n: m.n, reason: 'idTaken' };
     // A replaced one that did not fit was not counted, so the new one takes room as any other.
     if (left <= 0) return { n: m.n, reason: 'limit' };
     left -= 1;
     mine.set(key, m.n);
-    return { n: m.n, add: { n: m.n, place: m.place, print: at.print, label: m.label, replaces: prior?.id ?? null } };
+    return { n: m.n, add: { n: m.n, place: m.place, print: at.print, label: m.label, replaces: prior?.id ?? null, id: m.id, look: m.look } };
   });
 }
 
-/** The call's outcome once its additions have ids (`ids`: by the mark's `n`). */
+/**
+ * The call's outcome once its additions have ids (`ids`: by the mark's `n`). An addition with no id was not written:
+ * its app id was taken by another doctor's highlight at the same moment (`idTaken`).
+ */
 export function outcomeOf(judged: readonly Judged[], ids: ReadonlyMap<number, string>): MarkOutcome[] {
   const idOf = new Map<number, string>();
   return judged.map((j): MarkOutcome => {
     if ('reason' in j) return { n: j.n, id: null, already: false, reason: j.reason };
-    const id = 'already' in j ? j.already : 'sameAs' in j ? idOf.get(j.sameAs)! : ids.get(j.n)!;
+    const id = 'already' in j ? j.already : 'sameAs' in j ? idOf.get(j.sameAs) : ids.get(j.n);
+    if (!id) return { n: j.n, id: null, already: false, reason: 'idTaken' };
     idOf.set(j.n, id);
-    return { n: j.n, id, already: !('add' in j), reason: null };
+    return { n: j.n, id, already: !('add' in j), reason: null, ...('restyle' in j && j.restyle ? { was: j.restyle.was } : {}) };
   });
 }

@@ -19,10 +19,33 @@ export const HighlightOrigin = z.discriminatedUnion('by', [z.strictObject({ by: 
 export type HighlightOrigin = z.infer<typeof HighlightOrigin>;
 
 /**
+ * How a word mark is drawn (R1-24a, Pen; H8: marks on words hold on to their words): the highlighter's band, a pen
+ * underline, or a pen circle round the words. An app that sends none makes a highlight; an older app draws every
+ * mark as a highlight.
+ */
+export const HIGHLIGHT_STYLES = ['highlight', 'underline', 'circle'] as const;
+export const HighlightStyle = z.enum(HIGHLIGHT_STYLES);
+export type HighlightStyle = z.infer<typeof HighlightStyle>;
+/** Its colour: the highlighter's yellow (the built look), or the pen's ink, red and blue. */
+export const HIGHLIGHT_COLOURS = ['yellow', 'ink', 'red', 'blue'] as const;
+export const HighlightColour = z.enum(HIGHLIGHT_COLOURS);
+export type HighlightColour = z.infer<typeof HighlightColour>;
+
+/**
  * One mark to keep. `n` is the app's number for it in this call (Rx's mark number), which the reply uses to say what
  * became of it. `label`: Rx's line for the mark; kept only with `origin: rx` (trimmed; an empty one is not kept).
+ * `id` (R1-24a): the app's own id for the highlight it makes, so a gesture queued offline (an eraser sweep) can name
+ * it before the reply comes; without one the server makes it. `style` and `colour`: left out, a yellow highlight. A
+ * mark on a place she already has, in another style or colour, restyles that highlight (`restyled` in the reply).
  */
-export const HighlightMark = z.strictObject({ n: z.number().int().min(1).max(99), anchor: RxAnchor, label: z.string().max(200).optional() });
+export const HighlightMark = z.strictObject({
+  n: z.number().int().min(1).max(99),
+  anchor: RxAnchor,
+  label: z.string().max(200).optional(),
+  id: z.uuid().optional(),
+  style: HighlightStyle.optional(),
+  colour: HighlightColour.optional(),
+});
 export type HighlightMark = z.infer<typeof HighlightMark>;
 
 /**
@@ -31,7 +54,8 @@ export type HighlightMark = z.infer<typeof HighlightMark>;
  */
 export const KeepHighlightsBody = z
   .strictObject({ topic: Slug, version: z.number().int().min(1), origin: HighlightOrigin, marks: z.array(HighlightMark).min(1).max(HIGHLIGHT_BATCH_MAX) })
-  .refine((b) => new Set(b.marks.map((m) => m.n)).size === b.marks.length, { path: ['marks'], message: 'each mark has its own n' });
+  .refine((b) => new Set(b.marks.map((m) => m.n)).size === b.marks.length, { path: ['marks'], message: 'each mark has its own n' })
+  .refine((b) => { const ids = b.marks.flatMap((m) => (m.id ? [m.id] : [])); return new Set(ids).size === ids.length; }, { path: ['marks'], message: 'each mark has its own id' });
 export type KeepHighlightsBody = z.infer<typeof KeepHighlightsBody>;
 
 export const Highlight = z.object({
@@ -41,6 +65,9 @@ export const Highlight = z.object({
   /** The ask it was kept from; null for the doctor's own. */
   askId: z.uuid().nullable(),
   label: z.string().nullable(),
+  /** How it is drawn and its colour (R1-24a). Always sent; optional only so that older readers of this shape parse. */
+  style: HighlightStyle.optional(),
+  colour: HighlightColour.optional(),
   /** The note version it was made on. */
   version: z.number().int(),
   /**
@@ -52,8 +79,12 @@ export const Highlight = z.object({
 });
 export type Highlight = z.infer<typeof Highlight>;
 
-/** Why a mark was not kept. `noteChanged`: the note was republished. `place`: the note has no such place. `limit`: the note is full. */
-export const HIGHLIGHT_DROPS = ['noteChanged', 'place', 'limit'] as const;
+/**
+ * Why a mark was not kept. `noteChanged`: the note was republished (a pen mark then stays as free ink in the app).
+ * `place`: the note has no such place. `limit`: the note is full. `idTaken`: its `id` names another highlight (another
+ * place, or not hers); only an app that sends ids gets it.
+ */
+export const HIGHLIGHT_DROPS = ['noteChanged', 'place', 'limit', 'idTaken'] as const;
 export type HighlightDrop = (typeof HIGHLIGHT_DROPS)[number];
 
 /**
@@ -62,7 +93,8 @@ export type HighlightDrop = (typeof HIGHLIGHT_DROPS)[number];
  * nothing, except that a highlight removed since is in neither list; after its Undo both lists are empty.
  */
 export const KeepHighlightsResponse = z.object({
-  kept: z.array(z.object({ n: z.number().int(), highlight: Highlight, already: z.boolean() })),
+  /** `restyled`: it was `already` there and took this mark's style and colour (the call's Undo puts the old ones back). */
+  kept: z.array(z.object({ n: z.number().int(), highlight: Highlight, already: z.boolean(), restyled: z.boolean().optional() })),
   dropped: z.array(z.object({ n: z.number().int(), reason: z.enum(HIGHLIGHT_DROPS) })),
 });
 export type KeepHighlightsResponse = z.infer<typeof KeepHighlightsResponse>;
