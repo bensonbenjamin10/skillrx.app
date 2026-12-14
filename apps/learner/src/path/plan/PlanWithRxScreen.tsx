@@ -1,5 +1,5 @@
 import { ApiCallError } from '@skillrx/api-client';
-import type { WeeksPreview, WeeksWritten } from '@skillrx/contracts';
+import type { WeeksPreview, WeeksSettingsBody, WeeksWritten } from '@skillrx/contracts';
 import { WEEKS_MAX_ENTRIES } from '@skillrx/contracts';
 import { color, font, type } from '@skillrx/tokens';
 import { Screen } from '@skillrx/ui';
@@ -23,6 +23,8 @@ import { type PlanStart, usePlanFlow } from './usePlanFlow';
 import { previewFailure } from './usePreview';
 import { QuestionFooter } from './QuestionFooter';
 import { QuestionRx } from './QuestionRx';
+import { SayPart } from './SayPart';
+import { useSay } from './useSay';
 
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/path'));
 const FIRST_WEEKS = 3;
@@ -83,6 +85,10 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
   const close = panel ? panel.onClose : leave;
   const { client } = useSession();
   const f = usePlanFlow(start);
+  const say = useSay();
+  // She came to the preview or to question 2 by what she typed: "Change what I said" and Back return to it.
+  const [bySay, setBySay] = useState(false);
+  const [draft, setDraft] = useState<WeeksSettingsBody | null>(null);
   const [shownWeeks, setShownWeeks] = useState(FIRST_WEEKS);
   const [plans, setPlans] = useState(false);
   const [applying, setApplying] = useState<Applying>({ state: 'idle' });
@@ -138,6 +144,23 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
     f.setStep('first');
   };
 
+  if (f.step === 'say')
+    return (
+      <SayPart
+        flow={f}
+        say={say}
+        examples={options.examples}
+        draft={draft}
+        onMoved={() => setBySay(true)}
+        onClose={close}
+        onGoal={() => {
+          close();
+          // Your goal is the switch sheet on the Path (`?goal=1` opens it).
+          setTimeout(() => router.navigate({ pathname: '/path', params: { goal: '1' } }), panel ? 0 : 50);
+        }}
+      />
+    );
+
   if (f.step === 'final') {
     const apply = async () => {
       if (!p || !fresh) return;
@@ -174,15 +197,23 @@ function PlanFlow({ start, panel }: { start: PlanStart; panel?: PlanPanelHost })
         }}
         onPlans={() => setPlans(true)}
         onTakeAlternative={(s) => f.setChosen(s)}
-        onChangeWhatISaid={() => f.setStep(start.kind === 'first' || !f.days.length ? 'first' : 'days')}
+        onChangeWhatISaid={() => {
+          if (bySay) {
+            setDraft(p ? p.settings : null);
+            return f.setStep('say');
+          }
+          f.setStep(start.kind === 'first' || !f.days.length ? 'first' : 'days');
+        }}
         sheet={plansSheet}
       />
     );
   }
 
   const n = stepNumber(f.step);
-  const leaves = f.step === 'days' || (start.kind === 'first' && f.step === 'first');
-  const back = () => (leaves ? close() : f.setStep(f.step === 'first' ? 'minutes' : 'days'));
+  // Opened from the Path, question 1 goes back to what she types; question 2 reached by what she typed does too.
+  const toSay = start.kind === 'days' && (f.step === 'days' || (bySay && f.step === 'minutes'));
+  const leaves = !toSay && (f.step === 'days' || (start.kind === 'first' && f.step === 'first'));
+  const back = () => (toSay ? f.setStep('say') : leaves ? close() : f.setStep(f.step === 'first' ? 'minutes' : 'days'));
   const variant = fresh && p?.variants && f.minutes !== null ? (p.variants.find((v) => v.minutes === f.minutes) ?? null) : null;
   const tooMany = f.step === 'days' && tooManyDays(f.days, WEEKS_MAX_ENTRIES);
   const next = () => {

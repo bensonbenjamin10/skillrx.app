@@ -39,7 +39,7 @@ export function PathScreen() {
   const { load, retry, refresh, refreshing, stale } = usePath();
   const online = useOnline();
   // Plan with Rx beside the rail where a panel fits (boards PlanTablet, PlanWeb): opened by `?plan=1` on the address.
-  const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string }>();
+  const q = useLocalSearchParams<StartQuery & { plan?: string; back?: string; goal?: string }>();
   // An upright tablet or a narrow browser: the same flow in a 640 sheet over the dimmed Path (board PlanPortrait, P6);
   // a phone, upright or on its side, opens it as its own screen.
   const place = usePanelPlace();
@@ -59,6 +59,13 @@ export function PathScreen() {
   const data = load.state === 'ready' ? load.data : null;
   // A saved switch lays a new plan: loaded again from its shapes.
   const { nav, sheets, openSwitch } = useAppChrome('path', data?.name ?? null, retry);
+  // Plan with Rx read that she wants her goal changed: Your goal opens here, once (`?goal=1`).
+  const wantsGoal = q.goal === '1';
+  useEffect(() => {
+    if (!wantsGoal) return;
+    router.setParams({ goal: undefined });
+    openSwitch();
+  }, [wantsGoal, openSwitch]);
   useTabBack();
   usePageTitle('Path');
   // Clear on the progress card: the plan is read again after it (and after its Undo), so the pace line follows.
