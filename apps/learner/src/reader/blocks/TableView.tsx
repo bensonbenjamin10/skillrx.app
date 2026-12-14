@@ -32,9 +32,14 @@ const WHOLE_WORDS = (Platform.OS === 'web' ? { wordBreak: 'normal', overflowWrap
  * table, or a whole row, it gets Rx's ring (boards RxBlockTablePhone, RxBlockRowTablet): round the table and its title
  * line; round a row on the row's own lines, 3 px outside the frame. Nothing inside the table changes.
  */
-export function TableView({ block, pageRef }: { block: TableBlock; pageRef: string | null }) {
+export function TableView({ block, pageRef, room }: { block: TableBlock; pageRef: string | null; room?: number }) {
   const t = useReaderTheme();
-  const { contentWidth: column, wideWidth, layoutClass, markLane: lane } = useReaderLayout();
+  const layout = useReaderLayout();
+  // `room`: the width the table has outside the reader (a pane, a sheet): it fits there or scrolls sideways.
+  const { layoutClass } = layout;
+  const column = room ?? layout.contentWidth;
+  const lane = room === undefined ? layout.markLane : 0;
+  const wideWidth = room ?? layout.wideWidth;
   const scale = useFontScale();
   const n = block.columns.length;
   // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the

@@ -677,6 +677,7 @@ stand at 34 and a box's lines are 322 wide (a pearl or a mnemonic has no right e
 note's right edge, 336 wide); a grid table gives its first column the one pixel its cell padding lacks
 (`firstColumnShort`), and chooses cards or a grid against the wider frame. What is drawn inside another box (a quick
 check in a case's step) fills no lane and keeps its own padding (`InsideBox`).
+A table drawn outside the reader (Search's opened result, Library › Saved's pane: `SectionWords`) is given the width it has (`TableView` `room`): no lane, no wider frame, so it fits there or scrolls sideways with the reader's fade and "Swipe for more"; cards or a grid are still chosen by the window's class (R1-148).
 A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
 `markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
 mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge; on a
