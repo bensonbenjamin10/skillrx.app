@@ -41,16 +41,21 @@ looked like they protected: the licence was whatever the importer typed.
    network address) and no credentials; every redirect is checked the same way (three at most); and the connection is
    made only to public internet addresses, checked on the very addresses the socket connects to, so a name cannot lead
    to this server, Railway's private network or a metadata address (`adapters/web/public-address.ts`,
-   `remote-files.adapter.ts`). If any address of a name is not public the name is refused.
+   `remote-files.adapter.ts`). If any address of a name is not public the name is refused. One deadline of 20 s
+   covers the whole fetch, redirects and body together.
 4. **The size and format checks stay** (ADR-0008 §5): JPEG, PNG or WebP, long side at least 640 px, at most 8 MB and
    50 megapixels. So do the rules that keep a record whole, none of which turns a picture away for its licence: a
-   redraw says what it was redrawn from, a generated picture is credited "Simulated", and a YouTube video is recorded
-   as YouTube's embed (it plays in YouTube's player under YouTube's terms).
+   redraw says what it was redrawn from, a no-derivatives picture (of any version, by its stated words too) is not
+   redrawn, a generated picture is credited "Simulated", and a YouTube video is recorded as YouTube's embed whatever
+   licence its page states (it plays in YouTube's player under YouTube's terms; the stated words are kept in
+   `stated`). These rules live in contracts (`pictureSourceProblem`), so the connector says them at the preview.
 5. **A hosted video's origin is the content head's to state.** The rule that a video on Stream or Vimeo must be `own`,
    `commissioned` or `partner` is removed.
 6. **Clearance is the legal team's, in the register.** `list_media` shows such an entry as `<stated> (needs
    clearance)` and its data carries `needsClearance`. The audit row of an import records the agreement reference and
-   the stated words. Sign-off is unchanged: publishing a note stays with Benson, and the register says what is cleared.
+   the stated words. Publishing a note stays with Benson, and the register says what is cleared. Sign-off gains one
+   comparison: a note's block must name the same agreement as its library entry, so a picture held as `LEGAL-PENDING`
+   cannot be credited in a note under a cleared reference.
 
 ## Consequences
 

@@ -1,4 +1,4 @@
-import { type AdminMedia, ImportVideoBody, type MediaSource, needsClearance, needsPermission, recordedSource, recordedVideo, StatedSource, StatedVideo } from '@skillrx/contracts';
+import { type AdminMedia, ImportVideoBody, type MediaSource, needsClearance, needsPermission, pictureSourceProblem, recordedSource, recordedVideo, StatedSource, StatedVideo } from '@skillrx/contracts';
 import { z } from 'zod';
 import { ApiCallError, callJson, seg } from '../mcp-api';
 import { type AdminTool, type PreparedChange, readTool, ToolRefusal, writeTool } from '../mcp-tool-types';
@@ -17,7 +17,13 @@ const licenceCell = (p: AdminMedia['provenance']): string => {
 };
 /** How a preview states a recorded source's licence, and the line that says what happens to one not on our list. */
 const licenceFact = (stated: string, r: MediaSource): string =>
-  needsClearance(r) ? `${r.stated ?? stated} (as the source states it; recorded for the legal team to clear)` : r.licence === 'agreement' ? `agreement ${r.agreement}` : r.licence;
+  needsClearance(r)
+    ? `${r.stated ?? stated} (as the source states it; recorded for the legal team to clear)`
+    : r.licence === 'agreement'
+      ? `agreement ${r.agreement}`
+      : r.licence === 'youtube-embed' && r.stated
+        ? `youtube-embed (played in YouTube's own player; its page states: ${r.stated})`
+        : r.licence;
 const clearanceNote = (r: MediaSource): string[] =>
   needsClearance(r)
     ? [`This licence is not one on our open list, so the entry goes in marked "needs clearance" (agreement LEGAL-PENDING${r.stated ? `, stated: ${r.stated}` : ''}). Nothing is refused: add it to the image register for the legal team.`]
@@ -64,6 +70,9 @@ const importImage = writeTool({
   input: z.object({ id: MediaId, url: z.url({ protocol: /^https$/ }), source: StatedSource }),
   async prepare({ api }, { id, url, source: stated }): Promise<PreparedChange> {
     const source = recordedSource(stated);
+    // The same record rules the route checks, said at the preview instead of after confirm.
+    const problem = pictureSourceProblem(source);
+    if (problem) throw new ToolRefusal('MCP_SOURCE_NOT_WHOLE', `source: ${problem}.`);
     try {
       const was = await callJson<AdminMedia>(api, { method: 'GET', path: `${M}/${seg(id)}` });
       throw new ToolRefusal('MCP_MEDIA_ID_TAKEN', `"${id}" is already in the library (${size(was)}, ${was.provenance.credit as string}). A media id keeps its file for good; choose a new id.`);

@@ -77,6 +77,7 @@ export class DrizzleMedia implements MediaLibrary {
       width: m.width ?? 0,
       height: m.height ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
       tabletBytes: tabletBytes(m.variants),
     }));
@@ -94,6 +95,7 @@ export class DrizzleMedia implements MediaLibrary {
       status: m.status,
       durationSec: m.durationSec ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
     }));
   }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MediaSource } from './content-media';
-import { knownLicence, LEGAL_PENDING, needsClearance, recordedSource, StatedSource } from './media-licence';
+import { mediaNotLiveYet } from './content-media-issues';
+import { knownLicence, LEGAL_PENDING, needsClearance, pictureSourceProblem, recordedSource, StatedSource } from './media-licence';
 import { ImportVideoBody, recordedVideo, StatedVideo } from './media-video';
 
 const stated = (licence: string, more: Record<string, unknown> = {}) =>
@@ -73,9 +74,50 @@ describe('a video as the content head states it', () => {
     expect(other.source).toMatchObject({ licence: 'agreement', agreement: LEGAL_PENDING, stated: 'Shared by the department, permission by email' });
   });
 
-  it('a YouTube video is still recorded as YouTube\'s embed, and only it', () => {
-    expect(ImportVideoBody.safeParse(recordedVideo(video({ origin: 'youtube', licence: 'youtube-embed' }, { provider: 'youtube', ref: '8XLDciuXxfs' }))).success).toBe(true);
-    expect(ImportVideoBody.safeParse(recordedVideo(video({ origin: 'youtube', licence: 'CC BY 4.0' }, { provider: 'youtube', ref: '8XLDciuXxfs' }))).success).toBe(false);
+  it('a YouTube video is recorded as YouTube\'s embed whatever its page states, and only a YouTube video is', () => {
+    const yt = { provider: 'youtube', ref: '8XLDciuXxfs' };
+    const plain = ImportVideoBody.parse(recordedVideo(video({ origin: 'youtube', licence: 'youtube-embed' }, yt)));
+    expect(plain.source).toMatchObject({ origin: 'youtube', licence: 'youtube-embed' });
+    expect(plain.source.stated).toBeUndefined();
+    for (const words of ['Standard YouTube Licence', 'CC BY 4.0', 'Creative Commons Attribution licence (reuse allowed)']) {
+      const r = ImportVideoBody.parse(recordedVideo(video({ origin: 'open-licence', licence: words }, yt)));
+      expect(r.source, words).toMatchObject({ origin: 'youtube', licence: 'youtube-embed', stated: words });
+      expect(r.source.agreement).toBeUndefined();
+    }
     expect(ImportVideoBody.safeParse(recordedVideo(video({ origin: 'own', licence: 'youtube-embed' }))).success).toBe(false);
+  });
+});
+
+describe('a whole record, said before confirm', () => {
+  it('passes any licence; asks only for what makes the record whole', () => {
+    expect(pictureSourceProblem(recordedSource(stated('CC BY 2.0')))).toBeNull();
+    expect(pictureSourceProblem(recordedSource(stated('All rights reserved')))).toBeNull();
+    expect(pictureSourceProblem(recordedSource(stated('CC BY 4.0', { agreement: 'MH-2026-014' })))).toMatch(/only an agreement licence/);
+    expect(pictureSourceProblem(recordedSource(stated('CC BY 4.0', { origin: 'redrawn' })))).toMatch(/redrawn from/);
+    expect(pictureSourceProblem(recordedSource(stated('CC BY 4.0', { origin: 'generated' })))).toMatch(/our own/);
+  });
+
+  it('a no-derivatives picture is not redrawn, whichever version its licence is', () => {
+    for (const words of ['CC BY-ND 4.0', 'CC BY-ND 2.0', 'CC BY-NC-ND 2.5', 'Creative Commons Attribution-NoDerivs 2.0 Generic'])
+      expect(pictureSourceProblem(recordedSource(stated(words, { origin: 'redrawn', redrawnFrom: 'Fig. 2' }))), words).toMatch(/no-derivatives/);
+    expect(pictureSourceProblem(recordedSource(stated('CC BY-ND 2.0')))).toBeNull();
+    expect(pictureSourceProblem(recordedSource(stated('Found on a blog, undated', { origin: 'redrawn', redrawnFrom: 'Fig. 2' })))).toBeNull();
+  });
+});
+
+describe('sign-off holds a note to the agreement its picture was imported under', () => {
+  const asset = { sha256: 'a'.repeat(64), width: 1000, height: 800 };
+  const held = (agreement?: string) => ({ picture: () => ({ ...asset, licence: 'agreement', agreement, credit: 'Koya D et al.', tabletBytes: 1000 }) });
+  const block = (agreement?: string) => [{ id: 'echo', type: 'image', asset, source: { licence: 'agreement', agreement, credit: 'Koya D et al.' } }];
+
+  it('a picture held as LEGAL-PENDING cannot be credited under a cleared reference', () => {
+    expect(mediaNotLiveYet(block('MH-2026-014'), held(LEGAL_PENDING))).toEqual([{ index: 0, message: '"echo" credits the picture under agreement MH-2026-014; it was imported under LEGAL-PENDING' }]);
+    expect(mediaNotLiveYet(block(), held(LEGAL_PENDING))).toHaveLength(1);
+  });
+
+  it('the same reference passes, and a library one deploy behind (no agreement in its answer) is not held against the note', () => {
+    expect(mediaNotLiveYet(block(LEGAL_PENDING), held(LEGAL_PENDING))).toEqual([]);
+    expect(mediaNotLiveYet(block('MH-2026-014'), held('MH-2026-014'))).toEqual([]);
+    expect(mediaNotLiveYet(block('MH-2026-014'), held(undefined))).toEqual([]);
   });
 });

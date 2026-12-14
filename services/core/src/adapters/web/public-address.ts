@@ -26,6 +26,7 @@ for (const [net, bits] of [
   NOT_PUBLIC.addSubnet(net, bits, 'ipv4');
 for (const [net, bits] of [
   ['::', 96], // unspecified, loopback (::1), IPv4-compatible
+  ['::ffff:0:0:0', 96], // IPv4-translated (SIIT): leads to an IPv4 address
   ['64:ff9b::', 96], // NAT64: leads to an IPv4 address
   ['64:ff9b:1::', 48], // local-use NAT64
   ['100::', 64], // discard
@@ -34,6 +35,7 @@ for (const [net, bits] of [
   ['2002::', 16], // 6to4: leads to an IPv4 address
   ['fc00::', 7], // unique local (Railway's private network)
   ['fe80::', 10], // link-local
+  ['fec0::', 10], // site-local (deprecated, still private)
   ['ff00::', 8], // multicast
 ] as const)
   NOT_PUBLIC.addSubnet(net, bits, 'ipv6');

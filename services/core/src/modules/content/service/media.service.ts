@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { type AdminMedia, type HeldPicture, type HeldVideo, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths } from '@skillrx/contracts';
+import { type AdminMedia, type HeldPicture, type HeldVideo, IMAGE_MAX_BYTES, IMAGE_MAX_PIXELS, IMAGE_MIN_LONG_SIDE, IMAGE_TABLET_BYTES, type ImportImageBody, imageVariantWidths, pictureSourceProblem } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
-import { importUrlProblem, type ImageVariant, type MediaRecord, originalKey, pictureSourceProblem, variantKey } from '../domain/media';
+import { importUrlProblem, type ImageVariant, type MediaRecord, originalKey, variantKey } from '../domain/media';
 import type { Actor } from '../domain/model';
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { IMAGE_TOOLS, type ImageTools, ImageUnreadable, OBJECT_STORE, type ObjectStore, REMOTE_FILES, RemoteFileFailure, type RemoteFiles, type StoredObject } from './media-ports';

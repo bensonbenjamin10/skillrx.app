@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MEDIA_LICENCES, type MediaLicence, MediaSource } from './content-media';
+import { MEDIA_LICENCES, type MediaLicence, MediaSource, noDerivatives, SIMULATED_CREDIT } from './content-media';
 
 /**
  * The content head decides which picture or video goes in; the library records, it never refuses on licence
@@ -52,4 +52,24 @@ export function recordedSource(s: StatedSource): MediaSource {
   const known = knownLicence(licence);
   if (known && known !== 'agreement') return { ...rest, licence: known };
   return { ...rest, licence: 'agreement', agreement: rest.agreement ?? LEGAL_PENDING, ...(known ? {} : { stated: licence }) };
+}
+
+/** Stated words that name a no-derivatives licence of any version ("CC BY-ND 2.0", "Attribution-NoDerivs"). */
+const statedNoDerivatives = (stated: string | undefined): boolean => !!stated && /(^|[\s-])nd([\s-]|$)|no[\s-]*deriv/i.test(stated);
+
+/**
+ * What a picture's recorded source must say to be a whole record (the same pairs the note's validator checks,
+ * ADR-0008 §3). None of these turns a picture away for its licence or its host: that is the content head's call
+ * (ADR-0024). The import route checks it, and the admin connector's preview, so a problem is said before confirm.
+ */
+export function pictureSourceProblem(s: MediaSource): string | null {
+  if (s.licence === 'youtube-embed' || s.origin === 'youtube') return 'youtube-embed is only for a video';
+  if (s.licence === 'agreement' && !s.agreement) return 'an agreement licence names the agreement';
+  if (s.licence !== 'agreement' && s.agreement) return 'only an agreement licence names an agreement; leave `agreement` out, or state the licence as the agreement';
+  if (s.origin === 'redrawn' && !s.redrawnFrom) return 'a redrawn picture says what it was redrawn from';
+  if ((noDerivatives(s.licence) || statedNoDerivatives(s.stated)) && (s.origin === 'redrawn' || s.origin === 'generated'))
+    return 'a no-derivatives picture is shown as it is; a redraw or a generated picture is our own (licence own)';
+  if (s.origin === 'generated' && s.licence !== 'own') return 'a generated picture is our own (licence own)';
+  if (s.origin === 'generated' && !SIMULATED_CREDIT.test(s.credit)) return 'a generated picture\'s credit says "Simulated"';
+  return null;
 }

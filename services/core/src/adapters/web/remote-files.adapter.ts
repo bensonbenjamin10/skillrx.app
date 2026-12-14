@@ -18,8 +18,11 @@ export interface RemoteAnswer {
   /** Lets go of the connection without reading the body. */
   drop(): void;
 }
-/** Asks one url once, without following redirects. Throws `RemoteFileFailure` for an address it will not connect to. */
-export type AskUrl = (url: URL) => Promise<RemoteAnswer>;
+/**
+ * Asks one url once, without following redirects; `deadline` ends the request and the reading of its body. Throws
+ * `RemoteFileFailure` for an address it will not connect to.
+ */
+export type AskUrl = (url: URL, deadline: AbortSignal) => Promise<RemoteAnswer>;
 
 type Lookup = (hostname: string, options: object, callback: (err: NodeJS.ErrnoException | null, address?: string | LookupAddress[], family?: number) => void) => void;
 
@@ -49,10 +52,10 @@ export const guardedLookup = (allow: (address: string) => boolean, resolve: type
 export function askPublic(opts: { allow?: (address: string) => boolean; request?: typeof httpsRequest } = {}): AskUrl {
   const lookup = guardedLookup(opts.allow ?? isPublicAddress);
   const request = opts.request ?? httpsRequest;
-  return (url) =>
+  return (url, deadline) =>
     new Promise<RemoteAnswer>((resolve, reject) => {
       if (isIP(url.hostname.replace(/^\[|\]$/g, ''))) return reject(new RemoteFileFailure('REMOTE_REFUSED', 'a source is given by its name, not a network address'));
-      const req = request(url, { method: 'GET', headers: HEADERS, lookup: lookup as never, agent: false, signal: AbortSignal.timeout(TIMEOUT_MS) }, (res: IncomingMessage) => {
+      const req = request(url, { method: 'GET', headers: HEADERS, lookup: lookup as never, agent: false, signal: deadline }, (res: IncomingMessage) => {
         const one = (v: string | string[] | undefined): string | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
         resolve({ status: res.statusCode ?? 0, location: one(res.headers.location), length: Number(one(res.headers['content-length']) ?? 0), body: res, drop: () => res.destroy() });
       });
@@ -69,19 +72,20 @@ export function askPublic(opts: { allow?: (address: string) => boolean; request?
  * Fetches an original over https from wherever the content head found it (ADR-0024). Redirects are followed by hand,
  * at most three; each hop's url must pass the caller's rule (`refuse`) and connects only to a public address, so a
  * source cannot bounce the server to an internal one. The body is read up to `maxBytes` and then refused, whatever
- * Content-Length claimed.
+ * Content-Length claimed. One deadline (20 s) covers the whole fetch: every hop and the body.
  */
 export class FetchRemoteFiles implements RemoteFiles {
   constructor(private readonly ask: AskUrl = askPublic()) {}
 
   async fetch(url: URL, opts: { maxBytes: number; refuse: (url: URL) => string | null }): Promise<Uint8Array> {
     let at = url;
+    const deadline = AbortSignal.timeout(TIMEOUT_MS);
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const problem = opts.refuse(at);
       if (problem) throw new RemoteFileFailure('REMOTE_REFUSED', problem);
       let res: RemoteAnswer;
       try {
-        res = await this.ask(at);
+        res = await this.ask(at, deadline);
       } catch (e) {
         if (e instanceof RemoteFileFailure) throw e;
         throw new RemoteFileFailure('REMOTE_UNAVAILABLE', `fetch failed: ${(e as Error).name}`);

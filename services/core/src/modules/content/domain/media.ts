@@ -1,8 +1,9 @@
-import { type MediaSource, noDerivatives, SIMULATED_CREDIT, type VideoProvider } from '@skillrx/contracts';
+import type { MediaSource, VideoProvider } from '@skillrx/contracts';
 
 /**
  * Pure rules of the media library (ADR-0008 §3, §4; ADR-0024). Where an original may be fetched from, where its bytes
- * are kept, and what an imported picture's source must say to be a whole record.
+ * are kept. What a picture's source must say to be a whole record is `pictureSourceProblem` in contracts, so the
+ * admin connector's preview and this route say the same thing.
  */
 
 /**
@@ -55,21 +56,6 @@ export interface MediaRecord {
   durationSec: number | null;
   createdAt: Date;
   updatedAt: Date;
-}
-
-/**
- * What a picture's recorded source must say to be whole, checked at import (the same pairs the note's validator
- * checks, ADR-0008 §3). None of these turns a picture away for its licence: that is the content head's call (ADR-0024).
- */
-export function pictureSourceProblem(s: MediaSource): string | null {
-  if (s.licence === 'youtube-embed' || s.origin === 'youtube') return 'youtube-embed is only for a video';
-  if (s.licence === 'agreement' && !s.agreement) return 'an agreement licence names the agreement';
-  if (s.licence !== 'agreement' && s.agreement) return 'only an agreement licence names an agreement';
-  if (s.origin === 'redrawn' && !s.redrawnFrom) return 'a redrawn picture says what it was redrawn from';
-  if (noDerivatives(s.licence) && (s.origin === 'redrawn' || s.origin === 'generated')) return 'a no-derivatives picture is shown as it is';
-  if (s.origin === 'generated' && s.licence !== 'own') return 'a generated picture is our own (licence own)';
-  if (s.origin === 'generated' && !SIMULATED_CREDIT.test(s.credit)) return 'a generated picture\'s credit says "Simulated"';
-  return null;
 }
 
 /** The weight of the size a tablet loads: the largest stored size no wider than 1280 (else the smallest). */

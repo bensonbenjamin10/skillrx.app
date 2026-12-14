@@ -103,8 +103,8 @@ export const AdminMediaList = z.object({ media: z.array(AdminMedia) });
  */
 export const HeldPicturesBody = z.object({ sha256: z.array(Sha256).max(64) }).strict();
 export const HeldPicturesResponse = z.object({
-  held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), credit: z.string(), tabletBytes: z.number().int() })),
-  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing', 'unavailable']), durationSec: z.number().int(), licence: z.string(), credit: z.string() })).default([]),
+  held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), agreement: z.string().optional(), credit: z.string(), tabletBytes: z.number().int() })),
+  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing', 'unavailable']), durationSec: z.number().int(), licence: z.string(), agreement: z.string().optional(), credit: z.string() })).default([]),
 });
 
 /** An import body may carry 8 MB as base64 (about 10.7 MiB) plus the source. */

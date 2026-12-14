@@ -113,7 +113,7 @@ describe('the content head brings in the picture she chose (ADR-0024)', () => {
     expect(row).toMatchObject({ id, licence: 'agreement', needsClearance: true, needsPermission: false, source: { licence: 'agreement', agreement: 'LEGAL-PENDING', stated: 'CC BY 2.0', origin: 'open-licence' } });
     // What sign-off will compare a note's block against is the recorded licence.
     const held = await api('POST', '/v1/admin/media/held', { sha256: [row!.asset.sha256] });
-    expect(held.json.held).toEqual([expect.objectContaining({ licence: 'agreement', credit: 'Koya D et al., via Wikimedia Commons' })]);
+    expect(held.json.held).toEqual([expect.objectContaining({ licence: 'agreement', agreement: 'LEGAL-PENDING', credit: 'Koya D et al., via Wikimedia Commons' })]);
     // The audit row says what was stated, so the legal team's trail does not depend on the register alone.
     const [audit] = await sql<{ action: string; detail: Json }[]>`select action, detail from content.audit where target = ${'media:' + id}`;
     expect(audit).toMatchObject({ action: 'media.import', detail: { licence: 'agreement', agreement: 'LEGAL-PENDING', stated: 'CC BY 2.0' } });
@@ -147,6 +147,14 @@ describe('the content head brings in the picture she chose (ADR-0024)', () => {
     expect(row!.source.stated).toBeUndefined();
   });
 
+  it('a record that is not whole is said at the preview, not after confirm', async () => {
+    const at = `https://cdn.any-site.example.org/${run}/whole.png`;
+    const both = await tool('import_image', { id: `pic-w1-${run}`, url: at, source: src('CC BY 4.0', { agreement: 'MH-2026-014' }) });
+    expect([both.isError, both.structuredContent.view.code]).toEqual([true, 'MCP_SOURCE_NOT_WHOLE']);
+    const redraw = await tool('import_image', { id: `pic-w2-${run}`, url: at, source: src('CC BY-ND 2.0', { origin: 'redrawn', redrawnFrom: 'Fig. 2' }) });
+    expect([redraw.isError, JSON.stringify(redraw.content)]).toEqual([true, expect.stringContaining('no-derivatives')]);
+  });
+
   it('the size and format checks stay, and an address on our own network is never fetched', async () => {
     const small = `https://cdn.any-site.example.org/${run}/small.png`;
     web.set(small, await png(400, 300, 60));
@@ -168,10 +176,14 @@ describe('the content head brings in the picture she chose (ADR-0024)', () => {
 
   it('a video\'s licence is stated the same way; a YouTube video is still YouTube\'s embed', async () => {
     const video = (source: Json, more: Json = {}) => ({ provider: 'youtube', ref: 'abcdefghij1', title: 'TEE of a vegetation', durationSec: 95, captions: true, transcript: `A mid-oesophageal view of the mitral valve (run ${run}).`, source: { title: 'TEE clip', credit: 'Video: Echo channel on YouTube', retrievedAt: '2026-12-14', ...source }, ...more });
-    const wrong = await tool('import_video', { id: `vid-x-${run}`, video: video({ origin: 'youtube', licence: 'CC BY 4.0' }) });
+    const wrong = await tool('import_video', { id: `vid-x-${run}`, video: video({ origin: 'own', licence: 'YouTube embed' }, { provider: 'vimeo', ref: '123456789' }) });
     expect([wrong.isError, wrong.structuredContent.view.code]).toEqual([true, 'MCP_VIDEO_NOT_WHOLE']);
-    const ok = await confirm(await tool('import_video', { id: `vid-yt-${run}`, video: video({ origin: 'youtube', licence: 'YouTube embed' }) }));
+    // Whatever its page states, a YouTube video plays in YouTube's player: recorded as its embed, the words kept.
+    const asked = await tool('import_video', { id: `vid-yt-${run}`, video: video({ origin: 'youtube', licence: 'Standard YouTube Licence' }) });
+    expect(JSON.stringify(asked.structuredContent.view)).toContain('its page states: Standard YouTube Licence');
+    const ok = await confirm(asked);
     expect(ok.isError, JSON.stringify(ok.content)).toBeFalsy();
+    expect(rowsOf(await tool('list_media', { id: `vid-yt-${run}` }))[0]).toMatchObject({ licence: 'youtube-embed', needsClearance: false, source: { origin: 'youtube', stated: 'Standard YouTube Licence' } });
     // A hosted recording under a licence that is not on our list: the preview records it for clearance instead of refusing.
     const hosted = await tool('import_video', { id: `vid-h-${run}`, video: video({ origin: 'partner', licence: 'Shared by the department, by email' }, { provider: 'vimeo', ref: '123456789' }) });
     expect(hosted.isError, JSON.stringify(hosted.content)).toBeFalsy();

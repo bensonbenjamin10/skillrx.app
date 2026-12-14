@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { MediaSource } from './content-media';
-import { recordedSource, StatedSource } from './media-licence';
+import { knownLicence, recordedSource, StatedSource } from './media-licence';
 
 /**
  * Videos in the media library (ADR-0008 §4, D-33). A video is not stored by us: the library entry names its host and
@@ -62,8 +62,16 @@ export type ImportVideoBody = z.infer<typeof ImportVideoBody>;
 /** A video as the content head states it on the admin connector: the licence in the source's own words. */
 export const StatedVideo = ImportVideoFields.extend({ source: StatedSource });
 export type StatedVideo = z.infer<typeof StatedVideo>;
-/** What the import route is sent for it: the same video, its source as the library records it. */
-export const recordedVideo = (v: StatedVideo): z.input<typeof ImportVideoBody> => ({ ...v, source: recordedSource(v.source) });
+/**
+ * What the import route is sent for it: the same video, its source as the library records it. A YouTube video plays
+ * in YouTube's own player, so it is recorded as origin `youtube`, licence `youtube-embed`, whatever licence its page
+ * states ("Standard YouTube Licence", "Creative Commons"); words that are not simply "YouTube embed" are kept in `stated`.
+ */
+export function recordedVideo(v: StatedVideo): z.input<typeof ImportVideoBody> {
+  if (v.provider !== 'youtube') return { ...v, source: recordedSource(v.source) };
+  const { licence, agreement: _none, ...rest } = v.source;
+  return { ...v, source: { ...rest, origin: 'youtube', licence: 'youtube-embed', ...(knownLicence(licence) === 'youtube-embed' ? {} : { stated: licence }) } };
+}
 
 /** The text the manifest hash is taken over. One rule for the server that pins and anyone who checks a pin. */
 export const videoManifest = (provider: VideoProvider, ref: string, durationSec: number, transcriptSha256: string): string =>
