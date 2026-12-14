@@ -72,6 +72,8 @@ export interface SearchPage {
   unavailable: boolean;
   /** Saved: one kind could not be searched, so the list may be short. */
   partial: boolean;
+  /** All: Notes or Questions holds more than All shows ("More in Notes ›"). */
+  more: { notes: boolean; questions: boolean };
 }
 
 /**
@@ -81,7 +83,7 @@ export interface SearchPage {
 export function pageOf(r: SearchResponse, scope: SearchPick): SearchPage {
   if (scope === 'saved') {
     const s = r.saved;
-    return { rows: s ? s.items.map(savedRow) : [], next: s?.next ?? null, unavailable: !s || s.state === 'unavailable', partial: !!s?.partial };
+    return { rows: s ? s.items.map(savedRow) : [], next: s?.next ?? null, unavailable: !s || s.state === 'unavailable', partial: !!s?.partial, more: { notes: false, questions: false } };
   }
   const notes = scope === 'questions' ? null : r.notes;
   const questions = scope === 'notes' ? null : r.questions;
@@ -92,6 +94,7 @@ export function pageOf(r: SearchResponse, scope: SearchPick): SearchPage {
     next: scope === 'all' ? null : (notes ?? questions)?.next ?? null,
     unavailable: parts.length > 0 && parts.every((p) => p.state === 'unavailable'),
     partial: false,
+    more: { notes: scope === 'all' && !!notes?.next, questions: scope === 'all' && !!questions?.next },
   };
 }
 
@@ -101,8 +104,8 @@ export function morePage(had: SearchPage, next: SearchPage): SearchPage {
   return { ...next, rows: [...had.rows, ...next.rows.filter((r) => !seen.has(r.key))] };
 }
 
-/** "Results · 4", "Results · 10+" while more can be loaded. */
-export const resultsHead = (p: SearchPage): string => `Results · ${p.rows.length}${p.next ? '+' : ''}`;
+/** "Results · 4", "Results · 10+" while more can be loaded, or All shows less than a scope holds. */
+export const resultsHead = (p: SearchPage): string => `Results · ${p.rows.length}${p.next || p.more.notes || p.more.questions ? '+' : ''}`;
 
 /** The words as the search sends them: trimmed, single spaces. Below two characters there is nothing to search. */
 export const searchWords = (q: string): string => q.replace(/\s+/g, ' ').trim();

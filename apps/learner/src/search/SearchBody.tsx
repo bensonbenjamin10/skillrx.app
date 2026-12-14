@@ -52,8 +52,6 @@ export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetr
         <Button variant="secondary" label="Clear search" onPress={onClear} />
       </View>
     );
-  const notes = page.rows.filter((r) => r.kind === 'note').length;
-  const questions = page.rows.length - notes;
   return (
     <View style={styles.list}>
       <Text accessibilityRole="header" aria-level={2} style={styles.head}>
@@ -64,10 +62,10 @@ export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetr
       {page.rows.map((r) => (
         <ResultRow key={r.key} row={r} chosen={r.key === chosen} onPress={() => onRow(r)} />
       ))}
-      {scope === 'all' && (notes >= 3 || questions >= 3) ? (
+      {page.more.notes || page.more.questions ? (
         <View style={styles.links}>
-          {notes >= 3 ? <Button variant="link" label="All notes ›" onPress={() => onScope('notes')} /> : null}
-          {questions >= 3 ? <Button variant="link" label="All questions ›" onPress={() => onScope('questions')} /> : null}
+          {page.more.notes ? <Button variant="link" label="More in Notes ›" onPress={() => onScope('notes')} /> : null}
+          {page.more.questions ? <Button variant="link" label="More in Questions ›" onPress={() => onScope('questions')} /> : null}
         </View>
       ) : null}
       {page.next ? <Button variant="secondary" label={search.moreFailed ? 'Couldn’t load more. Try again' : 'Show more'} busy={search.loadingMore} onPress={onMore} /> : null}

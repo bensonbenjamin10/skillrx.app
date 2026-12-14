@@ -1,6 +1,6 @@
 import type { TopicRead } from '@skillrx/contracts';
 import { space } from '@skillrx/tokens';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Callout } from '../../reader/blocks/Callout';
 import { Heading } from '../../reader/blocks/Heading';
@@ -11,7 +11,7 @@ import { sectionBlocks } from './sectionBlocks';
 
 type Block = TopicRead['blocks'][number];
 
-function blockOf(b: Block): ReactNode {
+function blockOf(b: Block, room: number): ReactNode {
   switch (b.type) {
     case 'heading':
       return <Heading block={b} pageRef={null} />;
@@ -26,7 +26,8 @@ function blockOf(b: Block): ReactNode {
     case 'summary':
       return <ListView block={b} pageRef={null} />;
     case 'table':
-      return <TableView block={b} pageRef={null} />;
+      // Sized to the room it has here, not the reader's column: it fits, or scrolls sideways with its fade and cue.
+      return room > 0 ? <TableView block={b} pageRef={null} room={room} /> : null;
     default:
       // Pictures, video, lessons, cases and checks wait in the note, one tap away ("Open in note").
       return null;
@@ -38,11 +39,12 @@ function blockOf(b: Block): ReactNode {
  * after its level-1 heading (`anchor`; '' for the note's opening) up to the next one. Nothing when none can be drawn here.
  */
 export function SectionWords({ blocks, anchor }: { blocks: readonly Block[]; anchor: string }) {
+  const [room, setRoom] = useState(0);
   const shown = sectionBlocks(blocks, anchor)
-    .map((b) => ({ b, view: blockOf(b) }))
-    .filter((x) => x.view !== null);
+    .map((b) => ({ b, view: blockOf(b, room) }))
+    .filter((x) => x.view !== null || (x.b.type === 'table' && room === 0));
   return shown.length ? (
-    <View style={styles.blocks}>
+    <View style={styles.blocks} onLayout={(e) => setRoom(Math.round(e.nativeEvent.layout.width))}>
       {shown.map(({ b, view }) => (
         <View key={b.id}>{view}</View>
       ))}

@@ -29,6 +29,8 @@ describe('Search rows', () => {
     const all = pageOf(r, 'all');
     expect(all.rows.map((x) => x.kind)).toEqual(['note', 'question']);
     expect(all.next).toBeNull();
+    expect(all.more).toEqual({ notes: true, questions: true });
+    expect(resultsHead(all)).toBe('Results · 2+');
     expect(pageOf({ ...r, questions: undefined }, 'notes').next).toBe('n2');
     expect(pageOf({ ...r, notes: undefined }, 'questions').rows).toHaveLength(1);
   });

@@ -122,7 +122,18 @@ export function SearchScreen() {
             <ScopeChips scope={scope} onPick={setScope} />
           </View>
         }
-        aside={two ? !start && chosen ? <View style={styles.pane}>{opener(chosen)}</View> : <View /> : undefined}
+        aside={
+          two ? (
+            !start && chosen ? (
+              <View style={styles.pane}>{opener(chosen)}</View>
+            ) : !start && rows.length ? (
+              // Only questions listed: nothing opens beside them (design M3).
+              <Text style={styles.quiet}>Questions open in their note.</Text>
+            ) : (
+              <View />
+            )
+          ) : undefined
+        }
         overlay={<Toast text={removal.toast?.text ?? null} action={removal.toast?.action} onDone={() => setToast(null)} />}
       >
         {start ? (
@@ -171,5 +182,6 @@ const styles = StyleSheet.create({
   field: { flex: 1, minWidth: 0 },
   start: { gap: space.lg },
   strip: { padding: space.md, borderRadius: radius.md, backgroundColor: color.amberTint, fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.amberText },
+  quiet: { paddingTop: space.xxl, textAlign: 'center', fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
   pane: { flexShrink: 1, minHeight: 0, backgroundColor: readerTheme.paper.page, borderWidth: 1, borderColor: color.border, borderRadius: radius.xxl, padding: space.xxl },
 });

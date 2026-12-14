@@ -30,7 +30,8 @@ export function SearchOpen({ row, onOpen, onSave }: Props) {
   const target: SaveTarget | null = section && row.block ? { topic: { slug: row.slug, title: row.topicTitle }, block: row.block, section } : null;
   return (
     <View style={styles.root} {...(web ? { role: 'region' as const, 'aria-label': 'The chosen result' } : null)}>
-      <Text style={styles.kicker}>{row.kicker}</Text>
+      {/* The section is shown whole, so it is named as one until the pane opens at the passage (design M2). */}
+      <Text style={styles.kicker}>{`Section · ${row.topicTitle}`}</Text>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
         <Text accessibilityRole="header" aria-level={2} style={styles.title} {...(web ? { 'aria-live': 'polite' as const } : null)}>
           {section?.title || row.title || row.topicTitle}
