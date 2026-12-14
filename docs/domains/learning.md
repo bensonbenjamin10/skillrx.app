@@ -181,10 +181,18 @@ twice (a retry, a replay or a second finish changes nothing):
   from the `DOCTOR_STUDY` port): a block the note keeps for other doctors, and a written card made from such a block,
   make her no card; a doctor whose segment the note does not serve read every block, so every card is theirs. A card
   made from her wrong answer is not asked this: she saw the question. Known limits: cards made before this rule, and
-  cards made at a depth she has since left, stay (a card is shown from the whole live note); a block that comes to be
-  shown at her depth in a later version makes its card only when she finishes the note again; and recall works a
-  card's face out again from the whole live note, so a pearl's or trap's front can name the nearest heading above it
-  even when that heading is kept for another depth (R1-103; no pilot note has such a heading).
+  cards made at a depth she has since left, stay (shown with the faces stored when they were made, see below); a block
+  that comes to be shown at her depth in a later version makes its card only when she finishes the note again.
+- **Shown as her reader shows the note** (R1-103, `CardNotesService`: one reader for a request, her depth read once
+  and each note once). Recall, a card's report and Rx in recall read the note behind a card at her depth, as the cards
+  were made from it. So a pearl's or trap's front names the nearest heading her reader shows above it, never one kept
+  for another depth; and a card whose source her depth hides (made before R1-53, or at a depth she has left, or
+  hidden by a later version) is still asked, with the faces stored when it was made, as a card whose source left the
+  note is: Rx offers it no new angle and no page, and a report records `pinned`. Such a card carries no block type
+  (`blockType: null`), so the app names it "From your note" and a trap loses its tone, as for any card shown from its
+  stored faces (known limit; the card row does not keep its block's type). A card from her own answer is always shown
+  live, since questions are not hidden by depth; what Rx reads beside it is the first block the question teaches that
+  her reader shows (`sourcePassage`), and none when it teaches only blocks kept for other depths.
 - **Faces** (rich text): pearl "Pearl · *section*" → the pearl; mnemonic "*letters* · what does it stand for?" → the
   expansion; trap "Where people go wrong · *title, else section*" → the trap; a written card its own front and back;
   a question its stem → "*key*. *right option* · *why it is right*", with `youPicked` (the option, its text, Sure or not).
