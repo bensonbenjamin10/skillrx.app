@@ -107,8 +107,9 @@ export const SearchNoteHit = z.object({
    * the doctor's words marked in it: the row's title, under a kicker of the block's kind, the section and the note.
    * Null: the block has no title of its own, and the row is titled by its section. With a title, `excerpt` is cut
    * from the callout's body and does not repeat it (empty when the passage holds nothing but the title).
+   * The server always sends it; absent (a server from before this field) reads as null.
    */
-  blockTitle: z.object({ text: z.string(), matches: z.array(MatchRange) }).nullable().default(null),
+  blockTitle: z.object({ text: z.string(), matches: z.array(MatchRange) }).nullable().optional(),
   excerpt: z.string().max(SEARCH_EXCERPT_MAX + 2),
   matches: z.array(MatchRange),
   /** "H21 p.1045", or null when the block has no page. */
