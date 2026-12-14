@@ -33,14 +33,35 @@ const sectionLast = (blocks: readonly Block[], i: number): boolean => {
   return !next || (next.type === 'heading' && next.level === 1);
 };
 
-/** The word for the block `id` of the note's shown `blocks`; null or unknown: "paragraph". */
-export function stopWord(blocks: readonly Block[], id: string | null, wholeSection = false): StopWord {
+/**
+ * Blocks the voice says only a line about (re-walk N2): it stops at the end of that line, not of the video, lesson or
+ * picture, so while listening such a block is named as the prose around it.
+ */
+const SPOKEN_AS_PROSE = new Set<StopWord>(['video', 'lesson', 'picture']);
+
+/**
+ * The word for the block `id` of the note's shown `blocks`; null or unknown: "paragraph". `spoken`: the voice is at the
+ * block (the pill while listening, the limit card), so a video, lesson or picture is a "paragraph" (re-walk N2).
+ */
+export function stopWord(blocks: readonly Block[], id: string | null, wholeSection = false, spoken = false): StopWord {
   if (wholeSection) return 'section';
   const i = id === null ? -1 : blocks.findIndex((b) => b.id === id);
   const b = blocks[i];
   if (!b) return 'paragraph';
   if (sectionLast(blocks, i)) return 'section';
-  return WORDS[b.type] ?? 'paragraph';
+  const word = WORDS[b.type] ?? 'paragraph';
+  return spoken && SPOKEN_AS_PROSE.has(word) ? 'paragraph' : word;
+}
+
+/**
+ * The block Listen stopped at when it ends at the limit (re-walk N1): the server's stop (`listenStopIndex`: the stop
+ * block or the furthest reached, its section's end under the `section` rule) when the voice went on to it, else the
+ * last block the voice said (a refusal mid-way). Never null for a voice that said anything, so the card never falls
+ * back to "paragraph" at a check that ends a section. Pure.
+ */
+export function limitBlock(ids: readonly string[], stop: number | null, said: string | null): string | null {
+  const i = said ? ids.indexOf(said) : -1;
+  return ids[Math.max(stop ?? -1, i)] ?? said;
 }
 
 /** The meter pill (board Meter5, R1-08 wording): "5 min of free reading left · you’ll finish this paragraph". */

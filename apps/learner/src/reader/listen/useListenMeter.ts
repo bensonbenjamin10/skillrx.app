@@ -5,6 +5,7 @@ import { phraseClip } from './clips';
 import type { ListenEngine, ListenState } from './engine';
 import type { TimedSentence } from './plan';
 import type { Sayer } from './sayer';
+import { limitBlock } from '../../meter/stopWord';
 import { listenStopIndex, pastStop, warningDue } from './stop';
 
 /** What the reader's meter gives Listen (`useMeterInReader`). */
@@ -30,10 +31,14 @@ const WARN_LINE = 'You have five minutes of free reading left today.';
  * reader shows while Listen is on or ended at the limit: the stop, and the block the voice was in when it stopped, so
  * the page never cuts what was just said and never jumps (U2, M4).
  */
-export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: ListenState, ids: readonly string[], link: ListenMeterLink, atLimit: (heard: string | null) => void) {
+export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: ListenState, ids: readonly string[], link: ListenMeterLink, atLimit: (heard: string | null, wholeSection: boolean) => void) {
   const { meter, furthest, listening } = link;
   const playing = state.phase === 'playing';
   const block = useRef<string | null>(null);
+  /** The last block the voice said (kept through a check's hold, when the line is empty): the limit card names it. */
+  const lastSaid = useRef<string | null>(null);
+  const sectionRule = useRef(false);
+  sectionRule.current = meter?.listenStop === 'section';
   const [line, setLine] = useState<string | null>(null);
   const stopAt = useRef<number | null>(null);
   stopAt.current = listenStopIndex(ids, meter, furthest, engine.tracks());
@@ -57,8 +62,10 @@ export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: Listen
       if (clip) void sayer.say(clip, engine.get().rate);
     }
     listening(null);
-    // The block she heard last: the limit card names it (design pass ruling 1).
-    atLimit(block.current);
+    // The block the voice stopped at: the server's stop when it went on to it, else the last said; the limit card names
+    // it, the whole section under the server's `section` rule (design pass ruling 1; re-walk N1).
+    const stop = stopAt.current;
+    atLimit(limitBlock(ids, stop, lastSaid.current), stop !== null && sectionRule.current);
   }, [ids, engine, sayer, listening, atLimit]);
 
   /** The line moved: the beat's block follows it; past the stop the voice stops. True when it stopped. */
@@ -69,6 +76,7 @@ export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: Listen
         return true;
       }
       block.current = s?.block ?? null;
+      if (s) lastSaid.current = s.block;
       if (engine.get().phase === 'playing') listening(block.current);
       return false;
     },

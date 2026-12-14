@@ -1,6 +1,6 @@
 import type { TodayListening } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { listeningLine, putListeningAway } from './listening';
+import { foldedListening, listeningLine, putListeningAway } from './listening';
 
 // R1-163: Today's "Resume listening" (board ListenStates2).
 
@@ -22,5 +22,19 @@ describe('Today’s resume listening line', () => {
   });
   it('a section named as the note says the note once', () => {
     expect(listeningLine({ ...place, slug: 'x', sectionId: '', sectionTitle: 'Fever of unknown origin' }, true)?.sub).toBe('Fever of unknown origin');
+  });
+  it('folds into the session card only for today’s session note with Start opening it (design ruling, 15 Dec)', () => {
+    const l = listeningLine({ ...place, slug: 'fold' }, true);
+    expect(foldedListening(l, { topic: { slug: 'fold' } })).toMatchObject({ slug: 'fold', section: 'The work-up' });
+    expect(foldedListening(l, { topic: { slug: 'fold' }, recall: null })).not.toBeNull();
+    // Another note, recall leading, no session, nothing to resume or Listen off: both cards as built.
+    expect(foldedListening(l, { topic: { slug: 'other' } })).toBeNull();
+    expect(foldedListening(l, { topic: { slug: 'fold' }, recall: { cards: 3, minutes: 4 } })).toBeNull();
+    expect(foldedListening(l, null)).toBeNull();
+    expect(foldedListening(null, { topic: { slug: 'fold' } })).toBeNull();
+    expect(foldedListening(listeningLine({ ...place, slug: 'fold' }, false), { topic: { slug: 'fold' } })).toBeNull();
+  });
+  it('names the start when the place has no section title', () => {
+    expect(listeningLine({ ...place, slug: 'y', sectionTitle: '' }, true)?.section).toBe('From the start');
   });
 });

@@ -7,6 +7,8 @@ import { useSession } from '../session/context';
 import { blockAtLine, blockTop, firstBlockInView, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
+/** The note shows anyway if its place cannot be put back by then (its block is past the limit's cut, say). */
+const PLACE_WITHIN_MS = 800;
 
 /**
  * Where the doctor is in the note. On open it scrolls back to the place the server holds (which may have been saved on
@@ -44,6 +46,12 @@ export function usePosition(
   const pending = useRef<{ blockId: string; at: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [current, setCurrent] = useState(target.current ?? blockIds[0] ?? null);
+  /**
+   * The note is at its opening place (re-walk N3): false from the first paint until the first restore has scrolled to
+   * the saved, `?at=` or listen place, so the top of the note never flashes before it. Every way of opening at a place
+   * passes here; with none, or once the doctor moves, it is true.
+   */
+  const [placed, setPlaced] = useState(target.current === null);
   /** The scroll offset now (the doctor's last scroll, or where the reader last put it). */
   const y = useRef(0);
   /** The scroll view's visible height, from its last scroll (0 until the doctor scrolls). */
@@ -115,6 +123,7 @@ export function usePosition(
       expected.current = restoreOffset(base.current, top);
       y.current = expected.current;
       scrollRef.current?.scrollTo({ y: expected.current, animated: false });
+      setPlaced(true);
     });
   }, [blockIds]);
 
@@ -168,6 +177,11 @@ export function usePosition(
   useEffect(() => () => flush(), [flush]);
   useEffect(() => () => void (frame.current !== null && cancelAnimationFrame(frame.current)), []);
   useEffect(() => () => void (anchorFrame.current !== null && cancelAnimationFrame(anchorFrame.current)), []);
+  useEffect(() => {
+    if (placed) return;
+    const t = setTimeout(() => setPlaced(true), PLACE_WITHIN_MS);
+    return () => clearTimeout(t);
+  }, [placed]);
 
   // Web fonts can land after the first layout and reflow every block; put the place back once they have.
   useEffect(() => {
@@ -202,6 +216,7 @@ export function usePosition(
       if (!moved.current) {
         if (!isDoctorsScroll(contentOffset.y, expected.current, contentSize.height, layoutMeasurement.height)) return;
         moved.current = true;
+        setPlaced(true);
       }
       const at = blockAtLine(blockIds, heights.current, base.current ?? 0, contentOffset.y);
       if (!at || at === current) return;
@@ -224,6 +239,7 @@ export function usePosition(
     moved.current = true;
     anchor.current = null;
     scrollRef.current?.scrollTo({ y: Math.max(0, base.current + top - 12), animated });
+    setPlaced(true);
   }, [blockIds]);
 
   /** The first block whose top is in the reading area now (Listen's door). */
@@ -299,5 +315,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, placed, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, firstInView, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

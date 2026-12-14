@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DayNote } from './DayNote';
 import { ListeningCard } from './ListeningCard';
-import { listeningLine, putListeningAway } from './listening';
+import { foldedListening, listeningLine, putListeningAway } from './listening';
 import { LISTEN_ON } from '../reader/listen/flag';
 import { sessionKicker } from './dayOff';
 import { SEGMENT_LABEL } from './labels';
@@ -30,6 +30,8 @@ import { takeFlash } from '../states/flash';
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 // Today's "Resume listening" (R1-163): the note opens and Listen starts at her place, one tap.
 const listenOn = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug, listen: '1' } });
+// "Read instead" under a folded "Resume listening": the same place, no voice.
+const readAt = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug, listen: 'read' } });
 
 /**
  * Spine step 10, Today (boards "Today", "Today, tablet", "Today, web"): the countdown, one ordered session planned by
@@ -93,6 +95,9 @@ export function TodayScreen() {
 
   const { today, segment } = load.data;
   const lc = layout.layoutClass;
+  const listening = listeningLine(today.listening, LISTEN_ON);
+  // One note, one door (design ruling 15 Dec): the listening note is the session's, so Start resumes it.
+  const folded = foldedListening(listening, today.session);
   const main = today.session ? (
     <SessionCard
       session={today.session}
@@ -104,6 +109,7 @@ export function TodayScreen() {
       onStartRecall={recall.start}
       startingRecall={recall.starting}
       skip={skipOffer(meter.settled, meter.meter, today.session.topic.taster)}
+      listening={folded ? { line: folded, onListen: () => listenOn(folded.slug), onRead: () => readAt(folded.slug) } : null}
     />
   ) : (
     <DayNote
@@ -117,8 +123,7 @@ export function TodayScreen() {
       onYourWeeks={() => router.push('/your-weeks')}
     />
   );
-  const listening = listeningLine(today.listening, LISTEN_ON);
-  const resume = listening ? <ListeningCard line={listening} onResume={() => listenOn(listening.slug)} onDismiss={() => (putListeningAway(listening.key), putAway((n) => n + 1))} /> : null;
+  const resume = listening && !folded ? <ListeningCard line={listening} onResume={() => listenOn(listening.slug)} onDismiss={() => (putListeningAway(listening.key), putAway((n) => n + 1))} /> : null;
   const two = layout.columns === 2;
   return (
     <AppScreen nav={nav} refreshing={refreshing} onRefresh={refreshAll} overlay={overlay}>

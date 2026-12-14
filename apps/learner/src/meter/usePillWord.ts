@@ -7,7 +7,8 @@ const lineBlock = (): string | null => listenLine.get()?.block ?? null;
 
 /**
  * The meter pill's word (design pass L1): while listening, the block the voice is saying (the whole section under the
- * server's `section` rule); while reading, the block on the reading line.
+ * server's `section` rule; a video, lesson or picture line as prose, since the voice stops at the end of its line, not
+ * of the lesson: re-walk N2); while reading, the block on the reading line.
  */
 export interface PillPlace {
   blocks: readonly Block[];
@@ -20,5 +21,5 @@ export interface PillPlace {
 
 export function usePillWord({ blocks, reading, listening, wholeSection }: PillPlace): StopWord {
   const said = useSyncExternalStore(listenLine.subscribe, lineBlock, lineBlock);
-  return listening ? stopWord(blocks, said, wholeSection) : stopWord(blocks, reading);
+  return listening ? stopWord(blocks, said, wholeSection, true) : stopWord(blocks, reading);
 }

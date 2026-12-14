@@ -122,8 +122,8 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const { engine, sayer, state, setRate } = useListen(slug, version, { onLine, onHold, answered, onEnd });
   const [ending, setEnding] = useState<ListenEnding | null>(null);
   const { openPlans, reachedLimit, quiet } = meter;
-  // The limit card names the block she heard last (design pass ruling 1).
-  const atLimit = useCallback((heard: string | null) => setEnding({ kind: 'limit', word: stopWord(blocks, heard) }), [blocks]);
+  // The limit card names the block the voice stopped at, as the pill did (design pass ruling 1; re-walk N1, N2).
+  const atLimit = useCallback((heard: string | null, whole: boolean) => setEnding({ kind: 'limit', word: stopWord(blocks, heard, whole, true) }), [blocks]);
   const metered = useListenMeter(engine, sayer, state, ids, meter, atLimit);
   // In the last free minutes the place is saved at every block, so the server's reach keeps up (review M5).
   const meterNow = useRef(meter.meter);

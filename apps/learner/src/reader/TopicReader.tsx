@@ -14,7 +14,7 @@ const close = () => (router.canGoBack() ? router.back() : router.replace('/today
  * Spine steps 8 and 11: a topic's note, in the reading theme the doctor picked. Loads the note and the doctor's place
  * and answers together, then hands them to the reading view (opened at `at`, a recall card's source, when given).
  */
-export function TopicReader({ slug, at, listen }: { slug: string; at?: string; listen?: boolean }) {
+export function TopicReader({ slug, at, listen }: { slug: string; at?: string; listen?: 'play' | 'read' }) {
   const { load, retry } = useTopicData(slug);
   const [pref, setPref] = useThemePref();
   const dark = useColorScheme() === 'dark';
