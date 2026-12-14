@@ -690,16 +690,25 @@ words: design pass); on Android a touch in the 20 to 34 strip of a moved block l
 (not checked on a device; pictures have moved the same way since they were built).
 
 **Rx's number stands beside the note** (R1-79; board ReaderLayout rule 2, and the design thread's ruling of 14 Dec
-2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `RxLaneNumbers`). No number
-is drawn inside a line of the note. Where a mark's words begin, the line carries an anchor that takes no room, glued
-to the mark's first word (a range that opens on a space is cut there, `cutSpans`), and the block measures its anchors
-against its own top each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
+2026 that makes it one rule at every size; `rx/lane.ts`, `rx/useLane.ts`, `RxMarkStart`, `rx/useMarkLines.ts`,
+`RxLaneNumbers`). No number is drawn inside a line of the note. Each block measures where its marks' first lines are
+against its own top, each time it is laid out. Beside plain text and a list, and beside a box on a tablet and the web,
 the number is 16 across in the mark lane, 21 left of the words, level with the first marked line; where the reader's
 own tick or dot has that place it steps down under the number (`markDrop`). On a phone a box fills the lane, so the
-number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring. Two numbers on one
-line: the second goes under the first. A tap on a number makes it the step Rx shows. Known, not checked on a device:
-in the apps the anchor is a 1 px view on the baseline with a word joiner after it; and on Android the number is
-outside its block's own view, as a margin mark is.
+number is 18 across in 2 px of the page's colour, centred on the box's left edge, as on a ring, and under the numbers
+of the box's own ring when Rx marks the box whole as well (`ringFoot`). Two numbers on one line: the second goes under
+the first; numbers never overlap each other or the reader's mark. A tap on a number makes it the step Rx shows, and a
+screen reader hears it with the words it marks ("Rx's mark 2, “salmon rash”: show this step"). A mark begins at its
+first word: a range that opens on a space is cut there (`cutSpans`). **How the line is found differs by platform.** On
+the web the line carries an anchor that takes no room, a run of its own holding a word joiner, which stays on the line
+of the mark's first word and is measured as an element. In the apps a run inside a text is not a view and cannot be
+measured (nor can a view put inside one: the new renderer answers zero), so the text that holds the part reports its
+lines (`onTextLayout`), the mark's line is found by counting characters (`startsOf`, `lineOf`), and that is added to
+the text's own place on screen; the same measure lets Rx bring the mark itself to the reading line in the apps, where
+it used to fall back to the block. Known: **the apps' path is written from the platform's documented behaviour and
+has not run on a device**; until it has, a number missing or a line off in the apps is the first thing to check. In
+the apps a mark on words of a heading or of an algorithm's step (`Anchored`, a run inside its caller's text) has its
+tint and line but no number beside it. On Android the number is outside its block's own view, as a margin mark is.
 
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is

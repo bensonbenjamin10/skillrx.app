@@ -20,24 +20,25 @@ const UNDER = 5;
 
 export interface LaneNumber {
   n: number;
-  /** The step Rx is on (solid); otherwise an outline. */
-  on: boolean;
   /** Its top edge, from the block's top. */
   top: number;
+  /** The words the mark begins with: the number is read out with them, not as a stray digit. */
+  words: string;
 }
 
 /**
  * Where each number is drawn. `mid`: the middle of the mark's first line, from the block's top. They come out from the
- * top down; a number that would sit on the one above it goes under it.
+ * top down; a number that would sit on the one above it goes under it. `from`: nothing is drawn above this (the
+ * numbers of Rx's ring round the same box stand there).
  */
-export function laneNumbers(at: ReadonlyArray<{ n: number; on: boolean; mid: number }>, size: number): LaneNumber[] {
-  let free = -Infinity;
+export function laneNumbers(at: ReadonlyArray<{ n: number; words: string; mid: number }>, size: number, from = -Infinity): LaneNumber[] {
+  let free = from;
   return [...at]
     .sort((a, b) => a.mid - b.mid || a.n - b.n)
     .map((m) => {
       const top = Math.max(Math.round(m.mid - size / 2), free);
       free = top + size + BETWEEN;
-      return { n: m.n, on: m.on, top };
+      return { n: m.n, top, words: m.words };
     });
 }
 
@@ -52,4 +53,27 @@ export function markDrop(numbers: readonly LaneNumber[], size: number): number {
 }
 
 /** The same numbers in the same places: nothing to draw again. */
-export const sameNumbers = (a: readonly LaneNumber[], b: readonly LaneNumber[]): boolean => a.length === b.length && a.every((m, i) => m.n === b[i]!.n && m.on === b[i]!.on && m.top === b[i]!.top);
+export const sameNumbers = (a: readonly LaneNumber[], b: readonly LaneNumber[]): boolean => a.length === b.length && a.every((m, i) => m.n === b[i]!.n && m.top === b[i]!.top && m.words === b[i]!.words);
+
+/**
+ * On a phone a box's ring carries its own numbers on the box's left edge, where a word mark's number goes too: the
+ * foot of the ring's numbers, from the block's top, so the word marks start under them. `ring`: the ring's shape
+ * (`ringOfBlock`); `count`: how many numbers it carries. A ring whose number is in its corner is clear of the words.
+ */
+export function ringFoot(ring: { box: { top: number }; numberY: number } | null, count: number, corner: number): number {
+  if (!ring || count === 0 || ring.numberY <= corner) return -Infinity;
+  return ring.box.top + ring.numberY + EDGE_NUMBER / 2 + (count - 1) * EDGE_NUMBER + BETWEEN;
+}
+
+/**
+ * The line of a laid-out text that holds its character `at` (the apps: `onTextLayout` gives each line's words and its
+ * place in the text's own view). Null before the text is laid out, or when the text is shorter than `at`.
+ */
+export function lineOf<L extends { text: string }>(lines: readonly L[], at: number): L | null {
+  let seen = 0;
+  for (const l of lines) {
+    seen += l.text.length;
+    if (at < seen) return l;
+  }
+  return null;
+}

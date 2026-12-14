@@ -12,13 +12,16 @@ const LANE_LEFT = -21;
  * The numbers of Rx's marks on words in one block, beside the note (board ReaderLayout, rule 2): in the mark lane,
  * level with the first marked line; or, where the block is a box that fills the lane (a phone; `edge` is how far the
  * box reaches left of the words), centred on the box's left edge, in 2 px of the page's colour as on a ring. Solid on
- * the step Rx is on, an outline otherwise; a tap makes it the step Rx shows. The last child of the block's view.
+ * the step Rx is on, an outline otherwise; a tap makes it the step Rx shows, and it is read out with the words it
+ * marks. The last child of the block's view.
  */
 export function RxLaneNumbers({ numbers, edge }: { numbers: readonly LaneNumber[]; edge: number }) {
   const t = useReaderTheme();
   const c = useContext(RxSelectContext);
   return numbers.map((m) => {
-    const number = <RxNumber n={m.n} hollow={!m.on} still small={edge === 0} onPress={c ? () => c.onMark(m.n) : undefined} label={`Rx’s mark ${m.n}: show this step`} />;
+    // Lit as its words are (`marksOn`): the step Rx is on, or every mark before the walk starts.
+    const on = !c || c.lit === null || c.lit === m.n;
+    const number = <RxNumber n={m.n} hollow={!on} still small={edge === 0} onPress={c ? () => c.onMark(m.n) : undefined} label={`Rx’s mark ${m.n}, “${m.words}”: show this step`} />;
     return edge > 0 ? (
       <View key={m.n} pointerEvents="box-none" style={[styles.edge, { top: m.top, left: -edge - EDGE_NUMBER / 2, backgroundColor: t.page }]}>
         {number}

@@ -151,3 +151,20 @@ export function cutSpans(spans: readonly Span[], marks: readonly PartMark[], kep
   }
   return pieces;
 }
+
+/** What a mark's number is read out with: the words the mark begins with, cut short. */
+export function markWords(text: string): string {
+  const t = text.trim().replace(/\s+/g, ' ');
+  return t.length > 48 ? `${t.slice(0, 47).trimEnd()}…` : t;
+}
+
+/** Each mark that begins in these pieces: the place of its first word, counted from the first piece's first character. */
+export function startsOf(pieces: readonly Piece[]): Array<{ n: number; key: string; at: number; words: string }> {
+  const out: Array<{ n: number; key: string; at: number; words: string }> = [];
+  let at = 0;
+  for (const p of pieces) {
+    for (const m of p.starts) out.push({ n: m.n, key: m.key, at, words: markWords(p.text) });
+    at += p.text.length;
+  }
+  return out;
+}
