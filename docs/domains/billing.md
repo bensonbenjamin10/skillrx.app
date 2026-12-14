@@ -294,9 +294,10 @@ can't be bought in the app yet. **Me, "Your plan"** (first row, board MePlan): "
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
 "Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
 "open until …", it is information only, with no chevron). A plan bought or restored from Me's plans shows the
-Subscribed banner and Today reads its meter again. The row reads the plan from `GET /v1/account/deletion`'s `plan` (it
-names the store; `GET /v1/billing/entitlement` does not yet): it moves to billing's read once `Entitlement` carries
-`store` and the queued paid-until (asked of the server thread).
+Subscribed banner and Today reads its meter again. Me reads yourPlan from billing since R1-180: the row is one read
+of `GET /v1/billing/entitlement`'s `yourPlan` (the delete screen's own plan answer, naming the store and the queued
+paid-until), each time Me opens and again after a purchase or restore on the device; only a doctor with no plan also
+reads `GET /v1/plans`, for the free minutes. `GET /v1/account/deletion` is the delete screen's read alone.
 **Store listing** (App Store Connect and Play Console, D-83): product names "SkillRx Yearly", "SkillRx Monthly";
 descriptions "Unlimited reading on phone, tablet and web, for a year." and "Unlimited reading on phone, tablet and web,
 month by month." (the repo keeps no store metadata files; these are entered in the consoles). Today shows "Free reading today · N of 15 min left ·
