@@ -27,8 +27,9 @@ export interface MeterStore {
    * Offline listening spans (R1-25 P4), under the same lock as beats so a beat and a span never count at once, in one
    * transaction: a span id of another doctor is `foreign` and nothing is written; a span already kept is `replayed`;
    * otherwise each (in order of its start) is charged to the stored day that holds its start, or to the day `dayFor`
-   * fits there (opened with its free credit; null drops the span), never for time another span of the doctor covers
-   * and never past the day's allowance. A span that uses up the day running at `now` records the stop in its topic.
+   * fits there (opened with its free credit; null drops the span), never for time another span or a kept beat of the
+   * doctor already counted (review M1) and never past the day's allowance. Another doctor keeping a span id meanwhile
+   * is `foreign` too, and the transaction rolls back. A span that uses up the day running at `now` records the stop in its topic.
    */
   listened(
     doctorId: string,

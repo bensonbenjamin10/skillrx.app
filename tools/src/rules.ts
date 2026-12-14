@@ -15,10 +15,15 @@ export const ALLOWLIST: ReadonlyArray<{ rule: string; path: string; reason: stri
 
 const lineCount = (text: string): number => text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
 
+/** The one generated file the size rule leaves out by path (ADR-0029); every other rule still reads it. */
+export const DRIZZLE_JOURNAL = 'packages/db/drizzle/meta/_journal.json';
+
 /** Rule 4: any file ≤ 400 lines. */
 export function fileSize(f: SourceFile): Violation[] {
   // Content packs are data checked against the import contract, not code (ADR-0003).
   if (/^content\/.+\.json$/.test(f.path)) return [];
+  // Drizzle's generated migration journal grows a few lines with every migration (ADR-0029): this one file, this rule.
+  if (f.path === DRIZZLE_JOURNAL) return [];
   const n = lineCount(f.text);
   return n > 400 ? [{ rule: 'size', path: f.path, message: `${n} lines (max 400)` }] : [];
 }
@@ -301,9 +306,9 @@ export function resolveRel(fromPath: string, spec: string): string {
 export const PER_FILE_RULES = [fileSize, componentBudget, controllerRoutes, vendors, crossContext, layering, deviceShape, typeScale, copyWords];
 
 export function checkAll(files: SourceFile[]): Violation[] {
-  // Size budgets apply to source, not to drizzle's generated metadata (the snapshots and, ADR-0029, the journal, which
-  // grows a few lines with every migration); the migration rule still reads both.
-  const snapshot = (f: SourceFile) => f.path.endsWith('.json') && f.path.includes('/drizzle/meta/');
+  // Per-file rules apply to source, not to drizzle's generated snapshots (exactly `NNNN_snapshot.json` in the db
+  // package); the migration rule reads them. The journal is not a snapshot: only the size rule leaves it out (ADR-0029).
+  const snapshot = (f: SourceFile) => /^packages\/db\/drizzle\/meta\/\d{4}_snapshot\.json$/.test(f.path);
   const all = [...files.filter((f) => !snapshot(f)).flatMap((f) => PER_FILE_RULES.flatMap((r) => r(f))), ...migrationsJournal(files)];
   return all.filter((v) => !ALLOWLIST.some((a) => a.rule === v.rule && a.path === v.path));
 }

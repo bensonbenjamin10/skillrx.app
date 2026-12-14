@@ -54,7 +54,9 @@ export function mayRecordAt(at: number, stop: number | null, furthest: number | 
  * Where listening stops at the limit (R1-25 P4, server plan v2 M4). `block`: the end of the block playing, the same rule
  * as reading (R1-08). `section`: the end of its section (the approved design E8). **The one-line switch**: a question
  * to Benson is open (server plan v2.10, 1); block is the default because a section end can give several free minutes.
- * It applies only to listen beats and listen-place saves (`mode: 'listen'`), so reading never inherits it.
+ * The stop kept in `meter_stops` is always the block rule's ({@link stopIndex}); the section rule is applied only when that
+ * stop is read for listening ({@link mayRecordAtListen}, and the app playing to `stopBlockId`'s section end), so reading
+ * never inherits it (review L1).
  */
 export type ListenStop = 'block' | 'section';
 export const LISTEN_STOP: ListenStop = 'block';
@@ -75,9 +77,9 @@ export function sectionEnds(blockIds: readonly string[], sectionIds: readonly st
 }
 
 /**
- * Where free time ends in a topic for a listener under `rule` (`ends` from {@link sectionEnds}). The block rule is
- * {@link stopIndex}; the section rule takes the end of the section of that capped block, so reach still bounds which
- * section, and the stop never passes the end of the section the doctor actually reached.
+ * Where listening may play to in a topic under `rule` (`ends` from {@link sectionEnds}): the stored block stop as a
+ * listener reads it. The block rule is {@link stopIndex}; the section rule takes the end of the section of that capped
+ * block, so reach still bounds which section, and the stop never passes the end of the section the doctor reached.
  */
 export function stopIndexListen(rule: ListenStop, at: number, furthest: number, ends: readonly number[]): number {
   const s = stopIndex(at, furthest);

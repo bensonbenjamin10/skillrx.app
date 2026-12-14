@@ -80,9 +80,16 @@ export const meterBeats = billing.table(
     receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
     /** `read` (the reader) or `listen` (Listen playing, R1-25 P4): both count by the same clock. */
     mode: text('mode').notNull().default('read'),
+    /**
+     * Where the counted time began (`counted_from` + `counted_seconds` is the cursor after it), so an offline listening
+     * span never counts minutes a beat already counted (R1-25 P4 review M1). Null when the beat counted nothing, and
+     * for beats kept before this column.
+     */
+    countedFrom: timestamp('counted_from', { withTimezone: true }),
   },
   (t) => [
     index('meter_beats_day_idx').on(t.dayId),
+    index('meter_beats_doctor_counted_idx').on(t.doctorId, t.countedFrom),
     check('meter_beats_seconds_ck', sql`${t.countedSeconds} >= 0 and ${t.countedSeconds} <= ${t.claimedSeconds}`),
     check('meter_beats_mode_ck', sql`${t.mode} in ('read', 'listen')`),
   ],

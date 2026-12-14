@@ -40,6 +40,9 @@ async function currentDay(c: Conn, doctorId: string, now: Date): Promise<StoredD
   };
 }
 
+/** Thrown inside the spans transaction so it rolls back: a span id was kept by another doctor meanwhile. */
+class SpanIdTaken extends Error {}
+
 @Injectable()
 export class DrizzleMeterStore implements MeterStore {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
@@ -84,6 +87,7 @@ export class DrizzleMeterStore implements MeterStore {
           mode: beat.mode,
           claimedSeconds: charge.claimedSeconds,
           countedSeconds: d.counted,
+          countedFrom: d.counted > 0 ? new Date(d.cursor.getTime() - d.counted * 1000) : null,
           receivedAt: now,
         });
       if (d.counted > 0)
@@ -100,7 +104,21 @@ export class DrizzleMeterStore implements MeterStore {
     });
   }
 
-  listened(
+  async listened(
+    doctorId: string,
+    spans: readonly PreparedSpan[],
+    dayFor: (t: Date, prev: { startsAt: Date; endsAt: Date } | null, next: { startsAt: Date } | null) => DayOpening | null,
+    now: Date,
+  ): Promise<ListenedOutcome> {
+    try {
+      return await this.spans(doctorId, spans, dayFor, now);
+    } catch (e) {
+      if (e instanceof SpanIdTaken) return { kind: 'foreign' };
+      throw e;
+    }
+  }
+
+  private spans(
     doctorId: string,
     spans: readonly PreparedSpan[],
     dayFor: (t: Date, prev: { startsAt: Date; endsAt: Date } | null, next: { startsAt: Date } | null) => DayOpening | null,
@@ -133,14 +151,21 @@ export class DrizzleMeterStore implements MeterStore {
           continue;
         }
         const end = new Date(span.start.getTime() + span.seconds * 1000);
-        // Another span can cover this one only if it started at most a span's length before it.
-        const others = await tx
+        // Another span, or a beat (review M1), can cover this one only if it started at most a span's length before it.
+        const since = new Date(span.start.getTime() - MAX_LISTEN_SPAN_SECONDS * 1000);
+        const spansNear = await tx
           .select({ start: meterListenSpans.startedAt, seconds: meterListenSpans.seconds })
           .from(meterListenSpans)
-          .where(and(eq(meterListenSpans.doctorId, doctorId), gt(meterListenSpans.startedAt, new Date(span.start.getTime() - MAX_LISTEN_SPAN_SECONDS * 1000)), lt(meterListenSpans.startedAt, end)));
+          .where(and(eq(meterListenSpans.doctorId, doctorId), gt(meterListenSpans.startedAt, since), lt(meterListenSpans.startedAt, end)));
+        // Beats keep where their counted time began; position-save charges keep no interval (they are not stored).
+        const beatsNear = await tx
+          .select({ start: meterBeats.countedFrom, seconds: meterBeats.countedSeconds })
+          .from(meterBeats)
+          .where(and(eq(meterBeats.doctorId, doctorId), gt(meterBeats.countedSeconds, 0), gt(meterBeats.countedFrom, since), lt(meterBeats.countedFrom, end)));
+        const others = [...spansNear, ...beatsNear].flatMap((o) => (o.start ? [{ start: o.start, end: new Date(o.start.getTime() + o.seconds * 1000) }] : []));
         const left = remaining(day);
-        const c = countSpan({ start: span.start, end }, span.seconds, others.map((o) => ({ start: o.start, end: new Date(o.start.getTime() + o.seconds * 1000) })), left);
-        await tx.insert(meterListenSpans).values({
+        const c = countSpan({ start: span.start, end }, span.seconds, others, left);
+        const inserted = await tx.insert(meterListenSpans).values({
           id: span.id,
           doctorId,
           dayId: day.id,
@@ -150,7 +175,9 @@ export class DrizzleMeterStore implements MeterStore {
           seconds: span.seconds,
           countedSeconds: c.counted,
           receivedAt: now,
-        });
+        }).onConflictDoNothing().returning({ id: meterListenSpans.id });
+        // Another doctor kept the same id meanwhile (they hold their own lock, review L3): undo this request, 409.
+        if (!inserted.length) throw new SpanIdTaken();
         if (c.counted > 0) {
           // The cursor moves to the span's end, so a beat right after it does not count the same minutes again.
           await tx

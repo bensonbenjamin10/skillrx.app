@@ -1,6 +1,6 @@
 # ADR-0029 — Drizzle's generated migration journal is outside the size budget
 
-- **Status:** Proposed (R1-25 P4, 14 Dec 2026); accepted when Benson merges the PR that adds it
+- **Status:** Proposed (R1-25 P4, 14 Dec 2026). Accepted only when Benson accepts it in words; a merge under D-42 does not accept it
 - **Date:** 2026-12-14
 - **Deciders:** Benson
 
@@ -15,14 +15,16 @@ fails `pnpm rules`, which is the only way schema may change (rule 6).
 
 ## Decision
 
-The size budget applies to source, not to anything under `packages/db/drizzle/meta/`. The journal joins the snapshots:
-`checkAll` leaves every JSON file there out of the per-file rules. The migration rule (`migrationsJournal`) still reads
-the journal and the snapshots, so a hand-written or unlisted migration still fails. A test in `tools/test/rules.test.ts`
-shows the journal is exempt and a source file of the same length is not.
+The size rule (`fileSize`) leaves out exactly one file, `packages/db/drizzle/meta/_journal.json` (`DRIZZLE_JOURNAL` in
+`tools/src/rules.ts`), as it already leaves out content packs. Every other per-file rule still reads the journal, and
+the snapshot filter in `checkAll` now matches only `packages/db/drizzle/meta/NNNN_snapshot.json`. The migration rule (`migrationsJournal`) still reads the journal and the
+snapshots, so a hand-written or unlisted migration still fails. Tests in `tools/test/rules.test.ts` show the journal is
+exempt from the size rule, and that a source file of the same length, another JSON in the same folder and a journal at
+another path are not (PR 192 review L6 narrowed it to this).
 
 ## Consequences
 
-- Generated migrations pass `pnpm rules` again; nothing hand-written gains room (the folder holds only drizzle's output).
+- Generated migrations pass `pnpm rules` again; nothing hand-written gains room (one exact path, one rule).
 - The allowlist stays empty: this is a rule change, not an exception.
 
 ## Alternatives considered

@@ -7,22 +7,22 @@ import { AnswerKeyService } from '../../content';
 import { DoctorZoneService, TasterService } from '../../path';
 import { dayContaining } from '../domain/day';
 import { onServerClock } from '../domain/listened';
-import { sectionEnds, stopIndexListen } from '../domain/meter';
+import { stopIndex } from '../domain/meter';
 import type { PreparedSpan } from '../domain/model';
 import { ENTITLEMENTS, type Entitlements } from '../repository/entitlements';
 import { METER_STORE, type MeterStore } from '../repository/meter';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { MeterService } from './meter.service';
 
-type Note = { blockIds: string[]; ends: number[]; furthest: number } | null;
+type Note = { blockIds: string[]; furthest: number } | null;
 
 /**
  * Listening done offline from a downloaded note, counted when the device is back (R1-25 P4; server plan §4, v2 M3).
  * The device enforced the last allowance it knew; here the server counts what it can verify and caps it. Each span is
  * put on the server's clock, charged once (its id) to the reading day that holds its start, never for time that has
  * not passed or that another span covers, and never past the day's allowance. "Taster or plan" is judged at the span's
- * start, so a plan bought later refunds nothing. A span that uses up today records the stop in its topic, by the
- * listen rule and capped by reach; a past day gets only the allowance cap.
+ * start, so a plan bought later refunds nothing. A span that uses up today records the stop in its topic, at the
+ * block (capped by reach; the listen rule extends it when read for listening); a past day gets only the allowance cap.
  */
 @Injectable()
 export class ListenedService {
@@ -49,7 +49,7 @@ export class ListenedService {
         set({ outcome: 'dropped', countedSeconds: 0, reason: clock.drop });
         continue;
       }
-      if (this.taster.isTaster(span.topicSlug) || (await this.entitlements.active(doctorId, clock.start))) {
+      if (this.taster.isTaster(span.topicSlug) || (await this.entitlements.openAt(doctorId, clock.start))) {
         set({ outcome: 'exempt', countedSeconds: 0, reason: null });
         continue;
       }
@@ -59,9 +59,10 @@ export class ListenedService {
         set({ outcome: 'dropped', countedSeconds: 0, reason: 'not_live' });
         continue;
       }
-      // A block a later version dropped stops at the place reached, never further.
+      // A block a later version dropped stops at the place reached, never further. The stop kept is the block rule's
+      // (review L1): a listener's section rule is applied when the stop is read for listening, so reading never inherits it.
       const i = note.blockIds.indexOf(span.blockId);
-      const stop = stopIndexListen(this.config.meter.listenStop, i >= 0 ? i : note.furthest, note.furthest, note.ends);
+      const stop = stopIndex(i >= 0 ? i : note.furthest, note.furthest);
       prepared.push({ id: span.spanId, topicSlug: span.topicSlug, blockId: span.blockId, start: clock.start, seconds: clock.seconds, stopAt: { blockId: note.blockIds[stop]!, blockIndex: stop } });
     }
 
@@ -93,11 +94,11 @@ export class ListenedService {
     return { spans: results, meter: await this.meter.meter(doctorId, now) };
   }
 
-  /** The live note's blocks, each block's section end, and the furthest block reached (-1 for none); null when not live. */
+  /** The live note's blocks and the furthest block reached (-1 for none); null when not live. */
   private async note(doctorId: string, slug: string): Promise<Note> {
     const key = await this.keys.liveKey(slug);
     if (!key) return null;
     const furthest = await this.places.furthestBlockId(doctorId, slug, key.blockIds);
-    return { blockIds: key.blockIds, ends: sectionEnds(key.blockIds, key.sectionIds), furthest: furthest ? key.blockIds.indexOf(furthest) : -1 };
+    return { blockIds: key.blockIds, furthest: furthest ? key.blockIds.indexOf(furthest) : -1 };
   }
 }

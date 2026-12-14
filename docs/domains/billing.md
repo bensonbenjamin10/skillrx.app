@@ -118,14 +118,19 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
   - **Listen beats.** The app sends a beat with `mode: 'listen'` every 30 s while audio plays, screen on or off (the
     reader's "moved in the last two minutes" rule does not apply; that is the app's). `blockId` is the block of the
     sentence playing. Same `clampBeat`, cursor and lock (1101), so reading and listening at once never count twice;
-    kept with `mode` on `meter_beats`. The topic meter's `warnInSeconds` says when the last minutes start, so the app
-    says its one spoken warning then; `stopBlockId` (at the limit) is the last block to play.
-  - **Where listening stops** (`meter.listenStop`, M4). `block` (default): `stopIndex`, as reading. `section`:
-    `stopIndexListen`, the end of the section of the block `stopIndex` gives, so reach still bounds which section
+    kept with `mode` and `counted_from` (where its counted time began, so offline spans can see it) on `meter_beats`.
+    The topic meter's `warnInSeconds` says when the last minutes start, so the app says its one spoken warning then;
+    `stopBlockId` (at the limit) is the stop block: the last block to play under `block`, the block whose section end is
+    the last to play under `section`.
+  - **Where listening stops** (`meter.listenStop`, M4). The stop **kept** in `meter_stops` is always the block rule's
+    (`stopIndex`), whoever crossed the limit (PR 192 review L1), so reading never inherits the section rule through it.
+    The listen rule is applied when the stop is read for listening. `block` (default): the stop block, as reading.
+    `section`: `stopIndexListen`, the end of the section of the block `stopIndex` gives, so reach still bounds which section
     (sections are content's level-1 headings, `LiveAnswerKey.sectionIds`; blocks before the first are a section of
     their own, `sectionEnds`). A listen-place save (built by P5) passes `mode: 'listen'` and `sectionIds` in its
     `ReadingStep`, and the gate applies `mayRecordAtListen`: with the section rule a listener may finish the section of
-    a stop that reading recorded. Reading saves, answers and read beats keep the block rule whatever the switch says.
+    the stop, whoever recorded it. Reading saves, answers and read beats keep the block rule whatever the switch says
+    (tested: a listen beat crosses under `section`, then a reading save past the block gets 402).
     Both rules are unit-tested at 1× and 2× speed (`domain/meter.test.ts`): with blocks longer than the reach clock the
     block rule stops where audio plays; with short blocks at 2× reach is the bound (one block past it).
   - **Reach while listening.** The stop is capped by learning's furthest block reached, which moves only with saves.
@@ -135,7 +140,12 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
     Each span is put on the server's clock (`startedAt` moved by the device's skew, `now − sentAt`, as position saves
     are); a span that starts after the device's own `sentAt` is `future`; its seconds are cut to the time that has
     really passed (a span still running counts only up to now); one older than 7 days is `too_old`. "Taster or plan" is
-    judged **at the span's start** (`exempt`, not kept): a plan bought later refunds nothing. A note that is not live
+    judged **at the span's start** (`exempt`, not kept): a plan bought later refunds nothing. The plan is judged by its
+    **dates**, not its status now (`Entitlements.openAt`, PR 192 review M2): `active`, `cancelled` or `expired` with
+    `period_start ≤ start < period_end` covers it, because an expiry cuts `period_end` to the real end; so a store plan
+    that lapsed while the doctor was offline still shelters what was listened inside it. A `refunded` plan covers
+    nothing (the money came back). A span covered at its start is exempt whole, even if the plan ended partway through
+    it (at most 900 s; review L5, accepted). "Now" (the meter, beats) still uses `active`. A note that is not live
     is `not_live`. The rest are charged under the meter's lock (1101), in one transaction, in order of their start:
     - a span id already kept is `replayed` (its counted seconds as then); another doctor's id is 409 and nothing is
       kept;
@@ -146,14 +156,20 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
       doctor's zone now is used. Tests: zone change between days, a DST day (23 h), a gap, a day overlapping both
       neighbours;
     - at most 200 spans a day (`too_many`);
-    - **never twice for the same minutes**: time another of the doctor's spans covers counts once (`overlap`), and
-      **never past the day's allowance** (`over_allowance`); the rest is dropped;
+    - **never twice for the same minutes**: time another of the doctor's spans, or a beat, already counted counts once
+      (`overlap`; beats by `counted_from` + `counted_seconds`, PR 192 review M1), and **never past the day's
+      allowance** (`over_allowance`); the rest is dropped. Position-save and answer charges keep no interval (they are
+      not stored), so a span may still overlap those (at most a beat's 60 s each, capped by the allowance);
     - the day's `used_seconds` grows and its cursor moves to the span's end (never back), so a beat just after a span
       does not count the same minutes again;
-    - a span that uses up **today** (the day running now) records the stop in its topic at the span's block, by the
-      listen rule and capped by reach; for a past day the allowance cap alone applies.
-    Known limit: a span is checked against other spans, not against the windows reading beats counted (beats keep no
-    interval); an honest app never sends both for the same minutes, and the day's allowance caps the total either way.
+    - a span that uses up **today** (the day running now) records the stop in its topic at the span's block (the block
+      rule, capped by reach); for a past day the allowance cap alone applies.
+    Known limits (PR 192 review, recorded): a span is charged whole to the day that holds its start, so a span across
+    the day boundary charges up to 15 min of the new day to the old one (L2: under-charges, never over); a request of
+    50 spans is about 7 queries a span under the doctor's lock, with no request rate limit (L4: only the doctor's own
+    meter waits); a span overlapping a kept span that counted 0 still loses that overlap (L7: only a buggy client).
+    Two doctors racing the same span id get 409, not 500 (L3: insert `on conflict do nothing`, then the request rolls
+    back).
   - Logged: `METER_OFFLINE_OVER` (spans counted in part: overlap or allowance), `METER_OFFLINE_SPAN_DROPPED` (with the
     reasons), `METER_SPAN_ID_REUSED` (409), `METER_LIMIT_REACHED` (a span used up today).
 - Logged: `METER_LIMIT_REACHED` (a beat used up the day), `METER_LIMIT` (a refusal), `METER_BEAT_ID_REUSED`.

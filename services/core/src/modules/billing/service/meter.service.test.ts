@@ -138,17 +138,22 @@ describe('listening on the meter (R1-25 P4)', () => {
     expect(await listen(meter, 0, 15, 'b2')).toMatchObject({ state: 'limit', usedSeconds: 900, stopBlockId: 'b2', warnInSeconds: 0 });
   });
 
-  it('section rule (the switch): listening stops at the end of the section playing, and reading does not inherit it', async () => {
-    const { meter } = setup(null, { listenStop: 'section' });
-    expect(await listen(meter, 0, 15, 'b2')).toMatchObject({ state: 'limit', stopBlockId: 'b3', listenStop: 'section' });
-    const reading = setup(null, { listenStop: 'section' });
-    expect(await read(reading.meter, 'topic', 0, 15, 'b2')).toMatchObject({ state: 'limit', stopBlockId: 'b2' });
+  it('section rule (the switch): the stop kept is the block; listening may finish its section, reading may not (review L1)', async () => {
+    const { meter, access } = setup(null, { listenStop: 'section' });
+    // A listen beat uses up the day at b2: the stop kept is b2 (the block rule) whatever the listen rule.
+    expect(await listen(meter, 0, 15, 'b2')).toMatchObject({ state: 'limit', stopBlockId: 'b2', listenStop: 'section' });
+    const step = (atBlockId: string, mode?: 'listen') => ({ topicSlug: 'topic', blockIds: BLOCKS, atBlockId, furthestBlockId: 'b2', mode, sectionIds: SECTIONS });
+    // Reading past the block is refused, though listening crossed the limit under the section rule.
+    await expect(access.record(DOC, step('b3'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
+    // Listening plays on to the end of b2's section (b3), and no further.
+    await expect(access.record(DOC, step('b3', 'listen'), at(16))).resolves.toEqual({ metered: true });
+    await expect(access.record(DOC, step('b4', 'listen'), at(16))).rejects.toMatchObject({ code: 'METER_LIMIT' });
   });
 
-  it('the section rule is still capped by reach: a listen beat naming a far block stops at the end of the section reached', async () => {
+  it('the section rule is still capped by reach: a listen beat naming a far block keeps the block one past reach', async () => {
     const { meter, reached } = setup(null, { listenStop: 'section' });
     reached.set('topic', 'b1');
-    expect(await listen(meter, 0, 15, 'b5')).toMatchObject({ state: 'limit', stopBlockId: 'b3' });
+    expect(await listen(meter, 0, 15, 'b5')).toMatchObject({ state: 'limit', stopBlockId: 'b2' });
   });
 
   it('a listen-place save (mode listen) uses the listen rule at the gate; a reading save keeps the block rule', async () => {

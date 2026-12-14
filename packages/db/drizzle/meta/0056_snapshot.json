@@ -1,5 +1,5 @@
 {
-  "id": "51aceb20-0cdb-49f3-a837-18e494da9a8e",
+  "id": "826acc24-69bf-44ab-b39a-a3df6d2cb71c",
   "prevId": "caac77c1-b3a1-487a-bcd3-74fb7222fdad",
   "version": "7",
   "dialect": "postgresql",
@@ -7085,6 +7085,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'read'"
+        },
+        "counted_from": {
+          "name": "counted_from",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -7093,6 +7099,27 @@
           "columns": [
             {
               "expression": "day_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "meter_beats_doctor_counted_idx": {
+          "name": "meter_beats_doctor_counted_idx",
+          "columns": [
+            {
+              "expression": "doctor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "counted_from",
               "isExpression": false,
               "asc": true,
               "nulls": "last"

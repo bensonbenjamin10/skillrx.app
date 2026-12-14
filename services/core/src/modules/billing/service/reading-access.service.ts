@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import type { Allowance, ReadingAllowance, ReadingGate, ReadingStep, ReadingVerdict } from '../../../platform/reading';
-import { mayRecordAt, mayRecordAtListen, remaining, sectionEnds, stopIndex, stopIndexListen } from '../domain/meter';
+import { mayRecordAt, mayRecordAtListen, remaining, sectionEnds, stopIndex } from '../domain/meter';
 import { MeterService } from './meter.service';
 
 /**
@@ -23,10 +23,11 @@ export class ReadingAccessService implements ReadingGate, ReadingAllowance {
     const indexOf = (id: string | null) => (id === null ? -1 : step.blockIds.indexOf(id));
     const at = indexOf(step.atBlockId);
     const furthest = indexOf(step.furthestBlockId);
-    // A listen-place save (R1-25 P4 rule, saved by P5) stops by the listen rule; reading never inherits it.
+    // A listen-place save (R1-25 P4 rule, saved by P5) is let through by the listen rule; reading never inherits it,
+    // because the stop kept is always the block rule's (review L1) and only a listen save extends it to its section.
     const ends = step.mode === 'listen' ? sectionEnds(step.blockIds, step.sectionIds ?? []) : null;
     const rule = this.meter.listenStop;
-    const stopAt = ends ? stopIndexListen(rule, at, furthest, ends) : stopIndex(at, furthest);
+    const stopAt = stopIndex(at, furthest);
     const day = await this.meter.chargeProgress(doctorId, step.topicSlug, { blockId: step.blockIds[stopAt]!, blockIndex: stopAt }, now);
     if (remaining(day) > 0) return { metered: true };
     const stop = await this.meter.stopIn(day, step.topicSlug);

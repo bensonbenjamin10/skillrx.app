@@ -52,6 +52,12 @@ export interface Entitlements {
    * A plan bought to start after another is not open before it starts (review L6).
    */
   active(doctorId: string, now: Date): Promise<ActiveEntitlement | null>;
+  /**
+   * True when a plan of the doctor covered the moment `at` (R1-25 P4 review M2): judged by its period, not its status
+   * now, so a store plan that lapsed (`expired`) after `at` still covers it; an expiry or refund cuts the period to its
+   * real end. A refunded plan covers nothing: its money came back. For offline listening only; "now" is `active`.
+   */
+  openAt(doctorId: string, at: Date): Promise<boolean>;
   /** Every plan of the doctor that is paid for and not over at `now`: running, or bought to start later. */
   paidAhead(doctorId: string, now: Date): Promise<PaidPlan[]>;
   /** True when a store plan is open now and will renew (a web purchase would pay twice, review L7). */

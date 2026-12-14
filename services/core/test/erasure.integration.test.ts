@@ -109,7 +109,7 @@ const TABLES: Record<string, Entry> = {
 
   'billing.meter_days': erased('their reading days', (d) => ({ id: d.day, doctor_id: d.id, local_date: '2026-12-13', timezone: 'Asia/Kolkata', starts_at: NOW, ends_at: LATER })),
   'billing.meter_credits': erased("a day's free minutes", (d) => ({ day_id: d.day, doctor_id: d.id, source: 'free_daily', seconds: 900 })),
-  'billing.meter_beats': erased('reading and listening time as it was counted (`mode`, R1-25 P4)', (d) => ({ id: randomUUID(), doctor_id: d.id, day_id: d.day, topic_slug: topic.topic_slug, block_id: 'b1', claimed_seconds: 15, counted_seconds: 15, mode: 'listen' })),
+  'billing.meter_beats': erased('reading and listening time as it was counted, and when (`mode`, `counted_from`, R1-25 P4)', (d) => ({ id: randomUUID(), doctor_id: d.id, day_id: d.day, topic_slug: topic.topic_slug, block_id: 'b1', claimed_seconds: 15, counted_seconds: 15, mode: 'listen', counted_from: NOW })),
   'billing.meter_listen_spans': erased('listening they did offline, as it was counted (R1-25 P4)', (d) => ({ id: randomUUID(), doctor_id: d.id, day_id: d.day, topic_slug: topic.topic_slug, block_id: 'b2', started_at: NOW, seconds: 300, counted_seconds: 300 })),
   'billing.meter_stops': erased('where the free minutes ran out', (d) => ({ day_id: d.day, topic_slug: topic.topic_slug, doctor_id: d.id, block_id: 'b4', block_index: 3 })),
   'billing.entitlements': kept('the record of a plan that was paid for: tax and refunds', 'id doctor_id plan status period_start period_end source store external_ref will_renew anchor_day last_event_at created_at updated_at', (d) => ({ doctor_id: d.id, plan: 'monthly', status: 'active', period_end: LATER, source: 'web', external_ref: `order_${d.tag}` })),

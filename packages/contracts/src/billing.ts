@@ -48,7 +48,8 @@ export const TopicMeter = Meter.extend({
   warnInSeconds: z.number().int().nonnegative().nullable(),
   /**
    * Where listening stops at the limit (server plan v2 M4): at the end of the `block` playing, the same rule as reading,
-   * or at the end of its `section`. One switch on the server; either way `stopBlockId` is the last block to play.
+   * or at the end of its `section`. One switch on the server. `stopBlockId` is always the block (reading stops there);
+   * with `section`, listening plays on to the end of `stopBlockId`'s section, and a listen-place save there is accepted.
    */
   listenStop: z.enum(['block', 'section']),
 });

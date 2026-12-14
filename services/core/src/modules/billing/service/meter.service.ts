@@ -7,7 +7,7 @@ import { AnswerKeyService } from '../../content';
 import { DoctorZoneService, TasterService } from '../../path';
 import { BILLING_CONFIG, type BillingConfig } from './config';
 import { dayAt, nextDay } from '../domain/day';
-import { clampBeat, crossedLimit, remaining, sectionEnds, stateOf, stopIndexListen, stopIndex, warnIn, type Usage } from '../domain/meter';
+import { clampBeat, crossedLimit, remaining, stateOf, stopIndex, warnIn, type Usage } from '../domain/meter';
 import type { ListenStop } from '../domain/meter';
 import type { BlockAt, Charge, StoredDay, StoredStop } from '../domain/model';
 import type { BeatOutcome } from '../repository/meter';
@@ -48,11 +48,12 @@ export class MeterService {
    * to the wall clock (domain/meter.ts), in the doctor's running day (opened with its free credit if none runs). If it
    * uses up the day, free time stops in this topic at the beat's block, but never more than one block past the
    * furthest block learning holds as reached (a beat naming a far block opens nothing further). A listen beat
-   * (`mode: 'listen'`, R1-25 P4) counts the same way; its stop follows the listen rule (`listenStop`: the block, or the
-   * end of that block's section).
+   * (`mode: 'listen'`, R1-25 P4) counts the same way and keeps the same block stop (review L1): the listen rule
+   * (`listenStop`: the block, or the end of that block's section) is applied when the stop is read for listening, so
+   * reading never inherits it.
    */
   async beat(doctorId: string, body: MeterBeatBody, now = new Date()): Promise<TopicMeter> {
-    const { blockIds: blocks, sectionIds } = await this.live(body.topicSlug);
+    const { blockIds: blocks } = await this.live(body.topicSlug);
     const blockIndex = blocks.indexOf(body.blockId);
     if (blockIndex < 0) throw new AppError('VALIDATION_FAILED', 'That block is not in this note.', [{ path: 'blockId', message: 'not a block of the live version' }]);
     if (this.taster.isTaster(body.topicSlug) || (await this.entitled(doctorId, now)))
@@ -60,7 +61,7 @@ export class MeterService {
     const mode = body.mode ?? 'read';
     const furthest = await this.places.furthestBlockId(doctorId, body.topicSlug, blocks);
     const reached = furthest ? blocks.indexOf(furthest) : -1;
-    const stop = mode === 'listen' ? stopIndexListen(this.listenStop, blockIndex, reached, sectionEnds(blocks, sectionIds)) : stopIndex(blockIndex, reached);
+    const stop = stopIndex(blockIndex, reached);
     const outcome = await this.charge(
       doctorId,
       { topicSlug: body.topicSlug, claimedSeconds: body.seconds, stopAt: { blockId: blocks[stop]!, blockIndex: stop }, beat: { id: body.beatId, blockId: body.blockId, mode } },

@@ -38,7 +38,8 @@ const M = '/v1/meter/listened';
 let app: NestFastifyApplication;
 let sql: postgres.Sql;
 let admin = '';
-const doc: Record<'asha' | 'ravi' | 'meena' | 'paid' | 'busy', { token: string; id: string }> = {} as never;
+const doc: Record<'asha' | 'ravi' | 'meena' | 'paid' | 'busy' | 'both' | 'lapsed', { token: string; id: string }> = {} as never;
+const RC = 'rc-listen-secret';
 
 const call = async (method: Method, path: string, body: unknown, token: string) => {
   const res = await app.getHttpAdapter().getInstance().inject({ method, url: path, payload: body as object | undefined, headers: token ? { authorization: `Bearer ${token}` } : {} });
@@ -76,6 +77,12 @@ const ago = (s: number) => new Date(Date.now() - s * 1000).toISOString();
 const span = (startedAt: string, seconds: number, blockId = 'b-kinds', topicSlug = slug, spanId: string = randomUUID()) => ({ spanId, topicSlug, blockId, startedAt, seconds });
 const send = (who: { token: string }, spans: Json[], sentAt = new Date().toISOString()) => call('POST', M, { spans, sentAt }, who.token);
 const spansOf = (id: string) => sql`select id, seconds, counted_seconds, day_id from billing.meter_listen_spans where doctor_id = ${id} order by started_at`;
+/** A store event for the doctor, as RevenueCat sends it (the shared secret in `authorization`). */
+const storeHook = async (type: string, appUserId: string, extra: Json = {}) => {
+  const event = { id: randomUUID(), type, app_user_id: appUserId, product_id: 'skillrx_monthly', original_transaction_id: `otx-listen-${run}`, event_timestamp_ms: Date.now(), ...extra };
+  const res = await app.getHttpAdapter().getInstance().inject({ method: 'POST', url: '/v1/billing/webhooks/revenuecat', payload: { api_version: '1.0', event }, headers: { authorization: RC } });
+  return res.statusCode;
+};
 const daysOf = (id: string) => sql`select id, starts_at, ends_at, used_seconds from billing.meter_days where doctor_id = ${id} order by starts_at`;
 
 beforeAll(async () => {
@@ -84,10 +91,10 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   const adminPhone = phone('0');
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone], REVENUECAT_WEBHOOK_SECRET: RC });
   admin = await signIn(adminPhone);
   await call('PATCH', '/v1/me', { displayName: 'Listen Meter Admin' }, admin);
-  for (const [k, p] of [['asha', '1'], ['ravi', '2'], ['meena', '3'], ['paid', '4'], ['busy', '5']] as const) {
+  for (const [k, p] of [['asha', '1'], ['ravi', '2'], ['meena', '3'], ['paid', '4'], ['busy', '5'], ['both', '6'], ['lapsed', '7']] as const) {
     const token = await signIn(phone(p));
     doc[k] = { token, id: (await call('GET', '/v1/me', undefined, token)).json.id as string };
   }
@@ -248,5 +255,75 @@ describe('a subscriber listens unlimited; a plan bought later refunds nothing', 
     expect(r.json.spans.map((s: Json) => [s.outcome, s.countedSeconds])).toEqual([['exempt', 0], ['counted', 300]]);
     expect(r.json.meter.state).toBe('unlimited');
     expect(await spansOf(p.id)).toHaveLength(1);
+  });
+});
+
+describe('offline spans and beats never count the same minutes (review M1)', () => {
+  it('a span over minutes listen beats already counted counts nothing more; time no beat covered still counts', async () => {
+    const d = doc.both;
+    await listen(d, 5, 'b-definition');
+    // Her day began three hours ago (whatever the hour of the run), so every span below is today's.
+    await sql`update billing.meter_days set starts_at = now() - interval '3 hours' where doctor_id = ${d.id}`;
+    // The beats were sent fast (the clock rewound between them); lay their counted time end to end, as 5 real minutes
+    // starting ten minutes ago, so a span can cover exactly them.
+    const t0 = Date.now() - 600_000;
+    const beats = await sql`select id, counted_from, counted_seconds from billing.meter_beats where doctor_id = ${d.id} order by received_at`;
+    expect(beats).toHaveLength(10);
+    expect(beats.every((b) => b.counted_from !== null && b.counted_seconds === 30)).toBe(true);
+    for (const [i, b] of beats.entries()) await sql`update billing.meter_beats set counted_from = ${new Date(t0 + i * 30_000)} where id = ${b.id}`;
+    const used = async () => (await call('GET', '/v1/meter', undefined, d.token)).json.meter.usedSeconds as number;
+    expect(await used()).toBe(300);
+
+    const at = (s: number) => new Date(t0 + s * 1000).toISOString();
+    // Inside the beats; before them (touching); across their end.
+    const inside = span(at(30), 240);
+    const before = span(at(-120), 120);
+    const across = span(at(240), 180);
+    const r = await send(d, [inside, before, across]);
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    const [a, b, c] = r.json.spans as Json[];
+    // No double charge: the minutes the beats counted count 0.
+    expect(a).toMatchObject({ outcome: 'counted', countedSeconds: 0, reason: 'overlap' });
+    // No free time: what no beat covered counts (a request's latency moves a span by milliseconds, so ±1 s).
+    expect(b!.countedSeconds).toBeGreaterThanOrEqual(119);
+    expect(b!.countedSeconds).toBeLessThanOrEqual(120);
+    expect(c).toMatchObject({ outcome: 'counted', reason: 'overlap' });
+    expect(c!.countedSeconds).toBeGreaterThanOrEqual(119);
+    expect(c!.countedSeconds).toBeLessThanOrEqual(120);
+    expect(await used()).toBe(300 + (b!.countedSeconds as number) + (c!.countedSeconds as number));
+  });
+
+  it('a listen beat right after a span does not count the span\'s minutes again (the cursor moved to its end)', async () => {
+    const d = doc.both;
+    const before = (await call('GET', '/v1/meter', undefined, d.token)).json.meter.usedSeconds as number;
+    // A span that ran until a moment ago, then a beat at once: the beat finds the cursor at the span's end.
+    const r = await send(d, [span(ago(60), 60)]);
+    const counted = r.json.spans[0].countedSeconds as number;
+    expect(counted).toBeGreaterThan(0);
+    const after = (await listenBeat(d, 'b-definition')).json.meter.usedSeconds as number;
+    expect(after - before - counted).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('a plan is judged by its dates at the span\'s start, not its status now (review M2)', () => {
+  it('a store plan that lapsed after the span still covers it; a span after it lapsed is counted', async () => {
+    const d = doc.lapsed;
+    const DAY = 86_400_000;
+    expect(await storeHook('INITIAL_PURCHASE', d.id, { expiration_at_ms: Date.now() + 30 * DAY, event_timestamp_ms: Date.now() - 2 * DAY })).toBe(200);
+    // The store says it ended an hour ago (the doctor was offline): the plan is `expired`, its period cut to that end.
+    expect(await storeHook('EXPIRATION', d.id, { expiration_at_ms: Date.now() - 3600_000 })).toBe(200);
+    const [plan] = await sql`select status, period_end from billing.entitlements where doctor_id = ${d.id}`;
+    expect(plan!.status).toBe('expired');
+    expect((await call('GET', '/v1/meter', undefined, d.token)).json.meter.state).not.toBe('unlimited');
+    const r = await send(d, [span(ago(3 * 3600), 600), span(ago(30 * 60), 300)]);
+    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    expect(r.json.spans.map((s: Json) => [s.outcome, s.countedSeconds])).toEqual([['exempt', 0], ['counted', 300]]);
+  });
+
+  it('a refunded plan covers nothing: the money came back', async () => {
+    const d = doc.lapsed;
+    await sql`update billing.entitlements set status = 'refunded' where doctor_id = ${d.id}`;
+    const r = await send(d, [span(ago(5 * 3600), 120)]);
+    expect(r.json.spans[0]).toMatchObject({ outcome: 'counted', countedSeconds: 120 });
   });
 });

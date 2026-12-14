@@ -47,7 +47,7 @@ export interface PreparedSpan {
   blockId: string;
   start: Date;
   seconds: number;
-  /** Where free time ends in the topic if this span uses up today (capped by reach, by the listen rule). */
+  /** Where free time ends in the topic if this span uses up today: the block rule, capped by reach (review L1). */
   stopAt: BlockAt;
 }
 
