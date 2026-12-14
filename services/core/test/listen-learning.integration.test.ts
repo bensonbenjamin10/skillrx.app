@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { addDays } from '@skillrx/contracts';
+import { LearningService } from '../src/modules/learning/service/learning.service';
 import { ProgressService } from '../src/modules/learning/service/progress.service';
-import { app, call, doc, doctor, type Json, listenSuite, manifest, publish, resident, settle, slug, url } from './listen-harness';
+import { READING_GATE, type ReadingGate } from '../src/platform/reading';
+import { app, call, doc, doctor, type Json, listenSuite, manifest, publish, resident, run, settle, signIn, slug, url } from './listen-harness';
 
 const sql = postgres(url, { max: 1, onnotice: () => undefined });
 listenSuite({ sql, migrate: () => runMigrations(url) });
@@ -22,6 +24,7 @@ afterAll(async () => {
  */
 
 const L = `/v1/learning/topics/${slug}`;
+const fastPhone = `+9190${run}`;
 const iso = (ms = 0) => new Date(Date.now() + ms).toISOString();
 const save = (token: string, b: Json) => call('PUT', `${L}/listen-place`, { voice: 'standard', at: iso(), sentAt: iso(), ...b }, token);
 const answer = (token: string, b: Json) => call('POST', `${L}/attempts`, { attemptId: randomUUID(), phase: 'note', ...b }, token);
@@ -119,36 +122,93 @@ describe('a doctor answers aloud, stops, resumes from the same sentence and fini
     expect((await call('POST', `${L}/complete`, {}, doctor)).json.error.code).toBe('TOPIC_NOT_READ');
   });
 
-  it('resumes, listens to the end, and the end is kept only on the last sentence with reach there', async () => {
+  it('resumes and listens to the end; the end is kept only on the last sentence with reach there', async () => {
     const id = await idOf(doctor);
     const last = sections.flatMap((s) => s.sentences.map((x) => ({ section: s.id, ...x }))).at(-1)!;
     // "finished" on a sentence that is not the last is a place, not an end.
     const early = await save(doctor, { sectionId: sections[1]!.id, sentenceId: sections[1]!.sentences.at(-1)!.id, finished: true });
     expect(early.json.place.finishedAt).toBeNull();
-    // Section by section, a minute of listening each, to the last sentence.
+    // Section by section, a minute of listening each. The last sentence is sent as it comes, the reach clock left alone
+    // (review M2): she got there faster than reach may move, so it is kept as her place, not yet as the end.
     for (const s of sections.slice(1)) {
       for (const x of [s.sentences[0], s.sentences.at(-1)]) {
         if (!x) continue;
-        await minuteOn(id);
+        if (x.id !== last.id) await minuteOn(id);
         const r = await save(doctor, { sectionId: s.id, sentenceId: x.id, finished: x.id === last.id });
         expect(r.status, JSON.stringify(r.json)).toBe(200);
       }
     }
     const [place] = await sql`select sentence_id, finished_at from learning.listen_places where doctor_id = ${id} and topic_slug = ${slug}`;
-    expect(place!.sentence_id).toBe(last.id);
-    expect(place!.finished_at).not.toBeNull();
-    // Finished: nothing to resume.
+    expect(place).toMatchObject({ sentence_id: last.id, finished_at: null });
+    // The closing takes her another minute; from here on the clock only moves forward (the service, at a later "now").
+    const r = await app.get(LearningService).saveListenPlace(id, slug, { sectionId: last.section, sentenceId: last.id, voice: 'standard', at: iso(60_000), sentAt: iso(60_000), finished: true }, new Date(Date.now() + 60_000));
+    expect(r.place.finishedAt).not.toBeNull();
+    // Finished on the last sentence: nothing to resume.
     expect((await state(doctor)).listening).toBeNull();
   });
 
-  it('listening to the end proves reading: Finish topic is accepted on the listen place', async () => {
+  it('the end is kept by the stop save after it and by a section replayed after it; Finish is accepted (review M1)', async () => {
     const id = await idOf(doctor);
-    // The reading place is not at the end: only the listen place proves it.
+    const learning = app.get(LearningService);
+    const last = sections.at(-1)!;
+    const later = (ms: number) => ({ at: iso(ms), sentAt: iso(ms), now: new Date(Date.now() + ms) });
+    const ended = (await sql`select finished_at from learning.listen_places where doctor_id = ${id} and topic_slug = ${slug}`)[0]!.finished_at as Date;
+    expect(ended).not.toBeNull();
+    // The player's stop (or background) save, on the last sentence, without `finished`.
+    const t1 = later(61_000);
+    const stop = await learning.saveListenPlace(id, slug, { sectionId: last.id, sentenceId: last.sentences.at(-1)!.id, voice: 'standard', at: t1.at, sentAt: t1.sentAt }, t1.now);
+    expect(stop.place.finishedAt).toBe(ended.toISOString());
+    expect((await state(doctor)).listening).toBeNull();
+    // She replays the first section she liked: the place moves there, the end stays, and resume offers that section.
+    const s = sections[1]!;
+    const t2 = later(62_000);
+    const replay = await learning.saveListenPlace(id, slug, { sectionId: s.id, sentenceId: s.sentences[0]!.id, voice: 'standard', at: t2.at, sentAt: t2.sentAt }, t2.now);
+    expect(replay.place).toMatchObject({ sectionId: s.id, finishedAt: ended.toISOString() });
+    expect((await state(doctor)).listening).toMatchObject({ sectionId: s.id, sentenceId: s.sentences[0]!.id });
+    // Listening to the end proves reading: Finish topic is accepted on the listen place alone (the reading place is not
+    // at the end).
     const [pos] = await sql`select block_id from learning.positions where doctor_id = ${id} and topic_slug = ${slug}`;
     expect(['b-summary', 'b-algorithm']).not.toContain(pos!.block_id);
-    const r = await call('POST', `${L}/complete`, {}, doctor);
-    expect(r.status, JSON.stringify(r.json)).toBe(200);
+    const done = await app.get(ProgressService).complete(id, slug, {}, later(63_000).now);
+    expect(done.completedAt).toBeTruthy();
     expect((await state(doctor)).completedAt).not.toBeNull();
+  });
+
+  it('a doctor listening faster than the reach clock gets her end at Finish, once the clock allows it (review M2)', async () => {
+    // No reach clock is moved back: every save is sent as it comes. Times are only ever moved forward, to when she taps.
+    const fast = await signIn(fastPhone);
+    const id = await idOf(fast);
+    const { m } = await manifest(fast);
+    const said = m!.sections.flatMap((s) => s.sentences.map((x) => ({ section: s.id, id: x.id, block: x.block })));
+    const last = said.at(-1)!;
+    // One save per section start and its last sentence, back to back, at 2× and faster.
+    for (const s of m!.sections) {
+      for (const x of [s.sentences[0], s.sentences.at(-1)]) {
+        if (!x) continue;
+        const r = await save(fast, { sectionId: s.id, sentenceId: x.id, finished: x.id === last.id });
+        expect(r.status, JSON.stringify(r.json)).toBe(200);
+        // The clock trails her: the last sentence is saved as a place, not yet as an end.
+        if (x.id === last.id) expect(r.json.place.finishedAt).toBeNull();
+      }
+    }
+    // Tapped at once, Finish is refused: reach is still behind the last block.
+    expect((await call('POST', `${L}/complete`, {}, fast)).json.error.code).toBe('TOPIC_NOT_READ');
+    // A little later (the clock gains a block every 10 s), Finish takes the stored last-sentence place as the end.
+    const progress = app.get(ProgressService);
+    let done: Date | null = null;
+    for (let i = 1; i <= 4 && !done; i++) {
+      const r = await progress.complete(id, slug, {}, new Date(Date.now() + i * 60_000)).catch((e: { code?: string }) => {
+        expect(e.code).toBe('TOPIC_NOT_READ');
+        return null;
+      });
+      if (r) done = new Date(r.completedAt);
+    }
+    expect(done).not.toBeNull();
+    const [place] = await sql`select sentence_id, finished_at from learning.listen_places where doctor_id = ${id} and topic_slug = ${slug}`;
+    expect(place).toMatchObject({ sentence_id: last.id });
+    expect(place!.finished_at).not.toBeNull();
+    const [pos] = await sql`select furthest_block_id from learning.positions where doctor_id = ${id} and topic_slug = ${slug}`;
+    expect(pos!.furthest_block_id).toBe(last.block);
   });
 
   it('a doctor who jumps to the last sentence has not finished: saved as a place, and Finish is refused', async () => {
@@ -159,5 +219,39 @@ describe('a doctor answers aloud, stops, resumes from the same sentence and fini
     expect(r.json.place.finishedAt).toBeNull();
     expect((await state(resident)).listening).toMatchObject({ sectionId: s.id });
     expect((await call('POST', `${L}/complete`, {}, resident)).json.error.code).toBe('TOPIC_NOT_READ');
+  });
+  it('a spoken answer is gated by listening’s stop rule (review L2)', async () => {
+    const gate = app.get<ReadingGate>(READING_GATE);
+    const spy = vi.spyOn(gate, 'record');
+    try {
+      const r = await answer(resident, { questionId: 'q-definition', chosen: 'B', confidence: 'unasked', source: 'voice' });
+      expect(r.status, JSON.stringify(r.json)).toBe(200);
+      expect(spy.mock.calls.at(-1)![1]).toMatchObject({ mode: 'listen' });
+      expect(spy.mock.calls.at(-1)![1].sectionIds).not.toHaveLength(0);
+      await answer(resident, { questionId: 'q-definition', chosen: 'B', confidence: 'guess' });
+      expect(spy.mock.calls.at(-1)![1].mode).toBeUndefined();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('while a republished note’s script is being built, a spoken answer is taken and a save is told to retry (review L1)', async () => {
+    expect((await publish(doc(slug, (d) => (d.blocks.find((b: Json) => b.id === 'b-cycle').content = [{ text: 'Listen twice, then check.' }])))).status).toBe(200);
+    // Not scripted yet: a real spoken answer to a case step is recorded, not refused for good.
+    const step = await answer(resident, { questionId: 'q-order', chosen: 'A', confidence: 'unasked', source: 'voice' });
+    expect(step.status, JSON.stringify(step.json)).toBe(200);
+    expect(step.json.attempt).toMatchObject({ source: 'voice', counted: true });
+    // A listen-place save is 404 "not ready" (the app retries), nothing written.
+    const s = sections[1]!;
+    const r = await save(doctor, { sectionId: s.id, sentenceId: s.sentences[0]!.id });
+    expect(r.status).toBe(404);
+    await settle();
+    // Built: the save is taken, and a save in the new version asks for the end again (an end is kept per version).
+    // (Later than the M1 step's saves, which ran a minute ahead.)
+    const v = await app
+      .get(LearningService)
+      .saveListenPlace(await idOf(doctor), slug, { sectionId: s.id, sentenceId: s.sentences[0]!.id, voice: 'standard', at: iso(120_000), sentAt: iso(120_000) }, new Date(Date.now() + 120_000));
+    expect(v.place.finishedAt).toBeNull();
+    expect(v.place.version).toBeGreaterThan(1);
   });
 });

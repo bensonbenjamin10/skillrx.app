@@ -23,7 +23,11 @@ export const ListenSentenceId = z.string().min(1).max(160);
  *
  * `finished: true` is sent with the last sentence of the doctor's script. It is kept (`finishedAt`) only when the
  * sentence really is the last one the doctor hears and the server's reach got to its block; otherwise the place is
- * saved without it. A listen place finished in the live version is proof of reading for Finish topic.
+ * saved without it. Once kept, it stays for that version: later saves without `finished` (the stop or background save
+ * after the end, a section replayed) keep it; a save in a newer version drops it. Proof of reading for Finish topic: a
+ * listen place finished in the live version, or one on the last sentence that the reach clock lets reach by the time
+ * Finish is tapped (a doctor listening faster than reach may move need not resend anything: Finish checks again).
+ * 404 `NOT_FOUND` "not ready" while the live version's script is being built: send it again later.
  */
 export const PutListenPlaceBody = z
   .object({
@@ -53,7 +57,7 @@ export type ListenPlaceResponse = z.infer<typeof ListenPlaceResponse>;
 
 /**
  * "Resume listening from <section>" (E1), on the note's state: the stored place in the live note, with its section's
- * title. Null when the doctor never listened, finished listening, or the section left the note. A sentence a later
+ * title. Null when the doctor never listened, finished listening on the last sentence, or the section left the note. A sentence a later
  * version removed falls back to its section's first sentence (`sentenceId` null only for a section with nothing said).
  */
 export const ListeningResume = z.object({

@@ -181,11 +181,13 @@ export class LearningService {
     const g = grade(key, body.questionId, body.phase, body.chosen);
     if (!g.ok) throw new AppError(g.code, g.message);
     // A spoken answer (R1-25 P5) counts like a tap, but only to a check the note's Listen script asks aloud.
-    if (body.source === 'voice' && !(await this.listening.spokenCheck(doctorId, slug, body.questionId)))
+    if (body.source === 'voice' && !(await this.listening.spokenCheck(doctorId, slug, key.version, body.questionId)))
       throw new AppError('VALIDATION_FAILED', 'That question is not asked aloud in this note.', [{ path: 'questionId', message: 'not a check of the live Listen script' }]);
     const saved = await this.positions.find(doctorId, slug);
     const atBlockId = answerBlock(key, body.phase, body.questionId);
-    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved) }, now);
+    // A spoken answer is given while listening, so it is gated by listening's stop rule, as a listen-place save is.
+    const listen = body.source === 'voice' ? ({ mode: 'listen', sectionIds: key.sectionIds } as const) : {};
+    await this.access.record(doctorId, { topicSlug: slug, blockIds: key.blockIds, atBlockId, furthestBlockId: furthestOf(key, saved), ...listen }, now);
     // A practice answer (the question already has its counted one) is bounded per doctor (domain/practice.ts).
     if (
       (await this.attempts.hasCounted(doctorId, slug, body.questionId, body.phase)) &&

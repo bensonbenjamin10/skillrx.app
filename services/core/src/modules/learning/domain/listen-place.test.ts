@@ -53,7 +53,11 @@ describe('listen places (R1-25 P5)', () => {
     expect(resumeOf(outline, place({ sentenceId: 'b2:9' }))?.sentenceId).toBe('h1:1');
     expect(resumeOf(outline, place({ sectionId: 'h3', sentenceId: 'x:1' }))?.sentenceId).toBeNull();
     expect(resumeOf(outline, place({ sectionId: 'gone' }))).toBeNull();
-    expect(resumeOf(outline, place({ finishedAt: new Date() }))).toBeNull();
+    expect(resumeOf(outline, place({ sectionId: 'h2', sentenceId: 'b4:L1', finishedAt: new Date() }))).toBeNull();
     expect(resumeOf(outline, null)).toBeNull();
+  });
+
+  it('a finished place that moved back (a section replayed after the end) resumes there; the end is kept (review M1)', () => {
+    expect(resumeOf(outline, place({ finishedAt: new Date() }))?.sentenceId).toBe('b2:2');
   });
 });

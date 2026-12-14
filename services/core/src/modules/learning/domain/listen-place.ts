@@ -46,14 +46,16 @@ export function endAccepted(outline: ListenOutline, sentenceId: string, blockIds
 }
 
 /**
- * "Resume listening from <section>" for a stored place: null when there is none, it is finished, or its section left
- * the note; a sentence a later version removed falls back to the section's first.
+ * "Resume listening from <section>" for a stored place: null when there is none, its section left the note, or it is
+ * finished and still on the last sentence (nothing is left to hear). A finished place elsewhere (the doctor replayed a
+ * section after the end, which keeps the end: `finishedAt` stays) resumes there. A sentence a later version removed
+ * falls back to the section's first.
  */
 export function resumeOf(
   outline: ListenOutline,
   place: StoredListenPlace | null,
 ): { sectionId: string; sectionTitle: string; sentenceId: string | null; voice: StoredListenPlace['voice']; at: string } | null {
-  if (!place || place.finishedAt) return null;
+  if (!place || (place.finishedAt && lastSaid(outline)?.id === place.sentenceId)) return null;
   const section = outline.sections.find((s) => s.id === place.sectionId);
   if (!section) return null;
   const sentenceId = section.said.some((x) => x.id === place.sentenceId) ? place.sentenceId : (section.said[0]?.id ?? null);

@@ -72,7 +72,6 @@ const TABLES = [
   inkRevs,
   sectionNotes,
   listenPlaces,
-  listenPlaces,
 ] as const;
 
 @Injectable()

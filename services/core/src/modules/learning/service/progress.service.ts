@@ -33,7 +33,8 @@ export class ProgressService {
   /**
    * The doctor reached the end of a live note and tapped Finish. The first finish is kept; a repeat returns it. A first
    * finish needs proof of reading: the doctor's saved place must be at the end of the note (domain/reading.ts), or their
-   * listen place finished in the live version (R1-25 P5: listening to the end counts as reading), else TOPIC_NOT_READ.
+   * listen place at the end of the live version (R1-25 P5: listening to the end counts as reading; ListenPlaceService.ended),
+   * else TOPIC_NOT_READ.
    */
   async complete(doctorId: string, slug: string, body: CompleteTopicBody, now = new Date()): Promise<CompletionResponse> {
     const key = await this.keys.liveKey(slug);
@@ -41,7 +42,7 @@ export class ProgressService {
     if (
       !(await this.progress.completion(doctorId, slug)) &&
       !reachedEnd(key, await this.positions.find(doctorId, slug)) &&
-      !(await this.listening.finishedIn(doctorId, slug, key.version))
+      !(await this.listening.ended(doctorId, slug, key, now))
     )
       throw new AppError('TOPIC_NOT_READ', 'Read to the end of the note before you finish it.');
     const stored = await this.progress.complete(doctorId, { topicSlug: slug, topicVersion: key.version, readingSeconds: body.readingSeconds ?? null, completedAt: now });
