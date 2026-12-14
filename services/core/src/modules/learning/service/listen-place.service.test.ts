@@ -24,6 +24,7 @@ function service(o: ListenOutline | null, opts: { place?: StoredListenPlace; pos
   const ends: string[] = [];
   const places: ListenPlaces = {
     find: async () => place,
+    all: async () => (place ? [{ topicSlug: 's', place }] : []),
     save: async (_d, _s, p) => (place = p),
     end: async (_d, _s, _v, sentenceId, now) => {
       ends.push(sentenceId);

@@ -227,13 +227,13 @@ export class DrizzleListenStore implements ListenStore {
   async liveScript(slug: string): Promise<LiveScript | null> {
     const [r] = await rowsOf(
       this.handle.db.execute(sql`
-        select t.slug, v.version, v.id as version_id, s.lexicon_hash, s.script
+        select t.slug, v.version, v.id as version_id, v.document->'topic'->>'title' as title, s.lexicon_hash, s.script
           from content.topics t join content.topic_versions v on v.id = t.live_version_id
           left join content.listen_scripts s on s.version_id = v.id
          where t.slug = ${slug} and v.signed_off_at is not null`),
     );
     if (!r) return null;
-    return { slug: String(r.slug), version: Number(r.version), versionId: String(r.version_id), lexiconHash: String(r.lexicon_hash ?? ''), script: (r.script as StoredListenScript | null) ?? null };
+    return { slug: String(r.slug), version: Number(r.version), versionId: String(r.version_id), title: String(r.title ?? ''), lexiconHash: String(r.lexicon_hash ?? ''), script: (r.script as StoredListenScript | null) ?? null };
   }
 
   async recordings(keys: readonly string[]): Promise<Map<string, RecordingFacts>> {

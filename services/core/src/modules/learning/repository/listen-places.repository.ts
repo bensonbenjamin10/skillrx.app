@@ -30,6 +30,11 @@ export class DrizzleListenPlaces implements ListenPlaces {
     return r ? toPlace(r) : null;
   }
 
+  async all(doctorId: string): Promise<Array<{ topicSlug: string; place: StoredListenPlace }>> {
+    const rows = await this.handle.db.select().from(listenPlaces).where(eq(listenPlaces.doctorId, doctorId));
+    return rows.map((r) => ({ topicSlug: r.topicSlug, place: toPlace(r) }));
+  }
+
   async save(doctorId: string, topicSlug: string, p: StoredListenPlace, now: Date): Promise<StoredListenPlace> {
     // One statement, as reading positions: insert, or overwrite only when this save is newer, so two devices cannot
     // interleave and a slow older save changes nothing. The place is last-write-wins; its end is not: once accepted it

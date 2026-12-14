@@ -46,18 +46,61 @@ export function endAccepted(outline: ListenOutline, sentenceId: string, blockIds
 }
 
 /**
- * "Resume listening from <section>" for a stored place: null when there is none, its section left the note, or it is
- * finished and still on the last sentence (nothing is left to hear). A finished place elsewhere (the doctor replayed a
- * section after the end, which keeps the end: `finishedAt` stays) resumes there. A sentence a later version removed
- * falls back to the section's first.
+ * "Resume listening from <section>" for a stored place: null when there is none, or it is finished and there is nothing
+ * left to hear: still on the last sentence, or finished in an older version than the outline's (she listened that note
+ * to its end; a republish does not ask her to start it again). A finished place elsewhere in the same version (the
+ * doctor replayed a section after the end, which keeps the end: `finishedAt` stays) resumes there. A sentence a later
+ * version removed falls back to its section's first. A section a later version removed (R1-25 P7): the sentence in the
+ * section it now sits in, if it is still said; else the note's start (its first section with something said).
  */
 export function resumeOf(
   outline: ListenOutline,
   place: StoredListenPlace | null,
 ): { sectionId: string; sectionTitle: string; sentenceId: string | null; voice: StoredListenPlace['voice']; at: string } | null {
-  if (!place || (place.finishedAt && lastSaid(outline)?.id === place.sentenceId)) return null;
-  const section = outline.sections.find((s) => s.id === place.sectionId);
+  if (!place) return null;
+  if (place.finishedAt && (place.topicVersion !== outline.version || lastSaid(outline)?.id === place.sentenceId)) return null;
+  const section =
+    outline.sections.find((s) => s.id === place.sectionId) ??
+    outline.sections.find((s) => s.said.some((x) => x.id === place.sentenceId)) ??
+    outline.sections.find((s) => s.said.length > 0);
   if (!section) return null;
   const sentenceId = section.said.some((x) => x.id === place.sentenceId) ? place.sentenceId : (section.said[0]?.id ?? null);
   return { sectionId: section.id, sectionTitle: section.title, sentenceId, voice: place.voice, at: place.at.toISOString() };
+}
+
+/**
+ * How far back Today looks for a note listened part way that is not today's topic (server plan v2 L7): 7 × 24 hours by
+ * the server's clock, rolling by the hour, not seven of the doctor's 4 am reading days (PR 199 review L6; on purpose).
+ */
+export const TODAY_LISTEN_DAYS = 7;
+/** At most this many notes' scripts are read for one Today (PR 195 review L8: each read is the whole script). */
+export const TODAY_LISTEN_TRIES = 3;
+
+/**
+ * The notes Today may offer "Resume listening from <section>" for, best first (server plan v2 L7, R1-25 P7): today's
+ * topic's listen place, whatever its age; then the doctor's other listen places of the last `TODAY_LISTEN_DAYS` days,
+ * unfinished before finished by listening, each latest first. A place in a note the doctor finished (Finish topic)
+ * after it was saved is left out: she has moved on by reading. A place finished by listening is kept here (after the
+ * unfinished ones); `resumeOf` decides whether anything is left to hear. At most
+ * `TODAY_LISTEN_TRIES` notes; the caller takes the first whose live script still resumes.
+ */
+export function todayListenOrder(
+  places: ReadonlyArray<{ topicSlug: string; place: StoredListenPlace }>,
+  todaySlug: string | null,
+  finished: ReadonlyArray<{ topicSlug: string; completedAt: Date }>,
+  now: Date,
+): string[] {
+  const done = new Map(finished.map((f) => [f.topicSlug, f.completedAt.getTime()] as const));
+  const open = places.filter((p) => {
+    const finishedAt = done.get(p.topicSlug);
+    return finishedAt === undefined || finishedAt < p.place.at.getTime();
+  });
+  const since = now.getTime() - TODAY_LISTEN_DAYS * 86_400_000;
+  const todays = open.filter((p) => p.topicSlug === todaySlug);
+  const recent = open
+    .filter((p) => p.topicSlug !== todaySlug && p.place.at.getTime() >= since)
+    // Unfinished places first (PR 199 review L1): a place finished by listening resumes only after a replay, so it
+    // must not use up a try before an unfinished one.
+    .sort((a, b) => Number(a.place.finishedAt !== null) - Number(b.place.finishedAt !== null) || b.place.at.getTime() - a.place.at.getTime() || a.topicSlug.localeCompare(b.topicSlug));
+  return [...todays, ...recent].slice(0, TODAY_LISTEN_TRIES).map((p) => p.topicSlug);
 }
