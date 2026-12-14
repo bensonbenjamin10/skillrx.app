@@ -560,6 +560,11 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   so a missing one never blocks the voice. The voice is `ready` (phrases and every section), `partial` (phrases and at
   least one section), `recording`, or `unavailable` (no voice bound); the teacher's is `unavailable` until P3.
   `scriptVersion` is `v<version>.r<rules>.<lexicon hash, 12>`. 404 when the note is not live or its script not built.
+- **Outline for learning** (R1-25 P5). `ListenOutlineService.outline(doctorId, slug)` (exported; `domain/listen-outline.ts`):
+  the live script at the doctor's depth, as each section's id, title and the ids of what is said in order (sentences and
+  our lines, with their blocks), plus every question asked as a check in any variant; null when the note is not live or
+  its script not built. Learning keeps listen places and checks spoken answers by it (`learning.md`, Listening); no
+  recording state, no audio. Its ids and order are the manifest's (tested on a pilot note at two depths).
 - **Audio files.** `GET /media/listen/<key>.mp3?p=<media pass>` (`http/listen-files.controller.ts`): 401 without a
   good pass, 404 for a file that is not recorded, else a 302 (`cache-control: private, no-store`) to the row's own
   file. With a real bucket (P2b) the 302 goes to a **presigned GET link** the bucket honours for an hour

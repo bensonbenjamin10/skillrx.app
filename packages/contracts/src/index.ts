@@ -23,6 +23,7 @@ export * from './media';
 export * from './media-licence';
 export * from './media-video';
 export * from './learning';
+export * from './learning-listen';
 export * from './lesson-run';
 export * from './recall';
 export * from './recall-rx';

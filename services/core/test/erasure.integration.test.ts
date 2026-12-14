@@ -85,7 +85,7 @@ const TABLES: Record<string, Entry> = {
 
   'learning.positions': erased('where they stopped reading', (d) => ({ doctor_id: d.id, ...topic, block_id: 'b1', at: NOW })),
   'learning.lesson_runs': erased('their runs of an active lesson', (d) => ({ doctor_id: d.id, ...topic, block_id: 'lesson-1', step_ids: j(['s1']), step_id: 's1', outcomes: j({}), at: NOW })),
-  'learning.attempts': erased('their answers', (d) => ({ id: randomUUID(), doctor_id: d.id, ...topic, question_id: 'q1', phase: 'note', chosen: 'A', confidence: 'sure', correct: true, counted: true, answered_at: NOW })),
+  'learning.attempts': erased('their answers, tapped or spoken (`source`, R1-25 P5)', (d) => ({ id: randomUUID(), doctor_id: d.id, ...topic, question_id: 'q1', phase: 'note', chosen: 'A', confidence: 'unasked', source: 'voice', correct: true, counted: true, answered_at: NOW })),
   'learning.completions': erased('the topics they finished', (d) => ({ doctor_id: d.id, ...topic, completed_at: NOW })),
   'learning.cards': erased('their recall cards', (d) => ({ id: d.card, doctor_id: d.id, ...topic, source_kind: 'question', source_id: 'q1', priority: 1, front: j({}), back: j({}), due_on: '2026-12-14' })),
   'learning.card_angles': erased('a card asked another way', (d) => ({ card_id: d.card, topic_version: 1, doctor_id: d.id, stem: 'Which finding points to prerenal AKI?', model: 'test' })),
@@ -103,6 +103,7 @@ const TABLES: Record<string, Entry> = {
   'learning.ink_strokes': erased('their handwriting', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, block: 'b1', section: '', topic_version: 1, block_print: 'b1:x', tool: 'pen', colour: 'ink', size: 20, space: 'px', points: Buffer.from([1, 0, 0]), point_count: 1, change_id: randomUUID() })),
   'learning.ink_items': erased('what a change erased, hid or kept', (d) => ({ doctor_id: d.id, change_id: randomUUID(), target_id: randomUUID(), kind: 'erase', topic_slug: topic.topic_slug })),
   'learning.ink_revs': erased('their handwriting counter on a note', (d) => ({ doctor_id: d.id, topic_slug: topic.topic_slug, rev: 1 })),
+  'learning.listen_places': erased('where they stopped listening to a note (R1-25 P5)', (d) => ({ doctor_id: d.id, ...topic, section_id: 'h1', sentence_id: 'b2:1', voice: 'standard', at: NOW, finished_at: NOW })),
   'learning.section_notes': erased('their typed notes on sections', (d) => ({ id: randomUUID(), doctor_id: d.id, topic_slug: topic.topic_slug, section: '', text: 'Mine.', topic_version: 1, step: 1, body_hash: 'h' })),
   'learning.rx_openers': stays('none', "Rx's suggested questions for a passage, the same for every doctor", 'topic_slug topic_version block_id part segment suggestions created_at'),
   'learning.rx_demo_counts': stays('none', "the website demo's counts for a day (ADR-0021): visitors with no account, under hashes, deleted once the day is over", 'day kind key count'),
