@@ -71,6 +71,78 @@ export function lineAround(text: string, from0: number, to0: number): string {
   return `${start > 0 ? '…' : ''}${t.slice(start, end).trim()}${end < t.length ? '…' : ''}`;
 }
 
+const SEP = ' · ';
+
+/**
+ * The line of a link in a table cell: its whole row read across (design thread, 14 Dec 2026), cells joined with " · ",
+ * empty cells skipped. Over LINE_MAX, the linked cell stays whole and the cells farthest from it go first; a dropped
+ * run is marked "…" at its end, and only the last cell kept on a side may be cut, at a word. A linked cell too long
+ * for that is cut around the link as any other line.
+ */
+export function rowLine(cells: readonly string[], at: number, from: number, to: number): string {
+  const squeeze = (x: string) => x.replace(/\s+/g, ' ').trim();
+  const own = squeeze(cells[at] ?? '');
+  if (own.length > LINE_MAX - 2 * (SEP.length + 1)) return lineAround(cells[at] ?? '', from, to);
+  const left = cells.slice(0, at).map(squeeze).filter(Boolean).reverse();
+  const right = cells.slice(at + 1).map(squeeze).filter(Boolean);
+  const kept = { left: [] as string[], right: [] as string[] };
+  // Words kept of the next cell on each side (the cell cut at a word), nearest the link first.
+  const part = { left: [] as string[], right: [] as string[] };
+  const end = (side: 'left' | 'right') => {
+    const more = kept[side].length < (side === 'left' ? left : right).length;
+    if (!more) return [];
+    if (!part[side].length) return ['…'];
+    return [side === 'left' ? `…${[...part[side]].reverse().join(' ')}` : `${part[side].join(' ')}…`];
+  };
+  const line = () => [...end('left'), ...[...kept.left].reverse(), own, ...kept.right, ...end('right')].join(SEP);
+  const fits = () => line().length <= LINE_MAX;
+  // Whole cells first, nearest first, a side at a time; a side stops at the first cell that does not fit.
+  const open = { left: true, right: true };
+  for (let d = 0; open.left || open.right; d++)
+    for (const side of ['left', 'right'] as const) {
+      const cell = (side === 'left' ? left : right)[d];
+      if (!open[side]) continue;
+      if (cell === undefined) {
+        open[side] = false;
+        continue;
+      }
+      kept[side].push(cell);
+      if (fits()) continue;
+      kept[side].pop();
+      open[side] = false;
+    }
+  // Then the next cell on each side, cut at a word: a word at a time to each side in turn, so the room is shared.
+  const words = {
+    left: (left[kept.left.length] ?? '').split(' ').filter(Boolean).reverse(),
+    right: (right[kept.right.length] ?? '').split(' ').filter(Boolean),
+  };
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const side of ['left', 'right'] as const) {
+      const next = words[side][part[side].length];
+      if (next === undefined) continue;
+      part[side].push(next);
+      if (fits()) grew = true;
+      else {
+        part[side].pop();
+        words[side] = part[side].slice();
+      }
+    }
+  }
+  return line();
+}
+
+/** A link's line: the row of a table cell, else the words around it in its own text. */
+function lineOf(doc: TopicDocument, s: ReturnType<typeof conceptSpans>[number]): string {
+  const b = doc.blocks[s.block];
+  const [, , rows, r, cells, c] = s.path;
+  if (b?.type === 'table' && rows === 'rows' && cells === 'cells' && typeof r === 'number' && typeof c === 'number') {
+    const row = b.rows[r];
+    if (row) return rowLine(row.cells.map((spans) => spans.map((x) => x.text).join('')), c, s.from, s.to);
+  }
+  return lineAround(s.text, s.from, s.to);
+}
+
 export function conceptRows(doc: TopicDocument): ConceptRows {
   const sections = sectionsOf(doc.blocks);
   const heading = (i: number): { id: string; text: string | null } => {
@@ -93,7 +165,7 @@ export function conceptRows(doc: TopicDocument): ConceptRows {
       part: s.part,
       sectionId: h.id,
       section: h.text,
-      line: lineAround(s.text, s.from, s.to),
+      line: lineOf(doc, s),
       seq,
       segments: doc.blocks[s.block]!.segments ?? null,
     };

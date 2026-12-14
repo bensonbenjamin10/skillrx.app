@@ -107,6 +107,10 @@ beforeAll(async () => {
   expect((await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'obgyn' }, other)).status).toBe(200);
 });
 afterAll(async () => {
+  // This run's notes leave the map (as other suites' do), so later suites plan over their own.
+  if (sql)
+    await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.slug in ${sql([book, obgBook])})`.catch(() => undefined);
   await app?.close();
   await sql?.end();
 });

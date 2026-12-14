@@ -92,7 +92,8 @@ export type ConceptPlaces = z.infer<typeof ConceptPlaces>;
 
 /**
  * GET /v1/topics/:slug/backlinks: links in other live notes of her book, at her depth, to concepts this note teaches,
- * one per (note, section), in book order. `line` is the words around the link (its paragraph, cell or item, cut).
+ * one per (note, section), in book order. `line` is the words around the link (its paragraph, item or step, cut; in a table, its row read across, cells joined
+ * with " · ", the linked cell kept whole).
  */
 export const Backlinks = z.object({
   places: z.array(ConceptPlace.extend({ line: z.string() })).max(20),
