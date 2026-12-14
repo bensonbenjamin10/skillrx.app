@@ -7,7 +7,7 @@ import { HeadphonesIcon } from './HeadphonesIcon';
 
 interface Props {
   section: string;
-  /** "6 min left" from the place to the note's end, once the note's recording is read (UX U11); null: not known. */
+  /** "6 min left": the reader head's figure, so the screen shows one (UX U11, re-walk N2); null: not known. */
   left: string | null;
   onResume: () => void;
   onDismiss: () => void;

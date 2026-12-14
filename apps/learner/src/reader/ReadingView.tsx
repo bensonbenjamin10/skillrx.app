@@ -24,7 +24,7 @@ import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
-import { NoteEnd } from './NoteEnd';
+import { ReaderEnd } from './ReaderEnd';
 import { NoteContexts } from './NoteContexts';
 import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
@@ -35,11 +35,11 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useListenInReader } from './listen/useListenInReader';
+import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
-import { LimitEnd } from '../meter/LimitEnd';
 import { PlansSheet } from '../meter/PlansSheet';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
@@ -121,7 +121,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    listen.onScroll();
+    const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+    listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
     selection.reread();
   };
 
@@ -157,10 +158,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left });
   // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
-  // Listen is on or ended at the limit, never before what the voice said (`shownTo`; R1-162 U2).
-  const upTo = m.readable === null ? null : Math.max(m.readable, listen.shownTo ?? -1);
+  // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
+  const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
   const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
   const cut = upTo !== null && upTo < ids.length - 1;
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
@@ -282,7 +283,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      {cut ? <LimitEnd nothingOpen={upTo! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : listen.endShown ? null : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} />}
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts>
     </ReaderScreen>

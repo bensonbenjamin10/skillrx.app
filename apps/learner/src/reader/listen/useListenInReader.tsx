@@ -19,7 +19,8 @@ import { BackToLinePill } from './BackToLinePill';
 import { LISTEN_ON } from './flag';
 import { listenLine } from './line';
 import { ListenNotice } from './ListenNotice';
-import { leftLabel, SKIP_MS, SPEEDS, type TimedSentence } from './plan';
+import { pagesOwnAtEnd, type ScrollMetrics } from './page';
+import { SKIP_MS, SPEEDS, type TimedSentence } from './plan';
 import { PlayerBar } from './PlayerBar';
 import { useListen } from './useListen';
 import { useListenKeys } from './useListenKeys';
@@ -55,6 +56,8 @@ interface Args {
   finish: { onFinish: () => void; state: FinishState; before: boolean };
   /** Something else holds the foot of the note (Rx's strip on a phone): one voice at a time, so the voice pauses (M5). */
   covered: boolean;
+  /** The reader head's "min left": the resume card says the same figure, one source (re-walk N2). */
+  minutesLeft: number;
 }
 
 /**
@@ -71,7 +74,7 @@ interface Args {
  * reading explanation (`on`; U1). Still to come: the lock screen and screen-off play
  * (background audio mode, a new build), a speech recogniser, Watch later (P6) and Today's resume line (P7).
  */
-export function useListenInReader({ slug, version, blocks, ids, current, firstInView, online, scrollTo, ask, checks, meter, resume, finish, covered }: Args) {
+export function useListenInReader({ slug, version, blocks, ids, current, firstInView, online, scrollTo, ask, checks, meter, resume, finish, covered, minutesLeft }: Args) {
   const [following, setFollowing] = useState(true);
   const [menu, setMenu] = useState(false);
   const ownUntil = useRef(0);
@@ -133,18 +136,7 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     quiet(quietOn ? () => engine.get().phase !== 'off' && stopAtLimit() : null);
   }, [quiet, quietOn, engine, stopAtLimit]);
   useEffect(() => () => quiet(null), [quiet]);
-  // "Resume listening · 6 min left": the time from the stored place, once the note's recording is read (U11).
   const stored = place.resume;
-  const [leftMs, setLeftMs] = useState<number | null>(null);
-  useEffect(() => {
-    setLeftMs(null);
-    if (!LISTEN_ON || !stored) return;
-    let live = true;
-    void engine.leftFrom(stored).then((ms) => live && setLeftMs(ms));
-    return () => {
-      live = false;
-    };
-  }, [engine, stored]);
   // Rx's strip takes the foot: the voice pauses; the player, paused, is back when the strip closes.
   useEffect(() => {
     if (covered) engine.pause();
@@ -204,9 +196,10 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
   const speedMenu = { open: menu, toggle: () => setMenu((o) => !o), close: () => setMenu(false) };
   useListenKeys(LISTEN_ON && live && !covered, { toggle, skip, speed: nextSpeed, ask: onAsk, stop, menu: speedMenu });
 
-  const none = { bar: undefined, foot: null, pill: null, top: null, onScroll: () => {}, on: false, endShown: false, revealed: check.revealed, shownTo: null };
+  const none = { bar: undefined, foot: null, pill: null, top: null, onScroll: (_m: ScrollMetrics) => {}, on: false, holds: false, endShown: false, revealed: check.revealed, shownTo: null };
   if (!LISTEN_ON) return none;
-  const left = leftMs === null ? null : leftLabel(leftMs, state.rate);
+  // "Resume listening · 2 min left": the reader head's figure, so the screen never shows two (U11, re-walk N2).
+  const left = `${minutesLeft} min left`;
   const resumeCard = (floating: boolean) =>
     stored && !on && !ending ? <ResumeListening section={stored.sectionTitle} left={left} floating={floating} onResume={() => start({ sectionId: stored.sectionId, sentenceId: stored.sentenceId })} onDismiss={place.dismiss} /> : null;
   // Opened part way down: the card floats over the foot, where she lands (U3); at the top it stands in the note's head.
@@ -218,8 +211,10 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     top: resumeCard(false),
     /** Listen is on: an answer then never opens the reading explanation; the bar carries the verdict (U1). */
     on,
-    /** Listen's end card stands at the note's end: the reader's own end block steps aside (U5). */
-    endShown: ending?.kind === 'end',
+    /** Listen holds the page (on, or its limit card stands): the reader's limit never cuts it (re-walk U2b). */
+    holds: quietOn,
+    /** Listen's end or limit card stands: it is the only end; the reader's own end steps aside, its room kept (U5, U2b, N1). */
+    endShown: ending !== null,
     revealed: check.revealed,
     /** The last block the reader shows while Listen is on or ended at the limit (null: the reader's own rule). */
     shownTo: quietOn ? metered.shownTo : null,
@@ -243,8 +238,10 @@ export function useListenInReader({ slug, version, blocks, ids, current, firstIn
     ) : null,
     pill: live && !following ? <BackToLinePill ids={ids} here={current} onPress={backToLine} /> : away ? resumeCard(true) : null,
     /** Every scroll of the note: one the doctor made while listening stops the page following the line. */
-    onScroll: () => {
+    onScroll: (m: ScrollMetrics) => {
       const now = Date.now();
+      // At the foot, with the line below the reading line, the page could not follow further: not her scroll (N1).
+      if (pagesOwnAtEnd(m, ids, listenLine.get()?.block ?? null, current)) return;
       if (now < ownUntil.current) {
         ownUntil.current = Math.max(ownUntil.current, now + OWN_SCROLL_TAIL_MS);
         return;
