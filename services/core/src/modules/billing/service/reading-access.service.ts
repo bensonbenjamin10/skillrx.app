@@ -38,16 +38,24 @@ export class ReadingAccessService implements ReadingGate, ReadingAllowance {
   async opens(doctorId: string, steps: readonly ReadingStep[], now = new Date()): Promise<boolean[]> {
     if (!steps.length) return [];
     const s = await this.meter.standing(doctorId, now);
+    // One read of where free time ran out per note, however many steps are in it.
+    const stops = new Map<string, ReturnType<MeterService['stopIn']>>();
     return Promise.all(
       steps.map(async (step) => {
         if (s.kind === 'unlimited' || this.meter.isExempt(step.topicSlug) || remaining(s.usage) > 0) return true;
         const indexOf = (id: string | null) => (id === null ? -1 : step.blockIds.indexOf(id));
-        const stop = await this.meter.stopIn(s.day, step.topicSlug);
+        if (!stops.has(step.topicSlug)) stops.set(step.topicSlug, this.meter.stopIn(s.day, step.topicSlug));
+        const stop = await stops.get(step.topicSlug)!;
         const stopHere = stop ? (indexOf(stop.blockId) >= 0 ? indexOf(stop.blockId) : stop.blockIndex) : null;
         const furthest = indexOf(step.furthestBlockId);
         return mayRecordAt(indexOf(step.atBlockId), stopHere, furthest >= 0 ? furthest : null);
       }),
     );
+  }
+
+  async openEverywhere(doctorId: string, now = new Date()): Promise<boolean> {
+    const s = await this.meter.standing(doctorId, now);
+    return s.kind === 'unlimited' || remaining(s.usage) > 0;
   }
 
   /** What the doctor may read in a day (READING_ALLOWANCE: path's "Your weeks" asks before a day is set longer). */

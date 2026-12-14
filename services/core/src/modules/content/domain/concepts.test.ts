@@ -41,7 +41,7 @@ describe('concept rows of a live note (R1-20)', () => {
       { slug: 'beta', blockId: 'intro', part: null, sectionId: '', section: null, line: 'Before any section, beta.', seq: 0, segments: null },
       { slug: 'beta', blockId: 'l1', part: 'i1', sectionId: 'h1', section: 'One', line: 'deep beta', seq: 1, segments: ['pg'] },
     ]);
-    expect(r.questions).toEqual([{ slug: 'alpha', questionId: 'q1' }]);
+    expect(r.questions).toEqual([{ slug: 'alpha', questionId: 'q1', correct: expect.any(String) }]);
   });
 
   it('a note with no concepts has no rows', () => {

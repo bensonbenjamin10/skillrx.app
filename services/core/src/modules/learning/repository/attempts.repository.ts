@@ -65,11 +65,12 @@ export class DrizzleAttempts implements Attempts {
 
   async countedIn(doctorId: string, topicSlugs: readonly string[]): Promise<CountedAnswer[]> {
     if (!topicSlugs.length) return [];
-    return this.handle.db
-      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, correct: attempts.correct, answeredAt: attempts.answeredAt })
+    const rows = await this.handle.db
+      .select({ topicSlug: attempts.topicSlug, questionId: attempts.questionId, phase: attempts.phase, correct: attempts.correct, correctOption: attempts.correctOption, answeredAt: attempts.answeredAt })
       .from(attempts)
       .where(and(eq(attempts.doctorId, doctorId), eq(attempts.counted, true), inArray(attempts.topicSlug, [...topicSlugs])))
       .orderBy(asc(attempts.answeredAt), asc(attempts.createdAt));
+    return rows.map((r) => ({ ...r, phase: r.phase as AttemptPhase, correctOption: r.correctOption as OptionKey | null }));
   }
 
   async hasCounted(doctorId: string, topicSlug: string, questionId: string, phase: AttemptPhase): Promise<boolean> {

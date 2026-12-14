@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Span, TopicDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { books, chapters, conceptHomes, conceptLinks, conceptQuestions, topics, topicVersions } from '@skillrx/db/schema/content';
-import { and, countDistinct, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
+import { and, countDistinct, eq, inArray, ne, notInArray, type SQL, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { conceptRows, ConceptTaken } from '../domain/concepts';
 import type { Tx } from './audit.repository';
@@ -12,15 +12,15 @@ type Q = DbHandle['db'] | Tx;
 /** From the version's stored summary when it has one (a few bytes), not the whole document. */
 const title = sql<string>`coalesce(${topicVersions.meta}->>'title', ${topicVersions.document}->'topic'->>'title')`;
 
-/** Live homes of `slugs`: every read joins the topic's live version, so a row can never outlive its note. */
-const homesOf = (q: Q, slugs: string[]) =>
+/** Live homes of `slugs` (or of the concepts `which` selects): every read joins the topic's live version, so a row can never outlive its note. */
+const homesOf = (q: Q, slugs: string[] | SQL) =>
   q
     .select({ slug: conceptHomes.slug, topic: topics.slug, title, specialtyId: books.specialtyId, blockId: conceptHomes.blockId, section: conceptHomes.section, name: conceptHomes.name, definition: conceptHomes.definition })
     .from(conceptHomes)
     .innerJoin(topics, and(eq(topics.id, conceptHomes.topicId), eq(topics.liveVersionId, conceptHomes.versionId)))
     .innerJoin(topicVersions, eq(topicVersions.id, conceptHomes.versionId))
     .innerJoin(books, eq(books.id, conceptHomes.bookId))
-    .where(inArray(conceptHomes.slug, slugs));
+    .where(Array.isArray(slugs) ? inArray(conceptHomes.slug, slugs) : sql`${conceptHomes.slug} in ${slugs}`);
 
 /**
  * Makes the version's concept rows the topic's, inside the publish transaction (ADR-0025): what it teaches, where it
@@ -73,10 +73,18 @@ export class DrizzleConcepts implements Concepts {
     return (await homesOf(this.handle.db, slugs)).map((r) => ({ ...r, definition: r.definition as Span[] }));
   }
 
-  async questions(slugs: string[]): Promise<Array<{ slug: string; topic: string; questionId: string }>> {
+  async ofTopic(topic: string): Promise<LiveHome[]> {
+    // The slugs the topic's live version links or declares, as one subquery of the homes' read.
+    const mine = sql`(select l.slug from ${conceptLinks} l join ${topics} t on t.id = l.topic_id and t.live_version_id = l.version_id where t.slug = ${topic}
+      union select h.slug from ${conceptHomes} h join ${topics} t on t.id = h.topic_id and t.live_version_id = h.version_id where t.slug = ${topic})`;
+    const rows = await homesOf(this.handle.db, mine).orderBy(conceptHomes.slug);
+    return rows.map((r) => ({ ...r, definition: r.definition as Span[] }));
+  }
+
+  async questions(slugs: string[]): Promise<Array<{ slug: string; topic: string; questionId: string; correct: string | null }>> {
     if (!slugs.length) return [];
     return this.handle.db
-      .select({ slug: conceptQuestions.slug, topic: topics.slug, questionId: conceptQuestions.questionId })
+      .select({ slug: conceptQuestions.slug, topic: topics.slug, questionId: conceptQuestions.questionId, correct: conceptQuestions.correct })
       .from(conceptQuestions)
       .innerJoin(topics, and(eq(topics.id, conceptQuestions.topicId), eq(topics.liveVersionId, conceptQuestions.versionId)))
       .where(inArray(conceptQuestions.slug, slugs));

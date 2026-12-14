@@ -33,6 +33,8 @@ export interface ReadingGate {
    * concept's peek says "Opens tomorrow" when its home's block would not open (R1-20b).
    */
   opens(doctorId: string, steps: readonly ReadingStep[], now?: Date): Promise<boolean[]>;
+  /** True when every step opens now whatever the place (a plan, or free time left today): `opens` need not be asked. */
+  openEverywhere(doctorId: string, now?: Date): Promise<boolean>;
 }
 export const READING_GATE = Symbol('READING_GATE');
 

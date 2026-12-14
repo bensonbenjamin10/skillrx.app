@@ -132,13 +132,13 @@ export class DrizzleCards implements Cards {
     });
   }
 
-  async conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Set<string>> {
-    if (!slugs.length) return new Set();
+  async conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Map<string, string>> {
+    if (!slugs.length) return new Map();
     const rows = await this.handle.db
-      .select({ s: cards.sourceId })
+      .select({ s: cards.sourceId, topic: cards.topicSlug })
       .from(cards)
       .where(and(eq(cards.doctorId, doctorId), eq(cards.sourceKind, 'concept'), inArray(cards.sourceId, [...slugs]), isNull(cards.retiredAt)));
-    return new Set(rows.map((r) => r.s));
+    return new Map(rows.map((r) => [r.s, r.topic] as const));
   }
 
   async due(q: DueQuery): Promise<StoredCard[]> {

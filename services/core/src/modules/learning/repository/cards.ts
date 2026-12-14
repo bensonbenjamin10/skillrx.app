@@ -64,8 +64,8 @@ export interface Cards {
    * check, and no recall session lists it. Under the card's row lock, so a rating cannot slip in between.
    */
   undoConcept(doctorId: string, id: string): Promise<UndoResult>;
-  /** Of these concept slugs, the ones the doctor has a card for (retired ones aside; a set-aside card still counts). */
-  conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Set<string>>;
+  /** Of these concept slugs, the ones the doctor has a card for, with the note it is kept with (retired ones aside; a set-aside card still counts). */
+  conceptsCarded(doctorId: string, slugs: readonly string[]): Promise<Map<string, string>>;
   /** The doctor's askable cards (not suspended, not retired) due on or before `date`, in recall order, at most `limit`. */
   due(q: DueQuery): Promise<StoredCard[]>;
   /** The topics the doctor has cards in (retired ones aside). */

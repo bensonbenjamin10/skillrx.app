@@ -160,7 +160,7 @@ recall can be taken off Today (`path.md`).
 | Route | Does |
 | --- | --- |
 | `POST /v1/cards/concepts/:slug` | Save as card (200): `{ cardId, created }`. One card per doctor and concept, whichever note is its home: saving again answers the same card (`created: false`) and moves it to the concept's current home, version and faces (a set-aside card stays set aside). Priority "note", first due on her next reading day. A concept with no live home is 404 `NOT_FOUND`. Never asks the meter. Logged `LEARNING_CONCEPT_CARD_MADE` when made. |
-| `DELETE /v1/cards/:id` | Undo a Save (204, no body): deletes her concept card only while it was never rated, reported or checked and no recall session lists it, under the card's row lock (the rating path's lock). Otherwise 409 `CONFLICT` (the app offers Set aside), as for a card the server made. Another doctor's card, none, or a malformed id: 404. Logged `LEARNING_CONCEPT_CARD_UNDONE`. |
+| `DELETE /v1/cards/:id` | Undo a Save (204, no body): deletes her concept card only while it was never rated, reported or checked and no recall session lists it, under the card's row lock (the rating path's lock; a session opened, a report or a check at the same instant does not take that lock, and can be left naming a card that is gone, which every reader already passes over). Otherwise 409 `CONFLICT` (the app offers Set aside), as for a card the server made. Another doctor's card, none, or a malformed id: 404. Logged `LEARNING_CONCEPT_CARD_UNDONE`. |
 
 A concept card's `topic_slug` is its home note, `source_id` its slug; front its name, back its definition, no block
 type. Recall shows it from the home's declaration while that note is live and declares it, else from the faces saved
@@ -170,11 +170,16 @@ card it cannot place (review H1). Rx in recall teaches from the declared block. 
 
 `concepts` in the topic state (`ConceptStateService`) reads the note's concepts with live homes and the live questions
 naming them through content's `ConceptReadService`. `missed` and `right`: of those questions in any note, her latest
-counted answer (the note phase over the warm-up), counting only answers that still apply to their note's live key.
-`carded`: she has a concept card for it. `homeInYourBook`: its home's book is of the specialty she learns on
+counted answer (the note phase over the warm-up), counting only answers graded against the right option the live note
+signed (`concept_questions.correct`, migration 0049).
+`carded`: she has a concept card for it kept with its current home (after the home moves, her card stays with the
+old note and is held back, so the peek offers Save again, which moves it). `homeInYourBook`: its home's book is of the specialty she learns on
 (`DOCTOR_STUDY`). `opensNow`: the reading gate would let her record a place at the home's block now (`READING_GATE`
 `opens`: the taster, a plan, free time left, or no further than where free time ran out or she had reached), asked
-without charging the meter. A failed read logs `LEARNING_CONCEPTS_READ_FAILED` and the state is served without them.
+without charging the meter. It runs on every note open, so it reads a fixed handful of queries whatever the number of
+concepts or notes (content's rows, her answers in those notes in one read with the key each was graded against, her
+concept cards, her subject, the meter once); only a doctor at today's limit also reads each home note's blocks and her
+place there. A failed read logs `LEARNING_CONCEPTS_READ_FAILED` and the state is served without them.
 
 `RecallService` (exported) gives path's Today `forToday(doctorId)`: `{ cards, minutes, answered }` or null (nothing
 due and nothing rated today), read only, counting askable cards of live topics only; `answered` lets Today show

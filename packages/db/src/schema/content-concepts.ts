@@ -85,6 +85,8 @@ export const conceptQuestions = content.table(
       .references(() => topicVersions.id),
     slug: text('slug').notNull(),
     questionId: text('question_id').notNull(),
+    /** The question's right option as signed (R1-20b; null on rows written before it): her answer counts only if graded against it. */
+    correct: text('correct'),
   },
   (t) => [primaryKey({ columns: [t.topicId, t.slug, t.questionId] }), index('concept_questions_slug_idx').on(t.slug)],
 );

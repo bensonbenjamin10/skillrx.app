@@ -156,6 +156,11 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     expect((await state(note('a'))).concepts).toEqual([{ ...row, missed: 2 }]);
     // Another doctor: nothing answered, and she learns another subject, so its home is not in her book.
     expect((await state(note('a'), other)).concepts).toEqual([{ ...row, homeInYourBook: false }]);
+    // At today's limit (free time used up, written directly): its home's block, never reached, opens tomorrow.
+    const [day] = await sql`select id, used_seconds from billing.meter_days where doctor_id = ${doctorId} and ends_at > now() order by starts_at desc limit 1`;
+    await sql`update billing.meter_days set used_seconds = 100000 where id = ${day!.id}`;
+    expect((await state(note('b'))).concepts).toEqual([{ ...row, missed: 2, opensNow: false }]);
+    await sql`update billing.meter_days set used_seconds = ${day!.used_seconds} where id = ${day!.id}`;
   });
 
   it('5. Save as card makes one card per concept, kept with its home; Undo deletes it only while unused (R1-20b)', async () => {
@@ -187,10 +192,11 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     expect(today.cards.find((c: Json) => c.id === again.cardId)).toEqual(
       expect.objectContaining({ topicSlug: note('a'), source: { kind: 'card', id: X }, concept: X, front: [{ text: `Name of ${X}` }], back: [{ text: 'First words.' }], blockType: null, origin: 'note' }),
     );
-    // 9. An older build parses the same session: no new kind, and it does not know `concept`.
+    // 9. An older build parses the same session as sent: no new kind, and the field it does not know is dropped.
     expect(RecallToday.parse(today).cards.length).toBeGreaterThan(0);
-    const previous = RecallToday.extend({ cards: z.array(RecallCard.omit({ concept: true }).strict()) });
-    expect(previous.safeParse({ ...today, cards: today.cards.map(({ concept: _c, ...c }: Json) => c) }).success).toBe(true);
+    const previous = RecallToday.extend({ cards: z.array(RecallCard.omit({ concept: true })) }).parse(today);
+    expect(previous.cards.find((c) => c.id === again.cardId)).toMatchObject({ source: { kind: 'card', id: X } });
+    expect(previous.cards.find((c) => c.id === again.cardId)).not.toHaveProperty('concept');
     // In a session it stays: Undo is refused, the app offers Set aside.
     expect((await undoCard(again.cardId)).json.error.code).toBe('CONFLICT');
   });
@@ -250,9 +256,10 @@ describe('concept links: a note teaches a concept, others link it, and the link 
     // C was refused while A taught X; now it can be signed off, and B's link leads there.
     await publish(doc(note('c'), undefined, [{ slug: X, definition: 'Other words.' }]));
     expect((await read(note('b'))).concepts).toEqual([expect.objectContaining({ slug: X, definition: [{ text: 'Other words.' }], home: expect.objectContaining({ topic: note('c') }) })]);
-    // Her card stays with its old home until she saves it again: then it follows the new one and is asked again.
-    expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: true, missed: 2 });
+    // Her card stays with its old home, held back, so the peek offers Save again; saved, it follows the new home.
+    expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: false, missed: 2 });
     expect((await saveCard()).json).toEqual({ cardId, created: false });
+    expect((await state(note('b'))).concepts?.[0]).toMatchObject({ slug: X, carded: true });
     expect((await recallToday()).cards.find((c: Json) => c.id === cardId)).toMatchObject({ topicSlug: note('c'), back: [{ text: 'Other words.' }], concept: X });
   });
 });
