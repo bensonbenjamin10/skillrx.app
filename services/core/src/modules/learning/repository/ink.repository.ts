@@ -4,10 +4,9 @@ import type { DbHandle } from '@skillrx/db';
 import { highlights, inkChanges, inkItems, inkRevs, inkStrokes } from '@skillrx/db/schema/learning';
 import { and, eq, exists, getTableColumns, inArray, isNull, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
-import type { Dropped, InkState, StoredChange, StoredItem, StrokeHead } from '../domain/ink';
+import { type Dropped, INK_STROKES_STORED_MAX, type InkState, type StoredChange, type StoredItem, type StrokeHead } from '../domain/ink';
 import type { Ink, InkNote, InkSend, InkSendResult } from './ink';
-
-type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
+import { makeInkRoom, sweepInk, type Tx } from './ink-compaction.repository';
 
 /** Advisory lock namespace for one doctor's ink (taken after HIGHLIGHT_LOCK when both are needed). */
 export const INK_LOCK = 2402;
@@ -96,7 +95,13 @@ export class DrizzleInk implements Ink {
       const applied = body.applied !== false;
       let gone: Dropped[] = [];
       if (bodyHash && !row?.bodyHash) {
-        const judged = s.judge(await this.state(tx, s));
+        await sweepInk(tx, doctorId, body.topic, now);
+        let state = await this.state(tx, s);
+        // Reaching the stored cap clears erased strokes' points first (N-H1), only for the strokes this change would
+        // otherwise keep: judged once without the stored cap, so a stroke dropped for another reason takes no room (M2).
+        const over = state.stored + s.judge({ ...state, stored: 0 }).add.length - INK_STROKES_STORED_MAX;
+        if (await makeInkRoom(tx, doctorId, body.topic, over)) state = await this.state(tx, s);
+        const judged = s.judge(state);
         if (judged.add.length) await tx.insert(inkStrokes).values(judged.add.map((a) => ({ ...a, doctorId, points: Buffer.from(a.points!, 'base64url') }))).onConflictDoNothing();
         if (judged.items.length) await tx.insert(inkItems).values(judged.items.map((i) => ({ ...i, doctorId, topicSlug: body.topic }))).onConflictDoNothing();
         const fields = { topicVersion: body.version ?? null, bodyHash, frame: body.frame ?? null, outcome: judged.dropped, applied, step: body.step, changedAt: now };
@@ -111,7 +116,7 @@ export class DrizzleInk implements Ink {
           .update(inkChanges)
           .set({ applied, step: body.step, changedAt: now })
           .where(and(eq(inkChanges.doctorId, doctorId), eq(inkChanges.id, changeId)));
-        if (!applied && row.applied) gone = await this.cleared(tx, doctorId, changeId);
+        if (applied !== row.applied) gone = await this.cleared(tx, doctorId, changeId, applied);
       }
       const rev = await bump(tx, doctorId, body.topic);
       const [after] = await tx
@@ -150,8 +155,18 @@ export class DrizzleInk implements Ink {
     };
   }
 
-  /** The strokes a change erased whose points have been cleared: its Undo cannot bring them back. */
-  private async cleared(tx: Tx, doctorId: string, changeId: string): Promise<Dropped[]> {
+  /**
+   * What an Undo or Redo of a change cannot bring back (N-M4): on a Redo, the strokes it added whose points were cleared
+   * while it stood undone; on an Undo, the strokes it erased whose points were cleared.
+   */
+  private async cleared(tx: Tx, doctorId: string, changeId: string, redo: boolean): Promise<Dropped[]> {
+    if (redo) {
+      const added = await tx
+        .select({ id: inkStrokes.id })
+        .from(inkStrokes)
+        .where(and(eq(inkStrokes.doctorId, doctorId), eq(inkStrokes.changeId, changeId), isNull(inkStrokes.points)));
+      return added.map((r) => ({ id: r.id, why: 'gone' as const }));
+    }
     const rows = await tx
       .select({ id: inkStrokes.id })
       .from(inkItems)

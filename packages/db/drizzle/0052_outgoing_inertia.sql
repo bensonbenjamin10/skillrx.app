@@ -1,0 +1,1 @@
+ALTER TABLE "learning"."ink_revs" ADD COLUMN "swept_at" timestamp with time zone;
