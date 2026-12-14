@@ -226,9 +226,11 @@ describe('one depth rule: Search and Ask Rx show a doctor what the reader shows 
     expect(front(resident['block:b-late'])).toBe(`Pearl · ${fixture.blocks.find((b: Json) => b.type === 'heading').text}`);
     expect(Object.keys(resident).sort()).toEqual(['block:b-late', 'block:b-trap', 'card:c-pearl']);
     // Made when the note did not serve doctors in practice; now hidden at that depth: still asked, with the faces stored then.
-    const [stored] = await sql`select front from learning.cards where id = ${practice['card:c-mnemonic']!.id}`;
-    expect(practice['card:c-mnemonic']).toMatchObject({ blockType: null, front: stored!.front });
-    expect(pg['card:c-mnemonic']!.blockType).not.toBeNull();
+    const [stored] = await sql`select front, block_type from learning.cards where id = ${practice['card:c-mnemonic']!.id}`;
+    // It keeps its kind too (R1-104): the block's type was stored on the card when it was made.
+    expect([stored!.block_type, stored!.front]).not.toContain(null);
+    expect(practice['card:c-mnemonic']).toMatchObject({ blockType: 'mnemonic', front: stored!.front });
+    expect(pg['card:c-mnemonic']!.blockType).toBe('mnemonic');
     // A report says what she was shown: the stored faces for the card her depth hides, the live note's for one it shows.
     for (const [who, card] of [['practice', practice['card:c-mnemonic']!], ['pg', pg['card:c-mnemonic']!]] as const) expect((await call('POST', `/v1/cards/${card.id}/report`, {}, doctors[who])).status).toBe(200);
     const shown = await sql`select card_id, shown from learning.card_reports where card_id in ${sql([practice['card:c-mnemonic']!.id, pg['card:c-mnemonic']!.id])}`;

@@ -157,6 +157,8 @@ export const cards = learning.table(
     correctOption: text('correct_option'),
     optionKeys: jsonb('option_keys').$type<string[]>(),
     pickedText: jsonb('picked_text'),
+    /** A note's card: the type of its source block when it was made (a pearl, mnemonic or trap; for a written card, whatever block it was written from), so a card shown from its stored faces keeps its kind. Null on a question card and on cards made before R1-104. */
+    blockType: text('block_type'),
     /** Set by the doctor (POST /v1/cards/:id/suspend), cleared by unsuspend. */
     suspendedAt: timestamp('suspended_at', { withTimezone: true }),
     /** Set by the server when a corrected answer key makes the doctor's pick right: the card has nothing to teach. */
