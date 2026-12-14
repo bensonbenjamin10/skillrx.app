@@ -90,6 +90,8 @@ export interface StoredCard {
   correctOption: OptionKey | null;
   optionKeys: OptionKey[] | null;
   pickedText: Span[] | null;
+  /** A note's card: its source block's type when it was made (null on a question card, and on cards made before R1-104). */
+  blockType: string | null;
   step: number;
   dueOn: string;
   /** Set aside by the doctor: never asked while set. */
