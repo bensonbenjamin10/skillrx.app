@@ -9,6 +9,7 @@ describe('Save as card lines', () => {
     made.action!.onPress(false);
     expect(undo).toHaveBeenCalledWith(false);
     expect(savedLine(false, undo)).toEqual({ kind: 'toast', text: CARD_COPY.already });
+    expect(savedLine(true, undo, true).keys).toBe(true);
   });
 
   it('tries a failed save again, except when the concept has no home', () => {

@@ -74,5 +74,7 @@ describe('key line', () => {
     expect(keyLine({ kind: 'open' })).toBe('Tab next link · Enter open · Esc close · O open in note');
     expect(keyLine({ kind: 'go' })).toBe('Tab next link · Enter open · Esc close · O go to section');
     expect(keyLine({ kind: 'tomorrow' })).toBe('Tab next link · Enter open · Esc close');
+    expect(keyLine({ kind: 'open' }, true)).toBe('Tab next link · Enter open · Esc close · B save as card · O open in note');
+    expect(keyLine({ kind: 'none' }, true)).toBe('Tab next link · Enter open · Esc close · B save as card');
   });
 });

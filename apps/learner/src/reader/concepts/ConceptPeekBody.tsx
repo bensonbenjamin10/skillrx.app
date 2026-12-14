@@ -52,12 +52,12 @@ export function ConceptPeekBody({ peek, standing, button, wide, keys = false, to
       </Text>
       </PeekWords>
       <View style={styles.buttons}>
-        {save ? <Button variant="secondary" size="md" label={save.saved ? 'In your cards ✓' : 'Save as card'} busy={save.busy} disabled={save.saved} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
+        {save ? <Button variant="secondary" size="md" label={save.saved ? 'In your cards ✓' : 'Save as card'} accessibilityLabel={save.saved ? 'In your cards' : undefined} busy={save.busy} disabled={save.saved} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
         {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}
       </View>
       {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
       {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
-      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(button)}</Text> : null}
+      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(button, !!save && !save.saved)}</Text> : null}
       {toast ? <View style={styles.toast}>{toast}</View> : null}
     </View>
   );

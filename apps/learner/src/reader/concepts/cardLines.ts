@@ -29,7 +29,7 @@ export function undoFault(code: string): { text: string; next: 'aside' | 'again'
   return code === 'CONFLICT' ? { text: CARD_COPY.used, next: 'aside' } : { text: CARD_COPY.undoFailed, next: 'again' };
 }
 
-/** The line after a save: a new card can be undone; one she had already cannot (it may have a history). */
-export function savedLine(created: boolean, undo: (byKeys: boolean) => void): NoteToastLine {
-  return created ? { kind: 'toast', text: CARD_COPY.added, action: { label: 'Undo', onPress: undo } } : { kind: 'toast', text: CARD_COPY.already };
+/** The line after a save: a new card can be undone; one she had already cannot (it may have a history). `keys`: the keyboard goes to its Undo. */
+export function savedLine(created: boolean, undo: (byKeys: boolean) => void, keys = false): NoteToastLine {
+  return created ? { kind: 'toast', text: CARD_COPY.added, action: { label: 'Undo', onPress: undo }, keys } : { kind: 'toast', text: CARD_COPY.already };
 }

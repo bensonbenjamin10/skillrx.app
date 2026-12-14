@@ -1,96 +1,129 @@
 import { ApiCallError } from '@skillrx/api-client';
 import type { ConceptStanding } from '@skillrx/contracts';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 import { useSession } from '../../session/context';
 import type { NoteToastLine } from '../NoteToast';
+import type { NoteToasts } from '../noteToasts';
 import { CARD_COPY, saveFault, savedLine, undoFault } from './cardLines';
+import { makeSlotOwner, makeTurns, type SayInSlot } from './cardSlot';
 
-/** The reader's own slot over the foot of the note: a line put there stays its owner's until `onGone`. */
-export type SayInSlot = (line: NoteToastLine | null, onGone?: () => void) => void;
+export type { SayInSlot } from './cardSlot';
 
 const codeOf = (e: unknown): string => (e instanceof ApiCallError ? e.code : 'BAD_RESPONSE');
+/** The web: the button pressed turns to "In your cards", so the keyboard goes on to the line's Undo. */
+const KEYS_TO_LINE = Platform.OS === 'web';
 
 /**
  * Save as card from a concept's peek (plan v2, section C, rules 7 and 10; board LinkStates): `POST /v1/cards/concepts/:slug`
  * makes her card, the button reads "In your cards ✓" and a line says "Card added. First review tomorrow." with Undo
- * (`DELETE /v1/cards/:id`). A card she has started on stays: its Undo offers "Set aside" instead. The line stands in the
- * peek while it is open (the peek is over everything); when the peek closes with a line still up, the line moves to
- * the reader's slot over the foot of the note, so its Undo is still there.
+ * (`DELETE /v1/cards/:id`). A card she has started on stays: its Undo offers "Set aside" instead. Each line belongs to
+ * its concept: it stands in that concept's peek while it is open (the peek is over everything), and anywhere else it
+ * goes to the reader's slot over the foot of the note, Undo and all. One toast at a time: a line in the peek takes the
+ * reader's slot from whoever had it. Answers that come after a newer request for the same concept are dropped.
  */
-export function useConceptCard({ open, say }: { open: boolean; say: SayInSlot }) {
+export function useConceptCard({ openSlug, say, toasts }: { openSlug: string | null; say: SayInSlot; toasts: NoteToasts }) {
   const { client } = useSession();
   /** Cards made or undone in this note's visit, by slug: the card's id, or null once undone. The server's word otherwise. */
   const [made, setMade] = useState<ReadonlyMap<string, string | null>>(new Map());
-  const [busy, setBusy] = useState<string | null>(null);
-  const [line, setLine] = useState<NoteToastLine | null>(null);
-  const isOpen = useRef(open);
-  isOpen.current = open;
-  /** A line of ours stands in the reader's slot. */
-  const inSlot = useRef(false);
+  const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
+  const [line, setLine] = useState<{ slug: string; line: NoteToastLine } | null>(null);
+  const open = useRef(openSlug);
+  open.current = openSlug;
+  const turn = useMemo(makeTurns, []);
+  const slot = useMemo(() => makeSlotOwner(say), [say]);
+  // Another toast took the reader's slot: the peek's line goes, unless it waits for her (a fault with its action).
+  const yieldPeek = useCallback(() => setLine((l) => (l?.line.stays ? l : null)), []);
   const show = useCallback(
-    (l: NoteToastLine | null) => {
-      if (isOpen.current) return setLine(l);
-      if (!l && !inSlot.current) return;
-      inSlot.current = !!l;
-      say(l, () => void (inSlot.current = false));
+    (slug: string, l: NoteToastLine | null) => {
+      if (!l) {
+        setLine((was) => (was?.slug === slug ? null : was));
+        return slot.put(null);
+      }
+      if (open.current !== slug) return slot.put(l);
+      slot.put(null);
+      toasts.take(yieldPeek);
+      setLine({ slug, line: l });
     },
-    [say],
+    [slot, toasts, yieldPeek],
   );
-  // The peek closed with a line up: it goes on in the reader's slot.
+  // Her line's peek closed, or another concept's opened: the line goes on in the reader's slot.
   useEffect(() => {
-    if (open || !line) return;
+    if (!line || line.slug === openSlug) return;
     setLine(null);
-    inSlot.current = true;
-    say(line, () => void (inSlot.current = false));
-  }, [open, line, say]);
+    slot.put(line.line);
+  }, [openSlug, line, slot]);
   const mark = useCallback((slug: string, id: string | null) => setMade((m) => new Map(m).set(slug, id)), []);
+  const hold = useCallback((slug: string, on: boolean) => setBusy((b) => (b.has(slug) === on ? b : on ? new Set(b).add(slug) : new Set([...b].filter((x) => x !== slug)))), []);
+  const busyNow = useRef(busy);
+  busyNow.current = busy;
 
   const aside = useCallback(
-    (id: string) => {
-      show(null);
+    (slug: string, id: string) => {
+      const latest = turn(slug);
+      show(slug, null);
       client.recall.suspendCard({ id }).then(
-        () => show({ kind: 'toast', text: CARD_COPY.aside }),
-        () => show({ kind: 'amber', text: CARD_COPY.asideFailed, action: { label: 'Try again', onPress: () => aside(id) }, stays: true }),
+        () => latest() && show(slug, { kind: 'toast', text: CARD_COPY.aside }),
+        () => latest() && show(slug, { kind: 'amber', text: CARD_COPY.asideFailed, action: { label: 'Try again', onPress: () => aside(slug, id) }, stays: true }),
       );
     },
-    [client, show],
+    [client, show, turn],
   );
   const undo = useCallback(
     (slug: string, id: string, keys: boolean) => {
-      show(null);
+      const latest = turn(slug);
+      show(slug, null);
       mark(slug, null);
-      client.concepts.undoCard({ id }).catch((e: unknown) => {
-        const fault = undoFault(codeOf(e));
-        if (!fault) return;
-        mark(slug, id);
-        const action = fault.next === 'aside' ? { label: 'Set aside', onPress: () => aside(id) } : { label: 'Try again', onPress: (k: boolean) => undo(slug, id, k) };
-        show({ kind: 'amber', text: fault.text, action, stays: true, keys });
-      });
+      hold(slug, true);
+      client.concepts
+        .undoCard({ id })
+        .catch((e: unknown) => {
+          const fault = undoFault(codeOf(e));
+          if (!fault || !latest()) return;
+          mark(slug, id);
+          const action = fault.next === 'aside' ? { label: 'Set aside', onPress: () => aside(slug, id) } : { label: 'Try again', onPress: (k: boolean) => undo(slug, id, k) };
+          show(slug, { kind: 'amber', text: fault.text, action, stays: true, keys });
+        })
+        .finally(() => latest() && hold(slug, false));
     },
-    [client, show, mark, aside],
+    [client, show, mark, hold, aside, turn],
   );
   const save = useCallback(
     (slug: string) => {
-      show(null);
-      setBusy(slug);
+      // A second tap, or a tap while its Undo is still going: the one request stands.
+      if (busyNow.current.has(slug)) return;
+      const latest = turn(slug);
+      show(slug, null);
+      hold(slug, true);
       client.concepts
         .saveCard({ slug })
         .then(
           ({ cardId, created }) => {
+            if (!latest()) return;
             mark(slug, cardId);
-            show(savedLine(created, (keys) => undo(slug, cardId, keys)));
+            show(slug, savedLine(created, (keys) => undo(slug, cardId, keys), KEYS_TO_LINE));
           },
           (e: unknown) => {
+            if (!latest()) return;
             const fault = saveFault(codeOf(e));
-            show({ kind: 'amber', text: fault.text, action: fault.again ? { label: 'Try again', onPress: () => save(slug) } : undefined, stays: fault.again });
+            show(slug, { kind: 'amber', text: fault.text, action: fault.again ? { label: 'Try again', onPress: () => save(slug) } : undefined, stays: fault.again });
           },
         )
-        .finally(() => setBusy(null));
+        .finally(() => latest() && hold(slug, false));
     },
-    [client, show, mark, undo],
+    [client, show, mark, hold, undo, turn],
   );
 
   /** Her card for this concept: made or undone here, else as the server has it. */
   const carded = useCallback((s: ConceptStanding) => (made.has(s.slug) ? made.get(s.slug) !== null : s.carded), [made]);
-  return { carded, save, busy, line, done: useCallback(() => setLine(null), []) };
+  return {
+    carded,
+    save,
+    busy,
+    /** The line for the concept whose peek is open, if any. */
+    line: line && line.slug === openSlug ? line.line : null,
+    done: useCallback(() => setLine(null), []),
+    /** She is leaving for another note: a line still in the peek goes with the peek, not under the next note. */
+    drop: useCallback(() => setLine(null), []),
+  };
 }

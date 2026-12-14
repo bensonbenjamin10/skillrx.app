@@ -45,9 +45,9 @@ export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: P
   const go = (e: { currentTarget?: unknown; nativeEvent?: unknown }) => links.open(slug, termRect(e as never), at, e.currentTarget);
   const press = (e: GestureResponderEvent) => {
     if (!web) return go(e);
-    // A second click within the wait is a double-click: the browser selects the word, and the peek stays shut.
-    if (wait.current) {
-      clearTimeout(wait.current);
+    // A second or third click (the browser counts them) is a double- or triple-click: it selects words, and the peek stays shut.
+    if (wait.current || ((e.nativeEvent as { detail?: number }).detail ?? 1) > 1) {
+      if (wait.current) clearTimeout(wait.current);
       wait.current = null;
       return;
     }
@@ -62,7 +62,8 @@ export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: P
     : web
       ? ({
           focusable: true,
-          onFocus: () => setFocused(true),
+          // The ring is for the keyboard: a click that leaves the focus here (closing the peek) draws none.
+          onFocus: (e: { target?: { matches?: (q: string) => boolean } }) => setFocused(!!e.target?.matches?.(':focus-visible')),
           onBlur: () => setFocused(false),
           onKeyDown: (e: { key: string; currentTarget: unknown; preventDefault: () => void }) => e.key === 'Enter' && (e.preventDefault(), go({ currentTarget: e.currentTarget })),
         } as object)

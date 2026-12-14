@@ -97,8 +97,12 @@ describe('opening a note at a recall card (R1-07 "Open in note")', () => {
   it('a concept card where its concept is taught in this note', () => {
     const slug = (t as { topic: { slug: string } }).topic.slug;
     const c = { ...t, concepts: [{ slug: 'gca', home: { topic: slug, block: 'h2' } }, { slug: 'far', home: { topic: 'other', block: 'b1' } }] } as unknown as TopicRead;
-    expect(blockFor(c, 'gca', shown)).toBe('h2');
-    expect(blockFor(c, 'far', shown)).toBeNull();
+    expect(blockFor(c, 'concept:gca', shown)).toBe('h2');
+    expect(blockFor(c, 'concept:far', shown)).toBeNull();
+    // A slug equal to a written card's id still opens where the concept is taught.
+    const same = { ...c, concepts: [{ slug: 'c1', home: { topic: slug, block: 'h2' } }] } as unknown as TopicRead;
+    expect(blockFor(same, 'concept:c1', shown)).toBe('h2');
+    expect(blockFor(same, 'c1', shown)).toBe('b2');
   });
   it('nothing shown at the doctor’s depth, or an unknown source: null (the saved place)', () => {
     expect(blockFor(t, 'c1', ['h1', 'b1'])).toBeNull();

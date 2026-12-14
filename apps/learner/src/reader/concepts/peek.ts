@@ -59,8 +59,8 @@ export function captionOf(b: SecondButton): { text: string; stop: boolean } {
 export const secondLabel = (b: SecondButton): string | null =>
   b.kind === 'go' ? 'Go to section' : b.kind === 'open' || b.kind === 'offline' ? 'Open in note' : b.kind === 'tomorrow' ? 'Opens tomorrow' : null;
 
-/** The web card's key line (board LinkPeekWeb): O only when its button can be used. */
-export function keyLine(b: SecondButton): string {
+/** The web card's key line (board LinkPeekWeb): B while the card can be saved, O only when its button can be used. */
+export function keyLine(b: SecondButton, canSave = false): string {
   const o = b.kind === 'open' ? ' · O open in note' : b.kind === 'go' ? ' · O go to section' : '';
-  return `Tab next link · Enter open · Esc close${o}`;
+  return `Tab next link · Enter open · Esc close${canSave ? ' · B save as card' : ''}${o}`;
 }
