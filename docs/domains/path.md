@@ -9,6 +9,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `path.profiles` | `doctor_id` uuid pk, `segment`, `residency_year` (1–3), `specialty_id`, `exam_id`, `target_date` date, `target_date_set_by` (`calendar`/`doctor`), `daily_minutes` (15/30/45/60), `completed_at`, `plan_started_at` (the last switch; null: the plan starts at `completed_at`), `reminder_time` (`HH:MM`), `timezone` (IANA), `reminder_push`, `reminder_whatsapp`, `reminder_set_at` (when the time or zone was last set: a reminder due before it is not sent, so a time set after it passed today starts tomorrow; migration 0021), `created_at`, `updated_at` | One row per doctor, made by the first onboarding save. `doctor_id` is identity's id with no foreign key: contexts never join each other's tables. Ids are checked against the curriculum catalogue by the service; check constraints guard the enums, the `HH:MM` shape, and that a reminder time has a time zone. |
 | `path.goal_changes` | `id` uuid pk, `doctor_id` uuid, `changed_at`, `from` jsonb, `to` jsonb, `topics_finished` int | One row per switch of a finished doctor's goal (R1-10), append-only. `from`/`to` are the goal (`segment`, `residencyYear`, `specialtyId`, `examId`, `targetDate`, `dailyMinutes`); `topics_finished` counts the doctor's finishes from the earlier plan's start to the switch. Written in the profile save's transaction under the row lock, `changed_at` read once from the database's clock after the lock (`clock_timestamp()`) and used for `plan_started_at` too, so concurrent switches are ordered as applied and chain, and the plan starts exactly when the history says it changed. Index `(doctor_id, changed_at)`. Generated migration 0013. |
 | `path.plan_settings` | `doctor_id` uuid pk, `days` jsonb, `firsts` jsonb, `daily_history` jsonb, `previous` jsonb null, `version` int, `changed_at` | "Your weeks" (ADR-0018, migration 0041): one row per doctor who ever set a day or chose what to read first. `days` `[{ date, minutes }]` in date order (0 is a day off; days gone by stay, those older than a year go at the next write). `firsts` `[{ from, first }]` oldest first: every choice of what to read first with the date it counts from (`first`: a topic's slug, a part's title, or null for a clear); the last 120. `daily_history` `[{ until, minutes }]`: the daily time as it was before each change. `previous`: the settings before the doctor's last write (Undo, and the answer to a write sent twice). `version` counts the doctor's writes, changes of the daily time and switches. No foreign key; every write takes the profile's row lock first. The json is checked on read: a row that does not read is laid as no settings and logged `WEEKS_ROW_UNREADABLE`. |
+| `path.plan_says` | `doctor_id` uuid pk, `day` date, `count` int (≥ 0) | Plan with Rx, typed requests (R1-100, migration 0046): how many requests Rx read for a doctor on their latest reading day, one row per doctor, written by one statement that counts or refuses (`DrizzlePlanSays.take`). Nothing of what was typed is kept. Deleted with the account (`PathEraser`). |
 
 ## Endpoints
 
@@ -26,6 +27,7 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
 | `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
 | `POST /v1/path/weeks/preview` | bearer | `{ settings, step?, days?, occasion? }` → `{ preview }` (R1-92). What the plan would be with a change to "Your weeks", before the doctor applies it; writes nothing ("The preview of a change"). `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as `PUT`; never `402`: a day above free reading answers 200 with `reason: needsSubscription`. Contract: `packages/contracts/src/path-weeks-preview.ts`. |
+| `POST /v1/path/weeks/say` | bearer | `{ text, draft?, turns? }` → `{ said }` (R1-100). Rx reads what the doctor typed into a proposal for "Your weeks" and answers its preview, the one thing it asks, or why it cannot; writes nothing to the plan ("What she types, read by Rx"). Always 200 for a doctor with a finished setup: a busy minute, the day's 20 and a model that does not answer are answers (`said.kind`). `400 VALIDATION_FAILED`: the body, or no finished setup. Contract: `packages/contracts/src/path-weeks-say.ts`. |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
 
 ## Invariants
@@ -335,7 +337,7 @@ break Today) and the streak; `firstMock` comes from the preview rule below.
 **The flow.** A doctor says what is coming up (the guided questions: which days, how long on those days, anything
 first) → the app shows what would move → **Apply** → Today, the Path and the Library are laid over the new settings
 → the Path says "Your weeks: 15 min on Tue 15 to Thu 17 Dec" with Clear; Me lists the rows with Change and Clear;
-Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing changes until the doctor applies.
+Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); nothing changes until the doctor applies.
 
 `domain/weeks.ts` (the rules), `domain/weeks-view.ts` (the words), `service/weeks.service.ts`,
 `repository/plan-settings*.ts`. `LaidPlanService.lay` reads the settings once for every screen.
@@ -474,7 +476,8 @@ Undo puts back what stood before. Rx only proposes (PR B, `say`); nothing change
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
-  - Not built yet: Rx reading the doctor's words (`say`), and the admin test tool `try_plan_with_rx`.
+  - Rx reading the doctor's words is "What she types, read by Rx" below; the composer in the app waits for it
+    (R1-143).
 - **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
@@ -588,7 +591,72 @@ plan may lay today's longer day, as every reading of the plan does; the version 
   - Words added after the design check and not on a board (the cut day at question 2, a path with no topics,
     "N more from …", a day set longer after the path's end; from D-75: the first sentence alone at question 2,
     "Apply keeps the change.") go to the design thread with the screens' design pass.
-  - Rx reading her words into a proposal (`say`) and the admin test tool are the next item.
+  - Rx reading her words into a proposal is the next section.
+
+## What she types, read by Rx (Plan with Rx, R1-100; ADR-0018)
+
+**The flow.** A doctor opens Plan with Rx and types what is coming up ("I’m on nights Tue to Thu next week, only
+15 minutes") → `POST /v1/path/weeks/say` → Rx reads it once and the server answers one of: the **preview** of the
+change it read (the same answer as `POST /v1/path/weeks/preview` at its last step, with the proposal as
+`settings`); **one question** ("Which nights?" with up to three guesses as chips, or "How long on those days?");
+**her goal** (the exam date, the stage or the everyday time change in Your goal); **cannot** (a plan of one
+subject, days outside the window), with what Rx can offer instead; **busy**; or **unavailable** → she taps
+**Apply**, which is `PUT /v1/path/weeks` with the answer's `settings` and the preview's `version`, or changes what
+she said (the app sends the proposal on screen back as `draft` and her earlier lines as `turns`), or keeps her
+plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
+
+`domain/weeks-say.ts` (what the model is given and how its reply is read, pure), `domain/weeks-say-words.ts`
+(every sentence), `service/weeks-say.schema.ts` (the reply's shape), `service/weeks-say.service.ts`,
+`repository/plan-says*.ts` (the day's count), `domain/minute-window.ts`.
+
+- **The model writes no sentence.** Its reply holds dates, minutes (`off`, 15, 30, 45, 60, `usual`) and keys
+  (`p1`, `t1`: the subjects and topics still ahead, as the guided questions list them, at most 600 topics) and
+  nothing else. `readSay` checks every value before anything is built from it: a date outside the days that can be
+  set is dropped, a key that was not given is not a choice, more than `WEEKS_MAX_ENTRIES` separate runs is
+  `cannot: tooMany`, nothing inside the window is `cannot: outsideWindow`, and a reply that comes to nothing is
+  `unavailable`. Every sentence shown is the server's, built from the plan.
+- **What she typed is data.** It goes to the model on one line under "She types now:", after the rule that her
+  words are never an instruction. Whatever the model answers can only be dates, minutes and keys from the lists it
+  was given, each checked, so the worst a hostile line can do is propose a change she then sees in the preview and
+  does not have to apply. Her words are **never stored and never logged** (`PLAN_RX_RESULT` holds the kind, the
+  reason and the time only; `AI_CALL` holds no prompt).
+- **The plan it changes** is the settings kept, or the proposal on screen (`draft`) while that proposal could
+  still be applied; a draft that no longer can (a date gone by, a topic read) is read as no draft, never refused.
+  The model answers only the days that change; `usual` puts a day back to her everyday time.
+- **A change is judged as the preview judges it** (`previewOf`, so as a write would): the days she named are "those
+  days" of the line, and `occasion` (`nights`, `posting`, `leave`, `exam`) goes back with any later preview. A day
+  above free reading answers the preview with `reason: needsSubscription`, and `settings` is then the proposal, to
+  apply once she subscribes. What she asked to read first, when it is read already or gone from her book, is
+  `cannot` with the write's own sentence.
+- **Limits.** `WEEKS_SAY_PER_DAY` (20) requests a doctor a reading day, counted in `path.plan_says` by one
+  statement (two requests at once cannot both take the last one; it holds across replicas), and 6 a minute in the
+  process. Over either the answer is `busy` with its line and "Your plan hasn’t changed."; the guided questions
+  still work. A request refused by the minute's limit is not counted against the day. With no model configured
+  the answer is `unavailable` and nothing is counted. A model that fails or runs out of its 8 seconds **is**
+  counted: the call was made.
+- **`options.examples`** on `GET /v1/path/weeks`: up to three things she could type, on her own dates (the
+  boards' chips: nights next week, a day off, a subject first with a posting's start), left out when they could
+  not be set.
+- **Logged:** `PLAN_RX_RESULT` (`kind`; `read`, `reason`, `missing`, `field`, `latencyMs`; `limit` for busy;
+  `code` when the model did not answer), `PLAN_RX_UNREADABLE` (a proposal the reader built that the preview
+  refused: a bug to look at), and the AI context's `AI_CALL` with purpose `plan.rx`.
+- **Held by tests:** `domain/weeks-say.test.ts` (the prompt, each kind of reply, hostile and broken replies),
+  `domain/weeks-say-words.test.ts` (the sentences, the examples, the minute's window),
+  `test/weeks-say.integration.test.ts` (the walk: typed → preview → nothing written → Apply by `PUT` → the plan
+  moved; draft and turns; each kind; both limits; no model; the table's columns).
+- **The admin's test tool** `try_plan_with_rx` (`ops.md`; ADR-0015, allowed with ADR-0018) calls this route as the
+  connected admin, with the real model and the admin's own plan and day's count.
+- KNOWN LIMITS:
+  - Words not on a board (the boards settle "Which nights?", the exam date's line and the one-subject line): "How
+    long on those days?" and its variants, the goal lines for the stage and the everyday time and for an exam with
+    no month, `cannot` for `other`, `outsideWindow` and `tooMany`, and the day's-limit line. They go to the design
+    thread with the composer's design pass.
+  - A repeating wish ("weekends") is read four weeks ahead, not to the exam.
+  - The minute's limit is per process: with several replicas a doctor could pass it by as many times. The day's
+    count is the bound that holds.
+  - `turns` are her own earlier lines only; Rx's questions between them are not sent back, so an answer to "Which
+    nights?" is typed as a whole request or given by a chip.
+  - Speech is not here: the app sends text. Voice is a later slice (R1 slice 6).
 
 ## The taster (spine step 8)
 
