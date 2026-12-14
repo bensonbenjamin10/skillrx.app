@@ -10,10 +10,21 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { siteName: 'SkillRx', type: 'website', locale: 'en_IN', title, description, url: path },
-    twitter: { card: 'summary', title, description },
+    openGraph: { siteName: 'SkillRx', type: 'website', locale: 'en_IN', title, description, url: path, images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE] },
   };
 }
+
+/**
+ * The link-preview image (public/og.png, 1200 x 630): the approved identity (circle mark, wordmark B) and the home
+ * page's line, with no price and no person. Set on every page, since a page's own openGraph replaces its parent's.
+ */
+export const SHARE_IMAGE = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'SkillRx: your residency reading, laid out to your exam date. Rx reads it with you.',
+} as const;
 
 export const HOME_META = {
   title: 'SkillRx: your residency reading, laid out to your exam date',

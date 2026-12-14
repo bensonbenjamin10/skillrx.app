@@ -21,6 +21,7 @@ import { useFind } from './book/useFind';
 import { useSlashFind } from './book/useSlashFind';
 import { ContinueCard } from './ContinueCard';
 import { LibraryHead } from './LibraryHead';
+import { LibrarySwitch } from './LibrarySwitch';
 import { LibraryStates } from './LibraryStates';
 import { useMeanwhileSubject } from './useMeanwhileSubject';
 import { useTabBack } from './useTabBack';
@@ -77,6 +78,7 @@ export function LibraryScreen() {
       // The book's line under "Library" wherever there is room for it: upright tablets too (design pass L2).
       line={layout.layoutClass !== 'phone' && home ? `${home.book!.shortLabel} · ${home.own ? `your ${home.subject.name} textbook` : home.subject.name}` : null}
       meanwhile={subject && toOwn ? { name: home?.subject.name ?? subject.name, onBack: toOwn } : null}
+      switcher={<LibrarySwitch saved={false} onPick={() => router.setParams({ view: 'saved', show: undefined, hy: undefined, q: undefined })} />}
     />
   );
 

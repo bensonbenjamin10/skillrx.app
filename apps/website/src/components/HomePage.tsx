@@ -1,6 +1,6 @@
 import { appLinks, sitePaths, type SiteConfig } from '../config';
 import { SAMPLE_ANSWER, SAMPLE_NOTE, SAMPLE_QUESTION } from '../data/examples';
-import { FAQ } from '../data/faq';
+import { answerable, FAQ, faqFacts } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
 import { faqPage } from '../seo/structured-data';
 import { AskDemo } from './AskDemo';
@@ -20,6 +20,7 @@ export async function HomePage({ config, source, now, signedIn = false }: { conf
   const links = appLinks(config.appUrl);
   const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
   const freeMinutes = freeMinutesOf(plans);
+  const questions = answerable(FAQ, faqFacts(freeMinutes, preview));
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="home" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <Hero preview={preview} freeMinutes={freeMinutes} links={links} />
@@ -31,8 +32,8 @@ export async function HomePage({ config, source, now, signedIn = false }: { conf
       />
       <WhySection />
       <PlansSection plans={plans} start={links.start} />
-      {freeMinutes !== null && <Faq items={FAQ} freeMinutes={freeMinutes} />}
-      {freeMinutes !== null && <JsonLd data={faqPage(FAQ, freeMinutes)} />}
+      <Faq items={questions} />
+      {questions.length > 0 && <JsonLd data={faqPage(questions)} />}
       <ClosingCta start={links.start} freeMinutes={freeMinutes} />
     </SiteShell>
   );
