@@ -13,7 +13,8 @@ import { ShortcutsRow } from './ShortcutsRow';
 
 /**
  * Me, for now: who is signed in, Your plan (R1-160, board MePlan: free, store or web plan; a store plan opens the
- * store's subscriptions page, any other the plans), change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
+ * store's subscriptions page on its own store's device, free the plans; in the apps a web plan or a grant is
+ * information only, `me/plan/words.ts`), change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
  * switch on the web (board WebIslandKeys), delete my account (D-55), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
@@ -43,13 +44,18 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
           <MenuRow
             label="Your plan"
             detail={plan.detail}
+            pending={plan.loading}
             teal
-            onPress={() => {
-              if (plan.opens === 'store') {
-                onClose();
-                openManageSubscription(plan.store);
-              } else closeThen(onPlans);
-            }}
+            onPress={
+              plan.opens === 'none'
+                ? undefined
+                : () => {
+                    if (plan.opens === 'store') {
+                      onClose();
+                      openManageSubscription(plan.store);
+                    } else closeThen(onPlans);
+                  }
+            }
           />
           <View style={styles.rule} />
           <MenuRow label="Change my goal" detail="Stage, exam, date or daily time" onPress={() => closeThen(onChangeGoal)} />

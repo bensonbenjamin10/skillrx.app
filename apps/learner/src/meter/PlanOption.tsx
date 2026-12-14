@@ -1,5 +1,5 @@
 import type { Plan } from '@skillrx/contracts';
-import { color, font, radius, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { planDetail, type PlanFigures } from '../checkout/storeWords';
@@ -43,8 +43,8 @@ export function PlanOption({ plan, figures, chosen, wide, onChoose }: { plan: Pl
             </>
           ) : (
             <>
-              <View style={[styles.bone, styles.boneBig]} />
-              <View style={[styles.bone, styles.boneLine]} />
+              <View style={[styles.bone, chosen && styles.boneOn, styles.boneBig]} />
+              <View style={[styles.bone, chosen && styles.boneOn, styles.boneLine]} />
             </>
           )}
         </>
@@ -52,9 +52,9 @@ export function PlanOption({ plan, figures, chosen, wide, onChoose }: { plan: Pl
         <>
           <View style={styles.flex}>
             <Text style={styles.name}>{plan.name}</Text>
-            {figures ? <Text style={styles.detail}>{detail}</Text> : <View style={[styles.bone, styles.boneLine]} />}
+            {figures ? <Text style={styles.detail}>{detail}</Text> : <View style={[styles.bone, chosen && styles.boneOn, styles.boneLine]} />}
           </View>
-          {figures ? <Text style={styles.name}>{`${figures.price}${unit}`}</Text> : <View style={[styles.bone, styles.bonePrice]} />}
+          {figures ? <Text style={styles.name}>{`${figures.price}${unit}`}</Text> : <View style={[styles.bone, chosen && styles.boneOn, styles.bonePrice]} />}
         </>
       )}
     </Pressable>
@@ -75,9 +75,11 @@ const styles = StyleSheet.create({
   name: { fontFamily: font.uiSemibold, fontSize: type.body.size, color: color.ink },
   big: { fontFamily: font.headingBold, fontSize: type.display.size, color: color.ink },
   unit: { fontFamily: font.uiMedium, fontSize: type.label.size, color: color.muted },
+  // The price's shapes, sized from the type they stand for (L7); on the chosen card's teal tint a darker bone (U7).
   bone: { borderRadius: radius.xs, backgroundColor: color.skeleton },
-  boneBig: { width: 120, height: 30, marginVertical: 4 },
-  boneLine: { width: 170, maxWidth: '100%', height: 12, marginTop: 5 },
-  bonePrice: { width: 74, height: 16 },
+  boneOn: { backgroundColor: color.control },
+  boneBig: { width: '50%', height: type.display.size, marginVertical: space.xs },
+  boneLine: { width: '75%', height: type.small.size, marginTop: (type.caption.line - type.small.size) / 2 },
+  bonePrice: { width: '22%', height: type.body.size },
   detail: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

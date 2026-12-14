@@ -1,10 +1,12 @@
-import type { Meter, PlansResponse } from '@skillrx/contracts';
+import type { Meter, Plan } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Sheet, StatePanel, useSheetLayout } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { restoreLink } from '../checkout/restore';
-import { figuresFor, footLines, renewalLine, storeOsOf, storeWords, type PlanFigures } from '../checkout/storeWords';
+import { PlansNotice } from '../checkout/PlansNotice';
+import { defaultChoice, figuresFor, footLines, heldPlanLine, plansOnSale, renewalLine, storeOsOf, storeWords, waitingFoot, type PlanFigures } from '../checkout/storeWords';
+import { useHeldPlan } from '../checkout/useHeldPlan';
 import { useStorePrices } from '../checkout/useStorePrices';
 import { OFFLINE_COPY } from '../states/copy';
 import type { Subscribe } from '../checkout/useSubscribe';
@@ -34,16 +36,15 @@ interface Props {
  * server's prices and pays by web checkout (R1-09). With no store product or keys the main button says "Checkout opens
  * soon" at the server's prices (rule 8). Restore purchases sits beside the leave link in the apps (rules 4 to 7). A
  * payment or restore in progress, failed or found shows its state here (board "States"). At the limit, cards due today
- * are one tap away ("Do your N due cards now · free", R1-07): recall is never metered.
+ * are one tap away ("Do your N due cards now · free", R1-07): recall is never metered. In the apps a plan the store does
+ * not sell is left out (review M4), and a doctor whose open plan is a web plan or a grant is shown that plan's line in
+ * place of the store's buy button (review H1: a store purchase would start a second plan over it).
  */
 export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }: Props) {
   const d = useSheetLayout();
   const { load, retry } = usePlans(open);
   const [chosen, setChosen] = useState<string | null>(null);
   const data = load.state === 'ready' ? load.data : null;
-  useEffect(() => {
-    if (data && !chosen) setChosen((data.plans.find((p) => p.recommended) ?? data.plans[0])?.id ?? null);
-  }, [data, chosen]);
   const wide = d.kind === 'dialog';
   const os = storeOsOf(Platform.OS);
   const words = storeWords(os);
@@ -57,14 +58,23 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
   // The store sells here: a native build with its keys, and a server that hears of store purchases.
   const storeOn = subscribe.via === 'store' && subscribe.supported && !!data?.storeAvailable;
   const prices = useStorePrices(open && storeOn);
-  const waiting = storeOn && (prices.load.kind === 'loading' || prices.load.kind === 'off');
+  const held = useHeldPlan(open && storeOn);
+  const heldLine = held.kind === 'held' ? heldPlanLine(held.entitlement) : null;
+  // Waiting for the store's prices, or for the server's word on a plan the doctor may already have (H1).
+  const waiting = storeOn && (prices.load.kind === 'loading' || prices.load.kind === 'off' || held.kind === 'checking');
   const unreachable = storeOn && prices.load.kind === 'unreachable';
   const storePrices = storeOn && prices.load.kind === 'prices' ? prices.load.prices : null;
-  const figures = data ? figuresFor(data.plans, storePrices ? { kind: 'store', prices: storePrices } : waiting ? { kind: 'loading' } : { kind: 'server' }) : {};
+  const offered = data ? plansOnSale(data.plans, storePrices) : [];
+  const figures = data ? figuresFor(offered, storePrices ? { kind: 'store', prices: storePrices } : waiting ? { kind: 'loading' } : { kind: 'server' }) : {};
+  // The first choice is the recommended plan the store sells, else the first it sells (M4); a plan it stops offering is let go.
+  const choice = defaultChoice(offered, chosen);
+  useEffect(() => {
+    if (choice !== chosen) setChosen(choice);
+  }, [choice, chosen]);
 
-  const plan = data?.plans.find((p) => p.id === chosen);
+  const plan = offered.find((p) => p.id === choice);
   const planFigures = plan ? figures[plan.id] ?? null : null;
-  const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices : !!data?.checkoutAvailable);
+  const canBuy = subscribe.supported && (subscribe.via === 'store' ? !!storePrices && held.kind === 'none' : !!data?.checkoutAvailable);
   const { phase } = subscribe;
   const busy = phase.kind === 'busy';
   const label = waiting
@@ -75,7 +85,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         ? subscribe.via === 'store' ? 'Opening the store…' : 'Opening checkout…'
         : `Continue with ${plan?.name ?? 'a plan'}`;
   const renewal = storePrices && plan && planFigures ? renewalLine(plan.name, plan.period, planFigures.price, os) : null;
-  const foot = waiting || unreachable ? null : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
+  const foot = unreachable || heldLine ? null : waiting ? waitingFoot(Platform.OS, wide) : footLines({ canBuy, via: subscribe.via, os: Platform.OS, renewal });
   const restore = subscribe.canRestore && !!data?.storeAvailable ? restoreLink(phase, os) : null;
 
   return (
@@ -85,9 +95,9 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
         <Text accessibilityRole="header" style={styles.title}>{title}</Text>
         <Text style={[styles.body, wide && styles.bodyWide]}>{body}</Text>
         {unreachable ? (
-          <StatePanel framed={false} title={words.unreachable.title} body={words.unreachable.body} actions={[{ label: 'Try again', onPress: prices.retry }]} />
+          <PlansNotice announce="alert" title={words.unreachable.title} body={words.unreachable.body} action={{ label: 'Try again', onPress: prices.retry }} />
         ) : (
-          <Plans data={data} load={load} figures={figures} chosen={chosen} wide={wide} onChoose={setChosen} onRetry={retry} />
+          <Plans load={load} plans={offered} figures={figures} chosen={choice} wide={wide} onChoose={setChosen} onRetry={retry} />
         )}
         {data ? (
           <>
@@ -109,6 +119,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
               canPress={canBuy && !!plan && !!planFigures && !waiting}
               onBuy={() => plan && subscribe.start(plan)}
               showButton={!unreachable}
+              held={heldLine}
               foot={foot}
             />
           </>
@@ -124,7 +135,7 @@ export function PlansSheet({ open, reason, meter, onClose, onLeave, subscribe }:
 }
 
 /** The plan choices, or their loading shapes, or why they did not load with Try again. */
-function Plans({ data, load, figures, chosen, wide, onChoose, onRetry }: { data: PlansResponse | null; load: ReturnType<typeof usePlans>['load']; figures: Record<string, PlanFigures | null>; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
+function Plans({ load, plans, figures, chosen, wide, onChoose, onRetry }: { load: ReturnType<typeof usePlans>['load']; plans: Plan[]; figures: Record<string, PlanFigures | null>; chosen: string | null; wide: boolean; onChoose: (id: string) => void; onRetry: () => void }) {
   if (load.state === 'loading')
     return (
       <View style={wide ? styles.plansWide : styles.plans} accessibilityRole="progressbar" accessibilityLabel="Loading the plans">
@@ -143,7 +154,7 @@ function Plans({ data, load, figures, chosen, wide, onChoose, onRetry }: { data:
     );
   return (
     <View accessibilityRole="radiogroup" style={wide ? styles.plansWide : styles.plans}>
-      {data!.plans.map((p) => <PlanOption key={p.id} plan={p} figures={figures[p.id] ?? null} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
+      {plans.map((p) => <PlanOption key={p.id} plan={p} figures={figures[p.id] ?? null} chosen={p.id === chosen} wide={wide} onChoose={() => onChoose(p.id)} />)}
     </View>
   );
 }

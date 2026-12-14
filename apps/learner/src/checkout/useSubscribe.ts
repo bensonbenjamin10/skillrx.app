@@ -14,6 +14,11 @@ import { store } from './store/store';
 const POLL_MS = 3_000;
 const POLL_FOR_MS = 15 * 60_000;
 const SLOW_POLL_MS = 30_000;
+/**
+ * How long "Found your plan. Opening it…" waits for the server before it says it is still confirming, with Try again
+ * (review M2). A store purchase's confirm has no limit of its own (Ask to Buy), so this is the plain 30 s.
+ */
+export const RESTORE_CONFIRM_MS = 30_000;
 
 export type SubscribePhase =
   | { kind: 'idle' }
@@ -25,6 +30,11 @@ export type SubscribePhase =
    * checks every few seconds; the doctor may keep reading.
    */
   | { kind: 'pending'; since: number; via: 'web' | 'store' | 'restore' }
+  /**
+   * A plan Restore purchases found that the server has not opened within `RESTORE_CONFIRM_MS`: the store's built
+   * "confirming" words with Try again (restore again); buying and Restore work again. Checked every 30 s meanwhile.
+   */
+  | { kind: 'restoreSlow'; since: number }
   /** Restore purchases is asking the store (R1-160). */
   | { kind: 'restoring' }
   /** The store has no SkillRx subscription on this store account. */
@@ -64,6 +74,10 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   const { client, doctor } = useSession();
   const [phase, setPhase] = useState<SubscribePhase>({ kind: 'idle' });
   const lastPlan = useRef<Pick<Plan, 'id' | 'period'> | null>(null);
+  /** What Try again repeats: the last purchase, or a restore (review U2). */
+  const lastAction = useRef<'buy' | 'restore'>('buy');
+  /** A purchase or restore is talking to the store or the gateway: a second tap in the same frame does nothing (L3). */
+  const inFlight = useRef(false);
   const order = useRef<string | null>(null);
   const live = useRef(true);
   const done = useRef(onDone);
@@ -107,9 +121,11 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   const startStore = useCallback(
     (period: Plan['period']) => {
       if (!doctor) return setPhase({ kind: 'failed' });
+      inFlight.current = true;
       setPhase({ kind: 'busy' });
       void (async () => {
         const outcome = await store.purchase(period, doctor.id);
+        inFlight.current = false;
         if (!live.current) return;
         if (outcome === 'cancelled') return setPhase({ kind: 'idle' });
         if (outcome === 'failed') return setPhase({ kind: 'failed' });
@@ -122,10 +138,14 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   );
 
   const restore = useCallback(() => {
+    if (inFlight.current) return;
+    lastAction.current = 'restore';
     if (!doctor || !store.supported) return setPhase({ kind: 'restoreFailed' });
+    inFlight.current = true;
     setPhase({ kind: 'restoring' });
     void (async () => {
       const next = afterRestore(await store.restore(doctor.id), Date.now());
+      inFlight.current = false;
       if (!live.current) return;
       // Found: the server may already hold the plan (an earlier webhook, a transfer); otherwise it is checked as after a purchase.
       if (next.kind === 'pending' && (await checkStore()) === 'paid') return;
@@ -135,20 +155,25 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
 
   const start = useCallback(
     (plan: Pick<Plan, 'id' | 'period'>) => {
+      if (inFlight.current) return;
       lastPlan.current = plan;
+      lastAction.current = 'buy';
       if (store.supported) return startStore(plan.period);
       const planId = plan.id;
+      inFlight.current = true;
       setPhase({ kind: 'busy' });
       void (async () => {
         let session: CheckoutSession;
         try {
           session = (await client.billing.checkout({ planId })).checkout;
         } catch (e) {
+          inFlight.current = false;
           if (live.current) setPhase(isStorePlanActive(e) ? { kind: 'storeActive' } : { kind: 'failed' });
           return;
         }
         order.current = session.orderId;
         const outcome = await gateway.pay(session);
+        inFlight.current = false;
         if (!live.current) return;
         if (outcome.kind === 'paid') {
           try {
@@ -172,15 +197,21 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   );
 
   // While pending, check the order every few seconds until it is paid or fails.
-  const pendingSince = phase.kind === 'pending' ? phase.since : null;
-  const pendingVia = phase.kind === 'pending' ? phase.via : null;
+  const pendingSince = phase.kind === 'pending' || phase.kind === 'restoreSlow' ? phase.since : null;
+  const pendingVia = phase.kind === 'pending' ? phase.via : phase.kind === 'restoreSlow' ? 'restoreSlow' : null;
   useEffect(() => {
     if (pendingSince === null) return;
     if (pendingVia === 'web' && !order.current) return;
     const orderId = order.current;
-    let last = 0;
+    let last = pendingVia === 'restoreSlow' ? Date.now() : 0;
     const timer = setInterval(() => {
-      const late = Date.now() - pendingSince > POLL_FOR_MS;
+      // A found plan the server has not opened in time: say so, with Try again (M2); keep checking slowly.
+      if (pendingVia === 'restore' && Date.now() - pendingSince > RESTORE_CONFIRM_MS) {
+        clearInterval(timer);
+        if (live.current) setPhase({ kind: 'restoreSlow', since: Date.now() });
+        return;
+      }
+      const late = pendingVia === 'restoreSlow' || Date.now() - pendingSince > POLL_FOR_MS;
       if (pendingVia !== 'web') {
         if (late && Date.now() - last < SLOW_POLL_MS) return;
         last = Date.now();
@@ -195,8 +226,9 @@ export function useSubscribe(onDone: (e: Entitlement) => void): Subscribe {
   }, [pendingSince, pendingVia, check, checkStore]);
 
   const retry = useCallback(() => {
+    if (lastAction.current === 'restore') return restore();
     if (lastPlan.current) start(lastPlan.current);
-  }, [start]);
+  }, [restore, start]);
 
   return { supported: store.supported || gateway.supported, via: store.supported ? 'store' : 'web', phase, start, retry, canRestore: store.supported, restore };
 }

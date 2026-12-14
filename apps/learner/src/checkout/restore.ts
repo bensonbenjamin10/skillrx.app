@@ -37,11 +37,12 @@ export function restoreLink(phase: AnyPhase, os: StoreOs): { label: string; disa
 /**
  * What the plans' action area draws for a phase: the phase's notice, the buy button (disabled while a restore asks the
  * store), and the lines under it. Nothing to restore and a failed restore keep the buy button below (rules 6, 7); a
- * found plan replaces it while the server confirms (rule 5).
+ * found plan replaces it while the server confirms (rule 5), until it has waited too long (`restoreSlow`, review M2):
+ * then the button and Restore work again under the "still confirming" notice.
  */
 export function sheetParts(phase: AnyPhase): { notice: boolean; button: boolean; buttonDisabled: boolean; payLines: boolean } {
   const notice = noticeFor(phase);
-  if (notice === 'restoreNothing' || notice === 'restoreFailed') return { notice: true, button: true, buttonDisabled: false, payLines: true };
+  if (notice === 'restoreNothing' || notice === 'restoreFailed' || notice === 'restoreSlow') return { notice: true, button: true, buttonDisabled: false, payLines: true };
   if (notice === 'restoreFound') return { notice: true, button: false, buttonDisabled: true, payLines: false };
   if (notice) return { notice: true, button: false, buttonDisabled: true, payLines: true };
   return { notice: false, button: true, buttonDisabled: phase.kind === 'restoring', payLines: true };

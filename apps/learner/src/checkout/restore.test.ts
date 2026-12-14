@@ -15,6 +15,7 @@ describe('Restore purchases (R1-160 rules 4 to 7)', () => {
     expect(noticeFor({ kind: 'restoreNothing' })).toBe('restoreNothing');
     expect(noticeFor({ kind: 'restoreFailed' })).toBe('restoreFailed');
     expect(noticeFor({ kind: 'restoring' })).toBeNull();
+    expect(noticeFor({ kind: 'restoreSlow' })).toBe('restoreSlow');
   });
   it('the link reads what is happening and waits while a restore or purchase runs', () => {
     expect(restoreLink({ kind: 'idle' }, 'ios')).toEqual({ label: 'Restore purchases', disabled: false });
@@ -32,5 +33,8 @@ describe('Restore purchases (R1-160 rules 4 to 7)', () => {
     expect(sheetParts({ kind: 'restoreNothing' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
     expect(sheetParts({ kind: 'restoreFailed' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
     expect(sheetParts({ kind: 'failed' }).button).toBe(false);
+    // Waited too long for the server (M2): buying and Restore work again under the notice.
+    expect(sheetParts({ kind: 'restoreSlow' })).toEqual({ notice: true, button: true, buttonDisabled: false, payLines: true });
+    expect(restoreLink({ kind: 'restoreSlow' }, 'ios')).toEqual({ label: 'Restore purchases', disabled: false });
   });
 });

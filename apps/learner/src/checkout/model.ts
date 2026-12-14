@@ -53,10 +53,10 @@ export function isCheckoutScript(src: string): boolean {
 }
 
 /** What the plans show for a payment's phase (board "States"); null: nothing (a closed checkout is not an error). */
-export type NoticeKind = 'pending' | 'storePending' | 'failed' | 'storeActive' | 'otherAccount' | 'restoreFound' | 'restoreNothing' | 'restoreFailed';
+export type NoticeKind = 'pending' | 'storePending' | 'failed' | 'storeActive' | 'otherAccount' | 'restoreFound' | 'restoreSlow' | 'restoreNothing' | 'restoreFailed';
 export function noticeFor(phase: { kind: string; via?: 'web' | 'store' | 'restore' }): NoticeKind | null {
   if (phase.kind === 'pending') return phase.via === 'restore' ? 'restoreFound' : phase.via === 'store' ? 'storePending' : 'pending';
-  if (phase.kind === 'failed' || phase.kind === 'storeActive' || phase.kind === 'otherAccount' || phase.kind === 'restoreNothing' || phase.kind === 'restoreFailed') return phase.kind;
+  if (phase.kind === 'failed' || phase.kind === 'storeActive' || phase.kind === 'otherAccount' || phase.kind === 'restoreNothing' || phase.kind === 'restoreFailed' || phase.kind === 'restoreSlow') return phase.kind;
   return null;
 }
 
