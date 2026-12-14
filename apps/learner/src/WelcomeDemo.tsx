@@ -1,4 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
+import { spaceKey } from '@skillrx/ui';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -35,7 +36,9 @@ export function WelcomeDemo() {
                 key={o.key}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: picked }}
+                aria-checked={picked}
                 onPress={() => setPick(o.key)}
+                {...spaceKey(() => setPick(o.key))}
                 style={({ pressed }) => [styles.option, mark, pressed && styles.pressed]}
               >
                 <Text style={styles.optionText}>{o.label}</Text>
