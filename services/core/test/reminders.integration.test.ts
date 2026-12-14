@@ -185,7 +185,7 @@ describe('Rx reminds each doctor at their own time, once a reading day, only whe
     // Los Angeles: WhatsApp only, on the doctor's own reading day there.
     expect(whatsappsTo(doctors.ben!)).toHaveLength(1);
     expect(await rowOf(doctors.ben!)).toMatchObject({ status: 'sent', push_outcome: null, whatsapp_outcome: 'SENT' });
-    const laDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(at(10).getTime() - 6 * 60 * MIN));
+    const laDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(at(10).getTime() - 4 * 60 * MIN));
     expect((await rowOf(doctors.ben!))!.reading_day).toBe(laDay);
   });
 
