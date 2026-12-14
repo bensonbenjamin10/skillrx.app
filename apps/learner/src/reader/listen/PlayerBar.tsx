@@ -10,6 +10,7 @@ import { KeyHints } from './KeyHints';
 import { MicIcon } from './MicIcon';
 import { leftLabel, speedLabel } from './plan';
 import { PlayPauseIcon } from './PlayPauseIcon';
+import { RxSays } from './RxSays';
 import { SpeedMenu } from './SpeedMenu';
 
 const WEB = Platform.OS === 'web';
@@ -25,6 +26,10 @@ interface Props {
   /** Ask Rx about the sentence just read; null while it cannot (offline: Ask needs the network). */
   onAsk: (() => void) | null;
   onRate: (r: number) => void;
+  /** Rx's line over the player (the five-minute warning, how a check went, the answer shown); null: none. */
+  say?: string | null;
+  /** Rx's own voice is on (a phrase, a verdict): the bar shows pause, and pause stops Rx (UX U4). */
+  talking?: boolean;
 }
 
 /** What a screen reader hears when the voice waits at a hold (review L7). */
@@ -33,19 +38,20 @@ const HELD = { check: 'Paused for a quick check. Answer it, or press play to go 
 /**
  * The player (boards ListenPhone2, ListenPortrait2, ListenTablet2, ListenWeb2): the line of how far through the note,
  * then speed · −15 s · play/pause · +15 s · time left · Ask · Stop listening. On tablet and web one row at the foot of
- * the reading column, with the web's key row under it; on a phone two rows across the foot of the screen. The time runs
+ * the reading column, with the web's key row under it; on a phone two rows across the foot of the screen. Rx's line
+ * stands under the progress line (board ListenCheckStates; UX U10), so the bar grows upward from a fixed foot. The time runs
  * here only: the note does not draw again as it does. Its slot keeps the width of "Paused · N min left", so pausing
  * never wraps or moves the row (review U6).
  */
-export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate }: Props) {
+export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate, say, talking = false }: Props) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
   useSyncExternalStore(engine.subscribeClock, engine.clockKey, engine.clockKey);
   const clock = engine.clock();
-  const playing = state.phase === 'playing' || state.phase === 'loading';
+  const playing = state.phase === 'playing' || state.phase === 'loading' || talking;
   const left = leftLabel(clock.left, state.rate);
-  const time = state.phase === 'paused' ? `Paused · ${left}` : left;
+  const time = playing ? left : `Paused · ${left}`;
   const edge = { borderColor: t.floatPressed };
   const label = [styles.label, { color: t.onFloat }];
   const speedRef = useRef<ComponentRef<typeof View>>(null);
@@ -108,6 +114,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       {state.held ? HELD[state.held.kind] : ''}
     </Text>
   );
+  const rx = say ? <RxSays line={say} /> : null;
   const line = (
     <View style={[LISTEN_CHROME.line, { backgroundColor: t.floatLit }]}>
       <View style={[LISTEN_CHROME.line, { width: `${Math.round(clock.share * 100)}%`, backgroundColor: t.tealLine }]} />
@@ -119,6 +126,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.phone, { backgroundColor: t.float }]}>
         {held}
         {line}
+        {rx}
         <View style={styles.row}>
           {speed}
           <View style={styles.flex} />
@@ -138,6 +146,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.wide, LISTEN_CHROME.shadow, { width: contentWidth, backgroundColor: t.float, shadowColor: t.floatShadow }]}>
         {held}
         {line}
+        {rx}
         <View style={styles.row}>
           {speed}
           {transport}

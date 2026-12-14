@@ -105,3 +105,48 @@ export async function saveSpeedPref(rate: number): Promise<void> {
     // A speed that cannot be kept still applies for this visit.
   }
 }
+
+const WARNED_KEY = 'skillrx.listen.warned.v1';
+
+/**
+ * The reading day Listen last said "five minutes left" in (R1-162; server plan §4: said once a reading day, the device
+ * keeps the flag): the meter's `resetsAt` of that day, or null.
+ */
+export async function loadWarnedDay(): Promise<string | null> {
+  try {
+    return Platform.OS === 'web' ? (globalThis.localStorage?.getItem(WARNED_KEY) ?? null) : await SecureStore.getItemAsync(WARNED_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export async function saveWarnedDay(day: string): Promise<void> {
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(WARNED_KEY, day);
+    else await SecureStore.setItemAsync(WARNED_KEY, day);
+  } catch {
+    // Not kept: at worst the warning is said once more today.
+  }
+}
+
+/** "N minutes listened" on Listen's end card, kept per note on this device across visits (UX U6; server plan v2 L8). */
+const listenedKey = (slug: string) => `skillrx.listen.heard.v1.${slug.replace(/[^A-Za-z0-9._-]/g, '_')}`;
+
+export async function loadListenedMs(slug: string): Promise<number> {
+  try {
+    const v = Platform.OS === 'web' ? globalThis.localStorage?.getItem(listenedKey(slug)) : await SecureStore.getItemAsync(listenedKey(slug));
+    const n = Number(v ?? 0);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function saveListenedMs(slug: string, ms: number): Promise<void> {
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(listenedKey(slug), String(Math.round(ms)));
+    else await SecureStore.setItemAsync(listenedKey(slug), String(Math.round(ms)));
+  } catch {
+    // Not kept: the card counts this visit only.
+  }
+}

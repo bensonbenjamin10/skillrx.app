@@ -24,7 +24,7 @@ import { useReaderRx } from './rx/useReaderRx';
 import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
-import { NoteEnd } from './NoteEnd';
+import { ReaderEnd } from './ReaderEnd';
 import { NoteContexts } from './NoteContexts';
 import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
@@ -35,11 +35,11 @@ import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { useListenInReader } from './listen/useListenInReader';
+import { useHeldPage } from './listen/useHeldPage';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
-import { LimitEnd } from '../meter/LimitEnd';
 import { PlansSheet } from '../meter/PlansSheet';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
@@ -94,9 +94,6 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     moved();
     return false;
   }, [moved]);
-  // At the limit the note ends after the block the doctor was in (or the furthest they had reached), never mid-block.
-  const shown = m.readable === null ? blocks : blocks.slice(0, m.readable + 1);
-  const cut = m.readable !== null && m.readable < ids.length - 1;
   const lastId = ids[ids.length - 1];
   const { saveAt } = pos;
   const saveEnd = useCallback(async () => (lastId ? saveAt(lastId) : undefined), [lastId, saveAt]);
@@ -124,7 +121,8 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     pos.onScroll(e);
     m.moved();
-    listen.onScroll();
+    const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
+    listen.onScroll({ y: contentOffset.y, view: layoutMeasurement.height, content: contentSize.height });
     selection.reread();
   };
 
@@ -160,8 +158,12 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const answered = useCallback((q: string) => answers[answerKey('note', q)]?.status === 'done', [answers]);
-  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, readable: m.readable, online, scrollTo, moved, ask: rx.asking.onAsk, answered, covered: !!rx.foot });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), state: finish, before: !!state.completedAt }, covered: !!rx.foot, minutesLeft: left });
+  // At the limit the note ends after the block the doctor was in (or the furthest reached), never mid-block; while
+  // Listen holds the page, it stays as it was when Listen began, never before what the voice said (R1-162 U2, U2b).
+  const upTo = useHeldPage(m.readable, listen.holds, listen.shownTo);
+  const shown = upTo === null ? blocks : blocks.slice(0, upTo + 1);
+  const cut = upTo !== null && upTo < ids.length - 1;
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
@@ -179,10 +181,10 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     [blocks, keepInView, panel, closeMarks],
   );
   const answerInNote = useCallback(
-    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && explain(qid, qid)),
-    [answer, explain],
+    (qid: string, chosen: OptionKey, c: Confidence) => void answer('note', qid, chosen, c).then((ok) => ok && !listen.on && explain(qid, qid)),
+    [answer, explain, listen.on],
   );
-  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && explain(qid, qid)), [retry, explain]);
+  const retryInNote = useCallback((qid: string) => void retry('note', qid).then((ok) => ok && !listen.on && explain(qid, qid)), [retry, explain, listen.on]);
   const closeExplanation = useCallback(() => explain(null, explaining), [explain, explaining]);
 
   const question = (qid: string) => {
@@ -198,6 +200,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
         onAnswer={(chosen, c) => answerInNote(qid, chosen, c)}
         onRetry={() => retryInNote(qid)}
         onExplain={() => explain(qid, qid)}
+        locked={listen.revealed.has(qid)}
       />
     );
   };
@@ -273,13 +276,14 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
         listBeside={layout.listBeside}
         warmup={m.readable !== null && m.readable < 0 ? null : { questions: warmup, answers: warmAnswers, onAnswer: (qid, chosen, c) => void answer('warmup', qid, chosen, c), onRetry: (qid) => void retry('warmup', qid) }}
         onHeight={pos.onTopLayout}
+        resume={listen.top}
       />
       <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>
         {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
         ))}
       </LessonRuns>
-      {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} />}
+      <ReaderEnd cut={cut} upTo={upTo} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} note={{ slug, title: topic.topic.title, closed: m.readable !== null }} away={listen.endShown} />
       </View>
       </NoteContexts>
     </ReaderScreen>

@@ -90,6 +90,8 @@ export function useAnswers(slug: string, initial: TopicLearningState, onLimit: (
       attemptId: a.attemptId,
       chosen: a.chosen,
       confidence: a.confidence,
+      // A spoken answer in Listen (R1-162): not asked Sure / Guess, sent as spoken (contracts couple the two).
+      ...(a.confidence === 'unasked' ? { source: 'voice' as const } : {}),
       answeredAt: a.answeredAt ?? new Date().toISOString(),
     }),
     [slug],

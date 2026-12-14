@@ -8,6 +8,7 @@ import { createListenEngine, type ListenEngine } from './engine';
 import { listenLine } from './line';
 import type { TimedSentence } from './plan';
 import { createAudioPlayer } from './player/audioPlayer';
+import { createSayer, type Sayer } from './sayer';
 import { loadSpeedPref, saveSpeedPref } from '../prefs';
 
 /** What a failed read of the manifest means: offline; nothing recorded yet (404 while the recorder works); or a fault. */
@@ -27,6 +28,8 @@ export interface ListenCallbacks {
   onHold: (block: string) => void;
   /** Whether the doctor has answered this question on screen. */
   answered: (questionId: string) => boolean;
+  /** The last recorded section played to its end. */
+  onEnd: () => void;
 }
 
 /**
@@ -39,18 +42,19 @@ export function useListen(slug: string, version: number, cb: ListenCallbacks) {
   const { client, doctor } = useSession();
   const calls = useRef(cb);
   calls.current = cb;
-  const [engine] = useState<ListenEngine>(() => {
+  const [{ engine, sayer }] = useState<{ engine: ListenEngine; sayer: Sayer }>(() => {
     let last: string | null = null;
-    return createListenEngine({
+    const url = async (path: string, fresh: boolean) => {
+      const passes = mediaPassStore(() => client.media.pass());
+      // A refused file: its pass is let go, so the one retry asks for a new one (review L3).
+      if (fresh && last) passes.drop(last);
+      last = await passes.get(doctor?.id ?? '');
+      return `${API_URL}${path}?p=${encodeURIComponent(last)}`;
+    };
+    const engine = createListenEngine({
       createPlayer: createAudioPlayer,
       manifest: () => client.listen.manifest({ slug }),
-      url: async (path, fresh) => {
-        const passes = mediaPassStore(() => client.media.pass());
-        // A refused file: its pass is let go, so the one retry asks for a new one (review L3).
-        if (fresh && last) passes.drop(last);
-        last = await passes.get(doctor?.id ?? '');
-        return `${API_URL}${path}?p=${encodeURIComponent(last)}`;
-      },
+      url,
       failure: failureOf,
       onLine: (s) => {
         listenLine.set(s);
@@ -58,7 +62,10 @@ export function useListen(slug: string, version: number, cb: ListenCallbacks) {
       },
       onHold: (h) => calls.current.onHold(h.block),
       answered: (q) => calls.current.answered(q),
+      onEnd: () => calls.current.onEnd(),
     });
+    // Phrases and a check's own file play on a second player while the note's waits (R1-162).
+    return { engine, sayer: createSayer(createAudioPlayer, (path) => url(path, false)) };
   });
   // A new version of the note (Ask Rx's "Ask again on the new note"): the old manifest's blocks are gone (review L2).
   const seen = useRef(version);
@@ -73,13 +80,14 @@ export function useListen(slug: string, version: number, cb: ListenCallbacks) {
     return () => {
       live = false;
       engine.dispose();
+      sayer.release();
       listenLine.set(null);
     };
-  }, [engine]);
+  }, [engine, sayer]);
   const state = useSyncExternalStore(engine.subscribe, engine.get, engine.get);
   const setRate = (r: number) => {
     engine.setRate(r);
     void saveSpeedPref(r);
   };
-  return { engine, state, setRate };
+  return { engine, sayer, state, setRate };
 }
