@@ -1,39 +1,101 @@
 import { describe, expect, it } from 'vitest';
-import { clampBeat, crossedLimit, LISTEN_STOP, mayRecordAt, mayRecordAtListen, sectionEnds, stateOf, stopIndex, stopIndexListen, warnIn } from './meter';
+import { countCharge, crossedLimit, LISTEN_STOP, mayRecordAt, mayRecordAtListen, sectionEnds, SESSION_GAP_SECONDS, stateOf, stopIndex, stopIndexListen, warnIn } from './meter';
 
 const t = (s: number) => new Date(Date.UTC(2026, 11, 11, 10, 0, s));
 
-describe('clamping a beat', () => {
+/** A day that started long ago, so L3 plays no part unless a test says so. */
+const DAY = t(-3600);
+const charge = (claimed: number | null, cursor: Date | null, now: Date, dayStart = DAY) => countCharge(claimed, cursor, dayStart, now);
+
+describe('counting a charge within a session (as R1-08)', () => {
   it('counts at most 60 s, and at most the real time since the cursor', () => {
-    expect(clampBeat(30, null, t(100)).counted).toBe(30);
-    expect(clampBeat(60, t(90), t(100))).toEqual({ counted: 10, cursor: t(100) });
-    expect(clampBeat(60, t(0), t(500)).counted).toBe(60); // idle for minutes: a minute at most
+    expect(charge(60, t(90), t(100))).toEqual({ counted: 10, cursor: t(100) });
+    expect(charge(60, t(0), t(500)).counted).toBe(60); // a pause of minutes inside a session: a minute at most
+    expect(charge(null, t(70), t(100))).toEqual({ counted: 30, cursor: t(100) });
+    expect(charge(null, t(0), t(500))).toEqual({ counted: 60, cursor: t(500) });
   });
 
   it('carries fractions, so a 30 s reader counts 30 s a beat over time and a fast client gains nothing', () => {
-    let cursor: Date | null = null;
+    let cursor: Date | null = t(0);
     let total = 0;
     for (let i = 1; i <= 20; i++) {
       const now = new Date(t(0).getTime() + i * 29_800 + 300); // beats land a little early or late
-      const c = clampBeat(30, cursor, now);
+      const c = charge(30, cursor, now);
       total += c.counted;
       cursor = c.cursor;
     }
-    expect(total).toBeLessThanOrEqual(Math.ceil((20 * 29_800 + 300) / 1000) + 60);
+    expect(total).toBeLessThanOrEqual(Math.ceil((20 * 29_800 + 300) / 1000));
     expect(total).toBeGreaterThanOrEqual(20 * 29);
     // Ten beats in the same second count at most what the clock allows.
     let fast: Date | null = t(50);
     let sum = 0;
     for (let i = 0; i < 10; i++) {
-      const c = clampBeat(60, fast, t(60));
+      const c = charge(60, fast, t(60));
       sum += c.counted;
       fast = c.cursor;
     }
     expect(sum).toBe(10);
   });
 
-  it('never counts a negative amount, even if the cursor is ahead', () => {
-    expect(clampBeat(30, t(200), t(100)).counted).toBe(0);
+  it('a beat claiming less than the time since the cursor leaves the rest for the next save (H1 holds against tiny beats)', () => {
+    const beat = charge(1, t(0), t(30));
+    expect(beat).toEqual({ counted: 1, cursor: t(1) });
+    expect(charge(null, beat.cursor, t(30))).toEqual({ counted: 29, cursor: t(30) });
+  });
+
+  it('never counts a negative amount and never moves the cursor back, even if the cursor is ahead', () => {
+    expect(charge(30, t(200), t(100))).toEqual({ counted: 0, cursor: t(200) });
+    expect(charge(null, t(200), t(100))).toEqual({ counted: 0, cursor: t(200) });
+  });
+});
+
+describe('counting a charge at a session start (R1-181)', () => {
+  const gap = SESSION_GAP_SECONDS;
+
+  it('the session is ten minutes: a cursor exactly the gap ago is still the session, a second more is not', () => {
+    expect(gap).toBe(600);
+    expect(charge(null, t(0), t(gap)).counted).toBe(60);
+    expect(charge(null, t(0), t(gap + 1))).toEqual({ counted: 0, cursor: t(gap + 1) });
+  });
+
+  it('a save first counts nothing and marks the start; the session then counts from there', () => {
+    const save = charge(null, t(0), t(1000));
+    expect(save).toEqual({ counted: 0, cursor: t(1000) });
+    expect(charge(null, save.cursor, t(1005))).toEqual({ counted: 5, cursor: t(1005) });
+    expect(charge(30, save.cursor, t(1030))).toEqual({ counted: 30, cursor: t(1030) });
+  });
+
+  it('a beat first counts only its own claim back from now, and leaves nothing for a save right after it', () => {
+    const beat = charge(3, t(0), t(1000));
+    expect(beat).toEqual({ counted: 3, cursor: t(1000) });
+    expect(charge(null, beat.cursor, t(1001))).toEqual({ counted: 1, cursor: t(1001) });
+    expect(charge(90, t(0), t(1000)).counted).toBe(60); // a claim never counts more than a beat's worth
+  });
+
+  it('the day’s first charge: a save counts nothing, a beat its claim, never before the day’s start (L3)', () => {
+    expect(charge(null, null, t(1000), t(0))).toEqual({ counted: 0, cursor: t(1000) });
+    expect(charge(30, null, t(1000), t(0))).toEqual({ counted: 30, cursor: t(1000) });
+    expect(charge(60, null, t(20), t(0))).toEqual({ counted: 20, cursor: t(20) }); // 20 s into the day
+    expect(charge(60, t(-30), t(20), t(0))).toEqual({ counted: 20, cursor: t(20) }); // yesterday's cursor is not today's
+  });
+
+  it('two devices at a session start never count more than the clock', () => {
+    const a = charge(30, t(0), t(1000)); // device A: 30 s
+    const b = charge(30, a.cursor, t(1002)); // device B two seconds later: 2 s
+    const s = charge(null, b.cursor, t(1002)); // a save at the same instant: nothing
+    expect([a.counted, b.counted, s.counted]).toEqual([30, 2, 0]);
+  });
+
+  it('bypass bound: a client that never beats and spaces its saves past the gap counts nothing; any closer save counts', () => {
+    let cursor: Date | null = null;
+    let total = 0;
+    for (let i = 1; i <= 6; i++) {
+      const c = charge(null, cursor, t(i * (gap + 1)), t(0));
+      total += c.counted;
+      cursor = c.cursor;
+    }
+    expect(total).toBe(0); // one free save per ten minutes at most, documented in billing.md
+    expect(charge(null, cursor, new Date(cursor!.getTime() + gap * 1000)).counted).toBe(60);
   });
 });
 

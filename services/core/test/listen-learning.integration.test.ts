@@ -255,3 +255,28 @@ describe('a doctor answers aloud, stops, resumes from the same sentence and fini
     expect(v.place.version).toBeGreaterThan(1);
   });
 });
+
+describe('the meter counts only real time at a session start (R1-181, the bug found in the app build’s UX walk)', () => {
+  it('a fresh day: a listen-place save counts nothing, then 60 s of listening and a save 3 s later count 63 s', async () => {
+    // Before R1-181 the save counted a full minute, and on a 2-minute free day listening stopped after about 63 s.
+    const token = await signIn(`+9187${run}`);
+    const id = await idOf(token);
+    const used = async () => (await call('GET', '/v1/meter', undefined, token)).json.meter.usedSeconds as number;
+    /** The doctor's counting cursor `s` seconds back: as if that much time had passed since the last charge. */
+    const passed = (s: number) => sql`update billing.meter_days set last_beat_at = now() - make_interval(secs => ${s}) where doctor_id = ${id}`;
+    const { m } = await manifest(token);
+    const s = m!.sections[0]!;
+    expect((await save(token, { sectionId: s.id, sentenceId: s.sentences[0]!.id })).status).toBe(200);
+    expect(await used()).toBe(0);
+    const [day] = await sql`select last_beat_at from billing.meter_days where doctor_id = ${id}`;
+    expect(day!.last_beat_at).not.toBeNull(); // the session's start is kept as the cursor
+    for (let i = 0; i < 2; i++) {
+      await passed(30);
+      const b = await call('POST', '/v1/meter/consume', { beatId: randomUUID(), topicSlug: slug, blockId: s.sentences[0]!.block, seconds: 30, mode: 'listen' }, token);
+      expect(b.status, JSON.stringify(b.json)).toBe(200);
+    }
+    await passed(3);
+    expect((await save(token, { sectionId: s.id, sentenceId: s.sentences[1]!.id })).status).toBe(200);
+    expect(await used()).toBe(63);
+  });
+});

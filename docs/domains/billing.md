@@ -29,7 +29,7 @@ Generated migration `0011`. `doctor_id` is identity's id and `topic_slug` conten
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| `billing.meter_days` | `id`, `doctor_id`, `local_date`, `timezone`, `starts_at`, `ends_at`, `used_seconds`, `last_beat_at`, `created_at` | One reading day per doctor; unique (`doctor_id`, `starts_at`). `last_beat_at` is the counting cursor. |
+| `billing.meter_days` | `id`, `doctor_id`, `local_date`, `timezone`, `starts_at`, `ends_at`, `used_seconds`, `last_beat_at`, `created_at` | One reading day per doctor; unique (`doctor_id`, `starts_at`). `last_beat_at` is the counting cursor: the end of what was counted, or where the current session began (R1-181). |
 | `billing.meter_credits` | `id`, `day_id` → `meter_days`, `doctor_id`, `source`, `seconds`, `created_at` | The allowance ledger. Allowance = sum of the day's credits. Source `free_daily` only (one per day, partial unique index); a future rule adds a source, never a rewrite. |
 | `billing.meter_beats` | `id` (the app's uuid), `doctor_id`, `day_id`, `topic_slug`, `block_id`, `claimed_seconds`, `counted_seconds`, `received_at`, `mode` (`read` · `listen`, migration `0056`) | Every counted (or limit-time) beat, once per id. Taster and plan beats are not stored, nor the time charged by a position save or an answer (it moves the day's `used_seconds` and cursor only). |
 | `billing.meter_listen_spans` | `id` (the app's span uuid), `doctor_id`, `day_id` → `meter_days`, `topic_slug`, `block_id`, `started_at` (server clock), `seconds` (as accepted, ≤ 900), `counted_seconds`, `received_at` | Offline listening sent later (R1-25 P4, generated migration `0056`), once per id. Taster and plan spans are not kept. Indexed by (`doctor_id`, `started_at`) for the overlap check. |
@@ -72,20 +72,37 @@ sent on scroll); reading time is billing's and must be counted whether or not th
 reader sends a beat about every 30 s of *active* reading (the note in front of the doctor, moved in the last two
 minutes). Canon 01's `consume(doctorId, meterKey, amount, refId)` is this call: the meter key is reading time, the
 amount the beat's seconds, the ref the beat id. **The beat is not trusted to arrive** (review round 1, H1): every
-position save and every new answer in a metered topic is charged too, through the same `clampBeat` against the same
-cursor under the same lock (`MeterService.chargeProgress`, claimed as a full beat, so it counts the real time since
-the cursor, at most 60 s). Whichever arrives first takes the time; the other only fills the gap, so nothing is
-counted twice, and a client that blocks `/v1/meter/consume` still reaches the limit as it saves its place or answers.
+position save and every new answer in a metered topic is charged too, through the same `countCharge` against the
+same cursor under the same lock (`MeterService.chargeProgress`, with no claimed duration: within a session it counts
+the real time since the cursor, at most 60 s; at a session start nothing, below). Whichever arrives first takes the
+time; the other only fills the gap, so nothing is counted twice, and a client that blocks `/v1/meter/consume` still
+reaches the limit as it saves its place or answers.
 
 ## Invariants
 
-- **Counted once, never faster than the clock.** A beat id already recorded changes nothing. A beat counts at most
-  60 s and never more than the real time since the doctor's counting cursor (the end of what was last counted, or a
-  minute ago if older); the cursor moves by exactly what was counted (`domain/meter.ts` `clampBeat`). All of a
-  doctor's beats run under one advisory lock (namespace 1101), so two devices or parallel requests cannot double
-  count. The day's usage never passes its allowance.
-- **Counted from the day's start.** A day's first charge counts from no earlier than the day's `starts_at` (a beat at
-  4:00:20 counts 20 s, not a minute).
+- **Counted once, never faster than the clock.** A beat id already recorded changes nothing. Within a session (below)
+  a charge counts at most 60 s (a beat at most its claim) and never more than the real time since the doctor's
+  counting cursor (the end of what was last counted, or a minute ago if older); the cursor moves by exactly what was
+  counted (`domain/meter.ts` `countCharge`), so a beat claiming less than that time leaves the rest for the next save
+  (tiny beats cannot wipe what a save would charge). The cursor never moves back. All of a doctor's charges run under
+  one advisory lock (namespace 1101), so two devices or parallel requests cannot double count. The day's usage never
+  passes its allowance.
+- **Only real time at a session start (R1-181).** A session is a run of charges (beats, saves, answers, listen-place
+  saves, offline spans) with no gap longer than `SESSION_GAP_SECONDS` (10 min, `domain/meter.ts`) since the cursor;
+  a reading day's first charge also starts one. At a session start nothing before it is counted: a **beat** counts
+  only its own claimed seconds back from now (at most 60), a **save or answer** (no claimed duration) counts 0; either
+  way the cursor moves to now (`meter_days.last_beat_at` is written even when 0 was counted), so the session's next
+  charge counts from its real start. Before R1-181 a save opened every session with a full 60 s, and a short beat after
+  a pause left up to 57 s for the next save: on a 2-minute free day, listening stopped after about 63 s. Within a
+  session nothing changed, so a pause of 1 to 10 minutes still lets the next charge count up to 60 s of it (at most a
+  minute per pause, as before).
+  **The bypass bound.** A client that never beats and spaces every save and answer more than 10 min apart counts
+  nothing: it records at most one step of progress (a place or an answer) per 10 min, six an hour, for free. Any
+  charge within 10 min of the last counts real time, so the stock reader (it saves its place as the doctor scrolls)
+  reaches the limit through saves alone (unit test). Text is not what the meter guards (the note is served whole for
+  offline reading, above); progress is, and a client spacing it ten minutes apart gains little.
+- **Counted from the day's start.** No charge counts time before the day's `starts_at` (a beat at 4:00:20 counts 20
+  s, not a minute; the previous day's cursor is never today's).
 - **Reading days in the doctor's zone, at least 20 h long.** The zone is path's (`DoctorZoneService`, India when the
   device never sent one). A day is fixed when it opens (`starts_at`, `ends_at`); a new one starts no earlier than the
   last one ended, and ends at the start hour in the (new) zone but **at least 20 h after it starts**, running on to
@@ -117,7 +134,7 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
 - **Listening (R1-25 P4; server plan §4, v2 M3 and M4; ADR-0028).** Listening counts by clock time, the same as reading:
   - **Listen beats.** The app sends a beat with `mode: 'listen'` every 30 s while audio plays, screen on or off (the
     reader's "moved in the last two minutes" rule does not apply; that is the app's). `blockId` is the block of the
-    sentence playing. Same `clampBeat`, cursor and lock (1101), so reading and listening at once never count twice;
+    sentence playing. Same `countCharge`, cursor and lock (1101), so reading and listening at once never count twice;
     kept with `mode` and `counted_from` (where its counted time began, so offline spans can see it) on `meter_beats`.
     The topic meter's `warnInSeconds` says when the last minutes start, so the app says its one spoken warning then;
     `stopBlockId` (at the limit) is the stop block: the last block to play under `block`, the block whose section end is
