@@ -6,8 +6,8 @@ export const CARD_COPY = {
   /** Saved before (from this note or another): the card is hers already, now with this home. */
   already: 'Already in your cards.',
   saveFailed: 'Couldn’t save the card.',
-  /** NOT_FOUND: the note that teaches it went out of the library while the peek was open. */
-  noHome: 'This card can’t be made now: its note was taken down.',
+  /** NOT_FOUND: the note that teaches it went out of the library while the peek was open (design pass on PR 165, F2). */
+  noHome: 'The note that teaches this isn’t in your book now, so it can’t be saved as a card.',
   undoFailed: 'Couldn’t remove the card.',
   /** CONFLICT: she has rated, reported or checked it, or it is in a session: it stays, and can be set aside. */
   used: 'You’ve started on this card, so it stays.',
@@ -15,9 +15,12 @@ export const CARD_COPY = {
   asideFailed: 'Couldn’t set the card aside.',
 } as const;
 
-/** "Try again" only where a second try can work: never on a concept that has no home now. */
-export function saveFault(code: string): { text: string; again: boolean } {
-  return code === 'NOT_FOUND' ? { text: CARD_COPY.noHome, again: false } : { text: CARD_COPY.saveFailed, again: true };
+/**
+ * A save that failed: Try again where a second try can work. A concept with no home now (NOT_FOUND) is no fault to try
+ * again: null, and the peek's buttons give way to `CARD_COPY.noHome`.
+ */
+export function saveFault(code: string): { text: string } | null {
+  return code === 'NOT_FOUND' ? null : { text: CARD_COPY.saveFailed };
 }
 
 /**

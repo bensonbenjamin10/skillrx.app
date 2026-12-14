@@ -13,9 +13,9 @@ describe('Save as card lines', () => {
   });
 
   it('tries a failed save again, except when the concept has no home', () => {
-    expect(saveFault('NETWORK')).toEqual({ text: CARD_COPY.saveFailed, again: true });
-    expect(saveFault('INTERNAL')).toEqual({ text: CARD_COPY.saveFailed, again: true });
-    expect(saveFault('NOT_FOUND')).toEqual({ text: CARD_COPY.noHome, again: false });
+    expect(saveFault('NETWORK')).toEqual({ text: CARD_COPY.saveFailed });
+    expect(saveFault('INTERNAL')).toEqual({ text: CARD_COPY.saveFailed });
+    expect(saveFault('NOT_FOUND')).toBeNull();
   });
 
   it('offers Set aside when the card is in use, Try again otherwise, and nothing when the card is gone already', () => {

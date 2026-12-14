@@ -147,9 +147,9 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection, say, 
   // A section of this note past where today's free reading cut it is not drawn: it opens tomorrow.
   const pastCut = !!peek?.here && meter.readable !== null && !(ids.indexOf(peek.home.block) <= meter.readable && ids.includes(peek.home.block));
   const button = peek && mine ? secondButton(peek, mine, online, pastCut) : null;
-  const { save: saveCard, busy } = card;
+  const { save: saveCard, busy, gone } = card;
   const saved = !!mine?.carded;
-  const save = useMemo(() => (peek ? { saved, busy: busy.has(peek.slug), onPress: () => saveCard(peek.slug) } : undefined), [peek, saved, busy, saveCard]);
+  const save = useMemo(() => (peek ? { saved, busy: busy.has(peek.slug), gone: gone.has(peek.slug), onPress: () => saveCard(peek.slug) } : undefined), [peek, saved, busy, gone, saveCard]);
   const second = useCallback(() => {
     if (!peek) return;
     setOpen(null);
@@ -184,8 +184,8 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection, say, 
     return true;
   }, [here, scrollBy, scrollY]);
   // The web's card: O takes its button and B saves the card (board LinkPeekWeb's key line), when each can be used.
-  const usable = button?.kind === 'go' || button?.kind === 'open';
-  const onB = save && !save.saved && !save.busy ? save.onPress : null;
+  const usable = (button?.kind === 'go' || button?.kind === 'open') && !save?.gone;
+  const onB = save && !save.saved && !save.busy && !save.gone ? save.onPress : null;
   useEffect(() => {
     if (Platform.OS !== 'web' || phone || !open || typeof window === 'undefined') return;
     const key = (e: KeyboardEvent) => {

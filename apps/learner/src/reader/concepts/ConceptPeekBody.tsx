@@ -7,6 +7,8 @@ import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
 import { PeekRoomContext } from './peekRoom';
 import { PeekWords } from './PeekWords';
+import { CARD_COPY } from './cardLines';
+import { InYourCards } from './InYourCards';
 import { captionOf, keyLine, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
 
 export interface PeekActions {
@@ -15,7 +17,7 @@ export interface PeekActions {
   onSecond: () => void;
   onPlans: () => void;
   /** Save as card (R1-20b): "In your cards ✓" once it is hers. */
-  save?: { saved: boolean; busy: boolean; onPress: () => void };
+  save?: { saved: boolean; busy: boolean; onPress: () => void; /** Found at save to have no home now: the buttons give way to a line. */ gone?: boolean };
 }
 
 /**
@@ -51,13 +53,19 @@ export function ConceptPeekBody({ peek, standing, button, wide, keys = false, to
         Taught in <Text style={[styles.place, { color: t.ink }]}>{taughtIn(peek)}</Text>
       </Text>
       </PeekWords>
-      <View style={styles.buttons}>
-        {save ? <Button variant="secondary" size="md" label={save.saved ? 'In your cards ✓' : 'Save as card'} accessibilityLabel={save.saved ? 'In your cards' : undefined} busy={save.busy} disabled={save.saved} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
-        {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}
-      </View>
-      {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
-      {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
-      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(button, !!save && !save.saved)}</Text> : null}
+      {save?.gone ? (
+        <Text style={[styles.caption, { color: t.muted }]}>{CARD_COPY.noHome}</Text>
+      ) : (
+        <>
+          <View style={styles.buttons}>
+            {save?.saved ? <InYourCards style={styles.half} /> : save ? <Button variant="secondary" size="md" label="Save as card" busy={save.busy} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
+            {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}
+          </View>
+          {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
+          {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
+        </>
+      )}
+      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(save?.gone ? { kind: 'none' } : button, !!save && !save.saved && !save.gone)}</Text> : null}
       {toast ? <View style={styles.toast}>{toast}</View> : null}
     </View>
   );

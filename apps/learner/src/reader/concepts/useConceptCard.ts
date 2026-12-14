@@ -27,6 +27,8 @@ export function useConceptCard({ openSlug, say, toasts }: { openSlug: string | n
   /** Cards made or undone in this note's visit, by slug: the card's id, or null once undone. The server's word otherwise. */
   const [made, setMade] = useState<ReadonlyMap<string, string | null>>(new Map());
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
+  /** Concepts found at save to have no home now: their peek's buttons give way to a line. */
+  const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
   const [line, setLine] = useState<{ slug: string; line: NoteToastLine } | null>(null);
   const open = useRef(openSlug);
   open.current = openSlug;
@@ -106,7 +108,8 @@ export function useConceptCard({ openSlug, say, toasts }: { openSlug: string | n
           (e: unknown) => {
             if (!latest()) return;
             const fault = saveFault(codeOf(e));
-            show(slug, { kind: 'amber', text: fault.text, action: fault.again ? { label: 'Try again', onPress: () => save(slug) } : undefined, stays: fault.again });
+            if (!fault) return setGone((g) => new Set(g).add(slug));
+            show(slug, { kind: 'amber', text: fault.text, action: { label: 'Try again', onPress: () => save(slug) }, stays: true });
           },
         )
         .finally(() => latest() && hold(slug, false));
@@ -120,6 +123,7 @@ export function useConceptCard({ openSlug, say, toasts }: { openSlug: string | n
     carded,
     save,
     busy,
+    gone,
     /** The line for the concept whose peek is open, if any. */
     line: line && line.slug === openSlug ? line.line : null,
     done: useCallback(() => setLine(null), []),
