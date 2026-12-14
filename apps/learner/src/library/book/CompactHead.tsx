@@ -21,7 +21,7 @@ export function CompactHead({ title, show, count, onBack, onFind, onSections, on
       {filtered(show) ? (
         <View style={styles.row}>
           <Text style={styles.showing}>Showing</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Showing ${showLabel(show)}. Clear the filter`} onPress={onClear} style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Showing ${showLabel(show)}. Clear the filter`} onPress={onClear} hitSlop={{ top: 4, bottom: 4 }} style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
             <Text style={styles.chipText}>{`${showLabel(show)}  ✕`}</Text>
           </Pressable>
           <Text style={styles.count}>{`${count} ${count === 1 ? 'note' : 'notes'}`}</Text>

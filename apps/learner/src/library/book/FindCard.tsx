@@ -14,6 +14,8 @@ interface Props {
   blocks: FindBlock[];
   /** Null while the contents load. */
   ready: boolean;
+  /** One letter: too short to look for anything yet. */
+  short: boolean;
   failed: boolean;
   onRetry: () => void;
   notes: NotesHits;
@@ -28,10 +30,11 @@ interface Props {
  * hits inside the notes. Nothing found in the contents says so, and the notes still answer. "See all" (Search) and
  * "Ask Rx about …" join once those screens can be reached from here.
  */
-export function FindCard({ query, blocks, ready, failed, onRetry, notes, parts, onRow, onMore, onHit }: Props) {
+export function FindCard({ query, blocks, ready, short, failed, onRetry, notes, parts, onRow, onMore, onHit }: Props) {
   const q = query.trim();
+  if (short) return null;
   return (
-    <View style={styles.card} accessibilityLiveRegion="polite">
+    <View style={styles.card}>
       {failed && !ready ? (
         <View style={styles.pad}>
           <Text style={styles.body}>Couldn’t load the book’s contents.</Text>

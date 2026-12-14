@@ -13,7 +13,7 @@ import { PartFoot } from './PartFoot';
 import { PartHead } from './PartHead';
 import { PartList } from './PartList';
 import { ShowChips } from './ShowChips';
-import { filtered, type Show } from './show';
+import type { Show } from './show';
 
 interface Props {
   number: number | null;
@@ -31,6 +31,9 @@ interface Props {
   onChapter: (n: number | null) => void;
   onPart: (n: number) => void;
   headRef: (n: number) => (node: ComponentRef<typeof View> | null) => void;
+  onListLayout: () => void;
+  /** Where a section's head is held from the scroller's top (the web). */
+  stick: number;
   /** Two columns: the part's head is in the pane, and rows choose (`selected`). */
   two: boolean;
   selected: string | null;
@@ -40,7 +43,7 @@ interface Props {
  * A part's page under its tools, in every state (board LibStates): loading shapes, not found, couldn't load, a part
  * with no notes yet, a filter with nothing in it, and the list with the parts on either side.
  */
-export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, two, selected }: Props) {
+export function PartBody({ number, load, retry, show, setShow, wide, items, opened, onRun, onNote, onToday, chapter, onChapter, onPart, headRef, onListLayout, stick, two, selected }: Props) {
   if (number === null || (load.state === 'failed' && load.failure.kind === 'notFound'))
     return <StatePanel title="This part isn’t in the Library" body="It may have moved when the book’s contents were updated." actions={[{ label: 'Back to the Library', onPress: () => router.replace('/library') }]} />;
   if (load.state === 'loading') return <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} />;
@@ -67,7 +70,8 @@ export function PartBody({ number, load, retry, show, setShow, wide, items, open
       ) : empty ? (
         <StatePanel level={2} announce="status" title={empty.title} body={empty.body ?? undefined} actions={[{ label: empty.action.label, onPress: () => setShow(empty.action.show), kind: 'secondary' }]} />
       ) : null}
-      <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} filteredHead={filtered(show)} selected={two ? selected : undefined} />
+      {/* A filter with nothing in it shows its panel alone (LibStates). */}
+      {empty ? null : <PartList items={items} highYield={show.hy} opened={opened} onRun={onRun} onNote={onNote} onChapter={onChapter} headRef={headRef} onLayout={onListLayout} stick={stick} selected={two ? selected : undefined} />}
       <PartFoot part={part} onPart={onPart} />
       <ChapterSheet
         part={part.number}

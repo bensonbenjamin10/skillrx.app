@@ -1,5 +1,6 @@
 import { findInLibrary, LIBRARY_OWN_SUBJECT, type LibraryContents, type LibraryStates, type SearchNoteHit } from '@skillrx/contracts';
-import { useEffect, useMemo, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useOnline } from '../../network/useOnline';
 import { useSession } from '../../session/context';
 import { statesOf } from './findView';
@@ -15,10 +16,10 @@ export type NotesHits = { state: 'idle' } | { state: 'loading' } | { state: 'off
 /**
  * Find in the Library (rules 5 and 11): the book's contents, kept on the device and read again only when Home's
  * `contentsHash` differs, searched on every keystroke by the server's one rule (`findInLibrary`); the doctor's states,
- * read when Find opens; and the first hits inside the notes, from Search, a moment after the doctor stops typing.
+ * read again each time the screen comes back and each time Find opens (`active`), so a note just read says so; and the first hits inside the notes, from Search, a moment after the doctor stops typing.
  * Offline, the contents still answer and the notes say they need a connection (board LibStates).
  */
-export function useFind(subject: string | null, hash: string | null, query: string, part: number | null) {
+export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean) {
   const { client, doctor } = useSession();
   const online = useOnline();
   const key = `${doctor?.id ?? ''}:${subject ?? LIBRARY_OWN_SUBJECT}`;
@@ -27,7 +28,18 @@ export function useFind(subject: string | null, hash: string | null, query: stri
   const [states, setStates] = useState<LibraryStates | null>(null);
   const [notes, setNotes] = useState<NotesHits>({ state: 'idle' });
   const [attempt, setAttempt] = useState(0);
+  const [focus, setFocus] = useState(0);
   const s = subject ?? LIBRARY_OWN_SUBJECT;
+  // Another subject (or doctor): nothing of the last one's book answers while this one's loads.
+  const shown = useRef(key);
+  if (shown.current !== key) {
+    shown.current = key;
+    setContents(held.get(key) ?? null);
+    setStates(null);
+    setContentsFailed(false);
+  }
+  useFocusEffect(useCallback(() => setFocus((n) => n + 1), []));
+  const waiting = !contents && contentsFailed;
 
   useEffect(() => {
     let live = true;
@@ -44,6 +56,14 @@ export function useFind(subject: string | null, hash: string | null, query: stri
           setContentsFailed(false);
         })
         .catch(() => live && !had && setContentsFailed(true));
+    return () => {
+      live = false;
+    };
+    // Contents that failed load again by themselves once the connection is back.
+  }, [client, key, s, hash, attempt, waiting && online]);
+
+  useEffect(() => {
+    let live = true;
     client.path
       .libraryStates({ subject: s })
       .then(({ states: st }) => live && setStates(st))
@@ -51,7 +71,7 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     return () => {
       live = false;
     };
-  }, [client, key, s, hash, attempt]);
+  }, [client, s, key, active, focus, attempt]);
 
   const found = useMemo(() => (contents ? findInLibrary(contents, query, part === null ? {} : { part }) : null), [contents, query, part]);
   const words = found?.kind === 'words';

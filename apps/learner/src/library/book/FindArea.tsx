@@ -10,15 +10,33 @@ import type { useFind } from './useFind';
 
 const openNote = (slug: string, at?: string) => router.push({ pathname: '/topic/[slug]', params: at ? { slug, at } : { slug } });
 const openPart = (n: number, section?: number) => router.push({ pathname: '/library/part/[number]', params: section ? { number: String(n), at: String(section) } : { number: String(n) } });
+/** "Open Sections" from Find: the part, with its Sections open. */
+const openSections = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), sections: '1' } });
 
-/** What Enter (or Search on the keyboard) opens: the first result, as a tap would (LibFindMore). */
-export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false): void {
+/** In a part, its own sections jump inside it, and its own Sections open where it is. */
+export interface InPart {
+  number: number;
+  onSection: (n: number) => void;
+  onSections: () => void;
+  onTop: () => void;
+}
+
+/** A row, opened as a tap opens it. */
+export function openRow(row: FindRow, onChapter: (n: number) => void, wide = false, here?: InPart): void {
+  if (row.kind === 'section' && here && row.part === here.number) return here.onSection(row.number);
   // On two columns a note is chosen in its part, beside the list (rule 8).
   if (row.kind === 'note' && wide) router.push({ pathname: '/library/part/[number]', params: { number: String(row.part), note: row.slug } });
   else if (row.kind === 'note') openNote(row.slug);
   else if (row.kind === 'chapter') onChapter(row.number);
   else if (row.kind === 'section') openPart(row.part, row.number);
+  else if (here && row.number === here.number) here.onTop();
   else openPart(row.number);
+}
+
+/** What Enter (or Search on the keyboard) opens: the first result, as a tap would (rule 11, LibFindMore). */
+export function submitFind(find: ReturnType<typeof useFind>, query: string, onChapter: (n: number) => void, wide: boolean, here?: InPart): void {
+  const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), here?.number ?? null).find((b) => b.kind === 'row') : undefined;
+  if (first?.kind === 'row') openRow(first.row, onChapter, wide, here);
 }
 
 /**
@@ -26,40 +44,43 @@ export function openRow(row: FindRow, onChapter: (n: number) => void, wide = fal
  * then the card. A note opens, a chapter with no note opens its card, a section opens its part at that section, a part
  * opens its page, a hit inside a note opens the note at that passage.
  */
-export function FindArea({ query, book, parts, find, chapter, onChapter, inPart = null, onSection, wide = false }: {
+export function FindArea({ query, book, parts, find, chapter, onChapter, here, wide = false }: {
   query: string;
   book: string;
   parts: LibraryHome['parts'];
   find: ReturnType<typeof useFind>;
   chapter: number | null;
   onChapter: (n: number | null) => void;
-  /** Find inside one part (from its head): rows drop their part, and "Search all of …" follows. */
-  inPart?: number | null;
-  /** In a part, a section found jumps to its head instead of opening the part again. */
-  onSection?: (n: number) => void;
+  /** Find inside one part (from its head): rows drop their part, its own sections jump inside it, and "Search all of …" follows. */
+  here?: InPart;
   /** Two columns: a note found is chosen in its part instead of opened. */
   wide?: boolean;
 }) {
+  const inPart = here?.number ?? null;
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const { contents, found, stateOf } = find;
   const blocks = useMemo(() => (contents && found ? findBlocks(contents, found, query, stateOf, open, inPart) : []), [contents, found, query, stateOf, open, inPart]);
   const card = contents && chapter !== null ? chapterOf(contents, chapter, stateOf) : null;
   const onMore = (key: string) => {
-    if (key.startsWith('part-open-')) return openPart(Number(key.slice('part-open-'.length)));
+    if (key.startsWith('part-open-')) {
+      const n = Number(key.slice('part-open-'.length));
+      return here && n === here.number ? here.onSections() : openSections(n);
+    }
     setOpen((o) => new Set(o).add(key));
   };
   return (
     <View style={styles.area}>
-      <Text style={styles.results}>{`Results for “${query.trim()}” in ${inPart !== null && inPart > 0 ? `Part ${inPart}` : book}`}</Text>
+      <Text style={styles.results} accessibilityLiveRegion="polite">{`Results for “${query.trim()}” in ${inPart !== null && inPart > 0 ? `Part ${inPart}` : book}`}</Text>
       <FindCard
         query={query}
         blocks={blocks}
         ready={!!contents}
+        short={found?.kind === 'empty'}
         failed={find.contentsFailed}
         onRetry={find.retry}
         notes={find.notes}
         parts={parts}
-        onRow={(r) => (r.kind === 'section' && onSection && r.part === inPart ? onSection(r.number) : openRow(r, onChapter, wide))}
+        onRow={(r) => openRow(r, onChapter, wide, here)}
         onMore={onMore}
         onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
       />
@@ -73,8 +94,8 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, inPart 
         }}
         onShowInPart={card ? () => {
           onChapter(null);
-          if (onSection && card.part === inPart && card.chapter.section !== null) onSection(card.chapter.section);
-          else openPart(card.part, card.chapter.section ?? undefined);
+          if (here && card.part === here.number) return card.chapter.section !== null ? here.onSection(card.chapter.section) : here.onTop();
+          openPart(card.part, card.chapter.section ?? undefined);
         } : undefined}
       />
     </View>

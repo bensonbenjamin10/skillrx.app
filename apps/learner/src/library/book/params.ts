@@ -18,6 +18,6 @@ export function showParams(s: Show): { show?: string; hy?: string } {
 /** A part's number from its URL; null for anything that is not one (the page then says the part was not found). */
 export function partFrom(v: string | string[] | undefined): number | null {
   const s = Array.isArray(v) ? v[0] : v;
-  if (s === undefined || !/^\d{1,3}$/.test(s)) return null;
+  if (s === undefined || !/^(0|[1-9]\d{0,2})$/.test(s)) return null;
   return Number(s);
 }

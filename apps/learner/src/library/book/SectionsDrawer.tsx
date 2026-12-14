@@ -3,6 +3,7 @@ import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
 import { CloseButton, SideDrawer, useAppLayout } from '@skillrx/ui';
 import { useEffect, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AnchoredCard } from './AnchoredCard';
 import { partTitle } from './show';
 
 interface Props {
@@ -24,11 +25,13 @@ const PAGE_STRIP = 50;
  * Sections, from the right (boards LibSectionsPhone, LibSectionsPortrait, LibPartSwitchPhone; rules 3 and 7, like the
  * reader's Contents upright): the part's sections with their counts and chapters, "You're here" and "Today"; its head
  * is the part switcher ("PART 5 OF 20"), which lists every part with how much of it is read. A part with no sections
- * opens on the parts.
+ * opens on the parts. On two columns it is a card under its button, over the list, and the pane stays in view
+ * (board LibSectionsTablet).
  */
 export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, anchor }: Props) {
   const l = useAppLayout();
-  const width = Math.min(DRAWER_MAX, l.contentWidth + 2 * l.gutter - PAGE_STRIP);
+  const two = l.columns === 2;
+  const width = two ? Math.min(DRAWER_MAX, (l.contentWidth - space.xxl) / 2) : Math.min(DRAWER_MAX, l.contentWidth + 2 * l.gutter - PAGE_STRIP);
   const [switching, setSwitching] = useState(part.sections.length === 0);
   const heading = useRef<ComponentRef<typeof Pressable>>(null);
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -39,8 +42,9 @@ export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, a
   }, [open, part.sections.length]);
   const at = part.parts.findIndex((p) => p.number === part.number);
   const numbered = part.parts.filter((p) => p.number > 0).length;
-  return (
-    <SideDrawer open={open} onClose={onClose} label={`Sections of ${partTitle(part)}`} width={width} background={color.surface} scrim={color.scrim} anchor={anchor as never /* packages/ui's own copy of react-native's types */} heading={heading}>
+  const label = `Sections of ${partTitle(part)}`;
+  const body = (
+    <>
       <View style={styles.head}>
         <Pressable
           ref={heading}
@@ -60,7 +64,7 @@ export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, a
           <CloseButton onPress={onClose} accessibilityLabel="Close sections" inset={0} />
         </View>
       </View>
-      <ScrollView ref={list} style={styles.fill} contentContainerStyle={styles.list}>
+      <ScrollView ref={list} style={two ? styles.shrink : styles.fill} contentContainerStyle={styles.list}>
         {switching
           ? part.parts.map((p, i) => {
               const mine = i === at;
@@ -95,12 +99,22 @@ export function SectionsDrawer({ part, open, onClose, here, onSection, onPart, a
               );
             })}
       </ScrollView>
+    </>
+  );
+  return two ? (
+    <AnchoredCard open={open} onClose={onClose} label={label} width={width} anchor={anchor} heading={heading}>
+      {body}
+    </AnchoredCard>
+  ) : (
+    <SideDrawer open={open} onClose={onClose} label={label} width={width} background={color.surface} scrim={color.scrim} anchor={anchor as never /* packages/ui's own copy of react-native's types */} heading={heading}>
+      {body}
     </SideDrawer>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  shrink: { flexGrow: 0, flexShrink: 1 },
   x: { width: touchTarget, height: touchTarget },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingVertical: space.md, borderBottomWidth: 1, borderBottomColor: color.border },
   switcher: { flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, paddingVertical: space.xs, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg },

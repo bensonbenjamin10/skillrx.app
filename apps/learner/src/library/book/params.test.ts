@@ -17,5 +17,7 @@ describe('the Library URL', () => {
     expect(partFrom('5a')).toBeNull();
     expect(partFrom(undefined)).toBeNull();
     expect(partFrom('1234')).toBeNull();
+    // As the server reads it: a leading zero is no part.
+    expect(partFrom('05')).toBeNull();
   });
 });

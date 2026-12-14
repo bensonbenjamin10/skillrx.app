@@ -1,23 +1,24 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { AppScreen, StatePanel, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
 import { useAppChrome } from '../today/useAppChrome';
 import { filterEmpty } from './book/empty';
-import { FindArea, openRow } from './book/FindArea';
+import { FindArea, submitFind } from './book/FindArea';
 import { FindField } from './book/FindField';
-import { findBlocks } from './book/findView';
 import { HomeParts } from './book/HomeParts';
 import { showFrom, showParams } from './book/params';
 import { ShowChips } from './book/ShowChips';
 import { StandPane, type StandRow } from './book/StandPane';
 import { continueText, countOf, homeEyebrow, homeTally, type Show } from './book/show';
 import { useLibraryHome } from './book/useBook';
+import { useBackCloses } from './book/useBackCloses';
 import { useFind } from './book/useFind';
+import { useSlashFind } from './book/useSlashFind';
 import { ContinueCard } from './ContinueCard';
 import { LibraryHead } from './LibraryHead';
 import { LibraryStates } from './LibraryStates';
@@ -47,29 +48,16 @@ export function LibraryScreen() {
   const [chapter, setChapter] = useState<number | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const loaded = load.state === 'ready' ? load.data.home : null;
-  const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null);
+  const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding);
   // Web: "/" focuses Find (rule 9).
-  useEffect(() => {
-    if (Platform.OS !== 'web') return;
-    type Key = { key: string; preventDefault: () => void };
-    type Doc = { addEventListener(t: 'keydown', f: (e: Key) => void): void; removeEventListener(t: 'keydown', f: (e: Key) => void): void; activeElement?: { tagName?: string } };
-    const doc = (globalThis as { document?: Doc }).document;
-    if (!doc) return;
-    const on = (e: Key) => {
-      const tag = doc.activeElement?.tagName;
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-        e.preventDefault();
-        field.current?.focus();
-      }
-    };
-    doc.addEventListener('keydown', on);
-    return () => doc.removeEventListener('keydown', on);
-  }, []);
+  useSlashFind(() => field.current?.focus());
   const { nav, sheets } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
   });
   useTabBack();
+  // Android's Back closes Find before it leaves the Library (rule 8); added after the tab's own, so it runs first.
+  useBackCloses(finding || query.trim().length > 0, () => cancel());
   usePageTitle('Library');
 
   const data = load.state === 'ready' ? load.data : null;
@@ -122,16 +110,13 @@ export function LibraryScreen() {
   };
   const partOfNote = (slug: string): number | null => home.stand.first.find((n) => n.slug === slug)?.part ?? (home.today?.slug === slug ? home.today.part : null) ?? more([slug])[0]?.part ?? null;
   const c = home.counts;
-  const cancel = () => {
+  function cancel() {
     setQuery('');
     setFinding(false);
     if (params.q) router.setParams({ q: undefined });
     field.current?.blur();
-  };
-  const submit = () => {
-    const first = find.contents && find.found ? findBlocks(find.contents, find.found, query, find.stateOf, new Set(), null).find((b) => b.kind === 'row') : undefined;
-    if (first?.kind === 'row') openRow(first.row, setChapter, two);
-  };
+  }
+  const submit = () => submitFind(find, query, setChapter, two);
   const searching = query.trim().length > 0;
   const matching = home.parts.filter((p) => countOf(p.counts, show) > 0).length;
   const empty = filterEmpty(c, show, null, null, !!home.today);

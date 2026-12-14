@@ -1,6 +1,6 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import type { ComponentRef, ReactNode } from 'react';
+import { useEffect, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { NoteLine } from './NoteLine';
 import type { PartItem } from './part';
@@ -16,24 +16,37 @@ interface Props {
   onRun: (from: number) => void;
   onNote: (note: LibraryNoteRow) => void;
   onChapter: (chapter: number) => void;
-  /** Each section head's node, for a jump from Sections. */
   /** Two columns: the note the pane shows (null: none yet). Undefined on one column, where a tap opens the note. */
   selected?: string | null;
-  /** A filter is on: the compact head is taller. */
-  filteredHead?: boolean;
+  /** Where a section's head is held from the top of the scroller (the web; under the compact head). */
+  stick?: number;
+  /** The list's layout changed: its heads are measured again. */
+  onLayout?: () => void;
+  /** Each section head's node, for a jump from Sections. */
   headRef?: (n: number) => (node: ComponentRef<typeof View> | null) => void;
 }
 
 /**
  * A part's list (boards LibPart*, LibStates): each section's head, then its notes in their own card; a chapter with two
  * or more notes heads them once; chapters with no note wait as one quiet line; sections a filter empties join one
- * line. The book's order throughout; sections never fold.
+ * line. The book's order throughout; sections never fold. The first rows are drawn at once and the rest a frame later,
+ * so a part of 117 chapters opens without waiting for its last row.
  */
-export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, filteredHead, selected }: Props) {
+const FIRST = 40;
+
+export function PartList({ items, highYield, opened, onRun, onNote, onChapter, headRef, stick, selected, onLayout }: Props) {
+  const [all, setAll] = useState(items.length <= FIRST);
+  useEffect(() => {
+    if (all) return;
+    const t = setTimeout(() => setAll(true), 0);
+    return () => clearTimeout(t);
+  }, [all]);
   const out: ReactNode[] = [];
   let card: ReactNode[] = [];
-  for (const item of items) {
-    if (item.kind === 'section') out.push(<SectionHead key={item.key} ref={headRef?.(item.number)} filtered={filteredHead} number={item.number} title={item.title} line={item.line} />);
+  const shown = all ? items : items.slice(0, FIRST);
+  for (const [i, item] of shown.entries()) {
+    const cut = i === shown.length - 1 && item.kind !== 'section' && item.kind !== 'empty' ? { ...item, place: 'last' as const } : item;
+    if (item.kind === 'section') out.push(<SectionHead key={item.key} ref={headRef?.(item.number)} stick={stick} number={item.number} title={item.title} line={item.line} />);
     else if (item.kind === 'empty')
       out.push(
         <Text key={item.key} style={styles.empty}>
@@ -51,7 +64,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
           </Text>,
         );
       else card.push(<RunRow key={item.key} from={item.from} to={item.to} chapters={item.chapters} open={opened.has(item.from)} onToggle={() => onRun(item.from)} onChapter={onChapter} />);
-      if (item.place === 'last' || item.place === 'only') {
+      if (cut.kind !== 'section' && cut.kind !== 'empty' && (cut.place === 'last' || cut.place === 'only')) {
         out.push(
           <View key={`card-${item.key}`} style={styles.card}>
             {card}
@@ -61,7 +74,7 @@ export function PartList({ items, highYield, opened, onRun, onNote, onChapter, h
       }
     }
   }
-  return <View>{out}</View>;
+  return <View onLayout={onLayout}>{out}</View>;
 }
 
 const styles = StyleSheet.create({

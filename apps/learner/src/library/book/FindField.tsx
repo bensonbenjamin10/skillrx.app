@@ -64,12 +64,12 @@ export const FindField = forwardRef<ComponentRef<typeof TextInput>, Props>(funct
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  box: { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingLeft: space.lg, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, backgroundColor: color.surface },
+  box: { flex: 1, minWidth: 0, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingLeft: space.lg, borderWidth: 1, borderColor: color.border, borderRadius: radius.lg, backgroundColor: color.surface },
   active: { borderColor: color.teal, borderWidth: 2, paddingLeft: space.lg - 1 },
   glass: { width: 18, height: 18 },
   lens: { position: 'absolute', left: 1, top: 1, width: 12, height: 12, borderRadius: 6, borderWidth: 1.8, borderColor: color.muted },
   handle: { position: 'absolute', left: 11, top: 12, width: 6, height: 1.8, backgroundColor: color.muted, transform: [{ rotate: '45deg' }] },
-  input: { flex: 1, minHeight: 44, fontFamily: font.ui, fontSize: type.body.size, color: color.ink },
+  input: { flex: 1, minWidth: 0, minHeight: 44, fontFamily: font.ui, fontSize: type.body.size, color: color.ink },
   clear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   x: { fontSize: type.body.size, color: color.muted },
   cancel: { minHeight: touchTarget, justifyContent: 'center' },

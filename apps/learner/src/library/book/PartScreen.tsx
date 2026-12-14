@@ -1,6 +1,6 @@
 import type { LibraryNoteRow } from '@skillrx/contracts';
 import { color, space } from '@skillrx/tokens';
-import { AppScreen, Button, StatusStrip, useAppLayout } from '@skillrx/ui';
+import { AppScreen, BONES, Button, Skeleton, StatusStrip, useAppLayout } from '@skillrx/ui';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, TextInput, View } from 'react-native';
@@ -15,7 +15,8 @@ import { AllPartsRow } from './AllPartsRow';
 import { BackToLibrary } from './BackToLibrary';
 import { PartOverview } from './PartOverview';
 import { CompactHead } from './CompactHead';
-import { FindArea } from './FindArea';
+import { HeldSection } from './HeldSection';
+import { FindArea, submitFind, type InPart } from './FindArea';
 import { FindField } from './FindField';
 import { partFrom, showFrom, showParams } from './params';
 import { partItems } from './part';
@@ -25,28 +26,33 @@ import { SectionsDrawer } from './SectionsDrawer';
 import { countOf, filtered, partTitle, type Show } from './show';
 import { useFind } from './useFind';
 import { useLibraryPart } from './useBook';
-import { usePartJump } from './usePartJump';
+import { useBackCloses } from './useBackCloses';
+import { placeIn, usePartJump } from './usePartJump';
+import { useSlashFind } from './useSlashFind';
 
+const web = Platform.OS === 'web';
 const openNote = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 
 /**
  * A part of the book on its own page (boards LibPartPhone, LibPartPortrait, LibPartFilteredPhone, LibSections*,
  * LibPartSwitchPhone, LibStates; rules 2 to 8): "‹ Library" with Find in this part and Sections, the part's head and
  * the Show chips (the filter is the page's URL), its list, and the parts on either side. Past its head a compact head
- * holds the tools and the filter. Sections jumps to a section and switches part; `at` in the URL opens at a section.
+ * holds the tools and the filter. Sections jumps to a section and switches part; `at` in the URL opens at a section,
+ * `sections=1` with Sections open. A part opened again this run of the app, or a tablet turned, keeps its section.
  */
 export function PartScreen({ wide }: { wide: boolean }) {
-  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; at?: string; note?: string }>();
+  const params = useLocalSearchParams<{ number: string; show?: string; hy?: string; at?: string; note?: string; sections?: string }>();
   const chosen = typeof params.note === 'string' ? params.note : null;
   const number = partFrom(params.number);
   const show = showFrom(params);
   const at = partFrom(params.at);
-  const jumper = usePartJump(filtered(show));
   const [subject] = useMeanwhileSubject();
-  const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
-  const online = useOnline();
   const layout = useAppLayout();
   const two = layout.columns === 2;
+  const placeKey = `${subject?.id ?? 'own'}:${number}`;
+  const jumper = usePartJump(filtered(show), two, placeKey);
+  const { load, retry, refresh, refreshing, stale } = useLibraryPart(subject?.id ?? null, number ?? -1);
+  const online = useOnline();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const [chapterOpen, setChapterOpen] = useState<number | null>(null);
   const [drawer, setDrawer] = useState(false);
@@ -55,20 +61,39 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [query, setQuery] = useState('');
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const tools = useRef<ComponentRef<typeof View>>(null);
+  const compactTools = useRef<ComponentRef<typeof View>>(null);
+  // The Sections button that opened the drawer: focus goes back to it.
+  const [opener, setOpener] = useState<typeof tools>(tools);
+  const [headH, setHeadH] = useState(0);
   const { nav, sheets } = useAppChrome('library', null, () => router.replace('/library'));
   const part = load.state === 'ready' ? load.data : null;
-  const find = useFind(subject?.id ?? null, null, finding ? query : '', number);
+  const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding);
   usePageTitle(part ? partTitle(part) : 'Library');
   const { pick, hy } = show;
   const items = useMemo(() => (part ? partItems(part, { pick, hy }) : []), [part, pick, hy]);
-  // Opened at a section (from Find, or Home's link): jump once the list is drawn.
+  // Opened at a section (from Find, or Home's link), or where the doctor left it this run: jump once the list is drawn.
   const jumped = useRef<string | null>(null);
   useEffect(() => {
-    const key = `${number}:${at}`;
-    if (!part || at === null || jumped.current === key) return;
+    const key = `${placeKey}:${at}`;
+    if (!part || jumped.current === key) return;
     jumped.current = key;
-    setTimeout(() => void jumper.jump(at), 50);
-  }, [part, at, number, jumper]);
+    const to = at ?? placeIn(placeKey);
+    if (to !== null) setTimeout(() => void jumper.jump(to), 60);
+  }, [part, at, placeKey, jumper]);
+  // A tablet turned between one column and two moves the list to another scroller: it keeps its section (rule 7).
+  const turned = useRef(two);
+  useEffect(() => {
+    if (turned.current === two) return;
+    turned.current = two;
+    const to = placeIn(placeKey);
+    if (to !== null) setTimeout(() => void jumper.jump(to), 80);
+  }, [two, placeKey, jumper]);
+  // "Open Sections" from Find on Home: the part opens with its Sections open.
+  useEffect(() => {
+    if (!part || params.sections !== '1') return;
+    router.setParams({ sections: undefined });
+    setTimeout(() => void openSections(tools), 60);
+  }, [part, params.sections]);
 
   // Web: Esc closes the preview back to the part's overview (rule 9).
   useEffect(() => {
@@ -76,10 +101,13 @@ export function PartScreen({ wide }: { wide: boolean }) {
     type Key = { key: string };
     type Doc = { addEventListener(t: 'keydown', f: (e: Key) => void): void; removeEventListener(t: 'keydown', f: (e: Key) => void): void };
     const doc = (globalThis as { document?: Doc }).document;
-    const on = (e: Key) => e.key === 'Escape' && router.setParams({ note: undefined });
+    // Find and Sections take their own Escape first: one Escape closes one thing (rule 9).
+    const on = (e: Key) => e.key === 'Escape' && !finding && !drawer && router.setParams({ note: undefined });
     doc?.addEventListener('keydown', on);
     return () => doc?.removeEventListener('keydown', on);
-  }, [chosen]);
+  }, [chosen, finding, drawer]);
+  useSlashFind(() => openFind());
+  useBackCloses(finding, () => closeFind());
 
   if (load.state === 'ready' && !load.data) return <Redirect href="/today" />;
 
@@ -89,19 +117,21 @@ export function PartScreen({ wide }: { wide: boolean }) {
     setDrawer(false);
     router.replace({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
   };
-  const openFind = () => {
+  function openFind() {
     jumper.toTop();
     setFinding(true);
     setTimeout(() => field.current?.focus(), 50);
-  };
-  const closeFind = () => {
+  }
+  function closeFind() {
     setQuery('');
     setFinding(false);
-  };
-  const openSections = async () => {
-    setHere((await jumper.here()) ?? at ?? part?.today?.section ?? null);
+    setChapterOpen(null);
+  }
+  async function openSections(from: typeof tools) {
+    setOpener(from);
+    setHere(await jumper.here());
     setDrawer(true);
-  };
+  }
   const toSection = (n: number) => {
     setDrawer(false);
     closeFind();
@@ -123,18 +153,37 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const strip = !part ? null : !online ? OFFLINE_LIBRARY : stale ? STALE_LIBRARY : null;
   const sections = !!part && part.sections.length > 0;
   const searching = finding && query.trim().length > 0;
+  const inPart: InPart | undefined = part
+    ? {
+        number: part.number,
+        onSection: toSection,
+        onSections: () => {
+          closeFind();
+          void openSections(tools);
+        },
+        onTop: () => {
+          closeFind();
+          jumper.toTop();
+        },
+      }
+    : undefined;
+  const pane = part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : load.state === 'loading' ? <Skeleton bones={BONES.library} label="Loading the part" gap={space.lg} /> : <View />;
+  // The apps hold the head of the section under the top over the list (the web's heads stick by themselves).
+  const held = !web && part && !searching && jumper.stuck !== null ? <HeldSection items={items} number={jumper.stuck} two={two} top={two ? layout.top + headH + space.xl : jumper.under} /> : null;
   return (
     <>
       <AppScreen
         nav={nav}
         header={
           two ? (
-            <LibraryHead strip={strip} onRefresh={refresh} line={part ? `${part.book.shortLabel} · ${part.own ? `your ${part.subject.name} textbook` : part.subject.name}` : null} meanwhile={null} />
+            <View onLayout={(e) => setHeadH(e.nativeEvent.layout.height)}>
+              <LibraryHead strip={strip} onRefresh={refresh} line={part ? `${part.book.shortLabel} · ${part.own ? `your ${part.subject.name} textbook` : part.subject.name}` : null} meanwhile={null} />
+            </View>
           ) : strip ? (
             <StatusStrip text={strip.line} action={{ label: strip.action, onPress: refresh }} />
           ) : undefined
         }
-        aside={two ? part ? note ? <NotePreview note={note} onOpen={() => openNote(note.slug)} onClose={unchoose} /> : <PartOverview part={part} onToday={openNote} onSection={toSection} /> : <View /> : undefined}
+        aside={two ? pane : undefined}
         refreshing={refreshing}
         onRefresh={refresh}
         // packages/ui resolves its own copy of react-native's types: the same ScrollView at run time.
@@ -142,25 +191,28 @@ export function PartScreen({ wide }: { wide: boolean }) {
         onScroll={jumper.onScroll}
         overlay={
           part && !two && jumper.compact && !finding ? (
-            <View style={[styles.overlay, { paddingHorizontal: layout.gutter }]}>
-              <View style={{ width: layout.contentWidth }}>
-                <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections()} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={tools} />
+            <>
+              {held}
+              <View style={[styles.overlay, { paddingHorizontal: layout.gutter }]}>
+                <View style={{ width: layout.contentWidth }}>
+                  <CompactHead title={partTitle(part)} show={show} count={countOf(part.counts, show)} onBack={back} onFind={openFind} onSections={() => void openSections(compactTools)} onClear={() => setShow({ pick: 'all', hy: false })} sections={sections} anchor={compactTools} />
+                </View>
               </View>
-            </View>
-          ) : undefined
+            </>
+          ) : two ? held ?? undefined : undefined
         }
       >
         <View style={styles.page}>
           <View style={styles.top}>
             {two && part ? <AllPartsRow number={part.number} title={partTitle(part)} onBack={back} /> : <BackToLibrary onPress={back} />}
-            {part ? <PartTools ref={tools} sections={sections} onFind={openFind} onSections={() => void openSections()} /> : null}
+            {part ? <PartTools ref={tools} sections={sections} onFind={openFind} onSections={() => void openSections(tools)} /> : null}
           </View>
           {finding && part ? (
             <View style={styles.find}>
-              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => undefined} placeholder={`Find in ${partTitle(part)}`} />
+              <FindField ref={field} value={query} onChange={setQuery} active onFocus={() => undefined} onCancel={closeFind} onSubmit={() => submitFind(find, query, setChapterOpen, two, inPart)} placeholder={`Find in ${partTitle(part)}`} />
               {searching ? (
                 <>
-                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} inPart={part.number} onSection={toSection} wide={two} />
+                  <FindArea query={query} book={part.book.shortLabel} parts={[]} find={find} chapter={chapterOpen} onChapter={setChapterOpen} here={inPart} wide={two} />
                   <Button variant="link" label={`Search all of ${part.book.shortLabel}`} onPress={() => router.push({ pathname: '/library', params: { q: query } })} style={styles.all} />
                 </>
               ) : null}
@@ -179,17 +231,19 @@ export function PartScreen({ wide }: { wide: boolean }) {
               onRun={toggleRun}
               onNote={onNote}
               onToday={openNote}
-              chapter={finding ? null : chapterOpen}
+              chapter={searching ? null : chapterOpen}
               onChapter={setChapterOpen}
               onPart={toPart}
               headRef={jumper.headRef}
+              onListLayout={jumper.onListLayout}
+              stick={jumper.under}
               two={two}
               selected={chosen}
             />
           )}
         </View>
       </AppScreen>
-      {part ? <SectionsDrawer part={part} open={drawer} onClose={() => setDrawer(false)} here={here} onSection={toSection} onPart={toPart} anchor={tools} /> : null}
+      {part ? <SectionsDrawer part={part} open={drawer} onClose={() => setDrawer(false)} here={here} onSection={toSection} onPart={toPart} anchor={opener} /> : null}
       {sheets}
     </>
   );

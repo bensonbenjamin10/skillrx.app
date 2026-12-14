@@ -75,7 +75,8 @@ export function findBlocks(c: LibraryContents, found: LibraryFound, query: strin
   if (found.kind === 'part') {
     const n = found.parts[0];
     if (n === undefined) return out;
-    out.push({ kind: 'head', key: 'h-part', text: 'Part' }, row({ kind: 'part', key: `p-${n}`, number: n }));
+    // Inside that very part only its Sections are worth a row.
+    if (n !== inPart) out.push({ kind: 'head', key: 'h-part', text: 'Part' }, row({ kind: 'part', key: `p-${n}`, number: n }));
     const secs = found.sections;
     if (secs.length) out.push({ kind: 'head', key: 'h-secs', text: `Sections in Part ${n} · ${secs.length}` }, { kind: 'more', key: 'open-part', text: 'Open Sections', open: `part-open-${n}` });
     return out;
