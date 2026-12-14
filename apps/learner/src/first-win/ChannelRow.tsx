@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Switch } from '@skillrx/ui';
+import { spaceKey, Switch } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 /**
@@ -8,7 +8,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
  */
 export function ChannelRow({ label, hint, checked, onToggle, disabled }: { label: string; hint?: string; checked: boolean; onToggle: () => void; disabled?: boolean }) {
   return (
-    <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked, disabled: !!disabled }} disabled={disabled} onPress={onToggle} style={[styles.row, hint ? styles.tall : null, disabled && styles.off]}>
+    <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked, disabled: !!disabled }} aria-checked={checked} disabled={disabled} onPress={onToggle} {...spaceKey(disabled ? null : onToggle)} style={[styles.row, hint ? styles.tall : null, disabled && styles.off]}>
       <View style={styles.text}>
         <Text style={styles.label}>{label}</Text>
         {hint ? <Text style={styles.hint}>{hint}</Text> : null}
