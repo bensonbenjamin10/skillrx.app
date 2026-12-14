@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_WIDTH, EDGE, floatPlace } from './floatPlace';
+import { CARD_WIDTH, dockPlace, EDGE, floatPlace } from './floatPlace';
 
 const win = { width: 1194, height: 834 };
 
@@ -62,5 +62,11 @@ describe('floatPlace', () => {
     const tiny = { width: 1024, height: 420, top: 64 };
     expect(floatPlace({ x: 500, y: 230, width: 120, height: 25 }, tiny, 480, 260).sheet).toBe(true);
     expect(floatPlace({ x: 500, y: 230, width: 120, height: 25 }, tiny, 120, 260).sheet).toBe(false);
+  });
+
+  it('docks at the foot under the term moved up, its room what is left', () => {
+    const p = dockPlace(622, { width: 1024, height: 480 }, { top: 64 + 8 + 25 + 8, bottom: 0 });
+    expect(p.bottom).toBe(EDGE);
+    expect(p.maxHeight).toBe(480 - 105 - EDGE);
   });
 });

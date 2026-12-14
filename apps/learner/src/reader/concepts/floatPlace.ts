@@ -47,3 +47,15 @@ export function floatPlace(at: TermRect, win: { width: number; height: number; t
   const sheet = height > room && room < least;
   return above ? { left, bottom, pointerX, above, maxHeight: room, sheet } : { left, top: under, pointerX, above, maxHeight: room, sheet };
 }
+
+/** A docked card's width at most (design pass on PR 162, F3): a reading measure, inside the note's column. */
+export const DOCK_WIDTH = 560;
+
+/**
+ * The card docked at the window's foot when it has no room beside its term: centred on the note's column (`centre`),
+ * its top no higher than `clear.top` (under the term, moved up under the bar), its foot `EDGE` above the window's foot
+ * and any inset there. Its words scroll in what is left.
+ */
+export function dockPlace(centre: number, win: { width: number; height: number }, clear: { top: number; bottom: number }): FloatPlace {
+  return { left: centre, bottom: EDGE + clear.bottom, pointerX: 0, above: false, maxHeight: Math.max(0, win.height - clear.top - EDGE - clear.bottom) };
+}

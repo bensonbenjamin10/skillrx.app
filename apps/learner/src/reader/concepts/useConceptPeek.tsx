@@ -69,6 +69,8 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
   const peeks = useMemo(() => new Map((topic.concepts ?? []).map((p) => [p.slug, p] as const)), [topic.concepts]);
   const standing = useMemo(() => new Map((state.concepts ?? []).map((s) => [s.slug, s] as const)), [state.concepts]);
   const [open, setOpen] = useState<{ slug: string; at: TermRect | null } | null>(null);
+  // The note's pane in the window, measured as a peek opens: a docked card centres on it and the term moves up under its bar.
+  const [pane, setPane] = useState<{ x: number; y: number; width: number } | null>(null);
   // The peek last opened, kept while it closes: the sheet or card goes out with its words in it.
   const [last, setLast] = useState(open);
   if (open && open !== last) setLast(open);
@@ -104,15 +106,21 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
       setOpen({ slug, at });
       // On a phone the sheet rises over the lower part of the note: a term there is moved up under the bar first.
       const view = scrollRef.current as Measurable | null;
-      if (phone && at && view?.measureInWindow)
-        view.measureInWindow((_x, top, _w, height) => {
-          const clear = Math.min(top + height * SHEET_FROM, top + height - SHEET_TALL - at.height - UNDER_BAR);
-          if (at.y > clear) scrollBy(at.y - top - UNDER_BAR);
-        });
+      view?.measureInWindow?.((x, top, width, height) => {
+        setPane({ x, y: top, width });
+        if (!phone || !at) return;
+        const clear = Math.min(top + height * SHEET_FROM, top + height - SHEET_TALL - at.height - UNDER_BAR);
+        if (at.y > clear) scrollBy(at.y - top - UNDER_BAR);
+      });
     },
     [phone, scrollBy, scrollY, scrollRef, current],
   );
   const close = useCallback(() => setOpen(null), []);
+  // A wide card with no room beside its term docks at the foot of the note: the term goes up under the bar, in sight.
+  const dock = useCallback(() => {
+    const at = open?.at;
+    if (at && pane) scrollBy(at.y - pane.y - UNDER_BAR);
+  }, [open, pane, scrollBy]);
   const links = useMemo<ConceptLinks>(() => ({ look, open: openPeek, openSlug: open?.slug ?? null, lit }), [look, openPeek, open, lit]);
 
   const shown = open ?? last;
@@ -161,7 +169,7 @@ export function useConceptPeek({ topic, state, pos, meter, ids, selection }: Inp
   const overlay = phone ? (
     <ConceptPeekSheet open={!!open && !!body} onClose={close}>{body}</ConceptPeekSheet>
   ) : (
-    <ConceptPeekFloat open={!!open && !!body} at={shown?.at ?? null} label={peek ? `Concept: ${peek.name}` : 'Concept'} onClose={close}>{body}</ConceptPeekFloat>
+    <ConceptPeekFloat open={!!open && !!body} at={shown?.at ?? null} label={peek ? `Concept: ${peek.name}` : 'Concept'} pane={pane} onDock={dock} onClose={close}>{body}</ConceptPeekFloat>
   );
   const pill = selecting ? null : here.length > 0 ? (
     <ReturnPill label="Back to where you were" onBack={goBack} onDismiss={() => setHere([])} />
