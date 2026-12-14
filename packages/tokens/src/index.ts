@@ -92,6 +92,7 @@ const paper = {
   floatLit: 'rgba(255,255,255,0.14)', // under the pointer
   floatPressed: 'rgba(255,255,255,0.22)',
   floatShadow: 'rgba(15,27,45,0.25)', // 0 6px 20px, as every pill and toast that floats over the note
+  linkLit: '#E9DFD0', // the words that teach a concept, for a moment when a link opened the note there (board LinkOpenedPhone)
   keptWash: '#FFF1C2', // the doctor's own highlight on words (Decision Log D-59): yellow, with no number
   keptTab: '#FFD54A', // the tab on a kept whole thing, and the disc under Rx's number on one
   keptEdge: '#B8860B', // their 1 px edge: 3:1 on the page
@@ -148,6 +149,7 @@ export const readerTheme: Record<ReaderThemeName, ReaderTheme> = {
     onKept: '#0F1B2D',
     scrim: 'rgba(0,0,0,0.5)',
     meter: '#2E2C29',
+    linkLit: '#4A4237',
   },
 };
 
@@ -185,6 +187,8 @@ export const type = {
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },
   title: { size: 22, line: 28 },
+  /** A sheet's name in the display face on a phone (the concept peek, board LinkPeekPhone). */
+  headline: { size: 20, line: 26 },
   /** The large button's label, a card's lead line ("Community-acquired pneumonia"). */
   lead: { size: 17, line: 24 },
   body: { size: 16, line: 23 },

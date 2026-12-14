@@ -853,6 +853,16 @@ search); the reader's "the note was updated" lines never show here. A new search
 stops an ask still being read, so it does not count); closing the layer, a result, a note visited from a chip and a
 resize keep it; leaving Search drops it. Pure rules in `searchThread.ts` (15 tests).
 
+**Concept links in the reader** (R1-84; R1-20 part 1; boards LinkPeek*, LinkOpened*, LinkBack*, LinkStates, D-50;
+`apps/learner/src/reader/concepts/*`). A run with `concept` is a link only when the note read lists that concept in
+`TopicRead.concepts` (its home is live); otherwise it is plain text. Her standing (`TopicLearningState.concepts`) decides
+the look (a double underline and an amber dot from two misses), the record line, and the second button: "Go to section"
+when `here`, none when `homeInYourBook` is false, "Opens tomorrow" with See plans when `opensNow` is false, "Open in note"
+off offline, else "Open in note". With no standing yet the concept reads as new and open. "Open in note" pushes the home
+note at `home.block` with `from` (this note's title) and `depth`; the home note tints that block for a moment and its pill
+goes back. "Go to section" keeps where she was (the block at the top) on a stack of five and scrolls to the home block.
+The peek itself reads nothing from the server and is always free; the server decides what opens.
+
 **Show me** (R1-48; ADR-0009 section 6a; boards Rx2ShowPhone, Rx2ShowPortrait, Rx2ShowTablet; `reader/rx/showMe.ts`,
 `useShowMe.ts`, `noteMarks.ts`, `apps/learner/src/actions/*`, registry `packages/contracts/src/actions.ts`). An
 answer's `marks` are drawn in the note as Rx's overlay, never as the doctor's highlights: the tint, a 2 px line and

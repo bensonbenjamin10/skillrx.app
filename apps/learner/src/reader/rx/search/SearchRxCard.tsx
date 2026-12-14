@@ -18,9 +18,11 @@ const UNSEEN = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', 
  * The short answer's slot in Search's results (board AskSearchTap, D-76): the row "Ask Rx about “…”", which Rx answers
  * only on a tap; then Rx reading her notes; then the short answer itself, her words marked, and the sections it used.
  * If Rx could not answer, the row stays with a line under it; with the day's answers used, a line in place of the row.
- * Searching is never limited. The card's words are the first turn of Ask Rx, word for word.
+ * Searching is never limited. The card's words are the first turn of Ask Rx, word for word. `announce`: Rx was asked
+ * for this search before Search opened ("Ask Rx about …" in the Library's Find), so the slot speaks and takes the
+ * keyboard as if she had tapped its row.
  */
-export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void }) {
+export function SearchRxCard({ rx, online, onSource, announce = false }: { rx: SearchRx; online: boolean; onSource: (s: RxSource) => void; announce?: boolean }) {
   // What a screen reader is told as the slot moves on after her tap (reading, the answer's lead, why there is none),
   // and where the keyboard waits: on the slot, as the row she pressed gives way to the card.
   const first = rx.thread.turns[0];
@@ -32,6 +34,12 @@ export function SearchRxCard({ rx, online, onSource }: { rx: SearchRx; online: b
   useEffect(() => {
     if (tapped && !WEB && said) AccessibilityInfo.announceForAccessibility(said);
   }, [said, tapped]);
+  const query = rx.thread.query;
+  useEffect(() => {
+    if (!announce || !query) return;
+    setTappedFor(query);
+    if (WEB) setTimeout(() => (slot.current as unknown as { focus?: () => void } | null)?.focus?.(), 0);
+  }, [announce, query]);
   if (rx.row === 'none') return null;
   const press = () => {
     rx.start();
