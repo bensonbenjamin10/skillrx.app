@@ -138,7 +138,8 @@ export type CardReportsQuery = z.infer<typeof CardReportsQuery>;
 export const CardReportGroup = z.object({
   topicSlug: z.string(),
   topicVersion: z.number().int(),
-  sourceKind: z.enum(['block', 'card', 'question']),
+  /** `concept`: a card she saved from a concept's peek (R1-20b); admin only, so the new value is safe here. */
+  sourceKind: z.enum(['block', 'card', 'question', 'concept']),
   sourceId: z.string(),
   reports: z.number().int().min(1),
   doctors: z.number().int().min(1),

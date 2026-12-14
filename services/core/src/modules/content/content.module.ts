@@ -43,6 +43,7 @@ import { SEARCH_READS } from './repository/search-reads';
 import { DrizzleSearchReads } from './repository/search-reads.repository';
 import { DOCUMENT_SCHEMA, documentSchemaFor } from './service/rules';
 import { ConceptsService } from './service/concepts.service';
+import { ConceptReadService } from './service/concept-read.service';
 import { CONCEPTS } from './repository/concepts';
 import { DrizzleConcepts } from './repository/concepts.repository';
 
@@ -70,6 +71,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     SavedReadService,
     PlaceReadService,
     ConceptsService,
+    ConceptReadService,
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
@@ -80,6 +82,6 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
+  exports: [ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
 })
 export class ContentModule {}

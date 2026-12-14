@@ -79,7 +79,7 @@ export interface StoredCard {
   doctorId: string;
   topicSlug: string;
   topicVersion: number;
-  sourceKind: 'block' | 'card' | 'question';
+  sourceKind: 'block' | 'card' | 'question' | 'concept';
   sourceId: string;
   priority: number;
   front: Span[];

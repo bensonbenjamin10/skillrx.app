@@ -34,6 +34,22 @@ export class ReadingAccessService implements ReadingGate, ReadingAllowance {
     throw new AppError('METER_LIMIT', "Today's free reading is used up. Your place is saved.");
   }
 
+  /** `record`'s rule without its charge (READING_GATE `opens`): reading the meter is free, so this asks once for all steps. */
+  async opens(doctorId: string, steps: readonly ReadingStep[], now = new Date()): Promise<boolean[]> {
+    if (!steps.length) return [];
+    const s = await this.meter.standing(doctorId, now);
+    return Promise.all(
+      steps.map(async (step) => {
+        if (s.kind === 'unlimited' || this.meter.isExempt(step.topicSlug) || remaining(s.usage) > 0) return true;
+        const indexOf = (id: string | null) => (id === null ? -1 : step.blockIds.indexOf(id));
+        const stop = await this.meter.stopIn(s.day, step.topicSlug);
+        const stopHere = stop ? (indexOf(stop.blockId) >= 0 ? indexOf(stop.blockId) : stop.blockIndex) : null;
+        const furthest = indexOf(step.furthestBlockId);
+        return mayRecordAt(indexOf(step.atBlockId), stopHere, furthest >= 0 ? furthest : null);
+      }),
+    );
+  }
+
   /** What the doctor may read in a day (READING_ALLOWANCE: path's "Your weeks" asks before a day is set longer). */
   async allowance(doctorId: string, now = new Date()): Promise<Allowance> {
     return { entitled: await this.meter.entitled(doctorId, now), freeMinutesPerDay: this.meter.freeMinutesPerDay };

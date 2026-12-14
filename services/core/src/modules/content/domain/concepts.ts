@@ -100,6 +100,9 @@ export function conceptRows(doc: TopicDocument): ConceptRows {
   return { homes, links, questions };
 }
 
+/** The slugs a note declares or links, each once: declarations first, then links in reading order. */
+export const conceptSlugsOf = (doc: TopicDocument): string[] => [...new Set([...(doc.concepts ?? []).map((c) => c.slug), ...conceptSpans(doc).map((s) => s.slug)])];
+
 /** Where a concept is taught now (its live home), as the admin checks see it. */
 export interface LiveHomeRef {
   slug: string;

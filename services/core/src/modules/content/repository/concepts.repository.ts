@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Span, TopicDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { chapters, conceptHomes, conceptLinks, conceptQuestions, topics, topicVersions } from '@skillrx/db/schema/content';
+import { books, chapters, conceptHomes, conceptLinks, conceptQuestions, topics, topicVersions } from '@skillrx/db/schema/content';
 import { and, countDistinct, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { conceptRows, ConceptTaken } from '../domain/concepts';
@@ -15,10 +15,11 @@ const title = sql<string>`coalesce(${topicVersions.meta}->>'title', ${topicVersi
 /** Live homes of `slugs`: every read joins the topic's live version, so a row can never outlive its note. */
 const homesOf = (q: Q, slugs: string[]) =>
   q
-    .select({ slug: conceptHomes.slug, topic: topics.slug, title, blockId: conceptHomes.blockId, section: conceptHomes.section, name: conceptHomes.name, definition: conceptHomes.definition })
+    .select({ slug: conceptHomes.slug, topic: topics.slug, title, specialtyId: books.specialtyId, blockId: conceptHomes.blockId, section: conceptHomes.section, name: conceptHomes.name, definition: conceptHomes.definition })
     .from(conceptHomes)
     .innerJoin(topics, and(eq(topics.id, conceptHomes.topicId), eq(topics.liveVersionId, conceptHomes.versionId)))
     .innerJoin(topicVersions, eq(topicVersions.id, conceptHomes.versionId))
+    .innerJoin(books, eq(books.id, conceptHomes.bookId))
     .where(inArray(conceptHomes.slug, slugs));
 
 /**
@@ -70,6 +71,15 @@ export class DrizzleConcepts implements Concepts {
   async homes(slugs: string[]): Promise<LiveHome[]> {
     if (!slugs.length) return [];
     return (await homesOf(this.handle.db, slugs)).map((r) => ({ ...r, definition: r.definition as Span[] }));
+  }
+
+  async questions(slugs: string[]): Promise<Array<{ slug: string; topic: string; questionId: string }>> {
+    if (!slugs.length) return [];
+    return this.handle.db
+      .select({ slug: conceptQuestions.slug, topic: topics.slug, questionId: conceptQuestions.questionId })
+      .from(conceptQuestions)
+      .innerJoin(topics, and(eq(topics.id, conceptQuestions.topicId), eq(topics.liveVersionId, conceptQuestions.versionId)))
+      .where(inArray(conceptQuestions.slug, slugs));
   }
 
   async declaredBy(topic: string): Promise<string[]> {

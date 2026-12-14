@@ -107,3 +107,18 @@ describe('cards: a question card pins its answer key (review M3)', () => {
     expect(shownFaces(null, pinned)).toBe('pinned');
   });
 });
+
+describe('cards: a concept card (R1-20b)', () => {
+  const home: CardMaterial = { ...m, concepts: [{ slug: 'cx', name: 'Fever of unknown origin', definition: [{ text: 'Fever over ' }, { text: '3 weeks', bold: true }], block: 'b-pearl' }] };
+  const saved: ShownCard = { sourceKind: 'concept', sourceId: 'cx', front: t('Old name'), back: t('Old words'), picked: null, sure: null, correctOption: null, optionKeys: null, pickedText: null, blockType: null };
+  it('shows its name and definition from the home note while it declares the concept', () => {
+    expect(faceOf(home, { kind: 'concept', id: 'cx' })).toEqual({ front: t('Fever of unknown origin'), back: home.concepts![0]!.definition, blockType: null, youPicked: null });
+    expect(cardView(home, saved)).toEqual({ kind: 'show', face: faceOf(home, { kind: 'concept', id: 'cx' }) });
+    expect(shownFaces(home, saved)).toBe('live');
+  });
+  it('a note that no longer declares it (or material from before concepts) shows the faces saved with it', () => {
+    expect(faceOf(m, { kind: 'concept', id: 'cx' })).toBeNull();
+    expect(cardView(m, saved)).toEqual({ kind: 'show', face: { front: t('Old name'), back: t('Old words'), blockType: null, youPicked: null } });
+    expect(shownFaces({ ...home, concepts: [] }, saved)).toBe('pinned');
+  });
+});

@@ -22,3 +22,4 @@ export { type Grounding, type GroundingPassage, GroundingReadService } from './s
 export { type AnchorAnswer, type SavedAnchor, type SavedAsk, type SavedNow, SavedReadService } from './service/saved-read.service';
 export { type PlaceAnswer, type PlaceAsk, PlaceReadService } from './service/place-read.service';
 export type { MediaFacts, Place } from './domain/grounding-places';
+export { type ConceptHome, ConceptReadService, type NoteConcept } from './service/concept-read.service';

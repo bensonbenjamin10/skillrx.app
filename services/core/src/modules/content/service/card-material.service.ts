@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { Block, Card, Question } from '@skillrx/contracts';
+import type { Block, Card, Question, Span } from '@skillrx/contracts';
 import { depthIn, visibleAt } from '../domain/grounding-places';
 import { TOPICS, type Topics } from '../repository/topics';
 
 /**
  * What a live topic offers spaced recall (learning's cards, R1-07): its title, its blocks in reading order (the
- * learning context picks the card-worthy ones: pearl, mnemonic, trap), its questions (stem, options, answer, why) and
- * the cards an editor or the pipeline wrote into the document. The same note the reader is served, so nothing here is
- * a secret; it is read through this service so learning never reads content's tables.
+ * learning context picks the card-worthy ones: pearl, mnemonic, trap), its questions (stem, options, answer, why),
+ * the cards an editor or the pipeline wrote into the document, and the concepts it declares. The same note the reader
+ * is served, so nothing here is a secret; it is read through this service so learning never reads content's tables.
  */
 export interface CardMaterial {
   slug: string;
@@ -16,6 +16,8 @@ export interface CardMaterial {
   blocks: Block[];
   questions: Question[];
   cards: Card[];
+  /** The concepts this note declares as their home (R1-20b): a concept card shows its name and definition from here. */
+  concepts: Array<{ slug: string; name: string; definition: Span[]; block: string }>;
 }
 
 @Injectable()
@@ -33,7 +35,8 @@ export class CardMaterialService {
     const live = await this.topics.live(slug);
     if (!live || !live.version.signOff) return null;
     const d = live.document;
-    const whole = { slug: live.slug, version: live.version.version, title: d.topic.title, blocks: d.blocks, questions: d.questions, cards: d.cards };
+    const concepts = (d.concepts ?? []).map((c) => ({ slug: c.slug, name: c.name, definition: c.definition, block: c.block }));
+    const whole = { slug: live.slug, version: live.version.version, title: d.topic.title, blocks: d.blocks, questions: d.questions, cards: d.cards, concepts };
     const depth = reader ? depthIn(d.topic.segments, reader.segment) : null;
     if (!depth) return whole;
     const hidden = new Set(d.blocks.filter((b) => !visibleAt(b, depth)).map((b) => b.id));
