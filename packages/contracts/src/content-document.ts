@@ -4,6 +4,7 @@ import { type Obj, strictObject, stripObject } from './schema-mode';
 import { SegmentId } from './curriculum';
 import { warmupReturnIssues } from './warmup';
 import { mediaIssues } from './content-media-issues';
+import { foldForFind } from './library-fold';
 
 /** Option keys, in the order shown. */
 export const OptionKey = z.enum(['A', 'B', 'C', 'D', 'E']);
@@ -71,6 +72,10 @@ export type Card = z.infer<typeof Card>;
 /** The same parts for reading: an unknown key is dropped, never refused (TopicRead). */
 export const { Question: ReadQuestion, Card: ReadCard, TopicSegment: ReadTopicSegment } = defineParts(stripObject, ReadRichText);
 
+/** A note has at most this many other names, each this long at most. */
+export const TOPIC_ALIASES_MAX = 12;
+export const TOPIC_ALIAS_MAX = 60;
+
 /**
  * The canonical import format: one JSON document per topic version. It is what the pipeline writes, what an
  * editor replaces, what the reviewing doctor signs off (by its hash) and what the reader is served.
@@ -89,6 +94,12 @@ export const TopicDocumentShape = z
         order: z.number().int().min(0).max(10_000),
         highYield: z.boolean(),
         segments: z.array(TopicSegment).min(1).max(4),
+        /**
+         * Other names a doctor may type to find this note in the Library: abbreviations ("AKI"), eponyms, old names.
+         * Not the title again, nor the printed chapter name (Find reads both already). Signed off with the note.
+         * Left out when there are none (an empty list is refused, so one meaning has one hash).
+         */
+        aliases: z.array(z.string().min(1).max(TOPIC_ALIAS_MAX)).min(1).max(TOPIC_ALIASES_MAX).optional(),
       })
       .strict(),
     source: z
@@ -158,6 +169,25 @@ const dupes = (ids: string[]): Set<string> => {
   return out;
 };
 
+/**
+ * Aliases are what a doctor types into Find, so they are judged as Find reads them (./library-fold): no stray
+ * spaces, something left once punctuation is gone, no two the same, and none that only repeats the title.
+ */
+function aliasIssues(d: Doc, add: (path: Issue['path'], m: string) => void): void {
+  const seen = new Map<string, string>([[foldForFind(d.topic.title), '']]);
+  d.topic.aliases?.forEach((alias, i) => {
+    const at = ['topic', 'aliases', i];
+    const folded = foldForFind(alias);
+    const first = seen.get(folded);
+    if (alias === '') return; // the schema has said so
+    if (alias !== alias.trim() || /\s{2,}/.test(alias)) add(at, 'stray spaces in the alias');
+    else if (folded === '') add(at, 'an alias needs a letter or a digit');
+    else if (first === '') add(at, 'this is the title again; Find reads the title already');
+    else if (first !== undefined) add(at, `"${alias}" and "${first}" read the same to Find; keep one`);
+    else seen.set(folded, alias);
+  });
+}
+
 /** The cross-reference rules a per-field schema cannot say. Pure; exported for tests. Paths point at the field to fix. */
 export function documentIssues(d: Doc): Issue[] {
   const out: Issue[] = [];
@@ -175,6 +205,7 @@ export function documentIssues(d: Doc): Issue[] {
   dupeCheck(d.cards.map((c) => c.id), 'cards', 'card');
   if (dupes(d.topic.segments.map((s) => s.segment)).size) add(['topic', 'segments'], 'a segment is listed more than once');
   if (d.source.pages.from < 1) add(['source', 'pages'], 'pages start at 1');
+  aliasIssues(d, add);
 
   d.blocks.forEach((b, i) => {
     b.segments?.forEach((s, j) => !segs.has(s) && add(['blocks', i, 'segments', j], `"${s}" is not one of the topic's segments`));

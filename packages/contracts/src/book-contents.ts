@@ -136,14 +136,14 @@ export function contentsIssues(file: BookContentsFile): ContentsIssue[] {
   return issues;
 }
 
-/** Keys sorted, no spaces, undefined left out: one string for one file, whatever order its keys were typed in. */
-function canonical(value: unknown): string {
+/** Keys sorted, no spaces, undefined left out: one string for one value, whatever order its keys were written in. */
+export function canonicalString(value: unknown): string {
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? 'null' : canonical(v))).join(',')}]`;
+  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? 'null' : canonicalString(v))).join(',')}]`;
   const entries = Object.entries(value as Record<string, unknown>)
     .filter(([, v]) => v !== undefined)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonicalString(v)}`).join(',')}}`;
 }
 
 /**
@@ -151,4 +151,4 @@ function canonical(value: unknown): string {
  * what is imported (the slug, the parts, sections and chapters), not the notes about where the file came from, so
  * recording a later check of the print does not change it.
  */
-export const canonicalContents = (file: BookContentsFile): string => canonical({ schema: file.schema, slug: file.slug, parts: file.parts });
+export const canonicalContents = (file: BookContentsFile): string => canonicalString({ schema: file.schema, slug: file.slug, parts: file.parts });
