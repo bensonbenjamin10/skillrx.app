@@ -5,7 +5,8 @@ import { HIGHLIGHTS_PER_TOPIC_MAX, routes, TERMS_VERSION } from '@skillrx/contra
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { HIGHLIGHT_WRITES_PER_MINUTE, HighlightsService } from '../src/modules/learning/service/highlights.service';
+import { INK_COST } from '../src/modules/learning/domain/ink';
+import { HIGHLIGHT_MARK_COST, HighlightsService } from '../src/modules/learning/service/highlights.service';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -297,14 +298,15 @@ describe('Highlights: the limits', () => {
     expect(now.json.dropped).toEqual([]);
   });
 
-  it('13. sixty changes a minute for one doctor; an Undo is never the call that is refused', async () => {
+  it('13. ink’s weighted rate (a mark or a removal costs as one ink change); an Undo is never the call that is refused', async () => {
     const service = app.get(HighlightsService);
     const doctorId = randomUUID();
     const at = new Date('2026-12-13T10:00:00Z');
     const body = { topic: slug, version: 1, origin: { by: 'doctor' as const }, marks: [{ n: 1, anchor: ROW }] };
     const sent = randomUUID();
     const firstAnswer = await service.keep(doctorId, sent, body, at);
-    for (let i = 1; i < HIGHLIGHT_WRITES_PER_MINUTE; i++) await service.remove(doctorId, randomUUID(), at);
+    const burst = INK_COST.burst / HIGHLIGHT_MARK_COST;
+    for (let i = 1; i < burst; i += 100) await Promise.all(Array.from({ length: Math.min(100, burst - i) }, () => service.remove(doctorId, randomUUID(), at)));
     await expect(service.remove(doctorId, randomUUID(), at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     await expect(service.keep(doctorId, randomUUID(), body, at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     // A call sent again is answered whatever the minute holds: it is not a new change.
@@ -313,7 +315,8 @@ describe('Highlights: the limits', () => {
     expect(await service.undo(doctorId, sent, at)).toEqual({ removed: 0 });
     await expect(service.undo(doctorId, randomUUID(), at)).rejects.toMatchObject({ code: 'RATE_LIMITED' });
     expect((await sql`select count(*)::int as n from learning.highlight_batches where doctor_id = ${doctorId}`)[0]!.n).toBe(1);
-    expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 61_000))).toEqual({ removed: 0 });
+    // The bucket refills at 30,000 a minute: a removal goes through a second later.
+    expect(await service.remove(doctorId, randomUUID(), new Date(at.getTime() + 1_000))).toEqual({ removed: 0 });
     await sql`delete from learning.highlight_batches where doctor_id = ${doctorId}`;
     await sql`delete from learning.highlights where doctor_id = ${doctorId}`;
   });

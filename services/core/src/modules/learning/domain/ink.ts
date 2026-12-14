@@ -114,7 +114,9 @@ export const inkFits = (anchor: Anchor, livePrint: string | undefined): boolean 
 /** The body that identifies a change: everything but `step` and `applied` (H3e). Null for a bare Undo. */
 export function changeBodyKey(b: InkChangeBody): string | null {
   if (!b.add && !b.erase && !b.hide && !b.keep) return null;
-  return JSON.stringify([b.topic, b.version ?? null, b.frame ?? null, b.add ?? [], b.erase ?? [], b.hide ?? [], b.keep ?? []]);
+  // A frame's drawn widths in one order, so a queue spelled again is the same change (5a review L3).
+  const frame = b.frame?.blockWidths ? { ...b.frame, blockWidths: Object.fromEntries(Object.entries(b.frame.blockWidths).sort(([x], [y]) => (x < y ? -1 : 1))) } : (b.frame ?? null);
+  return JSON.stringify([b.topic, b.version ?? null, frame, b.add ?? [], b.erase ?? [], b.hide ?? [], b.keep ?? []]);
 }
 
 /** What content says of the blocks at the version a change names (PlaceReadService.inkBlocks). */
@@ -171,7 +173,7 @@ export function judgeChange(changeId: string, body: InkChangeBody, at: BlocksAt,
     else if (!block) drop(s.id, 'place');
     else if ((s.space === 'box') !== PICTURES.has(block.type)) drop(s.id, 'space');
     else {
-      const read = decodeInkPoints(s.points, inkBounds(s.space, body.frame!.width));
+      const read = decodeInkPoints(s.points, inkBounds(s.space, body.frame!.blockWidths?.[s.block] ?? body.frame!.width));
       if (!read.ok || changePoints + read.points.length > INK_CHANGE_POINTS_MAX) drop(s.id, 'invalid');
       else if (strokes + 1 > INK_STROKES_SHOWN_MAX || points + read.points.length > INK_POINTS_SHOWN_MAX || stored + 1 > INK_STROKES_STORED_MAX) drop(s.id, 'limit');
       else {

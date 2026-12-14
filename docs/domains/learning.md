@@ -627,13 +627,32 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   (304 on a match); `GET …/ink/summary` counts strokes and dimmed ones per block (typed notes: 0 until part 6). Rate:
   the contract's weights (100 a change, 10 an id, 1 a point added; 30,000 a minute, burst 300,000), a token bucket per
   doctor per process charged on a change's first send; 429 carries `retryAfterSeconds: 60`; an Undo or Redo of a held
-  change is never limited. **The pen app does not ship on part 4 alone:** a note fills its 3,000 stored strokes in
-  ordinary writing and erasing until part 5's compaction (which also clears strokes whose adding change has stood
-  undone 30 days, and ids not seen yet after 30 days).
+  change is never limited. `POST /v1/learning/ink/sync` runs up to 100 queued changes in order, each as its own PUT
+  in its own transaction; a change refused for its id (`CONFLICT`) or its note (`NOT_FOUND`) is an error in its place
+  and the rest go on; the guard stops the call where it runs out (`resumeAt`, `retryAfterSeconds`), and when that is
+  the first change the call is a 429. **Compaction** (part 5, `repository/ink-compaction.repository.ts`, under the INK lock at
+  her next first-arriving change on the note, at most once a day per note, `ink_revs.swept_at`): strokes whose adding
+  change has stood undone 30 days lose their points (a later Redo answers `gone`; with no new change on the note since,
+  a later Redo can still bring them back); erase and hide ids still naming nothing of hers after 30 days are deleted.
+  A change that would pass the 3,000 stored strokes (counting only the strokes it will keep) first clears the points
+  of her erased strokes there, those erased longest ago first, never a stroke whose drawing stands undone (an Undo of
+  that erase answers `gone`), and only what is left over drops with `limit`. Change records stay while the account lives.
+  **Hiding word marks** (part 5b): a highlight named by a `hide` item of an applied change on its note is hidden. It
+  is left out of the highlights list and of a keep sent again (as one removed since), it holds no room under the 300,
+  and a mark on its place replaces it (as a highlight that no longer fits is replaced). Undo of the sweep brings it
+  back as it was, even past the 300 (an Undo is never refused); the next keep then finds no room. Read inside the
+  highlight lock from ink's own tables (`highlights.repository.ts`, `hiddenByInk`); a change that hides takes the
+  highlight lock before the ink lock, so a keep is judged wholly before or after it. The app sends one note's ink and
+  highlight writes in the order she made them, and a mark made again takes a fresh id (the hidden mark's id is
+  `idTaken`). An Undo of the sweep answers `gone` for a mark no longer there (marked again, which replaced it, or
+  removed); its hide item then names nothing, counts as pending and is forgotten after 30 days. Marks hidden by a
+  sweep that has stood 30 days are deleted at the note's daily housekeeping (an Undo that late answers `gone`). Test:
+  `test/ink-hide.integration.test.ts` (narrative: hide, Undo, Redo, a call sent again, marking again, a full note).
   Logs carry counts only (`LEARNING_INK_CHANGED`, `_CONFLICT`, `_RATE_LIMITED`). Only `InkService` reads ink (held by
   `service/ink.service.test.ts`). Tests: `domain/ink.test.ts`, `domain/token-bucket.test.ts`,
   `test/ink.integration.test.ts` (narrative, order-free erase, Undo first, republish and Keep here, withdrawn note,
-  ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound).
+  ten sends at once, a race for the last room, readers racing a writer, the guard and the pending bound, a queue in
+  order with errors in place, the guard stopping a queue, room made on a full note, the 30-day cleanup).
 - **A call is a record** (`highlight_batches`). The same id and body again answers from the stored outcome and
   writes nothing; a highlight removed since is in neither list. The same id with another body, or another doctor's
   id, is `CONFLICT`. The check for a call sent again comes before the minute's limit and before the ask is looked
@@ -652,10 +671,12 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   otherwise). The marks are not compared with the answer's marks: the record is the doctor's own data. Rx's line
   for a mark (`label`) is kept only with `origin: rx`, trimmed; an empty one is not kept.
 - **Limits.** 300 highlights in one note for one doctor (`HIGHLIGHTS_PER_TOPIC_MAX`), 20 marks a call. Never an
-  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights that
+  error: what fits under the limit is kept in the order sent and the rest are dropped with `limit`. Highlights her
+  eraser hid are not counted (Pen part 5b). Highlights that
   no longer fit are not counted (they are not drawn, and there is no screen yet to remove them from): content is
-  asked which those are only when the write finds the note near its limit. 60 keeps and removals a minute for one
-  doctor (`RATE_LIMITED`). The Undo of a call the server has is never refused for it; an Undo of an id it has never
+  asked which those are only when the write finds the note near its limit. Rate: ink's weighted bucket, each mark kept
+  and each removal costing as one ink change (100; 30,000 a minute, burst 300,000; Pen plan N-M6), so the pen's
+  queued word marks flush at the pace its strokes do (`RATE_LIMITED`, `retryAfterSeconds: 60`). The Undo of a call the server has is never refused for it; an Undo of an id it has never
   seen writes a record, so that one is counted.
 - **Concurrency.** Every keep, Undo and removal of one doctor runs under their advisory lock (namespace 2401), so
   the limit, "already there" and "sent before" are still true when the rows are written. The call's record is
