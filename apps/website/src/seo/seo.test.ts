@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { FAQ } from '../data/faq';
+import { answerable, FAQ, PLANS_FAQ } from '../data/faq';
 import { firstSentence, llmsText } from './llms';
-import { pageMetadata } from './metadata';
+import { pageMetadata, SHARE_IMAGE } from './metadata';
 import { AI_CRAWLERS, robotsFor } from './robots';
 import { faqPage, organization, scriptJson, website } from './structured-data';
 
@@ -30,9 +30,18 @@ describe('structured data', () => {
     expect(json).not.toMatch(/price/i);
   });
   it('repeats the page\'s questions and answers word for word', () => {
-    const f = faqPage(FAQ, 15) as unknown as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
-    expect(f.mainEntity[0]!.name).toBe(FAQ[0]!.question);
-    expect(f.mainEntity[0]!.acceptedAnswer.text).toBe(FAQ[0]!.answer({ freeMinutes: 15 }));
+    const items = answerable(FAQ, { freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] });
+    const f = faqPage(items) as unknown as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(f.mainEntity.map((q) => q.name)).toEqual(items.map((q) => q.question));
+    expect(f.mainEntity[0]!.acceptedAnswer.text).toBe(items[0]!.answer);
+  });
+  it('leaves out a question whose answer is not settled, and the exams one when the server is down', () => {
+    const ids = (facts: Parameters<typeof answerable>[1], list = FAQ) => answerable(list, facts).map((q) => q.id);
+    expect(ids({ freeMinutes: 15, exams: ['NEET PG', 'INI-CET', 'NEET SS'], subjects: ['Medicine'] })).toEqual(['free', 'checks', 'rx', 'exams']);
+    expect(ids({ freeMinutes: 15, exams: [], subjects: [] })).toEqual(['free', 'checks', 'rx']);
+    expect(ids({ freeMinutes: null, exams: [], subjects: [] }, PLANS_FAQ)).toEqual(['renew', 'refund', 'rx']);
+    const exams = answerable(FAQ, { freeMinutes: 15, exams: ['NEET PG', 'INI-CET', 'NEET SS'], subjects: ['Medicine'] }).at(-1)!.answer;
+    expect(exams).toBe('NEET PG, INI-CET and NEET SS. Pick your exam and its date, and SkillRx lays your reading out to that day. Notes are in Medicine for now.');
   });
   it('cannot close its script tag', () => {
     const out = scriptJson({ '@context': 'https://schema.org', '@type': 'Thing', name: '</script><script>x()</script>' });
@@ -63,7 +72,8 @@ describe('page metadata', () => {
     const m = pageMetadata({ title: 'Plans: SkillRx', description: 'd', path: '/plans' });
     expect(m.alternates).toEqual({ canonical: '/plans' });
     expect(m.openGraph).toMatchObject({ title: 'Plans: SkillRx', url: '/plans', siteName: 'SkillRx' });
-    expect(m.twitter).toMatchObject({ title: 'Plans: SkillRx', description: 'd' });
+    expect(m.twitter).toMatchObject({ card: 'summary_large_image', title: 'Plans: SkillRx', description: 'd', images: [SHARE_IMAGE] });
+    expect(m.openGraph).toMatchObject({ images: [SHARE_IMAGE] });
   });
   it('cuts the server\'s live line at the end of its first sentence only', () => {
     expect(firstSentence('5 Medicine notes are live now. Your plan uses the full course.')).toBe('5 Medicine notes are live now.');

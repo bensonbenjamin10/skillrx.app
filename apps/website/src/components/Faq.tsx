@@ -1,4 +1,4 @@
-import type { FaqItem } from '../data/faq';
+import type { FaqAnswer } from '../data/faq';
 import styles from './Faq.module.css';
 import { Icon } from './Icon';
 import ui from './ui.module.css';
@@ -8,8 +8,8 @@ import ui from './ui.module.css';
  * open, as on the boards. "SkillRx" in a question gets the teal "Rx" like every other mention of the name.
  */
 interface Props {
-  items: readonly FaqItem[];
-  freeMinutes: number | null;
+  /** Only the questions with an answer today (`answerable`). */
+  items: readonly FaqAnswer[];
   /** The home page asks "What doctors ask us"; the Plans page "About plans". */
   title?: string;
   /** On an inner page the heading takes the page size (board Plans). */
@@ -18,7 +18,8 @@ interface Props {
   white?: boolean;
 }
 
-export function Faq({ items, freeMinutes, title = 'What doctors ask us', inner = false, white = false }: Props) {
+export function Faq({ items, title = 'What doctors ask us', inner = false, white = false }: Props) {
+  if (!items.length) return null;
   return (
     <section aria-labelledby="faq-title" className={`${ui.section} ${white ? styles.white : styles.section}`}>
       <div className={`${ui.wrap} ${styles.split}`}>
@@ -34,7 +35,7 @@ export function Faq({ items, freeMinutes, title = 'What doctors ask us', inner =
                 <Icon name="plus" size={22} className={styles.plus} />
                 <Icon name="minus" size={22} className={styles.minus} />
               </summary>
-              <p className={styles.answer}>{q.answer({ freeMinutes })}</p>
+              <p className={styles.answer}>{q.answer}</p>
             </details>
           ))}
         </div>

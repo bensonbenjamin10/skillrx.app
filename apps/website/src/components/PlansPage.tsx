@@ -1,5 +1,5 @@
 import { appLinks, type SiteConfig } from '../config';
-import { PLANS_FAQ } from '../data/faq';
+import { answerable, PLANS_FAQ } from '../data/faq';
 import { freeMinutesOf, type PublicSource } from '../data/source';
 import { faqPage } from '../seo/structured-data';
 import { Faq } from './Faq';
@@ -19,6 +19,7 @@ export async function PlansPage({ config, source, now, signedIn = false }: { con
   const links = appLinks(config.appUrl);
   const plans = await source.plans();
   const freeMinutes = freeMinutesOf(plans);
+  const questions = answerable(PLANS_FAQ, { freeMinutes, exams: [], subjects: [] });
   const free = freeMinutes ? `Read ${freeMinutes} minutes a day for free` : 'Read every day for free';
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="plans" freeMinutes={freeMinutes} year={now.getFullYear()}>
@@ -31,8 +32,8 @@ export async function PlansPage({ config, source, now, signedIn = false }: { con
           <PaySteps />
         </PageSection>
       )}
-      <Faq items={PLANS_FAQ} freeMinutes={freeMinutes} title="About plans" inner white={!plans?.checkoutAvailable} />
-      <JsonLd data={faqPage(PLANS_FAQ, freeMinutes)} />
+      <Faq items={questions} title="About plans" inner white={!plans?.checkoutAvailable} />
+      <JsonLd data={faqPage(questions)} />
     </SiteShell>
   );
 }
