@@ -24,6 +24,14 @@ describe('Search rows', () => {
     expect(questionRow(question('x'))).toMatchObject({ kind: 'question', kicker: 'Question · Fever of unknown origin', title: null, block: 'q1' });
   });
 
+  it('titles a callout by its own title, under its kind, section and note; a wrong answer says so', () => {
+    const own = { text: 'Still’s is a diagnosis of exclusion', matches: [[0, 7]] as [number, number][] };
+    expect(noteRow(note('b3', { blockType: 'trap', blockTitle: own }))).toMatchObject({ kicker: 'Trap · The four causes · Fever of unknown origin', title: 'Still’s is a diagnosis of exclusion', titleMatches: [[0, 7]] });
+    expect(noteRow(note('b4', { blockType: 'trap', blockTitle: null })).titleMatches).toEqual([]);
+    expect(questionRow({ ...question('y'), standing: 'wrong' }).kicker).toBe('Question · Fever of unknown origin · got it wrong');
+    expect(questionRow({ ...question('z'), standing: 'right' }).kicker).toBe('Question · Fever of unknown origin');
+  });
+
   it('lists notes then questions in All, with no cursor; one scope keeps its cursor', () => {
     const r: SearchResponse = { book: "Harrison's 21e", degraded: false, notes: section([note('b1')], 'n2'), questions: section([question('x')], 'q2') };
     const all = pageOf(r, 'all');

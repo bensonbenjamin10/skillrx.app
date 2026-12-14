@@ -16,3 +16,6 @@ export function sectionBlocks(blocks: readonly Block[], anchor: string): Block[]
   }
   return out;
 }
+
+/** The blocks whose words `Rich` draws in a section's preview, and so can carry her searched words (not headings). */
+export const markedHere = (b: Block): boolean => ['text', 'pearl', 'trap', 'india', 'mnemonic', 'list', 'summary', 'table'].includes(b.type);

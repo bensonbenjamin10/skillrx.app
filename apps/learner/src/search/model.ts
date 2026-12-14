@@ -17,8 +17,10 @@ export interface SearchRow {
   kind: 'note' | 'question';
   /** "Section · Fever of unknown origin", "Trap · Fever of unknown origin", "Question · Fever of unknown origin". */
   kicker: string;
-  /** The section's own name (its last step), or null (a question's stem is its text). */
+  /** The section's own name (its last step), a callout's own title, or null (a question's stem is its text). */
   title: string | null;
+  /** Her words inside the title (a callout's own title only; a section's name carries none). */
+  titleMatches: MatchRange[];
   excerpt: string;
   matches: MatchRange[];
   slug: string;
@@ -35,11 +37,15 @@ const lastStep = (section: string | null): string | null => {
 };
 
 export function noteRow(h: SearchNoteHit): SearchRow {
+  const section = lastStep(h.section);
+  // A callout with a title of its own is titled by it, under its kind, its section and the note (board SearchResultsWeb).
+  const own = h.blockTitle ?? null;
   return {
     key: `n:${h.topic.slug}:${h.anchor.block}:${h.anchor.part ?? ''}`,
     kind: 'note',
-    kicker: `${KIND[h.blockType] ?? 'Section'} · ${h.topic.title}`,
-    title: lastStep(h.section) ?? h.topic.title,
+    kicker: [KIND[h.blockType] ?? 'Section', own ? section : null, h.topic.title].filter(Boolean).join(' · '),
+    title: own ? own.text : (section ?? h.topic.title),
+    titleMatches: own ? own.matches : [],
     excerpt: h.excerpt,
     matches: h.matches,
     slug: h.topic.slug,
@@ -52,8 +58,10 @@ export function questionRow(h: SearchQuestionHit): SearchRow {
   return {
     key: `q:${h.topic.slug}:${h.questionId}`,
     kind: 'question',
-    kicker: `Question · ${h.topic.title}`,
+    // "got it wrong" (board SearchResultsWeb): her latest counted answer; the row never says which option was right.
+    kicker: `Question · ${h.topic.title}${h.standing === 'wrong' ? ' · got it wrong' : ''}`,
     title: null,
+    titleMatches: [],
     excerpt: h.excerpt,
     matches: h.matches,
     slug: h.topic.slug,
@@ -109,3 +117,28 @@ export const resultsHead = (p: SearchPage): string => `Results · ${p.rows.lengt
 
 /** The words as the search sends them: trimmed, single spaces. Below two characters there is nothing to search. */
 export const searchWords = (q: string): string => q.replace(/\s+/g, ' ').trim();
+
+/** The next row's key for ↑ (-1) or ↓ (+1): from none, ↓ takes the first and ↑ the last; the ends hold. */
+export function stepTo(
+  keys: readonly string[],
+  at: string | null,
+  by: 1 | -1,
+): string | null {
+  if (!keys.length) return null;
+  const i = at === null ? -1 : keys.indexOf(at);
+  if (i < 0) return by === 1 ? keys[0]! : keys[keys.length - 1]!;
+  return keys[Math.min(keys.length - 1, Math.max(0, i + by))]!;
+}
+
+const isRuns = (v: unknown): v is { text: string }[] => Array.isArray(v) && v.length > 0 && v.every((x) => !!x && typeof x === 'object' && typeof (x as { text?: unknown }).text === 'string');
+
+/**
+ * Every run of words `Rich` draws in a block, however deep (prose, list items, table cells, a callout's body): each
+ * rich text joined into one string, as Rich looks for her words in it.
+ */
+export function wordsOf(node: unknown, out: string[] = []): string[] {
+  if (isRuns(node)) out.push(node.map((r) => r.text).join(''));
+  else if (Array.isArray(node)) for (const n of node) wordsOf(n, out);
+  else if (node && typeof node === 'object') for (const v of Object.values(node)) if (typeof v === 'object') wordsOf(v, out);
+  return out;
+}

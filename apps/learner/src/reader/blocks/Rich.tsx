@@ -7,6 +7,7 @@ import { RxMarked } from '../rx/RxMarked';
 import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
 import { useReaderTheme } from '../theme';
+import { useFindWords } from './findWords';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
 /**
@@ -39,11 +40,15 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
       </Text>
     );
   const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
+  // Searched words (Search's pane only): drawn where no mark cuts the runs.
+  const found = useFindWords(spans);
   // The apps place each mark's number by this text's lines; the runs are its first characters.
   const lined = useMarkLines(pieces);
   const runs =
     pieces === null
-      ? spans.map(run)
+      ? found
+        ? found.map((p, i) => (p.found ? <Text key={i} style={{ backgroundColor: t.keptWash }}>{p.spans.map(run)}</Text> : p.spans.map((s, j) => run(s, `${i}.${j}`))))
+        : spans.map(run)
       : pieces.map((p, i) =>
           p.marks.length > 0 ? (
             <RxMarked key={i} marks={p.marks} starts={p.starts} text={p.text} kept={p.kept}>{p.spans.map(run)}</RxMarked>
