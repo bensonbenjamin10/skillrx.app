@@ -69,4 +69,13 @@ describe('floatPlace', () => {
     expect(p.bottom).toBe(EDGE);
     expect(p.maxHeight).toBe(480 - 105 - EDGE);
   });
+  it('keeps the side it first took as the card grows', () => {
+    const win = { width: 834, height: 1194, top: 64 };
+    const at = { x: 300, y: 640, width: 120, height: 28 };
+    expect(floatPlace(at, win, 400).above).toBe(false);
+    expect(floatPlace(at, win, 560).above).toBe(true);
+    const kept = floatPlace(at, win, 560, 0, false);
+    // Under the term, its words scroll in the room left there: 1194 − 16 − (640 + 28 + 2 + 8).
+    expect([kept.above, kept.maxHeight]).toEqual([false, 500]);
+  });
 });

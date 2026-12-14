@@ -23,11 +23,11 @@ export interface PeekActions {
 /**
  * What a concept's peek says (boards LinkPeek*, LinkStates), the same in the phone's sheet and the wide card: "Concept"
  * and ✕; the name; her record with it; the definition (at most 200 characters, always whole: it comes with the note, so
- * it is there offline); where it is taught; then Save as card beside the second button. Under the buttons the phone says
+ * it is there offline); where it is taught, and where else it comes up (`also`); then Save as card beside the second button. Under the buttons the phone says
  * "You'll come back to this spot."; a line that explains a stop (limit, not in her book, offline) shows at every size.
  * Last, what Save as card said (`toast`: "Card added. First review tomorrow." with Undo, or why it was not made).
  */
-export function ConceptPeekBody({ peek, standing, button, wide, keys = false, toast, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; keys?: boolean; toast?: ReactNode; actions: PeekActions }) {
+export function ConceptPeekBody({ peek, standing, button, wide, keys = false, also, toast, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; keys?: boolean; also?: ReactNode; toast?: ReactNode; actions: PeekActions }) {
   const t = useReaderTheme();
   const record = recordLine(standing);
   const second = secondLabel(button);
@@ -52,6 +52,7 @@ export function ConceptPeekBody({ peek, standing, button, wide, keys = false, to
       <Text style={[styles.taught, { color: t.muted }]} onLayout={room ? (e) => room.onTail(e.nativeEvent.layout.y) : undefined}>
         Taught in <Text style={[styles.place, { color: t.ink }]}>{taughtIn(peek)}</Text>
       </Text>
+      {also}
       </PeekWords>
       {save?.gone ? (
         <Text style={[styles.caption, { color: t.muted }]}>{CARD_COPY.noHome}</Text>

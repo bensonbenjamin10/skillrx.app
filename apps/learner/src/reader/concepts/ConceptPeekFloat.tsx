@@ -57,7 +57,13 @@ export function ConceptPeekFloat({ open, at, label, pane, onDock, onClose, onDis
   const rest = known ? card.h - text.drawn : 0;
   const height = known ? rest + text.whole : 0;
   const top = insets.top + BAR;
-  const hung = win.width > 0 ? floatPlace(at ?? { x: win.width / 2, y: win.height / 3, width: 0, height: 0 }, { ...win, top }, height, rest + LEAST_WORDS) : null;
+  // The side it first took for this opening is kept as the card grows ("Also in" arriving): it never jumps over the term.
+  const [side, setSide] = useState<{ at: TermRect | null; above: boolean } | null>(null);
+  const kept = side && side.at === at ? side.above : undefined;
+  const hung = win.width > 0 ? floatPlace(at ?? { x: win.width / 2, y: win.height / 3, width: 0, height: 0 }, { ...win, top }, height, rest + LEAST_WORDS, kept) : null;
+  useEffect(() => {
+    if (known && hung && kept === undefined && !hung.sheet) setSide({ at, above: hung.above });
+  }, [known, hung, kept, at]);
   const dock = !!at && (docked === at || !!hung?.sheet);
   useEffect(() => {
     if (!dock || docked === at) return;

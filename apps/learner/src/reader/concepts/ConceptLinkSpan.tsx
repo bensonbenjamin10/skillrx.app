@@ -1,8 +1,8 @@
 import { font, type } from '@skillrx/tokens';
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Platform, Text, type GestureResponderEvent, type StyleProp, type TextStyle } from 'react-native';
 import { useReaderTheme } from '../theme';
-import { useConceptLinks } from './ConceptLinks';
+import { TermBlockContext, useConceptLinks } from './ConceptLinks';
 import type { LinkPiece } from './linkPieces';
 import { termRect } from './termRect';
 
@@ -33,6 +33,7 @@ interface Props {
 export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: Props) {
   const t = useReaderTheme();
   const links = useConceptLinks();
+  const block = useContext(TermBlockContext);
   const [focused, setFocused] = useState(false);
   const wait = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => void (wait.current && clearTimeout(wait.current)), []);
@@ -42,7 +43,7 @@ export function ConceptLinkSpan({ text, slug, style, piece, at, onLongPress }: P
   const open = links.openKey === at;
   const first = piece?.first ?? true;
   const whole = piece?.whole ?? text;
-  const go = (e: { currentTarget?: unknown; nativeEvent?: unknown }) => links.open(slug, termRect(e as never), at, e.currentTarget);
+  const go = (e: { currentTarget?: unknown; nativeEvent?: unknown }) => links.open(slug, termRect(e as never), at, e.currentTarget, block);
   const press = (e: GestureResponderEvent) => {
     if (!web) return go(e);
     // A second or third click (the browser counts them) is a double- or triple-click: it selects words, and the peek stays shut.
