@@ -12,6 +12,7 @@ import { METER_STORE } from './repository/meter';
 import { DrizzleMeterStore } from './repository/meter.repository';
 import { AccountPlanService } from './service/account-plan.service';
 import { CheckoutService } from './service/checkout.service';
+import { ListenedService } from './service/listened.service';
 import { MeterService } from './service/meter.service';
 import { PlansService } from './service/plans.service';
 import { ReadingAccessService } from './service/reading-access.service';
@@ -29,6 +30,7 @@ import { BillingEraser } from './repository/eraser.repository';
   controllers: [MeterController, PublicPlansController, CheckoutController, BillingWebhooksController],
   providers: [
     MeterService,
+    ListenedService,
     PlansService,
     CheckoutService,
     WebhooksService,

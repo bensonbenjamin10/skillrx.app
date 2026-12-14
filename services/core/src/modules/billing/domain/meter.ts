@@ -49,3 +49,51 @@ export const crossedLimit = (before: Usage, after: Usage): boolean => remaining(
 export function mayRecordAt(at: number, stop: number | null, furthest: number | null): boolean {
   return at <= Math.max(stop ?? -1, furthest ?? -1);
 }
+
+/**
+ * Where listening stops at the limit (R1-25 P4, server plan v2 M4). `block`: the end of the block playing, the same rule
+ * as reading (R1-08). `section`: the end of its section (the approved design E8). **The one-line switch**: a question
+ * to Benson is open (server plan v2.10, 1); block is the default because a section end can give several free minutes.
+ * The stop kept in `meter_stops` is always the block rule's ({@link stopIndex}); the section rule is applied only when that
+ * stop is read for listening ({@link mayRecordAtListen}, and the app playing to `stopBlockId`'s section end), so reading
+ * never inherits it (review L1).
+ */
+export type ListenStop = 'block' | 'section';
+export const LISTEN_STOP: ListenStop = 'block';
+
+/**
+ * For each block of a note (by index), the index of the last block of its section. Sections start at each id in
+ * `sectionIds` (the note's level-1 headings); blocks before the first heading are a section of their own.
+ */
+export function sectionEnds(blockIds: readonly string[], sectionIds: readonly string[]): number[] {
+  const starts = new Set(sectionIds);
+  const ends = new Array<number>(blockIds.length);
+  let end = blockIds.length - 1;
+  for (let i = blockIds.length - 1; i >= 0; i--) {
+    ends[i] = end;
+    if (starts.has(blockIds[i]!)) end = i - 1;
+  }
+  return ends;
+}
+
+/**
+ * Where listening may play to in a topic under `rule` (`ends` from {@link sectionEnds}): the stored block stop as a
+ * listener reads it. The block rule is {@link stopIndex}; the section rule takes the end of the section of that capped
+ * block, so reach still bounds which section, and the stop never passes the end of the section the doctor reached.
+ */
+export function stopIndexListen(rule: ListenStop, at: number, furthest: number, ends: readonly number[]): number {
+  const s = stopIndex(at, furthest);
+  return rule === 'section' ? Math.max(s, ends[s] ?? s) : s;
+}
+
+/**
+ * {@link mayRecordAt} for a listen-place save under `rule`: with the section rule a stop recorded by reading (a block)
+ * still lets the listener finish that block's section. Reading saves keep {@link mayRecordAt}.
+ */
+export function mayRecordAtListen(rule: ListenStop, at: number, stop: number | null, furthest: number | null, ends: readonly number[]): boolean {
+  if (rule === 'block' || stop === null) return mayRecordAt(at, stop, furthest);
+  return mayRecordAt(at, Math.max(stop, ends[stop] ?? stop), furthest);
+}
+
+/** Seconds of counted time before the last minutes start (0 once they have): when the app says its warning (P4). */
+export const warnIn = (u: Usage, lastMinutes: number): number => Math.max(0, remaining(u) - lastMinutes * 60);

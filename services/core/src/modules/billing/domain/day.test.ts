@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayAt, MIN_DAY_HOURS, nextDay, zonedInstant } from './day';
+import { dayAt, dayContaining, MIN_DAY_HOURS, nextDay, zonedInstant } from './day';
 
 describe('reading days', () => {
   it('in India a day runs from 6 am to 6 am IST', () => {
@@ -88,5 +88,63 @@ describe('reading days', () => {
     const after = nextDay(new Date('2026-12-12T12:00:00Z'), 'America/New_York', 6, last);
     expect(after.startsAt.toISOString()).toBe('2026-12-12T11:00:00.000Z');
     expect(after.endsAt.toISOString()).toBe('2026-12-13T11:00:00.000Z');
+  });
+});
+
+describe('the day an offline span belongs to (R1-25 P4, server plan v2 M3)', () => {
+  const H = 3_600_000;
+  const ist = (date: string) => dayAt(new Date(`${date}T10:00:00Z`), 'Asia/Kolkata', 4);
+
+  it('a span after the last day, with no later one: the day a beat at that time would have opened', () => {
+    const last = ist('2026-12-10');
+    const t = new Date('2026-12-12T06:00:00Z');
+    const d = dayContaining(t, 'Asia/Kolkata', 4, last, null)!;
+    expect(d).toEqual(nextDay(t, 'Asia/Kolkata', 4, last));
+    expect(d.localDate).toBe('2026-12-12');
+    expect(dayContaining(t, 'Asia/Kolkata', 4, null, null)!.localDate).toBe('2026-12-12');
+  });
+
+  it('a span in a gap between two days: its own day in the zone, between them', () => {
+    const prev = ist('2026-12-08');
+    const next = ist('2026-12-12');
+    const d = dayContaining(new Date('2026-12-10T06:00:00Z'), 'Asia/Kolkata', 4, prev, next)!;
+    expect(d).toMatchObject({ localDate: '2026-12-10', startsAt: new Date('2026-12-09T22:30:00Z'), endsAt: new Date('2026-12-10T22:30:00Z') });
+  });
+
+  it('a gap day is clipped to its neighbours, and refused when it would start within 20 h of either (no second credit)', () => {
+    // The doctor's zone moved west: yesterday's day ran long, today's started at its end. A gap of a few hours is left.
+    const prev = { startsAt: new Date('2026-12-09T22:30:00Z'), endsAt: new Date('2026-12-11T05:00:00Z') };
+    const next = { startsAt: new Date('2026-12-11T09:00:00Z') };
+    expect(dayContaining(new Date('2026-12-11T06:00:00Z'), 'America/New_York', 4, prev, next)).toBeNull();
+    // A wide gap between days far apart: the day is clipped where a neighbour reaches into it.
+    const far = { startsAt: new Date('2026-12-05T22:30:00Z'), endsAt: new Date('2026-12-07T02:00:00Z') };
+    const later = { startsAt: new Date('2026-12-12T22:30:00Z') };
+    const d = dayContaining(new Date('2026-12-07T05:00:00Z'), 'Asia/Kolkata', 4, far, later)!;
+    expect(d.startsAt).toEqual(far.endsAt);
+    expect(d.startsAt.getTime() - far.startsAt.getTime()).toBeGreaterThanOrEqual(MIN_DAY_HOURS * H);
+  });
+
+  it('a span whose day would overlap both neighbours is refused', () => {
+    const prev = { startsAt: new Date('2026-12-09T10:00:00Z'), endsAt: new Date('2026-12-10T08:00:00Z') };
+    const next = { startsAt: new Date('2026-12-10T12:00:00Z') };
+    expect(dayContaining(new Date('2026-12-10T09:00:00Z'), 'Asia/Kolkata', 4, prev, next)).toBeNull();
+  });
+
+  it('a zone change between days: the gap day is cut in the zone the doctor has now', () => {
+    const prev = ist('2026-12-01');
+    const next = ist('2026-12-12');
+    const d = dayContaining(new Date('2026-12-05T15:00:00Z'), 'Europe/London', 4, prev, next)!;
+    expect(d).toMatchObject({ timezone: 'Europe/London', localDate: '2026-12-05', startsAt: new Date('2026-12-05T04:00:00Z') });
+  });
+
+  it('across a DST change the gap day is the zone’s own day (23 h), and still holds the span', () => {
+    const prev = dayAt(new Date('2026-03-05T15:00:00Z'), 'America/New_York', 4);
+    const next = dayAt(new Date('2026-03-12T15:00:00Z'), 'America/New_York', 4);
+    // Clocks spring forward at 2 am on 8 March: the day from 4 am on the 7th to 4 am on the 8th is 23 h.
+    const t = new Date('2026-03-07T15:00:00Z');
+    const d = dayContaining(t, 'America/New_York', 4, prev, next)!;
+    expect(d.localDate).toBe('2026-03-07');
+    expect(d.endsAt.getTime() - d.startsAt.getTime()).toBe(23 * H);
+    expect(d.startsAt <= t && t < d.endsAt).toBe(true);
   });
 });

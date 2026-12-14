@@ -123,6 +123,17 @@ export class DrizzleEntitlements implements Entitlements {
     return r ? { ...r, source: r.source as ActiveEntitlement['source'] } : null;
   }
 
+  async openAt(doctorId: string, at: Date): Promise<boolean> {
+    const [r] = await this.handle.db
+      .select({ id: entitlements.id })
+      .from(entitlements)
+      .where(
+        and(eq(entitlements.doctorId, doctorId), inArray(entitlements.status, [...OPEN_STATUSES, 'expired']), lte(entitlements.periodStart, startedBy(at)), gt(entitlements.periodEnd, at)),
+      )
+      .limit(1);
+    return !!r;
+  }
+
   async paidAhead(doctorId: string, now: Date): Promise<PaidPlan[]> {
     const rows = await this.handle.db
       .select({ plan: entitlements.plan, source: entitlements.source, store: entitlements.store, status: entitlements.status, willRenew: entitlements.willRenew, periodStart: entitlements.periodStart, periodEnd: entitlements.periodEnd })

@@ -1,5 +1,6 @@
 import { DAY_START_HOUR, RX_ASKS_PER_DAY } from '@skillrx/contracts';
 import { z } from 'zod';
+import { LISTEN_STOP } from '../domain/meter';
 
 /**
  * The meter and the plans, as data (Benson, 11 Dec 2026): 15 free minutes of reading a day, the meter shown in the
@@ -14,6 +15,8 @@ export const BillingConfig = z.object({
     lastMinutes: z.number().int().min(0).max(60),
     /** The hour (0–23) in the doctor's zone at which a new reading day starts. */
     dayStartsAtHour: z.number().int().min(0).max(23),
+    /** Where listening stops at the limit (domain/meter.ts `LISTEN_STOP`, the switch; R1-25 P4). */
+    listenStop: z.enum(['block', 'section']),
   }),
   plans: z
     .array(
@@ -39,7 +42,7 @@ export type BillingConfig = z.infer<typeof BillingConfig>;
 
 export const DEFAULT_BILLING_CONFIG: BillingConfig = BillingConfig.parse({
   // One reading day for the meter, recall, the reminder and the plan: the hour is the contracts' own.
-  meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: DAY_START_HOUR },
+  meter: { freeMinutesPerDay: 15, lastMinutes: 5, dayStartsAtHour: DAY_START_HOUR, listenStop: LISTEN_STOP },
   plans: [
     { id: 'yearly', name: 'Yearly', period: 'year', priceInr: 3999, recommended: true, note: 'Best value', storeProductIds: ['skillrx_yearly'] },
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, recommended: false, note: 'Cancel any time', storeProductIds: ['skillrx_monthly'] },
