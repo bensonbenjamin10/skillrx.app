@@ -22,13 +22,14 @@ interface Props {
  * One row of My marks (boards PenMarksPhone and KeepLook, rules 10 to 12): where the mark came from and its section,
  * then the mark itself. Words stand on the highlight's yellow; a whole thing is named by what it is, after the yellow
  * tab it wears in the note, with Rx's line for it under the name. A highlight the note no longer has is a dashed row
- * that says so. The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
+ * that says so; a typed note is "Your note · <section>" over her words (R1-158). The row opens its place in the note, unless the place is gone; "Remove" is its own control, apart from
  * the row's.
  */
 export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const t = useReaderTheme();
   const { body } = row;
-  const gone = body.kind !== 'words' && body.kind !== 'thing';
+  // A typed note is her words in the ink colour (the last branch below); one from an earlier version is dashed, as a changed mark.
+  const gone = body.kind === 'note' ? !body.fits : body.kind !== 'words' && body.kind !== 'thing';
   const openRef = useRef<ComponentRef<typeof View>>(null);
   const removeRef = useRef<ComponentRef<typeof View>>(null);
   const keys = !!lit?.keys;

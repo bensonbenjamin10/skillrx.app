@@ -133,6 +133,15 @@ describe('Typed notes (R1-24c): a doctor writes a note on a section, edits it, d
     expect((await put(a, note('h-more', 'Ask about the whole cycle.', 5, 2))).json.note.fits).toBe(true);
   });
 
+  it('6b. the toast’s Undo sends the version the note was written on: it is back as it was, still from an earlier version', async () => {
+    // The reader's Undo (R1-158 review H1): a note under the heading's old words stays "from an earlier version".
+    const d = randomUUID();
+    expect((await put(d, note('h-more', 'Written under the old heading.', 1, 1))).json.note.fits).toBe(false);
+    await put(d, { step: 2, deleted: true });
+    expect((await put(d, note('h-more', 'Written under the old heading.', 3, 1))).json).toMatchObject({ deleted: false, note: { version: 1, fits: false } });
+    await sql`delete from learning.section_notes where id = ${d}`;
+  });
+
   it('7. a note holds 200 of her notes: the next new one is NOTES_LIMIT; an Undo of a delete is never refused', async () => {
     // Scaffolding: 197 more notes written straight in (3 stand); deleted below.
     await sql`insert into learning.section_notes (id, doctor_id, topic_slug, section, text, topic_version, step, body_hash)

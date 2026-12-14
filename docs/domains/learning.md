@@ -1101,8 +1101,24 @@ other sheets do. On the web the tab in the note is a 44 px box (the web knows no
 Android, Back closes My marks. **Known limits:** a held removal is not sent if the app is killed or the browser tab
 closed while its toast is up (the toast waits while the pointer or the keyboard is on it), so the mark is there next
 time; a failure of the removal sent as the doctor leaves the note is not said; a highlight on a block type with no
-name here (a question) reads "The note has changed here". **Not built** (each comes with its own feature, and has no row or control here yet): handwriting and
-typed notes ("Your ink", "Your note", the "Note on …" field, the "Show my ink" switch), "Watch later", the doctor's own
+name here (a question) reads "The note has changed here". **Typed notes in the app (R1-158; `reader/notes/*`, `marks/NoteField.tsx`):** My marks lists her
+typed notes (`routes.notes`) among the marks, each after the marks of its section, as "Your note · <section>" over her
+words in the ink colour (the part before the first heading goes by the note's title; a note under a changed heading or
+a gone section adds "from an earlier version" and is dashed; a gone one opens nothing). The foot holds the field "Note
+on <section in view>…" with a round send (Enter sends on the web); a new note is a client uuid at step 1 on the
+section in view and the version on screen; a send again of the same words on the same section keeps its uuid, so a
+lost reply never makes a second note. Control characters other than line breaks and tabs are stripped before it goes.
+A saved note's row is scrolled to and lit once. Not kept: her words stay with "Couldn't save your note. Try again.",
+"This note can't be saved as written." (`VALIDATION_FAILED`), or the limit line at 200 (muted). The field waits until
+her notes are listed; a failed listing says "Couldn't load your typed notes." over it with Try again, and the
+highlights still show. Remove deletes at once with Undo, which sends her words on the version and section she wrote
+them on (so a note "from an earlier version" comes back as one) with the next step, back in its old place; a note whose
+delete is on its way is left out of any listing, and a Remove on a note whose Undo is on its way waits for it. 409
+`CONFLICT` or 404 reloads the list. In the note each note is a card ("Your note", grey left rule) after its section's last shown block, or at the
+head's foot when the note opens with a heading; on a phone the card runs into the mark lane as a boxed block does, and
+its words cannot be selected. Editing a note is not on the boards and not built.
+**Not built** (each comes with its own feature, and has no row or control here yet): handwriting ("Your ink", the
+"Show my ink" switch), "Watch later", the doctor's own
 highlighter of the pen (Highlight in the selection pill is built, below), My marks across notes, and the new reader
 layout the boards draw round it (one Contents button, the list that gives way).
 

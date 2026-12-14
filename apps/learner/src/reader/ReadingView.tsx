@@ -143,7 +143,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const openPlace = useCallback((anchor: RxAnchor) => void dispatcher.dispatch({ name: 'reader.open', input: { anchor } }, { by: 'doctor' }), [dispatcher]);
   // My marks, Ask Rx and the explanation share the side panel: opening one takes it, and Ask Rx, kept meanwhile, has it back after.
   const toasts = useNoteToasts();
-  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
+  const myMarks = useMyMarks({ rx: wide.rx, mine, blocks, every: topic.blocks, sections, toasts, go: openPlace, onReload, note: { slug, version: topic.version.number, title: topic.topic.title, at }, onOpen: (beside) => void (beside && (current && keepInView(current), setExplaining(null))) });
   const { close: closeMarks } = myMarks;
   const onRxOpen = useCallback(
     (block: string, beside: boolean) => {
@@ -260,7 +260,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
         </>
       }
     >
-      <NoteContexts door={myMarks.door} select={rx.select} links={concepts.links}>
+      <NoteContexts door={myMarks.door} select={rx.select} links={concepts.links} notes={myMarks.places}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <NoteTop
         title={topic.topic.title}
