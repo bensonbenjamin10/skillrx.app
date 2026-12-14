@@ -1,4 +1,4 @@
-import { font, type } from '@skillrx/tokens';
+import { font, stage, type } from '@skillrx/tokens';
 import { StyleSheet, Text } from 'react-native';
 
 /**
@@ -14,6 +14,6 @@ export function CueChip({ part, youtube }: { part: string; youtube: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  chip: { position: 'absolute', left: 10, top: 10, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 8, overflow: 'hidden', backgroundColor: 'rgba(15,27,45,0.78)', color: '#FFFFFF', fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
+  chip: { position: 'absolute', left: 10, top: 10, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 8, overflow: 'hidden', backgroundColor: stage.chip, color: stage.onStage, fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
   tube: { top: 36 },
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
+import { beginsAtStart, blockAtLine, blockTop, isDoctorsScroll, laterOf, markLine, playerOffset, READ_LINE, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const ids = ['a', 'b', 'c', 'd'];
 const heights = new Map([
@@ -115,5 +115,16 @@ describe('wholeOffset: where the page goes when Rx shows a whole thing (board Rx
 
   it('the view not measured yet: it goes to the block', () => {
     expect(wholeOffset(0, 0, 500, 100, 5)).toBe(465);
+  });
+});
+
+describe('a play link brings its video into view (R1-159, review U1)', () => {
+  it('does not move when the player is already wholly in view, so the link and its chip stay seen', () => {
+    expect(playerOffset(0, 844, 233, 197)).toBeNull();
+  });
+  it('otherwise keeps about two lines of the note above the player', () => {
+    expect(playerOffset(0, 844, 900, 197)).toBe(828);
+    expect(playerOffset(1000, 844, 900, 197)).toBe(828);
+    expect(playerOffset(0, 0, 40, 197)).toBe(0);
   });
 });

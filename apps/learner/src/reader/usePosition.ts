@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { isMeterLimit } from '../meter/model';
 import { useSession } from '../session/context';
-import { blockAtLine, blockTop, isDoctorsScroll, markLine, restoreOffset, revealOffset, wholeOffset } from './position';
+import { blockAtLine, blockTop, isDoctorsScroll, markLine, playerOffset, restoreOffset, revealOffset, wholeOffset } from './position';
 
 const SAVE_AFTER_MS = 1500;
 
@@ -261,6 +261,20 @@ export function usePosition(
     scroller.measureInWindow((_x, _y, _width, h) => show(h > 0 ? (view.current = h) : view.current));
   }, []);
 
+  /**
+   * A play link plays a video block (review U1): its player (`height`, the block's top) comes into view only when it is
+   * not already wholly in view, and then with a little of the note above it, so the link's "Playing" chip is seen.
+   */
+  const showPlayer = useCallback((id: string, height: number) => {
+    const top = blockTop(blockIds, heights.current, id);
+    if (top === undefined || base.current === null) return;
+    const to = playerOffset(y.current, view.current, base.current + top, height);
+    if (to === null) return;
+    moved.current = true;
+    anchor.current = null;
+    scrollRef.current?.scrollTo({ y: to, animated: true });
+  }, [blockIds]);
+
   /** The height of the view the note scrolls in, known before the first scroll. */
   const onViewHeight = useCallback((height: number) => void (view.current = height), []);
 
@@ -279,5 +293,5 @@ export function usePosition(
   }, [blockIds]);
 
   here.current = current;
-  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, scrollY, showWhole, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
+  return { scrollRef, current, furthest, onScroll, onBlockLayout, onTopLayout, scrollTo, scrollToY, scrollBy, scrollY, showWhole, showPlayer, onViewHeight, revealEnd, keepInView, saveAt, saveHere };
 }

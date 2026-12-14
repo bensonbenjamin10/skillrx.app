@@ -14,6 +14,14 @@ export interface PlayerProps {
   onError: () => void;
   /** The stream began to play, or stopped playing (paused, or at its part's end). YouTube's own player does not say. */
   onPlaying?: (on: boolean) => void;
+  /**
+   * A part only (R1-159): the time the player is at, in its own clock (a YouTube part's player counts the lecture's
+   * seconds), and that it ended. A whole video is not asked, so it plays as it always has.
+   */
+  onTime?: (playerSec: number) => void;
+  onEnd?: () => void;
+  /** A clip on the web: its T key opens or closes the transcript (board ClipWeb's hint row). */
+  onTranscript?: () => void;
 }
 
 /**

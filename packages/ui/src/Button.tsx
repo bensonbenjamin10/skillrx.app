@@ -1,5 +1,5 @@
 import { color, font, space, touchTarget, type } from '@skillrx/tokens';
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { APP_BUTTON_COLORS, BUTTON_SIZE, CHIP_PADDING, defaultSize, disabledLook, fillsWidth, labelColor, type ButtonColors, type ButtonSize, type ButtonVariant } from './buttons';
 import { spaceKey } from './spaceKey';
@@ -34,13 +34,15 @@ export interface ButtonProps {
   /** For a button that opens and closes something in place ("Show" / "Hide"): whether it is open now. */
   expanded?: boolean;
   testID?: string;
+  /** The button itself, to move focus to it (a card that replaces what had focus, such as a video's end card). */
+  ref?: Ref<ComponentRef<typeof Pressable>>;
 }
 
 /**
  * The one button family (see `buttons.ts`): primary, secondary, link, onDark and chip, at lg or md. Main actions fill
  * the width they are given; a screen never sizes one by its words. Always at least a 44pt target.
  */
-export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, expanded, testID }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', size, disabled, busy, selected, hint, icon, colors, compact, style, destructive, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, expanded, testID, ref }: ButtonProps) {
   const c = { ...APP_BUTTON_COLORS, ...colors };
   const s = BUTTON_SIZE[variant === 'chip' ? 'md' : (size ?? defaultSize(variant))];
   // Disabled (not busy: a busy button keeps its look and shows a spinner) is a neutral fill, never a faded colour.
@@ -64,6 +66,7 @@ export function Button({ label, onPress, variant = 'primary', size, disabled, bu
           : {};
   return (
     <Pressable
+      ref={ref}
       accessibilityRole={accessibilityRole}
       accessibilityState={state}
       {...(expanded === undefined ? null : { 'aria-expanded': expanded })}

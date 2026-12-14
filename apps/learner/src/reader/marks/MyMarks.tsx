@@ -1,6 +1,6 @@
 import { font, radius, type } from '@skillrx/tokens';
 import { Button, CloseButton, Skeleton, type Bone } from '@skillrx/ui';
-import { useEffect, useRef, type ComponentRef, type RefObject } from 'react';
+import { useEffect, useRef, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NoteToast, type NoteToastLine } from '../NoteToast';
 import type { HighlightsStatus } from '../rx/useHighlights';
@@ -27,6 +27,8 @@ export interface MyMarksProps {
   /** The note was republished while it was open: loads it again. */
   onReload: () => void;
   onClose: () => void;
+  /** The typed-note field ("Note on …", R1-158), above the privacy line. */
+  field?: ReactNode;
   /** The title, for whoever moves a screen reader to it as My marks opens (the drawer). */
   titleRef?: RefObject<ComponentRef<typeof Text> | null>;
 }
@@ -42,9 +44,10 @@ const PAD = { panel: 20, drawer: 20, sheet: 0 } as const;
  * the open note, in the note's order, each with Remove. One surface in three frames: beside the note on a tablet on
  * its side and the web, a drawer from the right on a tablet held upright, the sheet on a phone. The toast that answers
  * a Remove stands over the foot of the list, where the doctor is looking. What is not built yet has no row here and no
- * control: handwriting, typed notes and "Watch later" come with the pen and the player.
+ * control: handwriting and "Watch later" come with the pen and the player. Typed notes are rows among the marks, and the
+ * foot holds the field that writes one (R1-158).
  */
-export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, titleRef }: MyMarksProps) {
+export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, onRemove, onRetry, onReload, onClose, field, titleRef }: MyMarksProps) {
   const t = useReaderTheme();
   const pad = PAD[frame];
   const edge = { borderColor: t.sheetBorder };
@@ -98,7 +101,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
         ) : status === 'stale' ? (
           said('This note was updated', 'Load the new note to see your marks in it.', { label: 'Reload', onPress: onReload })
         ) : rows.length === 0 ? (
-          said('No marks in this note yet', 'Highlights and what you keep from Rx collect here.')
+          said('No marks in this note yet', 'Highlights, typed notes and what you keep from Rx collect here.')
         ) : (
           rows.map((r) => (
             <View key={r.id} onLayout={(e) => spans.current.set(r.id, { y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
@@ -112,6 +115,7 @@ export function MyMarks({ frame, rows, status, lit, toast, onToastDone, onOpen, 
         <NoteToast line={toast} onDone={onToastDone} style={[styles.toastWide, toast?.kind === 'toast' && t.float === t.sheet ? { backgroundColor: t.control } : null]} />
       </View>
       <View style={[styles.foot, edge, { paddingHorizontal: pad }, frame === 'sheet' ? null : styles.footBeside]}>
+        {field}
         <Text style={[styles.privacy, { color: t.muted }]}>Only you see your marks. Rx reads them only when you ask.</Text>
       </View>
     </View>
@@ -143,7 +147,7 @@ const styles = StyleSheet.create({
   // Over the foot of the list, clear of the privacy line: it takes no room when nothing shows.
   toast: { marginTop: -60, minHeight: 60, justifyContent: 'flex-end', paddingBottom: 12 },
   toastWide: { alignSelf: 'stretch' },
-  foot: { borderTopWidth: 1, paddingTop: 12 },
+  foot: { borderTopWidth: 1, paddingTop: 12, gap: 10 },
   footBeside: { paddingBottom: 16 },
   privacy: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
 });
