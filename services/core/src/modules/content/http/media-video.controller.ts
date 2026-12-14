@@ -1,5 +1,5 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
-import { routes } from '@skillrx/contracts';
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { routes, VideoPosterQuery } from '@skillrx/contracts';
 import { parseBody, parseParams } from '../../../platform/contract';
 import { AuthGuard, CurrentDoctor } from '../../identity';
 import { VideoService } from '../service/video.service';
@@ -23,9 +23,10 @@ export class MediaVideoController {
   }
 
   @Get(r.videoPoster.path)
-  async poster(@CurrentDoctor() doctorId: string, @Param() params: unknown) {
+  async poster(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Query() query: unknown) {
     const p = parseParams(r.videoPoster.params, params);
-    return r.videoPoster.response.parse(await this.videos.poster(p.topic, p.id, doctorId));
+    const parts = parseBody(VideoPosterQuery, query ?? {}).parts === '1';
+    return r.videoPoster.response.parse(await this.videos.poster(p.topic, p.id, doctorId, new Date(), parts));
   }
 
   @Get(r.transcript.path)

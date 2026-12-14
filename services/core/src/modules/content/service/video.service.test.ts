@@ -26,6 +26,16 @@ class FakeLibrary implements MediaLibrary {
     const r = this.rows.get(id);
     if (r?.status === 'processing') this.rows.set(id, { ...r, status: 'ready' });
   }
+  async markUnavailable(id: string) {
+    const r = this.rows.get(id);
+    if (r?.status === 'processing') this.rows.set(id, { ...r, status: 'unavailable' });
+  }
+  async recut(id: string, failedRef: string, ref: string) {
+    const r = this.rows.get(id);
+    if (r?.status !== 'unavailable' || r.providerRef !== failedRef) return false;
+    this.rows.set(id, { ...r, status: 'processing', providerRef: ref });
+    return true;
+  }
   async list() { return [...this.rows.values()]; }
   async heldPictures() { return []; }
   async heldVideos() { return []; }
@@ -34,7 +44,18 @@ class FakeLibrary implements MediaLibrary {
 /** A Stream-like host whose answers a test sets. */
 class FakeHost implements VideoHost {
   readonly provider = 'cloudflare-stream' as const;
-  facts$: { durationSec: number | null; ready: boolean; publicPlayback: boolean } | VideoHostFailure = { durationSec: 600, ready: true, publicPlayback: false };
+  facts$: { durationSec: number | null; ready: boolean; publicPlayback: boolean; failed?: boolean } | VideoHostFailure = { durationSec: 600, ready: true, publicPlayback: false };
+  cuts: Array<{ ref: string; part: { from: number; to: number }; name: string }> = [];
+  named = new Map<string, string>();
+  removed: string[] = [];
+  async clip(ref: string, part: { from: number; to: number }, name: string) {
+    const uid = String(this.cuts.length + 1).padStart(32, 'c');
+    this.cuts.push({ ref, part, name });
+    this.named.set(name, uid);
+    return { ref: uid };
+  }
+  async findClip(name: string) { return this.named.get(name) ?? null; }
+  async remove(ref: string) { this.removed.push(ref); }
   async facts() {
     if (this.facts$ instanceof VideoHostFailure) throw this.facts$;
     return this.facts$;
@@ -162,7 +183,116 @@ describe('VideoService.poster', () => {
     const s = svc();
     const t0 = new Date('2026-12-12T12:00:00Z');
     for (let i = 0; i < 60; i++) await s.play('ie', 'mr-murmur', {}, actor.doctorId, t0);
-    expect(await s.poster('ie', 'mr-murmur', actor.doctorId, t0)).toEqual({ id: 'mr-murmur', poster: 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg' });
+    expect(await s.poster('ie', 'mr-murmur', actor.doctorId, t0)).toEqual({ id: 'mr-murmur', poster: 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg', part: null });
     await expect(s.poster('nope', 'mr-murmur', actor.doctorId, t0)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+});
+
+describe('VideoService, a part of a lecture (R1-105)', () => {
+  const lecture = { ...body, durationSec: 2880 } as const;
+  const ytPart = { provider: 'youtube', title: 'MR murmur, the part', durationSec: 68, transcript, captions: true, source: yt, part: { of: 'lecture', from: 760, to: 828 } } as const;
+  const streamLecture = { ...streamBody, durationSec: 2880 } as const;
+  const streamPart = { ...ytPart, provider: 'cloudflare-stream', source: own, part: { of: 'lecture-s', from: 760, to: 828 } } as const;
+
+  it('imports a YouTube part under its own id, on the lecture id, ready, with where it sits', async () => {
+    await svc().importVideo('lecture', lecture, actor);
+    const m = await svc().importVideo('mr-part', ytPart, actor);
+    expect(m).toMatchObject({ status: 'ready', provider: 'youtube', providerRef: 'abcdefghijk', durationSec: 68, part: { of: 'lecture', from: 760, to: 828, sourceSec: 2880 } });
+    expect((await svc().importVideo('mr-part', ytPart, actor)).sha256).toBe(m.sha256);
+    await expect(svc().importVideo('mr-part-2', ytPart, actor)).rejects.toMatchObject({ code: 'CONFLICT' });
+  });
+  it('refuses a part of nothing, of a part, past the end, of another length or source, or on another host', async () => {
+    await expect(svc().importVideo('p', ytPart, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await svc().importVideo('lecture', lecture, actor);
+    await svc().importVideo('mr-part', ytPart, actor);
+    await expect(svc().importVideo('p', { ...ytPart, part: { of: 'mr-part', from: 0, to: 10 }, durationSec: 10 }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().importVideo('p', { ...ytPart, part: { of: 'lecture', from: 2870, to: 2900 }, durationSec: 30 }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().importVideo('p', { ...ytPart, durationSec: 70 }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().importVideo('p', { ...ytPart, transcript: transcript + ' Other.', source: { ...yt, credit: 'Someone else' } }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    await expect(svc().importVideo('p', { ...ytPart, provider: 'cloudflare-stream', source: own }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+  });
+  it('cuts a Stream part once, after the transcript is kept, and adopts its cut on a retry after a lost reply', async () => {
+    stream.facts$ = { durationSec: 2880, ready: true, publicPlayback: false };
+    await svc().importVideo('lecture-s', streamLecture, actor);
+    stream.facts$ = { durationSec: 68, ready: false, publicPlayback: false };
+    const m = await svc().importVideo('lp-part', streamPart, actor);
+    expect(m).toMatchObject({ status: 'processing', providerRef: stream.named.values().next().value, part: { of: 'lecture-s', from: 760, to: 828, sourceSec: 2880 } });
+    expect(stream.cuts).toEqual([{ ref: 'a'.repeat(32), part: { from: 760, to: 828 }, name: expect.stringMatching(/^skillrx:lp-part:[0-9a-f]{16}$/) }]);
+    library.rows.delete('lp-part'); // the reply was lost before the row: the retry finds the cut by its name
+    expect((await svc().importVideo('lp-part', streamPart, actor)).providerRef).toBe(m.providerRef);
+    expect(stream.cuts).toHaveLength(1);
+  });
+  it('check_video: ready once the host measures our length, unavailable when it gave up, else as it is', async () => {
+    stream.facts$ = { durationSec: 2880, ready: true, publicPlayback: false };
+    await svc().importVideo('lecture-s', streamLecture, actor);
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false };
+    await svc().importVideo('lp-part', streamPart, actor);
+    expect((await svc().check('lp-part')).status).toBe('processing');
+    stream.facts$ = { durationSec: 75, ready: true, publicPlayback: false };
+    await expect(svc().check('lp-part')).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    stream.facts$ = { durationSec: 69, ready: true, publicPlayback: false };
+    expect((await svc().check('lp-part')).status).toBe('ready');
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false };
+    await svc().importVideo('lp-part-2', { ...streamPart, part: { of: 'lecture-s', from: 0, to: 68 } }, actor);
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false, failed: true };
+    expect((await svc().check('lp-part-2')).status).toBe('unavailable');
+  });
+  it('plays a YouTube part inside its range in the lecture, and refuses an app that does not know parts', async () => {
+    await svc().importVideo('lecture', lecture, actor);
+    inNote(await svc().importVideo('mr-part', ytPart, actor));
+    await expect(svc().play('ie', 'mr-part', {}, actor.doctorId)).rejects.toMatchObject({ code: 'VIDEO_NEEDS_UPDATE' });
+    await expect(svc().poster('ie', 'mr-part', actor.doctorId)).rejects.toMatchObject({ code: 'VIDEO_NEEDS_UPDATE' });
+    const at = async (r: { start?: number; end?: number }) => {
+      const g = await svc().play('ie', 'mr-part', { ...r, parts: true }, actor.doctorId);
+      if (g.play.kind !== 'youtube') throw new Error('expected youtube');
+      const q = new URL(g.play.embedUrl).searchParams;
+      return { start: g.start, end: g.end, host: [Number(q.get('start')), Number(q.get('end'))], part: g.part };
+    };
+    expect(await at({})).toEqual({ start: null, end: null, host: [760, 828], part: { from: 760, to: 828, sourceSec: 2880 } });
+    expect(await at({ start: 12, end: 40 })).toMatchObject({ start: 12, end: 40, host: [772, 800] });
+    expect((await at({ start: 60, end: 999 })).host).toEqual([820, 828]);
+    await expect(svc().play('ie', 'mr-part', { start: 68, parts: true }, actor.doctorId)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    expect(await svc().poster('ie', 'mr-part', actor.doctorId, new Date(), true)).toMatchObject({ part: { from: 760, to: 828, sourceSec: 2880 } });
+  });
+  it('cuts again a Stream part whose cut failed to encode, under its own name; check_video sees it unavailable', async () => {
+    stream.facts$ = { durationSec: 2880, ready: true, publicPlayback: false };
+    await svc().importVideo('lecture-s', streamLecture, actor);
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false, failed: true };
+    const first = await svc().importVideo('lp-part', streamPart, actor);
+    expect((await svc().check('lp-part')).status).toBe('unavailable');
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false };
+    const again = await svc().importVideo('lp-part', streamPart, actor);
+    expect(again).toMatchObject({ status: 'processing', sha256: first.sha256 });
+    expect(again.providerRef).not.toBe(first.providerRef);
+    expect(stream.cuts.map((c) => c.name)).toEqual([expect.stringMatching(/^skillrx:lp-part:[0-9a-f]{16}$/), expect.stringMatching(/^skillrx:lp-part:[0-9a-f]{16}:after-/)]);
+    expect((await svc().importVideo('lp-part', streamPart, actor)).providerRef).toBe(again.providerRef);
+    expect(stream.cuts).toHaveLength(2);
+  });
+  it('deletes its own cut when another import of the same part won the race, and answers the winner', async () => {
+    stream.facts$ = { durationSec: 2880, ready: true, publicPlayback: false };
+    await svc().importVideo('lecture-s', streamLecture, actor);
+    stream.facts$ = { durationSec: null, ready: false, publicPlayback: false };
+    const real = library.create.bind(library);
+    library.create = async (r, a, now) => {
+      await real({ ...r, providerRef: 'f'.repeat(32) }, a, now); // the other import landed first, with its own cut
+      return false;
+    };
+    const m = await svc().importVideo('lp-part', streamPart, actor);
+    expect(m.providerRef).toBe('f'.repeat(32));
+    expect(stream.removed).toEqual([stream.named.values().next().value]);
+  });
+  it('answers a retry before checking the lecture again', async () => {
+    await svc().importVideo('lecture', lecture, actor);
+    const m = await svc().importVideo('mr-part', ytPart, actor);
+    library.rows.delete('lecture');
+    expect((await svc().importVideo('mr-part', ytPart, actor)).sha256).toBe(m.sha256);
+  });
+  it('plays a Stream part from its own start, to any app', async () => {
+    stream.facts$ = { durationSec: 2880, ready: true, publicPlayback: false };
+    await svc().importVideo('lecture-s', streamLecture, actor);
+    stream.facts$ = { durationSec: 68, ready: true, publicPlayback: false };
+    inNote(await svc().importVideo('lp-part', streamPart, actor));
+    const g = await svc().play('ie', 'lp-part', { start: 5 }, actor.doctorId);
+    expect(g).toMatchObject({ start: 5, play: { kind: 'hls' }, part: { from: 760, to: 828, sourceSec: 2880 } });
   });
 });

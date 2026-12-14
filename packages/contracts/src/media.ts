@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Sha256 } from './content-blocks';
 import { MediaSource } from './content-media';
-import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoPoster, VideoTranscript } from './media-video';
+import { ImportVideoBody, NoteVideoParams, PlayVideoBody, VIDEO_PROVIDERS, VideoGrant, VideoIdParams, VideoPart, VideoPoster, VideoPosterQuery, VideoTranscript } from './media-video';
 import { route } from './route';
 
 /**
@@ -91,6 +91,8 @@ export const AdminMedia = z.object({
   /** A video's title and length; null for a picture. */
   title: z.string().nullable(),
   durationSec: z.number().int().nullable(),
+  /** A part of another library video (R1-105): that video's id, where the part sits in it, and its length. */
+  part: VideoPart.extend({ of: z.string() }).nullable().optional(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
@@ -104,7 +106,7 @@ export const AdminMediaList = z.object({ media: z.array(AdminMedia) });
 export const HeldPicturesBody = z.object({ sha256: z.array(Sha256).max(64) }).strict();
 export const HeldPicturesResponse = z.object({
   held: z.array(z.object({ sha256: Sha256, width: z.number().int(), height: z.number().int(), licence: z.string(), agreement: z.string().optional(), credit: z.string(), tabletBytes: z.number().int() })),
-  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing', 'unavailable']), durationSec: z.number().int(), licence: z.string(), agreement: z.string().optional(), credit: z.string() })).default([]),
+  videos: z.array(z.object({ id: z.string(), sha256: Sha256, status: z.enum(['ready', 'processing', 'unavailable']), durationSec: z.number().int(), licence: z.string(), agreement: z.string().optional(), credit: z.string(), provider: z.enum(VIDEO_PROVIDERS).optional(), part: VideoPart.nullable().optional() })).default([]),
 });
 
 /** An import body may carry 8 MB as base64 (about 10.7 MiB) plus the source. */
@@ -118,7 +120,9 @@ export const mediaRoutes = {
   get: route({ method: 'GET', path: `${admin}/:id`, params: MediaIdParams, response: AdminMedia, admin: true }),
   held: route({ method: 'POST', path: `${admin}/held`, body: HeldPicturesBody, response: HeldPicturesResponse, admin: true }),
   importVideo: route({ method: 'PUT', path: `${admin}/videos/:id`, params: VideoIdParams, body: ImportVideoBody, response: AdminMedia, admin: true, bodyLimit: MEDIA_IMPORT_BODY_LIMIT }),
+  /** Ask the host again about a video still being prepared (a Stream cut): ready, unavailable, or as it is. */
+  checkVideo: route({ method: 'POST', path: `${admin}/videos/:id/check`, params: VideoIdParams, response: AdminMedia, admin: true }),
   playVideo: route({ method: 'POST', path: '/v1/topics/:topic/videos/:id/play', params: NoteVideoParams, body: PlayVideoBody, response: VideoGrant, auth: true }),
   transcript: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/transcript', params: NoteVideoParams, response: VideoTranscript, auth: true }),
-  videoPoster: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/poster', params: NoteVideoParams, response: VideoPoster, auth: true }),
+  videoPoster: route({ method: 'GET', path: '/v1/topics/:topic/videos/:id/poster', params: NoteVideoParams, query: VideoPosterQuery, response: VideoPoster, auth: true }),
 } as const;

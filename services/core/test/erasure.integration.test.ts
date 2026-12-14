@@ -138,7 +138,7 @@ const TABLES: Record<string, Entry> = {
     'id topic_id version status schema_version document content_hash source_book_slug source_book_title source_book_short_label source_edition source_chapter_number source_chapter_title source_page_from source_page_to drafting_model drafted_at review_model meta outline checks edited_by signed_off_by self_reviewed reviewer_display sign_off_note signed_off_at withdrawn_at withdraw_reason created_at updated_at',
   ),
   'content.audit': stays('staff', "the content audit trail: an admin's acts on a note or a file (`actor_id`)", 'id at actor_id action target version detail trace_id'),
-  'content.media': stays('staff', 'who added a picture or a video (`created_by`)', 'id kind status sha256 width height bytes content_type variants provenance provider provider_ref title duration_sec created_by created_at updated_at'),
+  'content.media': stays('staff', 'who added a picture or a video (`created_by`)', 'id kind status sha256 width height bytes content_type variants provenance provider provider_ref title duration_sec part_of part_from part_to source_duration_sec created_by created_at updated_at'),
   'content.search_passages': stays(
     'none',
     'the search index of the notes',

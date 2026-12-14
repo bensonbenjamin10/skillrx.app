@@ -62,6 +62,11 @@ export const ErrorCode = z.enum([
    */
   'VIDEO_NOT_READY',
   /**
+   * A part of a YouTube lecture asked for by an app that does not know parts (R1-105): it would play the lecture from
+   * its start. Nothing played. The screen says: "Update the app to play this clip."
+   */
+  'VIDEO_NEEDS_UPDATE',
+  /**
    * Delete my account, asked by an account that holds the admin role now. Nothing changed. The screen says: "An admin
    * account cannot be deleted here. Ask the SkillRx team to remove its admin role first."
    */

@@ -36,7 +36,7 @@ export const INK_NOT_DRAWN: ReadonlySet<string> = new Set([
   'audioStandsAlone', 'minutes', 'reason', 'teaches', 'wants', 'brief', 'alt', 'longDescription', 'source', 'asset', 'video',
   'durationSec', 'chapters', 'labels', 'x', 'y', 'detail', 'kind', 'intro', 'case', 'fallback', 'hint', 'answer', 'options',
   'bins', 'bin', 'adds', 'why', 'right', 'width', 'height', 'sha256', 'origin', 'author', 'credit', 'licence', 'agreement',
-  'redrawnFrom', 'retrievedAt', 'stated',
+  'redrawnFrom', 'retrievedAt', 'stated', 'sourceSec',
 ]);
 
 type Questions = Pick<TopicDocument, 'questions'>;
