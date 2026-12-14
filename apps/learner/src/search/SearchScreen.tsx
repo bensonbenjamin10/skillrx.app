@@ -61,7 +61,7 @@ export function SearchScreen() {
   const now = rxWords(search, answered);
   if (now !== answered) setAnswered(now);
   const rx = useSearchRx(now);
-  const askedOnArrival = useAskOnArrival(rx, handed, query, search);
+  const onArrival = useAskOnArrival(rx, handed, query, search);
   const asking = rx.layer === 'open';
   const followUp = useRef<ComponentRef<typeof Pressable>>(null);
   const toSource: Parameters<typeof SearchRxCard>[0]['onSource'] = (src) => router.push({ pathname: '/topic/[slug]', params: { slug: src.topic.slug, at: src.block } });
@@ -250,7 +250,7 @@ export function SearchScreen() {
               field.current?.focus();
             }}
             onScope={setScope}
-            card={<SearchRxCard rx={rx} online={online} onSource={toSource} announce={askedOnArrival !== null && askedOnArrival === rx.thread.query} />}
+            card={<SearchRxCard rx={rx} online={online} onSource={toSource} announce={onArrival.asked !== null && onArrival.asked === rx.thread.query} onAnnounced={onArrival.spend} />}
             last={follows ? <FollowUpRow ref={followUp} lit={asking && two} open={asking} onPress={rx.open} onFocus={() => setOnFollow(true)} onBlur={() => setOnFollow(false)} /> : null}
           />
         )}

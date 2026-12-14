@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { useSearchRx } from '../reader/rx/search';
 import { arrival } from './arrival';
 import type { Handed } from './handoff';
@@ -9,9 +9,10 @@ import { rxWords } from './model';
  * Find's "Ask Rx about …" opened Search: Rx is asked once, as that tap would, when `arrival` says so; otherwise the tap
  * is let go. Called after `useSearchRx` in the same component, so its effect that starts a new search's thread has
  * already run when this one asks (the ask's turn is kept, not reset). Returns the words Rx was asked about on arrival
- * (null until then, or never): Search's slot speaks and takes the keyboard for that search only, as if she had tapped it.
+ * (`asked`, null until then, or never) and `spend`: Search's slot speaks and takes the keyboard once for that ask, as if
+ * she had tapped it, then spends it, so the same words searched again later, or the slot drawn again, say nothing.
  */
-export function useAskOnArrival(rx: ReturnType<typeof useSearchRx>, handed: Handed, typed: string, search: SearchState): string | null {
+export function useAskOnArrival(rx: ReturnType<typeof useSearchRx>, handed: Handed, typed: string, search: SearchState): { asked: string | null; spend: () => void } {
   const done = useRef(!handed.ask);
   const [asked, setAsked] = useState<string | null>(null);
   useEffect(() => {
@@ -31,5 +32,6 @@ export function useAskOnArrival(rx: ReturnType<typeof useSearchRx>, handed: Hand
     rx.start();
     setAsked(rx.thread.query);
   }, [rx, handed, typed, search]);
-  return asked;
+  const spend = useCallback(() => setAsked(null), []);
+  return { asked, spend };
 }
