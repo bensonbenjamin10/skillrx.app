@@ -5,13 +5,14 @@ import { useReaderTheme } from '../theme';
 
 /**
  * Rx reading (board Rx2ReadingPhone): "Reading your note…" and the sections it reads, ticked off one after another
- * (`done` of them so far). The ticks, not motion, carry the state where the doctor asked for less motion.
+ * (`done` of them so far). The ticks, not motion, carry the state where the doctor asked for less motion. `notes`: asked
+ * of all her notes (from Search): "Reading your notes…", and each section with its note's name (board AskSearchStates).
  */
-export function RxReadingList({ reading, done }: { reading: readonly RxReading[]; done: number }) {
+export function RxReadingList({ reading, done, notes = false }: { reading: readonly RxReading[]; done: number; notes?: boolean }) {
   const t = useReaderTheme();
   return (
     <View style={styles.wrap}>
-      <Text style={[styles.title, { color: t.ink }]}>Reading your note…</Text>
+      <Text style={[styles.title, { color: t.ink }]}>{notes ? 'Reading your notes…' : 'Reading your note…'}</Text>
       {reading.map((r, i) => {
         const on = i < done;
         return (
@@ -21,7 +22,7 @@ export function RxReadingList({ reading, done }: { reading: readonly RxReading[]
             </View>
             <Text style={[styles.text, { color: on ? t.ink : t.muted }]}>
               <Text style={styles.section}>{r.section}</Text>
-              {` · ${r.what}`}
+              {` · ${notes ? r.topic.title : r.what}`}
             </Text>
           </View>
         );
