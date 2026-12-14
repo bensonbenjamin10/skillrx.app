@@ -317,5 +317,27 @@ describe('a case’s reveal is never said before the doctor’s turn (review H2)
       vi.useRealTimers();
     }
   });
-});
 
+  it('resumes from a stored place (R1-162), tells the end of the last section, and says where the line is', async () => {
+    const onEnd = vi.fn();
+    const r = rig({ onEnd });
+    r.engine.start(IDS, 'a', { sectionId: 'h', sentenceId: 'p:1' });
+    await flush();
+    expect(r.log).toEqual(['load https://api/media/listen/h.mp3?p=pass @1.5 x1']);
+    r.ev().playing(true);
+    r.ev().time(1.6);
+    expect(r.engine.place()).toEqual({ sectionId: 'h', sentenceId: 'p:1', voice: 'standard' });
+    expect(r.engine.manifest()?.slug).toBe('fuo');
+    r.done.add('q');
+    r.ev().ended();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(r.engine.get().phase).toBe('off');
+  });
+
+  it('starts from the block in view when the stored section is not recorded', async () => {
+    const r = rig();
+    r.engine.start(IDS, 'a', { sectionId: 'gone', sentenceId: null });
+    await flush();
+    expect(r.log).toEqual(['load https://api/media/listen/open.mp3?p=pass @0 x1']);
+  });
+});

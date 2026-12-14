@@ -877,7 +877,7 @@ on the device until the server answers; and shows the server's verdict and the e
 offered once `misses` on a question reaches two.
 
 **Listen in the reader** (R1-161, app part 1 of R1-25; boards Listen*, D-50; `apps/learner/src/reader/listen/`). Off
-unless the build sets `EXPO_PUBLIC_LISTEN=1` (staging; production waits for P4's app side). The reader bar's Listen
+unless the build sets `EXPO_PUBLIC_LISTEN=1` (staging; production once R1-162 merges and P2b's gate passes). The reader bar's Listen
 (Listen · Contents · Aa) starts at the first sentence of the first block whose top is in the reading area, never at a
 section the doctor scrolled past; a section in view that is not recorded passes on to the next recorded one ("This part
 isn't recorded yet" when none is). It reads content's manifest (`GET /v1/topics/:slug/listen`, again when the note's
@@ -888,10 +888,29 @@ check the voice pauses and the check is answered on screen as ever (spoken answe
 `reveal` on the manifest's sentence) is never said before the doctor's turn: the voice waits just before it until its
 question is answered (the voice then goes on by itself) or play is pressed; no time update and no ±15 s crosses an open
 reveal, and a skip back into one lands at its start. When the voice says a reveal, "What happened next" opens on screen.
-Rx's strip taking the phone's foot pauses the voice (one voice at a time). Nothing new is recorded in learning yet:
-listening counts through the reading beat until the app sends billing's listen beat (P4's server side is on main), the
-voice stops at the meter's block stop, and the listen place (resume) comes with P5. Ask on the player opens Ask Rx on the
+Rx's strip taking the phone's foot pauses the voice (one voice at a time). Ask on the player opens Ask Rx on the
 sentence just read, with its `RxAnchor`.
+
+**Listen in the reader, part 2** (R1-162; boards ListenCheck*, ListenStates2, D-50). *The meter:* while the voice
+plays, the reader's beats are billing's `listen` beats at the block being said, by the clock with no "moved lately"
+rule (`meter/beat.ts`); the seconds of one kind go as their own beat before the other kind counts. When the topic
+meter's `warnInSeconds` is 0, Rx says "five minutes left" once a reading day (the phrases file's `fiveLeft` when it is
+recorded; the bar's line "You have five minutes of free reading left today." always; the day is kept on the device).
+At the limit the voice stops where the server's `listenStop` says (`listen/stop.ts`: the end of the block, or of its
+section), says `limit` when recorded, and Listen ends on its limit card (Back to Today | See plans); the page following
+the voice does not open the plans meanwhile. *Checks:* at a quick check the bar becomes the check's bar (Rx's line ·
+Skip · Show answer · Stop listening); Rx reads the question's own file (`stem`) when it is recorded. A tap answers it
+as in reading (Sure / Guess). A spoken answer would be said back (`confirm.<key>`, "B, colonoscopy?" · Yes | Not what I
+said; two misses and the question waits in the note) and sent as `source: voice`, `confidence: unasked`; **no speech
+recogniser is installed**, so the recogniser port (`listen/speech/port.ts`) is bound to the "not available" adapter
+and every check is answered by tap ("Tap your answer. I'll wait."). After an answer Rx says `right` or `wrong.<key>`
+and reads on. Show answer shows the right option in the bar, records nothing, and waits for play. *Resume:* the place is
+saved (`PUT …/listen-place`) at each section change, about every 30 s, on pause, stop and background, with `finished`
+at the end of the last section; the note's top offers "Resume listening from <section>" from `state.listening`, and a
+tap listens on from that sentence (its section's first when the sentence is gone). *The end:* "That's the note", the
+minutes listened (the device's count, v2 L8) and the checks right of the checks the voice asked, Back to Today | Finish
+topic (the finish accepts the listen place). Not yet: the lock screen and screen-off play, a recogniser, Watch later (P6),
+Today's resume line (P7), the "spoken" label and "Heard" mark on the question card.
 
 **A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
 phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot

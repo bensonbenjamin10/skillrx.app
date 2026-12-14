@@ -3,11 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { newAttemptId } from '../reader/model';
 import { useSession } from '../session/context';
+import { beatMode } from './beat';
 
-/** A beat goes after this much active reading. */
+/** A beat goes after this much active reading or listening. */
 const BEAT_SECONDS = 30;
-/** Reading counts only while the doctor moved the note this recently (a phone left open on a page counts nothing). */
-const IDLE_MS = 2 * 60_000;
+type Mode = 'read' | 'listen';
 
 const inFront = (): boolean =>
   Platform.OS === 'web' && typeof document !== 'undefined' ? document.visibilityState === 'visible' : AppState.currentState === 'active';
@@ -18,6 +18,8 @@ const inFront = (): boolean =>
  * retry counts once). The server clamps, counts, decides the state and answers with the meter; the reader only shows
  * it. No beats for the taster, with a plan, or at the limit. Offline, seconds wait (up to a minute) for the next send.
  * The server also charges position saves and answers against the same clock, so blocking beats gains nothing.
+ * While Listen plays (`listening` set to the block of the sentence being said), the beats are `listen` beats instead
+ * (R1-25 P4, R1-162): counted by the clock, at that block, with no "moved lately" rule.
  */
 export function useReadingMeter(slug: string, initial: TopicMeter | null, currentBlock: () => string | null, beforeLimit: () => Promise<void>) {
   const { client } = useSession();
@@ -25,7 +27,10 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
   const state = useRef(initial?.state ?? null);
   const movedAt = useRef(Date.now());
   const seconds = useRef(0);
-  const pending = useRef<{ beatId: string; seconds: number } | null>(null);
+  const pending = useRef<{ beatId: string; seconds: number; mode: Mode; blockId: string | null } | null>(null);
+  /** The seconds counted since the last beat are of this kind; a change of kind sends them first. */
+  const kind = useRef<Mode>('read');
+  const listenAt = useRef<string | null>(null);
   const sending = useRef(false);
   const block = useRef(currentBlock);
   block.current = currentBlock;
@@ -49,17 +54,20 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
   }, [apply, client, slug]);
 
   const send = useCallback(async () => {
-    const at = block.current();
-    if (sending.current || !at) return;
+    if (sending.current) return;
     if (!pending.current) {
       const s = Math.min(MAX_BEAT_SECONDS, seconds.current);
       if (s < 1) return;
-      pending.current = { beatId: newAttemptId(), seconds: s };
+      const listen = kind.current === 'listen';
+      pending.current = { beatId: newAttemptId(), seconds: s, mode: kind.current, blockId: listen ? listenAt.current : null };
       seconds.current -= s;
     }
+    const { mode, blockId, beatId, seconds: s } = pending.current;
+    const at = blockId ?? block.current();
+    if (!at) return;
     sending.current = true;
     try {
-      const r = await client.billing.beat({ ...pending.current, topicSlug: slug, blockId: at });
+      const r = await client.billing.beat({ beatId, seconds: s, topicSlug: slug, blockId: at, ...(mode === 'listen' ? { mode } : {}) });
       pending.current = null;
       await apply(r.meter);
     } catch {
@@ -71,9 +79,14 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
 
   useEffect(() => {
     const tick = setInterval(() => {
-      const s = state.current;
-      if (s === 'exempt' || s === 'unlimited' || s === 'limit') return;
-      if (!inFront() || Date.now() - movedAt.current > IDLE_MS) return;
+      const mode = beatMode(state.current, listenAt.current !== null, inFront(), Date.now() - movedAt.current);
+      if (!mode) return;
+      if (mode !== kind.current) {
+        // Seconds of the other kind go first, as their own beat.
+        if (seconds.current >= 1 && !pending.current) void send();
+        if (pending.current || seconds.current >= 1) return;
+        kind.current = mode;
+      }
       seconds.current = Math.min(MAX_BEAT_SECONDS, seconds.current + 1);
       if (seconds.current >= BEAT_SECONDS || pending.current) void send();
     }, 1000);
@@ -107,5 +120,10 @@ export function useReadingMeter(slug: string, initial: TopicMeter | null, curren
     movedAt.current = Date.now();
   }, []);
 
-  return { meter, moved, refresh };
+  /** Listen plays a sentence in `block` (null: it stopped or paused): seconds count as listening there. */
+  const listening = useCallback((block: string | null) => {
+    listenAt.current = block;
+  }, []);
+
+  return { meter, moved, refresh, listening };
 }

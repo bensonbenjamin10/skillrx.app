@@ -160,8 +160,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const selection = useNoteSelection();
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
-  const answered = useCallback((q: string) => answers[answerKey('note', q)]?.status === 'done', [answers]);
-  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, readable: m.readable, online, scrollTo, moved, ask: rx.asking.onAsk, answered, covered: !!rx.foot });
+  const listen = useListenInReader({ slug, version: topic.version.number, blocks, ids, current, firstInView: pos.firstInView, online, scrollTo, ask: rx.asking.onAsk, checks, meter: m, resume: state.listening, finish: { onFinish: () => void onFinish(), busy: finish.state === 'sending' }, covered: !!rx.foot });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
   const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, sections, selection, say: picked.say, toasts });
   const { onTouch: rxTouch } = rx;
@@ -273,6 +272,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
         listBeside={layout.listBeside}
         warmup={m.readable !== null && m.readable < 0 ? null : { questions: warmup, answers: warmAnswers, onAnswer: (qid, chosen, c) => void answer('warmup', qid, chosen, c), onRetry: (qid) => void retry('warmup', qid) }}
         onHeight={pos.onTopLayout}
+        resume={listen.top}
       />
       <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>
         {shown.map((b) => (

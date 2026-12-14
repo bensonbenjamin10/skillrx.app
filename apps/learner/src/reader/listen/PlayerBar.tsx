@@ -10,6 +10,7 @@ import { KeyHints } from './KeyHints';
 import { MicIcon } from './MicIcon';
 import { leftLabel, speedLabel } from './plan';
 import { PlayPauseIcon } from './PlayPauseIcon';
+import { RxSays } from './RxSays';
 import { SpeedMenu } from './SpeedMenu';
 
 const WEB = Platform.OS === 'web';
@@ -25,6 +26,8 @@ interface Props {
   /** Ask Rx about the sentence just read; null while it cannot (offline: Ask needs the network). */
   onAsk: (() => void) | null;
   onRate: (r: number) => void;
+  /** Rx's line over the player (the five-minute warning, how a check went, the answer shown); null: none. */
+  say?: string | null;
 }
 
 /** What a screen reader hears when the voice waits at a hold (review L7). */
@@ -37,7 +40,7 @@ const HELD = { check: 'Paused for a quick check. Answer it, or press play to go 
  * here only: the note does not draw again as it does. Its slot keeps the width of "Paused · N min left", so pausing
  * never wraps or moves the row (review U6).
  */
-export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate }: Props) {
+export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk, onRate, say }: Props) {
   const t = useReaderTheme();
   const { layoutClass, contentWidth } = useReaderLayout();
   const phone = layoutClass === 'phone';
@@ -108,6 +111,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
       {state.held ? HELD[state.held.kind] : ''}
     </Text>
   );
+  const rx = say ? <RxSays line={say} /> : null;
   const line = (
     <View style={[LISTEN_CHROME.line, { backgroundColor: t.floatLit }]}>
       <View style={[LISTEN_CHROME.line, { width: `${Math.round(clock.share * 100)}%`, backgroundColor: t.tealLine }]} />
@@ -118,6 +122,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
     return (
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.phone, { backgroundColor: t.float }]}>
         {held}
+        {rx}
         {line}
         <View style={styles.row}>
           {speed}
@@ -137,6 +142,7 @@ export function PlayerBar({ engine, state, menu, onToggle, onSkip, onStop, onAsk
     <View style={styles.wideSlot}>
       <View accessibilityRole="toolbar" accessibilityLabel={`Listening: ${clock.section}`} style={[styles.wide, LISTEN_CHROME.shadow, { width: contentWidth, backgroundColor: t.float, shadowColor: t.floatShadow }]}>
         {held}
+        {rx}
         {line}
         <View style={styles.row}>
           {speed}

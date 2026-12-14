@@ -105,3 +105,26 @@ export async function saveSpeedPref(rate: number): Promise<void> {
     // A speed that cannot be kept still applies for this visit.
   }
 }
+
+const WARNED_KEY = 'skillrx.listen.warned.v1';
+
+/**
+ * The reading day Listen last said "five minutes left" in (R1-162; server plan §4: said once a reading day, the device
+ * keeps the flag): the meter's `resetsAt` of that day, or null.
+ */
+export async function loadWarnedDay(): Promise<string | null> {
+  try {
+    return Platform.OS === 'web' ? (globalThis.localStorage?.getItem(WARNED_KEY) ?? null) : await SecureStore.getItemAsync(WARNED_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export async function saveWarnedDay(day: string): Promise<void> {
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(WARNED_KEY, day);
+    else await SecureStore.setItemAsync(WARNED_KEY, day);
+  } catch {
+    // Not kept: at worst the warning is said once more today.
+  }
+}

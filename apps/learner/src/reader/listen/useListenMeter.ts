@@ -1,0 +1,91 @@
+import type { TopicMeter } from '@skillrx/contracts';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadWarnedDay, saveWarnedDay } from '../prefs';
+import { phraseClip } from './clips';
+import type { ListenEngine, ListenState } from './engine';
+import type { TimedSentence } from './plan';
+import type { Sayer } from './sayer';
+import { listenStopIndex, pastStop, warningDue } from './stop';
+
+/** What the reader's meter gives Listen (`useMeterInReader`). */
+export interface ListenMeterLink {
+  meter: TopicMeter | null;
+  /** The last block the reader may show at the limit; null: no limit. */
+  readable: number | null;
+  /** Listen plays a sentence in this block (null: not playing): the meter sends listen beats. */
+  listening: (block: string | null) => void;
+}
+
+/** Rx's line stays this long in the bar after the warning. */
+const WARN_LINE_MS = 8000;
+const WARN_LINE = 'You have five minutes of free reading left today.';
+
+/**
+ * Listening on the meter (R1-162; R1-25 P4, server plan §4): while the voice plays, the reader's beats are listen beats at
+ * the block being said; once the last five minutes start (`warnInSeconds` 0) Rx says so once a reading day (the recorded
+ * phrase when the voice has it; the line in the bar always); at the limit the voice stops at the end of the block, or of
+ * the section with the server's `section` rule, says the limit phrase, and Listen ends on its limit card. The server
+ * stays the only authority: it counts the beats and sets the stop; the app only stops where it says.
+ */
+export function useListenMeter(engine: ListenEngine, sayer: Sayer, state: ListenState, ids: readonly string[], link: ListenMeterLink, atLimit: () => void) {
+  const { meter, readable, listening } = link;
+  const playing = state.phase === 'playing';
+  const block = useRef<string | null>(null);
+  const [line, setLine] = useState<string | null>(null);
+  const stopAt = useRef<number | null>(null);
+  stopAt.current = listenStopIndex(ids, readable, meter, engine.tracks());
+
+  // Beats: listening while the voice plays, at the block being said.
+  useEffect(() => {
+    listening(playing ? block.current : null);
+  }, [playing, listening]);
+  useEffect(() => () => listening(null), [listening]);
+
+  /** The line moved: the beat's block follows it; past the stop the voice stops. True when it stopped. */
+  const onLine = useCallback(
+    (s: TimedSentence | null): boolean => {
+      block.current = s?.block ?? null;
+      if (s && pastStop(ids, s.block, stopAt.current)) {
+        engine.stop();
+        listening(null);
+        const clip = phraseClip(engine.manifest(), engine.get().voice, 'limit');
+        if (clip) void sayer.say(clip, engine.get().rate);
+        atLimit();
+        return true;
+      }
+      if (engine.get().phase === 'playing') listening(block.current);
+      return false;
+    },
+    [ids, engine, sayer, listening, atLimit],
+  );
+
+  // The warning, once a reading day: the bar's line, and the phrase between the note's sentences.
+  const day = meter?.resetsAt ?? null;
+  const due = warningDue(meter, null, day);
+  useEffect(() => {
+    if (!due || !playing || !day) return;
+    let live = true;
+    void loadWarnedDay().then((said) => {
+      if (!live || said === day) return;
+      void saveWarnedDay(day);
+      setLine(WARN_LINE);
+      const clip = phraseClip(engine.manifest(), engine.get().voice, 'fiveLeft');
+      if (!clip) return;
+      engine.pause();
+      void sayer.say(clip, engine.get().rate).then(() => {
+        const now = engine.get();
+        if (now.phase === 'paused' && !now.held) engine.resume();
+      });
+    });
+    return () => {
+      live = false;
+    };
+  }, [due, playing, day, engine, sayer]);
+  useEffect(() => {
+    if (!line) return;
+    const timer = setTimeout(() => setLine(null), WARN_LINE_MS);
+    return () => clearTimeout(timer);
+  }, [line]);
+
+  return { onLine, line };
+}

@@ -1,5 +1,6 @@
 import type { ListenManifest, ListenVoice } from '@skillrx/contracts';
 import type { AudioPlayer, CreateAudioPlayer } from './player/port';
+import { resumeAt } from './resume';
 import { doneShare, holdAt, holdKey, holdPoint, leftMs, nextHold, pickVoice, revealAhead, sentenceAt, skip, startAt, tracksOf, type Cursor, type Hold, type TimedSentence, type Track } from './plan';
 
 /**
@@ -32,6 +33,8 @@ export interface EngineDeps {
   onHold: (h: Hold) => void;
   /** Whether the doctor has answered this question (on screen, before or during listening): its holds are open no more. */
   answered: (questionId: string) => boolean;
+  /** The last recorded section played to its end (the note's end when it is the note's last section; R1-162). */
+  onEnd?: () => void;
 }
 
 /** Near a file's end, a pause the platform reports is the file ending, not a call or another app's sound. */
@@ -44,7 +47,7 @@ const LOOK_AHEAD_MS = 400;
  * block in view, plays each recorded section in turn to the note's end, moves the reading line by the sentence
  * timings, waits at holds (checks, and case reveals before the doctor's turn), and skips ±15 s across section ends. The
  * screen reads its state (rarely changing) and its clock (four times a second) separately, so the note does not draw
- * again as the time runs.
+ * again as the time runs. `start` may resume from a stored listen place (R1-162).
  */
 export function createListenEngine(deps: EngineDeps) {
   let state: ListenState = { phase: 'off', held: null, rest: false, rate: 1, voice: null };
@@ -130,6 +133,7 @@ export function createListenEngine(deps: EngineDeps) {
       if (state.phase === 'off' || switching) return;
       if (cursor.track + 1 < tracks.length) return void playTrack(cursor.track + 1, 0);
       cursor = { track: cursor.track, ms: tracks[cursor.track]?.duration ?? cursor.ms };
+      deps.onEnd?.();
       stop();
     },
     failed() {
@@ -223,7 +227,7 @@ export function createListenEngine(deps: EngineDeps) {
     tick();
   }
 
-  async function begin(ids: readonly string[], inView: string | null) {
+  async function begin(ids: readonly string[], inView: string | null, from?: { sectionId: string; sentenceId: string | null }) {
     const mine = ++run;
     triedFresh = false;
     set({ phase: 'loading', held: null, rest: false });
@@ -236,14 +240,14 @@ export function createListenEngine(deps: EngineDeps) {
     if (mine !== run) return;
     const pick = pickVoice(manifest);
     tracks = pick.voice ? tracksOf(manifest, pick.voice) : [];
-    const from = startAt(tracks, ids, inView);
-    if (!pick.voice || !from) {
+    const at = (from ? resumeAt(tracks, from.sectionId, from.sentenceId) : null) ?? startAt(tracks, ids, inView);
+    if (!pick.voice || !at) {
       const rest = tracks.length > 0;
       manifest = null;
       return set({ phase: 'notReady', voice: null, rest });
     }
     set({ voice: pick.voice });
-    await playTrack(from.track, from.ms);
+    await playTrack(at.track, at.ms);
   }
 
   /** Moves to `to` (a skip): within the loaded file by seeking, otherwise by loading the other one. */
@@ -286,9 +290,18 @@ export function createListenEngine(deps: EngineDeps) {
     /** A number that changes as the clock moves (half-seconds through the note), for a screen that reads `clock`. */
     clockKey: () => cursor.track * 1e6 + Math.floor(cursor.ms / 500),
     /** Listen, from the block in view (the door: the reader bar's Listen button). Call it inside the tap. */
-    start(ids: readonly string[], inView: string | null) {
+    start(ids: readonly string[], inView: string | null, from?: { sectionId: string; sentenceId: string | null }) {
       ensurePlayer().prime();
-      void begin(ids, inView);
+      void begin(ids, inView, from);
+    },
+    /** The manifest playing (its phrases and checks' files), or null; and its recorded sections in the voice. */
+    manifest: () => manifest,
+    tracks: (): readonly Track[] => tracks,
+    /** Where the line is: its section, sentence and voice (for the listen place), or null while nothing is said. */
+    place() {
+      const t = tracks[cursor.track];
+      const s = t ? sentenceAt(t.sentences, cursor.ms) : null;
+      return t && s && state.voice ? { sectionId: t.id, sentenceId: s.id, voice: state.voice } : null;
     },
     /** Try again after `offline`, `failed` or `notReady`: from where it stopped, or from the block in view. */
     retry(ids: readonly string[], inView: string | null) {
