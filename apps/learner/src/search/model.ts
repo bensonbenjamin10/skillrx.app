@@ -142,3 +142,13 @@ export function wordsOf(node: unknown, out: string[] = []): string[] {
   else if (node && typeof node === 'object') for (const v of Object.values(node)) if (typeof v === 'object') wordsOf(v, out);
   return out;
 }
+
+/**
+ * The words Rx sums up (D-76): those of the search that answered, never the words still being typed. While a new search
+ * is being looked for (another chip) the last answered words stay; once nothing answers (idle, failed, offline) there is
+ * nothing to sum up, and the layer closes with its thread.
+ */
+export function rxWords(s: { state: string; key?: string }, kept: string): string {
+  if (s.state === 'ready' && s.key !== undefined) return s.key.slice(s.key.indexOf(':') + 1);
+  return s.state === 'looking' ? kept : '';
+}
