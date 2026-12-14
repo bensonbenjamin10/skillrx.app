@@ -1,19 +1,23 @@
 import { font, type } from '@skillrx/tokens';
 import { Button, CloseButton } from '@skillrx/ui';
+import { useContext, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Rich } from '../blocks/Rich';
 import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
 import type { ConceptPeek, ConceptStanding } from '@skillrx/contracts';
+import { PeekRoomContext } from './peekRoom';
 import { PeekWords } from './PeekWords';
-import { captionOf, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
+import { CARD_COPY } from './cardLines';
+import { InYourCards } from './InYourCards';
+import { captionOf, keyLine, recordLine, secondLabel, taughtIn, type SecondButton } from './peek';
 
 export interface PeekActions {
   onClose: () => void;
   /** Open in note, or Go to section. */
   onSecond: () => void;
   onPlans: () => void;
-  /** Save as card: absent until the card routes are on the server (R1-20b). */
-  save?: { saved: boolean; busy: boolean; onPress: () => void };
+  /** Save as card (R1-20b): "In your cards ✓" once it is hers. */
+  save?: { saved: boolean; busy: boolean; onPress: () => void; /** Found at save to have no home now: the buttons give way to a line. */ gone?: boolean };
 }
 
 /**
@@ -21,13 +25,15 @@ export interface PeekActions {
  * and ✕; the name; her record with it; the definition (at most 200 characters, always whole: it comes with the note, so
  * it is there offline); where it is taught; then Save as card beside the second button. Under the buttons the phone says
  * "You'll come back to this spot."; a line that explains a stop (limit, not in her book, offline) shows at every size.
+ * Last, what Save as card said (`toast`: "Card added. First review tomorrow." with Undo, or why it was not made).
  */
-export function ConceptPeekBody({ peek, standing, button, wide, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; actions: PeekActions }) {
+export function ConceptPeekBody({ peek, standing, button, wide, keys = false, toast, actions }: { peek: ConceptPeek; standing: ConceptStanding; button: SecondButton; wide: boolean; keys?: boolean; toast?: ReactNode; actions: PeekActions }) {
   const t = useReaderTheme();
   const record = recordLine(standing);
   const second = secondLabel(button);
   const caption = captionOf(button);
   const { save } = actions;
+  const room = useContext(PeekRoomContext);
   return (
     <View style={styles.body}>
       <View style={styles.head}>
@@ -43,16 +49,24 @@ export function ConceptPeekBody({ peek, standing, button, wide, actions }: { pee
         </View>
       ) : null}
       <Rich spans={peek.definition} serif style={[styles.definition, { color: t.body }]} />
-      <Text style={[styles.taught, { color: t.muted }]}>
+      <Text style={[styles.taught, { color: t.muted }]} onLayout={room ? (e) => room.onTail(e.nativeEvent.layout.y) : undefined}>
         Taught in <Text style={[styles.place, { color: t.ink }]}>{taughtIn(peek)}</Text>
       </Text>
       </PeekWords>
-      <View style={styles.buttons}>
-        {save ? <Button variant="secondary" size="md" label={save.saved ? 'In your cards ✓' : 'Save as card'} busy={save.busy} disabled={save.saved} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
-        {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}
-      </View>
-      {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
-      {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
+      {save?.gone ? (
+        <Text style={[styles.caption, { color: t.muted }]}>{CARD_COPY.noHome}</Text>
+      ) : (
+        <>
+          <View style={styles.buttons}>
+            {save?.saved ? <InYourCards style={styles.half} /> : save ? <Button variant="secondary" size="md" label="Save as card" busy={save.busy} onPress={save.onPress} colors={readerQuietButtons(t)} style={styles.half} /> : null}
+            {second ? <Button variant="primary" size="md" label={second} disabled={button.kind === 'tomorrow' || button.kind === 'offline'} onPress={actions.onSecond} colors={readerButtons(t)} style={styles.half} /> : null}
+          </View>
+          {caption.stop || !wide ? <Text style={[styles.caption, { color: t.muted }]}>{caption.text}</Text> : null}
+          {button.kind === 'tomorrow' ? <Button variant="link" label="See plans" onPress={actions.onPlans} colors={readerButtons(t)} /> : null}
+        </>
+      )}
+      {keys ? <Text style={[styles.keys, { color: t.muted }]}>{keyLine(save?.gone ? { kind: 'none' } : button, !!save && !save.saved && !save.gone)}</Text> : null}
+      {toast ? <View style={styles.toast}>{toast}</View> : null}
     </View>
   );
 }
@@ -76,5 +90,8 @@ const styles = StyleSheet.create({
   place: { fontFamily: font.uiSemibold },
   buttons: { flexDirection: 'row', gap: 12, marginTop: 4 },
   half: { flex: 1 },
+  keys: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line, textAlign: 'center' },
+  // Takes no room until it says something: the body's gap is undone here and given back by the line itself (`TOAST_GAP`).
+  toast: { marginTop: -12 },
   caption: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, textAlign: 'center' },
 });

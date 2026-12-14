@@ -10,8 +10,10 @@ import type { TermRect } from './termRect';
  */
 export interface ConceptLinks {
   look: (slug: string) => LinkLook | null;
-  open: (slug: string, at: TermRect | null) => void;
-  openSlug: string | null;
+  /** `key`: this link's own place (the same concept can be linked in two sections); `el`: the term, for the keys' way back (web). */
+  open: (slug: string, at: TermRect | null, key: string, el?: unknown) => void;
+  /** The link whose peek is up: only it is tinted. */
+  openKey: string | null;
   lit: string | null;
 }
 

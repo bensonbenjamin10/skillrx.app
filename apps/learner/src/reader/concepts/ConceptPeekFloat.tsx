@@ -4,7 +4,7 @@ import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderTheme } from '../theme';
 import { CARD_WIDTH, DOCK_WIDTH, dockPlace, EDGE, floatPlace, POINTER, UNDER_BAR } from './floatPlace';
-import { PeekRoomContext } from './peekRoom';
+import { PeekRoomContext, wordsRoom } from './peekRoom';
 import type { TermRect } from './termRect';
 
 /** The reader's bar on tablet and web (ReaderTopBar's wide bar): the card keeps clear of it. */
@@ -52,6 +52,7 @@ export function ConceptPeekFloat({ open, at, label, pane, onDock, onClose, onDis
   const [text, setText] = useState<{ at: TermRect | null; drawn: number; whole: number }>({ at: null, drawn: 0, whole: 0 });
   // Once docked for an opening it stays docked: its wider card is shorter, and must not hop back beside the term.
   const [docked, setDocked] = useState<TermRect | null>(null);
+  const [tail, setTail] = useState(0);
   const known = card.at === at && text.at === at && card.h > 0 && text.whole > 0;
   const rest = known ? card.h - text.drawn : 0;
   const height = known ? rest + text.whole : 0;
@@ -66,9 +67,9 @@ export function ConceptPeekFloat({ open, at, label, pane, onDock, onClose, onDis
   const centre = pane ? pane.x + pane.width / 2 : win.width / 2;
   const place = dock && at ? dockPlace(centre, win, { top: top + UNDER_BAR + at.height + UNDER_BAR, bottom: insets.bottom }) : hung;
   const width = dock ? Math.min(DOCK_WIDTH, (pane?.width ?? win.width) - 2 * EDGE) : Math.min(CARD_WIDTH, win.width - 2 * EDGE);
-  const words = place?.maxHeight !== undefined && height > place.maxHeight ? Math.max(0, place.maxHeight - rest) : undefined;
+  const words = wordsRoom(place?.maxHeight !== undefined && height > place.maxHeight ? Math.max(0, place.maxHeight - rest) : undefined, tail);
   const room = useMemo(
-    () => ({ maxHeight: words, onWords: (drawn: number, whole: number) => setText((s) => (s.at === at && s.drawn === drawn && s.whole === whole ? s : { at, drawn, whole })) }),
+    () => ({ maxHeight: words, onTail: setTail, onWords: (drawn: number, whole: number) => setText((s) => (s.at === at && s.drawn === drawn && s.whole === whole ? s : { at, drawn, whole })) }),
     [words, at],
   );
   return (

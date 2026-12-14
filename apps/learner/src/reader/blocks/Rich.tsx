@@ -1,6 +1,7 @@
 import type { Span } from '@skillrx/contracts';
 import { font } from '@skillrx/tokens';
-import { Animated, Text, type StyleProp, type TextStyle } from 'react-native';
+import { useId } from 'react';
+import { Animated, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
@@ -28,11 +29,14 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const kept = usePartKept(anchor);
   // Runs are drawn in order; a mark or kept words can cut a link, and only its first piece is named and its last dotted.
   const links = linkPieces(spans);
+  const rid = useId();
+  // In the apps a link takes the touch from its part: a long press on it still selects the part for Ask Rx.
+  const hold = (part as TextProps | null)?.onLongPress;
   const run = (s: Span, key: string | number) => {
     const piece = links.next(s.text);
     if (s.play) return <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />;
     const look = [spanStyle, s.bold && { fontFamily: serif ? font.noteSemibold : font.uiSemibold }, s.italic && { fontStyle: 'italic' as const }];
-    return s.concept ? <ConceptLinkSpan key={key} text={s.text} slug={s.concept} style={look} piece={piece} /> : <Text key={key} style={look}>{s.text}</Text>;
+    return s.concept ? <ConceptLinkSpan key={key} text={s.text} slug={s.concept} style={look} piece={piece} at={`${rid}:${piece?.index ?? 0}`} onLongPress={hold} /> : <Text key={key} style={look}>{s.text}</Text>;
   };
   const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
   // Searched words (Search's pane only): drawn where no mark cuts the runs.

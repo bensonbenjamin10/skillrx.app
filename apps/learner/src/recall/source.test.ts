@@ -15,6 +15,7 @@ const topic = {
   ],
   questions: [{ id: 'q', teaches: ['b1'] }],
   cards: [{ id: 'c1', sourceBlockId: 'b2' }],
+  concepts: [{ slug: 'c1', home: { topic: 'ie', block: 'b3' } }, { slug: 'hacek', home: { topic: 'fuo', block: 'x9' } }],
 } as unknown as TopicRead;
 
 describe('the source block beside a recall card (board "Recall, tablet")', () => {
@@ -32,6 +33,11 @@ describe('the source block beside a recall card (board "Recall, tablet")', () =>
     expect(sourceOf(topic, { source: { kind: 'card', id: 'c1' } })).toMatchObject({ label: 'Mnemonic · Organisms', text: [{ text: 'HACEK: ', bold: true }, { text: 'Haemophilus, …' }] });
     expect(sourceOf(topic, { source: { kind: 'question', id: 'q' } })?.label).toBe('Pearl · Organisms');
     expect(sourceOf(topic, { source: { kind: 'block', id: 'b0' } })?.label).toBe('Pearl · Infective endocarditis');
+  });
+  it('a concept card: the block its concept is taught in, even when its slug is a written card id', () => {
+    expect(sourceOf(topic, { source: { kind: 'card', id: 'c1' }, concept: 'c1' })?.label).toBe('Where people go wrong · Organisms');
+    expect(sourceOf(topic, { source: { kind: 'card', id: 'hacek' }, concept: 'hacek' })).toBeNull();
+    expect(sourceOf(topic, { source: { kind: 'card', id: 'gone' }, concept: 'gone' })).toBeNull();
   });
   it('a source the live note no longer has: none (the card keeps its own faces)', () => {
     expect(sourceOf(topic, { source: { kind: 'block', id: 'gone' } })).toBeNull();

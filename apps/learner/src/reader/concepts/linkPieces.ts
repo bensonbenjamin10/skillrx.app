@@ -8,6 +8,8 @@ export interface LinkPiece {
   first: boolean;
   /** The piece that ends it: the amber dot goes after it. */
   last: boolean;
+  /** Which link of the text it is (0 first): with the text's own id it keys the link's place. */
+  index: number;
 }
 
 /**
@@ -26,8 +28,9 @@ export function linkPieces(spans: readonly Span[]): { next: (text: string) => Li
     next(text) {
       const from = at;
       at += text.length;
-      const link = links.find((l) => from >= l.start && from < l.end);
-      return link ? { whole: link.whole, first: from === link.start, last: at >= link.end } : null;
+      const index = links.findIndex((l) => from >= l.start && from < l.end);
+      const link = links[index];
+      return link ? { whole: link.whole, first: from === link.start, last: at >= link.end, index } : null;
     },
   };
 }

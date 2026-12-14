@@ -52,7 +52,7 @@ interface Args {
  * (on the web a tint of its own holds them, as the sheet's fields take the browser's selection) and lets go of them
  * when it closes. The doctor's Saved list is read when the note opens and after each save, so the
  * pill reads "Saved" on a section that is saved already. Returns what the reader places: the pill slot's content and
- * the sheet.
+ * the sheet, and `say` for another owner's line in the same slot.
  */
 export function useSelectionActions({ selection, asking, float, topic, version, blocks, all, list, toasts, onReload, onMarks }: Args) {
   const t = useReaderTheme();
@@ -164,6 +164,8 @@ export function useSelectionActions({ selection, asking, float, topic, version, 
   const palette = useMemo(() => savedPaletteOf(t, readerButtons(t), readerQuietButtons(t)), [t]);
 
   return {
+    /** Puts a line in this slot for another owner (a concept's Save as card, after its peek closed); one at a time. */
+    say,
     /** Over the foot of the note: what can be done with the selected words and, under it, what was done. */
     pill: (
       <>
