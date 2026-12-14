@@ -15,21 +15,36 @@ const NOTE = '[data-rxnote]';
 const element = (n: Node | null): Element | null => (!n ? null : n.nodeType === 1 ? (n as Element) : n.parentElement);
 const partOf = (n: Node | null): HTMLElement | null => element(n)?.closest<HTMLElement>(PART) ?? null;
 const stored = (n: Node): string | undefined => (n.nodeType === 1 ? (n as HTMLElement).dataset.rxtext : undefined);
-const textOf = (n: Node): string => stored(n) ?? n.textContent ?? '';
+/** A node's text as the note stores it: an element with stored text counts as that, at any depth (a link's dot). */
+const textOf = (n: Node): string => {
+  const own = stored(n);
+  if (own !== undefined) return own;
+  if (n.nodeType === 3) return n.textContent ?? '';
+  return n.nodeType === 1 ? Array.from(n.childNodes).map(textOf).join('') : '';
+};
+
+/** The characters of `root`'s stored text before the point (`node`, `offset`), the DOM's way of naming a point. */
+function charsBefore(root: Node, node: Node, offset: number): number {
+  let n = 0;
+  let done = false;
+  const walk = (k: Node): void => {
+    if (done) return;
+    if (k === node) {
+      n += k.nodeType === 3 ? offset : Array.from(k.childNodes).slice(0, offset).reduce((m, c) => m + textOf(c).length, 0);
+      done = true;
+    } else if (k.contains(node)) k.childNodes.forEach(walk);
+    else n += textOf(k).length;
+  };
+  walk(root);
+  return n;
+}
 
 /** How many characters of the part's stored text come before a point of the selection inside it. */
 function offsetIn(part: HTMLElement, node: Node, offset: number, end: boolean): number {
-  const kids = Array.from(part.childNodes);
-  if (node === part) return kids.slice(0, offset).reduce((n, k) => n + textOf(k).length, 0);
-  let run: Node = node;
-  while (run.parentNode && run.parentNode !== part) run = run.parentNode;
-  const before = kids.slice(0, kids.indexOf(run as ChildNode)).reduce((n, k) => n + textOf(k).length, 0);
-  const whole = stored(run);
-  if (whole !== undefined) return before + (end ? whole.length : 0);
-  const r = document.createRange();
-  r.selectNodeContents(run);
-  r.setEnd(node, offset);
-  return before + r.toString().length;
+  // A point inside an element with stored text is taken at its start or end: it is selected whole.
+  const whole = element(node)?.closest<HTMLElement>('[data-rxtext]');
+  if (whole && whole !== part && part.contains(whole)) return charsBefore(part, whole, 0) + (end ? (whole.dataset.rxtext ?? '').length : 0);
+  return charsBefore(part, node, offset);
 }
 
 /**

@@ -1,18 +1,21 @@
 import type { Span } from '@skillrx/contracts';
 import { font } from '@skillrx/tokens';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { Animated, Text, type StyleProp, type TextStyle } from 'react-native';
 import type { PartAnchor } from '../rx/anchor';
 import { cutSpans } from '../rx/noteMarks';
 import { RxMarked } from '../rx/RxMarked';
 import { useAnchorProps, usePartKept, usePartMarks } from '../rx/select';
 import { useMarkLines } from '../rx/useMarkLines';
+import { ConceptLinkSpan } from '../concepts/ConceptLinkSpan';
+import { linkPieces } from '../concepts/linkPieces';
+import { useLitText } from '../concepts/litText';
 import { useReaderTheme } from '../theme';
 import { useFindWords } from './findWords';
 import { PlayLinkSpan } from './PlayLinkSpan';
 
 /**
- * Rich text: bold, italic, concept and play runs. A concept is drawn with its quiet underline, as plain text: the peek
- * card it will open is R1-20, and a link that does nothing is worse than none. A play run plays part of a video. `serif` is note prose (Source Serif), otherwise
+ * Rich text: bold, italic, concept and play runs. A concept run is a link to its peek (R1-20, `ConceptLinkSpan`), or
+ * plain text where its home is not live. A play run plays part of a video. `serif` is note prose (Source Serif), otherwise
  * the UI face. `spanStyle` goes on every run (each run is its own element on the web, so a wrap rule must reach it).
  * `anchor`: these runs are a part of the note Ask Rx can be asked about; they are then held in one element of their
  * own, apart from `children` (a page ref is not the note's text). Where Rx marked words of the part, its runs are cut
@@ -23,27 +26,21 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
   const part = useAnchorProps(anchor, anchor ? spans.map((s) => s.text).join('') : '');
   const marks = usePartMarks(anchor);
   const kept = usePartKept(anchor);
-  const run = (s: Span, key: string | number) =>
-    s.play ? (
-      <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />
-    ) : (
-      <Text
-        key={key}
-        style={[
-          spanStyle,
-          s.bold && { fontFamily: serif ? font.noteSemibold : font.uiSemibold },
-          s.italic && { fontStyle: 'italic' },
-          s.concept && { textDecorationLine: 'underline', textDecorationColor: t.tealLine },
-        ]}
-      >
-        {s.text}
-      </Text>
-    );
+  // Runs are drawn in order; a mark or kept words can cut a link, and only its first piece is named and its last dotted.
+  const links = linkPieces(spans);
+  const run = (s: Span, key: string | number) => {
+    const piece = links.next(s.text);
+    if (s.play) return <PlayLinkSpan key={key} text={s.text} link={s.play} style={[spanStyle as object]} />;
+    const look = [spanStyle, s.bold && { fontFamily: serif ? font.noteSemibold : font.uiSemibold }, s.italic && { fontStyle: 'italic' as const }];
+    return s.concept ? <ConceptLinkSpan key={key} text={s.text} slug={s.concept} style={look} piece={piece} /> : <Text key={key} style={look}>{s.text}</Text>;
+  };
   const pieces = marks.length === 0 && kept.length === 0 ? null : cutSpans(spans, marks, kept);
   // Searched words (Search's pane only): drawn where no mark cuts the runs.
   const found = useFindWords(spans);
   // The apps place each mark's number by this text's lines; the runs are its first characters.
   const lined = useMarkLines(pieces);
+  // The block a concept link opened the note at: its words carry the link's tint for a moment.
+  const lit = useLitText();
   const runs =
     pieces === null
       ? found
@@ -58,9 +55,10 @@ export function Rich({ spans, style, spanStyle, serif, anchor, children }: { spa
             p.spans.map((s, j) => run(s, `${i}.${j}`))
           ),
         );
+  const words = lit ? <Animated.Text style={{ backgroundColor: lit }}>{runs}</Animated.Text> : runs;
   return (
     <Text style={style} ref={lined?.ref as never} onTextLayout={lined?.onTextLayout}>
-      {part ? <Text {...part}>{runs}</Text> : runs}
+      {part ? <Text {...part}>{words}</Text> : words}
       {children}
     </Text>
   );

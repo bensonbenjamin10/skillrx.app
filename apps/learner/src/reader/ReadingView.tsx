@@ -8,7 +8,6 @@ import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEve
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
-import { MarksDoorContext } from './marks/MarksDoor';
 import { useMyMarks } from './marks/useMyMarks';
 import { Explanation } from './Explanation';
 import { ExplanationPanel } from './ExplanationPanel';
@@ -18,7 +17,7 @@ import { askingBlock, blockFor, blockNoun, minutesLeft, pageLabel, questionIndex
 import { QuestionCard } from './QuestionCard';
 import { useSelectionActions } from './pill/useSelectionActions';
 import { ReaderTopBar } from './ReaderTopBar';
-import { NOTE_MARK, RxSelectContext } from './rx/select';
+import { NOTE_MARK } from './rx/select';
 import { useHighlights } from './rx/useHighlights';
 import { useNoteSelection } from './rx/useNoteSelection';
 import { useReaderRx } from './rx/useReaderRx';
@@ -26,6 +25,8 @@ import type { CheckData } from './rx/useRxChecks';
 import { SectionList } from './SectionList';
 import { ThemePicker } from './ThemePicker';
 import { NoteEnd } from './NoteEnd';
+import { NoteContexts } from './NoteContexts';
+import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
 import { readerPalette, useReaderTheme, type ThemePref } from './theme';
 import { TrustLineView } from './TrustLineView';
@@ -158,6 +159,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
   const rx = useReaderRx({ slug, version: topic.version.number, blocks, ids, actions, checks, onOpen: onRxOpen, onReload, covered: explains || myMarks.isOpen, kept: mine.kept, highlights: mine.list, freed: mine.freed, toasts, onMarks: myMarks.open, selection });
   const picked = useSelectionActions({ selection, asking: rx.asking, float: rx.float, topic: topic.topic, version: topic.version.number, blocks, all: mine.all, list: mine.list, toasts, onReload, onMarks: myMarks.open });
   const marksDoor = { label: doorLabel(myMarks.count), onOpen: () => myMarks.open() };
+  const concepts = useConceptPeek({ topic, state, pos, meter: m, ids, selection });
   const { onTouch: rxTouch } = rx;
   const touchedNote = useCallback(() => {
     rxTouch();
@@ -250,7 +252,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       panelKind={rxBeside ? 'rx' : undefined}
       dock={rx.dock}
       foot={rx.foot}
-      pill={picked.pill}
+      pill={<>{picked.pill}{concepts.pill}</>}
       overlay={
         <>
           <StatusBar style={t === readerTheme.night ? 'light' : 'dark'} />
@@ -262,13 +264,13 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           <ThemePicker open={themeOpen} pref={pref} onPick={onPref} onClose={() => setThemeOpen(false)} marks={marksDoor} />
           {rx.overlay}
           {picked.overlay}
+          {concepts.overlay}
           {myMarks.overlay}
           <PlansSheet open={m.plansOpen} reason="limit" meter={m.meter} onClose={m.closePlans} onLeave={() => router.replace('/today')} subscribe={m.subscribe} />
         </>
       }
     >
-      <MarksDoorContext.Provider value={myMarks.door}>
-      <RxSelectContext.Provider value={rx.select}>
+      <NoteContexts door={myMarks.door} select={rx.select} links={concepts.links}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
       <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
         <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
@@ -282,8 +284,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
       </LessonRuns>
       {cut ? <LimitEnd nothingOpen={m.readable! < 0} resetsAt={m.meter?.resetsAt ?? null} onPlans={m.openPlans} /> : <NoteEnd finish={finish} finishedBefore={!!state.completedAt} onFinish={() => void onFinish()} />}
       </View>
-      </RxSelectContext.Provider>
-      </MarksDoorContext.Provider>
+      </NoteContexts>
     </ReaderScreen>
     </VideoLinksProvider>
   );
