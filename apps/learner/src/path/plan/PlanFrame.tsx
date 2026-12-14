@@ -59,6 +59,8 @@ export function PlanFrame({ title, mark, step, onClose, footer, overlay, below, 
         {mark ? <View style={styles.sheetRule} /> : null}
         {step ? <Dots step={step} /> : null}
         <FadingPart>{children}</FadingPart>
+        {/* One height from opening to Apply (board PlanSayPortrait, design F1): the foot stays where her hand is. */}
+        <View style={styles.grow} />
         {below ? <View style={styles.below}>{below}</View> : null}
         {footer ? <View style={styles.sheetFoot}>{footer}</View> : null}
         {overlay}
@@ -119,7 +121,9 @@ const styles = StyleSheet.create({
   big: { fontSize: type.title.size, lineHeight: type.title.line },
   below: { marginTop: space.lg },
   panel: { flex: 1 },
-  sheet: { flexShrink: 1, minHeight: 0 },
+  // The board's 760, or less where the window gives the card less (the sheet's card caps its own height).
+  sheet: { height: 760, flexShrink: 1, minHeight: 0 },
+  grow: { flexGrow: 1 },
   sheetFoot: { marginTop: space.xl },
   // The sheet's gutter on tablet and web (sheetLayoutFor), so the rule meets the card's edges.
   sheetRule: { height: StyleSheet.hairlineWidth, marginHorizontal: -space.xxxl, marginTop: -space.xs, marginBottom: space.lg, backgroundColor: color.border },

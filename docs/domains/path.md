@@ -476,8 +476,10 @@ Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); 
   - Today's minutes can still change during the day by the doctor's own change of the daily time (an ordinary
     day), and a change of time zone can move which date is today.
   - `firsts` and `daily_history` hold one entry a day at most and are pruned to the plan in force at each write.
-  - Rx reading the doctor's words is "What she types, read by Rx" below; the composer in the app waits for it
-    (R1-143).
+  - Rx reading the doctor's words is "What she types, read by Rx" below; the app's composer is R1-149: the Path's
+    "Change this ›" opens it, a preview goes straight to the preview (its `occasion` sent with later previews), a
+    missing "how long" to question 2, "which days" offers Rx's chips and "Other days", her goal opens Your goal on the
+    Path (`?goal=1`); a line Rx did not read (busy, unavailable) is kept in the box and not sent as a turn.
 - **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
