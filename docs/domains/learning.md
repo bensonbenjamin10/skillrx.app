@@ -666,6 +666,23 @@ doctor has scrolled; then saves it (debounced, and at once on close, tab hidden 
 on the device until the server answers; and shows the server's verdict and the explanation. "Still confused?" is
 offered once `misses` on a question reaches two.
 
+**A box on a phone** (R1-78; board ReaderLayout, rules 1 and 2; `apps/learner/src/reader/blocks/boxEdge.ts`). On a
+phone the note's words run from 34 to 370 (at 390 wide): 14 px on the left is the lane where the margin tick and dot
+stand. Anything with an edge runs from margin to margin, 20 to 370, into that lane, and only words start on the note's
+line: a pearl or a mnemonic on its rule, a trap, India, a summary, a case, an algorithm, a quick check, the lesson at
+rest and running, a table's frame and its row cards (the table's title line is words), the warm-up card, the line and
+the button at the note's end and at the limit. Pictures and videos already did (`usePictureWidth`). `BlockView` moves
+the block (`edgeShift`); each box sets its own side padding to the lane less its border (`useBoxPad`), so its words
+stand at 34 and a box's lines are 322 wide; a grid table gives its first column the one pixel its cell padding lacks.
+A box fills the lane, so its margin mark is drawn inside it, at the right end of its label line (`BoxLabel`,
+`markInBox`: pearl, trap, India, mnemonic, summary, case, algorithm); beside plain text, a list or a table's title the
+mark stays in the lane. Rx's ring follows the box (3 px outside its edge, the number on the box's left edge). On a
+tablet and the web nothing changes: there is no lane, the gutter holds the marks, and a box keeps the column's width
+and its own padding. Known: a table with no title line and a quick check keep their mark in the lane, where it meets
+the frame's edge (no note has a marked one today); Rx's number on marked words is still drawn in the line, before the
+words, not in the lane (rule 2's second half, the next item); the looks of the boxes (a trap's rule, India's tint) are
+as built, the board draws them with a hairline all round.
+
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is
 one element holding exactly that part's runs, so a selection maps to `{block, part?, cell?, range?}` without the app
