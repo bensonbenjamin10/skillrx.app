@@ -22,6 +22,7 @@ export function themePrefNow(): ThemePref | null {
 }
 
 export async function loadThemePref(): Promise<ThemePref> {
+  await loadListHidden();
   try {
     return valid(Platform.OS === 'web' ? (globalThis.localStorage?.getItem(KEY) ?? null) : await SecureStore.getItemAsync(KEY));
   } catch {
@@ -33,6 +34,44 @@ export async function saveThemePref(pref: ThemePref): Promise<void> {
   try {
     if (Platform.OS === 'web') globalThis.localStorage?.setItem(KEY, pref);
     else await SecureStore.setItemAsync(KEY, pref);
+  } catch {
+    // A preference that cannot be kept still applies for this visit.
+  }
+}
+
+const LIST_KEY = 'skillrx.reader.list.v1';
+let listHidden: boolean | null = null;
+
+/** On phone and tablet the list's preference is read with the theme: the reader draws nothing until the theme is known, so both are. */
+async function loadListHidden(): Promise<void> {
+  if (Platform.OS === 'web' || listHidden !== null) return;
+  try {
+    listHidden = (await SecureStore.getItemAsync(LIST_KEY)) === 'hidden';
+  } catch {
+    listHidden = false;
+  }
+}
+
+/**
+ * Whether the doctor has put the section list away with the top bar's Contents button (board ReaderLayout, rule 4): a
+ * device preference like the theme, known when the note is first drawn, so the note does not move after it opens.
+ */
+export function listHiddenNow(): boolean {
+  if (listHidden === null && Platform.OS === 'web') {
+    try {
+      listHidden = globalThis.localStorage?.getItem(LIST_KEY) === 'hidden';
+    } catch {
+      listHidden = false;
+    }
+  }
+  return listHidden ?? false;
+}
+
+export async function saveListHidden(hidden: boolean): Promise<void> {
+  listHidden = hidden;
+  try {
+    if (Platform.OS === 'web') globalThis.localStorage?.setItem(LIST_KEY, hidden ? 'hidden' : 'shown');
+    else await SecureStore.setItemAsync(LIST_KEY, hidden ? 'hidden' : 'shown');
   } catch {
     // A preference that cannot be kept still applies for this visit.
   }

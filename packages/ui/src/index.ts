@@ -1,6 +1,6 @@
 export * from './layout';
 export * from './readerLayout';
-export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
+export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, ReaderListHidden, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout } from './useLayout';
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type Scroller } from './ReaderScreen';
 export { READER_MOVE, useReaderMoved } from './readerMove';

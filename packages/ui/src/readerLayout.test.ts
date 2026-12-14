@@ -81,6 +81,38 @@ describe('reader frame', () => {
     expect(readerLayoutFor(1690, false, 1056)).toMatchObject({ sectionsWidth: 280, panelWidth: 380, contentWidth: 680, contentsDrawer: false });
     expect(readerLayoutFor(390, false, 844).contentsDrawer).toBe(false);
   });
+  it('the bar’s one Contents button: it shows and hides the list where the list can stand beside the note, and opens a drawer elsewhere (rule 4)', () => {
+    // A tablet on its side and the web, no panel open: the button shows the list and puts it away.
+    expect(readerLayoutFor(1194, false, 834)).toMatchObject({ contents: 'toggle', contentsDrawer: false, sectionsWidth: 220, listBeside: true });
+    expect(readerLayoutFor(1440, false, 900)).toMatchObject({ contents: 'toggle', sectionsWidth: 280 });
+    // Put away: no list, and the note is centred in the window (board: 297, 600, 297 at 1194; 380, 680, 380 at 1440).
+    expect(readerLayoutFor(1194, false, 834, true, true)).toMatchObject({ contents: 'toggle', sectionsWidth: 0, listBeside: false, contentWidth: 600, columnLeft: 297 });
+    expect(readerLayoutFor(1440, false, 900, true, true)).toMatchObject({ contents: 'toggle', sectionsWidth: 0, contentWidth: 680, columnLeft: 380 });
+    // While a panel has the list's room the button opens the list as a drawer, whether or not the list was put away.
+    expect(readerLayoutFor(1194, 'rx', 834)).toMatchObject({ contents: 'drawer', contentsDrawer: true, sectionsWidth: 0 });
+    expect(readerLayoutFor(1194, true, 834, true, true)).toMatchObject({ contents: 'drawer', sectionsWidth: 0, columnLeft: 132 });
+    // The web with all three beside each other: still the list's own button; put away, the note is centred beside the panel.
+    expect(readerLayoutFor(1440, true, 900)).toMatchObject({ contents: 'toggle', sectionsWidth: 280, columnLeft: 330 });
+    expect(readerLayoutFor(1440, true, 900, true, true)).toMatchObject({ contents: 'toggle', sectionsWidth: 0, contentWidth: 680, columnLeft: 40 + (1440 - 380 - 80 - 680) / 2 });
+    // Held upright, or too narrow for the list: the drawer. Phones: no button.
+    expect(readerLayoutFor(834, false, 1194)).toMatchObject({ contents: 'drawer' });
+    expect(readerLayoutFor(980, false, 700)).toMatchObject({ contents: 'drawer', sectionsWidth: 0 });
+    expect(readerLayoutFor(390, false, 844)).toMatchObject({ contents: 'none', contentsDrawer: false });
+    expect(readerLayoutFor(932, false, 430, false)).toMatchObject({ contents: 'none' });
+  });
+  it('the note keeps its width whether the list is showing or put away', () => {
+    for (let w = 1000; w <= 1920; w += 7) {
+      const shown = readerLayoutFor(w, false, 700);
+      expect(readerLayoutFor(w, false, 700, true, true).contentWidth).toBe(shown.contentWidth);
+      expect(readerLayoutFor(w, 'rx', 700, true, true).contentWidth).toBe(shown.contentWidth);
+    }
+  });
+  it('the bar’s title clears the Contents button wherever there is one', () => {
+    for (const w of [1000, 1024, 1100, 1194, 1280, 1440]) {
+      const l = readerLayoutFor(w, false, 700);
+      expect(l.barLeft + l.barWidth).toBeLessThanOrEqual(w - 20 - (44 + 12) * 2);
+    }
+  });
   it('a phone on its side gets no Contents drawer: there is no room for one under 600 tall (review M4)', () => {
     expect(readerLayoutFor(852, false, 393, false).contentsDrawer).toBe(false);
     expect(readerLayoutFor(932, false, 430, false).contentsDrawer).toBe(false);

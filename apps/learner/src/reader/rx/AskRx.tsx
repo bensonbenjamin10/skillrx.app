@@ -3,8 +3,9 @@ import { font, radius, type } from '@skillrx/tokens';
 import { Button, StatusStrip, useSheetLayout } from '@skillrx/ui';
 import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { readerButtons, readerQuietButtons, useReaderTheme } from '../theme';
+import { readerQuietButtons, useReaderTheme } from '../theme';
 import type { ViewNode } from '../useReaderActions';
+import { AskNext } from './AskNext';
 import { answered, composerOf, headerLine, pending, SAYS, spokenLine, viewOf, type Conversation, type Turn } from './conversation';
 import { endsWithTurn, itemsOf } from './checks';
 import { focusIn } from './domSelection';
@@ -175,14 +176,7 @@ export function AskRx({ frame, convo, version, online, onDraft, onAsk, onStop, o
           <Button variant="secondary" size="md" label="Stop" accessibilityLabel="Stop: Rx stops reading" onPress={onStop} colors={readerQuietButtons(t)} />
         ) : (
           <>
-            {answer && answer.askNext.length > 0 ? (
-              <View style={styles.next}>
-                <Text style={[styles.nextLabel, { color: t.muted }]}>Ask next</Text>
-                {answer.askNext.map((q) => (
-                  <Button key={q} variant="chip" label={q} disabled={composer.disabled} onPress={() => onAsk(q)} colors={readerButtons(t)} style={styles.chip} />
-                ))}
-              </View>
-            ) : null}
+            {answer && answer.askNext.length > 0 ? <AskNext questions={answer.askNext} disabled={composer.disabled} onAsk={onAsk} /> : null}
             <RxComposer state={composer} autoFocus={WEB && frame !== 'sheet'} onChange={onDraft} onSend={() => onAsk(composer.value)} onEscape={onClose} />
           </>
         )}
@@ -211,7 +205,4 @@ const styles = StyleSheet.create({
   quiet: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: 19 },
   spent: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: 22 },
   foot: { paddingTop: 12, borderTopWidth: 1, gap: 10 },
-  next: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  nextLabel: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line },
-  chip: { maxWidth: '100%' },
 });

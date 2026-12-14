@@ -735,11 +735,33 @@ away it takes no touch and no key (`inert` on the web) and a screen reader skips
 goes back to what opened the panel ("See why"), and where that is gone the note takes it as before. When one panel
 takes another's place (an explanation and Ask Rx) the new one fills the slot while it narrows, and is uncovered as it
 widens. The trust line is drawn in the note only where the
-window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: the Contents
-drawer opens from the right, over an open panel and not over the note (the new Contents list is the next item, and
-opens from the left); a table wider than the column still changes width when a panel opens (`wideWidth` is the room
+window has no list beside the note at all (`listBeside`), so it does not come and go with a panel. Known: a table wider than the column still changes width when a panel opens (`wideWidth` is the room
 the panel leaves; wanted later: it keeps its columns and scrolls sideways in a narrower frame); Ask Rx's panel between
 336 and 439 wide has no board (the design thread has seen 360, 386 and 416); not run on a device.
+
+**The Contents list and its one button** (R1-82; board ReaderLayout rule 4, D-50; `SectionList.tsx`, `SectionRow.tsx`,
+`SectionMark.tsx`, `ReaderTopBar.tsx`, `packages/ui/src/ReaderScreen.tsx`). "In this note" is the note's sections on
+a short rail: one solid teal dot where the doctor is, an outlined tick on a section she has read, a ring
+(`reader.ring`, 3:1 on the page) on one ahead. Under each title, in the small text: "Read", "You are here" or the
+section's minutes, and in amber "1 check missed" for a quick check she answered wrongly there (`sectionMisses`).
+Every title has one weight and wraps, so no row changes height as she reads on; the row she is in stands on the teal
+tint and is kept in view when the list scrolls; a row the keyboard is on takes a teal ring. No wall stands between
+the list and the note. The rows scroll; at the foot, pinned, are "My marks" with its count and "Sources" with its
+count. Sources opens in place (its chevron turns down; a second tap closes it): who reviewed the note and when, the
+book with its chapter, then each guideline. Open, it takes at most half the list's height and scrolls inside itself,
+so My marks never leaves view; it is closed at the start of every note. The trust line under the note's title is
+drawn only where no list stands beside the note (`listBeside`): a phone, a tablet held upright, and a list put away.
+The top bar has ONE Contents button, beside Aa (`readerLayoutFor(...).contents`): where the list can stand beside
+the column (`toggle`) it puts the list away and brings it back, lit while the list shows, in the same 250 ms movement
+as a panel (a cut with reduced motion), and the choice is kept on the device (`prefs.ts`, `useListHidden`); the line
+she is reading stays where it is (`keepInView`). Where it cannot (`drawer`: a tablet held upright, or while an open
+panel has the list's room) it opens the same rows as the Contents drawer: from the right when upright, from the left
+over the dimmed note while a panel is open (`SideDrawer` `side`), where a tap on the note or on a row closes it. A
+phone has no button (`none`). Readings the board does not draw are the design thread's of 14 Dec 2026, not Benson's
+(`reviews/links-pen-listen-clip-plan-v2.md`, foot). Under an answer of Rx's, "Ask next" keeps its chips beside the
+label where they all fit; where they do not, the label takes its own line and the chips start at the left edge under
+it (`rx/AskNext.tsx`). Known: the foot's rows have no pen or book picture (the app has no icon set; not required);
+the list's choice is read with the theme in the apps and has not run on a device.
 
 **Ask Rx in the reader** (R1-40; `apps/learner/src/reader/rx/*`; boards AskRxSelectPhone, Rx2Suggest, Rx2Reading,
 Rx2Answer, Rx2States). Every part of the note the server can anchor (`partTexts` in content's `grounding-places.ts`) is

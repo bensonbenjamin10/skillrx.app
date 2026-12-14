@@ -1,78 +1,116 @@
-import type { BlockMark, TopicRead } from '@skillrx/contracts';
-
-type TrustLine = TopicRead['trust'];
-import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import type { TopicRead } from '@skillrx/contracts';
+import { font, touchTarget, type } from '@skillrx/tokens';
 import { RowChevron, useReaderLayout } from '@skillrx/ui';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Section } from './model';
+import { SectionRow } from './SectionRow';
 import { useReaderTheme } from './theme';
-import { TrustLineView } from './TrustLineView';
+import { trustParts } from './trust';
+
+type TrustLine = TopicRead['trust'];
 
 interface Props {
   sections: Section[];
   /** The section the doctor is in (-1 before the first). */
   current: number;
-  /** The margin marks in each section: a miss shows an amber dot, otherwise a tick. */
-  marks: Array<BlockMark['mark'] | undefined>;
+  /** How many quick checks the doctor missed in each section. */
+  misses: readonly number[];
   trust: TrustLine;
   onGo: (blockId: string) => void;
-  /** The door to My marks at the list's foot ("My marks (5)"). */
-  door?: { label: string; onOpen: () => void };
+  /** The door to My marks at the list's foot, with how many there are. */
+  door?: { count: number; onOpen: () => void };
 }
 
+const WEB = Platform.OS === 'web';
+/** The rows' side padding: the foot's words start at the rows' edge. */
+const PAD = 8;
+
 /**
- * "In this note" beside the column on tablet and web (board "Reader, tablet"): the note's sections with their minutes,
- * the one being read highlighted, those above it done; at the foot, the door to My marks and the trust line.
+ * "In this note" (board ReaderLayout, rule 4; Decision Log D-50): the note's sections on a short rail, beside the
+ * column on tablet and web and in the Contents drawer. One solid dot says where the doctor is; a section she has read
+ * takes an outlined tick, one ahead a ring. Under each title: "Read", "You are here" or its minutes, and in amber a
+ * check she missed there. Every title has one weight, so no row changes height as she reads on. The rows scroll; My
+ * marks and Sources stay at the foot, and Sources holds the trust line (who reviewed the note, the book, guidelines).
  */
-export function SectionList({ sections, current, marks, trust, onGo, door }: Props) {
+export function SectionList({ sections, current, misses, trust, onGo, door }: Props) {
   const t = useReaderTheme();
   const drawer = useReaderLayout().contentsDrawer;
+  // Sources is closed at the start of every note; open, it shows who reviewed the note, the book and the guidelines.
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [height, setHeight] = useState(0);
+  const p = trustParts(trust);
+  const sources = [p.book, ...trust.guidelines];
+  // The row she is in is kept in view as she reads on (a long note's list scrolls).
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const tops = useRef<number[]>([]);
+  const view = useRef({ height: 0, y: 0 });
+  useEffect(() => {
+    const top = tops.current[current];
+    const { height, y } = view.current;
+    if (top === undefined || height === 0 || (top >= y && top + 80 <= y + height)) return;
+    scroll.current?.scrollTo({ y: Math.max(0, top - height / 3), animated: false });
+  }, [current]);
   return (
-    <View style={styles.fill}>
-      <ScrollView contentContainerStyle={styles.list}>
+    <View style={styles.fill} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
+      <ScrollView
+        ref={scroll}
+        contentContainerStyle={styles.list}
+        scrollEventThrottle={64}
+        onScroll={(e) => void (view.current.y = e.nativeEvent.contentOffset.y)}
+        onLayout={(e) => void (view.current.height = e.nativeEvent.layout.height)}
+      >
         {/* In the drawer (a tablet held upright) its own title, "Contents", says it. */}
         {drawer ? null : <Text style={[styles.head, { color: t.muted }]}>In this note</Text>}
-        {sections.map((s, i) => {
-          const on = i === current;
-          const done = i < current;
-          return (
-            <Pressable
-              key={s.blockId}
-              accessibilityRole="button"
-              {...(on ? (Platform.OS === 'web' ? { 'aria-current': 'location' as const } : { accessibilityState: { selected: true } }) : null)}
-              accessibilityLabel={`${s.title}${done ? ', done' : s.minutes ? `, ${s.minutes} minutes` : ''}`}
-              onPress={() => onGo(s.blockId)}
-              style={[styles.row, on && { backgroundColor: t.tealTint }]}
-            >
-              <Text numberOfLines={2} style={[styles.title, { color: on ? t.tealText : t.secondary }, on && styles.on]}>{s.title}</Text>
-              {marks[i] === 'missed' ? <View style={[styles.dot, { backgroundColor: t.amber }]} /> : marks[i] === 'knew' ? <Text style={{ color: t.teal, lineHeight: type.label.line }}>✓</Text> : null}
-              <Text style={[styles.meta, { color: t.muted }]}>{done ? 'done' : s.minutes ? `${s.minutes} min` : ''}</Text>
-            </Pressable>
-          );
-        })}
+        {sections.map((s, i) => (
+          <SectionRow
+            key={s.blockId}
+            section={s}
+            state={i === current ? 'here' : i < current ? 'read' : 'ahead'}
+            misses={misses[i] ?? 0}
+            rail={sections.length === 1 ? 'only' : i === 0 ? 'first' : i === sections.length - 1 ? 'last' : 'middle'}
+            onGo={onGo}
+            onTop={(y) => void (tops.current[i] = y)}
+          />
+        ))}
       </ScrollView>
-      {door ? (
-        <Pressable accessibilityRole="button" onPress={door.onOpen} style={({ pressed }) => [styles.door, { borderTopColor: t.bar }, pressed && styles.pressed]}>
-          <Text style={[styles.doorText, { color: t.ink }]}>{door.label}</Text>
-          <RowChevron />
+      <View style={[styles.foot, { borderTopColor: t.track }]}>
+        {door ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={`My marks, ${door.count}`} onPress={door.onOpen} style={({ pressed }) => [styles.door, pressed && styles.pressed]}>
+            <Text style={[styles.doorText, { color: t.secondary }]}>My marks</Text>
+            <Text style={[styles.count, { color: t.muted }]}>{door.count}</Text>
+            <RowChevron />
+          </Pressable>
+        ) : null}
+        <Pressable accessibilityRole="button" accessibilityLabel={`Sources, ${sources.length}`} {...(WEB ? { 'aria-expanded': sourcesOpen } : { accessibilityState: { expanded: sourcesOpen } })} onPress={() => setSourcesOpen((o) => !o)} style={({ pressed }) => [styles.door, pressed && styles.pressed]}>
+          <Text style={[styles.doorText, { color: t.secondary }]}>Sources</Text>
+          <Text style={[styles.count, { color: t.muted }]}>{sources.length}</Text>
+          <View style={sourcesOpen ? styles.turned : null}><RowChevron /></View>
         </Pressable>
-      ) : null}
-      <TrustLineView stacked trust={trust} />
+        {sourcesOpen ? (
+          // At most half the list's height, scrolling inside itself beyond that: My marks never leaves view.
+          <ScrollView style={{ maxHeight: height / 2 }} contentContainerStyle={styles.sources} accessibilityLabel="About this note">
+            <Text style={[styles.meta, { color: t.muted }]}>{`${p.reviewer} · ${p.reviewed}`}</Text>
+            {sources.map((s) => (
+              <Text key={s} style={[styles.meta, { color: t.muted }]}>{s}</Text>
+            ))}
+          </ScrollView>
+        ) : null}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, paddingHorizontal: 8, paddingVertical: 20 },
-  list: { gap: 2 },
-  head: { fontFamily: font.uiSemibold, fontSize: type.small.size, paddingHorizontal: 8, paddingBottom: 8 },
-  // Two lines at most, then an ellipsis; the minutes sit on the title's first line (round 2, A28).
-  row: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingHorizontal: 8, paddingVertical: 11, borderRadius: radius.sm },
-  title: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
-  on: { fontFamily: font.uiSemibold },
-  door: { minHeight: touchTarget + 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, paddingHorizontal: 8, marginBottom: 8 },
-  doorText: { fontFamily: font.uiSemibold, fontSize: type.label.size, lineHeight: type.label.line },
+  fill: { flex: 1, paddingHorizontal: 8, paddingTop: 20, paddingBottom: 12 },
+  list: { paddingBottom: 8 },
+  head: { fontFamily: font.uiSemibold, fontSize: type.small.size, lineHeight: type.small.line, paddingHorizontal: PAD, paddingBottom: 10 },
+  meta: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.small.line },
+  foot: { borderTopWidth: 1, paddingTop: 4 },
+  door: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: PAD },
+  doorText: { flex: 1, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
+  count: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, fontVariant: ['tabular-nums'] },
+  turned: { transform: [{ rotate: '90deg' }] },
+  sources: { gap: 4, paddingHorizontal: PAD, paddingTop: 2, paddingBottom: 8 },
   pressed: { opacity: 0.6 },
-  dot: { width: 8, height: 8, borderRadius: 4, marginTop: 7 },
-  meta: { fontFamily: font.ui, fontSize: type.small.size, lineHeight: type.label.line },
 });
