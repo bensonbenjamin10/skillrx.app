@@ -8,6 +8,7 @@ import { ringOfRow, ringOfTable } from '../rx/ring';
 import { RxRing } from '../rx/RxRing';
 import { useRings, useRowRings } from '../rx/select';
 import { useReaderTheme } from '../theme';
+import { firstColumnShort } from './boxEdge';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 import { TableCards } from './TableCards';
@@ -39,7 +40,7 @@ export function TableView({ block, pageRef }: { block: TableBlock; pageRef: stri
   // On a phone the frame runs from margin to margin, into the mark lane (`BlockView` moves the block there), and the
   // first column's words stay on the note's line: `first` is what its side padding lacks (board ReaderLayout, rule 1).
   const contentWidth = column + lane;
-  const first = lane ? Math.max(0, lane - styles.card.borderWidth - styles.cell.paddingHorizontal) : 0;
+  const first = firstColumnShort(lane, styles.card.borderWidth, styles.cell.paddingHorizontal);
   const size = (w: number) => tableColumns(block.columns, block.rows.map((r) => r.cells), w - first, type.label.size, type.caption.size, scale, Platform.OS === 'web');
   const natural = size(contentWidth).natural + first;
   const cards = tableAsCards({ rowHeaders: block.rowHeaders, columns: n, natural, contentWidth, phone: layoutClass === 'phone', cardsFrom: READER_TABLE.cardsFrom });

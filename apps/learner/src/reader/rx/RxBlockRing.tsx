@@ -1,4 +1,4 @@
-import { useFontScale } from '@skillrx/ui';
+import { useFontScale, useReaderLayout } from '@skillrx/ui';
 import { ringOfBlock } from './ring';
 import { RxRing } from './RxRing';
 import { useRings } from './select';
@@ -11,6 +11,7 @@ import { useRings } from './select';
 export function RxBlockRing({ block }: { block: { id: string; type: string } }) {
   const marks = useRings(block.id);
   const scale = useFontScale();
-  const shape = marks.length > 0 ? ringOfBlock(block.type, scale) : null;
+  const atMargin = useReaderLayout().markLane > 0;
+  const shape = marks.length > 0 ? ringOfBlock(block.type, scale, atMargin) : null;
   return shape ? <RxRing marks={marks} shape={shape} /> : null;
 }

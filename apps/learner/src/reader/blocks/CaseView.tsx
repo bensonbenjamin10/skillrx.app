@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useReaderTheme } from '../theme';
 import { BoxLabel } from './BoxLabel';
-import { useBoxPad } from './useBoxPad';
+import { InsideBox, useBoxPad } from './useBoxPad';
 import { PageRef } from './PageRef';
 import { Rich } from './Rich';
 
@@ -26,7 +26,7 @@ export function CaseView({ block, pageRef, question, mark }: { block: CaseBlock;
       {block.steps.map((s, i) => (
         <View key={s.id} style={[styles.step, { borderTopColor: t.border }]}>
           <Rich spans={s.prompt} anchor={i === 0 ? { block: block.id, part: s.id } : undefined} style={[styles.prompt, { color: t.ink }]} />
-          {s.questionId ? question(s.questionId) : null}
+          {s.questionId ? <InsideBox.Provider value>{question(s.questionId)}</InsideBox.Provider> : null}
           {shown.has(i) ? (
             <View style={[styles.reveal, { backgroundColor: t.panel }]}>
               <Rich serif spans={s.reveal} style={text} />
