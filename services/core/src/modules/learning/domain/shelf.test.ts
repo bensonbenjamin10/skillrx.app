@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shelfOf } from './shelf';
+import { latestPlaces, shelfOf } from './shelf';
 
 const facts = (slug: string, blockIndex: number | null, blocks = 10) => ({ slug, blocks, blockIndex, checks: [{ id: 'q1', correct: 'B' }, { id: 'q2', correct: 'A' }] });
 const answer = (topicSlug: string, questionId: string, correct: boolean, correctOption: 'A' | 'B' | null = 'B') => ({ topicSlug, questionId, correct, correctOption });
@@ -22,5 +22,27 @@ describe('shelfOf: a doctor\'s state in the notes they touched', () => {
   });
   it('a note with no facts (no longer live) is left out', () => {
     expect(shelfOf([], [{ topicSlug: 'old', completedAt: new Date() }], [answer('old', 'q1', true)])).toEqual([]);
+  });
+});
+
+describe('latestPlaces: the shelf reads listen places too (R1-25 P7, PR 195 review L5)', () => {
+  const t = (h: number) => new Date(Date.UTC(2026, 11, 14, h));
+  const listen = (topicSlug: string, sectionId: string, at: Date) => ({ topicSlug, place: { sectionId, at } });
+
+  it('a note only listened to stands at its listen section and sorts by when she listened (the epoch reading place loses)', () => {
+    expect(latestPlaces([{ topicSlug: 'a', blockId: 'h-first', at: new Date(0) }], [listen('a', 'h-third', t(9))])).toEqual([{ topicSlug: 'a', blockId: 'h-third', at: t(9) }]);
+  });
+
+  it('the later of the two wins; the opening ("") is the note’s first block (no fraction)', () => {
+    const read = [
+      { topicSlug: 'a', blockId: 'b-12', at: t(10) },
+      { topicSlug: 'b', blockId: 'b-2', at: t(8) },
+    ];
+    const out = latestPlaces(read, [listen('a', 'h-2', t(9)), listen('b', '', t(11)), listen('c', 'h-5', t(7))]);
+    expect(out).toEqual([
+      { topicSlug: 'a', blockId: 'b-12', at: t(10) },
+      { topicSlug: 'b', blockId: null, at: t(11) },
+      { topicSlug: 'c', blockId: 'h-5', at: t(7) },
+    ]);
   });
 });

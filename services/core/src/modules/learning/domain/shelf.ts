@@ -25,6 +25,26 @@ export interface ShelfNote {
 }
 
 /**
+ * Where the shelf stands the doctor in each note (R1-25 P7, PR 195 review L5): the later of the reading place and the
+ * listen place. A listen place stands at its section's heading block (a Listen section id is its level-1 heading's
+ * block id; '' is the note's opening, its first block), so a note listened far through reads as far through, never
+ * further than the section she is in, and a note last listened to sorts by when she listened. The reading place a
+ * listen save opens for reach is dated the epoch (`ListenPlaceService`), so it never wins over the listen place.
+ */
+export function latestPlaces(
+  read: ReadonlyArray<{ topicSlug: string; blockId: string; at: Date }>,
+  listened: ReadonlyArray<{ topicSlug: string; place: { sectionId: string; at: Date } }>,
+): Array<{ topicSlug: string; blockId: string | null; at: Date }> {
+  const out = new Map<string, { topicSlug: string; blockId: string | null; at: Date }>(read.map((p) => [p.topicSlug, p] as const));
+  for (const { topicSlug, place } of listened) {
+    const r = out.get(topicSlug);
+    if (r && r.at >= place.at) continue;
+    out.set(topicSlug, { topicSlug, blockId: place.sectionId === '' ? null : place.sectionId, at: place.at });
+  }
+  return [...out.values()];
+}
+
+/**
  * The doctor's state in every live note they touched (opened, answered in, or finished). `facts` are content's, one per
  * live note asked about; a note that is no longer live has none and is left out. The checks follow the same rule as the
  * first win's summary (`stillApplies`): an answer counts while its question is still in the note with the same answer.

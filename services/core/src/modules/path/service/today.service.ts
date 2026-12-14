@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { addDays, type Reminder, type Today, type TodayResponse } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
-import { ProgressService, RecallService } from '../../learning';
+import { ListeningTodayService, ProgressService, RecallService } from '../../learning';
 import { planDates, type PlanDates, type PlannableGoal } from '../domain/laid';
 import type { ProfileState } from '../domain/profile';
 import { todayFrom } from '../domain/today';
@@ -24,6 +24,7 @@ export class TodayService {
     @Inject(ProgressService) private readonly progress: ProgressService,
     @Inject(TasterService) private readonly taster: TasterService,
     @Inject(RecallService) private readonly recall: RecallService,
+    @Inject(ListeningTodayService) private readonly listening: ListeningTodayService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -51,7 +52,7 @@ export class TodayService {
       // Today never opens the day's recall session.
       this.env.RECALL_IN_TODAY ? this.recall.forToday(doctorId, now) : Promise.resolve(null),
     ]);
-    return todayFrom({
+    const today = todayFrom({
       plan: laid.plan,
       tasterSlug: this.taster.slug(),
       today: when.today,
@@ -65,5 +66,9 @@ export class TodayService {
       offDates: offDates(laid.weeks.kept),
       chosen: firstToday(laid.weeks.kept, laid.weeks.topics, when.today),
     });
+    // "Resume listening from <section>" (R1-25 P7, v2 L7): today's topic's place first, so it is asked once the plan
+    // has picked the topic.
+    const offered = today.session?.topic.slug ?? today.next?.slug ?? null;
+    return { ...today, listening: await this.listening.forToday(doctorId, offered, now, laid.finished) };
   }
 }

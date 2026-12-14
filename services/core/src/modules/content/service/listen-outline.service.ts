@@ -1,10 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DOCTOR_STUDY, type DoctorStudy } from '../../../platform/study';
 import { depthIn } from '../domain/grounding-places';
-import { listenOutline, type ListenOutline } from '../domain/listen-outline';
+import { listenOutline, type ListenOutline as ScriptOutline } from '../domain/listen-outline';
 import { LISTEN_STORE, type ListenStore } from '../repository/listen';
 
-export type { ListenOutline } from '../domain/listen-outline';
+/** The outline, with the live note's title (Today's "Resume listening" names the note, R1-25 P7). */
+export type ListenOutline = ScriptOutline & { title: string };
 
 /**
  * The outline of a live note's Listen script at a doctor's depth (R1-25 P5), for learning's listen places and spoken
@@ -23,6 +24,6 @@ export class ListenOutlineService {
     const live = await this.store.liveScript(slug);
     if (!live?.script) return null;
     const { segment } = await this.study.studyOf(doctorId);
-    return listenOutline(live.version, live.script, depthIn(live.script.served.map((s) => ({ segment: s })), segment));
+    return { ...listenOutline(live.version, live.script, depthIn(live.script.served.map((s) => ({ segment: s })), segment)), title: live.title };
   }
 }

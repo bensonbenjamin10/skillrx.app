@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PostAttemptBody, PutListenPlaceBody, RecordedAttempt, routes, TopicLearningState } from './index';
+import { PostAttemptBody, PutListenPlaceBody, RecordedAttempt, routes, TodayListening, TopicLearningState } from './index';
 
 const answer = { attemptId: '7d3c8c5e-1f3a-4f8a-9d1b-2a6f0e3b9c11', questionId: 'q-1', phase: 'note', chosen: 'B' } as const;
 
@@ -44,5 +44,14 @@ describe('listen places (R1-25 P5)', () => {
     expect(TopicLearningState.parse(state).listening).toBeNull();
     const listening = { sectionId: 'h-1', sectionTitle: 'What counts', sentenceId: 'b-2:3', voice: 'standard', at: '2026-12-14T08:00:00.000Z' };
     expect(TopicLearningState.parse({ ...state, listening }).listening).toEqual(listening);
+  });
+});
+
+describe('Today’s "Resume listening" (R1-25 P7)', () => {
+  const line = { slug: 'fever-of-unknown-origin', title: 'Fever of unknown origin', sectionId: '', sectionTitle: 'Fever of unknown origin', sentenceId: null, voice: 'teacher', at: '2026-12-14T08:00:00.000Z', today: false };
+  it('names the note, the section, the sentence, when, and whether it is today’s topic', () => {
+    expect(TodayListening.parse(line)).toEqual(line);
+    expect(TodayListening.safeParse({ ...line, today: undefined }).success).toBe(false);
+    expect(TodayListening.safeParse({ ...line, slug: undefined }).success).toBe(false);
   });
 });
