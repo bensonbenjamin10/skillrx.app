@@ -206,7 +206,7 @@ describe('what the model answers is checked, and the day has a limit', () => {
     expect((await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Kolkata' }, token.fresh)).status).toBe(200);
     await sql`insert into path.plan_says (doctor_id, day, count) values (${id.fresh!}, ${T}, ${WEEKS_SAY_PER_DAY})`;
     const before = asked.length;
-    expect((await call('POST', `${W}/say`, { text: 'Off tomorrow' }, token.fresh)).json.said).toEqual({ kind: 'busy', today: true, line: 'Rx has read 20 requests for you today. Use the questions, or try again tomorrow.', note: 'Your plan hasn’t changed.', retryAfterSeconds: 3600 });
+    expect((await call('POST', `${W}/say`, { text: 'Off tomorrow' }, token.fresh)).json.said).toEqual({ kind: 'busy', today: true, line: 'Rx has read 20 requests for you today. Pick from the choices, or type again tomorrow.', note: 'Your plan hasn’t changed.', retryAfterSeconds: 3600 });
     expect(asked).toHaveLength(before);
     expect(await count('fresh')).toEqual({ day: T, count: WEEKS_SAY_PER_DAY });
     // Yesterday's count is not today's.

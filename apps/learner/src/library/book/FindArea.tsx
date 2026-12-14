@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ChapterSheet } from './ChapterSheet';
+import { handWords } from '../../search/handoff';
 import { FindCard } from './FindCard';
 import { chapterOf, findBlocks, type FindRow } from './findView';
 import type { useFind } from './useFind';
@@ -83,6 +84,10 @@ export function FindArea({ query, book, parts, find, chapter, onChapter, here, w
         onRow={(r) => openRow(r, onChapter, wide, here)}
         onMore={onMore}
         onHit={(h) => openNote(h.topic.slug, h.anchor.block)}
+        onSeeAll={() => {
+          handWords(query.trim());
+          router.push({ pathname: '/search', params: { scope: 'notes' } });
+        }}
       />
       <ChapterSheet
         part={card?.part ?? 0}

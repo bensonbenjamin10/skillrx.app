@@ -84,5 +84,12 @@ export interface SearchReads {
   keyword(scope: SearchScope, kind: 'block' | 'question', q: KeywordQuery, limit: number, within?: Within): Promise<KeywordRow[]>;
   /** Passages with a vector of `model` within `floor` cosine distance of `vector`, nearest first. */
   meaning(scope: SearchScope, kind: 'block' | 'question', vector: readonly number[], model: string, floor: number, limit: number, within?: Within): Promise<MeaningRow[]>;
+  /**
+   * The own title of each of these blocks in its note's live version (a trap's "Still's is a diagnosis of
+   * exclusion"), by `blockKey`; a block with none, or one the live version no longer holds, is left out.
+   */
+  blockTitles(blocks: ReadonlyArray<{ slug: string; block: string }>): Promise<Map<string, string>>;
 }
+/** The key `blockTitles` answers under. */
+export const blockKey = (slug: string, block: string): string => `${slug}:${block}`;
 export const SEARCH_READS = Symbol('SEARCH_READS');
