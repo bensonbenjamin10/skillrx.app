@@ -78,9 +78,10 @@ export function SayStep({ say, examples, onExample, onChoice, onOtherDays, onGoa
       ) : null}
       {say.state === 'sending' ? (
         <View style={styles.answer}>
-          <View style={styles.rx} accessibilityLabel="Rx is reading what you said">
+          <View style={styles.rx} accessibilityLabel="Rx is working out your weeks">
             <RxMark size={24} />
             <View style={styles.bones}>
+              <Text style={styles.note}>Rx is working out your weeks…</Text>
               <View style={[styles.bone, { width: '90%' }]} />
               <View style={[styles.bone, { width: '60%' }]} />
             </View>
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
   mineText: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.surface },
   answer: { gap: space.md },
   note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
-  bones: { flex: 1, gap: space.sm, paddingTop: 6 },
+  bones: { flex: 1, gap: space.sm, paddingTop: 2 },
   bone: { height: 12, borderRadius: radius.xs, backgroundColor: color.skeleton },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });
