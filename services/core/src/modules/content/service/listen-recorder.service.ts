@@ -268,7 +268,12 @@ export class ListenRecorder implements OnApplicationBootstrap, OnApplicationShut
     const key = chunkKey(row.voiceKey, sentences, previous, next);
     const [mp3, meta] = await Promise.all([this.objects!.get(`${key}.mp3`), this.objects!.get(`${key}.json`)]);
     if (mp3 && meta) return { key, mp3: mp3.bytes, marks: JSON.parse(new TextDecoder().decode(meta.bytes)) as Synthesis['marks'], charsBilled: 0 };
-    const said = await voice.synthesize({ voiceRef: null, sentences, previous, next, signal });
+    const said = await voice.synthesize({ voiceRef: null, sentences, previous, next, signal }).catch(async (e: unknown) => {
+      // A call that answered but could not be used (a 200 that lost marks) was still billed: record it, then fail (PR 190 M1).
+      const chars = e instanceof VoiceFailure ? e.detail.charsBilled : undefined;
+      if (chars) await this.store.spend({ voice: name, key: row.key, chunkKey: key, chars }, clock());
+      throw e;
+    });
     await this.store.spend({ voice: name, key: row.key, chunkKey: key, chars: said.charsBilled }, clock());
     await this.objects!.put(`${key}.mp3`, said.mp3, 'audio/mpeg');
     await this.objects!.put(`${key}.json`, new TextEncoder().encode(JSON.stringify(said.marks)), 'application/json');
@@ -280,7 +285,8 @@ export class ListenRecorder implements OnApplicationBootstrap, OnApplicationShut
       // One bad key never fails every note: the voice pauses, the row goes back untouched.
       await this.store.release(row.key, row.leaseToken);
       this.paused.set(name, now.getTime() + PAUSE_MS);
-      log.warn('LISTEN_VOICE_PAUSED', 'the voice refused our key or quota; recording in it waits an hour', { voice: name });
+      // Why it paused (PR 190 L2): the vendor's status and machine reason, never the key, the text or its message.
+      log.warn('LISTEN_VOICE_PAUSED', 'the voice refused our key or quota; recording in it waits an hour', { voice: name, status: e.detail.status ?? null, reason: e.detail.reason ?? null });
       return 'paused';
     }
     const permanent = e instanceof Refused || (e instanceof VoiceFailure && e.code === 'VOICE_TEXT_REFUSED') || (e instanceof Mp3Error && e.code === 'LISTEN_MP3_MIXED');

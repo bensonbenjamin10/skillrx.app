@@ -63,8 +63,18 @@ export class VoiceFailure extends Error {
     readonly code: 'VOICE_UNAVAILABLE' | 'VOICE_RATE_LIMITED' | 'VOICE_REJECTED' | 'VOICE_TEXT_REFUSED',
     message: string,
     readonly item?: string,
+    readonly detail: VoiceFailureDetail = {},
   ) {
     super(message);
     this.name = 'VoiceFailure';
   }
+}
+
+/** What a failure carries besides its code. Never the key, the text, or the vendor's free-text message. */
+export interface VoiceFailureDetail {
+  /** Characters the vendor billed for a call that answered but could not be used (a 200 that lost marks, PR 190 M1). */
+  charsBilled?: number;
+  /** The vendor's HTTP status, and its machine reason (Google's `details[].reason`, else its `status`): why a voice paused. */
+  status?: number;
+  reason?: string;
 }

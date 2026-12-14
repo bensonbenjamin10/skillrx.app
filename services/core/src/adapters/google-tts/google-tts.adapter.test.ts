@@ -48,6 +48,14 @@ describe('GoogleTtsVoice: the request', () => {
     expect(ssml.match(/<mark /g)).toHaveLength(3);
   });
 
+  it('drops characters XML forbids (PDF control codes, lone surrogates), keeping tab, newline and real astral characters (PR 190 L1)', () => {
+    expect(escapeSsml('Na\u0002+ \u001Fand\u0000 K\u000B\u000C\uFFFE\uFFFF')).toBe('Na+ and K');
+    expect(escapeSsml('a\uD800b\uDC00c')).toBe('abc');
+    expect(escapeSsml('tab\there\nline \u{1F9EA} & é')).toBe('tab\there\nline \u{1F9EA} &amp; é');
+    const v = new GoogleTtsVoice(cfg);
+    expect(v.inputBytes('a\u0002b')).toBe(v.inputBytes('ab'));
+  });
+
   it('bills every character but the marks (Google counts SSML tags, not <mark>)', async () => {
     const ssml = ssmlOf([{ spoken: 'A & B.' }]);
     expect(billedChars(ssml)).toBe('<speak>A &amp; B. </speak>'.length);
@@ -96,6 +104,21 @@ describe('GoogleTtsVoice: the answer', () => {
     await expect(new GoogleTtsVoice(cfg, noEnd.f).synthesize({ voiceRef: null, sentences: said(['One.', 'Two.']) })).rejects.toMatchObject({ code: 'VOICE_UNAVAILABLE' });
   });
 
+  it('a 200 that lost its first or an interior mark is UNAVAILABLE and carries what it billed, for the spend record (PR 190 M1)', async () => {
+    const billed = '<speak>One. Two. Three. </speak>'.length;
+    for (const drop of ['s0', 's1']) {
+      const answer = { ...JSON.parse(fixture(1)), timepoints: [{ markName: 's0' }, { markName: 's1', timeSeconds: 1 }, { markName: 's2', timeSeconds: 2 }, { markName: 'end', timeSeconds: 2.3 }].filter((t) => t.markName !== drop) };
+      const { f } = fake([ok(JSON.stringify(answer))]);
+      await expect(new GoogleTtsVoice(cfg, f).synthesize({ voiceRef: null, sentences: said(['One.', 'Two.', 'Three.']) })).rejects.toMatchObject({ code: 'VOICE_UNAVAILABLE', detail: { charsBilled: billed, status: 200 } });
+    }
+  });
+
+  it('only the first mark may leave out its time; a later mark without timeSeconds is a missing mark, not 0 (PR 190 L5)', async () => {
+    const answer = { ...JSON.parse(fixture(1)), timepoints: [{ markName: 's0' }, { markName: 's1' }, { markName: 'end', timeSeconds: 2.352 }] };
+    const { f } = fake([ok(JSON.stringify(answer))]);
+    await expect(new GoogleTtsVoice(cfg, f).synthesize({ voiceRef: null, sentences: said(['One.', 'Two.']) })).rejects.toMatchObject({ code: 'VOICE_UNAVAILABLE', message: expect.stringContaining('b0:1') });
+  });
+
   it('a network failure or a timeout is UNAVAILABLE; the recorder’s abort reaches the call', async () => {
     let signal: AbortSignal | undefined;
     const down = (async (_u: string, init: RequestInit) => {
@@ -121,6 +144,20 @@ describe('GoogleTtsVoice: errors map to the port’s codes', () => {
     expect(await code(400, { code: 400, message: 'Voice name and locale cannot both be empty.', status: 'INVALID_ARGUMENT' })).toMatchObject({ code: 'VOICE_REJECTED' });
     expect(await code(400, { code: 400, message: 'Invalid SSML.', status: 'INVALID_ARGUMENT' })).toEqual({ code: 'VOICE_TEXT_REFUSED', item: undefined });
     expect(await code(400, { code: 400, message: 'This request contains sentences that are too long.', status: 'INVALID_ARGUMENT' })).toEqual({ code: 'VOICE_TEXT_REFUSED', item: 'b1:1' });
+  });
+
+  it('a 400 is judged by its reason first; a text error that mentions "voice" fails the file, not the voice (PR 190 L3)', async () => {
+    expect(await code(400, { code: 400, message: 'SSML <voice> tag is not supported.', status: 'INVALID_ARGUMENT' })).toMatchObject({ code: 'VOICE_TEXT_REFUSED' });
+    expect(await code(400, { code: 400, message: 'Voice en-IN-Neural2-E does not exist.', status: 'INVALID_ARGUMENT' })).toMatchObject({ code: 'VOICE_REJECTED' });
+    expect(await code(400, { code: 400, message: 'Billing is not enabled', status: 'INVALID_ARGUMENT', details: [{ reason: 'BILLING_DISABLED' }] })).toMatchObject({ code: 'VOICE_REJECTED' });
+    // A reason that is not about the key or project wins over a message that mentions an API key.
+    expect(await code(400, { code: 400, message: 'Invalid SSML near "api key".', status: 'INVALID_ARGUMENT', details: [{ reason: 'INVALID_SSML' }] })).toMatchObject({ code: 'VOICE_TEXT_REFUSED' });
+  });
+
+  it('every failure carries the status and reason for the logs, never Google’s message (PR 190 L2)', () => {
+    const e = failureOf(403, { error: { code: 403, message: 'secret-ish text', status: 'PERMISSION_DENIED', details: [{ reason: 'SERVICE_DISABLED' }] } }, sentences);
+    expect([e.code, e.detail, e.message]).toEqual(['VOICE_REJECTED', { status: 403, reason: 'SERVICE_DISABLED' }, 'google tts answered 403 PERMISSION_DENIED']);
+    expect(failureOf(401, { error: { status: 'UNAUTHENTICATED' } }, sentences).detail).toEqual({ status: 401, reason: 'UNAUTHENTICATED' });
   });
 
   it('401 and 403 (API not enabled, billing) are REJECTED; 429 is RATE_LIMITED; 5xx is UNAVAILABLE', async () => {

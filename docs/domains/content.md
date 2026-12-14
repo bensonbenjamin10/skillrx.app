@@ -369,7 +369,7 @@ Listen reads a published note aloud, section by section, from audio recorded at 
 sentence being said (server plan and its review: project files `skillrx/design/reviews/listen/server-plan.md`, its
 "v2 (after the review)" section wins, and `server-plan-review.md`; decision: ADR-0028). Built in parts P1 to P7 (plan
 §v2.9). **Built so far: P1, the script, pure; P2a, the recorder and the manifest with the local dev voice; P2b, the
-Google Standard voice and signed bucket links (review pending).** The Standard voice is bound only where its key and
+Google Standard voice and signed bucket links (reviewed, PR 190; gated before production, see "Gates before production").** The Standard voice is bound only where its key and
 voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailable` everywhere.
 
 - **One builder** (`domain/listen-script.ts`, `listen-blocks.ts`, `listen-sentences.ts`, `listen-lexicon.ts`): the
@@ -514,16 +514,25 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   placeholder counts as unset); it wins over the dev voice. One `POST
   https://texttospeech.googleapis.com/v1beta1/text:synthesize` per chunk, the key in the `x-goog-api-key` header: SSML
   with `<mark name="s<i>"/>` before each sentence and `<mark name="end"/>` after the last (the note's `&`, `<`, `>`
-  and quotes escaped, so its text can never add a mark or break the markup), `enableTimePointing: ["SSML_MARK"]`, MP3
+  and quotes escaped, so its text can never add a mark or break the markup, and the characters XML 1.0 forbids, such as
+  a PDF's U+0002 or U+001F and lone surrogates, dropped, so pasted text never fails a section as invalid SSML; PR 190 L1), `enableTimePointing: ["SSML_MARK"]`, MP3
   at 24 kHz (MPEG-2 Layer III) and `GOOGLE_TTS_SPEAKING_RATE`. A sentence runs from its mark to the next (the last to
-  `end`); a mark with no `timeSeconds` is 0 (JSON leaves the zero out). Google takes at most 5,000 bytes of input a
+  `end`); the first mark with no `timeSeconds` is 0 (JSON leaves the zero out), and any later mark with none is a
+  missing mark (PR 190 L5). Google takes at most 5,000 bytes of input a
   call: chunks are cut at 4,500 bytes counted as escaped SSML plus a mark per sentence, so the wrapper always fits
   (tested on the chunker with escape-heavy and plain text). `charsBilled` is Google's own count: every input
   character, SSML tags included, `<mark>` excluded. Errors: 429 `VOICE_RATE_LIMITED`; 5xx, 408, a network error, a
   timeout (60 s a call, and the row's cap) and an answer missing its audio or a mark `VOICE_UNAVAILABLE`; 401, 403,
   404, and a 400 about the key, project, billing or voice (a bad key is 400 `API_KEY_INVALID`) `VOICE_REJECTED` (the
   voice pauses an hour); any other 400 `VOICE_TEXT_REFUSED`, naming the call's longest sentence when Google says one is
-  too long. Fixtures (`adapters/google-tts/fixtures/`) are shaped like Google's answers (base64 MPEG-2 frames at 24 kHz
+  too long. A 400 is judged by Google's machine reason (`details[].reason`) and status first; its message is read only
+  when there is no reason, and then only for an API key, billing, a voice name or "does not exist" (PR 190 L3), so a
+  text error that mentions "voice" fails its file instead of pausing the voice. **A 200 that lost a mark was still
+  billed** (v1beta1 has been seen to stop its marks at the first period): its `VoiceFailure` carries `charsBilled`, the
+  recorder writes the `listen_spend` row for that chunk before the row is retried, and each paid retry is counted again,
+  so the budget and `listen_status` match Google's invoice (PR 190 M1). `LISTEN_VOICE_PAUSED` logs the vendor's HTTP
+  `status` and machine `reason`, never the key, the text or Google's message (PR 190 L2), so a key restricted to the
+  wrong API, billing off and a voice that does not exist can be told apart. Fixtures (`adapters/google-tts/fixtures/`) are shaped like Google's answers (base64 MPEG-2 frames at 24 kHz
   after an Info frame, mark times with the first one's zero left out); the adapter test joins two of them and checks
   the join's length and that chunk 2's marks land after chunk 1 ends. **The key is pinned (review L1):** the voice key
   is `google:<voice>:<rate, 2 places>:mp3-24000`, so changing `GOOGLE_TTS_VOICE` or `GOOGLE_TTS_SPEAKING_RATE` records
@@ -556,6 +565,12 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   sign: locally the 302 points at its byte route, `GET /media/listen-local/<key>/<lease token>.mp3?p=` (`audio/mpeg`,
   404 outside `APP_ENV=local`). No bucket: 503 `DEPENDENCY_UNAVAILABLE`. Both paths are static, so they never reach the
   pictures' `/media/:sha256/:file` (tested; the 302 to a signed link and the 503 are tested on a staging-shaped app).
+  **The link expires; the player asks again (PR 190 L4).** A signed link lives `LISTEN_LINK_SECONDS` (an hour) and
+  the 302 is `no-store`, but some players (AVPlayer, ExoPlayer, a web `<audio>` after a long pause) keep the redirected
+  link and send later `Range` requests to it, which the bucket answers 403 once it has expired. The server does not
+  change for this: **the player part must, on a 403 or 401 from a media request, request
+  `/media/listen/<key>.mp3?p=<pass>` again (with a fresh pass if the pass has expired too) and resume at the same
+  position.** The manifest keeps serving the stable `/media/listen/<key>.mp3` path, never a signed link.
 - **Admin.** `GET /v1/admin/content/listen/status?topic=` (`ListenStatus`): the Standard voice (bound, its key, today's
   characters against the budget, paused until) and, per live note, its script (`built · waiting · failed` with its
   code), characters, the voice key it was queued under and its files `ready · recording · pending · failed · stale`
@@ -570,6 +585,14 @@ voice are set (see Voices); a teacher's voice comes with P3, so it is `unavailab
   `LISTEN_SWEEP_DONE`, `LISTEN_SWEEP_DELETE_FAILED`, `LISTEN_TICK_FAILED`, `LISTEN_RECORD_ASKED`. Row codes:
   `LISTEN_SECTION_TOO_LONG`, `LISTEN_MP3_MIXED`, `LISTEN_MP3_INVALID`, `LISTEN_MARKS_MISSING`, `LISTEN_LEASE_EXPIRED`, `LISTEN_RECORD_ERROR`
   and the voice's and store's typed codes.
+- **Gates before production (P2b, PR 190 review M2).** No `GOOGLE_TTS_API_KEY` is set in production, and the R1-25
+  P2b part does not move to `done`, until owner actions 4 (the staging bucket accepts the query-presigned link and
+  answers `Range` with 206) and 5 (a real two-chunk Google answer saved as the fixtures in place of the shaped ones,
+  the adapter tests green on it, and the listening walk: section 1 on the web, seeking, times on the right blocks) are
+  complete. If action 4 fails, the audio route's streaming fallback through the API is built before production. Until
+  both pass, these are assumed, not seen: that Google's 24 kHz MP3 is MPEG-2 Layer III with an Info frame, that the
+  first mark omits `timeSeconds`, and that a Tigris presign with region `auto` is accepted. Merging P2b is safe
+  meanwhile: nothing binds without the key.
 - **Owner actions before the first paid run (P2b; none done by the build).**
   1. Google Cloud: enable the Cloud Text-to-Speech API in the project, create an API key restricted to that API (not
      `GEMINI_API_KEY`), and set `GOOGLE_TTS_API_KEY` in Railway (staging first). Keep the project's billing on.

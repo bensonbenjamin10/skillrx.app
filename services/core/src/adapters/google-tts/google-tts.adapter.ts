@@ -15,7 +15,10 @@ import { VoiceFailure } from '../../modules/content';
  * - Billing counts every input character, SSML tags included, except `<mark>` (https://cloud.google.com/text-to-speech/pricing):
  *   `charsBilled` is exactly that count.
  * - The spoken text is already in its spoken form (the lexicon said "Rex" for "Rx"), so no `<sub>` is needed.
- * - JSON leaves a zero out: the first mark usually comes with no `timeSeconds`, which means 0.
+ * - JSON leaves a zero out: the first mark usually comes with no `timeSeconds`, which means 0. Only the first: any
+ *   other mark without a time is a missing mark (PR 190 L5).
+ * - A 200 that lost a mark (v1beta1 has done this) was still billed: the failure carries `charsBilled`, so the recorder
+ *   writes the spend row before the row is retried (PR 190 M1).
  */
 export const GOOGLE_TTS_URL = 'https://texttospeech.googleapis.com/v1beta1/text:synthesize';
 const TIMEOUT_MS = 60_000;
@@ -34,9 +37,16 @@ export interface GoogleTtsConfig {
   speakingRate: number;
 }
 
-/** SSML text: the five XML specials escaped, so a note's "&", "<" or quote can never end or break the markup. */
+/**
+ * Characters XML 1.0 forbids (PR 190 L1): C0 controls but tab, LF and CR, U+FFFE and U+FFFF, and lone surrogates.
+ * Text pasted from a PDF can carry them (U+0002, U+001F), and Google refuses the whole call as invalid SSML.
+ */
+// eslint-disable-next-line no-control-regex -- matching the control characters is the point.
+const XML_ILLEGAL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+
+/** SSML text: XML-illegal characters dropped and the five XML specials escaped, so a note can never break the markup. */
 export const escapeSsml = (s: string): string =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
+  s.replace(XML_ILLEGAL, '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
 
 /** One call's SSML: a mark before each sentence (named by its place in the call) and one after the last. */
 export const ssmlOf = (sentences: ReadonlyArray<{ spoken: string }>): string =>
@@ -93,16 +103,24 @@ export class GoogleTtsVoice implements Voice {
     if (!res.ok) throw failureOf(res.status, (await res.json().catch(() => ({}))) as GoogleError, input.sentences);
     const out = (await res.json().catch(() => null)) as { audioContent?: unknown; timepoints?: Array<{ markName?: unknown; timeSeconds?: unknown }> } | null;
     if (!out || typeof out.audioContent !== 'string' || !out.audioContent) throw new VoiceFailure('VOICE_UNAVAILABLE', 'google tts answered without audio');
+    const charsBilled = billedChars(ssml);
     const at = new Map<string, number>();
-    for (const t of out.timepoints ?? []) if (typeof t.markName === 'string') at.set(t.markName, typeof t.timeSeconds === 'number' ? t.timeSeconds * 1000 : 0);
+    for (const t of out.timepoints ?? []) {
+      if (typeof t.markName !== 'string') continue;
+      // JSON leaves out only a zero, and only the first mark is at zero: a later mark with no time is a lost mark.
+      if (typeof t.timeSeconds === 'number') at.set(t.markName, t.timeSeconds * 1000);
+      else if (t.markName === 's0') at.set(t.markName, 0);
+    }
     const marks = input.sentences.map((s, i) => {
       const startMs = at.get(`s${i}`);
       const endMs = at.get(i + 1 < input.sentences.length ? `s${i + 1}` : 'end');
-      // A call that lost a mark is worth another try (it has happened on v1beta1); the recorder retries with backoff.
-      if (startMs === undefined || endMs === undefined || endMs < startMs) throw new VoiceFailure('VOICE_UNAVAILABLE', `google tts answered without the marks of ${s.id}`);
+      // A call that lost a mark is worth another try (it has happened on v1beta1); the recorder records the spend, then
+      // retries with backoff.
+      if (startMs === undefined || endMs === undefined || endMs < startMs)
+        throw new VoiceFailure('VOICE_UNAVAILABLE', `google tts answered without the marks of ${s.id}`, undefined, { charsBilled, status: 200 });
       return { id: s.id, startMs, endMs };
     });
-    return { mp3: new Uint8Array(Buffer.from(out.audioContent, 'base64')), marks, charsBilled: billedChars(ssml) };
+    return { mp3: new Uint8Array(Buffer.from(out.audioContent, 'base64')), marks, charsBilled };
   }
 }
 
@@ -116,17 +134,23 @@ const REJECTING_REASONS = new Set(['API_KEY_INVALID', 'API_KEY_SERVICE_BLOCKED',
  *   API_KEY_INVALID): REJECTED, the voice pauses for an hour and nothing is marked.
  * - Any other 400 (INVALID_ARGUMENT: SSML it will not read, a sentence too long): TEXT_REFUSED, the file fails at once;
  *   for "too long" the item is the call's longest sentence (plan v2 L2).
+ *
+ * A 400 is judged by Google's machine reason and status first; its message is read only when it gives no reason, and then
+ * only for a bad key, billing, or a voice that does not exist (PR 190 L3), so a text error that mentions "voice" fails one
+ * file instead of pausing the voice. Every failure carries the status and reason (never the message) for the logs (L2).
  */
 export function failureOf(status: number, body: GoogleError, sentences: ReadonlyArray<{ id: string; spoken: string }>): VoiceFailure {
   const e = body.error ?? {};
   const what = `google tts answered ${status}${e.status ? ` ${e.status}` : ''}`;
-  if (status === 429) return new VoiceFailure('VOICE_RATE_LIMITED', what);
-  if (status >= 500 || status === 408) return new VoiceFailure('VOICE_UNAVAILABLE', what);
   const reasons = (e.details ?? []).map((d) => d.reason).filter((r): r is string => typeof r === 'string');
+  const detail = { status, reason: reasons[0] ?? e.status };
+  if (status === 429) return new VoiceFailure('VOICE_RATE_LIMITED', what, undefined, detail);
+  if (status >= 500 || status === 408) return new VoiceFailure('VOICE_UNAVAILABLE', what, undefined, detail);
+  if (status !== 400 || e.status === 'PERMISSION_DENIED' || e.status === 'UNAUTHENTICATED' || reasons.some((r) => REJECTING_REASONS.has(r)))
+    return new VoiceFailure('VOICE_REJECTED', what, undefined, detail);
   const message = e.message ?? '';
-  if (status === 400 && /too long/i.test(message))
-    return new VoiceFailure('VOICE_TEXT_REFUSED', what, [...sentences].sort((a, b) => b.spoken.length - a.spoken.length)[0]?.id);
-  if (status !== 400 || e.status === 'PERMISSION_DENIED' || e.status === 'UNAUTHENTICATED' || reasons.some((r) => REJECTING_REASONS.has(r)) || /api key|voice|billing/i.test(message))
-    return new VoiceFailure('VOICE_REJECTED', what);
-  return new VoiceFailure('VOICE_TEXT_REFUSED', what);
+  if (/too long/i.test(message))
+    return new VoiceFailure('VOICE_TEXT_REFUSED', what, [...sentences].sort((a, b) => b.spoken.length - a.spoken.length)[0]?.id, detail);
+  if (reasons.length === 0 && /api key|billing|voice name|does not exist/i.test(message)) return new VoiceFailure('VOICE_REJECTED', what, undefined, detail);
+  return new VoiceFailure('VOICE_TEXT_REFUSED', what, undefined, detail);
 }
