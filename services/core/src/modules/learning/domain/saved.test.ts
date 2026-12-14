@@ -17,6 +17,12 @@ describe('standings', () => {
     expect(s.get(q('q1'))).toBe('right');
   });
 
+  it('two answers with one time: the later in the list wins, as on the margin', () => {
+    const same = '2026-12-01T08:00:00Z';
+    expect(standings([answer('q1', true, same), answer('q1', false, same)]).get(q('q1'))).toBe('wrong');
+    expect(standings([answer('q1', false, same), answer('q1', true, same)]).get(q('q1'))).toBe('right');
+  });
+
   it('keeps the same question id in two notes apart, and leaves out a question never answered', () => {
     const s = standings([answer('q1', true, '2026-12-01T08:00:00Z', 'fuo'), answer('q1', false, '2026-12-01T08:00:00Z', 'aki')]);
     expect(s.get(q('q1', 'fuo'))).toBe('right');

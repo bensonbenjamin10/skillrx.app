@@ -168,6 +168,16 @@ describe('search (R1-23): scoped, keyword first, meaning within the floor', () =
     expect([hit.blockTitle.text.slice(...(hit.blockTitle.matches[0] as [number, number])), hit.excerpt.slice(...(hit.matches[0] as [number, number]))]).toEqual([trapWord, trapWord]);
   });
 
+  it('a question found says where she stands on it: not tried, then her counted answer; practice does not move it', async () => {
+    const standing = async () => ((await search(token, 'questions')).json.questions.items as Json[]).find((x) => x.questionId === 'q-definition')!.standing;
+    expect(await standing()).toBe('notTried');
+    const answer = (chosen: string) => call('POST', `/v1/learning/topics/${slug}/attempts`, { attemptId: randomUUID(), questionId: 'q-definition', phase: 'note', chosen, confidence: 'sure' });
+    expect((await answer('A')).json.attempt).toMatchObject({ counted: true, correct: false });
+    expect(await standing()).toBe('wrong');
+    expect((await answer('B')).json.attempt).toMatchObject({ counted: false, correct: true });
+    expect(await standing()).toBe('wrong');
+  });
+
   it('meaning finds what shares no word with the note; nothing outside the floor is ever returned', async () => {
     const r = await search('pinkish eruption', 'notes');
     expect(r.json.notes.items[0]).toMatchObject({ topic: { slug }, anchor: { block: 'b-pearl' }, matchedBy: 'meaning', matches: [] });
