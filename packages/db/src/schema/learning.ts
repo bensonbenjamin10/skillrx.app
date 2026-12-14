@@ -9,6 +9,7 @@ export { highlightBatches, highlights } from './learning-highlights';
 export { inkChanges, inkItems, inkRevs, inkStrokes } from './learning-ink';
 export { rxDemoCounts } from './learning-demo';
 export { sectionNotes } from './learning-notes';
+export { listenPlaces } from './learning-listen';
 
 /**
  * Where a doctor is in a topic's note: the block at the top of their screen, synced across devices. One row per
@@ -85,8 +86,9 @@ export const attempts = learning.table(
     /** 'warmup': the optional strip at the top; 'note': an in-note question or a case step. */
     phase: text('phase').notNull(),
     chosen: text('chosen').notNull(),
-    /** 'sure' or 'guess', given before the reveal. */
+    /** 'sure' or 'guess' before the reveal on a tap; 'unasked' for a 'voice' answer (Listen, R1-25 P5; attempts_source_ck). */
     confidence: text('confidence').notNull(),
+    source: text('source').notNull().default('tap'),
     correct: boolean('correct').notNull(),
     /** The right option when it was graded. Null only on answers recorded before migration 0007. */
     correctOption: text('correct_option'),
@@ -101,7 +103,7 @@ export const attempts = learning.table(
       .where(sql`${t.counted}`),
     index('attempts_doctor_topic_idx').on(t.doctorId, t.topicSlug, t.answeredAt),
     check('attempts_phase_ck', sql`${t.phase} in ('warmup', 'note')`),
-    check('attempts_confidence_ck', sql`${t.confidence} in ('sure', 'guess')`),
+    check('attempts_source_ck', sql`(${t.source} = 'tap' and ${t.confidence} in ('sure', 'guess')) or (${t.source} = 'voice' and ${t.confidence} = 'unasked')`),
     check('attempts_chosen_ck', sql`${t.chosen} in ('A', 'B', 'C', 'D', 'E')`),
     check('attempts_correct_option_ck', sql`${t.correctOption} in ('A', 'B', 'C', 'D', 'E')`),
   ],

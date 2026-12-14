@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { OptionKey } from './content-document';
 import { ConceptStanding } from './concepts';
+import { ListeningResume, listenPlaceRoute } from './learning-listen';
 import { LessonRun, LessonRunParams, LessonRunResponse, PutLessonRunBody } from './lesson-run';
 import { route } from './route';
 
@@ -9,9 +10,17 @@ import { route } from './route';
 export const AttemptPhase = z.enum(['warmup', 'note']);
 export type AttemptPhase = z.infer<typeof AttemptPhase>;
 
-/** Sure / Guess, chosen before the reveal (canon 07). */
-export const Confidence = z.enum(['sure', 'guess']);
+/**
+ * Sure / Guess, chosen before the reveal on a tap (canon 07). A spoken answer in Listen is not asked: `unasked`
+ * (R1-25 P5, ADR-0028). An unasked miss makes a plain miss card, never a confident one; an unasked right answer makes no
+ * guess card.
+ */
+export const Confidence = z.enum(['sure', 'guess', 'unasked']);
 export type Confidence = z.infer<typeof Confidence>;
+
+/** How an answer was given: a tap on screen, or spoken to a check in Listen (the device's recogniser; the server never hears audio). */
+export const AnswerSource = z.enum(['tap', 'voice']);
+export type AnswerSource = z.infer<typeof AnswerSource>;
 
 /**
  * A quiet margin mark beside the block a question teaches (canon 07 part 4): `knew` (teal tick) or `missed` (amber
@@ -30,6 +39,8 @@ export const RecordedAttempt = z.object({
   phase: AttemptPhase,
   chosen: OptionKey,
   confidence: Confidence,
+  /** Tap or voice (R1-25 P5); a server before it sends none, read as a tap. */
+  source: AnswerSource.default('tap'),
   correct: z.boolean(),
   counted: z.boolean(),
   answeredAt: z.iso.datetime(),
@@ -67,6 +78,8 @@ export const TopicLearningState = z.object({
   lessons: z.array(LessonRun).default([]),
   /** Her standing on each concept of the note read's `concepts` (R1-20b); left out until then and by older servers. */
   concepts: z.array(ConceptStanding).optional(),
+  /** Where listening stopped, for "Resume listening from <section>" (R1-25 P5); null when none. */
+  listening: ListeningResume.nullable().default(null),
 });
 export type TopicLearningState = z.infer<typeof TopicLearningState>;
 
@@ -85,6 +98,11 @@ export type PositionResponse = z.infer<typeof PositionResponse>;
  * An answer. `attemptId` is made by the app (a uuid), so a retry or a later sync is recorded once. There is no verdict
  * in the body: the server grades the answer against the live version. `answeredAt`: when it was answered, if it is
  * being synced later (default now).
+ *
+ * `source` (default `tap`): `voice` is a check answered aloud in Listen, sent only after the app repeated the option
+ * back and the doctor confirmed it. A spoken answer is not asked Sure / Guess, so `voice` comes with `unasked` and a tap
+ * with `sure` or `guess`; anything else is 400. A spoken answer counts exactly like a tap (same grading, first answer
+ * counts, same meter charge and 402); it must be in phase `note`, to a check of the note's Listen script.
  */
 export const PostAttemptBody = z
   .object({
@@ -93,9 +111,15 @@ export const PostAttemptBody = z
     phase: AttemptPhase,
     chosen: OptionKey,
     confidence: Confidence,
+    source: AnswerSource.optional(),
     answeredAt: z.iso.datetime().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((b, ctx) => {
+    if ((b.source === 'voice') !== (b.confidence === 'unasked'))
+      ctx.addIssue({ code: 'custom', path: ['confidence'], message: b.source === 'voice' ? 'a spoken answer is not asked: confidence is unasked' : 'a tap asks Sure or Guess' });
+    if (b.source === 'voice' && b.phase !== 'note') ctx.addIssue({ code: 'custom', path: ['phase'], message: 'a spoken answer is to a check in the note' });
+  });
 export type PostAttemptBody = z.infer<typeof PostAttemptBody>;
 
 /**
@@ -113,7 +137,8 @@ export type AttemptResponse = z.infer<typeof AttemptResponse>;
 /**
  * The doctor reached the end of the note and tapped Finish. The server finishes a topic only for a doctor whose saved
  * reading position is at the end of the note (one of its last two blocks, at any depth): the app saves the last block
- * first. Otherwise 409 TOPIC_NOT_READ. `readingSeconds`: how long the note was open in front of
+ * first; or whose listen place in the live version is finished (R1-25 P5: listening to the end counts as reading it).
+ * Otherwise 409 TOPIC_NOT_READ. `readingSeconds`: how long the note was open in front of
  * them in this sitting, as the app counted it (capped at 4 hours); it only makes the planner's estimates personal. The
  * app sends it only for a sitting that began at the note's start: the last sitting of a note read in pieces is left
  * out, or the planner would take the doctor for a far faster reader than they are.
@@ -161,5 +186,6 @@ export const learningRoutes = {
   postAttempt: route({ method: 'POST', path: '/v1/learning/topics/:slug/attempts', params: SlugOnly, body: PostAttemptBody, response: AttemptResponse, auth: true }),
   topicSummary: route({ method: 'GET', path: '/v1/learning/topics/:slug/summary', params: SlugOnly, response: TopicSummaryResponse, auth: true }),
   putLessonRun: route({ method: 'PUT', path: '/v1/learning/topics/:slug/lessons/:blockId', params: LessonRunParams, body: PutLessonRunBody, response: LessonRunResponse, auth: true }),
+  putListenPlace: listenPlaceRoute,
   completeTopic: route({ method: 'POST', path: '/v1/learning/topics/:slug/complete', params: SlugOnly, body: CompleteTopicBody, response: CompletionResponse, auth: true }),
 } as const;

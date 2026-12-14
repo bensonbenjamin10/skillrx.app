@@ -16,7 +16,7 @@ const key: AnswerKey = {
   questions: [],
 };
 const a = (questionId: string, phase: 'note' | 'warmup', correct: boolean): StoredAttempt => ({
-  id: questionId + phase, doctorId: 'd', topicSlug: 's', topicVersion: 1, questionId, phase, chosen: 'A', confidence: 'sure', correct, correctOption: 'A', counted: true, answeredAt: new Date(0),
+  id: questionId + phase, doctorId: 'd', topicSlug: 's', topicVersion: 1, questionId, phase, chosen: 'A', confidence: 'sure', source: 'tap', correct, correctOption: 'A', counted: true, answeredAt: new Date(0),
 });
 
 describe('the first win summary', () => {

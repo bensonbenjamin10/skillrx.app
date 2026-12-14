@@ -31,6 +31,9 @@ describe('cards: what makes a card', () => {
     expect(originOfAnswer(false, 'guess')).toBe('missed');
     expect(originOfAnswer(true, 'guess')).toBe('guessed');
     expect(originOfAnswer(true, 'sure')).toBeNull();
+    // A spoken answer (R1-25 P5) is not asked: a plain miss when wrong, nothing when right.
+    expect(originOfAnswer(false, 'unasked')).toBe('missed');
+    expect(originOfAnswer(true, 'unasked')).toBeNull();
     expect([PRIORITY.sureWrong, PRIORITY.missed, PRIORITY.guessed, PRIORITY.note]).toEqual([0, 1, 2, 3]);
   });
 

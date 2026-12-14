@@ -51,7 +51,10 @@ export const CARD_BLOCK_TYPES: readonly string[] = ['pearl', 'mnemonic', 'trap']
 export const PRIORITY: Readonly<Record<CardOrigin, number>> = { sureWrong: 0, missed: 1, guessed: 2, note: 3 };
 export const ORIGINS: readonly CardOrigin[] = ['sureWrong', 'missed', 'guessed', 'note'];
 
-/** Why a counted answer makes a card, or null when it does not (right and sure). */
+/**
+ * Why a counted answer makes a card, or null when it does not (right and sure). A spoken answer (`unasked`, R1-25 P5)
+ * was never asked Sure / Guess: wrong is a plain miss, never a confident one; right makes no guess card.
+ */
 export function originOfAnswer(correct: boolean, confidence: Confidence): CardOrigin | null {
   if (!correct) return confidence === 'sure' ? 'sureWrong' : 'missed';
   return confidence === 'guess' ? 'guessed' : null;

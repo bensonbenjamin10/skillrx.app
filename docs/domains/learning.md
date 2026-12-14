@@ -15,7 +15,8 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.recall_answers` | `id` (made by the client), `doctor_id`, `session_id`, `card_id`, `rating` (`forgot` · `hard` · `gotIt`), `channel` (`app` · `whatsapp`), `due_on`, `again`, `rated_on` (the doctor's reading day it was given on), `answered_at` | Every rating, with the schedule it produced. |
 | `learning.card_reports` | `id`, `doctor_id`, `card_id`, `topic_slug`, `topic_version` (the topic's LIVE version when reported; the card's own creation version is on the card), `shown` (`live`: the live note's faces; `pinned`: the faces pinned when the card was made), `source_kind`, `source_id` (from the card), `reason` (≤ 500, optional), `created_at` | A doctor's report of a card (R1-07 revision 2). Unique per (doctor, card, live version): after a republish the card can be reported again; migrations 0022, 0023. The record a reviewer works from (canon 04 step 7; `GET /v1/admin/card-reports`); it changes nothing about the card. |
 | `learning.lesson_runs` | `doctor_id`, `topic_slug`, `block_id` (pk together), `topic_version`, `step_ids` (jsonb: the lesson's step ids in order when saved), `step_id`, `outcomes` (jsonb: step id → `first-try` · `after-hint` · `shown`), `finished_at`, `at`, `updated_at` | A doctor's run through one active lesson (ADR-0012 §3, migration 0029): the step reached, so Resume works on any device, and how each finished step went. A learning record, never a mark: the outcomes are the doctor's own account. Last write wins by `at` (server time), as for positions; "Run again" overwrites the row. The topic state leaves out a run whose lesson is gone or whose steps a later version changed or reordered, so the lesson starts again. `finished_at` is the server's time. |
-| `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess`), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. |
+| `learning.attempts` | `id` (made by the app), `doctor_id`, `topic_slug`, `topic_version`, `question_id`, `phase` (`warmup` · `note`), `chosen` (A–E), `confidence` (`sure` · `guess` · `unasked`), `source` (`tap` · `voice`, default `tap`; R1-25 P5, migration 0057), `correct`, `correct_option` (A–E; null only on answers recorded before 0007), `counted`, `answered_at`, `created_at` | Every answer is kept. At most one `counted` row per (doctor, topic, question, phase), across versions: a partial unique index. `attempts_source_ck`: a tap is `sure` or `guess`, a spoken answer is `unasked`. |
+| `learning.listen_places` | `doctor_id`, `topic_slug` (pk together), `topic_version`, `section_id`, `sentence_id`, `voice` (`standard` · `teacher`), `at`, `finished_at`, `updated_at` | Where a doctor stopped listening to a note (R1-25 P5, migration 0057): a section and a sentence of the live note's Listen script. Last write wins by `at` (server time), as for positions, except `finished_at` (the server's time), set only when the end was accepted and then kept by later saves in the same version (Listening, below); `topic_version` is the live version the ids were checked against. |
 | `learning.rx_asks` | `id` (made by the app), `doctor_id`, `day` (the doctor's reading day), `question` (1–300), `topic_slug`, `topic_title`, `topic_version`, `anchor_block`, `anchor_part`, `anchor_cell`, `anchor_from`, `anchor_to`, `parent_id`, `state` (`pending` · `answer` · `notInNote` · `failed`), `failure`, `reading` (jsonb), `reply` (jsonb: the answer or not-in-note reply as sent), `check_question_id`, `check_block`, `reported_at`, `report_reason` (≤ 500), `created_at`, `answered_at` | One row per ask to Rx (R1-21). Reserved `pending` under the doctor's lock before the model is called. Topic and anchor are null when asked from Search. A doctor's rows older than 90 days are deleted when they next ask. |
 | `learning.rx_openers` | `topic_slug`, `topic_version`, `block_id`, `part` ('' for the block), `segment` ('' for none) (pk together), `suggestions` (jsonb: two questions), `created_at` | The questions Rx offers for a selected line, made once per block or part of a live version for a segment (the doctor's own, '' for none) and shared by every doctor of that segment. A note's older versions' rows are deleted when a newer version's are saved. |
 | `learning.rx_demo_counts` | `day` (India date), `kind` (`visitor` · `address` · `all`), `key` (pk together), `count` (0 or more) | The website's Ask Rx demo (ADR-0021): model calls made in a day for one visitor, for one network address and in all. `key` is a keyed hash whose key is the day's own (`''` for `all`), never an id or an address. A day's rows are deleted once that day is over (hourly, by `AskDemoScheduler`). Holds no doctor: account deletion does not touch it. Migration `0042`. |
@@ -25,7 +26,7 @@ owns cards and daily recall (server side), and later block mastery (canon 07 par
 | `learning.highlights` | `id`, `doctor_id`, `batch_id`, `n`, `topic_slug`, `topic_version`, `block`, `part`, `cell`, `range_start`, `range_end`, `print` (`v1:<hex>`; null without a range), `origin` (`doctor` · `rx`), `ask_id` (set exactly when `rx`), `label` (1–200, only with `rx`), `created_at`; unique per doctor, note and place; unique `(batch_id, n)` | A doctor's highlight in a note (R1-51): a place, never words. `print` is content's fingerprint of the words under a range when it was made. |
 
 `doctor_id` is identity's id and `topic_slug` is content's slug for good; neither is a foreign key (contexts never join
-each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them), generated.
+each other's tables). Migrations `0006`, `0007` (counting across versions, `correct_option`), `0010` (completions), `0012` (furthest reached), `0014` (cards, recall sessions and answers) `0022`, `0023` (card reports), `0032` (Rx asks and openers), `0034` (saved items and labels), `0036` (`saved_items.removed_at`) and `0039` (highlights and the calls that kept them) and `0057` (`attempts.source`, `listen_places`), generated.
 
 ## Endpoints
 
@@ -34,13 +35,14 @@ slug) is `NOT_FOUND` on every route, as in the reader.
 
 | Route | Does |
 | --- | --- |
-| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId, warmupReturns, lessons, concepts? }`: `concepts` (R1-20b, left out when the note read lists none) is her standing on each concept of the note read, in its order: `{ slug, missed, right, carded, homeInYourBook, opensNow }` (Concept cards, below); `lessons` is the doctor's runs through this note's active lessons (`{ blockId, stepId, outcomes, finishedAt }`; a run whose lesson or steps the live version changed is left out, so it starts again); `warmupReturns` is rule L9 (below); `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
+| `GET /v1/learning/topics/:slug/state` | `{ slug, version, position, attempts, marks, misses, completedAt, furthestBlockId, warmupReturns, lessons, concepts?, listening }`: `listening` (R1-25 P5) is "Resume listening from <section>": `{ sectionId, sectionTitle, sentenceId, voice, at }` or null (Listening, below); `concepts` (R1-20b, left out when the note read lists none) is her standing on each concept of the note read, in its order: `{ slug, missed, right, carded, homeInYourBook, opensNow }` (Concept cards, below); `lessons` is the doctor's runs through this note's active lessons (`{ blockId, stepId, outcomes, finishedAt }`; a run whose lesson or steps the live version changed is left out, so it starts again); `warmupReturns` is rule L9 (below); `furthestBlockId` is the furthest block reached in the live version (null if none); the live version number; where the doctor is (null if never saved, or if the block is not in the live version); their counted answers, from any version, to the questions still in the live version; the margin marks; wrong answers per question id (all phases, counted and practice, every version). |
 | `PUT /v1/learning/topics/:slug/position` `{blockId, at, sentAt}` | Saves where the doctor is. `sentAt` is the device's clock as it sends. Returns `{ position, furthestBlockId }`: the position as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. A block not in the live version is `VALIDATION_FAILED` at `blockId`. |
 | `PUT /v1/learning/topics/:slug/lessons/:blockId` `{stepId, outcomes, finished, at, sentAt}` | Saves a run through an active lesson, whole (200): `{ run }` as stored (a newer device's when this save was older). The block must be an active lesson of the live version and every step id its own (`VALIDATION_FAILED` at `blockId`, `stepId` or `outcomes.<id>`); a finished run has an outcome for every step. A run counts as reading its note (D-39): it is metered as a reading place at the lesson's block, with no extra charge, and refused past the meter's stop (402 `METER_LIMIT`). |
-| `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct` and `counted`), the right option it was graded against, the marks after it, and the misses on this question. |
+| `POST /v1/learning/topics/:slug/attempts` `{attemptId, questionId, phase, chosen, confidence, source?, answeredAt?}` | Records and grades an answer (200). Returns `{ attempt, correctOption, marks, misses }`: the attempt as recorded (with `correct`, `counted` and `source`), the right option it was graded against, the marks after it, and the misses on this question. `source: 'voice'` is a check answered aloud in Listen, with `confidence: 'unasked'` (Listening, below). |
+| `PUT /v1/learning/topics/:slug/listen-place` `{sectionId, sentenceId, voice, at, sentAt, finished?}` | Saves where listening is (R1-25 P5; Listening, below). Returns `{ place, furthestBlockId }`: `place` `{ version, sectionId, sentenceId, voice, at, finishedAt }` as stored afterwards (a newer device's when this save was older) and the furthest block reached after it. `NOT_FOUND` when the note is not live or its Listen script is not built yet; a section, or a sentence of that section, not in the live script at the doctor's depth is `VALIDATION_FAILED` at `sentenceId`; past the meter's stop, 402 `METER_LIMIT` and nothing written. |
 
 | `GET /v1/learning/topics/:slug/summary` | Read only: `{ completedAt, summary }` (`completedAt` null until finished). What First win shows after a reload; it never finishes anything. |
-| `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. `readingSeconds` (how long the note was open in this sitting) only makes the planner's estimates personal; the app sends it only for a sitting that began at the note's start (within its first tenth, not opened at a recall card), so the last sitting of a note read in pieces never passes for the whole note (path.md, planner rule 5). **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
+| `POST /v1/learning/topics/:slug/complete` `{readingSeconds?}` | Finishes the topic (200): `{ completedAt, firstFinish, summary }`. `readingSeconds` (how long the note was open in this sitting) only makes the planner's estimates personal; the app sends it only for a sitting that began at the note's start (within its first tenth, not opened at a recall card), so the last sitting of a note read in pieces never passes for the whole note (path.md, planner rule 5). **Proof of reading:** a first finish needs the doctor's stored position on one of the blocks that end the note (content's `endBlockIds`: the last two blocks overall, and the last two at each depth), **or a listen place finished in the live version** (R1-25 P5: listening to the end counts as reading it); otherwise `409 TOPIC_NOT_READ` and nothing is recorded. The reader saves its last block, awaits it, then finishes. `firstFinish` is true only when this call recorded the finish and it is the doctor's first finished topic (the app shows First win then; a repeat is false); `summary` is `{ sections, blocksRead, checks, checksAnswered, checksRight }` from the live version (`sections`: its top-level headings, the same list the reader shows as "In this note", never a count of blocks; `blocksRead` is deprecated, kept for builds before the section count and holding the same number; the doctor's counted in-note answers to its checks), read from the server, never sent by the app. A repeat returns the first finish. |
 
 Saved and labels (R1-22; rules in "Saved and labels" below). Every route answers 200 with a body.
 
@@ -77,7 +79,7 @@ note with the same right option). The Library is built from it; nothing here kno
 - **Account deletion.** `LearningEraser` (`platform/erasure.ts`) deletes everything learning holds by doctor id: places,
   lesson runs, answers, finished topics, cards, recall sessions with their answers, checks, angles and notes, the cards
   they reported, what they asked Rx (with Rx's answers and their reports of an answer), what they saved with its
-  labels, and their highlights with the calls that kept them, under the four per-doctor locks (reports, asks, saved,
+  labels, their highlights with the calls that kept them, and where they stopped listening (`listen_places`), under the four per-doctor locks (reports, asks, saved,
   highlights) so that a write arriving meanwhile waits. Learning
   keeps nothing about a doctor who is gone; `rx_openers` holds no doctor (`identity.md`, "Account
   deletion").
@@ -140,6 +142,64 @@ note with the same right option). The Library is built from it; nothing here kno
   The reader does not use the list yet (no screen change in R1-07).
 - **Not here yet:** peer % by cohort; block mastery.
 
+## Listening: spoken answers, resume and the finish (R1-25 P5; ADR-0028; server plan §5, §6, v2 L6)
+
+Flow (doctor): listens to a note → a check comes up and she answers aloud; the app repeats the option back ("B,
+colonoscopy?") and only the confirmed option is sent → recorded and graded like a tap → stops mid-section → on any
+device the note's top says "Resume listening from <section>" → resumes there → listens to the end → Finish topic.
+
+- **Spoken answers.** `POST …/attempts` with `source: 'voice'` and `confidence: 'unasked'` (the contract refuses voice
+  with Sure or Guess, a tap with `unasked`, and voice outside phase `note`: 400). The server never hears audio: the
+  device's recogniser picks the option. Same grading, same first-answer-counts rule, same meter charge and 402, same
+  marks and misses; the attempt keeps `source`. A spoken answer must be to a **check the note's Listen script asks
+  aloud** (an in-note question or a case step's, content's `ListenOutlineService`, at **any** depth, on purpose: her
+  depth may change mid-note, so a check of another depth's variant is accepted): otherwise `VALIDATION_FAILED` at
+  `questionId` (a question not in the note at all stays `NOT_FOUND`). While the live version's script is not built (the
+  seconds after a republish, or a failed build) any in-note question the grader accepts is taken, so a real spoken answer
+  synced late is never refused for good (PR 195 review L1). A spoken answer is gated by **listening's** stop rule
+  (`mode: 'listen'` with `sectionIds`), as a listen-place save is (review L2). A replayed `attemptId` with
+  another `source` is `CONFLICT`. Cards: wrong aloud is a plain miss, right aloud makes no card (above). The app's
+  explanation must not say "You were sure / guessing" for an `unasked` answer (app part; the recall face already says
+  nothing, `sure` false).
+- **Listen places.** `PUT …/listen-place`, sent on pause, stop, every section end, app background and about every 30 s.
+  The ids are checked against the live note's script at the doctor's depth (`ListenOutlineService.outline`, the same
+  variant as her manifest); a removed sentence later falls back to its section's first. The save goes through
+  `READING_GATE` at the sentence's block with `mode: 'listen'` and the note's `sectionIds` (billing's listen stop rule:
+  `billing.md`, Listening), charged like a position save, 402 past the stop. While the live version's script is not
+  built, or the built script is another version's than the answer key just read (a republish in between), the save is
+  `NOT_FOUND` "not ready" and nothing is written: the app sends it again (review L4).
+- **Reach while listening.** A listen-place save moves the furthest block reached by the reading reach clock
+  (`domain/reach.ts`: at most one block per 10 s for a metered doctor, a minute banked), so the meter's stop is capped
+  by how far she listened, as `billing.md` (Reach while listening) expects. Reach lives on `learning.positions`; a
+  doctor who has only listened gets a reading place opened at the note's **first** block (so listening never moves
+  where the reader opens, nor is a reading place at the end by itself), whose `at` is the listen save's. Known effect
+  (review L5, recorded): a reading save made offline on another device earlier than that listen save, synced later, is
+  older and so ignored, and the Library's shelf shows a note listened far through as opened at its first block (it
+  reads reading places only). An epoch `at` would fix the first but sort listen-only notes last on the shelf; both wait
+  for P7, which teaches the shelf and Today to read listen places.
+- **Resume.** The note state's `listening`: the stored place, with its section's title, while its section is in the
+  live script; null when there is none, it is finished on the last sentence, or the section left the note (a finished
+  place moved back by a replay resumes there). The script is read only when a
+  place exists. Today's line ("Resume listening from <section>") is R1-25 P7 (path), read through learning's service.
+- **The end (v2 L6).** `finished: true` is kept as `finished_at` only when the sentence is the last thing the doctor
+  hears in her variant (a sentence or one of our lines) **and** the server's reach after the save is at or past its
+  block; otherwise the place is saved without it (logged `LEARNING_LISTEN_END_NOT_ACCEPTED`). **Once kept, the end
+  stays for that version** (PR 195 review M1): a later save without it (the player's stop or background save after the
+  last sentence, a section replayed) keeps `finished_at`; only a save in another version drops it (a republish asks
+  for the end again). The place itself is still last-write-wins. **Finish topic** (`ListenPlaceService.ended`) accepts
+  as proof of reading a listen place finished in the live version, **or** a stored place on the last sentence of the
+  live script whose block the reach clock lets reach **at the Finish tap** (review M2: a metered doctor listening at 2×
+  through short blocks gets to the last sentence before reach may; Finish comes seconds later and the clock has caught
+  up). That check is gated and charged like a listen-place save at the last block (a 402 there is "not yet",
+  `TOPIC_NOT_READ`), moves reach and keeps the end. The app need not resend. For an unmetered doctor (a plan, the
+  taster) reach follows the save, so one save at the last sentence with `finished: true` is the end: the same strength
+  as reading's proof (one `PUT …/position` at an end block), no stronger (review L7).
+- **Active days.** A listen-place save is a day of study (`activeDates`, Today's streak), like a reading save.
+- **Minutes listened** (E9's end-of-note line) is the device's own count (v2 L8): it decides nothing.
+- **Cost (review L8, recorded).** Each listen-place save, spoken answer and note state with a place reads the whole
+  stored script (`liveScript`) and the doctor's study. Fine at pilot scale; P7 (Today's line across notes) should add a
+  small per-version outline cache.
+
 ## Cards and recall (R1-07, canon 07 part 7)
 
 Boards Recall, RecallDone and RecallWeb (approved by Benson, 11 Dec 2026); the screens are in the learner app
@@ -196,8 +256,10 @@ twice (a retry, a replay or a second finish changes nothing):
 
 - **From a counted answer, at once.** It pins the answer key it was made against (`correct_option`, `option_keys`)
   and the picked option's text (`picked_text`), next to its faces. A counted warm-up or in-note answer that was wrong, or right on a guess, makes a
-  card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess), `guessed` (right
-  on a guess); right and Sure makes none, and practice answers make none. A stronger reason later (a confident miss in
+  card for its question. Priority (0 first): `sureWrong` (wrong and Sure), `missed` (wrong on a guess, or wrong aloud:
+  a spoken answer is `unasked`, never a confident miss), `guessed` (right on a guess); right and Sure makes none, right
+  aloud makes none, and practice answers make none. A spoken answer's card keeps `sure = false`, so its face says
+  nothing about confidence. A stronger reason later (a confident miss in
   the note after a guessed miss in the warm-up) raises the same card's priority, takes the new pick, keeps the earlier
   due day and puts it back on the first rung. Made on every replay of the answer too, so a crash between the two writes
   repairs itself.
