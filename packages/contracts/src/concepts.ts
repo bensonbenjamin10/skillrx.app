@@ -144,7 +144,7 @@ const CardIdParams = z.object({ id: z.uuid() }).strict();
 
 /** Her concept cards (R1-20b; recall is free: neither asks the meter), "Also in" and the note's backlinks (R1-20c). */
 export const conceptRoutes = {
-  places: route({ method: 'GET', path: '/v1/concepts/:slug/places', params: ConceptParams, response: ConceptPlaces, auth: true }),
+  places: route({ method: 'GET', path: '/v1/concepts/:slug/places', params: ConceptParams, query: ConceptPlacesQuery, response: ConceptPlaces, auth: true }),
   backlinks: route({ method: 'GET', path: '/v1/topics/:slug/backlinks', params: ConceptParams, response: Backlinks, auth: true }),
   rebuild: route({ method: 'POST', path: '/v1/admin/content/concepts/rebuild', body: ConceptRebuildBody, response: ConceptRebuildResponse, admin: true }),
   /** Query: `ConceptRowsQuery`; NOT_FOUND for a named note that is not live. */

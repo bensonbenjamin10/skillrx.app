@@ -1,4 +1,4 @@
-import { ApiError, TRACE_HEADER, fillPath, routes, type ErrorCode, type Route } from '@skillrx/contracts';
+import { ApiError, TRACE_HEADER, fillPath, fillQuery, routes, type ErrorCode, type Route } from '@skillrx/contracts';
 import type { z } from 'zod';
 
 /** A failed call, with the server's typed code and the trace id to quote in a support message. */
@@ -110,10 +110,12 @@ function report(opts: ClientOptions, r: BadResponseReport): void {
   }
 }
 
-type AnyRoute = Route<z.ZodType, z.ZodType | undefined, z.ZodType | undefined>;
-type BodyOf<R> = R extends Route<z.ZodType, infer B, z.ZodType | undefined> ? (B extends z.ZodType ? z.input<B> : undefined) : never;
-type ParamsOf<R> = R extends Route<z.ZodType, z.ZodType | undefined, infer P> ? (P extends z.ZodType ? z.input<P> : undefined) : never;
-type ResOf<R> = R extends Route<infer Res, z.ZodType | undefined, z.ZodType | undefined> ? z.infer<Res> : never;
+type Opt = z.ZodType | undefined;
+type AnyRoute = Route<z.ZodType, Opt, Opt, Opt>;
+type BodyOf<R> = R extends Route<z.ZodType, infer B, Opt, Opt> ? (B extends z.ZodType ? z.input<B> : undefined) : never;
+type ParamsOf<R> = R extends Route<z.ZodType, Opt, infer P, Opt> ? (P extends z.ZodType ? z.input<P> : undefined) : never;
+type QueryOf<R> = R extends Route<z.ZodType, Opt, Opt, infer Q> ? (Q extends z.ZodType ? z.input<Q> : undefined) : never;
+type ResOf<R> = R extends Route<infer Res, Opt, Opt, Opt> ? z.infer<Res> : never;
 
 /** Calls one declared route and validates the response against its contract. Nothing untyped crosses the seam. */
 export async function call<R extends AnyRoute>(
@@ -121,12 +123,13 @@ export async function call<R extends AnyRoute>(
   r: R,
   body?: BodyOf<R>,
   params?: ParamsOf<R>,
+  query?: QueryOf<R>,
 ): Promise<ResOf<R>> {
   const f = opts.fetch ?? fetch;
   const token = (await opts.getToken?.()) ?? null;
   let res: Response;
   try {
-    res = await f(opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined), {
+    res = await f(opts.baseUrl.replace(/\/$/, '') + fillPath(r.path, params as Record<string, string | number> | undefined) + fillQuery(query as Record<string, string | number | undefined> | undefined), {
       method: r.method,
       headers: {
         accept: 'application/json',
@@ -169,8 +172,9 @@ export async function call<R extends AnyRoute>(
 }
 
 type Routes = typeof routes;
-/** A route without path parameters takes its body (if any); one with them takes the parameters first. */
-type Method<R> = ParamsOf<R> extends undefined
+/** A route without path parameters takes its body (if any); one with them takes the parameters first. A GET with a query takes it last. */
+type Method<R> = QueryOf<R> extends undefined ? Plain<R> : ParamsOf<R> extends undefined ? (query?: QueryOf<R>) => Promise<ResOf<R>> : (params: ParamsOf<R>, query?: QueryOf<R>) => Promise<ResOf<R>>;
+type Plain<R> = ParamsOf<R> extends undefined
   ? BodyOf<R> extends undefined
     ? () => Promise<ResOf<R>>
     : (body: BodyOf<R>) => Promise<ResOf<R>>
@@ -185,9 +189,13 @@ export function createClient(opts: ClientOptions): SkillRxClient {
   for (const [ctx, group] of Object.entries(routes)) {
     out[ctx] = {};
     for (const [name, r] of Object.entries(group as Record<string, AnyRoute>))
-      out[ctx][name] = r.params
-        ? (params?: unknown, body?: unknown) => call(opts, r, body as never, params as never)
-        : (body?: unknown) => call(opts, r, body as never);
+      out[ctx][name] = r.query
+        ? r.params
+          ? (params?: unknown, query?: unknown) => call(opts, r, undefined, params as never, query as never)
+          : (query?: unknown) => call(opts, r, undefined, undefined, query as never)
+        : r.params
+          ? (params?: unknown, body?: unknown) => call(opts, r, body as never, params as never)
+          : (body?: unknown) => call(opts, r, body as never);
   }
   return out as unknown as SkillRxClient;
 }
