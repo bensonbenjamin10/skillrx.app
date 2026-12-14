@@ -10,6 +10,10 @@ export interface PlayerProps {
   height: number;
   /** The video's title, for a screen reader. */
   title: string;
+  /** The clip's own length (`clipLength`): our foot shows it, never the file's (design pass V1, V3). Left out: the grant's. */
+  length?: number;
+  /** Rx's stretch while it plays a range (board "Rx plays a range inside it"): a teal band on our foot's track. */
+  stretch?: { from: number; to: number } | null;
   /** The stream could not be played (an expired link, a stream the browser cannot play, a host error). */
   onError: () => void;
   /** The stream began to play, or stopped playing (paused, or at its part's end). YouTube's own player does not say. */
@@ -22,6 +26,8 @@ export interface PlayerProps {
   onEnd?: () => void;
   /** A clip on the web: its T key opens or closes the transcript (board ClipWeb's hint row). */
   onTranscript?: () => void;
+  /** Our own clip: the doctor scrubbed or stepped out of the range being played, so it no longer stops at its end (review L1). */
+  onLeaveRange?: () => void;
 }
 
 /**

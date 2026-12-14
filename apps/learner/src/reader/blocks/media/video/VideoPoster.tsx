@@ -1,5 +1,5 @@
 import { font, radius, stage, type } from '@skillrx/tokens';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { PlayIcon } from './PlayIcon';
 import type { GrantProblem } from './useVideoGrant';
 import { clock } from './videoTime';
@@ -26,6 +26,8 @@ interface Props {
    * (ResumeChoice), so the poster is a picture then, with no play button and nothing to tap (review H1, U4).
    */
   resting?: boolean;
+  /** Play was tapped and the video is on its way (board ClipStates "Loading"): a spinner in place of the play button. */
+  waiting?: boolean;
   onPlay: () => void;
 }
 
@@ -43,7 +45,7 @@ const CLIP_WORDS: Record<GrantProblem, string> = { ...WORDS, offline: 'Offline. 
  * (YouTube's red one, and its name, for a YouTube video) and the length in the corner. Offline it says it plays when
  * the device is online (board "Reader with media offline").
  */
-export function VideoPoster({ width, height, title, durationSec, poster, youtube, problem, part, range, clip, badge, resting, onPlay }: Props) {
+export function VideoPoster({ width, height, title, durationSec, poster, youtube, problem, part, range, clip, badge, resting, waiting, onPlay }: Props) {
   const words = clip ? CLIP_WORDS : WORDS;
   const offers = !!resting && !problem;
   // A whole video's words keep their full stop before the title (review L1); a clip's own words end with one already.
@@ -60,15 +62,17 @@ export function VideoPoster({ width, height, title, durationSec, poster, youtube
     <Pressable
       accessibilityRole={offers ? 'image' : 'button'}
       accessibilityLabel={label}
-      accessibilityState={offers ? undefined : { disabled: still }}
-      disabled={still || offers}
+      accessibilityState={offers ? undefined : { disabled: still, busy: !!waiting }}
+      disabled={still || offers || !!waiting}
       onPress={onPlay}
       style={[styles.box, { width, height }]}
     >
       {poster ? <Image source={{ uri: poster }} style={[styles.poster, { width, height }]} resizeMode="cover" accessible={false} /> : null}
       {youtube ? <Text style={styles.brand}>YouTube</Text> : null}
       <View style={styles.middle} pointerEvents="none">
-        {offers || (clip && problem === 'offline') ? null : problem && clip && problem === 'failed' ? (
+        {waiting && !problem ? (
+          <ActivityIndicator color={stage.onStage} accessibilityLabel="Loading the video" />
+        ) : offers || (clip && problem === 'offline') ? null : problem && clip && problem === 'failed' ? (
           <View style={styles.cant}>
             <Text style={styles.cantWords}>{words.failed}</Text>
             <Text style={styles.again}>Try again</Text>
@@ -85,7 +89,7 @@ export function VideoPoster({ width, height, title, durationSec, poster, youtube
           </View>
         )}
       </View>
-      {range ? (
+      {waiting && !problem ? null : range ? (
         <View style={styles.track}>
           <View style={[styles.stretch, { left: `${Math.min(100, (range.from / durationSec) * 100)}%`, width: `${Math.max(2, Math.min(100, ((range.to - range.from) / durationSec) * 100))}%` }]} />
         </View>

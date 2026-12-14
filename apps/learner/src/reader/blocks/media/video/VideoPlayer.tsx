@@ -1,4 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ClipFoot, type FootState } from './ClipFoot';
+import { atEnd, clipLength, leavesRange } from './videoFoot';
+import { useFootShown } from './useFootShown';
+import { canFullScreen, type FullDoc, type FullVideo, toggleFullScreen } from './webFullScreen';
 import type { PlayerProps } from './playerProps';
 import { createRangeStop } from './playerRules';
 import { stage } from '@skillrx/tokens';
@@ -7,11 +11,11 @@ import { embedFor, type PlayRange } from './videoTime';
 
 /**
  * The player on the web (boards "Reader with media: video"): YouTube in its own embed (it may show its logo or ads), our
- * own recordings in the browser's player with its controls and captions. Plays `range` and stops once at its end. A part
+ * own recordings in the browser's video element under our own foot (design pass V1). Plays `range` and stops once at its end. A part
  * (R1-159): a YouTube part's range is mapped into the lecture (`hostRange`) and its embed reports its time; a clip of
  * our own reports its time and takes ← → as 5 s.
  */
-export function VideoPlayer({ grant, range, n, width, height, title, onError, onPlaying, onTime, onEnd, onTranscript }: PlayerProps) {
+export function VideoPlayer({ grant, range, n, width, height, title, length, stretch, onError, onPlaying, onTime, onEnd, onTranscript, onLeaveRange }: PlayerProps) {
   const box = { width, height, border: 0, display: 'block', backgroundColor: stage.black } as const;
   const part = grant.part ?? null;
   if (grant.play.kind === 'youtube') {
@@ -20,7 +24,7 @@ export function VideoPlayer({ grant, range, n, width, height, title, onError, on
     return <TubeFrame key={n} src={part ? withJsApi(src) : src} track={!!part} stopAt={r.stopAt} title={title} style={box} onTime={onTime} onEnd={onEnd} />;
   }
   return (
-    <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} onPlaying={onPlaying} clip={part ? grant.durationSec : null} onTime={onTime} onEnd={onEnd} onTranscript={onTranscript} />
+    <StreamPlayer url={grant.play.url} hls={grant.play.kind === 'hls'} poster={grant.poster} range={range} n={n} title={title} style={box} onError={onError} onPlaying={onPlaying} clip={!!part} length={length ?? clipLength(part, grant.durationSec)} stretch={stretch ?? null} onTime={onTime} onEnd={onEnd} onTranscript={onTranscript} onLeaveRange={onLeaveRange} />
   );
 }
 
@@ -94,23 +98,36 @@ interface StreamProps {
   style: object;
   onError: () => void;
   onPlaying?: (on: boolean) => void;
-  /** A clip's length: it reports its time, and ← → move it 5 s. Null: a whole video, as before. */
-  clip: number | null;
+  /** A part (R1-159): it reports its time. Null: a whole video, which is not asked. */
+  clip: boolean;
+  /** The clip's own length, as its foot shows it; never the file's. */
+  length: number;
+  stretch: { from: number; to: number } | null;
   onTime?: (sec: number) => void;
   onEnd?: () => void;
   onTranscript?: () => void;
+  onLeaveRange?: () => void;
 }
 
-/** HLS plays natively in Safari and recent Chrome; elsewhere it is the error path ("Couldn't load the video · Try again"). */
-function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPlaying, clip, onTime, onEnd, onTranscript }: StreamProps) {
+/**
+ * Our own recording in the browser's video element, with OUR foot over it (design pass V1; boards ClipStates "Paused",
+ * "Chapters"), never the browser's controls or the file's time. HLS plays natively in Safari and recent Chrome; elsewhere
+ * it is the error path ("Couldn't load the video · Try again"). The box takes the keys (board ClipWeb's hint row).
+ */
+function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPlaying, clip, length, stretch, onTime, onEnd, onTranscript, onLeaveRange }: StreamProps) {
   const ref = useRef<HTMLVideoElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const stop = useRef(createRangeStop()).current;
+  const [foot, setFoot] = useState<FootState>({ at: range.start, paused: true, muted: false, captions: false, hasCaptions: false, hasFullScreen: false });
+  const put = (p: Partial<FootState>) => setFoot((f) => ({ ...f, ...p }));
+  const { shown, poke } = useFootShown(foot.paused);
   // Each new request seeks to its start, plays, and arms its end; a re-render does neither.
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     if (hls && !v.canPlayType('application/vnd.apple.mpegurl')) return onError();
     stop.arm(range.end);
+    put({ at: range.start });
     const go = () => {
       v.currentTime = range.start;
       void v.play().catch(() => undefined);
@@ -120,46 +137,100 @@ function StreamPlayer({ url, hls, poster, range, n, title, style, onError, onPla
     return () => v.removeEventListener('loadedmetadata', go);
     // One run per request: the range belongs to request n.
   }, [n]);
+  // The captions button shows only while the clip has a track (an HLS stream's, in Safari), and follows the browser's
+  // own menu too (review M3). Full screen shows only where the browser has a way (review M1).
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    put({ hasFullScreen: canFullScreen(document as unknown as FullDoc, box.current, v as FullVideo) });
+    const tracks = v.textTracks;
+    const read = () => {
+      const all = Array.from(tracks).filter((t) => t.kind === 'captions' || t.kind === 'subtitles');
+      put({ hasCaptions: all.length > 0, captions: all.some((t) => t.mode === 'showing') });
+    };
+    read();
+    tracks.addEventListener('addtrack', read);
+    tracks.addEventListener('removetrack', read);
+    tracks.addEventListener('change', read);
+    return () => {
+      tracks.removeEventListener('addtrack', read);
+      tracks.removeEventListener('removetrack', read);
+      tracks.removeEventListener('change', read);
+    };
+  }, []);
   const onTimeUpdate = () => {
     const v = ref.current;
     if (!v) return;
     if (stop.tick(v.currentTime)) v.pause();
-    if (clip !== null) onTime?.(v.currentTime);
+    put({ at: v.currentTime });
+    if (clip) onTime?.(v.currentTime);
   };
-  // A clip's keys, as its hint row says (board ClipWeb): ← → 5 s, Space, C captions, T transcript, F full screen.
-  const onKeyDown = (e: { key: string; preventDefault: () => void }) => {
+  const act = {
+    onToggle: () => {
+      const v = ref.current;
+      if (!v) return;
+      if (!v.paused) return v.pause();
+      // Play at the end starts again from 0 (review M2).
+      if (v.ended || atEnd(v.currentTime, v.duration)) v.currentTime = 0;
+      void v.play().catch(() => undefined);
+    },
+    onSeek: (sec: number) => {
+      if (ref.current) ref.current.currentTime = sec;
+      put({ at: sec });
+      // Scrubbed out of the range being played: it no longer stops there, and Rx's chip and stretch go (review L1).
+      if (leavesRange(sec, range)) {
+        stop.arm(null);
+        onLeaveRange?.();
+      }
+    },
+    onCaptions: () => {
+      const track = Array.from(ref.current?.textTracks ?? []).find((t) => t.kind === 'captions' || t.kind === 'subtitles');
+      if (!track) return;
+      track.mode = track.mode === 'showing' ? 'hidden' : 'showing';
+      put({ captions: track.mode === 'showing' });
+    },
+    onSound: () => {
+      const v = ref.current;
+      if (v) v.muted = !v.muted;
+    },
+    onFullScreen: () => toggleFullScreen(document as unknown as FullDoc, box.current, ref.current as FullVideo | null),
+  };
+  // The keys, as the hint row says (board ClipWeb): ← → 5 s, Space, C captions, T transcript, F full screen. A key
+  // pressed on one of the foot's own buttons is that button's. ← → on the focused track step it (they reach the box).
+  const onKeyDown = (e: { key: string; target: unknown; preventDefault: () => void }) => {
     const v = ref.current;
-    if (!v || clip === null) return;
-    const to = keyStep(e.key, v.currentTime, clip);
+    poke();
+    if (!v || (e.target !== box.current && (e.key === ' ' || e.key === 'Enter'))) return;
+    const to = keyStep(e.key, v.currentTime, length);
     const k = to === null ? clipKey(e.key) : null;
     if (to === null && k === null) return;
     e.preventDefault();
-    if (to !== null) v.currentTime = to;
-    else if (k === 'pause') void (v.paused ? v.play().catch(() => undefined) : v.pause());
-    else if (k === 'captions') {
-      const track = v.textTracks[0];
-      if (track) track.mode = track.mode === 'showing' ? 'hidden' : 'showing';
-    } else if (k === 'transcript') onTranscript?.();
-    else if (k === 'fullscreen') void (document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen()).catch(() => undefined);
+    if (to !== null) act.onSeek(to);
+    else if (k === 'pause') act.onToggle();
+    else if (k === 'captions') act.onCaptions();
+    else if (k === 'transcript') onTranscript?.();
+    else if (k === 'fullscreen' && foot.hasFullScreen) act.onFullScreen();
   };
+  // The title is said once, by the box (review L4).
   return (
-    <video
-      ref={ref}
-      src={url}
-      poster={poster ?? undefined}
-      aria-label={title}
-      controls
-      controlsList="nodownload"
-      disablePictureInPicture
-      playsInline
-      preload="metadata"
-      onTimeUpdate={onTimeUpdate}
-      onKeyDown={onKeyDown}
-      onEnded={clip !== null ? onEnd : undefined}
-      onPlay={() => onPlaying?.(true)}
-      onPause={() => onPlaying?.(false)}
-      onError={onError}
-      style={style}
-    />
+    <div ref={box} tabIndex={0} role="group" aria-label={title} onKeyDown={onKeyDown} onMouseMove={poke} onFocus={poke} style={{ ...style, position: 'relative', overflow: 'hidden', outlineOffset: -2 }}>
+      <video
+        ref={ref}
+        src={url}
+        poster={poster ?? undefined}
+        disablePictureInPicture
+        playsInline
+        preload="metadata"
+        onClick={() => (shown ? act.onToggle() : poke())}
+        onTimeUpdate={onTimeUpdate}
+        onEnded={clip ? onEnd : undefined}
+        onPlay={() => (put({ paused: false }), onPlaying?.(true))}
+        onPause={() => (put({ paused: true }), onPlaying?.(false))}
+        onVolumeChange={() => put({ muted: !!ref.current?.muted })}
+        onError={onError}
+        style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain' }}
+      />
+      <ClipFoot {...foot} {...act} length={length} stretch={stretch} shown={shown} onActive={poke} />
+    </div>
   );
 }

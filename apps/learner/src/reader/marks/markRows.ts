@@ -231,3 +231,11 @@ export function nudge(row: { y: number; h: number }, view: { y: number; h: numbe
   if (row.y + row.h > view.y + room) return Math.max(0, row.h + 12 > room ? row.y - 12 : row.y + row.h + 12 - room);
   return null;
 }
+
+/**
+ * How a lit row (a note just sent, a Remove undone, the row a tab opened) shows (design pass T1): teal, held long enough
+ * to be found, then faded back to a plain row. Never amber: amber is only for traps and misses.
+ */
+export const LIT_FADE = { holdMs: 1200, fadeMs: 1400 } as const;
+/** How long a row stays lit: its whole hold and fade, and a little more, so the fade ends before the light is cleared (review L2). */
+export const LIT_MS = LIT_FADE.holdMs + LIT_FADE.fadeMs + 200;
