@@ -1260,6 +1260,22 @@ Rx's tag keeps inside the picture as in the note: above the pin near the picture
 **Known:** a lit legend row can sit under the strip on a short tablet on its side; while a part plays, its row in the
 answer still draws a play triangle and a tap starts it again (pause is not offered there).
 
+**A video that plays only a part (R1-159; ADR-0027, plan F; boards ClipPhone, ClipEndPhone, ClipPlayingPhone,
+ClipPortrait, ClipTablet, ClipWeb, ClipStates; `video/videoPart.ts`, `useClip.ts`, `VideoEndCard`, `VideoNotice`,
+`ResumeChoice`).** The app says it knows parts (`parts: true` on play, `parts=1` on the poster); `VIDEO_NEEDS_UPDATE`
+reads "Update the app to play this clip." The block's `part` draws the meta: a clip of our own (Stream) is its own video
+("Clip · 1:08 · from a 48 min lecture · captions and transcript", chapters under "In this clip"); a YouTube part says
+"Plays 12:40 to 13:48 · of a 48 min lecture · YouTube, may show ads" and "Only this part was checked for your note.",
+its poster's corner "Plays 12:40 to 13:48", and the player's start and end come from `hostRange`. Chapters, play links,
+Rx's range and the transcript stay in the part's own time. At the part's end our card takes the player's place
+("That's the part for this section.", Replay | Keep reading). A YouTube part scrubbed outside shows "Outside the checked
+part." with "Back to 12:40" (its time comes from the embed's own postMessage reports, web and native). A part of 2
+minutes or more left part-way offers "Start again" | "Resume 1:20" (kept while the app runs, not across launches).
+Offline a part keeps its poster with "Offline. Plays when you're online." and Try again; a failed grant says "This
+clip won't play right now." A play link playing a part's range reads "Playing 0:12–0:40" (a YouTube part's in the
+lecture's time, as its player and board ClipPlayingPhone show). ← → move a clip 5 s (web). Rx's "Whole video" reads
+"Whole clip". A whole video is unchanged.
+
 **Check me** (R1-54; ADR-0009 `check.run`; boards Rx2CheckPhone, Rx2CheckTablet, Rx2States2, Rx2AnswerPhone;
 `reader/rx/checks.ts`, `useRxChecks.ts`, `RxCheck.tsx`). The server offers a question of the note for the selected
 line (`check` on the openers and on an ask: the question's id and the block it sits at). The app asks the dispatcher

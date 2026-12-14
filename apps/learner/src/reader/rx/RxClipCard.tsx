@@ -10,6 +10,7 @@ import { VideoPoster } from '../blocks/media/video/VideoPoster';
 import { CARD } from '../blocks/media/video/nowPlaying';
 import { useVideoGrant } from '../blocks/media/video/useVideoGrant';
 import { useVideoPoster } from '../blocks/media/video/useVideoPoster';
+import { wholeLabel } from '../blocks/media/video/videoPart';
 import { clock, type PlayRange } from '../blocks/media/video/videoTime';
 import { readerQuietButtons, useReaderTheme } from '../theme';
 import { RxNoteContext } from './RxNote';
@@ -20,7 +21,8 @@ type VideoBlock = Extract<Block, { type: 'video' }>;
 
 /**
  * A video part of Rx's answer on a phone (boards Rx2VideoPhone, Rx2States2 "Video won't play"): the note's video as a
- * card in the conversation, set to play just the part that answers; "Whole video" plays it all. It plays here, in the
+ * card in the conversation, set to play just the part that answers; "Whole video" plays it all ("Whole clip" when the
+ * block is a part of a lecture, R1-159; the player maps a YouTube part's times itself). It plays here, in the
  * sheet, on the doctor's tap, and stops when another video of the note starts or a new question is asked. When it
  * cannot be loaded the card says so, and the answer's own lines say it in words.
  */
@@ -97,8 +99,8 @@ export function RxClipCard({ part, video, topic }: { part: Clip; video: VideoBlo
               {when} of {clock(part.durationSec)}
             </Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Play the whole video" disabled={problem === 'offline'} onPress={() => play({ start: 0, end: null })} style={styles.whole}>
-            <Text style={[styles.wholeText, { color: problem === 'offline' ? t.muted : t.tealText }]}>Whole video</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Play the ${video.part ? 'whole clip' : 'whole video'}`} disabled={problem === 'offline'} onPress={() => play({ start: 0, end: null })} style={styles.whole}>
+            <Text style={[styles.wholeText, { color: problem === 'offline' ? t.muted : t.tealText }]}>{wholeLabel(video.part)}</Text>
           </Pressable>
         </View>
       )}

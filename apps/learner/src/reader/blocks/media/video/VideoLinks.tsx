@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { createNowPlaying, noteVideo, type NowPlaying } from './nowPlaying';
 import type { PlayLink } from './videoTime';
 
@@ -17,6 +17,15 @@ export interface VideoLinkState {
   stop: (block: string) => void;
   /** The one video that plays in this note: every player in it claims this as it starts. */
   playing: NowPlaying;
+  /** The play link whose range a part is playing now (R1-159): it reads "Playing 0:12–0:40". */
+  active: ActiveLink | null;
+  setActive: Dispatch<SetStateAction<ActiveLink | null>>;
+}
+
+/** A play link that is playing, and the range its chip says. */
+export interface ActiveLink {
+  link: PlayLink;
+  label: string;
 }
 
 interface VideoLinks extends VideoLinkState {
@@ -37,7 +46,8 @@ export function useVideoLinkState(scrollTo: (block: string) => void): VideoLinkS
   );
   const [playing] = useState(createNowPlaying);
   const stop = useCallback((block: string) => playing.stop(noteVideo(block)), [playing]);
-  return useMemo(() => ({ request, play, stop, playing }), [request, play, stop, playing]);
+  const [active, setActive] = useState<ActiveLink | null>(null);
+  return useMemo(() => ({ request, play, stop, playing, active, setActive }), [request, play, stop, playing, active]);
 }
 
 /** The note's video links (ADR-0008 §2): a play link in the text plays its range in the video block it names. */

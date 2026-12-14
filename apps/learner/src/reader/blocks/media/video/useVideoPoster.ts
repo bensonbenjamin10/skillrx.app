@@ -7,7 +7,7 @@ const known = new Map<string, string | null>();
 
 /**
  * A video's poster for the note (R1-31): asked when the note shows the video, apart from playing it, so it never spends
- * a play grant. Until it is known, or when it cannot be had, the video shows on black. Asked again back online.
+ * a play grant. It says it knows parts (`parts=1`, R1-159). Until it is known, or when it cannot be had, the video shows on black. Asked again back online.
  */
 export function useVideoPoster(topic: string, id: string): string | null {
   const { client } = useSession();
@@ -18,7 +18,7 @@ export function useVideoPoster(topic: string, id: string): string | null {
   useEffect(() => {
     if (known.has(key) || !topic) return;
     let live = true;
-    client.media.videoPoster({ topic, id }).then(
+    client.media.videoPoster({ topic, id }, { parts: '1' }).then(
       (r) => {
         known.set(key, r.poster);
         if (live) setPoster(r.poster);
