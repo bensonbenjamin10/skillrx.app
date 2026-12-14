@@ -513,10 +513,17 @@ plan may lay today's longer day, as every reading of the plan does; the version 
 - **Both plans are laid from one reading** of the notes, the finishes and the settings (`LaidPlanService.over`),
   at the free reading limit that holds now, so they differ only by the proposal. Nothing is read again for a
   choice of question 2 or for the other way of a days-off change.
-- **`changed` false: nothing to apply.** `same` (the settings are like that already), `afterPathEnds` (days
-  **off** that lie after the last unread topic: no topic moves and the finish stays; the board offers only Done,
-  and the app does not send the `PUT`), `needsSubscription`. A day set longer or shorter after the path's end, or
-  one cleared there, is not "already free": it is `changed: true` with no moves, and Apply keeps it.
+- **`changed` false: nothing to apply.** `same` (the settings are like that already) and `needsSubscription`.
+- **Days off after the path's end are kept (Benson, 14 Dec 2026, D-75).** Days set **off** that all lie after the
+  last unread topic move nothing, and are a change all the same: `changed: true`, no moves, the finish where it
+  was, and Apply keeps them (they show in Your weeks, and are days off if her path later runs longer). Their
+  sentence is their own: "You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Apply keeps
+  them off if your path runs longer." (one day: "is already free … keeps it off"; more than three runs: "those 4
+  days"). Before the preview (question 2) only the first sentence is said, since there is no Apply yet. A day
+  set longer or shorter there, or one cleared, has the ordinary sentence ("No topic moves, and …"). With nothing
+  unread, or no topics yet, any change is kept the same way: "You have read all 48, so nothing is left to move.
+  Apply keeps those days off." (another change: "Apply keeps the change."). This replaced the answer
+  `reason: afterPathEnds` (Done only, not kept), which is gone from the contract.
 - **Free reading is said only when nothing else stands in the way.** A proposal a write would refuse even for a
   subscriber (a day past the window, something first that is already read) is refused here too, before
   `needsSubscription` is answered. The days named as over the limit are the write's own (`overLimit`: what an
@@ -549,7 +556,8 @@ plan may lay today's longer day, as every reading of the plan does; the version 
   the doctor's dates.
 - **Held by tests:** `weeks-preview.test.ts` runs the approved boards' own fixture (48 topics, 22 read, nights on
   Tue 15 to Thu 17 Dec: the finish from Thu 24 to Sat 26 Dec, 19 moves, the board's three rows, weeks of 11 and 9,
-  no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free), what
+  no reading from 15 to 31 Dec ending Sun 10 Jan with 15 min ending Sat 2 Jan, Christmas week already free and
+  kept by Apply), what
   is first, free reading, the refusals, a book of 500 topics, and "what the preview says is what Apply keeps";
   `weeks-preview-words.test.ts` holds every sentence case by case; `test/weeks-preview.integration.test.ts` walks
   the route on real Postgres: a preview keeps nothing, Apply of its answer gives the Path it drew (the finish,
@@ -562,16 +570,15 @@ plan may lay today's longer day, as every reading of the plan does; the version 
     laid from then. The version guards the settings, not the reading.
   - `afterWeeks` and `moves` say nothing past their bounds beyond the counts; the app shows the rest on the Path
     after Apply.
-  - Days off after the path's end are not kept (the approved board: "already free", only Done). If she then falls
-    behind, or a note is published into her textbook, the path grows into those days and topics are laid on them:
-    she sets them off then. Raised with the design thread (review of PR 109, M1); keeping them is a change of the
-    board, not of this code.
+  - `afterWeeks` stops at the last week that holds a topic, as the Path does: days set after it (D-75) are in
+    Your weeks, not in a week row.
   - `afterWeeks` goes by each week's count, so a change that moves every week's last topic into the next lists
     only the weeks whose count differs.
   - "Those 4 days are already free" counts the days the proposal changes, which may be more than the days the app
     named in `days`.
   - Words added after the design check and not on a board (the cut day at question 2, a path with no topics,
-    "N more from …", a day set longer after the path's end) go to the design thread with the screens' design pass.
+    "N more from …", a day set longer after the path's end; from D-75: the first sentence alone at question 2,
+    "Apply keeps the change.") go to the design thread with the screens' design pass.
   - Rx reading her words into a proposal (`say`) and the admin test tool are the next item.
 
 ## The taster (spine step 8)

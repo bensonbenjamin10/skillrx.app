@@ -114,10 +114,11 @@ export const WeeksPreview = z.object({
   /** False: nothing to apply, and `reason` says why. */
   changed: z.boolean(),
   /**
-   * `same`: the settings are like that already. `afterPathEnds`: the days lie after the last unread topic, so no
-   * topic moves. `needsSubscription`: a day is raised above what free reading allows (`needsSubscription.minutes`).
+   * `same`: the settings are like that already. `needsSubscription`: a day is raised above what free reading
+   * allows (`needsSubscription.minutes`). Days off after the last unread topic are a change like any other
+   * (`changed` true, no moves): Apply keeps them (D-75).
    */
-  reason: z.enum(['same', 'afterPathEnds', 'needsSubscription']).nullable(),
+  reason: z.enum(['same', 'needsSubscription']).nullable(),
   /** Rx's sentence, in the voice of `step`. Null only at step `days` with no day picked. */
   line: z.string().nullable(),
   /** "Those days": how many, and their names ("Tue 15, Wed 16 and Thu 17 Dec"). Null when the change names no day. */

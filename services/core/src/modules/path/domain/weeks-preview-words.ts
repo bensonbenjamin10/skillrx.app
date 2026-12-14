@@ -150,7 +150,9 @@ export type FirstTold = { change: 'none' } | { change: 'cleared' } | { change: '
 export interface Told {
   step: WeeksPreviewStep;
   /** What came of the proposal. */
-  kind: 'changed' | 'same' | 'afterPathEnds' | 'needsSubscription';
+  kind: 'changed' | 'same' | 'needsSubscription';
+  /** A change of days off that all lie after the last unread topic: nothing moves, and Apply keeps them (D-75). */
+  free: boolean;
   noun: Noun;
   /** "Those days", in date order; the minutes each holds with the change, and the unread topics laid on each. */
   those: readonly string[];
@@ -158,7 +160,7 @@ export interface Told {
   /** The minutes each is laid at: below `minutes` for a day cut while free reading holds. */
   laidAt: readonly number[];
   laid: readonly number[];
-  /** The days whose minutes the proposal changes (for `afterPathEnds`: the days that are already free). */
+  /** The days whose minutes the proposal changes (when `free`: the days that are already free). */
   changedDays: readonly string[];
   dailyMinutes: number;
   finish: Finish;
@@ -180,14 +182,29 @@ function needsLine(t: Told): string {
   return `${lead} a subscription. ${o.daysSet ? STAYS : `Your plan stays at ${t.dailyMinutes} min a day.`}`;
 }
 
-/** "You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Your plan stays as it is." */
+/**
+ * With nothing left to read there is nothing to move, whatever the change: "You have read all 48, so nothing is
+ * left to move. Apply keeps those days off." The second sentence is the preview's (`final`): only it has Apply.
+ */
+function nothingLine(t: Told): string {
+  const f = t.finish;
+  const lead = f.total ? `You have read ${what(f.total)}, so nothing is left to move.` : 'Your path has no topics yet, so there is nothing to move.';
+  if (t.step !== 'final') return lead;
+  return `${lead} Apply keeps ${t.free ? `${t.changedDays.length === 1 ? `that ${t.noun}` : `those ${t.noun}s`} off` : 'the change'}.`;
+}
+
+/**
+ * Days off after the path's end (D-75): "You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already
+ * free. Apply keeps them off if your path runs longer."
+ */
 function freeLine(t: Told): string {
   const f = t.finish;
-  if (!f.total) return `Your path has no topics yet, so there is nothing to move. ${STAYS}`;
-  if (!f.before) return `You have read ${what(f.total)}, so nothing is left to move. ${STAYS}`;
+  if (!f.before) return nothingLine(t);
+  const one = t.changedDays.length === 1;
   const runs = runsOfDates(t.changedDays);
   const named = runs.length > DAYS_NAMED ? thoseWord(t.changedDays.length, t.noun) : listed(runs.map(runWord));
-  return `You finish ${what(f.total)} by ${dayFar(f.before, f.today)}, so ${named} ${t.changedDays.length === 1 ? 'is' : 'are'} already free. ${STAYS}`;
+  const lead = `You finish ${what(f.total)} by ${dayFar(f.before, f.today)}, so ${named} ${one ? 'is' : 'are'} already free.`;
+  return t.step === 'final' ? `${lead} Apply keeps ${one ? 'it' : 'them'} off if your path runs longer.` : lead;
 }
 
 /** "Those 3 days are off already.", "30 min is your usual day." */
@@ -257,10 +274,9 @@ export function lineOf(t: Told): string | null {
     return t.first.change === 'chosen' ? `You’d read ${t.first.label} first, from ${tomorrow(t)}.${stay}` : `No change to the order.${stay}`;
   }
   if (t.kind === 'same') return sameLine(t);
-  if (t.kind === 'afterPathEnds') return freeLine(t);
+  if (t.free) return freeLine(t);
   const finish = t.finish.after;
-  // A change always leaves something unread to finish (else it is `afterPathEnds`); held here for the types.
-  if (!finish) return freeLine(t);
+  if (!finish) return nothingLine(t);
   if (t.step === 'minutes') return `${k ? `${holdsAsked(t)} ` : ''}${finishSentence(t.finish, finish)}`;
   const said = [...(k ? [holdsFinal(t)] : []), ...(t.first.change === 'chosen' ? [`You read ${t.first.label} first, from ${tomorrow(t)}.`] : t.first.change === 'cleared' ? ['Nothing is read first any more.'] : [])];
   const far = t.shifts ? shiftWords(t.shifts) : null;
