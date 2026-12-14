@@ -203,9 +203,12 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     const r1 = await rec.tick(T0);
     expect(r1.retried).toBe(1);
     const row = [...store.rows.values()].find((x) => x.status === 'pending')!;
-    expect([row.attempts, row.lastError, row.nextTryAt.getTime()]).toEqual([1, 'VOICE_UNAVAILABLE', at(1).getTime()]);
+    expect([row.attempts, row.lastError]).toEqual([1, 'VOICE_UNAVAILABLE']);
+    // One minute after the failure; the tick's clock runs on from T0 by the real time spent inside it.
+    expect(row.nextTryAt.getTime() - at(1).getTime()).toBeGreaterThanOrEqual(0);
+    expect(row.nextTryAt.getTime() - at(1).getTime()).toBeLessThan(1_000);
     const before = voice.calls.length;
-    await rec.tick(at(1));
+    await rec.tick(at(1.1)); // a little after the retry time, which runs on by the real time the first tick took
     expect(row.status).toBe('ready');
     // The retry paid only for what failed: the earlier chunk of that file came from the cache.
     const chunksOfRow = voice.calls.slice(before);
@@ -309,7 +312,7 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     const row = [...store.rows.values()].find((x) => x.status === 'pending')!;
     const paidBeforeRetry = store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0);
     expect(paidBeforeRetry).toBeGreaterThan(0); // the first chunk was billed although the row failed
-    await rec.tick(at(1));
+    await rec.tick(at(1.1));
     expect(row.status).toBe('ready');
     const paid = store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0);
     expect(paid).toBe(paidBeforeRetry + row.done!.charsBilled);
