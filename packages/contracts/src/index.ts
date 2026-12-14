@@ -17,6 +17,7 @@ export * from './book-contents';
 export * from './book-contents-import';
 export * from './book-contents-reviewed';
 export * from './media';
+export * from './media-licence';
 export * from './media-video';
 export * from './learning';
 export * from './lesson-run';

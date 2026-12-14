@@ -52,7 +52,7 @@ export class DrizzleMedia implements MediaLibrary {
         .onConflictDoNothing()
         .returning({ id: media.id });
       if (!inserted.length) return false;
-      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, provider: r.provider, providerRef: r.providerRef, licence: r.provenance.licence } }, now);
+      await writeAudit(tx, actor, { action: 'media.import', target: `media:${r.id}`, version: null, detail: { id: r.id, kind: r.kind, sha256: r.sha256, width: r.width, height: r.height, provider: r.provider, providerRef: r.providerRef, licence: r.provenance.licence, ...(r.provenance.agreement ? { agreement: r.provenance.agreement } : {}), ...(r.provenance.stated ? { stated: r.provenance.stated } : {}) } }, now);
       return true;
     });
   }
@@ -77,6 +77,7 @@ export class DrizzleMedia implements MediaLibrary {
       width: m.width ?? 0,
       height: m.height ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
       tabletBytes: tabletBytes(m.variants),
     }));
@@ -94,6 +95,7 @@ export class DrizzleMedia implements MediaLibrary {
       status: m.status,
       durationSec: m.durationSec ?? 0,
       licence: m.provenance.licence,
+      ...(m.provenance.agreement ? { agreement: m.provenance.agreement } : {}),
       credit: m.provenance.credit,
     }));
   }

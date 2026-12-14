@@ -23,7 +23,8 @@ a contact sheet, a separate checker. Benson asked that SkillRx use the same syst
 ## Consequences
 
 - A generated or code-drawn picture reaches the library as bytes (`PUT /v1/admin/media/images/:id` with `data`), since
-  the url import only fetches from open-licence hosts.
+  the url import only fetches from open-licence hosts. *(Changed by ADR-0024, 14 Dec 2026: the url import fetches
+  from any public address; a generated or drawn picture still comes in as bytes, since it has no address.)*
 - Generated pictures are listed for a clinician's look before sign-off.
 
 ## Alternatives considered

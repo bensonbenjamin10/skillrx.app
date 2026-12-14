@@ -63,7 +63,9 @@ Every `image`, `labelled-image`, `video` and `active-lesson` carries a `source`:
 a `video` from `youtube`, which plays in YouTube's player and is never rehosted), the agreement reference when the licence is
 an agreement, `redrawnFrom` for a Decode-style redraw, the credit line learners see, and when it was retrieved.
 
-*Extended by ADR-0010 (origin `generated`) and ADR-0011 (non-commercial and no-derivatives licences), 12 Dec 2026.*
+*Extended by ADR-0010 (origin `generated`) and ADR-0011 (non-commercial and no-derivatives licences), 12 Dec 2026.
+Changed by ADR-0024 (14 Dec 2026): the licence list is no longer a gate, and a picture comes from any public address;
+a licence that is not on the list is recorded as `agreement` / `LEGAL-PENDING` with the source's words in `stated`.*
 
 - Non-commercial licences (any `-nc-`) are refused: SkillRx is paid. *(Superseded by ADR-0011: accepted with Benson's permission.)* The licence list is closed; adding one is a
   contracts change.
