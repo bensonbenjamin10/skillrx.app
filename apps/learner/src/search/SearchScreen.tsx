@@ -9,7 +9,7 @@ import { CREAM } from '../library/saved/savedNav';
 import { useSavedRemove } from '../library/saved/useSavedRemove';
 import { usePageTitle } from '../nav/usePageTitle';
 import { useOnline } from '../network/useOnline';
-import { SAVE_COPY, type SaveTarget } from '../saved/model';
+import { SAVE_COPY, savedSection, type SaveTarget } from '../saved/model';
 import { SaveSheet } from '../saved/SaveSheet';
 import { useSavedList } from '../saved/useSavedList';
 import { useSaveSheet } from '../saved/useSaveSheet';
@@ -20,9 +20,11 @@ import { SearchBody } from './SearchBody';
 import { SearchOpen } from './SearchOpen';
 import { takeWords } from './handoff';
 import { useRecent } from './useRecent';
+import { useResultKeys } from './useResultKeys';
 import { useSearch } from './useSearch';
 
 const ios = Platform.OS === 'ios';
+const web = Platform.OS === 'web';
 
 /** The reader at the block a result points to (a question opens at the question). */
 const openAt = (row: SearchRow) => router.push({ pathname: '/topic/[slug]', params: row.block ? { slug: row.slug, at: row.block } : { slug: row.slug } });
@@ -67,8 +69,11 @@ export function SearchScreen() {
   });
 
   const rows = search.state === 'ready' ? search.page.rows : [];
-  // Two columns: the pane shows the chosen note result, or the first (board SearchResultsTablet).
-  const chosen = two ? (rows.find((r) => r.key === pick && r.kind === 'note') ?? rows.find((r) => r.kind === 'note') ?? null) : opened;
+  // Two columns: the pane shows the chosen note result, or the first (board SearchResultsTablet); a question chosen
+  // with the keys opens nothing beside the list (design M3's line).
+  const picked = rows.find((r) => r.key === pick) ?? null;
+  const chosen = two ? (picked ? (picked.kind === 'note' ? picked : null) : (rows.find((r) => r.kind === 'note') ?? null)) : opened;
+  const lit = two ? (picked?.key ?? chosen?.key ?? null) : (picked?.key ?? null);
   const open = (row: SearchRow) => {
     recent.add(words);
     if (row.kind === 'question' || phone) return openAt(row);
@@ -76,6 +81,19 @@ export function SearchScreen() {
     else setOpened(row);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/library'));
+  useResultKeys(
+    rows.map((r) => r.key),
+    lit,
+    {
+      onMove: setPick,
+      onEnter: (k) => {
+        const row = rows.find((r) => r.key === k);
+        if (row && two && row.kind === 'note') openAt(row);
+        else if (row) open(row);
+      },
+      onBack: () => (opened ? setOpened(null) : leave()),
+    },
+  );
   const save = (target: SaveTarget) => {
     // One modal at a time: the opened result's sheet goes before the save sheet comes.
     setOpened(null);
@@ -84,7 +102,9 @@ export function SearchScreen() {
   const opener = (row: SearchRow) => (
     <SearchOpen
       row={row}
+      words={words}
       onSave={save}
+      isSaved={(t) => !!saved.list && !!savedSection(saved.list, t)}
       onOpen={() => {
         setOpened(null);
         setTimeout(() => openAt(row), !two && ios ? 400 : 0);
@@ -119,7 +139,7 @@ export function SearchScreen() {
                 />
               </View>
             </View>
-            <ScopeChips scope={scope} onPick={setScope} />
+            <ScopeChips scope={scope} onPick={setScope} hints={web && two && !start} />
           </View>
         }
         aside={
@@ -154,7 +174,7 @@ export function SearchScreen() {
             search={search}
             words={words}
             scope={scope}
-            chosen={two ? (chosen?.key ?? null) : null}
+            chosen={lit}
             onRow={open}
             onMore={more}
             onRetry={retry}

@@ -1,5 +1,5 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 import { Marked } from '../library/book/Marked';
 import type { SearchRow } from './model';
 
@@ -14,13 +14,15 @@ export function ResultRow({ row, chosen, onPress }: { row: SearchRow; chosen?: b
       accessibilityState={{ selected: !!chosen }}
       accessibilityLabel={`${row.kicker}. ${row.title ? `${row.title}. ` : ''}${row.excerpt}`}
       onPress={onPress}
+      // The web's ↑ ↓ find a row by its key (useResultKeys).
+      {...(Platform.OS === 'web' ? { dataSet: { srow: row.key } } : null)}
       style={({ pressed }) => [styles.card, chosen && styles.chosen, pressed && styles.pressed]}
     >
       <Text style={[styles.kicker, row.kind === 'question' && styles.question]} numberOfLines={1}>
         {row.kicker}
       </Text>
-      {row.title ? <Text style={styles.title}>{row.title}</Text> : null}
-      <Marked text={row.excerpt} marks={row.matches} style={row.title ? styles.excerpt : styles.stem} numberOfLines={row.title ? 3 : 4} />
+      {row.title ? <Marked text={row.title} marks={row.titleMatches} style={styles.title} /> : null}
+      {row.excerpt ? <Marked text={row.excerpt} marks={row.matches} style={row.title ? styles.excerpt : styles.stem} numberOfLines={row.title ? 3 : 4} /> : null}
     </Pressable>
   );
 }

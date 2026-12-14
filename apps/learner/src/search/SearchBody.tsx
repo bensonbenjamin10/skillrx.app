@@ -78,7 +78,8 @@ const styles = StyleSheet.create({
   head: { fontFamily: font.uiSemibold, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
   note: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.textSecondary },
   card: { gap: space.sm, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface },
-  cardHead: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
+  // The display face, as the board and the app's other state cards (design L2).
+  cardHead: { fontFamily: font.heading, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   cardBody: { fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.textSecondary },
   left: { alignSelf: 'flex-start' },
   links: { flexDirection: 'row', gap: space.xl },
