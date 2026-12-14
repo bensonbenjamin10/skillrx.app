@@ -237,3 +237,5 @@ export function nudge(row: { y: number; h: number }, view: { y: number; h: numbe
  * to be found, then faded back to a plain row. Never amber: amber is only for traps and misses.
  */
 export const LIT_FADE = { holdMs: 1200, fadeMs: 1400 } as const;
+/** How long a row stays lit: its whole hold and fade, and a little more, so the fade ends before the light is cleared (review L2). */
+export const LIT_MS = LIT_FADE.holdMs + LIT_FADE.fadeMs + 200;

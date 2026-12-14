@@ -1,6 +1,6 @@
 import type { Block } from '@skillrx/contracts';
 import { font, stage, touchTarget, type } from '@skillrx/tokens';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useOnline } from '../../../../network/useOnline';
 import { ringOfBox } from '../../../rx/ring';
@@ -20,6 +20,7 @@ import { useTranscript } from './useTranscript';
 import { useVideoGrant } from './useVideoGrant';
 import { useVideoPoster } from './useVideoPoster';
 import { useClip } from './useClip';
+import type { Playing } from './clipFlow';
 import { ResumeChoice } from './ResumeChoice';
 import { VideoKeys } from './VideoKeys';
 import { CHECKED_LINE, endLine, partMeta, playerRange, posterBadge, wholeLabel } from './videoPart';
@@ -151,7 +152,9 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
   const resumeAt = clip.resume;
   const offersResume = resumeAt !== null && !cue && !problem;
   const cueChapter = cue?.chapter ? block.chapters.findIndex((c) => c.id === cue.chapter) + 1 : 0;
-  const onCue = !!cue && (!playing || (playing.range.start === cue.from && playing.range.end === cue.to));
+  // The play the doctor scrubbed out of (review L1): its chip and stretch go.
+  const [left, setLeft] = useState<Playing | null>(null);
+  const onCue = !!cue && (!playing || (playing.range.start === cue.from && playing.range.end === cue.to && left !== playing));
 
   const said = clock(length);
   const cueLine = cuePart ? `${cueChapter > 0 ? `Chapter ${cueChapter} · ` : ''}${cuePart} of ${said}` : null;
@@ -168,7 +171,7 @@ export function VideoView({ block, pageRef }: { block: VideoBlock; pageRef: stri
         ) : (
           <View style={[styles.frame, { width, height }]}>
             {playing && g.grant ? (
-              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} length={length} stretch={stretch} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} />
+              <VideoPlayer grant={g.grant} range={playing.range} n={playing.n} width={width} height={height} title={block.title} length={length} stretch={stretch} onError={onPlayerError} onPlaying={onPlaying} onTime={clip.onTime} onEnd={clip.onEnd} onTranscript={transcript.toggle} onLeaveRange={() => setLeft(playing)} />
             ) : (
               <VideoPoster
                 width={width}

@@ -1,4 +1,5 @@
 import { font, radius, touchTarget, type } from '@skillrx/tokens';
+import { useReducedMotion } from '@skillrx/ui';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { KeptTab } from '../rx/KeptTab';
@@ -35,15 +36,21 @@ export function MarkRowView({ row, lit, onOpen, onRemove }: Props) {
   const keys = !!lit?.keys;
   // A lit row wears teal (tealLine edge over tealTint) and fades back to a plain row; amber is only for traps and misses
   // (design pass T1). The light sits behind the row's words, so nothing moves while it fades.
+  // With reduced motion the light holds, then goes at once, with no fade (as LitBlock; review M5).
   const glow = useRef(new Animated.Value(0)).current;
+  const still = useReducedMotion();
   const on = !!lit;
   useEffect(() => {
     glow.setValue(on ? 1 : 0);
     if (!on) return;
-    const fade = Animated.sequence([Animated.delay(LIT_FADE.holdMs), Animated.timing(glow, { toValue: 0, duration: LIT_FADE.fadeMs, useNativeDriver: !WEB })]);
-    fade.start();
-    return () => fade.stop();
-  }, [on, lit, glow]);
+    const fade = still ? null : Animated.sequence([Animated.delay(LIT_FADE.holdMs), Animated.timing(glow, { toValue: 0, duration: LIT_FADE.fadeMs, useNativeDriver: !WEB })]);
+    fade?.start();
+    const off = still ? setTimeout(() => glow.setValue(0), LIT_FADE.holdMs + LIT_FADE.fadeMs) : null;
+    return () => {
+      fade?.stop();
+      if (off) clearTimeout(off);
+    };
+  }, [on, lit, still, glow]);
   useEffect(() => {
     if (keys) ((row.opens ? openRef.current : removeRef.current) as Focusable)?.focus?.();
   }, [keys, row.opens]);

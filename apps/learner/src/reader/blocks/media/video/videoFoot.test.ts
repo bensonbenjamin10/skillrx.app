@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { clipAt, clipLength, cueChipWords, currentChapter, footShare, footTime, playLabel, seekAt, stretchBand } from './videoFoot';
+import { atEnd, clipAt, clipLength, cueChipWords, currentChapter, footShare, footTime, leavesRange, playLabel, seekAt, seekValue, shareAt, showsKeys, stepAt, stretchBand } from './videoFoot';
+import { canFullScreen, toggleFullScreen } from './webFullScreen';
 import { endLine, partMeta, posterBadge } from './videoPart';
 
 const part = { from: 760, to: 828, sourceSec: 2880 };
@@ -22,6 +23,56 @@ describe('our own foot (design pass V1)', () => {
     expect(seekAt(0.25, 68)).toBe(17);
     expect(seekAt(1.4, 68)).toBe(68);
     expect(seekAt(-1, 68)).toBe(0);
+  });
+  it('never seeks on a share it cannot read: a web click has no locationX (review H1)', () => {
+    expect(seekAt(Number.NaN, 68)).toBeNull();
+    expect(seekAt(Number.POSITIVE_INFINITY, 68)).toBeNull();
+    expect(seekAt(shareAt(Number.NaN, 0, 200), 68)).toBeNull();
+    // No width yet: no seek.
+    expect(seekAt(shareAt(150, 100, 0), 68)).toBeNull();
+    // The pointer's page x less the track's left edge: 50 px into a 200 px track at 100 is a quarter.
+    expect(seekAt(shareAt(150, 100, 200), 68)).toBe(17);
+    // A drag off either end holds at the ends.
+    expect(seekAt(shareAt(40, 100, 200), 68)).toBe(0);
+    expect(seekAt(shareAt(900, 100, 200), 68)).toBe(68);
+  });
+  it('steps 5 s for a screen reader and the arrows, and says its value as time (review M4)', () => {
+    expect(stepAt(26, 68, 1)).toBe(31);
+    expect(stepAt(2, 68, -1)).toBe(0);
+    expect(stepAt(66, 68, 1)).toBe(68);
+    expect(seekValue(26.4, 68)).toBe('0:26 of 1:08');
+  });
+  it('plays again from 0 at the end (review M2)', () => {
+    expect(atEnd(67.8, 68)).toBe(true);
+    expect(atEnd(40, 68)).toBe(false);
+    expect(atEnd(0, Number.NaN)).toBe(false);
+  });
+  it('lets a range go when the doctor scrubs out of it (review L1)', () => {
+    const r = { start: 12, end: 40 };
+    expect(leavesRange(20, r)).toBe(false);
+    expect(leavesRange(45, r)).toBe(true);
+    expect(leavesRange(5, r)).toBe(true);
+    expect(leavesRange(60, { start: 0, end: null })).toBe(false);
+  });
+  it('shows the key hints only on the web at tablet and desktop widths (V4)', () => {
+    expect(showsKeys(true, 'phone')).toBe(false);
+    expect(showsKeys(true, 'tablet')).toBe(true);
+    expect(showsKeys(true, 'desktop')).toBe(true);
+    expect(showsKeys(false, 'desktop')).toBe(false);
+  });
+  it('goes full screen by whatever the browser has, and never throws (review M1)', () => {
+    const calls: string[] = [];
+    const iphoneDoc = {};
+    const video = { webkitEnterFullscreen: () => void calls.push('video') };
+    expect(canFullScreen(iphoneDoc, {}, video)).toBe(true);
+    toggleFullScreen(iphoneDoc, {}, video);
+    expect(calls).toEqual(['video']);
+    expect(canFullScreen({}, {}, {})).toBe(false);
+    expect(() => toggleFullScreen({}, {}, {})).not.toThrow();
+    const box = { requestFullscreen: () => Promise.reject(new Error('no gesture')) };
+    expect(() => toggleFullScreen({ fullscreenEnabled: true }, box, video)).not.toThrow();
+    const throws = { webkitEnterFullscreen: () => { throw new Error('no metadata'); } };
+    expect(() => toggleFullScreen({}, null, throws)).not.toThrow();
   });
   it('names its play button by what it does', () => {
     expect(playLabel(true)).toBe('Play');

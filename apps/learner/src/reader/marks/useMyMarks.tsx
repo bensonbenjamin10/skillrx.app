@@ -11,7 +11,7 @@ import { focusIfLost, focusIn, rememberFocus, watchEscape } from '../rx/domSelec
 import type { HighlightList, HighlightsStatus } from '../rx/useHighlights';
 import { useReaderTheme } from '../theme';
 import type { MarksDoor } from './MarksDoor';
-import { markRows, tabName, type MarkRow } from './markRows';
+import { LIT_MS, markRows, tabName, type MarkRow } from './markRows';
 import { placeNotes, sectionInView, withNotes } from '../notes/noteRows';
 import { useNoteField } from '../notes/useNoteField';
 import { useSectionNotes } from '../notes/useSectionNotes';
@@ -21,8 +21,6 @@ import { MY_MARKS_ID, MyMarks, type MarksFrame } from './MyMarks';
 const WEB = Platform.OS === 'web';
 /** The drawer's width on a tablet held upright (board PenMarksPortrait). */
 const DRAWER_WIDTH = 420;
-/** How long the row the note's tab opened stays edged. */
-const LIT_MS = 2400;
 
 interface Args {
   /** How Ask Rx opens in this window (the layout seam): My marks takes the same place beside the note, a drawer where Ask Rx docks, the sheet elsewhere. */

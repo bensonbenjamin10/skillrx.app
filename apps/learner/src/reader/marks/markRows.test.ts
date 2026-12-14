@@ -1,7 +1,7 @@
 import type { Block, Highlight } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { sectionsOf } from '../model';
-import { bodyLine, countLine, doorLabel, firstWords, markRows, LIT_FADE, nudge, partText, spokenRow, tabName } from './markRows';
+import { bodyLine, countLine, doorLabel, firstWords, markRows, LIT_FADE, LIT_MS, nudge, partText, spokenRow, tabName } from './markRows';
 
 const t = (text: string) => [{ text }];
 const BLOCKS = [
@@ -171,5 +171,8 @@ describe('a lit row (design pass T1)', () => {
   it('holds long enough to be found, then fades back within a few seconds', () => {
     expect(LIT_FADE.holdMs).toBeGreaterThanOrEqual(800);
     expect(LIT_FADE.holdMs + LIT_FADE.fadeMs).toBeLessThanOrEqual(4000);
+  });
+  it('is cleared only after its fade has run, so the light never snaps off (review L2)', () => {
+    expect(LIT_MS).toBeGreaterThanOrEqual(LIT_FADE.holdMs + LIT_FADE.fadeMs);
   });
 });

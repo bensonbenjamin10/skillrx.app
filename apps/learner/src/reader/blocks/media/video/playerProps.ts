@@ -26,6 +26,8 @@ export interface PlayerProps {
   onEnd?: () => void;
   /** A clip on the web: its T key opens or closes the transcript (board ClipWeb's hint row). */
   onTranscript?: () => void;
+  /** Our own clip: the doctor scrubbed or stepped out of the range being played, so it no longer stops at its end (review L1). */
+  onLeaveRange?: () => void;
 }
 
 /**
