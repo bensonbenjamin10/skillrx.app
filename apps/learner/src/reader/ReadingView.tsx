@@ -1,10 +1,10 @@
 import type { Confidence, OptionKey, RxAnchor } from '@skillrx/contracts';
-import { font, readerTheme, type } from '@skillrx/tokens';
-import { ReaderScreen, StatePanel, useReaderLayout } from '@skillrx/ui';
+import { readerTheme } from '@skillrx/tokens';
+import { ReaderScreen, useReaderLayout } from '@skillrx/ui';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { BlockView } from './BlockView';
 import { LessonRuns } from './blocks/lesson/LessonRuns';
 import { doorLabel } from './marks/markRows';
@@ -28,18 +28,17 @@ import { NoteEnd } from './NoteEnd';
 import { NoteContexts } from './NoteContexts';
 import { useConceptPeek } from './concepts/useConceptPeek';
 import { useNoteToasts } from './noteToasts';
-import { readerPalette, useReaderTheme, type ThemePref } from './theme';
-import { TrustLineView } from './TrustLineView';
+import { NoteTop } from './NoteTop';
+import { ReaderStrip } from './ReaderStrip';
+import { useReaderTheme, type ThemePref } from './theme';
 import { answerKey, useAnswers, type Answer } from './useAnswers';
 import { useFinish } from './useFinish';
 import { useListHidden } from './useListHidden';
 import { usePosition } from './usePosition';
 import { useReaderActions } from './useReaderActions';
 import type { TopicData } from './useTopicData';
-import { WarmupStrip } from './WarmupStrip';
 import { useVideoLinkState, VideoLinksProvider } from './blocks/media/video/VideoLinks';
 import { LimitEnd } from '../meter/LimitEnd';
-import { MeterPill } from '../meter/MeterPill';
 import { PlansSheet } from '../meter/PlansSheet';
 import { SubscribedBanner } from '../checkout/SubscribedBanner';
 import { useMeterInReader } from '../meter/useMeterInReader';
@@ -234,16 +233,7 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
           {m.subscribed ? <SubscribedBanner entitlement={m.subscribed} onDone={m.seenSubscribed} /> : null}
         </>
       }
-      strip={
-        <>
-          {m.pill && m.meter ? <MeterPill remainingSeconds={m.meter.remainingSeconds} /> : null}
-          {offline ? (
-            <View style={[styles.offline, { maxWidth: layout.contentWidth + 24 }]}>
-              <StatePanel fill announce="status" title={offline.title} body={offline.body} chip={offline.chip} palette={readerPalette(t)} />
-            </View>
-          ) : null}
-        </>
-      }
+      strip={<ReaderStrip meterSeconds={m.pill && m.meter ? m.meter.remainingSeconds : null} offline={offline} contentWidth={layout.contentWidth} />}
       scrim={t.scrim}
       ink={t.ink}
       sections={(close) => <SectionList sections={sections} current={sectionAt} misses={sectionMisses(sections, ids, markOf)} trust={topic.trust} onGo={(id) => { close(); pos.scrollTo(id); }} door={{ count: myMarks.count, onOpen: () => { close(); myMarks.open(); } }} />}
@@ -272,11 +262,13 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     >
       <NoteContexts door={myMarks.door} select={rx.select} links={concepts.links}>
       <View ref={actions.noteRef} onStartShouldSetResponderCapture={touchedNote} {...NOTE_MARK}>
-      <View style={styles.top} onLayout={(e) => pos.onTopLayout(e.nativeEvent.layout.height)}>
-        <Text accessibilityRole="header" style={[layout.layoutClass === 'phone' ? styles.title : styles.titleWide, { color: t.ink }]}>{topic.topic.title}</Text>
-        {layout.listBeside ? null : <TrustLineView trust={topic.trust} />}
-        {m.readable !== null && m.readable < 0 ? null : <WarmupStrip questions={warmup} answers={warmAnswers} onAnswer={(qid, chosen, c) => void answer('warmup', qid, chosen, c)} onRetry={(qid) => void retry('warmup', qid)} />}
-      </View>
+      <NoteTop
+        title={topic.topic.title}
+        trust={topic.trust}
+        listBeside={layout.listBeside}
+        warmup={m.readable !== null && m.readable < 0 ? null : { questions: warmup, answers: warmAnswers, onAnswer: (qid, chosen, c) => void answer('warmup', qid, chosen, c), onRetry: (qid) => void retry('warmup', qid) }}
+        onHeight={pos.onTopLayout}
+      />
       <LessonRuns slug={slug} runs={state.lessons} onLimit={onLimit} keepReading={keepReading} scrollTo={scrollTo} revealEnd={pos.revealEnd}>
         {shown.map((b) => (
           <BlockView key={b.id} block={b} pageRef={pageLabel(topic.trust.book.shortLabel, b.page)} mark={markOf.get(b.id)} question={question} onLayout={pos.onBlockLayout} />
@@ -289,11 +281,3 @@ export function ReadingView({ slug, openAt, data, pref, onPref, onClose, onReloa
     </VideoLinksProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  // Padding, not margin: the column's start is measured as this view's height.
-  offline: { width: '100%', alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8 },
-  top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
-  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
-  titleWide: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
-});
