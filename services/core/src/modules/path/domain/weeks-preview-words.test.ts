@@ -18,6 +18,7 @@ const told = (t: Partial<Told> = {}): Told => ({
   finish,
   shifts: { count: 19, min: 1, max: 2 },
   first: { change: 'none' },
+  free: false,
   over: null,
   ...t,
 });
@@ -138,21 +139,33 @@ describe('Rx’s sentence, case by case', () => {
     expect(q3([15], { kind: 'same' })).toBe('No change to the order.');
     expect([kindOf([0], 30), kindOf([15, 15], 30), kindOf([45, 60], 30), kindOf([30], 30), kindOf([0, 15], 30)]).toEqual(['off', 'short', 'long', 'usual', 'mixed']);
   });
-  it('nothing to apply: already so, already free, nothing unread, more than free reading', () => {
+  it('nothing to apply: already so, more than free reading', () => {
     expect(lineOf(told({ kind: 'same' }))).toBe('Your weeks are like that already. Your plan stays as it is.');
     expect(lineOf(told({ kind: 'same', step: 'minutes', minutes: [0, 0, 0] }))).toBe('Those 3 days are off already. Your plan stays as it is.');
     expect(lineOf(told({ kind: 'same', step: 'minutes', those: ['2026-12-15'], minutes: [45] }))).toBe('That day is at 45 min already. Your plan stays as it is.');
-    const free = (changedDays: string[]) => lineOf(told({ kind: 'afterPathEnds', changedDays, finish: { ...finish, after: finish.before } }));
-    expect(free(['2026-12-28'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec is already free. Your plan stays as it is.');
-    expect(free(['2026-12-28', '2026-12-30', '2026-12-31'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec and Wed 30 to Thu 31 Dec are already free. Your plan stays as it is.');
-    expect(free(['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'])).toBe('You finish all 48 by Thu 24 Dec, so those 4 days are already free. Your plan stays as it is.');
-    expect(lineOf(told({ kind: 'afterPathEnds', finish: { ...finish, before: null, after: null } }))).toBe('You have read all 48, so nothing is left to move. Your plan stays as it is.');
-    expect(lineOf(told({ kind: 'afterPathEnds', noun: 'night', changedDays: ['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'], finish: { ...finish, after: finish.before } }))).toMatch(/so those 4 nights are already free/);
     expect(lineOf(told({ kind: 'same', step: 'minutes', those: ['2026-12-15'], minutes: [60], laidAt: [30] }))).toBe('That day is at 60 min already, 30 min for now. Your plan stays as it is.');
     expect(lineOf(told({ kind: 'needsSubscription', over: { minutes: 45, limit: 30, freeMinutesPerDay: 0, daysSet: true }, those: [] }))).toBe('45 min needs a subscription. Your plan stays as it is.');
     const over = { minutes: 45, limit: 30, freeMinutesPerDay: 0, daysSet: false };
     expect(lineOf(told({ kind: 'needsSubscription', over, those: ['2026-12-20'] }))).toBe('45 min on that day needs a subscription. Your plan stays at 30 min a day.');
     expect(lineOf(told({ kind: 'needsSubscription', over, those: [] }))).toBe('45 min needs a subscription. Your plan stays at 30 min a day.');
+  });
+  it('days off after the path ends: already free, and Apply keeps them (D-75)', () => {
+    const free = (changedDays: string[], more: Partial<Told> = {}) => lineOf(told({ free: true, shifts: null, changedDays, finish: { ...finish, after: finish.before }, ...more }));
+    expect(free(['2026-12-28'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec is already free. Apply keeps it off if your path runs longer.');
+    expect(free(['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 to Thu 31 Dec are already free. Apply keeps them off if your path runs longer.');
+    expect(free(['2026-12-28', '2026-12-30', '2026-12-31'])).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec and Wed 30 to Thu 31 Dec are already free. Apply keeps them off if your path runs longer.');
+    expect(free(['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'])).toBe('You finish all 48 by Thu 24 Dec, so those 4 days are already free. Apply keeps them off if your path runs longer.');
+    expect(free(['2026-12-28', '2026-12-30', '2027-01-02', '2027-01-04'], { noun: 'night' })).toMatch(/so those 4 nights are already free\. Apply keeps them off/);
+    // Only the preview has Apply: question 2 says the fact alone.
+    expect(free(['2026-12-28'], { step: 'minutes' })).toBe('You finish all 48 by Thu 24 Dec, so Mon 28 Dec is already free.');
+    // Nothing unread, or no topics yet: nothing to move, and the days are kept all the same.
+    const none = { ...finish, before: null, after: null };
+    expect(free(['2026-12-28', '2026-12-29'], { finish: none })).toBe('You have read all 48, so nothing is left to move. Apply keeps those days off.');
+    expect(free(['2026-12-28'], { finish: none, noun: 'night' })).toBe('You have read all 48, so nothing is left to move. Apply keeps that night off.');
+    expect(free(['2026-12-28'], { finish: { ...none, total: 0 } })).toBe('Your path has no topics yet, so there is nothing to move. Apply keeps that day off.');
+    expect(free(['2026-12-28'], { finish: none, step: 'minutes' })).toBe('You have read all 48, so nothing is left to move.');
+    // Any other change with nothing unread (a longer day, a cleared one) is kept too.
+    expect(lineOf(told({ shifts: null, finish: none }))).toBe('You have read all 48, so nothing is left to move. Apply keeps the change.');
   });
   it('the choice when days off cannot fit: against the mock, or against the exam', () => {
     expect(choiceLines(finish, '2027-01-10', '2026-12-26', 1, 'day')).toEqual({

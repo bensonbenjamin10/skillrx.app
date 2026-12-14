@@ -183,12 +183,25 @@ describe('a resident sees what a change to her weeks would do, then applies it',
     expect(p.movesSummary).toMatchObject({ count: 1, line: '1 topic moves a day' });
   });
 
-  it('days off after the path ends are already free: nothing to apply', async () => {
-    const p = await seen({ settings: { days: [{ date: day(1), minutes: 0 }, { from: day(10), to: day(11), minutes: 0 }], first: null } });
-    expect(p).toMatchObject({ changed: false, reason: 'afterPathEnds', moves: [] });
-    expect(p.line).toBe(`You finish all 4 by ${dayWord(day(2))}, so ${runWord({ from: day(10), to: day(11) })} are already free. Your plan stays as it is.`);
-    // Her day off is kept, so the proposal the answer carries is the whole of it.
+  it('days off after the path ends are already free, and Apply keeps them (D-75)', async () => {
+    const settings = { days: [{ date: day(1), minutes: 0 }, { from: day(10), to: day(11), minutes: 0 }], first: null };
+    const p = await seen({ settings });
+    expect(p).toMatchObject({ version: 1, changed: true, reason: null, moves: [], movesSummary: null, alternative: null, effect: { finishBefore: day(2), finishAfter: day(2) } });
+    expect(p.line).toBe(`You finish all 4 by ${dayWord(day(2))}, so ${runWord({ from: day(10), to: day(11) })} are already free. Apply keeps them off if your path runs longer.`);
+    // Her kept day off stays in the proposal, so what Apply sends is the whole of it.
     expect(p.settings.days).toEqual([{ from: day(1), to: day(1), minutes: 0 }, { from: day(10), to: day(11), minutes: 0 }]);
+    const applied = await call('PUT', W, { settings: p.settings, version: p.version });
+    expect(applied.status, JSON.stringify(applied.json)).toBe(200);
+    // They are kept: in her weeks, with the path ending where it did. Asked again, there is nothing to apply.
+    const kept = await weeks();
+    expect(kept).toMatchObject({ version: 2, settings: { days: p.settings.days } });
+    expect(kept.yourWeeks.rows).toContainEqual(expect.objectContaining({ from: day(10), to: day(11), minutes: 0, value: 'Off' }));
+    expect((await plan()).finishBy).toBe(day(2));
+    expect(await seen({ settings })).toMatchObject({ version: 2, changed: false, reason: 'same' });
+    // Taking them back off the plan is a change to apply as well.
+    const back = await seen(OFF_TOMORROW());
+    expect(back).toMatchObject({ changed: true, reason: null, moves: [] });
+    expect((await call('PUT', W, { settings: back.settings, version: back.version })).status).toBe(200);
   });
 
   it('refuses what a write refuses, by the same codes', async () => {
@@ -201,6 +214,6 @@ describe('a resident sees what a change to her weeks would do, then applies it',
     // What is first, previewed: Kidney comes up from the day after her day off, and it is said.
     const first = await seen({ settings: { days: [off], first: { kind: 'part', title: 'Kidney' } }, step: 'first' });
     expect(first.line).toBe(`You’d read Kidney first, from ${dayWord(day(1))}.`);
-    expect((await weeks()).version).toBe(1);
+    expect((await weeks()).version).toBe(3);
   });
 });
