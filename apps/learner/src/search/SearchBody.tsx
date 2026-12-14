@@ -1,5 +1,6 @@
 import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Button, Skeleton } from '@skillrx/ui';
+import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { resultsHead, type SearchPick, type SearchRow } from './model';
 import { ResultRow } from './ResultRow';
@@ -16,6 +17,10 @@ interface Props {
   onClear: () => void;
   /** All shows a few of each; "Show all notes" picks Notes. */
   onScope: (s: SearchPick) => void;
+  /** Rx's short answer, in its slot above the results (D-76). */
+  card?: ReactNode;
+  /** "Ask Rx a follow-up": the last row, after the results and their links (design P1). */
+  last?: ReactNode;
 }
 
 const Bones = () => (
@@ -25,7 +30,7 @@ const Bones = () => (
 );
 
 /** What a search found (boards SearchResults*, SearchAskStates): looking, nothing found, a failure, or the results. */
-export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetry, onClear, onScope }: Props) {
+export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetry, onClear, onScope, card, last }: Props) {
   if (search.state === 'looking')
     return (
       <View style={styles.list}>
@@ -54,6 +59,7 @@ export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetr
     );
   return (
     <View style={styles.list}>
+      {card}
       <Text accessibilityRole="header" aria-level={2} style={styles.head}>
         {resultsHead(page)}
       </Text>
@@ -69,6 +75,7 @@ export function SearchBody({ search, words, scope, chosen, onRow, onMore, onRetr
         </View>
       ) : null}
       {page.next ? <Button variant="secondary" label={search.moreFailed ? 'Couldn’t load more. Try again' : 'Show more'} busy={search.loadingMore} onPress={onMore} /> : null}
+      {last}
     </View>
   );
 }

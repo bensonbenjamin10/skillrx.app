@@ -18,6 +18,11 @@ export interface AppScreenProps {
    * on one column, where the page is `header` and `children` alone.
    */
   aside?: ReactNode;
+  /**
+   * The pane takes the whole room it has, however little it holds, so what sits at its foot stays at the foot (Ask Rx
+   * beside Search's results, its field at the pane's foot: design P3). Only with `aside`.
+   */
+  asideFills?: boolean;
   /** The app's navigation in the shape this window takes: a tab bar (phone) or the floating island (tablet, web). */
   nav: (kind: AppNav) => ReactNode;
   /** Pull to refresh, where the platform has it. */
@@ -50,7 +55,11 @@ const PANE_LEAST = 120;
  * sticks the pane stands now: under the page's head until the page has scrolled past it. Without `ahead` its foot
  * would start under the held island by the head's height.
  */
-const stuck = (top: number, room: number, ahead: number): object => ({ position: 'sticky', top, ...(room > 0 ? { maxHeight: Math.max(PANE_LEAST, room - top - ahead - PAGE_END), overflowY: 'auto' } : null) });
+const stuck = (top: number, room: number, ahead: number, fills?: boolean): object => ({
+  position: 'sticky',
+  top,
+  ...(room > 0 ? { [fills ? 'height' : 'maxHeight']: Math.max(PANE_LEAST, room - top - ahead - PAGE_END), overflowY: 'auto' } : null),
+});
 /** The web's island, held at the foot of the page's scroller while the page moves under it. */
 const pinned: object = { position: 'sticky', bottom: 0, zIndex: 1 };
 /** Focus lands on the page from "Skip to content" and when a tab opens: the page itself shows no ring. */
@@ -89,7 +98,7 @@ function useKeyboardUp(): boolean {
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
+export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
   const beside = useBesidePanel();
@@ -146,9 +155,14 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
             <ScrollView ref={scrollRef} style={styles.fill} contentContainerStyle={styles.pane} refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={onScroll ? 16 : undefined}>
               {children}
             </ScrollView>
-            <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
-              {aside}
-            </ScrollView>
+            {asideFills ? (
+              // A pane that fills holds its own foot (Ask Rx's field) and scrolls inside itself.
+              <View style={[styles.fill, styles.pane]}>{aside}</View>
+            ) : (
+              <ScrollView style={styles.fill} contentContainerStyle={styles.pane}>
+                {aside}
+              </ScrollView>
+            )}
           </View>
         </View>
       </View>
@@ -182,7 +196,7 @@ export function AppScreen({ children, header, aside, nav, refreshing, onRefresh,
               two (the web) the whole page scrolls, wheel and keys anywhere, and the pane sticks in view beside it. */}
           <View style={two ? styles.beside : null}>
             <View style={two ? styles.fill : null}>{children}</View>
-            {two ? <View style={[styles.fill, stuck(top, measured ? room - under : 0, ahead)]}>{aside}</View> : null}
+            {two ? <View style={[styles.fill, stuck(top, measured ? room - under : 0, ahead, asideFills)]}>{aside}</View> : null}
           </View>
         </View>
       </ScrollView>
