@@ -1,4 +1,4 @@
-import type { AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
+import type { AnswerSource, AttemptPhase, Confidence, OptionKey, RecallChannel, RecallRating, Span } from '@skillrx/contracts';
 
 /** An answer as stored. `correct` was decided by the server when it was recorded. */
 export interface StoredAttempt {
@@ -10,6 +10,8 @@ export interface StoredAttempt {
   phase: AttemptPhase;
   chosen: OptionKey;
   confidence: Confidence;
+  /** Tap, or voice (a check answered aloud in Listen, always `unasked`: R1-25 P5). */
+  source: AnswerSource;
   correct: boolean;
   /** The right option when it was graded (null only on answers recorded before it was kept). */
   correctOption: OptionKey | null;

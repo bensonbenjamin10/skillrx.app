@@ -10,6 +10,7 @@ import { ATTEMPTS, type Attempts } from '../repository/attempts';
 import { POSITIONS, type Positions } from '../repository/positions';
 import { PROGRESS, type Progress } from '../repository/progress';
 import { CardsService } from './cards.service';
+import { ListenPlaceService } from './listen-place.service';
 
 /** A topic the doctor finished, as other contexts see it. */
 export type FinishedTopic = StoredCompletion;
@@ -26,17 +27,23 @@ export class ProgressService {
     @Inject(PROGRESS) private readonly progress: Progress,
     @Inject(POSITIONS) private readonly positions: Positions,
     @Inject(CardsService) private readonly cards: CardsService,
+    @Inject(ListenPlaceService) private readonly listening: ListenPlaceService,
   ) {}
 
   /**
    * The doctor reached the end of a live note and tapped Finish. The first finish is kept; a repeat returns it. A first
-   * finish needs proof of reading: the doctor's saved place must be at the end of the note (domain/reading.ts), else
-   * TOPIC_NOT_READ.
+   * finish needs proof of reading: the doctor's saved place must be at the end of the note (domain/reading.ts), or their
+   * listen place at the end of the live version (R1-25 P5: listening to the end counts as reading; ListenPlaceService.ended),
+   * else TOPIC_NOT_READ.
    */
   async complete(doctorId: string, slug: string, body: CompleteTopicBody, now = new Date()): Promise<CompletionResponse> {
     const key = await this.keys.liveKey(slug);
     if (!key) throw new AppError('NOT_FOUND', 'This topic is not available.');
-    if (!(await this.progress.completion(doctorId, slug)) && !reachedEnd(key, await this.positions.find(doctorId, slug)))
+    if (
+      !(await this.progress.completion(doctorId, slug)) &&
+      !reachedEnd(key, await this.positions.find(doctorId, slug)) &&
+      !(await this.listening.ended(doctorId, slug, key, now))
+    )
       throw new AppError('TOPIC_NOT_READ', 'Read to the end of the note before you finish it.');
     const stored = await this.progress.complete(doctorId, { topicSlug: slug, topicVersion: key.version, readingSeconds: body.readingSeconds ?? null, completedAt: now });
     // The finished topic's cards (pearls, mnemonics, traps, written cards). Made on every finish call, once each, so a
@@ -73,7 +80,7 @@ export class ProgressService {
     return this.progress.anyCompletion(doctorId);
   }
 
-  /** Dates in `tz`, from `from` to `to` inclusive, on which the doctor read, answered or finished something. */
+  /** Dates in `tz`, from `from` to `to` inclusive, on which the doctor read, listened (R1-25 P5), answered or finished something. */
   activeDates(doctorId: string, tz: string, from: string, to: string): Promise<string[]> {
     return this.progress.activeDates(doctorId, tz, from, to);
   }

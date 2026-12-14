@@ -38,8 +38,10 @@ Rules every screen and service follows:
 
 - **Questions test retention, not recognition.** An in-note question sits one or two blocks after the block that
   teaches it, never directly under it.
-- **Sure / Guess before the reveal.** Every answer records confidence. Confidently wrong answers go to cards first
-  and weigh most in block mastery.
+- **Sure / Guess before the reveal.** Every tapped answer records confidence. Confidently wrong answers go to cards
+  first and weigh most in block mastery. Sure / Guess is asked on a tap, not by voice: a check answered aloud in
+  Listen (after Rx repeats the option back and the doctor confirms it) is stored as **not asked** (`unasked`), counts
+  like a tap, and when wrong is a plain miss, never a confident one (ADR-0028, R1-25 P5).
 - **One study day.** The day turns at 4 am in the doctor's own zone, the same hour for the plan, Today, the streak,
   the free daily meter, recall and reminders, so a sitting around dawn or past midnight is never split over two days
   (Benson, 13 Dec 2026, D-56; `DAY_START_HOUR` in `packages/contracts`).
@@ -78,7 +80,9 @@ Rules every screen and service follows:
   cannot answer. Through the AI port; every answer can be reported.
 - **Explanations that remember you.** The explanation adds a line from the learner's own history (repeat
   confusions, confident misses) and links to a comparison.
-- **Listen mode.** A note read aloud with spoken quick checks; answers count the same as taps.
+- **Listen mode.** A note read aloud with spoken quick checks; answers count the same as taps (recorded with source
+  `voice`, confidence not asked). Listening stops and resumes at a sentence ("Resume listening from <section>"), and
+  listening to the end of a note counts as reading it for Finish topic.
 - **Written "Rx", spoken "Rex".** The companion is written "Rx" everywhere in the product. Wherever audio says its
   name (Listen, talking with Rx, a video), it is spoken "Rex", never spelled out as two letters (Benson, 13 Dec 2026).
 - **Later, foundations now:** night-before sheet (one page from the learner's misses before a mock or exam);

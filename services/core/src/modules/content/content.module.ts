@@ -6,6 +6,7 @@ import { AdminListenController } from './http/admin-listen.controller';
 import { ListenScriptService } from './service/listen-script.service';
 import { ListenRecorder } from './service/listen-recorder.service';
 import { ListenService } from './service/listen.service';
+import { ListenOutlineService } from './service/listen-outline.service';
 import { ListenController } from './http/listen.controller';
 import { ListenFilesController } from './http/listen-files.controller';
 import { LISTEN_STORE } from './repository/listen';
@@ -86,6 +87,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     ListenScriptService,
     ListenRecorder,
     ListenService,
+    ListenOutlineService,
     { provide: LISTEN_STORE, useClass: DrizzleListenStore },
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
@@ -97,6 +99,6 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
+  exports: [ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService],
 })
 export class ContentModule {}

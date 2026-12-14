@@ -19,7 +19,7 @@ const key: AnswerKey = {
   ],
 };
 const at = (q: string, correct: boolean, t: number): StoredAttempt => ({
-  id: `${q}-${t}`, doctorId: 'd', topicSlug: 's', topicVersion: 2, questionId: q, phase: 'note', chosen: 'A', confidence: 'sure', correct, correctOption: null, counted: true, answeredAt: new Date(t),
+  id: `${q}-${t}`, doctorId: 'd', topicSlug: 's', topicVersion: 2, questionId: q, phase: 'note', chosen: 'A', confidence: 'sure', source: 'tap', correct, correctOption: null, counted: true, answeredAt: new Date(t),
 });
 
 describe('grading', () => {

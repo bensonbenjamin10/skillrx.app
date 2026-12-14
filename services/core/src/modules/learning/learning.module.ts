@@ -16,6 +16,9 @@ import { CARDS } from './repository/cards';
 import { DrizzleCards } from './repository/cards.repository';
 import { DrizzleAttempts } from './repository/attempts.repository';
 import { LESSON_RUNS } from './repository/lesson-runs';
+import { LISTEN_PLACES } from './repository/listen-places';
+import { DrizzleListenPlaces } from './repository/listen-places.repository';
+import { ListenPlaceService } from './service/listen-place.service';
 import { DrizzleLessonRuns } from './repository/lesson-runs.repository';
 import { POSITIONS } from './repository/positions';
 import { DrizzlePositions } from './repository/positions.repository';
@@ -95,6 +98,8 @@ import { LearningEraser } from './repository/eraser.repository';
     { provide: ATTEMPTS, useClass: DrizzleAttempts },
     { provide: POSITIONS, useClass: DrizzlePositions },
     { provide: LESSON_RUNS, useClass: DrizzleLessonRuns },
+    { provide: LISTEN_PLACES, useClass: DrizzleListenPlaces },
+    ListenPlaceService,
     { provide: PROGRESS, useClass: DrizzleProgress },
     { provide: RECALL_RX, useClass: DrizzleRecallRx },
     { provide: RX_ASKS, useClass: DrizzleRxAsks },

@@ -127,14 +127,15 @@ counted twice, and a client that blocks `/v1/meter/consume` still reaches the li
     The listen rule is applied when the stop is read for listening. `block` (default): the stop block, as reading.
     `section`: `stopIndexListen`, the end of the section of the block `stopIndex` gives, so reach still bounds which section
     (sections are content's level-1 headings, `LiveAnswerKey.sectionIds`; blocks before the first are a section of
-    their own, `sectionEnds`). A listen-place save (built by P5) passes `mode: 'listen'` and `sectionIds` in its
+    their own, `sectionEnds`). A listen-place save (R1-25 P5, `learning.md` Listening) passes `mode: 'listen'` and `sectionIds` in its
     `ReadingStep`, and the gate applies `mayRecordAtListen`: with the section rule a listener may finish the section of
     the stop, whoever recorded it. Reading saves, answers and read beats keep the block rule whatever the switch says
     (tested: a listen beat crosses under `section`, then a reading save past the block gets 402).
     Both rules are unit-tested at 1× and 2× speed (`domain/meter.test.ts`): with blocks longer than the reach clock the
     block rule stops where audio plays; with short blocks at 2× reach is the bound (one block past it).
   - **Reach while listening.** The stop is capped by learning's furthest block reached, which moves only with saves.
-    Listen-place saves (P5) move reach by the same reach clock; until then the app's position saves do.
+    Listen-place saves (R1-25 P5) move reach by the same reach clock, so a doctor who only listens moves it too
+    (`learning.md`, Listening). Offline spans still move no reach: the next online listen-place save does.
   - **Offline spans** (`POST /v1/meter/listened`, `ListenedService`). The device, offline, plays downloaded notes and
     stops at the last allowance it knew (the honest limit: the server cannot see it happen); when back it sends spans.
     Each span is put on the server's clock (`startedAt` moved by the device's skew, `now − sentAt`, as position saves
