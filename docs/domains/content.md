@@ -363,6 +363,73 @@ through content's exported service (R1-23 part 3).
   Pinned in `service/ink-print.test.ts` on the v2 sample note and on the note stored as v1 (read upgraded; identical
   blocks print the same): a change of projection is a new scheme read beside `b1`.
 
+## Listen mode (R1-25)
+
+Listen reads a published note aloud, section by section, from audio recorded at publish; the reading line follows the
+sentence being said (server plan and its review: project files `skillrx/design/reviews/listen/server-plan.md`, its
+"v2 (after the review)" section wins, and `server-plan-review.md`). Built in parts P1 to P7 (plan §v2.9). **Built so
+far: P1, the script, pure.** No table, no voice, no recording and no route for doctors yet.
+
+- **One builder** (`domain/listen-script.ts`, `listen-blocks.ts`, `listen-sentences.ts`, `listen-lexicon.ts`): the
+  app never builds a script; it will get the result in the manifest. `buildListenScript(doc, { hash, videoHost })`
+  gives, for each section (`sectionAt`'s rule: a level-1 heading to the next, the note's opening `''` with the note's
+  title), one script per depth it is heard at (null, every block, for a doctor of a segment the note does not serve,
+  and each served segment, by `visibleAt`); variants with the same recorded items share one hash and one recording,
+  so an untagged section is recorded once.
+- **Items.** `sentence` (the note's words), `line` (ours: "Pearl.", "The picture is in your note."), `check` (a
+  question block or a case step's question, with `keys`: the number a doctor may say → the letter on screen, "2" →
+  "B") and `media` (a video or a lesson, which the app acts on). Ids: `<block>[#<part>][@<cell>]:<n>` for a sentence,
+  `<block>:L<n>` for a line, numbered within the block, so they stay while the block's text does.
+- **Anchors (v2 M1).** Only a verbatim sentence of a part's stored text (spans joined) carries `range`, and
+  `{ block, part, cell, range }` is then a valid `RxAnchor` that `selectedLine` cuts back to exactly the sentence:
+  Ask (E4) needs no new endpoint. Composed items (a level-1 heading "Section 2. …", a table row with its headers, an
+  algorithm branch, "Mnemonic: …", "Label 1: …", a picture's line, a trap's title, a case's later steps and reveals)
+  carry no range and sit at their part (row, node, label, step) or at the block; the app tints the whole part. Tested
+  on every sentence of the five pilots.
+- **What each block says** (plan §1.4 with v2 L1, L2, L10; ADR-0008 §7 is amended by the coming ADR, P2a). Heading 1:
+  "Section N. <title>." (N as the reader numbers sections); heading 2: as written; text: sentence by sentence; pearl:
+  "Pearl." then the content; trap: "Where people go wrong." (left out when the title already starts so), the title,
+  the content; India: "India versus the textbook." then the content (sources never read); mnemonic: "Mnemonic: X."
+  then the expansion; list: each item ("1.", "2." for a numbered list); summary: "In short." then each point; table:
+  "Table: <caption>." (or "A table."), then each row, with row headers "<row>: <column 2>, <cell>; …", without
+  "<column>: <cell>; …", empty cells skipped, the first 12 rows (`LISTEN_TABLE_ROWS_MAX`) then "And N more rows. The
+  table is in your note."; case: title, presentation, each step's prompt, its check, its reveal; question: a check;
+  algorithm: title, the first node, "If <label>: <outcome or next node>." per branch, then "The full path is in your
+  note." when a branch goes deeper; image: `listen` ?? caption ?? alt, then "The picture is in your note."; labelled
+  image: `listen` ?? title ?? caption ?? alt, "It has N labels.", "Label k: <text>." (no spoken self-test in R1-25);
+  video: "Video, 1 minute 8 seconds." (a part's own length), its `listen` line, then a media cue, `playable` only when
+  `audioStandsAlone` and the library entry's host is Cloudflare Stream or Vimeo (YouTube's sound cannot play alone);
+  active lesson: "There's a short lesson here: <title>." and a lesson cue; media slot: nothing. Never read: pages,
+  credits, sources, URLs, a lesson's `reason`, minutes, concept slugs (a span's text is read as plain text).
+- **Sentences** (`listen-sentences.ts`). A ".", "!", "?" or "…" ends one only before a space and a non-lower-case
+  letter, and a "." not after a known abbreviation ("e.g.", "Dr.", "vs.", "et al.", "Fig."), a single letter
+  ("S. aureus") or a list number opening a line; a decimal never splits; a line break always does. An item whose
+  spoken text is over 300 characters (`LISTEN_SENTENCE_MAX`, measured after the lexicon) is split after "; ", then
+  ", " (v2 L2); ranges stay exact.
+- **Spoken forms** (`listen-lexicon.ts`, data `domain/listen-lexicon.json`, kept beside the domain so the domain reads
+  it without reaching outward). Applied in order to every sentence, line and question segment, the same for every
+  voice: "Rx" (a whole word) is always "Rex" (canon 07), "SkillRx" "Skill Rex"; ranges "2–3" "2 to 3"; units and
+  signs (°C, mg/dL, mmol/L, ×10⁹/L, ≥, <, +); "e.g." "for example"; acronyms a voice would read as a word, spelled
+  ("F U O", "A K I"). Only the spoken text changes: `text` and `range` keep the note's own words. A file with an
+  issue (two entries for one word, a bad pattern) refuses to load.
+- **Questions and phrases.** Each question a check asks has its own small script: `stem` ("<stem> Option A, <text>.
+  Option B, …", the letters on screen), `confirm.<key>` ("B, colonoscopy?") and `wrong.<key>` for each wrong option
+  ("The answer is C, <text>." then the first sentence of why that pick felt right, else of why the answer is right).
+  The fixed lines (`LISTEN_PHRASES`, keyed: "Right.", "Added to Watch later.", "This part isn't recorded yet.", …) are
+  one phrases file per voice; the video prompt is not one (it carries each video's length).
+- **Hashes.** A section variant's hash is sha256 of its recorded items (kind, id, spoken text) and
+  `LISTEN_RECORDING_VERSION`: checks and media are not recorded, and the lexicon counts only through the words it
+  changes, so a republish or a lexicon edit re-records only the sections whose spoken words changed (tested on a
+  pilot). Questions and phrases are hashed the same way. `LISTEN_RULES_VERSION` versions the script's rules.
+- **Admin.** `GET /v1/admin/content/topics/:slug/listen-script?segment=` (`ListenScriptService`): the live
+  version's script at one depth (`depthIn`), each section's variant with its hash, the depths sharing it and how many
+  variants it has, the questions' and phrases' scripts, the characters to record for the whole note, the lexicon's
+  hash, and `rxSaid` (every item where the note writes "Rx"). Built on each read, nothing stored, no voice called;
+  `NOT_FOUND` when the note is not live. Connector tool `listen_script`.
+- **Contract.** `packages/contracts/src/listen.ts`: `ListenItem`, the admin response, and `ListenManifest` (plan
+  §3.3 as changed by v2.5: per-section `ready`, voice states `ready · partial · recording · none · unavailable`,
+  optional check clips with `keys`, ranges only on verbatim sentences). The manifest route comes with P2a.
+
 ## The import format (authoring spec)
 
 One JSON document per topic version, `schemaVersion: 2`. The pipeline writes it; an editor replaces it; the doctor
