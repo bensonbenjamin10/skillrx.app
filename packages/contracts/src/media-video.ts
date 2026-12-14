@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
 import { MediaSource } from './content-media';
+import { recordedSource, StatedSource } from './media-licence';
 
 /**
  * Videos in the media library (ADR-0008 §4, D-33). A video is not stored by us: the library entry names its host and
@@ -28,11 +29,8 @@ export const VIDEO_REF: Record<VideoProvider, RegExp> = {
   vimeo: /^\d{5,12}$/,
 };
 
-/**
- * Import a video under our id. The id is ours for good; the same video, length and transcript again is a retry, and
- * anything different under a used id is refused (a pin never changes).
- */
-export const ImportVideoBody = z
+/** The fields of a video import, before the checks that span them. */
+const ImportVideoFields = z
   .object({
     provider: z.enum(VIDEO_PROVIDERS),
     /** The host's id: an 11-character YouTube id, a Stream uid, or a Vimeo number. */
@@ -45,16 +43,27 @@ export const ImportVideoBody = z
     captions: z.literal(true, { error: 'every video needs English captions before it can go live' }),
     source: MediaSource,
   })
-  .strict()
-  .superRefine((b, ctx) => {
-    if (!VIDEO_REF[b.provider].test(b.ref)) ctx.addIssue({ code: 'custom', path: ['ref'], message: `not a ${b.provider} video id` });
-    const youtube = b.provider === 'youtube';
-    if (youtube !== (b.source.origin === 'youtube') || youtube !== (b.source.licence === 'youtube-embed'))
-      ctx.addIssue({ code: 'custom', path: ['source'], message: 'a YouTube video has origin youtube and licence youtube-embed; our own video has neither' });
-    if (!youtube && !['own', 'commissioned', 'partner'].includes(b.source.origin))
-      ctx.addIssue({ code: 'custom', path: ['source', 'origin'], message: 'a hosted video is our own, commissioned or a partner\'s recording' });
-  });
+  .strict();
+
+/**
+ * Import a video under our id. The id is ours for good; the same video, length and transcript again is a retry, and
+ * anything different under a used id is refused (a pin never changes). A YouTube video is played in YouTube's own
+ * player under its embed terms, so it is recorded as origin `youtube`, licence `youtube-embed`, and nothing else is.
+ * Whose recording a hosted video is, and under what licence, is the content head's to state (ADR-0024).
+ */
+export const ImportVideoBody = ImportVideoFields.superRefine((b, ctx) => {
+  if (!VIDEO_REF[b.provider].test(b.ref)) ctx.addIssue({ code: 'custom', path: ['ref'], message: `not a ${b.provider} video id` });
+  const youtube = b.provider === 'youtube';
+  if (youtube !== (b.source.origin === 'youtube') || youtube !== (b.source.licence === 'youtube-embed'))
+    ctx.addIssue({ code: 'custom', path: ['source'], message: 'a YouTube video has origin youtube and licence youtube-embed; a video on our own host has neither' });
+});
 export type ImportVideoBody = z.infer<typeof ImportVideoBody>;
+
+/** A video as the content head states it on the admin connector: the licence in the source's own words. */
+export const StatedVideo = ImportVideoFields.extend({ source: StatedSource });
+export type StatedVideo = z.infer<typeof StatedVideo>;
+/** What the import route is sent for it: the same video, its source as the library records it. */
+export const recordedVideo = (v: StatedVideo): z.input<typeof ImportVideoBody> => ({ ...v, source: recordedSource(v.source) });
 
 /** The text the manifest hash is taken over. One rule for the server that pins and anyone who checks a pin. */
 export const videoManifest = (provider: VideoProvider, ref: string, durationSec: number, transcriptSha256: string): string =>

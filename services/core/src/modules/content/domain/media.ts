@@ -1,17 +1,25 @@
 import { type MediaSource, noDerivatives, SIMULATED_CREDIT, type VideoProvider } from '@skillrx/contracts';
 
 /**
- * Pure rules of the media library (ADR-0008 §3, §4). Where an original may be fetched from, where its bytes are kept,
- * and which licences an imported picture may carry.
+ * Pure rules of the media library (ADR-0008 §3, §4; ADR-0024). Where an original may be fetched from, where its bytes
+ * are kept, and what an imported picture's source must say to be a whole record.
  */
 
 /**
- * Hosts an image may be imported from by url: open-licence sources with stable file urls. Anything else (a licensed
- * book's figure, our own drawing) comes in as bytes, under the licence the admin states.
+ * Where a picture may be fetched from by url: any public https address the content head gives (Benson, 14 Dec 2026;
+ * ADR-0024). The content head decides the picture; this only says what a web address of a public file looks like, so
+ * the import is never pointed at this server's own network. The fetch adapter checks each hop again, and where the
+ * name leads. Null: fine; else the reason, in words for the admin.
  */
-export const IMPORT_HOSTS = ['upload.wikimedia.org', 'commons.wikimedia.org', 'pmc.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'cdn.ncbi.nlm.nih.gov', 'europepmc.org', 'pmc-oa-opendata.s3.amazonaws.com'] as const;
-
-export const importHostAllowed = (host: string): boolean => (IMPORT_HOSTS as readonly string[]).includes(host.toLowerCase());
+export function importUrlProblem(url: URL): string | null {
+  if (url.protocol !== 'https:') return 'a picture is fetched over https';
+  if (url.username || url.password) return 'a picture\'s address carries no user name or password';
+  if (url.port) return 'a picture is fetched from the standard https port';
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
+  if (host.startsWith('[') || /^\d+(\.\d+){3}$/.test(host)) return 'give the address by its name, not a network address';
+  if (!host.includes('.') || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|test|invalid|example|onion|arpa)$/.test(host)) return `${host} is not a public web address`;
+  return null;
+}
 
 /** Storage keys, content-addressed by the original's sha256, so a key's bytes never change. */
 export const originalKey = (sha256: string): string => `media/${sha256}/original`;
@@ -49,7 +57,10 @@ export interface MediaRecord {
   updatedAt: Date;
 }
 
-/** A picture's licence, checked at import (the same pairs the note's validator checks, ADR-0008 §3). */
+/**
+ * What a picture's recorded source must say to be whole, checked at import (the same pairs the note's validator
+ * checks, ADR-0008 §3). None of these turns a picture away for its licence: that is the content head's call (ADR-0024).
+ */
 export function pictureSourceProblem(s: MediaSource): string | null {
   if (s.licence === 'youtube-embed' || s.origin === 'youtube') return 'youtube-embed is only for a video';
   if (s.licence === 'agreement' && !s.agreement) return 'an agreement licence names the agreement';
