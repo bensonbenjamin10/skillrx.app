@@ -51,7 +51,7 @@ export const WeeksSaid = z.discriminatedUnion('kind', [
    * the days she named (`days`); the app opens question 2 on them.
    */
   z.object({ kind: z.literal('ask'), missing: z.enum(['days', 'minutes']), line: z.string(), choices: z.array(WeeksSayChoice).max(3), days: z.array(Range), minutes: WeekMinutes.nullable(), occasion: WeeksOccasion.nullable() }),
-  /** It is her goal she wants to change (the exam, the stage, the everyday time): the app opens Your goal. `month` and `year` when she said when the exam is. */
+  /** It is her goal she wants to change (the exam, the stage, the daily time): the app opens Your goal. `month` and `year` when she said when the exam is. */
   z.object({ kind: z.literal('goal'), field: z.enum(['exam', 'stage', 'daily']), line: z.string(), month: z.number().int().min(1).max(12).nullable(), year: z.number().int().nullable() }),
   /** Not something Your weeks can hold. `line` says what Rx can do instead; `offers` are those it can show at once ("Neurology first"). */
   z.object({ kind: z.literal('cannot'), reason: z.enum(['oneSubject', 'outsideWindow', 'tooMany', 'other']), line: z.string(), offers: z.array(WeeksSayChoice).max(3) }),

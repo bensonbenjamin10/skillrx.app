@@ -599,7 +599,7 @@ plan may lay today's longer day, as every reading of the plan does; the version 
 15 minutes") → `POST /v1/path/weeks/say` → Rx reads it once and the server answers one of: the **preview** of the
 change it read (the same answer as `POST /v1/path/weeks/preview` at its last step, with the proposal as
 `settings`); **one question** ("Which nights?" with up to three guesses as chips, or "How long on those days?");
-**her goal** (the exam date, the stage or the everyday time change in Your goal); **cannot** (a plan of one
+**her goal** (the exam date, the stage or the daily time change in Your goal); **cannot** (a plan of one
 subject, days outside the window), with what Rx can offer instead; **busy**; or **unavailable** → she taps
 **Apply**, which is `PUT /v1/path/weeks` with the answer's `settings` and the preview's `version`, or changes what
 she said (the app sends the proposal on screen back as `draft` and her earlier lines as `turns`), or keeps her
@@ -624,7 +624,7 @@ plan. This route writes nothing to the plan (ADR-0018: Rx only proposes).
   still be applied; a draft that no longer can (a date gone by, a topic read) is read as no draft, never refused.
   A draft that waits on a subscription is still what she sees, so it stays the plan to change: "also Friday off"
   adds to it, and the answer says again that it needs a subscription (`PUT` refuses it with 402 until she has one).
-  The model answers only the days that change; `usual` puts a day back to her everyday time.
+  The model answers only the days that change; `usual` puts a day back to her daily time.
 - **A change is judged as the preview judges it** (`previewOf`, so as a write would): the days she named are "those
   days" of the line, and `occasion` (`nights`, `posting`, `leave`, `exam`) goes back with any later preview. A day
   above free reading answers the preview with `reason: needsSubscription`, and `settings` is then the proposal, to

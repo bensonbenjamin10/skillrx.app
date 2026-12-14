@@ -21,7 +21,7 @@ export function askLine(missing: 'days' | 'minutes', occasion: WeeksOccasion | n
 
 /**
  * "A new exam date changes your whole goal, so it goes through Your goal. I've opened it with June 2027. Pick the
- * day there." (the board). With no month said, the first sentence alone; the stage and the everyday time have their
+ * day there." (the board). With no month said, the first sentence alone; the stage and the daily time have their
  * own (not on the board).
  */
 export function goalLine(field: 'exam' | 'stage' | 'daily', month: number | null, year: number | null): string {

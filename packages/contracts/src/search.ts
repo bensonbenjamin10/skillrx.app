@@ -106,7 +106,7 @@ export const SearchNoteHit = z.object({
    * The block's own title, when it is a callout that has one (a trap's "Still's is a diagnosis of exclusion"), with
    * the doctor's words marked in it: the row's title, under a kicker of the block's kind, the section and the note.
    * Null: the block has no title of its own, and the row is titled by its section. With a title, `excerpt` is cut
-   * from the callout's body and does not repeat it.
+   * from the callout's body and does not repeat it (empty when the passage holds nothing but the title).
    */
   blockTitle: z.object({ text: z.string(), matches: z.array(MatchRange) }).nullable().default(null),
   excerpt: z.string().max(SEARCH_EXCERPT_MAX + 2),

@@ -1,7 +1,7 @@
 import { SEARCH_CURSOR_MAX, SEARCH_PAGE } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import { type KeywordRow, type MeaningRow, SearchLegFailed, type SearchReads } from '../repository/search-reads';
-import { SearchReadService } from './search-read.service';
+import { bodyOf, SearchReadService } from './search-read.service';
 
 const hit = (key: string, topicSlug: string) => ({ key, topicSlug, topicTitle: 'T', chapterNumber: 1, chapterTitle: 'C', kind: 'block' as const, anchorId: key, part: null, blockType: 'text', section: null, text: 'x', pageFrom: null, bookShortLabel: 'B' });
 const kw = (key: string, topicSlug = 'a'): KeywordRow => ({ ...hit(key, topicSlug), strong: true, whole: true, embedModel: 'm', rank: 1 });
@@ -187,5 +187,18 @@ describe('a callout’s own title on a note hit (design pass on the Search scree
     expect(failed).toMatchObject({ state: 'ok', items: [{ blockTitle: null, excerpt: `${TITLE}: Very high ferritin.` }] });
     const saved = await new SearchReadService(reads(rows, async () => [], async () => new Map([['a:t1', TITLE]]))).saved(scope, 'ferritin', Promise.resolve(null), 0, { sections: [{ slug: 'a', id: '' }], questions: [] });
     expect(saved.items[0]).toMatchObject({ kind: 'note', blockTitle: { text: TITLE }, excerpt: 'Very high ferritin.' });
+  });
+
+  it('the body: after "title: " whatever white space the cutting rejoined; nothing when the passage is only the title (review L1)', () => {
+    expect(bodyOf('Do not trust ESR.  Check CRP: Sentence one. Sentence two.', 'Do not trust ESR.\nCheck CRP')).toBe('Sentence one. Sentence two.');
+    // A long first sentence of the body pushed everything after the title's own full stop into the next passage.
+    expect(bodyOf('Do not trust ESR.', 'Do not trust ESR. Check CRP')).toBe('');
+    // A callout with a title and no body.
+    expect(bodyOf('Only a title', 'Only a title')).toBe('');
+    // A later passage, and a block with no title, are shown as they are.
+    expect(bodyOf('and so the chart alone\nis never enough.', 'Only a title')).toBe('and so the chart alone\nis never enough.');
+    expect(bodyOf('Plain: text', null)).toBe('Plain: text');
+    // A title that holds ": " itself.
+    expect(bodyOf('Where people go wrong: the FENa: it lies on diuretics.', 'Where people go wrong: the FENa')).toBe('it lies on diuretics.');
   });
 });

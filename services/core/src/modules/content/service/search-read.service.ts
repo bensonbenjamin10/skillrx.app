@@ -67,7 +67,21 @@ type Found = Merged & { hit: PassageHit; topic: string };
 /** Block kinds whose passage opens with the block's own title ("title: body", `blockPieces`). */
 const TITLED = new Set(['trap']);
 
-/** `title`: the block's own, when it has one; the excerpt is then cut from the body, which follows "title: " in a callout's first passage. */
+const flat = (s: string): string => s.replace(/\s+/g, ' ').trim();
+
+/**
+ * A callout's passage without its own title: the body after "title: " in its first passage (compared with white
+ * space flattened, as long text is rejoined when it is cut), nothing when the passage holds only the title or a part
+ * of it, and a later passage of a long callout as it is.
+ */
+export function bodyOf(text: string, title: string | null): string {
+  if (title === null) return text;
+  const [t, own] = [flat(text), flat(title)];
+  if (own.startsWith(t)) return '';
+  return t.startsWith(`${own}: `) ? t.slice(own.length + 2) : text;
+}
+
+/** `title`: the block's own, when it has one; the excerpt is then cut from the body (`bodyOf`). */
 const noteHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[], title: string | null = null): SearchNoteHit => ({
   topic: { slug: h.topicSlug, title: h.topicTitle },
   chapter: { number: h.chapterNumber, title: h.chapterTitle },
@@ -75,7 +89,7 @@ const noteHit = (h: PassageHit, matchedBy: Merged['matchedBy'], ts: string[], ti
   blockType: h.blockType,
   section: h.section,
   blockTitle: title === null ? null : { text: title, matches: matchRanges(title, ts) },
-  ...excerpt(title !== null && h.text.startsWith(`${title}: `) ? h.text.slice(title.length + 2) : h.text, ts, SEARCH_EXCERPT_MAX),
+  ...excerpt(bodyOf(h.text, title), ts, SEARCH_EXCERPT_MAX),
   page: h.pageFrom === null ? null : `${h.bookShortLabel} p.${h.pageFrom}`,
   matchedBy,
 });
