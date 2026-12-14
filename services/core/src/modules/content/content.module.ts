@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { AiModule } from '../ai';
 import { CurriculumModule } from '../curriculum';
 import { AdminSearchController } from './http/admin-search.controller';
+import { AdminListenController } from './http/admin-listen.controller';
+import { ListenScriptService } from './service/listen-script.service';
 import { AdminCatalogueController } from './http/admin-catalogue.controller';
 import { AdminContentsController } from './http/admin-contents.controller';
 import { AdminMediaController } from './http/admin-media.controller';
@@ -49,10 +51,10 @@ import { ConceptsController } from './http/concepts.controller';
 import { CONCEPTS } from './repository/concepts';
 import { DrizzleConcepts } from './repository/concepts.repository';
 
-/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService). */
+/** Owns topic notes: books and chapters, versions with provenance and sign-off, questions and cards, the media library, and the search index of live notes (ADR-0014; vectors through ai's EmbeddingService), and Listen mode's script (R1-25). */
 @Module({
   imports: [CurriculumModule, AiModule],
-  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController],
+  controllers: [ReaderController, AdminCatalogueController, AdminContentsController, AdminTopicsController, AdminMediaController, MediaFilesController, MediaPassController, MediaVideoController, AdminSearchController, ConceptsController, AdminListenController],
   providers: [
     ReaderService,
     AnswerKeyService,
@@ -75,6 +77,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     ConceptsService,
     ConceptPlacesService,
     ConceptReadService,
+    ListenScriptService,
     { provide: CONCEPTS, useClass: DrizzleConcepts },
     { provide: SEARCH_READS, useClass: DrizzleSearchReads },
     { provide: TOPICS, useClass: DrizzleTopics },
