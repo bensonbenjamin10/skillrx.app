@@ -5,13 +5,19 @@ import { AppError } from '../../../platform/errors';
 import { canonicalJson } from '../domain/document';
 import { depthIn } from '../domain/grounding-places';
 import { LISTEN_LEXICON_DATA } from '../domain/listen-lexicon';
-import { buildListenScript, type ListenScript, rxSaid, variantAt } from '../domain/listen-script';
+import { buildListenScript, LISTEN_RECORDING_VERSION, LISTEN_RULES_VERSION, type ListenScript, rxSaid, variantAt } from '../domain/listen-script';
 import { MEDIA, type MediaLibrary } from '../repository/media';
 import { TOPICS, type Topics } from '../repository/topics';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 /** The lexicon's own hash: part of a script's version, never of a recording's key (v2 H3). */
 export const LISTEN_LEXICON_HASH = sha256(canonicalJson(LISTEN_LEXICON_DATA));
+/**
+ * What a stored script was built with, compared in this order (review H1): a live note's script is rebuilt when the
+ * running code's stamp is newer, never when it is older, so two replicas in a rolling deploy never flip-flop.
+ */
+export const LISTEN_BUILD_STAMP = { rulesVersion: LISTEN_RULES_VERSION, recordingVersion: LISTEN_RECORDING_VERSION, lexiconVersion: LISTEN_LEXICON_DATA.version } as const;
+export type ListenBuildStamp = { rulesVersion: number; recordingVersion: number; lexiconVersion: number };
 
 /**
  * Listen mode's script of a live note (R1-25 P1), for the admin's check before any voice costs money (the connector's

@@ -3,7 +3,7 @@ import { type ListenVoice, TopicDocument } from '@skillrx/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import type { Env } from '../../../config/env';
 import { readMp3 } from '../domain/mp3';
-import type { ClaimedRow, Finished, ListenStore, QueuedVoice, ScriptWrite, Unscripted } from '../repository/listen';
+import type { BuildStamp, ClaimedRow, Finished, ListenStore, QueuedVoice, ScriptWrite, Unscripted } from '../repository/listen';
 import type { Topics } from '../repository/topics';
 import { LEASE_MS, ListenRecorder } from './listen-recorder.service';
 import type { ListenScriptService } from './listen-script.service';
@@ -32,10 +32,15 @@ class FakeStore implements ListenStore {
   readonly rows = new Map<string, Row>();
   readonly scripts = new Map<string, ScriptWrite>();
   readonly failures: string[] = [];
+  readonly spent: Array<{ voice: ListenVoice; key: string; chunkKey: string; chars: number }> = [];
   todo: Unscripted[] = [];
   private n = 0;
-  async unscripted() {
-    return this.todo.filter((u) => !this.scripts.has(u.versionId));
+  async unscripted(_limit: number, stamp: BuildStamp) {
+    const older = (s: BuildStamp) => s.rulesVersion < stamp.rulesVersion || (s.rulesVersion === stamp.rulesVersion && (s.recordingVersion < stamp.recordingVersion || (s.recordingVersion === stamp.recordingVersion && s.lexiconVersion < stamp.lexiconVersion)));
+    return this.todo.flatMap((u) => {
+      const had = this.scripts.get(u.versionId);
+      return !had ? [u] : older(had.stamp) ? [{ ...u, stale: true }] : [];
+    });
   }
   async writeScript(w: ScriptWrite) {
     this.scripts.set(w.versionId, w);
@@ -70,10 +75,17 @@ class FakeStore implements ListenStore {
     const r = this.rows.get(key);
     return r && r.status === 'recording' && r.leaseToken === token ? r : null;
   }
+  async holds(key: string, token: string) {
+    return !!this.held(key, token);
+  }
+  async spend(s: { voice: ListenVoice; key: string; chunkKey: string; chars: number }) {
+    this.spent.push(s);
+  }
   async finish(key: string, token: string, d: Finished, now: Date) {
     const r = this.held(key, token);
+    const replaced = r?.done?.objectKey ?? null;
     if (r) Object.assign(r, { status: 'ready', done: d, recordedAt: now, claimedUntil: null, leaseToken: '' });
-    return !!r;
+    return { won: !!r, replaced: r ? replaced : null };
   }
   async fail(key: string, token: string, code: string, item: string | null, retryAt: Date | null) {
     const r = this.held(key, token);
@@ -85,13 +97,14 @@ class FakeStore implements ListenStore {
     if (r) Object.assign(r, { status: 'pending', attempts: r.attempts - 1, claimedUntil: null, leaseToken: '' });
   }
   async spentToday(voice?: ListenVoice) {
-    return [...this.rows.values()].filter((r) => r.voice === voice && r.done).reduce((n, r) => n + r.done!.charsBilled, 0);
+    return this.spent.filter((s) => s.voice === voice).reduce((n, s) => n + s.chars, 0);
   }
   liveScript = () => Promise.reject(new Error('unused'));
   recordings = () => Promise.reject(new Error('unused'));
+  readyFile = () => Promise.reject(new Error('unused'));
   status = () => Promise.reject(new Error('unused'));
   reset = () => Promise.reject(new Error('unused'));
-  sweep = async () => ['listen/old.mp3'];
+  sweep = async () => ({ rows: 1, objects: ['listen/old.mp3', 'listen/chunks/gone.mp3'] });
   byKind = (k: string) => [...this.rows.values()].filter((r) => r.kind === k);
 }
 
@@ -138,7 +151,7 @@ const topics = { document: async () => doc } as unknown as Topics;
 const scripts = new Scripts(topics, { heldVideos: async () => [] } as never);
 function setup(o: { voice?: FakeVoice | null; env?: Partial<Env>; build?: ListenScriptService } = {}) {
   const store = new FakeStore();
-  store.todo = [{ topicId: 't1', versionId: 'v1', slug: doc.topic.slug, signedOffAt: T0, republish: false }];
+  store.todo = [{ topicId: 't1', versionId: 'v1', slug: doc.topic.slug, signedOffAt: T0, republish: false, stale: false }];
   const bucket = new Bucket();
   const voice = o.voice === undefined ? new FakeVoice() : o.voice;
   const rec = new ListenRecorder(store, topics, o.build ?? scripts, { standard: voice, teacher: null }, env(o.env), bucket);
@@ -161,7 +174,10 @@ describe('ListenRecorder: a published note is recorded section by section', () =
       for (const s of row.input.sentences) expect(row.done!.timings[s.id]).toBeDefined();
     }
     // Once a file is whole its chunks go: only the files are left.
-    expect([...bucket.objects.keys()].every((k) => /^listen\/[0-9a-f]{64}\.mp3$/.test(k))).toBe(true);
+    expect([...bucket.objects.keys()].every((k) => /^listen\/[0-9a-f]{64}\/t\d+\.mp3$/.test(k))).toBe(true);
+    // Each file is its claim's own (review M2), and every paid call is in the spend record (M1).
+    expect([...store.rows.values()].every((x) => x.done!.objectKey.startsWith(`listen/${x.key}/`))).toBe(true);
+    expect(await store.spentToday('standard')).toBe([...store.rows.values()].reduce((n, x) => n + x.done!.charsBilled, 0));
   });
 
   it('joins chunks frame by frame: the times of a later chunk start where the earlier chunks end', async () => {
@@ -276,10 +292,60 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     spy.mockRestore();
   });
 
-  it('sweeps on the first of the month: rows no live note uses go, with their files', async () => {
+  it('sweeps on the first of the month: rows no live note uses go, with their files and left-behind chunks', async () => {
     const { rec, bucket } = setup();
     await bucket.put('listen/old.mp3', new Uint8Array([1]), 'audio/mpeg');
-    expect(await rec.sweep(T0)).toEqual({ rows: 1, deleted: 1 });
-    expect(bucket.objects.has('listen/old.mp3')).toBe(false);
+    await bucket.put('listen/chunks/gone.mp3', new Uint8Array([1]), 'audio/mpeg');
+    expect(await rec.sweep(T0)).toEqual({ rows: 1, deleted: 2 });
+    expect(bucket.objects.size).toBe(0);
+  });
+
+  it('a failed attempt’s paid chunks count toward the day’s budget, and a retry reads them from the cache for free (M1)', async () => {
+    const voice = new FakeVoice({ chars: 300, bytes: 600 });
+    const { store, rec } = setup({ voice });
+    let failedOnce = false;
+    voice.fail = (input) => (!failedOnce && input.previous !== undefined ? ((failedOnce = true), new VoiceFailure('VOICE_UNAVAILABLE', '503')) : null);
+    await rec.tick(T0);
+    const row = [...store.rows.values()].find((x) => x.status === 'pending')!;
+    const paidBeforeRetry = store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0);
+    expect(paidBeforeRetry).toBeGreaterThan(0); // the first chunk was billed although the row failed
+    await rec.tick(at(1));
+    expect(row.status).toBe('ready');
+    const paid = store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0);
+    expect(paid).toBe(paidBeforeRetry + row.done!.charsBilled);
+  });
+
+  it('a recorder whose lease is gone before the put writes no file; one that loses it at finish deletes its own (M2)', async () => {
+    const { store, rec, bucket } = setup();
+    store.holds = async () => false;
+    const r = await rec.tick(T0);
+    expect(r.lost).toBe(store.rows.size);
+    expect([...bucket.objects.keys()].filter((k) => !k.startsWith('listen/chunks/'))).toEqual([]);
+
+    const late = setup();
+    late.store.finish = async () => ({ won: false, replaced: null });
+    await late.rec.tick(T0);
+    expect([...late.bucket.objects.keys()].filter((k) => !k.startsWith('listen/chunks/'))).toEqual([]);
+  });
+
+  it('a row recorded again replaces its file and deletes the one it replaced', async () => {
+    const { store, rec, bucket } = setup();
+    await rec.tick(T0);
+    const row = store.byKind('section')[0]!;
+    const first = row.done!.objectKey;
+    Object.assign(row, { status: 'pending', nextTryAt: T0 });
+    await rec.tick(at(1));
+    expect(row.done!.objectKey).not.toBe(first);
+    expect([bucket.objects.has(first), bucket.objects.has(row.done!.objectKey)]).toEqual([false, true]);
+  });
+
+  it('a script built under older rules or lexicon is rebuilt at backfill priority (H1)', async () => {
+    const { store, rec } = setup({ voice: null });
+    await rec.tick(T0);
+    const built = store.scripts.get('v1')!;
+    store.scripts.set('v1', { ...built, stamp: { ...built.stamp, lexiconVersion: built.stamp.lexiconVersion - 1 } });
+    expect((await rec.tick(at(1))).scripts).toBe(1);
+    expect(store.scripts.get('v1')!).toMatchObject({ stamp: built.stamp, priority: 2 });
+    expect((await rec.tick(at(2))).scripts).toBe(0); // current now: never rebuilt again
   });
 });

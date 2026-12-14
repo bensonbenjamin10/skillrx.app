@@ -33,11 +33,18 @@ the reading line, Ask Rx's anchor, resume and the meter all key off them.
 4. **The recorder runs in process** (ADR-0006, ADR-0014's pattern), every minute and nudged after a publish commits.
    **Nothing of Listen is written in the publish transaction**: the recorder is the only writer of `listen_scripts`, so
    a publish can never fail because of Listen. A build that throws is recorded (`LISTEN_SCRIPT_FAILED`, three tries,
-   then it waits for `record_listen`).
+   then it waits for `record_listen`). A stored script is rebuilt when the running code's stamp (rules version, recording
+   version, lexicon `version`, compared in that order) is newer than the one it was built with, never when it is older,
+   so a lexicon or rules fix reaches the audio and two replicas in a deploy never flip-flop; keys are content-addressed,
+   so only sections whose spoken words changed are recorded again (backfill priority).
 5. **Rows are claimed one at a time on a lease** (`claimed_until`, `lease_token`, 10 minutes) in a short transaction
    under advisory lock 1203 (`platform/locks.ts`); vendor and bucket calls run outside any transaction under an
-   8-minute cap; a finish counts only while the lease holds. A crashed row is claimed again once its lease lapses. The
-   tick stops claiming after 4 minutes. Replicas share work through `skip locked`, not a tick lock.
+   8-minute cap; a finish counts only while the lease holds, and each claim writes its own file
+   (`listen/<key>/<lease token>.mp3`, named by the row's `object_key`), re-checking the lease before the put and deleting
+   its own file if the finish loses, so a late writer never replaces the bytes the row describes. A crashed row is claimed
+   again once its lease lapses, at most 8 tries in all: a lapsed lease on a row tried 8 times is failed
+   (`LISTEN_LEASE_EXPIRED`). The tick stops claiming after 4 minutes. Replicas share work through `skip locked`, not a
+   tick lock.
 6. **MP3 durations come from every frame's own header** (version, layer, rate, bitrate, padding: MPEG-2 Layer III is
    576 samples a frame, MPEG-1 1152). Chunks are joined frame by frame in pure TypeScript (no ffmpeg); chunks of
    different formats are refused (`LISTEN_MP3_MIXED`).
@@ -47,9 +54,12 @@ the reading line, Ask Rx's anchor, resume and the meter all key off them.
 8. **Audio is served like pictures, through the media pass:** `GET /media/listen/<key>.mp3?p=<pass>` answers a 302 to
    where the bytes are (a short-lived signed bucket URL from P2b; the local in-memory bucket's byte route in P2a), so
    bytes and Range requests never pass through Railway.
-9. **Cost guard:** a daily character budget per voice (`LISTEN_DAILY_CHARS_STANDARD`, 1,000,000), a per-file cap
-   (`LISTEN_MAX_SECTION_CHARS`, 20,000: an outsized section fails alone), and a voice that refuses our key or quota
-   pauses for an hour without marking anything.
+9. **Cost guard:** a daily character budget per voice (`LISTEN_DAILY_CHARS_STANDARD`, 1,000,000) summed from an
+   append-only spend record (`content.listen_spend`, one row per billed vendor call, written as the call returns), so a
+   re-recorded file, a failed attempt and a lost lease all count, plus the estimates of rows under a lease; a per-file
+   cap (`LISTEN_MAX_SECTION_CHARS`, 20,000: an outsized section fails alone); and a voice that refuses our key or quota
+   pauses for an hour without marking anything. The pause is held per process: each replica asks once an hour, which
+   is acceptable at one or two replicas.
 10. **Speech recognition runs on the device** (P5 and the app): the server never hears audio; a spoken answer is graded
     as a tap is.
 
@@ -68,9 +78,14 @@ the reading line, Ask Rx's anchor, resume and the meter all key off them.
 
 - A doctor can listen to a note within minutes of its sign-off; a republished note keeps its unchanged sections playable
   and records the changed ones first (priority 0, new notes 1, backfill 2).
-- Two new content tables, no doctor data (`content.listen_scripts`, `content.listen_recordings`, erasure fate `none`).
+- Three new content tables, no doctor data (`content.listen_scripts`, `content.listen_recordings`,
+  `content.listen_spend`, erasure fate `none`).
+- Listening is unmetered until P4: the manifest and the audio route serve a whole note to any signed-in doctor, as the
+  reader serves its text. **The app's Listen release waits for P4** (the meter by clock time).
 - Inserting a level-1 heading re-records every later section ("Section N." is spoken): a known cost, rare.
-- A monthly sweep deletes files no live or last-withdrawn version uses (rows and objects).
+- A monthly sweep, under the script write's lock (1203/2), deletes files no topic's live, last-scripted or
+  last-withdrawn version uses (rows and objects), and chunks a failed or lost row left behind (from the spend record).
+  A live note's planned file with no row counts as pending in `listen_status` and is queued again by the next tick.
 - Locally the in-memory bucket is lost on a restart; the dev voice's key names its process, so a new process records
   again instead of serving files it lost.
 

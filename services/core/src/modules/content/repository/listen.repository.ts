@@ -2,14 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import type { ListenVoice } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { listenRecordings, listenScripts } from '@skillrx/db/schema/content';
+import { listenRecordings, listenScripts, listenSpend } from '@skillrx/db/schema/content';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { LOCKS } from '../../../platform/locks';
 import type { StoredListenScript } from '../domain/listen-recordings';
 import type { RecordingFacts } from '../domain/listen-manifest';
 import type { Tx } from './audit.repository';
-import type { ClaimedRow, Finished, ListenStore, LiveScript, NoteCounts, QueuedVoice, ScriptWrite, Unscripted } from './listen';
+import { type BuildStamp, type ClaimedRow, type Finished, type FinishResult, LISTEN_MAX_ATTEMPTS, type ListenStore, type LiveScript, type NoteCounts, type QueuedVoice, type ScriptWrite, type Unscripted } from './listen';
 
 /** Lock 1203 (platform/locks.ts): key 1 the claim and its budget check, key 2 the script write and queueing. */
 const CLAIM = sql`select pg_advisory_xact_lock(${LOCKS.contentListen}, 1)`;
@@ -23,6 +23,10 @@ const rowsOf = async (q: Promise<unknown>): Promise<Row[]> => (await q) as Row[]
 /** A time as a parameter of raw SQL (the driver takes it as text). */
 const ts = (d: Date) => sql`${d.toISOString()}::timestamptz`;
 const dayStart = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+const DAY_MS = 86_400_000;
+/** A stored script's stamp is older than `b` (a row comparison: rules, then recording, then lexicon version). */
+const older = (b: BuildStamp, s = sql`s`) =>
+  sql`(${s}.rules_version, ${s}.recording_version, ${s}.lexicon_version) < (${b.rulesVersion}::smallint, ${b.recordingVersion}::smallint, ${b.lexiconVersion}::smallint)`;
 
 /** Inserts a voice's rows for a version (a key already there keeps its row; a lower priority wins), in note order. */
 async function insertRows(tx: Tx, q: QueuedVoice, priority: number, now: Date): Promise<void> {
@@ -54,33 +58,38 @@ async function insertRows(tx: Tx, q: QueuedVoice, priority: number, now: Date): 
 export class DrizzleListenStore implements ListenStore {
   constructor(@Inject(DB) private readonly handle: DbHandle) {}
 
-  async unscripted(limit: number): Promise<Unscripted[]> {
+  async unscripted(limit: number, stamp: BuildStamp): Promise<Unscripted[]> {
+    // Unbuilt first (newest sign-off first); then built scripts under an older stamp (review H1), each with three tries.
+    // A failed build waits after three, until record_listen or a newer stamp.
     const rows = await rowsOf(
       this.handle.db.execute(sql`
-        select t.id as topic_id, v.id as version_id, t.slug, v.signed_off_at,
+        select t.id as topic_id, v.id as version_id, t.slug, v.signed_off_at, s.script is not null as stale,
                exists (select 1 from content.listen_scripts o where o.topic_id = t.id and o.version_id <> v.id and o.script is not null) as republish
           from content.topics t
           join content.topic_versions v on v.id = t.live_version_id
           left join content.listen_scripts s on s.version_id = v.id
-         where v.signed_off_at is not null and (s.version_id is null or (s.script is null and s.failures < ${BUILD_TRIES}))
-         order by v.signed_off_at desc, t.slug
+         where v.signed_off_at is not null
+           and (s.version_id is null
+                or (s.script is null and (s.failures < ${BUILD_TRIES} or ${older(stamp)}))
+                or (s.script is not null and s.failures < ${BUILD_TRIES} and ${older(stamp)}))
+         order by s.script is not null, v.signed_off_at desc, t.slug
          limit ${limit}`),
     );
-    return rows.map((r) => ({ topicId: String(r.topic_id), versionId: String(r.version_id), slug: String(r.slug), signedOffAt: new Date(r.signed_off_at as string), republish: r.republish === true }));
+    return rows.map((r) => ({ topicId: String(r.topic_id), versionId: String(r.version_id), slug: String(r.slug), signedOffAt: new Date(r.signed_off_at as string), republish: r.republish === true, stale: r.stale === true }));
   }
 
   async writeScript(w: ScriptWrite, now: Date): Promise<boolean> {
     return this.handle.db.transaction(async (tx) => {
       await tx.execute(WRITE);
-      const [had] = await tx.select({ built: sql<boolean>`${listenScripts.script} is not null` }).from(listenScripts).where(eq(listenScripts.versionId, w.versionId));
-      if (had?.built) return false;
+      const [had] = await rowsOf(tx.execute(sql`select s.script is not null as built, ${older(w.stamp)} as older from content.listen_scripts s where s.version_id = ${w.versionId}`));
+      if (had?.built && !had.older) return false;
       const keys = w.voice?.rows.map((r) => r.key) ?? [];
-      const row = { rulesVersion: w.rulesVersion, lexiconHash: w.lexiconHash, script: w.script, chars: w.chars, failedCode: null, voiceKey: w.voice?.key ?? null, keys, builtAt: now };
+      const row = { ...w.stamp, lexiconHash: w.lexiconHash, script: w.script, chars: w.chars, failedCode: null, failures: 0, voiceKey: w.voice?.key ?? null, keys, builtAt: now };
       if (had) await tx.update(listenScripts).set(row).where(eq(listenScripts.versionId, w.versionId));
       else await tx.insert(listenScripts).values({ versionId: w.versionId, topicId: w.topicId, ...row });
       if (w.voice) {
         await insertRows(tx, w.voice, w.priority, now);
-        if (!keys.length) return true;
+        if (!keys.length || had?.built) return true;
         // A version new to Listen gives its failed rows one more try (v2 L3); a file too long would only fail again.
         await tx
           .update(listenRecordings)
@@ -91,22 +100,30 @@ export class DrizzleListenStore implements ListenStore {
     });
   }
 
-  async scriptFailed(f: { topicId: string; versionId: string; rulesVersion: number; lexiconHash: string; code: string }, now: Date): Promise<void> {
-    await this.handle.db
-      .insert(listenScripts)
-      .values({ versionId: f.versionId, topicId: f.topicId, rulesVersion: f.rulesVersion, lexiconHash: f.lexiconHash, script: null, failedCode: f.code, failures: 1, builtAt: now })
-      .onConflictDoUpdate({
-        target: listenScripts.versionId,
-        set: { failedCode: f.code, failures: sql`least(${listenScripts.failures} + 1, 32000)`, builtAt: now },
-        setWhere: sql`${listenScripts.script} is null`,
-      });
+  async scriptFailed(f: { topicId: string; versionId: string; stamp: BuildStamp; lexiconHash: string; code: string }, now: Date): Promise<void> {
+    // An unbuilt row takes the new stamp (a newer stamp starts its count again); a stale built script keeps its own stamp
+    // and script, so it serves until a rebuild succeeds, and counts the failure.
+    const st = sql`ls`;
+    const unbuilt = sql`${st}.script is null`;
+    const keep = (col: string) => sql`case when ${unbuilt} then excluded.${sql.raw(col)} else ${st}.${sql.raw(col)} end`;
+    await this.handle.db.execute(sql`
+      insert into content.listen_scripts as ls (version_id, topic_id, rules_version, recording_version, lexicon_version, lexicon_hash, script, failed_code, failures, built_at)
+      values (${f.versionId}, ${f.topicId}, ${f.stamp.rulesVersion}, ${f.stamp.recordingVersion}, ${f.stamp.lexiconVersion}, ${f.lexiconHash}, null, ${f.code}, 1, ${ts(now)})
+      on conflict (version_id) do update set
+        failed_code = excluded.failed_code,
+        failures = case when ${unbuilt} and ${older(f.stamp, st)} then 1 else least(${st}.failures + 1, 32000) end,
+        rules_version = ${keep('rules_version')}, recording_version = ${keep('recording_version')}, lexicon_version = ${keep('lexicon_version')},
+        lexicon_hash = ${keep('lexicon_hash')}, built_at = ${keep('built_at')}
+      where ${unbuilt} or ${older(f.stamp, st)}`);
   }
 
   async unqueued(voiceKey: string, limit: number): Promise<Array<{ versionId: string; script: StoredListenScript }>> {
     const rows = await rowsOf(
       this.handle.db.execute(sql`
         select s.version_id, s.script from content.listen_scripts s join content.topics t on t.live_version_id = s.version_id
-         where s.script is not null and s.voice_key is distinct from ${voiceKey}
+         where s.script is not null
+           and (s.voice_key is distinct from ${voiceKey}
+                or exists (select 1 from unnest(s.keys) k where not exists (select 1 from content.listen_recordings r where r.key = k)))
          order by s.built_at desc limit ${limit}`),
     );
     return rows.map((r) => ({ versionId: String(r.version_id), script: r.script as StoredListenScript }));
@@ -123,6 +140,11 @@ export class DrizzleListenStore implements ListenStore {
   async claim(voice: ListenVoice, budget: number, leaseMs: number, now: Date): Promise<ClaimedRow | 'budget' | null> {
     return this.handle.db.transaction(async (tx) => {
       await tx.execute(CLAIM);
+      // A row whose process died mid-call never reports a failure: its lapsed lease counts as a try (review M3).
+      await tx.execute(sql`
+        update content.listen_recordings
+           set status = 'failed', last_error = 'LISTEN_LEASE_EXPIRED', last_error_item = null, claimed_until = null, lease_token = null
+         where voice = ${voice} and status = 'recording' and claimed_until < ${ts(now)} and attempts >= ${LISTEN_MAX_ATTEMPTS}`);
       const [cand] = await rowsOf(
         tx.execute(sql`
           select key, input_chars from content.listen_recordings
@@ -133,9 +155,9 @@ export class DrizzleListenStore implements ListenStore {
       if (!cand) return null;
       const [spent] = await rowsOf(
         tx.execute(sql`
-          select coalesce(sum(chars_billed) filter (where recorded_at >= ${ts(dayStart(now))}), 0)::bigint
-               + coalesce(sum(input_chars) filter (where status = 'recording' and claimed_until >= ${ts(now)} and key <> ${cand.key as string}), 0)::bigint as n
-            from content.listen_recordings where voice = ${voice}`),
+          select (select coalesce(sum(chars), 0) from content.listen_spend where voice = ${voice} and at >= ${ts(dayStart(now))})::bigint
+               + (select coalesce(sum(input_chars), 0) from content.listen_recordings
+                   where voice = ${voice} and status = 'recording' and claimed_until >= ${ts(now)} and key <> ${cand.key as string})::bigint as n`),
       );
       if (Number(spent!.n) + Number(cand.input_chars) > budget) return 'budget';
       const token = randomUUID();
@@ -150,13 +172,31 @@ export class DrizzleListenStore implements ListenStore {
     });
   }
 
-  async finish(key: string, leaseToken: string, d: Finished, now: Date): Promise<boolean> {
-    const done = await this.handle.db
-      .update(listenRecordings)
-      .set({ status: 'ready', objectKey: d.objectKey, bytes: d.bytes, durationMs: d.durationMs, timings: d.timings, charsBilled: d.charsBilled, recordedAt: now, claimedUntil: null, leaseToken: null, lastError: null, lastErrorItem: null })
-      .where(this.held(key, leaseToken))
-      .returning({ key: listenRecordings.key });
-    return done.length === 1;
+  async holds(key: string, leaseToken: string, now: Date): Promise<boolean> {
+    const [r] = await this.handle.db
+      .select({ key: listenRecordings.key })
+      .from(listenRecordings)
+      .where(and(this.held(key, leaseToken), sql`${listenRecordings.claimedUntil} >= ${ts(now)}`));
+    return r !== undefined;
+  }
+
+  async spend(s: { voice: ListenVoice; key: string; chunkKey: string; chars: number }, now: Date): Promise<void> {
+    await this.handle.db.insert(listenSpend).values({ voice: s.voice, key: s.key, chunkKey: s.chunkKey, chars: s.chars, at: now });
+  }
+
+  async finish(key: string, leaseToken: string, d: Finished, now: Date): Promise<FinishResult> {
+    const [r] = await rowsOf(
+      this.handle.db.execute(sql`
+        with old as (select key, object_key from content.listen_recordings where key = ${key} and status = 'recording' and lease_token = ${leaseToken} for update)
+        update content.listen_recordings r
+           set status = 'ready', object_key = ${d.objectKey}, bytes = ${d.bytes}, duration_ms = ${d.durationMs}, timings = ${JSON.stringify(d.timings)}::jsonb,
+               chars_billed = ${d.charsBilled}, recorded_at = ${ts(now)}, claimed_until = null, lease_token = null, last_error = null, last_error_item = null
+          from old where r.key = old.key
+     returning old.object_key as replaced`),
+    );
+    if (!r) return { won: false, replaced: null };
+    const replaced = typeof r.replaced === 'string' && r.replaced !== d.objectKey ? r.replaced : null;
+    return { won: true, replaced };
   }
 
   async fail(key: string, leaseToken: string, code: string, item: string | null, retryAt: Date | null): Promise<boolean> {
@@ -180,7 +220,7 @@ export class DrizzleListenStore implements ListenStore {
   }
 
   async spentToday(voice: ListenVoice, now: Date): Promise<number> {
-    const [r] = await rowsOf(this.handle.db.execute(sql`select coalesce(sum(chars_billed), 0)::bigint as n from content.listen_recordings where voice = ${voice} and recorded_at >= ${ts(dayStart(now))}`));
+    const [r] = await rowsOf(this.handle.db.execute(sql`select coalesce(sum(chars), 0)::bigint as n from content.listen_spend where voice = ${voice} and at >= ${ts(dayStart(now))}`));
     return Number(r?.n ?? 0);
   }
 
@@ -205,6 +245,14 @@ export class DrizzleListenStore implements ListenStore {
     return new Map(rows.map((r) => [r.key, { status: r.status as RecordingFacts['status'], bytes: r.bytes, durationMs: r.durationMs, timings: r.timings as RecordingFacts['timings'] }]));
   }
 
+  async readyFile(key: string): Promise<string | null> {
+    const [r] = await this.handle.db
+      .select({ objectKey: listenRecordings.objectKey })
+      .from(listenRecordings)
+      .where(and(eq(listenRecordings.key, key), eq(listenRecordings.status, 'ready')));
+    return r?.objectKey ?? null;
+  }
+
   async status(slug: string | null, now: Date): Promise<NoteCounts[]> {
     const one = slug ? sql`t.slug = ${slug}` : sql`true`;
     const rows = await rowsOf(
@@ -213,7 +261,8 @@ export class DrizzleListenStore implements ListenStore {
                s.version_id is not null as has_row, s.script is not null as built, s.failed_code, coalesce(s.chars, 0) as chars, s.voice_key,
                count(r.key) filter (where r.status = 'ready')::int as ready,
                count(r.key) filter (where r.status = 'recording' and r.claimed_until >= ${ts(now)})::int as recording,
-               count(r.key) filter (where r.status = 'pending')::int as pending,
+               -- A planned file with no row (deleted under it) is pending: the next tick queues it again.
+               (count(r.key) filter (where r.status = 'pending') + coalesce(cardinality(s.keys), 0) - count(r.key))::int as pending,
                count(r.key) filter (where r.status = 'failed')::int as failed,
                count(r.key) filter (where r.status = 'recording' and r.claimed_until < ${ts(now)})::int as stale,
                coalesce((select json_agg(json_build_object('code', e.code, 'rows', e.n) order by e.n desc)
@@ -248,7 +297,7 @@ export class DrizzleListenStore implements ListenStore {
     return this.handle.db.transaction(async (tx) => {
       const [live] = await rowsOf(tx.execute(sql`select v.id as version_id, s.keys from content.topics t join content.topic_versions v on v.id = t.live_version_id left join content.listen_scripts s on s.version_id = v.id where t.slug = ${slug} and v.signed_off_at is not null`));
       if (!live) return null;
-      await tx.update(listenScripts).set({ failures: 0 }).where(and(eq(listenScripts.versionId, String(live.version_id)), sql`${listenScripts.script} is null`));
+      await tx.update(listenScripts).set({ failures: 0 }).where(eq(listenScripts.versionId, String(live.version_id)));
       const keys = (live.keys as string[] | null) ?? [];
       if (!keys.length) return 0;
       const which = failedOnly
@@ -263,23 +312,42 @@ export class DrizzleListenStore implements ListenStore {
     });
   }
 
-  async sweep(now: Date): Promise<string[]> {
-    // Kept: each topic's live version, or, for a withdrawn topic, its last published one. A row made in the last day is
-    // left alone (its script may be committing now), and so is a row under a lease.
-    const rows = await rowsOf(
-      this.handle.db.execute(sql`
-        with kept as (
-          select t.live_version_id as version_id from content.topics t where t.live_version_id is not null
-          union all
-          select (select v.id from content.topic_versions v where v.topic_id = t.id and v.status = 'published' order by v.version desc limit 1)
-            from content.topics t where t.live_version_id is null
-        ), used as (select distinct unnest(s.keys) as key from content.listen_scripts s join kept k on k.version_id = s.version_id)
-        delete from content.listen_recordings r
-         where not exists (select 1 from used u where u.key = r.key)
-           and not (r.status = 'recording' and r.claimed_until >= ${ts(now)})
-           and r.created_at < ${ts(new Date(now.getTime() - 86_400_000))}
-     returning r.object_key`),
-    );
-    return rows.flatMap((r) => (typeof r.object_key === 'string' ? [r.object_key] : []));
+  async sweep(now: Date): Promise<{ rows: number; objects: string[] }> {
+    return this.handle.db.transaction(async (tx) => {
+      // Lock 1203/2, as the script write and queueing take it: a row a new version reuses is never deleted under it.
+      await tx.execute(WRITE);
+      // Kept, per topic: its live version; its latest version with queued files (a live version not yet scripted keeps
+      // its predecessor's); and, withdrawn, its last published one. A row made in the last day is left alone, and so is
+      // a row under a lease.
+      const rows = await rowsOf(
+        tx.execute(sql`
+          with kept as (
+            select t.live_version_id as version_id from content.topics t where t.live_version_id is not null
+            union all
+            select (select v.id from content.topic_versions v where v.topic_id = t.id and v.status = 'published' order by v.version desc limit 1)
+              from content.topics t where t.live_version_id is null
+            union all
+            select (select s.version_id from content.listen_scripts s join content.topic_versions v on v.id = s.version_id
+                     where s.topic_id = t.id and cardinality(s.keys) > 0 order by v.version desc limit 1)
+              from content.topics t
+          ), used as (select distinct unnest(s.keys) as key from content.listen_scripts s join kept k on k.version_id = s.version_id)
+          delete from content.listen_recordings r
+           where not exists (select 1 from used u where u.key = r.key)
+             and not (r.status = 'recording' and r.claimed_until >= ${ts(now)})
+             and r.created_at < ${ts(new Date(now.getTime() - DAY_MS))}
+       returning r.object_key`),
+      );
+      // Chunks a row left behind (it failed for good, or lost its lease): a day old and shared with no newer call. Spend
+      // past 35 days is pruned (the budget reads today only).
+      const chunks = await rowsOf(
+        tx.execute(sql`
+          select distinct o.chunk_key from content.listen_spend o
+           where o.at < ${ts(new Date(now.getTime() - DAY_MS))}
+             and not exists (select 1 from content.listen_spend n where n.chunk_key = o.chunk_key and n.at >= ${ts(new Date(now.getTime() - DAY_MS))})`),
+      );
+      await tx.delete(listenSpend).where(sql`${listenSpend.at} < ${ts(new Date(now.getTime() - 35 * DAY_MS))}`);
+      const files = rows.flatMap((r) => (typeof r.object_key === 'string' ? [r.object_key] : []));
+      return { rows: rows.length, objects: [...files, ...chunks.flatMap((c) => [`${String(c.chunk_key)}.mp3`, `${String(c.chunk_key)}.json`])] };
+    });
   }
 }

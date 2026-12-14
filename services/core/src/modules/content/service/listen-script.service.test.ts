@@ -2,7 +2,7 @@ import { ListenScriptResponse, TopicDocument } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
 import type { MediaLibrary } from '../repository/media';
 import type { Topics } from '../repository/topics';
-import { ListenScriptService } from './listen-script.service';
+import { LISTEN_BUILD_STAMP, LISTEN_LEXICON_HASH, ListenScriptService } from './listen-script.service';
 
 const source = { origin: 'own', title: 'Ours', licence: 'own', credit: 'SkillRx', retrievedAt: '2026-12-01' } as const;
 const doc = TopicDocument.parse({
@@ -51,5 +51,12 @@ describe('ListenScriptService: what Listen says for a live note', () => {
   it('a note that is not live, or not signed off, is NOT_FOUND', async () => {
     await expect(make(null).service.script('fuo', undefined)).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await expect(make({ ...live, version: { version: 1, signOff: null } }).service.script('fuo', undefined)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+
+  it('the lexicon file’s version is raised with every edit (a stored script is rebuilt only when its stamp rises)', () => {
+    // Edited listen-lexicon.json? Raise its `version` by one, then put the new version and hash here. A changed file
+    // under the same version would never reach the audio of notes already scripted (review H1).
+    const pinned: Record<number, string> = { 1: 'ef853e2074e707f698529dd9254b2d34371332b28f86e03c4390b9d50c282c5f' };
+    expect(LISTEN_LEXICON_HASH).toBe(pinned[LISTEN_BUILD_STAMP.lexiconVersion]);
   });
 });

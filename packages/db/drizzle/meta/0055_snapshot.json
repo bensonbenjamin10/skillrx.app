@@ -1,5 +1,5 @@
 {
-  "id": "9c06ca9d-3e48-4f1f-bf07-7034b1850c9f",
+  "id": "caac77c1-b3a1-487a-bcd3-74fb7222fdad",
   "prevId": "c9f7155d-a15b-47fa-b698-ce9dbf5bee5d",
   "version": "7",
   "dialect": "postgresql",
@@ -2014,23 +2014,18 @@
           "method": "btree",
           "with": {}
         },
-        "listen_recordings_spent_idx": {
-          "name": "listen_recordings_spent_idx",
+        "listen_recordings_leased_idx": {
+          "name": "listen_recordings_leased_idx",
           "columns": [
             {
               "expression": "voice",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
-            },
-            {
-              "expression": "recorded_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
             }
           ],
           "isUnique": false,
+          "where": "\"content\".\"listen_recordings\".\"status\" = 'recording'",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -2085,6 +2080,20 @@
           "type": "smallint",
           "primaryKey": false,
           "notNull": true
+        },
+        "recording_version": {
+          "name": "recording_version",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "lexicon_version": {
+          "name": "lexicon_version",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
         },
         "lexicon_hash": {
           "name": "lexicon_hash",
@@ -2192,6 +2201,93 @@
         "listen_scripts_built_ck": {
           "name": "listen_scripts_built_ck",
           "value": "\"content\".\"listen_scripts\".\"script\" is not null or \"content\".\"listen_scripts\".\"failed_code\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "content.listen_spend": {
+      "name": "listen_spend",
+      "schema": "content",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "listen_spend_id_seq",
+            "schema": "content",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "voice": {
+          "name": "voice",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chunk_key": {
+          "name": "chunk_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chars": {
+          "name": "chars",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "at": {
+          "name": "at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "listen_spend_voice_at_idx": {
+          "name": "listen_spend_voice_at_idx",
+          "columns": [
+            {
+              "expression": "voice",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "listen_spend_voice_ck": {
+          "name": "listen_spend_voice_ck",
+          "value": "\"content\".\"listen_spend\".\"voice\" in ('standard', 'teacher')"
         }
       },
       "isRLSEnabled": false

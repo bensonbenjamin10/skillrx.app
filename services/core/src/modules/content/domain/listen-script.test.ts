@@ -116,7 +116,7 @@ describe('Listen: hashes, so a republish re-records only what changed', () => {
   });
 
   it('a lexicon edit re-records only the sections whose spoken words it changes', () => {
-    const add = (entry: { write: string; say: string; word?: boolean }) => compileLexicon({ entries: [...LISTEN_LEXICON_DATA.entries, entry] });
+    const add = (entry: { write: string; say: string; word?: boolean }) => compileLexicon({ version: LISTEN_LEXICON_DATA.version, entries: [...LISTEN_LEXICON_DATA.entries, entry] });
     expect(hashes(build(doc, { lex: add({ write: 'zzqx', say: 'nothing' }) }))).toEqual(before);
     const widal = hashes(build(doc, { lex: add({ write: 'Widal', say: 'Vidal', word: true }) }));
     const changed = Object.keys(before).filter((k) => JSON.stringify(before[k]) !== JSON.stringify(widal[k]));

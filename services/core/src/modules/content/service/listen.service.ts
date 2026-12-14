@@ -32,15 +32,17 @@ export class ListenService {
    * byte route; P2b answers with a short-lived signed URL of the real bucket. 404 when the file is not recorded.
    */
   async fileLocation(key: string, pass: string): Promise<string> {
-    const [facts] = [...(await this.store.recordings([key])).values()];
-    if (facts?.status !== 'ready') throw new AppError('NOT_FOUND', 'No such recording.');
+    // The row names its own file (one per claim that finished, review M2), so the route always serves the bytes the
+    // manifest's sizes and times describe.
+    const file = await this.store.readyFile(key);
+    if (!file) throw new AppError('NOT_FOUND', 'No such recording.');
     if (this.env.APP_ENV !== 'local' || !this.objects) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Recordings are not served from this server yet.');
-    return `/media/listen-local/${key}.mp3?${MEDIA_PASS_PARAM}=${encodeURIComponent(pass)}`;
+    return `/media/listen-local/${file.slice('listen/'.length)}?${MEDIA_PASS_PARAM}=${encodeURIComponent(pass)}`;
   }
 
-  /** The local byte route's file (APP_ENV=local only; elsewhere it does not exist). */
-  async localFile(key: string): Promise<Uint8Array> {
-    const found = this.env.APP_ENV === 'local' ? await this.objects?.get(`listen/${key}.mp3`) : null;
+  /** The local byte route's file, by its name in the bucket (APP_ENV=local only; elsewhere it does not exist). */
+  async localFile(name: string): Promise<Uint8Array> {
+    const found = this.env.APP_ENV === 'local' ? await this.objects?.get(`listen/${name}`) : null;
     if (!found) throw new AppError('NOT_FOUND', 'No such recording.');
     return found.bytes;
   }
