@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Headers, Inject, Param, Put, Res, UseGuards } from '@nestjs/common';
-import { type InkChangeResponse, InkResponse, InkStroke, type InkSummaryResponse, routes } from '@skillrx/contracts';
+import { Body, Controller, Get, Headers, HttpCode, Inject, Param, Post, Put, Res, UseGuards } from '@nestjs/common';
+import { type InkChangeResponse, InkResponse, InkStroke, type InkSummaryResponse, type InkSyncResponse, routes } from '@skillrx/contracts';
 import { z } from 'zod';
 import type { FastifyReply } from 'fastify';
 import { parseBody, parseParams } from '../../../platform/contract';
@@ -10,7 +10,7 @@ const r = routes.ink;
 /** The list as served: the strict stroke, not the lenient one older apps read with (L7). */
 const Served = InkResponse.extend({ strokes: z.array(InkStroke) });
 
-/** A doctor's handwriting on a note (R1-24b): the list (with its ETag), the counts for My marks, and one change. Meters nothing. */
+/** A doctor's handwriting on a note (R1-24b): the list (with its ETag), the counts for My marks, one change, and a queue of them. Meters nothing. */
 @Controller()
 @UseGuards(AuthGuard)
 export class InkController {
@@ -40,5 +40,12 @@ export class InkController {
   async change(@CurrentDoctor() doctorId: string, @Param() params: unknown, @Body() body: unknown): Promise<InkChangeResponse> {
     const { changeId } = parseParams(r.change.params, params);
     return r.change.response.parse(await this.ink.change(doctorId, changeId, parseBody(r.change.body, body)));
+  }
+
+  /** Changes queued offline, in order; each answered as its own PUT would be (200, with an error in place where one was refused). */
+  @Post(r.sync.path)
+  @HttpCode(200)
+  async sync(@CurrentDoctor() doctorId: string, @Body() body: unknown): Promise<InkSyncResponse> {
+    return r.sync.response.parse(await this.ink.sync(doctorId, parseBody(r.sync.body, body)));
   }
 }

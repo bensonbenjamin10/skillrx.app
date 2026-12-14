@@ -59,14 +59,19 @@ export type InkSpace = z.infer<typeof InkSpace>;
  * the platform, the app's reader typography version (`layout`, bumped when line metrics change) and the device. Free
  * ink on a `px` block shows in place only where every field but `device` is the same; elsewhere it is a card beside
  * its section ("Written on your tablet · Open as written"). The web never writes ink, so it always shows the card.
+ * `blockWidths`: the drawn width in px of a block in this change that is not drawn at the column's width (a wide table
+ * or algorithm that scrolls, or narrows when a panel opens); ink on such a block is in place only where its entry is
+ * the same too. At most one entry per block, only for blocks the change adds strokes to.
  */
-export const InkFrame = z.strictObject({
+const FRAME_FIELDS = {
   width: z.number().int().min(200).max(4000),
   textScale: z.number().min(0.5).max(4).refine((s) => Math.abs(Math.round(s * 100) - s * 100) < 1e-6, { message: 'the text scale is rounded to 0.01' }),
   platform: z.enum(['ios', 'android']),
   layout: z.number().int().min(1).max(9999),
   device: z.enum(['phone', 'tablet']),
-});
+  blockWidths: z.record(ContentId, z.number().int().min(1).max(20_000)).optional(),
+};
+export const InkFrame = z.strictObject(FRAME_FIELDS);
 export type InkFrame = z.infer<typeof InkFrame>;
 
 /** The codec's string (./ink-codec). Shape only here; a string that does not decode drops its stroke with `invalid`. */
@@ -116,7 +121,8 @@ export const InkChangeBody = z
   .refine((b) => b.applied === false || Boolean(b.add || b.erase || b.hide || b.keep), { path: ['add'], message: 'a change adds, erases, hides or keeps something' })
   .refine((b) => !b.add || b.frame !== undefined, { path: ['frame'], message: 'strokes are added with their frame' })
   .refine((b) => unique(b.add?.map((s) => s.id)) && unique(b.erase) && unique(b.hide) && unique(b.keep), { path: ['add'], message: 'each id once in a change' })
-  .refine((b) => !b.erase || !b.keep || !b.keep.some((id) => b.erase!.includes(id)), { path: ['keep'], message: 'a stroke is erased or kept, not both' });
+  .refine((b) => !b.erase || !b.keep || !b.keep.some((id) => b.erase!.includes(id)), { path: ['keep'], message: 'a stroke is erased or kept, not both' })
+  .refine((b) => !b.frame?.blockWidths || Object.keys(b.frame.blockWidths).every((k) => b.add?.some((s) => s.block === k)), { path: ['frame', 'blockWidths'], message: 'a drawn width is for a block the change adds strokes to' });
 export type InkChangeBody = z.infer<typeof InkChangeBody>;
 
 /**
@@ -126,11 +132,13 @@ export type InkChangeBody = z.infer<typeof InkChangeBody>;
  * - `space`: `box` on a block that is not a picture, or `px` on a picture;
  * - `place`: the version she wrote on has no such block;
  * - `noteChanged`: `version` was never published (a draft, or no such version); every stroke of the change drops;
- * - `limit`: the note is full of ink ("This note is full of ink. Erase some to write more."); the stroke is not kept;
+ * - `limit`: the note is full of ink ("This note is full of ink. Erase some to write more."); the stroke is not kept
+ *   (a note at its 3,000 stored strokes first clears the points of its oldest erased strokes to make room);
  * - `already`: a stroke with this id was added by another change;
  * - `notFound`: `keep` names a stroke she does not have, or `erase`, `hide` or `keep` names her ink or highlight on
  *   another note (an id not seen yet at all is kept for later, not dropped);
- * - `gone`: an Undo of an erase that cannot bring the stroke back (its points were cleared 30 days after the erase).
+ * - `gone`: an Undo or Redo that cannot bring a stroke back: an Undo of an erase whose stroke's points were cleared to
+ *   make room, or a Redo of strokes whose points were cleared after their change stood undone for 30 days.
  */
 export const INK_DROPS = ['invalid', 'space', 'place', 'noteChanged', 'limit', 'already', 'notFound', 'gone'] as const;
 export type InkDrop = (typeof INK_DROPS)[number];
@@ -149,8 +157,8 @@ export const InkChangeResponse = z.object({
 });
 export type InkChangeResponse = z.infer<typeof InkChangeResponse>;
 
-/** A frame on the list, once per change that added strokes; `id` is the change's. */
-export const InkFrameEntry = InkFrame.extend({ id: z.uuid() });
+/** A frame on the list, once per change that added strokes; `id` is the change's. A field this build does not know is dropped. */
+export const InkFrameEntry = z.object({ ...FRAME_FIELDS, id: z.uuid() });
 export type InkFrameEntry = z.infer<typeof InkFrameEntry>;
 
 /**

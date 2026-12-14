@@ -258,3 +258,83 @@ describe('Ink (R1-24b): a doctor writes on a note, undoes and redoes, erases, an
     expect((await put(first, { step: 2, applied: false }, mira.tok)).status).toBe(200);
   });
 });
+
+describe('Ink, part 5: a queue sent at once, and room made on a full note (R1-24b)', () => {
+  const sync = (changes: Json[], tok: string) => call('POST', I.sync.path, { changes }, tok);
+
+  it('13. a queue runs in order, each change as its own PUT: drawn then undone, an id reused is an error in place, the rest go on', async () => {
+    const nia = await signIn(`+91946${run.slice(1)}`);
+    const c = randomUUID();
+    const s = stroke();
+    const reused = randomUUID();
+    await put(reused, { version: 3, step: 1, erase: [randomUUID()] }, nia.tok);
+    const r = await sync(
+      [
+        { id: c, change: { topic: slug, version: 3, step: 1, frame, add: [s] } },
+        { id: reused, change: { topic: slug, version: 3, step: 1, erase: [randomUUID()] } },
+        { id: c, change: { topic: slug, step: 2, applied: false } },
+        { id: randomUUID(), change: { topic: `never-${run}`, version: 1, step: 1, erase: [randomUUID()] } },
+      ],
+      nia.tok,
+    );
+    expect(r.status).toBe(200);
+    expect(r.json.results.map((x: Json) => (x.ok ? x.answer.applied : x.error))).toEqual([true, 'CONFLICT', false, 'NOT_FOUND']);
+    expect(r.json.resumeAt).toBeUndefined();
+    expect((await list(nia.tok)).json.strokes).toEqual([]);
+    expect((await sync([], nia.tok)).status).toBe(400);
+  });
+
+  it('14. the guard stops a queue where it runs out and says where to resume; out at the first change, the call is a 429', async () => {
+    const oma = await signIn(`+91947${run.slice(1)}`);
+    const ids = () => Array.from({ length: 3000 }, () => randomUUID());
+    // Nine PUTs of 3,000 ids (30,100 each) leave about 30,000 of the 300,000 burst.
+    for (let i = 0; i < 9; i++) expect((await put(randomUUID(), { version: 3, step: 1, erase: ids() }, oma.tok)).status).toBe(200);
+    const small = () => ({ id: randomUUID(), change: { topic: slug, version: 3, step: 1, erase: [randomUUID()] } });
+    const flood = () => ({ id: randomUUID(), change: { topic: slug, version: 3, step: 1, erase: ids(), hide: ids() } }); // 60,100
+    const r = await sync([small(), flood(), small()], oma.tok);
+    expect(r.status).toBe(200);
+    expect([r.json.results.length, r.json.resumeAt, r.json.retryAfterSeconds]).toEqual([1, 1, 60]);
+    const again = await sync([flood()], oma.tok);
+    expect([again.status, code(again), again.json.error.retryAfterSeconds]).toEqual([429, 'RATE_LIMITED', 60]);
+  });
+
+  it('15. a full note clears its oldest erased strokes to take new ones; their erase’s Undo then answers gone', async () => {
+    const pia = await signIn(`+91948${run.slice(1)}`);
+    // Scaffolding: 2,999 stored strokes written straight in by a change since undone (stored, not shown), the oldest
+    // 10 also erased by an applied change; deleted below.
+    const [drawn, erasing] = [randomUUID(), randomUUID()];
+    const bytes = Buffer.from(pts(), 'base64url');
+    await sql`insert into learning.ink_changes (id, doctor_id, topic_slug, applied, step, body_hash, created_at) values (${drawn}, ${pia.id}, ${slug}, false, 2, 'scaffold', now() - interval '1 hour'), (${erasing}, ${pia.id}, ${slug}, true, 1, 'scaffold', now())`;
+    await sql`insert into learning.ink_strokes (id, doctor_id, topic_slug, block, section, topic_version, block_print, tool, colour, size, space, points, point_count, change_id, created_at)
+      select gen_random_uuid(), ${pia.id}, ${slug}, 'b-kinds', 'h-what', 3, 'b1:x', 'pen', 'ink', 20, 'px', ${bytes}, 3, ${drawn}, now() - interval '1 hour' + n * interval '1 second' from generate_series(1, 2999) n`;
+    const oldest = (await sql`select id from learning.ink_strokes where doctor_id = ${pia.id} order by created_at limit 10`).map((x) => x.id as string);
+    await sql`insert into learning.ink_items (doctor_id, change_id, target_id, kind, topic_slug) select ${pia.id}, ${erasing}, t, 'erase', ${slug} from unnest(${oldest}::uuid[]) t`;
+    const four = [stroke(), stroke(), stroke(), stroke()];
+    expect((await put(randomUUID(), { version: 3, step: 1, frame, add: four }, pia.tok)).json.dropped).toEqual([]);
+    const cleared = (await sql`select id from learning.ink_strokes where doctor_id = ${pia.id} and points is null order by created_at`).map((x) => x.id as string);
+    expect(cleared).toEqual(oldest.slice(0, 3));
+    const undo = await put(erasing, { step: 2, applied: false }, pia.tok);
+    expect(undo.json.dropped.map((d: Json) => `${d.id} ${d.why}`).sort()).toEqual(oldest.slice(0, 3).map((id) => `${id} gone`).sort());
+    await sql`delete from learning.ink_items where doctor_id = ${pia.id}`;
+    await sql`delete from learning.ink_strokes where doctor_id = ${pia.id}`;
+    await sql`delete from learning.ink_changes where doctor_id = ${pia.id}`;
+  });
+
+  it('16. after 30 days an undone stroke loses its points (its Redo answers gone) and an erase naming nothing is forgotten', async () => {
+    const quin = await signIn(`+91949${run.slice(1)}`);
+    const old = randomUUID();
+    const s = stroke();
+    await put(old, { version: 3, step: 1, frame, add: [s] }, quin.tok);
+    await put(old, { step: 2, applied: false }, quin.tok);
+    const waiting = randomUUID();
+    await put(waiting, { version: 3, step: 1, erase: [randomUUID()] }, quin.tok);
+    // Scaffolding: both changes moved 31 days back.
+    await sql`update learning.ink_changes set created_at = now() - interval '31 days', changed_at = now() - interval '31 days' where id in (${old}, ${waiting})`;
+    expect((await put(randomUUID(), { version: 3, step: 1, frame, add: [stroke()] }, quin.tok)).json.dropped).toEqual([]);
+    expect((await sql`select points is null as cleared from learning.ink_strokes where id = ${s.id}`)[0]!.cleared).toBe(true);
+    expect((await sql`select count(*)::int as n from learning.ink_items where change_id = ${waiting}`)[0]!.n).toBe(0);
+    const redo = await put(old, { version: 3, step: 3, frame, add: [s] }, quin.tok);
+    expect([redo.json.applied, redo.json.dropped]).toEqual([true, [{ id: s.id, why: 'gone' }]]);
+    expect((await list(quin.tok)).json.strokes).toHaveLength(1);
+  });
+});

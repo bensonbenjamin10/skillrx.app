@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, type InkChangeBody, type InkChangeResponse, type InkResponse, type InkSummaryResponse } from '@skillrx/contracts';
+import { INK_POINTS_SHOWN_MAX, INK_STROKES_SHOWN_MAX, type InkChangeBody, type InkChangeResponse, type InkResponse, type InkSummaryResponse, type InkSyncBody, type InkSyncResponse } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
 import { INK_PRINT_SCHEME, PlaceReadService } from '../../content';
@@ -129,6 +129,27 @@ export class InkService {
       });
     }
     return { applied: r.change.applied, step: r.change.step, rev: r.rev, dropped };
+  }
+
+  /**
+   * Changes queued offline, run in order, each as a lone PUT would run it, in its own transaction (N-M2). A change
+   * refused for its id (CONFLICT) or its note (NOT_FOUND) is an error in its place and the rest go on. The guard stops
+   * the call where it runs out: the reply says where to resume, and when that is the first change the call is a 429.
+   */
+  async sync(doctorId: string, body: InkSyncBody, now = new Date()): Promise<InkSyncResponse> {
+    const results: InkSyncResponse['results'] = [];
+    for (const [i, { id, change }] of body.changes.entries()) {
+      try {
+        results.push({ id, ok: true, answer: await this.change(doctorId, id, change, now) });
+      } catch (e) {
+        if (!(e instanceof AppError)) throw e;
+        if (e.code === 'RATE_LIMITED' && i > 0) return { results, resumeAt: i, retryAfterSeconds: 60 };
+        if (e.code !== 'CONFLICT' && e.code !== 'NOT_FOUND') throw e;
+        results.push({ id, ok: false, error: e.code });
+      }
+    }
+    log.info('LEARNING_INK_SYNCED', 'queued ink changes were sent', { changes: body.changes.length, errors: results.filter((r) => !r.ok).length });
+    return { results };
   }
 
   /** What shows on the live note (without points), with `fits` per stroke and the frames of the changes that added them. */
