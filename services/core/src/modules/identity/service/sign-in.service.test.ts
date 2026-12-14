@@ -49,7 +49,7 @@ function setup(opts: Opts = {}) {
       signedIn.push(ad);
       return { ...doctor, adMeasurement: ad.ifNew.allowed, isNew: true };
     },
-    setAdMeasurement: async () => doctor,
+    setAdMeasurement: async () => ({ doctor, changed: false }),
     findById: async () => doctor,
     findByPhone: async () => doctor,
     setDisplayName: async (_id, displayName) => ({ ...doctor, displayName }),

@@ -64,6 +64,8 @@ export interface AdStanding {
   allowed: boolean;
   /** When it was last turned on (the newest row, which is then an "on" row); null while off. */
   onSince: Date | null;
+  /** That newest "on" row's source; `sign_up` means she has been on since the account was made. Null while off. */
+  onSource: AdSource | null;
   /** The events the notice she said yes under names; empty for a version this server does not hold. */
   noticeEvents: readonly AdEvent[];
   /** A request to delete the account stands (rule 16). */
@@ -75,9 +77,12 @@ export interface AdStanding {
  * The gate a sender asks **each time** it is about to send an event, a retry included (spec, server point 5). True
  * only when she is on now, the event happened after she last turned it on (turning on sends nothing from before),
  * her notice named that event (point 8), the account is not waiting to be deleted, and it is not an admin's.
+ * The sign-up itself has no time to compare: the account's `created_at` is a moment before its own first row's (the
+ * row is dated after the account is written), so it is sent exactly when she has been on since the account was made.
  * Scaffolding until a sender exists: nothing in core sends to Meta or Google yet.
  */
 export function maySend(a: AdStanding, event: AdEvent, occurredAt: Date): boolean {
-  if (!a.allowed || !a.onSince || a.pendingDeletion || a.admin) return false;
-  return occurredAt.getTime() >= a.onSince.getTime() && a.noticeEvents.includes(event);
+  if (!a.allowed || !a.onSince || a.pendingDeletion || a.admin || !a.noticeEvents.includes(event)) return false;
+  if (event === 'sign_up') return a.onSource === 'sign_up';
+  return occurredAt.getTime() >= a.onSince.getTime();
 }

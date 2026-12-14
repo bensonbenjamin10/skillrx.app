@@ -53,12 +53,19 @@ describe('ad measurement from Me', () => {
 });
 
 describe('may an event be sent', () => {
-  const on: AdStanding = { allowed: true, onSince: new Date('2026-12-14T10:00:00Z'), noticeEvents: ['sign_up', 'payment'], pendingDeletion: false, admin: false };
+  const on: AdStanding = { allowed: true, onSince: new Date('2026-12-14T10:00:00Z'), onSource: 'sign_up', noticeEvents: ['sign_up', 'payment'], pendingDeletion: false, admin: false };
   const after = new Date('2026-12-14T10:00:01Z');
 
   it('yes: on, the event happened after she turned it on, and her notice names it', () => {
     expect(maySend(on, 'payment', after)).toBe(true);
-    expect(maySend(on, 'sign_up', on.onSince!)).toBe(true);
+  });
+
+  it('the sign-up: sent when she has been on since the account was made, though the account is dated a moment before its row', () => {
+    const accountMade = new Date(on.onSince!.getTime() - 2);
+    expect(maySend(on, 'sign_up', accountMade)).toBe(true);
+    // Turned off and on again later (from Me): the sign-up is from before her latest turn-on.
+    expect(maySend({ ...on, onSource: 'me' }, 'sign_up', accountMade)).toBe(false);
+    expect(maySend({ ...on, noticeEvents: ['payment'] }, 'sign_up', accountMade)).toBe(false);
   });
 
   it('never for an event from before she turned it on', () => {

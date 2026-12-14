@@ -37,15 +37,15 @@ export class DrizzleAccounts implements Accounts {
     });
   }
 
-  async setAdMeasurement(id: string, change: AdChange): Promise<DoctorRow | null> {
+  async setAdMeasurement(id: string, change: AdChange): Promise<{ doctor: DoctorRow; changed: boolean } | null> {
     return this.handle.db.transaction(async (tx) => {
       // Locks the doctor's row first, then writes only a real change: the same value twice adds no row.
       const [before] = await tx.select(row).from(doctors).where(eq(doctors.id, id)).limit(1).for('update');
       if (!before) return null;
-      if (before.adMeasurement === change.allowed) return before;
+      if (before.adMeasurement === change.allowed) return { doctor: before, changed: false };
       await tx.update(doctors).set({ adMeasurement: change.allowed }).where(eq(doctors.id, id));
       await tx.insert(adMeasurementChanges).values({ doctorId: id, ...change });
-      return { ...before, adMeasurement: change.allowed };
+      return { doctor: { ...before, adMeasurement: change.allowed }, changed: true };
     });
   }
 

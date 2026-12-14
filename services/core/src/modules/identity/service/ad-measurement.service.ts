@@ -32,11 +32,12 @@ export class AdMeasurementService {
       log.warn('AD_NOTICE_UNKNOWN', `ad measurement: "on" from Me under notice ${body.notice}, which this server does not hold`, { notice: body.notice });
       throw new AppError('VALIDATION_FAILED', `notice: unknown notice version "${body.notice}"`, [{ path: 'notice', message: 'not a notice this server holds' }]);
     }
-    const doctor = await this.accounts.setAdMeasurement(doctorId, change);
+    const set = await this.accounts.setAdMeasurement(doctorId, change);
     // A token that outlived its account: deleted, or simply not a session. Never an old value.
-    if (!doctor) throw await this.deletion.goneOrEnded(doctorId);
+    if (!set) throw await this.deletion.goneOrEnded(doctorId);
     if (change.noticeHash === null) log.warn('AD_NOTICE_UNKNOWN', `ad measurement: turned off from Me under notice ${body.notice}, which this server does not hold`, { notice: body.notice });
-    log.info('AD_MEASUREMENT_SET', `doctor ${doctorId} ad measurement ${doctor.adMeasurement ? 'on' : 'off'}`, { source: 'me' });
-    return this.view(doctorId, doctor.adMeasurement);
+    // Logged only for a real change (one line per history row): the same value again says nothing.
+    if (set.changed) log.info('AD_MEASUREMENT_SET', `doctor ${doctorId} ad measurement ${set.doctor.adMeasurement ? 'on' : 'off'}`, { source: 'me' });
+    return this.view(doctorId, set.doctor.adMeasurement);
   }
 }

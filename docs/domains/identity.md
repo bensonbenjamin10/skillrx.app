@@ -20,10 +20,10 @@ Spine steps 2–3. Where a doctor stands and what they aim for belong to `path` 
 | --- | --- | --- |
 | `GET /v1/terms` | none | The current terms version and the URL of its text. The app shows that text and sends the version back on verify. |
 | `POST /v1/auth/start` `{phone, channel?}` | none | Sends a code. Returns the channel used and `alternatives` (after WhatsApp: `['sms']`). `CODE_DELAYED` means sending timed out and the code may still arrive. A number that is not a mobile is `VALIDATION_FAILED`. |
-| `POST /v1/auth/verify` `{phone, code, termsVersion}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew`. A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
-| `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family. A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
+| `POST /v1/auth/verify` `{phone, code, termsVersion, adMeasurement?}` | none | Checks the code; creates the doctor or signs them in; returns a session with `doctor.isNew` and `adMeasurement {allowed}` (the value after this sign-in; see "Ad measurement"). A wrong code is `CODE_INVALID` with `triesLeft`; a lockout is `RATE_LIMITED` with `retryAfterSeconds` (and a `Retry-After` header). With `x-skillrx-client: web` it also sets the refresh cookie. |
+| `POST /v1/auth/refresh` `{refreshToken?}` | none | Spends the token and returns a new session in the same family (with `adMeasurement {allowed}`, as verify). A retry within 20 s (lost response, or the app racing itself) gets the same next token. `CONFLICT` means that next token is already spent: use the newest one you hold, do not sign out. With no `refreshToken`, spends the web cookie (needs `x-skillrx-client: web` and a listed Origin, else `FORBIDDEN`), sets the next one and leaves the token out of the body. |
 | `POST /v1/auth/sign-out` `{refreshToken?, pushToken?}` | none | Revokes the token's family (the body's, else the web cookie's) and, for the web, clears the cookie. Unknown tokens are ignored. With `pushToken` (the install's Expo push token, which the app sends when it has one) messaging deletes that token through the `DeviceSignOut` port (`platform/devices.ts`), so the install stops getting reminders; a failure there is logged (`SIGN_OUT_PUSH_FORGET_FAILED`) and never fails the sign-out. |
-| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), and `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null. |
+| `GET /v1/me` | bearer | The signed-in doctor, with `role` (`doctor` or `admin`), `credentials` and `publicName` (how a trust line they sign names them; null until they have a display name), `deletion`: the open request to delete the account `{requestedAt, dueOn, daysLeft}`, or null, and `adMeasurement {allowed, firstNoteDone}` ("Ad measurement"). |
 | `PATCH /v1/me` `{displayName}` | bearer | Sets what Rx calls the doctor (onboarding's first question). Trimmed, 1–60 characters. Returns the doctor. |
 | `PUT /v1/me/ad-measurement` `{allowed, notice, app?}` | bearer | Me's ad measurement switch (ADR-0023): the value itself. Returns `{allowed, firstNoteDone}`. The same value twice changes nothing. `allowed: true` under a notice version the server does not hold: `VALIDATION_FAILED` on `notice`. An account whose deletion has begun: `ACCOUNT_DELETED` (410). |
 | `GET /v1/account/deletion` | bearer | The delete screen's one read: `{windowDays, wouldBeDueOn, request, plan, duties}`. `request` is the open request or null; `plan` the plan that is running (`name`, `source` `web` · `store` · `grant`, `store`, `willRenew`, `paidUntil`) or null; `duties` true for an admin. For an account already deleted: `ACCOUNT_DELETED` (410). |
@@ -65,8 +65,9 @@ to. Rules in `domain/ad-measurement.ts`; the words she is shown, by notice versi
   `seq` always equals `doctors.ad_measurement`. `service/ad-notices.test.ts` pins the hashes: editing the words of a
   version fails the build; a change of words is a new version.
 - **For a sender, when one is built:** ask the pure gate `maySend(standing, event, occurredAt)` each time an event is
-  about to be sent, a retry included: on now, the event happened after her latest turn-on, her notice names the event,
-  no deletion waiting, not an admin. The rest of the sender's duties (production only, the exact fields, the deletion
+  about to be sent, a retry included: on now, the event happened after her latest turn-on (the sign-up: she has been
+  on since the account was made, `onSource` is `sign_up`), her notice names the event, no deletion waiting, not an
+  admin. The rest of the sender's duties (production only, the exact fields, the deletion
   calls to Meta and Google) are in ADR-0023 §7. `maySend` has no caller yet.
 
 ## Public name
@@ -182,7 +183,8 @@ because a request without its tick is a promise nobody keeps.
   subscription goes on charging until the person cancels it in the store (ADR-0019; `billing.md`, "An account that
   is gone").
 - **After the deletion** the old access token gets `UNAUTHENTICATED` from `GET /v1/me` and from a refresh, and
-  `ACCOUNT_DELETED` (410) from the read and from Keep.
+  `ACCOUNT_DELETED` (410) from the read, from Keep and from `PUT /v1/me/ad-measurement` (the app treats that 410 as
+  signed out).
 - **A sign-in or a refresh that loses the race with step 1** (the doctor's row goes between its two statements)
   fails on the token's foreign key and is refused: verify answers `CODE_EXPIRED` ("That code has expired. Ask for a
   new one."; the code is spent, and the next sign-in starts a new account), refresh answers `UNAUTHENTICATED`.

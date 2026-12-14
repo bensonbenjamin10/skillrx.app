@@ -53,6 +53,10 @@ sender must keep when one is built.
    - An event is sent only if the account is on **when that event is sent**, asked again on every retry and for every
      queued event, for web and store payments alike.
    - Turning it on sends nothing from before: an event that happened before her latest turn-on is never sent.
+     The sign-up is the one event with no time to compare: the account's `created_at` is the start of the
+     transaction, a moment before its own first row's `clock_timestamp()`. So the sign-up is sent exactly when the
+     newest "on" row is the `sign_up` row (she has been on since the account was made); the gate takes that row's
+     source (`onSource`), not a time, for it.
    - An event is sent only if the notice she said yes under names it. A new event or an SDK needs a new notice
      version, shown to every doctor before the new thing is sent for her.
    - Nothing is sent for an account waiting to be deleted, or for an admin's account. **"Test accounts" are not
@@ -65,6 +69,16 @@ sender must keep when one is built.
      into the deletion itself (a `DOCTOR_ERASERS` member, or `identity.erasures`, which outlives the account).
    - The ad's code that came with a Start free link goes with the sign-up event or is dropped at once; nothing holds
      it, and request logs must not keep it.
+
+## Known and left as it is (from the separate review of the build, 14 Dec 2026)
+
+- The switch route has no limit of its own: a signed-in doctor (or an app stuck in a retry loop) who alternates the
+  value adds a small row each time. Only the owner of a valid token can do it. A per-doctor limit is a later row if
+  the table ever shows it.
+- "Only ever inserted into" is a promise kept by the two repository methods, not by a database guard or a CI rule;
+  erasure deletes by cascade. A rule that refuses `update` or `delete` on the table can be added with the sender.
+- A `me` row's hash covers both ledes of the Me screen (before and after the first note): the row does not say which
+  of the two was on her screen. Same version, same events; for the lawyer's list below.
 
 ## Consequences
 
@@ -80,7 +94,8 @@ sender must keep when one is built.
 Consent taken by continuing, bundled with the terms, for a purpose the service does not need; whether "what they
 already have stays with them" may stay in the notice after she turns it off; whether the notice needs the Grievance
 Officer's own address; whether it must be offered in an Indian language; that the app is on by default while the
-website asks; and whether proof of consent should outlive an erased account (§6).
+website asks; whether proof of consent should outlive an erased account (§6); and whether a Me row should also
+record which of the screen's two ledes she saw.
 
 ## Alternatives considered
 

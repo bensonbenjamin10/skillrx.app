@@ -36,10 +36,10 @@ export interface Accounts {
    */
   signIn(phone: string, termsVersion: string, now: Date, ad: { ifNew: AdChange; turnOff: AdChange | null }): Promise<DoctorRow & { isNew: boolean }>;
   /**
-   * Sets the account's ad measurement choice and, only when the value changed, adds the row. The doctor after it,
-   * or null if there is no such doctor.
+   * Sets the account's ad measurement choice and, only when the value changed, adds the row. The doctor after it
+   * and whether anything changed, or null if there is no such doctor.
    */
-  setAdMeasurement(id: string, change: AdChange): Promise<DoctorRow | null>;
+  setAdMeasurement(id: string, change: AdChange): Promise<{ doctor: DoctorRow; changed: boolean } | null>;
   findById(id: string): Promise<DoctorRow | null>;
   findByPhone(phoneE164: string): Promise<DoctorRow | null>;
   /** Sets what the doctor asked to be called; null if there is no such doctor. */

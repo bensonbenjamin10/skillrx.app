@@ -21,6 +21,8 @@ export const AdLabel = z.string().regex(/^[0-9A-Za-z.+_-]{1,40}$/, 'letters, dig
  * moved it; `notice`: the version she was shown; `app`: the app's version. A new account takes `allowed`; an account
  * that exists only ever takes `false` from sign-in; an older build sends nothing, and a new account then starts off.
  * Not strict: a key a newer build adds is dropped by an older server, never a refused sign-in.
+ * A label that does not fit `AdLabel` refuses the whole sign-in (a field that is not whole is refused), so the app
+ * sends only labels that fit and falls back to `'unknown'` for an app version that does not ("1.4.0 (52)" has a space).
  */
 export const AdMeasurementAtSignIn = z.object({ allowed: z.boolean(), touched: z.boolean(), notice: AdLabel, app: AdLabel });
 export type AdMeasurementAtSignIn = z.infer<typeof AdMeasurementAtSignIn>;
@@ -34,8 +36,8 @@ export type AdMeasurement = z.infer<typeof AdMeasurement>;
 
 /**
  * Me's switch: the value itself, never a flip; the same value twice is not an error (server rule 4). `notice`: the
- * version she was shown, kept in the add-only history with every change, as is `app` (the app's version; optional only
- * because the first build of the screen did not send it). Turning it on under a notice version the server does not know
+ * version she was shown, kept in the add-only history with every change, as is `app` (the app's version, as at verify:
+ * every released build of the Me screen sends it; it is optional only for the held first build, which did not). Turning it on under a notice version the server does not know
  * is VALIDATION_FAILED on `notice`: without the words she saw there is no yes to keep. Off is always taken.
  */
 export const SetAdMeasurementBody = z.object({ allowed: z.boolean(), notice: AdLabel, app: AdLabel.optional() });
