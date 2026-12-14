@@ -58,7 +58,7 @@ export function PathScreen() {
   const [all, setAll] = useState(false);
   const data = load.state === 'ready' ? load.data : null;
   // A saved switch lays a new plan: loaded again from its shapes.
-  const { nav, sheets, openSwitch } = useAppChrome('path', data?.name ?? null, retry);
+  const { nav, sheets, banner, openSwitch } = useAppChrome('path', data?.name ?? null, retry);
   // Plan with Rx read that she wants her goal changed: Your goal opens here, once (`?goal=1`).
   const wantsGoal = q.goal === '1';
   useEffect(() => {
@@ -175,7 +175,12 @@ export function PathScreen() {
         aside={aside}
         refreshing={plan ? refreshing : undefined}
         onRefresh={plan ? refresh : undefined}
-        overlay={<Toast text={weeks.toast?.text ?? null} action={undoAction} onDone={weeks.dismiss} />}
+        overlay={
+          <>
+            <Toast text={weeks.toast?.text ?? null} action={undoAction} onDone={weeks.dismiss} />
+            {banner}
+          </>
+        }
         panel={panel}
       >
         {/* With nothing beside it on a wide window, the rail keeps to the upright column: its short lines are not stretched. */}

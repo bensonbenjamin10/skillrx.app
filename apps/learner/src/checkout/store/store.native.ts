@@ -1,7 +1,7 @@
 import type { PlanPeriod } from '@skillrx/contracts';
 import { Platform } from 'react-native';
 import Purchases, { PACKAGE_TYPE, PURCHASES_ERROR_CODE } from 'react-native-purchases';
-import type { StoreOutcome, StorePurchases } from './port';
+import type { RestoreOutcome, StorePrice, StorePrices, StoreOutcome, StorePurchases } from './port';
 
 /**
  * RevenueCat adapter for App Store / Google Play (ADR-0007): the only file in the app that imports its SDK
@@ -43,6 +43,12 @@ function as(doctorId: string | null): Promise<void> {
   return next;
 }
 
+/** The current offering's package for a plan's period (ANNUAL = Yearly, MONTHLY = Monthly). */
+async function packageFor(period: PlanPeriod) {
+  const offering = (await Purchases.getOfferings()).current;
+  return offering?.availablePackages.find((p) => p.packageType === PACKAGE_FOR[period]) ?? null;
+}
+
 function outcomeOf(e: unknown): StoreOutcome {
   const code = (e as { code?: string } | null)?.code;
   if (code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return 'cancelled';
@@ -61,11 +67,41 @@ export const store: StorePurchases = {
       console.warn('STORE_IDENTIFY_FAILED', (e as { code?: string } | null)?.code ?? 'unknown');
     }
   },
+  async prices(doctorId) {
+    if (!KEY) return { kind: 'noProduct' };
+    try {
+      await as(doctorId);
+      const found: Partial<Record<PlanPeriod, StorePrice>> = {};
+      for (const period of ['year', 'month'] as const) {
+        const product = (await packageFor(period))?.product;
+        if (product) found[period] = { priceString: product.priceString, amount: product.price, currency: product.currencyCode, perMonthString: product.pricePerMonthString ?? null };
+      }
+      if (!found.year && !found.month) {
+        console.warn('STORE_PRODUCTS_MISSING');
+        return { kind: 'noProduct' } satisfies StorePrices;
+      }
+      return { kind: 'prices', prices: found };
+    } catch (e) {
+      console.warn('STORE_PRICES_FAILED', (e as { code?: string } | null)?.code ?? 'unknown');
+      return { kind: 'unreachable' };
+    }
+  },
+  async restore(doctorId): Promise<RestoreOutcome> {
+    try {
+      await as(doctorId);
+      const info = await Purchases.restorePurchases();
+      return Object.keys(info.entitlements.active).length > 0 || info.activeSubscriptions.length > 0 ? 'found' : 'nothing';
+    } catch (e) {
+      const code = (e as { code?: string } | null)?.code;
+      if (code === PURCHASES_ERROR_CODE.RECEIPT_ALREADY_IN_USE_ERROR) return 'otherAccount';
+      console.warn('STORE_RESTORE_FAILED', code ?? 'unknown');
+      return 'failed';
+    }
+  },
   async purchase(period, doctorId) {
     try {
       await as(doctorId);
-      const offering = (await Purchases.getOfferings()).current;
-      const pkg = offering?.availablePackages.find((p) => p.packageType === PACKAGE_FOR[period]);
+      const pkg = await packageFor(period);
       if (!pkg) {
         console.warn('STORE_PACKAGE_MISSING', period);
         return 'failed';

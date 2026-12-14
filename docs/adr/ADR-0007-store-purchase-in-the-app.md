@@ -44,3 +44,10 @@ learns of store purchases only from RevenueCat's webhook (ADR-0005 §2) and stay
 ## Alternatives considered
 - **A server-side purchase:** impossible; store billing runs on the device.
 - **Exempting all of `apps/learner` from the vendor rule:** rejected; one file, one SDK.
+
+## Addendum (R1-160, 15 Dec 2026)
+The boards "Store purchase" (approved by Benson, D-83) settle what this decision left out. The `StorePurchases` port
+gains `prices(doctorId)` (the current offering's ANNUAL and MONTHLY products: price string, amount, currency, per-month
+string; `noProduct` or `unreachable`) and `restore(doctorId)` (`found` · `nothing` · `failed` · `otherAccount`). The
+SDK is still imported only in `store.native.ts`. In the apps the plans show the store's prices; a restore that finds a
+plan is confirmed by the server exactly as a purchase is (point 4); nothing opens on the store's word.

@@ -56,12 +56,18 @@ export function TodayScreen() {
     }, []),
   );
   const hideFlash = useCallback(() => setFlash(null), []);
-  const overlay = <Toast text={flash} onDone={hideFlash} />;
   const name = load.state === 'ready' ? load.data.name : null;
   const ready = view.kind === 'ready' && load.state === 'ready' && !!load.data.today;
   // A saved switch reloads the plan: from its loading shapes when there was none, quietly (with the meter) over one.
   usePageTitle('Today');
-  const { nav, sheets, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry);
+  // A plan bought or restored from Me's plans: the Subscribed banner, and the meter read again (the meter line goes).
+  const { nav, sheets, banner, openSwitch } = useAppChrome('today', name, ready ? refreshAll : retry, refreshAll);
+  const overlay = (
+    <>
+      <Toast text={flash} onDone={hideFlash} />
+      {banner}
+    </>
+  );
 
   // A finished doctor with no Today has a goal that can no longer be planned: they fix it in the switch (one save, one
   // history row), never in onboarding's step-by-step saves.

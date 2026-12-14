@@ -57,7 +57,7 @@ export function LibraryScreen() {
   const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding, !!loaded?.book);
   // Web: "/" focuses Find (rule 9).
   useSlashFind(() => field.current?.focus());
-  const { nav, sheets } = useAppChrome('library', name, () => {
+  const { nav, sheets, banner } = useAppChrome('library', name, () => {
     setSubject(null);
     retry();
   });
@@ -91,7 +91,7 @@ export function LibraryScreen() {
     const coming = data?.home ?? undefined;
     return (
       <>
-        <AppScreen nav={nav} header={header}>
+        <AppScreen nav={nav} header={header} overlay={banner}>
           <LibraryStates
             failure={load.state === 'failed' ? load.failure : null}
             onRetry={retry}
@@ -135,6 +135,7 @@ export function LibraryScreen() {
       <AppScreen
         nav={nav}
         header={header}
+        overlay={banner}
         refreshing={refreshing}
         onRefresh={refresh}
         aside={

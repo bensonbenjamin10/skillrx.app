@@ -207,17 +207,44 @@ checkout asks the server about the order: nothing paid is a cancellation (no err
 for your UPI app to confirm" with "Checking · 0:42", checked every 3 s while the doctor keeps reading; a failure shows
 "The payment didn't go through. You weren't charged." with Try again and Use another method. A verify that answers
 `pending` (paid, not yet captured) shows the same waiting state. A doctor whose store plan renews is told "Your plan
-from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On native the checkout
-port has no purchase yet (`gateway.native.ts`): the main button reads "Checkout opens soon" and is disabled, with a line
-saying plans can't be bought in the app yet. Today shows "Free reading today · N of 15 min left ·
+from the App Store or Google Play already renews. Everything is open." (409 `STORE_PLAN_ACTIVE`). On iPhone and
+Android a plan is bought through the store (ADR-0007; `checkout/store/`, RevenueCat behind the app's `StorePurchases`
+port). **Store purchase on the plans (R1-160, boards "Store purchase", D-83):** in the apps the prices and the per-month
+line are the store's own (the RevenueCat offering's ANNUAL and MONTHLY products, `checkout/storeWords.ts`); plan names
+and the "Best value" badge stay the server's, and the web keeps the server's prices. The plans draw at once and only the
+prices wait (bones, "Getting prices from the App Store…"), at most 4 s, then "Couldn't reach the App Store" with Try
+again and no buy button. Under the button: the pay line, the renewal line at the store's price ("Yearly renews every
+year at ₹3,999 until you cancel. Cancel in your App Store subscriptions …"; Google Play words on Android), then Terms of
+use · Privacy; the web adds "Bought in the app? Sign in here with the same number and it opens here too." "Restore
+purchases" sits beside "Back to Today" / "Not now" in the apps: "Checking the App Store…" (buying waits); found: "Found
+your plan. Opening it…" with the running check, while the app reads `GET /v1/billing/entitlement` exactly as after a
+purchase (the server, told by RevenueCat's webhook or TRANSFER, is the only authority), then the Subscribed banner;
+if the server has not opened it after 30 s, the built "Your store is confirming the purchase" words with Try again
+(restore again), buying and Restore work again, and the app keeps checking every 30 s; nothing: "No SkillRx plan on
+this Apple ID" (Google account on Android); failed: "Couldn't check the App Store" with Try again. A plan moved from
+another SkillRx number says nothing extra. A plan the store does not sell is left out of the plans in the apps. The
+per-month line is the store's own per-month string; only without one is it worked out (en-IN, the store's currency,
+whole units from 100). In the apps the plans also read `GET /v1/billing/entitlement`: a doctor whose open plan is a web
+plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's buy button (the store cannot be refused,
+and its plan would start at once over the year already paid; review H1 of R1-160). With no store keys, no store product, or
+`storeAvailable: false`, the main button reads "Checkout opens soon" at the server's prices, with a line saying plans
+can't be bought in the app yet. **Me, "Your plan"** (first row, board MePlan): "Free · 15 minutes a day · see plans"
+(opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
+subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
+"Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
+"open until …", it is information only, with no chevron). A plan bought or restored from Me's plans shows the
+Subscribed banner and Today reads its meter again. The row reads the plan from `GET /v1/account/deletion`'s `plan` (it
+names the store; `GET /v1/billing/entitlement` does not yet): it moves to billing's read once `Entitlement` carries
+`store` and the queued paid-until (asked of the server thread).
+**Store listing** (App Store Connect and Play Console, D-83): product names "SkillRx Yearly", "SkillRx Monthly";
+descriptions "Unlimited reading on phone, tablet and web, for a year." and "Unlimited reading on phone, tablet and web,
+month by month." (the repo keeps no store metadata files; these are entered in the consoles). Today shows "Free reading today · N of 15 min left ·
 Plans" (board "Today"), hidden with a plan. At the limit the sheet also offers "Do your N due cards now · free" (board
 "Limit", R1-07: `src/recall/DueCardsButton.tsx`) when Today's `recall` has cards still to rate; it closes the sheet and
 opens recall, which never asks the meter.
 
 ## Not here yet
 
-Native store purchase and "Restore purchase" (RevenueCat's native SDK in the app: a dev build, a `check:vendors` rule
-change by ADR, and the store products; the server's webhook is ready); a Me line with the plan and its renewal date (no
-board shows it); UPI AutoPay renewals (ADR-0005); the "You read N topics and answered N
+UPI AutoPay renewals (ADR-0005); the "You read N topics and answered N
 questions today" line; earning minutes (canon 07: not agreed; only the credit ledger's shape exists); an admin route to
 change the configuration.

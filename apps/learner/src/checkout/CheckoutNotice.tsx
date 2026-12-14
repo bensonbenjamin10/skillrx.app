@@ -1,15 +1,20 @@
 import { StatePanel } from '@skillrx/ui';
 import { useEffect, useState } from 'react';
 import { elapsedLabel, NOTICE_COPY, noticeFor } from './model';
+import { PlansNotice } from './PlansNotice';
+import { storeWords, type StoreOs } from './storeWords';
 import type { SubscribePhase } from './useSubscribe';
 
 /**
  * The payment states on the plans (board "States"): UPI pending ("Waiting for your UPI app to confirm", checking with
  * a running clock; the doctor may keep reading) and failed ("You weren't charged", Try again, Use another method).
  * A doctor whose store plan renews is told so instead of paying twice. Nothing for any other phase: a doctor who
- * closed the checkout cancelled, which is not an error. Drawn inside the plans' own card, so unframed.
+ * closed the checkout cancelled, which is not an error. Restore purchases (R1-160) has its own: found (the server
+ * confirming, with the running check), still confirming after the wait (Try again), nothing to restore, and failed with
+ * Try again, drawn as the board's compact centred notices (`PlansNotice`). Drawn inside the plans' own card, so
+ * unframed. Try again after a restore that met another SkillRx account restores again (`retry`, review U2).
  */
-export function CheckoutNotice({ phase, onRetry }: { phase: SubscribePhase; onRetry: () => void }) {
+export function CheckoutNotice({ phase, os, onRetry, onRestore }: { phase: SubscribePhase; os: StoreOs; onRetry: () => void; onRestore: () => void }) {
   const since = phase.kind === 'pending' ? phase.since : null;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -19,6 +24,12 @@ export function CheckoutNotice({ phase, onRetry }: { phase: SubscribePhase; onRe
   }, [since]);
 
   const kind = noticeFor(phase);
+  const w = storeWords(os);
+  if (kind === 'restoreFound') return <PlansNotice {...w.found} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
+  // Waited too long for the server (review M2): the built "confirming" words, and Try again restores again.
+  if (kind === 'restoreSlow') return <PlansNotice {...NOTICE_COPY.storePending} action={{ label: 'Try again', onPress: onRestore }} />;
+  if (kind === 'restoreNothing') return <PlansNotice {...w.nothing} />;
+  if (kind === 'restoreFailed') return <PlansNotice announce="alert" {...w.restoreFailed} action={{ label: 'Try again', onPress: onRestore }} />;
   if (kind === 'pending')
     return <StatePanel framed={false} announce="status" {...NOTICE_COPY.pending} chip={`Checking · ${elapsedLabel(now - (since ?? now))}`} />;
   if (kind === 'storePending')

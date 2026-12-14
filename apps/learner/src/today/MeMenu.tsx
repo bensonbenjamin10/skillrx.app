@@ -6,17 +6,22 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../session/context';
 import { AdMeasurementRow } from '../me/ad/AdMeasurementRow';
 import { DELETION_WINDOW_DAYS, meRowDetail } from '../me/deletion/words';
+import { openManageSubscription } from '../me/deletion/manageSubscription';
+import { useYourPlan } from '../me/plan/useYourPlan';
 import { MenuRow } from './MenuRow';
 import { ShortcutsRow } from './ShortcutsRow';
 
 /**
- * Me, for now: who is signed in, change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
+ * Me, for now: who is signed in, Your plan (R1-160, board MePlan: free, store or web plan; a store plan opens the
+ * store's subscriptions page on its own store's device, free the plans; in the apps a web plan or a grant is
+ * information only, `me/plan/words.ts`), change the goal (the switch, R1-10), Your weeks (D-53), the daily reminder, the keyboard shortcuts'
  * switch on the web (board WebIslandKeys), delete my account (D-55), and sign out. A list sheet
  * from the bottom on phones and a centred card on tablet and web (the one `Sheet`); Sign out is the destructive row.
  * Tapping outside or Close dismisses it.
  */
-export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void }) {
+export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void; onPlans: () => void }) {
   const { signOut } = useSession();
+  const plan = useYourPlan(open);
   // iOS drops a modal presented while another is still dismissing: open the switch once Me has gone (onDismiss, iOS
   // only). Android and web present it straight after closing.
   const afterDismiss = useRef<(() => void) | null>(null);
@@ -36,6 +41,23 @@ export function MeMenu({ open, name, onClose, onChangeGoal }: { open: boolean; n
         <Text accessibilityRole="header" style={styles.title}>{name ?? 'Your account'}</Text>
         <Text style={styles.body}>Signed in on this device.</Text>
         <View style={styles.list}>
+          <MenuRow
+            label="Your plan"
+            detail={plan.detail}
+            pending={plan.loading}
+            teal
+            onPress={
+              plan.opens === 'none'
+                ? undefined
+                : () => {
+                    if (plan.opens === 'store') {
+                      onClose();
+                      openManageSubscription(plan.store);
+                    } else closeThen(onPlans);
+                  }
+            }
+          />
+          <View style={styles.rule} />
           <MenuRow label="Change my goal" detail="Stage, exam, date or daily time" onPress={() => closeThen(onChangeGoal)} />
           <View style={styles.rule} />
           <MenuRow

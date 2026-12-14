@@ -52,7 +52,7 @@ export function SavedScreen() {
   const [finding, setFinding] = useState(false);
   const [opened, setOpened] = useState<string | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
-  const { nav, sheets } = useAppChrome("library", null, () =>
+  const { nav, sheets, banner } = useAppChrome("library", null, () =>
     router.replace("/library"),
   );
   usePageTitle("Saved");
@@ -197,11 +197,14 @@ export function SavedScreen() {
           ) : undefined
         }
         overlay={
-          <Toast
-            text={removal.toast?.text ?? null}
-            action={removal.toast?.action}
-            onDone={() => setToast(null)}
-          />
+          <>
+            <Toast
+              text={removal.toast?.text ?? null}
+              action={removal.toast?.action}
+              onDone={() => setToast(null)}
+            />
+            {banner}
+          </>
         }
       >
         <View style={styles.page}>

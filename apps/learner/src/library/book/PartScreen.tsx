@@ -69,7 +69,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   // The Sections button that opened the drawer: focus goes back to it.
   const [opener, setOpener] = useState<typeof tools>(tools);
   const [headH, setHeadH] = useState(0);
-  const { nav, sheets } = useAppChrome('library', null, () => router.replace('/library'));
+  const { nav, sheets, banner } = useAppChrome('library', null, () => router.replace('/library'));
   const part = load.state === 'ready' ? load.data : null;
   const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding, !!part);
   usePageTitle(part ? partTitle(part) : 'Library');
@@ -199,8 +199,9 @@ export function PartScreen({ wide }: { wide: boolean }) {
         scrollRef={jumper.scroll as never}
         onScroll={jumper.onScroll}
         overlay={
-          held || compact ? (
+          held || compact || banner ? (
             <>
+              {banner}
               {held}
               {compact ? (
                 <View style={[styles.overlay, { top: columnTop, paddingHorizontal: layout.gutter }, two ? null : styles.cover]}>
