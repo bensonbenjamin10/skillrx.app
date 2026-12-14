@@ -53,4 +53,10 @@ describe('chunkSentences: a voice call is whole sentences under its limits', () 
     expect(chunkSentences([s('1', 10), s('2', 500), s('3', 10)], { chars: 100, bytes: 1000 }).map((c) => c.map((x) => x.id))).toEqual([['1'], ['2'], ['3']]);
     expect(chunkSentences([], { chars: 100, bytes: 100 })).toEqual([]);
   });
+
+  it('measures bytes the voice’s way when it says how (an escaped, marked sentence costs more than its text)', () => {
+    // Each 10-character sentence costs 40 bytes in this voice's request: two fit in 100 bytes, not three.
+    const cut = chunkSentences([s('1', 10), s('2', 10), s('3', 10)], { chars: 1000, bytes: 100 }, (spoken) => spoken.length * 4);
+    expect(cut.map((c) => c.map((x) => x.id))).toEqual([['1', '2'], ['3']]);
+  });
 });

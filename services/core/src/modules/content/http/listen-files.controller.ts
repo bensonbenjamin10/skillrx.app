@@ -13,8 +13,7 @@ const HEX = /^[0-9a-f]{64}$/;
 /**
  * Listen's audio files (R1-25 P2a), for signed-in doctors only, with the media pass pictures use (`GET /v1/media/pass`).
  * `GET /media/listen/<key>.mp3?p=<pass>` answers a 302 to where the bytes are, so they (and Range requests) never pass
- * through Railway: in P2a only locally, to the in-process bucket's byte route below; P2b points it at a signed URL of
- * the real bucket. Both paths are static before `/media/:sha256/:file` (pictures), so they never reach that controller.
+ * through Railway: a link the bucket signs for an hour (P2b), or locally the in-process bucket's byte route below. Both paths are static before `/media/:sha256/:file` (pictures), so they never reach that controller.
  */
 @Controller('media')
 export class ListenFilesController {

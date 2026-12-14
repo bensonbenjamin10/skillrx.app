@@ -1,9 +1,10 @@
 import { type ObjectStore, StorageFailure, type StoredObject } from '../../modules/content';
-import { sha256Hex, signV4 } from './sigv4';
+import { presignGetV4, sha256Hex, signV4 } from './sigv4';
 
 /**
  * An S3-compatible bucket over its REST API (fetch + SigV4, no SDK): Railway's buckets today, R2 or S3 by changing
- * STORAGE_S3_* only. PUT, GET and DELETE Object: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+ * STORAGE_S3_* only. PUT, GET and DELETE Object: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html;
+ * presigned GET links: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
  */
 export interface S3Config {
   endpoint: string;
@@ -46,6 +47,11 @@ export class S3Store implements ObjectStore {
   async delete(key: string): Promise<void> {
     const res = await this.send('DELETE', key, undefined, {});
     if (!res.ok && res.status !== 404) throw this.failure('DELETE', res.status);
+  }
+
+  /** A presigned GET link (SigV4 in the query; signed here, no call to the store). */
+  async signedGetUrl(key: string, expiresInSec: number): Promise<string> {
+    return presignGetV4({ url: this.urlOf(key), region: this.cfg.region, accessKeyId: this.cfg.accessKeyId, secretAccessKey: this.cfg.secretAccessKey, now: this.clock(), expiresInSec }).href;
   }
 
   private async send(method: 'GET' | 'PUT' | 'DELETE', key: string, body: Uint8Array | undefined, headers: Record<string, string>): Promise<Response> {

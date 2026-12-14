@@ -119,6 +119,9 @@ class Bucket implements ObjectStore {
   async delete(key: string) {
     this.objects.delete(key);
   }
+  async signedGetUrl() {
+    return null;
+  }
 }
 
 /** A voice that says each sentence as N silent MPEG-2 frames (24 ms each); `fail` decides per call. */
@@ -192,6 +195,14 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     expect(times.at(-1)![1]).toBe(big.done!.durationMs);
     // Each call after the first in a file is told what was said just before it.
     expect(voice.calls.some((c) => c.previous !== undefined)).toBe(true);
+  });
+
+  it('cuts calls by the voice’s own byte measure when it has one (Google’s escaped SSML and marks)', async () => {
+    const voice = Object.assign(new FakeVoice({ chars: 100_000, bytes: 600 }), { inputBytes: (spoken: string) => spoken.length * 3 + 21 });
+    const { store, rec } = setup({ voice });
+    await rec.tick(T0);
+    for (const c of voice.calls) expect(c.sentences.length === 1 || c.sentences.reduce((n, x) => n + voice.inputBytes(x.spoken), 0) <= 600).toBe(true);
+    expect(voice.calls.length).toBeGreaterThan(store.rows.size);
   });
 
   it('retries a vendor outage with backoff, reusing the chunks already paid for; after 8 tries the row fails', async () => {
@@ -316,6 +327,34 @@ describe('ListenRecorder: a published note is recorded section by section', () =
     expect(row.status).toBe('ready');
     const paid = store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0);
     expect(paid).toBe(paidBeforeRetry + row.done!.charsBilled);
+  });
+
+  it('a paid answer that lost its marks is still in the spend record, on every try, and the row is retried (PR 190 M1)', async () => {
+    const { store, rec, voice } = setup();
+    const lostMarks = () => new VoiceFailure('VOICE_UNAVAILABLE', 'google tts answered without the marks of s0', undefined, { charsBilled: 77, status: 200 });
+    let tries = 0; // the first call (the phrases file) loses its marks on its first two tries
+    voice.fail = (input) => (input.sentences[0]!.id === voice.calls[0]!.sentences[0]!.id && ++tries <= 2 ? lostMarks() : null);
+    await rec.tick(T0);
+    const row = [...store.rows.values()].find((x) => x.status === 'pending')!;
+    expect([row.lastError, store.spent.filter((s) => s.key === row.key).map((s) => s.chars)]).toEqual(['VOICE_UNAVAILABLE', [77]]);
+    await rec.tick(at(1.1)); // the first retry loses its marks again, and is counted again
+    expect(store.spent.filter((s) => s.key === row.key).map((s) => s.chars)).toEqual([77, 77]);
+    await rec.tick(at(4));
+    expect(row.status).toBe('ready');
+    expect(store.spent.filter((s) => s.key === row.key).reduce((n, s) => n + s.chars, 0)).toBe(154 + row.done!.charsBilled);
+  });
+
+  it('a paused voice logs why (status and reason), never the key or the text (PR 190 L2)', async () => {
+    const { rec, voice } = setup();
+    voice.fail = () => new VoiceFailure('VOICE_REJECTED', 'google tts answered 403 PERMISSION_DENIED', undefined, { status: 403, reason: 'SERVICE_DISABLED' });
+    const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const out = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    await rec.tick(T0);
+    const line = [...spy.mock.calls, ...out.mock.calls].map((c) => String(c[0])).find((l) => l.includes('LISTEN_VOICE_PAUSED'))!;
+    [spy, out].forEach((m) => m.mockRestore());
+    expect(line).toContain('"status":403');
+    expect(line).toContain('"reason":"SERVICE_DISABLED"');
+    expect(line).not.toMatch(/Rex|ketoacidosis/i);
   });
 
   it('a recorder whose lease is gone before the put writes no file; one that loses it at finish deletes its own (M2)', async () => {

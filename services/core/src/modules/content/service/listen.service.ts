@@ -12,6 +12,9 @@ import { ListenRecorder } from './listen-recorder.service';
 import { sha256 } from './listen-script.service';
 import { OBJECT_STORE, type ObjectStore } from './media-ports';
 
+/** How long an audio link works (plan §3.2): long enough to play and seek through a section, short enough not to keep. */
+export const LISTEN_LINK_SECONDS = 3600;
+
 /**
  * Listen's reads and the admin's fixes (R1-25 P2a): the doctor's manifest of a live note at their depth, and the admin's
  * status and re-record of a note's recordings (the connector's `listen_status` and `record_listen`). Recording itself
@@ -28,15 +31,19 @@ export class ListenService {
   ) {}
 
   /**
-   * Where a recorded file is served from (the pass already checked). P2a: only locally, from the in-process bucket's
-   * byte route; P2b answers with a short-lived signed URL of the real bucket. 404 when the file is not recorded.
+   * Where a recorded file is served from (the pass already checked): a link signed by the bucket for
+   * LISTEN_LINK_SECONDS, so the bytes and Range requests go to the bucket, not through the API. The in-memory bucket
+   * cannot sign one; locally its bytes come from the byte route. 404 when the file is not recorded; 503 when no bucket
+   * here can serve it.
    */
   async fileLocation(key: string, pass: string): Promise<string> {
     // The row names its own file (one per claim that finished, review M2), so the route always serves the bytes the
     // manifest's sizes and times describe.
     const file = await this.store.readyFile(key);
     if (!file) throw new AppError('NOT_FOUND', 'No such recording.');
-    if (this.env.APP_ENV !== 'local' || !this.objects) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Recordings are not served from this server yet.');
+    const signed = this.objects ? await this.objects.signedGetUrl(file, LISTEN_LINK_SECONDS) : null;
+    if (signed) return signed;
+    if (this.env.APP_ENV !== 'local' || !this.objects) throw new AppError('DEPENDENCY_UNAVAILABLE', 'Recordings are not served from this server.');
     return `/media/listen-local/${file.slice('listen/'.length)}?${MEDIA_PASS_PARAM}=${encodeURIComponent(pass)}`;
   }
 
