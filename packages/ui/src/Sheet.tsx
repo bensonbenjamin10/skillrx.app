@@ -16,6 +16,9 @@ export interface SheetColors {
 /** Where a sheet of steps keeps its top on tablet and web (boards PlanPortrait, PlanSayPortrait). */
 export const SHEET_STEPS_TOP = 96;
 
+/** A click handler for a View on the web (the apps' View has no such prop). */
+const WEB_CLICK = (onClick: () => void): object => ({ onClick });
+
 const APP_SHEET: SheetColors = { surface: color.surface, scrim: color.scrim, handle: color.control, close: color.textSecondary };
 
 export interface SheetProps {
@@ -60,7 +63,13 @@ export function Sheet({ open, onClose, closeLabel = 'Close', accessibilityLabel,
         behavior={Platform.OS === 'web' ? undefined : 'padding'}
         style={[styles.fill, { backgroundColor: colors.scrim }, phone ? styles.bottom : top ? styles.top : styles.center]}
       >
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        {/* A tap outside closes. On the web the scrim is a plain click target, not a button: a button there is the first
+            thing the keyboard lands on as the sheet opens, and Enter would close it. Esc or the ✕ closes from the keys. */}
+        {Platform.OS === 'web' ? (
+          <View {...WEB_CLICK(onClose)} style={StyleSheet.absoluteFill} />
+        ) : (
+          <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
+        )}
         <View
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}

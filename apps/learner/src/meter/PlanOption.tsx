@@ -1,5 +1,6 @@
 import type { Plan } from '@skillrx/contracts';
 import { color, font, radius, type } from '@skillrx/tokens';
+import { spaceKey } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { rupees } from './model';
 
@@ -16,8 +17,10 @@ export function PlanOption({ plan, chosen, wide, onChoose }: { plan: Plan; chose
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: chosen }}
+      aria-checked={chosen}
       accessibilityLabel={label}
       onPress={onChoose}
+      {...spaceKey(onChoose)}
       style={[styles.card, wide ? styles.wide : styles.row, chosen ? styles.on : styles.off]}
     >
       {plan.recommended ? (
