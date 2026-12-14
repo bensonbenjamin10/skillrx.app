@@ -67,7 +67,7 @@ export function PartScreen({ wide }: { wide: boolean }) {
   const [headH, setHeadH] = useState(0);
   const { nav, sheets } = useAppChrome('library', null, () => router.replace('/library'));
   const part = load.state === 'ready' ? load.data : null;
-  const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding);
+  const find = useFind(subject?.id ?? null, null, finding ? query : '', number, finding, !!part);
   usePageTitle(part ? partTitle(part) : 'Library');
   const { pick, hy } = show;
   const items = useMemo(() => (part ? partItems(part, { pick, hy }) : []), [part, pick, hy]);

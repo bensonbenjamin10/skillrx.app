@@ -48,7 +48,7 @@ export function LibraryScreen() {
   const [chapter, setChapter] = useState<number | null>(null);
   const field = useRef<ComponentRef<typeof TextInput>>(null);
   const loaded = load.state === 'ready' ? load.data.home : null;
-  const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding);
+  const find = useFind(subject?.id ?? null, loaded?.contentsHash ?? null, query, null, finding, !!loaded?.book);
   // Web: "/" focuses Find (rule 9).
   useSlashFind(() => field.current?.focus());
   const { nav, sheets } = useAppChrome('library', name, () => {

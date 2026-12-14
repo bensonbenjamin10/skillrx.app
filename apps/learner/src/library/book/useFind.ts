@@ -19,7 +19,7 @@ export type NotesHits = { state: 'idle' } | { state: 'loading' } | { state: 'off
  * read again each time the screen comes back and each time Find opens (`active`), so a note just read says so; and the first hits inside the notes, from Search, a moment after the doctor stops typing.
  * Offline, the contents still answer and the notes say they need a connection (board LibStates).
  */
-export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean) {
+export function useFind(subject: string | null, hash: string | null, query: string, part: number | null, active: boolean, ready = true) {
   const { client, doctor } = useSession();
   const online = useOnline();
   const key = `${doctor?.id ?? ''}:${subject ?? LIBRARY_OWN_SUBJECT}`;
@@ -42,6 +42,8 @@ export function useFind(subject: string | null, hash: string | null, query: stri
   const waiting = !contents && contentsFailed;
 
   useEffect(() => {
+    // Nothing to find until the page has a book (a subject whose notes are on the way has none).
+    if (!ready) return;
     let live = true;
     const had = held.get(key);
     if (had && (hash === null || had.hash === hash)) setContents(had);
@@ -60,9 +62,10 @@ export function useFind(subject: string | null, hash: string | null, query: stri
       live = false;
     };
     // Contents that failed load again by themselves once the connection is back.
-  }, [client, key, s, hash, attempt, waiting && online]);
+  }, [client, key, s, hash, attempt, waiting && online, ready]);
 
   useEffect(() => {
+    if (!ready) return;
     let live = true;
     client.path
       .libraryStates({ subject: s })
@@ -71,7 +74,7 @@ export function useFind(subject: string | null, hash: string | null, query: stri
     return () => {
       live = false;
     };
-  }, [client, s, key, active, focus, attempt]);
+  }, [client, s, key, active, focus, attempt, ready]);
 
   const found = useMemo(() => (contents ? findInLibrary(contents, query, part === null ? {} : { part }) : null), [contents, query, part]);
   const words = found?.kind === 'words';
