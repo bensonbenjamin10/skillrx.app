@@ -97,8 +97,13 @@ describe('MediaService.importImage', () => {
     remoteBytes = await png(1000, 800);
     await svc().importImage('wiki', { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/x.png', source }, actor);
     expect(fetched.map((u) => u.hostname)).toEqual(['upload.wikimedia.org']);
+    remoteBytes = await png(1100, 800);
+    const pmc = await svc().importImage('pmc', { url: 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13539402.1/cureus-0018-00000113921-i06.webp', source }, actor);
+    expect(fetched.map((u) => u.hostname)).toEqual(['upload.wikimedia.org', 'pmc-oa-opendata.s3.amazonaws.com']);
+    expect(pmc).toMatchObject({ sha256: expect.stringMatching(/^[0-9a-f]{64}$/), width: 1100, height: 800 });
     await expect(svc().importImage('other', { url: 'https://example.com/x.png', source }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
-    expect(fetched).toHaveLength(1);
+    await expect(svc().importImage('bucket', { url: 'https://other-bucket.s3.amazonaws.com/x.png', source }, actor)).rejects.toMatchObject({ code: 'VALIDATION_FAILED' });
+    expect(fetched).toHaveLength(2);
   });
 
   it('a source that does not answer is DEPENDENCY_UNAVAILABLE; one too large is VALIDATION_FAILED', async () => {

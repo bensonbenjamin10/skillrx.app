@@ -9,6 +9,8 @@ const MediaId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/, 'a media i
 /** The licence as the list shows it, flagged when Benson must record the rights holder's permission. */
 const licenceCell = (licence: string): string => (needsPermission(licence) ? `${licence} (needs permission)` : licence);
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/** What a note copies to pin it, in words: a picture's sha256, width and height; a video's id and sha256. */
+const pin = (m: AdminMedia): string => (m.kind === 'image' ? `${m.id} sha256 ${m.sha256} width ${m.width} height ${m.height}` : `${m.id} (${m.kind}) sha256 ${m.sha256}`);
 /** A picture's size, or a video's host and length. */
 const size = (m: AdminMedia): string =>
   m.kind === 'video' && m.durationSec ? `${m.provider ?? ''} ${clock(m.durationSec)}`.trim() : m.width && m.height ? `${m.width}×${m.height}` : '—';
@@ -20,15 +22,15 @@ const listMedia = readTool({
     'Lists pictures and videos in the media library (active lessons are written in the note itself, not kept here), newest first: id, size or length, licence, credit and the sha256 a note pins. To use a picture in a note, copy its sha256, width and height into the image block\'s `asset`; for a video, its id and sha256 into the video block\'s `video` pin.',
   capability: 'content.read',
   tier: 'read',
-  input: z.object({ kind: z.enum(['image', 'video']).optional() }),
-  async run({ api }, { kind }) {
-    const all = (await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: M })).media.filter((m) => !kind || m.kind === kind);
+  input: z.object({ kind: z.enum(['image', 'video']).optional(), id: MediaId.optional() }),
+  async run({ api }, { kind, id }) {
+    const all = (await callJson<{ media: AdminMedia[] }>(api, { method: 'GET', path: M })).media.filter((m) => (!kind || m.kind === kind) && (!id || m.id === id));
     return {
-      summary: `${all.length} item${all.length === 1 ? '' : 's'} in the media library.`,
+      summary: `${all.length} item${all.length === 1 ? '' : 's'} in the media library.${all.length ? ` Pins: ${all.map(pin).join('; ')}.` : ''}`,
       view: {
         kind: 'card',
         title: 'Media library',
-        table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), licenceCell(m.provenance.licence as string), m.provenance.credit as string, when(m.createdAt)]) },
+        table: { columns: ['Id', 'Kind', 'Size', 'Licence', 'Credit', 'sha256', 'Added'], rows: all.map((m) => [m.id, m.kind, size(m), licenceCell(m.provenance.licence as string), m.provenance.credit as string, m.sha256, when(m.createdAt)]) },
         notes: ['A note pins a picture by its sha256 and size, so a picture can never change under a signed-off note.'],
       },
       data: all.map((m) => ({ id: m.id, kind: m.kind, status: m.status, ...(m.kind === 'video' ? { video: { id: m.id, sha256: m.sha256 }, provider: m.provider, durationSec: m.durationSec, title: m.title } : { asset: { sha256: m.sha256, width: m.width, height: m.height } }), licence: m.provenance.licence, needsPermission: needsPermission(m.provenance.licence as string), credit: m.provenance.credit })),
@@ -40,7 +42,7 @@ const importImage = writeTool({
   name: 'import_image',
   title: 'Import a picture into the media library',
   description:
-    'Copies a picture from an open-licence source (Wikimedia Commons: upload.wikimedia.org; PMC; Europe PMC) into the media library under a new id, with its source and licence. We store our own copy in sizes for phone, tablet and web. Learners see nothing until a note pins it and is signed off. The result gives the asset (sha256, width, height) to put in the note\'s image block.',
+    'Copies a picture from an open-licence source (Wikimedia Commons: upload.wikimedia.org; PMC, including its open-access bucket pmc-oa-opendata.s3.amazonaws.com; Europe PMC) into the media library under a new id, with its source and licence. We store our own copy in sizes for phone, tablet and web. Learners see nothing until a note pins it and is signed off. The result gives the asset (sha256, width, height) to put in the note\'s image block.',
   capability: 'content.write',
   tier: 'draft',
   input: z.object({ id: MediaId, url: z.url({ protocol: /^https$/ }), source: MediaSource }),
@@ -66,7 +68,7 @@ const importImage = writeTool({
       ],
       undo: null,
       steps: [{ method: 'PUT', path: `${M}/images/${seg(id)}`, body: { url, source }, label: `Import ${id}` }],
-      after: { tool: 'list_media', args: { kind: 'image' } },
+      after: { tool: 'list_media', args: { kind: 'image', id } },
     };
   },
 });
@@ -100,7 +102,7 @@ const importVideo = writeTool({
       warnings: video.provider === 'youtube' ? ['A YouTube video can carry YouTube\'s ads and can be taken down by its owner; prefer our own recording where one exists.'] : [],
       undo: null,
       steps: [{ method: 'PUT', path: `${M}/videos/${seg(id)}`, body: video, label: `Add ${id}` }],
-      after: { tool: 'list_media', args: { kind: 'video' } },
+      after: { tool: 'list_media', args: { kind: 'video', id } },
     };
   },
 });

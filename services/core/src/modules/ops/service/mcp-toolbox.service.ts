@@ -224,18 +224,20 @@ export class McpToolbox {
   private async outcome(o: ChangeOutcome, session: McpSession): Promise<McpCallResult> {
     let after: CardView | null = null;
     let data: unknown = undefined;
+    let shows = '';
     const tool = o.after ? this.tools.find((t) => t.name === o.after!.tool) : undefined;
     if (o.status === 'committed' && tool?.tier === 'read') {
       try {
         const r = await tool.run({ api: session.api, doctorId: session.doctorId }, tool.input.parse(o.after!.args));
         after = r.view;
         data = r.data;
+        shows = ` ${r.summary}`;
       } catch {
         after = null;
       }
     }
     const done = o.status === 'committed';
-    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.` : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
+    const text = done ? `Done${o.replayed ? ' (already applied earlier)' : ''}: ${o.headline}.${shows}` : `Not done: ${o.error?.message ?? 'unknown error'}. Nothing else was changed.`;
     const view: CardView = { kind: 'notice', title: done ? 'Done' : 'Not done', subtitle: o.headline, tone: done ? 'good' : 'danger', notes: o.error ? [o.error.message] : [], after };
     return result(text, view, { data, isError: !done });
   }
