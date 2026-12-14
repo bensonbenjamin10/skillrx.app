@@ -16,4 +16,4 @@ export function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: '/((?!_next/|icon.svg).*)' };
+export const config = { matcher: '/((?!_next/|icon.svg|og.png).*)' };

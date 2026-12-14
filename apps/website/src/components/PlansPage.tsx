@@ -33,7 +33,7 @@ export async function PlansPage({ config, source, now, signedIn = false }: { con
         </PageSection>
       )}
       <Faq items={questions} title="About plans" inner white={!plans?.checkoutAvailable} />
-      <JsonLd data={faqPage(questions)} />
+      {questions.length > 0 && <JsonLd data={faqPage(questions)} />}
     </SiteShell>
   );
 }

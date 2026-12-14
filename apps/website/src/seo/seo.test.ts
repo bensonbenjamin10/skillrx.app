@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerable, FAQ, PLANS_FAQ } from '../data/faq';
+import { answerable, FAQ, faqFacts, PLANS_FAQ } from '../data/faq';
 import { firstSentence, llmsText } from './llms';
 import { pageMetadata, SHARE_IMAGE } from './metadata';
 import { AI_CRAWLERS, robotsFor } from './robots';
@@ -37,11 +37,28 @@ describe('structured data', () => {
   });
   it('leaves out a question whose answer is not settled, and the exams one when the server is down', () => {
     const ids = (facts: Parameters<typeof answerable>[1], list = FAQ) => answerable(list, facts).map((q) => q.id);
-    expect(ids({ freeMinutes: 15, exams: ['NEET PG', 'INI-CET', 'NEET SS'], subjects: ['Medicine'] })).toEqual(['free', 'checks', 'rx', 'exams']);
-    expect(ids({ freeMinutes: 15, exams: [], subjects: [] })).toEqual(['free', 'checks', 'rx']);
+    expect(ids({ freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] })).toEqual(['free', 'checks', 'rx', 'exams', 'renew']);
+    expect(ids({ freeMinutes: null, exams: [], subjects: [] })).toEqual(['free', 'checks', 'rx', 'renew']);
     expect(ids({ freeMinutes: null, exams: [], subjects: [] }, PLANS_FAQ)).toEqual(['renew', 'refund', 'rx']);
-    const exams = answerable(FAQ, { freeMinutes: 15, exams: ['NEET PG', 'INI-CET', 'NEET SS'], subjects: ['Medicine'] }).at(-1)!.answer;
-    expect(exams).toBe('NEET PG, INI-CET and NEET SS. Pick your exam and its date, and SkillRx lays your reading out to that day. Notes are in Medicine for now.');
+  });
+  it('words the exams answer from the real catalogue, in sentence case', () => {
+    const real = ['MBBS university exam', 'NEET PG', 'INI-CET', 'NEET SS', 'Exit exam', 'USMLE Step 1', 'AMC clinical'];
+    const exams = answerable(FAQ, { freeMinutes: 15, exams: real, subjects: ['Medicine'] }).find((q) => q.id === 'exams')!.answer;
+    expect(exams).toBe(
+      'Pick your exam and its date, and SkillRx lays your reading out to that day. You can pick MBBS university exam, NEET PG, INI-CET, NEET SS, exit exam, USMLE Step 1 and AMC clinical. Notes are in Medicine for now.',
+    );
+  });
+  it('names the subject with notes only when the preview chose one that has notes', () => {
+    const preview = (specialtyId: string | null, count: number) =>
+      ({
+        options: { exams: [{ id: 'neet-pg', name: 'NEET PG' }], specialties: [{ id: 'general-medicine', name: 'General Medicine', short: 'Medicine' }] },
+        chosen: { specialtyId },
+        live: { count, line: '' },
+      }) as unknown as Parameters<typeof faqFacts>[1];
+    expect(faqFacts(15, preview('general-medicine', 5))).toEqual({ freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] });
+    expect(faqFacts(15, preview('general-medicine', 0)).subjects).toEqual([]);
+    expect(faqFacts(15, preview(null, 5)).subjects).toEqual([]);
+    expect(faqFacts(null, null)).toEqual({ freeMinutes: null, exams: [], subjects: [] });
   });
   it('cannot close its script tag', () => {
     const out = scriptJson({ '@context': 'https://schema.org', '@type': 'Thing', name: '</script><script>x()</script>' });
