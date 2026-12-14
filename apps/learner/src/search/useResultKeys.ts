@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
+import { SEARCH_RX_ID } from '../reader/rx/search';
 import { stepTo } from './model';
 
 type Key = {
@@ -12,6 +13,7 @@ type Key = {
 };
 type El = {
   getAttribute?: (name: string) => string | null;
+  closest?: (selector: string) => unknown;
   tagName?: string;
   focus?: (o?: { preventScroll?: boolean }) => void;
   scrollIntoView?: (o: { block: 'nearest' }) => void;
@@ -52,6 +54,11 @@ export function useResultKeys(
       const { keys: ks, at: now, picked: chose, o: act } = live.current;
       const tag = doc.activeElement?.tagName;
       const row = doc.activeElement?.getAttribute?.('data-srow') ?? null;
+      // Inside Ask Rx's pane its own keys rule (Enter sends); only Esc is Search's, to close it.
+      if (doc.activeElement?.closest?.(`#${SEARCH_RX_ID}`)) {
+        if (e.key === 'Escape') act.onBack();
+        return;
+      }
       if (tag === 'TEXTAREA') return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         const next = stepTo(ks, now, e.key === 'ArrowDown' ? 1 : -1);

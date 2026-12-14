@@ -1,6 +1,6 @@
 import type { SearchNoteHit, SearchQuestionHit, SearchResponse } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { morePage, noteRow, pageOf, questionRow, resultsHead, scopeFrom, searchWords } from './model';
+import { morePage, noteRow, pageOf, questionRow, resultsHead, rxWords, scopeFrom, searchWords } from './model';
 
 const note = (block: string, over: Partial<SearchNoteHit> = {}): SearchNoteHit => ({
   topic: { slug: 'fuo', title: 'Fever of unknown origin' },
@@ -62,5 +62,18 @@ describe('Search rows', () => {
     expect(scopeFrom('concepts')).toBe('all');
     expect(scopeFrom(undefined)).toBe('all');
     expect(searchWords('  duke   criteria ')).toBe('duke criteria');
+  });
+});
+
+describe('rxWords', () => {
+  it('takes the words of the search that answered, not the words being typed', () => {
+    expect(rxWords({ state: 'ready', key: 'all:ferritin' }, '')).toBe('ferritin');
+    expect(rxWords({ state: 'ready', key: 'notes:a: b' }, 'x')).toBe('a: b');
+  });
+  it('keeps the last answered words while another search is looked for', () => {
+    expect(rxWords({ state: 'looking' }, 'ferritin')).toBe('ferritin');
+  });
+  it('has nothing to sum up once nothing answers', () => {
+    for (const state of ['idle', 'failed', 'offline']) expect(rxWords({ state }, 'ferritin')).toBe('');
   });
 });

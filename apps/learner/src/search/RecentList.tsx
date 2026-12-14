@@ -1,6 +1,7 @@
 import { color, font, space, type } from '@skillrx/tokens';
 import { Button } from '@skillrx/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SEARCH_RX } from '../reader/rx/search';
 
 /** A clock drawn without an icon font: a ring and two hands. */
 function Clock() {
@@ -37,7 +38,7 @@ export function RecentList({ words, onPick, onClear }: { words: readonly string[
           ))}
         </View>
       ) : null}
-      <Text style={styles.line}>Search looks for your words first, then for what they mean.</Text>
+      <Text style={styles.line}>{`Search looks for your words first, then for what they mean. ${SEARCH_RX.start}`}</Text>
     </View>
   );
 }
