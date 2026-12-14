@@ -1,0 +1,191 @@
+import { type BookMap, type LibraryContents, type LibraryCounts, type LibraryHome, type LibraryNoteRow, type LibraryPart, type LibraryStates, nearestNotes } from '@skillrx/contracts';
+import { standing, todaySlugOf, type ShelfEntry } from './library';
+import type { Plan } from './planner';
+
+/**
+ * The Library at full-book scale (R1-95), pure: one whole book (content's `BookMap`), the plan laid over its notes
+ * and the doctor's shelf, read a screen at a time. Every number on a row is `standing`'s, the one the Library, the
+ * Path and Today already share. A chapter that sits in no part is in part 0.
+ */
+export interface BookInput {
+  subject: LibraryHome['subject'];
+  /** True when this is the subject the doctor's goal learns on: only then is a note `today` or in a plan week. */
+  own: boolean;
+  book: BookMap;
+  plan: Plan;
+  shelf: readonly ShelfEntry[];
+}
+
+type Chapter = BookMap['chapters'][number];
+const partOf = (c: Chapter): number => c.partNumber ?? 0;
+const bookRef = (b: BookMap['book']) => ({ slug: b.slug, title: b.title, edition: b.edition, shortLabel: b.shortLabel });
+
+interface Laid {
+  /** Every live note in book order, and by chapter. */
+  rows: LibraryNoteRow[];
+  byChapter: Map<number, LibraryNoteRow[]>;
+  bySlug: Map<string, LibraryNoteRow>;
+  todaySlug: string | null;
+}
+
+/** Each live note as a row, with where the doctor stands in it. */
+function lay(i: BookInput): Laid {
+  const queued = new Map(i.plan.queue.map((t) => [t.slug, t] as const));
+  const shelf = new Map(i.shelf.map((s) => [s.slug, s] as const));
+  const todaySlug = todaySlugOf(i.plan, i.own);
+  const rows: LibraryNoteRow[] = [];
+  const byChapter = new Map<number, LibraryNoteRow[]>();
+  for (const c of i.book.chapters) {
+    const notes = c.topics.map((t): LibraryNoteRow => {
+      const laid = queued.get(t.slug);
+      const where = standing(t, laid?.minutes ?? 1, shelf.get(t.slug), todaySlug);
+      return {
+        slug: t.slug,
+        title: t.title,
+        chapter: { number: c.number, title: c.title, pages: { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) } },
+        ...where,
+        planWeek: i.own && where.state !== 'read' && laid && laid.day >= 0 ? Math.floor(laid.day / 7) + 1 : null,
+        sections: t.sections,
+        reviewedBy: t.reviewedBy,
+        reviewedAt: t.reviewedAt,
+        highYield: t.highYield,
+        aliases: t.aliases,
+        part: partOf(c),
+        section: c.sectionNumber,
+      };
+    });
+    byChapter.set(c.number, notes);
+    rows.push(...notes);
+  }
+  return { rows, byChapter, bySlug: new Map(rows.map((r) => [r.slug, r] as const)), todaySlug };
+}
+
+function countsOf(chapters: readonly Chapter[], laid: Laid): LibraryCounts {
+  const notes = chapters.flatMap((c) => laid.byChapter.get(c.number) ?? []);
+  const read = notes.filter((n) => n.state === 'read');
+  return {
+    notes: notes.length,
+    read: read.length,
+    highYield: notes.filter((n) => n.highYield).length,
+    highYieldRead: read.filter((n) => n.highYield).length,
+    chapters: chapters.length,
+    chaptersWithNotes: chapters.filter((c) => c.topics.length > 0).length,
+  };
+}
+
+/** The book's parts in order with their chapters; part 0 (title null) last, only when some chapter sits in no part. */
+function partsOf(book: BookMap): Array<{ number: number; title: string | null; chapters: Chapter[] }> {
+  const parts: Array<{ number: number; title: string | null; chapters: Chapter[] }> = book.parts.map((p) => ({ number: p.number, title: p.title, chapters: book.chapters.filter((c) => c.partNumber === p.number) }));
+  const loose = book.chapters.filter((c) => c.partNumber === null);
+  return loose.length ? [...parts, { number: 0, title: null, chapters: loose }] : parts;
+}
+
+/** Home for a subject with nothing published: no book, no counts, and (when there is one) a subject to read meanwhile. */
+export function emptyHome(subject: LibraryHome['subject'], own: boolean, elsewhere: LibraryHome['elsewhere']): LibraryHome {
+  const counts: LibraryCounts = { notes: 0, read: 0, highYield: 0, highYieldRead: 0, chapters: 0, chaptersWithNotes: 0 };
+  return { subject, own, book: null, elsewhere, contentsHash: null, counts, continue: null, today: null, parts: [], stand: { slugs: [], first: [] } };
+}
+
+/**
+ * Home: the parts in book order with their counts; `continue` the part-read note whose place was saved last;
+ * `today` and the part that holds it; and "Where you stand": the high-yield notes not started, in the order the
+ * plan reaches them (then any it does not hold, in book order; book order throughout in another subject's book).
+ */
+export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
+  const laid = lay(i);
+  const placedAt = new Map(i.shelf.map((s) => [s.slug, s.placedAt?.getTime() ?? 0] as const));
+  const partRead = laid.rows.filter((n) => n.minutesLeft !== null).sort((a, b) => (placedAt.get(b.slug) ?? 0) - (placedAt.get(a.slug) ?? 0) || a.slug.localeCompare(b.slug));
+  const today = laid.todaySlug ? laid.bySlug.get(laid.todaySlug) : undefined;
+  const reached = new Map(i.own ? i.plan.queue.map((t, at) => [t.slug, at] as const) : []);
+  const inBook = new Map(laid.rows.map((r, at) => [r.slug, at] as const));
+  const stand = laid.rows
+    .filter((n) => n.highYield && n.state === 'new')
+    .sort((a, b) => (reached.get(a.slug) ?? Infinity) - (reached.get(b.slug) ?? Infinity) || inBook.get(a.slug)! - inBook.get(b.slug)!);
+  return {
+    subject: i.subject,
+    own: i.own,
+    book: bookRef(i.book.book),
+    elsewhere: null,
+    contentsHash,
+    counts: countsOf(i.book.chapters, laid),
+    continue: partRead[0] ?? null,
+    today: today ? { slug: today.slug, title: today.title, part: today.part } : null,
+    parts: partsOf(i.book).map((p) => ({ number: p.number, title: p.title, counts: countsOf(p.chapters, laid), today: today?.part === p.number })),
+    stand: { slugs: stand.map((n) => n.slug), first: stand.slice(0, 3) },
+  };
+}
+
+/** The nearest note for every chapter of the book that has none (`nearestNotes`, the one rule), by chapter number. */
+function nearestOf(book: BookMap): Map<number, string | null> {
+  return nearestNotes(
+    book.chapters.map((c) => ({ number: c.number, part: partOf(c) })),
+    book.chapters.flatMap((c) => c.topics.map((t) => ({ slug: t.slug, chapter: c.number }))),
+  );
+}
+
+/**
+ * One part: its sections with their counts and chapter span, then every chapter in book order with its notes; a
+ * chapter with none names the nearest note. Null: the book has no such part (0: no chapter sits outside the parts).
+ */
+export function partFrom(i: BookInput, number: number): LibraryPart | null {
+  const parts = partsOf(i.book);
+  const part = parts.find((p) => p.number === number);
+  if (!part) return null;
+  const laid = lay(i);
+  const nearest = nearestOf(i.book);
+  const today = laid.todaySlug ? laid.bySlug.get(laid.todaySlug) : undefined;
+  const sections = (i.book.parts.find((p) => p.number === number)?.sections ?? []).flatMap((s) => {
+    const chapters = part.chapters.filter((c) => c.sectionNumber === s.number);
+    // A section the book names and no chapter sits in has nothing to list.
+    return chapters.length ? [{ number: s.number, title: s.title, counts: countsOf(chapters, laid), from: chapters[0]!.number, to: chapters[chapters.length - 1]!.number }] : [];
+  });
+  return {
+    subject: i.subject,
+    own: i.own,
+    book: bookRef(i.book.book),
+    number: part.number,
+    title: part.title,
+    counts: countsOf(part.chapters, laid),
+    today: today && today.part === number ? { slug: today.slug, title: today.title, section: today.section } : null,
+    sections,
+    chapters: part.chapters.map((c) => {
+      const notes = laid.byChapter.get(c.number) ?? [];
+      const to = notes.length ? undefined : laid.bySlug.get(nearest.get(c.number) ?? '');
+      return {
+        number: c.number,
+        title: c.title,
+        pages: c.pages,
+        section: c.sectionNumber,
+        notes,
+        nearest: to ? { slug: to.slug, title: to.title, chapter: to.chapter.number, part: to.part, minutes: to.minutes } : null,
+      };
+    }),
+    parts: parts.map((p) => {
+      const counts = countsOf(p.chapters, laid);
+      return { number: p.number, title: p.title, notes: counts.notes, read: counts.read };
+    }),
+  };
+}
+
+/** What Find needs of the book, the same for every doctor; the service names it by its hash. */
+export function contentsFrom(book: BookMap): Omit<LibraryContents, 'hash'> {
+  const nearest = nearestOf(book);
+  return {
+    book: bookRef(book.book),
+    parts: book.parts.map((p) => ({
+      number: p.number,
+      title: p.title,
+      sections: p.sections.flatMap((s) => {
+        const chapters = book.chapters.filter((c) => c.partNumber === p.number && c.sectionNumber === s.number);
+        return chapters.length ? [{ number: s.number, title: s.title, from: chapters[0]!.number, to: chapters[chapters.length - 1]!.number }] : [];
+      }),
+    })),
+    chapters: book.chapters.map((c) => ({ number: c.number, title: c.title, part: partOf(c), section: c.sectionNumber, pages: c.pages, nearest: nearest.get(c.number) ?? null })),
+    notes: book.chapters.flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title, chapter: c.number, aliases: t.aliases, highYield: t.highYield, checks: t.checks }))),
+  };
+}
+
+/** The doctor's state, time and score in every live note of the book. */
+export function statesFrom(i: BookInput): LibraryStates {
+  return { notes: lay(i).rows.map((n) => ({ slug: n.slug, state: n.state, minutes: n.minutes, minutesLeft: n.minutesLeft, checksAnswered: n.checksAnswered, checksRight: n.checksRight })) };
+}

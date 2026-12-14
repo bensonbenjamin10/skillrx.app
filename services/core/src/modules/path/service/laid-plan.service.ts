@@ -100,10 +100,11 @@ export class LaidPlanService {
    * The plan for `goal` on `when`, over the goal's own textbook or over `subjectId`'s (the Library, browsing another:
    * the set days hold there too, what was asked first does not). The settings are read once, so Today, the Path and
    * the Library agree. A set day longer than a doctor on free reading may read is laid at their limit, and when that
-   * is today the limit is kept for today (`minutesByDate`).
+   * is today the limit is kept for today (`minutesByDate`). `given`: the subject's map when the caller has read it
+   * already (the Library reads the whole book once and lays the plan over the same read).
    */
-  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId, preview: GoalPreview | null = null): Promise<LaidPlan> {
-    const [map, finished, saved] = await Promise.all([this.sources.map(subjectId), this.progress.finished(doctorId), this.settings.find(doctorId)]);
+  async lay(doctorId: string, goal: PlannableGoal, when: PlanDates, subjectId: string | null = goal.specialtyId, preview: GoalPreview | null = null, given?: { map: BookToc | null }): Promise<LaidPlan> {
+    const [map, finished, saved] = await Promise.all([given ? given.map : this.sources.map(subjectId), this.progress.finished(doctorId), this.settings.find(doctorId)]);
     const topics = topicsOf(map, when.tz);
     const done = finishesOf(finished, when.tz);
     let kept = saved;

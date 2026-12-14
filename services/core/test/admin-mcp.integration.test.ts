@@ -149,7 +149,7 @@ describe('an admin connects Claude and runs content work through it', () => {
     const init = await mcp(conn.access, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     expect(init.json.result.serverInfo.name).toBe('skillrx-admin');
     const names = ((await mcp(conn.access, 'tools/list')).json.result.tools as Json[]).map((t) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx']));
+    expect(names).toEqual(expect.arrayContaining(['who_am_i', 'list_topics', 'list_card_reports', 'validate_topic', 'publish_topic', 'withdraw_topic', 'confirm_change', 'list_media', 'import_image', 'import_video', 'check_search_index', 'list_rx_reports', 'reindex_search', 'try_search', 'probe_search', 'try_ask_rx', 'try_library_find']));
     // Reported cards, read through the admin route (no doctor named).
     expect((await tool(conn.access, 'list_card_reports', { limit: 5 })).structuredContent.view.title).toBe('Reported cards');
     // Rx's AI probe: no key in tests, so it says so (and calls nothing).
@@ -173,6 +173,9 @@ describe('an admin connects Claude and runs content work through it', () => {
     expect([probed.isError ?? false, probed.structuredContent.view.facts[0]]).toEqual([false, { label: 'Notes of', value: 'general-medicine, every depth' }]);
     const asked = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?' });
     expect([asked.isError ?? false, asked.structuredContent.view.title]).toEqual([false, 'Rx did not answer']);
+    // The Library's Find box reads the admin's own Library; this admin has not onboarded, so there is none to look in.
+    const find = await tool(conn.access, 'try_library_find', { q: 'pneumonia' });
+    expect([find.isError ?? false, find.structuredContent.view.title]).toEqual([false, 'No Library yet']);
     const noTopicGiven = await tool(conn.access, 'try_ask_rx', { question: 'What comes first?', block: 'b-1' });
     expect([noTopicGiven.isError, noTopicGiven.structuredContent.view.code]).toEqual([true, 'MCP_BAD_INPUT']);
     // A real ask each time (ADR-0015): never listed as read-only or repeatable, unlike a read.

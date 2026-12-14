@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DailyMinutes, SegmentId } from './curriculum';
 import { libraryRoutes } from './library';
+import { libraryBookRoutes } from './library-book';
 import { pathPlanRoutes } from './path-plan';
 import { pathWeeksRoutes } from './path-weeks';
 import { pathWeeksPreviewRoutes } from './path-weeks-preview';
@@ -247,6 +248,7 @@ export const pathRoutes = {
   previewSwitch: route({ method: 'POST', path: '/v1/path/switch/preview', body: SwitchBody, response: SwitchPreviewResponse, auth: true }),
   goalHistory: route({ method: 'GET', path: '/v1/path/history', response: GoalHistoryResponse, auth: true }),
   ...libraryRoutes,
+  ...libraryBookRoutes,
   ...pathPlanRoutes,
   ...pathWeeksRoutes,
   ...pathWeeksPreviewRoutes,

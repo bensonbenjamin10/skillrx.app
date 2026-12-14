@@ -261,8 +261,7 @@ export const LibraryPartParams = z
   .strict();
 
 /**
- * The four routes of the full-book Library. Declared here so the screens can be written against them; they join
- * `routes` (and are served) with R1-95b. Unknown subject or part: NOT_FOUND. A subject with no book: home answers
+ * The four routes of the full-book Library. Unknown subject or part: NOT_FOUND. A subject with no book: home answers
  * (with `book: null` and `elsewhere`), the other three are NOT_FOUND.
  */
 export const libraryBookRoutes = {

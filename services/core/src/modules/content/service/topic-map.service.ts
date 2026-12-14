@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { BookToc } from '@skillrx/contracts';
+import type { BookMap, BookToc } from '@skillrx/contracts';
 import { ReaderService } from './reader.service';
 
 /**
@@ -12,8 +12,21 @@ export class TopicMapService {
   constructor(@Inject(ReaderService) private readonly reader: ReaderService) {}
 
   async liveMap(specialtyId: string): Promise<BookToc | null> {
+    const slug = await this.liveBookSlug(specialtyId);
+    return slug ? this.reader.toc(slug) : null;
+  }
+
+  /**
+   * The same book, whole (R1-95): its parts and sections and every chapter, with or without a live note.
+   * `tocOfBook` of it is what {@link liveMap} answers. Null when nothing is published for the specialty yet.
+   */
+  async liveBook(specialtyId: string): Promise<BookMap | null> {
+    const slug = await this.liveBookSlug(specialtyId);
+    return slug ? this.reader.map(slug) : null;
+  }
+
+  private async liveBookSlug(specialtyId: string): Promise<string | null> {
     const { books } = await this.reader.books();
-    const book = books.filter((b) => b.specialtyId === specialtyId).sort((a, b) => b.liveTopics - a.liveTopics || a.slug.localeCompare(b.slug))[0];
-    return book ? this.reader.toc(book.slug) : null;
+    return books.filter((b) => b.specialtyId === specialtyId).sort((a, b) => b.liveTopics - a.liveTopics || a.slug.localeCompare(b.slug))[0]?.slug ?? null;
   }
 }

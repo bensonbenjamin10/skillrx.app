@@ -8,6 +8,7 @@ export * from './library';
 export * from './library-fold';
 export * from './library-book';
 export * from './library-find';
+export * from './book-map';
 export * from './path-plan';
 export * from './path-weeks';
 export * from './path-weeks-preview';
