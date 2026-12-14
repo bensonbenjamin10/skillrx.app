@@ -22,6 +22,7 @@ export { type Synthesis, type SynthesisInput, type Voice, type VoiceMark, VoiceF
 export { VIDEO_HOSTS, type VideoFacts, type VideoHost, VideoHostFailure, type VideoHosts, type VideoPlayback } from './service/video-ports';
 export { type Grounding, type GroundingPassage, GroundingReadService } from './service/grounding-read.service';
 export { type AnchorAnswer, type SavedAnchor, type SavedAsk, type SavedNow, SavedReadService } from './service/saved-read.service';
+export { type LiveWatchMedia, type WatchMedia, type WatchMediaAnswer, WatchMediaReadService } from './service/watch-media-read.service';
 export { type InkBlocksAnswer, type PlaceAnswer, type PlaceAsk, PlaceReadService } from './service/place-read.service';
 export { type InkBlock, INK_PRINT_SCHEME } from './domain/ink-print';
 export type { MediaFacts, Place } from './domain/grounding-places';

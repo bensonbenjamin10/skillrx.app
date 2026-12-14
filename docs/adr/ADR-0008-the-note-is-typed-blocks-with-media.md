@@ -146,8 +146,11 @@ stuck, done; host commands point, show me, replay). Three ways to embed one:
 
 > **Superseded in part by [ADR-0028](ADR-0028-listen-audio-is-recorded-at-publish-behind-a-voice-port.md)** (14 Dec 2026):
 > the labelled-image spoken self-test is deferred (Listen reads each label), and a video's line is E7's "Video, 1 minute
-> 8 seconds." with a media cue: no auto-skip; the app waits for "play", "skip" or a tap, and with the screen off adds it
-> to Watch later. The rest of this section stands.
+> 8 seconds." with a media cue asking "Play its sound? Say play, or skip." The app waits 5 seconds: "play" plays the
+> sound when it stands alone; "skip" or no answer passes the video and adds it to Watch later ("Added to Watch later."
+> with Undo); with the screen off it adds it without asking (ADR-0028's amendment of 14 Dec 2026: the approved board
+> wins; the add is the doctor's own player acting on her silence, not an Rx mark under ADR-0009 §3). The rest of this
+> section stands.
 
 Listen mode reads the note aloud and moves the reading line with it (an action, ADR-0009). With media:
 

@@ -4,7 +4,7 @@
  * `hashtext(<id>)`. Pick the next free number in the context's block for a new lock, and add it here.
  *
  * identity 1001–1004 and 1401 · billing 1101–1102 · content 1201–1203 · engagement 1301 · learning 2101, 2201, 2301,
- * 2401–2403.
+ * 2401–2404.
  */
 export const LOCKS = {
   /** identity: code sends by phone and by IP, checks by phone and by IP (a refresh family shares 1003, by its id). */
@@ -35,4 +35,6 @@ export const LOCKS = {
   learningHighlights: 2401,
   learningInk: 2402,
   learningNotes: 2403,
+  /** learning: one doctor's Watch later (R1-25 P6). */
+  learningWatchLater: 2404,
 } as const;

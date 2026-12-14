@@ -9,7 +9,7 @@ export { highlightBatches, highlights } from './learning-highlights';
 export { inkChanges, inkItems, inkRevs, inkStrokes } from './learning-ink';
 export { rxDemoCounts } from './learning-demo';
 export { sectionNotes } from './learning-notes';
-export { listenPlaces } from './learning-listen';
+export { listenPlaces, watchLater, watchLaterSpent } from './learning-listen';
 
 /**
  * Where a doctor is in a topic's note: the block at the top of their screen, synced across devices. One row per
