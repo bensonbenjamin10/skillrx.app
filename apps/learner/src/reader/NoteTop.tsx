@@ -1,0 +1,35 @@
+import type { TopicRead } from '@skillrx/contracts';
+import { font, type } from '@skillrx/tokens';
+import { StyleSheet, Text, View } from 'react-native';
+import { useReaderTheme } from './theme';
+import { TrustLineView } from './TrustLineView';
+import { WarmupStrip } from './WarmupStrip';
+
+interface Props {
+  title: string;
+  trust: TopicRead['trust'];
+  /** The section list stands beside the note and carries the trust line itself. */
+  listBeside: boolean;
+  /** The warm-up, or null when nothing of the note is open today. */
+  warmup: Parameters<typeof WarmupStrip>[0] | null;
+  /** The column's start is measured as this view's height. */
+  onHeight: (height: number) => void;
+}
+
+/** The note's head (canon 07): its title, the trust line unless the section list carries it, and the optional warm-up. */
+export function NoteTop({ title, trust, listBeside, warmup, onHeight }: Props) {
+  const t = useReaderTheme();
+  return (
+    <View style={styles.top} onLayout={(e) => onHeight(e.nativeEvent.layout.height)}>
+      <Text accessibilityRole="header" style={[styles.title, { color: t.ink }]}>{title}</Text>
+      {listBeside ? null : <TrustLineView trust={trust} />}
+      {warmup ? <WarmupStrip {...warmup} /> : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Padding, not margin: the column's start is measured as this view's height.
+  top: { paddingTop: 16, gap: 12, paddingBottom: 18 },
+  title: { fontFamily: font.heading, fontSize: type.display.size, lineHeight: type.display.line, letterSpacing: -0.3 },
+});
