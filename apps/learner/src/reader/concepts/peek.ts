@@ -12,6 +12,17 @@ export const NEW_STANDING = (slug: string): ConceptStanding => ({ slug, missed: 
 export const linkLook = (s: ConceptStanding | undefined): LinkLook => (s && s.missed >= MISSED_FROM ? 'missed' : 'link');
 
 /**
+ * Whether a concept's words in this note are a link at all (D-77, Benson 14 Dec 2026): a concept with no live home is
+ * not in the note read, and one whose home is outside her book reads as plain text too (no underline, no peek, no Save
+ * as card) until the note is in her book again. Its home in this note is always a link. No standing yet: a link, as new.
+ */
+export function linkLookFor(p: ConceptPeek | undefined, s: ConceptStanding | undefined): LinkLook | null {
+  if (!p) return null;
+  if (!p.here && s && !s.homeInYourBook) return null;
+  return linkLook(s);
+}
+
+/**
  * The card's record line (board LinkStates): "Missed in 2 questions" beside an amber dot from two misses; else, once she
  * has answered a question on it, "3 of 4 right so far" in grey (`right`, with the board's tick, when none was missed;
  * `mixed` without it: a tick beside "0 of 1" would say the wrong thing); nothing while it is new to her.
